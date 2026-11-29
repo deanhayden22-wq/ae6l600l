@@ -7139,3 +7139,65 @@ in `0x03D856`. All 13,201 code and calibration bytes involved are identical in s
   Names wrong, stored values right.
 * `0xFFFF8020` is the overrun-retard block (written only by `0x041BE4`/`0x041A7E`/`0x041954`), not a knock/FLKC
   workspace; `0xFFFF7C68` is the OR of eleven cut bytes (the ladder's `[7C9D]` first), not an engine status.
+
+---
+
+## 119. The census counted 52 things that are not functions and missed the head of one that is — **CORRECTS the function count of items 105-114 (5,146 → 5,095) and item 114's two "not fixed" tooling notes at `0x01FE46`, `0x0BE914`, `0x09A004`, `0x003B2E`, 2026-11-28**
+
+Batch 5 step 0 (script work, no agents). `scripts/mapping/function_census.py`; every figure below is from
+the regenerated `disassembly/maps/function_census.json` and from a before/after comparison of the reached-code
+sets.
+
+**What was wrong.** The census accepts a "pointer seed" when an aligned long looks like a pointer to clean
+code. It judged that before most of the code was known, and it went wrong three ways:
+
+* **Constants and text read as pointers.** `0x00020000` (79 places in the image), `0x00008000`, an ASCII digit
+  table ("..12" = `0x00003132`). Each lands inside a real function and splits it: `0x020000` split `0x01FE46`
+  (221 → **559** instructions, item 114), `0x008000` split `0x007FDC`.
+* **Two instructions read as a pointer.** `nop` followed by anything is `0009 xxxx`, i.e. "address
+  `0x0009xxxx`": boot-block code that had not been reached yet supplied 13 such seeds into `0x094F26`..`0x09E708`
+  (`0x00145C: 0009 8834` → "`0x098834`"). They split `0x09E218` (5 → **576**), `0x094D44` (241 → **514**),
+  `0x0992A4` (39 → **272**), `0x079F8E`, `0x0987B6` and nine more; 13 `tailbra` entries existed only because of them.
+* **A pointer table decoded as code.** The five longs at `0x0BE914`..`0x0BE927` (`0x0BEBC0`, `0x0BEC4C`, `0x0BEC78`,
+  `0x0BEBF0`, `0x0BEC1C` — the 2-D lookup's per-type handlers) decode as `rts` + `mov #imm`, and the orphan pass
+  had filed them as five two-instruction functions.
+
+Separately, the 16 dispatch-table targets `0x003B2E`..`0x003B6A` are the rungs of one unrolled copy
+(`0x003B2A`, entered by a computed jump and falling through rung to rung): case labels, not functions.
+
+**The one real loss the false seeds were hiding:** `0x09A004` (94 instructions) is a real handler, referenced
+from the command table at `0x09B800` / `0x09B908`. A false seed at `0x09A02C` covered its tail first, so the walk
+from its true entry ran into committed code and was refused; only 73 of its instructions were ever counted.
+
+**The fix.** The evidence against a seed is only complete once the descent has finished, so `census()` now
+re-runs the descent until no seed is found false (3 passes, about 45 s). `false_seeds()` rejects a pointer seed
+that is a delay slot, that the code before it falls into, that a conditional branch targets, or whose "pointer"
+sits inside reached code; it rejects an orphan that is nothing but a run of entry pointers. Everything one pass
+decoded as code cannot supply a pointer in the next (which stops the `0009 xxxx` seeds replacing one another),
+and a rejected *pointer* to an address no longer stops the orphan pass from accepting a function there.
+`demote_case_labels()` drops table targets that are fallen into. Before/after reached code: 10 false
+"instructions" gone (the table), 21 real ones gained (the head of `0x09A004`); nothing else moved.
+
+| | before | after |
+|---|---|---|
+| functions | 5,146 | **5,095** (52 false entries gone: 18 pointer seeds, 16 case labels, 13 consequent tail-branch entries, 5 table "orphans"; 1 real entry found) |
+| instructions | 286,163 | 286,174 |
+| functions ≥90% listed / ≥90% analysed | 995 / 830 | 977 / 812 (merged functions are larger; analysed instructions unchanged at 42,104 = 14.7%) |
+| never touched | 3,975 | 3,944 |
+| indirect call sites left unresolved | 273 | 220 (walks now start at true entries) |
+
+**The descriptor set.** `function_census.py` (and so `fn_dump.py`) took its record addresses from
+`coverage_map.scan_descriptors`, which is the high-PRECISION scanner: it demands the exact contiguous layout and
+by design misses every record that shares an axis with a neighbour (818 records). That is right for the
+verification registry, which must stay independent of `descriptor_map.txt` — **item 114 was wrong to call it a
+disagreement to reconcile.** The census now uses the UNION with `scan_descriptors.scan()` (the 1,094 of item 60):
+**1,095 records**, since the high-recall scanner in turn misses `0x0ABF70`, a 2-D record with a one-point axis
+(11 × 1). No record of either set overlaps reached code. Distinct records referenced from decoded functions:
+725 → 982; `fn_dump` now tags `0x0AAE00` / `0x0AAE50` (and 275 others) as `DESC` with their geometry instead of
+plain ROM.
+
+**Left as they are:** `disassembly/maps/stub_classes.json` (its class numbers are cited by the two stub trace
+files; 16 of its members are the demoted rungs, whose `copy_Nlongs` labels remain valid as labels), and the
+high-recall scanner's own rule (changing it would move the 1,094 census and everything generated from it).
+Pointer seeds that are case labels but are NOT fallen into (a `bra` ends the case before them) cannot be told
+from functions by these rules; 73 pointer-seeded entries remain.

@@ -478,6 +478,9 @@ class Census:
         self.disagree = {}             # site -> (cfg value, address-order value)
         self.last_joins = []           # where the last walk ran into committed code
         self.rejected_seeds = {}       # seed -> (class, source long or None, join pc)
+        self.demoted = {}              # table target that is a case label -> why
+        self.not_pointers = set()      # addresses an earlier descent proved to be code:
+                                       # a long there is instruction bytes, not a pointer
 
     def valid_code_addr(self, a):
         return 0 <= a < ROM_SIZE - 2 and not (a & 1)
@@ -693,6 +696,8 @@ class Census:
             for a in range(0, ROM_SIZE - 4, 4):
                 if a in self.code or (a + 2) in self.code:
                     continue
+                if a in self.not_pointers or (a + 2) in self.not_pointers:
+                    continue
                 v = u32(rom, a)
                 if not (lo <= v < hi) or (v & 1) or v in self.code or v in self.entries \
                         or v in self.rejected_seeds:
@@ -751,7 +756,11 @@ class Census:
         while changed:
             changed = False
             for a in range(lo, hi, 2):
-                if a in self.code or a in self.lit_addrs or a in self.known_data or a in self.rejected_seeds:
+                # a rejected POINTER to this address says nothing about whether a
+                # function starts here (0x09A004: a real unreferenced function that
+                # boot-code bytes `0009 A004` also happened to "point" at)
+                if a in self.code or a in self.lit_addrs or a in self.known_data or \
+                        self.rejected_seeds.get(a, ('',))[0] == 'orphan':
                     continue
                 prev_code = (a - 2) in self.code and (a - 4) in self.code and \
                     flow_of(self.code[a - 4], a - 4)[0] in ('ret', 'jump', 'ijump')
@@ -772,12 +781,113 @@ class Census:
                     continue
                 if own_literals(visited) & set(visited):
                     continue
+                self.rejected_seeds.pop(a, None)
                 self.add_entry(a, 'orphan')
                 self.descend([a])
                 self.refresh_literals()
                 added += 1
                 changed = True
         return added
+
+    def _inline_reach(self):
+        """Return f(addr, kinds) -> reason or None: is `addr` reached from the
+        instruction just before it (falling through) or by a conditional branch?
+        Either means it is the MIDDLE of a function: nothing falls into a
+        function entry, and the compiler never leaves a function with bt/bf."""
+        cond = collections.defaultdict(set)
+        for pc in self.flow:
+            k, t, _ = flow_of(self.code[pc], pc)
+            if k == 'cond':
+                cond[t].add(pc)
+
+        def reach(e, kinds):
+            for p, size in ((e - 4, 4), (e - 2, 2)):
+                if p in self.flow:
+                    k, _, d = flow_of(self.code[p], p)
+                    if (4 if d else 2) == size and k in kinds:
+                        return 'fallen into from 0x%06X' % p
+            if cond.get(e):
+                return 'conditional-branch target of 0x%06X' % min(cond[e])
+            return None
+        return reach
+
+    def demote_case_labels(self):
+        """Dispatch-table targets that the code before them falls into are the
+        case labels of one routine, not functions (the 16 two-instruction rungs
+        0x003B2E..0x003B6A that 0x003B20 jumps into). They stay code; they stop
+        being entries. Corrections item 119."""
+        reach = self._inline_reach()
+        n = 0
+        for e, why in list(self.entries.items()):
+            if why != 'table':
+                continue
+            r = reach(e, ('seq', 'cond'))
+            if r:
+                del self.entries[e]
+                self.demoted[e] = r
+                n += 1
+        return n
+
+    def false_seeds(self):
+        """Seeds the FINISHED descent shows to be wrong -> {addr: (class, src, why)}.
+
+        A pointer seed is accepted when a long looks like a pointer to clean
+        code. That is judged before most of the code is known, and it goes wrong
+        in three ways (corrections item 119):
+          * the long is a constant or text (0x00020000, 0x00008000, "..12") and
+            lands inside a real function: 0x020000 split 0x01FE46 in two;
+          * the long is two INSTRUCTIONS of code not reached yet -- `nop` plus
+            anything reads as 0x0009xxxx (0x145C: 0009 8834 -> "0x098834");
+          * an orphan "function" is a table of pointers (0x0BE914: the 2-D
+            lookup's five handler longs decode as `rts` + `mov #imm`).
+        The evidence is only complete at the end, so census() re-runs the
+        descent with these rejected until none is left."""
+        import bisect
+        bad = {}
+        self.table_bytes = set()       # code addresses that are really pointer tables
+        reach = self._inline_reach()
+        ents = sorted(self.entries)
+        code_sorted = sorted(self.code)
+
+        def owner(a):
+            i = bisect.bisect_right(ents, a) - 1
+            return ents[i] if i >= 0 else None
+
+        def body(e):
+            i = bisect.bisect_right(ents, e)
+            hi = ents[i] if i < len(ents) else ROM_SIZE
+            return code_sorted[bisect.bisect_left(code_sorted, e):bisect.bisect_left(code_sorted, hi)]
+
+        # orphans that are nothing but a run of entry pointers
+        tables = set()
+        for o, why in self.entries.items():
+            if why != 'orphan' or o & 3:
+                continue
+            b = body(o)
+            if not b or len(b) & 1 or b != list(range(o, o + 2 * len(b), 2)):
+                continue
+            if all(u32(self.rom, a) in self.entries for a in range(o, o + 2 * len(b), 4)):
+                bad[o] = ('orphan', None, 'a table of %d entry pointers, not code' % (len(b) // 2))
+                tables.add(o)
+                self.table_bytes.update(b)
+
+        for v, why in self.entries.items():
+            if why != 'ptr':
+                continue
+            a = self.ptr_sources.get(v)
+            p = v - 2
+            if p in self.flow and flow_of(self.code[p], p)[2]:
+                bad[v] = ('ptr', a, 'the delay slot of 0x%06X' % p)
+                continue
+            r = reach(v, ('seq', 'cond', 'call', 'icall'))
+            if r:
+                bad[v] = ('ptr', a, r)
+                continue
+            if a is not None and (a in self.code or (a + 2) in self.code):
+                o = owner(a)
+                if o not in tables:
+                    bad[v] = ('ptr', a, 'its "pointer" is instruction bytes inside 0x%06X' % o)
+        return bad
 
     def split_tail_branches(self):
         """A `bra` that leaves its own function's extent is a tail call.
@@ -874,11 +984,27 @@ def java_labels():
 
 
 def descriptor_addresses(rom):
+    """Every table-descriptor record address: the UNION of the two scanners.
+
+    coverage_map.scan_descriptors is high precision (exact contiguous layout,
+    818 records) and misses every record that shares an axis with a neighbour;
+    scan_descriptors.scan is high recall (1,094) and misses 2-D records with a
+    one-point axis (0x0ABF70). Until 2026-11-28 only the first was used here,
+    so fn_dump printed 277 record pointers as plain ROM and no census row
+    listed them (0x0AAE00 / 0x0AAE50 in 0x020678 -- corrections items 114, 119).
+    No record of either set overlaps reached code."""
+    out = set()
     try:
         import coverage_map as cm
-        return {d['addr'] for d in cm.scan_descriptors(rom)}
+        out |= {d['addr'] for d in cm.scan_descriptors(rom)}
     except Exception:
-        return set()
+        pass
+    try:
+        import scan_descriptors as sd
+        out |= {d['addr'] for d in sd.scan(rom)}
+    except Exception:
+        pass
+    return out
 
 
 # --------------------------------------------------------------------------
@@ -892,16 +1018,31 @@ def census(rom, descs=None):
     """
     if descs is None:
         descs = descriptor_addresses(rom)
-    c = Census(rom)
-    c.lit_addrs = set()
-    c.known_data = {d + o for d in descs for o in range(0, 20, 2)}
-    c.descend(c.seed_vectors())
-    c.refresh_literals()
-    c.stats = dict(proven_entries=len(c.entries), proven_code=len(c.code))
-    c.stats['n_ptr'] = c.seed_pointers()
-    c.refresh_literals()
-    c.stats['referenced_code'] = len(c.code)
-    c.stats['n_orphan'] = c.seed_orphans()
+    false = {}
+    not_pointers = set()
+    for n in range(1, 41):
+        c = Census(rom)
+        c.lit_addrs = set()
+        c.known_data = {d + o for d in descs for o in range(0, 20, 2)}
+        c.rejected_seeds.update(false)
+        c.not_pointers = not_pointers
+        c.descend(c.seed_vectors())
+        c.refresh_literals()
+        c.stats = dict(proven_entries=len(c.entries), proven_code=len(c.code))
+        c.stats['n_ptr'] = c.seed_pointers()
+        c.refresh_literals()
+        c.stats['referenced_code'] = len(c.code)
+        c.stats['n_orphan'] = c.seed_orphans()
+        new = {k: v for k, v in c.false_seeds().items() if k not in false}
+        if not new:
+            break
+        false.update(new)
+        # everything this descent decoded as code cannot hold a pointer in the
+        # next one -- except the "code" that turned out to be a pointer table
+        not_pointers = not_pointers | (set(c.code) - c.table_bytes)
+    c.stats['passes'] = n
+    c.false_seeds_found = false
+    c.stats['n_case_labels'] = c.demote_case_labels()
     c.stats['n_tailbra'] = c.split_tail_branches()
     return c
 
@@ -972,7 +1113,8 @@ def build(rom_path):
                 if v is not None:
                     gbr.add(v)
             if pc in c.calls:
-                callees.update(c.calls[pc])
+                # a demoted case label is a jump target, not a callee
+                callees.update(t for t in c.calls[pc] if t in c.entries)
             if pc in c.unresolved:
                 unresolved += 1
         n = len(body)
@@ -1031,6 +1173,11 @@ def build(rom_path):
         address_order_would_have_been_wrong={f'0x{p:06X}': [f'0x{a:08X}', f'0x{b:08X}'] for p, (a, b) in sorted(c.disagree.items())},
         rejected_seeds={f'0x{k:06X}': [cls, (f'0x{src:06X}' if src is not None else None), why]
                         for k, (cls, src, why) in sorted(c.rejected_seeds.items())},
+        # seeds the finished descent proved wrong (false_seeds); the descent was
+        # re-run without them `descent_passes` times in all
+        descent_passes=c.stats['passes'],
+        false_seeds_rejected=len(c.false_seeds_found),
+        case_labels_demoted={f'0x{k:06X}': why for k, why in sorted(c.demoted.items())},
         bad_decode_sites=len(c.bad),
         # analysis-file lines whose address is NOT a reached instruction. Almost
         # all are literal-pool words a *_raw.txt file printed in instruction

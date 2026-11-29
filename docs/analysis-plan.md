@@ -23,21 +23,19 @@ Measured 2026-11-27 after batch 4 (item 114). Item 105's first figures were
 after batch 2, 32,111 listed / 22,698 analysed; after batch 3, 38,965 / 30,734.
 
 ```
-functions                 5,146      572 labels now [DECODED]; 1,759 carry a label
-instructions            286,163      = 572,326 bytes of code (NOT 444,928)
+functions                 5,095      557 labels now [DECODED]; 1,745 carry a label
+                                     (5,146 before item 119 removed 52 false entries)
+instructions            286,174      = 572,348 bytes of code (NOT 444,928)
   listed, byte-verified  49,418      = 17.3%  (13.6% after batch 3, 11.2% after batch 2)
   ...analysed            42,104      = 14.7%  (10.7% after batch 3; listed in a file that
                                                states what the code does; the 13
                                                *_raw.txt dumps excluded)
 
-functions >= 90% listed     995      (818 after batch 3, 719 after batch 2, 293 before batch 1)
-  ...>= 90% analysed        830      (642 after batch 3; 165 are covered by raw dumps alone)
-functions partly listed     176
-functions never touched   3,975      (4,157 after batch 3, 4,797 before batch 1)
+functions >= 90% listed     977      (on the corrected census; 995 on the old one after batch 4)
+  ...>= 90% analysed        812      (165 are covered by raw dumps alone)
+functions partly listed     174
+functions never touched   3,944      (4,797 before batch 1, on the old census)
 ```
-
-(The function count still includes the false splits item 114 found — `0x01FE46` counts as two;
-batch 5 step 0 fixes the census.)
 
 **"Listed" is not "decoded".** Until item 108 every figure here, and the `[DECODED]`
 tag, counted the `*_raw.txt` files: byte-correct listing dumps with no contracts (and
@@ -46,27 +44,27 @@ both; `--rank` and the `[DECODED]` tag use `analysed`.
 
 | region | functions | never touched | instructions | listed | analysed |
 |---|---|---|---|---|---|
-| `0x000000` | 881 | 689 | 26,582 | 14.9% | 13.7% |
-| `0x010000` | 505 | 434 | 26,825 | 6.6% | 6.6% |
-| `0x020000` | 505 | 356 | 27,750 | 14.8% | 14.0% |
+| `0x000000` | 862 | 687 | 26,582 | 14.9% | 13.7% |
+| `0x010000` | 505 | 434 | 27,163 | 7.8% | 7.8% |
+| `0x020000` | 503 | 356 | 27,412 | 13.8% | 12.9% |
 | `0x030000` | 402 | 159 | 26,508 | **70.1%** | **66.8%** |
 | `0x040000` | 304 | 177 | 26,177 | **40.1%** | 27.6% |
 | `0x050000` | 631 | 463 | 26,927 | 17.9% | 15.2% |
 | `0x060000` | 369 | 302 | 22,906 | 9.3% | 3.4% |
-| `0x070000` | 413 | 391 | 27,602 | 2.2% | 0.9% |
+| `0x070000` | 409 | 387 | 27,602 | 2.2% | 0.9% |
 | `0x080000` | 492 | 473 | 27,583 | 1.0% | 1.0% |
-| `0x090000` | 353 | 324 | 23,350 | 4.0% | 3.3% |
-| `0x0A0000` | 180 | 171 | 17,389 | 1.0% | 1.0% |
-| `0x0B0000` | 110 | 36 | 6,536 | **23.4%** | **23.4%** |
+| `0x090000` | 333 | 305 | 23,371 | 4.0% | 3.3% |
+| `0x0A0000` | 179 | 170 | 17,389 | 1.0% | 1.0% |
+| `0x0B0000` | 105 | 31 | 6,526 | **23.5%** | **23.5%** |
 | `0x0F0000` | 1 | 0 | 28 | 100% — the launch patch | 100% |
 
 | function size | functions | share of code |
 |---|---|---|
-| 1–12 instructions | 1,646 | 3.5% |
-| 13–40 | 1,660 | 13.9% |
-| 41–150 | 1,423 | 38.7% |
-| 151–500 | 378 | 32.0% |
-| over 500 | 39 | 11.9% |
+| 1–12 instructions | 1,611 | 3.4% |
+| 13–40 | 1,645 | 13.8% |
+| 41–150 | 1,424 | 38.7% |
+| 151–500 | 373 | 31.6% |
+| over 500 | 42 | 12.5% |
 
 Two things follow. **A third of the functions are 3.5% of the code** — they get
 classified by pattern, not read. And **416 functions hold 44% of the code** — they
@@ -308,7 +306,9 @@ no failures, about 2.2 hours of wall clock.
 
 ## Batch 5 — next
 
-**Step 0 — tools (script work, no agents), before any trace:**
+**Step 0 — tools — DONE 2026-11-28 (corrections item 119):** 52 false function entries removed
+(5,146 → 5,095), `0x09A004` found, the census and `fn_dump` on 1,095 descriptor records. Item 2
+below turned out to be by design on the registry side; only the census needed the union.
 
 1. `function_census.py`: reject a pointer seed that lands inside already-proven code at an
    address that is not an entry (`0x020000` inside `0x01FE46`); re-run and list every function

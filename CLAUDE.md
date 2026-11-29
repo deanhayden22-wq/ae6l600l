@@ -92,8 +92,9 @@ These exist because confident-but-wrong answers have been produced here before.
    | `[CITED]` | mentioned in `corrections.md`, no byte-level check | treat as a lead |
    | `[UNVERIFIED]` | **the name is the only artefact** | a hypothesis. Never a premise. |
 
-   **562 of 3,833 labels (15%) are `[UNVERIFIED]`; 572 (15%) are `[DECODED]`**
-   (2026-11-27, after batch 4; the 918 small-function names are `[TRACED]`).
+   **562 of 3,833 labels (15%) are `[UNVERIFIED]`; 557 (15%) are `[DECODED]`**
+   (2026-11-28, after batch 4 and the census fix of item 119; the 918 small-function
+   names are `[TRACED]`).
    In the listing they look exactly like the rest.
 
    **`[TRACED]` on a function label is weaker than it reads** (corrections item
@@ -134,9 +135,9 @@ hole #9 traced to the closed-loop lambda target, into logged AFC and on to the
 injector register, five fuel/timing functions, all 127 small-function shapes and
 their members, the FFB residual and the rest of its sum, the SPECIAL exit, the
 timing-integrator bound, the overrun ladder and its timing terms, the `0xFFFF8EDC`
-gate, AFL learning, the MAF/load cap, power-on RAM); batch 5 is listed there. **Its
-step 0 is two census tool fixes** (a false pointer seed splits functions; the census
-uses an 818-record descriptor set, not the 1,094) — do them before the next trace.
+gate, AFL learning, the MAF/load cap, power-on RAM); batch 5 is listed there. Its
+step 0, the census fix, is done (item 119: 52 false function entries removed, the
+census and `fn_dump` now see 1,095 descriptor records).
 
 **[`docs/open-holes.md`](docs/open-holes.md)** is the live worklist. Items 1-6
 all closed (2026-08-18/19). **Item 7 is the successor programme: 947 of 1,094
@@ -393,8 +394,9 @@ editing a definition XML, after a new tune rev, and after any correction.
 > float32 326, uint8 287, uint16 481). The old scanner missed a third of them
 > for three separate reasons, all fixed — see `docs/corrections.md` item 60.
 > `ImportAE5L600L.java` now labels all 1,094, one symbol per address.
-> (At least one record is still missing: `0x0ABF70`, passed to `0x0BE8E4` at
-> `0x02B998` — item 107.)
+> (One record is missing from it: `0x0ABF70`, a 2-D record with a one-point axis,
+> passed to `0x0BE8E4` at `0x02B998` — items 107, 119. `function_census.py` and
+> `fn_dump.py` use the union of both scanners, 1,095 records.)
 >
 > **The typecode byte is DEAD for 48 records (item 106, 2026-11-27).** Only the
 > TYPED wrappers `0x0BE830`/`0x0BE8E4` read it. The fixed-type wrappers
@@ -433,7 +435,7 @@ wrong answer. Import them; do not re-derive.
 | `scripts/mapping/fixed_type_records.py` | Derive which records the fixed-type wrappers consume, from every call site (CFG register propagation, plus three byte-checked memory routes). Writes `disassembly/maps/fixed_type_records.json`, which `desc_types` reads. Re-run after a census change. Item 106. |
 | `scripts/doc_coherence.py` | **The stale-file check.** Flags any doc that mentions an address a `corrections.md` item re-settled AFTER that doc was last committed. Runs inside `check.ps1`. Its first real run found `docs/open-issues.md` still asserting the RPM×IAT knock threshold that item 49 retracted in June. |
 | `scripts/mapping/label_provenance.py` | Classify every Ghidra label `[TRACED]` / `[CITED]` / `[UNVERIFIED]` and stamp the class into its comment. Idempotent — re-run after new analysis and classes upgrade automatically. **Run it after any labelling work.** |
-| `scripts/mapping/function_census.py` | **The function-level denominator.** Recursive descent from both vector tables, through `jsr`/`jmp` (targets by forward constant propagation over the CFG, `reg_states()` — item 106), `bsr`, `bra` tail calls, indexed dispatch tables and pointer-held entries; data-like seeds rejected and listed. One row per function: extent, instructions, callers, callees, GBR, RAM/descriptor/cal literals, and how much of the body is already in a verified file. `--rank N` prints the untraced worklist. Writes `disassembly/maps/function_census.json`. Built 2026-11-27; corrections item 105. |
+| `scripts/mapping/function_census.py` | **The function-level denominator.** Recursive descent from both vector tables, through `jsr`/`jmp` (targets by forward constant propagation over the CFG, `reg_states()` — item 106), `bsr`, `bra` tail calls, indexed dispatch tables and pointer-held entries; data-like seeds rejected and listed, and the descent is re-run until no seed is found false (a constant or two instructions read as a pointer, a pointer table decoded as code — item 119). One row per function: extent, instructions, callers, callees, GBR, RAM/descriptor/cal literals, and how much of the body is already in a verified file. `--rank N` prints the untraced worklist. Writes `disassembly/maps/function_census.json`. Built 2026-11-27; corrections item 105. |
 | `scripts/mapping/fn_dump.py` | Print one function as a **verifier-format listing** with every literal, pool word, resolved call target, GBR offset and descriptor geometry annotated from bytes. Blind by default; `--labels` appends existing names as claims; `--tables` dumps the tables it reads. **Start every trace from this — never type a listing by hand.** Start it at the real function entry: register values (call targets, GBR) are propagated from there. |
 | `scripts/mapping/stub_classes.py` | Group small functions by instruction shape with literals masked (1,278 of the 1,646 functions of ≤12 instructions fall into 127 shapes). Writes `disassembly/maps/stub_classes.json`. Tier 3 of `analysis-plan.md`. |
 | `scripts/mapping/stub_member_names.py` | Name the members of the 127 small-function shape classes from each member's own parameters (`get_s8_FFFF5B6C`, `irq_v72_ack_halt` ...), parsing the member maps in `stub_shapes_a/b_trace.txt`. Members that already have a label keep it. `--apply` merges into `decoded_labels.json`; then run `sync_decoded_labels.py --apply`. 918 named, item 111. |
@@ -483,12 +485,12 @@ image        1,048,576 bytes
 
 | layer | figure |
 |---|---|
-| code **reached by control flow** (`function_census.py`) | **286,163 instructions = 572,326 bytes in 5,146 functions** — the block above is a 256-byte classifier that files FPU-dense code and literal pools under `float_data` |
+| code **reached by control flow** (`function_census.py`) | **286,174 instructions = 572,348 bytes in 5,095 functions** (5,146 before item 119 removed 52 false entries) — the block above is a 256-byte classifier that files FPU-dense code and literal pools under `float_data` |
 | code **analysed** — in a verified file that states what it does | **42,104 instructions = 14.7% of code** after batch 4 (30,734 = 10.7% after batch 3, 22,698 = 7.9% after batch 2; census `analysed_*`; excludes the 13 `*_raw.txt` listing dumps, item 108) |
 | code **listed** in any verified file, dumps included | **49,418 instructions = 17.3% of code** after batch 4 (38,965 = 13.6% after batch 3, 32,111 = 11.2% after batch 2, 15,798 = 5.5% before batch 1; the old "18,099 = 8.1%" counted 2,527 literal-pool words printed in instruction format) |
-| functions ≥90% listed / partly / **never touched** | 995 / 176 / **3,975** — of the 995, **830 are ≥90% analysed**; 165 are covered by raw dumps alone |
-| functions carrying any label | 1,759 of 5,146 (709 before the 918 small-function names) |
-| labelled addresses | 2,746 ROM + 1,087 RAM (572 `[DECODED]`) |
+| functions ≥90% listed / partly / **never touched** | 977 / 174 / **3,944** — of the 977, **812 are ≥90% analysed**; 165 are covered by raw dumps alone |
+| functions carrying any label | 1,745 of 5,095 (709 before the 918 small-function names) |
+| labelled addresses | 2,746 ROM + 1,087 RAM (557 `[DECODED]`) |
 | table descriptors decoded from bytes | 1,094 |
 | …**named** by a definition | **147** |
 | …**unnamed** | **947** (open-holes #7) |
