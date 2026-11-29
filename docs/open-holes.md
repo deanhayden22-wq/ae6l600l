@@ -480,8 +480,8 @@ traced.
 ## 11. The function programme (NEW 2026-11-27)
 
 `docs/analysis-plan.md` Part 1 is the plan; `disassembly/maps/function_census.json`
-the denominator (5,095 functions since item 119; after batch 5, 19.3% of code analysed and 21.5%
-listed — raw dumps are not analysis, item 108 — and 3,754 functions untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
+the denominator (5,095 functions since item 119; after batch 6, 26.0% of code analysed and 27.7%
+listed — raw dumps are not analysis, item 108 — and 3,493 functions untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
 core, the diagnostic tables, hole #9 and `0x042506`; batch 2 (item 108) the
 launch-patch closure, hole #9's identity, five tuned-region functions and the
 1,278 classified small functions; batch 3 (items 111-113) logged AFC's controller, the
@@ -489,7 +489,9 @@ SPECIAL-exit gate, the FFB residual, the timing-integrator bound, the overrun la
 the `0xFFFF8EDC` gate; batch 4 (items 114-118) the injector pulse, AFL learning, the rest of
 the FFB sum, the MAF/load cap, the overrun timing terms, power-on RAM, the FBKC step enable
 and the angle scheduler; batch 5 (items 119-124) the census fix, tip-in enrichment, requested
-torque, idle speed, base timing, OL enrichment, start-up order and the learned-state clear.
+torque, idle speed, base timing, OL enrichment, start-up order and the learned-state clear. Batch 6
+(items 125-133) boost control, the AVCS target, the timing sum, the tip-in gate, throttle and idle
+air, the misfire monitor, a torque-flooring hold controller and the map speed `[679C]`.
 Threads worth a trace of their own, in order:
 
 1. ~~Readers of `0xFFFF77BC`~~ — done in batches 2-4 (items 108, 111, 115): it is the CL lambda
@@ -624,6 +626,14 @@ completed-once state, set when u16 `[8C98]` ≥ 8 — is not established. **Log 
 open, every tip-in table is inert on this car and the 20.19c tip-in edits did nothing; if it
 drops to 0 when the pedal is pressed, tip-in is live and item 121 is the rule. Then, if needed,
 decode the writers of `[2170]` (`0x01F148`, `0x01EBE0`, `0x01EC2A`, `0x01ED6C`) and `[65A9]`.
+
+### Update 2026-11-29 (batch 6) — the forced state ends by itself; tip-in should be live (corrections item 129)
+
+`tipin_gate_trace.txt`. The all-zero state is how every run starts; `0x01F148` ends it on about the
+ninth task-9 pass (word `[2170]` = 0x01FE once `[8C98]` ≥ 8 passes with `[65A9]` == 1). A second
+init-set bit, `[0xFFFF6252]`, falls with the first plate target above zero. After that `[6254]` is the
+plain plate-low latch. **Only the log is left:** `0xFFFF6252`, `0xFFFF6254`, `0xFFFF2170`,
+`0xFFFF6258`, `0xFFFF844E` from key-on through the first pedal press.
 
 ---
 

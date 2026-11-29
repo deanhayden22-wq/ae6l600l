@@ -153,7 +153,9 @@ unverified (~8 ms family → 438 ≈ 3.5 s). Either sign is engine-safe to A/B.
 > the sign is settled from bytes.** `FFFF7FBC` is a clamped integrator (0 .. `[FFFF7FC0]`)
 > written only by `0x0410D4`, and the timing routine `0x03F368` **subtracts** it at every
 > read (`03F8AC`/`03F8C8`), so it can only retard its outputs (`[FFFF7EA0..7EAC]`, clamped
-> −20..69.65). Window B (`0xD29C4` = 438, armed since 20.19c) enables flag `[FFFF7FDC]`,
+> −20..69.65). (Item 128, 2026-11-29: `0x03F368` is now decoded whole in `timing_sum_trace.txt`;
+> `[7EA0..]` are the reference slots, and the timing-vs-reference monitor `0x02BB10` judges only while
+> `[7FBC]` ≥ 6.0.) Window B (`0xD29C4` = 438, armed since 20.19c) enables flag `[FFFF7FDC]`,
 > which blocks every increment of the integrator and, with byte `[FFFF65C0]` == 1, bleeds it
 > by 0.015 — so arming it can only REMOVE that retard. Still open: whether the integrator is
 > ever non-zero on the car (its bound's four factors come from `0x040AF6`, not decoded),

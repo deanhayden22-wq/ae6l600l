@@ -9,6 +9,13 @@ page is the navigation layer + tuning-relevant summary.
 through `scripts/defs.py`, with stock (`rom/ae5l600l.bin`) alongside where it
 differs. Identities come from the definition XMLs. Corrections items 98 and 99.
 
+> **⚠ Superseded in part, 2026-11-29 (corrections items 126 and 130).** The boost control law is
+> decoded from bytes in `disassembly/analysis/boost_control_trace.txt`: the runner is `0x01383C` (64-tick
+> task `0x04A03E`), the duty law `0x013D58`, Turbo Dynamics `0x013B98`, and the duty is f32 `0xFFFF5C98`.
+> **"Task 51 @ `0x054852`" below is not boost control**: its output `0xFFFF8B5C` is an addend of the idle
+> air demand (item 130). Read item 126 before using anything on this page; the table values re-read on
+> 2026-10-11 are still right as values.
+
 ## Architecture
 
 Two periodic scheduler tasks plus a reset:

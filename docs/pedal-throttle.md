@@ -213,3 +213,8 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
   1.25 x idle-air plate (~7 logged points at 2000-2500, ~8 at 2800, ~10 at 3600, ~12-13 at 5000).
   Rev-to-rev comparisons were unaffected (same adder both sides). Not established: what writes
   `0xFFFF87B0` and which definition tables set it; whether idle-airflow tables differ from stock.
+  **Settled 2026-11-29 (corrections item 130, `throttle_plate_trace.txt`):** the delay line is filled but its
+  output is used only on a path the selector bytes `0x0F8A84`/`0x0F8A86` close (0 in every bin), so the sum is
+  undelayed. `[87B0]` is written by `0x04FE00`; off idle its floor is **"Idle Airflow Min Target Decel Adder (RPM
+  x ECT)" (`0x0D7E40`), which is NOT stock in 20.19c/e** — "all of those tables are stock" above was wrong. That
+  table is the lever for the extra throttle at light pedal while driving.

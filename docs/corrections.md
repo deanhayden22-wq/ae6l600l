@@ -7424,3 +7424,233 @@ names retired (393 in `RetireStaleLabels.java`). **Run `RetireStaleLabels.java` 
   interrupt. Read as ENGINE STOPPED (key on and not cranked, or stalled) — an inference resting on the timer being
   the "no crank edge" compare. It is not a closed-loop flag. That fits everything gated on it: re-seeding airflow
   and load, resetting AFC's bounds, re-arming the after-start pulse floor, zeroing OL enrichment.
+
+---
+
+## 125. Function programme batch 6: boost control, AVCS, the timing sum, the tip-in gate, throttle and idle air, the misfire monitor, a hold controller, the map speed — **NEW, 2026-11-29**
+
+Eight clusters, each traced blind, refuted, settled; boost control, AVCS and the timing sum also audited
+(the boost and timing audits were re-run after a usage limit). Every file is verifier-clean and every emulation
+script exits 0, re-run at integration. Items 126–133 are the findings.
+
+| key | file | lines | item |
+|---|---|---|---|
+| `boost_control` | `boost_control_trace.txt` | 3,215 | 126 |
+| `avcs_target` | `avcs_target_trace.txt` | 6,745 | 127 |
+| `timing_sum` | `timing_sum_trace.txt` | 3,717 | 128 |
+| `tipin_gate` | `tipin_gate_trace.txt` | 2,706 | 129 |
+| `throttle_plate` | `throttle_plate_trace.txt` | 6,209 | 130 |
+| `fn_077FA0` | `fn_077FA0_trace.txt` | 4,589 | 131 |
+| `fns_01AF24_01991A` | `fns_01AF24_01991A_trace.txt` | 4,128 | 132 |
+| `rpm_679C` | `rpm_679C_trace.txt` | 3,176 | 133 |
+
+### Figures
+
+Code analysed: **74,503 instructions = 26.0%** (55,327 = 19.3% after batch 5); listed 79,278 = 27.7%. Functions
+≥90% listed / partly / untouched: 1,404 / 198 / 3,493, of which 1,270 are ≥90% analysed. Labels: 4,229 addresses
+(2,952 ROM + 1,277 RAM), 875 `[DECODED]` (21%), 438 `[UNVERIFIED]` (10%); 1,951 of 5,095 functions labelled.
+Verifier: 99.97% of 105,894 lines, 0 known errors.
+
+### Labels
+
+405 records from this item in `decoded_labels.json` (2,068 records in all), applied by
+`sync_decoded_labels.py`; `RetireStaleLabels.java` now removes **488** names. Kept existing names at `0x01DAAE`,
+`0xFFFF6258`, `0xFFFF5D8C`, `0xFFFF5D94` and `0xFFFF6624` (`rpm_current`). 95 newly retired names were wrong
+subsystems outright: the misfire monitor filed as EGR, the throttle motor target as knock, the wastegate duty as an
+SSM evaluator, a hold controller as ADC processing, the DTC set/clear pair swapped.
+
+### Lesson carried forward
+
+**"No writer found" failed again, twice** (`[62A9]`, item 129; and the boost audit's discovery that the cut byte
+reaches the duty through a DTC record, item 126). Both went through a pointer record or an indirect path. The
+protocol rule from item 120 stands: a writer search is a lower bound.
+
+---
+
+## 126. Boost control decoded: an 80 % duty cap, Turbo Dynamics only above a 12-psi target, and the boost-limit cut also zeroes the duty — **NEW; CORRECTS the labels at `0x013D58`, `0xFFFF5C98`, `0xFFFF4138`, `0xFFFF5D14` and the axis names of five `desc_*` records, 2026-11-29**
+
+`boost_control_trace.txt` (audited). The runner `0x01383C` runs in the 64-tick task `0x04A03E`.
+
+* **Duty law** (`0x013D58`): limit `[5CC4]` = clamp("Max Wastegate Duty_" × A × B × C, 0, **"Max Wastegate Duty Limit
+  Post-Compensation"** = pool float `0x014004`); duty `[5C98]` = clamp("Initial Wastegate Duty_" × A × B × C + P + I,
+  0, limit), A/B/C being the compensation tables. **The cap is 80.0 in 20.19c/e (90.0 stock), so every Max
+  Wastegate Duty cell above 80 acts as 80.** `[5C98]`/100 goes to the PWM setter `0x005C2E`; the period word
+  `0x0C009E` is 10,000 counts (16,375 stock), frequency in Hz not established.
+* **Turbo Dynamics** (`0x013B98`): P = table(boost error) × an **intake-air-temperature** factor (records
+  `0x0AA888`.. are fed `[6364]`, not ECT). P and I are 0 whenever target − atmospheric `[5CA4]` is below
+  `0x0C0BD4` (620.6 mmHg ≈ 12 psi in 20.19c/e; stock 210) — and between 12 and 13 psi the gate keeps its previous
+  state. In 20.19c/e I steps DOWN for any error below +0.1 psi (negative activation tested first), has a +5
+  ceiling, cannot grow while the duty sits on its limit or above 4 psi of error, and is zeroed by every lift
+  (`[85D7]`).
+* **Eight disables zero duty, P and I** — pedal released, engine stopped, the IAM latch `[5D07]`, and DTC bytes
+  `[9718]`/`[971A]`/`[9707]`/`[9721]`. **The audit found that the boost-limit fuel cut (`0x03BD38`: 63 consecutive
+  32-tick passes over "Boost Limit (Fuel Cut)_", hysteresis 168) also zeroes the duty in the same 64-tick pass**,
+  through `0x08DBC0` → DTC record 57 → `[971A]` (checked from bytes at integration). The duty restarts from I = 0.
+* **A duty monitor can switch the duty off** (`0x08DA2C`, audit): five calls with duty < 75 or ≥ 25 under
+  status `[97F9]` set DTC records 55/56, which also raise `[971A]`. Whether those enables are on in the tune is
+  not established.
+* **Dead levers on all three images:** "Boost disable during fuel cut" (its rpm threshold is 12,800), the 1st-gear
+  target compensation (1.0), the cap ramp, and the alternate branch behind byte `0x0C0BAC` (0).
+* `0x013D58` was `ssm_fuel_state_evaluator`, `0xFFFF5C98` `peripheral_control_GBR`, `0xFFFF4138`
+  `baro_correction_factor` — all wrong.
+
+---
+
+## 127. The intake cam target is the blended Cruise/Non-Cruise map, parked at 9.36 % duty until four conditions hold — **NEW; CORRECTS the labels at `0x03FFD6`, `0x00C33E` and `0xFFFF683C`, 2026-11-29**
+
+`avcs_target_trace.txt` (6,745 lines; audited). The first AVCS code anyone here has decoded.
+
+* **Target** (`0x062C42`): raw = max((1−w)·"Intake Cam Advance Angle (Cruise)" + w·"(Non-Cruise)" + record
+  `0x0AF910`·coolant table, 0) on load `[63F8]` × rpm `[6624]`, w = `[90A8]` (the blend ratio of item 38); then ×
+  a coolant table and + an offset, stored to `[9244]`/`[9248]`. It is forced to 0 while the pedal is released
+  (`[85D7]` == 1) below a speed threshold, or while a gate byte is set. The runner `0x06291E` zeroes every cam
+  cell while cranking/stalled or while the enable byte `[9126]` == 0. **No rate limit as shipped**: the first lag
+  stage has k = 1.0. The Cruise and Non-Cruise maps are identical in 20.19c/e, so w does nothing there beyond
+  float rounding (≤ 1.9e-6°).
+* **Duty** (`0x061FEA`): parked at 9.36 % (`[0DA010]`) until the feedback terms are active, which needs coolant
+  ≥ 60 °C, word `[67EC]` (task-9 passes since cranking ended) ≥ 1250, the base angle learned, and target > 3° or
+  rpm ≥ 3000. Then duty = clamp(hold + feedback term + kick, 9.36, `[0DA014]`). The PWM period is 6,666 counts.
+* **Ignition link, inert today:** `0x03FFD6` (was `task31_timing_blend_ratio`) is not a blend ratio. It holds the
+  weight `[7F3C]` = 1.0 until the cam feedback has been active once in a run (and whenever the cam code byte is
+  set), and with that weight base timing is capped at min(Primary, "Base Timing Reference (AVCS related)").
+  Primary and Reference are identical in stock, 20.19c and 20.19e, so nothing happens now. **Edit a Primary base
+  timing map and its Reference twin together**, or a raised Primary cell is not delivered until the cam loop first
+  engages.
+* **Logging:** the target is also packed as one byte, `0xFFFF688B` = whole degrees + 40 (64-tick refresh); actual
+  position is beside it at `0xFFFF6889`.
+* `0x00C33E` (was `map_sensor_calibration`) writes the PWM period word `0x0C00D2` to four peripheral and four RAM
+  words; `0xFFFF683C` is a packed snapshot of 58 live quantities (`0x0243B6`), not ADC data.
+* Not established: what the three cam-monitor families do with the cells, their thresholds, and whether more duty
+  means more advance.
+
+---
+
+## 128. Logged timing = base map + coolant + intake air + knock-advance-max × IAM (+ FBKC + FLKC); the Cruise/Non-Cruise weight is NOT inert in 20.19c — **NEW; CORRECTS the `task*_timing_*` labels at `0x03F368`, `0x04004A`, `0x042D54`..`0x044296`, 2026-11-29**
+
+`timing_sum_trace.txt` (audited). `0x03F368` (761 instructions) sums and clamps the four slots `[7E90..7E9C]`;
+`0x04004A` forms the base term `[7F0C]`.
+
+* **In steady warm driving logged timing is base map + coolant term `[7F68]` + intake-air term `[7F6C]` + "Knock
+  Correction Advance Max" × IAM (+ FBKC, FLKC).** In 20.19c the knock-advance records add 5.27° from load 1.2 up
+  (7.38° in the top two load columns) and 0 up to load 0.94, so a base-map edit appears in the log offset by that
+  amount. Worked example 14.80 − 1.76 + 5.27 = 18.3, logged 18.5; a 20.19c log agrees within 1.0° in 98.7 % of
+  steady samples.
+* **The Cruise/Non-Cruise weight `[90A8]` matters in 20.19c/e although the four base maps are equal:** the two
+  knock-advance records carry the same data on different RPM axes (Cruise re-axed 1900..3700 vs 2000..7600). That
+  moves timing by up to 0.79° at load above 3.53 between 3000 and 4400 rpm. **Align those two axes if that is not
+  intended.**
+* The "Reference (AVCS related)" maps are a one-sided cap that does nothing while they equal Primary (item 127).
+  The per-gear timing tables do nothing (multiplier `0x0D2D48` = 0.0). "Timing Compensation B (IAT)" adds at most
+  `0x0D2CD8` (1.0) and only below IAM 1.0. The fixed 4.0° idle chain lasts at most 10 calls.
+* **Audit:** the timing-vs-reference monitor `0x02BB10` (157 consecutive exceedances of 6.0°) judges only while
+  the integrator `[7FBC]` ≥ 6.0. With `[7FBC]` latched at 0 (item 111) it never counts, so the extra knock advance
+  cannot trip it unless `[7FBC]` comes alive — log `0xFFFF7FBC` and `0xFFFF6BE5` on a cold start.
+* Several "Map Switching ..." scalars at `0x0D2A0C`..`0x0D2A38` are thresholds of the idle chain and diagnostic
+  modes, not map switches (item 38's class).
+
+---
+
+## 129. The tip-in override is a start-of-run state the code ends by itself — **CORRECTS item 121's "possibly permanent"; narrows open-holes #15 to a log; CORRECTS `tipin_enrichment_trace.txt`'s "no writer of `[62A9]`", 2026-11-29**
+
+`tipin_gate_trace.txt` (2,706 lines).
+
+* The forced state of item 121 (bytes `[62A8]`, `[62A9]`, `[2170]` all zero) is how every run **starts**. It ends
+  normally on the ninth task-9 pass: `0x01F148` stores word `[2170]` = 0x01FE and byte `[62A8]` = 1 once u16
+  `[8C98]` ≥ 8 — and `[8C98]` counts passes with byte `[65A9]` == 1, which follows bit 1 of external-device
+  register 17 (`0x022CB6`; the ignition switch is a reading, not established).
+* **A second gate was missing from item 121:** the init `0x01DA98` sets byte `[0xFFFF6252]` (and `[6253]`, `[6254]`,
+  `[6255]`, `[6259]`) to 1, and `[6252]` falls with the first plate target above zero (`[844E]` == 0). In 20.19c/e
+  any requested-torque ratio above zero does that; in stock the Cruise plate table's 0.0 cell at (800 rpm, ratio
+  0.05) delays it at idle.
+* After both, `[6254]` is the plate-low latch of item 121. **So tip-in enrichment should be live on the car.** What
+  remains is the log: `0xFFFF6252`, `0xFFFF6254`, `0xFFFF2170`, `0xFFFF6258`, `0xFFFF844E` from key-on through the
+  first pedal press.
+* `[62A9]` HAS a writer — `0x01EF06`, through the pointer record at ROM `0x0637E0` — and `[2170]` has a fifth store
+  there. Another "no writer found" that was a lower bound.
+* Labels corrected: `0x05AB44` is a device-bit-off shutdown sequence ending in `0x00FACA`, not a closed-loop state
+  machine; `[8E98]` is its state byte; `[366C]`/`[366E]` are kept value:~value pairs, not I/O registers;
+  `[20F4]` is a guarded float record (default 10.384) subtracted from the plate sensor `[44B4]`.
+
+---
+
+## 130. Final throttle target = pedal table + idle-air plate, with no delay; the off-idle adder comes from "Idle Airflow Min Target Decel Adder" — **CORRECTS `docs/pedal-throttle.md` and the labels at `0xFFFF8CE0`, `0xFFFF8D2C`, `0xFFFF8B5C`, `0x0500E8`, `0x050720`, 2026-11-29**
+
+`throttle_plate_trace.txt` (6,209 lines).
+
+* **Plate target** (`0x0BC1E0` → `0x0BBF98`): `[842C]` = clamp(pedal-table target + idle-air plate `[8798]`, 0, 86)
+  — an ADD (`0BC20C: F860 fadd fr6,fr8`, checked at integration), not a max. The 51-step delay line at `[8478]` is
+  filled every pass but its output is used only on a path the selector bytes `0x0F8A84`/`0x0F8A86` close (0 in
+  stock, 20.19c, 20.19e). Units: editor cell = 1.19 × internal, logged Throttle = 1.25 × internal.
+* **Motor target** (`0x0BD914`): `[8CE0]` = clamp(`[842C]` + `[20F4]`, 0, `[2138]`). `[8CE0]` was labelled
+  `knock_timing_retard_base`; nothing here is knock. The servo between the count word `[8D5E]` and the duty word
+  `[8D40]` is not decoded.
+* **Idle-air plate** (`0x0BD7C0`): air demand `[87B0]` → record `0x0AF1CC` (air → plate, undefined) → ×
+  pressure factor → inverse lookup at map speed `[679C]` → clamp(·, 0.1, 26.8). **Off idle the demand is set by its
+  floor, "Idle Airflow Min Target Decel Adder (RPM x ECT)" (`0x0D7E40`, 20.19c differs from stock)**: about
+  5.8 / 8.2 / 10.2 logged throttle points at 2000 / 3000 / 4000 rpm warm in 20.19c (stock 4.8 / 6.9 / 9.3).
+  **To change the extra throttle seen at light pedal while driving, edit that table — raising the pedal table does
+  not remove it.**
+* The idle-speed feedback term is exactly 0 while moving at ≥ 1000 rpm (capped last by record `0x0AEFA8`).
+  At idle the plate is base idle air by coolant (24 undefined records) + feedback + learned air (0..6).
+* Not established: the servo, the other terms of the air sum, and whether the base-idle-air seed is a real coolant
+  reading at task 10's call 22.
+
+---
+
+## 131. `0x077FA0` is the misfire monitor's threshold loader; the "EGR" region is the misfire monitor; the DTC set/clear labels are swapped — **CORRECTS the labels at `0x0758DE`, `0x04AED4`, `0x04AF12`, `0x09ED90`, `0x09EDEC`, `0x03A222`, `0xFFFF9FA4`..`9FE2`, 2026-11-29**
+
+`fn_077FA0_trace.txt` (4,589 lines).
+
+* `0x077FA0` makes 13 lookups and writes the 11 thresholds `[9A5C..9A88]` of the crank-speed misfire monitor:
+  nine ratio curves on an engine-speed snapshot and two signed thresholds = surface(load, speed) × coolant factor
+  × `[9A48]`. Its 32 records have no definitions, are byte-identical in stock, 20.19c and 20.19e, and six are
+  unreachable (byte `[65B1]` is constant 1). **Not a fuel, spark, boost or throttle lever.** The DTC enables of the
+  records it reports (P0301..P0304, P0300) are still 1, so the monitor runs as stock.
+* **Region `0x078000`–`0x078FFF` was closed as "EGR, skip — no EGR valve" on a wrong name.** `0x0758DE`
+  (`egr_main_setup`) is the channel-0 caller of the monitor chain; `0x04AED4`/`0x04AF12` (`ol_ignition_timing_A/B`)
+  are the bodies of events 25/26 that call it.
+* **`0x09ED90` is the DTC SET side and `0x09EDEC` the CLEAR side** — the labels `dtc_clear_code` / `dtc_set_code`
+  were swapped.
+* The monitor's counts do leave it: count word `[9FAA]` ≥ 18 early after a reset, with an AFL cell ≤ −0.09, sets
+  byte `[7C18]` (`0x03A230`, was `percyl_fuel_trim`), which walks three FFB terms down; the 400-pass verdict
+  with a stored misfire status sets bit 0 of `[A179]`, which holds the overrun ladder's `[5D85]` at 0. How many
+  paths there are is open. **Log `0xFFFF7C18`, `0xFFFF9FAA` from key-on if misfire counting is suspected of touching
+  fuel.**
+
+---
+
+## 132. `0x018DC0`..`0x01BA34` is a closed-loop hold controller that floors requested torque, not ADC processing — **CORRECTS the `gbr_adc_*`/`adc_*` labels at `0xFFFF6078`..`0xFFFF61AC` and the `desc_1D_Pressure_*` record names, 2026-11-29**
+
+`fns_01AF24_01991A_trace.txt` (4,128 lines).
+
+* The block holds f32 `[5FFC]` (S) at a stored set-point (records `[20CC]`/`[20C4]`, `0x01AF24`) with a proportional
+  term (`0x01962C`) and an integrator `[6080]` (`0x01991A`, 0..320). **While latch byte `[6155]` == 1 the requested
+  torque is floored at `[60AC]` (0..350, `0x019F8E`)**, which feeds the Requested Torque axis of Target Boost and
+  the throttle maps. By behaviour a cruise control; the identity is not established.
+* It forms no pressure or sensor value: the `gbr_adc_*` labels and the `desc_1D_Pressure_*` names of its records
+  (`0x0AAB54`.. `0x0AADB0`, all fed S or A − S) are wrong.
+* Manifold pressure `[620C]` is an input: it scales the proportional term ×1.0..1.5 (record `0x0AACEC`) and at
+  400.0 arms two monitors that drop the latch. Nothing differs between stock, 20.19c and 20.19e. Log `0xFFFF6155`
+  and `0xFFFF60AC` to see whether it ever engages.
+
+---
+
+## 133. The maps read engine speed `[679C]`, which leads or trails logged RPM in part-load transients — **CORRECTS the labels at `0xFFFF7F4C`, `0x043368`, `0xFFFF80E4`, `0x0AE260`, and the definition reading of "Timing Blend Minimum Ratio", 2026-11-29**
+
+`rpm_679C_trace.txt` (3,176 lines).
+
+* Requested torque, base timing, knock-advance-max and the engine-load computation read `[679C]`, not logged RPM
+  `[6624]`. `0x023762`: in mode 1 (byte `[6790]` == 1: steady part load, gears 2–5, ≥ 20 km/h, five hysteresis
+  flags) `[679C]` is a lag of rpm (k from record `0x0AAFAC`); otherwise `[679C]` = rpm + an offset that decays 5 %
+  per half revolution. **At WOT and above 4500 rpm it is logged RPM**, so reading WOT cells at logged RPM is right.
+  In part-load acceleration in mode 1 it trails by about 0.11 s of acceleration (112 rpm and +3.9 % load at 1000
+  rpm/s, 3000 rpm), and after a lift-off it stays BELOW the falling RPM for a while. Part-throttle cells can be hit
+  up to about a quarter of an axis step from where a log places them. None of it is tunable by a defined table.
+* `0x043368` (`task46_inj_mps_timing`) reads no airflow or boost: `[80DC]` = clamp(trend − 0.02·(`[6624]` −
+  `[679C]`), −0.5, 0.5), a timing addend. Record `0x0AE260` is fed an rpm difference, not IAT.
+* **"Timing Blend Minimum Ratio" (`0x0D2B10`) is an engine-speed limit, not a ratio, and "Timing Blend RPM Limit"
+  (`0x0D2B14`) is never loaded** (byte `[65C5]` is always 1). Both are among item 38's project-invented names.
+* Requested torque is not broadcast on its own: byte 1 of the record `0x0636C0` (CAN id 0x410 by reading) is
+  (`[8558]` + a manifold-pressure term, floored) + a 28..54 speed-dependent addend, at 1.6 per count.
+* **Log byte `0xFFFF6790` and `0xFFFF679C` beside RPM** on a part-throttle roll-on and a lift to see whether mode 1
+  ever occurs on this car.

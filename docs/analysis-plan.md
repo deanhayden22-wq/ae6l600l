@@ -18,23 +18,24 @@ read.** Everything here is measured by `scripts/mapping/function_census.py`
 
 ## The denominator, by function
 
-Measured 2026-11-29 after batch 5 (item 120), on the corrected census (item 119). Item 105's first
+Measured 2026-11-29 after batch 6 (item 125), on the corrected census (item 119). Item 105's first
 figures were 5,151 functions / 572,310 bytes / 15,798 traced (5.5%); after batch 1, 24,930 (8.7%);
-batch 2, 32,111 listed / 22,698 analysed; batch 3, 38,965 / 30,734; batch 4, 49,418 / 42,104.
+batch 2, 32,111 listed / 22,698 analysed; batch 3, 38,965 / 30,734; batch 4, 49,418 / 42,104;
+batch 5, 61,422 / 55,327.
 
 ```
-functions                 5,095      652 labels now [DECODED]; 1,786 carry a label
+functions                 5,095      875 labels now [DECODED]; 1,951 carry a label
                                      (5,146 before item 119 removed 52 false entries)
 instructions            286,174      = 572,348 bytes of code (NOT 444,928)
-  listed, byte-verified  61,422      = 21.5%  (17.3% after batch 4, 13.6% after batch 3)
-  ...analysed            55,327      = 19.3%  (14.7% after batch 4; listed in a file that
+  listed, byte-verified  79,278      = 27.7%  (21.5% after batch 5, 17.3% after batch 4)
+  ...analysed            74,503      = 26.0%  (19.3% after batch 5; listed in a file that
                                                states what the code does; the 13
                                                *_raw.txt dumps excluded)
 
-functions >= 90% listed   1,150      (977 after batch 4 on the corrected census)
-  ...>= 90% analysed        994      (812 after batch 4; 156 are covered by raw dumps alone)
-functions partly listed     191
-functions never touched   3,754      (3,944 after batch 4; 4,797 before batch 1, old census)
+functions >= 90% listed   1,404      (1,150 after batch 5)
+  ...>= 90% analysed      1,270      (994 after batch 5; 134 are covered by raw dumps alone)
+functions partly listed     198
+functions never touched   3,493      (3,754 after batch 5; 4,797 before batch 1, old census)
 ```
 
 **"Listed" is not "decoded".** Until item 108 every figure here, and the `[DECODED]`
@@ -44,18 +45,18 @@ both; `--rank` and the `[DECODED]` tag use `analysed`.
 
 | region | functions | never touched | instructions | listed | analysed |
 |---|---|---|---|---|---|
-| `0x000000` | 862 | 645 | 26,582 | 20.7% | 19.5% |
-| `0x010000` | 505 | 413 | 27,163 | 10.7% | 10.7% |
-| `0x020000` | 503 | 330 | 27,412 | 17.9% | 17.1% |
-| `0x030000` | 402 | 143 | 26,508 | **75.8%** | **73.4%** |
-| `0x040000` | 304 | 164 | 26,177 | **45.0%** | **36.2%** |
-| `0x050000` | 631 | 434 | 26,927 | 25.8% | 23.2% |
-| `0x060000` | 369 | 299 | 22,906 | 9.4% | 3.5% |
-| `0x070000` | 409 | 372 | 27,602 | 5.4% | 4.1% |
-| `0x080000` | 492 | 472 | 27,583 | 1.1% | 1.1% |
-| `0x090000` | 333 | 296 | 23,371 | 5.5% | 4.8% |
-| `0x0A0000` | 179 | 166 | 17,389 | 1.7% | 1.7% |
-| `0x0B0000` | 105 | 20 | 6,526 | **57.3%** | **57.3%** |
+| `0x000000` | 862 | 620 | 26,582 | 24.1% | 23.0% |
+| `0x010000` | 505 | 355 | 27,163 | 28.0% | 28.0% |
+| `0x020000` | 503 | 314 | 27,412 | 22.2% | 21.5% |
+| `0x030000` | 402 | 138 | 26,508 | **76.6%** | **75.5%** |
+| `0x040000` | 304 | 144 | 26,177 | **49.2%** | **43.0%** |
+| `0x050000` | 631 | 385 | 26,927 | 37.6% | 35.0% |
+| `0x060000` | 369 | 250 | 22,906 | 23.4% | 18.2% |
+| `0x070000` | 409 | 348 | 27,602 | 12.4% | 11.4% |
+| `0x080000` | 492 | 464 | 27,583 | 1.8% | 1.8% |
+| `0x090000` | 333 | 295 | 23,371 | 5.8% | 5.1% |
+| `0x0A0000` | 179 | 165 | 17,389 | 3.9% | 3.9% |
+| `0x0B0000` | 105 | 15 | 6,526 | **69.2%** | **69.2%** |
 | `0x0F0000` | 1 | 0 | 28 | 100% — the launch patch | 100% |
 
 | function size | functions | share of code |
@@ -339,25 +340,53 @@ and the seven missing settle passes and three audits ran separately from its jou
 * **A stalled run is recoverable.** The journal holds every finished agent's result; a small follow-up
   workflow with those results embedded finished the missing stages without redoing any.
 
-## Batch 6 — next
+## Batch 6 — done 2026-11-29 (corrections items 125-133)
 
-Chosen by definition tables → consuming function (the join above), tuning value first:
+Eight clusters, chosen by joining definition tables to their consuming functions: boost control, the AVCS
+target, the timing sum, the tip-in gate, throttle plate and idle air, `0x077FA0`, `0x01AF24`/`0x01991A`,
+the map speed `[679C]`. 29 agents; the boost and timing audits stopped at a usage limit and were re-run from
+the journal on another model. About 3 hours.
+
+| measure | result |
+|---|---|
+| verified instruction lines added | 21,683 in 8 files (19,176 more instructions analysed, 17,856 more listed) |
+| functions newly at >= 90% analysed | 276 |
+| claims made / confirmed / refuted / imprecise / unsupported / missed | 310 / 269 / 0 / 41 / 0 / 53 |
+| labels | 405 new decoded records; 95 more names retired — `RetireStaleLabels.java` drops 488 |
+| closed or narrowed | open-holes #15 narrowed to a log (item 129: the override ends by itself) |
+| corrected | "EGR" region is the misfire monitor; DTC set/clear labels swapped; wastegate duty, throttle motor target and a hold controller all filed under the wrong subsystem; `docs/boost-control.md` and `docs/pedal-throttle.md` |
+| definition names found wrong for this ROM | "Timing Blend Minimum Ratio" (a speed limit), "Timing Blend RPM Limit" (never loaded) |
+
+**What it taught:**
+
+* **Whole subsystems were mislabelled, not just cells.** The wastegate duty was an "SSM evaluator", the
+  throttle motor target "knock retard", the misfire monitor "EGR", a cruise-like controller "ADC". A
+  region closed as "skip" on a name (`0x078000`) held 32 live tables. Never skip a region on a label.
+* **The audit found the most important link again.** The settled boost file said the boost-limit cut does
+  not touch the duty; the audit followed the cut byte through a DTC record and found it zeroes the duty in
+  the same pass. Keep the audit stage for anything a tuning decision hangs on.
+* **Equal maps are not inert maps.** The four base timing maps are equal in 20.19c, but the two
+  knock-advance records carry the same data on different RPM axes, so the cruise weight still moves timing.
+  Compare axes as well as cells.
+
+## Batch 7 — next
 
 | # | cluster | entries | why |
 |---|---|---|---|
-| 1 | **Boost control** | `0x013D58` (506; "Initial/Max Wastegate Duty_" and their compensations), `0x013B98` (153; "Turbo Dynamics Proportional / Integral"), `0x013B00` (13), `0x03BD38` (67; "Boost Limit (Fuel Cut)_") | the most-edited tables in the tune; `0x0139F0` (target boost) is already decoded |
-| 2 | **AVCS** | `0x062C42` (248; "Intake Cam Advance Angle Cruise / Non-Cruise (AVCS)") and its consumers | tuned tables; the old `avcs_control` label was wrong (item 112), so nothing of AVCS is decoded |
-| 3 | **The timing sum in full** | `0x03F368` (761, 27%) and `0x04004A` (215, 46%; "Base Timing Primary Cruise / Non-Cruise") | every timing term of items 104-122 meets here; the clamp order matters for logs |
-| 4 | **The tip-in gate** (open-holes #15) | writers of `[2170]` / `[62A8]` / `[65A9]`: `0x01F148`, `0x01EBE0`, `0x01EC2A`, `0x01ED6C`, `0x055F62` | decides whether tip-in is live; take the log first |
-| 5 | **Throttle plate control** | `0x050222` (535, 8 records, GBR `0xFFFF87EC`), `0x0BDD9C` (943, 23%) | below the requested-torque maps of item 120; `docs/pedal-throttle.md` is unverified |
-| 6 | `0x077FA0` | 209 instructions, **32 records** | most table-dense function left |
-| 7 | `0x01AF24` (844, GBR `0xFFFF6130`), `0x01991A` (442, GBR `0xFFFF6078`) | 11 records between them | the largest table-reading functions left below `0x020000` |
-| 8 | Requested-torque follow-ups | `0x023762` (how `[679C]` is formed during the rise ramp), the reader of `[5D28]` | item 120's two not-established points |
+| 1 | **Throttle servo** | `0x057018` and callees | whether the plate follows its target; the logged-percent formula is target-side only (item 130) |
+| 2 | **AVCS monitors** | `0x090930` (and `0x06E7D8`, `0x072674`) | the thresholds a cam-map edit must stay inside (item 127) |
+| 3 | **Boost-disable inputs** | writers of `[97F9]`, `[AE08]`; `0x0582D2` lists 70/71 | whether the duty monitor and the cut → duty link are enabled on the car (item 126) |
+| 4 | **Idle-air sum terms** | `0x052BCE`, `0x053ED8`, `0x054260`, `0x054852` | bound the non-feedback air demand while driving (item 130) |
+| 5 | **Misfire signal writer** | `0x0764EE` (1,671) and the five readers of `[9FA8]` | what the monitor's counts do outside it (item 131) |
+| 6 | **Timing monitor group** | `0x02BDDC`, `0x02B334`, readers of `[6BEC]` | what a 157-call exceedance does (item 128) |
+| 7 | **Hold-controller permit** | `0x01A7A4`, `0x019D7A` | when the torque floor engages (item 132) |
+| 8 | **CAN transmit set** | `0x011282`, `0x01469A`, `0x01497C`, `0x014BEE`, `0x014A18` | what the ECU broadcasts (item 133) |
 
-**Logs that still settle more than a trace:** `0xFFFF6254` (+ `0xFFFF2170`, `0xFFFF972C`/`972D`) on a
-normal drive (is tip-in live? #15); `0xFFFF73B4` beside FFB through tip-ins (#12); a cold start with
-`0xFFFF8E7E`, `0xFFFF8E66`, `0xFFFF8E65`, `0xFFFF8E68` (#9); `0xFFFF69E6`, `0xFFFF7FF4`, `0xFFFF7FBC`
-from key-on; and `0xFFFF7D68` (is AFC's slow path ever non-zero?).
+**Logs that settle more than a trace** (each from key-on): `0xFFFF6252`, `0xFFFF6254`, `0xFFFF2170`,
+`0xFFFF844E` through the first pedal press (#15); `0xFFFF6790`, `0xFFFF679C` beside RPM on a roll-on and a lift
+(item 133); `0xFFFF6155`, `0xFFFF60AC` (item 132); `0xFFFF7C18`, `0xFFFF9FAA` (item 131); `0xFFFF7FBC`,
+`0xFFFF6BE5` on a cold start (items 111, 128); `0xFFFF73B4` beside FFB through tip-ins (#12); a cold start
+with `0xFFFF8E7E`, `0xFFFF8E66`, `0xFFFF8E65`, `0xFFFF8E68` (#9).
 
 Run it as a FRESH workflow with these targets.
 
