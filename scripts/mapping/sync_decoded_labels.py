@@ -47,6 +47,12 @@ SPEC = os.path.join(REPO, 'disassembly', 'maps', 'decoded_labels.json')
 BEGIN = '        // >>> BEGIN decoded labels (sync_decoded_labels.py) -- do not hand-edit >>>'
 END = '        // <<< END decoded labels <<<'
 ANCHOR = '        printf("ImportAE5L600L: Applied %d labels/comments.\\n", count);'
+# The decoded statements live in their own methods: a JVM method is capped at 64 KB of
+# bytecode, and run() with every statement inline stopped compiling ("code too large").
+M_BEGIN = '    // >>> BEGIN decoded label methods (sync_decoded_labels.py) -- do not hand-edit >>>'
+M_END = '    // <<< END decoded label methods <<<'
+M_ANCHOR = '    private int label(long addr, String name) {'
+CHUNK = 300
 
 R_BEGIN = '        // >>> BEGIN retired by sync_decoded_labels.py -- do not hand-edit >>>'
 R_END = '        // <<< END retired by sync_decoded_labels.py <<<'
@@ -120,7 +126,9 @@ def main():
     recs = {int(r['address'], 16): r for r in spec}
 
     java = open(JAVA, encoding='utf-8').read()
-    java, old_managed = strip_block(java, BEGIN, END)
+    java, old_call = strip_block(java, BEGIN, END)
+    java, old_methods = strip_block(java, M_BEGIN, M_END)
+    old_managed = old_call + old_methods
     retire_src = open(RETIRE, encoding='utf-8').read()
     retire_src, old_block = strip_block(retire_src, R_BEGIN, R_END)
     retired = set()
@@ -154,19 +162,35 @@ def main():
     # 2. managed block, last in run()
     if ANCHOR not in java:
         sys.exit('anchor printf not found in ImportAE5L600L.java')
-    lines = [BEGIN,
-             '        // One label per address whose meaning a byte-level trace settled (function',
-             '        // programme, docs/analysis-plan.md Part 1). Placed last so these names are',
-             '        // primary. Source: disassembly/maps/decoded_labels.json.']
+    if M_ANCHOR not in java:
+        sys.exit('label() helper not found in ImportAE5L600L.java')
+    stmts = []
     for a in sorted(recs):
         r = recs[a]
         tag = '[DECODED]' if r['kind'] == 'function' else '[TRACED]'
         c = f"{tag} {r['comment']} Trace: {os.path.basename(r['trace'])} (corrections item {r['item']})."
         lit = f'0x{a:08X}L'
-        lines.append(f'        count += labelComment({lit}, "{jstr(r["name"])}",\n{wrap(c)});')
-    lines.append(END)
-    block = '\n'.join(lines) + '\n'
-    java = java.replace(ANCHOR, block + ANCHOR, 1)
+        stmts.append(f'        count += labelComment({lit}, "{jstr(r["name"])}",\n{wrap(c)});')
+    chunks = [stmts[i:i + CHUNK] for i in range(0, len(stmts), CHUNK)]
+    call = [BEGIN,
+            '        // One label per address whose meaning a byte-level trace settled (function',
+            '        // programme, docs/analysis-plan.md Part 1). Placed last so these names are',
+            '        // primary. Source: disassembly/maps/decoded_labels.json. The statements are',
+            '        // in decodedLabelsN() below (a JVM method is limited to 64 KB of bytecode).']
+    call += [f'        count += decodedLabels{i}();' for i in range(len(chunks))]
+    call.append(END)
+    java = java.replace(ANCHOR, '\n'.join(call) + '\n' + ANCHOR, 1)
+    meth = [M_BEGIN]
+    for i, ch in enumerate(chunks):
+        meth.append(f'    private int decodedLabels{i}() {{')
+        meth.append('        int count = 0;')
+        meth += ch
+        meth.append('        return count;')
+        meth.append('    }')
+        meth.append('')
+    meth.append(M_END)
+    java = re.sub(r'\n\n+(?=' + re.escape(M_ANCHOR) + ')', '\n\n', java)
+    java = java.replace(M_ANCHOR, '\n'.join(meth) + '\n\n' + M_ANCHOR, 1)
 
     # 3. retire block
     rl = [R_BEGIN,
@@ -176,7 +200,9 @@ def main():
         rl.append(f'        n += drop(0x{a:08X}L, "{jstr(n)}");')
     rl.append(R_END)
     r_block = '\n'.join(rl) + '\n'
-    m = re.search(r'\n([ \t]*)println\(\s*"Removed', retire_src) or re.search(r'\n[ \t]*println\(', retire_src)
+    # Anchor on the summary line at the END of run(). (The old fallback, the first println in
+    # the file, sat inside drop() and put the block where `n` is out of scope.)
+    m = re.search(r'\n[ \t]*println\(\s*"RetireStaleLabels: removed', retire_src)
     anchor_i = retire_src.rfind('\n', 0, m.start() + 1) + 1 if m else None
     if anchor_i is None:
         sys.exit('no println anchor in RetireStaleLabels.java')
