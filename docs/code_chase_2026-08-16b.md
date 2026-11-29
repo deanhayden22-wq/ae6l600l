@@ -3,6 +3,10 @@
 > Every FIX and DIG item here is closed. Outcomes in `docs/corrections.md`
 > items 48-69. Live work is in **`docs/open-holes.md`**.
 >
+> Settled since (2026-11-29, corrections items 122-123): `0xFFFF798C` is the open-loop
+> enrichment value AND the GBR base of `0x03606C` (both; D2 below), and `FFFF85D7` is the
+> accelerator-released flag written by `0x04FBE0`.
+>
 > Specifically wrong here, corrected later:
 > * **D1**: it INFERRED `0xFFFF4130` is baro and named tracing the writer as its
 >   weakest link. The weakest link broke — it is **battery voltage** (0..20 V

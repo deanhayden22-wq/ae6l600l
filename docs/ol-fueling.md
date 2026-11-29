@@ -5,6 +5,17 @@ storage layout, see [cruise-tables.md](cruise-tables.md).
 
 ## The five tables
 
+> **Corrected 2026-11-29 — corrections item 123 (`disassembly/analysis/ol_enrichment_trace.txt`).**
+> * **The 930.0 trip IS a control path** (item 95 and the first bullet below said it was not): its store
+>   at `03682C` zeroes the CL→OL delay word `[0xFFFF79C4]`, which opens the open-loop gate at once. In
+>   stock that cancels the 750-count delay (`0x0CBC62`); in 20.19c/e the delay is already 0.
+> * **The OL enrichment `[0xFFFF798C]`** = min(ramp, max(map, throttle floor, pedal floor) × `[79A0]`): it
+>   never exceeds the map except through the 0.109 throttle floor. The map read is "Primary Open Loop
+>   Fueling (KCA Alternate Mode)" or "(Failsafe)(KCA Alternate Mode)"; **"KCA Additive B Low/High" and
+>   "(Failsafe)" are never read on this calibration.**
+> * The table the definitions call "AFL Ramp Rate (CL to OL Transition Speed)" is the OL enrichment ramp
+>   step (0.00305 per call at ≤ 4000 rpm). Nothing AFL reads it.
+>
 > **Added 2026-08-19 — two undefined mechanisms in this area.**
 >
 > * **A two-stage thermal-lag model with a 930.0 trip** —
