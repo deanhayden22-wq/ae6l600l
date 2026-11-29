@@ -6932,8 +6932,10 @@ flow-scaling tables, the record `0x0AC760`, the CHCR field decode of item 117, a
   at ≥ 60 °C in 20.19c, never above 1.0 — it can only scale the OL map down. `[79C0]` is a u16 CL→OL delay
   counter (`0x036322`); the old label `ol_blend_coeff` on `[79A0]` ("~0.1 from CC284",
   `cl_ol_master_analysis.txt:558`) was wrong too.
-* **`[7A44]` has no writer** (three searches plus this one) and item 117 shows it is zeroed at every reset,
-  so the "− `[7A44]`" term of the sum is 0.0. "CL integral" (`cl_ol_master_analysis.txt:615`) is unsupported.
+* ~~**`[7A44]` has no writer** (three searches plus this one) and item 117 shows it is zeroed at every reset,
+  so the "− `[7A44]`" term of the sum is 0.0.~~ **RETRACTED by item 120:** `0x0371E6` writes it through a
+  pointer argument (100·`[7D68]`·`[7A48]`, never negative). "CL integral" (`cl_ol_master_analysis.txt:615`) is
+  still unsupported.
 * The per-cylinder addends `[7A78+4i]` (`0x037710`) read no load rate either.
 * **So for the warm tip-in excess, `[73B4]` remains the only established candidate;** `[798C]` on its
   `[79C6]` == 1 / 2 ramp paths is the last undecoded piece.
@@ -7099,8 +7101,8 @@ in `0x03D856`. All 13,201 code and calibration bytes involved are identical in s
   warm-start marker `0xFFFF2000` live. `0xFFFFBFA0`..`BFFF` is a boot-block area, not cleared.
 * **Consequences:** byte `0xFFFF8EDC`, latch `0xFFFF7FF4`, integrator `0xFFFF7FBC`, gate `0xFFFF69E6`,
   `0xFFFF7A44` and latch `0xFFFF8E66` are all 0 at every kernel start. So the rev-limit freeze gate is 0 on a
-  cold start (the open half of item 111), `[7A44]` is 0 forever (item 114), and the SPECIAL-exit latch starts
-  clear. For the timing integrator it means `[69E6]` = 0 and `[7FBC]` = 0 at start: if `0x0410D4` runs once
+  cold start (the open half of item 111), `[7A44]` starts at 0 (~~"0 forever", item 114~~ — it has a writer,
+  item 120), and the SPECIAL-exit latch starts clear. For the timing integrator it means `[69E6]` = 0 and `[7FBC]` = 0 at start: if `0x0410D4` runs once
   before `0x026634` sets `[69E6]`, the latch trips at once and `[7FBC]` stays 0 for the drive. That order is
   still not established.
 * `0xFFFF0000`/`0004`/`0008` are on-chip RAM (manual: H'FFFF0000..H'FFFFBFFF), not the standby-control
@@ -7201,3 +7203,224 @@ files; 16 of its members are the demoted rungs, whose `copy_Nlongs` labels remai
 high-recall scanner's own rule (changing it would move the 1,094 census and everything generated from it).
 Pointer seeds that are case labels but are NOT fallen into (a `bra` ends the case before them) cannot be told
 from functions by these rules; 73 pointer-seeded entries remain.
+
+---
+
+## 120. Function programme batch 5: tip-in, requested torque, idle speed, coasting timing, OL enrichment, start-up order and the learned-state clear decoded — **CORRECTS item 114's "`0xFFFF7A44` has no writer" (it has: `0x0371E6`), and the labels at `0xFFFF895C`, `0xFFFF7D68`, `0xFFFF7F74`, `0x040516`, `0x09ED90`, `0x09EDEC`, 2026-11-29**
+
+Nine clusters, same method as items 107-114 (blind trace from `fn_dump.py` → independent reviewer with its
+own emulation → settle; tip-in, base timing and requested torque also got a fourth, independent audit). The
+first run stopped at a usage limit after all nine traces and reviews; the seven missing settle passes and three
+audits were run separately from the journal. Files in `disassembly/analysis/`, all verifier clean; emulation
+in `scripts/trace/emu_<cluster>.py`, all exit 0 when re-run at integration:
+
+| cluster | file | instruction lines | contracts |
+|---|---|---|---|
+| tip-in enrichment `0x03A684` to the injector driver (item 121) | `tipin_enrichment_trace.txt` | 1,998 | 6 |
+| base timing `0x03FCA2` and the pedal-released flag `[85D7]` (item 122) | `base_timing_trace.txt` | 1,555 | 4 |
+| pedal to requested torque `0x0BCEA4` | `requested_torque_trace.txt` | 3,345 | 6 |
+| OL enrichment `0x03606C`, and `0x039B1E` (item 123) | `ol_enrichment_trace.txt` | 1,003 | 8 |
+| idle speed target `0x050E0C` | `idle_speed_trace.txt` | 2,595 | 6 |
+| the other readers of AFL and AFC (`0x02782C`, `0x071AFA`, `0x03CD4A`) | `afl_other_readers_trace.txt` | 1,970 | 8 |
+| start-up order: task 10, task 6 and the kernel | `startup_order_trace.txt` | 1,193 | 11 |
+| bytes `[415C]`/`[65F6]` and word `[36BE]` (item 124) | `flags_415C_36BE_trace.txt` | 2,134 | 17 |
+| `0x040528`: the idle ignition offset | `timing_040528_trace.txt` | 1,131 | 19 |
+
+The tracers made 328 claims; reviewers confirmed 290, refuted 1, called 36 imprecise and 1 unsupported, and
+reported 52 omissions. Spot-checked again at integration from the bytes: the pointer store of `[7A44]`
+(`0371CA`..`0371D2`, `03723E`/`03725A`/`03725E`), the coasting-floor table and its speed gate in three bins, the
+overrun resume table and the idle targets, and the OL delay word `0x0CBC62`. Code analysed: **42,104 → 55,327
+instructions (14.7% → 19.3%)**; listed 49,418 → 61,422 (17.3% → 21.5%); functions ≥90% analysed 812 → 994
+(on the census of item 119).
+
+### `[0xFFFF7A44]` has a writer — item 114 was wrong
+
+Item 114 (and items 111/117 after it) said the FFB addend `[7A44]` "has no writer ... the − `[7A44]` term is
+0.0". **Wrong.** `0x037186` builds the address as `r14 − 40` with r14 = `0xFFFF7A6C` (`0371CA: 64E3 mov r14,r4`,
+`0371CC: 74D8 add #-40,r4`) and `0x0371E6` stores through it (`0371F6: 6E43 mov r4,r14`; `03723E: FEFA fmov.s
+fr15,@r14`). No literal `0xFFFF7A44` sits next to a store, which is why four searches missed it. **A writer search
+that finds nothing is a lower bound, not a result** — the caveat was written down each time and then ignored in
+the conclusion.
+
+* `[7A44]` = 100 · `[7D68]` · `[7A48]` (or min(100·`[7D6C]`·`[7A48]`, 0.5), or 0), `[7A48]` = clamp(lag(`[69F4]` /
+  `[63C4]`), 0, 0.125). `[7D68]` (was `throttle_delta_pos`) is a 0..0.25 value stepped by `0x03D23A` from two lags
+  of the ratio `[7D58]` = base pulse ratio − AFL − `[7AE4]` (`0x03D0B8`); it is 0 after every reset.
+* So AFC acts on fuel twice: directly, as a factor of the pulse (item 115), and slowly through `[7D68]` → `[7A44]`
+  → the FFB sum (subtracted) and the closed-loop target sum (`0x033D1C`: `[77E4]`, when `[7A44]` ≥ 0.05). The
+  second path is inert until `[7D68]` has been stepped up. `[7A44]` is never negative, so it cannot add to the
+  transient FFB excess (item 123).
+* Logged AFL's other reader `0x02782C` scales the upper limit `[6A04]` of a stepped fraction `[69FC]` (was
+  `ect_input_float`) — a PWM-fraction chain that looks like evaporative purge (not proven; the P0441/P0458/P0459
+  enables are 0 in 20.19c/e). `0x071AFA` forms `[97B0]` = max(`[653C]` − `[77C8]` + AFC + AFL, 0) for monitors.
+* `0x09ED90` / `0x09EDEC` had their polarity reversed in the labels: the first SETS and the second CLEARS the
+  index bit in the kept array `0xFFFF3836`.
+
+### Pedal to requested torque (`0x0BCEA4`)
+
+`[85B8]` = min("Requested Torque Limit A (Per Gear/Engine Speed)"(`[679C]`, gear `[6810]`), "Requested Torque
+(Accelerator Pedal) SI-DRIVE **Sport**"(pedal `[64D8]`, `[679C]`)), every pass of task 9, in stock, 20.19c and
+20.19e. **The SI-DRIVE selector never selects:** the only stores found to the selector bytes `[5DB5]`/`[5DB8]`
+write 0, so the Sport map with Limit A is always used and the Intelligent and Sport Sharp maps are looked up and
+discarded. In stock that does not even depend on the selector (the three maps are identical and Limit A equals
+Limit B); in the tune a non-zero selector could only remove the 350 clip in gears 4-6. **Edit the three maps
+together and keep Limit B equal to Limit A**, or that stops being true. After the map come a rise ramp, a decay
+and caps: `[8558]` is the value other code uses (the "Target Boost_" axis among them, item 121), not the map
+output. The engine speed that indexes the maps, `[679C]`, is formed by a different branch while the rise ramp is
+holding the request back; how far it then differs from `[6624]` is not established.
+
+### Idle speed target (`0x050E0C`) and what the overrun resume threshold really is
+
+`[0xFFFF895C]` (was `injector_data`) is the **final idle speed target in rpm** (`0x0517A0`: the "Idle Speed
+Target A/B/C/D" chain with floors, plus a stored offset `[8960]` in 25-rpm steps kept across warm resets).
+`0x03AB94` adds it into the overrun fuel-cut resume threshold: **resume = "Overrun Fueling RPM Resume
+Threshold"(coolant) + `[895C]` + S.** So that table is a margin above idle, not an rpm: warm, 20.19c/e resumes at
+1000 + 800 = **1800 rpm** + S, stock at 300 + 700 = 1000. Raising an idle target raises the resume speed by the
+same amount. `[8910]` (was `ignition_system_state`) is the idle-feedback enable. Table B is used only with latched
+coolant ≥ 119 °C on the after-start arms.
+
+### Start-up order: the timing latch does not trip by accident
+
+`0x04AA58` runs only as the body of task 6, and task 6 cannot run before task 10 has finished: the kernel start
+queues only ids 0 and 10, task 10 has the top index, nothing that becomes ready can preempt it, and the interrupt
+mask is 13 from `0x00DF1E` to `0x00E150` with every source but the boot watchdog at priority 0 (emulated on the
+real kernel). Task 10 calls `0x047C40` as call 53, and `0x047C40` calls `0x026634` (`[69E6]` := 1) as call 36 of
+263. **So `[69E6]` is 1 at the first `0x0410D4` call on every normal start, and item 111's latch `[7FF4]` does
+not trip merely because of ordering.** Whether the integrator then rises still depends on coolant and `[63D4]`;
+the log of `0xFFFF69E6`/`7FF4`/`7FBC` from key-on is still what settles it.
+
+Activation, from the task records and the event table: `0x04907C` is call 6 of task 9, every 8 ticks; `0x049CF0`
+every 32 ticks, `0x04A03E` every 64 (handlers of events 7 and 8 inside task 12); **`0x04AA58` and `0x04A94C` are
+crank-synchronous** (task 6 / task 5, posted from the engine-position interrupt, one step per 30° of a 720° cycle),
+not time-based. The tick length in ms is still not in the bytes.
+
+### `0x040528`: an idle-speed ignition offset nobody had listed
+
+`[0xFFFF7F74]` (was `blend_correction_C` / `gbr_tim_7F74`) is the fourth term of the timing sum: an offset from
+idle-speed error, live only with byte `[6254]` == 1, engine speed in 300/400..2300 rpm and vehicle speed under
+14/20 km/h. Until rpm first drops below the idle target it retards up to 4.53° with overshoot; after that it
+follows (lagged rpm − rpm): **−8.59..+6.56°, advancing when rpm sags below its own average and retarding when it
+flares.** No byte differs between stock and the tunes. Two 9×9 records and one multiplier in it are dead with the
+shipped scalars. The six records are candidates for the base definitions "Ignition Timing Compensation Idle
+Target ..." (not tied by address). `0x040516`/`0x040520` (`task34_timing_throttle`, `task34_throttle_calc_sub`)
+read no throttle, MAF voltage or injector quantity; `ignition_timing_analysis.txt:219-296` is wrong on the
+function's inputs, output and constants.
+
+### Tooling
+
+* The census misses call edges made by a tail `bra` out of a thunk (`0x03605E` → `0x03643A`, `0x007716` →
+  `0x00718A`); callers lists are lower bounds there.
+* `find_writers` marks a real store at `06FCF2` "LIKELY NOT A REAL WRITER" because the region map files the block
+  as float data.
+
+### Labels
+
+120 new records (item 120) in `disassembly/maps/decoded_labels.json` (1,684 in all, 1,365 functions); 40 more
+names retired (393 in `RetireStaleLabels.java`). **Run `RetireStaleLabels.java` before re-importing.**
+
+---
+
+## 121. Tip-in enrichment is extra injector time handed to the driver, and one gate decides whether it ever fires — **NEW, 2026-11-29**
+
+`tipin_enrichment_trace.txt` (1,998 lines; audited).
+
+* **Where it enters fuelling:** nowhere in the pulse-width computation and nowhere in the FFB sum. `0x03A684`
+  (task 9) hands the amount straight to the injector driver (`0x00DCE4` row 7 → `0x04AF88` → `0x03DC46` →
+  `0x03DCB6` → `0x00A280`), for each channel that is not cut by `[7D80]`. On an idle channel it is a pulse of its
+  own, `(A·4 + latency) >> 4` in the same register as a normal pulse; on a channel that is injecting or armed,
+  the same amount lengthens that pulse. So A is in the units of the synchronous pulse width (0.001 ms by the
+  definitions' scalings).
+* **Trigger:** `[62E4]` ≥ 0.85 ("Minimum Tip-in Enrichment Activation (Throttle)"), where `[62E4]` = throttle
+  PLATE angle `[62DC]` now minus the plate **two task-9 passes earlier** — not the pedal, and not "current minus
+  last" as the definition text says. One step is therefore seen on two consecutive passes.
+* **Amount:** A = "Throttle Tip-in Enrichment B"(`[62E4]`) × "Compensation (RPM)" × "Compensation (Boost Error)"(max(
+  atmospheric pressure, boost target) − manifold pressure) × "Compensation C (ECT)" × D × K, with D = K = 1.0 (their
+  tables are 1.0 everywhere in every bin). Issued only when A ≥ "Minimum Tip-in Enrichment Activation" (250 = 0.25
+  ms on the base table's scale; stock 330 — the definition's ×0.004 scaling displays it four times too large).
+* **A and B tables:** byte `[844F]` selects them and its only writer stores 0, so this calibration reads the **B**
+  base, the **B** counter and cumulative thresholds and "Compensation **C** (ECT)". The A tables and "Compensation B
+  (ECT)" are not read. They hold the same data today, so nothing differs — but an edit to an A table alone would do
+  nothing.
+* **Limits:** at most 5 pulses in a row (stock 3), then nothing until 22 passes without one; a cumulative plate
+  change of 23.0 also stops it. Cleared by a closing plate. While byte `[65F6]` == 1 (engine stopped, item 124)
+  the five-pulse cap is lifted.
+* **THE GATE THAT MATTERS (G3): no tip-in pulse while byte `[0xFFFF6254]` != 0.** `[6254]` is rewritten every pass
+  by `0x01DAAE`: it is 1 while the plate is at its idle position with the pedal target at zero, and clears when
+  the pedal target is non-zero and the plate has opened past idle + 1.09. **But in an "override" state — bytes
+  `[62A8]`, `[62A9]` and the kept byte `[2170]` all zero — `[6254]` is forced to 1 on every pass and tip-in never
+  fires**, except for two passes when a plate-substitute fault flag (`[972C]`/`[972D]`) comes on. What `[2170]`
+  is, and so which state the car is in, is **not established** (no definition names it).
+  **Log `0xFFFF6254` (with `0xFFFF972C`/`972D`) before crediting or tuning tip-in**: if it reads 1 with the
+  throttle open, tip-in enrichment is not happening on this car at all.
+* Stock → 20.19c: activation 330 → 250, counter threshold 3 → 5; 20.19e = 20.19c.
+
+---
+
+## 122. The 20° coasting plateau is "Base Timing Idle Minimum", switched by the pedal-released flag `0xFFFF85D7` — **CLOSES open-holes #13; CONFIRMS item 118's hypothesis; CORRECTS the label at `0xFFFF85D7`, 2026-11-29**
+
+`base_timing_trace.txt` (1,555 lines; audited).
+
+* `0x03FCA2` writes `[7F18]` = min(max(B, "Base Timing Idle Minimum"(rpm)), 69.65) + an after-start addition,
+  the max applying only at or above the enable speed `0x0D2ADC`. B is the idle base (11.99 warm). In 20.19c/e
+  the table is 11.99 to 1200 rpm, 14.10, 16.21, then **20.08 from 1800 rpm**, and the enable speed is 8.05 km/h
+  (5 mph). Stock: 17.97 / 20.08 / **23.95**, enable 4.0 km/h. (Checked in three bins at integration.)
+* `[7F18]` reaches the timing sum through the blend weight k = `[7F10]` (`0x03FBBC`): k steps toward 0 while byte
+  `[85D7]` == 1 and toward 1 otherwise, about 65 calls end to end. At k = 0 the first term of the sum is `[7F18]`
+  instead of the Cruise/Non-Cruise base maps. **So a coast with the pedal released above 8 km/h runs at the
+  table value: 20° above 1800 rpm.** It is a closed-pedal mechanism; the fuel cut has nothing to do with it.
+  To change coasting timing, edit "Base Timing Idle Minimum" (and `0x0D2ADC` for the speed below which it stops).
+* **`[0xFFFF85D7]` is the accelerator-released flag** (was `fuel_system_state`): `0x04FBE0` latches when the
+  pedal-equivalent `[8584]` is below 0.001 for one pass and sets the flag on the third pass while it stays below
+  0.252. The same byte gates the SPECIAL lambda target at standstill, the overrun ladder and the timing
+  integrator's window B.
+* **New, and it matters for reading knock logs:** FBKC (`0x04438C`) takes its relax exit whenever k is off 1.0 —
+  no knock steps, `[81F0]` relaxing toward 0. That holds through every pedal-off coast **and for about 64 calls
+  after the pedal is pressed again**. FBKC is blind for that stretch of a tip-in after a lift.
+
+---
+
+## 123. OL enrichment `0xFFFF798C` never exceeds its map; the "AFL Ramp Rate" is the OL enrichment ramp; two OL maps are dead — **CORRECTS items 93 and 95 and the definition names at `0x0CE5A4` and `0x0CCDA0`; narrows open-holes #12 to one term, 2026-11-29**
+
+`ol_enrichment_trace.txt` (1,003 lines).
+
+* `0x03606C`: with the gate open (`[79C2]` ≥ delay word `[79C4]`), target = max(map cell, throttle floor, pedal
+  floor) × `[79A0]`, and `[798C]` = min(`[798C]` + step, target) while ramping up, else the target itself. **It
+  can exceed map × `[79A0]` only through the throttle floor (0.109 above plate 73.4), and it follows a falling
+  target at once.** With `[7A44]` ≥ 0 (item 120), the post-start terms and the rest excluded (item 114), **the only
+  addend left that can supply the transient FFB excess is `[73B4]`** — open-holes #12 now needs only the log.
+* **The map actually used** is "Primary Open Loop Fueling (KCA Alternate Mode)" (`0x0AD674`), or the "(Failsafe)(KCA
+  Alternate Mode)" map (`0x0AD690`) when `[3234]` is below `0x0CC16C` (0.5 in the tune, 0.35 stock). **"KCA Additive
+  B Low", "KCA Additive B High" and "(Failsafe)" are never read** on the shipped path (byte `0x0D299B` = 0, byte
+  `0x0CBBF2` = 90, all bins) — editing them does nothing.
+* **The CL→OL delay is 0 in 20.19c/e** (word `0x0CBC62`: 750 stock, 0 tuned), so OL enrichment starts as soon as the
+  map cell passes `0x0CC170` (0.0637), ramping from 0 at the step table.
+* **That step table, `0x0AD090` (data `0x0CE5A4`), is the OL enrichment ramp rate.** Its one consumer adds it to
+  `[798C]` under a min with the target; nothing AFL-related reads it and nothing decays. Item 93 renamed the
+  label from `OL_Enrich_RampRate_Desc` to `AFL_RampRate_Desc` — the wrong way — and the definition name "AFL Ramp
+  Rate (CL to OL Transition Speed)" and its description are wrong for this ROM (item 112's class; `VERIFIED-BOTH`
+  covered bytes only). "CL to OL Enrichment Threshold (MAF)" at `0x0CCDA0` is really the six-cell data of the
+  throttle floor record `0x0AC5D0`. The XMLs are not edited here (owner decision, open-holes #14).
+* **Item 95 was wrong that the 930.0 trip is "not a control path":** its store at `03682C` zeroes the delay word
+  `[79C4]`, which opens the OL gate at once (in stock; the tune's delay is already 0).
+* The five records `0x0AD674`..`0x0AD6E4` are OL fuel maps, not "intake cam advance" descriptors. `[7990]` caps
+  `[798C]` from above (`0x0BE970` is min) — two more unswept leftovers of the BE960/BE970 swap.
+* `0x039B1E` writes an engine-speed-step flag `[7BE1]` (threshold flat 19.92); it touches no fuel directly but can
+  pull the closed-loop target clamp `[7BDC]` from 1.05 to 0.95.
+
+---
+
+## 124. A scan-tool "clear codes" wipes the learned values at the next start; `0xFFFF65F6` is "engine stopped" — **CORRECTS item 116's "request not identified" and the label `cl_active_flag` at `0xFFFF65F6`, 2026-11-29**
+
+`flags_415C_36BE_trace.txt` (2,134 lines).
+
+* **Word `[36BE]` = 0x4055** is set by the handler of diagnostic **service 0x04 (clear diagnostic information)**,
+  `0x098FE4`, reached through the service dispatcher `0x09CA18` (taken while `[B450]` == 0), or by a write of 0x40
+  to index 0x060. At the next start that passes `0x04793C`'s checks, `0x047C40` then runs `0x048732`, which resets
+  **the four A/F-learning cells to 0, the ignition advance multiplier to "Advance Multiplier (Initial)", the
+  fine-correction (FLKC) grid to 0**, and most other kept state — not the whole block: about 1,100 never-written
+  bytes survive, and 1,560 bytes are reloaded from an external image when its checksum is valid. **So a log taken
+  after clearing codes starts from unlearned AFL, IAM and FLKC**, without a battery disconnect.
+* **Byte `[415C]`, and its copy `[65F6]` that the rest of the ECU reads, means "no engine-position interrupt has
+  arrived lately":** set at every start and when a hardware timer flag comes up, cleared by the position
+  interrupt. Read as ENGINE STOPPED (key on and not cranked, or stalled) — an inference resting on the timer being
+  the "no crank edge" compare. It is not a closed-loop flag. That fits everything gated on it: re-seeding airflow
+  and load, resetting AFC's bounds, re-arming the after-start pulse floor, zeroing OL enrichment.

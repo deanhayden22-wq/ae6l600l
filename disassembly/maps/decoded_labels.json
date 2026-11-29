@@ -1647,6 +1647,16 @@
    "decoded_name": "store_byte_r4_via_r2"
   },
   {
+   "address": "0x007034",
+   "kind": "function",
+   "name": "position_chain_reset",
+   "comment": "Call 31 of task 10: zeroes bytes 4170,4171,4172,418C,4191,4193,4166,4199; via 0x0072A2 sets [4165]:=36 (no 0x007716 call since [418C] already 0); via 0x007716 sets [4198]:=0xFF with [4166] already 0, so posts nothing.",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "position_chain_reset"
+  },
+  {
    "address": "0x00717C",
    "kind": "function",
    "name": "call2_then_tail_branch",
@@ -1655,6 +1665,96 @@
    "item": 108,
    "cluster": "stub_shapes_a",
    "decoded_name": "call2_then_tail_branch"
+  },
+  {
+   "address": "0x00718A",
+   "kind": "function",
+   "name": "post_event23",
+   "comment": "If argument==1 calls 0x007AB8; tail 0x00FDB4(23, argument). Entered by bsr 0x007782 (argument 1) and bra 0x007732 (argument 0).",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "post_event23"
+  },
+  {
+   "address": "0x007368",
+   "kind": "function",
+   "name": "pos_slot_step",
+   "comment": "Stores timestamps; only while byte [418C]==1 and the slot flag (table 0x011968, 37 entries) has bit 7: long [4174]=[4184]-[4178], [4178]=[4184], tail 0x00773A unless [4170]==2.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "pos_slot_step"
+  },
+  {
+   "address": "0x0075DE",
+   "kind": "function",
+   "name": "position_chain_enable",
+   "comment": "When byte [418C]==0: [418C]:=1, [4193]:=0, [418F]:=0; then tail 0x007886 unless [4170]==2. Called from 0x007368 only when [4165] is 0 (r4=0) or 18 (r4=6). Only found store of 1 to [418C].",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "position_chain_enable"
+  },
+  {
+   "address": "0x007716",
+   "kind": "function",
+   "name": "position_sync_lost",
+   "comment": "Sync-lost: [4197]:=0, [4198]:=0xFF; if [4166]==1 then [4166]:=0 and tail bra 0x00718A with r4=0 (event 23 argument 0); otherwise returns with [4166] kept. Called from 0x007076 (0x007034) and 0x0072E2 (0x0072A2).",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "position_sync_lost"
+  },
+  {
+   "address": "0x00773A",
+   "kind": "function",
+   "name": "position_count_step",
+   "comment": "Position count step: c=[4167] +1 mod 24; pending p=[4198] syncs (s=0: c:=p, s:=1, event 23(1)), catches up one count (extra event 13, no event 14 for the skipped count) or resyncs (c:=p); with s==1 posts event 13(c) and, when table 0x0119B8[c] != 0xFF, tail-posts event 14 with that argument.",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "position_count_step"
+  },
+  {
+   "address": "0x0079BE",
+   "kind": "function",
+   "name": "pos_state_init_flags",
+   "comment": "Unconditional: byte [419C]=[419D]=[415C]=1, word [419A]=0xFFFF. Called from start routine 0x007034 (task 10, 0x00DFD4).",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "pos_state_init_flags"
+  },
+  {
+   "address": "0x0079F4",
+   "kind": "function",
+   "name": "poll_status_set_415C",
+   "comment": "Latches bit 0 of word 0xFFFFF6E8 into [419C]; when the selected latch ([419C] in this ROM) is 1 and [415C]==0, sets [415C]=1 and tail-calls 0x007160 (position-state reset).",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "poll_status_set_415C"
+  },
+  {
+   "address": "0x007A4C",
+   "kind": "function",
+   "name": "clear_415C_ack_status",
+   "comment": "[419C]=0; [415C]=0 unless byte [4170]==2; word 0xFFFFF6E8 read, :=0x000E, read. Only caller 0x007110 on its [4172]==0 path.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "clear_415C_ack_status"
+  },
+  {
+   "address": "0x007B14",
+   "kind": "function",
+   "name": "pos_step_period_speed",
+   "comment": "f32 [4168]=30*step-10 (+720 if negative); long [4154]=period; long [416C]=[4184]; ring index [41B9] mod 6, count [41B8] sat 255; once [41B8]>=6: long [4158]=sum of six periods, f32 [4150]=1.2e8/sum.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "pos_step_period_speed"
   },
   {
    "address": "0x008124",
@@ -1878,6 +1978,26 @@
    "decoded_name": "empty_fn_00C9D0"
   },
   {
+   "address": "0x00DF14",
+   "kind": "function",
+   "name": "task10_startup_sequence",
+   "comment": "Task 10 body: 64 unconditional calls then jmp 0x0035A4; SR mask 13 written at 0x00DF1E, 0 at 0x00E150; call 53 (0x00E10A) is 0x047C40, call 31 (0x00DFD4) is 0x007034.",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "task10_startup_sequence"
+  },
+  {
+   "address": "0x00E4BA",
+   "kind": "function",
+   "name": "task6_body",
+   "comment": "Task 6 body: 0x010A46(6), pop FIFO 1, 0x04AA58(r4 = popped event-14 argument), three calls, jmp 0x0035A4; entered only by dispatch of ROM record 6.",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "task6_body"
+  },
+  {
    "address": "0x00E4FA",
    "kind": "function",
    "name": "empty_fn_00E4FA",
@@ -1910,12 +2030,12 @@
   {
    "address": "0x00E508",
    "kind": "function",
-   "name": "jmp_to_048732",
-   "comment": "Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x048732. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "jmp_to_048732"
+   "name": "event17_handler",
+   "comment": "Event-17 handler (row 2 of table 0x011C10): tail jmp 0x048732 through pool long 0x00E644.",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "event17_handler"
   },
   {
    "address": "0x00E52A",
@@ -1936,6 +2056,16 @@
    "item": 108,
    "cluster": "stub_members_a",
    "decoded_name": "jmp_to_049A7A"
+  },
+  {
+   "address": "0x00E576",
+   "kind": "function",
+   "name": "event9_handler",
+   "comment": "Event-9 handler: jsr 0x00658C, jsr 0x005980, jsr 0x0081C8, tail jmp 0x04A420 (in that order).",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "event9_handler"
   },
   {
    "address": "0x00E590",
@@ -3229,6 +3359,26 @@
    "decoded_name": "empty_fn_00FE58"
   },
   {
+   "address": "0x00FF82",
+   "kind": "function",
+   "name": "event13_activate_task5",
+   "comment": "Event 13: 0x002EDC(5); only if it returns 0: 0x0107F4(5) and the argument queued via 0x00FDEC(0,arg) (long [5B70+4*[5B78]], two-entry ring); else 0x0107B6(5), argument dropped.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "event13_activate_task5"
+  },
+  {
+   "address": "0x00FFBE",
+   "kind": "function",
+   "name": "event14_activate_task6",
+   "comment": "Event-14 wrapper: in a 0xE0 section, 0x002EDC(6); on success counts and pushes the argument on FIFO 1, on refusal counts the refusal and drops the argument; tail 0x003190(old mask).",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "event14_activate_task6"
+  },
+  {
    "address": "0x0100E4",
    "kind": "function",
    "name": "clear_startup_bytes_5B88_5B8D",
@@ -3697,6 +3847,16 @@
    "decoded_name": "guarded_record_zero_tail"
   },
   {
+   "address": "0x01DAAE",
+   "kind": "function",
+   "name": "tipin_g3_gate_6254",
+   "comment": "Per pass: hysteresis [6256], one-way [6258] (set when [844E]==0), override [6252], latch [6253], count word [6250]; byte [6254] = ([6250]>=3) AND byte [972C]==0 AND byte [972D]==0 -- the F1/F2 exception holds even under the override.",
+   "trace": "disassembly/analysis/tipin_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "tipin_enrichment",
+   "decoded_name": "tipin_g3_gate_6254"
+  },
+  {
    "address": "0x01DEB8",
    "kind": "function",
    "name": "zero_rec_2104",
@@ -3815,6 +3975,16 @@
    "item": 108,
    "cluster": "stub_members_a",
    "decoded_name": "set_6310_1"
+  },
+  {
+   "address": "0x01F4AE",
+   "kind": "function",
+   "name": "plate_with_fault_substitute",
+   "comment": "[62DC] = [62D4], or [0x0C32D0]=7.0 while byte [972C] or [972D] is non-zero.",
+   "trace": "disassembly/analysis/tipin_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "tipin_enrichment",
+   "decoded_name": "plate_with_fault_substitute"
   },
   {
    "address": "0x01FA78",
@@ -4187,6 +4357,16 @@
    "decoded_name": "thunk_to_023458"
   },
   {
+   "address": "0x023434",
+   "kind": "function",
+   "name": "delta_6624_6794_per_call",
+   "comment": "[664C] = [6624] - [67C0]; [6650] = [6794] - [67C4]; then [67C0] = [6624], [67C4] = [6794] (difference against the previous call).",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "delta_6624_6794_per_call"
+  },
+  {
    "address": "0x023A94",
    "kind": "function",
    "name": "count_67EC_since_726C",
@@ -4429,6 +4609,36 @@
    "decoded_name": "thunk_to_0272B8"
   },
   {
+   "address": "0x026E06",
+   "kind": "function",
+   "name": "clear_bit6_6A29",
+   "comment": "byte [6A29] &= 0xBF (clears bit 6); called unconditionally at 0267F4.",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "clear_bit6_6A29"
+  },
+  {
+   "address": "0x026FA8",
+   "kind": "function",
+   "name": "afl_limit_inputs_6A30",
+   "comment": "[6A30] = T(0x0AB140,[620C]), [6A34] = T(0x0AB154,[6364]); bit 5 of byte [6A52] set when !(-40.0 > [6364]) (also NaN), cleared otherwise; tail-branches to 0x02782C with r4 = struct 0x06381C, r5 = 0.",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "afl_limit_inputs_6A30"
+  },
+  {
+   "address": "0x027132",
+   "kind": "function",
+   "name": "step_69FC_capped",
+   "comment": "On a period pass only: [69FC] stepped by bands of [7D5C]/[7D60], then clamp(min(v,[6A08]),0,[6A04]); 0 when bit 7 of [6A29] clear (bit-6 arm never true here).",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "step_69FC_capped"
+  },
+  {
    "address": "0x0273E0",
    "kind": "function",
    "name": "float_set_one",
@@ -4437,6 +4647,16 @@
    "item": 108,
    "cluster": "stub_shapes_b",
    "decoded_name": "float_set_one"
+  },
+  {
+   "address": "0x02782C",
+   "kind": "function",
+   "name": "cap_6A04_from_afl_and_7D68",
+   "comment": "bit 7 of [6A53] set when !(4e-06 > [7D68]), cleared when 0.0 > [7D68]; [6A00] = (1+AFL)*[6A30] (*[6A34] on two bits); [6A04] = min([6A00]/(100*[7D68]), 0.125) when [7D68] < -2^-18 or > +2^-18 (strict), else 0.125 (NaN [7D68] inside); NaN quotient -> 0.125; sign of [6A04] = sign of the quotient.",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "cap_6A04_from_afl_and_7D68"
   },
   {
    "address": "0x0278D2",
@@ -4707,6 +4927,16 @@
    "item": 108,
    "cluster": "stub_members_b",
    "decoded_name": "init_313C_71F7"
+  },
+  {
+   "address": "0x02C226",
+   "kind": "function",
+   "name": "ext_image_reload_or_default",
+   "comment": "Reads/mirrors 703 external words to 0xFFFF6C62..; 16-bit sum==0xAA55 -> 0x02D17E reloads 0xFFFF25CC..2AAB/2AB4..2BEB from the image; else 0x02D318->0x07C994 constants to 0xFFFF2C00..2D37; word [313C]=0x00FF always.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "ext_image_reload_or_default"
   },
   {
    "address": "0x02D318",
@@ -5491,6 +5721,16 @@
    "decoded_name": "special_exit_blend_term"
   },
   {
+   "address": "0x0343CE",
+   "kind": "function",
+   "name": "write_7820_from_ol_delay",
+   "comment": "byte [7872] = 1 if [64D8] >= [0x0CC014] (200), 0 if [64D8] < [0x0CC018] (190), else kept; [7820] = [0x0CC01C] (0.0 in three revs) while 0 < [79C2] < [79C4] (u16) and byte [7872] == 1, else 0.0.",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "write_7820_from_ol_delay"
+  },
+  {
    "address": "0x034488",
    "kind": "function",
    "name": "afl_seed_7878",
@@ -5720,6 +5960,16 @@
    "decoded_name": "store_318C_clamped"
   },
   {
+   "address": "0x036008",
+   "kind": "function",
+   "name": "ol_gate_init",
+   "comment": "[79A4] = 360.0, [79F8] = 0x000AD998, then bsr 0x036962, 0x03643A, 0x036978, and byte [79F4] = the 0x036978 result. Called by 0x047C40 at 047F5E on its byte [8EDC]==0 path, after 0x02272C (-> 0x022760).",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "ol_gate_init"
+  },
+  {
    "address": "0x03605A",
    "kind": "function",
    "name": "thunk_to_036322",
@@ -5740,6 +5990,16 @@
    "decoded_name": "call_036962_then_036848"
   },
   {
+   "address": "0x03606C",
+   "kind": "function",
+   "name": "ol_enrichment_update",
+   "comment": "Mode 0 (byte [79C6] not 1/2): GATE = word [79C2] >= word [79C4] unsigned; MAPV = cell of 0x0AD690 if [0x0CC16C] > [3234] else 0x0AD674 at ([63F8],[6624]) (+ all-zero addend), 0 below [0x0CC170] or gate closed; [7990] = max(MAPV, throttle floor 0x0AC5D0([62DC]), accel floor 0x0AC5E4([64D8])) * [79A0]; [798C] = min([798C] + 0x0AD090([6624]), [7990]) on the ACT rising edge or while [798C] is outside the previous ...",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "ol_enrichment_update"
+  },
+  {
    "address": "0x036322",
    "kind": "function",
    "name": "cl_ol_delay_counter_79C2",
@@ -5748,6 +6008,16 @@
    "item": 114,
    "cluster": "ffb_cl_side",
    "decoded_name": "cl_ol_delay_counter_79C2"
+  },
+  {
+   "address": "0x03643A",
+   "kind": "function",
+   "name": "ol_delay_word_update",
+   "comment": "Writes delay word [79C4] = 0 or one of words 0x0CBC5C/5E/60/62 (FLAG = byte [65C5]==1 selects 0x0CBC62: 750 stock, 0 in 20.19c/e), byte [79C7] = byte [7A03], eight hysteresis bytes [79FC] [79FD] [7A00]-[7A06] (incl. [7A03]) and counters [79EE]/[79F0]. Reached from 0x049CF0 via thunk 0x03605E and from 0x036008.",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "ol_delay_word_update"
   },
   {
    "address": "0x036962",
@@ -5828,6 +6098,16 @@
    "item": 108,
    "cluster": "stub_members_b",
    "decoded_name": "zero_rec2_3194"
+  },
+  {
+   "address": "0x0371E6",
+   "kind": "function",
+   "name": "write_7A44_fuel_addend",
+   "comment": "*r4 (= 0xFFFF7A44 from 0x037186) = 100*[7D68]*[7A48], or 0.0 / min(100*[7D6C]*[7A48],0.5) on the stated state bytes; the [7A5C] arm is constant ([7A5C]=bit 6 of [6A29]=0).",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "write_7A44_fuel_addend"
   },
   {
    "address": "0x037570",
@@ -6160,6 +6440,26 @@
    "decoded_name": "chain3_0399FE_039D1C"
   },
   {
+   "address": "0x0399FE",
+   "kind": "function",
+   "name": "write_7BE0_enable",
+   "comment": "byte [7BE3] hysteresis on |[64E0]| (0.25/0.5); byte [7BE0] = 1 only when all nine conditions of the file's CONTRACT hold, else 0.",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "write_7BE0_enable"
+  },
+  {
+   "address": "0x039B1E",
+   "kind": "function",
+   "name": "rpm_step_flag_7BE1",
+   "comment": "[7BD4] = record(byte [65C5]==1, byte [6810] in 1..5)([6364]) else previous [7BD4]; byte [7BE1] = 1 iff NOT ([7BD4] > |SIG|) with SIG = [664C]/[99B4]/[99B8] for byte 0x0CBC05 = 0/1/2; for any other byte value [7BE1] = 0 with no compare (not SIG = 0).",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "rpm_step_flag_7BE1"
+  },
+  {
    "address": "0x039E0C",
    "kind": "function",
    "name": "call_039E20_then_039E4A",
@@ -6198,6 +6498,46 @@
    "item": 108,
    "cluster": "stub_members_a",
    "decoded_name": "call_03A32E_then_03A350"
+  },
+  {
+   "address": "0x03A684",
+   "kind": "function",
+   "name": "tipin_enrichment_pass",
+   "comment": "Once per task-9 pass: AGE byte [7C64] saturating +1; N [7C5C]/S [7C48] cleared on [62E4]<0 or AGE>=22; NT/ST from [844F]-selected tables; gates in order 0.85>[62E4], N>=NT, [6254]!=0, [726C]!=0, NOT(ST>S), [7D18]!=0; A=((((B*R)*E)*C)[*[7C38] if [62E4]>=1.0])*K; if A>=250 then [7C3C]=A, [7C40]=A+[734C], 0x00DCE4(0,7,&[7C3C]) in a mask-16 critical section, N+1, S+=[62E4], bit7 [7C5E] set, AGE=0.",
+   "trace": "disassembly/analysis/tipin_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "tipin_enrichment",
+   "decoded_name": "tipin_enrichment_pass"
+  },
+  {
+   "address": "0x03A97A",
+   "kind": "function",
+   "name": "tipin_dfactor_reseed_and_counter_clear",
+   "comment": "Only when byte [65F6]==1: [7C34]=[7C38]=T(0x0AD3C4,[6354]); AGE [7C64]=0; N [7C5C]=0; [7C62]=byte 0x0CBC07. Runs before 0x03A684 in every pass, so while [65F6]==1 the five-pulse limit is lifted and S never ages out.",
+   "trace": "disassembly/analysis/tipin_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "tipin_enrichment",
+   "decoded_name": "tipin_dfactor_reseed_and_counter_clear"
+  },
+  {
+   "address": "0x03A9B8",
+   "kind": "function",
+   "name": "tipin_base_and_ect_factor",
+   "comment": "[7C54] = T(0x0AD368 if byte [844F]==1 else 0x0AD37C, [62E4]); [7C58] = T(0x0AD390 if [844F]==1 else 0x0AD3A4, [6350]).",
+   "trace": "disassembly/analysis/tipin_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "tipin_enrichment",
+   "decoded_name": "tipin_base_and_ect_factor"
+  },
+  {
+   "address": "0x03AA00",
+   "kind": "function",
+   "name": "tipin_boost_error",
+   "comment": "[7C50] = max([6898],[5CA8]) - [620C]; writes only [7C50] (x of the 'Boost Error' axis).",
+   "trace": "disassembly/analysis/tipin_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "tipin_enrichment",
+   "decoded_name": "tipin_boost_error"
   },
   {
    "address": "0x03AA24",
@@ -6478,6 +6818,26 @@
    "item": 108,
    "cluster": "stub_members_a",
    "decoded_name": "thunk_to_03D21A"
+  },
+  {
+   "address": "0x03CD4A",
+   "kind": "function",
+   "name": "step_7D68_and_store",
+   "comment": "Gate bytes [7D76]/[7D77], counters [7D74]/[7D78]; [7D68] = 0x03D23A(...) written every pass; when [7D7B]==1 the kept record 0xFFFF31E0 := [7D68] and word [31DC] = 0x01FE (also on clamped passes). The bit-6-of-[6A29] term is constant true in these bins.",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "step_7D68_and_store"
+  },
+  {
+   "address": "0x03D23A",
+   "kind": "function",
+   "name": "step_rule_7D68",
+   "comment": "Returns g unless [7D76]==1, [7D78]>=100, r4 low byte 0, [7D74]>=201; down max(g-0.000244,0) when each lag >=1.05 or NaN; up min(g+[7D70],0.25) when both < 0.95; [7D7B]=1 whenever the step code is reached, clamped or not.",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "step_rule_7D68"
   },
   {
    "address": "0x03D4F0",
@@ -6788,6 +7148,66 @@
    "item": 114,
    "cluster": "overrun_timing",
    "decoded_name": "blend_weight_7F10"
+  },
+  {
+   "address": "0x03FCA2",
+   "kind": "function",
+   "name": "closed_throttle_base_timing_7F18",
+   "comment": "Writes [7F2C] (via 0x040314), [7F28] (20.0-per-call slew to [7F2C], snap within 0.3515625), [7F24] = max([7F28], 0x0ADB38(x)) unless 0x0D2ADC > [65FC], [7F20], byte [7F64] (600/700 rpm hysteresis), [7F34], [7F30], [7F1C] = min([7F30],[7F34]) or 0x0AE300([63F8],x) when [8BA1]==1 and [7F64]==1, [7F38] (after-start addition), byte latch [7F65] (set-only here), [7F14], [7F18] = [7F1C]+[7F38] or min([7F1C]-[7F14], ...",
+   "trace": "disassembly/analysis/base_timing_trace.txt",
+   "item": 120,
+   "cluster": "base_timing",
+   "decoded_name": "closed_throttle_base_timing_7F18"
+  },
+  {
+   "address": "0x040478",
+   "kind": "function",
+   "name": "seed_7F8C_block_prev_state",
+   "comment": "Start-up seed (1 caller 0x047C40 at 0x048146, [8EDC]==0 path): [7FA9..7FAE],[7FA8] = current bytes [65C0],[5BE2],[65C6],[65C7],[65C8],[8A74],[8E09]; float [7F8C] = [895C]; byte [7FA6] = 1; byte [7FA4] = 1. Nothing else.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "seed_7F8C_block_prev_state"
+  },
+  {
+   "address": "0x0404BA",
+   "kind": "function",
+   "name": "rearm_7F74_block_if_65F6",
+   "comment": "1 caller 0x04907C at 0x04929A. Only when byte [65F6] == 1 (0x022F92): the same seven byte copies and [7F8C] = [895C], then byte [7F80] = 0, float [7F74] = 0.0, byte [7F81] = 0, byte [7F82] = 0. Otherwise writes nothing.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "rearm_7F74_block_if_65F6"
+  },
+  {
+   "address": "0x040516",
+   "kind": "function",
+   "name": "clr_7F82_then_idle_ign_offset_7F74",
+   "comment": "sts.l pr; bsr 0x040520 (byte [7F82] = 0); bra 0x040528 with PR restored in the slot, so 0x040528 returns to the task 0x04AA58 (call at 0x04AC06). Effects = those of 0x040520 plus those of 0x040528; no argument, no result register.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "clr_7F82_then_idle_ign_offset_7F74"
+  },
+  {
+   "address": "0x040520",
+   "kind": "function",
+   "name": "clr_byte_7F82",
+   "comment": "byte [0xFFFF7F82] = 0 (store in the rts slot). Reads no RAM, writes nothing else.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "clr_byte_7F82"
+  },
+  {
+   "address": "0x040528",
+   "kind": "function",
+   "name": "idle_ign_offset_7F74_calc",
+   "comment": "GBR 0xFFFF7F74. Writes float [7F74] on every call: 0.0 unless six gates pass in order ([7FA5]==1, N<=2300, u16 [67EC] > u16 0x0D29B4, byte [6254]==1, latch [7F80]==1, [7FA4]==1), else one of three lookups: A = rec(0x0AE3A8/0x0AE3C4; T-N, T), B = rec(0x0AE3E0/0x0AE3FC; T-N, [663C]) * lookup(0x0ADC28, [7FBC]), C = rec(0x0AE418/0x0AE434; [6630]-N, T), first record of a pair only when byte [647C]==1 (N=[6624], ...",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_ign_offset_7F74_calc"
   },
   {
    "address": "0x04092A",
@@ -7141,6 +7561,26 @@
    "decoded_name": "get_s8_8318"
   },
   {
+   "address": "0x047C40",
+   "kind": "function",
+   "name": "startup_init_list",
+   "comment": "Start-up init: on gate [8EDC]==0 (and device bit 1 not clear twice) makes 263 straight-line calls, #36 = 0x026634 (sets bytes 69E4..69E7 := 1); inside it 0x048732 is called only by the conditional bsr 0x047DA6 (saved word [36BE]==0x4055).",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "startup_init_list"
+  },
+  {
+   "address": "0x048732",
+   "kind": "function",
+   "name": "kept_block_reinit",
+   "comment": "Two loops + 135 calls, no data-dependent branch. Volatile RAM zero: writes the same 7,096 kept bytes (7,102 if external words 0x033..0x035 all differ); with gate bytes [A59C] [8E30] [61E0] = 1 (the 0x4055 path) 262 skipped; 315 depend on old content; only READ commands to the external memory.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "kept_block_reinit"
+  },
+  {
    "address": "0x04AF7C",
    "kind": "function",
    "name": "jmp_to_05AB14",
@@ -7271,6 +7711,26 @@
    "decoded_name": "copyf_8550_8434"
   },
   {
+   "address": "0x04F574",
+   "kind": "function",
+   "name": "torque_request_block_init",
+   "comment": "Init of the request block: bytes [8730..8733] = 1, [85D7] = 1, word [85D4] = word 0x0C30B0 (3), guarded float records [85EC] [85F4] [85FC] [85DC] [85E4] = 0.0, calls 0x0BCEA4(0) and 0x0BCD46(0), byte [873B] = 1, then 18 complement words [867C..86C0] of the block cells. Called only on 0x047C40's [8EDC]==0 path.",
+   "trace": "disassembly/analysis/base_timing_trace.txt",
+   "item": 120,
+   "cluster": "base_timing",
+   "decoded_name": "torque_request_block_init"
+  },
+  {
+   "address": "0x04FBE0",
+   "kind": "function",
+   "name": "accel_released_flag_85D7_update",
+   "comment": "[8731] := 1 when lo > [8584], := 0 when NOT (hi > [8584]), else kept (lo/hi 0.001/0.252 for either [65CA] value); word [85D4] = sat16(+1) while [8731]==1 else 0; [85D7] = ([8731]==1 and [85D4] >= 3). The count runs on the latch, so one pass below 0.001 followed by two passes in 0.001..0.252 sets the flag.",
+   "trace": "disassembly/analysis/base_timing_trace.txt",
+   "item": 120,
+   "cluster": "base_timing",
+   "decoded_name": "accel_released_flag_85D7_update"
+  },
+  {
    "address": "0x0500E4",
    "kind": "function",
    "name": "thunk_to_050222",
@@ -7281,6 +7741,26 @@
    "decoded_name": "thunk_to_050222"
   },
   {
+   "address": "0x050A5A",
+   "kind": "function",
+   "name": "idle_feedback_enable_50A5A",
+   "comment": "GBR 0xFFFF890C. Writes byte [8910] (050D8A/050D8E) on 8-pass sample reloads and trigger events; [8916] counts passes with [6254]!=0, zeroed by a [6254]==0 pass, initialised to 0xFFFF by 0x050A48 and saturating, so the >=18 dwell applies only after a [6254]==0 pass.",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "idle_feedback_enable"
+  },
+  {
+   "address": "0x050DE2",
+   "kind": "function",
+   "name": "idle_target_sequencer",
+   "comment": "Sequencer, called once per pass of 0x04907C at 049512: bsr 0x0518BE, 0x050E0C, 0x051400, 0x05149A, 0x051558, 0x0518FC, 0x0513BA, 0x0516B0, then tail bra 0x0517A0 with pr popped. No RAM access of its own.",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "idle_target_sequencer"
+  },
+  {
    "address": "0x050E08",
    "kind": "function",
    "name": "thunk_to_051A50",
@@ -7289,6 +7769,36 @@
    "item": 108,
    "cluster": "stub_members_a",
    "decoded_name": "thunk_to_051A50"
+  },
+  {
+   "address": "0x050E0C",
+   "kind": "function",
+   "name": "idle_target_state_table_floors",
+   "comment": "GBR 0xFFFF8920. Decides the state byte [8971]/[8970] (1,2,4,7,8), looks up the coolant table for the state into [892C], ramps [8924]=[8920] toward it in state 7, sets [8928] and [8977], and writes floors [8940] [8930] [8938]. For flag=1: [65F6]==1 -> state 1 always; [67EC]<625 or ([8976]==0 and ([69E4]==1 or [8996]==0)) -> 1, or 2 if [6354]>=119; then the rest of the closed form in section 2.",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "idle_target_state_table_floors"
+  },
+  {
+   "address": "0x0517A0",
+   "kind": "function",
+   "name": "idle_target_final",
+   "comment": "Only store to f32 [895C] (05189C), copy to [8964]. Normal path [895C] = max(min(max([8920],[893C]),[8958]) + [8960] - [8934] - [8948], min([5E70], cal 0x0D6280)); overrides 25*[8F13] ([8F24]==1 and bit4 [8F22]) and table 0x0AEC38 ([8C44]==1, dead as shipped).",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "idle_target_final"
+  },
+  {
+   "address": "0x051A50",
+   "kind": "function",
+   "name": "idle_floor1_window_counter",
+   "comment": "GBR 0xFFFF897E. [898A] counts consecutive calls with 12.8 - cal 0x0D64E4 > [4130] and [5BE3]==1, stopping at 5; [8991] = 1 on the call that finds [898A] >= 5 on entry (the 6th consecutive), cleared when the condition fails; [897E] restarts at 1 on a 0->1 step of [8991] and counts calls (saturating).",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "idle_floor1_window_counter"
   },
   {
    "address": "0x05305E",
@@ -7999,6 +8509,26 @@
    "item": 108,
    "cluster": "stub_members_a",
    "decoded_name": "setpair_36B4_0"
+  },
+  {
+   "address": "0x05CFC8",
+   "kind": "function",
+   "name": "init_packed_words_36B8_36BA_36BC",
+   "comment": "words [36B8] = 0x00FF, [36BA] = 0x807F, [36BC] = 0x807F (v = 0, 0x80, 0x80 through 0x0BE9A0). 1 caller 0x048732. Reads no RAM.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "init_packed_words_36B8_36BA_36BC"
+  },
+  {
+   "address": "0x05D032",
+   "kind": "function",
+   "name": "reinit_request_ack",
+   "comment": "word [36BE]=0xAA55; bytes [A59C] [8E30] [61E0]=0 via 0x08707C/0x097514/0x0662C4; [8F0B]=cal byte 0x0D97EC, f32 [8F04]=f32 [3204], word [8F0C]=0x00FF.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "reinit_request_ack"
   },
   {
    "address": "0x05D1CA",
@@ -9211,6 +9741,26 @@
    "cluster": "stub_tables",
    "stage": "settle",
    "decoded_name": "null_setter"
+  },
+  {
+   "address": "0x05E788",
+   "kind": "function",
+   "name": "set_packed_word_36BA",
+   "comment": "word [36BA] = (v << 8) | (~v & 0xFF), v = r4 & 0xFF (through 0x0BE9A0). Writes exactly that word.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "set_packed_word_36BA"
+  },
+  {
+   "address": "0x05E798",
+   "kind": "function",
+   "name": "set_packed_word_36BC",
+   "comment": "word [36BC] = (v << 8) | (~v & 0xFF), v = r4 & 0xFF. Writes exactly that word.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "set_packed_word_36BC"
   },
   {
    "address": "0x05E7B4",
@@ -10605,6 +11155,16 @@
    "item": 108,
    "cluster": "stub_members_a",
    "decoded_name": "thunk_to_071CE0"
+  },
+  {
+   "address": "0x071AFA",
+   "kind": "function",
+   "name": "lambda_error_sum_97B0",
+   "comment": "If byte [65F6]==1 or byte [7449]==0: [97B0]=[97B4]=1.0; else [97B0] = max([653C]-[77C8]+[76D4]+[7878], 0), [97B4] = lag k 0.125 of [97B0].",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "lambda_error_sum_97B0"
   },
   {
    "address": "0x072674",
@@ -12038,6 +12598,16 @@
    "decoded_name": "put_B04A"
   },
   {
+   "address": "0x098FE4",
+   "kind": "function",
+   "name": "svc04_handler",
+   "comment": "Service-0x04 handler: with length arg 0 and ([977C]==0 or [65F6]==1) calls 0x05D070 (word [36BE]=0x4055), reply 0x44; length!=0 records {4,0,1}; else {4,0x22,2}.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "svc04_handler"
+  },
+  {
    "address": "0x0990EA",
    "kind": "function",
    "name": "set_B71C_0",
@@ -12089,6 +12659,16 @@
    "item": 108,
    "cluster": "stub_members_b",
    "decoded_name": "set_B450_0"
+  },
+  {
+   "address": "0x09CA18",
+   "kind": "function",
+   "name": "diag_service_dispatch",
+   "comment": "{id,length,selector}: length>0: pop one byte only when [B6DF]==id; 0x09CAEA(id,length-1,selector) which calls the handler only while byte [B450]==0; else reply codes 0x11/0x22/0x12.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "diag_service_dispatch"
   },
   {
    "address": "0x09CACC",
@@ -12416,6 +12996,16 @@
    "item": 108,
    "cluster": "stub_members_a",
    "decoded_name": "ret2_0A9858"
+  },
+  {
+   "address": "0x0BCEA4",
+   "kind": "function",
+   "name": "requested_torque_from_pedal",
+   "comment": "r4 low byte = mode; mode 0 computes candidates A = w*T1+(1-w)*T3, B = w*T2+(1-w)*T3, C = w*T3+(1-w)*T1 (T1 = min(rec 0x0AF29C(rpm,gear), map 0x0AF2D4(pedal,rpm)), T2 = min([85C4], 0x0AF30C), T3 = min(0x0AF2B8, 0x0AF2F0); weights 0x0AF1D8/0x0AF210/0x0AF1F4 clamped 0..1), selects by byte [5DB5] (1 A, 2 C, 3 B, else [5DB8]==0 ? A : B) into [85B8] with its change in [85BC] plus complements; all-zero map set when ...",
+   "trace": "disassembly/analysis/requested_torque_trace.txt",
+   "item": 120,
+   "cluster": "requested_torque",
+   "decoded_name": "requested_torque_from_pedal"
   },
   {
    "address": "0x0BDB30",
@@ -13265,6 +13855,26 @@
    "decoded_name": "cnt_3694"
   },
   {
+   "address": "0xFFFF36BA",
+   "kind": "ram",
+   "name": "idle_offset_count_pair_36BA",
+   "comment": "u16 value:~value pair (v << 8) | (~v & 0xFF); high byte v is the 25-rpm count of [8960] used when [5BE3] == 0. Stores found: 0x05E796 (v = r4), 0x05CFE2 (v = 0x80 = 0 rpm). Kept across a warm reset.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_offset_count_pair_36BA"
+  },
+  {
+   "address": "0xFFFF36BC",
+   "kind": "ram",
+   "name": "idle_offset_count_pair_36BC",
+   "comment": "u16 value:~value pair; high byte v is the 25-rpm count of [8960] used when [5BE3] != 0. Stores found: 0x05E7A6, 0x05CFE8 (0x80).",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_offset_count_pair_36BC"
+  },
+  {
    "address": "0xFFFF36BE",
    "kind": "ram",
    "name": "startup_reinit_request_word",
@@ -13275,6 +13885,16 @@
    "decoded_name": "startup_reinit_request_word"
   },
   {
+   "address": "0xFFFF3836",
+   "kind": "ram",
+   "name": "kept_index_bit_words",
+   "comment": "value:~value words, one per slot of record table 0x09A834; 0x09ED90 sets, 0x09EDEC clears the index bit; kept across warm reset",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "kept_index_bit_words"
+  },
+  {
    "address": "0xFFFF40E0",
    "kind": "ram",
    "name": "front_o2_sensor_ma",
@@ -13283,6 +13903,66 @@
    "item": 108,
    "cluster": "hole9_identity",
    "decoded_name": "front_o2_sensor_ma"
+  },
+  {
+   "address": "0xFFFF415C",
+   "kind": "ram",
+   "name": "pos_irq_absent_flag",
+   "comment": "1 at reset and after 0xFFFFF6E8 bit 0 is latched; 0 on each vector-178 interrupt taken with [4172]==0. 'Engine stopped' is an inference (N1).",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "pos_irq_absent_flag"
+  },
+  {
+   "address": "0xFFFF4166",
+   "kind": "ram",
+   "name": "pos_sync_state",
+   "comment": "byte; 0x00773A posts events 13/14 only when ==1; :=1 at 0x007780 (first sync, event 23(1)); :=0 at 0x007074 (call 31 of task 10) and 0x007730 (0x007716 sync lost, event 23(0)); 0 when task 10 ends",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "pos_sync_state"
+  },
+  {
+   "address": "0xFFFF4167",
+   "kind": "ram",
+   "name": "pos_count24",
+   "comment": "byte; 24-count counter stepped by 0x00773A; physical meaning not established here",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "pos_count24"
+  },
+  {
+   "address": "0xFFFF4172",
+   "kind": "ram",
+   "name": "pos_irq_gate",
+   "comment": "Written by 0x006FFC from 0x022E8A: 1 iff [65E9]==1 or [6620]==1 or word [2220]!=0; while non-zero the vector-178 body writes nothing.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "pos_irq_gate"
+  },
+  {
+   "address": "0xFFFF418C",
+   "kind": "ram",
+   "name": "pos_chain_enable",
+   "comment": "byte; ==1 needed for 0x0073E8 -> 0x00773A; :=0 at 0x00705C (call 31) and 0x0072D4; :=1 at 0x0075EE (0x0075DE)",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "pos_chain_enable"
+  },
+  {
+   "address": "0xFFFF4198",
+   "kind": "ram",
+   "name": "pos_pending",
+   "comment": "byte; pending position, 0xFF = none; :=0xFF at 0x007826 and 0x007722; writer of a position not decoded",
+   "trace": "disassembly/analysis/startup_order_trace.txt",
+   "item": 120,
+   "cluster": "startup_order",
+   "decoded_name": "pos_pending"
   },
   {
    "address": "0xFFFF5B6C",
@@ -13313,6 +13993,46 @@
    "item": 111,
    "cluster": "revlim_freeze_gate",
    "decoded_name": "startup_status_5B8D"
+  },
+  {
+   "address": "0xFFFF5D8C",
+   "kind": "ram",
+   "name": "f32_5D8C_from_8558",
+   "comment": "0x014DEE: 0 if byte[64F5]==1 else max([8558]+[5D94], f32[85E4]) + [5D90]; read by 0x014540 (packed to byte [5D28] at 1/1.6).",
+   "trace": "disassembly/analysis/requested_torque_trace.txt",
+   "item": 120,
+   "cluster": "requested_torque",
+   "decoded_name": "f32_5D8C_from_8558"
+  },
+  {
+   "address": "0xFFFF5D94",
+   "kind": "ram",
+   "name": "f32_5D94_map_excess",
+   "comment": "0x014DEE: max(([620C]-[5CA8])*0.26, 0); 0.26 = ROM 0x0C14B4 in all three bins.",
+   "trace": "disassembly/analysis/requested_torque_trace.txt",
+   "item": 120,
+   "cluster": "requested_torque",
+   "decoded_name": "f32_5D94_map_excess"
+  },
+  {
+   "address": "0xFFFF61E0",
+   "kind": "ram",
+   "name": "reinit_gate_C",
+   "comment": "Set 1 by 0x01CB1C (0x04793C); 0 by 0x0662C4 (0x05D032). Skips 16 bytes.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "reinit_gate_C"
+  },
+  {
+   "address": "0xFFFF6258",
+   "kind": "ram",
+   "name": "tipin_g3_844e_zero_seen",
+   "comment": "byte; one-way: set to 1 by 0x01DAAE (01DB18) in any pass with [844E]==0, never cleared except by the reset zero-fill; ends the [6252] override",
+   "trace": "disassembly/analysis/tipin_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "tipin_enrichment",
+   "decoded_name": "tipin_g3_844e_zero_seen"
   },
   {
    "address": "0xFFFF62E4",
@@ -13545,12 +14265,52 @@
   {
    "address": "0xFFFF65F6",
    "kind": "ram",
-   "name": "byte_65F6_copy_of_415C",
-   "comment": "0x022F1C copies byte [415C]; 0x022DB0 zeroes it; ==1 triggers re-seeding in 0x020726/0x0203DC. Identity not established.",
-   "trace": "disassembly/analysis/fn_01FE46_trace.txt",
-   "item": 114,
-   "cluster": "fn_01FE46",
-   "decoded_name": "byte_65F6_copy_of_415C"
+   "name": "pos_irq_absent_copy_65F6",
+   "comment": "Copied from [415C] by 0x022F1C (task 8 / start-up); zeroed by 0x022DB0 on each task-5 step.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "copy_of_415C"
+  },
+  {
+   "address": "0xFFFF6630",
+   "kind": "ram",
+   "name": "rpm_lag_6630",
+   "comment": "float, 0x0BEA40 lag of [6624] with k = f32 0x0C31F4 (0.0313 per call), written 0x02335E in 0x0232A6. NOT a MAF voltage.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "rpm_lag_6630"
+  },
+  {
+   "address": "0xFFFF663C",
+   "kind": "ram",
+   "name": "rpm_lag_delta_smoothed_663C",
+   "comment": "float 0.5 * (([6630] - [67D8]) + [663C]), written 0x0233A0 in 0x0232A6. NOT a MAF voltage.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "rpm_lag_delta_smoothed_663C"
+  },
+  {
+   "address": "0xFFFF664C",
+   "kind": "ram",
+   "name": "delta_6624_per_049CF0_pass",
+   "comment": "[6624] minus its value at the previous 0x023434 call",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "delta_6624_per_049CF0_pass"
+  },
+  {
+   "address": "0xFFFF6790",
+   "kind": "ram",
+   "name": "rpm_input_branch_gate_6790",
+   "comment": "byte written by 0x02362C (02375A); forced 0 while [8570] > [8564]; read by 0x023762 at 02379C to choose how record [679C] is formed. Physical meaning not established.",
+   "trace": "disassembly/analysis/requested_torque_trace.txt",
+   "item": 120,
+   "cluster": "requested_torque",
+   "decoded_name": "rpm_input_branch_gate_6790"
   },
   {
    "address": "0xFFFF67EC",
@@ -13569,6 +14329,16 @@
    "comment": "u8 gear estimate 1..5, 6 = none determined. Writer 0x023EB8: [0xFFFF65FC]/([0xFFFF6624]/1000) ladder against the definition tables 'Gear Determination Thresholds A/B/C'. Not an open-loop selector.",
    "trace": "disassembly/analysis/fn_042506_trace.txt",
    "item": 107
+  },
+  {
+   "address": "0xFFFF6880",
+   "kind": "ram",
+   "name": "export_u8_8558_half",
+   "comment": "byte = clamp(round([8558]/2),0,255), written by export block 0x0243B6 at 024616. Reader not established.",
+   "trace": "disassembly/analysis/requested_torque_trace.txt",
+   "item": 120,
+   "cluster": "requested_torque",
+   "decoded_name": "export_u8_8558_half"
   },
   {
    "address": "0xFFFF6898",
@@ -13601,14 +14371,24 @@
    "decoded_name": "one_plus_afl_x_tbl0AB140"
   },
   {
+   "address": "0xFFFF6A04",
+   "kind": "ram",
+   "name": "cap_69FC_from_afl",
+   "comment": "min((1+AFL)*[6A30]/(100*[7D68]),0.125); hi of the [69FC] clamp; only reader 0271C4",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "cap_69FC_from_afl"
+  },
+  {
    "address": "0xFFFF6A29",
    "kind": "ram",
-   "name": "flags_6A29_bit5_cleared_by_revlim",
-   "comment": "Bit 5 written by 0x026CF4 only (0x026DE8 or.b #32 / 0x026DEC and.b #223, GBR 0xFFFF6A29): cleared on every pass while b0 == 1. Meaning of the bit not established.",
-   "trace": "disassembly/analysis/launch_closure_trace.txt",
-   "item": 108,
-   "cluster": "launch_closure",
-   "decoded_name": "flags_6A29_bit5_cleared_by_revlim"
+   "name": "state_bits_6A29",
+   "comment": "bit 7 = enable from 0x0268AE; bit 6 cleared every pass by 0x026E06, never set in these bins",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "state_bits_6A29"
   },
   {
    "address": "0xFFFF6A84",
@@ -14121,6 +14901,16 @@
    "decoded_name": "special_exit_blend"
   },
   {
+   "address": "0xFFFF7820",
+   "kind": "ram",
+   "name": "ol_delay_window_term",
+   "comment": "[0x0CC01C] (0.0 in three revs) while 0 < [79C2] < [79C4] and byte [7872]==1, else 0.0 (0x0343CE)",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "ol_delay_window_term"
+  },
+  {
    "address": "0xFFFF7874",
    "kind": "ram",
    "name": "copy_of_7D68",
@@ -14221,6 +15011,26 @@
    "decoded_name": "cl_target_trim_7904"
   },
   {
+   "address": "0xFFFF798C",
+   "kind": "ram",
+   "name": "ol_enrichment",
+   "comment": "[DECODED] open-loop enrichment; OL side of FFB sum 0x02FFE0 is min([798C]+[7A20],0.52); written only by 0x03606C (ramp/direct) and reset 0x03602A",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "ol_enrichment"
+  },
+  {
+   "address": "0xFFFF7990",
+   "kind": "ram",
+   "name": "ol_enrichment_target",
+   "comment": "max(MAPV, floors) * [79A0]; ramp cap and previous-target of the ramp test (0x03606C)",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "ol_enrichment_target"
+  },
+  {
    "address": "0xFFFF79A0",
    "kind": "ram",
    "name": "ol_target_multiplier",
@@ -14251,6 +15061,26 @@
    "decoded_name": "cl_ol_delay_counter"
   },
   {
+   "address": "0xFFFF79C4",
+   "kind": "ram",
+   "name": "ol_delay_word",
+   "comment": "u16 written by 0x03643A: 0 or cal word (0x0CBC62 = 750 stock, 0 in 20.19c/e); gate opens when [79C2] >= it",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "ol_delay_word"
+  },
+  {
+   "address": "0xFFFF79C6",
+   "kind": "ram",
+   "name": "ol_enrich_mode",
+   "comment": "u8 mode of 0x03606C (1: [798C]=[79B8]; 2: [79BC]+MAPV*[79A0]); no writer FOUND by two scans (lower bound); reset-zeroed",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "ol_enrich_mode"
+  },
+  {
    "address": "0xFFFF79C8",
    "kind": "ram",
    "name": "gate_79C8",
@@ -14259,6 +15089,16 @@
    "item": 114,
    "cluster": "overrun_timing",
    "decoded_name": "gate_79C8"
+  },
+  {
+   "address": "0xFFFF7A44",
+   "kind": "ram",
+   "name": "fuel_addend_7A44",
+   "comment": "100*[7D68]*[7A48], written by 0x0371E6 via r4 from 0x037186; subtracted in FFB sum S; read by 0x033D1C",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "fuel_addend_7A44"
   },
   {
    "address": "0xFFFF7A78",
@@ -14589,6 +15429,16 @@
    "item": 108,
    "cluster": "fn_038E64",
    "decoded_name": "blk7B7C_flags_F1"
+  },
+  {
+   "address": "0xFFFF7BE1",
+   "kind": "ram",
+   "name": "rpm_step_flag",
+   "comment": "u8 = NOT([7BD4] > |[664C]|) (0x039B1E); read by 0x039D1C, 0x013D58, 0x042F48, 0x02487C",
+   "trace": "disassembly/analysis/ol_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "ol_enrichment",
+   "decoded_name": "rpm_step_flag"
   },
   {
    "address": "0xFFFF7BEC",
@@ -14931,6 +15781,16 @@
    "decoded_name": "fn_03CD4A_out"
   },
   {
+   "address": "0xFFFF7D7B",
+   "kind": "ram",
+   "name": "step_flag_7D7B",
+   "comment": "1 on every pass reaching the 0x03D23A step code, clamped or not",
+   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
+   "item": 120,
+   "cluster": "afl_other_readers",
+   "decoded_name": "step_flag_7D7B"
+  },
+  {
    "address": "0xFFFF7D80",
    "kind": "ram",
    "name": "channel_suppress_mask",
@@ -15071,6 +15931,16 @@
    "decoded_name": "out_03F368_7EA0"
   },
   {
+   "address": "0xFFFF7EB0",
+   "kind": "ram",
+   "name": "timing_slot0_minus_min_limit_7EB0",
+   "comment": "float S0 - min([7EC0],[7EC4]) from 0x03F368 (0x03F908), unclamped; [7EB4]/[7EB8]/[7EBC] the same for slots 1..3. No reader found.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "timing_slot0_minus_min_limit_7EB0"
+  },
+  {
    "address": "0xFFFF7EC0",
    "kind": "ram",
    "name": "timing_cap_A",
@@ -15139,6 +16009,136 @@
    "item": 114,
    "cluster": "overrun_timing",
    "decoded_name": "blend_weight_k"
+  },
+  {
+   "address": "0xFFFF7F74",
+   "kind": "ram",
+   "name": "idle_ign_offset_7F74",
+   "comment": "float, deg. Output of 0x040528 (stores 0x040836 A, 0x04085E B, 0x040884 C, 0x04088C zero; 0x040508 zero in 0x0404BA). Added as the fourth term of the sixteen-term timing sum in 0x03F368 (0x03F62A). -8.59..+6.56 with shipped data; 0.0 unless six gates pass.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_ign_offset_7F74"
+  },
+  {
+   "address": "0xFFFF7F78",
+   "kind": "ram",
+   "name": "rpm_lag_minus_rpm_7F78",
+   "comment": "float [6630] - [6624], written 0x0405CC; +4 axis input of the path-C records.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "rpm_lag_minus_rpm_7F78"
+  },
+  {
+   "address": "0xFFFF7F7C",
+   "kind": "ram",
+   "name": "idle_target_minus_rpm_7F7C",
+   "comment": "float [895C] - [6624], written 0x0405DA; +4 axis input of the path-A and path-B records.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_target_minus_rpm_7F7C"
+  },
+  {
+   "address": "0xFFFF7F80",
+   "kind": "ram",
+   "name": "idle_ign_latch_7F80",
+   "comment": "byte, one-way latch (gate G5): set 0x0405C4 when byte [726C] != 1 and not ([895C] + f32 0x0D2B20 > [6624]); cleared only 0x040502 in 0x0404BA ([65F6] == 1) and by reset.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_ign_latch_7F80"
+  },
+  {
+   "address": "0xFFFF7F81",
+   "kind": "ram",
+   "name": "idle_ign_below_target_seen_7F81",
+   "comment": "byte, written 0x040890: set when [895C] > [6624] with the gates open or when path B runs; cleared only 0x04050A. Non-zero sends gates-open calls to path C.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_ign_below_target_seen_7F81"
+  },
+  {
+   "address": "0xFFFF7F82",
+   "kind": "ram",
+   "name": "byte_7F82_always_zero",
+   "comment": "byte; every store found writes 0 (0x040526 in 0x040520, 0x04050C in 0x0404BA). Read only by 0x02B334 (compared with 4).",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "byte_7F82_always_zero"
+  },
+  {
+   "address": "0xFFFF7F84",
+   "kind": "ram",
+   "name": "rpm_minus_idle_target_7F84",
+   "comment": "float [6624] - [895C], written 0x040614; compared for the band flags [7FA6] / [7FA7].",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "rpm_minus_idle_target_7F84"
+  },
+  {
+   "address": "0xFFFF7F88",
+   "kind": "ram",
+   "name": "idle_ign_low_band_7F88",
+   "comment": "float lookup(0x0AE158, [663C]), written 0x040622 (flat -200.0 in the shipped ROM).",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_ign_low_band_7F88"
+  },
+  {
+   "address": "0xFFFF7F8C",
+   "kind": "ram",
+   "name": "idle_target_prev_7F8C",
+   "comment": "float [895C] of the previous call, written 0x0408B6; seeded 0x0404A8 / 0x0404F8.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_target_prev_7F8C"
+  },
+  {
+   "address": "0xFFFF7FA4",
+   "kind": "ram",
+   "name": "idle_ign_speed_flag_7FA4",
+   "comment": "byte hysteresis on [65FC]: 1 below 14.0, 0 at/above 20.0 (0x0405E8 / 0x0405F4); seeded 1 at 0x0404B4. Gate G6.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_ign_speed_flag_7FA4"
+  },
+  {
+   "address": "0xFFFF7FA5",
+   "kind": "ram",
+   "name": "idle_ign_rpm_flag_7FA5",
+   "comment": "byte hysteresis on [6624]: 1 above 400.0, 0 at/below 300.0 (0x040602 / 0x04060E). Gate G1.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_ign_rpm_flag_7FA5"
+  },
+  {
+   "address": "0xFFFF7FA6",
+   "kind": "ram",
+   "name": "idle_ign_band_low_flag_7FA6",
+   "comment": "byte: 1 when [6624]-[895C] < LOW, 0 when >= LOW + 195.0 (0x040634 / 0x04064A); seeded 1 at 0x0404B2.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_ign_band_low_flag_7FA6"
+  },
+  {
+   "address": "0xFFFF7FA7",
+   "kind": "ram",
+   "name": "idle_ign_band_high_flag_7FA7",
+   "comment": "byte: 1 when [6624]-[895C] > -199.0, 0 when <= -200.0 (0x04065E / 0x0406F0).",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_ign_band_high_flag_7FA7"
   },
   {
    "address": "0xFFFF7FB0",
@@ -15557,12 +16557,142 @@
    "decoded_name": "r04907C_pass_counter_8320"
   },
   {
+   "address": "0xFFFF85D4",
+   "kind": "ram",
+   "name": "accel_released_count_85D4",
+   "comment": "u16 consecutive-pass count of [8731]==1, sat16; init 3 by 0x04F574",
+   "trace": "disassembly/analysis/base_timing_trace.txt",
+   "item": 120,
+   "cluster": "base_timing",
+   "decoded_name": "accel_released_count_85D4"
+  },
+  {
+   "address": "0xFFFF85D7",
+   "kind": "ram",
+   "name": "accel_released_flag_85D7",
+   "comment": "u8 1 from 3rd consecutive pass with [8731]==1 (0x04FBE0 04FC4A)",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "latch_8731_3pass"
+  },
+  {
    "address": "0xFFFF85DC",
    "kind": "ram",
    "name": "guarded_float_rec_85DC",
    "comment": "8-byte guarded float record (value + two check words ~(hi16+lo16)), written through 0x0BDBCC. Not a byte. What the float means is not established.",
    "trace": "disassembly/analysis/helpers_desc_read_trace.txt",
    "item": 107
+  },
+  {
+   "address": "0xFFFF8731",
+   "kind": "ram",
+   "name": "accel_released_latch_8731",
+   "comment": "hysteresis latch of 0x04FBE0: 1 when [8584] < 0.001, 0 when >= 0.252, held between; the [85D4] count runs while it is 1",
+   "trace": "disassembly/analysis/base_timing_trace.txt",
+   "item": 120,
+   "cluster": "base_timing",
+   "decoded_name": "accel_released_latch_8731"
+  },
+  {
+   "address": "0xFFFF8910",
+   "kind": "ram",
+   "name": "idle_feedback_enable_8910",
+   "comment": "u8 0/1, writer 0x050A5A 050D8A/050D8E; gates 0x051BCE / 0x051B06",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "idle_feedback_enable"
+  },
+  {
+   "address": "0xFFFF8916",
+   "kind": "ram",
+   "name": "count_6254_nonzero_passes",
+   "comment": "u16 passes with [6254]!=0 since last [6254]==0 pass; 0xFFFF saturated from init (0x050A48)",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "count_6254_nonzero_passes"
+  },
+  {
+   "address": "0xFFFF893C",
+   "kind": "ram",
+   "name": "idle_floor_max",
+   "comment": "f32 largest of seven floors, writer 0x0513BA 0513F6",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "idle_floor_max"
+  },
+  {
+   "address": "0xFFFF895C",
+   "kind": "ram",
+   "name": "idle_speed_target_final",
+   "comment": "f32 rpm; single writer 0x0517A0 at 05189C; subtrahend of the 'Idle Speed Error' axis input (0x051D70)",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "idle_speed_target_final"
+  },
+  {
+   "address": "0xFFFF8960",
+   "kind": "ram",
+   "name": "idle_adjust_rpm",
+   "comment": "f32 clamp(25*b-3200,-100,300), b=[36BA] or [36BC] by [5BE3]; writer 0x0517A0",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "idle_adjust_rpm"
+  },
+  {
+   "address": "0xFFFF8970",
+   "kind": "ram",
+   "name": "idle_target_state",
+   "comment": "u8 state 1/2/4/7/8 used this pass, selects Idle Speed Target A/B/C/D; writer 0x050E0C 0510A8; 1 at init (0x050DCC)",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "idle_target_state"
+  },
+  {
+   "address": "0xFFFF897E",
+   "kind": "ram",
+   "name": "calls_since_8991_step",
+   "comment": "u16 calls of 0x051A50 since last 0->1 of [8991] (1 on step call); 0xFFFF at init",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "calls_since_8991_step"
+  },
+  {
+   "address": "0xFFFF8991",
+   "kind": "ram",
+   "name": "cond_4130_5BE3_held",
+   "comment": "u8 1 from 6th consecutive call of 0x051A50 with [4130]<12.508 and [5BE3]==1",
+   "trace": "disassembly/analysis/idle_speed_trace.txt",
+   "item": 120,
+   "cluster": "idle_speed",
+   "decoded_name": "cond_4130_5BE3_held"
+  },
+  {
+   "address": "0xFFFF89AC",
+   "kind": "ram",
+   "name": "rpm_or_fast_lag_89AC",
+   "comment": "float: [6624] directly when ([8A0E] == 0 and [8910] == 1) or [8914] == 1, else 0x0BEA40 lag with k = f32 0x0D654C (0.25); stores 0x051BA6 / 0x051BBC in 0x051B06.",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "rpm_or_fast_lag_89AC"
+  },
+  {
+   "address": "0xFFFF89C8",
+   "kind": "ram",
+   "name": "idle_speed_error",
+   "comment": "float [89AC] - [895C], stored 0x051DAE in 0x051D70 only while word [8912] == word 0x0D6218 and byte [8910] == 1; +4 axis of Idle Speed Stability A/B (existing name confirmed).",
+   "trace": "disassembly/analysis/timing_040528_trace.txt",
+   "item": 120,
+   "cluster": "timing_040528",
+   "decoded_name": "idle_speed_error"
   },
   {
    "address": "0xFFFF8DE4",
@@ -15573,6 +16703,16 @@
    "item": 108,
    "cluster": "hole9_identity",
    "decoded_name": "front_o2_lambda"
+  },
+  {
+   "address": "0xFFFF8E30",
+   "kind": "ram",
+   "name": "reinit_gate_B",
+   "comment": "Set 1 by 0x05940A (0x04793C); 0 by 0x097514 (0x05D032). Skips 78 bytes.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "reinit_gate_B"
   },
   {
    "address": "0xFFFF8E65",
@@ -15685,6 +16825,26 @@
    "decoded_name": "gate_8EDC_shadow"
   },
   {
+   "address": "0xFFFF972C",
+   "kind": "ram",
+   "name": "f1_plate_substitute_flag",
+   "comment": "byte; non-zero -> 0x01F4AE sets [62DC]=7.0 and 0x01DAAE forces [6254]=0; written by 0x06FC8A as ([9743]==1 or [30B0]==1). Physical identity not established",
+   "trace": "disassembly/analysis/tipin_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "tipin_enrichment",
+   "decoded_name": "f1_plate_substitute_flag"
+  },
+  {
+   "address": "0xFFFF972D",
+   "kind": "ram",
+   "name": "f2_plate_substitute_flag",
+   "comment": "byte; same roles as [972C]; written by 0x06FC8A as ([9744]==1 or [30B0]==1). Physical identity not established",
+   "trace": "disassembly/analysis/tipin_enrichment_trace.txt",
+   "item": 120,
+   "cluster": "tipin_enrichment",
+   "decoded_name": "f2_plate_substitute_flag"
+  },
+  {
    "address": "0xFFFF97B0",
    "kind": "ram",
    "name": "max0_653C_m_77C8_p_76D4_p_afl",
@@ -15693,6 +16853,16 @@
    "item": 114,
    "cluster": "afl_learning",
    "decoded_name": "max0_653C_m_77C8_p_76D4_p_afl"
+  },
+  {
+   "address": "0xFFFFA59C",
+   "kind": "ram",
+   "name": "reinit_gate_A",
+   "comment": "Set 1 by 0x087074 (only caller 0x04793C, 0x4055 path); 0 by 0x08707C (0x05D032). Skips 168 bytes in 0x048732.",
+   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
+   "item": 120,
+   "cluster": "flags_415C_36BE",
+   "decoded_name": "reinit_gate_A"
   },
   {
    "address": "0xFFFFACF6",

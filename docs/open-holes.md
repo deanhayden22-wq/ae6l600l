@@ -480,19 +480,21 @@ traced.
 ## 11. The function programme (NEW 2026-11-27)
 
 `docs/analysis-plan.md` Part 1 is the plan; `disassembly/maps/function_census.json`
-the denominator (5,146 functions; after batch 4, 14.7% of code analysed and 17.3%
-listed — raw dumps are not analysis, item 108 — and 3,975 functions untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
+the denominator (5,095 functions since item 119; after batch 5, 19.3% of code analysed and 21.5%
+listed — raw dumps are not analysis, item 108 — and 3,754 functions untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
 core, the diagnostic tables, hole #9 and `0x042506`; batch 2 (item 108) the
 launch-patch closure, hole #9's identity, five tuned-region functions and the
 1,278 classified small functions; batch 3 (items 111-113) logged AFC's controller, the
 SPECIAL-exit gate, the FFB residual, the timing-integrator bound, the overrun ladder and
 the `0xFFFF8EDC` gate; batch 4 (items 114-118) the injector pulse, AFL learning, the rest of
 the FFB sum, the MAF/load cap, the overrun timing terms, power-on RAM, the FBKC step enable
-and the angle scheduler. Threads worth a trace of their own, in order:
+and the angle scheduler; batch 5 (items 119-124) the census fix, tip-in enrichment, requested
+torque, idle speed, base timing, OL enrichment, start-up order and the learned-state clear.
+Threads worth a trace of their own, in order:
 
 1. ~~Readers of `0xFFFF77BC`~~ — done in batches 2-4 (items 108, 111, 115): it is the CL lambda
-   target, it drives logged AFC, and AFC multiplies the injector pulse. **Batch 5's list is in
-   `docs/analysis-plan.md`; its step 0 is two census tool fixes (item 114 Tooling).**
+   target, it drives logged AFC, and AFC multiplies the injector pulse. **Batch 6's list is in
+   `docs/analysis-plan.md`.**
 2. The settle times that used the integer lag filter `0x0BEA6C` at 1/65536 — they
    are off by 256× (`maf_scaling_analysis.txt`, `adc_pipeline_trace.txt`).
 3. `0xFFFF4144` vs `0xFFFF6350`: the logged ECT is the first; the project's ECT
@@ -540,15 +542,26 @@ snap branch with a larger tail than the settled-step figures.
 ### Update 2026-11-27 (batch 4) — the other addends are excluded (corrections item 114)
 
 `ffb_cl_side_trace.txt`. `[7354]` / `[7374]` are **post-start enrichment** ("Table_Post_Start_Enrich_*":
-0.5 / 0.10 warm, decaying away within a few hundred passes of start), `[7A44]` is 0 (no writer,
-zeroed at every reset — item 117), and the per-cylinder addends read no load rate. The
+0.5 / 0.10 warm, decaying away within a few hundred passes of start), ~~`[7A44]` is 0 (no writer)~~
+(wrong — it has a writer, item 120, but it is never negative, so it cannot add), and the
+per-cylinder addends read no load rate. The
 multiplier on OL enrichment is `[79A0]` ("Primary Open Loop Fueling Compensation (ECT)",
 ≤ 1.0), not `[79C0]` as item 111 said. **Left: `[73B4]` (log it) and `[798C]`'s ramp paths
 with `[79C6]` == 1 / 2 (`0x03606C`, not decoded).**
 
+### Update 2026-11-29 (batch 5) — every other addend is excluded from bytes; only the log is left (corrections items 120, 123)
+
+`ol_enrichment_trace.txt`: `[798C]` is min(ramp, map-based target) and exceeds the map only through
+the 0.109 throttle floor; no store to its mode byte `[79C6]` exists that two scans can find.
+`afl_other_readers_trace.txt`: `[7A44]` = 100·`[7D68]`·`[7A48]` ≥ 0, and it is subtracted. **So
+`[73B4]` (item 111: +0.059 / +0.082 for a warm load step, no upper clamp) is the one addend that
+can supply the excess.** Separately, real tip-in enrichment (item 121) is extra pulse time added
+in the injector driver, outside FFB — it lengthens the pulse without showing in logged FFB.
+**To close: log `0xFFFF73B4` beside FFB through tip-ins.**
+
 ---
 
-## 13. What lowers timing during an overrun fuel cut? (NEW 2026-11-27, corrections item 113)
+## 13. ~~What lowers timing during an overrun fuel cut?~~ — **CLOSED 2026-11-29 (corrections item 122)**
 
 Item 103 logged timing 15-25° low while IPW = 0, recovering within 0.6 s of fuel resume, and
 attributed it to the `[0xFFFF8020]` retard armed by `0x041BE4`. On the count path that arm
@@ -571,9 +584,18 @@ injector channels (item 115). The angle scheduler `0x03D856` arms the pulse regi
 `0xFFFFF640 + 2j` and skips a channel whose bit is set. One exception: the resync path
 `0x03DB16` runs for every record whether its bit is set or not.
 
+### Closed 2026-11-29 (batch 5) — it is the pedal-released base timing, not the fuel cut (corrections item 122)
+
+`base_timing_trace.txt` (audited). With the accelerator released (`[0xFFFF85D7]` == 1) and vehicle
+speed at or above `0x0D2ADC` (8.05 km/h in the tune), the first term of the timing sum slides from the
+Cruise/Non-Cruise base maps to max(idle base, **"Base Timing Idle Minimum"**(rpm)) — 20.08° from
+1800 rpm in 20.19c/e (stock 23.95). That is the plateau. **Lever: that table.** Side effect found on the
+way: FBKC takes no knock steps while that blend weight is off 1.0, i.e. through the coast and for about
+64 calls after the pedal goes back down. Still unexamined: the `[7EC0]` cap load (`0x03ED56`).
+
 ---
 
-## 14. Two definition tables are misnamed for this ROM — owner decision (NEW 2026-11-27, corrections item 112)
+## 14. Definition tables misnamed for this ROM — owner decision (NEW 2026-11-27, corrections items 112, 123)
 
 "Intake Duty Correction A" (`0x0CFA38`) and "Exhaust Duty Correction A" (`0x0D121C`) are
 the dead time and time constant of logged AFC's plant model. Their only consumer is
@@ -581,6 +603,27 @@ the dead time and time constant of logged AFC's plant model. Their only consumer
 wrong (it displays −95..−82 where the code reads 0.09..0.35). The XMLs are ECUFlash's, so the
 rename and the scaling fix wait for the owner. Use `.\scripts\sync_defs.ps1`, then `-Push`,
 as item 85 describes. Neither table differs from stock in any rev.
+
+**Added 2026-11-29 (item 123):** "AFL Ramp Rate (CL to OL Transition Speed)" (`0x0CE5A4`) is the
+open-loop enrichment ramp step — nothing AFL reads it; and "CL to OL Enrichment Threshold (MAF)"
+(`0x0CCDA0`) is the data of the throttle-floor record `0x0AC5D0`. Also worth a note in the editor:
+"Primary Open Loop Fueling (KCA Additive B Low / High)" and "(Failsafe)" are never read on this
+calibration, the tip-in **A** tables and "Compensation B (ECT)" are never read (item 121), and
+"Minimum Tip-in Enrichment Activation" displays four times its real value.
+
+---
+
+## 15. Is tip-in enrichment firing at all? (NEW 2026-11-29, corrections item 121)
+
+No tip-in pulse is issued while byte `0xFFFF6254` != 0. Normally that byte is an "at idle
+position" flag that clears when the pedal is pressed. But while bytes `[62A8]`, `[62A9]` and the
+kept byte `[0xFFFF2170]` are all zero it is forced to 1 on every pass, and tip-in never fires
+(apart from two passes at a plate-substitute fault onset). What `[2170]` is — a learned or
+completed-once state, set when u16 `[8C98]` ≥ 8 — is not established. **Log `0xFFFF6254`,
+`0xFFFF2170` and `0xFFFF972C`/`972D` on a normal drive.** If `[6254]` reads 1 with the throttle
+open, every tip-in table is inert on this car and the 20.19c tip-in edits did nothing; if it
+drops to 0 when the pedal is pressed, tip-in is live and item 121 is the rule. Then, if needed,
+decode the writers of `[2170]` (`0x01F148`, `0x01EBE0`, `0x01EC2A`, `0x01ED6C`) and `[65A9]`.
 
 ---
 

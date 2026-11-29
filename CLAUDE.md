@@ -54,8 +54,8 @@ These exist because confident-but-wrong answers have been produced here before.
    .\scripts\check.ps1
    ```
 
-   Current baseline: **99.96% of 67,287 lines match; 0 known errors**
-   (`scripts/check.sh`, 2026-11-27, after function-programme batch 4). The 29 remaining
+   Current baseline: **99.97% of 84,211 lines match; 0 known errors**
+   (`scripts/check.sh`, 2026-11-29, after function-programme batch 5). The 29 remaining
    mismatches are 28 deliberate symbolic labels plus one self-correcting
    reasoning passage — that count has not moved as the corpus grew.
    Keep it that way — re-run the verifier after editing any analysis file.
@@ -92,9 +92,8 @@ These exist because confident-but-wrong answers have been produced here before.
    | `[CITED]` | mentioned in `corrections.md`, no byte-level check | treat as a lead |
    | `[UNVERIFIED]` | **the name is the only artefact** | a hypothesis. Never a premise. |
 
-   **562 of 3,833 labels (15%) are `[UNVERIFIED]`; 557 (15%) are `[DECODED]`**
-   (2026-11-28, after batch 4 and the census fix of item 119; the 918 small-function
-   names are `[TRACED]`).
+   **480 of 3,916 labels (12%) are `[UNVERIFIED]`; 652 (17%) are `[DECODED]`**
+   (2026-11-29, after batch 5; the 918 small-function names are `[TRACED]`).
    In the listing they look exactly like the rest.
 
    **`[TRACED]` on a function label is weaker than it reads** (corrections item
@@ -129,15 +128,16 @@ These exist because confident-but-wrong answers have been produced here before.
 hit rates, the triage-before-decode sequence, and the standing rules that each
 cost something to learn. Read it before starting a new line of analysis.
 **Part 1 (2026-11-27) is the function programme:** census-driven, one function
-card at a time, blind trace → adversarial review → settle. Batches 1–4 are done
-(items 106-118: runtime library, RTOS, diagnostic tables, both live patches' closure,
+card at a time, blind trace → adversarial review → settle. Batches 1–5 are done
+(items 106-124: runtime library, RTOS, diagnostic tables, both live patches' closure,
 hole #9 traced to the closed-loop lambda target, into logged AFC and on to the
 injector register, five fuel/timing functions, all 127 small-function shapes and
 their members, the FFB residual and the rest of its sum, the SPECIAL exit, the
 timing-integrator bound, the overrun ladder and its timing terms, the `0xFFFF8EDC`
-gate, AFL learning, the MAF/load cap, power-on RAM); batch 5 is listed there. Its
-step 0, the census fix, is done (item 119: 52 false function entries removed, the
-census and `fn_dump` now see 1,095 descriptor records).
+gate, AFL learning, the MAF/load cap, power-on RAM, the census fix of item 119,
+tip-in enrichment, requested torque, idle speed, base timing, OL enrichment,
+start-up order, the learned-state clear); batch 6 is listed there, chosen by joining
+definition tables to their consuming functions: boost control first, then AVCS.
 
 **[`docs/open-holes.md`](docs/open-holes.md)** is the live worklist. Items 1-6
 all closed (2026-08-18/19). **Item 7 is the successor programme: 947 of 1,094
@@ -168,9 +168,9 @@ name survives as a secondary symbol, still searchable and still in the Symbol
 Tree.
 
 **After any label retirement, run `disassembly/ghidra/RetireStaleLabels.java`
-first, then re-run the import.** The current copy removes 353 names: 150 retired
-by corrections items 91–93 (129) and 96–97 (21), and 203 by the function programme
-(items 107–114, managed block written by `sync_decoded_labels.py`). It is idempotent and touches only those exact
+first, then re-run the import.** The current copy removes 393 names: 150 retired
+by corrections items 91–93 (129) and 96–97 (21), and 243 by the function programme
+(items 107–120, managed block written by `sync_decoded_labels.py`). It is idempotent and touches only those exact
 (address, name) pairs.
 
 > **Ghidra runs the copies in `~/ghidra_scripts`, not the repo's.** Copy both scripts
@@ -244,8 +244,32 @@ its status. Two worth carrying in your head:
   latch named in items 111-114 starts at 0 at every kernel start.
 - **The 20.19c MAF limit of 475 g/s clips nothing**: "MAF Sensor Scaling" ends at 440.6 g/s
   (item 114). Extend the MAF curve to move the airflow ceiling.
+- **Tip-in enrichment is extra injector time added in the driver, outside FFB and the pulse
+  formula** (item 121): trigger = throttle PLATE change over two task-9 passes ≥ 0.85, amount =
+  "Throttle Tip-in Enrichment **B**" × RPM × boost-error × "Compensation **C** (ECT)"; the A tables
+  are never read. **No pulse while byte `0xFFFF6254` != 0, and in one start-up state that byte is
+  forced to 1 — whether tip-in fires on the car at all is not established (open-holes #15). Log
+  `0xFFFF6254` before tuning tip-in.**
+- **The 20° coasting plateau is "Base Timing Idle Minimum"** (item 122), applied while the
+  accelerator-released flag `0xFFFF85D7` is set and speed ≥ `0xD2ADC` (8.05 km/h in the tune). FBKC
+  takes no knock steps during that blend and for ~64 calls after the pedal goes back down.
+- **Requested torque = min("Requested Torque Limit A", SI-DRIVE *Sport* map)** (item 120): the
+  SI-DRIVE selector bytes are only ever written 0, so the Intelligent and Sport Sharp maps are
+  computed and discarded. Keep the three maps identical and Limit B equal to Limit A.
+- **`0xFFFF895C` is the idle speed target, and the overrun resume threshold is that table PLUS it**
+  (item 120): 1000 + 800 = 1800 rpm warm in 20.19c/e, 300 + 700 in stock.
+- **OL enrichment `0xFFFF798C` never exceeds its map** (item 123); "Primary Open Loop Fueling (KCA
+  Additive B Low/High)" and "(Failsafe)" are never read; the CL→OL delay is 0 in the tune; and the
+  definition "AFL Ramp Rate (CL to OL Transition Speed)" is really the OL enrichment ramp step.
+- **A scan-tool "clear codes" (service 0x04) resets AFL, IAM and the FLKC grid at the next start**
+  (item 124). `0xFFFF65F6` (copy of `0xFFFF415C`) means "engine stopped", not closed loop.
+- **`0xFFFF7A44` HAS a writer** (`0x0371E6`, through a pointer argument; item 120) — item 114 said
+  it had none. **A writer search that finds nothing is a lower bound; never conclude a cell is
+  constant from it.**
+- **`0x04AA58` and `0x04A94C` are crank-synchronous tasks** (one step per 30° of crank), `0x04907C`
+  runs every 8 timer ticks, `0x049CF0` every 32, `0x04A03E` every 64 (item 120).
 - **The timing integrator `0xFFFF7FBC` has a one-way latch that pins it at 0** (item
-  111). Whether it is ever non-zero on the car, and so whether 20.19c's window B
+  111). Start-up order does not trip it (`[69E6]` is set before the first call, item 120). Whether it is ever non-zero on the car, and so whether 20.19c's window B
   (`0xD29C4` = 438) does anything, is not established — log before crediting it.
 - **The cruise/non-cruise blend ratio is `0xFFFF90A8`, not `0xFFFF7F60`**
   (item 38). The decision is the `0x60ECC`–`0x6114E` chain calibrated at
@@ -486,11 +510,11 @@ image        1,048,576 bytes
 | layer | figure |
 |---|---|
 | code **reached by control flow** (`function_census.py`) | **286,174 instructions = 572,348 bytes in 5,095 functions** (5,146 before item 119 removed 52 false entries) — the block above is a 256-byte classifier that files FPU-dense code and literal pools under `float_data` |
-| code **analysed** — in a verified file that states what it does | **42,104 instructions = 14.7% of code** after batch 4 (30,734 = 10.7% after batch 3, 22,698 = 7.9% after batch 2; census `analysed_*`; excludes the 13 `*_raw.txt` listing dumps, item 108) |
-| code **listed** in any verified file, dumps included | **49,418 instructions = 17.3% of code** after batch 4 (38,965 = 13.6% after batch 3, 32,111 = 11.2% after batch 2, 15,798 = 5.5% before batch 1; the old "18,099 = 8.1%" counted 2,527 literal-pool words printed in instruction format) |
-| functions ≥90% listed / partly / **never touched** | 977 / 174 / **3,944** — of the 977, **812 are ≥90% analysed**; 165 are covered by raw dumps alone |
-| functions carrying any label | 1,745 of 5,095 (709 before the 918 small-function names) |
-| labelled addresses | 2,746 ROM + 1,087 RAM (557 `[DECODED]`) |
+| code **analysed** — in a verified file that states what it does | **55,327 instructions = 19.3% of code** after batch 5 (42,104 = 14.7% after batch 4, 30,734 = 10.7% after batch 3, 22,698 = 7.9% after batch 2; census `analysed_*`; excludes the 13 `*_raw.txt` listing dumps, item 108) |
+| code **listed** in any verified file, dumps included | **61,422 instructions = 21.5% of code** after batch 5 (49,418 = 17.3% after batch 4, 38,965 = 13.6% after batch 3, 15,798 = 5.5% before batch 1; the old "18,099 = 8.1%" counted 2,527 literal-pool words printed in instruction format) |
+| functions ≥90% listed / partly / **never touched** | 1,150 / 191 / **3,754** — of the 1,150, **994 are ≥90% analysed**; 156 are covered by raw dumps alone |
+| functions carrying any label | 1,786 of 5,095 (709 before the 918 small-function names) |
+| labelled addresses | 2,787 ROM + 1,129 RAM (652 `[DECODED]`) |
 | table descriptors decoded from bytes | 1,094 |
 | …**named** by a definition | **147** |
 | …**unnamed** | **947** (open-holes #7) |

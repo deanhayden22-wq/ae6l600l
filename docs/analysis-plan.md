@@ -18,23 +18,23 @@ read.** Everything here is measured by `scripts/mapping/function_census.py`
 
 ## The denominator, by function
 
-Measured 2026-11-27 after batch 4 (item 114). Item 105's first figures were
-5,151 functions / 572,310 bytes / 15,798 traced (5.5%); after batch 1, 24,930 (8.7%);
-after batch 2, 32,111 listed / 22,698 analysed; after batch 3, 38,965 / 30,734.
+Measured 2026-11-29 after batch 5 (item 120), on the corrected census (item 119). Item 105's first
+figures were 5,151 functions / 572,310 bytes / 15,798 traced (5.5%); after batch 1, 24,930 (8.7%);
+batch 2, 32,111 listed / 22,698 analysed; batch 3, 38,965 / 30,734; batch 4, 49,418 / 42,104.
 
 ```
-functions                 5,095      557 labels now [DECODED]; 1,745 carry a label
+functions                 5,095      652 labels now [DECODED]; 1,786 carry a label
                                      (5,146 before item 119 removed 52 false entries)
 instructions            286,174      = 572,348 bytes of code (NOT 444,928)
-  listed, byte-verified  49,418      = 17.3%  (13.6% after batch 3, 11.2% after batch 2)
-  ...analysed            42,104      = 14.7%  (10.7% after batch 3; listed in a file that
+  listed, byte-verified  61,422      = 21.5%  (17.3% after batch 4, 13.6% after batch 3)
+  ...analysed            55,327      = 19.3%  (14.7% after batch 4; listed in a file that
                                                states what the code does; the 13
                                                *_raw.txt dumps excluded)
 
-functions >= 90% listed     977      (on the corrected census; 995 on the old one after batch 4)
-  ...>= 90% analysed        812      (165 are covered by raw dumps alone)
-functions partly listed     174
-functions never touched   3,944      (4,797 before batch 1, on the old census)
+functions >= 90% listed   1,150      (977 after batch 4 on the corrected census)
+  ...>= 90% analysed        994      (812 after batch 4; 156 are covered by raw dumps alone)
+functions partly listed     191
+functions never touched   3,754      (3,944 after batch 4; 4,797 before batch 1, old census)
 ```
 
 **"Listed" is not "decoded".** Until item 108 every figure here, and the `[DECODED]`
@@ -44,18 +44,18 @@ both; `--rank` and the `[DECODED]` tag use `analysed`.
 
 | region | functions | never touched | instructions | listed | analysed |
 |---|---|---|---|---|---|
-| `0x000000` | 862 | 687 | 26,582 | 14.9% | 13.7% |
-| `0x010000` | 505 | 434 | 27,163 | 7.8% | 7.8% |
-| `0x020000` | 503 | 356 | 27,412 | 13.8% | 12.9% |
-| `0x030000` | 402 | 159 | 26,508 | **70.1%** | **66.8%** |
-| `0x040000` | 304 | 177 | 26,177 | **40.1%** | 27.6% |
-| `0x050000` | 631 | 463 | 26,927 | 17.9% | 15.2% |
-| `0x060000` | 369 | 302 | 22,906 | 9.3% | 3.4% |
-| `0x070000` | 409 | 387 | 27,602 | 2.2% | 0.9% |
-| `0x080000` | 492 | 473 | 27,583 | 1.0% | 1.0% |
-| `0x090000` | 333 | 305 | 23,371 | 4.0% | 3.3% |
-| `0x0A0000` | 179 | 170 | 17,389 | 1.0% | 1.0% |
-| `0x0B0000` | 105 | 31 | 6,526 | **23.5%** | **23.5%** |
+| `0x000000` | 862 | 645 | 26,582 | 20.7% | 19.5% |
+| `0x010000` | 505 | 413 | 27,163 | 10.7% | 10.7% |
+| `0x020000` | 503 | 330 | 27,412 | 17.9% | 17.1% |
+| `0x030000` | 402 | 143 | 26,508 | **75.8%** | **73.4%** |
+| `0x040000` | 304 | 164 | 26,177 | **45.0%** | **36.2%** |
+| `0x050000` | 631 | 434 | 26,927 | 25.8% | 23.2% |
+| `0x060000` | 369 | 299 | 22,906 | 9.4% | 3.5% |
+| `0x070000` | 409 | 372 | 27,602 | 5.4% | 4.1% |
+| `0x080000` | 492 | 472 | 27,583 | 1.1% | 1.1% |
+| `0x090000` | 333 | 296 | 23,371 | 5.5% | 4.8% |
+| `0x0A0000` | 179 | 166 | 17,389 | 1.7% | 1.7% |
+| `0x0B0000` | 105 | 20 | 6,526 | **57.3%** | **57.3%** |
 | `0x0F0000` | 1 | 0 | 28 | 100% — the launch patch | 100% |
 
 | function size | functions | share of code |
@@ -304,37 +304,60 @@ no failures, about 2.2 hours of wall clock.
 * **The census is now the weakest tool again.** It split `0x01FE46` at a false pointer seed and
   works from an 818-record descriptor set. Fix it before the next batch (step 0 below).
 
-## Batch 5 — next
+## Batch 5 — done 2026-11-29 (corrections items 119-124)
 
-**Step 0 — tools — DONE 2026-11-28 (corrections item 119):** 52 false function entries removed
-(5,146 → 5,095), `0x09A004` found, the census and `fn_dump` on 1,095 descriptor records. Item 2
-below turned out to be by design on the registry side; only the census needed the union.
+Step 0 fixed the census (item 119: 52 false function entries, the union descriptor set). Then nine
+clusters: tip-in enrichment, base timing and the pedal-released flag, requested torque, OL enrichment,
+idle speed target, the other readers of AFL/AFC, start-up order, the `[415C]`/`[36BE]` flags and
+`0x040528`. 30 agents in two runs — the first stopped at a usage limit after every trace and review,
+and the seven missing settle passes and three audits ran separately from its journal. About 2.5 hours.
 
-1. `function_census.py`: reject a pointer seed that lands inside already-proven code at an
-   address that is not an entry (`0x020000` inside `0x01FE46`); re-run and list every function
-   that merges.
-2. Reconcile the descriptor scanners: `coverage_map.scan_descriptors` (818 records, used by the
-   census, `fn_dump` and the verification registry) vs `descriptor_map.txt` (1,094, item 60's
-   scanner). Find which records each misses and why, make one scanner the source, and re-run
-   `coverage_map.py` — the registry's counts will move.
+| measure | result |
+|---|---|
+| verified instruction lines added | 16,924 in 9 files (13,223 more instructions analysed, 12,004 more listed) |
+| functions newly at >= 90% analysed | 182 |
+| claims made / confirmed / refuted / imprecise / unsupported / missed | 328 / 290 / 1 / 36 / 1 / 52 |
+| labels | 120 new decoded records; 40 more names retired — `RetireStaleLabels.java` drops 393 |
+| closed | open-holes #13 (the coasting plateau, item 122); #12 narrowed to one term and a log (item 123) |
+| corrected | item 114's "`[7A44]` has no writer"; items 93 and 95 (the "AFL ramp rate", the 930 trip); item 116's unidentified request |
+| definition names found wrong for this ROM | 2 more ("AFL Ramp Rate ...", "CL to OL Enrichment Threshold (MAF)") — open-holes #14 |
 
-Then the traces, in order; each comes out of a batch-4 "not established":
+**What it taught:**
 
-1. **The last FFB piece:** `0x03606C`'s `[798C]` ramp paths with `[79C6]` == 1 / 2 (open-holes #12).
-2. **The closed-throttle timing floor (open-holes #13):** `0x03FBBC` (the `[85D7]`-gated blend with
-   "Base Timing Idle Minimum") and `0x03ED56` (the `[7EC0]` cap load) with their inputs.
-3. **Where the other AFL readers go:** `0x02782C` ((1 + AFL) × table → `[6A00]`/`[6A04]`), `0x071AFA`
-   (`[97B0]`), `0x03CD4A`/`0x03D23A` (`[7D68]` → `[7874]`).
-4. **The order of start-up:** when `0x047C40` (task 10) runs `0x026634` relative to the first
-   `0x0410D4` call — decides whether the timing integrator can ever leave 0.
-5. **Who writes `[415C]`** (copied to `[65F6]`, which re-seeds airflow and load and re-arms the
-   after-start floor) and **who sets `[36BE]` = 0x4055** (the AFL clear on a warm start, via
-   handler `0x098FE4`).
-6. **Tier 2 remainder** from `function_census.py --rank 60` after step 0.
+* **"No writer found" is not "no writer".** `[7A44]` was declared constant after four searches; its
+  store goes through a pointer argument (`base − 40` passed in r4). Every writer search here is a
+  lower bound, and the write-ups said so — then drew the conclusion anyway. When a cell matters, keep
+  it "not established" until its readers' behaviour is explained some other way, or trace the
+  functions that load a neighbouring base.
+* **A complete descriptor set names functions for free.** The three most useful clusters of this batch
+  (tip-in, requested torque, idle speed) were invisible until step 0 gave the census all 1,095 records:
+  then their definition-named tables identified them. Join definition data pointers → records →
+  consuming functions BEFORE ranking by size (the table below).
+* **A gate upstream of everything can make a whole table family inert.** Tip-in has eleven definition
+  tables; one byte (`[6254]`) decides whether any of them is ever read into a pulse. Read the gates and
+  their writers before sizing a subsystem's tables — standing rule 2, again.
+* **A stalled run is recoverable.** The journal holds every finished agent's result; a small follow-up
+  workflow with those results embedded finished the missing stages without redoing any.
 
-**Logs that still settle more than a trace** (from batch 3, all still open): the cold-start
-SPECIAL-exit bytes; `0xFFFF73B4` through tip-ins; overrun lifts with `0xFFFF7C9A`, `0xFFFF8028`,
-`0xFFFF7F10`, `0xFFFF7EC0` and timing; and `0xFFFF69E6`, `0xFFFF7FF4`, `0xFFFF7FBC` on any drive.
+## Batch 6 — next
+
+Chosen by definition tables → consuming function (the join above), tuning value first:
+
+| # | cluster | entries | why |
+|---|---|---|---|
+| 1 | **Boost control** | `0x013D58` (506; "Initial/Max Wastegate Duty_" and their compensations), `0x013B98` (153; "Turbo Dynamics Proportional / Integral"), `0x013B00` (13), `0x03BD38` (67; "Boost Limit (Fuel Cut)_") | the most-edited tables in the tune; `0x0139F0` (target boost) is already decoded |
+| 2 | **AVCS** | `0x062C42` (248; "Intake Cam Advance Angle Cruise / Non-Cruise (AVCS)") and its consumers | tuned tables; the old `avcs_control` label was wrong (item 112), so nothing of AVCS is decoded |
+| 3 | **The timing sum in full** | `0x03F368` (761, 27%) and `0x04004A` (215, 46%; "Base Timing Primary Cruise / Non-Cruise") | every timing term of items 104-122 meets here; the clamp order matters for logs |
+| 4 | **The tip-in gate** (open-holes #15) | writers of `[2170]` / `[62A8]` / `[65A9]`: `0x01F148`, `0x01EBE0`, `0x01EC2A`, `0x01ED6C`, `0x055F62` | decides whether tip-in is live; take the log first |
+| 5 | **Throttle plate control** | `0x050222` (535, 8 records, GBR `0xFFFF87EC`), `0x0BDD9C` (943, 23%) | below the requested-torque maps of item 120; `docs/pedal-throttle.md` is unverified |
+| 6 | `0x077FA0` | 209 instructions, **32 records** | most table-dense function left |
+| 7 | `0x01AF24` (844, GBR `0xFFFF6130`), `0x01991A` (442, GBR `0xFFFF6078`) | 11 records between them | the largest table-reading functions left below `0x020000` |
+| 8 | Requested-torque follow-ups | `0x023762` (how `[679C]` is formed during the rise ramp), the reader of `[5D28]` | item 120's two not-established points |
+
+**Logs that still settle more than a trace:** `0xFFFF6254` (+ `0xFFFF2170`, `0xFFFF972C`/`972D`) on a
+normal drive (is tip-in live? #15); `0xFFFF73B4` beside FFB through tip-ins (#12); a cold start with
+`0xFFFF8E7E`, `0xFFFF8E66`, `0xFFFF8E65`, `0xFFFF8E68` (#9); `0xFFFF69E6`, `0xFFFF7FF4`, `0xFFFF7FBC`
+from key-on; and `0xFFFF7D68` (is AFC's slow path ever non-zero?).
 
 Run it as a FRESH workflow with these targets.
 

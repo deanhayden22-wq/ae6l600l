@@ -5,6 +5,20 @@ Captured 2026-05-04. Full disassembly in
 `disassembly/analysis/tau_alpha_analysis.txt` (437 lines). This page is
 the navigation layer + tuning-relevant summary.
 
+> **Corrected 2026-11-29 — corrections items 120, 121. Read these before anything below.**
+> * **Tip-in enrichment is decoded** (`disassembly/analysis/tipin_enrichment_trace.txt`): `0x03A684`
+>   hands extra injector time straight to the injector driver — a pulse of its own on an idle channel, a
+>   longer pulse on one that is injecting. It is not in the FFB sum or the pulse-width formula. Trigger:
+>   throttle PLATE change over two task-9 passes ≥ 0.85; amount: "Throttle Tip-in Enrichment B" × RPM ×
+>   boost-error × "Compensation C (ECT)"; the A tables are never read. No pulse while byte `0xFFFF6254`
+>   != 0 — and whether that byte ever clears on the car is open (`docs/open-holes.md` #15).
+> * **`0x37186` is not a "transient compensation dispatcher"** and `0x371E6` is not a "final
+>   enrichment": `0x0371E6` writes the fuel addend `[0xFFFF7A44]` = 100·`[7D68]`·`[7A48]`, a slow term
+>   driven by AFC through `[7D68]` (it looks like evaporative-purge compensation; not proven), with no
+>   pedal or throttle input. The call tree and section headings below that say otherwise are superseded.
+> * The transient term of the FFB sum is `[0xFFFF73B4]` (`0x030C38`, corrections item 111), whose gain
+>   includes "Tau Input A Rising Load Activation".
+>
 > **Corrected 2026-10-11 — corrections item 100, rev 20.19c.** `0x3BB6C` is the
 > **speed limiter (fuel cut)**, not tip-in enrichment, and `0x3735A` / `0x3740C`
 > are not the tau table handlers. The sections below are rewritten or flagged
