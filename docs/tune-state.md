@@ -975,6 +975,16 @@ Verified diff 19c -> 19e: **457 bytes / 65 runs**, checksum valid, every changed
 - One shift-class FBKC -1.4. IAM 1.0. FLKC and AFL reset by the flash.
 - **Untested: 18 psi target, WGDC, 6400 limit removal, FLKC axis.**
 
+### Owner notes after batch 6 (2026-11-29)
+
+- **The 80 % wastegate duty cap is intentional.** "Max Wastegate Duty Limit Post-Compensation" (`0x014004`,
+  90 -> 80) goes with the wastegate frequency change ("Wastegate Duty Cycle Frequency" `0x0C009E`, 16375 -> 10000
+  counts). Item 126's "Max Wastegate Duty cells above 80 act as 80" still describes the code; it is a choice,
+  not a finding to fix.
+- **The Cruise / Non-Cruise knock-advance RPM axis mismatch (item 128) is fixed by the owner** in the next rev.
+  Not yet in a bin in `rom/`: when that bin arrives, confirm the two "Knock Correction Advance Max" records
+  share one RPM axis.
+
 ## Baseline log
 
 `logs/4-25/4-25 full.csv` — 131,516 samples, ~33.8% pass cruise filter
