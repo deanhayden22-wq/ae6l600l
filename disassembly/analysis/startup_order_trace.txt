@@ -1,0 +1,2287 @@
+START-UP ORDER -- CAN TASK FUNCTION 0x04AA58 (AND 0x0410D4) RUN BEFORE THE INIT 0x047C40 HAS SET BYTE 0xFFFF69E6?
+BLIND TRACE FROM BYTES OF TASK 10 (0x00DF14), TASK 6'S ENTRY (0x00E4BA), THE EVENT / TICK / POSITION CHAINS; CONTRACT CHECKED BY EMULATION
+================================================================================================================
+
+Date           2026-11-28
+Reference bin  rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+               Every code range and table decoded below is byte-identical in all 20 1 MB images under rom/ (stock and
+               20.19e included; emu pass Z).  Nothing below is rev-dependent.
+Method         Dumped blind with scripts/mapping/fn_dump.py and read from the bytes alone; then executed in scripts/sh2e_emu.py
+               (extended with an interrupt-mask field, ldc sr and rte): scripts/trace/emu_startup_order.py, passes A..J and Z, exit 0.
+EVIDENCE CLASS bytes + emulated for task 10's call order and SR writes (stubbed, pass B, AND run with every callee real from the
+               kernel start, pass J -- two input states), the call order of 0x047C40 / 0x049CF0 / 0x04AA58, the
+               REAL kernel (start, event posts, interrupt entry and exit through the vector stubs, termination, dispatch), the
+               tick chain 0x010D10 / 0x010D58, the position routine 0x00773A and its sync-lost side 0x007716 / 0x007034, the
+               argument FIFO, task 6's entry, the latch at the
+               first 0x040918 call, and the register writes of 0x00AE1C / 0x00AE50 / 0x00AE70 / 0x010C9C / 0x010CC0.
+               Bytes only (static) for the uniqueness of references and the closure of what the init calls.
+               NOT emulated: interrupt ACCEPTANCE (the test builds the exception frame by hand).  Hardware rules used -- an
+               interrupt is accepted only if its priority is above SR.I; which source owns which priority field and vector --
+               are the manufacturer's, as cited in poweron_state_trace.txt (verified) or, where marked, recalled and not
+               re-checked.  Physical identities: NOT established for any cell here.
+Context used   (verified, read from the start) poweron_state_trace.txt, revlim_freeze_gate_trace.txt, rtos_core_trace.txt,
+               timing_bound_040AF6_trace.txt (and through it E13 of timing_0410D4_0415B8_trace.txt).  Nothing else was opened
+               before the section COMPARISON WITH EXISTING CLAIMS.
+Displacements are already in bytes.  "Tick" = one entry of the handler of vector 192 (0x00F518).  "KCB" = the kernel block at
+0xFFFF1288 (rtos_core_trace.txt).  "Index" = byte +2 of a ROM task record (the ready-ring number; a higher index runs first).
+"Gate" = byte 0xFFFF8EDC (revlim_freeze_gate_trace.txt).  "Mask" = the I3..I0 field of SR.  Task and event numbers are ids.
+"Position count" = byte 0xFFFF4167, a name for this file only: that it is an angular position is another trace's consumer
+decode (COMPARISON S5), not established here.  "Position input" = whatever requests vector 178 (NOT ESTABLISHED N2).
+
+ANSWER
+  1. NO.  On no start can 0x04AA58 (or 0x0410D4) run before 0x047C40 has returned.
+     a. 0x04AA58 is referenced once in the image: pool long 0x00E62C, loaded at 0x00E4C8 in 0x00E4BA.  0x00E4BA is referenced
+        once: the entry long of ROM task record 6 (0x003FEC).  0x0410D4 is reached only by the bra at 0x040926 in 0x040918,
+        whose one reference is pool long 0x04ADC4 of 0x04AA58 (call 68 of its gate == 0 path, site 0x04AC00).  No bsr / bra
+        word anywhere in the image reaches 0x04AA58, 0x00E4BA or 0x040918.  So both run only as the body of task 6.
+     b. The kernel start queues ids 0 and 10 and nothing else (autostart list 0x004084).  Id 10 has index 4, the top index (ids
+        1 and 5 share it; none is higher), so the first task dispatched is task 10 = 0x00DF14 (emulated from 0x003324).
+     c. Task 10 is 64 unconditional calls and a tail jump to 0x0035A4 (terminate).  Call 53 (0x00E10A) is 0x047C40.
+     d. While task 10 is the running task the kernel cannot leave it: making an id ready marks a switch due only for an index
+        ABOVE the current top (0x003244), the interrupt exit preempts only when the top index is above the running task's
+        (0x002C2E, unsigned >), and the deferred switch needs next id != current id (0x003664).  Emulated on the real kernel,
+        at mask 13 and at mask 0: events 0, 1, 3, 4, 13, 14 posted through 0x00FDB4, 16 entries of vector 192 and 12 of vector
+        178 through their real stubs -- every one returns to task 10 and only queues ids (event 23, which queues worker id 1
+        through 0x00F870, also only queues: id 1 has index 4, not above 10's).  The same post of event 14 with task 0 running
+        does switch to 0x00E4BA (control case), so the result is the index rule, not an artefact.
+     e. Therefore task 6 first runs after task 10 has jumped to 0x0035A4, i.e. after 0x047C40 returned.  On the gate == 0 path
+        0x047C40 has by then called 0x026634 (call 36 of its 263 straight-line calls, site 0x047E7E): bytes 0xFFFF69E4..69E7
+        are 1.  On a non-zero gate 0x047C40 does not call 0x026634, and 0x04AA58 returns at its first test without a call.
+  2. The task cannot even be REQUESTED while 0x047C40 runs.  The mask is 13 from 0x00DF1E to 0x00E150 (the only two SR writes
+     of task 10; the callees reached before 0x026634 write SR only through the save / restore brackets).  From the reset code
+     (0x00AE1C at 0x00FABC) to call 54 (0x00AE70, AFTER 0x047C40) every interrupt priority field is 0 except bits 7..4 of
+     0xFFFFED16 = 14 (0x00AE50, call 1): by the manual (Table 7.4, as cited in poweron_state_trace.txt) the WDT interval timer,
+     vector 224, whose handler 0x00F6E6 reaches no activate / post / queue service (0x002EDC, 0x00F870, 0x003206, 0x00FDB4,
+     0x00DCE4, 0x0035A4) and returns by its own rte at 0x00F758; the kernel bracket 0x00317C / 0x003190 is in its closure only on
+     the boot-watchdog EXPIRY path (0x010AEE..0x010B20), which ends in jmp 0x00FBA4 and never returns.  Run with every callee
+     real (pass J, two input states), the mask never goes below 13 between 0x00DF1E and 0x00E150, the only kernel-service calls
+     are 0x00FDB4 with events 16 / 18 / 17, and the only writes to 0xFFFF69E4..69E7 in all of task 10 are the four of
+     0x026634.  0x00AE70 then writes fields {0, 9, 11, 13, 14}; the one 14 is
+     the same field, so every other source stays at or below the mask until 0x00E150.  The tick timer is stopped at call 3
+     (0x010C9C) and started at call 61 (0x010CC0).  So the first tick and the first position interrupt are taken at the
+     earliest after 0x00E150, a few instructions before task 10 ends; what they queue runs after task 10, in index order
+     (emulated).
+  3. WHAT ACTIVATES EACH TASK FUNCTION (bytes; emulated passes E, F)
+;   function  runs as                                   activated by                                  first / period
+;   0x04907C  call 6 of task 9 (entry 0x00E448, index 2)  event 3 -> 0x00FF1E -> 0x002EDC(9), posted at     every 8 ticks: ticks 5, 13, 21, ..
+;                                                         0x010D46 when (tick count & 7) == 5
+;   0x049CF0  tail of 0x00E54E = handler of event 7,      event 7 posted at 0x010D9E by task 12's body      every 4th pass of task 12 = 32 ticks:
+;             called inside task 12 (entry 0x00E4E6,      0x010D58 when the lowest set bit of its pass      passes 2, 6, 10, .. = ticks 13, 45, 77, ..
+;             index 1)                                    count is bit 1; task 12 = event 4 -> 0x00FF50 ->
+;                                                         0x002EDC(12), posted at 0x010D4C on the ticks of
+;                                                         event 3
+;   0x04A03E  tail of 0x00E55C = handler of event 8       lowest set bit of the pass count is bit 2         every 8th pass = 64 ticks: ticks 29, 93, ..
+;   0x04A94C  last call of task 5 (entry 0x00E486,        event 13 -> 0x00FF82 -> 0x002EDC(5), posted at    once per call of 0x00773A while byte
+;             index 4)                                    0x0077FE / 0x00784C in 0x00773A                   0xFFFF4166 == 1 (+1 in a catch-up call); not on the tick
+;   0x04AA58  call 3 of task 6 (entry 0x00E4BA, index 2)  event 14 -> 0x00FFBE -> 0x002EDC(6), posted at    counts 0, 6, 12, 18 of the 24-count byte
+;             with r4 = the event's argument 0..3         0x0071BA (0x0071A8, tail of 0x00773A)             0xFFFF4167: one per 6 calls; not on the tick
+     The two "per call" rates hold while byte [4166] == 1 with no pending position [0xFFFF4198] and no refused activation.  A
+     one-count catch-up posts TWO events 13 in one call and NO event 14 for the skipped count (s = 1, c = 5, p = 7 -> (13, 6),
+     (13, 7)); a resync (d > 1) sets the count to p and can skip or repeat a count of 0 / 6 / 12 / 18; an activation refused
+     by the budget of 2 loses its argument.  So the 6-call spacing and the 0, 1, 2, 3 rotation are steady-state only (pass F,
+     D6).  After every reset [4166] is 0 (call 31 of task 10 stores it, 0x007074): nothing is posted until a pending position
+     first syncs the count (event 23, then 13 and maybe 14 in the same call).
+     0x00773A is reached only from the handler of vector 178 (0x00F320 -> 0x007110 -> 0x007368 -> tail branch 0x0073E8).  A
+     tick is 2500 counts of the timer at 0xFFFFF71A / 0xFFFFF71C; by the manual's clock-select that is 20000 / Pphi seconds,
+     1.000 ms at Pphi = 20 MHz.  Pphi is not in the ROM; the ROM agrees with 1 ms where it can: 0x0204F8, called once per
+     0x049CF0 pass (32 ticks), integrates with the step 32 / 1000.  So, at 1 ms: 0x04907C every 8 ms, 0x049CF0 every 32 ms,
+     0x04A03E every 64 ms; 0x04AA58 and 0x04A94C are not on the tick at all -- they follow the vector-178 input.
+  4. WHEN 0x026698 FIRST RUNS RELATIVE TO THE FIRST 0x0410D4 CALL: the bytes do not order them.  0x026698 is on the tick clock
+     (call 14 of 0x049CF0's gate == 0 path, through 0x026642: ticks 13, 45, ..).  0x0410D4 is on the vector-178 input (event
+     14).  If no event 14 arrives in the first 13 ticks after the tick timer starts, 0x026698 runs first -- and keeps running
+     every 32 ticks until one does.  That is the only thing here that depends on interrupt timing, together with how many
+     early ticks and vector-178 events are already queued when task 10 ends.
+  5. BOTTOM LINE.  At the first 0x0410D4 call byte 0xFFFF69E6 is 1 unless a 0x026698 pass has cleared it in between; it is
+     never still at its reset 0 (on the gate == 0 path).  0x026698 clears it at the first 0x049CF0 pass at which float
+     [0xFFFF6350] > 70.0 or NOT (lut(0x0AAF5C, [0xFFFF6354]) > [0xFFFF63D4]) (timing_bound_040AF6_trace.txt, verified).
+     [63D4] is 0 after every reset; its one found writer, 0x0204F8 (call 4 of the same 0x049CF0 pass, through 0x01FE34), adds
+     [0xFFFF63CC] * 32 / 1000 per pass while byte [0xFFFF726C] != 1 and byte [0xFFFF7C68] != 1; the table's smallest value is 210.
+       * Start with [6350] <= 70.0 and the [63CC] sum below the table value: [69E6] is still 1 at the first 0x0410D4 call, the
+         latch byte 0xFFFF7FF4 is NOT set at that call (emulated: 0x026634, then 0x040918 on reset-zero RAM -> [7FF4] = 0), and
+         the integrator can rise for as long as [69E6] stays 1 and the other up-conditions of the timing trace hold.
+       * Start with [6350] > 70.0 at any 0x049CF0 pass before the first event 14: [69E6] is 0 at the first 0x0410D4 call and
+         the latch trips at that call (emulated: [7FF4] = 1): the integrator is 0 until the next reset.
+     So on a normal cold start the latch does NOT trip at once.  [6350] / [6354] are x values of definition axes named
+     "Coolant Temperature" (timing_bound_040AF6_trace.txt ANSWER 2; not re-derived here).  What [63CC] is -- hence how long
+     after a cold start [69E6] stays 1 -- is NOT established here (an existing identity is quoted under COMPARISON, C5), nor
+     is anything about the car's actual values: log bytes 0xFFFF69E6 / 0xFFFF7FF4 and float 0xFFFF7FBC from key-on.
+
+ROM TABLES READ (emu pass A asserts every value)
+;   ROM task records 0x003F84 + 16 * id: {byte +0 = 4, +1 = 0, +2 = INDEX, +3 = 0, long +4 = RAM record, long +8 = ENTRY, byte +12 = BUDGET}
+;   id  record    index  RAM record   entry     budget  autostart  body
+;    0  0x003F84    0    0xFFFF11C8   0x00E1B0    1       yes      endless loop (task 0)
+;    1  0x003F94    4    0xFFFF11D0   0x00DD52    2       no       queued-request worker
+;    2  0x003FA4    3    0xFFFF11D8   0x00DDAC    2       no       queued-request worker
+;    3  0x003FB4    2    0xFFFF11E0   0x00DE38    2       no       queued-request worker
+;    4  0x003FC4    1    0xFFFF11E8   0x00DE92    2       no       queued-request worker
+;    5  0x003FD4    4    0xFFFF11F0   0x00E486    2       no       .. 0x04A94C(arg) ; activated by event 13
+;    6  0x003FE4    2    0xFFFF11F8   0x00E4BA    2       no       0x04AA58(arg) .. ; activated by event 14
+;    7  0x003FF4    3    0xFFFF1200   0x00E2FC    2       no       activated by event 0 (every tick)
+;    8  0x004004    2    0xFFFF1208   0x00E3B2    2       no       activated by event 1
+;    9  0x004014    2    0xFFFF1210   0x00E448    2       no       .. 0x04907C .. ; activated by event 3
+;   10  0x004024    4    0xFFFF1218   0x00DF14    1       yes      the init task (this file)
+;   11  0x004034    2    0xFFFF1220   0x00E3E4    2       no       jmp 0x0035A4 only ; event 2, never posted
+;   12  0x004044    1    0xFFFF1228   0x00E4E6    2       no       0x010D58 ; activated by event 4
+;   autostart: count word 0x00408C = 2, list 0x004084 = {0, 10}.  Top index: byte 0x004054 = 4.  Budget = RAM record byte +3 after
+;   0x00382C (0x00385C / 0x00385E): 0x002EDC refuses an id whose budget is 0, takes 1 per activation; 0x0035A4 gives 1 back.
+;   event table 0x011BD4 (ids 0..14, called by 0x00FDB4 with r4 = the argument):
+;     0 0x00FE5C -> 0x002EDC(7)     1 0x00FE8E -> 0x002EDC(8)     2 0x00FEEC -> 0x002EDC(11)    3 0x00FF1E -> 0x002EDC(9)
+;     4 0x00FF50 -> 0x002EDC(12)    5 0x00E52E -> 0x049A7A        6 0x00E534 -> .. 0x049BA4 ..  7 0x00E54E -> 0x005798, 0x049CF0
+;     8 0x00E55C -> .. 0x04A03E     9 0x00E576 -> .. 0x04A420    10 0x00E590 -> 0x04A674       11 0x00E596 -> 0x04A6C6
+;    12 0x00E59C -> 0x04A6FA       13 0x00FF82 -> 0x002EDC(5) + FIFO 0                         14 0x00FFBE -> 0x002EDC(6) + FIFO 1
+;   vectors (VBR 0x000FFC50): 178 -> stub 0x00282C -> handler 0x00F320;  192 -> stub 0x00288C -> handler 0x00F518;
+;   184 / 186 / 224 -> 0x00F3F2 / 0x00F460 / 0x00F6E6 directly (the only vectors 64..231 that bypass the kernel stubs)
+;   table 0x0119B8 (24 bytes, argument of event 14 by count):  00 FF FF FF FF FF 01 FF FF FF FF FF 02 FF FF FF FF FF 03 FF FF FF FF FF
+;   table 0x0119D0 (24 bytes):                                 00 01 00 00 00 00 00 01 00 00 00 00 00 01 00 00 00 00 00 01 00 00 00 00
+
+==== FUNCTION 0x00DF14 .. 0x00E15E (206 instructions, 0 callers: the entry long of ROM task record 10, 0x00402C) ====
+CONTRACT
+  Runs once per kernel start, first of all tasks, entered with SR = 0.  No argument.  No conditional branch: the same 64 calls on
+  every run, then a tail jump to 0x0035A4 (terminate).  Its own SR writes are two:
+    0x00DF1E  mask := 13 (SR = (SR & 0xFF0F) | 0xD0), before the first call
+    0x00E150  mask := 0  (SR = SR & 0xFF0F), after call 63
+  so calls 1..63 run at mask 13 (unless a callee changes it and does not restore it; pass I under EVIDENCE) and call 64 and
+  the exit at mask 0.
+  Order of the calls that matter here (site, target):
+;    call  1  0x00DF22  0x00AE50   word 0xFFFFED16 := (old & 0xFF0F) | 0x00E0: one priority field := 14 (listed below)
+;    call  2  0x00DF28  0x0100E4   bytes 5B8D / 5B8C / 5B8B / 5B88 := 0 (revlim_freeze_gate_trace.txt)
+;    call  3  0x00DF2E  0x010C9C   tick timer STOPPED (bit 1 of 0xFFFFF710 cleared), compare value 2499, counter 0 (listed below)
+;    call 17  0x00DF80  0x00E51C   -> 0x010124: warm / cold decision; posts event 16 or 18, handled synchronously (revlim trace)
+;    call 51  0x00E0FE  0x0108DA(1)  boot-watchdog phase byte 0xFFFF0008 := 1 (poweron_state_trace.txt)
+;    call 52  0x00E104  0x010198   event 17 (-> 0x048732, synchronously) and marker := 0xAA55 when byte 5B8D == 1 (revlim trace)
+;    call 53  0x00E10A  0x047C40   THE INIT ROUTINE (next section)
+;    call 54  0x00E110  0x00AE70   timer status words cleared, the twelve priority words 0xFFFFED00..16 written (listed below)
+;    calls 55..60       0x005598, 0x00640A, 0x00804C, 0x00C694, 0x005B0A, 0x00C148   (write timer registers 0xFFFFF4xx..F7xx inside
+;                                   0xE0 sections; not decoded further here)
+;    call 61  0x00E13A  0x010CC0   tick timer STARTED (bit 1 of 0xFFFFF710 set) (listed below)
+;    call 62  0x00E140  0x010950   word 0xFFFFEC10 := 0xA500 | (byte & 0xDF): TCSR with TME cleared = the boot watchdog stops
+;                                   (register meaning: poweron_state_trace.txt)
+;    call 63  0x00E146  0x0108DA(2)  phase byte 0xFFFF0008 := 2
+;             0x00E150             mask := 0
+;    call 64  0x00E154  0x00FBBA(1)  byte 0xFFFF5B6C := 1
+;             0x00E15A  jmp 0x0035A4   terminate: budget back, head id taken off ring 4, dispatch the next ready id
+MECHANISM
+  save PR; mask := 13; call 1 .. call 44; bra over the literal pool (0x00E026 -> 0x00E0D8); call 45 .. call 63; mask := 0;
+  call 64; restore PR; jmp 0x0035A4.
+  Edge cases: none in this function -- there is no test.  A callee that does not return (0x047C40 -> 0x00FACA, the shutdown loop;
+  the trap 0x00E774; a boot-watchdog expiry in the vector-224 handler) ends the start: no task other than 10 ever runs.
+EVIDENCE
+  0x00DF16..0x00DF1E: stc sr,r0 / and 0xFF0F / or #208 / ldc r0,sr.  0x00E14A..0x00E150: stc / and 0xFF0F / ldc.  The literal
+  0xFF0F is an AND mask (fn_dump's "PERIPH" tag on it is its address classifier and means nothing here).
+  emulated: pass B -- the function run with every callee stubbed: the 64 targets in order, r4 at calls 51 / 63 / 64 = 1 / 2 / 1,
+  SR mask 13 at calls 1..63 and 0 at call 64 and at the exit, SR write log exactly [(0x00DF1E, 0x0D0), (0x00E150, 0x000)], the run
+  stops at 0x0035A4; static: no bt / bf in 0x00DF14..0x00E02A or 0x00E0D8..0x00E15E.  Pass H runs calls 1, 3, 54 and 61.
+  Pass I (static, a LOWER BOUND -- census callee lists, with 7 functions holding indirect transfers the census could not
+  resolve: 0x00300E, 0x0035FC, 0x003BF4, 0x022760, 0x0753C8, 0x094D44, 0x0BE830): the 604 functions reachable from calls 1..52,
+  from the 39 calls of 0x047C40 before 0x026634 and from the handlers of events 16 / 17 / 18 (624 when the 14 bra / bt / bf
+  edges the census lists omit are added) contain no call of 0x002EDC (activate), 0x00F870, 0x003206, 0x0035A4, any task
+  function named in the brief, 0x010CC0 or 0x00AE70.  They call 0x00FDB4 in 0x010124 and 0x010198 -- and, by the omitted edge
+  0x007716 -> 0x00718A (bra 0x007732), in 0x00718A: event 23, whose row reaches 0x00F870 -> 0x002EDC(1).  So "no activation
+  is reachable" is NOT a static fact; that post needs byte [4166] == 1 at 0x007728, and call 31 (0x007034) stores 0 there at
+  0x007074 immediately before its bsr 0x007716 (pass F, J); even taken it would only queue id 1 (index 4; pass D2).  The only
+  words in the closure that decode as ldc Rn,sr / rte are in 0x00317C, 0x003190 (and the switch path behind it, 0x003664 ->
+  0x003440 -> 0x0034B4 -> 0x0035FC -> 0x003820, taken only when the mask being restored is 0 and cur != next), 0x00E6C4 /
+  0x00E6E4 and 0x0BE81C / 0x0BE82C -- all of which put back the mask they found.
+  Pass J (two input states, every callee real from the kernel start 0x003324(0), RAM zero / marker word [0xFFFF2000] = 0xAA55;
+  on-chip register reads 0 except that a register re-read in a tight loop is inverted to end the wait; 0x006BC4(17) = 2;
+  0x0BEAB8 skipped): mask 13 at 0x00DF1E, every later value 13 or 14, 0 at 0x00E150; 0x00FDB4 entered with events (16,) 18,
+  17 only; 0x002EDC, 0x00F870, 0x003206, 0x003440, 0x00718A never entered; 0x007716 entered once (call 31) with [4166] = 0;
+  writes to 0xFFFF69E4..69E7: the four of 0x026634 only.  Not a proof over all inputs.
+LISTING
+00DF14: 4F22  sts.l pr,@-r15
+00DF16: 0002  stc sr,r0                       ; r0 = SR
+00DF18: 9387  mov.w @(0x00E02A),r3          ; = 0xFF0F (-241) -> 0xFFFFFF0F PERIPH | r3 = 0xFFFFFF0F: an AND mask, not an address
+00DF1A: 2039  and r3,r0                       ; clear I3..I0
+00DF1C: CBD0  or #208,r0                      ; I3..I0 = 0xD
+00DF1E: 400E  ldc r0,sr                       ; SR := (SR & 0xFF0F) | 0xD0: mask 13.  First SR write of task 10
+00DF20: D242  mov.l @(0x00E02C),r2          ; = 0x0000AE50 ROM
+00DF22: 420B  jsr @r2                       ; -> 0x00AE50 | call 1: one priority field := 14 (FUNCTION 0x00AE50 below)
+00DF24: 0009  nop
+00DF26: D142  mov.l @(0x00E030),r1          ; = 0x000100E4 ROM
+00DF28: 410B  jsr @r1                       ; -> 0x0100E4 | call 2: bytes 5B8D / 5B8C / 5B8B / 5B88 := 0
+00DF2A: 0009  nop
+00DF2C: D241  mov.l @(0x00E034),r2          ; = 0x00010C9C ROM
+00DF2E: 420B  jsr @r2                       ; -> 0x010C9C | call 3: tick timer stopped and configured (FUNCTION 0x010C9C below)
+00DF30: 0009  nop
+00DF32: D141  mov.l @(0x00E038),r1          ; = 0x0000FE58 ROM
+00DF34: 410B  jsr @r1                       ; -> 0x00FE58 | call 4: a bare rts
+00DF36: 0009  nop
+00DF38: D240  mov.l @(0x00E03C),r2          ; = 0x00010962 ROM
+00DF3A: 420B  jsr @r2                       ; -> 0x010962 | call 5
+00DF3C: 0009  nop
+00DF3E: D140  mov.l @(0x00E040),r1          ; = 0x0000F86C ROM
+00DF40: 410B  jsr @r1                       ; -> 0x00F86C | call 6
+00DF42: 0009  nop
+00DF44: D23F  mov.l @(0x00E044),r2          ; = 0x0000FC7E ROM
+00DF46: 420B  jsr @r2                       ; -> 0x00FC7E | call 7
+00DF48: 0009  nop
+00DF4A: D13F  mov.l @(0x00E048),r1          ; = 0x00006CD0 ROM
+00DF4C: 410B  jsr @r1                       ; -> 0x006CD0 | call 8
+00DF4E: 0009  nop
+00DF50: D23E  mov.l @(0x00E04C),r2          ; = 0x000040D4 ROM
+00DF52: 420B  jsr @r2                       ; -> 0x0040D4 | call 9
+00DF54: 0009  nop
+00DF56: D13E  mov.l @(0x00E050),r1          ; = 0x0000CF58 ROM
+00DF58: 410B  jsr @r1                       ; -> 0x00CF58 | call 10
+00DF5A: 0009  nop
+00DF5C: D23D  mov.l @(0x00E054),r2          ; = 0x0000C76C ROM
+00DF5E: 420B  jsr @r2                       ; -> 0x00C76C | call 11
+00DF60: 0009  nop
+00DF62: D13D  mov.l @(0x00E058),r1          ; = 0x00006624 ROM
+00DF64: 410B  jsr @r1                       ; -> 0x006624 | call 12
+00DF66: 0009  nop
+00DF68: D23C  mov.l @(0x00E05C),r2          ; = 0x00006704 ROM
+00DF6A: 420B  jsr @r2                       ; -> 0x006704 | call 13
+00DF6C: 0009  nop
+00DF6E: D13C  mov.l @(0x00E060),r1          ; = 0x0000CB08 ROM
+00DF70: 410B  jsr @r1                       ; -> 0x00CB08 | call 14
+00DF72: 0009  nop
+00DF74: D23B  mov.l @(0x00E064),r2          ; = 0x0000C9CC ROM
+00DF76: 420B  jsr @r2                       ; -> 0x00C9CC | call 15
+00DF78: 0009  nop
+00DF7A: D13B  mov.l @(0x00E068),r1          ; = 0x00005A18 ROM
+00DF7C: 410B  jsr @r1                       ; -> 0x005A18 | call 16
+00DF7E: 0009  nop
+00DF80: B2CC  bsr 0x00E51C                    ; call 17: -> 0x010124 (events 16 / 18, handled synchronously), then tail 0x047B66
+00DF82: 0009  nop
+00DF84: D139  mov.l @(0x00E06C),r1          ; = 0x00004A2C ROM
+00DF86: 410B  jsr @r1                       ; -> 0x004A2C | call 18
+00DF88: 0009  nop
+00DF8A: D239  mov.l @(0x00E070),r2          ; = 0x00005978 ROM
+00DF8C: 420B  jsr @r2                       ; -> 0x005978 | call 19
+00DF8E: 0009  nop
+00DF90: D138  mov.l @(0x00E074),r1          ; = 0x00005790 ROM
+00DF92: 410B  jsr @r1                       ; -> 0x005790 | call 20
+00DF94: 0009  nop
+00DF96: D238  mov.l @(0x00E078),r2          ; = 0x00005834 ROM
+00DF98: 420B  jsr @r2                       ; -> 0x005834 | call 21
+00DF9A: 0009  nop
+00DF9C: D137  mov.l @(0x00E07C),r1          ; = 0x00006584 ROM
+00DF9E: 410B  jsr @r1                       ; -> 0x006584 | call 22
+00DFA0: 0009  nop
+00DFA2: D237  mov.l @(0x00E080),r2          ; = 0x0000A594 ROM
+00DFA4: 420B  jsr @r2                       ; -> 0x00A594 | call 23
+00DFA6: 0009  nop
+00DFA8: D136  mov.l @(0x00E084),r1          ; = 0x0000C5FC ROM
+00DFAA: 410B  jsr @r1                       ; -> 0x00C5FC | call 24
+00DFAC: 0009  nop
+00DFAE: D236  mov.l @(0x00E088),r2          ; = 0x0000D64C ROM
+00DFB0: 420B  jsr @r2                       ; -> 0x00D64C | call 25
+00DFB2: 0009  nop
+00DFB4: D135  mov.l @(0x00E08C),r1          ; = 0x0000D4EC ROM
+00DFB6: 410B  jsr @r1                       ; -> 0x00D4EC | call 26
+00DFB8: 0009  nop
+00DFBA: D235  mov.l @(0x00E090),r2          ; = 0x000081C0 ROM
+00DFBC: 420B  jsr @r2                       ; -> 0x0081C0 | call 27
+00DFBE: 0009  nop
+00DFC0: D134  mov.l @(0x00E094),r1          ; = 0x00008124 ROM
+00DFC2: 410B  jsr @r1                       ; -> 0x008124 | call 28
+00DFC4: 0009  nop
+00DFC6: D234  mov.l @(0x00E098),r2          ; = 0x000056EC ROM
+00DFC8: 420B  jsr @r2                       ; -> 0x0056EC | call 29
+00DFCA: 0009  nop
+00DFCC: D133  mov.l @(0x00E09C),r1          ; = 0x0000ACF4 ROM
+00DFCE: 410B  jsr @r1                       ; -> 0x00ACF4 | call 30
+00DFD0: 0009  nop
+00DFD2: D233  mov.l @(0x00E0A0),r2          ; = 0x00007034 ROM
+00DFD4: 420B  jsr @r2                       ; -> 0x007034 | call 31
+00DFD6: 0009  nop
+00DFD8: D132  mov.l @(0x00E0A4),r1          ; = 0x00007D02 ROM
+00DFDA: 410B  jsr @r1                       ; -> 0x007D02 | call 32
+00DFDC: 0009  nop
+00DFDE: D232  mov.l @(0x00E0A8),r2          ; = 0x0000A660 ROM
+00DFE0: 420B  jsr @r2                       ; -> 0x00A660 | call 33
+00DFE2: 0009  nop
+00DFE4: D131  mov.l @(0x00E0AC),r1          ; = 0x00004C68 ROM
+00DFE6: 410B  jsr @r1                       ; -> 0x004C68 | call 34
+00DFE8: 0009  nop
+00DFEA: D231  mov.l @(0x00E0B0),r2          ; = 0x0000BADC ROM
+00DFEC: 420B  jsr @r2                       ; -> 0x00BADC | call 35
+00DFEE: 0009  nop
+00DFF0: D130  mov.l @(0x00E0B4),r1          ; = 0x0000BE58 ROM
+00DFF2: 410B  jsr @r1                       ; -> 0x00BE58 | call 36
+00DFF4: 0009  nop
+00DFF6: D230  mov.l @(0x00E0B8),r2          ; = 0x0000D7BC ROM
+00DFF8: 420B  jsr @r2                       ; -> 0x00D7BC | call 37
+00DFFA: 0009  nop
+00DFFC: D12F  mov.l @(0x00E0BC),r1          ; = 0x00009860 ROM
+00DFFE: 410B  jsr @r1                       ; -> 0x009860 | call 38
+00E000: 0009  nop
+00E002: D22F  mov.l @(0x00E0C0),r2          ; = 0x000083B8 ROM
+00E004: 420B  jsr @r2                       ; -> 0x0083B8 | call 39
+00E006: 0009  nop
+00E008: D12E  mov.l @(0x00E0C4),r1          ; = 0x0000C664 ROM
+00E00A: 410B  jsr @r1                       ; -> 0x00C664 | call 40
+00E00C: 0009  nop
+00E00E: D22E  mov.l @(0x00E0C8),r2          ; = 0x0000D140 ROM
+00E010: 420B  jsr @r2                       ; -> 0x00D140 | call 41
+00E012: 0009  nop
+00E014: D12D  mov.l @(0x00E0CC),r1          ; = 0x0000637C ROM
+00E016: 410B  jsr @r1                       ; -> 0x00637C | call 42
+00E018: 0009  nop
+00E01A: D22D  mov.l @(0x00E0D0),r2          ; = 0x000054E4 ROM
+00E01C: 420B  jsr @r2                       ; -> 0x0054E4 | call 43
+00E01E: 0009  nop
+00E020: D12C  mov.l @(0x00E0D4),r1          ; = 0x00007DDA ROM
+00E022: 410B  jsr @r1                       ; -> 0x007DDA | call 44
+00E024: 0009  nop
+00E026: A057  bra 0x00E0D8                    ; skip the literal pool
+00E028: 0009  nop
+00E0D8: D221  mov.l @(0x00E160),r2          ; = 0x00005A80 ROM
+00E0DA: 420B  jsr @r2                       ; -> 0x005A80 | call 45
+00E0DC: 0009  nop
+00E0DE: D121  mov.l @(0x00E164),r1          ; = 0x00007FDC ROM
+00E0E0: 410B  jsr @r1                       ; -> 0x007FDC | call 46
+00E0E2: 0009  nop
+00E0E4: D220  mov.l @(0x00E168),r2          ; = 0x0000BF80 ROM
+00E0E6: 420B  jsr @r2                       ; -> 0x00BF80 | call 47
+00E0E8: 0009  nop
+00E0EA: D120  mov.l @(0x00E16C),r1          ; = 0x0004B4D8 ROM
+00E0EC: 410B  jsr @r1                       ; -> 0x04B4D8 | call 48
+00E0EE: 0009  nop
+00E0F0: D21F  mov.l @(0x00E170),r2          ; = 0x00008BE4 ROM
+00E0F2: 420B  jsr @r2                       ; -> 0x008BE4 | call 49
+00E0F4: 0009  nop
+00E0F6: D11F  mov.l @(0x00E174),r1          ; = 0x000090CC ROM
+00E0F8: 410B  jsr @r1                       ; -> 0x0090CC | call 50
+00E0FA: 0009  nop
+00E0FC: D31E  mov.l @(0x00E178),r3          ; = 0x000108DA ROM
+00E0FE: 430B  jsr @r3                       ; -> 0x0108DA | call 51: 0x0108DA(1)
+00E100: E401  mov #1,r4                       ; delay slot: r4 = 1
+00E102: D21E  mov.l @(0x00E17C),r2          ; = 0x00010198 ROM
+00E104: 420B  jsr @r2                       ; -> 0x010198 | call 52: event 17 when byte 5B8D == 1
+00E106: 0009  nop
+00E108: D31D  mov.l @(0x00E180),r3          ; = 0x00047C40 ROM
+00E10A: 430B  jsr @r3                       ; -> 0x047C40 | call 53: THE INIT ROUTINE.  Mask 13 here; no task but 10 has run yet
+00E10C: 0009  nop
+00E10E: D21D  mov.l @(0x00E184),r2          ; = 0x0000AE70 ROM
+00E110: 420B  jsr @r2                       ; -> 0x00AE70 | call 54: priority words written -- AFTER 0x047C40 (FUNCTION 0x00AE70 below)
+00E112: 0009  nop
+00E114: D31C  mov.l @(0x00E188),r3          ; = 0x00005598 ROM
+00E116: 430B  jsr @r3                       ; -> 0x005598 | call 55
+00E118: 0009  nop
+00E11A: D21C  mov.l @(0x00E18C),r2          ; = 0x0000640A ROM
+00E11C: 420B  jsr @r2                       ; -> 0x00640A | call 56
+00E11E: 0009  nop
+00E120: D31B  mov.l @(0x00E190),r3          ; = 0x0000804C ROM
+00E122: 430B  jsr @r3                       ; -> 0x00804C | call 57
+00E124: 0009  nop
+00E126: D21B  mov.l @(0x00E194),r2          ; = 0x0000C694 ROM
+00E128: 420B  jsr @r2                       ; -> 0x00C694 | call 58
+00E12A: 0009  nop
+00E12C: D31A  mov.l @(0x00E198),r3          ; = 0x00005B0A ROM
+00E12E: 430B  jsr @r3                       ; -> 0x005B0A | call 59
+00E130: 0009  nop
+00E132: D21A  mov.l @(0x00E19C),r2          ; = 0x0000C148 ROM
+00E134: 420B  jsr @r2                       ; -> 0x00C148 | call 60
+00E136: 0009  nop
+00E138: D319  mov.l @(0x00E1A0),r3          ; = 0x00010CC0 ROM
+00E13A: 430B  jsr @r3                       ; -> 0x010CC0 | call 61: tick timer STARTED -- AFTER 0x047C40 (FUNCTION 0x010CC0 below)
+00E13C: 0009  nop
+00E13E: D219  mov.l @(0x00E1A4),r2          ; = 0x00010950 ROM
+00E140: 420B  jsr @r2                       ; -> 0x010950 | call 62: boot watchdog stopped
+00E142: 0009  nop
+00E144: D30C  mov.l @(0x00E178),r3          ; = 0x000108DA ROM
+00E146: 430B  jsr @r3                       ; -> 0x0108DA | call 63: 0x0108DA(2)
+00E148: E402  mov #2,r4                       ; delay slot: r4 = 2
+00E14A: 0002  stc sr,r0                       ; r0 = SR
+00E14C: 9207  mov.w @(0x00E15E),r2          ; = 0xFF0F (-241) -> 0xFFFFFF0F PERIPH | r2 = 0xFFFFFF0F: AND mask
+00E14E: 2029  and r2,r0                       ; clear I3..I0
+00E150: 400E  ldc r0,sr                       ; SR := SR & 0xFF0F: mask 0.  Second and last SR write of task 10
+00E152: D315  mov.l @(0x00E1A8),r3          ; = 0x0000FBBA ROM
+00E154: 430B  jsr @r3                       ; -> 0x00FBBA | call 64: 0x00FBBA(1): byte 0xFFFF5B6C := 1.  Runs at mask 0
+00E156: E401  mov #1,r4                       ; delay slot: r4 = 1
+00E158: D214  mov.l @(0x00E1AC),r2          ; = 0x000035A4 ROM
+00E15A: 422B  jmp @r2                       ; -> 0x0035A4 | TAIL jump: terminate task 10 (0x0035A4: revlim_freeze_gate_trace.txt, rtos_core_trace.txt)
+00E15C: 4F26  lds.l @r15+,pr                  ; delay slot: restore PR
+;   pool 0x00E02A: .word 0xFF0F   (word literal)
+;   pool 0x00E02C: .long 0x0000AE50
+;   pool 0x00E030: .long 0x000100E4
+;   pool 0x00E034: .long 0x00010C9C
+;   pool 0x00E038: .long 0x0000FE58
+;   pool 0x00E03C: .long 0x00010962
+;   pool 0x00E040: .long 0x0000F86C
+;   pool 0x00E044: .long 0x0000FC7E
+;   pool 0x00E048: .long 0x00006CD0
+;   pool 0x00E04C: .long 0x000040D4
+;   pool 0x00E050: .long 0x0000CF58
+;   pool 0x00E054: .long 0x0000C76C
+;   pool 0x00E058: .long 0x00006624
+;   pool 0x00E05C: .long 0x00006704
+;   pool 0x00E060: .long 0x0000CB08
+;   pool 0x00E064: .long 0x0000C9CC
+;   pool 0x00E068: .long 0x00005A18
+;   pool 0x00E06C: .long 0x00004A2C
+;   pool 0x00E070: .long 0x00005978
+;   pool 0x00E074: .long 0x00005790
+;   pool 0x00E078: .long 0x00005834
+;   pool 0x00E07C: .long 0x00006584
+;   pool 0x00E080: .long 0x0000A594
+;   pool 0x00E084: .long 0x0000C5FC
+;   pool 0x00E088: .long 0x0000D64C
+;   pool 0x00E08C: .long 0x0000D4EC
+;   pool 0x00E090: .long 0x000081C0
+;   pool 0x00E094: .long 0x00008124
+;   pool 0x00E098: .long 0x000056EC
+;   pool 0x00E09C: .long 0x0000ACF4
+;   pool 0x00E0A0: .long 0x00007034
+;   pool 0x00E0A4: .long 0x00007D02
+;   pool 0x00E0A8: .long 0x0000A660
+;   pool 0x00E0AC: .long 0x00004C68
+;   pool 0x00E0B0: .long 0x0000BADC
+;   pool 0x00E0B4: .long 0x0000BE58
+;   pool 0x00E0B8: .long 0x0000D7BC
+;   pool 0x00E0BC: .long 0x00009860
+;   pool 0x00E0C0: .long 0x000083B8
+;   pool 0x00E0C4: .long 0x0000C664
+;   pool 0x00E0C8: .long 0x0000D140
+;   pool 0x00E0CC: .long 0x0000637C
+;   pool 0x00E0D0: .long 0x000054E4
+;   pool 0x00E0D4: .long 0x00007DDA
+;   pool 0x00E15E: .word 0xFF0F   (word literal)
+;   pool 0x00E160: .long 0x00005A80
+;   pool 0x00E164: .long 0x00007FDC
+;   pool 0x00E168: .long 0x0000BF80
+;   pool 0x00E16C: .long 0x0004B4D8
+;   pool 0x00E170: .long 0x00008BE4
+;   pool 0x00E174: .long 0x000090CC
+;   pool 0x00E178: .long 0x000108DA
+;   pool 0x00E17C: .long 0x00010198
+;   pool 0x00E180: .long 0x00047C40
+;   pool 0x00E184: .long 0x0000AE70
+;   pool 0x00E188: .long 0x00005598
+;   pool 0x00E18C: .long 0x0000640A
+;   pool 0x00E190: .long 0x0000804C
+;   pool 0x00E194: .long 0x0000C694
+;   pool 0x00E198: .long 0x00005B0A
+;   pool 0x00E19C: .long 0x0000C148
+;   pool 0x00E1A0: .long 0x00010CC0
+;   pool 0x00E1A4: .long 0x00010950
+;   pool 0x00E1A8: .long 0x0000FBBA
+;   pool 0x00E1AC: .long 0x000035A4
+
+==== 0x047C40 .. 0x0486EE (941 instructions, 1 caller: 0x00E10A in task 10) -- excerpts: the paths and the ORDER of calls ====
+CONTRACT (of what is decoded: control flow and call order only; no callee body)
+  Saves word [0xFFFF36BE] at entry; calls 0x006B5A(4, 0, 0), 0x0067DC(its result); bytes [0xFFFF8323], [0xFFFF8324] := 1; calls 0x05AA74.
+  Then, by the gate byte [0xFFFF8EDC]:
+    gate == 0     -> the path at 0x047D40 (below)
+    gate == 0xFF  -> 0x047CA0: 12 calls, then the common exit 0x0486E0
+    other         -> 0x047C78: 6 calls, then the common exit
+  Common exit 0x0486E0: bytes [0xFFFF8324], [0xFFFF8323] := 0; return.
+  gate == 0 path:
+    v = 0x006BC4(17)                                   (an 8-bit read from the external device, revlim trace)
+    if bit 1 of v is CLEAR:  0x0BEAB8(2000) (a 16000-pass delay loop); v = 0x006BC4(17) again
+       if bit 1 is clear again: 0x05CD4A; inside a 0xE0 section 0x006BF0(17, 0x006BC4(17) & 0xFE); 0x00FACA -- which never
+          returns (its loop 0x00FB2C..0x00FBA0 exits only into the endless loop 0x00FBA4).  0x026634 is NOT reached.
+    if the word saved at entry == 0x4055:  bsr 0x048732
+    then 263 calls in a straight line, 0x047DAC .. 0x0486DC (three bra, each over a literal pool, no bt / bf):
+       #36  0x047E7E  0x026634   bytes [0xFFFF69E4..69E7] := 1
+       #63  0x047F28  0x030B68
+       #69  0x047F4C  0x034488
+       #94  0x04814C  0x04092A   (does not write 0xFFFF7FF4 or 0xFFFF7FBC: its stores are GBR 0xFFFF7FD4 + 18..43 and [7FD4])
+       #149 0x048296  0x0594F8
+    0x048732 is not in the list: inside 0x047C40 its only call is the conditional bsr at 0x047DA6, before #1.  Image-wide it
+    has one more reference: long 0x00E644, loaded at 0x00E508 and jumped to at 0x00E50A (0x00E508 = row 2 of table 0x011C10 =
+    the handler of event 17), i.e. it also runs from call 52 of task 10 (0x010198) when byte [0xFFFF5B8D] == 1.
+  0x026634 is therefore called exactly once per run of the gate == 0 path that reaches the list, before 227 other calls of
+  the list; none of the 263 targets is 0x026642 / 0x026698 (the clearing side), which the init does not reach (pass I).
+MECHANISM
+  As the CONTRACT.  Edge cases: gate 0x01 / 0x80 / 0xA5 take the "other" path (the test is "== 0", then "== 0xFF"); the device
+  bit is read up to three times and only two consecutive clear reads lead to 0x00FACA; a clear read followed by a set read
+  goes on to the list after the delay.
+EVIDENCE
+  0x047C6C tst r2,r2: T = (gate == 0); 0x047C6E bt takes 0x047D40 on T = 1.  0x047C74 cmp/eq r6,r2: T = (gate == 0xFF).
+  0x047D46 tst #2,r0: T = (bit 1 clear); movt / xor #1 / tst r0,r0 leave T = (bit 1 clear); 0x047D4E bf goes to 0x047D9C when
+  T = 0, i.e. bit 1 SET.  0x047DA2 cmp/eq r6,r2: T = (saved word == 0x4055); 0x047DA4 bf skips the bsr on T = 0.
+  fn_dump 0x00E508 (3 instructions): the mov.l at 0x00E508 loads 0x00048732 from pool 0x00E644 and the jmp @r3 at 0x00E50A takes
+  it; the long 0x00048732 occurs only at 0x00E644 and no bsr / bra other than 0x047DA6 reaches 0x048732 (pass A).
+  emulated: pass C -- the function run with every callee stubbed and 0x026634 real: gate 0 with word [36BE] = 0 / 0x4055 (the 4
+  prefix calls, 0x048732 only for 0x4055, the 263 list calls in order, the five positions above, byte [69E6] = 1 on return, SR
+  never written by the function itself); device bit clear twice (ends at 0x00FACA after exactly 0x0BEAB8, 0x006BC4, 0x05CD4A,
+  0x0BE81C, 0x006BC4, 0x006BF0, 0x0BE82C; [69E6] = 0); clear then set (the list; [69E6] = 1); gates 0xA5 / 0xFF / 0x01 / 0x80
+  (9 / 15 / 9 / 9 calls, no 0x026634, [69E6] = 0).
+;   the 263 straight-line calls of the gate == 0 path, in order (site of the jsr -> target):
+;     1 047DAC 0x0588FA     2 047DB2 0x04C828     3 047DB8 0x01CB68     4 047DBE 0x01CF0C     5 047DC4 0x026104
+;     6 047DCA 0x0231C2     7 047DD0 0x02272C     8 047DD6 0x022F1C     9 047DDC 0x023270    10 047DE2 0x01D0E0
+;    11 047DE8 0x02262C    12 047DEE 0x02260C    13 047DF4 0x01D26A    14 047DFA 0x02121C    15 047E00 0x03E6A4
+;    16 047E06 0x03E6E0    17 047E0C 0x024CF8    18 047E12 0x01F870    19 047E18 0x022D2C    20 047E1E 0x01FA16
+;    21 047E24 0x01FBF2    22 047E2A 0x01FD16    23 047E30 0x01FDF2    24 047E36 0x0207D4    25 047E3C 0x020678
+;    26 047E42 0x020E6A    27 047E48 0x021D7C    28 047E4E 0x021E96    29 047E54 0x024094    30 047E5A 0x0242C2
+;    31 047E60 0x022F50    32 047E66 0x02527A    33 047E6C 0x025848    34 047E72 0x025C24    35 047E78 0x0263FA
+;    36 047E7E 0x026634    37 047E84 0x022688    38 047E8A 0x02269A    39 047E90 0x0226A2    40 047E96 0x0588F0
+;    41 047E9C 0x013330    42 047EA2 0x09EB62    43 047EA8 0x09DE08    44 047EAE 0x0A6B90    45 047EB4 0x0A9902
+;    46 047EBA 0x0990EA    47 047EC0 0x058A84    48 047EC6 0x09DCCC    49 047ECC 0x09CA10    50 047ED2 0x09CDE0
+;    51 047ED8 0x09CC1C    52 047EDE 0x04C086    53 047EE4 0x04E902    54 047EEA 0x05CE6C    55 047EF8 0x02FF74
+;    56 047EFE 0x0303C0    57 047F04 0x02EF08    58 047F0A 0x03CD00    59 047F10 0x02FA68    60 047F16 0x02FB68
+;    61 047F1C 0x030430    62 047F22 0x030744    63 047F28 0x030B68    64 047F2E 0x033278    65 047F34 0x031600
+;    66 047F3A 0x032AA8    67 047F40 0x031C9C    68 047F46 0x032958    69 047F4C 0x034488    70 047F52 0x0357D0
+;    71 047F58 0x034EC8    72 047F5E 0x036008    73 047F64 0x036A98    74 047F6A 0x036BF4    75 047F70 0x036E60
+;    76 047F76 0x037156    77 047F7C 0x03756C    78 047F82 0x037ABA    79 047F88 0x038158    80 047F8E 0x038D16
+;    81 047F94 0x038E30    82 048104 0x0399EE    83 04810A 0x03A210    84 048110 0x03AB60    85 048116 0x03A5E4
+;    86 04811C 0x03BCCC    87 048122 0x03C374    88 048128 0x03C7D8    89 04812E 0x03EAA8    90 048134 0x03FA8C
+;    91 04813A 0x0402D6    92 048140 0x0403C4    93 048146 0x040478    94 04814C 0x04092A    95 048152 0x0418FC
+;    96 048158 0x041954    97 04815E 0x041EE4    98 048164 0x042E28    99 04816A 0x0432B0   100 048170 0x043FE0
+;   101 048176 0x04421E   102 04817C 0x04427C   103 048182 0x044300   104 048188 0x04590A   105 04818E 0x046158
+;   106 048194 0x04F26C   107 04819A 0x04F574   108 0481A0 0x04FDB8   109 0481A6 0x0500E8   110 0481AC 0x050A24
+;   111 0481B2 0x050A48   112 0481B8 0x050DCC   113 0481BE 0x051AF4   114 0481C4 0x052E62   115 0481CA 0x05305E
+;   116 0481D0 0x05323E   117 0481D6 0x0535B6   118 0481DC 0x0539BE   119 0481E2 0x053BFC   120 0481E8 0x054228
+;   121 0481EE 0x054822   122 0481F4 0x054FC4   123 0481FA 0x055588   124 048200 0x0559F8   125 048206 0x055F18
+;   126 04820C 0x055F58   127 048212 0x056A8C   128 048218 0x055BD4   129 04821E 0x056AEC   130 048224 0x056E78
+;   131 04822A 0x05AA9A   132 048230 0x01328E   133 048236 0x061514   134 04823C 0x061A6A   135 048242 0x061BC8
+;   136 048248 0x061FD4   137 04824E 0x0623EC   138 048254 0x062EEC   139 04825A 0x0633EC   140 048260 0x06081C
+;   141 048266 0x05F89C   142 04826C 0x0601F8   143 048272 0x011EAA   144 048278 0x058AA0   145 04827E 0x060308
+;   146 048284 0x0602FA   147 04828A 0x04B970   148 048290 0x027778   149 048296 0x0594F8   150 04829C 0x05B1F6
+;   151 0482A2 0x05CAD8   152 0482A8 0x07EF4A   153 0482AE 0x07E268   154 0482B4 0x07E26C   155 0482BA 0x071788
+;   156 0482C0 0x0719DC   157 0482C6 0x0664A2   158 0482CC 0x067034   159 0482D2 0x06B410   160 0482D8 0x080ACC
+;   161 0482DE 0x08CF40   162 0482E4 0x08D378   163 0482EA 0x08FA30   164 0482F0 0x07FF40   165 0482F6 0x073164
+;   166 0482FC 0x074A82   167 048302 0x07052C   168 048308 0x070558   169 04830E 0x07F678   170 048314 0x07F680
+;   171 04831A 0x06C6A4   172 048320 0x06C6BE   173 048326 0x06C8CC   174 04832C 0x06C8E6   175 048332 0x06C3B4
+;   176 048338 0x06C3CE   177 04833E 0x086374   178 048344 0x0863C4   179 04834A 0x086394   180 048350 0x087C76
+;   181 048356 0x087D08   182 04835C 0x087C9E   183 048362 0x06E250   184 048502 0x06CDDC   185 048508 0x07F02C
+;   186 04850E 0x08E3E4   187 048514 0x081A64   188 04851A 0x082A9C   189 048520 0x0839F8   190 048526 0x0843AC
+;   191 04852C 0x084A28   192 048532 0x08C31E   193 048538 0x07FADC   194 04853E 0x07FAE4   195 048544 0x029BB4
+;   196 04854A 0x07FC80   197 048550 0x07FC88   198 048556 0x07FC90   199 04855C 0x087EF0   200 048562 0x087EF8
+;   201 048568 0x0827FC   202 04856E 0x082804   203 048574 0x06FC14   204 04857A 0x08608C   205 048580 0x088520
+;   206 048586 0x09068A   207 04858C 0x06E79C   208 048592 0x080530   209 048598 0x06D5B0   210 04859E 0x06E5BC
+;   211 0485A4 0x08DA1C   212 0485AA 0x027C20   213 0485B0 0x07F8C8   214 0485B6 0x029D68   215 0485BC 0x02A428
+;   216 0485C2 0x02BE78   217 0485C8 0x08F304   218 0485CE 0x08F58C   219 0485D4 0x08EFC8   220 0485DA 0x08F80C
+;   221 0485E0 0x07D4B0   222 0485E6 0x091368   223 0485EC 0x0967C8   224 0485F2 0x09710C   225 0485F8 0x08522C
+;   226 0485FE 0x06F504   227 048604 0x07CAF0   228 04860A 0x07CE48   229 048610 0x090090   230 048616 0x07D144
+;   231 04861C 0x096534   232 048622 0x07120C   233 048628 0x02820C   234 04862E 0x05C9B4   235 048634 0x05CA22
+;   236 04863A 0x05D032   237 048640 0x05CF7C   238 048646 0x05E96C   239 04864C 0x03D708   240 048652 0x047018
+;   241 048658 0x01868C   242 04865E 0x018FFE   243 048664 0x0190B0   244 04866A 0x01A090   245 048670 0x01BC34
+;   246 048676 0x01C006   247 04867C 0x016544   248 048682 0x01675C   249 048688 0x0142CC   250 04868E 0x016BE4
+;   251 048694 0x018302   252 04869A 0x017758   253 0486A0 0x017D3C   254 0486A6 0x0BF604   255 0486AC 0x02D718
+;   256 0486B2 0x02E1A2   257 0486B8 0x02D45A   258 0486BE 0x02C078   259 0486C4 0x0587FC   260 0486CA 0x02B1DC
+;   261 0486D0 0x02BDDC   262 0486D6 0x056CB4   263 0486DC 0x04B500
+LISTING (excerpts)
+047C40: 4F22  sts.l pr,@-r15
+047C42: 7FF4  add #-12,r15
+047C44: D229  mov.l @(0x047CEC),r2          ; = 0xFFFF36BE RAM | r2 = 0xFFFF36BE
+047C46: 6021  mov.w @r2,r0                    ; r0 = word [0xFFFF36BE]
+047C48: 81F4  mov.w r0,@(8,r15)               ; saved at @(8,r15) for the test at 0x047D9C
+047C4A: D229  mov.l @(0x047CF0),r2          ; = 0x00006B5A ROM
+047C4C: E600  mov #0,r6
+047C4E: 6563  mov r6,r5
+047C50: 420B  jsr @r2                       ; -> 0x006B5A
+047C52: E404  mov #4,r4                       ; delay slot: r4 = 4 (r5 = r6 = 0)
+047C54: D227  mov.l @(0x047CF4),r2          ; = 0x000067DC ROM
+047C56: 420B  jsr @r2                       ; -> 0x0067DC
+047C58: 6403  mov r0,r4                       ; delay slot: r4 = r0
+047C5A: E001  mov #1,r0
+047C5C: D626  mov.l @(0x047CF8),r6          ; = 0xFFFF8323 RAM
+047C5E: 2600  mov.b r0,@r6                    ; byte [0xFFFF8323] := 1
+047C60: D226  mov.l @(0x047CFC),r2          ; = 0x0005AA74 ROM
+047C62: 420B  jsr @r2                       ; -> 0x05AA74
+047C64: 8061  mov.b r0,@(1,r6)                ; delay slot: byte [0xFFFF8324] := 1
+047C66: D226  mov.l @(0x047D00),r2          ; = 0xFFFF8EDC RAM
+047C68: 6620  mov.b @r2,r6                    ; r6 = gate byte [0xFFFF8EDC]
+047C6A: 626C  extu.b r6,r2
+047C6C: 2228  tst r2,r2                       ; T = (gate == 0)
+047C6E: 8967  bt 0x047D40                     ; T=1: the gate == 0 path at 0x047D40
+047C70: E6FF  mov #-1,r6
+047C72: 666C  extu.b r6,r6
+047C74: 3260  cmp/eq r6,r2                    ; T = (gate == 0xFF)
+047C76: 8913  bt 0x047CA0                     ; T=1: 0x047CA0 (12 calls); T=0 falls into 0x047C78 (6 calls); neither calls 0x026634
+;   ...
+047D40: D697  mov.l @(0x047FA0),r6          ; = 0x00006BC4 ROM
+047D42: 460B  jsr @r6                       ; -> 0x006BC4
+047D44: E411  mov #17,r4                      ; delay slot: r4 = 17
+047D46: C802  tst #2,r0                       ; T = (bit 1 of the byte read is 0)
+047D48: 0029  movt r0                         ; r0 = T
+047D4A: CA01  xor #1,r0                       ; r0 = 1 when bit 1 is SET
+047D4C: 2008  tst r0,r0                       ; T = (bit 1 clear)
+047D4E: 8B25  bf 0x047D9C                     ; T=0 (bit 1 set): on to 0x047D9C.  T=1 falls into the delay and the second read
+047D50: D294  mov.l @(0x047FA4),r2          ; = 0x000BEAB8 ROM
+047D52: 94CF  mov.w @(0x047EF4),r4          ; = 0x07D0 (2000) | r4 = 2000
+047D54: 420B  jsr @r2                       ; -> 0x0BEAB8 | 0x0BEAB8(2000): a counting loop of 8 * 2000 passes (listed below); it does not yield
+047D56: 0009  nop
+047D58: D691  mov.l @(0x047FA0),r6          ; = 0x00006BC4 ROM
+047D5A: 460B  jsr @r6                       ; -> 0x006BC4
+047D5C: E411  mov #17,r4                      ; delay slot: r4 = 17: second read
+047D5E: C802  tst #2,r0
+047D60: 0029  movt r0
+047D62: CA01  xor #1,r0
+047D64: 2008  tst r0,r0
+047D66: 8B19  bf 0x047D9C                     ; T=0 (bit 1 set this time): on to 0x047D9C
+047D68: E201  mov #1,r2
+047D6A: 2F22  mov.l r2,@r15
+047D6C: D28E  mov.l @(0x047FA8),r2          ; = 0x0005CD4A ROM
+047D6E: 420B  jsr @r2                       ; -> 0x05CD4A
+047D70: 64F3  mov r15,r4
+047D72: 64F3  mov r15,r4
+047D74: 7404  add #4,r4
+047D76: D28D  mov.l @(0x047FAC),r2          ; = 0x000BE81C ROM
+047D78: E5E0  mov #-32,r5
+047D7A: 420B  jsr @r2                       ; -> 0x0BE81C | section at 0xE0 (r5 in the delay slot)
+047D7C: 655C  extu.b r5,r5
+047D7E: D688  mov.l @(0x047FA0),r6          ; = 0x00006BC4 ROM
+047D80: 460B  jsr @r6                       ; -> 0x006BC4
+047D82: E411  mov #17,r4                      ; delay slot: r4 = 17: third read
+047D84: E2FE  mov #-2,r2
+047D86: 2029  and r2,r0                       ; value & 0xFE
+047D88: 650C  extu.b r0,r5
+047D8A: D289  mov.l @(0x047FB0),r2          ; = 0x00006BF0 ROM
+047D8C: 420B  jsr @r2                       ; -> 0x006BF0 | 0x006BF0(17, value & 0xFE): the write-back
+047D8E: E411  mov #17,r4
+047D90: D288  mov.l @(0x047FB4),r2          ; = 0x000BE82C ROM
+047D92: 420B  jsr @r2                       ; -> 0x0BE82C
+047D94: 54F1  mov.l @(4,r15),r4
+047D96: D288  mov.l @(0x047FB8),r2          ; = 0x0000FACA ROM
+047D98: 420B  jsr @r2                       ; -> 0x00FACA | 0x00FACA: does not return
+047D9A: 0009  nop
+047D9C: 85F4  mov.w @(8,r15),r0               ; r0 = the word saved at entry
+047D9E: 620D  extu.w r0,r2
+047DA0: 96A9  mov.w @(0x047EF6),r6          ; = 0x4055 (16469) | r6 = 0x4055
+047DA2: 3260  cmp/eq r6,r2                    ; T = (saved word [0xFFFF36BE] == 0x4055)
+047DA4: 8B01  bf 0x047DAA                     ; T=0: skip
+047DA6: B4C4  bsr 0x048732                    ; the only call of 0x048732 in this function
+047DA8: 0009  nop
+047DAA: D284  mov.l @(0x047FBC),r2          ; = 0x000588FA ROM
+047DAC: 420B  jsr @r2                       ; -> 0x0588FA | list call #1
+047DAE: 0009  nop
+;   ...
+047E76: D273  mov.l @(0x048044),r2          ; = 0x000263FA ROM
+047E78: 420B  jsr @r2                       ; -> 0x0263FA | list call #35
+047E7A: 0009  nop
+047E7C: D272  mov.l @(0x048048),r2          ; = 0x00026634 ROM
+047E7E: 420B  jsr @r2                       ; -> 0x026634 | list call #36: bytes [0xFFFF69E4], [69E5], [69E6], [69E7] := 1 (the only literal reference to 0x026634: pool 0x048048)
+047E80: 0009  nop
+047E82: D272  mov.l @(0x04804C),r2          ; = 0x00022688 ROM
+047E84: 420B  jsr @r2                       ; -> 0x022688 | list call #37
+;   ...
+047F26: D263  mov.l @(0x0480B4),r2          ; = 0x00030B68 ROM
+047F28: 420B  jsr @r2                       ; -> 0x030B68 | list call #63
+047F2A: 0009  nop
+;   ...
+047F4A: D260  mov.l @(0x0480CC),r2          ; = 0x00034488 ROM
+047F4C: 420B  jsr @r2                       ; -> 0x034488 | list call #69
+047F4E: 0009  nop
+;   ...
+04814A: D293  mov.l @(0x048398),r2          ; = 0x0004092A ROM
+04814C: 420B  jsr @r2                       ; -> 0x04092A | list call #94
+04814E: 0009  nop
+;   ...
+048294: D277  mov.l @(0x048474),r2          ; = 0x000594F8 ROM
+048296: 420B  jsr @r2                       ; -> 0x0594F8 | list call #149
+048298: 0009  nop
+;   ...
+0486DA: D26B  mov.l @(0x048888),r2          ; = 0x0004B500 ROM
+0486DC: 420B  jsr @r2                       ; -> 0x04B500 | list call #263, the last
+0486DE: 0009  nop
+0486E0: E000  mov #0,r0                       ; common exit (also the target of the two non-zero-gate paths)
+0486E2: D66A  mov.l @(0x04888C),r6          ; = 0xFFFF8323 RAM
+0486E4: 8061  mov.b r0,@(1,r6)                ; byte [0xFFFF8324] := 0
+0486E6: 7F0C  add #12,r15
+0486E8: 4F26  lds.l @r15+,pr
+0486EA: 000B  rts                             ; return to task 10 (0x00E10E)
+0486EC: 2600  mov.b r0,@r6                    ; delay slot: byte [0xFFFF8323] := 0
+;   pool 0x047CEC: .long 0xFFFF36BE
+;   pool 0x047CF0: .long 0x00006B5A
+;   pool 0x047CF4: .long 0x000067DC
+;   pool 0x047CF8: .long 0xFFFF8323
+;   pool 0x047CFC: .long 0x0005AA74
+;   pool 0x047D00: .long 0xFFFF8EDC
+;   pool 0x047EF4: .word 0x07D0   (word literal)
+;   pool 0x047EF6: .word 0x4055   (word literal)
+;   pool 0x047FA0: .long 0x00006BC4
+;   pool 0x047FA4: .long 0x000BEAB8
+;   pool 0x047FA8: .long 0x0005CD4A
+;   pool 0x047FAC: .long 0x000BE81C
+;   pool 0x047FB0: .long 0x00006BF0
+;   pool 0x047FB4: .long 0x000BE82C
+;   pool 0x047FB8: .long 0x0000FACA
+;   pool 0x047FBC: .long 0x000588FA
+;   pool 0x048044: .long 0x000263FA
+;   pool 0x048048: .long 0x00026634
+;   pool 0x04804C: .long 0x00022688
+;   pool 0x0480B4: .long 0x00030B68
+;   pool 0x0480CC: .long 0x00034488
+;   pool 0x048398: .long 0x0004092A
+;   pool 0x048474: .long 0x000594F8
+;   pool 0x048888: .long 0x0004B500
+;   pool 0x04888C: .long 0xFFFF8323
+
+==== FUNCTION 0x00E4BA .. 0x00E4E6 (22 instructions, 0 callers: the entry long of ROM task record 6, 0x003FEC) ====
+CONTRACT
+  The body of task 6 (index 2, budget 2, not autostarted).  One pass per activation:
+    0x010A46(6)                 inside a 0xE0 section: byte [0xFFFF5B90 + 6] -= 1, byte [0xFFFF5B9D + 6] := 0
+    a = 0x00FE22(1)             pop one long from the 2-entry FIFO 1 at 0xFFFF5B7C (pushed by event 14's handler)
+    0x04AA58(r4 = a)            the task function; a = the argument of the event 14 that activated this pass
+    0x009A34(); 0x0085AC(); 0x00D3DC()
+    jmp 0x0035A4                terminate
+  No test, no branch.  It is entered by the dispatcher only (0x003634 loads the entry long of the ROM record), with SR = 0.
+EVIDENCE
+  0x00E4CC (delay slot of the jsr at 0x00E4CA): mov r0,r4 hands the popped long to 0x04AA58.
+  emulated: pass F -- 0x00FFBE(arg) then 0x00E4BA for the sequence post 2, run, post 3, post 0, run, run, post 1, refused 2, run:
+  0x04AA58 receives 2, 3, 0, 1 in that order, the run stops at 0x0035A4, byte [5B90+6] is back at 0.
+  Pass A: the long 0x0000E4BA occurs once in the image (0x003FEC) and 0x0004AA58 once (0x00E62C); no bsr / bra word reaches either.
+LISTING
+00E4BA: 4F22  sts.l pr,@-r15
+00E4BC: D34B  mov.l @(0x00E5EC),r3          ; = 0x00010A46 ROM
+00E4BE: 430B  jsr @r3                       ; -> 0x010A46 | 0x010A46(6)
+00E4C0: E406  mov #6,r4                       ; delay slot: r4 = 6 = this task's id
+00E4C2: D254  mov.l @(0x00E614),r2          ; = 0x0000FE22 ROM
+00E4C4: 420B  jsr @r2                       ; -> 0x00FE22 | r0 = 0x00FE22(1): pop FIFO 1
+00E4C6: E401  mov #1,r4                       ; delay slot: r4 = 1
+00E4C8: D358  mov.l @(0x00E62C),r3          ; = 0x0004AA58 ROM | the only reference to 0x04AA58 in the image
+00E4CA: 430B  jsr @r3                       ; -> 0x04AA58 | THE TASK FUNCTION
+00E4CC: 6403  mov r0,r4                       ; delay slot: r4 = the popped argument
+00E4CE: D258  mov.l @(0x00E630),r2          ; = 0x00009A34 ROM
+00E4D0: 420B  jsr @r2                       ; -> 0x009A34
+00E4D2: 0009  nop
+00E4D4: D357  mov.l @(0x00E634),r3          ; = 0x000085AC ROM
+00E4D6: 430B  jsr @r3                       ; -> 0x0085AC
+00E4D8: 0009  nop
+00E4DA: D257  mov.l @(0x00E638),r2          ; = 0x0000D3DC ROM
+00E4DC: 420B  jsr @r2                       ; -> 0x00D3DC
+00E4DE: 0009  nop
+00E4E0: D34B  mov.l @(0x00E610),r3          ; = 0x000035A4 ROM
+00E4E2: 432B  jmp @r3                       ; -> 0x0035A4 | TAIL jump: terminate
+00E4E4: 4F26  lds.l @r15+,pr                  ; delay slot: restore PR
+;   pool 0x00E5EC: .long 0x00010A46
+;   pool 0x00E610: .long 0x000035A4
+;   pool 0x00E614: .long 0x0000FE22
+;   pool 0x00E62C: .long 0x0004AA58
+;   pool 0x00E630: .long 0x00009A34
+;   pool 0x00E634: .long 0x000085AC
+;   pool 0x00E638: .long 0x0000D3DC
+;   ---- 0x00FE22 .. 0x00FE58 (27 instructions, 2 callers: 0x00E490, 0x00E4C4): pop from FIFO q ----
+;   r0 = long [0xFFFF5B70 + 12 * q + 4 * rd], rd = byte [0xFFFF5B70 + 12 * q + 9]; rd += 1; rd := 0 when rd >= 2
+00FE22: 6743  mov r4,r7
+00FE24: D62A  mov.l @(0x00FED0),r6          ; = 0xFFFF5B70 RAM | r6 = 0xFFFF5B70
+00FE26: 6343  mov r4,r3
+00FE28: 4700  shll r7
+00FE2A: 373C  add r3,r7
+00FE2C: 4708  shll2 r7                        ; r7 = 12 * q
+00FE2E: 6573  mov r7,r5
+00FE30: 356C  add r6,r5                       ; r5 = 0xFFFF5B70 + 12 * q
+00FE32: 6353  mov r5,r3
+00FE34: 8459  mov.b @(9,r5),r0                ; r0 = read index (byte +9)
+00FE36: 640C  extu.b r0,r4
+00FE38: 4408  shll2 r4
+00FE3A: 343C  add r3,r4
+00FE3C: 6442  mov.l @r4,r4                    ; r4 = long [base + 4 * rd]
+00FE3E: 7001  add #1,r0
+00FE40: 8059  mov.b r0,@(9,r5)                ; read index += 1
+00FE42: E302  mov #2,r3
+00FE44: 8459  mov.b @(9,r5),r0
+00FE46: 600C  extu.b r0,r0
+00FE48: 3033  cmp/ge r3,r0                    ; T = (index >= 2)
+00FE4A: 8F03  bf/s 0x00FE54                   ; T=0: keep
+00FE4C: 0009  nop
+00FE4E: 376C  add r6,r7
+00FE50: E000  mov #0,r0
+00FE52: 8079  mov.b r0,@(9,r7)                ; index := 0 (wrap)
+00FE54: 000B  rts
+00FE56: 6043  mov r4,r0                       ; delay slot: r0 = the popped long
+;   pool 0x00FED0: .long 0xFFFF5B70
+;   ---- 0x04AA58 .. 0x04AE6A (330 instructions, 1 caller: 0x00E4CA) -- excerpt: the gate test and the call of 0x040918 ----
+;   gate byte != 0 -> return at once, no call.  gate == 0 -> 98 calls at most and a tail jump; 0x040918 is call 68, unconditional
+;   on that path (emu pass C: r4 = 0..3, gate 0x00 / 0x01 / 0xA5 / 0xFF).  The gate byte is written at most once per reset, inside
+;   call 17 of task 10 -- before 0x047C40 reads it -- and otherwise only kept by the scrub (revlim_freeze_gate_trace.txt).
+04AA58: 4F22  sts.l pr,@-r15
+04AA5A: 7FF8  add #-8,r15
+04AA5C: D295  mov.l @(0x04ACB4),r2          ; = 0xFFFF8EDC RAM
+04AA5E: 6620  mov.b @r2,r6                    ; r6 = gate byte [0xFFFF8EDC]
+04AA60: 2668  tst r6,r6                       ; T = (gate == 0)
+04AA62: 8901  bt 0x04AA68                     ; T=1: run
+04AA64: A1FD  bra 0x04AE62                    ; gate != 0: to the return at 0x04AE62
+04AA66: 0009  nop
+04AA68: 644C  extu.b r4,r4                    ; r4 = the argument, zero-extended
+04AA6A: 2F42  mov.l r4,@r15
+04AA6C: D292  mov.l @(0x04ACB8),r2          ; = 0x00022E36 ROM
+04AA6E: 420B  jsr @r2                       ; -> 0x022E36
+04AA70: 1F41  mov.l r4,@(4,r15)
+;   ...
+04ABFE: D271  mov.l @(0x04ADC4),r2          ; = 0x00040918 ROM
+04AC00: 420B  jsr @r2                       ; -> 0x040918 | call 68 of the gate == 0 path: 0x040918 -> .. -> 0x0410D4.  The only reference to 0x040918 (pool 0x04ADC4)
+04AC02: 0009  nop
+;   ...
+04AE5A: D282  mov.l @(0x04B064),r2          ; = 0x00046CD0 ROM
+04AE5C: 7F08  add #8,r15
+04AE5E: 422B  jmp @r2                       ; -> 0x046CD0 | gate == 0 path ends in a tail jump
+04AE60: 4F26  lds.l @r15+,pr
+04AE62: 7F08  add #8,r15
+04AE64: 4F26  lds.l @r15+,pr
+04AE66: 000B  rts                             ; the non-zero-gate return
+04AE68: 0009  nop
+;   pool 0x04ACB4: .long 0xFFFF8EDC
+;   pool 0x04ACB8: .long 0x00022E36
+;   pool 0x04ADC4: .long 0x00040918
+;   pool 0x04B064: .long 0x00046CD0
+;   ---- 0x040918 .. 0x04092A (9 instructions, 1 caller: 0x04AC00) ----
+040918: 4F22  sts.l pr,@-r15
+04091A: B0BF  bsr 0x040A9C
+04091C: 0009  nop
+04091E: B0EA  bsr 0x040AF6
+040920: 0009  nop
+040922: B385  bsr 0x041030
+040924: 0009  nop
+040926: A3D5  bra 0x0410D4                    ; TAIL branch: the only way into 0x0410D4 (no literal 0x000410D4 in the image)
+040928: 4F26  lds.l @r15+,pr
+
+==== THE ACTIVATION OF TASK 6: 0x00FFBE (event 14), 0x00FDEC, 0x0071A8, 0x00773A, 0x00718A, 0x007368 (excerpt), 0x007110, 0x00F320 ====
+CONTRACT
+  0x00FFBE(r4 = arg) -- entry 14 of the event table 0x011BD4, the only place 0x002EDC is called with id 6 (0x00FFD0):
+    old = 0x00317C(0xE0)                      mask raised to 14, old field kept
+    if 0x002EDC(6) == 0:  0x0107F4(6): byte [0xFFFF5B90 + 6] += 1;  0x00FDEC(1, arg): push arg on FIFO 1
+    else:                 0x0107B6(6): byte [0xFFFF5BAE + 6] += 1 (saturating at 255); if byte [0xFFFF5B90 + 6] == 0 it logs
+                          {0x2000, 6} through 0x010800 and jumps to the endless loop 0x00FBA4; the argument is DROPPED
+    0x003190(old)                             mask back; when old == 0 a switch that has become due is taken here
+    0x002EDC(6) returns 0 when it queued the id and non-zero (4) when RAM record byte +3 of task 6 was 0, i.e. two
+    activations are already pending (rtos_core_trace.txt ESTABLISHED 25; budget 2 from ROM record byte +12).
+  0x00FDEC(q, v): long [0xFFFF5B70 + 12 * q + 4 * wr] := v, wr = byte [0xFFFF5B70 + 12 * q + 8]; wr += 1; wr := 0 when wr >= 2.
+  0x0071A8(r4 = arg): bsr 0x0076C2; tail 0x00FDB4(14, arg & 0xFF).  The only site that posts event 14 (emu pass A2).
+  0x00773A() -- with s = byte [0xFFFF4166], c = byte [0xFFFF4167], p = byte [0xFFFF4198]:
+    c += 1; if c >= 24: c = 0                                     (unsigned compare of the zero-extended byte)
+    if p != 0xFF:
+        if s == 0:      c = p; s = 1; 0x00718A(1)                 (0x007AB8, then event 23 with argument 1)
+        elif p != c:    d = (p - c) & 0xFF; if d >= 0x80: d += 24
+                        if d == 1: [0x0076C2 when byte [0x0119D0 + c] != 0]; 0x007B14(c); post event 13 (c); c += 1 (wrap at 24)
+                        c = p                                     (d > 1: the count is simply set to p)
+        p = 0xFF
+    if s == 1:
+        [0x0076C2 when byte [0x0119D0 + c] != 0]; 0x007B14(c); post event 13 with argument c
+        t = byte [0x0119B8 + c]; if t != 0xFF: tail 0x0071A8(t)   -> event 14 with argument t
+    So with s == 1 and no pending p every call posts event 13 (argument = the count 0..23) and, at counts 0, 6, 12, 18,
+    event 14 with arguments 0, 1, 2, 3: one event 14 per 6 calls.  With s == 0 and no pending p it posts nothing.
+    Edge cases (pass F):  a one-count catch-up (s == 1, d == 1) posts event 13 for the skipped count AND for the final count
+    but event 14 only for the final count -- s = 1, c = 5, p = 7 -> (13, 6), (13, 7): no event 14 for count 6 (likewise
+    counts 12, 18, 0);  a resync (d > 1) just sets c := p -- a pending 13 written at count 8 gives event-14 arguments 0, 1,
+    3, 0 (2 never posted), a pending 11 written at count 13 gives 0, 1, 2, 2, 3 (count 12 twice);  a first sync (s == 0, p
+    pending) posts 23, then 13 and, at p = 0 / 6 / 12 / 18, 14 in the same call (s = 0, c = 3, p = 6 -> (23, 1), (13, 6),
+    (14, 1)).  s values other than 0 / 1 are never stored (writers below) but are not "silent": s = 2, c = 3, p = 5 -> (13, 4).
+    Refusal (0x00FFBE above, pass D6): a third event 14 while two activations of task 6 are pending is refused and its
+    argument dropped, so the arguments task 6 RECEIVES can show two odd or two even values in a row.
+  0x007716() -- the sync-lost side (18 instructions; called by bsr at 0x007076 in 0x007034 and at 0x0072E2 in 0x0072A2):
+    byte [0xFFFF4197] := 0; p := 0xFF; if s == 1: s := 0 and tail 0x00718A(0) -> event 23 with argument 0 (0x007AB8 is NOT
+    called: 0x00718A calls it only for argument 1).  s != 1: return, s kept.
+  0x007034() -- call 31 of task 10 (site 0x00DFD4) -- on every kernel start: bsr 0x0071CC; 0x00E6E4(0xF6EA, 4, 0); bytes
+    [0xFFFF4170], [4171], [4172], [418C], [4191] := 0; [4193] := 0 in the delay slot of bsr 0x0072A2 (which, with [418C] now 0,
+    only re-initialises: [4165] := 36, [418D], [418E], [4192] := 0, long [417C] := -1, float [4188] := 0, then 0x0076B0);
+    bsr 0x0076C2; [4166] := 0 (0x007074); bsr 0x007716 with [4199] := 0 in the slot (so 0x007716 finds s == 0: p := 0xFF, no
+    event); 0x0079BE, 0x007A98, tail 0x007BB2.  So after task 10, on every start: s = 0, p = 0xFF, [418C] = 0, [4165] = 36.
+  0x0075DE (called by 0x007368 at 0x007390 with r4 = 0 when byte [4165] == 0, and at 0x0073A0 with r4 = 6 when it is 18, both
+    tested after 0x007368's bsr 0x0073F2):  when byte [418C] == 0: [418C] := 1 (0x0075EE), [4193] := 0, [418F] := 0; then tail
+    0x007886 unless byte [4170] == 2.  It is the only store of 1 into [418C] that find_writers reports (its other hits are
+    0x00705C and 0x0072D4, both storing 0, and 0x0072F4, past the end of 0x0072A2 with r4 not re-derived -- a lower bound).  So the branch 0x0073E8 -> 0x00773A, closed by call 31, can reopen only from inside the
+    vector-178 chain itself.  What [4165] counts, and so when that happens after a reset, is not decoded here.
+  0x007368 (excerpt): reaches 0x00773A by the tail branch at 0x0073E8 only when byte [0xFFFF418C] == 1 AND bit 7 of byte
+    [0x011969 + 2 * byte [0xFFFF4165]] is SET AND byte [0xFFFF4170] != 2.  In ROM that bit is set for index 0, 3, 6, .., 33 (12 of
+    the first 36 two-byte rows).  What byte [0xFFFF4165] counts is not decoded here.
+  0x007110: when byte [0xFFFF4172] == 0: 0x007A4C, 0x0076D2, 0x007368 (and 0x007C24 when byte [0x0C00AA] == 0x5A); tail 0x0076B0.
+  0x00F320 -- the handler in the stub of vector 178: reads word 0xFFFFF6E8, writes 0x000B to it, 0x007110, 0x007D26, tail 0x00BB6C.
+  CHAIN: vector 178 -> 0x00282C -> 0x00F320 -> 0x007110 -> 0x007368 -> 0x00773A -> 0x0071A8 -> event 14 -> 0x00FFBE -> 0x002EDC(6).
+  Each link is the only reference to its target (pass A: one literal or one branch word each).  Task 6 has no other source.
+EVIDENCE
+  0x00FFD4 tst r0,r0: T = (0x002EDC returned 0); 0x00FFD6 bt/s takes the push path 0x00FFFC on T = 1.
+  0x007758 cmp/ge r11,r2: T when r2 (count, zero-extended) >= r11 (24); 0x00775A bf/s skips the reset on T = 0.
+  0x00776E cmp/eq r1,r3: T = (p == 0xFF); 0x007770 bt/s goes to 0x007828.  0x007776 tst r0,r0: T = (s == 0); 0x007778 bf/s.
+  0x00778E cmp/eq r0,r3: T = (p == c).  0x00779C cmp/ge r3,r0: T when (p - c) & 0xFF >= 0x80.  0x0077A8 cmp/gt r2,r3: T when
+  d > 1 (signed, both small non-negative); 0x0077AA bt/s goes to 0x00781C.  0x00782C cmp/eq #1,r0: T = (s == 1); 0x00782E bf/s
+  returns on T = 0.  0x00785C cmp/eq r2,r3: T = (t == 0xFF); 0x00785E bt/s returns on T = 1.
+  0x0073AA cmp/eq #1,r0 / 0x0073AC bf/s: leave unless byte [418C] == 1.  0x0073BC tst #128,r0: T = (bit 7 clear); movt, add #-1,
+  neg turn that into r0 = 1 when the bit is SET; 0x0073C4 tst r0,r0 / 0x0073C6 bt/s leave when it is clear.  0x0073E0 cmp/eq
+  #2,r0 / 0x0073E2 bt/s: leave when byte [4170] == 2.
+  0x007728 cmp/eq #1,r0: T = (s == 1); 0x00772A bf/s 0x007736 returns on T = 0; 0x00772E mov #0,r1 / 0x007730 mov.b r1,@r4
+  (s := 0); 0x007732 bra 0x00718A with 0x007734 mov r1,r4 (argument 0) in the slot.  0x007074 mov.b r3,@r2 (r3 = 0, r2 =
+  0xFFFF4166) precedes 0x007076 bsr 0x007716.  0x00738A tst r4,r4: T = ([4165] == 0) -> 0x007390 bsr 0x0075DE; 0x00739A
+  cmp/eq #18,r0 / 0x00739C bf/s: 0x0073A0 bsr 0x0075DE only when [4165] == 18.  0x0075E2 tst r3,r3 / 0x0075E4 bf/s: [418C] := 1
+  at 0x0075EE only when it was 0.
+  Writers of byte [4166]: find_writers reports 0x007074 (0), 0x007730 (0), 0x007780 (1) only; its seven other literal loads
+  (0x0076EC, 0x007894, 0x007D40, 0x00BC94, 0x022EC8, 0x024C7E, 0x0599CA) are each followed by a read and a test.
+  emulated: pass F -- 0x00773A over all 3 x 24 x 25 = 1,800 states (s in 0, 1, 2; c 0..23; p 0xFF or 0..23) against the model
+  above: the events with their arguments and the three bytes; 48 consecutive calls give event 13 with 0..23 twice and event 14
+  with 0, 1, 2, 3 twice; the catch-up / resync / first-sync cases quoted in the edge cases; 0x007716 with s = 0 / 1 / 2;
+  0x007034 from 24 prior states ([4166] 0/1/2, [418C] 0/1, [4170] 0/2, [4198] 0xFF/5) with 0x0072A2 and 0x007716 real: the end
+  state above and 0x00FDB4 / 0x00718A never reached; 0x007368 with [4165] = 0, 18, 1, 17, 36 (0x0075DE only for 0 / 18) and
+  0x0075DE with [418C], [4170] in 0/1 x 0/2.  Pass F also runs 0x00FFBE with 0x002EDC answering 0 and 4 (push / no push).
+  Pass D runs the whole chain from the vector stub on the real kernel (register reads give 0): 12 entries queue task 6 twice
+  and task 5 twice.
+LISTING
+00FFBE: 4F22  sts.l pr,@-r15
+00FFC0: D309  mov.l @(0x00FFE8),r3          ; = 0x0000317C ROM
+00FFC2: 7FF8  add #-8,r15
+00FFC4: 2F42  mov.l r4,@r15                   ; arg parked at @(0,r15)
+00FFC6: 940D  mov.w @(0x00FFE4),r4          ; = 0x00E0 (224) | r4 = 0x00E0
+00FFC8: 430B  jsr @r3                       ; -> 0x00317C | raise the mask to 14; r0 = the previous mask field
+00FFCA: 0009  nop
+00FFCC: 1F01  mov.l r0,@(4,r15)               ; kept at @(4,r15)
+00FFCE: D307  mov.l @(0x00FFEC),r3          ; = 0x00002EDC ROM
+00FFD0: 430B  jsr @r3                       ; -> 0x002EDC | 0x002EDC(6): the ONLY activation of task 6 in the image
+00FFD2: E406  mov #6,r4                       ; delay slot: r4 = 6
+00FFD4: 2008  tst r0,r0                       ; T = (r0 == 0): queued
+00FFD6: 8D11  bt/s 0x00FFFC                   ; T=1: the push path at 0x00FFFC
+00FFD8: 0009  nop
+00FFDA: D305  mov.l @(0x00FFF0),r3          ; = 0x000107B6 ROM
+00FFDC: 430B  jsr @r3                       ; -> 0x0107B6 | refused: 0x0107B6(6)
+00FFDE: E406  mov #6,r4
+00FFE0: A012  bra 0x010008
+00FFE2: 0009  nop
+00FFFC: D305  mov.l @(0x010014),r3          ; = 0x000107F4 ROM
+00FFFE: 430B  jsr @r3                       ; -> 0x0107F4 | queued: 0x0107F4(6)
+010000: E406  mov #6,r4
+010002: 65F2  mov.l @r15,r5                   ; r5 = arg
+010004: BEF2  bsr 0x00FDEC                    ; 0x00FDEC(1, arg): push on FIFO 1
+010006: E401  mov #1,r4                       ; delay slot: r4 = 1
+010008: 54F1  mov.l @(4,r15),r4               ; r4 = the previous mask field
+01000A: 7F08  add #8,r15
+01000C: D302  mov.l @(0x010018),r3          ; = 0x00003190 ROM
+01000E: 432B  jmp @r3                       ; -> 0x003190 | TAIL: 0x003190(previous field)
+010010: 4F26  lds.l @r15+,pr
+;   pool 0x00FFE4: .word 0x00E0   (word literal)
+;   pool 0x00FFE8: .long 0x0000317C
+;   pool 0x00FFEC: .long 0x00002EDC
+;   pool 0x00FFF0: .long 0x000107B6
+;   pool 0x010014: .long 0x000107F4
+;   pool 0x010018: .long 0x00003190
+;   ---- 0x00FDEC .. 0x00FE22 (27 instructions, 2 callers: 0x00FFB0, 0x010004): push on FIFO q ----
+00FDEC: D638  mov.l @(0x00FED0),r6          ; = 0xFFFF5B70 RAM | r6 = 0xFFFF5B70
+00FDEE: 6743  mov r4,r7
+00FDF0: 6343  mov r4,r3
+00FDF2: 4700  shll r7
+00FDF4: 373C  add r3,r7
+00FDF6: 4708  shll2 r7                        ; r7 = 12 * q
+00FDF8: 367C  add r7,r6                       ; r6 = 0xFFFF5B70 + 12 * q
+00FDFA: 6363  mov r6,r3
+00FDFC: 8468  mov.b @(8,r6),r0                ; r0 = write index (byte +8)
+00FDFE: 640C  extu.b r0,r4
+00FE00: 4408  shll2 r4
+00FE02: 343C  add r3,r4
+00FE04: 2452  mov.l r5,@r4                    ; long [base + 4 * wr] := r5
+00FE06: E302  mov #2,r3
+00FE08: 8468  mov.b @(8,r6),r0
+00FE0A: 7001  add #1,r0
+00FE0C: 8068  mov.b r0,@(8,r6)                ; write index += 1
+00FE0E: 8468  mov.b @(8,r6),r0
+00FE10: 600C  extu.b r0,r0
+00FE12: 3033  cmp/ge r3,r0                    ; T = (index >= 2)
+00FE14: 8F03  bf/s 0x00FE1E                   ; T=0: keep
+00FE16: 0009  nop
+00FE18: D02E  mov.l @(0x00FED4),r0          ; = 0xFFFF5B78 RAM
+00FE1A: E100  mov #0,r1
+00FE1C: 0714  mov.b r1,@(r0,r7)               ; byte [0xFFFF5B78 + 12 * q] := 0: the same byte +8, wrapped
+00FE1E: 000B  rts
+00FE20: 0009  nop
+;   pool 0x00FED0: .long 0xFFFF5B70
+;   pool 0x00FED4: .long 0xFFFF5B78
+;   ---- 0x0071A8 .. 0x0071BE (11 instructions, entered only by the bra at 0x007870) ----
+0071A8: 4F22  sts.l pr,@-r15
+0071AA: 7FFC  add #-4,r15
+0071AC: B289  bsr 0x0076C2
+0071AE: 2F40  mov.b r4,@r15                   ; delay slot: the argument byte parked at @r15
+0071B0: 65F0  mov.b @r15,r5                   ; r5 = the argument
+0071B2: E40E  mov #14,r4                      ; r4 = 14
+0071B4: D304  mov.l @(0x0071C8),r3          ; = 0x0000FDB4 ROM
+0071B6: 655C  extu.b r5,r5
+0071B8: 7F04  add #4,r15
+0071BA: 432B  jmp @r3                       ; -> 0x00FDB4 | TAIL: 0x00FDB4(14, argument): the only post of event 14 in the image
+0071BC: 4F26  lds.l @r15+,pr
+;   pool 0x0071C8: .long 0x0000FDB4
+;   ---- 0x00773A .. 0x007886 (141 instructions, entered only by the bra at 0x0073E8) ----
+00773A: 2FE6  mov.l r14,@-r15
+00773C: 2FD6  mov.l r13,@-r15
+00773E: 2FC6  mov.l r12,@-r15
+007740: 2FB6  mov.l r11,@-r15
+007742: EB18  mov #24,r11                     ; r11 = 24
+007744: 2FA6  mov.l r10,@-r15
+007746: 2F96  mov.l r9,@-r15
+007748: 2F86  mov.l r8,@-r15
+00774A: 4F22  sts.l pr,@-r15
+00774C: DE22  mov.l @(0x0077D8),r14         ; = 0xFFFF4167 RAM | r14 = 0xFFFF4167 (the count c)
+00774E: 63E0  mov.b @r14,r3
+007750: 7301  add #1,r3
+007752: 2E30  mov.b r3,@r14                   ; c += 1
+007754: 62E0  mov.b @r14,r2
+007756: 622C  extu.b r2,r2
+007758: 32B3  cmp/ge r11,r2                   ; T = (c >= 24), c zero-extended
+00775A: 8F01  bf/s 0x007760                   ; T=0: keep.  Delay slot runs first
+00775C: EC00  mov #0,r12                      ; delay slot: r12 = 0
+00775E: 2EC0  mov.b r12,@r14                  ; c := 0
+007760: D819  mov.l @(0x0077C8),r8          ; = 0xFFFF4166 RAM | r8 = 0xFFFF4166 (s)
+007762: D91E  mov.l @(0x0077DC),r9          ; = 0x0000FDB4 ROM | r9 = 0x00FDB4
+007764: DA1E  mov.l @(0x0077E0),r10         ; = 0x000119D0 ROM | r10 = 0x0119D0
+007766: D21B  mov.l @(0x0077D4),r2          ; = 0xFFFF4198 RAM | r2 = 0xFFFF4198 (p)
+007768: 9125  mov.w @(0x0077B6),r1          ; = 0x00FF (255)
+00776A: 6420  mov.b @r2,r4                    ; r4 = p
+00776C: 634C  extu.b r4,r3
+00776E: 3310  cmp/eq r1,r3                    ; T = (p == 0xFF)
+007770: 8D5A  bt/s 0x007828                   ; T=1: nothing pending -> 0x007828.  Delay slot runs first
+007772: 65E0  mov.b @r14,r5                   ; delay slot: r5 = c
+007774: 6080  mov.b @r8,r0
+007776: 2008  tst r0,r0                       ; T = (s == 0)
+007778: 8F07  bf/s 0x00778A                   ; T=0 (s != 0): 0x00778A
+00777A: 0009  nop
+00777C: 2E40  mov.b r4,@r14                   ; c := p
+00777E: E001  mov #1,r0
+007780: 2800  mov.b r0,@r8                    ; s := 1
+007782: BD02  bsr 0x00718A                    ; 0x00718A(1): event 23
+007784: 6403  mov r0,r4                       ; delay slot: r4 = 1
+007786: A04C  bra 0x007822
+007788: 0009  nop
+00778A: 634C  extu.b r4,r3
+00778C: 605C  extu.b r5,r0
+00778E: 3300  cmp/eq r0,r3                    ; T = (p == c)
+007790: 8D47  bt/s 0x007822                   ; T=1: just consume p (0x007822)
+007792: 0009  nop
+007794: 9310  mov.w @(0x0077B8),r3          ; = 0x0080 (128)
+007796: 6D43  mov r4,r13
+007798: 3D58  sub r5,r13                      ; r13 = p - c
+00779A: 60DC  extu.b r13,r0
+00779C: 3033  cmp/ge r3,r0                    ; T = ((p - c) & 0xFF >= 0x80)
+00779E: 8F01  bf/s 0x0077A4                   ; T=0: keep
+0077A0: 0009  nop
+0077A2: 7D18  add #24,r13                     ; d += 24
+0077A4: 63DC  extu.b r13,r3
+0077A6: E201  mov #1,r2
+0077A8: 3327  cmp/gt r2,r3                    ; T = (d > 1)
+0077AA: 8D37  bt/s 0x00781C                   ; T=1: 0x00781C (c := p, no catch-up)
+0077AC: 0009  nop
+0077AE: A031  bra 0x007814                    ; d <= 1: the catch-up loop test at 0x007814
+0077B0: 0009  nop
+0077E4: 60E0  mov.b @r14,r0
+0077E6: 600C  extu.b r0,r0
+0077E8: 03AC  mov.b @(r0,r10),r3
+0077EA: 633C  extu.b r3,r3
+0077EC: 2338  tst r3,r3
+0077EE: 8D02  bt/s 0x0077F6                   ; byte [0x0119D0 + c] == 0: skip 0x0076C2
+0077F0: 0009  nop
+0077F2: BF66  bsr 0x0076C2
+0077F4: 0009  nop
+0077F6: B18D  bsr 0x007B14
+0077F8: 64E0  mov.b @r14,r4                   ; delay slot: r4 = c
+0077FA: 65E0  mov.b @r14,r5
+0077FC: 655C  extu.b r5,r5
+0077FE: 490B  jsr @r9                       ; -> 0x00FDB4 | post event 13 with argument c (catch-up)
+007800: E40D  mov #13,r4                      ; delay slot: r4 = 13
+007802: 62E0  mov.b @r14,r2
+007804: 7201  add #1,r2
+007806: 2E20  mov.b r2,@r14                   ; c += 1
+007808: 63E0  mov.b @r14,r3
+00780A: 633C  extu.b r3,r3
+00780C: 33B3  cmp/ge r11,r3                   ; T = (c >= 24)
+00780E: 8F01  bf/s 0x007814                   ; T=0: keep.  Delay slot runs first
+007810: 7DFF  add #-1,r13                     ; delay slot: d -= 1 (on both outcomes)
+007812: 2EC0  mov.b r12,@r14                  ; c := 0
+007814: 63DC  extu.b r13,r3
+007816: 2338  tst r3,r3                       ; T = (d == 0)
+007818: 8FE4  bf/s 0x0077E4                   ; T=0: loop
+00781A: 0009  nop
+00781C: D231  mov.l @(0x0078E4),r2          ; = 0xFFFF4198 RAM
+00781E: 6120  mov.b @r2,r1
+007820: 2E10  mov.b r1,@r14                   ; c := p
+007822: 935E  mov.w @(0x0078E2),r3          ; = 0x00FF (255)
+007824: D02F  mov.l @(0x0078E4),r0          ; = 0xFFFF4198 RAM
+007826: 2030  mov.b r3,@r0                    ; p := 0xFF
+007828: 6080  mov.b @r8,r0
+00782A: 600C  extu.b r0,r0
+00782C: 8801  cmp/eq #1,r0                    ; T = (s == 1)
+00782E: 8F21  bf/s 0x007874                   ; T=0: return, nothing posted
+007830: 0009  nop
+007832: 60E0  mov.b @r14,r0
+007834: 600C  extu.b r0,r0
+007836: 03AC  mov.b @(r0,r10),r3
+007838: 633C  extu.b r3,r3
+00783A: 2338  tst r3,r3
+00783C: 8D02  bt/s 0x007844                   ; byte [0x0119D0 + c] == 0: skip 0x0076C2
+00783E: 0009  nop
+007840: BF3F  bsr 0x0076C2
+007842: 0009  nop
+007844: B166  bsr 0x007B14
+007846: 64E0  mov.b @r14,r4                   ; delay slot: r4 = c
+007848: 65E0  mov.b @r14,r5
+00784A: 655C  extu.b r5,r5
+00784C: 490B  jsr @r9                       ; -> 0x00FDB4 | post event 13 with argument c -> 0x00FF82 -> 0x002EDC(5)
+00784E: E40D  mov #13,r4                      ; delay slot: r4 = 13
+007850: 64E0  mov.b @r14,r4
+007852: 644C  extu.b r4,r4
+007854: D024  mov.l @(0x0078E8),r0          ; = 0x000119B8 ROM
+007856: 044C  mov.b @(r0,r4),r4               ; r4 = t = byte [0x0119B8 + c]
+007858: 9243  mov.w @(0x0078E2),r2          ; = 0x00FF (255)
+00785A: 634C  extu.b r4,r3
+00785C: 3320  cmp/eq r2,r3                    ; T = (t == 0xFF)
+00785E: 8D09  bt/s 0x007874                   ; T=1: return (20 of the 24 counts)
+007860: 0009  nop
+007862: 4F26  lds.l @r15+,pr
+007864: 68F6  mov.l @r15+,r8
+007866: 69F6  mov.l @r15+,r9
+007868: 6AF6  mov.l @r15+,r10
+00786A: 6BF6  mov.l @r15+,r11
+00786C: 6CF6  mov.l @r15+,r12
+00786E: 6DF6  mov.l @r15+,r13
+007870: AC9A  bra 0x0071A8                    ; TAIL branch: 0x0071A8(t) -> event 14 with argument t (counts 0, 6, 12, 18 -> t = 0, 1, 2, 3)
+007872: 6EF6  mov.l @r15+,r14
+007874: 4F26  lds.l @r15+,pr
+007876: 68F6  mov.l @r15+,r8
+007878: 69F6  mov.l @r15+,r9
+00787A: 6AF6  mov.l @r15+,r10
+00787C: 6BF6  mov.l @r15+,r11
+00787E: 6CF6  mov.l @r15+,r12
+007880: 6DF6  mov.l @r15+,r13
+007882: 000B  rts
+007884: 6EF6  mov.l @r15+,r14
+;   pool 0x0077B6: .word 0x00FF   (word literal)
+;   pool 0x0077B8: .word 0x0080   (word literal)
+;   pool 0x0077C8: .long 0xFFFF4166
+;   pool 0x0077D4: .long 0xFFFF4198
+;   pool 0x0077D8: .long 0xFFFF4167
+;   pool 0x0077DC: .long 0x0000FDB4
+;   pool 0x0077E0: .long 0x000119D0
+;   pool 0x0078E2: .word 0x00FF   (word literal)
+;   pool 0x0078E4: .long 0xFFFF4198
+;   pool 0x0078E8: .long 0x000119B8
+;   ---- 0x00718A .. 0x0071A8 (15 instructions; entered by bsr 0x007782 in 0x00773A, argument 1, AND by the tail bra 0x007732 in 0x007716, argument 0) ----
+00718A: 2FE6  mov.l r14,@-r15
+00718C: 4F22  sts.l pr,@-r15
+00718E: 6E4C  extu.b r4,r14
+007190: 60E3  mov r14,r0
+007192: 8801  cmp/eq #1,r0                    ; T = (argument == 1)
+007194: 8F02  bf/s 0x00719C
+007196: 0009  nop
+007198: B48E  bsr 0x007AB8                    ; 0x007AB8 (not decoded)
+00719A: 0009  nop
+00719C: 4F26  lds.l @r15+,pr
+00719E: 65E3  mov r14,r5
+0071A0: D309  mov.l @(0x0071C8),r3          ; = 0x0000FDB4 ROM
+0071A2: E417  mov #23,r4
+0071A4: 432B  jmp @r3                       ; -> 0x00FDB4 | TAIL: 0x00FDB4(23, argument)
+0071A6: 6EF6  mov.l @r15+,r14
+;   pool 0x0071C8: .long 0x0000FDB4
+;   ---- 0x007716 .. 0x00773A (18 instructions; bsr from 0x007076 in 0x007034 and from 0x0072E2 in 0x0072A2): sync lost ----
+007716: E300  mov #0,r3
+007718: D22D  mov.l @(0x0077D0),r2          ; = 0xFFFF4197 RAM
+00771A: 2230  mov.b r3,@r2                    ; byte [0xFFFF4197] := 0
+00771C: 914B  mov.w @(0x0077B6),r1          ; = 0x00FF (255)
+00771E: D02D  mov.l @(0x0077D4),r0          ; = 0xFFFF4198 RAM
+007720: D429  mov.l @(0x0077C8),r4          ; = 0xFFFF4166 RAM
+007722: 2010  mov.b r1,@r0                    ; p := 0xFF
+007724: 6040  mov.b @r4,r0
+007726: 600C  extu.b r0,r0
+007728: 8801  cmp/eq #1,r0                    ; T = (s == 1)
+00772A: 8F04  bf/s 0x007736                   ; T=0: return, s kept
+00772C: 0009  nop
+00772E: E100  mov #0,r1
+007730: 2410  mov.b r1,@r4                    ; s := 0
+007732: AD2A  bra 0x00718A                    ; TAIL: 0x00718A(0) -> event 23 with argument 0 (no 0x007AB8)
+007734: 6413  mov r1,r4                       ; delay slot: r4 = 0
+007736: 000B  rts
+007738: 0009  nop
+;   pool 0x0077C8: .long 0xFFFF4166
+;   pool 0x0077D0: .long 0xFFFF4197
+;   pool 0x0077D4: .long 0xFFFF4198
+;   ---- 0x007034 .. 0x007086 (41 instructions; call 31 of task 10, site 0x00DFD4): closes the position chain on every start ----
+007034: 4F22  sts.l pr,@-r15
+007036: B0C9  bsr 0x0071CC                    ; not decoded here
+007038: 0009  nop
+00703A: E600  mov #0,r6
+00703C: 944C  mov.w @(0x0070D8),r4          ; = 0xF6EA (-2326) -> 0xFFFFF6EA PERIPH
+00703E: D22C  mov.l @(0x0070F0),r2          ; = 0x0000E6E4 ROM
+007040: 420B  jsr @r2                       ; -> 0x00E6E4 | 0x00E6E4(0xFFFFF6EA, 4, 0); not decoded here
+007042: E504  mov #4,r5
+007044: D225  mov.l @(0x0070DC),r2          ; = 0xFFFF4170 RAM
+007046: E300  mov #0,r3
+007048: D025  mov.l @(0x0070E0),r0          ; = 0xFFFF4171 RAM
+00704A: 6133  mov r3,r1
+00704C: 2230  mov.b r3,@r2                    ; [4170] := 0
+00704E: 6233  mov r3,r2
+007050: 2010  mov.b r1,@r0                    ; [4171] := 0
+007052: E000  mov #0,r0
+007054: D123  mov.l @(0x0070E4),r1          ; = 0xFFFF4172 RAM
+007056: 2130  mov.b r3,@r1                    ; [4172] := 0
+007058: D326  mov.l @(0x0070F4),r3          ; = 0xFFFF418C RAM
+00705A: 6103  mov r0,r1
+00705C: 2320  mov.b r2,@r3                    ; [418C] := 0: the 0x0073E8 branch to 0x00773A is closed
+00705E: D226  mov.l @(0x0070F8),r2          ; = 0xFFFF4191 RAM
+007060: 2200  mov.b r0,@r2                    ; [4191] := 0
+007062: D026  mov.l @(0x0070FC),r0          ; = 0xFFFF4193 RAM
+007064: B11D  bsr 0x0072A2                    ; [418C] is 0 now: re-initialise only ([4165] := 36 ...)
+007066: 2010  mov.b r1,@r0                    ; delay slot: [4193] := 0
+007068: B32B  bsr 0x0076C2
+00706A: 0009  nop
+00706C: D224  mov.l @(0x007100),r2          ; = 0xFFFF4166 RAM
+00706E: E300  mov #0,r3
+007070: D024  mov.l @(0x007104),r0          ; = 0xFFFF4199 RAM
+007072: 6133  mov r3,r1
+007074: 2230  mov.b r3,@r2                    ; s = [4166] := 0
+007076: B34E  bsr 0x007716                    ; finds s == 0: p := 0xFF, [4197] := 0, no event
+007078: 2010  mov.b r1,@r0                    ; delay slot: [4199] := 0
+00707A: B4A0  bsr 0x0079BE
+00707C: 0009  nop
+00707E: B50B  bsr 0x007A98
+007080: 0009  nop
+007082: A596  bra 0x007BB2                    ; TAIL
+007084: 4F26  lds.l @r15+,pr
+;   pool 0x0070D8: .word 0xF6EA   (word literal)
+;   pool 0x0070DC: .long 0xFFFF4170
+;   pool 0x0070E0: .long 0xFFFF4171
+;   pool 0x0070E4: .long 0xFFFF4172
+;   pool 0x0070F0: .long 0x0000E6E4
+;   pool 0x0070F4: .long 0xFFFF418C
+;   pool 0x0070F8: .long 0xFFFF4191
+;   pool 0x0070FC: .long 0xFFFF4193
+;   pool 0x007100: .long 0xFFFF4166
+;   pool 0x007104: .long 0xFFFF4199
+;   ---- 0x0072A2 .. 0x0072F2 (40 instructions, callers 0x007034, 0x007160, 0x00717C, 0x0073F2) -- excerpt: its call of 0x007716 ----
+0072C8: D419  mov.l @(0x007330),r4          ; = 0xFFFF418C RAM
+0072CA: 6040  mov.b @r4,r0
+0072CC: 600C  extu.b r0,r0
+0072CE: 8801  cmp/eq #1,r0                    ; T = ([418C] == 1)
+0072D0: 8F0C  bf/s 0x0072EC                   ; T=0: return (the path of call 31)
+0072D2: 0009  nop
+0072D4: 24E0  mov.b r14,@r4                   ; [418C] := 0 (r14 = 0)
+0072D6: D317  mov.l @(0x007334),r3          ; = 0xFFFF4170 RAM
+0072D8: 6030  mov.b @r3,r0
+0072DA: 600C  extu.b r0,r0
+0072DC: 8802  cmp/eq #2,r0                    ; T = ([4170] == 2)
+0072DE: 8D02  bt/s 0x0072E6                   ; T=1: skip 0x007716
+0072E0: 0009  nop
+0072E2: B218  bsr 0x007716                    ; sync lost: s := 0 and event 23(0) when s was 1
+0072E4: 0009  nop
+;   ---- 0x0075DE .. 0x00760A (22 instructions; bsr from 0x007390 and 0x0073A0 in 0x007368): the one found setter of [418C] ----
+0075DE: D528  mov.l @(0x007680),r5          ; = 0xFFFF418C RAM
+0075E0: 6350  mov.b @r5,r3
+0075E2: 2338  tst r3,r3                       ; T = ([418C] == 0)
+0075E4: 8F07  bf/s 0x0075F6                   ; T=0: already set
+0075E6: 0009  nop
+0075E8: D322  mov.l @(0x007674),r3          ; = 0xFFFF4193 RAM
+0075EA: E101  mov #1,r1
+0075EC: D223  mov.l @(0x00767C),r2          ; = 0xFFFF418F RAM
+0075EE: 2510  mov.b r1,@r5                    ; [418C] := 1
+0075F0: E500  mov #0,r5
+0075F2: 2350  mov.b r5,@r3                    ; [4193] := 0
+0075F4: 2250  mov.b r5,@r2                    ; [418F] := 0
+;   pool 0x007674: .long 0xFFFF4193
+;   pool 0x00767C: .long 0xFFFF418F
+;   pool 0x007680: .long 0xFFFF418C
+;   ---- 0x007368 .. 0x0073F2 (69 instructions, 1 caller: 0x007124) -- excerpt: the conditions of the tail branch ----
+0073A4: D32D  mov.l @(0x00745C),r3          ; = 0xFFFF418C RAM
+0073A6: 6030  mov.b @r3,r0                    ; r0 = byte [0xFFFF418C]
+0073A8: 600C  extu.b r0,r0
+0073AA: 8801  cmp/eq #1,r0                    ; T = (byte == 1)
+0073AC: 8F1E  bf/s 0x0073EC                   ; T=0: return
+0073AE: 0009  nop
+0073B0: D129  mov.l @(0x007458),r1          ; = 0xFFFF4165 RAM
+0073B2: 6210  mov.b @r1,r2                    ; r2 = byte [0xFFFF4165]
+0073B4: D02A  mov.l @(0x007460),r0          ; = 0x00011969 const
+0073B6: 622C  extu.b r2,r2
+0073B8: 4200  shll r2
+0073BA: 002C  mov.b @(r0,r2),r0               ; r0 = byte [0x011969 + 2 * that]
+0073BC: C880  tst #128,r0                     ; T = (bit 7 clear)
+0073BE: 0029  movt r0
+0073C0: 70FF  add #-1,r0
+0073C2: 600B  neg r0,r0                       ; r0 = 1 when bit 7 is SET, else 0
+0073C4: 2008  tst r0,r0                       ; T = (bit 7 clear)
+0073C6: 8D11  bt/s 0x0073EC                   ; T=1: return
+0073C8: 0009  nop
+0073CA: D426  mov.l @(0x007464),r4          ; = 0xFFFF4178 RAM
+0073CC: 62E2  mov.l @r14,r2
+0073CE: 6342  mov.l @r4,r3
+0073D0: D125  mov.l @(0x007468),r1          ; = 0xFFFF4174 RAM
+0073D2: 3238  sub r3,r2
+0073D4: 2122  mov.l r2,@r1                    ; long [0xFFFF4174] := long [0xFFFF4184] - long [0xFFFF4178]
+0073D6: 63E2  mov.l @r14,r3
+0073D8: D224  mov.l @(0x00746C),r2          ; = 0xFFFF4170 RAM
+0073DA: 2432  mov.l r3,@r4                    ; long [0xFFFF4178] := long [0xFFFF4184]
+0073DC: 6020  mov.b @r2,r0
+0073DE: 600C  extu.b r0,r0
+0073E0: 8802  cmp/eq #2,r0                    ; T = (byte [0xFFFF4170] == 2)
+0073E2: 8D03  bt/s 0x0073EC                   ; T=1: return
+0073E4: 0009  nop
+0073E6: 4F26  lds.l @r15+,pr
+0073E8: A1A7  bra 0x00773A                    ; TAIL branch: the only way into 0x00773A
+0073EA: 6EF6  mov.l @r15+,r14
+0073EC: 4F26  lds.l @r15+,pr
+0073EE: 000B  rts
+0073F0: 6EF6  mov.l @r15+,r14
+;   pool 0x007458: .long 0xFFFF4165
+;   pool 0x00745C: .long 0xFFFF418C
+;   pool 0x007460: .long 0x00011969
+;   pool 0x007464: .long 0xFFFF4178
+;   pool 0x007468: .long 0xFFFF4174
+;   pool 0x00746C: .long 0xFFFF4170
+;   ---- 0x007110 .. 0x00713C (22 instructions, 1 caller: 0x00F32A) ----
+007110: 4F22  sts.l pr,@-r15
+007112: D22B  mov.l @(0x0071C0),r2          ; = 0xFFFF4172 RAM
+007114: 6320  mov.b @r2,r3
+007116: 2338  tst r3,r3                       ; T = (byte [0xFFFF4172] == 0)
+007118: 8F0E  bf/s 0x007138                   ; T=0: skip the three calls
+00711A: 0009  nop
+00711C: B496  bsr 0x007A4C
+00711E: 0009  nop
+007120: B2D7  bsr 0x0076D2
+007122: 0009  nop
+007124: B120  bsr 0x007368                    ; the only call of 0x007368
+007126: 0009  nop
+007128: D126  mov.l @(0x0071C4),r1          ; = 0x000C00AA CAL
+00712A: 6010  mov.b @r1,r0
+00712C: 600C  extu.b r0,r0
+00712E: 885A  cmp/eq #90,r0                   ; T = (byte [0x0C00AA] == 0x5A)
+007130: 8F02  bf/s 0x007138
+007132: 0009  nop
+007134: B576  bsr 0x007C24
+007136: 0009  nop
+007138: A2BA  bra 0x0076B0
+00713A: 4F26  lds.l @r15+,pr
+;   pool 0x0071C0: .long 0xFFFF4172
+;   pool 0x0071C4: .long 0x000C00AA
+;   ---- 0x00F320 .. 0x00F33A (13 instructions; the handler long at stub 0x00282C + 16 = 0x00283C, vector 178) ----
+00F320: 4F22  sts.l pr,@-r15
+00F322: 941C  mov.w @(0x00F35E),r4          ; = 0xF6E8 (-2328) -> 0xFFFFF6E8 PERIPH
+00F324: 6341  mov.w @r4,r3                    ; read word 0xFFFFF6E8
+00F326: E20B  mov #11,r2                      ; r2 = 0x000B
+00F328: D316  mov.l @(0x00F384),r3          ; = 0x00007110 ROM
+00F32A: 430B  jsr @r3                       ; -> 0x007110 | 0x007110 (the position logic)
+00F32C: 2421  mov.w r2,@r4                    ; delay slot: word 0xFFFFF6E8 := 0x000B (the acknowledge write)
+00F32E: D116  mov.l @(0x00F388),r1          ; = 0x00007D26 ROM
+00F330: 410B  jsr @r1                       ; -> 0x007D26
+00F332: 0009  nop
+00F334: D315  mov.l @(0x00F38C),r3          ; = 0x0000BB6C ROM
+00F336: 432B  jmp @r3                       ; -> 0x00BB6C | TAIL 0x00BB6C
+00F338: 4F26  lds.l @r15+,pr
+;   pool 0x00F35E: .word 0xF6E8   (word literal)
+;   pool 0x00F384: .long 0x00007110
+;   pool 0x00F388: .long 0x00007D26
+;   pool 0x00F38C: .long 0x0000BB6C
+
+==== THE TICK: 0x010C9C, 0x010CC0, 0x00F518, 0x010D10; EVENT WRAPPERS; TASK ENTRIES 0x00E448, 0x00E486, 0x00E4E6; HANDLERS 0x00E54E, 0x00E55C ====
+CONTRACT
+  0x010C9C() (18 instructions, 1 caller: 0x00DF2E, call 3 of task 10):  word [0xFFFF5BBC] := 12; word 0xFFFFF710 &= 0xFFFD (bit 1
+    cleared); word 0xFFFFF718 := 0x00C0; word 0xFFFFF71C := 0x09C3 (2499); word 0xFFFFF71A := 0.
+  0x010CC0() (17 instructions, 1 caller: 0x00E13A, call 61 of task 10):  inside a 0xE0 section, word 0xFFFFF710 |= 0x0002.
+    (0x010CE2, called from task 0's loop, sets the same bit and rewrites 0xFFFFF718 / 0xFFFFF71C; not listed.)
+    The word literal 0xF710 is loaded at three sites in the image, one in each of these three functions (pass H).
+    Register names by the manual, as recalled (not re-checked against a copy): 0xFFFFF710 CMSTR (bit 1 = STR1, count enable of
+    channel 1), 0xFFFFF718 CMCSR1 (bit 7 CMF, bit 6 CMIE, bits 1..0 clock select: 00 = Pphi / 8), 0xFFFFF71A CMCNT1, 0xFFFFF71C
+    CMCOR1.  With that reading: the channel does not count between call 3 and call 61, and a compare match every 2500 counts of
+    Pphi / 8 requests vector 192.
+  0x00F518() (15 instructions; the handler long at stub 0x00288C + 16, vector 192):  word 0xFFFFF718 &= 0xFF7F (bit 7 cleared
+    after a read); 0x004218(); 0x007E98(); tail 0x010D10.
+  0x010D10() (36 instructions, entered only by the jmp at 0x00F532):  with n = byte [0xFFFF5BBE] after "+= 1" (wraps at 256):
+    post event 0 (argument 0)                        -> 0x00FE5C -> 0x002EDC(7)   every tick
+    n += 1
+    if (n & 3) == 3: post event 1                    -> 0x00FE8E -> 0x002EDC(8)   ticks 3, 7, 11, ..
+    if (n & 7) == 5: post event 3, then event 4      -> 0x00FF1E -> 0x002EDC(9); 0x00FF50 -> 0x002EDC(12)   ticks 5, 13, 21, ..
+    Event 0 is posted BEFORE the count is advanced; the tests use the advanced count.  Byte [5BBE] is 0 after every reset
+    (poweron_state_trace.txt) and 0x010D24 is its one found writer, so "tick k" below is the k-th entry of vector 192 after
+    the reset.
+  Wrappers 0x00FE5C / 0x00FE8E / 0x00FEEC / 0x00FF1E / 0x00FF50 (25 instructions each; entries 0..4 of 0x011BD4): the shape of
+    0x00FFBE without the FIFO push: 0x00317C(0xE0); 0x002EDC(id); 0x0107F4(id) when it returned 0, else 0x0107B6(id);
+    0x003190(old).  id = 7, 8, 11, 9, 12.  0x00FE5C is listed in rtos_core_trace.txt; the deciding line of the others is below.
+  0x00E448 (31 instructions, entry of task 9):  0x010A46(9), 0x00FC04, 0x005840, 0x00D658, 0x00CBAC, 0x04907C, 0x009A58, 0x00D268,
+    0x00CBEE, jmp 0x0035A4.  No branch: 0x04907C runs once per activation of task 9, i.e. every 8 ticks from tick 5.
+  0x00E486 (26 instructions, entry of task 5):  0x010A46(5), a = 0x00FE22(0), 0x00A878(a), 0x00D940(a), 0x009A14, 0x008528,
+    0x04A94C(a), jmp 0x0035A4.  a = the argument of the event 13 that activated the pass (the count 0..23).  Event 13 comes
+    once per call of 0x00773A while byte [4166] == 1, plus one more in a call that takes the one-count catch-up; an event 13
+    refused by the budget of 2 loses its argument (pass D6: 0x04A94C received 22, 23 and not the refused 0).
+  0x00E4E6 (10 instructions, entry of task 12):  0x010A46(12), 0x010D58, jmp 0x0035A4.
+  0x010D58 (53 instructions; listed in revlim_freeze_gate_trace.txt, verified; re-run here):  post event 5; byte [0xFFFF5BBF] += 1;
+    for the lowest set bit i (0..6) of the new byte: post event 15 (a bare rts), then event 6 + i.  Events 5..12 are entries of
+    0x011BD4 that CALL their function, in task 12's own context.  So per task-12 pass p (p = the byte, from 0 after reset):
+;      event  handler    function(s) called by the handler             passes        = ticks              period
+;        5    0x00E52E   jmp 0x049A7A                                  every pass    5, 13, 21, ..          8 ticks
+;        6    0x00E534   0x00C36C, 0x00A844, 0x049BA4, jmp 0x00C370    p odd         5, 21, 37, ..         16
+;        7    0x00E54E   0x005798, jmp 0x049CF0                        p % 4 == 2    13, 45, 77, ..        32
+;        8    0x00E55C   0x00D4FC, 0x00812C, 0x00ACFC, jmp 0x04A03E    p % 8 == 4    29, 93, 157, ..       64
+;        9    0x00E576   0x00658C, 0x005980, 0x0081C8, jmp 0x04A420    p % 16 == 8   61, 189, ..          128
+;       10    0x00E590   jmp 0x04A674                                  p % 32 == 16  125, 381, ..         256
+;       11    0x00E596   jmp 0x04A6C6                                  p % 64 == 32  253, 765, ..         512
+;       12    0x00E59C   jmp 0x04A6FA                                  p % 128 == 64 509, 1533, ..       1024
+    "= ticks" assumes each activation of task 12 is run before the next one is posted and none is refused; the pass count
+    itself is exact whatever the timing.  (p % 256 == 0 or 128: event 5 only -- the loop looks at bits 0..6.)
+MECHANISM / EDGE CASES
+  The handlers of events 0..4, 13, 14 only QUEUE a task; the functions of events 5..12 run synchronously inside task 12 (index
+  1, the lowest above task 0), so 0x049CF0 and 0x04A03E can be preempted by any task of index 2..4 -- task 6 among them.
+  An activation is refused when two are already pending for that id (budget 2): the refused pass is lost, not deferred.
+EVIDENCE
+  0x010D2C cmp/eq #3,r0 after and #3: T = ((n & 3) == 3); 0x010D2E bf/s skips event 1 on T = 0.  0x010D3E cmp/eq #5,r0 after
+  and #7: T = ((n & 7) == 5); 0x010D40 bf/s skips events 3 and 4 on T = 0.
+  emulated: pass E -- 0x010D10 for 512 ticks from [5BBE] = 0 with the real 0x00FDB4 and wrappers (0x002EDC, 0x0107F4, 0x00FDEC
+  stubbed): the ids
+  activated on each tick against the model; 0x010D58 for 600 passes with the real 0x00FDB4 and handlers (their functions
+  stubbed): the functions reached on each pass against the model; first passes 1, 1, 2, 4, 8, 16, 32, 64.  Pass H: the register
+  writes of 0x010C9C, 0x010CC0 and 0x00F518.  Pass D: 16 entries of vector 192 through the real stub and kernel queue 7, 7 /
+  8, 9, 8, 9 / 12, 12 (the budgets) and return.
+LISTING
+010C9C: D24C  mov.l @(0x010DD0),r2          ; = 0xFFFF5BBC RAM
+010C9E: E30C  mov #12,r3
+010CA0: D14C  mov.l @(0x010DD4),r1          ; = 0x0000FFFD const
+010CA2: 2231  mov.w r3,@r2                    ; word [0xFFFF5BBC] := 12
+010CA4: 938D  mov.w @(0x010DC2),r3          ; = 0xF710 (-2288) -> 0xFFFFF710 PERIPH | r3 = 0xFFFFF710
+010CA6: 6031  mov.w @r3,r0
+010CA8: 2019  and r1,r0                       ; & 0xFFFD
+010CAA: 2301  mov.w r0,@r3                    ; word 0xFFFFF710: bit 1 cleared -- the timer is STOPPED here (call 3 of task 10)
+010CAC: 938A  mov.w @(0x010DC4),r3          ; = 0x00C0 (192)
+010CAE: 908A  mov.w @(0x010DC6),r0          ; = 0xF718 (-2280) -> 0xFFFFF718 PERIPH
+010CB0: 2031  mov.w r3,@r0                    ; word 0xFFFFF718 := 0x00C0
+010CB2: 9289  mov.w @(0x010DC8),r2          ; = 0x09C3 (2499)
+010CB4: 9389  mov.w @(0x010DCA),r3          ; = 0xF71C (-2276) -> 0xFFFFF71C PERIPH
+010CB6: 2321  mov.w r2,@r3                    ; word 0xFFFFF71C := 0x09C3 = 2499: the compare value
+010CB8: 9288  mov.w @(0x010DCC),r2          ; = 0xF71A (-2278) -> 0xFFFFF71A PERIPH
+010CBA: E100  mov #0,r1
+010CBC: 000B  rts
+010CBE: 2211  mov.w r1,@r2                    ; delay slot: word 0xFFFFF71A := 0: the counter
+;   pool 0x010DC2: .word 0xF710   (word literal)
+;   pool 0x010DC4: .word 0x00C0   (word literal)
+;   pool 0x010DC6: .word 0xF718   (word literal)
+;   pool 0x010DC8: .word 0x09C3   (word literal)
+;   pool 0x010DCA: .word 0xF71C   (word literal)
+;   pool 0x010DCC: .word 0xF71A   (word literal)
+;   pool 0x010DD0: .long 0xFFFF5BBC
+;   pool 0x010DD4: .long 0x0000FFFD
+010CC0: 4F22  sts.l pr,@-r15
+010CC2: 7FFC  add #-4,r15
+010CC4: 9583  mov.w @(0x010DCE),r5          ; = 0x00E0 (224)
+010CC6: D344  mov.l @(0x010DD8),r3          ; = 0x000BE81C ROM
+010CC8: 430B  jsr @r3                       ; -> 0x0BE81C | section at 0xE0
+010CCA: 64F3  mov r15,r4
+010CCC: 9379  mov.w @(0x010DC2),r3          ; = 0xF710 (-2288) -> 0xFFFFF710 PERIPH
+010CCE: 6031  mov.w @r3,r0
+010CD0: CB02  or #2,r0                        ; | 0x0002
+010CD2: 2301  mov.w r0,@r3                    ; word 0xFFFFF710: bit 1 set -- the timer STARTS here (call 61 of task 10, after 0x047C40)
+010CD4: D341  mov.l @(0x010DDC),r3          ; = 0x000BE82C ROM
+010CD6: 430B  jsr @r3                       ; -> 0x0BE82C | leave the section
+010CD8: 64F2  mov.l @r15,r4
+010CDA: 7F04  add #4,r15
+010CDC: 4F26  lds.l @r15+,pr
+010CDE: 000B  rts
+010CE0: 0009  nop
+;   pool 0x010DC2: .word 0xF710   (word literal)
+;   pool 0x010DCE: .word 0x00E0   (word literal)
+;   pool 0x010DD8: .long 0x000BE81C
+;   pool 0x010DDC: .long 0x000BE82C
+00F518: 4F22  sts.l pr,@-r15
+00F51A: 9382  mov.w @(0x00F622),r3          ; = 0xF718 (-2280) -> 0xFFFFF718 PERIPH
+00F51C: D24C  mov.l @(0x00F650),r2          ; = 0x0000FF7F const
+00F51E: 6131  mov.w @r3,r1                    ; read word 0xFFFFF718
+00F520: 2129  and r2,r1                       ; & 0xFF7F
+00F522: 2311  mov.w r1,@r3                    ; bit 7 cleared: the request is acknowledged
+00F524: D34B  mov.l @(0x00F654),r3          ; = 0x00004218 ROM
+00F526: 430B  jsr @r3                       ; -> 0x004218
+00F528: 0009  nop
+00F52A: D34B  mov.l @(0x00F658),r3          ; = 0x00007E98 ROM
+00F52C: 430B  jsr @r3                       ; -> 0x007E98
+00F52E: 0009  nop
+00F530: D34A  mov.l @(0x00F65C),r3          ; = 0x00010D10 ROM
+00F532: 432B  jmp @r3                       ; -> 0x010D10 | TAIL: the tick chain
+00F534: 4F26  lds.l @r15+,pr
+;   pool 0x00F622: .word 0xF718   (word literal)
+;   pool 0x00F650: .long 0x0000FF7F
+;   pool 0x00F654: .long 0x00004218
+;   pool 0x00F658: .long 0x00007E98
+;   pool 0x00F65C: .long 0x00010D10
+010D10: 2FE6  mov.l r14,@-r15
+010D12: E500  mov #0,r5                       ; r5 = 0
+010D14: 2FD6  mov.l r13,@-r15
+010D16: 4F22  sts.l pr,@-r15
+010D18: DE31  mov.l @(0x010DE0),r14         ; = 0x0000FDB4 ROM
+010D1A: 4E0B  jsr @r14                      ; -> 0x00FDB4 | post event 0, argument 0 -> 0x00FE5C -> 0x002EDC(7): every tick
+010D1C: 6453  mov r5,r4                       ; delay slot: r4 = r5 = 0
+010D1E: DD31  mov.l @(0x010DE4),r13         ; = 0xFFFF5BBE RAM | r13 = 0xFFFF5BBE
+010D20: 63D0  mov.b @r13,r3
+010D22: 7301  add #1,r3
+010D24: 2D30  mov.b r3,@r13                   ; byte [0xFFFF5BBE] += 1 (n)
+010D26: 60D0  mov.b @r13,r0
+010D28: 600C  extu.b r0,r0
+010D2A: C903  and #3,r0                       ; n & 3
+010D2C: 8803  cmp/eq #3,r0                    ; T = ((n & 3) == 3)
+010D2E: 8F03  bf/s 0x010D38                   ; T=0: skip
+010D30: 0009  nop
+010D32: E500  mov #0,r5
+010D34: 4E0B  jsr @r14                      ; -> 0x00FDB4 | post event 1 -> 0x00FE8E -> 0x002EDC(8)
+010D36: E401  mov #1,r4
+010D38: 60D0  mov.b @r13,r0
+010D3A: 600C  extu.b r0,r0
+010D3C: C907  and #7,r0                       ; n & 7
+010D3E: 8805  cmp/eq #5,r0                    ; T = ((n & 7) == 5)
+010D40: 8F06  bf/s 0x010D50                   ; T=0: skip
+010D42: 0009  nop
+010D44: E500  mov #0,r5
+010D46: 4E0B  jsr @r14                      ; -> 0x00FDB4 | post event 3 -> 0x00FF1E -> 0x002EDC(9): task 9 (0x04907C)
+010D48: E403  mov #3,r4
+010D4A: E500  mov #0,r5
+010D4C: 4E0B  jsr @r14                      ; -> 0x00FDB4 | post event 4 -> 0x00FF50 -> 0x002EDC(12): task 12 (0x010D58: events 5..12)
+010D4E: E404  mov #4,r4
+010D50: 4F26  lds.l @r15+,pr
+010D52: 6DF6  mov.l @r15+,r13
+010D54: 000B  rts
+010D56: 6EF6  mov.l @r15+,r14
+;   pool 0x010DE0: .long 0x0000FDB4
+;   pool 0x010DE4: .long 0xFFFF5BBE
+;   ---- the wrappers of events 1, 2, 3, 4, 13: the activation line of each (the rest has the shape of 0x00FFBE / 0x00FE5C) ----
+00FE9C: D30F  mov.l @(0x00FEDC),r3          ; = 0x00002EDC ROM
+00FE9E: 430B  jsr @r3                       ; -> 0x002EDC | 0x002EDC(8): event 1
+00FEA0: E408  mov #8,r4                       ; delay slot: r4 = 8
+00FEFA: D33C  mov.l @(0x00FFEC),r3          ; = 0x00002EDC ROM
+00FEFC: 430B  jsr @r3                       ; -> 0x002EDC | 0x002EDC(11): event 2 (no poster)
+00FEFE: E40B  mov #11,r4                      ; delay slot: r4 = 11
+00FF2C: D32F  mov.l @(0x00FFEC),r3          ; = 0x00002EDC ROM
+00FF2E: 430B  jsr @r3                       ; -> 0x002EDC | 0x002EDC(9): event 3
+00FF30: E409  mov #9,r4                       ; delay slot: r4 = 9
+00FF5E: D323  mov.l @(0x00FFEC),r3          ; = 0x00002EDC ROM
+00FF60: 430B  jsr @r3                       ; -> 0x002EDC | 0x002EDC(12): event 4
+00FF62: E40C  mov #12,r4                      ; delay slot: r4 = 12
+00FF92: D316  mov.l @(0x00FFEC),r3          ; = 0x00002EDC ROM
+00FF94: 430B  jsr @r3                       ; -> 0x002EDC | 0x002EDC(5): event 13; then 0x00FDEC(0, argument) at 0x00FFB0
+00FF96: E405  mov #5,r4                       ; delay slot: r4 = 5
+;   ---- task entries and handlers ----
+00E448: 4F22  sts.l pr,@-r15
+00E44A: D368  mov.l @(0x00E5EC),r3          ; = 0x00010A46 ROM
+00E44C: 430B  jsr @r3                       ; -> 0x010A46 | 0x010A46(9)
+00E44E: E409  mov #9,r4
+00E450: D267  mov.l @(0x00E5F0),r2          ; = 0x0000FC04 ROM
+00E452: 420B  jsr @r2                       ; -> 0x00FC04
+00E454: 0009  nop
+00E456: D367  mov.l @(0x00E5F4),r3          ; = 0x00005840 ROM
+00E458: 430B  jsr @r3                       ; -> 0x005840
+00E45A: 0009  nop
+00E45C: D266  mov.l @(0x00E5F8),r2          ; = 0x0000D658 ROM
+00E45E: 420B  jsr @r2                       ; -> 0x00D658
+00E460: 0009  nop
+00E462: D366  mov.l @(0x00E5FC),r3          ; = 0x0000CBAC ROM
+00E464: 430B  jsr @r3                       ; -> 0x00CBAC
+00E466: 0009  nop
+00E468: D265  mov.l @(0x00E600),r2          ; = 0x0004907C ROM
+00E46A: 420B  jsr @r2                       ; -> 0x04907C | THE TASK FUNCTION 0x04907C: call 6 of 9, unconditional
+00E46C: 0009  nop
+00E46E: D365  mov.l @(0x00E604),r3          ; = 0x00009A58 ROM
+00E470: 430B  jsr @r3                       ; -> 0x009A58
+00E472: 0009  nop
+00E474: D264  mov.l @(0x00E608),r2          ; = 0x0000D268 ROM
+00E476: 420B  jsr @r2                       ; -> 0x00D268
+00E478: 0009  nop
+00E47A: D364  mov.l @(0x00E60C),r3          ; = 0x0000CBEE ROM
+00E47C: 430B  jsr @r3                       ; -> 0x00CBEE
+00E47E: 0009  nop
+00E480: D263  mov.l @(0x00E610),r2          ; = 0x000035A4 ROM
+00E482: 422B  jmp @r2                       ; -> 0x0035A4 | TAIL: terminate
+00E484: 4F26  lds.l @r15+,pr
+;   pool 0x00E5EC: .long 0x00010A46
+;   pool 0x00E5F0: .long 0x0000FC04
+;   pool 0x00E5F4: .long 0x00005840
+;   pool 0x00E5F8: .long 0x0000D658
+;   pool 0x00E5FC: .long 0x0000CBAC
+;   pool 0x00E600: .long 0x0004907C
+;   pool 0x00E604: .long 0x00009A58
+;   pool 0x00E608: .long 0x0000D268
+;   pool 0x00E60C: .long 0x0000CBEE
+;   pool 0x00E610: .long 0x000035A4
+00E486: 4F22  sts.l pr,@-r15
+00E488: D358  mov.l @(0x00E5EC),r3          ; = 0x00010A46 ROM
+00E48A: 430B  jsr @r3                       ; -> 0x010A46
+00E48C: E405  mov #5,r4
+00E48E: D261  mov.l @(0x00E614),r2          ; = 0x0000FE22 ROM
+00E490: 420B  jsr @r2                       ; -> 0x00FE22 | a = 0x00FE22(0): pop FIFO 0 (the argument of event 13)
+00E492: E400  mov #0,r4
+00E494: D360  mov.l @(0x00E618),r3          ; = 0x0000A878 ROM
+00E496: 6E03  mov r0,r14                      ; r14 = a
+00E498: 430B  jsr @r3                       ; -> 0x00A878
+00E49A: 6403  mov r0,r4
+00E49C: D25F  mov.l @(0x00E61C),r2          ; = 0x0000D940 ROM
+00E49E: 420B  jsr @r2                       ; -> 0x00D940
+00E4A0: 64E3  mov r14,r4
+00E4A2: D35F  mov.l @(0x00E620),r3          ; = 0x00009A14 ROM
+00E4A4: 430B  jsr @r3                       ; -> 0x009A14
+00E4A6: 0009  nop
+00E4A8: D25E  mov.l @(0x00E624),r2          ; = 0x00008528 ROM
+00E4AA: 420B  jsr @r2                       ; -> 0x008528
+00E4AC: 0009  nop
+00E4AE: D35E  mov.l @(0x00E628),r3          ; = 0x0004A94C ROM
+00E4B0: 430B  jsr @r3                       ; -> 0x04A94C | THE TASK FUNCTION 0x04A94C(a): last call
+00E4B2: 64E3  mov r14,r4
+00E4B4: D256  mov.l @(0x00E610),r2          ; = 0x000035A4 ROM
+00E4B6: 422B  jmp @r2                       ; -> 0x0035A4 | TAIL: terminate
+00E4B8: 4F26  lds.l @r15+,pr
+;   pool 0x00E5EC: .long 0x00010A46
+;   pool 0x00E610: .long 0x000035A4
+;   pool 0x00E614: .long 0x0000FE22
+;   pool 0x00E618: .long 0x0000A878
+;   pool 0x00E61C: .long 0x0000D940
+;   pool 0x00E620: .long 0x00009A14
+;   pool 0x00E624: .long 0x00008528
+;   pool 0x00E628: .long 0x0004A94C
+00E4E6: 4F22  sts.l pr,@-r15
+00E4E8: D340  mov.l @(0x00E5EC),r3          ; = 0x00010A46 ROM
+00E4EA: 430B  jsr @r3                       ; -> 0x010A46 | 0x010A46(12)
+00E4EC: E40C  mov #12,r4
+00E4EE: D253  mov.l @(0x00E63C),r2          ; = 0x00010D58 ROM
+00E4F0: 420B  jsr @r2                       ; -> 0x010D58 | 0x010D58: events 5..12
+00E4F2: 0009  nop
+00E4F4: D346  mov.l @(0x00E610),r3          ; = 0x000035A4 ROM
+00E4F6: 432B  jmp @r3                       ; -> 0x0035A4 | TAIL: terminate
+00E4F8: 4F26  lds.l @r15+,pr
+;   pool 0x00E5EC: .long 0x00010A46
+;   pool 0x00E610: .long 0x000035A4
+;   pool 0x00E63C: .long 0x00010D58
+00E54E: 4F22  sts.l pr,@-r15
+00E550: D346  mov.l @(0x00E66C),r3          ; = 0x00005798 ROM
+00E552: 430B  jsr @r3                       ; -> 0x005798
+00E554: 0009  nop
+00E556: D246  mov.l @(0x00E670),r2          ; = 0x00049CF0 ROM
+00E558: 422B  jmp @r2                       ; -> 0x049CF0 | TAIL: 0x049CF0 (-> 0x01FE34 at 0x049E28, 0x026642 at 0x049E64 on its gate == 0 path)
+00E55A: 4F26  lds.l @r15+,pr
+;   pool 0x00E66C: .long 0x00005798
+;   pool 0x00E670: .long 0x00049CF0
+00E55C: 4F22  sts.l pr,@-r15
+00E55E: D345  mov.l @(0x00E674),r3          ; = 0x0000D4FC ROM
+00E560: 430B  jsr @r3                       ; -> 0x00D4FC
+00E562: 0009  nop
+00E564: D244  mov.l @(0x00E678),r2          ; = 0x0000812C ROM
+00E566: 420B  jsr @r2                       ; -> 0x00812C
+00E568: 0009  nop
+00E56A: D344  mov.l @(0x00E67C),r3          ; = 0x0000ACFC ROM
+00E56C: 430B  jsr @r3                       ; -> 0x00ACFC
+00E56E: 0009  nop
+00E570: D243  mov.l @(0x00E680),r2          ; = 0x0004A03E ROM
+00E572: 422B  jmp @r2                       ; -> 0x04A03E | TAIL: 0x04A03E
+00E574: 4F26  lds.l @r15+,pr
+;   pool 0x00E674: .long 0x0000D4FC
+;   pool 0x00E678: .long 0x0000812C
+;   pool 0x00E67C: .long 0x0000ACFC
+;   pool 0x00E680: .long 0x0004A03E
+
+==== INTERRUPT PRIORITIES AND THE MASK: 0x00AE1C, 0x00AE50, 0x00AE70 (excerpt), the reset path (excerpt of 0x00FA5A) ====
+CONTRACT
+  0x00AE1C() (26 instructions; callers 0x00FA64, 0x00FABC, 0x00FADE):  the twelve words 0xFFFFED00, 02, .., 16 := 0.
+  0x00AE50() (7 instructions; callers 0x00DF22, 0x00FA6A, 0x00FAE4):   word 0xFFFFED16 := (old & 0xFF0F) | 0x00E0.
+  0x00AE70() (107 instructions; 1 caller: 0x00E110, call 54 of task 10):  bsr 0x00B588; reads and zeroes a list of timer status
+    words; word 0xFFFFF712 := 0, word 0xFFFFF718 := 0x0040; then the twelve words 0xFFFFED00..16 :=
+;        ED00   ED02   ED04   ED06   ED08   ED0A   ED0C   ED0E   ED10   ED12   ED14   ED16
+;        0999   9000   900B   B099   0990   9090   9099   9999   99B0   D999   9000   99E9
+    and word 0xFFFFED18 := 0x00FF.  The 48 four-bit fields hold only 0, 9, 11, 13 and 14; the single 14 is bits 7..4 of
+    0xFFFFED16 -- the field 0x00AE50 sets.
+  These three and 0x00AFB0 (task 0's loop, through 0x00ADD6; it re-asserts the same twelve values) hold every load of a word
+  literal 0xED00..0xED16 in the image (28 sites); no long literal 0xFFFFED00..16 exists (pass H).
+  SEQUENCE on a reset (reset path: poweron_state_trace.txt; task 10: above):
+;     0x00FA3C  mask 15                      0x00FA64  0x00AE1C: all fields 0      0x00FA6A  0x00AE50: one field 14
+;     0x00FA82  mask 13                      0x00FABC  0x00AE1C: all fields 0      0x00FAC2  0x003324(0): SR := 0x0B0, kernel start
+;     dispatch: SR 0 for one instruction (0x0034B6), 0xB0, then rte into task 10 with SR = 0 (0x003824 pushes 0)
+;     0x00DF1E  mask 13                      0x00DF22  0x00AE50: one field 14      ... 0x00E10A 0x047C40 ...
+;     0x00E110  0x00AE70: fields 0 / 9 / 11 / 13 / 14     0x00E13A  tick timer started     0x00E150  mask 0
+  By the manual (7.4.1, as cited in poweron_state_trace.txt) a request is accepted only when its priority is ABOVE SR.I -- so
+  a field of 0 can never be accepted.  Between the kernel start and 0x00E150 the one source that can be accepted is the field-14
+  one, and only from 0x00DF22 on; by the manual's Table 7.4 (same citation) that field is the WDT interval timer, vector 224.
+  Its handler 0x00F6E6 saves the registers itself (no kernel stub), acknowledges at 0xFFFFEC10 and calls 0x010AD8 (the boot
+  watchdog of poweron_state_trace.txt), and returns by its own rte at 0x00F758, not through the kernel exit 0x002BD4.  Its census
+  closure (22 functions) holds no 0x002EDC, 0x00F870, 0x003206, 0x00FDB4, 0x00DCE4 or 0x0035A4.  It DOES hold the kernel bracket
+  0x00317C / 0x003190 and the switch path behind it, through 0x010AD8 -> 0x010800 -> 0x010B2A -> 0x0BDAAC -- but only on the
+  expiry path 0x010AEE..0x010B20 (taken when long [0xFFFF0004] + 1 >= long [0xFFFF0000], 0x010AE8 cmp/hs r2,r1 / 0x010AEA
+  bf/s), which logs through 0x010800 and ends in jmp 0x00FBA4 (0x010B20): it never returns.  The returning path is 0x010AD8 ->
+  jmp 0x011880 (0x010B26), whose callees are 0x0BE81C / 0x0BE82C only (pass I).
+  Which field belongs to vector 178 and which to vector 192 is the manual's Table 7.4, recalled here as bits 7..4 of 0xFFFFED10
+  (= 11) and bits 7..4 of 0xFFFFED12 (= 9) and NOT re-checked; the argument above does not need it: no field but the one
+  exceeds 13.  The three vectors whose handlers bypass the kernel stubs are 184, 186 and 224 (pass A).
+EVIDENCE
+  emulated: pass H -- 0x00AE1C from twelve non-zero words; 0x00AE50 from 0x0000 / 0xFFFF / 0x99E9 / 0x1234; 0x00AE70 (0x00B588
+  stubbed): the twelve values, the field census, the three other writes; pass B: the order of calls 1, 53, 54, 61 and the two
+  mask writes.  NOT emulated: acceptance.
+LISTING
+00AE1C: 9321  mov.w @(0x00AE62),r3          ; = 0xED00 (-4864) -> 0xFFFFED00 PERIPH
+00AE1E: E400  mov #0,r4
+00AE20: 2341  mov.w r4,@r3                    ; word 0xFFFFED00 := 0
+00AE22: 921F  mov.w @(0x00AE64),r2          ; = 0xED02 (-4862) -> 0xFFFFED02 PERIPH
+00AE24: 2241  mov.w r4,@r2                    ; word 0xFFFFED02 := 0
+00AE26: 911E  mov.w @(0x00AE66),r1          ; = 0xED04 (-4860) -> 0xFFFFED04 PERIPH
+00AE28: 2141  mov.w r4,@r1                    ; word 0xFFFFED04 := 0
+00AE2A: 7306  add #6,r3                       ; r3 = 0xFFFFED06 (r2, r1 follow: +6 each round)
+00AE2C: 2341  mov.w r4,@r3
+00AE2E: 7206  add #6,r2
+00AE30: 2241  mov.w r4,@r2
+00AE32: 7106  add #6,r1
+00AE34: 2141  mov.w r4,@r1
+00AE36: 7306  add #6,r3
+00AE38: 2341  mov.w r4,@r3
+00AE3A: 7206  add #6,r2
+00AE3C: 2241  mov.w r4,@r2
+00AE3E: 7106  add #6,r1
+00AE40: 2141  mov.w r4,@r1
+00AE42: 7306  add #6,r3
+00AE44: 2341  mov.w r4,@r3
+00AE46: 7206  add #6,r2
+00AE48: 2241  mov.w r4,@r2
+00AE4A: 7106  add #6,r1
+00AE4C: 000B  rts
+00AE4E: 2141  mov.w r4,@r1                    ; delay slot: word 0xFFFFED16 := 0, the twelfth
+;   pool 0x00AE62: .word 0xED00   (word literal)
+;   pool 0x00AE64: .word 0xED02   (word literal)
+;   pool 0x00AE66: .word 0xED04   (word literal)
+00AE50: 940A  mov.w @(0x00AE68),r4          ; = 0xED16 (-4842) -> 0xFFFFED16 PERIPH | r4 = 0xFFFFED16
+00AE52: D306  mov.l @(0x00AE6C),r3          ; = 0x0000FF0F const
+00AE54: 6041  mov.w @r4,r0
+00AE56: 2039  and r3,r0                       ; & 0xFF0F
+00AE58: CBE0  or #224,r0                      ; | 0x00E0: bits 7..4 := 14
+00AE5A: 000B  rts
+00AE5C: 2401  mov.w r0,@r4                    ; delay slot: store
+;   pool 0x00AE68: .word 0xED16   (word literal)
+;   pool 0x00AE6C: .long 0x0000FF0F
+00AEE8: 953D  mov.w @(0x00AF66),r5          ; = 0xF712 (-2286) -> 0xFFFFF712 PERIPH
+00AEEA: 6051  mov.w @r5,r0
+00AEEC: 2541  mov.w r4,@r5                    ; word 0xFFFFF712 := 0 (after a read)
+00AEEE: 943B  mov.w @(0x00AF68),r4          ; = 0xF718 (-2280) -> 0xFFFFF718 PERIPH
+00AEF0: 6141  mov.w @r4,r1
+00AEF2: E040  mov #64,r0
+00AEF4: 2401  mov.w r0,@r4                    ; word 0xFFFFF718 := 0x0040 (after a read)
+00AEF6: 4F26  lds.l @r15+,pr
+00AEF8: 9337  mov.w @(0x00AF6A),r3          ; = 0x0999 (2457)
+00AEFA: 9237  mov.w @(0x00AF6C),r2          ; = 0xED00 (-4864) -> 0xFFFFED00 PERIPH
+00AEFC: 2231  mov.w r3,@r2                    ; word 0xFFFFED00 := 0x0999
+00AEFE: D423  mov.l @(0x00AF8C),r4          ; = 0x00009000 ROM
+00AF00: 9335  mov.w @(0x00AF6E),r3          ; = 0xED02 (-4862) -> 0xFFFFED02 PERIPH
+00AF02: 2341  mov.w r4,@r3                    ; word 0xFFFFED02 := 0x9000
+00AF04: D122  mov.l @(0x00AF90),r1          ; = 0x0000900B const
+00AF06: 9033  mov.w @(0x00AF70),r0          ; = 0xED04 (-4860) -> 0xFFFFED04 PERIPH
+00AF08: 2011  mov.w r1,@r0                    ; word 0xFFFFED04 := 0x900B
+00AF0A: D222  mov.l @(0x00AF94),r2          ; = 0x0000B099 const
+00AF0C: 9131  mov.w @(0x00AF72),r1          ; = 0xED06 (-4858) -> 0xFFFFED06 PERIPH
+00AF0E: 2121  mov.w r2,@r1                    ; word 0xFFFFED06 := 0xB099
+00AF10: 9330  mov.w @(0x00AF74),r3          ; = 0x0990 (2448)
+00AF12: 9230  mov.w @(0x00AF76),r2          ; = 0xED08 (-4856) -> 0xFFFFED08 PERIPH
+00AF14: 2231  mov.w r3,@r2                    ; word 0xFFFFED08 := 0x0990
+00AF16: D020  mov.l @(0x00AF98),r0          ; = 0x00009090 ROM
+00AF18: 932E  mov.w @(0x00AF78),r3          ; = 0xED0A (-4854) -> 0xFFFFED0A PERIPH
+00AF1A: 2301  mov.w r0,@r3                    ; word 0xFFFFED0A := 0x9090
+00AF1C: D11F  mov.l @(0x00AF9C),r1          ; = 0x00009099 const
+00AF1E: 902C  mov.w @(0x00AF7A),r0          ; = 0xED0C (-4852) -> 0xFFFFED0C PERIPH
+00AF20: 2011  mov.w r1,@r0                    ; word 0xFFFFED0C := 0x9099
+00AF22: D21F  mov.l @(0x00AFA0),r2          ; = 0x00009999 const
+00AF24: 912A  mov.w @(0x00AF7C),r1          ; = 0xED0E (-4850) -> 0xFFFFED0E PERIPH
+00AF26: 2121  mov.w r2,@r1                    ; word 0xFFFFED0E := 0x9999
+00AF28: D31E  mov.l @(0x00AFA4),r3          ; = 0x000099B0 ROM
+00AF2A: 9228  mov.w @(0x00AF7E),r2          ; = 0xED10 (-4848) -> 0xFFFFED10 PERIPH
+00AF2C: 2231  mov.w r3,@r2                    ; word 0xFFFFED10 := 0x99B0
+00AF2E: D01E  mov.l @(0x00AFA8),r0          ; = 0x0000D999 const
+00AF30: 9326  mov.w @(0x00AF80),r3          ; = 0xED12 (-4846) -> 0xFFFFED12 PERIPH
+00AF32: 2301  mov.w r0,@r3                    ; word 0xFFFFED12 := 0xD999
+00AF34: 9125  mov.w @(0x00AF82),r1          ; = 0xED14 (-4844) -> 0xFFFFED14 PERIPH
+00AF36: 2141  mov.w r4,@r1                    ; word 0xFFFFED14 := 0x9000 (r4 still holds 0x00009000)
+00AF38: D21C  mov.l @(0x00AFAC),r2          ; = 0x000099E9 const
+00AF3A: 9023  mov.w @(0x00AF84),r0          ; = 0xED16 (-4842) -> 0xFFFFED16 PERIPH
+00AF3C: 2021  mov.w r2,@r0                    ; word 0xFFFFED16 := 0x99E9: bits 7..4 = 14, the only field above 13
+00AF3E: 9322  mov.w @(0x00AF86),r3          ; = 0x00FF (255)
+00AF40: 9222  mov.w @(0x00AF88),r2          ; = 0xED18 (-4840) -> 0xFFFFED18 PERIPH
+00AF42: 000B  rts
+00AF44: 2231  mov.w r3,@r2                    ; delay slot: word 0xFFFFED18 := 0x00FF
+;   pool 0x00AF66: .word 0xF712   (word literal)
+;   pool 0x00AF68: .word 0xF718   (word literal)
+;   pool 0x00AF6A: .word 0x0999   (word literal)
+;   pool 0x00AF6C: .word 0xED00   (word literal)
+;   pool 0x00AF6E: .word 0xED02   (word literal)
+;   pool 0x00AF70: .word 0xED04   (word literal)
+;   pool 0x00AF72: .word 0xED06   (word literal)
+;   pool 0x00AF74: .word 0x0990   (word literal)
+;   pool 0x00AF76: .word 0xED08   (word literal)
+;   pool 0x00AF78: .word 0xED0A   (word literal)
+;   pool 0x00AF7A: .word 0xED0C   (word literal)
+;   pool 0x00AF7C: .word 0xED0E   (word literal)
+;   pool 0x00AF7E: .word 0xED10   (word literal)
+;   pool 0x00AF80: .word 0xED12   (word literal)
+;   pool 0x00AF82: .word 0xED14   (word literal)
+;   pool 0x00AF84: .word 0xED16   (word literal)
+;   pool 0x00AF86: .word 0x00FF   (word literal)
+;   pool 0x00AF88: .word 0xED18   (word literal)
+;   pool 0x00AF8C: .long 0x00009000
+;   pool 0x00AF90: .long 0x0000900B
+;   pool 0x00AF94: .long 0x0000B099
+;   pool 0x00AF98: .long 0x00009090
+;   pool 0x00AF9C: .long 0x00009099
+;   pool 0x00AFA0: .long 0x00009999
+;   pool 0x00AFA4: .long 0x000099B0
+;   pool 0x00AFA8: .long 0x0000D999
+;   pool 0x00AFAC: .long 0x000099E9
+;   ---- 0x00FA5A .. 0x00FACA (56 instructions, 1 caller: 0x00FA52) -- excerpt: the lines that set priorities and the mask before the kernel start ----
+00FA62: D69D  mov.l @(0x00FCD8),r6          ; = 0x0000AE1C ROM
+00FA64: 460B  jsr @r6                       ; -> 0x00AE1C | all twelve priority words := 0
+00FA66: 0009  nop
+00FA68: D29C  mov.l @(0x00FCDC),r2          ; = 0x0000AE50 ROM
+00FA6A: 420B  jsr @r2                       ; -> 0x00AE50 | one field := 14
+00FA6C: 0009  nop
+;   ...
+00FA7A: 0002  stc sr,r0
+00FA7C: 95A6  mov.w @(0x00FBCC),r5          ; = 0xFF0F (-241) -> 0xFFFFFF0F PERIPH
+00FA7E: 2059  and r5,r0
+00FA80: CBD0  or #208,r0
+00FA82: 400E  ldc r0,sr                       ; SR := (SR & 0xFF0F) | 0xD0: mask 13 (the reset code had 15)
+;   ...
+00FABA: D687  mov.l @(0x00FCD8),r6          ; = 0x0000AE1C ROM
+00FABC: 460B  jsr @r6                       ; -> 0x00AE1C | all twelve priority words := 0 AGAIN: no source is enabled when the kernel starts
+00FABE: 0009  nop
+00FAC0: D28F  mov.l @(0x00FD00),r2          ; = 0x00003324 ROM
+00FAC2: 420B  jsr @r2                       ; -> 0x003324 | 0x003324(0): the kernel start (revlim_freeze_gate_trace.txt)
+00FAC4: E400  mov #0,r4                       ; delay slot: r4 = 0
+;   pool 0x00FBCC: .word 0xFF0F   (word literal)
+;   pool 0x00FCD8: .long 0x0000AE1C
+;   pool 0x00FCDC: .long 0x0000AE50
+;   pool 0x00FD00: .long 0x00003324
+
+==== THE KERNEL SIDE (contracts from rtos_core_trace.txt and revlim_freeze_gate_trace.txt, verified; re-run here on the real code) ====
+WHAT IS USED
+  K1  The kernel start 0x0036C4 first empties the ready structure (0x0031B0, rtos_core ESTABLISHED 23), then 0x00387C queues the
+      autostart ids 0 and 10 (revlim trace): nothing queued earlier survives.  0x003206(KCB, id, index) queues an id on the ring
+      of its index and sets byte [KCB+0] := index, word [KCB+6] := id ("next") only when index > byte [KCB+0] (ESTABLISHED 24).
+  K2  Dispatch 0x003476 -> 0x0034B4 -> 0x0035FC(KCB, word [KCB+6]) -> 0x003820: a task whose RAM record byte +0 is 0 is started
+      at the entry long of its ROM record by an rte frame {PC = entry, SR = 0} (rtos_core listing; 0x003820 below).
+  K3  0x002EDC(id) switches at once only when 0x003206 returned 1 AND its caller's mask field and [KCB+8] are 0 (ESTABLISHED 25).
+      0x003190(0) -> 0x003664 switches only when word [KCB+4] != word [KCB+6] (ESTABLISHED 2, 4).  The interrupt exit 0x002BD4
+      preempts only when the interrupted mask field is 0 AND byte [KCB+0] >u RAM record byte +1 of the running task (0x002C10,
+      0x002C2E; ESTABLISHED 6, 13).
+  K4  0x0035A4 (terminate): budget byte += 1; 0x003274 takes the head id off the task's ring and recomputes "next"; RAM record
+      byte +0 := 0; dispatch (revlim trace; ESTABLISHED 28).
+  K5  0x00382C (kernel start): RAM record byte +3 := ROM record byte +12 for each of the 13 ids (0x00385C / 0x00385E below).
+CONSEQUENCE FOR TASK 10
+  While task 10 runs: byte [KCB+0] = 4 and word [KCB+4] = word [KCB+6] = 10.  No ROM record has an index above 4 (ids 1, 5, 10
+  have 4), so K1 never changes "next", K3's three tests all fail, and the only exit from task 10 is its own jump to 0x0035A4
+  (or a routine that never returns).  This holds at mask 13 AND at mask 0 -- it is the index rule, not the mask, that
+  protects the order.
+EVIDENCE
+  emulated: pass D, all on the ROM's own kernel code:
+  D1  0x003324(0) run to the first task entry: 0x00DF14, SR = 0x000; byte [KCB+0] = 4, word [KCB+4] = word [KCB+6] = 10; rings
+      by index [[0], [], [], [], [10]]; budgets 0 for ids 0 and 10 (1 - 1), 2 for the others.
+  D2  from that state, at mask 13 and at mask 0: 0x00FDB4(0), (1), (3), (4), (13, 5), (14, 1), (14, 2), (14, 3), (13, 6),
+      (23, 0) -- each RETURNS to its caller; 0x003440 (the context save) and every task entry stay unexecuted; rings afterwards
+      [[0], [12], [8, 9, 6, 6], [7], [10, 5, 5, 1]] (the third event 14 is refused: budget 2; event 23 queues worker id 1,
+      index 4, through 0x00F870 -- behind 10 on the same ring).
+  D3  16 entries of vector 192 and 12 of vector 178 through their real stubs, handlers and the exit 0x002BD4, at interrupted
+      mask 13 and 0: every one returns by rte to the interrupted address with the stack pointer and the mask as before;
+      rings afterwards [[0], [12, 12], [8, 9, 8, 9, 6, 6, 3], [7, 7], [10, 5, 5]].  (At mask 13 the chip would not accept
+      these requests at all; the run shows the kernel would not switch even then.)
+  D4  then SR := 0 and 0x0035A4: the entries reached, each ended at once by another 0x0035A4, are in order 5, 5, 7, 7, 8, 9, 8,
+      9, 6, 6, 3, 12, 12, 0 -- index 4 first, then 3, 2 (in the order queued), 1, 0.  Task 6 after task 10, always.
+  D5  control: with only task 0 running, the same 0x00FDB4(14, 2) reaches 0x003440 and then 0x00E4BA.
+  D6  while task 10 runs: events 14 (0), 13 (22), 14 (1), 13 (23), 14 (2), 13 (0) -- the third of each id is refused (bytes
+      [5BAE+5], [5BAE+6] = 1).  After task 10, 0x04A94C receives 22, 23 and 0x04AA58 receives 0, 1; a later event 14 (3) with
+      task 0 running preempts it and 0x04AA58 has received 0, 1, 3 -- the refused 2 is LOST, not deferred.
+LISTING
+003820: 6F53  mov r5,r15                      ; r15 := r5 = the stack for the task
+003822: E600  mov #0,r6                       ; r6 = 0
+003824: 2F66  mov.l r6,@-r15                  ; push 0: the SR the task starts with (mask 0)
+003826: 2F46  mov.l r4,@-r15                  ; push r4 = the entry address
+003828: 002B  rte                             ; rte: PC := entry, SR := 0
+00382A: 0009  nop
+003854: 54D1  mov.l @(4,r13),r4
+003856: 60B3  mov r11,r0
+003858: 8042  mov.b r0,@(2,r4)
+00385A: 24C0  mov.b r12,@r4
+00385C: 84DC  mov.b @(12,r13),r0              ; r0 = ROM record byte +12
+00385E: 8043  mov.b r0,@(3,r4)                ; RAM record byte +3 := it: the activation budget (1 for ids 0 and 10, 2 for the others)
+
+==== WHEN 0x026698 RUNS: 0x049CF0 (excerpt), 0x026642, 0x01FE34, 0x0204F8 ====
+CONTRACT
+  0x049CF0 (314 instructions, entered only by the jmp at 0x00E558 = event 7): gate byte != 0 -> other paths (0xFF: 5 calls and a
+    tail jump; other: tail jump to 0x05AB44(1)), none of which calls 0x01FE34 or 0x026642.  gate == 0 -> 91 calls in a straight
+    line and a tail jump: call 4 (0x049E28) is 0x01FE34, call 14 (0x049E64) is 0x026642.
+  0x026642 (7 instructions, 1 caller): bsr 0x026650; bsr 0x026698; tail 0x0266E0.  So 0x026698 runs once per event-7 pass with
+    gate == 0: task-12 passes 2, 6, 10, .. (ticks 13, 45, 77, ..).  Its contract (timing_bound_040AF6_trace.txt, verified):
+    byte [0xFFFF69E6] := 0 when float [0xFFFF6350] > 70.0 or NOT (lut(0x0AAF5C, [0xFFFF6354]) > [0xFFFF63D4]); it never sets it.
+  0x01FE34 (7 instructions, 1 caller): bsr 0x020468; bsr 0x0204F8; tail 0x02053E.
+  0x0204F8 (35 instructions, 1 caller) -- the one writer of float [0xFFFF63D4] that find_writers reports (0x020534):
+    a = (byte [0xFFFF7C68] == 1)   (0x03AB20)        b = (byte [0xFFFF726C] == 1)   (0x02F8EA)
+    if not a and not b:  [63D4] := min([63D4] + [0xFFFF63CC] * 32.0 / 1000.0, 268435.4)
+    else:                [63D4] is not written
+    It runs BEFORE 0x026698 in the same pass, so the comparison uses the value just advanced.
+    Edge cases: bytes other than 1 in [726C] / [7C68] count as "not 1" (the update runs); the sum stops at 268435.4.
+  What [63CC] is: NOT established here.  The step 32 / 1000 in a routine called every 32 ticks is the ROM's own statement that
+  32 ticks are 32 / 1000 of its time unit; with a 1 ms tick that unit is the second.
+EVIDENCE
+  0x049CFA tst r2,r2: T = (gate == 0); 0x049CFC bf goes to the non-zero paths on T = 0; 0x049CFE bra 0x049E14 otherwise.
+  0x02050C tst r2,r2: T = (b == 0); 0x02050E bf/s leaves on T = 0 (b = 1).  0x020514 tst r6,r6: T = (a == 0); 0x020516 bf
+  leaves on T = 0.  0x02052E: 0x0BE970 = min(fr4, fr5) (runtime library).
+  emulated: pass C -- 0x049CF0 with every callee stubbed: gate 0 -> 91 calls + tail 0x01609C, 0x01FE34 4th (site 0x049E28),
+  0x026642 14th (site 0x049E64); gates 0xA5 / 0xFF -> neither.  Pass G -- 0x0204F8 for seven states: 0 + 10 * 0.032 = 0.32;
+  100 + 25 * 0.032 = 100.8; no write with [726C] = 1 or [7C68] = 1; update with both = 2; clamp at 268435.4375.
+LISTING
+049CF0: 4F22  sts.l pr,@-r15
+049CF2: 7FF8  add #-8,r15
+049CF4: D211  mov.l @(0x049D3C),r2          ; = 0xFFFF8EDC RAM
+049CF6: 6620  mov.b @r2,r6                    ; r6 = gate byte
+049CF8: 626C  extu.b r6,r2
+049CFA: 2228  tst r2,r2                       ; T = (gate == 0)
+049CFC: 8B01  bf 0x049D02                     ; T=0: the non-zero paths
+049CFE: A089  bra 0x049E14                    ; gate == 0: the straight line at 0x049E14
+049D00: 0009  nop
+;   ...
+049E14: D296  mov.l @(0x04A070),r2          ; = 0x0001F7E0 ROM
+049E16: 420B  jsr @r2                       ; -> 0x01F7E0 | call 1
+;   ...
+049E26: D295  mov.l @(0x04A07C),r2          ; = 0x0001FE34 ROM
+049E28: 420B  jsr @r2                       ; -> 0x01FE34 | call 4: 0x01FE34 -> 0x0204F8 (advances [0xFFFF63D4])
+049E2A: 0009  nop
+;   ...
+049E62: D290  mov.l @(0x04A0A4),r2          ; = 0x00026642 ROM
+049E64: 420B  jsr @r2                       ; -> 0x026642 | call 14: 0x026642 -> 0x026698 (may clear byte [0xFFFF69E6])
+049E66: 0009  nop
+;   pool 0x049D3C: .long 0xFFFF8EDC
+;   pool 0x04A070: .long 0x0001F7E0
+;   pool 0x04A07C: .long 0x0001FE34
+;   pool 0x04A0A4: .long 0x00026642
+026642: 4F22  sts.l pr,@-r15
+026644: B004  bsr 0x026650
+026646: 0009  nop
+026648: B026  bsr 0x026698                    ; the only way into 0x026698
+02664A: 0009  nop
+02664C: A048  bra 0x0266E0
+02664E: 4F26  lds.l @r15+,pr
+01FE34: 4F22  sts.l pr,@-r15
+01FE36: B317  bsr 0x020468
+01FE38: 0009  nop
+01FE3A: B35D  bsr 0x0204F8                    ; the only call of 0x0204F8
+01FE3C: 0009  nop
+01FE3E: A37E  bra 0x02053E
+01FE40: 4F26  lds.l @r15+,pr
+0204F8: 4F22  sts.l pr,@-r15
+0204FA: 7FFC  add #-4,r15
+0204FC: D24C  mov.l @(0x020630),r2          ; = 0x0003AB20 ROM
+0204FE: 420B  jsr @r2                       ; -> 0x03AB20 | r0 = (byte [0xFFFF7C68] == 1)
+020500: 0009  nop
+020502: D24C  mov.l @(0x020634),r2          ; = 0x0002F8EA ROM
+020504: 420B  jsr @r2                       ; -> 0x02F8EA | r0 = (byte [0xFFFF726C] == 1)
+020506: 2F00  mov.b r0,@r15                   ; delay slot: the FIRST result (a) parked at @r15
+020508: 620C  extu.b r0,r2
+02050A: D54E  mov.l @(0x020644),r5          ; = 0xFFFF63D4 RAM
+02050C: 2228  tst r2,r2                       ; T = (b == 0)
+02050E: 8F12  bf/s 0x020536                   ; T=0 (b = 1): leave without a write.  Delay slot runs first
+020510: F458  fmov.s @r5,fr4                  ; delay slot: fr4 = [0xFFFF63D4]
+020512: 66F0  mov.b @r15,r6
+020514: 2668  tst r6,r6                       ; T = (a == 0)
+020516: 8B0E  bf 0x020536                     ; T=0 (a = 1): leave without a write
+020518: E0F8  mov #-8,r0
+02051A: F856  fmov.s @(r0,r5),fr8             ; fr8 = [0xFFFF63D4 - 8] = [0xFFFF63CC]
+02051C: C74A  mova @(0x020648),r0           ; -> 0x020648: long 0x42000000 f32 32
+02051E: F908  fmov.s @r0,fr9
+020520: F892  fmul fr9,fr8                    ; fr8 = [63CC] * 32
+020522: C74A  mova @(0x02064C),r0           ; -> 0x02064C: long 0x447A0000 f32 1000
+020524: F908  fmov.s @r0,fr9
+020526: F893  fdiv fr9,fr8                    ; fr8 = [63CC] * 32 / 1000
+020528: F480  fadd fr8,fr4                    ; fr4 = [63D4] + that
+02052A: D235  mov.l @(0x020600),r2          ; = 0x000BE970 ROM
+02052C: C748  mova @(0x020650),r0           ; -> 0x020650: long 0x4883126E f32 268435.4
+02052E: 420B  jsr @r2                       ; -> 0x0BE970 | fr0 = min(fr4, 268435.4)
+020530: F508  fmov.s @r0,fr5                  ; delay slot: fr5 = 268435.4
+020532: D544  mov.l @(0x020644),r5          ; = 0xFFFF63D4 RAM
+020534: F50A  fmov.s fr0,@r5                  ; float [0xFFFF63D4] := fr0
+020536: 7F04  add #4,r15
+020538: 4F26  lds.l @r15+,pr
+02053A: 000B  rts
+02053C: 0009  nop
+;   pool 0x020600: .long 0x000BE970
+;   pool 0x020630: .long 0x0003AB20
+;   pool 0x020634: .long 0x0002F8EA
+;   pool 0x020644: .long 0xFFFF63D4
+;   pool 0x020648: .long 0x42000000
+;   pool 0x02064C: .long 0x447A0000
+;   pool 0x020650: .long 0x4883126E
+
+==== SMALL ROUTINES ON THE PATH: 0x010A46, 0x0107F4, 0x0BEAB8, 0x00FBBA ====
+CONTRACT
+  0x010A46(r4 = id) (25 instructions, 10 callers: the entries of tasks 1..9 and 12): inside a 0xE0 section, byte [0xFFFF5B90 + id]
+    -= 1 and byte [0xFFFF5B9D + id] := 0.  0x0107F4(r4 = id) (6 instructions): byte [0xFFFF5B90 + id] += 1.  So byte [5B90 + id]
+    is the number of activations of the id accepted and not yet started.
+  0x0BEAB8(r4 = n) (10 instructions): counts r5 from 0 up to 8 * n and returns.  A delay loop; it calls nothing and yields to
+    nothing (it matters because 0x047C40 and 0x0108DA call it inside the init).
+  0x00FBBA(r4) (3 instructions): byte [0xFFFF5B6C] := r4.  Task 10 stores 1 there after lowering the mask; the reset path stores
+    0 (0x00FA8A), the shutdown routine 0x00FACA 3.
+EVIDENCE
+  0x0BEABE / 0x0BEAC4 cmp/hs r4,r5: T when r5 >= r4 (unsigned).  emulated: pass F (0x010A46 / 0x0107F4 through the FIFO
+  sequence: byte [5B90 + 6] returns to 0); pass C (0x0BEAB8 appears in the call order of 0x047C40 only on the clear-bit path).
+LISTING
+010A46: 6043  mov r4,r0
+010A48: 952E  mov.w @(0x010AA8),r5          ; = 0x00E0 (224)
+010A4A: 4F22  sts.l pr,@-r15
+010A4C: D317  mov.l @(0x010AAC),r3          ; = 0x000BE81C ROM
+010A4E: 7FF8  add #-8,r15
+010A50: 81F2  mov.w r0,@(4,r15)               ; the id parked at @(4,r15)
+010A52: 430B  jsr @r3                       ; -> 0x0BE81C | section at 0xE0
+010A54: 64F3  mov r15,r4
+010A56: 63F3  mov r15,r3
+010A58: D017  mov.l @(0x010AB8),r0          ; = 0xFFFF5B90 RAM
+010A5A: 7304  add #4,r3
+010A5C: 6431  mov.w @r3,r4
+010A5E: 034C  mov.b @(r0,r4),r3
+010A60: 73FF  add #-1,r3
+010A62: 0434  mov.b r3,@(r0,r4)               ; byte [0xFFFF5B90 + id] -= 1
+010A64: D012  mov.l @(0x010AB0),r0          ; = 0xFFFF5B9D RAM
+010A66: E300  mov #0,r3
+010A68: 0434  mov.b r3,@(r0,r4)               ; byte [0xFFFF5B9D + id] := 0
+010A6A: D314  mov.l @(0x010ABC),r3          ; = 0x000BE82C ROM
+010A6C: 430B  jsr @r3                       ; -> 0x0BE82C | leave the section
+010A6E: 64F2  mov.l @r15,r4
+010A70: 7F08  add #8,r15
+010A72: 4F26  lds.l @r15+,pr
+010A74: 000B  rts
+010A76: 0009  nop
+;   pool 0x010AA8: .word 0x00E0   (word literal)
+;   pool 0x010AAC: .long 0x000BE81C
+;   pool 0x010AB0: .long 0xFFFF5B9D
+;   pool 0x010AB8: .long 0xFFFF5B90
+;   pool 0x010ABC: .long 0x000BE82C
+0107F4: D019  mov.l @(0x01085C),r0          ; = 0xFFFF5B90 RAM
+0107F6: 644F  exts.w r4,r4
+0107F8: 034C  mov.b @(r0,r4),r3
+0107FA: 7301  add #1,r3
+0107FC: 000B  rts
+0107FE: 0434  mov.b r3,@(r0,r4)               ; delay slot: byte [0xFFFF5B90 + id] += 1
+;   pool 0x01085C: .long 0xFFFF5B90
+0BEAB8: E500  mov #0,r5
+0BEABA: 4408  shll2 r4
+0BEABC: 4400  shll r4                         ; r4 = 8 * n
+0BEABE: 3542  cmp/hs r4,r5                    ; T = (0 >= 8n): n == 0
+0BEAC0: 8902  bt 0x0BEAC8
+0BEAC2: 7501  add #1,r5                       ; r5 += 1
+0BEAC4: 3542  cmp/hs r4,r5                    ; T = (r5 >= 8n)
+0BEAC6: 8BFC  bf 0x0BEAC2                     ; T=0: loop
+0BEAC8: 000B  rts
+0BEACA: 0009  nop
+00FBBA: D658  mov.l @(0x00FD1C),r6          ; = 0xFFFF5B6C RAM
+00FBBC: 000B  rts
+00FBBE: 2640  mov.b r4,@r6                    ; delay slot: byte [0xFFFF5B6C] := r4
+;   pool 0x00FD1C: .long 0xFFFF5B6C
+
+==== RAM CELLS (roles settled by the decoded writers; names are neutral, physical identity NOT established) ====
+;   0xFFFF69E6  byte   0 after reset; := 1 at 0x02663C (0x026634, call 36 of the init list, gate == 0 path only); := 0 at 0x0266C2
+;                      (0x026698, once per event-7 pass).  find_writers (a lower bound) reports exactly these two stores.
+;   0xFFFF5BBE  byte   tick count: += 1 per entry of the vector-192 handler (0x010D24, its one found writer); wraps at 256.
+;   0xFFFF5BBF  byte   task-12 pass count: += 1 per run of 0x010D58 (0x010D74, its one found writer); wraps at 256.
+;   0xFFFF4167  byte   the 24-count position counter: stores at 0x007752, 0x00775E, 0x00777C, 0x007806, 0x007812, 0x007820, all in
+;                      0x00773A.  (injector_path_trace.txt, verified, decodes a consumer that turns it into 30 * count "deg".)
+;   0xFFFF4166  byte   counter-valid state tested by 0x00773A (events 13 / 14 only when == 1); := 1 at 0x007780 (first sync, with
+;                      event 23(1)); := 0 at 0x007074 (0x007034 = call 31 of task 10, every start) and at 0x007730 (0x007716, sync
+;                      lost, with event 23(0)).  find_writers reports exactly these three.  0 when task 10 ends (pass J).
+;   0xFFFF4198  byte   pending position, 0xFF = none; := 0xFF at 0x007826 (0x00773A) and 0x007722 (0x007716).  Who writes a
+;                      position: not decoded here.
+;   0xFFFF418C  byte   gate of the branch 0x0073E8 -> 0x00773A (== 1 needed): := 0 at 0x00705C (call 31) and 0x0072D4 (0x0072A2,
+;                      when it was 1); := 1 at 0x0075EE (0x0075DE, from 0x007368 when [4165] is 0 or 18).  0 when task 10 ends.
+;   0xFFFF4197  byte   := 0 at 0x00771A (0x007716); its role is not decoded here.
+;   0xFFFF5B70  12 bytes  FIFO 0 {long, long, byte write index, byte read index}: arguments of event 13 (0x00FFB0 push,
+;                      0x00E490 pop)
+;   0xFFFF5B7C  12 bytes  FIFO 1, same layout: arguments of event 14 (0x010004 push, 0x00E4C4 pop)
+;   0xFFFF5B90 + id  byte  activations accepted and not yet started (+1 at 0x0107FE, -1 at 0x010A62)
+;   0xFFFF5B9D + id  byte  := 0 at each start of task id (0x010A68); its other writer is not decoded here
+;   0xFFFF5BAE + id  byte  refused activations, saturating at 255 (0x0107D2 in 0x0107B6)
+;   0xFFFF5B6C  byte   0 on the reset path (0x00FA8A), 1 at the end of task 10 (0x00E154), 3 in the shutdown routine (0x00FAD8)
+;   0xFFFF63D4  float  0 after reset; += [0xFFFF63CC] * 32 / 1000 per event-7 pass while byte [726C] != 1 and byte [7C68] != 1,
+;                      capped at 268435.4 (0x020534, its one found writer)
+;   0xFFFF8323, 0xFFFF8324  bytes  1 from 0x047C5E / 0x047C64 to the exit of 0x047C40 (0x0486EC / 0x0486E4 := 0)
+
+==== COMPARISON WITH EXISTING CLAIMS (opened only after the sections above were written) ====
+Sources: fn_dump --labels on every entry above; grep of docs/, disassembly/analysis/, disassembly/ghidra/ImportAE5L600L.java and
+docs/verification-status.json for each address.  Nothing above was changed after this comparison.
+CONTRADICTED BY THE BYTES
+  X1  disassembly/analysis/task_scheduler_analysis.txt:8-10 "a cooperative RTOS ... Tasks execute at fixed periods (10 ms, 20 ms,
+      or ~130 ms) controlled by a kernel dispatcher".  There is no period in the kernel: a task runs when 0x002EDC queues its id.
+      Tasks 7, 8, 9, 12 are queued every 1, 4, 8, 8 ticks by 0x010D10; tasks 5 and 6 by the position routine 0x00773A; task 10
+      once per kernel start; task 0 never ends.  And the kernel preempts (interrupt exit 0x002C48; control case D5).
+  X2  task_scheduler_analysis.txt:26-38 reads the table at 0x3F80 with "+0x00 period_field, MSB = period in scheduler ticks".  The
+      records start at 0x003F84 (0x003894, 0x003600).  Read from 0x3F80, the "period" of row i is byte +12 of record i - 1 (the
+      activation budget, 1 or 2), and row 0's "13" is the word 0x000D at 0x003F80; its "flags" are record bytes +0..+3 (index
+      at +2).  So :49-62 "Period 2" (= "20 ms") for tasks 2..10, 12 and "13" (~130 ms) for task 0 are not periods.
+  X3  task_scheduler_analysis.txt:170-171 and ImportAE5L600L.java:2685-2686: task 6 = "(20 ms, pri 2)", "0xFE22 -- air charge /
+      mass-flow calculation setup".  Task 6 is activated by event 14 from the vector-178 chain at four of the 24 position counts
+      (no clock), and 0x00FE22(1) pops that event's argument 0..3, which 0x00E4BA hands to 0x04AA58.  The same for task 5:
+      ImportAE5L600L.java:2677-2678 "(20 ms, pri 4)", "0xFE22 (air charge/mass-flow setup)" -- event 13, argument = the count.
+  X4  ImportAE5L600L.java:2719-2721 (0x00DF14 rtos_task10_sensors): "ADC sensor processing pipeline (20 ms, pri 4) ... Highest-
+      priority 20 ms task"; task_scheduler_analysis.txt:253-257 "20 ms ... ~39 JSR calls", "0x100E4, 0x10C9C -- sensor / ADC
+      processing".  It runs ONCE per kernel start (already in docs/corrections.md:6803); it has 64 calls; 0x0100E4 clears four
+      start-up bytes and 0x010C9C stops and configures the tick timer.  docs/corrections.md:5771-5774 ("The label won ... supports
+      the label's RTOS-task reading") and docs/exploration/HANDOFF_2026-10-11.md:165 ("Upheld, leave alone") are half right: it IS
+      a task entry (ROM record 10), and it IS the one-shot start-up sequence the blind answer of
+      docs/exploration/blind_audit/report.md:47-52 described ("runs each module's init routine with interrupts masked, enables
+      interrupts").  The same comment's "Raises SR interrupt level to 13 at entry ... Lowers level back to 0 at E14A before final
+      call (call_63 @ FBBA)" and "63 JSR calls" (63 jsr + 1 bsr) are CONFIRMED.
+  X5  ImportAE5L600L.java:2752-2755 (0x047C40 task10_clol_gate_update): "CL/OL gate update. Reads/writes FFFF8EDC ... Called from
+      sensor task to update gate based on current sensor readings".  It is the start-up init: it READS the gate once (0x047C68)
+      and then makes 263 calls (gate 0), 12 (0xFF) or 6 (other); the gate's writers are 0x05CB50 and 0x05CBE6
+      (revlim_freeze_gate_trace.txt), neither in this function.  disassembly/analysis/fuel_pump_analysis.txt:8 "call_52 @ 0x47C40":
+      it is the 52nd jsr and the 53rd call of task 10.
+  X6  ImportAE5L600L.java:2800-2803 (0x010A46 rtos_task_gate): "Returns non-zero if task is due to run, zero to skip. Accesses
+      FFFF1288 (scheduler_state)"; task_scheduler_analysis.txt:10 "Each task is guarded by a central gate function".  0x010A46
+      returns nothing a caller tests (0x00E4BE..0x00E4C2: no test of r0), does not touch 0xFFFF1288, and gates nothing: it
+      decrements byte [0xFFFF5B90 + id] and zeroes byte [0xFFFF5B9D + id] inside a 0xE0 section.
+  X7  ImportAE5L600L.java:2053-2054 (0x002EDC stack_frame_setup, tagged [DECODED]): "Stack frame setup utility for complex function
+      prologues".  0x002EDC(id) is the kernel's activate-task service (rtos_core_trace.txt ESTABLISHED 25); here it is the call
+      that queues tasks 5, 6, 7, 8, 9, 11, 12.  The [DECODED] tag on that name is wrong.
+  X8  ImportAE5L600L.java:1475-1476 (0x00F320 ADI0_Handler2: "calls ADC_DataCopy(0x7110), Sensor_Scaling(0x7D26),
+      ADC_Notify(0xBB6C)") and :1479-1480 (0x007110 ADC_DataCopy [UNVERIFIED]: "Copy ADC conversion results to working RAM").
+      0x00F320 is the handler of vector 178; it acknowledges at 0xFFFFF6E8 (in the 0xFFFFF6xx timer block), and 0x007110 runs the
+      position logic whose tail posts events 13 / 14 / 23.  Nothing in either body is an A/D conversion read.
+  X9  ImportAE5L600L.java:3103-3105 (0x00FDEC charge_table_store): "Stores a new function pointer into the next slot of the
+      double-buffered charge table at FFFF5B70".  The slot structure is right; what is stored is the argument of event 13 / 14 (a
+      count 0..23 / an index 0..3), not a function pointer, and nothing here is a "charge table".
+  X10 ImportAE5L600L.java:2822-2827 (0x049CF0): "dispatches all 18 table-B functions" and "Called via secondary dispatch: Task2/3
+      -> F97C -> E54E -> 5798 -> 049CF0".  The gate == 0 path makes 91 calls and a tail jump; 0x00E54E is entry 7 of 0x011BD4, a
+      table referenced only by 0x00FDB4 (pool 0x00FEC4), and event 7 is posted only by task 12's body at 0x010D9E.  (That the
+      comment has the 0xFF / other cases reversed is already in docs/corrections.md:6801.)
+  X11 ImportAE5L600L.java:76-77 (0x04A94C sched_periodic_dispatch): not periodic -- it runs once per event 13.  :2708 (0x00E448
+      "(20 ms, pri 2)") and :2793-2794 (0x00E4E6 "(20 ms, pri 1)"): both are queued every 8 ticks (8 ms at a 1 ms tick).  :301-302
+      (0x040918 task33_timing_ws_init, tagged [DECODED]: "Timing workspace init. Multi-GBR-write"): it is not an init and writes
+      nothing itself -- three bsr and a tail bra, run on every pass of task 6.
+  X12 docs/open-issues.md:167 "[69E6] is set only at init (0x026634) and is cleared once ECT exceeds 70 C": incomplete -- it is also
+      cleared when the accumulator [63D4] reaches the table value (timing_bound_040AF6_trace.txt has both conditions).
+SETTLED (open items of verified files that this trace closes)
+  S1  docs/open-issues.md:173-175, docs/corrections.md:7103-7105, docs/analysis-plan.md:328-329 and
+      timing_bound_040AF6_trace.txt N8 (b): "if 0x0410D4 runs once before 0x026634 sets [69E6], the latch trips at once ... That
+      order is still not established".  It cannot: ANSWER 1.  What is left of N8 is ANSWER 5 (the coolant / accumulator
+      conditions at the 0x049CF0 passes before the first event 14) and the log.
+  S2  overrun_timing_trace.txt:199-200 "no caller found passes index 14, so the activation rate is NOT established (N2)": the
+      poster is 0x0071BA (r4 = 14 loaded at 0x0071B2, four instructions before the jmp), in the tail 0x0071A8 of 0x00773A.
+  S3  ffb_cl_side_trace.txt:287-289 and N1 (:2992-2994) "The posted values are not established, so the share of passes that run
+      0x0304BE is not established": the POSTED values are 0, 1, 2, 3 by count (table 0x0119B8 at counts 0, 6, 12, 18).  In
+      steady synchronised running with no refusal they arrive in rotation, so bit 0 of the argument is clear on every second
+      pass of 0x04AA58 (arguments 0 and 2); a one-count catch-up over 0 / 6 / 12 / 18, a resync, or a refused activation can put
+      two even or two odd arguments in a row (pass F, D6).  How often those happen on the car is not established (N6, N10).
+  S4  ffb_cl_side_trace.txt N2 (:2995-2996), fn_038E64_trace.txt:1579, fn_01FE46_trace.txt:1831, ffb_residual_trace.txt:3654,
+      timing_bound_040AF6_trace.txt:2049 (the rates of 0x04AA58 / 0x04907C and their task entries): ANSWER 3.  0x04AA58 has no
+      rate in time: one pass per 6 position counts while byte [4166] == 1 with no pending position and no refusal (fewer on a
+      catch-up, resync or refusal).  A decay "per call" of 0x04AA58 is therefore per position event, not per ms.
+  S5  injector_path_trace.txt N11 (:4247) and fns_03D856_02EB02_trace.txt:1495-1496 "writers of [4167]: 0x007752..0x007820, not
+      decoded": decoded here (0x00773A).  Those two files decode a consumer that forms 30 * [4167] as an angle; with that, one
+      count is 30 "deg", 24 counts are 720, and event 14 comes every 180 -- an inference from their decode, not from these bytes.
+CONFIRMED
+  C1  rtos_core_trace.txt record table and ESTABLISHED 19, 24, 25, 28; revlim_freeze_gate_trace.txt (autostart {0, 10}; task 10
+      queued once; 0x00FDB4 and table 0x011C10; 0x010D58): re-run here on the real kernel and unchanged.
+  C2  overrun_ladder_trace.txt:722-750 (0x00F518 -> 0x010D10 -> event 3 -> task 9 -> 0x04907C once per 8 handler entries; timer
+      2499 / 0x00C0; "8 ms only if P-clock / 8 at 20 MHz", corroborated there by item 103's logs): same decode, same caveat.
+  C3  poweron_state_trace.txt: IPRL bits 7..4 = 14 from 0x00AE50, zeroed again at 0x00FABC; its open item i (:2311, "what happens
+      to the boot watchdog after the kernel start: 0x00DF14 is another caller of 0x00AE50") is answered by calls 1 and 62 of task
+      10: the field is set again at once and TCSR is written with TME cleared after the init.
+  C4  ImportAE5L600L.java: 0x00FE22 mailbox_read_alternate, 0x00AE1C ipr_clear_all, 0x00AE50 iprl_wdt_prio14, 0x0BEAB8 busy_wait_8n,
+      0x00FDB4 post_event, 0x00FBBA store_byte_r4_via_r6, 0x026634 set_69E4_to_69E7, 0x026698 clear_69E6_69E7, 0x0035A4
+      rtos_task_epilogue (as "terminate"), 0x0410D4 clamped_integrator_7FBC: consistent with the bytes read here.
+  C5  docs/verification-status.json: 0xFFFF6350 "ect_current" and 0xFFFF6354 "ect_gated_c" are VERIFIED-BOTH (coolant temperature);
+      0xFFFF63CC is "maf_smoothed_gps", DISASM-ONLY (docs/corrections.md item 30: a lag of [0xFFFF63C4], named from the "Smoothed
+      MAF" axis).  IF that identity holds -- not re-derived here -- [63D4] is the air mass in grams drawn since the start (while
+      byte [726C] != 1 and [7C68] != 1), and byte [69E6] stays 1 after a cold start until that mass reaches the table value
+      (1240 at -40, 980 at 0, 570 at 10, 280 at 20, 266 at 30, 250 at 40, 210 at 50 and above, on the [6354] axis) or [6350]
+      exceeds 70.0.  0xFFFF69E6, 0xFFFF63D4, 0xFFFF4166, 0xFFFF4167, 0xFFFF4198, 0xFFFF5BBE, 0xFFFF5BBF, 0xFFFF5B6C are UNMAPPED;
+      table 0x0AAF5C (data 0x0C3994) is DISASM-ONLY with no definition.
+
+==== ESTABLISHED ====
+  E1  The kernel start queues ids 0 and 10 only; the first task dispatched is task 10 (index 4, the top index), entered at
+      0x00DF14 with SR = 0.  (count word 0x00408C, list 0x004084, ROM records 0x003F84..; emulated D1 from 0x003324.)
+  E2  Task 10 is 64 unconditional calls and jmp 0x0035A4.  It writes SR twice: mask 13 at 0x00DF1E, mask 0 at 0x00E150.  Call 53
+      (0x00E10A) is 0x047C40; call 3 (0x00DF2E) 0x010C9C; call 54 (0x00E110) 0x00AE70; call 61 (0x00E13A) 0x010CC0; call 64
+      (0x00E154) 0x00FBBA(1).  (emulated B.)
+  E3  0x047C40, gate == 0: after 0x006B5A, 0x0067DC, 0x05AA74 and the device read 0x006BC4(17) -- with a shutdown branch to
+      0x00FACA when bit 1 reads clear twice, and bsr 0x048732 when the word saved from [0xFFFF36BE] is 0x4055 -- 263 calls in a
+      straight line 0x047DAC..0x0486DC.  0x026634 is #36 (0x047E7E), 0x030B68 #63 (0x047F28), 0x034488 #69 (0x047F4C), 0x04092A
+      #94 (0x04814C), 0x0594F8 #149 (0x048296).  On a non-zero gate 0x026634 is not called.  0x048732 is also the tail target
+      of the event-17 handler 0x00E508 (long 0x00E644), posted from call 52 of task 10 when byte [5B8D] == 1.  (emulated C, J.)
+  E4  0x04AA58 is referenced only by pool long 0x00E62C (0x00E4C8 / 0x00E4CA in 0x00E4BA); 0x00E4BA only by ROM record 6
+      (0x003FEC); 0x040918 only by pool long 0x04ADC4 (0x04AC00, call 68 of 0x04AA58's gate == 0 path); 0x0410D4 only by the bra
+      at 0x040926.  0x04AA58 makes no call on a non-zero gate (0x04AA60..0x04AA64).  (pass A, emulated C.)
+  E5  Task 6 is activated only at 0x00FFD0 (0x002EDC(6) in 0x00FFBE = entry 14 of 0x011BD4); event 14 is posted only at 0x0071BA;
+      0x0071A8 is entered only from 0x007870 (0x00773A); 0x00773A only from 0x0073E8 (0x007368); 0x007368 only from 0x007124
+      (0x007110); 0x007110 only from 0x00F32A (0x00F320 = the handler in the stub of vector 178).  (pass A, A2.)
+  E6  While task 10 is the running task no event post and no interrupt exit switches tasks, at mask 13 or at mask 0: the ids
+      only queue.  (0x003244 index test, 0x002C2E unsigned compare, 0x003664; emulated D2, D3 on the real kernel, control D5.)
+  E7  Hence 0x04AA58 and 0x0410D4 first run after task 10 has jumped to 0x0035A4, i.e. after 0x047C40 has returned; on the
+      gate == 0 path byte [0xFFFF69E6] has been set to 1 by then.  After task 10 the queued ids run by index, then in the order
+      queued.  (E1..E6; emulated D4: 5, 5, 7, 7, 8, 9, 8, 9, 6, 6, 3, 12, 12, 0.)
+  E8  From the reset code to call 54 of task 10 the twelve priority words 0xFFFFED00..16 are 0 except bits 7..4 of 0xFFFFED16
+      (14, from 0x00AE50); 0x00AE70 writes fields {0, 9, 11, 13, 14} with the single 14 in that same field.  These and 0x00AFB0
+      (task 0) are the only code that loads a literal of those addresses.  (0x00AE1C, 0x00AE50, 0x00AEFC..0x00AF3C; emulated H.)
+  E9  The tick timer: bit 1 of word 0xFFFFF710 is cleared at 0x010CAA (call 3) and set at 0x010CD2 (call 61) / 0x010CF4 (task
+      0); compare value 2499 at 0x010CB6; these are the only three loads of the literal 0xF710.  (emulated H.)
+  E10 0x010D10 (tail of the vector-192 handler 0x00F518): event 0 every entry; event 1 when (count & 3) == 3; events 3 and 4 when
+      (count & 7) == 5, the count being byte [0xFFFF5BBE] after += 1.  Events 0, 1, 3, 4 activate tasks 7, 8, 9, 12.
+      (0x010D1A..0x010D4C; emulated E, 512 ticks; D3.)
+  E11 Task 9's entry 0x00E448 calls 0x04907C once per activation (call 6 of 9): every 8 ticks, first at tick 5.  Task 12's body
+      0x010D58 calls, inside task 12: 0x049A7A every pass; 0x049CF0 (event 7) on passes 2, 6, 10, ..; 0x04A03E (event 8) on
+      passes 4, 12, 20, ..: every 32 / 64 ticks, first at ticks 13 / 29 when no activation is late or refused.  (emulated E.)
+  E12 0x00773A: the contract in its section; while byte [0xFFFF4166] == 1 with no pending position, event 13 once per call and
+      event 14 at counts 0, 6, 12, 18 (arguments 0..3); a one-count catch-up posts two events 13 and no event 14 for the skipped
+      count; a resync sets the count to the pending position.  0x00FFBE pushes the argument on FIFO 1 only when 0x002EDC(6)
+      returned 0 (a refused activation drops it); 0x00E4BA pops it and passes it to 0x04AA58 in r4.  (0x0077E4..0x007818,
+      0x007850..0x007870; emulated F: 1,800 states, the edge cases, the FIFO sequence; D6.)
+  E13 0x026698 runs once per 0x049CF0 pass on its gate == 0 path (call 14, 0x049E64 -> 0x026642 -> 0x026648), after 0x0204F8
+      (call 4, 0x049E28 -> 0x01FE34 -> 0x01FE3A) has added [0xFFFF63CC] * 32 / 1000 to [0xFFFF63D4] when byte [726C] != 1 and byte
+      [7C68] != 1.  (emulated C, G.)
+  E14 On reset-zero RAM the first 0x040918 call sets the latch byte [0xFFFF7FF4] exactly when byte [69E6] is 0 at that call:
+      no init before it (hypothetical order) -> [69E6] 0, latch 1;  after 0x026634 -> 1, latch 0;  after 0x026634 and a 0x026698
+      pass with [6350] <= 70.0 and [63D4] below the table -> 1, latch 0;  after a pass with [6350] = 80 or [63D4] = 5000 -> 0,
+      latch 1.  (emulated G; the latch logic itself is the timing trace's.)
+  E15 Tasks are started with SR = 0 (0x003824 pushes 0 for the rte); budgets are ROM record byte +12 (0x00385C / 0x00385E): 1
+      for ids 0 and 10, 2 for the others.  (emulated D1, D4.)
+  E16 Call 31 of task 10 (0x007034, site 0x00DFD4) zeroes bytes [4170], [4171], [4172], [418C], [4191], [4193], [4166], [4199],
+      and through 0x0072A2 / 0x007716 sets [4165] := 36, [4198] := 0xFF, [4197] := 0, posting nothing ([418C] and [4166] are
+      zeroed before the code that tests them: 0x00705C before 0x0072CE, 0x007074 before 0x007728).  So after task 10 the branch
+      0x0073E8 -> 0x00773A is closed and s = 0: the first event 14 after any reset needs 0x0075DE (from 0x007368, [4165] = 0 or
+      18) to set [418C] := 1 and a pending position to sync the count; event 23 comes first, event 14 in that call or later.
+      0x007716 is also the sync-lost path: with s == 1 it sets s := 0 and posts event 23 with argument 0 (0x007728..0x007734).
+      (emulated F: 24 prior states of 0x007034, 0x007716 at s = 0 / 1 / 2, 0x007368 at five [4165] values, 0x0075DE; J.)
+  E17 Task 10 run with every callee real from 0x003324(0), cold and with marker word [0xFFFF2000] = 0xAA55: the mask is never
+      below 13 between 0x00DF1E and 0x00E150; the only 0x00FDB4 posts are events (16,) 18 at call 17 and 17 at call 52; no
+      0x002EDC, 0x00F870, 0x003206, 0x003440 or 0x00718A; the only writes to 0xFFFF69E4..69E7 are 0x026638..0x02663E (value 1);
+      at the jmp 0x0035A4 [4166] = 0, [418C] = 0, [4198] = 0xFF, latch [7FF4] = 0.  Two input states, not a proof over inputs.
+      (emulated J.)
+
+==== NOT ESTABLISHED (and what would settle it) ====
+  N1  The duration of a tick.  2500 counts of the timer at 0xFFFFF71A / 0xFFFFF71C; "Pphi / 8" is the manual's clock-select
+      reading, recalled, and Pphi is a board fact.  1.000 ms if Pphi = 20 MHz.  ROM-side hints only: 0x0204F8's step 32 / 1000 in a
+      32-tick routine; item 103's ~8 ms per task-9 pass in logs (overrun_ladder_trace.txt).  Settle: the oscillator / PLL setting
+      on the board, or a logged counter against wall time.
+  N2  What vector 178 is physically, how many of its interrupts make one count of [0xFFFF4167] (0x007368 passes one in three
+      indices of byte [0xFFFF4165], whose writer is not decoded), and so the angle between two event 14s.  The 30-per-count
+      reading is another trace's consumer decode (S5).  Settle: decode 0x007A4C / 0x0076D2 (the writers of [4165], [418C], [4170])
+      and the timer set-up behind 0xFFFFF6E8.
+  N3  Which priority field belongs to vector 178 and which to vector 192 (recalled from the manual's Table 7.4, not re-checked).
+      Not needed for ANSWER 1 or 2: no field but the WDT one exceeds 13.
+  N4  What [0xFFFF63CC] is (an existing identity says smoothed mass airflow, DISASM-ONLY; C5) and therefore how long after a
+      cold start byte [69E6] stays 1; whether [0xFFFF6350] already holds the measured value at the first 0x049CF0 pass (tick 13).
+      Settle: decode the writers of 0xFFFF63CC and 0xFFFF6350, or log [69E6] and [63D4] from key-on.
+  N5  Whether the position input can be active at a reset (a reset with the engine turning).  Then the first event 14 may
+      precede the first 0x049CF0 pass; in that case no 0x026698 pass has run yet, byte [69E6] is still 1 and the latch does
+      not trip at that first call, whatever [6350] is.  Even then it cannot come before vector 178 has run 0x0075DE ([418C] :=
+      1) and a pending position has synced the count (E16); how many vector-178 entries that takes is not decoded.
+  N6  Whether an activation is ever refused or late on the car (budget 2; 0x0107B6 counts refusals in byte [0xFFFF5BAE + id] and
+      halts when none is pending).  The tick numbers in ANSWER 3 assume none.  Settle: log bytes 0xFFFF5BAE..0xFFFF5BBA.
+  N7  The callee bodies of task 10 and of 0x047C40 beyond their order, and the SEVEN functions in the init closure with indirect
+      transfers the census could not resolve: 0x022760 / 0x094D44 / 0x0753C8 (jsr through a stack slot; only 0x0BE554 /
+      0x0BE990, 0x0BE980 / 0x0BDCB6 are stored there), 0x0BE830 (typecode dispatch through 0x0BE860), 0x003BF4 (jmp into the
+      shift ladder 0x003C1E), 0x0035FC (resume jump through 0x004090) and 0x00300E (hook long [0x003F2C] = 0, every call site
+      tests it first): pass I is a lower bound, and pass J covers two input states only.  ANSWER 1 does not rest on it (it rests
+      on E4..E6); ANSWER 2's "no callee lowers the mask" does.
+  N10 Who writes the pending position [0xFFFF4198] and what [0xFFFF4165] counts (hence when, after a reset, the position chain
+      re-syncs, and how often a catch-up or resync occurs while running).  Settle: decode 0x007A4C / 0x0076D2 / 0x0073F2 and the
+      other readers of [4166] (0x007894, 0x007D40, 0x00BC94, 0x022EC8, 0x024C7E, 0x0599CA); log bytes 0xFFFF4166 / 0xFFFF5BAE+5,6.
+  N8  Whether the integrator [0xFFFF7FBC] is ever non-zero on the car: this trace removes the start-up-order obstacle only.  The
+      other conditions (H > 0, byte [85D7], the window bytes; timing_bound_040AF6_trace.txt ANSWER 1 a..e) are untouched.
+      Settle: log 0xFFFF69E6, 0xFFFF7FF4, 0xFFFF7FBC from key-on through a cold start.
+  N9  Interrupt acceptance itself was not emulated; "accepted only if priority > SR.I" is the manual's rule as cited in
+      poweron_state_trace.txt, and "bits 7..4 of 0xFFFFED16 = WDT interval timer = vector 224" its Table 7.3 / 7.4, same citation.
+
+==== REVIEW HISTORY (2026-11-28: blind tracer, adversarial reviewer, third deciding decode) ====
+  The bottom line (ANSWER 1: task 6 cannot run before 0x047C40 has returned) was not disputed and survives unchanged.  Six
+  claims were called imprecise; the reviewer was right on all six, and the file now carries the corrected wording.
+  C06  "0x048732 is called only by the conditional bsr at 0x047DA6."  REVIEWER RIGHT.  True only inside 0x047C40: the long
+       0x00048732 at 0x00E644 is loaded at 0x00E508 and taken by the jmp @r3 at 0x00E50A; 0x00E508 is row 2 of table 0x011C10
+       (event 17), posted at 0x0101AA by call 52 of task 10 when byte [5B8D] == 1 (emulated C, J).  Counts and positions of the
+       263 calls were reproduced and stand.
+  C21  "the WDT handler 0x00F6E6 reaches no kernel service."  REVIEWER RIGHT.  Its closure (22 functions) contains 0x00317C /
+       0x003190 through 0x010AD8 -> 0x010800 -> 0x010B2A -> 0x0BDAAC, on the expiry path 0x010AEE..0x010B20 that ends in jmp
+       0x00FBA4 (0x010B20) and never returns; the returning path is jmp 0x011880 at 0x010B26 (callees 0x0BE81C / 0x0BE82C), and
+       the handler leaves by its own rte at 0x00F758.  No activate / post / queue service anywhere in it (pass I).  The
+       conclusion (it cannot queue task 6) stands.
+  C26  "0x04A94C runs once per call of 0x00773A while [4166] == 1."  REVIEWER RIGHT (imprecise).  The catch-up loop
+       0x0077E4..0x007818 posts event 13 at 0x0077FE for the skipped count before the main post at 0x00784C: s = 1, c = 5,
+       p = 7 -> (13, 6), (13, 7) (pass F); a third pending activation is refused and its argument lost (D6: 22, 23 received,
+       0 lost).
+  C27  "0x04AA58 runs once per 6 calls, r4 = 0, 1, 2, 3 in rotation."  REVIEWER RIGHT (imprecise).  The event-14 tail
+       0x007850..0x007870 runs once per call, for the final count only, so a catch-up over count 6 posts no event 14 (pass F
+       case above); a resync (0x0077A8 cmp/gt r2,r3: T when d > 1 -> 0x00781C c := p) skips or repeats a count (arguments 0, 1,
+       3, 0 and 0, 1, 2, 2, 3 in pass F); a first sync at p = 6 posts 23, 13, 14 in one call; refusal drops arguments (D6).
+       The steady-state statement survives with its conditions.
+  C36  "four functions hold unresolved indirect calls; no activation reachable."  REVIEWER RIGHT, and more: the census lists
+       SEVEN in the closure (the old pass I dropped entries below 0x004000: 0x00300E, 0x0035FC, 0x003BF4).  Third-decode
+       addition: the census callee list of 0x007716 is empty although it ends in bra 0x00718A (0x007732), so the closure with
+       omitted branch edges (624 functions) contains a third poster -- event 23 -> 0x00F870 -> 0x002EDC(1).  It is not taken
+       on any start: call 31 stores 0 to [4166] at 0x007074 before bsr 0x007716 (0x007076) tests it at 0x007728 (pass F, J),
+       and even if taken it would queue an index-4 id behind task 10 (D2).  The switch path behind 0x003190 is in the closure
+       and needs a restored mask of 0 and cur != next.
+  C38  "the argument rotates 0, 1, 2, 3, so bit 0 is clear on every second pass."  REVIEWER RIGHT: only in steady synchronised
+       running with no refusal (see C27).  S3 reworded.
+  MISSED, all checked and added: 0x007716 as the second way into 0x00718A and the clearing writer of [4166] (E16, listing);
+  call 31 (0x007034) closing the position chain on every reset, so the first event 14 needs 0x0075DE ([418C] := 1, found here
+  at 0x0075EE) and a re-sync first (E16, N5, N10); the real-callee run of task 10 (E17; this file's pass J releases register
+  waits instead of abandoning callees, so no callee was skipped in its two input states); the catch-up skipping event 14 (E12).
+  FILE PROBLEMS fixed: event 9 handler order (0x00E57A jsr 0x00658C before 0x00E580 jsr 0x005980); the 0x00718A header (two
+  entries); the [4166] RAM-cell note; "with s != 1 it posts nothing" (s = 2, c = 3, p = 5 -> (13, 4); now "s == 0 and no
+  pending p"); "four functions" in pass I / N7; the missing conditions in C26 / C27 / C38, S3, S4, E12.

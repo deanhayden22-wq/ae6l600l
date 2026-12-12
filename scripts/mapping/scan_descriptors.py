@@ -246,23 +246,22 @@ def read_data_1d(rom, ptr, size, dtype):
     return values
 
 
-def main():
-    rom = load_rom()
-    rom_len = len(rom)
-    print(f"Loaded ROM: {rom_len} bytes")
+SCAN_REGIONS = [
+    (0x0A0000, 0x0B2000, "Descriptor region A"),
+    (0x0B2000, 0x0BE000, "Descriptor region B"),
+]
 
-    # Scan the descriptor region (0xAC000-0xB0000 based on known descriptors)
-    # Also scan calibration region (0xC0000-0xD8000)
-    # And the broader ROM for any descriptors
-    SCAN_REGIONS = [
-        (0x0A0000, 0x0B2000, "Descriptor region A"),
-        (0x0B2000, 0x0BE000, "Descriptor region B"),
-    ]
 
-    all_descs = []
+def scan(rom):
+    """Every descriptor record in the descriptor band -> list of dicts.
 
-    for start, end, region_name in SCAN_REGIONS:
-        print(f"\nScanning {region_name} (0x{start:06X}-0x{end:06X})...")
+    The high-RECALL scan (1,094 records): a plausible axis is enough, so records
+    that share an axis with a neighbour are found. coverage_map.scan_descriptors
+    is the high-PRECISION one (exact contiguous layout, 818 records) and stays
+    independent of this on purpose. function_census.py / fn_dump.py use the
+    union (corrections item 119)."""
+    out = []
+    for start, end, _ in SCAN_REGIONS:
         addr = start
         while addr < end:
             # Try 2D first (it's more specific)
@@ -273,8 +272,19 @@ def main():
             # every record starting inside the skipped span.
             d = try_parse_2d(rom, addr) or try_parse_1d(rom, addr)
             if d:
-                all_descs.append(d)
+                out.append(d)
             addr += 4
+    return out
+
+
+def main():
+    rom = load_rom()
+    rom_len = len(rom)
+    print(f"Loaded ROM: {rom_len} bytes")
+
+    for start, end, region_name in SCAN_REGIONS:
+        print(f"\nScanning {region_name} (0x{start:06X}-0x{end:06X})...")
+    all_descs = scan(rom)
 
     print(f"\n{'='*90}")
     print(f"DESCRIPTOR SCAN RESULTS: {len(all_descs)} descriptors found")

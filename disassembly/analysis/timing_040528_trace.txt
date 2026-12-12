@@ -1,0 +1,2011 @@
+FUNCTIONS 0x040516 / 0x040520 / 0x040528 -- BLIND TRACE (5 + 4 + 410 instructions, GBR 0xFFFF7F74)
+THE TIMING-SUM TERM float [0xFFFF7F74]: AN IDLE-SPEED IGNITION OFFSET (ENGINE SPEED AGAINST ITS TARGET AND ITS OWN LAG)
+====================================================================================================================
+Date            2026-11-28
+Reference bin   rom/AE5L600L 20g rev 20.19c.bin      md5 92cae8275cd4f9b473a3a9e36efe6449
+                (stock rom/ae5l600l.bin md5 a8ea39d447f977e270e27ee670243c88 and rev 20.19e md5
+                a249be081121f49f20ae0b32f079f114: the code 0x040478..0x040918, the eleven scalars, the eight
+                records with their axes and data, and every callee and context routine quoted are byte-identical
+                in the three bins -- emu test_calibration.)
+Method          Decoded from bytes with scripts/mapping/fn_dump.py (no labels); callees, the other writers of the
+                block, the writers of the inputs and the one consumer dumped the same way. Then run in
+                scripts/sh2e_emu.py against a Python model written from the listing: scripts/trace/emu_timing_040528.py
+                (14,174 emulated cases; exits 0). SETTLED after an adversarial review (third decode, 2026-11-28):
+                see REVIEW HISTORY at the end -- one disputed claim, six missed items and five file problems, each
+                decided from bytes / emulation. New for it: test_band_emu, test_noseed, test_nan, test_patched,
+                test_89AC, test_T_writer, test_idle_gate, test_F368_tail; test_F368_paths and test_scan widened.
+EVIDENCE CLASS  bytes + emulated for everything the three functions do (every written cell, the exact set of RAM
+                bytes written and the set of cells read before written are compared per case, so the ORDER of the
+                gates is checked). Physical identities: N = [6624] engine speed and V = [65FC] vehicle speed are the
+                project's settled core identities (CLAUDE.md; [6624] VERIFIED-BOTH); [67EC] and [726C] from the
+                verified ffb_cl_side_trace.txt; [7FBC] from timing_0410D4_0415B8_trace.txt. Everything else is a
+                neutral handle "[NNNN]" = RAM 0xFFFFNNNN unless a section below derives it from bytes.
+                Disclosure: CLAUDE.md was in context. Step 1 (fn_dump, census rows) showed the census label_claim
+                strings "task34_timing_throttle" / "task34_throttle_calc_sub"; neither is used as a premise and both
+                are tested, and contradicted, in the COMPARISON section. The base-definition table names quoted in
+                the ANSWER were found only at step 4.
+Rounding        The function's own arithmetic is three subtractions, one addition per threshold, one |a - b| and one
+                multiply by a table value that is exactly 1.0; flags are compared with fcmp/gt against stored words.
+                No verdict depends on the last bit of a float (table interpolation is compared to 1e-4 only).
+                NaN inputs: test_nan (every fcmp/gt is false on a NaN; see the edge cases of 0x040528).
+
+ANSWER
+  WHAT IT COMPUTES.  Once per pass of the task body 0x04AA58 (call at 0x04AC06; the task returns at once while
+  byte [8EDC] != 0), 0x040516 stores 0 to byte [7F82] (through 0x040520) and falls into 0x040528, which writes ONE
+  output: float [0xFFFF7F74], a signed ignition-angle offset. It is 0.0 unless six gates are open; with the gates
+  open it is one of three table values (N = [6624] engine speed, T = float [895C], F = float [6630], D = float [663C],
+  I = float [7FBC]; "rec(a, b)" = 2-D lookup, a on the record's +4 axis, b on its +8 axis, clamped at the ends):
+      PATH A   rec_A(T - N, T)                      records 0x0AE3A8 / 0x0AE3C4   (9 x 3, -4.53 .. +5.94 deg)
+      PATH B   rec_B(T - N, D) * rec_M(I)           records 0x0AE3E0 / 0x0AE3FC   (9 x 9, -5.94 .. +5.94 deg)
+                                                    times 0x0ADC28 (1-D x8, every cell 1.0)
+      PATH C   rec_C(F - N, T)                      records 0x0AE418 / 0x0AE434   (9 x 2, -8.59 .. +6.56 deg)
+  The first record of each pair is used when byte [647C] == 1, the second otherwise. Positive cells sit where N is
+  below T (A, B) or below F (C); negative cells where it is above: the term ADVANCES when the engine is slower than
+  the reference and RETARDS when it is faster. All six 2-D records are uint8 with scale 0.15625 and bias -20.0.
+
+  THE INPUTS, FROM BYTES.  F = [6630] is a first-order lag of N (0x0232A6: lag(N, F, k = 0x0C31F4 = 0.0313) through
+  0x0BEA40), so F - N is "the slow average of engine speed minus engine speed now". D = [663C] = 0.5 * ((F - previous
+  F) + D), the smoothed per-call change of F. T = [895C] is the idle speed target: (a) here it is subtracted from N,
+  compared with N and fed to axes whose breakpoints are 700 / 1250 / 1500 and 750 / 1000; (b) at 0x051DA6 the
+  difference [89AC] - [895C] is stored and fed, two instructions later, to the +4 axis of records 0x0AF0AC /
+  0x0AF0C8, which the definitions name "Idle Speed Error" (tables "Idle Speed Stability A / B") -- and [89AC] is
+  engine speed: 0x051B06 stores N = [6624] there, directly or through the 0x0BEA40 lag with k = 0.25 (0x0D654C).
+  So the definitions' idle speed error is (lagged) engine speed minus [895C]. (That store and lookup run only
+  while word [8912] == word 0x0D6218 and byte [8910] == 1, 0x051D96..0x051DA0.) (c) its only writer 0x0517A0
+  builds it, on its default path, as max(min(max([8920], [893C]), [8958]) + [8960] - [8934] - [8948], min([5E70],
+  1000.0)): [8920] is written by 0x050E0C from records whose data the definitions name "Idle Speed Target A .. D",
+  and [8960] = clamp(-3200 + 25 * byte, -100, 300) is a STORED OFFSET in 25-rpm steps (byte [36BA], or [36BC] when
+  byte [5BE3] != 0; both lie in the RAM kept across a warm reset; 0x05CFC8 writes the neutral 0x80 = 0 rpm, two
+  one-store setters write any other value). 0x050E0C itself was not decoded here.
+
+  THE GATES (all must hold, tested in this order; a failure gives [7F74] = 0.0):
+      G1  byte [7FA5] == 1   N > 400.0 sets it, N <= 300.0 clears it (0x0D2B38 / 0x0D2B34)
+      G2  N <= 2300.0        (0x0D2B28)
+      G3  u16 [67EC] > 0     (0x0D29B4 = 0; [67EC] counts 0x04907C passes since byte [726C] was last 1)
+      G4  byte [6254] == 1   (written by 0x01DAAE from the throttle-plate float [62DC] against [8798] + calibration,
+                              after a pass counter; identity as a closed-throttle flag is supported by that
+                              writer's inputs, not decoded in full)
+      G5  byte [7F80] == 1   ONE-WAY latch: set on the first call with byte [726C] != 1 and N >= T + 0.0
+                             (0x0D2B20); cleared only by 0x0404BA when byte [65F6] == 1, and by a reset
+      G6  byte [7FA4] == 1   V < 14.0 sets it, V >= 20.0 clears it (0x0D2B2C / 0x0D2B30; km/h)
+  WHICH PATH (gates open).  PATH C if any of seven state bytes differs from its value at the previous call ([65C0]
+  -- skipped when byte [65C5] == 1 -- [5BE2], [65C6], [65C7], [65C8], [8E09], [8A74]) or |T - previous T| >=
+  2000.0 (0x0D2B48). Otherwise it depends on two bytes. OUT = ([7FA6] == 1 or [7FA7] == 1): [7FA6] is set when
+  N - T < LOW and cleared when N - T >= LOW + 195.0, LOW = lookup(0x0AE158, D); [7FA7] is set when N - T > -199.0 and
+  cleared when N - T <= -200.0. BELOW = byte [7F81], set to 1 the first time T > N with the gates open and whenever
+  path B runs; cleared only by 0x0404BA ([65F6] == 1) and by a reset. OUT and BELOW == 0 -> PATH A; OUT and
+  BELOW != 0 -> PATH C; not OUT -> PATH B.
+
+  WHAT THE SHIPPED CALIBRATION MAKES OF IT (identical in stock, 20.19c and 20.19e).
+    * 0x0AE158 is flat at -200.0, so [7FA6] is "N - T < -200" and clears at N - T >= -5; [7FA7] is 1 for every
+      N - T > -199. OUT is therefore 1 except when N - T lies in [-200, -199] with [7FA6] already 0 and ([7FA7]
+      already 0 or N - T exactly -200.0). From a reset -- with OR without the 0x040478 seed, and across the
+      0x0404BA re-arm -- that state together with the latch G5 is reached only through a call with N - T ==
+      -200.0 EXACTLY: the call that sets the latch (N >= T) also sets [7FA7] (N - T >= 0 > -199), and [7FA7] is
+      cleared only at N - T <= -200, where anything below -200 sets [7FA6]. (A NaN in T gets there too: it sets
+      the latch and clears both flags in one call.) PATH B, its two 9 x 9 records and the 0x0ADC28 multiplier
+      (flat 1.0) are dead for practical purposes: 160,000 model steps and 1,200 emulated calls that avoid the
+      exact value never reach it; a constructed N - T == -200.0 does. Where path B runs, T - N is 199 .. 200, so
+      only the last column of its record is in play: +2.96 .. +5.94 deg, with either selector.
+    * What remains is a two-phase term. PHASE 1 (from the latch G5 until N first drops below T): PATH A, and
+      because path A requires T <= N only the T - N <= 0 half of 0x0AE3A8 / 0x0AE3C4 is reachable: 0 .. -4.53 deg,
+      a RETARD that grows with the overshoot above T (-2.03 deg at T = 700 and 200 rpm over, -4.53 at T = 1500).
+      PHASE 2 (after the first N < T, for the rest of the run): PATH C on every call: rec_C(F - N, T), -8.59 ..
+      +6.56 deg with [647C] == 1 (0x0AE418), -5.94 .. +5.00 otherwise (0x0AE434); 0.0 when F == N. (Those two
+      ranges are the path-C records; with path B counted, [647C] != 1 can give up to +5.94.)
+    * No calibration byte of this function differs between stock, 20.19c and 20.19e. So no SHIPPED TUNE has made
+      it a lever; it is live as the factory left it. The live levers are the two path-C records (data 0x0D5004,
+      0x0D5044), the T - N <= 0 half of the two path-A records (data 0x0D4E38, 0x0D4E84) and the gate scalars.
+
+  WHERE THE OUTPUT GOES.  [7F74] has ONE reader, 0x03F368 (0x03F62A and 0x03F6F2): it is the fourth term, ADDED, of
+  the sixteen-term timing sum of corrections item 104 (0x03F62C: fr6 += [7F74]); the max form at 0x03F6F4 adds it
+  too but is dead while byte 0x0D2976 == 90. Both reads ADD it; it is not used as a limit anywhere. The sum goes
+  into all four cylinder-slot totals S_k, and the common tail of 0x03F368 stores each total TWICE (base register
+  r12 = literal 0xFFFF7F04):
+      [7EB0 + 4k] = S_k - min([7EC0], [7EC4])                                                 0x03F8F2..0x03F944
+      [7E90 + 4k] = clamp( clamp(clamp(S_k, -20, [7EC0]), -20, [7EC4]) - [7EC8], [7EE4], 69.65 )   0x03F946..0x03FA26
+  So on the sum path (and the max form) [7F74] reaches EIGHT cells, not four. [7EB0] [7EB4] [7EB8] [7EBC] follow it
+  1:1, always. [7E90] [7E94] [7E98] [7E9C] follow it 1:1 ONLY while none of the three clamp stages binds: with
+  [7EC0] = 20.0 or [7EC4] = 8.0 they sit on the limit whatever [7F74] is (emulated). On the five other paths of
+  0x03F368 no RAM byte depends on [7F74]; the second output set [7EA0..7EAC] never does. [7E90..7E9C] are read by
+  eleven functions (0x0410D4, 0x0448F4 and the getter 0x05D37E among them); NO reader of [7EB0..7EBC] was found.
+  0x040516 runs at 0x04AC06, before 0x03F368 at 0x04AC66 in the same pass. Byte [7F82] is read only by 0x02B334
+  (compared with 4); every store to it found writes 0.
+
+  IN DEFINITION TERMS.  The project XML names none of the eight records and none of their axes. The BASE definition
+  (definitions/32BITBASE.xml, no addresses) carries six unaddressed tables in category "Alpha Idle Control", scaling
+  "Idle Ignition Timing" = (x * 0.15625) - 20 uint8 -- the scale, bias and cell type of these six records -- whose
+  descriptions match the three decoded paths condition for condition:
+      "Ignition Timing Compensation Idle Target In Error Range A / B"      X Idle Speed Error, Y Engine Speed Delta
+            "when idle speed error is within a specific range, and engine load is not changing"       <-> PATH B
+      "Ignition Timing Compensation Idle Target Out of Error Range A / B"  X Idle Speed Error, Y Idle Speed Target
+            "... outside a specific range, RPMs are not below idle target, and engine load is not
+            changing"                                                                                 <-> PATH A
+      "Ignition Timing Compensation Idle Target Load Change A / B"         X Engine Speed Delta, Y Idle Speed Target
+            "when engine load is changing, or RPMs are below idle target and idle speed error is
+            outside a specific range"                                                                 <-> PATH C
+  This is a CANDIDATE naming (found at step 4, by structure and description, not by an address): 0x0AE3E0 / 0x0AE3FC
+  = In Error Range, 0x0AE3A8 / 0x0AE3C4 = Out of Error Range, 0x0AE418 / 0x0AE434 = Load Change. Which record of
+  each pair is "A" is not established. It would retire six of the 947 unnamed descriptors once the owner adds the
+  addresses to the project XML (repo XMLs are not edited here).
+
+  NOT ESTABLISHED: what the seven state bytes, [647C], [65C5] and [65F6] are; which path of 0x03F368 runs at idle
+  (the term reaches the eight cells only on the sum path) and whether a clamp stage binds there; who reads
+  [7EB0..7EBC]; what drives the two setters of the stored-offset bytes [36BA] / [36BC]; the pass rates of the two
+  tasks, hence the real-time speed of F and D; any on-car value of [7F74] (log float 0xFFFF7F74 to see it).
+
+; ---- RAM MAP (every cell the three functions touch; r14 / r13 / r2 = 0xFFFF7FAC is a literal base, not a frame) ----
+;  inputs (read only)
+;    [6624] f32  N   engine speed                       writer 0x0232A6 at 0x0232BC (= float [4150])
+;    [6630] f32  F   lag(N, F, k = 0x0C31F4 = 0.0313)   writer 0x0232A6 at 0x02335E
+;    [663C] f32  D   0.5 * ((F - previous F) + D)       writer 0x0232A6 at 0x0233A0
+;                    (N, F and D have one more store each: 0x0238EA zeroes them, 0x02393E / 0x02392C / 0x023966,
+;                     only while byte [65F6] == 1 -- bytes only, see the 0x0232A6 context section)
+;    [895C] f32  T   idle speed target (see ANSWER)     writer 0x0517A0 at 0x05189C
+;    [65FC] f32  V   vehicle speed, km/h                 (corrections item 9)
+;    [7FBC] f32  I   the 0x0410D4 integrator             (timing_0410D4_0415B8_trace.txt)
+;    [67EC] u16      0x04907C passes since [726C] == 1   (ffb_cl_side_trace.txt)
+;    [647C] u8       record selector: == 1 -> first record of each pair    writer 0x0209DC at 0x020DF8: 1 when
+;                    floats [6458] and [645C] are both below f32 0x0C3160 (20.0); identity not established
+;    [726C] u8       == 1 blocks the [7F80] latch         (through 0x02F8EA)
+;    [6254] u8       gate G4                              writers 0x01DA98 (= 1) and 0x01DAAE at 0x01DBC2
+;    [65C5] u8       == 1 skips the [65C0] change test    (through 0x022CF4)
+;    [65C0] [5BE2] [65C6] [65C7] [65C8] [8E09] [8A74]  u8  the seven change-detected state bytes
+;  block 0xFFFF7F74..0xFFFF7FAE (GBR = 0xFFFF7F74; float cells addressed as 0xFFFF7FAC + negative index)
+;    [7F74] f32  OUTPUT                                  0x040836 (A) 0x04085E (B) 0x040884 (C) 0x04088C (zero)
+;    [7F78] f32  F - N                                   0x0405CC          read 0x040878 (path C, +4 axis)
+;    [7F7C] f32  T - N                                   0x0405DA          read 0x04082A / 0x04084E (A, B, +4 axis)
+;    [7F80] u8   latch G5                                0x0405C4 (= 1);   0x040502 (= 0, in 0x0404BA)
+;    [7F81] u8   BELOW                                   0x040890;         0x04050A (= 0, in 0x0404BA)
+;    [7F82] u8   = 0                                     0x040526;         0x04050C (= 0, in 0x0404BA)
+;    [7F84] f32  E = N - T                               0x040614
+;    [7F88] f32  LOW = lookup(0x0AE158, D)               0x040622
+;    [7F8C] f32  T of the previous call                  0x0408B6;         0x0404A8, 0x0404F8 (seeds)
+;    [7F90] f32  |T - [7F8C]|                            0x040710
+;    [7F94] f32  path-A lookup                           0x04082E
+;    [7F98] f32  path-B lookup                           0x040852
+;    [7F9C] f32  path-C lookup                           0x04087C
+;    [7FA0] f32  lookup(0x0ADC28, I)                     0x04071C
+;    [7FA4] u8   G6 speed flag                           0x0405E8 / 0x0405F4;   0x0404B4 (= 1, in 0x040478)
+;    [7FA5] u8   G1 engine-speed flag                    0x040602 / 0x04060E
+;    [7FA6] u8   band flag (below LOW)                   0x040634 / 0x04064A;   0x0404B2 (= 1, in 0x040478)
+;    [7FA7] u8   band flag (above -199)                  0x04065E / 0x0406F0
+;    [7FA8] u8   previous [8E09]                         0x0408BC
+;    [7FA9] u8   previous [65C0]                         0x040894
+;    [7FAA] u8   previous [5BE2]                         0x040898
+;    [7FAB] u8   previous [65C6]                         0x04089C
+;    [7FAC] u8   previous [65C7]                         0x0408A2
+;    [7FAD] u8   previous [65C8]                         0x0408A8
+;    [7FAE] u8   previous [8A74]                         0x0408AE
+;  Power-on: the whole block lies in 0xFFFF4000..0xFFFFBF9F, zero-filled on every reset (corrections item 117).
+;  context cells the three functions do not touch (decoded in the CONTEXT sections)
+;    [89AC] f32  N or its 0x0BEA40 lag (k = 0.25)       writer 0x051B06 at 0x051BA6 / 0x051BBC
+;    [89C8] f32  [89AC] - [895C], "Idle Speed Error"    writer 0x051D70 at 0x051DAE (gated)
+;    [8960] f32  stored offset of T, 25 rpm per count   writer 0x0517A0 at 0x05182C / 0x05182E
+;    [36BA] [36BC] u16  (v << 8) | (~v & 0xFF); v is the count of [8960]    0x05E796, 0x05E7A6, 0x05CFE2, 0x05CFE8
+;    [7E90] [7E94] [7E98] [7E9C] f32  slot totals of 0x03F368 after three clamp stages     0x03F9FA..0x03FA26
+;    [7EB0] [7EB4] [7EB8] [7EBC] f32  slot totals minus min([7EC0], [7EC4]), unclamped      0x03F908..0x03F944
+;
+; ---- CALIBRATION (20.19c = stock = 20.19e, asserted) ----
+;  scalars (float32 unless noted)
+;    0x0D2B20 =    0.0    latch threshold above T (0x0405BA)
+;    0x0D2B28 = 2300.0    G2 ceiling on N (0x040734)
+;    0x0D2B2C =   14.0    [7FA4] set below (0x0405DE)          0x0D2B30 =  20.0   [7FA4] clear at / above (0x0405EC)
+;    0x0D2B34 =  300.0    [7FA5] clear at / below (0x040606)    0x0D2B38 = 400.0   [7FA5] set above (0x0405F8)
+;    0x0D2B3C =  195.0    [7FA6] clear at LOW + this (0x04063C)
+;    0x0D2B40 = -200.0    [7FA7] clear at / below (0x0406E8)    0x0D2B44 = -199.0  [7FA7] set above (0x040654)
+;    0x0D2B48 = 2000.0    |T - previous T| at / above -> path C (0x040804)
+;    0x0D29B4 = 0 (u16)   G3: [67EC] must exceed it (0x040740)
+;    (0x0D2B24 = 5000.0 lies between two of them and is NOT read here: the long 0x000D2B24 occurs nowhere in the ROM)
+;  records (all read through the TYPED wrappers 0x0BE830 / 0x0BE8E4, so the typecode byte is live)
+;    0x0AE158  1-D float32 x9   axis 0x0D3CC0  data 0x0D3CE4   no scale/bias       axis fed D = [663C] (0x04061E)
+;        axis  -20  -10  -5  -2  0  2  5  10  20
+;        data  -200 in every cell (FLAT)
+;    0x0ADC28  1-D uint8 x8     axis 0x0D3298  data 0x0D32B8   scale 1.0 bias 0    axis fed I = [7FBC] (0x040718)
+;        axis  0  3.2  6.4  8  9.6  11.4  13  14
+;        data  1.0 in every cell (FLAT)
+;    0x0AE3A8  2-D uint8 9 x 3  +4 axis 0x0D4E08  +8 axis 0x0D4E2C  data 0x0D4E38  scale 0.15625 bias -20   PATH A
+;    0x0AE3C4  2-D uint8 9 x 3  +4 axis 0x0D4E54  +8 axis 0x0D4E78  data 0x0D4E84  scale 0.15625 bias -20   PATH A
+;        +4 axis (fed T - N, 0x04082A)   -200    -100    -50     -25     0   25      50      100     200
+;        +8 axis (fed T, 0x040822)
+;           700                          -2.031  -1.563  -0.781  -0.469  0   0.938   2.031   2.969   3.438
+;          1250                          -4.063  -2.5    -1.563  -0.781  0   1.563   2.969   4.531   5
+;          1500                          -4.531  -2.969  -2.031  -0.938  0   2.5     4.063   5.469   5.938
+;        (the two records hold identical axes and data; only T - N <= 0 is reachable, see path A)
+;    0x0AE3E0  2-D uint8 9 x 9  +4 axis 0x0D4EA0  +8 axis 0x0D4EC4  data 0x0D4EE8  scale 0.15625 bias -20   PATH B
+;    0x0AE3FC  2-D uint8 9 x 9  +4 axis 0x0D4F3C  +8 axis 0x0D4F60  data 0x0D4F84  scale 0.15625 bias -20   PATH B
+;        +4 axis (fed T - N, 0x04084E)   -200    -100    -50     -25     0       25      50      100     200
+;        +8 axis (fed D, 0x040846)
+;           -20                          -1.563   0       0.938   2.031   3.75    5.469   5.938   5.938   5.938
+;           -15                          -2.969  -1.563   0       0.938   2.656   4.531   5.469   5.938   5.938
+;           -10                          -4.219  -2.5    -0.938   0       1.719   3.75    4.688   5.469   5.938
+;            -5                          -5      -3.438  -2.031  -0.781   0.938   2.969   4.063   5       5.938
+;             0                          -5.469  -4.063  -2.969  -1.563   0       2.5     3.438   4.531   5.938
+;             5                          -5.938  -4.531  -3.438  -2.031  -0.156   1.406   2.813   4.063   5.469
+;            10                          -5.938  -5      -4.063  -2.188  -0.469   0.938   2.188   3.438   5
+;            15                          -5.938  -5.469  -4.531  -2.5    -0.938   0.469   1.563   2.656   4.063
+;            20                          -5.938  -5.938  -5      -2.969  -1.563   0       0.781   2.031   2.969
+;        (identical axes and data in both records)
+;    0x0AE418  2-D uint8 9 x 2  +4 axis 0x0D4FD8  +8 axis 0x0D4FFC  data 0x0D5004  scale 0.15625 bias -20   PATH C
+;        +4 axis (fed F - N, 0x040878)   -75     -50     -30     -15     0   15      30      50      75
+;        +8 axis (fed T, 0x040870)
+;           750                          -8.594  -5.625  -3.438  -1.094  0   1.719   3.438   4.063   4.063
+;          1000                          -6.563  -4.375  -2.656  -1.25   0   1.25    2.656   4.375   6.563
+;    0x0AE434  2-D uint8 9 x 2  +4 axis 0x0D5018  +8 axis 0x0D503C  data 0x0D5044  scale 0.15625 bias -20   PATH C
+;        +4 axis (fed F - N)             -75     -50     -30     -15     0   15      30      50      75
+;        +8 axis (fed T)
+;             0                          -5.938  -5.938  -4.063  -2.031  0   2.5     5       5       5
+;          1000                          -5.938  -5.938  -4.063  -2.031  0   2.5     5       5       5
+;  defs.at() on every axis and data pointer above, axes included: no hit. No axis is shared with a definition-named
+;  table.
+
+==== FUNCTION 0x040516 .. 0x040520  (5 instructions, 1 caller: 0x04AA58 at 0x04AC06) ====
+CONTRACT   Calls 0x040520 (byte [7F82] = 0), then tail-branches to 0x040528 with PR restored, so 0x040528 returns
+           straight to the task. No argument, no result register. Its effects are exactly those of 0x040520 plus
+           those of 0x040528.
+MECHANISM  push PR; bsr 0x040520; pop PR in the slot of bra 0x040528.
+EVIDENCE   listing; emulated: test_random runs every fifth case (1,800) through 0x040516 and compares the same model
+           plus "[7F82] == 0, one more byte written"; test_sequence calls it throughout.
+LISTING
+; function 0x040516..0x040520  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+040516: 4F22  sts.l pr,@-r15                ; save PR
+040518: B002  bsr 0x040520                  ; -> 0x040520: byte [7F82] = 0
+04051A: 0009  nop                           ; (slot)
+04051C: A004  bra 0x040528                  ; tail-branch into 0x040528; it returns to the task
+04051E: 4F26  lds.l @r15+,pr                ; (slot) restore PR first
+
+==== FUNCTION 0x040520 .. 0x040528  (4 instructions, 1 caller: 0x040516 at 0x040518) ====
+CONTRACT   byte [0xFFFF7F82] = 0. Reads no RAM, writes nothing else, returns nothing.
+MECHANISM  r2 = 0; r6 = 0xFFFF7F82 (pool 0x04068C); rts with the store in the slot.
+EVIDENCE   listing; emulated: test_small (six prior values of [7F82]; the write set is that one byte, no RAM read).
+           The only other store to [7F82] found is 0x04050C in 0x0404BA, also 0 (test_scan); its only reader is
+           0x02B334 (context section below).
+LISTING
+; function 0x040520..0x040528  4 instructions  rom AE5L600L 20g rev 20.19c.bin
+040520: E200  mov #0,r2                     ; r2 = 0
+040522: D65A  mov.l @(0x04068C),r6          ; = 0xFFFF7F82 RAM | r6 = &[7F82]
+040524: 000B  rts                           ; return
+040526: 2620  mov.b r2,@r6                  ; (slot) byte [7F82] = 0 -- the only instruction with an effect
+;   pool 0x04068C: .long 0xFFFF7F82  RAM
+
+==== FUNCTION 0x040528 .. 0x0408DC  (410 instructions, 1 caller: tail branch from 0x040516 at 0x04051C) ====
+CONTRACT   in   f32 N [6624], F [6630], T [895C], V [65FC], D [663C], I [7FBC], [7F8C];  u16 [67EC];
+                u8 [647C] [726C] [65C5] (through 0x021016 / 0x02F8EA / 0x022CF4), [6254], [65C0], [5BE2], [65C6],
+                [65C7], [65C8], [8A74], [8E09];  state u8 [7F80] [7F81] [7FA4..7FAE]
+           out  f32 [7F74] (the result) and the block cells of the RAM MAP. r8..r14, fr12..fr15, PR and GBR are
+                saved and restored; r0..r7 and fr0..fr11 are not. No argument, no result register.
+MECHANISM  (fgt(a, b) is fcmp/gt with FRn = a, FRm = b: true when a > b, false if either is NaN)
+             SEL   = 0 if byte [647C] == 1 else 2
+             if byte [726C] != 1 and not fgt(T + 0x0D2B20, N):   [7F80] = 1          # one-way; N >= T + 0.0
+             [7F78] = F - N;   E = N - T;   [7F7C] = -E;   [7F84] = E
+             [7FA4] = 1 if fgt(14.0, V)      else 0 if not fgt(20.0, V)      else unchanged
+             [7FA5] = 1 if fgt(N, 400.0)     else 0 if not fgt(N, 300.0)     else unchanged
+             LOW   = [7F88] = lookup(0x0AE158, D)
+             [7FA6] = 1 if fgt(LOW, E)       else 0 if not fgt(LOW + 195.0, E) else unchanged
+             [7FA7] = 1 if fgt(E, -199.0)    else 0 if not fgt(E, -200.0)    else unchanged
+             OUT   = ([7FA6] == 1) or ([7FA7] == 1)          # [7FA7] is not read when [7FA6] == 1
+             [7F90] = |T - [7F8C]|;   [7FA0] = lookup(0x0ADC28, I);   BELOW = byte [7F81]
+             if   [7FA5] != 1:                      ZERO
+             elif fgt(N, 2300.0):                   ZERO
+             elif not (u16 [67EC] > u16 0x0D29B4):  ZERO
+             elif byte [6254] != 1:                 ZERO
+             elif [7F80] != 1:                      ZERO
+             elif [7FA4] != 1:                      ZERO
+             else:
+                 if fgt(T, N): BELOW = 1
+                 changed = ([65C5] != 1 and [7FA9] != [65C0]) or [7FAA] != [5BE2] or [7FAB] != [65C6]
+                           or [7FAC] != [65C7] or [7FAD] != [65C8] or [7FA8] != [8E09] or [7FAE] != [8A74]
+                           or not fgt(2000.0, [7F90])            # short-circuit, in this order
+                 if changed or (OUT and BELOW != 0):
+                     [7F9C] = lookup2(0x0AE418 if SEL != 2 else 0x0AE434, [7F78], T);   [7F74] = [7F9C]   # C
+                 elif OUT:
+                     [7F94] = lookup2(0x0AE3A8 if SEL != 2 else 0x0AE3C4, [7F7C], T);   [7F74] = [7F94]   # A
+                     BELOW = 0                                    # it was 0: path A needs BELOW == 0
+                 else:
+                     [7F98] = lookup2(0x0AE3E0 if SEL != 2 else 0x0AE3FC, [7F7C], D)
+                     [7F74] = [7F98] * [7FA0];   BELOW = 1                                               # B
+             ZERO:  [7F74] = 0.0   (BELOW unchanged)
+             always:  [7F81] = BELOW;  [7FA9] = [65C0];  [7FAA] = [5BE2];  [7FAB] = [65C6];  [7FAC] = [65C7];
+                      [7FAD] = [65C8];  [7FAE] = [8A74];  [7F8C] = T;  [7FA8] = [8E09]
+           Edge cases, each emulated (test_gates unless another test is named):
+             * every threshold is a strict fcmp/gt: N == 400.0 does not set [7FA5] and N == 300.0 clears it;
+               N == 2300.0 passes G2; V == 14.0 does not set [7FA4] and V == 20.0 clears it; N == T sets the
+               latch; |T - previous T| == 2000.0 goes to path C.
+             * G3 compares two ZERO-extended words with a signed cmp/gt (0x040742..0x040746), so [67EC] = 0x8000
+               and 0xFFFF pass; only [67EC] == 0 fails while 0x0D29B4 == 0.
+             * every byte flag is tested "== 1": [6254] = 2 or 0xFF fails G4; [7F81] = 0xFF counts as BELOW != 0.
+             * the latch set at 0x0405C4 is used by G5 in the same call.
+             * BELOW set by fgt(T, N) at 0x04077E sends that very call to path C (when OUT) -- so path A never
+               sees T > N, and its +4 axis input T - N is never positive.
+             * the [7F81] byte is written back unchanged on the ZERO path: the gates closing does not clear it.
+             * path B stores BELOW = 1 (0x040862): one call of path B ends phase 1 as well.
+             * the state bytes and [7F8C] are refreshed on EVERY call, gates open or not, so a change is seen for
+               one call only.
+             * path B, by whatever route, has -200 <= N - T <= -199 (both band flags must end the call != 1), so its
+               +4 input T - N is 199 .. 200 (test_band, test_band_emu: 320 emulated cases).
+             * the call that sets the latch has N >= T + 0x0D2B20 = T, hence N - T >= 0 > -199: it sets [7FA7] as
+               well (0x0405BE and 0x040656 run in the same call, flags before gates). From an all-zero block
+               WITHOUT the 0x040478 seed: E = -199.5 -> ZERO (G5; flags 0 / 0, latch 0); N = T + 100 -> A with
+               [7FA7] = 1; E = -199.5 -> C, not B (test_noseed).
+             * NaN (test_nan; every fcmp/gt is false on a NaN). T = NaN: the bt at 0x0405C0 is not taken, so the
+               latch is SET ([726C] != 1); 0x04062C / 0x040644 / 0x040656 / 0x0406EA are all false, so BOTH band
+               flags are CLEARED; 0x040806 is false, so that call is path C. The next call is path C again
+               ([7F8C] holds the NaN); from the one after, path B runs while -200 <= N - T <= -199 -- without an
+               exact -200.0. N = NaN: [7FA5] is cleared (ZERO through G1), and the latch is set and both band
+               flags cleared all the same. V = NaN: [7FA4] is cleared (ZERO through G6). Whether a NaN can reach
+               [895C], [6624] or [65FC] is not established.
+EVIDENCE   bytes: the listing; every @(r0,r14) / @(r0,r13) / @(r0,r2) uses the literal 0xFFFF7FAC. The loads at
+           0x0405C8, 0x040610 and 0x04064C take it from pool 0x0406BC; every later load, including the four in
+           front of the output stores (0x040824 -> 0x040836, 0x040848 -> 0x04085E, 0x040872 -> 0x040884, 0x040888
+           -> 0x04088C), takes it from pool 0x0408DC. r15 moves only at 0x040546 / 0x0408BE.
+           emulated: emu_timing_040528.py -- every case compares the model's path with the output-store / gate-
+           branch address the emulator executed. test_gates (1 base case with every gate open + 39 edited cases,
+           each printing its path); test_output_grid (324 cases: the three path formulas over T, N - T, F - N,
+           D, I for both selector values); test_random (9,000 cases over edge-heavy value sets, 1,800 of them through
+           0x040516: every written cell, the exact set of RAM bytes written, the set of cells read before written,
+           callee-saved registers, r15, GBR; paths A 116, B 18, C 874, zero 7,992); test_tables (which argument runs
+           along which axis, 1,706 lookups through the real wrappers; 0x0AE158 returns exactly -200.0 and 0x0ADC28
+           exactly 1.0); test_band (model: exhaustive over the two band flags, plus a state search over ([7FA6],
+           [7FA7], [7F80]) from a reset with and without the seed and across the re-arm); test_band_emu (the same
+           flag transitions in the emulator, 320 cases, and 66 path-B outputs over [663C] and both selectors:
+           2.9594 .. 5.9375); test_noseed (1,211 calls from an all-zero block);
+           test_nan (6 calls); test_sequence (reset -> 0x040478 -> 17 scripted calls -> 300 random calls ->
+           0x0404BA: Z1 Z1 Z5 A A A A A A C C C C C C C C; [7F80] and [7F81] never fall back; path A returns only
+           after 0x0404BA with [65F6] == 1).
+           emulated on PATCHED ROM COPIES (test_patched, 106 cases) -- the shipped calibration is degenerate, so on
+           the shipped ROM four statements rested on the bytes alone:
+             (a) axis feed of the flat record 0x0AE158: data patched to -280 .. -120 -> [7F88] = -280 -280 -260
+                 -240 -220 -200 -190 -180 -160 -140 -130 -120 -120 for [663C] = -30 -20 -10 -5 -2 0 1 2 5 10 15 20
+                 40, the same for two different sets of the other inputs; [7FA6] then uses that LOW.
+             (b) axis feed of the flat record 0x0ADC28: data patched to 1 .. 8 -> [7FA0] = 1 1 1.5 2 4 6.5 8 8
+                 for [7FBC] = -3 0 1.6 3.2 8 12.2 14 30; path B output is multiplied by it, paths A and C are
+                 bit-identical to the shipped ROM.
+             (c) which record of the identical A and B pairs: second A record +5.0 deg, second B record +10.0 deg
+                 -> the output shifts by 0 for byte [647C] == 1 and by +5 / +10 for [647C] = 0, 2, 0x7F, 0x80, 0xFF.
+             (d) the latch threshold: 0x0D2B20 patched to +50 / -50 -> [7F80] is set at N = T + c and T + c + 0.25,
+                 not at T + c - 0.25.
+LISTING
+; function 0x040528..0x0408DC  410 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7F74
+040528: 2F86  mov.l r8,@-r15                ; save r8..r14
+04052A: 2F96  mov.l r9,@-r15                ; save r8..r14
+04052C: 2FA6  mov.l r10,@-r15               ; save r8..r14
+04052E: 2FB6  mov.l r11,@-r15               ; save r8..r14
+040530: 2FC6  mov.l r12,@-r15               ; save r8..r14
+040532: 2FD6  mov.l r13,@-r15               ; save r8..r14
+040534: 2FE6  mov.l r14,@-r15               ; save r8..r14
+040536: 4F22  sts.l pr,@-r15                ; save PR
+040538: FFCB  fmov.s fr12,@-r15             ; save fr12..fr15
+04053A: FFDB  fmov.s fr13,@-r15             ; save fr12..fr15
+04053C: FFEB  fmov.s fr14,@-r15             ; save fr12..fr15
+04053E: FFFB  fmov.s fr15,@-r15             ; save fr12..fr15
+040540: 4F13  stc.l gbr,@-r15               ; save GBR
+040542: D050  mov.l @(0x040684),r0          ; = 0xFFFF7F74 RAM | block base
+040544: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7F74
+040546: 7FB0  add #-80,r15                  ; frame of 80 bytes; r15 is fixed from here to 0x0408BE
+040548: D251  mov.l @(0x040690),r2          ; = 0xFFFF6624 RAM
+04054A: FC28  fmov.s @r2,fr12               ; fr12 = N = float [6624]
+04054C: D251  mov.l @(0x040694),r2          ; = 0xFFFF6630 RAM
+04054E: FE28  fmov.s @r2,fr14               ; fr14 = F = float [6630]
+040550: D24A  mov.l @(0x04067C),r2          ; = 0xFFFF895C RAM
+040552: F828  fmov.s @r2,fr8                ; fr8 = T = float [895C]
+040554: FF8A  fmov.s fr8,@r15               ; sp+0 = T
+040556: D250  mov.l @(0x040698),r2          ; = 0xFFFF65FC RAM
+040558: FF28  fmov.s @r2,fr15               ; fr15 = V = float [65FC]
+04055A: D250  mov.l @(0x04069C),r2          ; = 0xFFFF663C RAM
+04055C: F828  fmov.s @r2,fr8                ; fr8 = D = float [663C]
+04055E: E004  mov #4,r0
+040560: FF87  fmov.s fr8,@(r0,r15)          ; sp+4 = D
+040562: D64F  mov.l @(0x0406A0),r6          ; = 0xFFFF67EC RAM
+040564: D24F  mov.l @(0x0406A4),r2          ; = 0x00021016 ROM
+040566: 420B  jsr @r2                       ; -> 0x021016 | r0 = 0 if byte [647C] == 1 else 2 (the slot runs first)
+040568: 6C61  mov.w @r6,r12                 ; (slot) r12 = word [67EC], sign-extended (zero-extended again at 0x040744)
+04056A: 80F8  mov.b r0,@(8,r15)             ; sp+8 = SEL, the record selector (0 or 2)
+04056C: D64E  mov.l @(0x0406A8),r6          ; = 0xFFFF6254 RAM
+04056E: D24F  mov.l @(0x0406AC),r2          ; = 0x0002F8EA ROM
+040570: 420B  jsr @r2                       ; -> 0x02F8EA | r0 = (byte [726C] == 1)
+040572: 6B60  mov.b @r6,r11                 ; (slot) r11 = byte [6254]
+040574: 80FC  mov.b r0,@(12,r15)            ; sp+12 = ([726C] == 1)
+040576: D63B  mov.l @(0x040664),r6          ; = 0xFFFF65C0 RAM
+040578: 6960  mov.b @r6,r9                  ; r9 = byte [65C0]
+04057A: D63B  mov.l @(0x040668),r6          ; = 0xFFFF5BE2 RAM
+04057C: 6A60  mov.b @r6,r10                 ; r10 = byte [5BE2]
+04057E: D63B  mov.l @(0x04066C),r6          ; = 0xFFFF65C6 RAM
+040580: 6860  mov.b @r6,r8                  ; r8 = byte [65C6]
+040582: D63B  mov.l @(0x040670),r6          ; = 0xFFFF65C7 RAM
+040584: 6260  mov.b @r6,r2                  ; r2 = byte [65C7]
+040586: E010  mov #16,r0
+040588: 0F24  mov.b r2,@(r0,r15)            ; sp+16 = byte [65C7]
+04058A: D63A  mov.l @(0x040674),r6          ; = 0xFFFF65C8 RAM
+04058C: 6260  mov.b @r6,r2                  ; r2 = byte [65C8]
+04058E: E014  mov #20,r0
+040590: 0F24  mov.b r2,@(r0,r15)            ; sp+20 = byte [65C8]
+040592: D639  mov.l @(0x040678),r6          ; = 0xFFFF8A74 RAM
+040594: 6260  mov.b @r6,r2                  ; r2 = byte [8A74]
+040596: E018  mov #24,r0
+040598: 0F24  mov.b r2,@(r0,r15)            ; sp+24 = byte [8A74]
+04059A: D639  mov.l @(0x040680),r6          ; = 0xFFFF8E09 RAM
+04059C: 6260  mov.b @r6,r2                  ; r2 = byte [8E09]
+04059E: E01C  mov #28,r0
+0405A0: D543  mov.l @(0x0406B0),r5          ; = 0x00022CF4 ROM
+0405A2: 450B  jsr @r5                       ; -> 0x022CF4 | r0 = (byte [65C5] == 1)
+0405A4: 0F24  mov.b r2,@(r0,r15)            ; (slot) sp+28 = byte [8E09] (r0 = 28 from 0x04059E)
+0405A6: 6503  mov r0,r5
+0405A8: E020  mov #32,r0
+0405AA: 0F54  mov.b r5,@(r0,r15)            ; sp+32 = ([65C5] == 1)
+0405AC: D241  mov.l @(0x0406B4),r2          ; = 0xFFFF7FBC RAM
+0405AE: FD28  fmov.s @r2,fr13               ; fr13 = I = float [7FBC]
+0405B0: 84FC  mov.b @(12,r15),r0            ; r0 = sp+12
+0405B2: 2008  tst r0,r0                     ; T = ([726C] != 1)
+0405B4: 8B07  bf 0x0405C6                   ; T=0, i.e. [726C] == 1: skip the latch
+0405B6: F6F8  fmov.s @r15,fr6               ; fr6 = T
+0405B8: D23F  mov.l @(0x0406B8),r2          ; = 0x000D2B20 CAL
+0405BA: F928  fmov.s @r2,fr9                ; fr9 = f32 0x0D2B20 = 0.0
+0405BC: F690  fadd fr9,fr6                  ; fr6 = T + 0x0D2B20
+0405BE: F6C5  fcmp/gt fr12,fr6              ; fcmp/gt FRm=fr12,FRn=fr6: T = (fr6 > fr12) = (T + 0x0D2B20 > N)
+0405C0: 8901  bt 0x0405C6                   ; T=1, i.e. N below T + 0x0D2B20: leave the latch as it is
+0405C2: E001  mov #1,r0
+0405C4: C00C  mov.b r0,@(12,gbr)            ; gbr+12 = 0xFFFF7F80 | byte [7F80] = 1 when [726C] != 1 and N >= T + 0x0D2B20.  ONE-WAY: this function never stores 0 here
+0405C6: FEC1  fsub fr12,fr14                ; fsub FRm=fr12,FRn=fr14: fr14 = F - N
+0405C8: DE3C  mov.l @(0x0406BC),r14         ; = 0xFFFF7FAC RAM | r14 = base 0xFFFF7FAC (every @(r0,r14) below is an absolute address)
+0405CA: E0CC  mov #-52,r0
+0405CC: FEE7  fmov.s fr14,@(r0,r14)         ; float [7F78] = F - N        (0xFFFF7FAC - 52)
+0405CE: F8CC  fmov fr12,fr8                 ; fr8 = N
+0405D0: F6F8  fmov.s @r15,fr6               ; fr6 = T
+0405D2: F861  fsub fr6,fr8                  ; fsub FRm=fr6,FRn=fr8: fr8 = N - T
+0405D4: F98C  fmov fr8,fr9                  ; fr9 = E = N - T
+0405D6: F84D  fneg fr8                      ; fr8 = T - N
+0405D8: E0D0  mov #-48,r0
+0405DA: FE87  fmov.s fr8,@(r0,r14)          ; float [7F7C] = T - N        (0xFFFF7FAC - 48)
+0405DC: D238  mov.l @(0x0406C0),r2          ; = 0x000D2B2C CAL
+0405DE: F828  fmov.s @r2,fr8                ; fr8 = f32 0x0D2B2C = 14.0
+0405E0: F8F5  fcmp/gt fr15,fr8              ; fcmp/gt FRm=fr15,FRn=fr8: T = (fr8 > fr15) = (0x0D2B2C > V)
+0405E2: 8B02  bf 0x0405EA                   ; T=0 (V >= 14): go to the clear test
+0405E4: E001  mov #1,r0
+0405E6: A006  bra 0x0405F6
+0405E8: C030  mov.b r0,@(48,gbr)            ; gbr+48 = 0xFFFF7FA4 | (slot) byte [7FA4] = 1 when V < 0x0D2B2C
+0405EA: D236  mov.l @(0x0406C4),r2          ; = 0x000D2B30 CAL
+0405EC: F828  fmov.s @r2,fr8                ; fr8 = f32 0x0D2B30 = 20.0
+0405EE: F8F5  fcmp/gt fr15,fr8              ; T = (0x0D2B30 > V)
+0405F0: 8901  bt 0x0405F6                   ; T=1 (14 <= V < 20): hold
+0405F2: E000  mov #0,r0
+0405F4: C030  mov.b r0,@(48,gbr)            ; gbr+48 = 0xFFFF7FA4 | byte [7FA4] = 0 when V >= 0x0D2B30
+0405F6: D234  mov.l @(0x0406C8),r2          ; = 0x000D2B38 CAL
+0405F8: F828  fmov.s @r2,fr8                ; fr8 = f32 0x0D2B38 = 400.0
+0405FA: FC85  fcmp/gt fr8,fr12              ; fcmp/gt FRm=fr8,FRn=fr12: T = (fr12 > fr8) = (N > 0x0D2B38)
+0405FC: 8B02  bf 0x040604                   ; T=0 (N <= 400): go to the clear test
+0405FE: E001  mov #1,r0
+040600: A006  bra 0x040610
+040602: C031  mov.b r0,@(49,gbr)            ; gbr+49 = 0xFFFF7FA5 | (slot) byte [7FA5] = 1 when N > 0x0D2B38
+040604: D231  mov.l @(0x0406CC),r2          ; = 0x000D2B34 CAL
+040606: F828  fmov.s @r2,fr8                ; fr8 = f32 0x0D2B34 = 300.0
+040608: FC85  fcmp/gt fr8,fr12              ; T = (N > 0x0D2B34)
+04060A: 8901  bt 0x040610                   ; T=1 (300 < N <= 400): hold
+04060C: E000  mov #0,r0
+04060E: C031  mov.b r0,@(49,gbr)            ; gbr+49 = 0xFFFF7FA5 | byte [7FA5] = 0 when N <= 0x0D2B34
+040610: DE2A  mov.l @(0x0406BC),r14         ; = 0xFFFF7FAC RAM | r14 = base 0xFFFF7FAC
+040612: E0D8  mov #-40,r0
+040614: FE97  fmov.s fr9,@(r0,r14)          ; float [7F84] = E = N - T    (0xFFFF7FAC - 40)
+040616: D42E  mov.l @(0x0406D0),r4          ; = 0x000AE158 DESC | record 0x0AE158 (1-D float32 x9, all -200.0)
+040618: D12E  mov.l @(0x0406D4),r1          ; = 0x000BE830 ROM
+04061A: E004  mov #4,r0
+04061C: 410B  jsr @r1                       ; -> 0x0BE830 | fr0 = LOW = lookup(0x0AE158, fr4)
+04061E: F4F6  fmov.s @(r0,r15),fr4          ; (slot) fr4 = sp+4 = D = [663C]: the axis of 0x0AE158
+040620: E0DC  mov #-36,r0
+040622: FE07  fmov.s fr0,@(r0,r14)          ; float [7F88] = LOW          (0xFFFF7FAC - 36)
+040624: E0D8  mov #-40,r0
+040626: F9E6  fmov.s @(r0,r14),fr9          ; fr9 = [7F84] = E
+040628: E0DC  mov #-36,r0
+04062A: F8E6  fmov.s @(r0,r14),fr8          ; fr8 = [7F88] = LOW
+04062C: F895  fcmp/gt fr9,fr8               ; fcmp/gt FRm=fr9,FRn=fr8: T = (fr8 > fr9) = (LOW > E)
+04062E: 8B02  bf 0x040636                   ; T=0 (E >= LOW): go to the clear test
+040630: E001  mov #1,r0
+040632: A00B  bra 0x04064C
+040634: C032  mov.b r0,@(50,gbr)            ; gbr+50 = 0xFFFF7FA6 | (slot) byte [7FA6] = 1 when E < LOW
+040636: E0DC  mov #-36,r0
+040638: F8E6  fmov.s @(r0,r14),fr8          ; fr8 = LOW
+04063A: D227  mov.l @(0x0406D8),r2          ; = 0x000D2B3C CAL
+04063C: F928  fmov.s @r2,fr9                ; fr9 = f32 0x0D2B3C = 195.0
+04063E: F890  fadd fr9,fr8                  ; fr8 = LOW + 0x0D2B3C
+040640: E0D8  mov #-40,r0
+040642: F9E6  fmov.s @(r0,r14),fr9          ; fr9 = E
+040644: F895  fcmp/gt fr9,fr8               ; T = (LOW + 0x0D2B3C > E)
+040646: 8901  bt 0x04064C                   ; T=1 (LOW <= E < LOW + 195): hold
+040648: E000  mov #0,r0
+04064A: C032  mov.b r0,@(50,gbr)            ; gbr+50 = 0xFFFF7FA6 | byte [7FA6] = 0 when E >= LOW + 0x0D2B3C
+04064C: D21B  mov.l @(0x0406BC),r2          ; = 0xFFFF7FAC RAM
+04064E: E0D8  mov #-40,r0
+040650: F926  fmov.s @(r0,r2),fr9           ; fr9 = [7F84] = E
+040652: D222  mov.l @(0x0406DC),r2          ; = 0x000D2B44 CAL
+040654: F828  fmov.s @r2,fr8                ; fr8 = f32 0x0D2B44 = -199.0
+040656: F985  fcmp/gt fr8,fr9               ; fcmp/gt FRm=fr8,FRn=fr9: T = (fr9 > fr8) = (E > 0x0D2B44)
+040658: 8B42  bf 0x0406E0                   ; T=0 (E <= -199): go to the clear test at 0x0406E0
+04065A: E001  mov #1,r0
+04065C: A049  bra 0x0406F2
+04065E: C033  mov.b r0,@(51,gbr)            ; gbr+51 = 0xFFFF7FA7 | (slot) byte [7FA7] = 1 when E > 0x0D2B44
+;   pool 0x040660: .long 0xFFFF7F8C  RAM
+;   pool 0x040664: .long 0xFFFF65C0  RAM
+;   pool 0x040668: .long 0xFFFF5BE2  RAM
+;   pool 0x04066C: .long 0xFFFF65C6  RAM
+;   pool 0x040670: .long 0xFFFF65C7  RAM
+;   pool 0x040674: .long 0xFFFF65C8  RAM
+;   pool 0x040678: .long 0xFFFF8A74  RAM
+;   pool 0x04067C: .long 0xFFFF895C  RAM
+;   pool 0x040680: .long 0xFFFF8E09  RAM
+;   pool 0x040684: .long 0xFFFF7F74  RAM
+;   pool 0x040688: .long 0x00022F92  ROM
+;   pool 0x04068C: .long 0xFFFF7F82  RAM
+;   pool 0x040690: .long 0xFFFF6624  RAM
+;   pool 0x040694: .long 0xFFFF6630  RAM
+;   pool 0x040698: .long 0xFFFF65FC  RAM
+;   pool 0x04069C: .long 0xFFFF663C  RAM
+;   pool 0x0406A0: .long 0xFFFF67EC  RAM
+;   pool 0x0406A4: .long 0x00021016  ROM
+;   pool 0x0406A8: .long 0xFFFF6254  RAM
+;   pool 0x0406AC: .long 0x0002F8EA  ROM
+;   pool 0x0406B0: .long 0x00022CF4  ROM
+;   pool 0x0406B4: .long 0xFFFF7FBC  RAM
+;   pool 0x0406B8: .long 0x000D2B20  CAL
+;   pool 0x0406BC: .long 0xFFFF7FAC  RAM
+;   pool 0x0406C0: .long 0x000D2B2C  CAL
+;   pool 0x0406C4: .long 0x000D2B30  CAL
+;   pool 0x0406C8: .long 0x000D2B38  CAL
+;   pool 0x0406CC: .long 0x000D2B34  CAL
+;   pool 0x0406D0: .long 0x000AE158  DESC
+;   pool 0x0406D4: .long 0x000BE830  ROM
+;   pool 0x0406D8: .long 0x000D2B3C  CAL
+;   pool 0x0406DC: .long 0x000D2B44  CAL
+0406E0: D27E  mov.l @(0x0408DC),r2          ; = 0xFFFF7FAC RAM
+0406E2: E0D8  mov #-40,r0
+0406E4: F926  fmov.s @(r0,r2),fr9           ; fr9 = E
+0406E6: D27E  mov.l @(0x0408E0),r2          ; = 0x000D2B40 CAL
+0406E8: F828  fmov.s @r2,fr8                ; fr8 = f32 0x0D2B40 = -200.0
+0406EA: F985  fcmp/gt fr8,fr9               ; T = (E > 0x0D2B40)
+0406EC: 8901  bt 0x0406F2                   ; T=1 (-200 < E <= -199): hold
+0406EE: E000  mov #0,r0
+0406F0: C033  mov.b r0,@(51,gbr)            ; gbr+51 = 0xFFFF7FA7 | byte [7FA7] = 0 when E <= 0x0D2B40
+0406F2: C432  mov.b @(50,gbr),r0            ; gbr+50 = 0xFFFF7FA6 | r0 = byte [7FA6]
+0406F4: 8801  cmp/eq #1,r0                  ; T = ([7FA6] == 1)
+0406F6: 8903  bt 0x040700                   ; [7FA6] == 1 -> r13 = 1
+0406F8: C433  mov.b @(51,gbr),r0            ; gbr+51 = 0xFFFF7FA7 | r0 = byte [7FA7]
+0406FA: 8801  cmp/eq #1,r0                  ; T = ([7FA7] == 1)
+0406FC: 8F01  bf/s 0x040702                 ; T=0 -> 0x040702 with r13 = 0 (slot)
+0406FE: ED00  mov #0,r13                    ; (slot) r13 = 0
+040700: ED01  mov #1,r13                    ; r13 = OUT = 1: ([7FA6] == 1 or [7FA7] == 1)
+040702: D278  mov.l @(0x0408E4),r2          ; = 0x000BEAB0 ROM
+040704: F4F8  fmov.s @r15,fr4               ; fr4 = T
+040706: DE75  mov.l @(0x0408DC),r14         ; = 0xFFFF7FAC RAM | r14 = base 0xFFFF7FAC
+040708: E0E0  mov #-32,r0
+04070A: 420B  jsr @r2                       ; -> 0x0BEAB0 | fr0 = |fr4 - fr5|
+04070C: F5E6  fmov.s @(r0,r14),fr5          ; (slot) fr5 = float [7F8C] = T as stored by the previous call (0xFFFF7FAC - 32)
+04070E: E0E4  mov #-28,r0
+040710: FE07  fmov.s fr0,@(r0,r14)          ; float [7F90] = |T - [7F8C]| (0xFFFF7FAC - 28)
+040712: D475  mov.l @(0x0408E8),r4          ; = 0x000ADC28 DESC | record 0x0ADC28 (1-D uint8 x8, all 1.0)
+040714: D175  mov.l @(0x0408EC),r1          ; = 0x000BE830 ROM
+040716: 410B  jsr @r1                       ; -> 0x0BE830 | fr0 = lookup(0x0ADC28, fr4)
+040718: F4DC  fmov fr13,fr4                 ; (slot) fr4 = I = [7FBC]: the axis of 0x0ADC28
+04071A: E0F4  mov #-12,r0
+04071C: FE07  fmov.s fr0,@(r0,r14)          ; float [7FA0] = lookup(0x0ADC28, I)   (0xFFFF7FAC - 12)
+04071E: C40D  mov.b @(13,gbr),r0            ; gbr+13 = 0xFFFF7F81 | r0 = byte [7F81]
+040720: 1F09  mov.l r0,@(36,r15)            ; sp+36 = spill (never read back)
+040722: 6E03  mov r0,r14                    ; r14 = BELOW = byte [7F81], sign-extended
+040724: C431  mov.b @(49,gbr),r0            ; gbr+49 = 0xFFFF7FA5 | r0 = byte [7FA5]
+040726: 1F0A  mov.l r0,@(40,r15)            ; sp+40 = spill
+040728: 600C  extu.b r0,r0
+04072A: 8801  cmp/eq #1,r0                  ; T = ([7FA5] == 1)
+04072C: 8901  bt 0x040732                   ; G1 passes
+04072E: A0AA  bra 0x040886                  ; G1 fails ([7FA5] != 1) -> ZERO path
+040730: 0009  nop
+040732: D26F  mov.l @(0x0408F0),r2          ; = 0x000D2B28 CAL
+040734: F828  fmov.s @r2,fr8                ; fr8 = f32 0x0D2B28 = 2300.0
+040736: FC85  fcmp/gt fr8,fr12              ; fcmp/gt FRm=fr8,FRn=fr12: T = (N > 0x0D2B28)
+040738: 8B01  bf 0x04073E                   ; T=0 (N <= 2300): G2 passes
+04073A: A0A4  bra 0x040886                  ; G2 fails (N > 2300) -> ZERO path
+04073C: 0009  nop
+04073E: D26D  mov.l @(0x0408F4),r2          ; = 0x000D29B4 CAL
+040740: 6621  mov.w @r2,r6                  ; r6 = word 0x0D29B4 = 0
+040742: 646D  extu.w r6,r4                  ; r4 = u16 0x0D29B4
+040744: 62CD  extu.w r12,r2                 ; r2 = u16 [67EC]
+040746: 3247  cmp/gt r4,r2                  ; cmp/gt Rm=r4,Rn=r2: T = (r2 > r4), signed on two zero-extended words = (u16 [67EC] > u16 0x0D29B4)
+040748: 8901  bt 0x04074E                   ; G3 passes
+04074A: A09C  bra 0x040886                  ; G3 fails ([67EC] <= 0x0D29B4, i.e. [67EC] == 0) -> ZERO path
+04074C: 0009  nop
+04074E: 60BC  extu.b r11,r0                 ; r0 = byte [6254]
+040750: 8801  cmp/eq #1,r0                  ; T = ([6254] == 1)
+040752: 8901  bt 0x040758                   ; G4 passes
+040754: A097  bra 0x040886                  ; G4 fails ([6254] != 1) -> ZERO path
+040756: 0009  nop
+040758: C40C  mov.b @(12,gbr),r0            ; gbr+12 = 0xFFFF7F80 | r0 = byte [7F80] (the latch of 0x0405C4)
+04075A: 1F0B  mov.l r0,@(44,r15)            ; sp+44 = spill
+04075C: 600C  extu.b r0,r0
+04075E: 8801  cmp/eq #1,r0                  ; T = ([7F80] == 1)
+040760: 8901  bt 0x040766                   ; G5 passes
+040762: A090  bra 0x040886                  ; G5 fails ([7F80] != 1) -> ZERO path
+040764: 0009  nop
+040766: C430  mov.b @(48,gbr),r0            ; gbr+48 = 0xFFFF7FA4 | r0 = byte [7FA4]
+040768: 1F0C  mov.l r0,@(48,r15)            ; sp+48 = spill
+04076A: 600C  extu.b r0,r0
+04076C: 8801  cmp/eq #1,r0                  ; T = ([7FA4] == 1)
+04076E: 8901  bt 0x040774                   ; G6 passes
+040770: A089  bra 0x040886                  ; G6 fails ([7FA4] != 1) -> ZERO path
+040772: 0009  nop
+040774: 84F8  mov.b @(8,r15),r0             ; r0 = sp+8 = SEL
+040776: F6F8  fmov.s @r15,fr6               ; fr6 = T (kept in fr6 to 0x040822 / 0x040870: no call in between)
+040778: F6C5  fcmp/gt fr12,fr6              ; fcmp/gt FRm=fr12,FRn=fr6: T = (fr6 > fr12) = (T > N)
+04077A: 8F01  bf/s 0x040780                 ; T=0 (N >= T): keep r14
+04077C: 640C  extu.b r0,r4                  ; (slot) r4 = SEL (0 or 2)
+04077E: EE01  mov #1,r14                    ; r14 = BELOW = 1 when T > N  (stored to [7F81] at 0x040890 on every path from here)
+040780: E020  mov #32,r0
+040782: 05FC  mov.b @(r0,r15),r5            ; r5 = sp+32 = ([65C5] == 1)
+040784: 2558  tst r5,r5                     ; T = ([65C5] != 1)
+040786: 8B05  bf 0x040794                   ; [65C5] == 1: skip the [65C0] comparison
+040788: C435  mov.b @(53,gbr),r0            ; gbr+53 = 0xFFFF7FA9 | r0 = byte [7FA9] = [65C0] at the previous call
+04078A: 660C  extu.b r0,r6
+04078C: 629C  extu.b r9,r2                  ; r2 = byte [65C0] now
+04078E: 3260  cmp/eq r6,r2                  ; T = (equal)
+040790: 8F68  bf/s 0x040864                 ; changed -> PATH C
+040792: 1F0D  mov.l r0,@(52,r15)            ; (slot) sp+52 = spill
+040794: C436  mov.b @(54,gbr),r0            ; gbr+54 = 0xFFFF7FAA | r0 = byte [7FAA] = [5BE2] at the previous call
+040796: 660C  extu.b r0,r6
+040798: 62AC  extu.b r10,r2                 ; r2 = byte [5BE2] now
+04079A: 3260  cmp/eq r6,r2
+04079C: 8F62  bf/s 0x040864                 ; changed -> PATH C
+04079E: 1F0E  mov.l r0,@(56,r15)            ; (slot) sp+56 = spill
+0407A0: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7FAB | r0 = byte [7FAB] = [65C6] at the previous call
+0407A2: 660C  extu.b r0,r6
+0407A4: 628C  extu.b r8,r2                  ; r2 = byte [65C6] now
+0407A6: 3260  cmp/eq r6,r2
+0407A8: 8F5C  bf/s 0x040864                 ; changed -> PATH C
+0407AA: 1F0F  mov.l r0,@(60,r15)            ; (slot) sp+60 = spill
+0407AC: C438  mov.b @(56,gbr),r0            ; gbr+56 = 0xFFFF7FAC | r0 = byte [7FAC] = [65C7] at the previous call
+0407AE: 6603  mov r0,r6
+0407B0: E040  mov #64,r0
+0407B2: 0F66  mov.l r6,@(r0,r15)            ; sp+64 = spill
+0407B4: 666C  extu.b r6,r6
+0407B6: E010  mov #16,r0
+0407B8: 07FC  mov.b @(r0,r15),r7            ; r7 = sp+16 = byte [65C7] now
+0407BA: 627C  extu.b r7,r2
+0407BC: 3260  cmp/eq r6,r2
+0407BE: 8B51  bf 0x040864                   ; changed -> PATH C
+0407C0: C439  mov.b @(57,gbr),r0            ; gbr+57 = 0xFFFF7FAD | r0 = byte [7FAD] = [65C8] at the previous call
+0407C2: 6603  mov r0,r6
+0407C4: E044  mov #68,r0
+0407C6: 0F66  mov.l r6,@(r0,r15)            ; sp+68 = spill
+0407C8: 666C  extu.b r6,r6
+0407CA: E014  mov #20,r0
+0407CC: 05FC  mov.b @(r0,r15),r5            ; r5 = sp+20 = byte [65C8] now
+0407CE: 625C  extu.b r5,r2
+0407D0: 3260  cmp/eq r6,r2
+0407D2: 8B47  bf 0x040864                   ; changed -> PATH C
+0407D4: C434  mov.b @(52,gbr),r0            ; gbr+52 = 0xFFFF7FA8 | r0 = byte [7FA8] = [8E09] at the previous call
+0407D6: 6603  mov r0,r6
+0407D8: E048  mov #72,r0
+0407DA: 0F66  mov.l r6,@(r0,r15)            ; sp+72 = spill
+0407DC: 666C  extu.b r6,r6
+0407DE: E01C  mov #28,r0
+0407E0: 05FC  mov.b @(r0,r15),r5            ; r5 = sp+28 = byte [8E09] now
+0407E2: 625C  extu.b r5,r2
+0407E4: 3260  cmp/eq r6,r2
+0407E6: 8B3D  bf 0x040864                   ; changed -> PATH C
+0407E8: C43A  mov.b @(58,gbr),r0            ; gbr+58 = 0xFFFF7FAE | r0 = byte [7FAE] = [8A74] at the previous call
+0407EA: 6603  mov r0,r6
+0407EC: E04C  mov #76,r0
+0407EE: 0F66  mov.l r6,@(r0,r15)            ; sp+76 = spill
+0407F0: 666C  extu.b r6,r6
+0407F2: E018  mov #24,r0
+0407F4: 05FC  mov.b @(r0,r15),r5            ; r5 = sp+24 = byte [8A74] now
+0407F6: 625C  extu.b r5,r2
+0407F8: 3260  cmp/eq r6,r2
+0407FA: 8B33  bf 0x040864                   ; changed -> PATH C
+0407FC: D237  mov.l @(0x0408DC),r2          ; = 0xFFFF7FAC RAM
+0407FE: E0E4  mov #-28,r0
+040800: F926  fmov.s @(r0,r2),fr9           ; fr9 = float [7F90] = |T - previous T|
+040802: D23D  mov.l @(0x0408F8),r2          ; = 0x000D2B48 CAL
+040804: F828  fmov.s @r2,fr8                ; fr8 = f32 0x0D2B48 = 2000.0
+040806: F895  fcmp/gt fr9,fr8               ; fcmp/gt FRm=fr9,FRn=fr8: T = (fr8 > fr9) = (0x0D2B48 > |T - previous T|)
+040808: 8B2C  bf 0x040864                   ; T=0 (|dT| >= 2000) -> PATH C
+04080A: 60D3  mov r13,r0                    ; r0 = OUT
+04080C: 8801  cmp/eq #1,r0                  ; T = (OUT == 1)
+04080E: 8B13  bf 0x040838                   ; OUT != 1 -> PATH B (0x040838)
+040810: 6EEC  extu.b r14,r14                ; r14 = BELOW & 0xFF
+040812: 2EE8  tst r14,r14                   ; T = (BELOW == 0)
+040814: 8B26  bf 0x040864                   ; BELOW != 0 -> PATH C
+040816: 6043  mov r4,r0                     ; PATH A (OUT == 1, BELOW == 0, nothing changed): r0 = SEL
+040818: 8802  cmp/eq #2,r0                  ; T = (SEL == 2)
+04081A: D438  mov.l @(0x0408FC),r4          ; = 0x000AE3A8 DESC | record 0x0AE3A8 (SEL != 2, i.e. byte [647C] == 1); mov.l leaves T alone
+04081C: 8B00  bf 0x040820                   ; SEL != 2: keep 0x0AE3A8
+04081E: D438  mov.l @(0x040900),r4          ; = 0x000AE3C4 DESC | record 0x0AE3C4 (SEL == 2, i.e. byte [647C] != 1)
+040820: D238  mov.l @(0x040904),r2          ; = 0x000BE8E4 ROM
+040822: F56C  fmov fr6,fr5                  ; fr5 = T: the +8 axis (700, 1250, 1500)
+040824: DD2D  mov.l @(0x0408DC),r13         ; = 0xFFFF7FAC RAM | r13 = base 0xFFFF7FAC (OUT is no longer needed)
+040826: E0D0  mov #-48,r0
+040828: 420B  jsr @r2                       ; -> 0x0BE8E4 | fr0 = lookup2(r4, fr4, fr5)
+04082A: F4D6  fmov.s @(r0,r13),fr4          ; (slot) fr4 = float [7F7C] = T - N: the +4 axis (-200 .. 200)
+04082C: E0E8  mov #-24,r0
+04082E: FD07  fmov.s fr0,@(r0,r13)          ; float [7F94] = fr0          (0xFFFF7FAC - 24)
+040830: F8D6  fmov.s @(r0,r13),fr8          ; fr8 = [7F94]
+040832: E0C8  mov #-56,r0
+040834: A02B  bra 0x04088E                  ; -> common tail; r14 = 0 here
+040836: FD87  fmov.s fr8,@(r0,r13)          ; (slot) float [7F74] = [7F94]: PATH A OUTPUT  (0xFFFF7FAC - 56)
+040838: 6043  mov r4,r0                     ; PATH B (OUT == 0): r0 = SEL
+04083A: 8802  cmp/eq #2,r0                  ; T = (SEL == 2)
+04083C: D432  mov.l @(0x040908),r4          ; = 0x000AE3E0 DESC | record 0x0AE3E0 (SEL != 2)
+04083E: 8B00  bf 0x040842                   ; SEL != 2: keep 0x0AE3E0
+040840: D432  mov.l @(0x04090C),r4          ; = 0x000AE3FC DESC | record 0x0AE3FC (SEL == 2)
+040842: D230  mov.l @(0x040904),r2          ; = 0x000BE8E4 ROM
+040844: E004  mov #4,r0
+040846: F5F6  fmov.s @(r0,r15),fr5          ; fr5 = sp+4 = D = [663C]: the +8 axis (-20 .. 20)
+040848: DE24  mov.l @(0x0408DC),r14         ; = 0xFFFF7FAC RAM | r14 = base 0xFFFF7FAC (BELOW is replaced at 0x040862)
+04084A: E0D0  mov #-48,r0
+04084C: 420B  jsr @r2                       ; -> 0x0BE8E4 | fr0 = lookup2(r4, fr4, fr5)
+04084E: F4E6  fmov.s @(r0,r14),fr4          ; (slot) fr4 = float [7F7C] = T - N: the +4 axis (-200 .. 200)
+040850: E0EC  mov #-20,r0
+040852: FE07  fmov.s fr0,@(r0,r14)          ; float [7F98] = fr0          (0xFFFF7FAC - 20)
+040854: F8E6  fmov.s @(r0,r14),fr8          ; fr8 = [7F98]
+040856: E0F4  mov #-12,r0
+040858: F9E6  fmov.s @(r0,r14),fr9          ; fr9 = float [7FA0] = lookup(0x0ADC28, I)
+04085A: F892  fmul fr9,fr8                  ; fr8 = [7F98] * [7FA0]
+04085C: E0C8  mov #-56,r0
+04085E: FE87  fmov.s fr8,@(r0,r14)          ; float [7F74] = [7F98] * [7FA0]: PATH B OUTPUT
+040860: A015  bra 0x04088E                  ; -> common tail
+040862: EE01  mov #1,r14                    ; (slot) r14 = BELOW = 1 -> byte [7F81] = 1
+040864: 6043  mov r4,r0                     ; PATH C: r0 = SEL
+040866: 8802  cmp/eq #2,r0                  ; T = (SEL == 2)
+040868: D429  mov.l @(0x040910),r4          ; = 0x000AE418 DESC | record 0x0AE418 (SEL != 2, i.e. byte [647C] == 1)
+04086A: 8B00  bf 0x04086E                   ; SEL != 2: keep 0x0AE418
+04086C: D429  mov.l @(0x040914),r4          ; = 0x000AE434 DESC | record 0x0AE434 (SEL == 2)
+04086E: D225  mov.l @(0x040904),r2          ; = 0x000BE8E4 ROM
+040870: F56C  fmov fr6,fr5                  ; fr5 = T: the +8 axis (750, 1000 / 0, 1000)
+040872: DD1A  mov.l @(0x0408DC),r13         ; = 0xFFFF7FAC RAM | r13 = base 0xFFFF7FAC
+040874: E0CC  mov #-52,r0
+040876: 420B  jsr @r2                       ; -> 0x0BE8E4 | fr0 = lookup2(r4, fr4, fr5)
+040878: F4D6  fmov.s @(r0,r13),fr4          ; (slot) fr4 = float [7F78] = F - N: the +4 axis (-75 .. 75)   (0xFFFF7FAC - 52)
+04087A: E0F0  mov #-16,r0
+04087C: FD07  fmov.s fr0,@(r0,r13)          ; float [7F9C] = fr0          (0xFFFF7FAC - 16)
+04087E: F8D6  fmov.s @(r0,r13),fr8          ; fr8 = [7F9C]
+040880: E0C8  mov #-56,r0
+040882: A004  bra 0x04088E                  ; -> common tail; r14 = BELOW unchanged (or 1 from 0x04077E)
+040884: FD87  fmov.s fr8,@(r0,r13)          ; (slot) float [7F74] = [7F9C]: PATH C OUTPUT
+040886: F88D  fldi0 fr8                     ; ZERO path (a gate failed): fr8 = 0.0
+040888: D214  mov.l @(0x0408DC),r2          ; = 0xFFFF7FAC RAM
+04088A: E0C8  mov #-56,r0
+04088C: F287  fmov.s fr8,@(r0,r2)           ; float [7F74] = 0.0: ZERO OUTPUT; r14 = byte [7F81] as read at 0x040722
+04088E: 60E3  mov r14,r0                    ; COMMON TAIL: r0 = r14
+040890: C00D  mov.b r0,@(13,gbr)            ; gbr+13 = 0xFFFF7F81 | byte [7F81] = BELOW (A: 0, B: 1, C / ZERO: unchanged, or 1 if T > N with the gates open)
+040892: 6093  mov r9,r0
+040894: C035  mov.b r0,@(53,gbr)            ; gbr+53 = 0xFFFF7FA9 | byte [7FA9] = byte [65C0]
+040896: 60A3  mov r10,r0
+040898: C036  mov.b r0,@(54,gbr)            ; gbr+54 = 0xFFFF7FAA | byte [7FAA] = byte [5BE2]
+04089A: 6083  mov r8,r0
+04089C: C037  mov.b r0,@(55,gbr)            ; gbr+55 = 0xFFFF7FAB | byte [7FAB] = byte [65C6]
+04089E: E010  mov #16,r0
+0408A0: 00FC  mov.b @(r0,r15),r0
+0408A2: C038  mov.b r0,@(56,gbr)            ; gbr+56 = 0xFFFF7FAC | byte [7FAC] = byte [65C7]
+0408A4: E014  mov #20,r0
+0408A6: 00FC  mov.b @(r0,r15),r0
+0408A8: C039  mov.b r0,@(57,gbr)            ; gbr+57 = 0xFFFF7FAD | byte [7FAD] = byte [65C8]
+0408AA: E018  mov #24,r0
+0408AC: 00FC  mov.b @(r0,r15),r0
+0408AE: C03A  mov.b r0,@(58,gbr)            ; gbr+58 = 0xFFFF7FAE | byte [7FAE] = byte [8A74]
+0408B0: F6F8  fmov.s @r15,fr6               ; fr6 = T
+0408B2: D20A  mov.l @(0x0408DC),r2          ; = 0xFFFF7FAC RAM
+0408B4: E0E0  mov #-32,r0
+0408B6: F267  fmov.s fr6,@(r0,r2)           ; float [7F8C] = T  (the "previous T" of the next call)   (0xFFFF7FAC - 32)
+0408B8: E01C  mov #28,r0
+0408BA: 00FC  mov.b @(r0,r15),r0
+0408BC: C034  mov.b r0,@(52,gbr)            ; gbr+52 = 0xFFFF7FA8 | byte [7FA8] = byte [8E09]
+0408BE: 7F50  add #80,r15                   ; drop the frame
+0408C0: 4F17  ldc.l @r15+,gbr               ; restore GBR
+0408C2: FFF9  fmov.s @r15+,fr15
+0408C4: FEF9  fmov.s @r15+,fr14
+0408C6: FDF9  fmov.s @r15+,fr13
+0408C8: FCF9  fmov.s @r15+,fr12
+0408CA: 4F26  lds.l @r15+,pr
+0408CC: 6EF6  mov.l @r15+,r14
+0408CE: 6DF6  mov.l @r15+,r13
+0408D0: 6CF6  mov.l @r15+,r12
+0408D2: 6BF6  mov.l @r15+,r11
+0408D4: 6AF6  mov.l @r15+,r10
+0408D6: 69F6  mov.l @r15+,r9
+0408D8: 000B  rts                           ; return
+0408DA: 68F6  mov.l @r15+,r8                ; (slot) restore r8
+;   pool 0x0408DC: .long 0xFFFF7FAC  RAM
+;   pool 0x0408E0: .long 0x000D2B40  CAL
+;   pool 0x0408E4: .long 0x000BEAB0  ROM
+;   pool 0x0408E8: .long 0x000ADC28  DESC
+;   pool 0x0408EC: .long 0x000BE830  ROM
+;   pool 0x0408F0: .long 0x000D2B28  CAL
+;   pool 0x0408F4: .long 0x000D29B4  CAL
+;   pool 0x0408F8: .long 0x000D2B48  CAL
+;   pool 0x0408FC: .long 0x000AE3A8  DESC
+;   pool 0x040900: .long 0x000AE3C4  DESC
+;   pool 0x040904: .long 0x000BE8E4  ROM
+;   pool 0x040908: .long 0x000AE3E0  DESC
+;   pool 0x04090C: .long 0x000AE3FC  DESC
+;   pool 0x040910: .long 0x000AE418  DESC
+;   pool 0x040914: .long 0x000AE434  DESC
+
+==== CLASS: the four small callees (8 / 5 / 5 / 4 instructions) and the predicate used by 0x0404BA ====
+CONTRACT   0x021016: r0 = 0 if byte [647C] == 1 else 2.        0x02F8EA: r0 = 1 if byte [726C] == 1 else 0.
+           0x022CF4: r0 = 1 if byte [65C5] == 1 else 0.        0x022F92: r0 = 1 if byte [65F6] == 1 else 0.
+           0x0BEAB0: fr0 = |fr4 - fr5| (fr4 is overwritten).   None writes RAM; each reads the one byte named.
+EVIDENCE   listing; emulated: test_small (six byte values each; read set = that byte; no write; six float pairs).
+           The same contracts for 0x021016, 0x02F8EA, 0x022CF4 and 0x022F92 are in the verified files
+           ffb_cl_side_trace.txt, launch_closure_trace.txt and special_exit_gate_trace.txt.
+LISTING
+; function 0x021016..0x021026  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+021016: D61E  mov.l @(0x021090),r6          ; = 0xFFFF647C RAM
+021018: 6060  mov.b @r6,r0                  ; r0 = byte [647C]
+02101A: 8801  cmp/eq #1,r0                  ; T = ([647C] == 1)
+02101C: 8F01  bf/s 0x021022                 ; T=0: return 2 (slot)
+02101E: E002  mov #2,r0                     ; (slot) r0 = 2
+021020: E000  mov #0,r0                     ; [647C] == 1: r0 = 0
+021022: 000B  rts
+021024: 0009  nop
+;   pool 0x021090: .long 0xFFFF647C  RAM
+; function 0x02F8EA..0x02F8F4  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+02F8EA: D607  mov.l @(0x02F908),r6          ; = 0xFFFF726C RAM
+02F8EC: 6060  mov.b @r6,r0                  ; r0 = byte [726C]
+02F8EE: 8801  cmp/eq #1,r0                  ; T = ([726C] == 1)
+02F8F0: 000B  rts
+02F8F2: 0029  movt r0                       ; (slot) r0 = T
+;   pool 0x02F908: .long 0xFFFF726C  RAM
+; function 0x022CF4..0x022CFE  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+022CF4: D60C  mov.l @(0x022D28),r6          ; = 0xFFFF65C5 RAM
+022CF6: 6060  mov.b @r6,r0                  ; r0 = byte [65C5]
+022CF8: 8801  cmp/eq #1,r0                  ; T = ([65C5] == 1)
+022CFA: 000B  rts
+022CFC: 0029  movt r0                       ; (slot) r0 = T
+;   pool 0x022D28: .long 0xFFFF65C5  RAM
+; function 0x022F92..0x022F9C  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+022F92: D617  mov.l @(0x022FF0),r6          ; = 0xFFFF65F6 RAM
+022F94: 6060  mov.b @r6,r0                  ; r0 = byte [65F6]
+022F96: 8801  cmp/eq #1,r0                  ; T = ([65F6] == 1)
+022F98: 000B  rts
+022F9A: 0029  movt r0                       ; (slot) r0 = T
+;   pool 0x022FF0: .long 0xFFFF65F6  RAM
+; function 0x0BEAB0..0x0BEAB8  4 instructions  rom AE5L600L 20g rev 20.19c.bin
+0BEAB0: F451  fsub fr5,fr4                  ; fr4 = fr4 - fr5
+0BEAB2: F45D  fabs fr4                      ; fr4 = |fr4|
+0BEAB4: 000B  rts
+0BEAB6: F04C  fmov fr4,fr0                  ; (slot) fr0 = |fr4 - fr5|
+
+==== CONTEXT: THE TWO OTHER WRITERS OF THE BLOCK -- 0x040478 (33 instructions) AND 0x0404BA (46 instructions) ====
+CONTRACT   0x040478 (1 caller: 0x047C40 at 0x048146, the start-up task, on its byte [8EDC] == 0 path): [7FA9] =
+           [65C0], [7FAA] = [5BE2], [7FAB] = [65C6], [7FAC] = [65C7], [7FAD] = [65C8], [7FAE] = [8A74], [7FA8] =
+           [8E09], float [7F8C] = [895C], byte [7FA6] = 1, byte [7FA4] = 1. Nothing else.
+           0x0404BA (1 caller: 0x04907C at 0x04929A): if 0x022F92 returns 1 (byte [65F6] == 1) the same seven
+           byte copies and [7F8C] = [895C], then byte [7F80] = 0, float [7F74] = 0.0, byte [7F81] = 0, byte
+           [7F82] = 0. Otherwise it writes nothing.
+           So after a reset the block is zero, 0x040478 arms the speed flag and the low-band flag, and the two
+           one-way bytes [7F80] / [7F81] are re-armed only by 0x0404BA while [65F6] == 1.
+EVIDENCE   listing; emulated: test_init (40 seeds; [65F6] in {0, 1, 2, 0xFF}; exact write and read sets);
+           test_scan (the only stores to [7F80] are 0x040502 and 0x0405C4, to [7F81] 0x04050A and 0x040890).
+           0x047C40 reaches 0x048146 only through 0x047C6E (byte [8EDC] == 0): the two bra 0x0486E0 at 0x047C9C and
+           0x047CE8 are the only branches that jump over it, both in the [8EDC] != 0 arms; and 0x04AA58 returns at
+           once when [8EDC] != 0 (excerpts below). That the start-up task runs before the first 0x04AA58 pass is
+           NOT established here; what would follow if it did not is in NOT ESTABLISHED N6 (not path B).
+LISTING
+; function 0x040478..0x0404BA  33 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7F8C
+040478: 4F13  stc.l gbr,@-r15
+04047A: D079  mov.l @(0x040660),r0          ; = 0xFFFF7F8C RAM
+04047C: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7F8C | GBR = 0xFFFF7F8C for this function only
+04047E: D679  mov.l @(0x040664),r6          ; = 0xFFFF65C0 RAM
+040480: 6060  mov.b @r6,r0
+040482: C01D  mov.b r0,@(29,gbr)            ; gbr+29 = 0xFFFF7FA9 | byte [7FA9] = byte [65C0]
+040484: D678  mov.l @(0x040668),r6          ; = 0xFFFF5BE2 RAM
+040486: 6060  mov.b @r6,r0
+040488: C01E  mov.b r0,@(30,gbr)            ; gbr+30 = 0xFFFF7FAA | byte [7FAA] = byte [5BE2]
+04048A: D678  mov.l @(0x04066C),r6          ; = 0xFFFF65C6 RAM
+04048C: 6060  mov.b @r6,r0
+04048E: C01F  mov.b r0,@(31,gbr)            ; gbr+31 = 0xFFFF7FAB | byte [7FAB] = byte [65C6]
+040490: D677  mov.l @(0x040670),r6          ; = 0xFFFF65C7 RAM
+040492: 6060  mov.b @r6,r0
+040494: C020  mov.b r0,@(32,gbr)            ; gbr+32 = 0xFFFF7FAC | byte [7FAC] = byte [65C7]
+040496: D677  mov.l @(0x040674),r6          ; = 0xFFFF65C8 RAM
+040498: 6060  mov.b @r6,r0
+04049A: C021  mov.b r0,@(33,gbr)            ; gbr+33 = 0xFFFF7FAD | byte [7FAD] = byte [65C8]
+04049C: D676  mov.l @(0x040678),r6          ; = 0xFFFF8A74 RAM
+04049E: 6060  mov.b @r6,r0
+0404A0: C022  mov.b r0,@(34,gbr)            ; gbr+34 = 0xFFFF7FAE | byte [7FAE] = byte [8A74]
+0404A2: D276  mov.l @(0x04067C),r2          ; = 0xFFFF895C RAM
+0404A4: F828  fmov.s @r2,fr8                ; fr8 = T = float [895C]
+0404A6: D26E  mov.l @(0x040660),r2          ; = 0xFFFF7F8C RAM
+0404A8: F28A  fmov.s fr8,@r2                ; float [7F8C] = T
+0404AA: D675  mov.l @(0x040680),r6          ; = 0xFFFF8E09 RAM
+0404AC: 6060  mov.b @r6,r0
+0404AE: C01C  mov.b r0,@(28,gbr)            ; gbr+28 = 0xFFFF7FA8 | byte [7FA8] = byte [8E09]
+0404B0: E001  mov #1,r0
+0404B2: C01A  mov.b r0,@(26,gbr)            ; gbr+26 = 0xFFFF7FA6 | byte [7FA6] = 1
+0404B4: C018  mov.b r0,@(24,gbr)            ; gbr+24 = 0xFFFF7FA4 | byte [7FA4] = 1
+0404B6: 000B  rts
+0404B8: 4F17  ldc.l @r15+,gbr
+;   pool 0x040660: .long 0xFFFF7F8C  RAM
+;   pool 0x040664: .long 0xFFFF65C0  RAM
+;   pool 0x040668: .long 0xFFFF5BE2  RAM
+;   pool 0x04066C: .long 0xFFFF65C6  RAM
+;   pool 0x040670: .long 0xFFFF65C7  RAM
+;   pool 0x040674: .long 0xFFFF65C8  RAM
+;   pool 0x040678: .long 0xFFFF8A74  RAM
+;   pool 0x04067C: .long 0xFFFF895C  RAM
+;   pool 0x040680: .long 0xFFFF8E09  RAM
+; function 0x0404BA..0x040516  46 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7F74
+0404BA: 4F22  sts.l pr,@-r15
+0404BC: 4F13  stc.l gbr,@-r15
+0404BE: D071  mov.l @(0x040684),r0          ; = 0xFFFF7F74 RAM
+0404C0: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7F74
+0404C2: D271  mov.l @(0x040688),r2          ; = 0x00022F92 ROM
+0404C4: 420B  jsr @r2                       ; -> 0x022F92 | r0 = (byte [65F6] == 1)
+0404C6: 0009  nop
+0404C8: 600C  extu.b r0,r0
+0404CA: 8801  cmp/eq #1,r0                  ; T = (result == 1)
+0404CC: 8B1F  bf 0x04050E                   ; not 1: return without writing anything
+0404CE: D665  mov.l @(0x040664),r6          ; = 0xFFFF65C0 RAM
+0404D0: 6060  mov.b @r6,r0
+0404D2: C035  mov.b r0,@(53,gbr)            ; gbr+53 = 0xFFFF7FA9 | byte [7FA9] = byte [65C0]
+0404D4: D664  mov.l @(0x040668),r6          ; = 0xFFFF5BE2 RAM
+0404D6: 6060  mov.b @r6,r0
+0404D8: C036  mov.b r0,@(54,gbr)            ; gbr+54 = 0xFFFF7FAA | byte [7FAA] = byte [5BE2]
+0404DA: D664  mov.l @(0x04066C),r6          ; = 0xFFFF65C6 RAM
+0404DC: 6060  mov.b @r6,r0
+0404DE: C037  mov.b r0,@(55,gbr)            ; gbr+55 = 0xFFFF7FAB | byte [7FAB] = byte [65C6]
+0404E0: D663  mov.l @(0x040670),r6          ; = 0xFFFF65C7 RAM
+0404E2: 6060  mov.b @r6,r0
+0404E4: C038  mov.b r0,@(56,gbr)            ; gbr+56 = 0xFFFF7FAC | byte [7FAC] = byte [65C7]
+0404E6: D663  mov.l @(0x040674),r6          ; = 0xFFFF65C8 RAM
+0404E8: 6060  mov.b @r6,r0
+0404EA: C039  mov.b r0,@(57,gbr)            ; gbr+57 = 0xFFFF7FAD | byte [7FAD] = byte [65C8]
+0404EC: D662  mov.l @(0x040678),r6          ; = 0xFFFF8A74 RAM
+0404EE: 6060  mov.b @r6,r0
+0404F0: C03A  mov.b r0,@(58,gbr)            ; gbr+58 = 0xFFFF7FAE | byte [7FAE] = byte [8A74]
+0404F2: D262  mov.l @(0x04067C),r2          ; = 0xFFFF895C RAM
+0404F4: F828  fmov.s @r2,fr8
+0404F6: D25A  mov.l @(0x040660),r2          ; = 0xFFFF7F8C RAM
+0404F8: F28A  fmov.s fr8,@r2                ; float [7F8C] = T = [895C]
+0404FA: D661  mov.l @(0x040680),r6          ; = 0xFFFF8E09 RAM
+0404FC: 6060  mov.b @r6,r0
+0404FE: C034  mov.b r0,@(52,gbr)            ; gbr+52 = 0xFFFF7FA8 | byte [7FA8] = byte [8E09]
+040500: E000  mov #0,r0
+040502: C00C  mov.b r0,@(12,gbr)            ; gbr+12 = 0xFFFF7F80 | byte [7F80] = 0: the ONLY store of 0 to the latch
+040504: F88D  fldi0 fr8
+040506: D25F  mov.l @(0x040684),r2          ; = 0xFFFF7F74 RAM
+040508: F28A  fmov.s fr8,@r2                ; float [7F74] = 0.0
+04050A: C00D  mov.b r0,@(13,gbr)            ; gbr+13 = 0xFFFF7F81 | byte [7F81] = 0: the ONLY store that clears BELOW outside path A
+04050C: C00E  mov.b r0,@(14,gbr)            ; gbr+14 = 0xFFFF7F82 | byte [7F82] = 0
+04050E: 4F17  ldc.l @r15+,gbr
+040510: 4F26  lds.l @r15+,pr
+040512: 000B  rts
+040514: 0009  nop
+;   pool 0x040660: .long 0xFFFF7F8C  RAM
+;   pool 0x040664: .long 0xFFFF65C0  RAM
+;   pool 0x040668: .long 0xFFFF5BE2  RAM
+;   pool 0x04066C: .long 0xFFFF65C6  RAM
+;   pool 0x040670: .long 0xFFFF65C7  RAM
+;   pool 0x040674: .long 0xFFFF65C8  RAM
+;   pool 0x040678: .long 0xFFFF8A74  RAM
+;   pool 0x04067C: .long 0xFFFF895C  RAM
+;   pool 0x040680: .long 0xFFFF8E09  RAM
+;   pool 0x040684: .long 0xFFFF7F74  RAM
+;   pool 0x040688: .long 0x00022F92  ROM
+; start-up task 0x047C40 and task 0x04907C: where the two are called
+047C66: D226  mov.l @(0x047D00),r2          ; = 0xFFFF8EDC RAM
+047C68: 6620  mov.b @r2,r6                  ; r6 = byte [8EDC]
+047C6A: 626C  extu.b r6,r2
+047C6C: 2228  tst r2,r2                     ; T = ([8EDC] == 0)
+047C6E: 8967  bt 0x047D40                   ; [8EDC] == 0: the long path that contains 0x048146
+048144: D293  mov.l @(0x048394),r2          ; = 0x00040478 ROM
+048146: 420B  jsr @r2                       ; -> 0x040478 | -> 0x040478: seed of the 0x7FA4.. bytes (start-up task)
+049298: D274  mov.l @(0x04946C),r2          ; = 0x000404BA ROM
+04929A: 420B  jsr @r2                       ; -> 0x0404BA | -> 0x0404BA: re-arm when byte [65F6] == 1 (task 0x04907C)
+
+==== CONTEXT: THE WRITER OF F = [6630] AND D = [663C] -- 0x0232A6 (199 instructions, 1 caller 0x023286), EXCERPTS ====
+CONTRACT   (only these cells) r12 = 0xFFFF6648, r11 = 0xFFFF67AC, literal bases.
+           float [6624] = float [4150]                                              (0x0232B4..0x0232BC)
+           float [6630] = 0x0BEA40(new = [6624], old = [6630], k = f32 0x0C31F4, snap = 0.1953125)
+                        = [6624] + (1 - k) * ([6630] - [6624]), k = 0.0313          (0x02334C..0x02335E)
+           float [663C] = 0.5 * (([6630] - [67D8]) + [663C])                        (0x02338E..0x0233A0)
+           float [67D8] = [6630] at the end of the call                             (0x023414..0x02341A)
+           The only other stores to these cells are in 0x0238EA (132 instructions): when byte [65F6] == 1
+           (0x0238F8..0x0238FE) it writes 0.0 to [6624], [6630], [663C], [67D8] and their siblings (0x023908..
+           0x023972); otherwise it branches past them. Read from bytes, not emulated.
+           So F is a slow first-order lag of N, and D the smoothed per-call change of F. (The same function
+           builds [6634] = 0.5 * (([6624] - [67BC]) + [6634]) from N itself at 0x023360..0x023378; 0x051DB4 feeds
+           [6634] to a +8 axis the definitions name "Engine Speed Delta".)
+EVIDENCE   listing; emulated: test_232A6 (60 whole runs with the critical-section pair 0x00317C / 0x003190 stubbed:
+           [6624] == [4150]; [6630] within 2e-5 of the lag formula, or == [6624] inside the snap window; [663C]
+           within 1e-4 of the formula; [67D8] == the new [6630]). The pass rate of 0x0232A6 was not decoded, so k
+           is "per call", not per second.
+LISTING
+0232B4: D294  mov.l @(0x023508),r2          ; = 0xFFFF4150 RAM
+0232B6: F828  fmov.s @r2,fr8                ; fr8 = float [4150]
+0232B8: DC94  mov.l @(0x02350C),r12         ; = 0xFFFF6648 RAM | r12 = base 0xFFFF6648
+0232BA: E0DC  mov #-36,r0
+0232BC: FC87  fmov.s fr8,@(r0,r12)          ; float [6624] = [4150]        (0xFFFF6648 - 36)
+0232C6: DB92  mov.l @(0x023510),r11         ; = 0xFFFF67AC RAM | r11 = base 0xFFFF67AC
+0232C8: 2B22  mov.l r2,@r11
+0232CA: DD92  mov.l @(0x023514),r13         ; = 0x000BEA40 ROM | r13 = 0x0BEA40 (lag)
+0232CC: F4C6  fmov.s @(r0,r12),fr4
+0232CE: C792  mova @(0x023518),r0           ; -> 0x023518: long 0x3E480000 f32 0.1953125
+0232D0: FF08  fmov.s @r0,fr15               ; fr15 = 0.1953125 (snap window, fr7 of every lag call)
+02334C: E0DC  mov #-36,r0
+02334E: F4C6  fmov.s @(r0,r12),fr4          ; fr4 = float [6624] (new)
+023350: F7FC  fmov fr15,fr7                 ; fr7 = 0.1953125
+023352: D27B  mov.l @(0x023540),r2          ; = 0x000C31F4 CAL
+023354: F628  fmov.s @r2,fr6                ; fr6 = f32 0x0C31F4 = 0.0313 (k)
+023356: E0E8  mov #-24,r0
+023358: 4D0B  jsr @r13                      ; -> 0x0BEA40 | fr0 = lag(new = fr4, old = fr5, k = fr6, snap = fr7)
+02335A: F5C6  fmov.s @(r0,r12),fr5          ; (slot) fr5 = float [6630] (old)   (0xFFFF6648 - 24)
+02335C: E0E8  mov #-24,r0
+02335E: FC07  fmov.s fr0,@(r0,r12)          ; float [6630] = lag([6624], [6630], k)
+023370: C774  mova @(0x023544),r0           ; -> 0x023544: long 0x3F000000 f32 0.5
+023372: F908  fmov.s @r0,fr9                ; fr9 = 0.5
+02338E: E0E8  mov #-24,r0
+023390: F8C6  fmov.s @(r0,r12),fr8          ; fr8 = float [6630] (new)
+023392: E02C  mov #44,r0
+023394: F6B6  fmov.s @(r0,r11),fr6          ; fr6 = float [67D8]   (0xFFFF67AC + 44): [6630] of the previous call (stored at 0x02341A)
+023396: F861  fsub fr6,fr8                  ; fr8 = [6630] - [67D8]
+023398: E0F4  mov #-12,r0
+02339A: F6C6  fmov.s @(r0,r12),fr6          ; fr6 = float [663C] (old)   (0xFFFF6648 - 12)
+02339C: F860  fadd fr6,fr8                  ; fr8 = ([6630] - [67D8]) + [663C]
+02339E: F892  fmul fr9,fr8                  ; fr8 = 0.5 * that (fr9 = 0.5 from 0x023372)
+0233A0: FC87  fmov.s fr8,@(r0,r12)          ; float [663C] = 0.5 * (([6630] - [67D8]) + [663C])
+023414: E0E8  mov #-24,r0
+023416: F8C6  fmov.s @(r0,r12),fr8          ; fr8 = float [6630]
+023418: E02C  mov #44,r0
+02341A: FB87  fmov.s fr8,@(r0,r11)          ; float [67D8] = [6630]: the "previous" value for the next call
+; 0x0238EA: the zeroing of the same cells while byte [65F6] == 1
+0238F8: D658  mov.l @(0x023A5C),r6          ; = 0xFFFF65F6 RAM
+0238FA: 6060  mov.b @r6,r0                  ; r0 = byte [65F6]
+0238FC: 8801  cmp/eq #1,r0                  ; T = ([65F6] == 1)
+0238FE: 8B72  bf 0x0239E6                   ; [65F6] != 1: skip every store below
+023908: F48D  fldi0 fr4                     ; fr4 = 0.0
+02390A: D256  mov.l @(0x023A64),r2          ; = 0xFFFF67DC RAM
+02390C: F24A  fmov.s fr4,@r2                ; float [67DC] = 0.0; the value is then copied cell to cell
+02390E: F928  fmov.s @r2,fr9
+023910: E0FC  mov #-4,r0
+023912: F297  fmov.s fr9,@(r0,r2)           ; float [67D8] = 0.0   (0xFFFF67DC - 4)
+023922: D151  mov.l @(0x023A68),r1          ; = 0xFFFF6648 RAM | r1 = base 0xFFFF6648
+023924: E0F8  mov #-8,r0
+023926: F197  fmov.s fr9,@(r0,r1)
+023928: F916  fmov.s @(r0,r1),fr9
+02392A: E0E8  mov #-24,r0
+02392C: F197  fmov.s fr9,@(r0,r1)           ; float [6630] = 0.0   (0xFFFF6648 - 24)
+02392E: F916  fmov.s @(r0,r1),fr9
+023930: E0E4  mov #-28,r0
+023932: F197  fmov.s fr9,@(r0,r1)
+023934: F916  fmov.s @(r0,r1),fr9
+023936: E0E0  mov #-32,r0
+023938: F197  fmov.s fr9,@(r0,r1)
+02393A: F916  fmov.s @(r0,r1),fr9
+02393C: E0DC  mov #-36,r0
+02393E: F197  fmov.s fr9,@(r0,r1)           ; float [6624] = 0.0   (0xFFFF6648 - 36)
+02395A: F48D  fldi0 fr4
+02395C: D142  mov.l @(0x023A68),r1          ; = 0xFFFF6648 RAM
+02395E: E0FC  mov #-4,r0
+023960: F147  fmov.s fr4,@(r0,r1)
+023962: F916  fmov.s @(r0,r1),fr9
+023964: E0F4  mov #-12,r0
+023966: F197  fmov.s fr9,@(r0,r1)           ; float [663C] = 0.0   (0xFFFF6648 - 12)
+
+==== CONTEXT: T = [895C] -- ITS WRITER 0x0517A0, [89AC] (0x051B06) AND THE "IDLE SPEED ERROR" AXIS (0x051D70) ====
+CONTRACT   0x0517A0 (143 instructions, 1 caller 0x050DE2, itself called from 0x04907C at 0x049512) holds the ONLY
+           store to [895C] found: 0x05189C, r14 = 0xFFFF8964. It first writes, on every call (0x0517C8..0x05182E),
+             [8960] = clamp(-3200 + 25 * b, -100, 300),   b = byte [36BA] when byte [5BE3] == 0, else byte [36BC]
+           (b = 128 gives 0; one count is 25 rpm; b <= 124 / b >= 140 saturate at -100 / +300). [36BA] and [36BC]
+           lie in 0xFFFF2000..0xFFFF3FFF, the RAM kept across a warm reset (corrections item 117): the target
+           carries a stored offset. The stores to them found (lower bound) are WORD stores: 0x05E788 / 0x05E798
+           write word [36BA] / [36BC] = (v << 8) | (~v & 0xFF), v = r4 & 0xFF (through 0x0BE9A0), so the byte
+           read here is v; 0x05CFC8 writes words [36B8] = 0x00FF and [36BA] = [36BC] = 0x807F, i.e. v = 0x80, an
+           offset of 0. The callers of the two setters (census: 0x05F718, 0x05F758, 0x09A3AC, 0x09A628) and of
+           0x05CFC8 (0x048732) were not decoded: WHAT sets the offset is not established. Then one of three paths:
+             byte [8F24] == 1 and (byte [8F22] & 0x10) != 0 (0x05EB3E):   [895C] = 25 * byte [8F13]
+             else byte [8C44] == 1:   [895C] = lookup(0x0AEC38, [6350])   (the axis of 0x0AEC38 is the definitions'
+                                      "Coolant Temperature" axis 0x0D67C8; every cell is 1000.0 in the three bins)
+             else (default):          [895C] = max( min(max([8920], [893C]), [8958]) + [8960] - [8934] - [8948],
+                                                    min([5E70], f32 0x0D6280 = 1000.0) )
+           and float [8964] = the same value. Nothing else is written.
+           [8920] is written only at 0x0511D0 in 0x050E0C (610 instructions), r13 = 0xFFFF8994: ten of that
+           function's thirteen 1-D records on the same axis (chosen by byte [8970], r11 and r8, 0x0510B0..0x051166)
+           give float [892C]; [8924] takes [892C] directly or approaches it in steps looked up in the other three
+           (0x05116C..0x0511C8); [8920] = [8924]. Four of the ten are definition-named by their DATA pointer:
+           0x0AEB20 "Idle Speed Target A", 0x0AEB48 "B", 0x0AEB70 "C", 0x0AEBD4 "D" (the r11 == 1 arm of each state).
+           (0x050E0C: bytes only, not emulated.)
+           0x051B06 (100 instructions, 1 caller 0x04907C) holds the two stores to [89AC] found (0x051BA6,
+           0x051BBC; r12 = 0xFFFF8A0C):
+             [89AC] = N = [6624]                     when (byte [8A0E] == 0 and byte [8910] == 1) or byte [8914] == 1
+             [89AC] = 0x0BEA40(new = N, old = [89AC], k = f32 0x0D654C = 0.25, snap = 0.1953125)      otherwise
+           then byte [8A0E] = byte [8910]. So [89AC] is engine speed, or a fast lag of it.
+           0x051D70 (98 instructions, 1 caller 0x04907C): ONLY when word [8912] == word 0x0D6218 (0x0008) and byte
+           [8910] == 1 (0x051D8E..0x051DA0; otherwise it writes nothing): fr8 = [89AC] - [895C], stored to [89C8]
+           and passed as fr4 to 0x0BE8E4 on record 0x0AF0C8 (byte [65C5] == 1) or 0x0AF0AC (otherwise); their +4
+           axes 0x0D801C / 0x0D7E80 are definition-named "Idle Speed Error" (tables "Idle Speed Stability B / A"),
+           their +8 axes "Engine Speed Delta", fed fr14 = [6634].
+           So [895C] is the value the ROM subtracts from (lagged) engine speed to form the definitions' idle speed
+           error, and it is assembled from the idle-speed-target tables plus a stored offset: the idle speed
+           target. What [893C], [8958], [8934], [8948], [5E70], [8F13] and the path-selecting bytes are, and which
+           branch of 0x050E0C applies when, was not decoded.
+EVIDENCE   listing excerpts below; defs.at() on the data and axis pointers named (scripts/defs.py); the writer scan
+           of this trace (CFG constant propagation over all census functions) finds 0x05189C as the only store to
+           0xFFFF895C..0xFFFF895F and 37 read sites; scripts/mapping/find_writers.py finds 0x051BA6 and 0x051BBC as
+           the only stores to [89AC] (both scans are lower bounds).
+           emulated: test_T_writer (124 runs: whole 0x0517A0 with [8960] for 14 byte values x 4 values of [5BE3],
+           -100 at b <= 124, 0 at 128, +300 at b >= 140; the default-path formula over 40 random input sets; the two
+           other paths and their precedence; write set = [8960], [895C], [8964] exactly; 0x05CFC8 then 0x0517A0 ->
+           [8960] = 0.0; 0x05E788 / 0x05E798 with r4 = 0x7C .. 0x8C and wider, then 0x0517A0 -> the formula, the
+           setters writing exactly the one word); test_89AC (108 whole runs
+           of 0x051B06 over [8A0E] x [8910] x [8914]: direct in 44, lag within 2e-5 otherwise, [8A0E] = [8910]);
+           test_idle_gate (36 whole runs of 0x051D70: [89C8] written, = [89AC] - [895C], only under the gate; no
+           write at all otherwise; 0x051DB0 executed exactly when [65C5] != 1).
+LISTING
+; 0x0517A0: the stored offset [8960] and the choice of path (0x0517BA..0x05185A complete)
+0517BA: D27D  mov.l @(0x0519B0),r2          ; = 0xFFFF6350 RAM
+0517BC: F828  fmov.s @r2,fr8                ; fr8 = float [6350]
+0517BE: FF8A  fmov.s fr8,@r15               ; sp+0 = [6350]
+0517C0: D27C  mov.l @(0x0519B4),r2          ; = 0xFFFF5E70 RAM
+0517C2: F928  fmov.s @r2,fr9                ; fr9 = float [5E70]
+0517C4: E004  mov #4,r0
+0517C6: FF97  fmov.s fr9,@(r0,r15)          ; sp+4 = [5E70]
+0517C8: D67B  mov.l @(0x0519B8),r6          ; = 0xFFFF36BA RAM
+0517CA: 6E60  mov.b @r6,r14                 ; r14 = byte [36BA]   (0xFFFF2000..0xFFFF3FFF: kept across a warm reset, corrections item 117)
+0517CC: D67B  mov.l @(0x0519BC),r6          ; = 0xFFFF36BC RAM
+0517CE: 6C60  mov.b @r6,r12                 ; r12 = byte [36BC]
+0517D0: D67B  mov.l @(0x0519C0),r6          ; = 0xFFFF8F13 RAM
+0517D2: 6960  mov.b @r6,r9                  ; r9 = byte [8F13]
+0517D4: D67B  mov.l @(0x0519C4),r6          ; = 0xFFFF5BE3 RAM
+0517D6: 6D60  mov.b @r6,r13                 ; r13 = byte [5BE3]
+0517D8: D67B  mov.l @(0x0519C8),r6          ; = 0xFFFF8F24 RAM
+0517DA: 6B60  mov.b @r6,r11                 ; r11 = byte [8F24]
+0517DC: D67B  mov.l @(0x0519CC),r6          ; = 0xFFFF8C44 RAM
+0517DE: D27C  mov.l @(0x0519D0),r2          ; = 0x0005EB3E ROM
+0517E0: 420B  jsr @r2                       ; -> 0x05EB3E | r0 = 1 if (byte [8F22] & 0x10) != 0 else 0
+0517E2: 6A60  mov.b @r6,r10                 ; (slot) r10 = byte [8C44]
+0517E4: 80F8  mov.b r0,@(8,r15)             ; sp+8 = the 0x05EB3E result
+0517E6: D87B  mov.l @(0x0519D4),r8          ; = 0x000BE588 ROM | r8 = 0x0BE588: fr0 = fr5 + fr4 * (u8 r4)
+0517E8: 64EC  extu.b r14,r4                 ; r4 = byte [36BA], zero-extended
+0517EA: C77B  mova @(0x0519D8),r0           ; -> 0x0519D8: long 0xC5480000 f32 -3200
+0517EC: FD08  fmov.s @r0,fr13               ; fr13 = -3200.0
+0517EE: F5DC  fmov fr13,fr5                 ; fr5 = -3200.0
+0517F0: C77A  mova @(0x0519DC),r0           ; -> 0x0519DC: long 0x41C80000 f32 25
+0517F2: F708  fmov.s @r0,fr7                ; fr7 = 25.0
+0517F4: 480B  jsr @r8                       ; -> 0x0BE588 | fr0 = -3200 + 25 * byte [36BA]
+0517F6: F47C  fmov fr7,fr4                  ; (slot) fr4 = 25.0
+0517F8: F40C  fmov fr0,fr4
+0517FA: D679  mov.l @(0x0519E0),r6          ; = 0x000BE56C ROM
+0517FC: C779  mova @(0x0519E4),r0           ; -> 0x0519E4: long 0x43960000 f32 300
+0517FE: FC08  fmov.s @r0,fr12               ; fr12 = 300.0
+051800: F6CC  fmov fr12,fr6                 ; fr6 = hi = 300.0
+051802: C779  mova @(0x0519E8),r0           ; -> 0x0519E8: long 0xC2C80000 f32 -100
+051804: FF08  fmov.s @r0,fr15               ; fr15 = -100.0
+051806: 460B  jsr @r6                       ; -> 0x0BE56C | fr0 = clamp(fr4, lo = fr5, hi = fr6)
+051808: F5FC  fmov fr15,fr5                 ; (slot) fr5 = lo = -100.0
+05180A: FE0C  fmov fr0,fr14                 ; fr14 = clamp(-3200 + 25 * [36BA], -100, 300)
+05180C: 64CC  extu.b r12,r4                 ; r4 = byte [36BC], zero-extended
+05180E: F5DC  fmov fr13,fr5
+051810: C772  mova @(0x0519DC),r0           ; -> 0x0519DC: long 0x41C80000 f32 25
+051812: F708  fmov.s @r0,fr7
+051814: 480B  jsr @r8                       ; -> 0x0BE588 | fr0 = -3200 + 25 * byte [36BC]
+051816: F47C  fmov fr7,fr4
+051818: F40C  fmov fr0,fr4
+05181A: D671  mov.l @(0x0519E0),r6          ; = 0x000BE56C ROM
+05181C: F6CC  fmov fr12,fr6                 ; fr6 = hi = 300.0
+05181E: 460B  jsr @r6                       ; -> 0x0BE56C | fr0 = clamp(-3200 + 25 * [36BC], -100, 300)
+051820: F5FC  fmov fr15,fr5                 ; (slot) fr5 = lo = -100.0
+051822: 2DD8  tst r13,r13                   ; T = (byte [5BE3] == 0)
+051824: DE71  mov.l @(0x0519EC),r14         ; = 0xFFFF8964 RAM | r14 = base 0xFFFF8964
+051826: 8F02  bf/s 0x05182E                 ; T=0 ([5BE3] != 0): store the [36BC] value at 0x05182E (the slot runs first)
+051828: E0FC  mov #-4,r0                    ; (slot) r0 = -4: 0xFFFF8964 - 4 = 0xFFFF8960
+05182A: A001  bra 0x051830
+05182C: FEE7  fmov.s fr14,@(r0,r14)         ; (slot) float [8960] = the [36BA] value   ([5BE3] == 0)
+05182E: FE07  fmov.s fr0,@(r0,r14)          ; float [8960] = the [36BC] value   ([5BE3] != 0)
+051830: 60BC  extu.b r11,r0                 ; r0 = byte [8F24]
+051832: 8801  cmp/eq #1,r0                  ; T = ([8F24] == 1)
+051834: 8B09  bf 0x05184A                   ; [8F24] != 1 -> 0x05184A
+051836: 84F8  mov.b @(8,r15),r0             ; r0 = sp+8 = the 0x05EB3E result
+051838: 8801  cmp/eq #1,r0
+05183A: 8B06  bf 0x05184A                   ; ([8F22] & 0x10) == 0 -> 0x05184A
+05183C: 649C  extu.b r9,r4                  ; r4 = byte [8F13]
+05183E: C767  mova @(0x0519DC),r0           ; -> 0x0519DC: long 0x41C80000 f32 25
+051840: F408  fmov.s @r0,fr4                ; fr4 = 25.0
+051842: 480B  jsr @r8                       ; -> 0x0BE588 | fr0 = 0.0 + 25 * byte [8F13]
+051844: F58D  fldi0 fr5                     ; (slot) fr5 = 0.0
+051846: A028  bra 0x05189A                  ; -> the store at 0x05189C: [895C] = 25 * [8F13]
+051848: 0009  nop
+05184A: 60AC  extu.b r10,r0                 ; r0 = byte [8C44]
+05184C: 8801  cmp/eq #1,r0                  ; T = ([8C44] == 1)
+05184E: 8B05  bf 0x05185C                   ; [8C44] != 1 -> the default path 0x05185C
+051850: D467  mov.l @(0x0519F0),r4          ; = 0x000AEC38 DESC | record 0x0AEC38 (1-D uint16 x16, axis 0x0D67C8, every cell 1000.0)
+051852: D268  mov.l @(0x0519F4),r2          ; = 0x000BE830 ROM
+051854: 420B  jsr @r2                       ; -> 0x0BE830 | fr0 = lookup(0x0AEC38, fr4)
+051856: F4F8  fmov.s @r15,fr4               ; (slot) fr4 = sp+0 = float [6350]
+051858: A01F  bra 0x05189A                  ; -> the store at 0x05189C
+05185A: 0009  nop
+; 0x0517A0: the default path and the store (0x05185C..0x0518A0 complete)
+05185C: D666  mov.l @(0x0519F8),r6          ; = 0x000BE960 ROM
+05185E: E0D8  mov #-40,r0
+051860: F5E6  fmov.s @(r0,r14),fr5          ; fr5 = float [893C]   (0xFFFF8964 - 40)
+051862: E0BC  mov #-68,r0
+051864: 460B  jsr @r6                       ; -> 0x0BE960 | fr0 = max(fr4, fr5)
+051866: F4E6  fmov.s @(r0,r14),fr4          ; (slot) fr4 = float [8920]   (0xFFFF8964 - 68)
+051868: F40C  fmov fr0,fr4
+05186A: D264  mov.l @(0x0519FC),r2          ; = 0x000BE970 ROM
+05186C: E0F4  mov #-12,r0
+05186E: 420B  jsr @r2                       ; -> 0x0BE970 | fr0 = min(fr4, fr5)
+051870: F5E6  fmov.s @(r0,r14),fr5          ; (slot) fr5 = float [8958]   (0xFFFF8964 - 12)
+051872: E0FC  mov #-4,r0
+051874: F8E6  fmov.s @(r0,r14),fr8          ; fr8 = float [8960]
+051876: F080  fadd fr8,fr0                  ; fr0 += [8960]
+051878: E0D0  mov #-48,r0
+05187A: F8E6  fmov.s @(r0,r14),fr8          ; fr8 = float [8934]
+05187C: F081  fsub fr8,fr0                  ; fr0 -= [8934]
+05187E: E0E4  mov #-28,r0
+051880: F8E6  fmov.s @(r0,r14),fr8          ; fr8 = float [8948]
+051882: F081  fsub fr8,fr0                  ; fr0 -= [8948]
+051884: FE0C  fmov fr0,fr14
+051886: E004  mov #4,r0
+051888: F4F6  fmov.s @(r0,r15),fr4          ; fr4 = sp+4 = float [5E70]
+05188A: D25C  mov.l @(0x0519FC),r2          ; = 0x000BE970 ROM
+05188C: D65C  mov.l @(0x051A00),r6          ; = 0x000D6280 CAL
+05188E: 420B  jsr @r2                       ; -> 0x0BE970 | fr0 = min([5E70], f32 0x0D6280)
+051890: F568  fmov.s @r6,fr5
+051892: F50C  fmov fr0,fr5
+051894: D658  mov.l @(0x0519F8),r6          ; = 0x000BE960 ROM
+051896: 460B  jsr @r6                       ; -> 0x0BE960 | fr0 = max(fr14, fr0)
+051898: F4EC  fmov fr14,fr4
+05189A: E0F8  mov #-8,r0
+05189C: FE07  fmov.s fr0,@(r0,r14)          ; float [895C] = fr0   (0xFFFF8964 - 8): THE ONLY STORE TO [895C] FOUND
+05189E: F8E6  fmov.s @(r0,r14),fr8
+0518A0: FE8A  fmov.s fr8,@r14               ; float [8964] = the same value
+; callee 0x05EB3E (6 instructions)
+05EB3E: D61A  mov.l @(0x05EBA8),r6          ; = 0xFFFF8F22 RAM
+05EB40: 6060  mov.b @r6,r0                  ; r0 = byte [8F22]
+05EB42: C810  tst #16,r0                    ; T = ((r0 & 0x10) == 0)
+05EB44: 0029  movt r0                       ; r0 = T
+05EB46: 000B  rts
+05EB48: CA01  xor #1,r0                     ; (slot) r0 = 1 if ([8F22] & 0x10) != 0 else 0
+;   pool 0x05EBA8: .long 0xFFFF8F22  RAM
+; the stores to the offset bytes found: 0x05E788, 0x05E798 (8 instructions each), 0x05CFC8 (22)
+05E788: 4F22  sts.l pr,@-r15
+05E78A: D65E  mov.l @(0x05E904),r6          ; = 0x000BE9A0 ROM
+05E78C: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = (v << 8) | (~v & 0xFF)   (helpers_arith_trace.txt)
+05E78E: 644C  extu.b r4,r4                  ; (slot) r4 = v = r4 & 0xFF
+05E790: D25D  mov.l @(0x05E908),r2          ; = 0xFFFF36BA RAM
+05E792: 4F26  lds.l @r15+,pr
+05E794: 000B  rts
+05E796: 2201  mov.w r0,@r2                  ; (slot) word [36BA] = (v << 8) | (~v & 0xFF): the byte AT 0xFFFF36BA is v
+05E798: 4F22  sts.l pr,@-r15
+05E79A: D65A  mov.l @(0x05E904),r6          ; = 0x000BE9A0 ROM
+05E79C: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = (v << 8) | (~v & 0xFF)
+05E79E: 644C  extu.b r4,r4                  ; (slot) r4 = v = r4 & 0xFF
+05E7A0: D25A  mov.l @(0x05E90C),r2          ; = 0xFFFF36BC RAM
+05E7A2: 4F26  lds.l @r15+,pr
+05E7A4: 000B  rts
+05E7A6: 2201  mov.w r0,@r2                  ; (slot) word [36BC] = (v << 8) | (~v & 0xFF): the byte AT 0xFFFF36BC is v
+;   pool 0x05E904: .long 0x000BE9A0  ROM
+;   pool 0x05E908: .long 0xFFFF36BA  RAM
+;   pool 0x05E90C: .long 0xFFFF36BC  RAM
+05CFC8: 2FC6  mov.l r12,@-r15
+05CFCA: 2FD6  mov.l r13,@-r15
+05CFCC: 2FE6  mov.l r14,@-r15
+05CFCE: 4F22  sts.l pr,@-r15
+05CFD0: DD97  mov.l @(0x05D230),r13         ; = 0x000BE9A0 ROM
+05CFD2: 4D0B  jsr @r13                      ; -> 0x0BE9A0 | r0 = 0x00FF
+05CFD4: E400  mov #0,r4                     ; (slot) v = 0
+05CFD6: DC97  mov.l @(0x05D234),r12         ; = 0xFFFF36B8 RAM | r12 = base 0xFFFF36B8
+05CFD8: 2C01  mov.w r0,@r12                 ; word [36B8] = 0x00FF
+05CFDA: EE80  mov #-128,r14
+05CFDC: 6EEC  extu.b r14,r14                ; r14 = 0x80
+05CFDE: 4D0B  jsr @r13                      ; -> 0x0BE9A0 | r0 = 0x807F
+05CFE0: 64E3  mov r14,r4                    ; (slot) v = 0x80
+05CFE2: 81C1  mov.w r0,@(2,r12)             ; word [36BA] = 0x807F: byte [36BA] = 0x80 = 128 -> [8960] = -3200 + 25 * 128 = 0
+05CFE4: 4D0B  jsr @r13                      ; -> 0x0BE9A0 | r0 = 0x807F
+05CFE6: 64E3  mov r14,r4                    ; (slot) v = 0x80
+05CFE8: 81C2  mov.w r0,@(4,r12)             ; word [36BC] = 0x807F
+05CFEA: 4F26  lds.l @r15+,pr
+05CFEC: 6EF6  mov.l @r15+,r14
+05CFEE: 6DF6  mov.l @r15+,r13
+05CFF0: 000B  rts
+05CFF2: 6CF6  mov.l @r15+,r12
+;   pool 0x05D230: .long 0x000BE9A0  ROM
+;   pool 0x05D234: .long 0xFFFF36B8  RAM
+; 0x050E0C: where [8920] comes from (excerpts)
+0510AA: DD6D  mov.l @(0x051260),r13         ; = 0xFFFF8994 RAM | r13 = base 0xFFFF8994
+0510BE: D469  mov.l @(0x051264),r4          ; = 0x000AEB20 DESC | record 0x0AEB20: its data pointer 0x0D6F34 is the definition table "Idle Speed Target A"
+0510C0: D269  mov.l @(0x051268),r2          ; = 0x000BE830 ROM
+0510C2: 420B  jsr @r2                       ; -> 0x0BE830 | fr0 = lookup(record, fr12)
+0510C4: F4CC  fmov fr12,fr4
+0510C6: A04F  bra 0x051168
+0510C8: F80C  fmov fr0,fr8                  ; (slot) fr8 = the looked-up value
+0510E0: D463  mov.l @(0x051270),r4          ; = 0x000AEB48 DESC | record 0x0AEB48: data pointer 0x0D6F74 = definition table "Idle Speed Target B"
+0510E2: D261  mov.l @(0x051268),r2          ; = 0x000BE830 ROM
+0510E4: 420B  jsr @r2                       ; -> 0x0BE830
+0510E6: F4CC  fmov fr12,fr4
+051114: D458  mov.l @(0x051278),r4          ; = 0x000AEB70 DESC | record 0x0AEB70: its data pointer 0x0D6FB4 is the definition table "Idle Speed Target C"
+051116: D254  mov.l @(0x051268),r2          ; = 0x000BE830 ROM
+051118: 420B  jsr @r2                       ; -> 0x0BE830
+05111A: F4CC  fmov fr12,fr4
+051142: D450  mov.l @(0x051284),r4          ; = 0x000AEBD4 DESC | record 0x0AEBD4: data pointer 0x0D7054 = definition table "Idle Speed Target D"
+051144: D248  mov.l @(0x051268),r2          ; = 0x000BE830 ROM
+051146: 420B  jsr @r2                       ; -> 0x0BE830
+051148: F4CC  fmov fr12,fr4
+051168: E098  mov #-104,r0
+05116A: FD87  fmov.s fr8,@(r0,r13)          ; float [892C] = the value of the record selected above   (0xFFFF8994 - 104)
+0511CA: E090  mov #-112,r0
+0511CC: F8D6  fmov.s @(r0,r13),fr8          ; fr8 = float [8924]   (0xFFFF8994 - 112): [892C] taken directly or approached in steps (0x051192..0x0511C8)
+0511CE: E08C  mov #-116,r0
+0511D0: FD87  fmov.s fr8,@(r0,r13)          ; float [8920] = [8924]   (0xFFFF8994 - 116): the only store to [8920] found
+; 0x051B06: the writer of [89AC] (excerpts: GBR, the inputs, and 0x051B8E..0x051BC0 complete)
+051B10: D075  mov.l @(0x051CE8),r0          ; = 0xFFFF89A0 RAM
+051B12: 401E  ldc r0,gbr                    ; GBR = 0xFFFF89A0 | GBR = 0xFFFF89A0 for this function
+051B18: D275  mov.l @(0x051CF0),r2          ; = 0xFFFF6624 RAM
+051B1A: FE28  fmov.s @r2,fr14               ; fr14 = N = float [6624]
+051B1C: D675  mov.l @(0x051CF4),r6          ; = 0xFFFF8910 RAM
+051B1E: 6E60  mov.b @r6,r14                 ; r14 = byte [8910]
+051B2C: DC75  mov.l @(0x051D04),r12         ; = 0xFFFF8A0C RAM | r12 = base 0xFFFF8A0C (a literal)
+051B8E: C46E  mov.b @(110,gbr),r0           ; gbr+110 = 0xFFFF8A0E | r0 = byte [8A0E]
+051B90: 2008  tst r0,r0                     ; T = ([8A0E] == 0)
+051B92: 8B02  bf 0x051B9A                   ; [8A0E] != 0 -> the [8914] test
+051B94: 60EC  extu.b r14,r0                 ; r0 = byte [8910]
+051B96: 8801  cmp/eq #1,r0                  ; T = ([8910] == 1)
+051B98: 8903  bt 0x051BA2                   ; [8A0E] == 0 and [8910] == 1 -> direct store
+051B9A: D65F  mov.l @(0x051D18),r6          ; = 0xFFFF8914 RAM
+051B9C: 6060  mov.b @r6,r0                  ; r0 = byte [8914]
+051B9E: 8801  cmp/eq #1,r0                  ; T = ([8914] == 1)
+051BA0: 8B02  bf 0x051BA8                   ; [8914] != 1 -> the lag at 0x051BA8
+051BA2: E0A0  mov #-96,r0                   ; r0 = -96: 0xFFFF8A0C - 96 = 0xFFFF89AC
+051BA4: A00B  bra 0x051BBE
+051BA6: FCE7  fmov.s fr14,@(r0,r12)         ; (slot) float [89AC] = N
+051BA8: D25C  mov.l @(0x051D1C),r2          ; = 0x000BEA40 ROM
+051BAA: F4EC  fmov fr14,fr4                 ; fr4 = new = N
+051BAC: E0A0  mov #-96,r0
+051BAE: F5C6  fmov.s @(r0,r12),fr5          ; fr5 = old = float [89AC]
+051BB0: C75C  mova @(0x051D24),r0           ; -> 0x051D24: long 0x3E480000 f32 0.1953125
+051BB2: F708  fmov.s @r0,fr7                ; fr7 = snap = 0.1953125
+051BB4: D65C  mov.l @(0x051D28),r6          ; = 0x000D654C CAL
+051BB6: 420B  jsr @r2                       ; -> 0x0BEA40 | fr0 = lag(new = fr4, old = fr5, k = fr6, snap = fr7)
+051BB8: F668  fmov.s @r6,fr6                ; (slot) fr6 = k = f32 0x0D654C = 0.25
+051BBA: E0A0  mov #-96,r0
+051BBC: FC07  fmov.s fr0,@(r0,r12)          ; float [89AC] = lag(N, [89AC], 0.25)   (0xFFFF8A0C - 96)
+051BBE: 60E3  mov r14,r0                    ; r0 = byte [8910]
+051BC0: C06E  mov.b r0,@(110,gbr)           ; gbr+110 = 0xFFFF8A0E | byte [8A0E] = byte [8910] (the "previous" value for the next call)
+; 0x051D70: the gate, the difference and the "Idle Speed Error" axis
+051D78: D29D  mov.l @(0x051FF0),r2          ; = 0xFFFF6634 RAM
+051D7A: FE28  fmov.s @r2,fr14               ; fr14 = float [6634]
+051D80: D29D  mov.l @(0x051FF8),r2          ; = 0x00022CF4 ROM
+051D82: 420B  jsr @r2                       ; -> 0x022CF4 | r0 = (byte [65C5] == 1)
+051D84: 0009  nop
+051D86: 620C  extu.b r0,r2                  ; r2 = ([65C5] == 1), kept to 0x051DA8
+051D88: D19C  mov.l @(0x051FFC),r1          ; = 0xFFFF89C8 RAM
+051D8A: E0E4  mov #-28,r0
+051D8C: F816  fmov.s @(r0,r1),fr8           ; fr8 = float [89AC]   (0xFFFF89C8 - 28)
+051D8E: D69C  mov.l @(0x052000),r6          ; = 0xFFFF8912 RAM
+051D90: 6561  mov.w @r6,r5                  ; r5 = word [8912] (sign-extended)
+051D92: D49C  mov.l @(0x052004),r4          ; = 0x000D6218 CAL
+051D94: 6641  mov.w @r4,r6                  ; r6 = word 0x0D6218 = 0x0008 (sign-extended the same way)
+051D96: 3560  cmp/eq r6,r5                  ; T = (word [8912] == word 0x0D6218)
+051D98: 8B46  bf 0x051E28                   ; not equal -> 0x051E28, the epilogue: nothing below runs
+051D9A: D59B  mov.l @(0x052008),r5          ; = 0xFFFF8910 RAM
+051D9C: 6050  mov.b @r5,r0                  ; r0 = byte [8910]
+051D9E: 8801  cmp/eq #1,r0                  ; T = ([8910] == 1)
+051DA0: 8B42  bf 0x051E28                   ; [8910] != 1 -> 0x051E28, the epilogue: nothing below runs
+051DA2: D69A  mov.l @(0x05200C),r6          ; = 0xFFFF895C RAM
+051DA4: F968  fmov.s @r6,fr9                ; fr9 = float [895C]
+051DA6: F891  fsub fr9,fr8                  ; fr8 = [89AC] - [895C]
+051DA8: 2228  tst r2,r2                     ; T = (r2 == 0) = ([65C5] != 1)
+051DAA: D499  mov.l @(0x052010),r4          ; = 0x000AF0C8 DESC | record 0x0AF0C8: +4 axis 0x0D801C = definition axis "Idle Speed Error" (table "Idle Speed Stability B")
+051DAC: 8F01  bf/s 0x051DB2                 ; T=0 ([65C5] == 1): keep 0x0AF0C8; T=1: fall into 0x051DB0 (the slot runs first)
+051DAE: F18A  fmov.s fr8,@r1                ; (slot) float [89C8] = [89AC] - [895C]
+051DB0: D498  mov.l @(0x052014),r4          ; = 0x000AF0AC DESC | record 0x0AF0AC: +4 axis 0x0D7E80 = definition axis "Idle Speed Error" (table "Idle Speed Stability A")
+051DB2: D299  mov.l @(0x052018),r2          ; = 0x000BE8E4 ROM
+051DB4: F5EC  fmov fr14,fr5                 ; fr5 = fr14 = float [6634]: the +8 axis, definition-named "Engine Speed Delta"
+051DB6: 420B  jsr @r2                       ; -> 0x0BE8E4 | fr0 = lookup2(r4, fr4, fr5)
+051DB8: F418  fmov.s @r1,fr4                ; (slot) fr4 = float [89C8] = [89AC] - [895C]: the +4 axis
+051E28: 7F04  add #4,r15                    ; epilogue (target of both gate branches)
+; task 0x04907C: the call that reaches 0x0517A0
+049510: D295  mov.l @(0x049768),r2          ; = 0x00050DE2 ROM
+049512: 420B  jsr @r2                       ; -> 0x050DE2 | -> 0x050DE2 -> 0x0517A0: writer of [895C] (same task)
+
+==== CONTEXT: THE CONSUMER OF [7F74] -- 0x03F368 (761 instructions, 1 caller 0x04AA58), EXCERPTS ====
+CONTRACT   (the path list of 0x03F368 is the verified one of timing_0410D4_0415B8_trace.txt and
+           overrun_timing_trace.txt; what is re-derived here is the reach of [7F74])
+           Pool 0x03F81C (0xFFFF7F74) is loaded at 0x03F628 and 0x03F6F0 only. 0x03F62A..0x03F62C: fr9 = [7F74];
+           fr6 += fr9 -- the FOURTH term of the sixteen-term sum that starts at 0x03F618 (+[7F0C] +[7F68] +[7F6C]
+           +[7F74] -[7FBC] -[8000] ...), reached when byte 0x0D2976 == 90 (it is, in the three bins).
+           0x03F6F2..0x03F6F4 adds it in the other form (0x03F6AC), dead while that byte is 90.
+           On the paths 0x03F43C, 0x03F468, 0x03F494, 0x03F4D6 and 0x03F5DC, [7F74] is not read.
+           The sum fr6 is added into each of the four slot totals (0x03F67A, 0x03F68C, 0x03F696, 0x03F6A0; in the
+           max form 0x03F736, 0x03F746, 0x03F750, 0x03F75A), so S_0..S_3 each carry +[7F74].
+           The common tail then stores every slot total twice, with r12 = literal 0xFFFF7F04:
+             [7EB0 + 4k] = S_k - min([7EC0], [7EC4])                                           (0x03F8F2..0x03F944)
+             [7E90 + 4k] = clamp( clamp(clamp(S_k, -20, [7EC0]), -20, [7EC4]) - [7EC8], [7EE4], 69.65 )
+                                                                                               (0x03F946..0x03FA26)
+           (the function called through sp+20 at 0x03F900 / 0x03F914 / 0x03F928 / 0x03F93C is 0x0BE970 = min on
+           every path: all five stores to sp+20 load that literal). Hence, on the sum path and the max form:
+             * [7EB0], [7EB4], [7EB8], [7EBC] follow [7F74] 1:1, with no clamp in between;
+             * [7E90], [7E94], [7E98], [7E9C] follow [7F74] 1:1 ONLY while none of the three clamp stages binds
+               (-20 .. [7EC0]; -20 .. [7EC4]; then [7EE4] .. 69.65 after subtracting [7EC8]);
+             * nothing else written by 0x03F368 depends on [7F74]; the second output set [7EA0..7EAC]
+               (0x03F88E..0x03F8F0, 0x03FA28..0x03FA6E) does not contain it.
+           On the five other paths no RAM byte depends on [7F74].
+           Readers (scan, lower bound): [7E90..7E9C] are read by eleven functions -- 0x0243B6, 0x02B68E, 0x02BB10,
+           0x036848, 0x0410D4, 0x0448F4, 0x046CEA, 0x05D37E, 0x07760E, 0x077ADE, 0x0A8768. NO reader of
+           [7EB0..7EBC] was found, and no 32-bit word 0xFFFF7EB0..0xFFFF7EBF occurs anywhere in the ROM: their
+           consumer is not established (an indexed read off a neighbouring base would escape the scan).
+           The values the limits [7EC0], [7EC4], [7EE4], [7EC8] hold at idle are not decoded here; the verified
+           overrun_timing_trace.txt gives [7EC4] = 69.65, [7EE4] = -20.0, [7EC8] = 0 outside [7EED] events and
+           [7EC0] = 69.65 except while its [7F09] latch holds it at [7ECC].
+EVIDENCE   emulated: test_F368_paths -- one whole run of 0x03F368 per path (each reaching its path address and
+           0x03F88E), with [7F74] = 0 and then -4.53125, +6.5625, -8.59375, and ALL RAM below the stack compared
+           byte for byte between the two runs: on the sum path (also with [8F16] == 2, and at idle-like inputs
+           N = 760, [7F0C] = 12) and on the max form (0x0D2976 patched to 0 in a copy) exactly the eight cells
+           [7E90] [7E94] [7E98] [7E9C] [7EB0] [7EB4] [7EB8] [7EBC] differ, each by exactly that amount (limits
+           69.65 / 69.65 / -20 / 0: no stage binds); on the five other paths no byte differs and neither read
+           address is executed. test_F368_tail -- 486 whole runs on the sum path (162 limit sets: [7EC0] 69.65 /
+           20 / 5, [7EC4] 69.65 / 25 / 8, [7EE4] -20 / 10 / 28, [7EC8] 0 / 3, [7F0C] 30 / 60 / -40; each with
+           [7F74] = 0, -8.59375, +6.5625), S_k read at 0x03F8F2: both formulas hold in every run; S_k moves by
+           exactly the change of [7F74]; [7EB0..7EBC] follow it in 162 of 162 sets, [7E90..7E9C] in 4 of 162 (the
+           grid is chosen to make the stages bind). Examples, [7F74] = 0 / -8.59375 / +6.5625:
+             limits 69.65 / 69.65 / -20 / 0      [7E90] 31.875 / 23.281 / 38.438     [7EB0] -37.775 / -46.369 / -31.213
+             [7EC0] = 20                         [7E90] 20.0 / 20.0 / 20.0           [7EB0] 11.875 / 3.281 / 18.438
+             [7EC4] = 8                          [7E90] 8.0 / 8.0 / 8.0              [7EB0] 23.875 / 15.281 / 30.438
+             [7EE4] = 28, [7F0C] = -40           [7E90] 28.0 / 28.0 / 28.0           [7EB0] -107.78 / -116.37 / -101.21
+           The words at 0x03F62A / 0x03F62C and 0x03F6F2 / 0x03F6F4 are asserted (fmov.s @r2,frX ; fadd frX,fr6),
+           and so are the five stores to sp+20 and their literal. test_scan: no other function reads
+           0xFFFF7F74..7F77; writers and readers of 0xFFFF7E90..0xFFFF7EBF as stated.
+           Raw scan: the long 0xFFFF7F74 occurs in the ROM at 0x03F81C and 0x040684 only.
+LISTING
+; the two reads of [7F74]: the sum (0x03F610..0x03F632) ...
+03F610: D680  mov.l @(0x03F814),r6          ; = 0x000D2976 CAL
+03F612: 6060  mov.b @r6,r0                  ; r0 = byte 0x0D2976 (90 in the three bins)
+03F614: 885A  cmp/eq #90,r0                 ; T = (byte == 90)
+03F616: 8B49  bf 0x03F6AC                   ; != 90 -> the max form at 0x03F6AC
+03F618: D27B  mov.l @(0x03F808),r2          ; = 0xFFFF7F0C RAM | SIXTEEN-TERM SUM: fr6 = +[7F0C]
+03F61A: F628  fmov.s @r2,fr6
+03F61C: E004  mov #4,r0
+03F61E: F9F6  fmov.s @(r0,r15),fr9
+03F620: F690  fadd fr9,fr6                  ; + sp+4 (= [7F68])
+03F622: D27D  mov.l @(0x03F818),r2          ; = 0xFFFF7F6C RAM
+03F624: F928  fmov.s @r2,fr9
+03F626: F690  fadd fr9,fr6                  ; + [7F6C]
+03F628: D27C  mov.l @(0x03F81C),r2          ; = 0xFFFF7F74 RAM
+03F62A: F928  fmov.s @r2,fr9                ; fr9 = float [7F74]
+03F62C: F690  fadd fr9,fr6                  ; + [7F74]   <- the output of 0x040528, ADDED (fourth term)
+03F62E: E008  mov #8,r0
+03F630: F9F6  fmov.s @(r0,r15),fr9
+03F632: F691  fsub fr9,fr6                  ; - sp+8 (= [7FBC])
+; ... the sum goes into the four slot totals, and sp+20 = 0x0BE970 (0x03F676..0x03F6AA complete) ...
+03F676: D575  mov.l @(0x03F84C),r5          ; = 0xFFFF8088 RAM | r5 = &[8088]: the per-slot terms [8088], [808C], [8090], [8094]
+03F678: F958  fmov.s @r5,fr9
+03F67A: F960  fadd fr6,fr9                  ; slot 0: [8088] + SUM   (fr6 = the sixteen-term sum, +[7F74] in it since 0x03F62C)
+03F67C: D260  mov.l @(0x03F800),r2          ; = 0xFFFF81DC RAM
+03F67E: 1F24  mov.l r2,@(16,r15)            ; sp+16 = &[81DC]
+03F680: F828  fmov.s @r2,fr8
+03F682: F980  fadd fr8,fr9                  ; + [81DC]
+03F684: E00C  mov #12,r0
+03F686: FF97  fmov.s fr9,@(r0,r15)          ; sp+12 = slot 0 total (0x03F760..0x03F88C add further terms to all four slots, none of them [7F74])
+03F688: E004  mov #4,r0
+03F68A: FD56  fmov.s @(r0,r5),fr13
+03F68C: FD60  fadd fr6,fr13                 ; slot 1: [808C] + SUM
+03F68E: F926  fmov.s @(r0,r2),fr9
+03F690: FD90  fadd fr9,fr13                 ; fr13 = slot 1 total   (+ [81E0])
+03F692: E008  mov #8,r0
+03F694: FC56  fmov.s @(r0,r5),fr12
+03F696: FC60  fadd fr6,fr12                 ; slot 2: [8090] + SUM
+03F698: F926  fmov.s @(r0,r2),fr9
+03F69A: FC90  fadd fr9,fr12                 ; fr12 = slot 2 total   (+ [81E4])
+03F69C: E00C  mov #12,r0
+03F69E: FF56  fmov.s @(r0,r5),fr15
+03F6A0: FF60  fadd fr6,fr15                 ; slot 3: [8094] + SUM
+03F6A2: F826  fmov.s @(r0,r2),fr8
+03F6A4: FF80  fadd fr8,fr15                 ; fr15 = slot 3 total   (+ [81E8])
+03F6A6: D557  mov.l @(0x03F804),r5          ; = 0x000BE970 ROM | r5 = 0x0BE970 (min)
+03F6A8: A05A  bra 0x03F760
+03F6AA: 1F55  mov.l r5,@(20,r15)            ; (slot) sp+20 = 0x0BE970. Every store to sp+20 loads this literal: 0x03F460, 0x03F5CA, 0x03F60E, 0x03F6AA, 0x03F6AE
+; ... and the max form (0x03F6E6..0x03F6F4)
+03F6E6: D248  mov.l @(0x03F808),r2          ; = 0xFFFF7F0C RAM
+03F6E8: F628  fmov.s @r2,fr6
+03F6EA: E004  mov #4,r0
+03F6EC: F8F6  fmov.s @(r0,r15),fr8
+03F6EE: F680  fadd fr8,fr6                  ; max form: fr6 = [7F0C] + sp+4
+03F6F0: D24A  mov.l @(0x03F81C),r2          ; = 0xFFFF7F74 RAM
+03F6F2: F828  fmov.s @r2,fr8                ; fr8 = float [7F74]
+03F6F4: F680  fadd fr8,fr6                  ; + [7F74]   <- ADDED here too (path dead while byte 0x0D2976 == 90)
+; the common tail: [7EB0..7EBC] unclamped, [7E90..7E9C] through three clamp stages (0x03F8F2..0x03FA26 complete)
+03F8F2: E00C  mov #12,r0
+03F8F4: FEF6  fmov.s @(r0,r15),fr14         ; fr14 = sp+12 = S0, the slot-0 total
+03F8F6: 55F5  mov.l @(20,r15),r5            ; r5 = sp+20 = 0x0BE970
+03F8F8: DC9F  mov.l @(0x03FB78),r12         ; = 0xFFFF7F04 RAM | r12 = base 0xFFFF7F04 (a literal, not a frame)
+03F8FA: E0C0  mov #-64,r0
+03F8FC: F5C6  fmov.s @(r0,r12),fr5          ; fr5 = float [7EC4]   (0xFFFF7F04 - 64)
+03F8FE: E0BC  mov #-68,r0
+03F900: 450B  jsr @r5                       ; -> target NOT statically resolved | sp+20 = 0x0BE970: fr0 = min(fr4, fr5)
+03F902: F4C6  fmov.s @(r0,r12),fr4          ; (slot) fr4 = float [7EC0]   (0xFFFF7F04 - 68)
+03F904: FE01  fsub fr0,fr14                 ; fr14 = S0 - min([7EC0], [7EC4])
+03F906: E0AC  mov #-84,r0
+03F908: FCE7  fmov.s fr14,@(r0,r12)         ; float [7EB0] = S0 - min([7EC0], [7EC4])   (0xFFFF7F04 - 84): NO clamp on this cell
+03F90A: FEDC  fmov fr13,fr14                ; fr14 = S1
+03F90C: 55F5  mov.l @(20,r15),r5
+03F90E: E0C0  mov #-64,r0
+03F910: F5C6  fmov.s @(r0,r12),fr5
+03F912: E0BC  mov #-68,r0
+03F914: 450B  jsr @r5                       ; -> target NOT statically resolved | fr0 = min([7EC0], [7EC4])
+03F916: F4C6  fmov.s @(r0,r12),fr4
+03F918: FE01  fsub fr0,fr14
+03F91A: E0B0  mov #-80,r0
+03F91C: FCE7  fmov.s fr14,@(r0,r12)         ; float [7EB4] = S1 - min([7EC0], [7EC4])   (0xFFFF7F04 - 80)
+03F91E: FECC  fmov fr12,fr14                ; fr14 = S2
+03F920: 55F5  mov.l @(20,r15),r5
+03F922: E0C0  mov #-64,r0
+03F924: F5C6  fmov.s @(r0,r12),fr5
+03F926: E0BC  mov #-68,r0
+03F928: 450B  jsr @r5                       ; -> target NOT statically resolved | fr0 = min([7EC0], [7EC4])
+03F92A: F4C6  fmov.s @(r0,r12),fr4
+03F92C: FE01  fsub fr0,fr14
+03F92E: E0B4  mov #-76,r0
+03F930: FCE7  fmov.s fr14,@(r0,r12)         ; float [7EB8] = S2 - min([7EC0], [7EC4])   (0xFFFF7F04 - 76)
+03F932: FEFC  fmov fr15,fr14                ; fr14 = S3
+03F934: 55F5  mov.l @(20,r15),r5
+03F936: E0C0  mov #-64,r0
+03F938: F5C6  fmov.s @(r0,r12),fr5
+03F93A: E0BC  mov #-68,r0
+03F93C: 450B  jsr @r5                       ; -> target NOT statically resolved | fr0 = min([7EC0], [7EC4])
+03F93E: F4C6  fmov.s @(r0,r12),fr4
+03F940: FE01  fsub fr0,fr14
+03F942: E0B8  mov #-72,r0
+03F944: FCE7  fmov.s fr14,@(r0,r12)         ; float [7EBC] = S3 - min([7EC0], [7EC4])   (0xFFFF7F04 - 72)
+03F946: DE8D  mov.l @(0x03FB7C),r14         ; = 0x000BE56C ROM | r14 = 0x0BE56C: fr0 = clamp(fr4, lo = fr5, hi = fr6)
+03F948: E00C  mov #12,r0
+03F94A: F4F6  fmov.s @(r0,r15),fr4          ; fr4 = S0
+03F94C: E0BC  mov #-68,r0
+03F94E: F6C6  fmov.s @(r0,r12),fr6          ; fr6 = hi = float [7EC0]
+03F950: C78B  mova @(0x03FB80),r0           ; -> 0x03FB80: long 0xC1A00000 f32 -20
+03F952: F708  fmov.s @r0,fr7
+03F954: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 1, slot 0: clamp(S0, -20, [7EC0])
+03F956: F57C  fmov fr7,fr5                  ; (slot) fr5 = lo = -20.0
+03F958: FE0C  fmov fr0,fr14                 ; fr14 = stage 1, slot 0
+03F95A: F4DC  fmov fr13,fr4                 ; fr4 = S1
+03F95C: E0BC  mov #-68,r0
+03F95E: F6C6  fmov.s @(r0,r12),fr6
+03F960: C787  mova @(0x03FB80),r0           ; -> 0x03FB80: long 0xC1A00000 f32 -20
+03F962: F708  fmov.s @r0,fr7
+03F964: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 1, slot 1
+03F966: F57C  fmov fr7,fr5
+03F968: FD0C  fmov fr0,fr13                 ; fr13 = stage 1, slot 1
+03F96A: F4CC  fmov fr12,fr4                 ; fr4 = S2
+03F96C: E0BC  mov #-68,r0
+03F96E: F6C6  fmov.s @(r0,r12),fr6
+03F970: C783  mova @(0x03FB80),r0           ; -> 0x03FB80: long 0xC1A00000 f32 -20
+03F972: F708  fmov.s @r0,fr7
+03F974: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 1, slot 2
+03F976: F57C  fmov fr7,fr5
+03F978: E030  mov #48,r0
+03F97A: FF07  fmov.s fr0,@(r0,r15)          ; sp+48 = stage 1, slot 2
+03F97C: F4FC  fmov fr15,fr4                 ; fr4 = S3
+03F97E: E0BC  mov #-68,r0
+03F980: F6C6  fmov.s @(r0,r12),fr6
+03F982: C77F  mova @(0x03FB80),r0           ; -> 0x03FB80: long 0xC1A00000 f32 -20
+03F984: F708  fmov.s @r0,fr7
+03F986: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 1, slot 3
+03F988: F57C  fmov fr7,fr5
+03F98A: FF0C  fmov fr0,fr15                 ; fr15 = stage 1, slot 3
+03F98C: E0C0  mov #-64,r0
+03F98E: F6C6  fmov.s @(r0,r12),fr6          ; fr6 = hi = float [7EC4]
+03F990: C77B  mova @(0x03FB80),r0           ; -> 0x03FB80: long 0xC1A00000 f32 -20
+03F992: F708  fmov.s @r0,fr7
+03F994: F57C  fmov fr7,fr5
+03F996: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 2, slot 0: clamp(stage 1, -20, [7EC4])
+03F998: F4EC  fmov fr14,fr4                 ; (slot) fr4 = stage 1, slot 0
+03F99A: FC0C  fmov fr0,fr12                 ; fr12 = stage 2, slot 0
+03F99C: E0C0  mov #-64,r0
+03F99E: F6C6  fmov.s @(r0,r12),fr6
+03F9A0: C777  mova @(0x03FB80),r0           ; -> 0x03FB80: long 0xC1A00000 f32 -20
+03F9A2: F708  fmov.s @r0,fr7
+03F9A4: F57C  fmov fr7,fr5
+03F9A6: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 2, slot 1
+03F9A8: F4DC  fmov fr13,fr4
+03F9AA: E034  mov #52,r0
+03F9AC: FF07  fmov.s fr0,@(r0,r15)          ; sp+52 = stage 2, slot 1
+03F9AE: E0C0  mov #-64,r0
+03F9B0: F6C6  fmov.s @(r0,r12),fr6
+03F9B2: C773  mova @(0x03FB80),r0           ; -> 0x03FB80: long 0xC1A00000 f32 -20
+03F9B4: F708  fmov.s @r0,fr7
+03F9B6: F57C  fmov fr7,fr5
+03F9B8: E030  mov #48,r0
+03F9BA: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 2, slot 2
+03F9BC: F4F6  fmov.s @(r0,r15),fr4          ; (slot) fr4 = sp+48
+03F9BE: FD0C  fmov fr0,fr13                 ; fr13 = stage 2, slot 2
+03F9C0: E0C0  mov #-64,r0
+03F9C2: F6C6  fmov.s @(r0,r12),fr6
+03F9C4: C76E  mova @(0x03FB80),r0           ; -> 0x03FB80: long 0xC1A00000 f32 -20
+03F9C6: F708  fmov.s @r0,fr7
+03F9C8: F57C  fmov fr7,fr5
+03F9CA: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 2, slot 3 (the result stays in fr0)
+03F9CC: F4FC  fmov fr15,fr4
+03F9CE: E0C4  mov #-60,r0
+03F9D0: F8C6  fmov.s @(r0,r12),fr8          ; fr8 = float [7EC8]   (0xFFFF7F04 - 60)
+03F9D2: FC81  fsub fr8,fr12                 ; slot 0 -= [7EC8]
+03F9D4: F8C6  fmov.s @(r0,r12),fr8
+03F9D6: E034  mov #52,r0
+03F9D8: F9F6  fmov.s @(r0,r15),fr9
+03F9DA: F981  fsub fr8,fr9                  ; slot 1 -= [7EC8]
+03F9DC: FF97  fmov.s fr9,@(r0,r15)          ; sp+52 = slot 1
+03F9DE: E0C4  mov #-60,r0
+03F9E0: F8C6  fmov.s @(r0,r12),fr8
+03F9E2: FD81  fsub fr8,fr13                 ; slot 2 -= [7EC8]
+03F9E4: F8C6  fmov.s @(r0,r12),fr8
+03F9E6: F081  fsub fr8,fr0                  ; slot 3 -= [7EC8]
+03F9E8: FF0C  fmov fr0,fr15                 ; fr15 = slot 3
+03F9EA: C766  mova @(0x03FB84),r0           ; -> 0x03FB84: long 0x428B4CCC f32 69.64999
+03F9EC: FE08  fmov.s @r0,fr14               ; fr14 = 69.65 (0x428B4CCC)
+03F9EE: F6EC  fmov fr14,fr6                 ; fr6 = hi = 69.65
+03F9F0: E0E0  mov #-32,r0
+03F9F2: F5C6  fmov.s @(r0,r12),fr5          ; fr5 = lo = float [7EE4]   (0xFFFF7F04 - 32)
+03F9F4: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 3, slot 0: clamp(.., [7EE4], 69.65)
+03F9F6: F4CC  fmov fr12,fr4                 ; (slot) fr4 = slot 0
+03F9F8: E08C  mov #-116,r0
+03F9FA: FC07  fmov.s fr0,@(r0,r12)          ; float [7E90] = clamp(clamp(clamp(S0, -20, [7EC0]), -20, [7EC4]) - [7EC8], [7EE4], 69.65)   (0xFFFF7F04 - 116)
+03F9FC: F6EC  fmov fr14,fr6
+03F9FE: E0E0  mov #-32,r0
+03FA00: F5C6  fmov.s @(r0,r12),fr5
+03FA02: E034  mov #52,r0
+03FA04: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 3, slot 1
+03FA06: F4F6  fmov.s @(r0,r15),fr4
+03FA08: E090  mov #-112,r0
+03FA0A: FC07  fmov.s fr0,@(r0,r12)          ; float [7E94] = the same from S1   (0xFFFF7F04 - 112)
+03FA0C: F6EC  fmov fr14,fr6
+03FA0E: E0E0  mov #-32,r0
+03FA10: F5C6  fmov.s @(r0,r12),fr5
+03FA12: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 3, slot 2
+03FA14: F4DC  fmov fr13,fr4
+03FA16: E094  mov #-108,r0
+03FA18: FC07  fmov.s fr0,@(r0,r12)          ; float [7E98] = the same from S2   (0xFFFF7F04 - 108)
+03FA1A: F6EC  fmov fr14,fr6
+03FA1C: E0E0  mov #-32,r0
+03FA1E: F5C6  fmov.s @(r0,r12),fr5
+03FA20: 4E0B  jsr @r14                      ; -> 0x0BE56C | STAGE 3, slot 3
+03FA22: F4FC  fmov fr15,fr4
+03FA24: E098  mov #-104,r0
+03FA26: FC07  fmov.s fr0,@(r0,r12)          ; float [7E9C] = the same from S3   (0xFFFF7F04 - 104)
+;   pool 0x03F804: .long 0x000BE970  ROM
+;   pool 0x03FB78: .long 0xFFFF7F04  RAM
+;   pool 0x03FB7C: .long 0x000BE56C  ROM
+;   pool 0x03FB80: .long 0xC1A00000  f32 -20.0
+;   pool 0x03FB84: .long 0x428B4CCC  f32 69.64999
+; the task 0x04AA58: its [8EDC] gate and the order of the calls
+04AA5C: D295  mov.l @(0x04ACB4),r2          ; = 0xFFFF8EDC RAM
+04AA5E: 6620  mov.b @r2,r6                  ; r6 = byte [8EDC]
+04AA60: 2668  tst r6,r6                     ; T = ([8EDC] == 0)
+04AA62: 8901  bt 0x04AA68                   ; [8EDC] == 0: run the body
+04AA64: A1FD  bra 0x04AE62                  ; [8EDC] != 0: return at once (nothing below runs)
+04AA66: 0009  nop
+04ABFE: D271  mov.l @(0x04ADC4),r2          ; = 0x00040918 ROM
+04AC00: 420B  jsr @r2                       ; -> 0x040918 | 0x040918 (-> 0x0410D4, writer of [7FBC]) runs first
+04AC02: 0009  nop
+04AC04: D270  mov.l @(0x04ADC8),r2          ; = 0x00040516 ROM
+04AC06: 420B  jsr @r2                       ; -> 0x040516 | -> 0x040516: THIS FUNCTION (writes [7F74])
+04AC08: 0009  nop
+04AC0A: D270  mov.l @(0x04ADCC),r2          ; = 0x000418AC ROM
+04AC0C: 420B  jsr @r2                       ; -> 0x0418AC | next in the list
+04AC64: D268  mov.l @(0x04AE08),r2          ; = 0x0003F368 ROM
+04AC66: 420B  jsr @r2                       ; -> 0x03F368 | -> 0x03F368: reads [7F74] at 0x03F62A, later in the same pass
+
+==== CONTEXT: THE READER OF [7F82] -- 0x02B334 (345 instructions), EXCERPTS ====
+CONTRACT   0x02B3B8..0x02B3BE copies byte [7F82] to sp+24; 0x02B624..0x02B62A branches when that byte == 4. The two
+           stores to [7F82] found (0x040526, 0x04050C) write 0, and the cell is zero after a reset, so on the
+           evidence found the branch at 0x02B62A is never taken through this byte. A store through a base register
+           the scan cannot resolve would not be seen (lower bound).
+EVIDENCE   listing excerpts; test_scan (readers and writers of 0xFFFF7F82; the three words at 0x02B624..0x02B628).
+LISTING
+02B3B8: D66F  mov.l @(0x02B578),r6          ; = 0xFFFF7F82 RAM
+02B3BA: 6260  mov.b @r6,r2                  ; r2 = byte [7F82]
+02B3BC: E018  mov #24,r0
+02B3BE: 0F24  mov.b r2,@(r0,r15)            ; sp+24 = byte [7F82]
+02B624: E018  mov #24,r0
+02B626: 00FC  mov.b @(r0,r15),r0            ; r0 = sp+24 = byte [7F82]
+02B628: 8804  cmp/eq #4,r0                  ; T = ([7F82] == 4)
+02B62A: 8D16  bt/s 0x02B65A                 ; taken only if [7F82] == 4; every store to [7F82] found writes 0
+
+==== CONTEXT: ONE OF THE SEVEN STATE BYTES -- THE STORES TO [8A74] IN 0x053248 (145 instructions), EXCERPT ====
+CONTRACT   (bytes only) The two stores to byte [8A74] found are 0x0532CE (= 1) and 0x0532D4 (= 0), in 0x053248,
+           which reads N [6624], V [65FC], [6350], [6634] and byte [65BF] and compares them with calibration at
+           0x0D6648..0x0D6670. No knock quantity is among its inputs. What the byte means is not established.
+LISTING
+0532C8: E201  mov #1,r2
+0532CA: D15B  mov.l @(0x053438),r1          ; = 0xFFFF8A74 RAM
+0532CC: A003  bra 0x0532D6
+0532CE: 2120  mov.b r2,@r1                  ; (slot) byte [8A74] = 1
+0532D0: E200  mov #0,r2
+0532D2: D159  mov.l @(0x053438),r1          ; = 0xFFFF8A74 RAM
+0532D4: 2120  mov.b r2,@r1                  ; byte [8A74] = 0
+
+==== COMPARISON WITH EXISTING CLAIMS  (opened only after the sections above were written, verified and emulated) ====
+CONTRADICTED BY THE BYTES
+  X1  disassembly/ghidra/ImportAE5L600L.java:303-304  label 0x040516 "task34_timing_throttle", comment "Timing
+      throttle comp. Throttle+MAF voltage+injector". The function reads no throttle position, no MAF voltage and
+      no injector quantity: [65C0] is a byte it only compares with its previous value (0x040788..0x040790),
+      [6630] / [663C] are the lagged engine speed and its change (0x02335E, 0x0233A0), [895C] is the speed target
+      (0x0405D2, 0x051DA6). It is a speed-error ignition offset. Same text in disassembly/maps/disassembly.txt:419-421
+      and :532 ("Reads throttle position (0xFFFF65C0), MAF voltage (0xFFFF6630/663C), injector data (0xFFFF895C)").
+  X2  ImportAE5L600L.java:5012-5013  label 0x040520 "task34_throttle_calc_sub", "Task34 throttle timing calc
+      subroutine". 0x040520 is four instructions that store 0 to byte [7F82]; the calculation is 0x040528.
+      disassembly/analysis/ignition_timing_analysis.txt:221-222 and :755 repeat it ("calls subroutine
+      task34_throttle_calc_sub @ 0x40520").
+  X3  disassembly/analysis/ignition_timing_analysis.txt:219-232 and :291-296: "Throttle-based transient timing
+      correction ... computes a TRANSIENT TIMING TARGET (not a retard offset) that replaces or blends with the base
+      timing ... All 2D tables are centered at 20.0 degrees ... above 2300 RPM the base timing map takes full
+      authority ... ~15+ degree timing jump". The output is an OFFSET added in the sum (0x03F62C); the cells are
+      raw * 0.15625 - 20.0, so the centre cells (raw 128) are 0.0, not 20.0, and the whole range is -8.59 .. +6.56;
+      above 2300 the term becomes 0.0 (0x04073A -> 0x04088C). The largest step the 2300 gate can cause is the
+      term's own value, at most 8.6 deg, and only with [6254] == 1 and V under 14 / 20 km/h.
+  X4  ignition_timing_analysis.txt:234-254 input / output list: "FFFF65C0 throttle_position", "FFFF65FC
+      engine_load_current", "FFFF6630 maf_voltage_A", "FFFF663C maf_voltage_B", "FFFF67EC atm_pressure_current
+      (float)", "FFFF7FBC previous_timing_output", "FFFF895C AFL_value", "Output: FFFF7F82
+      throttle_timing_correction (stored result)". [7F82] only ever receives 0 (0x040526); the result is float
+      [7F74] (0x040836 / 0x04085E / 0x040884 / 0x04088C). [67EC] is read as a word (0x040568) and compared as an
+      unsigned count (0x040744). The other names are contradicted as in X1 or by corrections items 9, 111, 114.
+  X5  ignition_timing_analysis.txt:256-274 and :706-713, ignition_timing_descriptors.txt:440-470: 0x0AE158
+      "Rate-of-change saturation check"; 0x0ADC28 "Load weighting (axis 0..14 g/rev)"; the 2-D records "Transient
+      target A / B", axes "delta x RPM". 0x0AE158 is the lower band threshold compared with N - T (0x04062C), its
+      axis fed [663C]; the axis of 0x0ADC28 is fed [7FBC] (0x040718), not load; the "RPM" axes of the A and C
+      records are fed T = [895C] (0x040822, 0x040870), not engine speed; "delta" is T - N for A and B and F - N for C.
+  X6  ignition_timing_analysis.txt:279-290 scalar list: "0xD2B24 = 5000.0 RPM ceiling" (not read by this function);
+      "0xD2B2C = 14.0 load/throttle threshold", "0xD2B30 = 20.0 center timing value (matches 2D table centers)"
+      -- both are compared with V = [65FC] (0x0405E0, 0x0405EE), a vehicle-speed hysteresis; "0xD2B3C = 195.0
+      delta clamp", "0xD2B40 / 0xD2B44 saturation floor A / B", "0xD2B48 = 2000.0 RPM reference" -- they are the
+      band-flag hysteresis and the |T - previous T| threshold (0x04063E, 0x0406EA, 0x040656, 0x040806).
+  X7  ImportAE5L600L.java:2261-2262 and :4646-4648, disassembly/maps/ram_reference.txt:215 and :717,
+      docs/verification-status.json (name "injector_data", DISASM-ONLY): 0xFFFF895C "Injector data (pulse width or
+      duty)". See X1. ImportAE5L600L.java:7959-7962 ("clamped_diff_895C ... NEITHER 'injector_data' NOR 'afl_value'
+      is supported ... No identity claimed") is right about the formula at 0x05189C and can now carry an identity:
+      the idle speed target.
+  X8  ImportAE5L600L.java:6635-6636, ram_reference.txt:253, verification-status.json: 0xFFFF8A74
+      "knock_flkc_state / Knock/FLKC state variable". Its two stores (0x0532CE, 0x0532D4) sit in a function with
+      no knock input, and here it is one of seven bytes whose CHANGE selects path C (0x0407E8..0x0407FA).
+  X9  disassembly/analysis/map_switching_analysis.txt:404 and :814, ram_reference.txt:87 and :501: 0xFFFF7F74
+      "blend_correction_C ... Third blend correction (task50)". It is the output of 0x040528; nothing about it is
+      a blend. (docs/corrections.md:2372 already lists the name as unverified.) ImportAE5L600L.java:7212-7213
+      "gbr_tim_7F74 GBR workspace base" is true but incomplete: the cell at the base is the result float.
+  X10 ImportAE5L600L.java:3676 "desc_1D_KnockIdx_u8_8" (0x0ADC28): the axis is fed [7FBC] here; no knock index.
+      ImportAE5L600L.java:4489-4490 "desc_2D_Degreesxrange_750_1000_u8_9x2" / "..._0_1000_..." (0x0AE418,
+      0x0AE434): the "Degrees" axis is fed F - N, a speed difference (0x040878); the cells are the degrees.
+  X11 disassembly/maps/task_call_graph.txt:289-292: "[34] ... Calls: timing_load_descriptor; RAM (new):
+      0xFFFF7F82". 0x040516 calls 0x040520 and branches to 0x040528, which calls 0x021016, 0x02F8EA, 0x022CF4,
+      0x0BE830 (x2), 0x0BEAB0 and 0x0BE8E4; it touches 18 input cells and the block 0x7F74..0x7FAE.
+  X12 ImportAE5L600L.java:5296-5297  label 0x0517A0 "sensor_composite_calc", "Computes rate-limited composite for
+      FFFF895C". 0x0517A0 does store [895C] (0x05189C), but nothing in it is rate-limited: the value is a max /
+      min / sum of floats plus the stored offset [8960], or one of two substitutes (0x051830..0x05189C). The
+      stepping toward a target is in 0x050E0C ([8924], 0x05116C..0x0511C8). (Settle pass.)
+CONFIRMED
+  K1  disassembly/analysis/timing_sum_and_can_retard_trace.txt:50-52 and corrections item 104: 0x03F628..0x03F62C
+      adds a term in the sixteen-term sum; fueling_pipeline_analysis.txt:1197 lists "+ FFFF7F74". Confirmed, and
+      the term now has a writer.
+  K2  ignition_timing_analysis.txt:263-270: 0x0AE3C4 "identical to A in stock ROM", 0x0AE3FC likewise; :257-260
+      0x0AE158 "all values -200.0", 0x0ADC28 "all values 1.0"; "0xD2B34 = 300 / 0xD2B38 = 400 RPM hysteresis";
+      "deactivates above 2300 RPM (cal 0xD2B28)". Confirmed as data and thresholds (not as meanings, X3..X6).
+  K3  disassembly/maps/ram_reference.txt:413 (corrections item 32): float [89C8] = [89AC] - [895C] feeds the
+      definition-named "Idle Speed Error" axes. Re-derived from bytes (0x051DA2..0x051DB8) and used in the ANSWER.
+  K4  docs/exploration/blind_audit/report.md:698-703: a blind reader of 0x040516 saw "clear byte 0xFFFF7F82 then
+      enter body" and abstained. Consistent with the 0x040516 / 0x040520 sections.
+  K5  The verified contracts of 0x021016, 0x02F8EA, 0x022CF4, 0x022F92 (ffb_cl_side_trace.txt, launch_closure_trace.txt,
+      special_exit_gate_trace.txt) and the labels "float_abs_diff" (0x0BEAB0), "passes_since_crank_67EC",
+      "integ_7FBC", "vehicle_speed_kmh", "rpm_current", "flag_6254", "diag_precondition_flag_65C0" (a byte
+      boolean, "NOT throttle position"): consistent with what this function does with each.
+  K6  docs/verification-status.json: the eight records' data blocks are DISASM-ONLY "(no definition)"; defs.at()
+      agrees (no table and no axis of either XML sits on any of their pointers).
+  K7  disassembly/analysis/overrun_timing_trace.txt:1775-1776 (verified): the tail of 0x03F368, "[7EB0] = S0 -
+      min([7EC0], [7EC4])" and "[7E90] = clamp( clamp(clamp(S0, -20, [7EC0]), -20, [7EC4]) - [7EC8], [7EE4], 69.65 )".
+      Re-derived from bytes (0x03F8F2..0x03FA26) and emulated here (test_F368_tail). It is what makes [7F74]
+      reach eight cells, four of them only through the clamps. (Settle pass.)
+  K8  ImportAE5L600L.java:11715 "test_8F22_m10" (0x05EB3E): r0 = ((byte [8F22] & 0x10) != 0). Same here
+      (0x05EB3E..0x05EB48; test_T_writer). The census label_claim strings "diag_monitor_pack_write_36BA" /
+      "..._36BC" (0x05E788 / 0x05E798): they do write the packed word (0x05E796, 0x05E7A6); "diag_monitor" was
+      not tested. (Settle pass.)
+NEW AT STEP 4 (neither confirmed nor contradicted by an address)
+  S1  definitions/32BITBASE.xml:96 (scaling "Idle Ignition Timing", (x*0.15625)-20, uint8) and :5098-5132 (six
+      tables "Ignition Timing Compensation Idle Target In Error Range / Out of Error Range / Load Change A / B");
+      docs/AE5L600L_table_inventory.md:184-189 lists them with an empty address. Scaling, cell type, the 9 x 9 and
+      9 x 2 geometries and the three "when" descriptions match paths B, A and C (ANSWER). The base XML's element
+      counts for Out of Error Range (10 x 2, 9 x 9) do not match the 9 x 3 found; base counts are generic.
+      The base axis name "Engine Speed Delta" is used there for two different feeds: [663C] (B) and F - N (C).
+  S2  The label "check_transient_flag" for 0x02F8EA (ImportAE5L600L.java:1879-1881, "transient flag") was not
+      tested here; this function uses the byte only to hold off the [7F80] latch.
+  S3  ImportAE5L600L.java:5318 label 0x051B06 "etb_rpm_correction" (no comment). The part decoded here stores
+      engine speed or its lag to [89AC]; nothing about an electronic throttle was tested. (Settle pass.)
+  S4  disassembly/maps/ram_reference.txt:282 0xFFFF8910 "ignition_system_state". Here byte [8910] == 1 gates the
+      forming of the idle speed error (0x051D9C..0x051DA0) and the direct copy of N into [89AC] (0x051B94..
+      0x051B98). Its writer was not decoded; the name is not tested. (Settle pass.)
+  S5  disassembly/analysis/idle_speed_trace.txt, a sibling batch-5 trace not yet reviewed, covers 0x0517A0 and
+      the writers of [36BA] / [36BC]. It was not an input here; what this file states about them is from the
+      bytes and emulation above. (Settle pass.)
+
+ESTABLISHED
+  E1  0x040516 = bsr 0x040520 + tail branch to 0x040528; 0x040520 stores 0 to byte [7F82] and does nothing else
+      (0x040516..0x040526; test_small, test_random).
+  E2  0x040528 writes float [7F74] on every call, at exactly one of 0x040836 (A), 0x04085E (B), 0x040884 (C),
+      0x04088C (0.0); the base register of each store is loaded from pool 0x0408DC (0x040824, 0x040848, 0x040872,
+      0x040888) (listing; test_random write sets; the executed store address is compared in every case).
+  E3  The zero path is taken unless, in order, [7FA5] == 1, N <= 2300.0, u16 [67EC] > u16 0x0D29B4, byte [6254]
+      == 1, [7F80] == 1, [7FA4] == 1 (0x040724..0x040770; the order is proved by the read-before-write sets).
+  E4  [7F80] is set only at 0x0405C4 (byte [726C] != 1 and N >= T + 0x0D2B20 -- or a NaN, E17) and cleared only
+      at 0x040502 (0x0404BA, byte [65F6] == 1); [7F81] is set at 0x040890 (from 0x04077E or 0x040862) and cleared
+      only at 0x04050A. Both are zero after a reset (corrections item 117) (test_scan, test_sequence, test_init).
+  E5  Hysteresis flags: [7FA4] on V with 0x0D2B2C / 0x0D2B30 (0x0405DC..0x0405F4); [7FA5] on N with 0x0D2B38 /
+      0x0D2B34 (0x0405F6..0x04060E); [7FA6] on N - T with LOW / LOW + 0x0D2B3C (0x040624..0x04064A); [7FA7] on
+      N - T with 0x0D2B44 / 0x0D2B40 (0x04064C..0x0406F0). All strict fcmp/gt, senses as commented (test_gates).
+  E6  Path selection: changed-state or |T - [7F8C]| >= 0x0D2B48 -> C; else OUT and BELOW != 0 -> C; OUT and BELOW
+      == 0 -> A; not OUT -> B (0x040780..0x040814).
+  E7  Path formulas and axis feeds: A = lookup2(0x0AE3A8 / 0x0AE3C4; +4 axis T - N, +8 axis T); B = lookup2(0x0AE3E0
+      / 0x0AE3FC; +4 axis T - N, +8 axis D) * lookup(0x0ADC28, I); C = lookup2(0x0AE418 / 0x0AE434; +4 axis F - N,
+      +8 axis T); the second record of each pair when 0x021016 returns 2, i.e. byte [647C] != 1 (0x040816..0x040884;
+      test_tables, test_output_grid).
+  E8  Geometry and contents of the eight records as tabulated; 0x0AE158 flat -200.0, 0x0ADC28 flat 1.0, the A pair
+      identical, the B pair identical, the C pair different; all bytes equal in stock, 20.19c, 20.19e
+      (test_calibration).
+  E9  With the shipped scalars OUT == 0 requires -200 <= N - T <= -199, [7FA6] already 0, and ([7FA7] already 0
+      or N - T == -200.0) (test_band, exhaustive over both flags and a 0.25-rpm grid plus the neighbouring floats;
+      test_band_emu, the same transitions in the emulator). Together with the latch [7F80] == 1 that state is
+      reached -- from a reset with or without the 0x040478 seed, and across the 0x0404BA re-arm -- only through a
+      call with N - T == -200.0 exactly (finite inputs): the latch-setting call has N - T >= 0 and so sets [7FA7]
+      (0x0405BE, 0x040656; test_band state search, test_noseed). Path B's +4 input is therefore 199 .. 200 and
+      its output 2.96 .. 5.94 deg with the shipped records (test_band_emu).
+  E10 Path A's +4 input is never positive (0x040778..0x04077E with 0x040810..0x040814); its reachable cells span
+      -4.53125 .. 0. Over all 9,000 random cases [7F74] stays within -8.59375 .. +6.5625.
+  E11 [7F74] is read only by 0x03F368, at 0x03F62A (sum, added) and 0x03F6F2 (max form, added). On those two
+      paths all four slot totals carry it and it reaches EIGHT cells: [7EB0], [7EB4], [7EB8], [7EBC] = S_k -
+      min([7EC0], [7EC4]) move 1:1 with it, unclamped (0x03F8F2..0x03F944); [7E90], [7E94], [7E98], [7E9C] move
+      1:1 only while none of the clamp stages (-20 .. [7EC0]; -20 .. [7EC4]; [7EE4] .. 69.65 after - [7EC8])
+      binds (0x03F946..0x03FA26). No other RAM byte written by 0x03F368 depends on it, [7EA0..7EAC] included, and
+      none at all on the other five paths (test_F368_paths with all RAM compared, test_F368_tail, test_scan, raw
+      literal scan).
+  E12 Call order in 0x04AA58: 0x040918 (0x04AC00), 0x040516 (0x04AC06), ... 0x03F368 (0x04AC66); the task body is
+      skipped while byte [8EDC] != 0 (0x04AA5C..0x04AA64).
+  E13 F = [6630] = lag of N with k = f32 0x0C31F4; D = [663C] = 0.5 * ((F - [67D8]) + D), [67D8] = previous F
+      (0x02334C..0x02341A; test_232A6). Their only other stores are the zeroing in 0x0238EA while byte [65F6]
+      == 1 (0x02392C, 0x023966; bytes only).
+  E14 T = [895C]: one store (0x05189C), in 0x0517A0, whose three paths and whose stored-offset term [8960] =
+      clamp(-3200 + 25 * byte, -100, 300) (byte [36BA], or [36BC] when [5BE3] != 0) are as in its CONTRACT
+      (0x0517C8..0x05189C; test_T_writer). [89AC] - [895C] feeds the definition axis "Idle Speed Error"
+      (0x051DA2..0x051DB8), only while word [8912] == word 0x0D6218 and byte [8910] == 1 (0x051D8E..0x051DA0;
+      test_idle_gate); [89AC] is N or its 0x0BEA40 lag with k = 0.25 (0x051B8E..0x051BBC; test_89AC). The
+      default path's input [8920] comes from records named "Idle Speed Target A..D" by their data pointers
+      (0x051114, 0x051142, 0x0511D0; bytes only).
+  E15 0x040478 and 0x0404BA contracts as stated (test_init).
+  E16 What the flat / identical shipped calibration hides holds on patched ROM copies: the axis of 0x0AE158 is
+      fed [663C] and nothing else (0x04061E); the axis of 0x0ADC28 is fed [7FBC] (0x040718) and its value
+      multiplies path B only (0x04085A); the first record of each pair is used only for byte [647C] == 1
+      (0x040816..0x04081E, 0x040838..0x040840); the latch sets at N >= T + f32 0x0D2B20 (0x0405BA..0x0405C4)
+      (test_patched (a)..(d)).
+  E17 NaN: T = NaN sets the latch and clears both band flags in one call (path C); path B then runs from the
+      second call after it while -200 <= N - T <= -199. N = NaN gives the zero path through G1 and also sets the
+      latch and clears both band flags. V = NaN clears [7FA4] (0x0405BE, 0x0405E0, 0x0405EE, 0x0405FA, 0x040608,
+      0x04062C, 0x040644, 0x040656, 0x0406EA, 0x040806; test_nan).
+  E18 Stores to the offset bytes found: 0x05E796 (word [36BA]) and 0x05E7A6 (word [36BC]) = (v << 8) | (~v & 0xFF)
+      with v = r4 & 0xFF; 0x05CFD8 / 0x05CFE2 / 0x05CFE8 (words [36B8] = 0x00FF, [36BA] = [36BC] = 0x807F: v =
+      0x80, an offset of 0) (test_T_writer).
+
+NOT ESTABLISHED
+  N1  What bytes [65C0], [5BE2], [65C6], [65C7], [65C8], [8E09], [8A74], [647C], [65C5], [65F6] are. Their writers:
+      0x02273A / 0x022760 ([65C0], [65C5]..[65C8]), 0x011E6C / 0x011F16 ([5BE2]), 0x058F08 ([8E09]), 0x053248
+      ([8A74]), 0x0209DC ([647C]), 0x022DB0 / 0x022F1C ([65F6]). Settle by decoding each writer to a port or a
+      definition-named input. Until then "engine load is changing" (the base definition's wording for path C) is
+      a description, not a decode.
+  N2  That byte [6254] is a closed-throttle flag: its writer 0x01DAAE was read, not decoded or emulated.
+  N3  Which path of 0x03F368 runs at idle on the car, and whether a clamp stage binds there. [7F74] reaches the
+      eight cells only on the sum path; the other five are selected by bytes [8F16], [8F24] / [85D7], [7F01],
+      [7D18] (overrun_timing_trace.txt). On the sum path [7E90..7E9C] show it only while S_k stays inside -20 ..
+      min([7EC0], [7EC4]) and the result inside [7EE4] .. 69.65. Settle by logging [8F16] and [7D18] at idle, or
+      by logging float [7E90] and float [7EB0] against [7F74].
+  N4  The pass rates of 0x04AA58 (this function) and of 0x0232A6 (F and D), hence how fast F follows N in seconds
+      and how long a state-byte change holds path C (one call).
+  N5  The complete formula of T: 0x050E0C (the source of [8920]) was not decoded; in 0x0517A0, what [893C],
+      [8958], [8934], [8948], [5E70], [8F13] and the path bytes [8F24], [8F22] bit 4, [8C44], [5BE3] are. And
+      WHAT sets the stored offset: the callers of 0x05E788 / 0x05E798 (census: 0x05F718, 0x05F758, 0x09A3AC,
+      0x09A628) and the caller of 0x05CFC8 (0x048732) were not decoded. Settle by decoding those callers.
+  N6  That 0x040478 has run before the first 0x040516 after a reset (task order). If it had not: [7FA4] would
+      start at 0, so G6 would stay closed while 14 <= V < 20 until V first dropped below 14; the seven previous-
+      state bytes and [7F8C] would start at 0 (they are refreshed by the first call, gates open or not); and
+      [7FA6] would start at 0 instead of 1. None of that opens path B: gate G5 needs a call with N >= T, and
+      that same call sets [7FA7] (N - T >= 0 > -199) and clears [7FA6] (N - T >= -5), exactly as with the seed.
+      Seeded or not, path B needs N - T == -200.0 exactly, or a NaN in T (E9, E17).
+  N7  Whether an unresolved store (base register from a stack slot) writes [7F82] or any block cell: the scans
+      are lower bounds. The raw literal scan finds no other pool word inside 0xFFFF7F74..0xFFFF7FAF.
+  N8  Any on-car value: nothing here is from a log. Logging float 0xFFFF7F74 with engine speed at idle would show
+      the term directly.
+  N9  The base-definition names (S1): not tied to these records by an address; which record of each pair is "A".
+  N10 Fused versus unfused fmac inside the table interpolation (open, corrections item 110): lookups are compared
+      to 1e-4 only, and no flag threshold depends on an interpolated value (0x0AE158 is flat).
+  N11 Who reads [7EB0..7EBC]. No reader was found by the CFG scan over all census functions, and no 32-bit word
+      0xFFFF7EB0..0xFFFF7EBF occurs in the ROM; a read indexed off a neighbouring base (0xFFFF7E90, 0xFFFF7EA0,
+      0xFFFF7F04 with a run-time index) would escape both. Settle with a sweep for such indexed reads, or with
+      a watchpoint on the car.
+  N12 Whether a NaN can reach [895C], [6624] or [65FC]; E17 only says what the function does with one.
+
+REVIEW HISTORY  (blind trace -> adversarial review -> this deciding decode, 2026-11-28)
+  C26 ("[7F74] moves [7E90..7E9C] 1:1 on the sum path ... feeds nothing else")     REVIEWER RIGHT (trace imprecise)
+      The trace's test compared only [7E90..7E9C] and [7EA0..7EAC], with limits that never bind. Deciding bytes
+      (r12 = literal 0xFFFF7F04, pool 0x03FB78; sp+20 = 0x0BE970, the literal of all five stores to sp+20):
+03F8F4: FEF6  fmov.s @(r0,r15),fr14         ; fr14 = S0, the slot total that carries +[7F74]
+03F900: 450B  jsr @r5                       ; -> target NOT statically resolved | 0x0BE970: fr0 = min([7EC0], [7EC4])
+03F902: F4C6  fmov.s @(r0,r12),fr4          ; (slot) fr4 = [7EC0]; fr5 = [7EC4] from 0x03F8FC
+03F904: FE01  fsub fr0,fr14                 ; S0 - min(..)
+03F908: FCE7  fmov.s fr14,@(r0,r12)         ; -> [7EB0]: a second cell, unclamped
+03F954: 4E0B  jsr @r14                      ; -> 0x0BE56C | clamp(S0, -20, [7EC0])
+03F996: 4E0B  jsr @r14                      ; -> 0x0BE56C | clamp(.., -20, [7EC4])
+03F9D2: FC81  fsub fr8,fr12                 ; - [7EC8]
+03F9F4: 4E0B  jsr @r14                      ; -> 0x0BE56C | clamp(.., [7EE4], 69.65)
+03F9FA: FC07  fmov.s fr0,@(r0,r12)          ; -> [7E90]: three clamp stages on the way
+      emulated: test_F368_paths (all RAM below the stack compared between [7F74] = 0 and -4.53125 / +6.5625 /
+      -8.59375): sum path and max form -> exactly [7E90] [7E94] [7E98] [7E9C] [7EB0] [7EB4] [7EB8] [7EBC] differ,
+      each by the delta; [8F16] = 3, [8F16] = 1, the two chains and [7D18] = 1 -> no byte differs. test_F368_tail
+      (486 runs): with [7EC0] = 20.0, [7E90] = 20.0 / 20.0 / 20.0 for [7F74] = 0 / -8.59375 / +6.5625 while [7EB0]
+      = 11.875 / 3.281 / 18.438; [7EB0..7EBC] follow in 162 of 162 limit sets, [7E90..7E9C] in 4.
+      One precision beyond the review: 0x0BE970 is in sp+20 on EVERY path, not only on the sum path.
+      Repaired: ANSWER "WHERE THE OUTPUT GOES" and its NOT ESTABLISHED line, the 0x03F368 CONTRACT / EVIDENCE /
+      LISTING (slot totals and the whole tail added), RAM MAP note, E11, N3, new N11, K7.
+  MISSED 1 (eight cells, three clamp stages)                             REVIEWER RIGHT -- the same finding as C26.
+  MISSED 2 and file problem (N6: "path B would then be reachable ...")          REVIEWER RIGHT (trace wrong)
+      The latch test and the [7FA7] set test run in the same call, flags before gates:
+0405BE: F6C5  fcmp/gt fr12,fr6              ; T = (T + 0.0 > N)
+0405C0: 8901  bt 0x0405C6                   ; not taken when N >= T
+0405C4: C00C  mov.b r0,@(12,gbr)            ; gbr+12 = 0xFFFF7F80 | latch set: N - T >= 0 in this call
+040656: F985  fcmp/gt fr8,fr9               ; T = (N - T > -199): true whenever the latch was just set
+040658: 8B42  bf 0x0406E0                   ; not taken
+04065E: C033  mov.b r0,@(51,gbr)            ; gbr+51 = 0xFFFF7FA7 | [7FA7] = 1 in the same call; cleared only at N - T <= -200 (0x0406EA..0x0406F0)
+      emulated (test_noseed, all-zero block, 0x040478 NOT run): E = -199.5 -> Z5 (flags 0 / 0, latch 0); N = T +
+      100 -> A with [7FA7] = 1; E = -199.5, -199.75, -199.0 -> C, C, C. 1,200 random-walk calls that avoid the
+      exact value: never B. N - T = +100, -200.0, -199.5, -199.0, -198.75 -> A B B B C. State search (test_band):
+      ([7FA6], [7FA7], [7F80]) = (0, 0, 1) is unreachable without a call at exactly -200.0, from either start.
+      Repaired: N6 rewritten, ANSWER (shipped calibration, first bullet), edge cases, E9.
+  MISSED 3 ([89AC] is engine speed or its lag)                                  REVIEWER RIGHT (missing from the trace)
+051B1A: FE28  fmov.s @r2,fr14               ; fr14 = N = [6624] (pool 0x051CF0)
+051BA6: FCE7  fmov.s fr14,@(r0,r12)         ; [89AC] = N   (r12 = 0xFFFF8A0C, r0 = -96)
+051BB6: 420B  jsr @r2                       ; -> 0x0BEA40 | lag(N, [89AC], k = f32 0x0D654C = 0.25, snap 0.1953125)
+051BBC: FC07  fmov.s fr0,@(r0,r12)          ; [89AC] = that
+      emulated (test_89AC, 108 runs): direct when ([8A0E] == 0 and [8910] == 1) or [8914] == 1, lag otherwise.
+      Repaired: ANSWER "THE INPUTS", the T context (CONTRACT, LISTING), RAM MAP note, E14.
+  MISSED 4 ([8960], a stored offset in 25-rpm steps)                     REVIEWER RIGHT (missing), taken one step further
+0517CA: 6E60  mov.b @r6,r14                 ; byte [36BA]
+0517CE: 6C60  mov.b @r6,r12                 ; byte [36BC]
+0517F4: 480B  jsr @r8                       ; -> 0x0BE588 | -3200 + 25 * byte
+051806: 460B  jsr @r6                       ; -> 0x0BE56C | clamp(.., -100, 300)
+051822: 2DD8  tst r13,r13                   ; T = ([5BE3] == 0)
+05182C: FEE7  fmov.s fr14,@(r0,r14)         ; [8960] from [36BA] when [5BE3] == 0
+05182E: FE07  fmov.s fr0,@(r0,r14)          ; [8960] from [36BC] otherwise
+      The reviewer read this from bytes and left "what sets those bytes" open. Here it is emulated (test_T_writer:
+      -100 at 124 and below, 0 at 128, +300 at 140 and above), and three stores to the bytes were found and run:
+      0x05E796 / 0x05E7A6 (word = (v << 8) | (~v & 0xFF), v = r4 & 0xFF) and 0x05CFC8 (v = 0x80, offset 0). Their
+      callers are still not decoded (N5). Repaired: ANSWER "THE INPUTS", T context, E14, E18, N5.
+  MISSED 5 (the degenerate calibration hid three things from the trace's emulation)   REVIEWER RIGHT
+      The trace's statements were correct but rested on bytes alone. Now run on patched ROM copies (test_patched
+      (a)..(d), 106 cases): 0x0AE158 follows [663C]; 0x0ADC28 follows [7FBC] and scales path B only; the first
+      record of each pair only for byte [647C] == 1; the latch at N >= T + 0x0D2B20. Repaired: EVIDENCE of
+      0x040528, E16.
+  MISSED 6 (NaN behaviour)                                                      REVIEWER RIGHT, with one precision
+      T = NaN -> path C, [7F80] = 1, [7FA6] = 0, [7FA7] = 0; N = NaN -> Z1 with [7F80] = 1; V = NaN -> Z6
+      (test_nan). The precision: after T = NaN the NEXT call is path C again, because [7F8C] holds the NaN and
+040806: F895  fcmp/gt fr9,fr8               ; T = (2000 > |T - previous T|): false on a NaN
+040808: 8B2C  bf 0x040864                   ; taken -> path C
+      so path B starts on the second call after the NaN, and only while -200 <= N - T <= -199 (emulated: C, C, B,
+      then C at N - T = +10). Repaired: header (Rounding), edge cases, E17, N12.
+  FILE PROBLEMS
+      F1 "the four output stores take their base from pool 0x0408DC only"       REVIEWER RIGHT
+040824: DD2D  mov.l @(0x0408DC),r13         ; = 0xFFFF7FAC RAM | before the path-A store 0x040836
+040848: DE24  mov.l @(0x0408DC),r14         ; = 0xFFFF7FAC RAM | before the path-B store 0x04085E
+040872: DD1A  mov.l @(0x0408DC),r13         ; = 0xFFFF7FAC RAM | before the path-C store 0x040884
+040888: D214  mov.l @(0x0408DC),r2          ; = 0xFFFF7FAC RAM | before the zero store 0x04088C
+         Pool 0x0406BC serves 0x0405C8, 0x040610 and 0x04064C only. Repaired: EVIDENCE of 0x040528, E2.
+      F2 counts: test_gates is 1 base case + 39 edited cases             REVIEWER RIGHT (asserted in the script now)
+      F3 "-5.94 .. +5.00 for [647C] != 1" is the path-C record only             REVIEWER RIGHT
+         Path B gives 2.96 .. 5.94 with either selector (test_band_emu). Repaired: ANSWER, E9.
+      F4 the [89C8] store and the Idle Speed Stability lookup are gated         REVIEWER RIGHT
+051D96: 3560  cmp/eq r6,r5                  ; T = (word [8912] == word 0x0D6218)
+051D98: 8B46  bf 0x051E28                   ; skip to the epilogue
+051D9E: 8801  cmp/eq #1,r0                  ; T = (byte [8910] == 1)
+051DA0: 8B42  bf 0x051E28                   ; skip to the epilogue
+         emulated (test_idle_gate, 36 runs): no write at all outside the gate. Also found there: record 0x0AF0C8
+         for byte [65C5] == 1, 0x0AF0AC otherwise (0x051DA8..0x051DB0). Repaired: ANSWER, T context, E14.
+      F5 test_band was model-only                                               closed: test_band_emu runs the same
+         transitions in the emulator (320 cases).
+      Listing: no listing problem was reported and none was found; both verifier commands gave 0 mismatches before
+      the repair and give 0 after it.

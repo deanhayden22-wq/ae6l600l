@@ -6,7 +6,7 @@ Reference bin : rom/AE5L600L 20g rev 20.19e.bin   md5 8218227088515ae8565b136be6
                 byte-identical in stock and every 20.x rev; see
                 docs/ssm-writable-settings.md)
 Date          : 2026-12-11
-Feeds         : docs/ssm-writable-settings.md section 3, corrections item 101
+Feeds         : docs/ssm-writable-settings.md section 3, corrections item 134
 
 Tiers: VERIFIED (cited to address:bytes, re-decoded for this file) /
        TRACED (decoded by a tracing pass, addresses cited, not re-decoded

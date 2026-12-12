@@ -119,7 +119,7 @@ commands: 0xA0, 0xA8, 0xB0, 0xB8, 0xBF, 0x9F.
 
 "Setting #" is the 3-byte number a scan tool sends. 29 of the 32 settings
 have no name in `logger_STD_EN_v370.xml`. All 32 were traced on 2026-12-11
-(corrections item 101).
+(corrections item 134).
 
 ### Named, and understood
 
@@ -190,9 +190,10 @@ The switches split into two families:
 Defaults come from the init routine at 0x05E96C: 8F1D = 0xFE, 8F1E = 0xFF,
 8F1F = 0, 8F20 = 0, 8F21 = 0xB9, 8F22 = 0, 8F23 = 0.
 
-**0x03F374 is the final ignition-timing assembly** (map-switching thresholds,
-knock terms, the 0x8038 retard), not an "ECT warm-up routine" as this doc said
-before 2026-12-11.
+**0x03F374 is not an "ECT warm-up routine"** (as this doc said before
+2026-12-11). It lies inside 0x03F368, the final timing sum and clamp
+(`ignition_timing_sum_and_clamp`, corrections items 104 and 125); its inputs
+include the 0x8038 SSM retard and the 8F16 / 8F22 test overrides.
 
 ### The other settings
 

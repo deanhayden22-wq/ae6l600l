@@ -1,0 +1,2706 @@
+THE TIP-IN GATE BYTES -- BLIND TRACE, REPAIRED AFTER REVIEW
+  bytes 0xFFFF2170, 0xFFFF62A8, 0xFFFF62A9: the three whose all-zero state makes 0x01DAAE hold byte 0xFFFF6254 at 1
+  (no tip-in pulse while [6254] != 0).  What each is, what writes it, and whether that override is normally on.
+Entries 0x01ED6C, 0x01F148, 0x01EBE0, 0x01EC2A and the functions they led to (listed under SCOPE)
+Date 2026-11-29
+Reference bin: rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Method: every instruction line is scripts/mapping/fn_dump.py output (blind, no labels) with a comment appended; every
+        contract below is asserted by scripts/trace/emu_tipin_gate.py on scripts/sh2e_emu.py (passes A..M, exit 0).
+Status: third decode after an adversarial review; each disputed item and the evidence that decided it: REVIEW HISTORY.
+EVIDENCE CLASS: bytes + emulated for every function with a CONTRACT here.  Bytes only (static, asserted in the script)
+        for the two pointer records, the raw-long and GBR store scans, the event records, the call sites, the ROM task
+        records and the kernel excerpts of PART 4.  Identities come only from a decoded writer plus a definition name,
+        or from a verified trace named at the point of use.
+        The words "ignition bit", "key-on" and "key-off" stand for the external-device bit decoded under INPUTS; that
+        it is the ignition switch is a reading of what the code does with it, not a pin name from the ROM (N1).
+Displacements are already in bytes.  "[NNNN]" = RAM 0xFFFFNNNN.  "pair" = a 16-bit value:~value word built by 0x0BE9A0
+(0x01FE holds 1, 0x00FF holds 0); "byte [2170]" is the value byte of pair [2170].  "record" = an 8-byte guarded float
+(0x0BDBCC writes it, 0x0BDCB6 checks it).  "kept block" = 0xFFFF2000..0xFFFF3FFF, the RAM a warm reset keeps; everything
+from 0xFFFF4000 up is zero after every reset (poweron_state_trace.txt).  "pass" = one run of task 9 (0x04907C, every 8
+timer ticks; the tick length is not in the bytes).  "call N of the pass" counts the calls of 0x04907C WITHOUT the two
+critical-section helpers 0x00317C / 0x003190 (counting those too, 0x055F62 is the 149th call, not the 148th; pass A).
+"FORCED STATE" = bytes [62A8], [62A9], [2170] all zero.  T-bit senses are stated on every compare the text relies on.
+Verify: python3 scripts/verify_disasm_v2.py --rom "rom/AE5L600L 20g rev 20.19c.bin" disassembly/analysis/tipin_gate_trace.txt
+======================================================================================================================
+ANSWER
+======================================================================================================================
+BOTTOM LINE.  In a car that is being driven the override is OFF.  But it is ON at every start of the ECU, and what
+switches it off is the first throttle target above zero, not the end of a learning step.  Two things must be kept
+apart (the first version of this file merged them):
+  (1) THE FORCED STATE -- bytes [62A8], [62A9], [2170] all zero.  While it lasts 0x01DAAE stores [6252] = 1 in every
+      pass.  It exists at the start of a run, after a first pass that finds byte [2170] == 0 (later only for single
+      passes, below), and the code ends it by itself: in the normal case with the ninth task-9 pass.
+  (2) THE OVERRIDE BIT [6252].  The init 0x01DA98 stores [6252] = 1 on EVERY start (with [6253] = [6254] = [6255] =
+      [6259] = 1 and word [6250] = 3) -- also on a start with no forced state at all.  Outside the forced state
+      nothing sets it; 0x01DAAE clears it in the first pass in which byte [6258] is 1 (byte [844E] == 0 has been
+      seen in any pass since the init, the passes of the forced state included) or byte [6256] has fallen 1 -> 0
+      (the plate [62DC] at or below LO after having been above HI).  While it is 1, [6254] = 1 in every pass
+      (tip-in trace: 0 only while byte [972C] or [972D] is non-zero).
+From the bytes:
+  * END OF THE FORCED STATE.  The first pass in which one of two things happens.  (a) 0x01F148 finds byte [62D1] != 1,
+    [62A9] == 0, word [8C98] >= 8 and byte [2170] == 0: it stores word [2170] = 0x01FE and byte [62A8] = 1.  (b)
+    0x01EF06, called in every pass whose stored-cell check passed, finds a reason not to sample -- byte [65A9] == 0,
+    byte [972C] or [972D] non-zero, or kept byte [2E3E], [2EB8] or [2F48] == 1: it stores byte [62A9] = 1 AND word
+    [2170] = 0x01FE.  Word [8C98] counts the passes in which 0x055F62 found [65A9] == 1.  NORMAL CASE -- [65A9] == 1
+    from the first pass on, no stored cell failing its check, byte [8EDC] == 0: (a) happens in pass 9 and the forced
+    state is passes 1..8.  That is not a bound:
+      - a stored cell failing its check ([62D1] = 1) in a pass that would have stored -- the ninth or a later one,
+        pair still 0 -- postpones the store by one pass (pass M (e): a record damaged before pass 9 -> all zero in
+        passes 1..9; before 9, 10 and 11 -> 1..11).  In passes 1..8 a failed check costs nothing (damaged before
+        every one of them: still passes 1..8) -- with one exception: 0x01ED6C does not call 0x01EF06 in a pass whose
+        check failed, so a [65A9] == 0 in THAT pass is not turned into the abort of (b) while 0x055F62 still zeroes
+        the count, and the eight passes start again (pass M (e): both in pass 5 -> all zero in passes 1..13);
+      - 0x01EF06 (inside call 13 of the pass) and 0x055F62 (call 148) read [65A9] separately.  A 0 seen by 0x055F62
+        alone zeroes the count without the abort of (b), and the eight passes start again (WHAT-IF, pass M (f): all
+        zero in passes 1..14; repeated every sixth pass, in all 30).  That needs a store into [65A9] INSIDE a task-9
+        pass.  The two stores found are in 0x022CB6, which runs in the init and in task 8; ROM task records 8 and 9
+        have the same ring index 2, and the kernel marks a switch only for an index above the top one and preempts
+        only for an index above the running task's (PART 4; rtos_core_trace.txt, startup_order_trace.txt).  So task
+        8 runs between task-9 passes, not inside one, and no way into this case was found -- a search result, hence
+        a lower bound (N9, N11);
+      - on the arms of task 9 with byte [8EDC] != 0 neither 0x01D31C nor 0x055F62 is called: all of it is frozen (N8).
+  * START OF THE FORCED STATE.  It does not need an init that zeroed the pair.  It follows every start whose first
+    pass finds byte [2170] == 0: the init 0x01EBE0 zeroed the pair (byte [366C] == 1); or byte [366C] != 1 and the
+    kept pair was already 0 (a reset inside the previous forced state, or cells left by 0x048732); or the stored-cell
+    check fails in pass 1 (pass M (c)).  Bytes [62A8] and [62A9] are volatile: 0 after every reset.  Later in a run,
+    by the five stores found for the pair, it can come back only for single passes and only while [62A8] is still 0
+    (a stored cell failing its check in a run that took no sample; pass M (e)).
+  * WHEN THE BIT FALLS.  Byte [844E] = NOT([8550] > 0.0); the init 0x04F26C stores 1; [8550] is the throttle target
+    built from the definition tables "Target Throttle Plate Position Cruise / Non-Cruise (Requested Torque Ratio)"
+    (requested_torque_trace.txt, 0x0BC468) plus the term [8578], which is 0.0 in the stock bin, 20.19c and 20.19e.
+    In 20.19c and 20.19e both tables hold 0.0 only in their ratio-0 column: any requested-torque ratio above zero
+    gives [844E] = 0.  In the STOCK bin the Cruise table is also 0.0 at (800 rev/min, ratio 0.05): at or below 800
+    rev/min with the blend [90A8] = 0 a ratio up to 0.05 still gives target 0.0 (pass L, three bins).  0x01DAAE
+    reads the [844E] of the pass before (it runs in call 13, the writer 0x04F1E8 is call 147).  So:
+      - forced state over and a throttle target above zero seen at any time since the init: [6252] = 0 in that pass.
+        A request INSIDE the forced state is remembered in [6258]: the bit then falls in the very pass that ends the
+        forced state (pass M (d): pass 9);
+      - or the plate above HI and then back at or below LO, both seen by 0x01DAAE, the second outside the forced state;
+      - with neither, [6252] stays 1 and holds [6254] = 1 for as long as that lasts (pass M (a), (b): still 1 after
+        14 and 12 passes with no request).  The init store [844E] = 1 is what keeps the bit on until a torque
+        request: with that store left out it falls in pass 9 by itself (pass M (d)).
+    After that [6254] is the latch of the tip-in trace: the init leaves it set ([6253] = 1), and it clears in a pass
+    with [844E] == 0 and [62DC] >= HI.
+  * So what turns the override off is not a learning step that could be missing on this car: the forced state ends
+    by a pass count (or by giving the sample up), the bit with the first throttle target above zero.
+  * User actions.
+      - Key-off held until the delayed flag [8CAD] has fallen (2,000 passes with the bit off, or word [8C9C] >=
+        1,225), then key-on: word [366C] is 0x01FE at the init, 0x01EBE0 zeroes pair [2170], and the forced state
+        follows -- passes 1..8 in the normal case.  This is the normal start.
+      - Key-off and back on before [8CAD] fell (and after the sequence left state 0): 0x05AB44 queues the routine
+        0x05ADF4, which ends in the endless loop 0x00FBA4 (poweron_state_trace.txt; what restarts the ECU from there
+        is not decoded here).  Word [366C] is still 0x00FF, so a restart from there keeps pair [2170] at 1: no
+        forced state -- but [6252] is 1 again from the init, until the first throttle target above zero.
+      - Battery disconnect (cold start) and the service-0x04 / index-0x060 re-initialisation of
+        flags_415C_36BE_trace.txt: 0x048732 -> 0x01D1FC -> 0x01EC2A stores word [2170] = 0x00FF and sets records
+        [2150] / [2160] back to 22.0; 0x05AAB2 stores word [366C] = 0x01FE.  The same forced state; the records are
+        sampled again when it ends.  [2170] IS among the cells 0x048732 resets (call 5, kept bytes 0xFFFF20EC..2179).
+      - A stored cell that fails its check in mid-run: byte [2170] is 0 for that pass (the cells are rewritten
+        inside it); that is a forced state only if [62A8] is still 0.
+    None of them leaves the override on once the car is driven.  This rests on writer lists that are searches (lower
+    bounds), on byte [8EDC] == 0, and on no log.
+
+WHAT THE THREE BYTES ARE
+  byte [2170]  kept.  "The key-on sample of this run is over": 0 = still to be taken, 1 = taken or given up.
+               FIVE stores, not four (the tip-in trace missed the last, a store through a pointer record):
+                 0x00FF  0x01EBE0 at 01EBF2      init, only when byte [366C] == 1
+                 0x00FF  0x01EC2A at 01EC34      kept-block re-initialisation (0x048732 call 5 = 0x01D1FC)
+                 0x00FF  0x01ED6C at 01EDA4      a pass in which one of nine stored cells fails its check ([62D1] = 1)
+                 0x01FE  0x01F148 at 01F198      sample complete: [62A9] == 0, word [8C98] >= 8, byte [2170] == 0
+                 0x01FE  0x01EF06 at 01EF6A      through long [0x0637E4] = 0xFFFF2170, in every pass that sets [62A9]
+  byte [62A8]  volatile.  1 once 0x01F148 has completed the sample in THIS run; one store found (01F19C), of 1.
+  byte [62A9]  volatile.  Written in every pass whose check passed, by 0x01EF06 through long [0x0637E8] = 0xFFFF62A9
+               (01EF5A / 01EF60): 1 = "do not sample now" (the six reasons of (b) above), else 0.  The tip-in trace's
+               "no writer found" is this store: the address is never in a literal pool of a writer, it is in the
+               pointer record at ROM 0x0637E0 that 0x01ED6C hands to 0x01EF06.
+
+WHAT THE SAMPLE IS FOR
+  0x01EFAA keeps a six-deep history of the float [6228] and, while the window byte [62AA] is 1 (word [62C8] >= 3 and
+  byte [2170] == 0), running means of [6228] and [622C] in [6298] / [629C].  0x01F148 stores them into the kept records
+  [2150] / [2160] when the count reaches 8, unless the reject byte [62AC] was set (a sample outside 16.534..27.466, or
+  one that moved 0.2441 or more against the sample four passes back).  A twin (0x01EDD4, pointer record 0x0637F0) takes
+  the same two floats into records [2158] / [2168] AFTER the ignition bit has fallen (its abort byte [62AE] is set while
+  [65A9] == 1; bytes only, its three functions are not decoded here).  0x01DC9E, later in the same pass, rebuilds the
+  kept record [20F4] (and [20FC]); on ONE of its arms -- byte [62A8] == 1, byte [62A9] == 0 and the other byte tests of
+  that arm -- the sum contains clamp(([2150] - [2158]) * 1.0, -0.5, 0.5) (and the same from [2160] - [2168] for [20FC]).
+  [20F4] is the subtrahend of the plate value: [62D4] = max([44B4] - [20F4], 0.0) (0x01F478), and [62DC] = [62D4] unless
+  byte [972C] or [972D] is non-zero, then [0x0C32D0] = 7.0 (0x01F4AE; both listed in PART 4).  So [20F4] is a kept
+  guarded float in the same block, recomputed and stored by 0x01DC9E in every pass (bounded 9.355..20.645) and reset to
+  10.384 by 0x01DC28 inside 0x01D1FC, and the key-on sample is one term of it on one arm.  That it is a "learned zero
+  offset" is a READING, not established: how its other terms [211C] [2140] [2104] [20EC] [210C] are produced is not
+  decoded (N7).  The forced state covers the passes in which this run's sample has been neither stored nor given up.
+  A second reader of the same three bytes, 0x0567A6, holds byte [8CA1] at 1 for the same passes, which keeps bit 0x0200
+  of on-chip word 0xFFFFF75E cleared (0x0563D8).
+  What [6228] / [622C] physically are is NOT established: they are scaled converter results ([6228] = word [6246] /
+  32.768); [44B4] = 25.0 * volts of converter word [4024].  The plate identity of [62DC] rests on the definition axis
+  "Throttle Angle Change" (tip-in trace), not on anything decoded here.
+
+INPUTS
+  byte [65A9]  0x022CB6: 0 when bit 1 of byte [4483] is 0; 1 when it is 1 and the key-off state byte [8E98] is 0; left as
+               found when the bit is 1 and [8E98] != 0.  Byte [4483] is external-device register 17, read through
+               0x006BC4(17): copied at start (0x00CF58) and refreshed with a two-equal-reads filter (0x00CFB0).  It is
+               the same register bit the start-up 0x047C40 tests: two clear reads there end in the shutdown loop 0x00FACA
+               (startup_order_trace.txt).  With [65A9] != 1 and none of arms 1..3 of 0x05AB44 taken, the sequence of
+               0x05AB44 reaches the same 0x00FACA only from state [8E98] != 0 (entered after six such calls) and only when
+               word [8E9E] has counted to 18750, or to 6 with bytes [8E9A] == [8E9B], byte [65F6] == 1 and byte [6C4E] ==
+               1; arm 2 (0x05CC9A() == 1) has a 0x00FACA exit of its own.  "Ignition on" is a reading of that (N1).
+               Run context: 0x022CB6 is reached from the init and from task 8 only (ROM task record 8: entry 0x00E3B2,
+               ring index 2, the index of task 9; activated every 4 ticks, startup_order_trace.txt).
+  word [8C98]  0x055F62: passes counted while [65A9] == 1 (saturating), 0 in any other pass.  Word [8C9A]: the same
+               for [65A9] == 0.  Byte [8CA0] = ([65A9] == 0 and [8C9A] >= 6).
+  byte [62D1]  0x01ED6C at 01ED8A, every pass: 1 when 0x01EC90 or 0x01ECDC finds a bad cell among pairs [2170] [2172]
+               [2174] [2176] [2178] and records [2150] [2158] [2160] [2168]; else 0.  The same check (0x01ED36) is one
+               of the warm-start checks (0x04793C -> 0x01CA48 -> 0x01D1A0), whose failure makes the start a cold one.
+  byte [366C]  kept; the value byte of pair [366C].  "The run before this init ended with a completed key-off, or the
+               kept block was re-initialised."  0x01FE: 0x05AAB2 (0x048732 call 43) and 0x05AB44 at 05AD10, on the fall
+               of byte [8CAD] while the key-off state [8E98] != 0 (arm 5).  0x00FF: 0x05AB44 at 05AC3C, in every call
+               that reaches arm 4: [65A9] == 1 and none of arms 1..3 taken (arm 1: byte [65BC] == 1, [8EA6] == 0, state
+               != 0; arm 2: 0x05CC9A() == 1; arm 3: byte [B000] == 1 with byte [65F6] == 1).  Arms 1..3 do not write
+               it.  These three stores are the only ones found for the word (find_writers + raw-long scan: a lower
+               bound).  27 functions called by the init 0x047C40 load its address (census; not decoded), and five more
+               are reached through 0x01D26A, 0x01EBE0 among them.
+  byte [8CAD]  0x0565A2: 1 while [65A9] == 1; cleared when the bit has been off for word [8C9A] >= 2,000 passes or
+               word [8C9C] >= 1,225.  Its fall posts event 6 ([8E9B] += 1); the fall of [65A9] posts event 5 ([8E9A] +=
+               1); on arm 5, 0x05AB44 takes the 0x00FACA exit only with [8E9A] == [8E9B] (or after 18,750 of its own
+               calls in state != 0).
+  byte [844E]  0x04F2CC (inside 0x04F1E8, call 147): NOT([8434] > 0.0), [8434] = [8550]; the init 0x04F26C stores 1
+               (tip-in trace; the three instructions are listed in PART 4).  Read by 0x01DAAE in call 13 of the NEXT pass.
+
+LIFE CYCLE (emulated.  Pass K: 0x01DA98 and 0x01EBE0, then 0x01ED6C, 0x01DAAE, 0x055F62 per pass.  Pass M: 0x022CB6,
+            0x01DA98, 0x01EBE0, 0x04F26C, then the WHOLE of 0x01D31C -- all 22 callees real -- and 0x055F62 per pass)
+;   NORMAL CASE: init with word [366C] = 0x01FE, [65A9] = 1 throughout, no failed check:
+;     pass                      1   2   3   4   5   6   7   8   9  10 ..
+;     [8C98] seen by 0x01ED6C   0   1   2   3   4   5   6   7   8   9
+;     [62AA] window             0   0   0   1   1   1   1   1   1   0
+;     byte [2170]               0   0   0   0   0   0   0   0   1   1
+;     byte [62A8]               0   0   0   0   0   0   0   0   1   1
+;     forced state              y   y   y   y   y   y   y   y   n   n
+;     [6252], no request        1   1   1   1   1   1   1   1   1   1  .. (1 until [844E] == 0 or the [6256] fall)
+;     [6252], [844E] == 0 seen  1   1   1   1   1   1   1   1   0   0     (seen before any of passes 1..9)
+;   init with byte [366C] != 1 over a kept pair that is already 0, or a failed check in pass 1:   the same table
+;   init with word [366C] = 0x00FF and kept [2170] = 1:  [2170] = 1 from pass 1; nothing sampled; [62A8] stays 0;
+;                                                        NO forced state, yet [6252] = 1 until [844E] == 0 is seen
+;   [65A9] == 0 (or a fault byte) in pass k <= 8:        [62A9] = 1 and [2170] = 1 in pass k; no record stored
+;   failed check in pass k:                              [62D1] = 1, [2170] = 0 for that pass, 0x01EF06 not called.
+;                                                        k <= 8: the length is unchanged (unless [65A9] == 0 in that
+;                                                        same pass: the count restarts and there is no abort);
+;                                                        k = 9: one pass longer; later, in a run without a sample:
+;                                                        forced state for pass k, re-sampled in pass k + 1
+  0x01D31C (which calls 0x01ED6C, then 0x01DC9E, and 0x01DAAE last) is call 13 of the pass and 0x055F62 call 148 (149
+  counting the helpers), so 0x01ED6C works on the count of the pass before: 8 is seen in the ninth pass.  In the forced
+  state [6252] = [6254] = 1 whatever [844E] and [62DC] are; a fault byte [972C] / [972D] ends the forced state (reason
+  (b)) and gives [6254] = 0 while it is set (tip-in trace).
+
+WHAT A LOG WOULD SETTLE
+  Byte 0xFFFF2170 should read 1 in every sample of a drive (in the normal case the forced state is over nine passes
+  after the start), and byte 0xFFFF6252 should read 1 from key-on until the first throttle target above zero -- the
+  first pedal application, unless the torque request is above zero with the pedal released (N13) -- and 0 from then on.
+  Byte 0xFFFF62A8 should read 1 in a run that began with a normal key-on and 0 in one that began with a quick off-on
+  (or in which byte 0xFFFF62A9 reads 1: a fault byte gave the sample up).  Byte 0xFFFF6254 should follow the throttle:
+  1 shut, 0 open (tip-in trace: cleared by a pass with [844E] == 0 and the plate at or above HI, set again by [844E] ==
+  1 with the plate below LO).  If [6254] stays 1 with the pedal down and the plate open, this trace is wrong
+  somewhere: then log 0xFFFF6252, 0xFFFF6258, 0xFFFF62A9, 0xFFFF65A9, word 0xFFFF8C98, byte 0xFFFF844E and byte
+  0xFFFF8EDC in the same run.
+  Records 0xFFFF2150 / 0xFFFF2160 (floats) show the last key-on sample; 22.0 in both means none was accepted since the
+  last re-initialisation.
+
+NOT ESTABLISHED, in short (full list at the end): the pin behind the bit and the tick length; whether the kept block
+survives the power-down after 0x00FACA (if it does not, the start is cold and gives the same forced state); what
+[6228] / [622C] measure and that [20F4] is "learned"; what the three kept bytes [2E3E] [2EB8] [2F48] and the bytes
+[972C] [972D] stand for; the counter [8C9C]; the arms of task 9 with byte [8EDC] != 0, on which 0x01D31C is not called
+and [6254] is frozen; that no store into [65A9] can run inside a task-9 pass (none was found); the behaviour on the car.
+======================================================================================================================
+SCOPE AND CALL STRUCTURE (every address is a listing below or a verified trace named there)
+======================================================================================================================
+;   init      0x047C40 -> 0x01D26A -> 0x01DA98 ([6250..6259]: PART 4), 0x01EBE0 (pair [2170] if [366C] == 1)
+;             0x047C40 -> 0x02272C -> 0x022760 -> 0x022CB6 ([65A9])           (call 7, before 0x01D26A = call 13)
+;             0x047C40 -> 0x04F26C (byte [844E] = 1)                              (call 106, at 0x048194)
+;   re-init   0x048732 -> 0x01D1FC -> 0x01EC2A (pair [2170], records [2150] [2160]), 0x01EC58 (the twin's cells)
+;             0x048732 -> 0x05AAB2 (pairs [366C] [366E] [3670] = 0x01FE)
+;   start     0x04793C -> 0x01CA48 -> 0x01D1A0 -> 0x01ED36 -> 0x01EC90, 0x01ECDC   (a warm-start check)
+;   task 9    ROM task record 9: entry 0x00E448, ring index 2, activated every 8 ticks (startup_order_trace.txt)
+;             0x04907C -> 0x01D31C (call 13) -> ... 0x01ED6C -> 0x01EC90, 0x01ECDC, 0x01EF06, 0x01EF78, 0x01EFAA,
+;                                                              tail 0x01F148
+;                                                 ... 0x01EDD4 (twin, not decoded), 0x01DC9E ([20F4] [20FC]),
+;                                                 ... 0x01F478, 0x01F4AE ([62D4], [62DC]: PART 4)
+;                                                 ... 0x01DAAE last (tip-in trace and PART 4: [6252] [6254])
+;             0x04907C -> 0x04F1E8 (call 147: [844E], tip-in trace) -> 0x055F62 (call 148: [8C98] [8C9A] [8CA0])
+;                      -> 0x05604E (-> 0x0567A6 -> [8CA1]) -> 0x0563D8 ([8CA8], output bit) -> 0x0565A2 ([8CAD])
+;             Call numbers leave out the critical-section helpers 0x00317C / 0x003190 (counting them, 0x055F62 is the
+;             149th).  0x055F62 runs inside a mask-16 section; inside 0x01D31C so do 0x01ED6C + 0x01EDD4 + 0x01EECC
+;             together, and 0x01DAAE on its own.
+;   task 8    ROM task record 8: entry 0x00E3B2, ring index 2 (the index of task 9), activated every 4 ticks:
+;             0x00CFB0 (port mirror) ... 0x048E16 -> 0x02273A -> 0x022760 -> 0x022CB6 ([65A9])
+;   32 ticks  0x049CF0 -> 0x05AB44 (r4 = 1, at 0x049F2A): the key-off sequence, pairs [366C] [366E] [3670]
+;   events    0x00DCE4(0, 5) -> 0x04AF7C -> 0x05AB14 ([8E9A] += 1);  0x00DCE4(0, 6) -> 0x04AF82 -> 0x05AB2C ([8E9B] += 1)
+;
+;   ROM 0x0637E0:  FFFF62C8  FFFF2170  FFFF62A9  FFFF62AA     count word, pair, abort byte, window byte (0x01ED6C)
+;   ROM 0x0637F0:  FFFF62CA  FFFF2178  FFFF62AE  FFFF62AF     the same four for the twin 0x01EDD4
+;   Every raw long 0xFFFF62A9 in the ROM: pools 0x01DBF4 (0x01DAAE, read), 0x01DE6C (0x01DC9E, read), 0x0568B8
+;   (0x0567A6, read) and the record word 0x0637E8.  Every raw long 0xFFFF2170: pools 0x01DBF8, 0x01EE24, 0x01F33C,
+;   0x0568BC and the record word 0x0637E4.  0x000637E0 itself: pool 0x01EE80 only (loaded at 01EDB0 and 01EDB6).
+;   Every PC-relative load of those pool words: [2170] at 01DACE (0x01DAAE), 01EBF0 01EBFA (0x01EBE0), 01EC32 01EC50
+;   (0x01EC2A), 01EC96 (0x01EC90), 01EDA2 01EDAC (0x01ED6C), 01F188 01F196 01F1AC (0x01F148), 0567BE (0x0567A6); [62A9] at
+;   01DACA, 01DD58, 0567BA and [62A8] at 01DAC6, 01DD50, 0567B6 -- reads, all six.
+;   GBR-relative byte stores into 0xFFFF62A8..62AC over all census functions: [62A8] at 01F19C, [62AB] at 01EEE8 and
+;   01EEFA (0x01EECC), [62AC] at 01F078.  All of this is asserted in pass A; it is a search, so a lower bound.
+======================================================================================================================
+PART 1 -- THE FOUR ENTRIES AND THE CALLEES OF 0x01ED6C
+======================================================================================================================
+==== FUNCTION 0x01ED6C .. 0x01EDD4 (52 instructions, 1 caller: 0x01D31C at 0x01D36E, every task-9 pass) ====
+CONTRACT   No argument.  In this order:
+             bad = 0x01EC90() != 0 or 0x01ECDC() != 0   (0x01ECDC is called only when 0x01EC90 returned 0)
+             byte [62D1] = 1 if bad else 0
+             word [62C8] = word [8C98]
+             if byte [62D1] == 1:  word [2170] = 0x00FF;  word [2172] = 0x00FF        (0x01EF06 is NOT called)
+             else:                 0x01EF06(r4 = 0x0637E0, r5 = 0, r6 = byte [2EB8])  -> byte [62A9]; word [2170] = 0x01FE
+                                                                                        whenever it sets [62A9] = 1
+             0x01EF78(r4 = 0x0637E0, r5 = word [0x0C308C] = 3, r6 = 1, r7 = 1)        -> byte [62AA]
+             0x01EFAA()                                                               -> history, means, [62AC], [62CF]
+             tail 0x01F148()                                                          -> the stores
+MECHANISM  see the callees.  Edge cases: a failed check does not touch byte [62A9] (it keeps the value of the pass
+           before); it zeroes the pair BEFORE 0x01EF78 runs, so the window byte [62AA] of that pass is (word [62C8] >=
+           3); 0x01F148 then only writes 22.0 into the two records.  The count used by 0x01EF78 is the copy [62C8]; the
+           count used by 0x01F148 is word [8C98] itself -- the same value, 0x055F62 runs later in the pass.
+           Because 0x01EF06 is skipped in a pass whose check failed, a [65A9] == 0 (or a fault byte) in that pass sets
+           no abort; 0x055F62 zeroes the count all the same, so the eight passes start again (pass M (e)).
+EVIDENCE   01ED70-01ED8A (the flag), 01ED8C-01ED90 (the copy), 01ED96-01ED9A: cmp/eq #1,r0 ; bf -> the 0x01EF06 arm
+           when [62D1] != 1.  01ED9C-01EDAE the two pair stores.  01EDBA / 01EDC6 / 01EDCA / 01EDD0 the four calls.
+           emulated: emu_tipin_gate.py pass G -- 4,000 random states with every callee real, all cells equal to the
+           composed model (1,979 with a failed check, 1,067 with the abort byte set, 229 with the store); callee order
+           and arguments with the callees stubbed.
+LISTING
+; function 0x01ED6C..0x01EDD4  52 instructions  rom AE5L600L 20g rev 20.19c.bin
+01ED6C: 4F22  sts.l pr,@-r15
+01ED6E: 7FFC  add #-4,r15                   ; one long of locals: @r15 = the pointer record
+01ED70: BF8E  bsr 0x01EC90                  ; 0x01EC90: r0 = 1 if pair [2170], record [2150], record [2160] or pair [2172] fails its check
+01ED72: 0009  nop
+01ED74: 620C  extu.b r0,r2
+01ED76: 2228  tst r2,r2                     ; T = (r0 == 0)
+01ED78: 8B05  bf 0x01ED86                   ; first group bad -> r0 = 1
+01ED7A: BFAF  bsr 0x01ECDC                  ; 0x01ECDC: r0 = 1 if record [2158], record [2168], pair [2178], [2174] or [2176] fails
+01ED7C: 0009  nop
+01ED7E: 620C  extu.b r0,r2
+01ED80: 2228  tst r2,r2                     ; T = (r0 == 0)
+01ED82: 8D01  bt/s 0x01ED88                 ; both groups good -> r0 = 0
+01ED84: E000  mov #0,r0                     ; slot
+01ED86: E001  mov #1,r0
+01ED88: D53A  mov.l @(0x01EE74),r5          ; = 0xFFFF62C8 RAM
+01ED8A: 8059  mov.b r0,@(9,r5)              ; WRITE byte [62D1] = 1 if a stored cell failed its check in this pass, else 0
+01ED8C: D63A  mov.l @(0x01EE78),r6          ; = 0xFFFF8C98 RAM
+01ED8E: 6261  mov.w @r6,r2                  ; r2 = word [8C98]
+01ED90: 2521  mov.w r2,@r5                  ; WRITE word [62C8] = word [8C98]
+01ED92: D63A  mov.l @(0x01EE7C),r6          ; = 0xFFFF2EB8 RAM
+01ED94: 6660  mov.b @r6,r6                  ; r6 = byte [2EB8], the third argument of 0x01EF06
+01ED96: 8459  mov.b @(9,r5),r0              ; r0 = byte [62D1]
+01ED98: 8801  cmp/eq #1,r0                  ; T = ([62D1] == 1)
+01ED9A: 8B0C  bf 0x01EDB6                   ; check passed -> 01EDB6
+01ED9C: D620  mov.l @(0x01EE20),r6          ; = 0x000BE9A0 ROM
+01ED9E: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = 0x00FF (value 0, complement 0xFF)
+01EDA0: E400  mov #0,r4                     ; slot: r4 = 0
+01EDA2: D520  mov.l @(0x01EE24),r5          ; = 0xFFFF2170 RAM
+01EDA4: 2501  mov.w r0,@r5                  ; WRITE word [2170] = 0x00FF: the value byte back to 0 on a failed check
+01EDA6: D61E  mov.l @(0x01EE20),r6          ; = 0x000BE9A0 ROM
+01EDA8: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = 0x00FF
+01EDAA: E400  mov #0,r4
+01EDAC: D51D  mov.l @(0x01EE24),r5          ; = 0xFFFF2170 RAM
+01EDAE: 8151  mov.w r0,@(2,r5)              ; WRITE word [2172] = 0x00FF
+01EDB0: D233  mov.l @(0x01EE80),r2          ; = 0x000637E0 ROM
+01EDB2: A004  bra 0x01EDBE                  ; 0x01EF06 is skipped on this arm
+01EDB4: 2F22  mov.l r2,@r15                 ; slot: @r15 = 0x0637E0
+01EDB6: D432  mov.l @(0x01EE80),r4          ; = 0x000637E0 ROM
+01EDB8: 2F42  mov.l r4,@r15                 ; @r15 = 0x0637E0
+01EDBA: B0A4  bsr 0x01EF06                  ; 0x01EF06(r4 = 0x0637E0, r5 = 0, r6 = byte [2EB8]): WRITES byte [62A9], and word [2170] = 0x01FE with it
+01EDBC: E500  mov #0,r5                     ; slot: r5 = 0, the [65A9] value that aborts
+01EDBE: 64F2  mov.l @r15,r4                 ; r4 = 0x0637E0
+01EDC0: E701  mov #1,r7
+01EDC2: 6673  mov r7,r6                     ; r6 = r7 = 1
+01EDC4: D22F  mov.l @(0x01EE84),r2          ; = 0x000C308C CAL
+01EDC6: B0D7  bsr 0x01EF78                  ; 0x01EF78(0x0637E0, 3, 1, 1): byte [62AA] = (word [62C8] >= 3 and byte [2170] == 0)
+01EDC8: 6521  mov.w @r2,r5                  ; slot: r5 = word [0x0C308C] = 3
+01EDCA: B0EE  bsr 0x01EFAA                  ; 0x01EFAA: history, means, reject byte
+01EDCC: 0009  nop
+01EDCE: 7F04  add #4,r15
+01EDD0: A1BA  bra 0x01F148                  ; tail: 0x01F148, the stores
+01EDD2: 4F26  lds.l @r15+,pr
+;   pool 0x01EE20: .long 0x000BE9A0  ROM
+;   pool 0x01EE24: .long 0xFFFF2170  RAM
+;   pool 0x01EE74: .long 0xFFFF62C8  RAM
+;   pool 0x01EE78: .long 0xFFFF8C98  RAM
+;   pool 0x01EE7C: .long 0xFFFF2EB8  RAM
+;   pool 0x01EE80: .long 0x000637E0  ROM
+;   pool 0x01EE84: .long 0x000C308C  CAL
+
+==== FUNCTION 0x01F148 .. 0x01F20E (99 instructions, reached only by the tail branch of 0x01ED6C; GBR = 0xFFFF6298) ====
+CONTRACT   if byte [62D1] == 1:   record [2150] = [0x0C3318] = 22.0;  record [2160] = [0x0C331C] = 22.0;  return
+                                  (whatever byte [62AC] is: it is not read on this arm)
+           if byte [62A9] != 0  or  word [8C98] < word [0x0C308E] = 8  or  byte [2170] != 0:   return (no write)
+           word [2170] = 0x01FE;  byte [62A8] = 1
+           if byte [62AC] != 0:   return                       (rejected sample: [2172] and the records are left)
+           word [2172] = 0x01FE
+           V1 = clamp([6298], [0x0C3300] = 16.534, [0x0C3304] = 27.466)
+           V2 = clamp(clamp([629C], V1 - [0x0C3310] = 125.0, V1 + [0x0C3314] = 125.0), [0x0C3308] = 10.88, [0x0C330C] = 33.12)
+           record [2150] = V1;  record [2160] = V2
+MECHANISM  straight line with four early exits.  The count test is cmp/ge on two zero-extended words (signed compare of
+           non-negative values): 7 does not store, 8 does.  With V1 inside 16.534..27.466 the +-125 clamp never binds.
+           Once byte [2170] is 1 nothing here runs again until something zeroes the pair.
+EVIDENCE   01F156-01F15A ([62D1]); 01F176-01F17A ([62A9]); 01F17C-01F186: cmp/ge r4,r2 sets T when r2 >= r4, r2 = u16
+           [8C98], r4 = 8, bf leaves; 01F188-01F18E (byte [2170]); 01F198 / 01F19C the two stores; 01F19E-01F1A2
+           ([62AC]); 01F1AE; the three 0x0BE56C calls (fr4 value, fr5 low, fr6 high); 01F1F0 / 01F200 the records.
+           emulated: pass F -- 5,670 states ([62D1] 0 / 1 / 2 x [62A9] 0 / 1 / 2 / 0x80 / 0xFF x seven counts x byte
+           [2170] 0 / 1 / 0xFF x [62AC] 0 / 1 / 0x80 x six pairs of means): exact write set, record values within 2e-6,
+           both records valid afterwards.  The [62D1] == 1 arm writes both records = 22.0 for each value of [62AC]
+           (630 states each); [62A9] = 2 / 0x80 / 0xFF and byte [2170] = 1 / 0xFF block; counts 8, 9, 0x7FFF, 0x8000,
+           0xFFFF store, 0 and 7 do not.
+LISTING
+; function 0x01F148..0x01F20E  99 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF6298
+01F148: 4F22  sts.l pr,@-r15
+01F14A: 4F13  stc.l gbr,@-r15
+01F14C: D073  mov.l @(0x01F31C),r0          ; = 0xFFFF6298 RAM
+01F14E: 401E  ldc r0,gbr                    ; GBR = 0xFFFF6298
+01F150: 7FF4  add #-12,r15
+01F152: D673  mov.l @(0x01F320),r6          ; = 0xFFFF8C98 RAM
+01F154: 6561  mov.w @r6,r5                  ; r5 = word [8C98] (zero-extended at 01F182)
+01F156: C439  mov.b @(57,gbr),r0            ; gbr+57 = 0xFFFF62D1 | r0 = byte [62D1], written earlier in this pass by 0x01ED6C
+01F158: 8801  cmp/eq #1,r0                  ; T = ([62D1] == 1)
+01F15A: 8B0C  bf 0x01F176                   ; check passed -> 01F176
+01F15C: D471  mov.l @(0x01F324),r4          ; = 0xFFFF2150 RAM
+01F15E: D272  mov.l @(0x01F328),r2          ; = 0x000BDBCC ROM
+01F160: D672  mov.l @(0x01F32C),r6          ; = 0x000C3318 CAL
+01F162: 420B  jsr @r2                       ; -> 0x0BDBCC | record [2150] = 22.0
+01F164: F468  fmov.s @r6,fr4                ; slot: fr4 = [0x0C3318] = 22.0
+01F166: D472  mov.l @(0x01F330),r4          ; = 0xFFFF2160 RAM
+01F168: D26F  mov.l @(0x01F328),r2          ; = 0x000BDBCC ROM
+01F16A: D672  mov.l @(0x01F334),r6          ; = 0x000C331C CAL
+01F16C: F468  fmov.s @r6,fr4                ; fr4 = [0x0C331C] = 22.0
+01F16E: 7F0C  add #12,r15
+01F170: 4F17  ldc.l @r15+,gbr
+01F172: 422B  jmp @r2                       ; -> 0x0BDBCC | tail: record [2160] = 22.0, and return
+01F174: 4F26  lds.l @r15+,pr
+01F176: C411  mov.b @(17,gbr),r0            ; gbr+17 = 0xFFFF62A9 | r0 = byte [62A9], written earlier in this pass by 0x01EF06
+01F178: 2008  tst r0,r0                     ; T = ([62A9] == 0)
+01F17A: 8B43  bf 0x01F204                   ; [62A9] != 0 -> return, nothing stored
+01F17C: D66E  mov.l @(0x01F338),r6          ; = 0x000C308E CAL
+01F17E: 6261  mov.w @r6,r2                  ; r2 = word [0x0C308E] = 8
+01F180: 642D  extu.w r2,r4                  ; r4 = 8
+01F182: 625D  extu.w r5,r2                  ; r2 = u16 [8C98]
+01F184: 3243  cmp/ge r4,r2                  ; T = (r2 >= r4) = (word [8C98] >= 8)
+01F186: 8B3D  bf 0x01F204                   ; fewer than 8 -> return
+01F188: D56C  mov.l @(0x01F33C),r5          ; = 0xFFFF2170 RAM
+01F18A: 6250  mov.b @r5,r2                  ; r2 = byte [2170], the value byte of the pair
+01F18C: 2228  tst r2,r2                     ; T = ([2170] == 0)
+01F18E: 8B39  bf 0x01F204                   ; already non-zero -> return
+01F190: D66B  mov.l @(0x01F340),r6          ; = 0x000BE9A0 ROM
+01F192: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = 0x01FE (value 1, complement 0xFE)
+01F194: E401  mov #1,r4                     ; slot: r4 = 1
+01F196: D569  mov.l @(0x01F33C),r5          ; = 0xFFFF2170 RAM
+01F198: 2501  mov.w r0,@r5                  ; WRITE word [2170] = 0x01FE: the value byte becomes 1
+01F19A: E001  mov #1,r0
+01F19C: C010  mov.b r0,@(16,gbr)            ; gbr+16 = 0xFFFF62A8 | WRITE byte [62A8] = 1 -- the only store into [62A8] in the ROM searches of pass A
+01F19E: C414  mov.b @(20,gbr),r0            ; gbr+20 = 0xFFFF62AC | r0 = byte [62AC], the reject byte of 0x01EFAA
+01F1A0: 2008  tst r0,r0                     ; T = ([62AC] == 0)
+01F1A2: 8F2F  bf/s 0x01F204                 ; rejected -> return: pair [2172] and the two records keep their content ([2170], [62A8] are stored)
+01F1A4: 1F02  mov.l r0,@(8,r15)             ; slot
+01F1A6: D666  mov.l @(0x01F340),r6          ; = 0x000BE9A0 ROM
+01F1A8: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = 0x01FE
+01F1AA: E401  mov #1,r4
+01F1AC: D563  mov.l @(0x01F33C),r5          ; = 0xFFFF2170 RAM
+01F1AE: 8151  mov.w r0,@(2,r5)              ; WRITE word [2172] = 0x01FE
+01F1B0: D264  mov.l @(0x01F344),r2          ; = 0x000BE56C ROM
+01F1B2: D665  mov.l @(0x01F348),r6          ; = 0x000C3304 CAL
+01F1B4: F668  fmov.s @r6,fr6                ; fr6 = high = 27.466
+01F1B6: D665  mov.l @(0x01F34C),r6          ; = 0x000C3300 CAL
+01F1B8: F568  fmov.s @r6,fr5                ; fr5 = low = 16.534
+01F1BA: D658  mov.l @(0x01F31C),r6          ; = 0xFFFF6298 RAM
+01F1BC: 420B  jsr @r2                       ; -> 0x0BE56C | fr0 = V1 = clamp([6298], 16.534, 27.466)
+01F1BE: F468  fmov.s @r6,fr4                ; slot: fr4 = [6298]
+01F1C0: FF0A  fmov.s fr0,@r15               ; @r15 = V1
+01F1C2: F50C  fmov fr0,fr5
+01F1C4: D262  mov.l @(0x01F350),r2          ; = 0x000C3310 CAL
+01F1C6: F828  fmov.s @r2,fr8
+01F1C8: F581  fsub fr8,fr5                  ; fr5 = V1 - 125.0
+01F1CA: D262  mov.l @(0x01F354),r2          ; = 0x000C3314 CAL
+01F1CC: F828  fmov.s @r2,fr8
+01F1CE: F080  fadd fr8,fr0                  ; fr0 = V1 + 125.0
+01F1D0: F60C  fmov fr0,fr6
+01F1D2: D25C  mov.l @(0x01F344),r2          ; = 0x000BE56C ROM
+01F1D4: D660  mov.l @(0x01F358),r6          ; = 0xFFFF629C RAM
+01F1D6: 420B  jsr @r2                       ; -> 0x0BE56C | fr0 = clamp([629C], V1 - 125, V1 + 125)
+01F1D8: F468  fmov.s @r6,fr4                ; slot: fr4 = [629C]
+01F1DA: F40C  fmov fr0,fr4
+01F1DC: D259  mov.l @(0x01F344),r2          ; = 0x000BE56C ROM
+01F1DE: D65F  mov.l @(0x01F35C),r6          ; = 0x000C330C CAL
+01F1E0: F668  fmov.s @r6,fr6                ; fr6 = high = 33.12
+01F1E2: D65F  mov.l @(0x01F360),r6          ; = 0x000C3308 CAL
+01F1E4: 420B  jsr @r2                       ; -> 0x0BE56C | fr0 = V2 = clamp(that, 10.88, 33.12)
+01F1E6: F568  fmov.s @r6,fr5                ; slot: fr5 = low = 10.88
+01F1E8: E004  mov #4,r0
+01F1EA: FF07  fmov.s fr0,@(r0,r15)          ; @(4,r15) = V2
+01F1EC: D44D  mov.l @(0x01F324),r4          ; = 0xFFFF2150 RAM
+01F1EE: D24E  mov.l @(0x01F328),r2          ; = 0x000BDBCC ROM
+01F1F0: 420B  jsr @r2                       ; -> 0x0BDBCC | record [2150] = V1
+01F1F2: F4F8  fmov.s @r15,fr4               ; slot: fr4 = V1
+01F1F4: D44E  mov.l @(0x01F330),r4          ; = 0xFFFF2160 RAM
+01F1F6: D24C  mov.l @(0x01F328),r2          ; = 0x000BDBCC ROM
+01F1F8: E004  mov #4,r0
+01F1FA: F4F6  fmov.s @(r0,r15),fr4          ; fr4 = V2
+01F1FC: 7F0C  add #12,r15
+01F1FE: 4F17  ldc.l @r15+,gbr
+01F200: 422B  jmp @r2                       ; -> 0x0BDBCC | tail: record [2160] = V2, and return
+01F202: 4F26  lds.l @r15+,pr
+01F204: 7F0C  add #12,r15
+01F206: 4F17  ldc.l @r15+,gbr
+01F208: 4F26  lds.l @r15+,pr
+01F20A: 000B  rts
+01F20C: 0009  nop
+;   pool 0x01F31C: .long 0xFFFF6298  RAM
+;   pool 0x01F320: .long 0xFFFF8C98  RAM
+;   pool 0x01F324: .long 0xFFFF2150  RAM
+;   pool 0x01F328: .long 0x000BDBCC  ROM
+;   pool 0x01F32C: .long 0x000C3318  CAL
+;   pool 0x01F330: .long 0xFFFF2160  RAM
+;   pool 0x01F334: .long 0x000C331C  CAL
+;   pool 0x01F338: .long 0x000C308E  CAL
+;   pool 0x01F33C: .long 0xFFFF2170  RAM
+;   pool 0x01F340: .long 0x000BE9A0  ROM
+;   pool 0x01F344: .long 0x000BE56C  ROM
+;   pool 0x01F348: .long 0x000C3304  CAL
+;   pool 0x01F34C: .long 0x000C3300  CAL
+;   pool 0x01F350: .long 0x000C3310  CAL
+;   pool 0x01F354: .long 0x000C3314  CAL
+;   pool 0x01F358: .long 0xFFFF629C  RAM
+;   pool 0x01F35C: .long 0x000C330C  CAL
+;   pool 0x01F360: .long 0x000C3308  CAL
+
+==== FUNCTION 0x01EBE0 .. 0x01EC20 (32 instructions, 1 caller: 0x01D26A at 0x01D292 <- the init 0x047C40) ====
+CONTRACT   if byte [366C] == 1:  word [2170] = 0x00FF;  word [2172] = 0x00FF        (any other value: left as found)
+           [62B0] = [62B4] = [62B8] = [62BC] = [62C0] = [62C4] = [6228]             (the history of 0x01EFAA, pre-filled)
+MECHANISM  one byte test, then a copy loop (r6 = 20, 16, 12, 8, 4).
+EVIDENCE   01EBE4-01EBE8: cmp/eq #1,r0 ; bf skips the two stores when byte [366C] != 1.  01EBF2 / 01EBFC.  01EC04,
+           01EC0C-01EC18.  emulated: pass H -- [366C] = 0 / 1 / 2 / 0xFF x three old pair values, exact write set.
+LISTING
+; function 0x01EBE0..0x01EC20  32 instructions  rom AE5L600L 20g rev 20.19c.bin
+01EBE0: 4F22  sts.l pr,@-r15
+01EBE2: D28E  mov.l @(0x01EE1C),r2          ; = 0xFFFF366C RAM
+01EBE4: 6020  mov.b @r2,r0                  ; r0 = byte [366C], the value byte of pair [366C]
+01EBE6: 8801  cmp/eq #1,r0                  ; T = ([366C] == 1)
+01EBE8: 8B09  bf 0x01EBFE                   ; not 1 -> pairs [2170] / [2172] are left as the last run stored them
+01EBEA: D68D  mov.l @(0x01EE20),r6          ; = 0x000BE9A0 ROM
+01EBEC: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = 0x00FF
+01EBEE: E400  mov #0,r4
+01EBF0: D58C  mov.l @(0x01EE24),r5          ; = 0xFFFF2170 RAM
+01EBF2: 2501  mov.w r0,@r5                  ; WRITE word [2170] = 0x00FF: a new sample will be taken in this run
+01EBF4: D68A  mov.l @(0x01EE20),r6          ; = 0x000BE9A0 ROM
+01EBF6: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = 0x00FF
+01EBF8: E400  mov #0,r4
+01EBFA: D58A  mov.l @(0x01EE24),r5          ; = 0xFFFF2170 RAM
+01EBFC: 8151  mov.w r0,@(2,r5)              ; WRITE word [2172] = 0x00FF
+01EBFE: D58A  mov.l @(0x01EE28),r5          ; = 0xFFFF62B0 RAM
+01EC00: D28A  mov.l @(0x01EE2C),r2          ; = 0xFFFF6228 RAM
+01EC02: F828  fmov.s @r2,fr8                ; fr8 = [6228]
+01EC04: F58A  fmov.s fr8,@r5                ; WRITE [62B0] = [6228]
+01EC06: E205  mov #5,r2
+01EC08: A005  bra 0x01EC16
+01EC0A: E614  mov #20,r6                    ; slot: r6 = 20
+01EC0C: F858  fmov.s @r5,fr8
+01EC0E: 6063  mov r6,r0
+01EC10: F587  fmov.s fr8,@(r0,r5)           ; WRITE [62B0 + r6] = [62B0], r6 = 20, 16, 12, 8, 4
+01EC12: 72FF  add #-1,r2
+01EC14: 76FC  add #-4,r6
+01EC16: 4215  cmp/pl r2                     ; T = (r2 > 0)
+01EC18: 89F8  bt 0x01EC0C
+01EC1A: 4F26  lds.l @r15+,pr
+01EC1C: 000B  rts
+01EC1E: 0009  nop
+;   pool 0x01EE1C: .long 0xFFFF366C  RAM
+;   pool 0x01EE20: .long 0x000BE9A0  ROM
+;   pool 0x01EE24: .long 0xFFFF2170  RAM
+;   pool 0x01EE28: .long 0xFFFF62B0  RAM
+;   pool 0x01EE2C: .long 0xFFFF6228  RAM
+
+==== FUNCTION 0x01EC2A .. 0x01EC58 (23 instructions, 1 caller: 0x01D1FC at 0x01D21E <- 0x048732 call 5) ====
+CONTRACT   word [2170] = 0x00FF;  record [2150] = [0x0C3318] = 22.0;  record [2160] = [0x0C331C] = 22.0;
+           word [2172] = 0x00FF.  No condition, no input.
+           Its neighbour 0x01EC58 (28 instructions, next call of 0x01D1FC) does the same for the twin: records [2158] /
+           [2168] = 22.0, words [2174] = [2176] = [2178] = 0x00FF.
+           0x01D1FC as a whole writes kept bytes 0xFFFF20EC..0xFFFF2179 (140 bytes): after it the check 0x01ED36
+           passes, byte [2170] is 0 and record [20F4] = [0x0C333C] = 10.384 (0x01DC28).
+           0x048732 runs after the block clear of a cold start and on the service-0x04 / index-0x060 request
+           (flags_415C_36BE_trace.txt, where call 5 = 0x01D1FC is listed with exactly this byte range).
+EVIDENCE   01EC34, 01EC3C, 01EC46, 01EC56 (the delay slot of rts).  emulated: pass H -- 0x01EC2A and 0x01EC58 exact
+           write sets; 0x01D1FC run whole over a random kept fill.
+LISTING
+; function 0x01EC2A..0x01EC58  23 instructions  rom AE5L600L 20g rev 20.19c.bin
+01EC2A: 4F22  sts.l pr,@-r15
+01EC2C: D67C  mov.l @(0x01EE20),r6          ; = 0x000BE9A0 ROM
+01EC2E: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = 0x00FF
+01EC30: E400  mov #0,r4                     ; slot: r4 = 0
+01EC32: D17C  mov.l @(0x01EE24),r1          ; = 0xFFFF2170 RAM
+01EC34: 2101  mov.w r0,@r1                  ; WRITE word [2170] = 0x00FF
+01EC36: D480  mov.l @(0x01EE38),r4          ; = 0xFFFF2150 RAM
+01EC38: D280  mov.l @(0x01EE3C),r2          ; = 0x000BDBCC ROM
+01EC3A: D681  mov.l @(0x01EE40),r6          ; = 0x000C3318 CAL
+01EC3C: 420B  jsr @r2                       ; -> 0x0BDBCC | record [2150] = 22.0
+01EC3E: F468  fmov.s @r6,fr4                ; slot: fr4 = [0x0C3318] = 22.0
+01EC40: D480  mov.l @(0x01EE44),r4          ; = 0xFFFF2160 RAM
+01EC42: D27E  mov.l @(0x01EE3C),r2          ; = 0x000BDBCC ROM
+01EC44: D680  mov.l @(0x01EE48),r6          ; = 0x000C331C CAL
+01EC46: 420B  jsr @r2                       ; -> 0x0BDBCC | record [2160] = 22.0
+01EC48: F468  fmov.s @r6,fr4                ; slot: fr4 = [0x0C331C] = 22.0
+01EC4A: D675  mov.l @(0x01EE20),r6          ; = 0x000BE9A0 ROM
+01EC4C: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = 0x00FF
+01EC4E: E400  mov #0,r4
+01EC50: D174  mov.l @(0x01EE24),r1          ; = 0xFFFF2170 RAM
+01EC52: 4F26  lds.l @r15+,pr
+01EC54: 000B  rts
+01EC56: 8111  mov.w r0,@(2,r1)              ; slot: WRITE word [2172] = 0x00FF
+;   pool 0x01EE20: .long 0x000BE9A0  ROM
+;   pool 0x01EE24: .long 0xFFFF2170  RAM
+;   pool 0x01EE38: .long 0xFFFF2150  RAM
+;   pool 0x01EE3C: .long 0x000BDBCC  ROM
+;   pool 0x01EE40: .long 0x000C3318  CAL
+;   pool 0x01EE44: .long 0xFFFF2160  RAM
+;   pool 0x01EE48: .long 0x000C331C  CAL
+; function 0x01EC58..0x01EC90  28 instructions  rom AE5L600L 20g rev 20.19c.bin
+01EC58: 2FD6  mov.l r13,@-r15
+01EC5A: 2FE6  mov.l r14,@-r15
+01EC5C: 4F22  sts.l pr,@-r15
+01EC5E: D47B  mov.l @(0x01EE4C),r4          ; = 0xFFFF2158 RAM
+01EC60: D276  mov.l @(0x01EE3C),r2          ; = 0x000BDBCC ROM
+01EC62: D677  mov.l @(0x01EE40),r6          ; = 0x000C3318 CAL
+01EC64: 420B  jsr @r2                       ; -> 0x0BDBCC | record [2158] = 22.0
+01EC66: F468  fmov.s @r6,fr4
+01EC68: D479  mov.l @(0x01EE50),r4          ; = 0xFFFF2168 RAM
+01EC6A: D274  mov.l @(0x01EE3C),r2          ; = 0x000BDBCC ROM
+01EC6C: D676  mov.l @(0x01EE48),r6          ; = 0x000C331C CAL
+01EC6E: 420B  jsr @r2                       ; -> 0x0BDBCC | record [2168] = 22.0
+01EC70: F468  fmov.s @r6,fr4
+01EC72: DE6B  mov.l @(0x01EE20),r14         ; = 0x000BE9A0 ROM
+01EC74: 4E0B  jsr @r14                      ; -> 0x0BE9A0
+01EC76: E400  mov #0,r4
+01EC78: DD76  mov.l @(0x01EE54),r13         ; = 0xFFFF2174 RAM
+01EC7A: 81D2  mov.w r0,@(4,r13)             ; WRITE word [2178] = 0x00FF
+01EC7C: 4E0B  jsr @r14                      ; -> 0x0BE9A0
+01EC7E: E400  mov #0,r4
+01EC80: 2D01  mov.w r0,@r13                 ; WRITE word [2174] = 0x00FF
+01EC82: 4E0B  jsr @r14                      ; -> 0x0BE9A0
+01EC84: E400  mov #0,r4
+01EC86: 81D1  mov.w r0,@(2,r13)             ; WRITE word [2176] = 0x00FF
+01EC88: 4F26  lds.l @r15+,pr
+01EC8A: 6EF6  mov.l @r15+,r14
+01EC8C: 000B  rts
+01EC8E: 6DF6  mov.l @r15+,r13
+;   pool 0x01EE20: .long 0x000BE9A0  ROM
+;   pool 0x01EE3C: .long 0x000BDBCC  ROM
+;   pool 0x01EE40: .long 0x000C3318  CAL
+;   pool 0x01EE48: .long 0x000C331C  CAL
+;   pool 0x01EE4C: .long 0xFFFF2158  RAM
+;   pool 0x01EE50: .long 0xFFFF2168  RAM
+;   pool 0x01EE54: .long 0xFFFF2174  RAM
+
+==== FUNCTIONS 0x01EC90 .. 0x01ECDC (38 instructions) and 0x01ECDC .. 0x01ED36 (45): the stored-cell check;
+     0x01ED36 .. 0x01ED6C (27, caller 0x01D1A0): both inside one mask-16 critical section ====
+CONTRACT   0x01EC90: r0 = 1 if pair [2170] is inconsistent, or record [2150] is invalid, or record [2160] is invalid,
+                     or pair [2172] is inconsistent (tested in that order, the first failure ends the walk); else 0
+           0x01ECDC: the same for record [2158], record [2168], pair [2178], pair [2174], pair [2176]
+           0x01ED36: r0 = 1 if 0x01EC90() != 0 or 0x01ECDC() != 0, else 0
+           They write nothing except the check words of records found valid (0x0BDCB6 refreshes both).
+EVIDENCE   the bf / bt after each tst below; 0x0BE980 returns 0 for a consistent pair and 0x0BDCB6 returns 0 for a
+           valid record (helpers_wrap_trace.txt, helpers_desc_read_trace.txt).  emulated: pass B -- all 16 and all 32
+           good / bad combinations, the order of the tests, the write sets; 0x01ED36 four combinations.
+           Callers: 0x01ED6C (every pass) and, through 0x01ED36, 0x01D1A0 <- 0x01CA48 <- the warm-start check list
+           0x04793C (bytes: long [0x01CB24] = 0x0001D1A0, long [0x01D408] = 0x0001ED36).
+LISTING
+; function 0x01EC90..0x01ECDC  38 instructions  rom AE5L600L 20g rev 20.19c.bin
+01EC90: 4F22  sts.l pr,@-r15
+01EC92: 7FFC  add #-4,r15
+01EC94: E600  mov #0,r6
+01EC96: D463  mov.l @(0x01EE24),r4          ; = 0xFFFF2170 RAM
+01EC98: D16F  mov.l @(0x01EE58),r1          ; = 0x000BE980 ROM
+01EC9A: 410B  jsr @r1                       ; -> 0x0BE980 | r0 = 0 when the two bytes of word [2170] are complements
+01EC9C: 2F60  mov.b r6,@r15                 ; slot: result byte = 0
+01EC9E: 620C  extu.b r0,r2
+01ECA0: 2228  tst r2,r2                     ; T = (pair consistent)
+01ECA2: 8B14  bf 0x01ECCE                   ; not consistent -> result 1
+01ECA4: D464  mov.l @(0x01EE38),r4          ; = 0xFFFF2150 RAM
+01ECA6: D56D  mov.l @(0x01EE5C),r5          ; = 0x000BDCB6 ROM
+01ECA8: 450B  jsr @r5                       ; -> 0x0BDCB6 | r0 = 0 when record [2150] is valid
+01ECAA: 0009  nop
+01ECAC: 620E  exts.b r0,r2
+01ECAE: 2228  tst r2,r2
+01ECB0: 8B0D  bf 0x01ECCE                   ; invalid -> 1
+01ECB2: D464  mov.l @(0x01EE44),r4          ; = 0xFFFF2160 RAM
+01ECB4: D569  mov.l @(0x01EE5C),r5          ; = 0x000BDCB6 ROM
+01ECB6: 450B  jsr @r5                       ; -> 0x0BDCB6 | record [2160]
+01ECB8: 0009  nop
+01ECBA: 620E  exts.b r0,r2
+01ECBC: 2228  tst r2,r2
+01ECBE: 8B06  bf 0x01ECCE                   ; invalid -> 1
+01ECC0: D467  mov.l @(0x01EE60),r4          ; = 0xFFFF2172 RAM
+01ECC2: D165  mov.l @(0x01EE58),r1          ; = 0x000BE980 ROM
+01ECC4: 410B  jsr @r1                       ; -> 0x0BE980 | pair [2172]
+01ECC6: 0009  nop
+01ECC8: 620C  extu.b r0,r2
+01ECCA: 2228  tst r2,r2
+01ECCC: 8901  bt 0x01ECD2                   ; all four good -> the result stays 0
+01ECCE: E601  mov #1,r6
+01ECD0: 2F60  mov.b r6,@r15                 ; result = 1
+01ECD2: 60F0  mov.b @r15,r0
+01ECD4: 7F04  add #4,r15
+01ECD6: 4F26  lds.l @r15+,pr
+01ECD8: 000B  rts
+01ECDA: 0009  nop
+;   pool 0x01EE24: .long 0xFFFF2170  RAM
+;   pool 0x01EE38: .long 0xFFFF2150  RAM
+;   pool 0x01EE44: .long 0xFFFF2160  RAM
+;   pool 0x01EE58: .long 0x000BE980  ROM
+;   pool 0x01EE5C: .long 0x000BDCB6  ROM
+;   pool 0x01EE60: .long 0xFFFF2172  RAM
+; function 0x01ECDC..0x01ED36  45 instructions  rom AE5L600L 20g rev 20.19c.bin
+01ECDC: 4F22  sts.l pr,@-r15
+01ECDE: 7FFC  add #-4,r15
+01ECE0: E600  mov #0,r6
+01ECE2: D45A  mov.l @(0x01EE4C),r4          ; = 0xFFFF2158 RAM
+01ECE4: D55D  mov.l @(0x01EE5C),r5          ; = 0x000BDCB6 ROM
+01ECE6: 450B  jsr @r5                       ; -> 0x0BDCB6 | record [2158]
+01ECE8: 2F60  mov.b r6,@r15
+01ECEA: 620E  exts.b r0,r2
+01ECEC: 2228  tst r2,r2
+01ECEE: 8B1B  bf 0x01ED28
+01ECF0: D457  mov.l @(0x01EE50),r4          ; = 0xFFFF2168 RAM
+01ECF2: D55A  mov.l @(0x01EE5C),r5          ; = 0x000BDCB6 ROM
+01ECF4: 450B  jsr @r5                       ; -> 0x0BDCB6 | record [2168]
+01ECF6: 0009  nop
+01ECF8: 620E  exts.b r0,r2
+01ECFA: 2228  tst r2,r2
+01ECFC: 8B14  bf 0x01ED28
+01ECFE: D459  mov.l @(0x01EE64),r4          ; = 0xFFFF2178 RAM
+01ED00: D555  mov.l @(0x01EE58),r5          ; = 0x000BE980 ROM
+01ED02: 450B  jsr @r5                       ; -> 0x0BE980 | pair [2178]
+01ED04: 0009  nop
+01ED06: 620C  extu.b r0,r2
+01ED08: 2228  tst r2,r2
+01ED0A: 8B0D  bf 0x01ED28
+01ED0C: D451  mov.l @(0x01EE54),r4          ; = 0xFFFF2174 RAM
+01ED0E: D552  mov.l @(0x01EE58),r5          ; = 0x000BE980 ROM
+01ED10: 450B  jsr @r5                       ; -> 0x0BE980 | pair [2174]
+01ED12: 0009  nop
+01ED14: 620C  extu.b r0,r2
+01ED16: 2228  tst r2,r2
+01ED18: 8B06  bf 0x01ED28
+01ED1A: D453  mov.l @(0x01EE68),r4          ; = 0xFFFF2176 RAM
+01ED1C: D54E  mov.l @(0x01EE58),r5          ; = 0x000BE980 ROM
+01ED1E: 450B  jsr @r5                       ; -> 0x0BE980 | pair [2176]
+01ED20: 0009  nop
+01ED22: 620C  extu.b r0,r2
+01ED24: 2228  tst r2,r2
+01ED26: 8901  bt 0x01ED2C                   ; all five good -> the result stays 0
+01ED28: E601  mov #1,r6
+01ED2A: 2F60  mov.b r6,@r15                 ; result = 1
+01ED2C: 60F0  mov.b @r15,r0
+01ED2E: 7F04  add #4,r15
+01ED30: 4F26  lds.l @r15+,pr
+01ED32: 000B  rts
+01ED34: 0009  nop
+;   pool 0x01EE4C: .long 0xFFFF2158  RAM
+;   pool 0x01EE50: .long 0xFFFF2168  RAM
+;   pool 0x01EE54: .long 0xFFFF2174  RAM
+;   pool 0x01EE58: .long 0x000BE980  ROM
+;   pool 0x01EE5C: .long 0x000BDCB6  ROM
+;   pool 0x01EE64: .long 0xFFFF2178  RAM
+;   pool 0x01EE68: .long 0xFFFF2176  RAM
+; function 0x01ED36..0x01ED6C  27 instructions  rom AE5L600L 20g rev 20.19c.bin
+01ED36: 4F22  sts.l pr,@-r15
+01ED38: 7FF8  add #-8,r15
+01ED3A: D24C  mov.l @(0x01EE6C),r2          ; = 0x0000317C ROM
+01ED3C: 420B  jsr @r2                       ; -> 0x00317C | enter, mask 16
+01ED3E: E410  mov #16,r4
+01ED40: 2F02  mov.l r0,@r15
+01ED42: E000  mov #0,r0
+01ED44: BFA4  bsr 0x01EC90                  ; 0x01EC90
+01ED46: 80F4  mov.b r0,@(4,r15)
+01ED48: 620C  extu.b r0,r2
+01ED4A: 2228  tst r2,r2
+01ED4C: 8B04  bf 0x01ED58
+01ED4E: BFC5  bsr 0x01ECDC                  ; 0x01ECDC, only when the first group was good
+01ED50: 0009  nop
+01ED52: 620C  extu.b r0,r2
+01ED54: 2228  tst r2,r2
+01ED56: 8901  bt 0x01ED5C
+01ED58: E001  mov #1,r0
+01ED5A: 80F4  mov.b r0,@(4,r15)             ; result = 1
+01ED5C: D244  mov.l @(0x01EE70),r2          ; = 0x00003190 ROM
+01ED5E: 420B  jsr @r2                       ; -> 0x003190 | leave
+01ED60: 64F2  mov.l @r15,r4
+01ED62: 84F4  mov.b @(4,r15),r0
+01ED64: 7F08  add #8,r15
+01ED66: 4F26  lds.l @r15+,pr
+01ED68: 000B  rts
+01ED6A: 0009  nop
+;   pool 0x01EE6C: .long 0x0000317C  ROM
+;   pool 0x01EE70: .long 0x00003190  ROM
+
+==== FUNCTION 0x01EF06 .. 0x01EF78 (57 instructions, 2 callers: 0x01ED6C at 0x01EDBA, 0x01EDD4 at 0x01EEA0) ====
+     THE WRITER OF BYTE [62A9] -- and the fifth writer of word [2170]
+CONTRACT   in   r4 = pointer record {+0 count word, +4 pair, +8 abort byte, +12 window byte},
+                r5 = the [65A9] value that aborts (low byte), r6 = one more abort flag (low byte)
+           abort = (u8 [65A9] == u8 r5)  or  byte [972C] != 0  or  byte [972D] != 0  or  u8 [2E3E] == 1
+                   or  u8 r6 == 1  or  u8 [2F48] == 1
+           if abort:  byte @record[8] = 1;  word @record[4] = 0x01FE
+           else:      byte @record[8] = 0                                  (the pair is not written)
+           From 0x01ED6C (r4 = 0x0637E0, r5 = 0, r6 = byte [2EB8]):  byte [62A9] = abort, and word [2170] = 0x01FE when
+           abort -- i.e. when byte [65A9] == 0, or [972C] != 0, or [972D] != 0, or [2E3E] == 1, or [2EB8] == 1, or
+           [2F48] == 1.
+           From 0x01EDD4 (r4 = 0x0637F0, r5 = 1):  byte [62AE] and word [2178], aborting while [65A9] == 1.
+MECHANISM  six tests in a row, any one of them takes the abort arm.  0x029AB0 / 0x029AC0 return 2 when byte [972C] /
+           [972D] is non-zero, else 0; the tests are cmp/eq #2.  The three kept bytes are compared with 1 exactly (2
+           does not abort).  Nothing is counted or latched here: [62A9] is recomputed in every call.
+           Byte [65A9] is read ONCE here (01EF2A), in call 13 of the pass; 0x055F62 reads it again in call 148.  Only
+           this function turns a 0 into the abort ([62A9] = 1, pair = 1); 0x055F62 only zeroes the count.
+EVIDENCE   01EF2C-01EF32: cmp/eq r2,r4 ; bt/s -> 01EF5C.  01EF36-01EF52 the five further tests.  01EF54-01EF5A the
+           clear; 01EF5C-01EF6A the set and the pair store (r4 = 1 at the jsr, so 0x0BE9A0 returns 0x01FE).
+           Record words (bytes): long [0x0637E4] = 0xFFFF2170, long [0x0637E8] = 0xFFFF62A9.
+           emulated: pass C -- 6,912 states (both records x r5 x [65A9] x [972C] x [972D] x [2E3E] x r6 x [2F48] x
+           old pair value): exact write set in every one.
+LISTING
+; function 0x01EF06..0x01EF78  57 instructions  rom AE5L600L 20g rev 20.19c.bin
+01EF06: 2FC6  mov.l r12,@-r15
+01EF08: 2FD6  mov.l r13,@-r15
+01EF0A: 2FE6  mov.l r14,@-r15
+01EF0C: 4F22  sts.l pr,@-r15
+01EF0E: 7FFC  add #-4,r15
+01EF10: 6D43  mov r4,r13                    ; r13 = the pointer record
+01EF12: 6E53  mov r5,r14                    ; r14 = the [65A9] value that aborts
+01EF14: D27A  mov.l @(0x01F100),r2          ; = 0x00029AB0 ROM
+01EF16: 420B  jsr @r2                       ; -> 0x029AB0 | r0 = 2 if byte [972C] != 0 else 0
+01EF18: 6C63  mov r6,r12                    ; slot: r12 = the third argument
+01EF1A: D27A  mov.l @(0x01F104),r2          ; = 0x00029AC0 ROM
+01EF1C: 420B  jsr @r2                       ; -> 0x029AC0 | r0 = 2 if byte [972D] != 0 else 0
+01EF1E: 2F00  mov.b r0,@r15                 ; slot: @r15 = the first result
+01EF20: D679  mov.l @(0x01F108),r6          ; = 0xFFFF2E3E RAM
+01EF22: 6160  mov.b @r6,r1                  ; r1 = byte [2E3E]
+01EF24: D679  mov.l @(0x01F10C),r6          ; = 0xFFFF2F48 RAM
+01EF26: 6760  mov.b @r6,r7                  ; r7 = byte [2F48]
+01EF28: D279  mov.l @(0x01F110),r2          ; = 0xFFFF65A9 RAM
+01EF2A: 6620  mov.b @r2,r6
+01EF2C: 646C  extu.b r6,r4                  ; r4 = u8 [65A9]
+01EF2E: 62EC  extu.b r14,r2                 ; r2 = u8 r5
+01EF30: 3420  cmp/eq r2,r4                  ; T = ([65A9] == r5)
+01EF32: 8D13  bt/s 0x01EF5C                 ; equal -> abort arm 01EF5C
+01EF34: 650C  extu.b r0,r5                  ; slot: r5 = the second result
+01EF36: 60F0  mov.b @r15,r0
+01EF38: 8802  cmp/eq #2,r0                  ; T = (byte [972C] != 0)
+01EF3A: 890F  bt 0x01EF5C                   ; -> abort
+01EF3C: 6053  mov r5,r0
+01EF3E: 8802  cmp/eq #2,r0                  ; T = (byte [972D] != 0)
+01EF40: 890C  bt 0x01EF5C                   ; -> abort
+01EF42: 601C  extu.b r1,r0
+01EF44: 8801  cmp/eq #1,r0                  ; T = ([2E3E] == 1)
+01EF46: 8909  bt 0x01EF5C                   ; -> abort
+01EF48: 60CC  extu.b r12,r0
+01EF4A: 8801  cmp/eq #1,r0                  ; T = (third argument == 1); from 0x01ED6C it is byte [2EB8]
+01EF4C: 8906  bt 0x01EF5C                   ; -> abort
+01EF4E: 607C  extu.b r7,r0
+01EF50: 8801  cmp/eq #1,r0                  ; T = ([2F48] == 1)
+01EF52: 8903  bt 0x01EF5C                   ; -> abort
+01EF54: 52D2  mov.l @(8,r13),r2             ; r2 = record[8]: 0xFFFF62A9 for record 0x0637E0
+01EF56: E600  mov #0,r6
+01EF58: A008  bra 0x01EF6C
+01EF5A: 2260  mov.b r6,@r2                  ; slot: WRITE byte @record[8] = 0  ([62A9] = 0)
+01EF5C: 52D2  mov.l @(8,r13),r2             ; r2 = record[8]
+01EF5E: E401  mov #1,r4
+01EF60: 2240  mov.b r4,@r2                  ; WRITE byte @record[8] = 1  ([62A9] = 1)
+01EF62: D26C  mov.l @(0x01F114),r2          ; = 0x000BE9A0 ROM
+01EF64: 420B  jsr @r2                       ; -> 0x0BE9A0 | r4 = 1 -> r0 = 0x01FE
+01EF66: 0009  nop
+01EF68: 56D1  mov.l @(4,r13),r6             ; r6 = record[4]: 0xFFFF2170 for record 0x0637E0
+01EF6A: 2601  mov.w r0,@r6                  ; WRITE word @record[4] = 0x01FE  (byte [2170] = 1: no sample any more in this run)
+01EF6C: 7F04  add #4,r15
+01EF6E: 4F26  lds.l @r15+,pr
+01EF70: 6EF6  mov.l @r15+,r14
+01EF72: 6DF6  mov.l @r15+,r13
+01EF74: 000B  rts
+01EF76: 6CF6  mov.l @r15+,r12
+;   pool 0x01F100: .long 0x00029AB0  ROM
+;   pool 0x01F104: .long 0x00029AC0  ROM
+;   pool 0x01F108: .long 0xFFFF2E3E  RAM
+;   pool 0x01F10C: .long 0xFFFF2F48  RAM
+;   pool 0x01F110: .long 0xFFFF65A9  RAM
+;   pool 0x01F114: .long 0x000BE9A0  ROM
+
+==== FUNCTION 0x01EF78 .. 0x01EFAA (25 instructions, 2 callers: 0x01ED6C at 0x01EDC6, 0x01EDD4 at 0x01EEBA) ====
+CONTRACT   in  r4 = pointer record, r5 = limit (low word), r6, r7 = two flags (low bytes)
+           byte @record[12] = 1 if u16 @record[0] >= u16 r5 and byte @record[4] == 0 and u8 r6 == 1 and u8 r7 == 1; else 0
+           From 0x01ED6C:  byte [62AA] = (word [62C8] >= 3 and byte [2170] == 0).
+EVIDENCE   01EF7C-01EF84: cmp/ge r2,r6 sets T when r6 >= r2 (count >= limit, both zero-extended); 01EF88-01EF8C; the
+           two cmp/eq #1; 01EFA0 / 01EFA8 the stores in the rts delay slots.  emulated: pass D, 3,240 states.
+LISTING
+; function 0x01EF78..0x01EFAA  25 instructions  rom AE5L600L 20g rev 20.19c.bin
+01EF78: 6163  mov r6,r1
+01EF7A: 6642  mov.l @r4,r6                  ; r6 = record[0]: 0xFFFF62C8
+01EF7C: 6261  mov.w @r6,r2
+01EF7E: 662D  extu.w r2,r6                  ; r6 = u16 count
+01EF80: 625D  extu.w r5,r2                  ; r2 = u16 limit
+01EF82: 3623  cmp/ge r2,r6                  ; T = (r6 >= r2) = (count >= limit)
+01EF84: 8B09  bf 0x01EF9A                   ; below -> 0
+01EF86: 5641  mov.l @(4,r4),r6              ; r6 = record[4]: 0xFFFF2170
+01EF88: 6260  mov.b @r6,r2                  ; r2 = the value byte of the pair
+01EF8A: 2228  tst r2,r2                     ; T = (byte == 0)
+01EF8C: 8B05  bf 0x01EF9A                   ; non-zero -> 0
+01EF8E: 601C  extu.b r1,r0
+01EF90: 8801  cmp/eq #1,r0                  ; T = (r6 argument == 1)
+01EF92: 8B02  bf 0x01EF9A
+01EF94: 607C  extu.b r7,r0
+01EF96: 8801  cmp/eq #1,r0                  ; T = (r7 argument == 1)
+01EF98: 8903  bt 0x01EFA2
+01EF9A: 5243  mov.l @(12,r4),r2
+01EF9C: E600  mov #0,r6
+01EF9E: 000B  rts
+01EFA0: 2260  mov.b r6,@r2                  ; slot: WRITE byte @record[12] = 0  ([62AA])
+01EFA2: 5243  mov.l @(12,r4),r2
+01EFA4: E601  mov #1,r6
+01EFA6: 000B  rts
+01EFA8: 2260  mov.b r6,@r2                  ; slot: WRITE byte @record[12] = 1
+
+==== FUNCTION 0x01EFAA .. 0x01F08A (112 instructions, 1 caller: 0x01ED6C at 0x01EDCA; GBR = 0xFFFF6298) ====
+CONTRACT   history:  [62B0 + 4k] = [62B0 + 4(k - 1)] for k = 5..1;  [62B0] = [6228]
+           d = |[62B0] - [62B0 + 4 * min(byte [0x0C303B], 5)]| = |[62B0] - [62C0]|   (the byte is 4)
+           if byte [62CF] == 0 and byte [62AA] == 1:   [6298] = [62B0];  [629C] = [622C]        (window just opened)
+           if byte [62AA] == 1:
+               [6298] = ([62B0] + [6298]) * 0.5;   [629C] = ([629C] + [622C]) * 0.5
+               if [0x0C32F4] = 16.534 > [62B0]  or  [62B0] > [0x0C32F8] = 27.466  or  NOT([0x0C32FC] = 0.2441 > d):
+                   byte [62AC] = 1
+           byte [62CF] = byte [62AA]
+MECHANISM  [62AC] is only ever SET here (and is zero after a reset): one bad sample inside the window rejects the
+           whole key-on sample of that run.  With the window closed only the history and [62CF] move.  The means are
+           a one-pole average with weight 0.5 per pass, seeded with the first sample of the window.
+EVIDENCE   01EFC4-01EFE2 the shift; 01EFEC; 01EFF0-01EFFC: cmp/hi r6,r2 (T = r2 > 5 unsigned) picks 5, else the byte;
+           01F00E (0x0BEAB0: fr0 = |fr4 - fr5|); 01F012-01F02C the seed; 01F04A / 01F054 the means; 01F05E: fcmp/gt
+           fr8,fr9 sets T when fr9 > fr8 (16.534 > [62B0]); 01F06A: fcmp/gt fr9,fr8 sets T when fr8 > fr9 ([62B0] >
+           27.466); 01F072: fcmp/gt fr0,fr8 sets T when fr8 > fr0 (0.2441 > d) and bt skips the store; 01F078; 01F07C.
+           emulated: pass E -- 3,000 random states (history and means within 2e-6, reject byte and [62CF] exact, write
+           set), seven edge cases of the reject test, the closed-window case.
+LISTING
+; function 0x01EFAA..0x01F08A  112 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF6298
+01EFAA: 2FD6  mov.l r13,@-r15
+01EFAC: 2FE6  mov.l r14,@-r15
+01EFAE: 4F22  sts.l pr,@-r15
+01EFB0: FFEB  fmov.s fr14,@-r15
+01EFB2: 4F13  stc.l gbr,@-r15
+01EFB4: D058  mov.l @(0x01F118),r0          ; = 0xFFFF6298 RAM
+01EFB6: 401E  ldc r0,gbr                    ; GBR = 0xFFFF6298
+01EFB8: D258  mov.l @(0x01F11C),r2          ; = 0xFFFF622C RAM
+01EFBA: FE28  fmov.s @r2,fr14               ; fr14 = [622C]
+01EFBC: C412  mov.b @(18,gbr),r0            ; gbr+18 = 0xFFFF62AA | r0 = byte [62AA], written just before by 0x01EF78
+01EFBE: 6D03  mov r0,r13
+01EFC0: A00D  bra 0x01EFDE
+01EFC2: E405  mov #5,r4                     ; slot: r4 = 5
+01EFC4: D556  mov.l @(0x01F120),r5          ; = 0xFFFF62CC RAM
+01EFC6: 6653  mov r5,r6
+01EFC8: 76E4  add #-28,r6                   ; r6 = 0xFFFF62B0
+01EFCA: 644C  extu.b r4,r4
+01EFCC: 6043  mov r4,r0
+01EFCE: 70FF  add #-1,r0
+01EFD0: 4008  shll2 r0
+01EFD2: F866  fmov.s @(r0,r6),fr8           ; fr8 = [62B0 + 4 * (r4 - 1)]
+01EFD4: 75E4  add #-28,r5                   ; r5 = 0xFFFF62B0
+01EFD6: 6043  mov r4,r0
+01EFD8: 4008  shll2 r0
+01EFDA: F587  fmov.s fr8,@(r0,r5)           ; WRITE [62B0 + 4 * r4] = [62B0 + 4 * (r4 - 1)], r4 = 5..1
+01EFDC: 74FF  add #-1,r4
+01EFDE: 624C  extu.b r4,r2
+01EFE0: 4215  cmp/pl r2                     ; T = (r4 > 0)
+01EFE2: 89EF  bt 0x01EFC4
+01EFE4: D24E  mov.l @(0x01F120),r2          ; = 0xFFFF62CC RAM
+01EFE6: D64F  mov.l @(0x01F124),r6          ; = 0xFFFF6228 RAM
+01EFE8: F868  fmov.s @r6,fr8                ; fr8 = [6228]
+01EFEA: E0E4  mov #-28,r0
+01EFEC: F287  fmov.s fr8,@(r0,r2)           ; WRITE [62B0] = [6228]
+01EFEE: D54E  mov.l @(0x01F128),r5          ; = 0x000C303B CAL
+01EFF0: 6250  mov.b @r5,r2                  ; r2 = byte [0x0C303B] = 4
+01EFF2: 6EDC  extu.b r13,r14                ; r14 = u8 [62AA]
+01EFF4: E605  mov #5,r6
+01EFF6: 3266  cmp/hi r6,r2                  ; T = (r2 > 5) unsigned
+01EFF8: 8D01  bt/s 0x01EFFE                 ; above 5 -> index 5
+01EFFA: 6263  mov r6,r2                     ; slot: r2 = 5
+01EFFC: 6250  mov.b @r5,r2                  ; r2 = byte [0x0C303B] = 4
+01EFFE: D548  mov.l @(0x01F120),r5          ; = 0xFFFF62CC RAM
+01F000: 6653  mov r5,r6
+01F002: 76E4  add #-28,r6
+01F004: 602C  extu.b r2,r0
+01F006: 4008  shll2 r0
+01F008: F566  fmov.s @(r0,r6),fr5           ; fr5 = [62B0 + 16] = [62C0]: the sample four passes back
+01F00A: E0E4  mov #-28,r0
+01F00C: D247  mov.l @(0x01F12C),r2          ; = 0x000BEAB0 ROM
+01F00E: 420B  jsr @r2                       ; -> 0x0BEAB0 | fr0 = d = |[62B0] - [62C0]|
+01F010: F456  fmov.s @(r0,r5),fr4           ; slot: fr4 = [62B0]
+01F012: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF62CF | r0 = byte [62CF] = [62AA] of the previous call
+01F014: 2008  tst r0,r0
+01F016: 8B0A  bf 0x01F02E                   ; was already open -> no seed
+01F018: 60E3  mov r14,r0
+01F01A: 8801  cmp/eq #1,r0                  ; T = ([62AA] == 1)
+01F01C: 8B07  bf 0x01F02E
+01F01E: D240  mov.l @(0x01F120),r2          ; = 0xFFFF62CC RAM
+01F020: E0E4  mov #-28,r0
+01F022: F826  fmov.s @(r0,r2),fr8
+01F024: D63E  mov.l @(0x01F120),r6          ; = 0xFFFF62CC RAM
+01F026: E0CC  mov #-52,r0
+01F028: F687  fmov.s fr8,@(r0,r6)           ; WRITE [6298] = [62B0]  (seed: the window opened in this pass)
+01F02A: E0D0  mov #-48,r0
+01F02C: F6E7  fmov.s fr14,@(r0,r6)          ; WRITE [629C] = [622C]
+01F02E: 60E3  mov r14,r0
+01F030: 8801  cmp/eq #1,r0                  ; T = ([62AA] == 1)
+01F032: 8B22  bf 0x01F07A                   ; window closed -> 01F07A, only [62CF] is updated
+01F034: D23A  mov.l @(0x01F120),r2          ; = 0xFFFF62CC RAM
+01F036: E0E4  mov #-28,r0
+01F038: F826  fmov.s @(r0,r2),fr8
+01F03A: D639  mov.l @(0x01F120),r6          ; = 0xFFFF62CC RAM
+01F03C: E0CC  mov #-52,r0
+01F03E: F966  fmov.s @(r0,r6),fr9
+01F040: F890  fadd fr9,fr8                  ; fr8 = [62B0] + [6298]
+01F042: C73B  mova @(0x01F130),r0           ; -> 0x01F130: long 0x3F000000 f32 0.5
+01F044: F908  fmov.s @r0,fr9                ; fr9 = 0.5
+01F046: F892  fmul fr9,fr8
+01F048: E0CC  mov #-52,r0
+01F04A: F687  fmov.s fr8,@(r0,r6)           ; WRITE [6298] = ([62B0] + [6298]) * 0.5
+01F04C: E0D0  mov #-48,r0
+01F04E: F666  fmov.s @(r0,r6),fr6
+01F050: F6E0  fadd fr14,fr6                 ; fr6 = [629C] + [622C]
+01F052: F692  fmul fr9,fr6
+01F054: F667  fmov.s fr6,@(r0,r6)           ; WRITE [629C] = ([629C] + [622C]) * 0.5
+01F056: E0E4  mov #-28,r0
+01F058: F826  fmov.s @(r0,r2),fr8           ; fr8 = [62B0]
+01F05A: D236  mov.l @(0x01F134),r2          ; = 0x000C32F4 CAL
+01F05C: F928  fmov.s @r2,fr9
+01F05E: F985  fcmp/gt fr8,fr9               ; T = (fr9 > fr8) = (16.534 > [62B0])
+01F060: 8909  bt 0x01F076                   ; below the band -> reject
+01F062: D22F  mov.l @(0x01F120),r2          ; = 0xFFFF62CC RAM
+01F064: F826  fmov.s @(r0,r2),fr8
+01F066: D234  mov.l @(0x01F138),r2          ; = 0x000C32F8 CAL
+01F068: F928  fmov.s @r2,fr9
+01F06A: F895  fcmp/gt fr9,fr8               ; T = (fr8 > fr9) = ([62B0] > 27.466)
+01F06C: 8903  bt 0x01F076                   ; above the band -> reject
+01F06E: D233  mov.l @(0x01F13C),r2          ; = 0x000C32FC CAL
+01F070: F828  fmov.s @r2,fr8
+01F072: F805  fcmp/gt fr0,fr8               ; T = (fr8 > fr0) = (0.2441 > d)
+01F074: 8901  bt 0x01F07A                   ; steady -> accepted, 01F07A
+01F076: E001  mov #1,r0
+01F078: C014  mov.b r0,@(20,gbr)            ; gbr+20 = 0xFFFF62AC | WRITE byte [62AC] = 1  (never written 0 anywhere in the pass-A searches)
+01F07A: 60D3  mov r13,r0
+01F07C: C037  mov.b r0,@(55,gbr)            ; gbr+55 = 0xFFFF62CF | WRITE byte [62CF] = byte [62AA]
+01F07E: 4F17  ldc.l @r15+,gbr
+01F080: FEF9  fmov.s @r15+,fr14
+01F082: 4F26  lds.l @r15+,pr
+01F084: 6EF6  mov.l @r15+,r14
+01F086: 000B  rts
+01F088: 6DF6  mov.l @r15+,r13
+;   pool 0x01F118: .long 0xFFFF6298  RAM
+;   pool 0x01F11C: .long 0xFFFF622C  RAM
+;   pool 0x01F120: .long 0xFFFF62CC  RAM
+;   pool 0x01F124: .long 0xFFFF6228  RAM
+;   pool 0x01F128: .long 0x000C303B  CAL
+;   pool 0x01F12C: .long 0x000BEAB0  ROM
+;   pool 0x01F134: .long 0x000C32F4  CAL
+;   pool 0x01F138: .long 0x000C32F8  CAL
+;   pool 0x01F13C: .long 0x000C32FC  CAL
+
+======================================================================================================================
+PART 2 -- THE INPUTS: BYTE [65A9], WORD [8C98], BYTE [8CAD], PAIR [366C]
+======================================================================================================================
+==== FUNCTION 0x022CB6 .. 0x022CEA (26 instructions, 1 caller: 0x022760 at 0x0228A8; GBR = 0xFFFF65A8) ====
+     0x022760 is reached from the init (0x047C40 -> 0x02272C, call 7) and from task 8 (0x048E16 -> 0x02273A: bra 0x022760).
+     Task 8 = ROM task record 8, entry 0x00E3B2, ring index 2 -- the index of task 9 (PART 4)
+CONTRACT   b = bit 1 of byte [4483]
+           byte [65A8] = byte [65BC] = b
+           if b == 0:                      byte [65A9] = byte [65BD] = 0
+           elif byte [8E98] == 0:          byte [65A9] = byte [65BD] = 1
+           else:                           [65A9], [65BD] left as found
+           Byte [4483] (bytes + emulated, pass I): 0x00CF58 (start, caller 0x00DF14) stores r0 of 0x006BC4(r4 = 17);
+           0x00CFB0 (caller 0x00E3B2) stores (([448F] | new) & [4483]) | ([448F] & new) with new = 0x006BC4(17) and
+           then [448F] = new, so a bit changes after two equal reads.  0x006BC4(17) is the external-device read whose
+           bit 1 the start-up 0x047C40 tests: clear on two reads ends in 0x00FACA (startup_order_trace.txt).
+MECHANISM  [65A9] can rise only while the key-off state byte [8E98] is 0, and 0x05AB44 keeps [8E98] at 0 only by its
+           arm "[65A9] == 1"; once the state has left 0 the bit coming back does not set [65A9] again (0x05AB44 posts
+           the restart routine instead, PART 2 below).
+EVIDENCE   022CBE-022CC4: tst #2,r0 ; movt ; xor #1 -> r0 = 1 when bit 1 is set.  022CCE-022CD2 ; 022CD6 / 022CDA
+           (= 0); 022CDC-022CDE: tst r5,r5 ; bf leaves when [8E98] != 0; 022CE2 / 022CE4 (= 1).
+           emulated: pass I -- 24 cases (port byte x [8E98] x old value), exact write set; 0x00CF58 three register
+           values; 0x00CFB0 six (old, previous, new) triples.
+LISTING
+; function 0x022CB6..0x022CEA  26 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF65A8
+022CB6: 4F13  stc.l gbr,@-r15
+022CB8: D017  mov.l @(0x022D18),r0          ; = 0xFFFF65A8 RAM
+022CBA: 401E  ldc r0,gbr                    ; GBR = 0xFFFF65A8
+022CBC: D617  mov.l @(0x022D1C),r6          ; = 0xFFFF4483 RAM
+022CBE: 6060  mov.b @r6,r0                  ; r0 = byte [4483], the copy of external register 17
+022CC0: C802  tst #2,r0                     ; T = (bit 1 == 0)
+022CC2: 0029  movt r0
+022CC4: CA01  xor #1,r0                     ; r0 = 1 when bit 1 is set, else 0
+022CC6: D616  mov.l @(0x022D20),r6          ; = 0xFFFF8E98 RAM
+022CC8: 6560  mov.b @r6,r5                  ; r5 = byte [8E98], the key-off state of 0x05AB44
+022CCA: C000  mov.b r0,@(0,gbr)             ; gbr+0 = 0xFFFF65A8 | WRITE byte [65A8] = the bit
+022CCC: C014  mov.b r0,@(20,gbr)            ; gbr+20 = 0xFFFF65BC | WRITE byte [65BC] = the bit (the raw copy 0x05AB44 watches for a 0 -> 1 edge)
+022CCE: C414  mov.b @(20,gbr),r0            ; gbr+20 = 0xFFFF65BC
+022CD0: 2008  tst r0,r0                     ; T = (bit == 0)
+022CD2: 8B03  bf 0x022CDC                   ; bit set -> 022CDC
+022CD4: E000  mov #0,r0
+022CD6: C001  mov.b r0,@(1,gbr)             ; gbr+1 = 0xFFFF65A9 | WRITE byte [65A9] = 0 when the bit is 0
+022CD8: A005  bra 0x022CE6
+022CDA: C015  mov.b r0,@(21,gbr)            ; gbr+21 = 0xFFFF65BD | slot: WRITE byte [65BD] = 0
+022CDC: 2558  tst r5,r5                     ; T = ([8E98] == 0)
+022CDE: 8B02  bf 0x022CE6                   ; key-off sequence under way -> [65A9] is not set again
+022CE0: E001  mov #1,r0
+022CE2: C001  mov.b r0,@(1,gbr)             ; gbr+1 = 0xFFFF65A9 | WRITE byte [65A9] = 1 when the bit is 1 and [8E98] == 0
+022CE4: C015  mov.b r0,@(21,gbr)            ; gbr+21 = 0xFFFF65BD | WRITE byte [65BD] = 1
+022CE6: 000B  rts
+022CE8: 4F17  ldc.l @r15+,gbr
+;   pool 0x022D18: .long 0xFFFF65A8  RAM
+;   pool 0x022D1C: .long 0xFFFF4483  RAM
+;   pool 0x022D20: .long 0xFFFF8E98  RAM
+; excerpts of the port mirror: 0x00CF58 (start) and 0x00CFB0 (periodic), the lines that write byte [4483]
+; excerpt 0x00CF92..0x00CFA2 of function 0x00CF58..0x00CFB0  44 instructions
+00CF92: D141  mov.l @(0x00D098),r1          ; = 0x00006BC4 ROM
+00CF94: 410B  jsr @r1                       ; -> 0x006BC4 | r0 = 0x006BC4(17): external-device register 17
+00CF96: E411  mov #17,r4                    ; slot: r4 = 17
+00CF98: D342  mov.l @(0x00D0A4),r3          ; = 0xFFFF4483 RAM
+00CF9A: 2300  mov.b r0,@r3                  ; WRITE byte [4483] = that byte
+00CF9C: D242  mov.l @(0x00D0A8),r2          ; = 0xFFFF448F RAM
+00CF9E: D143  mov.l @(0x00D0AC),r1          ; = 0x0000D0C0 ROM
+00CFA0: 410B  jsr @r1                       ; -> 0x00D0C0
+00CFA2: 2200  mov.b r0,@r2                  ; slot: WRITE byte [448F] = the same
+; excerpt 0x00D022..0x00D03E of function 0x00CFB0..0x00D078  100 instructions
+00D022: 430B  jsr @r3                       ; -> 0x006BC4 | r0 = 0x006BC4(17)
+00D024: E411  mov #17,r4
+00D026: 6403  mov r0,r4                     ; r4 = new
+00D028: D61E  mov.l @(0x00D0A4),r6          ; = 0xFFFF4483 RAM
+00D02A: D51F  mov.l @(0x00D0A8),r5          ; = 0xFFFF448F RAM
+00D02C: 6360  mov.b @r6,r3                  ; r3 = byte [4483]
+00D02E: 6250  mov.b @r5,r2                  ; r2 = byte [448F], the previous read
+00D030: 6150  mov.b @r5,r1
+00D032: 224B  or r4,r2                      ; r2 = previous | new
+00D034: DE20  mov.l @(0x00D0B8),r14         ; = 0xFFFF40A8 RAM
+00D036: 2149  and r4,r1                     ; r1 = previous & new
+00D038: 2239  and r3,r2                     ; r2 = (previous | new) & old
+00D03A: 221B  or r1,r2                      ; r2 |= previous & new
+00D03C: 2620  mov.b r2,@r6                  ; WRITE byte [4483]: a bit follows the register after two equal reads
+00D03E: 2540  mov.b r4,@r5                  ; WRITE byte [448F] = new
+
+==== FUNCTION 0x055F62 .. 0x055FB8 (43 instructions, 1 caller: 0x04907C at 0x0495FC = call 148 of the pass, inside a
+     mask-16 section) ====
+CONTRACT   word [8C9A] = min([8C9A] + 1, 0xFFFF) if byte [65A9] == 0 else 0
+           byte [8CA0] = 1 if byte [65A9] == 0 and word [8C9A] >= word [0x0D61C8] = 6 else 0
+           word [8C98] = min([8C98] + 1, 0xFFFF) if byte [65A9] == 1 else 0
+           (the [8C98] line is the contract of tipin_enrichment_trace.txt; the other two are added here)
+MECHANISM  One read of byte [65A9] (055F68) serves all three results.  Any value other than 1 zeroes word [8C98];
+           nothing here sets an abort flag -- that is 0x01EF06, 135 calls earlier in the pass, on its own read.
+EVIDENCE   055F6C-055F84 ([8C9A]); 055F86-055F96: cmp/hs r2,r0 sets T when r0 >= r2 unsigned; 055F98-055FB0 ([8C98]).
+           emulated: pass I -- 60 cases, exact write set.  Position in the pass: pass A -- 0x01D31C is call 13, 0x04F1E8
+           call 147 and this one call 148 when the helpers 0x00317C / 0x003190 are left out; counting every call they
+           are 13, 147 and 149, with 0x00317C(16) the call before this one and 0x003190 the call after.  Four RAM
+           fills x byte [8320] = 0 / 1, byte [8EDC] = 0.  The pass records 234 transfers without the helpers (278 with)
+           when byte [8320] == 0 and 222 (266) when it is 1; the last is the tail jump at 0x049A6A, so 233 (221) are
+           calls; the difference lies after the calls named here.
+LISTING
+; function 0x055F62..0x055FB8  43 instructions  rom AE5L600L 20g rev 20.19c.bin
+055F62: 2FE6  mov.l r14,@-r15
+055F64: 4F22  sts.l pr,@-r15
+055F66: D258  mov.l @(0x0560C8),r2          ; = 0xFFFF65A9 RAM
+055F68: 6620  mov.b @r2,r6                  ; r6 = byte [65A9]
+055F6A: 6E6C  extu.b r6,r14
+055F6C: 2EE8  tst r14,r14                   ; T = ([65A9] == 0)
+055F6E: 8F06  bf/s 0x055F7E                 ; [65A9] != 0 -> r0 = 0
+055F70: E000  mov #0,r0                     ; slot: r0 = 0
+055F72: D257  mov.l @(0x0560D0),r2          ; = 0x000BE554 ROM
+055F74: D157  mov.l @(0x0560D4),r1          ; = 0xFFFF8C98 RAM
+055F76: 8511  mov.w @(2,r1),r0
+055F78: 640D  extu.w r0,r4
+055F7A: 420B  jsr @r2                       ; -> 0x0BE554 | r0 = min(word [8C9A] + 1, 0xFFFF)
+055F7C: E501  mov #1,r5
+055F7E: D155  mov.l @(0x0560D4),r1          ; = 0xFFFF8C98 RAM
+055F80: 2EE8  tst r14,r14
+055F82: 8F07  bf/s 0x055F94
+055F84: 8111  mov.w r0,@(2,r1)              ; slot: WRITE word [8C9A] = r0
+055F86: 8511  mov.w @(2,r1),r0
+055F88: D553  mov.l @(0x0560D8),r5          ; = 0x000D61C8 CAL
+055F8A: 6251  mov.w @r5,r2
+055F8C: 3022  cmp/hs r2,r0                  ; T = (r0 >= r2) unsigned = (word [8C9A] >= word [0x0D61C8] = 6)
+055F8E: 8B01  bf 0x055F94
+055F90: A001  bra 0x055F96
+055F92: E001  mov #1,r0
+055F94: E000  mov #0,r0
+055F96: 8018  mov.b r0,@(8,r1)              ; WRITE byte [8CA0] = 1 when [65A9] == 0 and [8C9A] >= 6, else 0
+055F98: 60E3  mov r14,r0
+055F9A: 8801  cmp/eq #1,r0                  ; T = ([65A9] == 1)
+055F9C: 8B07  bf 0x055FAE                   ; any other value -> 055FAE: the count is zeroed (no abort flag is set here)
+055F9E: D24C  mov.l @(0x0560D0),r2          ; = 0x000BE554 ROM
+055FA0: E501  mov #1,r5
+055FA2: 6611  mov.w @r1,r6
+055FA4: 420B  jsr @r2                       ; -> 0x0BE554 | r0 = min(word [8C98] + 1, 0xFFFF)
+055FA6: 646D  extu.w r6,r4
+055FA8: D14A  mov.l @(0x0560D4),r1          ; = 0xFFFF8C98 RAM
+055FAA: A002  bra 0x055FB2
+055FAC: 2101  mov.w r0,@r1                  ; slot: WRITE word [8C98] += 1 while [65A9] == 1
+055FAE: E200  mov #0,r2
+055FB0: 2121  mov.w r2,@r1                  ; WRITE word [8C98] = 0 in any other pass
+055FB2: 4F26  lds.l @r15+,pr
+055FB4: 000B  rts
+055FB6: 6EF6  mov.l @r15+,r14
+;   pool 0x0560C8: .long 0xFFFF65A9  RAM
+;   pool 0x0560D0: .long 0x000BE554  ROM
+;   pool 0x0560D4: .long 0xFFFF8C98  RAM
+;   pool 0x0560D8: .long 0x000D61C8  CAL
+; excerpt 0x0495EE..0x049604 of function 0x04907C..0x049A7A  887 instructions (the call site in the task-9 pass)
+0495EE: D283  mov.l @(0x0497FC),r2          ; = 0x0004F1E8 ROM
+0495F0: 420B  jsr @r2                       ; -> 0x04F1E8 | call 147: byte [844E] for the next pass
+0495F2: 0009  nop
+0495F4: DC82  mov.l @(0x049800),r12         ; = 0x0000317C ROM
+0495F6: 4C0B  jsr @r12                      ; -> 0x00317C | enter a section (the helper the call numbers leave out)
+0495F8: E410  mov #16,r4                    ; slot: r4 = 16
+0495FA: D282  mov.l @(0x049804),r2          ; = 0x00055F62 ROM
+0495FC: 420B  jsr @r2                       ; -> 0x055F62 | call 148 (149 counting the helpers): words [8C98] [8C9A], byte [8CA0]
+0495FE: 2F02  mov.l r0,@r15
+049600: DD81  mov.l @(0x049808),r13         ; = 0x00003190 ROM
+049602: 4D0B  jsr @r13                      ; -> 0x003190 | leave
+049604: 64F2  mov.l @r15,r4
+
+==== FUNCTION 0x0565A2 .. 0x05668E (64 instructions, 1 caller: 0x04907C at 0x049644; GBR = 0xFFFF8C9A) ====
+CONTRACT   if byte [65A9] == 1:   byte [8CAD] = 1
+           elif word [8C9A] >= word [0x0D61EC] = 2000  or  word [8C9C] >= word [0x0D61E8] = 1225:   byte [8CAD] = 0
+           (else kept)
+           if byte [65A9] == 0 and byte [8CD0] == 1:   0x00DCE4(0, 5, {0})     ([8CD0] = [65A9] of the previous call)
+           if byte [8CAD] == 0 and byte [8CCF] == 1:   0x00DCE4(0, 6, {0})     ([8CCF] = [8CAD] of the previous call)
+           byte [8CD0] = byte [65A9];  byte [8CCF] = byte [8CAD]
+           Records 5 and 6 of table 0 (long [0x011B98] = 0x011D1C) are {0xFFFF, 0, 0x04AF7C} and {0xFFFF, 0, 0x04AF82}:
+           id 0xFFFF is called at once by 0x00DCE4 (flags_415C_36BE_trace.txt); 0x04AF7C jumps to 0x05AB14 (byte
+           [8E9A] += 1) and 0x04AF82 to 0x05AB2C (byte [8E9B] += 1).
+MECHANISM  [8CAD] is the ignition bit with a delayed fall.  Word [8C9C] is counted elsewhere (0x056220, not decoded).
+EVIDENCE   0565B2-0565BE; 05662C-056634: cmp/hs r2,r0 (T = [8C9A] >= 2000); 056636-056648: cmp/ge r4,r6 (T = r6 >= r4:
+           [8C9C] >= 1225); 05664A-056660; 056662-05667A; 05667C-056682.
+           emulated: pass I -- 384 cases ([65A9] x [8C9A] x [8C9C] x three previous bytes): cells and events.
+LISTING
+; function 0x0565A2..0x05668E  64 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8C9A
+0565A2: 2FE6  mov.l r14,@-r15
+0565A4: 4F22  sts.l pr,@-r15
+0565A6: 4F13  stc.l gbr,@-r15
+0565A8: D01F  mov.l @(0x056628),r0          ; = 0xFFFF8C9A RAM
+0565AA: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8C9A
+0565AC: 7FF8  add #-8,r15
+0565AE: D617  mov.l @(0x05660C),r6          ; = 0xFFFF65A9 RAM
+0565B0: 6E60  mov.b @r6,r14                 ; r14 = byte [65A9]
+0565B2: 65EC  extu.b r14,r5
+0565B4: 6053  mov r5,r0
+0565B6: 8801  cmp/eq #1,r0                  ; T = ([65A9] == 1)
+0565B8: 8B38  bf 0x05662C                   ; not 1 -> 05662C
+0565BA: E001  mov #1,r0
+0565BC: A045  bra 0x05664A
+0565BE: C013  mov.b r0,@(19,gbr)            ; gbr+19 = 0xFFFF8CAD | slot: WRITE byte [8CAD] = 1 while [65A9] == 1
+;   pool 0x0565C0: .long 0xFFFF8C9C  RAM
+;   pool 0x0565C4: .long 0x000D61E4  CAL
+;   pool 0x0565C8: .long 0x000BE81C  ROM
+;   pool 0x0565CC: .long 0x0000E6E4  ROM
+;   pool 0x0565D0: .long 0x000BE82C  ROM
+;   pool 0x0565D4: .long 0xFFFF63B0  RAM
+;   pool 0x0565D8: .long 0xFFFF6598  RAM
+;   pool 0x0565DC: .long 0xFFFFA5DF  RAM
+;   pool 0x0565E0: .long 0xFFFF6AD5  RAM
+;   pool 0x0565E4: .long 0x000D6384  CAL
+;   pool 0x0565E8: .long 0x000D6380  CAL
+;   pool 0x0565EC: .long 0x000D61D4  CAL
+;   pool 0x0565F0: .long 0x000D61D6  CAL
+;   pool 0x0565F4: .long 0x000D61D8  CAL
+;   pool 0x0565F8: .long 0x000D61DA  CAL
+;   pool 0x0565FC: .long 0x000D6152  CAL
+;   pool 0x056600: .long 0x000D61DC  CAL
+;   pool 0x056604: .long 0x000D61E2  CAL
+;   pool 0x056608: .long 0xFFFF8C98  RAM
+;   pool 0x05660C: .long 0xFFFF65A9  RAM
+;   pool 0x056610: .long 0xFFFFAF3D  RAM
+;   pool 0x056614: .long 0x000D638C  CAL
+;   pool 0x056618: .long 0x000D6153  CAL
+;   pool 0x05661C: .long 0x000D61EA  CAL
+;   pool 0x056620: .long 0x000D6154  CAL
+;   pool 0x056624: .long 0x000D6155  CAL
+;   pool 0x056628: .long 0xFFFF8C9A  RAM
+05662C: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8C9A | r0 = word [8C9A]: passes with [65A9] == 0
+05662E: D48D  mov.l @(0x056864),r4          ; = 0x000D61EC CAL
+056630: 6241  mov.w @r4,r2                  ; r2 = word [0x0D61EC] = 2000
+056632: 3022  cmp/hs r2,r0                  ; T = (r0 >= r2) unsigned = ([8C9A] >= 2000)
+056634: 8907  bt 0x056646                   ; -> clear
+056636: C501  mov.w @(2,gbr),r0             ; gbr+2 = 0xFFFF8C9C | r0 = word [8C9C]
+056638: 1F01  mov.l r0,@(4,r15)
+05663A: 660D  extu.w r0,r6
+05663C: D48A  mov.l @(0x056868),r4          ; = 0x000D61E8 CAL
+05663E: 6241  mov.w @r4,r2                  ; r2 = word [0x0D61E8] = 1225
+056640: 642D  extu.w r2,r4
+056642: 3643  cmp/ge r4,r6                  ; T = (r6 >= r4) = ([8C9C] >= 1225)
+056644: 8B01  bf 0x05664A                   ; below -> [8CAD] kept
+056646: E000  mov #0,r0
+056648: C013  mov.b r0,@(19,gbr)            ; gbr+19 = 0xFFFF8CAD | WRITE byte [8CAD] = 0
+05664A: 2558  tst r5,r5                     ; T = ([65A9] == 0)
+05664C: 8B09  bf 0x056662
+05664E: C436  mov.b @(54,gbr),r0            ; gbr+54 = 0xFFFF8CD0 | r0 = byte [8CD0] = [65A9] of the previous call
+056650: 8801  cmp/eq #1,r0
+056652: 8B06  bf 0x056662
+056654: E200  mov #0,r2
+056656: 2F22  mov.l r2,@r15
+056658: 66F3  mov r15,r6
+05665A: D284  mov.l @(0x05686C),r2          ; = 0x0000DCE4 ROM
+05665C: E505  mov #5,r5
+05665E: 420B  jsr @r2                       ; -> 0x00DCE4 | 0x00DCE4(0, 5, {0}): [65A9] fell 1 -> 0  -> [8E9A] += 1
+056660: E400  mov #0,r4
+056662: C413  mov.b @(19,gbr),r0            ; gbr+19 = 0xFFFF8CAD | r0 = byte [8CAD]
+056664: 2008  tst r0,r0
+056666: 8B09  bf 0x05667C
+056668: C435  mov.b @(53,gbr),r0            ; gbr+53 = 0xFFFF8CCF | r0 = byte [8CCF] = [8CAD] of the previous call
+05666A: 8801  cmp/eq #1,r0
+05666C: 8B06  bf 0x05667C
+05666E: E200  mov #0,r2
+056670: 2F22  mov.l r2,@r15
+056672: 66F3  mov r15,r6
+056674: D27D  mov.l @(0x05686C),r2          ; = 0x0000DCE4 ROM
+056676: E400  mov #0,r4
+056678: 420B  jsr @r2                       ; -> 0x00DCE4 | 0x00DCE4(0, 6, {0}): [8CAD] fell 1 -> 0  -> [8E9B] += 1
+05667A: E506  mov #6,r5                     ; slot: r5 = 6
+05667C: 60E3  mov r14,r0
+05667E: C036  mov.b r0,@(54,gbr)            ; gbr+54 = 0xFFFF8CD0 | WRITE byte [8CD0] = byte [65A9]
+056680: C413  mov.b @(19,gbr),r0            ; gbr+19 = 0xFFFF8CAD
+056682: C035  mov.b r0,@(53,gbr)            ; gbr+53 = 0xFFFF8CCF | WRITE byte [8CCF] = byte [8CAD]
+056684: 7F08  add #8,r15
+056686: 4F17  ldc.l @r15+,gbr
+056688: 4F26  lds.l @r15+,pr
+05668A: 000B  rts
+05668C: 6EF6  mov.l @r15+,r14
+;   pool 0x056864: .long 0x000D61EC  CAL
+;   pool 0x056868: .long 0x000D61E8  CAL
+;   pool 0x05686C: .long 0x0000DCE4  ROM
+
+==== FUNCTIONS 0x05AAB2 .. 0x05AAD6 (18 instructions, 1 caller: 0x048732 at 0x0489E4 = call 43) and
+     0x05AB44 .. 0x05ADF2 (284 instructions; called once per run of task 0x049CF0: at 0x049F2A with r4 = 1 when byte
+     [8EDC] == 0, at 0x049D22 with r4 = 0 when it is 0xFF, by a tail jump at 0x049D10 with r4 = 1 otherwise)
+     -- the writers of pair [366C] ====
+CONTRACT   0x05AAB2:  words [366C] = [366E] = [3670] = 0x01FE.
+           0x05AB44(r4), with state = byte [8E98], sel = 0x05CC9A() (the value byte of pair [8ECC] when the pair is
+           consistent, else byte [8EF6]), stopped = (byte [65F6] == 1):
+             1. if byte [65BC] == 1 and byte [8EA6] == 0 and state != 0:      (the raw bit rose during the sequence)
+                    0x09ED44(); 0x05CA42(); 0x00DCE4(0, 3, {0}); goto END     (record 3 = {3, 0, 0x05ADF4}: queued;
+                                                                               0x05ADF4 ends in jmp 0x00FBA4, bytes only)
+             2. if sel == 1:  word [8E9E] += 1 (sat); unless long [8EA0] >= long [0x0C4B04] = 112500: needs word
+                    [8E9E] >= 6 and [8E9A] == [8E9B], else goto END;  (r4 == 1: 0x05CA32);  0x00FACA  (no return)
+             3. if byte [B000] == 1 and stopped:   0x00FBA4  (no return)
+             4. if byte [65A9] == 1:   word [8E9C] = 0; bytes [8E9A] = [8E9B] = 0; word [366C] = 0x00FF;
+                    word [3670] = 0x00FF; byte [8E99] = 1; goto END                      (state is NOT written here)
+             5. if state == 0:  if word [8E9C] >= word [0x0D97E4] = 6:  state = 1; word [3670] = 0x01FE;
+                    word [8E9E] = 0; 0x04AE6A(); byte [8E99] = 0
+                else:           if byte [8CAD] == 0 and byte [8EA5] == 1:   word [366C] = 0x01FE
+                                word [8E9E] += 1 (sat)
+                                if word [8E9E] >= 18750  or  (word [8E9E] >= 6 and [8E9A] == [8E9B] and word [8E9C] >=
+                                   word [0x0D97E8] = 0 and stopped and byte [6C4E] == 1):
+                                    state = 2; word [366E] = 0x01FE; 0x05AE60(); 0x05CA42(); (r4 == 1: 0x05CA32);
+                                    0x00FACA  (no return)
+             6. word [8E9C] += 1 (sat);  if byte [8CA0] == 1 and byte [8EA4] == 0:  word [366E] = 0x00FF
+           END:  long [8EA0] = [8EA0] + 1 (stops at 0xFFFFFFFF) if sel == 1 else 0;
+                 byte [8EA4] = [8CA0]; byte [8EA5] = [8CAD]; byte [8EA6] = [65BC]
+           Word [366C]: arm 4 stores 0x00FF -- in every call with [65A9] == 1 in which none of arms 1..3 is taken.
+           Arms 1, 2 and 3 do not write it (arm 1 needs state != 0; arm 2 the value 1 from 0x05CC9A(); arm 3 byte [B000]
+           == 1 with byte [65F6] == 1; arms 2 and 3 can end in a no-return exit).  Arm 5 stores 0x01FE in the call that
+           sees byte [8CAD] fall while state != 0 -- once per key-off that lasts that long.  A run that ends any other
+           way (a reset with the bit on; the bit back before [8CAD] fell) leaves the word as it was: 0x00FF once arm 4
+           has run in that run.
+           0x00FACA is reached only (a) on arm 2 with long [8EA0] >= 112500, or word [8E9E] (after its increment) >= 6
+           and [8E9A] == [8E9B]; (b) on arm 5 with state != 0 and word [8E9E] (after its increment) >= 18750, or >= 6
+           with [8E9A] == [8E9B], byte [65F6] == 1 and byte [6C4E] == 1.  0x00FBA4 is reached only on arm 3.
+MECHANISM  State 0 = running or just switched off; 1 = six calls with [65A9] != 1 have passed; 2 = final step, then
+           the shutdown loop.  Events 5 / 6 count started and finished key-off jobs in [8E9A] / [8E9B]; 0x0565A2 posts
+           5 when [65A9] falls and 6 when [8CAD] falls, so, once event 5 has been posted, the non-timeout exit of step 5
+           cannot come before [8CAD] has fallen (with neither event posted the two bytes are equal from the start) --
+           and step 5 writes [366C] before it tests the exit, in the same call.
+           0x00FACA is the shutdown loop (startup_order_trace.txt: it does not return); 0x00FBA4 masks interrupts and
+           spins (poweron_state_trace.txt).  The emulation stops at both.
+EVIDENCE   the compare / branch lines commented below.  emulated: pass J -- 6,000 random states of all the cells the
+           contract names: cells, the list of calls and the exit taken equal to the model; word [366C] changed 0x00FF ->
+           0x01FE in 192 states (every one with state != 0, [8CAD] == 0, [8EA5] == 1, [65A9] != 1) and 0x01FE -> 0x00FF
+           in 717 (every one with [65A9] == 1).  The arm of each state worked out from the order of the tests and the
+           EMULATED cells checked against it: arm 1 (617 states), arm 2 (689) and arm 3 (337) leave word [366C] as
+           found; arm 4 (1,420) always stores 0x00FF; arm 5 (2,937) stores 0x01FE exactly with state != 0, [8CAD] == 0
+           and [8EA5] == 1; 0x00FACA is reached exactly under (a) (437 states) or (b) (665), 0x00FBA4 exactly on arm 3.
+           Then a key-off sequence with 0x022CB6, 0x055F62, 0x0565A2, 0x00DCE4,
+           the two event thunks and 0x05AB44 (every fourth pass) all real:
+;             pass  what                 [65A9] [8C9A] [8CA0] [8CAD] [8E98] [8E9A] [8E9B] [366C] [366E] [3670]
+;               39  bit on                  1      0      0      1      0      0      0   00FF   01FE   00FF
+;               40  bit off: event 5        0      1      0      1      0      1      0   00FF   01FE   00FF
+;               64  state -> 1              0     25      1      1      1      1      0   00FF   00FF   01FE
+;             2039  [8CAD] falls: event 6   0   2000      1      0      1      1      1   00FF   00FF   01FE
+;             2040  [366C] stored, state 2  0   2001      1      0      2      1      1   01FE   01FE   01FE  -> 0x00FACA
+           (bytes [65F6] and [6C4E] were held at 1 from pass 100, word [8C9C] at 0.)  With the bit back at pass 200:
+           0x00DCE4(0, 3) is posted in that pass, [366C] stays 0x00FF and [65A9] stays 0.
+LISTING
+; function 0x05AAB2..0x05AAD6  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+05AAB2: 2FD6  mov.l r13,@-r15
+05AAB4: 2FE6  mov.l r14,@-r15
+05AAB6: 4F22  sts.l pr,@-r15
+05AAB8: DE79  mov.l @(0x05ACA0),r14         ; = 0x000BE9A0 ROM
+05AABA: 4E0B  jsr @r14                      ; -> 0x0BE9A0 | r0 = 0x01FE
+05AABC: E401  mov #1,r4
+05AABE: DD79  mov.l @(0x05ACA4),r13         ; = 0xFFFF366C RAM
+05AAC0: 2D01  mov.w r0,@r13                 ; WRITE word [366C] = 0x01FE
+05AAC2: 4E0B  jsr @r14                      ; -> 0x0BE9A0
+05AAC4: E401  mov #1,r4
+05AAC6: 81D1  mov.w r0,@(2,r13)             ; WRITE word [366E] = 0x01FE
+05AAC8: 4E0B  jsr @r14                      ; -> 0x0BE9A0
+05AACA: E401  mov #1,r4
+05AACC: 81D2  mov.w r0,@(4,r13)             ; WRITE word [3670] = 0x01FE
+05AACE: 4F26  lds.l @r15+,pr
+05AAD0: 6EF6  mov.l @r15+,r14
+05AAD2: 000B  rts
+05AAD4: 6DF6  mov.l @r15+,r13
+;   pool 0x05ACA0: .long 0x000BE9A0  ROM
+;   pool 0x05ACA4: .long 0xFFFF366C  RAM
+; function 0x05AB44..0x05ADF2  284 instructions  rom AE5L600L 20g rev 20.19c.bin
+05AB44: 2F86  mov.l r8,@-r15
+05AB46: 2F96  mov.l r9,@-r15
+05AB48: 2FA6  mov.l r10,@-r15
+05AB4A: 2FB6  mov.l r11,@-r15
+05AB4C: 2FC6  mov.l r12,@-r15
+05AB4E: 2FD6  mov.l r13,@-r15
+05AB50: 2FE6  mov.l r14,@-r15
+05AB52: 4F22  sts.l pr,@-r15
+05AB54: 7FE8  add #-24,r15
+05AB56: 6943  mov r4,r9                     ; r9 = the argument
+05AB58: D256  mov.l @(0x05ACB4),r2          ; = 0x0000317C ROM
+05AB5A: 420B  jsr @r2                       ; -> 0x00317C | enter, mask 16
+05AB5C: E410  mov #16,r4
+05AB5E: 1F01  mov.l r0,@(4,r15)
+05AB60: D658  mov.l @(0x05ACC4),r6          ; = 0xFFFF65A9 RAM
+05AB62: 6C60  mov.b @r6,r12                 ; r12 = byte [65A9]
+05AB64: D64A  mov.l @(0x05AC90),r6          ; = 0xFFFF8CA0 RAM
+05AB66: 6060  mov.b @r6,r0                  ; r0 = byte [8CA0]
+05AB68: D657  mov.l @(0x05ACC8),r6          ; = 0x00022F92 ROM
+05AB6A: 460B  jsr @r6                       ; -> 0x022F92 | 0x022F92: r0 = 1 if byte [65F6] == 1 else 0
+05AB6C: 80F8  mov.b r0,@(8,r15)             ; slot: frame+8 = byte [8CA0]
+05AB6E: 80FC  mov.b r0,@(12,r15)            ; frame+12 = stopped
+05AB70: D656  mov.l @(0x05ACCC),r6          ; = 0xFFFFB000 RAM
+05AB72: 6D60  mov.b @r6,r13                 ; r13 = byte [B000]
+05AB74: D649  mov.l @(0x05AC9C),r6          ; = 0xFFFF8CAD RAM
+05AB76: 6860  mov.b @r6,r8                  ; r8 = byte [8CAD]
+05AB78: D646  mov.l @(0x05AC94),r6          ; = 0xFFFF65BC RAM
+05AB7A: 6A60  mov.b @r6,r10                 ; r10 = byte [65BC], the raw bit of 0x022CB6
+05AB7C: D654  mov.l @(0x05ACD0),r6          ; = 0xFFFF6C4E RAM
+05AB7E: 6B60  mov.b @r6,r11                 ; r11 = byte [6C4E]
+05AB80: D641  mov.l @(0x05AC88),r6          ; = 0x0005CC9A ROM
+05AB82: 460B  jsr @r6                       ; -> 0x05CC9A | sel: byte [8ECC] if its pair is consistent, else byte [8EF6]
+05AB84: 0009  nop
+05AB86: 660C  extu.b r0,r6
+05AB88: DE40  mov.l @(0x05AC8C),r14         ; = 0xFFFF8E98 RAM
+05AB8A: 5EE2  mov.l @(8,r14),r14            ; r14 = long [8EA0]
+05AB8C: 60AC  extu.b r10,r0
+05AB8E: 8801  cmp/eq #1,r0                  ; T = ([65BC] == 1)
+05AB90: 8F15  bf/s 0x05ABBE                 ; bit not set -> 05ABBE
+05AB92: 1F64  mov.l r6,@(16,r15)            ; slot: frame+16 = sel
+05AB94: D53D  mov.l @(0x05AC8C),r5          ; = 0xFFFF8E98 RAM
+05AB96: 845E  mov.b @(14,r5),r0             ; r0 = byte [8EA6] = [65BC] of the previous call
+05AB98: 2008  tst r0,r0
+05AB9A: 8B10  bf 0x05ABBE                   ; was already set -> no edge
+05AB9C: 6650  mov.b @r5,r6                  ; r6 = state byte [8E98]
+05AB9E: 2668  tst r6,r6
+05ABA0: 890D  bt 0x05ABBE                   ; state 0 -> no restart
+05ABA2: D64C  mov.l @(0x05ACD4),r6          ; = 0x0009ED44 ROM
+05ABA4: 460B  jsr @r6                       ; -> 0x09ED44
+05ABA6: 0009  nop
+05ABA8: D64B  mov.l @(0x05ACD8),r6          ; = 0x0005CA42 ROM
+05ABAA: 460B  jsr @r6                       ; -> 0x05CA42
+05ABAC: 0009  nop
+05ABAE: E400  mov #0,r4
+05ABB0: 2F42  mov.l r4,@r15
+05ABB2: 66F3  mov r15,r6
+05ABB4: D149  mov.l @(0x05ACDC),r1          ; = 0x0000DCE4 ROM
+05ABB6: 410B  jsr @r1                       ; -> 0x00DCE4 | 0x00DCE4(0, 3, {0}): queue 0x05ADF4 (ends in 0x00FBA4)
+05ABB8: E503  mov #3,r5                     ; slot: r5 = 3
+05ABBA: A0F6  bra 0x05ADAA
+05ABBC: 0009  nop
+05ABBE: 50F4  mov.l @(16,r15),r0
+05ABC0: 8801  cmp/eq #1,r0                  ; T = (sel == 1)
+05ABC2: 8B24  bf 0x05AC0E                   ; not 1 -> 05AC0E.  sel == 1 = arm 2: it ends at 05ADAA or in 0x00FACA and never reaches 05AC24
+05ABC4: D646  mov.l @(0x05ACE0),r6          ; = 0x000BE554 ROM
+05ABC6: DD31  mov.l @(0x05AC8C),r13         ; = 0xFFFF8E98 RAM
+05ABC8: 85D3  mov.w @(6,r13),r0
+05ABCA: 640D  extu.w r0,r4
+05ABCC: 460B  jsr @r6                       ; -> 0x0BE554
+05ABCE: E501  mov #1,r5
+05ABD0: 81D3  mov.w r0,@(6,r13)             ; WRITE word [8E9E] += 1 (saturating)
+05ABD2: D644  mov.l @(0x05ACE4),r6          ; = 0x000C4B04 CAL
+05ABD4: 6262  mov.l @r6,r2
+05ABD6: 3E22  cmp/hs r2,r14                 ; T = (r14 >= r2) unsigned = (long [8EA0] >= long [0x0C4B04] = 112500)
+05ABD8: 890E  bt 0x05ABF8
+05ABDA: B11D  bsr 0x05AE18                  ; 0x05AE18: r0 = (word [8E9E] >= 6)
+05ABDC: 0009  nop
+05ABDE: 600C  extu.b r0,r0
+05ABE0: 8801  cmp/eq #1,r0
+05ABE2: 8901  bt 0x05ABE8
+05ABE4: A0E1  bra 0x05ADAA
+05ABE6: 0009  nop
+05ABE8: DE28  mov.l @(0x05AC8C),r14         ; = 0xFFFF8E98 RAM
+05ABEA: 84E2  mov.b @(2,r14),r0
+05ABEC: 6503  mov r0,r5
+05ABEE: 84E3  mov.b @(3,r14),r0
+05ABF0: 3500  cmp/eq r0,r5                  ; T = ([8E9A] == [8E9B])
+05ABF2: 8901  bt 0x05ABF8
+05ABF4: A0D9  bra 0x05ADAA
+05ABF6: 0009  nop
+05ABF8: 609C  extu.b r9,r0
+05ABFA: 8801  cmp/eq #1,r0
+05ABFC: 8B02  bf 0x05AC04
+05ABFE: D63A  mov.l @(0x05ACE8),r6          ; = 0x0005CA32 ROM
+05AC00: 460B  jsr @r6                       ; -> 0x05CA32
+05AC02: 0009  nop
+05AC04: D639  mov.l @(0x05ACEC),r6          ; = 0x0000FACA ROM
+05AC06: 460B  jsr @r6                       ; -> 0x00FACA | 0x00FACA: the shutdown loop, does not return
+05AC08: 0009  nop
+05AC0A: A0CE  bra 0x05ADAA
+05AC0C: 0009  nop
+05AC0E: 60DC  extu.b r13,r0
+05AC10: 8801  cmp/eq #1,r0                  ; T = ([B000] == 1)
+05AC12: 8B07  bf 0x05AC24
+05AC14: 84FC  mov.b @(12,r15),r0
+05AC16: 8801  cmp/eq #1,r0                  ; T = (stopped)
+05AC18: 8B04  bf 0x05AC24                   ; [B000] == 1 and stopped = arm 3 -> 0x00FBA4; else 05AC24
+05AC1A: D635  mov.l @(0x05ACF0),r6          ; = 0x0000FBA4 ROM
+05AC1C: 460B  jsr @r6                       ; -> 0x00FBA4 | 0x00FBA4: endless loop, does not return
+05AC1E: 0009  nop
+05AC20: A0C3  bra 0x05ADAA
+05AC22: 0009  nop
+05AC24: 60CC  extu.b r12,r0
+05AC26: 8801  cmp/eq #1,r0                  ; T = ([65A9] == 1)
+05AC28: 8B11  bf 0x05AC4E                   ; bit off -> 05AC4E
+05AC2A: E400  mov #0,r4
+05AC2C: DE17  mov.l @(0x05AC8C),r14         ; = 0xFFFF8E98 RAM
+05AC2E: 6043  mov r4,r0
+05AC30: 81E2  mov.w r0,@(4,r14)             ; WRITE word [8E9C] = 0
+05AC32: 80E2  mov.b r0,@(2,r14)             ; WRITE byte [8E9A] = 0
+05AC34: D51A  mov.l @(0x05ACA0),r5          ; = 0x000BE9A0 ROM
+05AC36: 450B  jsr @r5                       ; -> 0x0BE9A0 | r4 = 0 -> r0 = 0x00FF
+05AC38: 80E3  mov.b r0,@(3,r14)             ; slot (runs before the call, r0 still 0): WRITE byte [8E9B] = 0
+05AC3A: D11A  mov.l @(0x05ACA4),r1          ; = 0xFFFF366C RAM
+05AC3C: 2101  mov.w r0,@r1                  ; WRITE word [366C] = 0x00FF -- in every call that reaches this arm: [65A9] == 1 and none of arms 1..3 taken
+05AC3E: D518  mov.l @(0x05ACA0),r5          ; = 0x000BE9A0 ROM
+05AC40: 450B  jsr @r5                       ; -> 0x0BE9A0 | r0 = 0x00FF
+05AC42: E400  mov #0,r4
+05AC44: D117  mov.l @(0x05ACA4),r1          ; = 0xFFFF366C RAM
+05AC46: 8112  mov.w r0,@(4,r1)              ; WRITE word [3670] = 0x00FF
+05AC48: E001  mov #1,r0
+05AC4A: A0AE  bra 0x05ADAA
+05AC4C: 80E1  mov.b r0,@(1,r14)             ; slot: WRITE byte [8E99] = 1
+05AC4E: D50F  mov.l @(0x05AC8C),r5          ; = 0xFFFF8E98 RAM
+05AC50: 6250  mov.b @r5,r2                  ; r2 = state
+05AC52: 2228  tst r2,r2
+05AC54: 8B52  bf 0x05ACFC                   ; state != 0 -> 05ACFC
+05AC56: D50D  mov.l @(0x05AC8C),r5          ; = 0xFFFF8E98 RAM
+05AC58: 8552  mov.w @(4,r5),r0              ; r0 = word [8E9C]: calls since the bit fell
+05AC5A: D626  mov.l @(0x05ACF4),r6          ; = 0x000D97E4 CAL
+05AC5C: 6261  mov.w @r6,r2                  ; r2 = word [0x0D97E4] = 6
+05AC5E: 3022  cmp/hs r2,r0                  ; T = (r0 >= r2) unsigned
+05AC60: D71F  mov.l @(0x05ACE0),r7          ; = 0x000BE554 ROM
+05AC62: 8D02  bt/s 0x05AC6A
+05AC64: 1F75  mov.l r7,@(20,r15)            ; slot: frame+20 = 0x0BE554
+05AC66: A08D  bra 0x05AD84
+05AC68: 0009  nop
+05AC6A: E401  mov #1,r4
+05AC6C: DE07  mov.l @(0x05AC8C),r14         ; = 0xFFFF8E98 RAM
+05AC6E: D60C  mov.l @(0x05ACA0),r6          ; = 0x000BE9A0 ROM
+05AC70: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = 0x01FE
+05AC72: 2E40  mov.b r4,@r14                 ; slot: WRITE state byte [8E98] = 1
+05AC74: D10B  mov.l @(0x05ACA4),r1          ; = 0xFFFF366C RAM
+05AC76: 8112  mov.w r0,@(4,r1)              ; WRITE word [3670] = 0x01FE
+05AC78: E000  mov #0,r0
+05AC7A: 81E3  mov.w r0,@(6,r14)             ; WRITE word [8E9E] = 0
+05AC7C: D61E  mov.l @(0x05ACF8),r6          ; = 0x0004AE6A ROM
+05AC7E: 460B  jsr @r6                       ; -> 0x04AE6A
+05AC80: 80E1  mov.b r0,@(1,r14)             ; slot: WRITE byte [8E99] = 0
+05AC82: A07F  bra 0x05AD84
+05AC84: 0009  nop
+;   pool 0x05AC86: .word 0x0000
+;   pool 0x05AC88: .long 0x0005CC9A  ROM
+;   pool 0x05AC8A: .word 0xCC9A
+;   pool 0x05AC8C: .long 0xFFFF8E98  RAM
+;   pool 0x05AC8E: .word 0x8E98
+;   pool 0x05AC90: .long 0xFFFF8CA0  RAM
+;   pool 0x05AC92: .word 0x8CA0
+;   pool 0x05AC94: .long 0xFFFF65BC  RAM
+;   pool 0x05AC96: .word 0x65BC
+;   pool 0x05AC98: .long 0xFFFF8EA4  RAM
+;   pool 0x05AC9A: .word 0x8EA4
+;   pool 0x05AC9C: .long 0xFFFF8CAD  RAM
+;   pool 0x05AC9E: .word 0x8CAD
+;   pool 0x05ACA0: .long 0x000BE9A0  ROM
+;   pool 0x05ACA2: .word 0xE9A0
+;   pool 0x05ACA4: .long 0xFFFF366C  RAM
+;   pool 0x05ACA6: .word 0x366C
+;   pool 0x05ACA8: .long 0x000BE980  ROM
+;   pool 0x05ACAA: .word 0xE980
+;   pool 0x05ACAC: .long 0xFFFF366E  RAM
+;   pool 0x05ACAE: .word 0x366E
+;   pool 0x05ACB0: .long 0xFFFF3670  RAM
+;   pool 0x05ACB2: .word 0x3670
+;   pool 0x05ACB4: .long 0x0000317C  ROM
+;   pool 0x05ACB6: .word 0x317C
+;   pool 0x05ACB8: .long 0xFFFF8E9A  RAM
+;   pool 0x05ACBA: .word 0x8E9A
+;   pool 0x05ACBC: .long 0x00003190  ROM
+;   pool 0x05ACBE: .word 0x3190
+;   pool 0x05ACC0: .long 0xFFFF8E9B  RAM
+;   pool 0x05ACC2: .word 0x8E9B
+;   pool 0x05ACC4: .long 0xFFFF65A9  RAM
+;   pool 0x05ACC6: .word 0x65A9
+;   pool 0x05ACC8: .long 0x00022F92  ROM
+;   pool 0x05ACCA: .word 0x2F92
+;   pool 0x05ACCC: .long 0xFFFFB000  RAM
+;   pool 0x05ACCE: .word 0xB000
+;   pool 0x05ACD0: .long 0xFFFF6C4E  RAM
+;   pool 0x05ACD2: .word 0x6C4E
+;   pool 0x05ACD4: .long 0x0009ED44  ROM
+;   pool 0x05ACD6: .word 0xED44
+;   pool 0x05ACD8: .long 0x0005CA42  ROM
+;   pool 0x05ACDA: .word 0xCA42
+;   pool 0x05ACDC: .long 0x0000DCE4  ROM
+;   pool 0x05ACDE: .word 0xDCE4
+;   pool 0x05ACE0: .long 0x000BE554  ROM
+;   pool 0x05ACE2: .word 0xE554
+;   pool 0x05ACE4: .long 0x000C4B04  CAL
+;   pool 0x05ACE6: .word 0x4B04
+;   pool 0x05ACE8: .long 0x0005CA32  ROM
+;   pool 0x05ACEA: .word 0xCA32
+;   pool 0x05ACEC: .long 0x0000FACA  ROM
+;   pool 0x05ACEE: .word 0xFACA
+;   pool 0x05ACF0: .long 0x0000FBA4  ROM
+;   pool 0x05ACF2: .word 0xFBA4
+;   pool 0x05ACF4: .long 0x000D97E4  CAL
+;   pool 0x05ACF6: .word 0x97E4
+;   pool 0x05ACF8: .long 0x0004AE6A  ROM
+;   pool 0x05ACFA: .word 0xAE6A
+05ACFC: 2888  tst r8,r8                     ; T = ([8CAD] == 0)
+05ACFE: 8B08  bf 0x05AD12                   ; [8CAD] still 1 -> no store
+05AD00: D548  mov.l @(0x05AE24),r5          ; = 0xFFFF8E98 RAM
+05AD02: 845D  mov.b @(13,r5),r0             ; r0 = byte [8EA5] = [8CAD] of the previous call
+05AD04: 8801  cmp/eq #1,r0
+05AD06: 8B04  bf 0x05AD12                   ; was not 1 -> no edge
+05AD08: D647  mov.l @(0x05AE28),r6          ; = 0x000BE9A0 ROM
+05AD0A: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = 0x01FE
+05AD0C: E401  mov #1,r4
+05AD0E: D147  mov.l @(0x05AE2C),r1          ; = 0xFFFF366C RAM
+05AD10: 2101  mov.w r0,@r1                  ; WRITE word [366C] = 0x01FE: [8CAD] fell 1 -> 0 with state != 0
+05AD12: D647  mov.l @(0x05AE30),r6          ; = 0x000BE554 ROM
+05AD14: 1F65  mov.l r6,@(20,r15)
+05AD16: DE43  mov.l @(0x05AE24),r14         ; = 0xFFFF8E98 RAM
+05AD18: 85E3  mov.w @(6,r14),r0
+05AD1A: 640D  extu.w r0,r4
+05AD1C: 460B  jsr @r6                       ; -> 0x0BE554
+05AD1E: E501  mov #1,r5
+05AD20: 81E3  mov.w r0,@(6,r14)             ; WRITE word [8E9E] += 1 (saturating)
+05AD22: 85E3  mov.w @(6,r14),r0
+05AD24: 620D  extu.w r0,r2
+05AD26: 9564  mov.w @(0x05ADF2),r5          ; = 0x493E (18750)
+05AD28: 3253  cmp/ge r5,r2                  ; T = (r2 >= r5) = (word [8E9E] >= 18750)
+05AD2A: 8915  bt 0x05AD58                   ; the timeout -> 05AD58
+05AD2C: B074  bsr 0x05AE18                  ; r0 = (word [8E9E] >= 6)
+05AD2E: 0009  nop
+05AD30: 600C  extu.b r0,r0
+05AD32: 8801  cmp/eq #1,r0
+05AD34: 8B26  bf 0x05AD84
+05AD36: 84E2  mov.b @(2,r14),r0
+05AD38: 6503  mov r0,r5
+05AD3A: 84E3  mov.b @(3,r14),r0
+05AD3C: 3500  cmp/eq r0,r5                  ; T = ([8E9A] == [8E9B])
+05AD3E: 8B21  bf 0x05AD84
+05AD40: D538  mov.l @(0x05AE24),r5          ; = 0xFFFF8E98 RAM
+05AD42: 8552  mov.w @(4,r5),r0
+05AD44: D63B  mov.l @(0x05AE34),r6          ; = 0x000D97E8 CAL
+05AD46: 6261  mov.w @r6,r2
+05AD48: 3022  cmp/hs r2,r0                  ; T = (word [8E9C] >= word [0x0D97E8] = 0): always
+05AD4A: 8B1B  bf 0x05AD84
+05AD4C: 84FC  mov.b @(12,r15),r0
+05AD4E: 8801  cmp/eq #1,r0                  ; T = (stopped)
+05AD50: 8B18  bf 0x05AD84
+05AD52: 60BC  extu.b r11,r0
+05AD54: 8801  cmp/eq #1,r0                  ; T = ([6C4E] == 1)
+05AD56: 8B15  bf 0x05AD84
+05AD58: E202  mov #2,r2
+05AD5A: D532  mov.l @(0x05AE24),r5          ; = 0xFFFF8E98 RAM
+05AD5C: 2520  mov.b r2,@r5                  ; WRITE state byte [8E98] = 2
+05AD5E: D632  mov.l @(0x05AE28),r6          ; = 0x000BE9A0 ROM
+05AD60: 460B  jsr @r6                       ; -> 0x0BE9A0 | r0 = 0x01FE
+05AD62: E401  mov #1,r4
+05AD64: D131  mov.l @(0x05AE2C),r1          ; = 0xFFFF366C RAM
+05AD66: D634  mov.l @(0x05AE38),r6          ; = 0x0005AE60 ROM
+05AD68: 460B  jsr @r6                       ; -> 0x05AE60
+05AD6A: 8111  mov.w r0,@(2,r1)              ; slot: WRITE word [366E] = 0x01FE
+05AD6C: D633  mov.l @(0x05AE3C),r6          ; = 0x0005CA42 ROM
+05AD6E: 460B  jsr @r6                       ; -> 0x05CA42
+05AD70: 0009  nop
+05AD72: 609C  extu.b r9,r0
+05AD74: 8801  cmp/eq #1,r0
+05AD76: 8B02  bf 0x05AD7E
+05AD78: D631  mov.l @(0x05AE40),r6          ; = 0x0005CA32 ROM
+05AD7A: 460B  jsr @r6                       ; -> 0x05CA32
+05AD7C: 0009  nop
+05AD7E: D631  mov.l @(0x05AE44),r6          ; = 0x0000FACA ROM
+05AD80: 460B  jsr @r6                       ; -> 0x00FACA | 0x00FACA: the shutdown loop, does not return
+05AD82: 0009  nop
+05AD84: E501  mov #1,r5
+05AD86: DE27  mov.l @(0x05AE24),r14         ; = 0xFFFF8E98 RAM
+05AD88: 85E2  mov.w @(4,r14),r0
+05AD8A: 57F5  mov.l @(20,r15),r7
+05AD8C: 470B  jsr @r7                       ; -> target NOT statically resolved | the saved 0x0BE554: r0 = min(word [8E9C] + 1, 0xFFFF)
+05AD8E: 640D  extu.w r0,r4
+05AD90: 81E2  mov.w r0,@(4,r14)             ; WRITE word [8E9C]
+05AD92: 84F8  mov.b @(8,r15),r0             ; r0 = byte [8CA0]
+05AD94: 8801  cmp/eq #1,r0
+05AD96: 8B08  bf 0x05ADAA
+05AD98: D522  mov.l @(0x05AE24),r5          ; = 0xFFFF8E98 RAM
+05AD9A: 845C  mov.b @(12,r5),r0             ; r0 = byte [8EA4] = [8CA0] of the previous call
+05AD9C: 2008  tst r0,r0
+05AD9E: 8B04  bf 0x05ADAA
+05ADA0: D621  mov.l @(0x05AE28),r6          ; = 0x000BE9A0 ROM
+05ADA2: 460B  jsr @r6                       ; -> 0x0BE9A0
+05ADA4: E400  mov #0,r4
+05ADA6: D121  mov.l @(0x05AE2C),r1          ; = 0xFFFF366C RAM
+05ADA8: 8111  mov.w r0,@(2,r1)              ; WRITE word [366E] = 0x00FF on [8CA0] 0 -> 1
+05ADAA: 50F4  mov.l @(16,r15),r0
+05ADAC: 8801  cmp/eq #1,r0                  ; T = (sel == 1)
+05ADAE: 8B09  bf 0x05ADC4
+05ADB0: D51C  mov.l @(0x05AE24),r5          ; = 0xFFFF8E98 RAM
+05ADB2: 5252  mov.l @(8,r5),r2
+05ADB4: E6FF  mov #-1,r6
+05ADB6: 3262  cmp/hs r6,r2                  ; T = (r2 >= r6) unsigned = (long [8EA0] == 0xFFFFFFFF)
+05ADB8: 8907  bt 0x05ADCA
+05ADBA: DE1A  mov.l @(0x05AE24),r14         ; = 0xFFFF8E98 RAM
+05ADBC: 52E2  mov.l @(8,r14),r2
+05ADBE: 7201  add #1,r2
+05ADC0: A003  bra 0x05ADCA
+05ADC2: 1E22  mov.l r2,@(8,r14)             ; slot: WRITE long [8EA0] += 1
+05ADC4: E200  mov #0,r2
+05ADC6: D517  mov.l @(0x05AE24),r5          ; = 0xFFFF8E98 RAM
+05ADC8: 1522  mov.l r2,@(8,r5)              ; WRITE long [8EA0] = 0 when sel != 1
+05ADCA: 84F8  mov.b @(8,r15),r0
+05ADCC: D515  mov.l @(0x05AE24),r5          ; = 0xFFFF8E98 RAM
+05ADCE: 805C  mov.b r0,@(12,r5)             ; WRITE byte [8EA4] = byte [8CA0]
+05ADD0: 6083  mov r8,r0
+05ADD2: 805D  mov.b r0,@(13,r5)             ; WRITE byte [8EA5] = byte [8CAD]
+05ADD4: 60A3  mov r10,r0
+05ADD6: 805E  mov.b r0,@(14,r5)             ; WRITE byte [8EA6] = byte [65BC]
+05ADD8: D61B  mov.l @(0x05AE48),r6          ; = 0x00003190 ROM
+05ADDA: 460B  jsr @r6                       ; -> 0x003190 | leave
+05ADDC: 54F1  mov.l @(4,r15),r4
+05ADDE: 7F18  add #24,r15
+05ADE0: 4F26  lds.l @r15+,pr
+05ADE2: 6EF6  mov.l @r15+,r14
+05ADE4: 6DF6  mov.l @r15+,r13
+05ADE6: 6CF6  mov.l @r15+,r12
+05ADE8: 6BF6  mov.l @r15+,r11
+05ADEA: 6AF6  mov.l @r15+,r10
+05ADEC: 69F6  mov.l @r15+,r9
+05ADEE: 000B  rts
+05ADF0: 68F6  mov.l @r15+,r8
+;   pool 0x05AE24: .long 0xFFFF8E98  RAM
+;   pool 0x05AE28: .long 0x000BE9A0  ROM
+;   pool 0x05AE2C: .long 0xFFFF366C  RAM
+;   pool 0x05AE30: .long 0x000BE554  ROM
+;   pool 0x05AE34: .long 0x000D97E8  CAL
+;   pool 0x05AE38: .long 0x0005AE60  ROM
+;   pool 0x05AE3C: .long 0x0005CA42  ROM
+;   pool 0x05AE40: .long 0x0005CA32  ROM
+;   pool 0x05AE44: .long 0x0000FACA  ROM
+;   pool 0x05AE48: .long 0x00003190  ROM
+
+======================================================================================================================
+PART 3 -- THE OTHER READERS OF THE THREE BYTES AND OF THE STORED RECORDS
+======================================================================================================================
+==== FUNCTION 0x0567A6 .. 0x0567F6 (40 instructions, 1 caller: 0x05604E at 0x056162), with 0x0563D8 .. 0x056430 (44
+     instructions, caller 0x04907C at 0x04961E) and the store of its result in 0x05604E ====
+CONTRACT   0x0567A6(r4 = byte [65A9], r5 = word [8C9A]):
+             r0 = 1 if (u8 r4 == 0 and u16 r5 > word [0x0D61CA] = 1875)  or  byte [973C] != 0
+                       or  (byte [62A8] == 0 and byte [62A9] == 0 and byte [2170] == 0);   else 0
+           0x05604E stores it in byte [8CA1] (0561F0) and, when it is non-zero, skips its four further tests.
+           0x0563D8:  byte [8CA8] = 1 if byte [8CA1] == 0 and word [8C9C] < word [0x0D61E4] = 446 else 0;
+                      0x00E6E4(0xFFFFF75E, 0x0200, [8CA8]): bit 0x0200 of that on-chip word set when 1, cleared when 0.
+           So the all-zero state of the three bytes that forces [6254] = 1 also holds byte [8CA1] at 1 and that output
+           bit at 0, for the same passes.  What the bit drives is not in the ROM.
+EVIDENCE   0567C2-0567D2: cmp/gt r5,r6 sets T when r6 > r5 ([8C9A] > 1875), only when [65A9] == 0; 0567D4-0567D8
+           (0x029B10 returns 2 when byte [973C] != 0); 0567DA-0567E4 the three bytes; 0561EC-0561F0; 0563E0-0563F8:
+           cmp/hs r2,r6 sets T when [8C9C] >= 446; 05640C-05641E.
+           emulated: pass L -- 0x0567A6 128 cases, no write; 0x0563D8 eight cases with 0x00E6E4 recorded.
+LISTING
+; function 0x0567A6..0x0567F6  40 instructions  rom AE5L600L 20g rev 20.19c.bin
+0567A6: 2FD6  mov.l r13,@-r15
+0567A8: 2FE6  mov.l r14,@-r15
+0567AA: 4F22  sts.l pr,@-r15
+0567AC: 6E43  mov r4,r14                    ; r14 = first argument: byte [65A9]
+0567AE: D240  mov.l @(0x0568B0),r2          ; = 0x00029B10 ROM
+0567B0: 420B  jsr @r2                       ; -> 0x029B10 | 0x029B10: r0 = 2 if byte [973C] != 0 else 0
+0567B2: 6D53  mov r5,r13                    ; slot: r13 = second argument: word [8C9A]
+0567B4: 620C  extu.b r0,r2
+0567B6: D53F  mov.l @(0x0568B4),r5          ; = 0xFFFF62A8 RAM
+0567B8: 6450  mov.b @r5,r4                  ; r4 = byte [62A8]
+0567BA: D53F  mov.l @(0x0568B8),r5          ; = 0xFFFF62A9 RAM
+0567BC: 6150  mov.b @r5,r1                  ; r1 = byte [62A9]
+0567BE: D53F  mov.l @(0x0568BC),r5          ; = 0xFFFF2170 RAM
+0567C0: 6EEC  extu.b r14,r14
+0567C2: 2EE8  tst r14,r14                   ; T = ([65A9] == 0)
+0567C4: 8F06  bf/s 0x0567D4                 ; bit on -> skip the count test
+0567C6: 6750  mov.b @r5,r7                  ; slot: r7 = byte [2170]
+0567C8: D63D  mov.l @(0x0568C0),r6          ; = 0x000D61CA CAL
+0567CA: 6561  mov.w @r6,r5                  ; r5 = word [0x0D61CA] = 1875
+0567CC: 655D  extu.w r5,r5
+0567CE: 66DD  extu.w r13,r6
+0567D0: 3657  cmp/gt r5,r6                  ; T = (r6 > r5) = (word [8C9A] > 1875)
+0567D2: 890A  bt 0x0567EA                   ; -> 1
+0567D4: 6023  mov r2,r0
+0567D6: 8802  cmp/eq #2,r0                  ; T = (byte [973C] != 0)
+0567D8: 8907  bt 0x0567EA                   ; -> 1
+0567DA: 2448  tst r4,r4                     ; T = ([62A8] == 0)
+0567DC: 8B03  bf 0x0567E6                   ; non-zero -> 0
+0567DE: 2118  tst r1,r1                     ; T = ([62A9] == 0)
+0567E0: 8B01  bf 0x0567E6                   ; non-zero -> 0
+0567E2: 2778  tst r7,r7                     ; T = ([2170] == 0)
+0567E4: 8901  bt 0x0567EA                   ; all three zero -> 1
+0567E6: A001  bra 0x0567EC
+0567E8: E200  mov #0,r2                     ; slot: r2 = 0
+0567EA: E201  mov #1,r2                     ; r2 = 1
+0567EC: 6023  mov r2,r0
+0567EE: 4F26  lds.l @r15+,pr
+0567F0: 6EF6  mov.l @r15+,r14
+0567F2: 000B  rts
+0567F4: 6DF6  mov.l @r15+,r13
+;   pool 0x0568B0: .long 0x00029B10  ROM
+;   pool 0x0568B4: .long 0xFFFF62A8  RAM
+;   pool 0x0568B8: .long 0xFFFF62A9  RAM
+;   pool 0x0568BC: .long 0xFFFF2170  RAM
+;   pool 0x0568C0: .long 0x000D61CA  CAL
+; excerpts of 0x05604E: the call of 0x0567A6 and the store of its result
+; excerpt 0x056134..0x056136, 0x05614A..0x05614C, 0x056160..0x05616E, 0x0561EC..0x0561F0 of function 0x05604E..0x056220  178 instructions
+; GBR is set once in this function: 0xFFFF8C98
+056134: D693  mov.l @(0x056384),r6          ; = 0xFFFF65A9 RAM
+056136: 6B60  mov.b @r6,r11                 ; r11 = byte [65A9]
+05614A: C501  mov.w @(2,gbr),r0             ; gbr+2 = 0xFFFF8C9A
+05614C: 6E03  mov r0,r14                    ; r14 = word [8C9A]
+056160: 64BC  extu.b r11,r4
+056162: B320  bsr 0x0567A6                  ; 0x0567A6(r4 = byte [65A9], r5 = word [8C9A])
+056164: 65ED  extu.w r14,r5
+056166: 620C  extu.b r0,r2
+056168: E014  mov #20,r0
+05616A: 2228  tst r2,r2
+05616C: 8F3E  bf/s 0x0561EC                 ; non-zero -> 0561EC, the four further tests are skipped
+05616E: 0F24  mov.b r2,@(r0,r15)            ; slot: frame+20 = the result
+0561EC: E014  mov #20,r0
+0561EE: 00FC  mov.b @(r0,r15),r0
+0561F0: C009  mov.b r0,@(9,gbr)             ; gbr+9 = 0xFFFF8CA1 | WRITE byte [8CA1] = the result of 0x0567A6
+; function 0x0563D8..0x056430  44 instructions  rom AE5L600L 20g rev 20.19c.bin
+0563D8: 2FE6  mov.l r14,@-r15
+0563DA: 4F22  sts.l pr,@-r15
+0563DC: 7FFC  add #-4,r15
+0563DE: D178  mov.l @(0x0565C0),r1          ; = 0xFFFF8C9C RAM
+0563E0: 8415  mov.b @(5,r1),r0              ; r0 = byte [8CA1]
+0563E2: 9E47  mov.w @(0x056474),r14         ; = 0xF75E (-2210) -> 0xFFFFF75E PERIPH | r14 = 0xFFFFF75E, an on-chip word
+0563E4: 2008  tst r0,r0
+0563E6: 8B06  bf 0x0563F6                   ; [8CA1] != 0 -> 0
+0563E8: 6611  mov.w @r1,r6                  ; r6 = word [8C9C]
+0563EA: D576  mov.l @(0x0565C4),r5          ; = 0x000D61E4 CAL
+0563EC: 6251  mov.w @r5,r2                  ; r2 = word [0x0D61E4] = 446
+0563EE: 3622  cmp/hs r2,r6                  ; T = (r6 >= r2) unsigned
+0563F0: 8901  bt 0x0563F6                   ; at or above -> 0
+0563F2: A001  bra 0x0563F8
+0563F4: E001  mov #1,r0
+0563F6: E000  mov #0,r0
+0563F8: 801C  mov.b r0,@(12,r1)             ; WRITE byte [8CA8] = ([8CA1] == 0 and word [8C9C] < 446)
+0563FA: 64F3  mov r15,r4
+0563FC: D272  mov.l @(0x0565C8),r2          ; = 0x000BE81C ROM
+0563FE: E5E0  mov #-32,r5
+056400: 420B  jsr @r2                       ; -> 0x0BE81C
+056402: 655C  extu.b r5,r5
+056404: D16E  mov.l @(0x0565C0),r1          ; = 0xFFFF8C9C RAM
+056406: 841C  mov.b @(12,r1),r0
+056408: 8801  cmp/eq #1,r0                  ; T = ([8CA8] == 1)
+05640A: D270  mov.l @(0x0565CC),r2          ; = 0x0000E6E4 ROM
+05640C: 8F04  bf/s 0x056418
+05640E: 64E3  mov r14,r4
+056410: E601  mov #1,r6
+056412: E502  mov #2,r5
+056414: A003  bra 0x05641E
+056416: 4518  shll8 r5                      ; slot: r5 = 0x0200; r6 = 1: set the bit
+056418: E502  mov #2,r5
+05641A: 4518  shll8 r5
+05641C: E600  mov #0,r6                     ; r6 = 0: clear the bit
+05641E: 420B  jsr @r2                       ; -> 0x00E6E4 | 0x00E6E4(0xFFFFF75E, 0x0200, r6)
+056420: 0009  nop
+056422: D26B  mov.l @(0x0565D0),r2          ; = 0x000BE82C ROM
+056424: 420B  jsr @r2                       ; -> 0x0BE82C
+056426: 64F2  mov.l @r15,r4
+056428: 7F04  add #4,r15
+05642A: 4F26  lds.l @r15+,pr
+05642C: 000B  rts
+05642E: 6EF6  mov.l @r15+,r14
+;   pool 0x056474: .long 0xF75ED25C  const
+;   pool 0x0565C0: .long 0xFFFF8C9C  RAM
+;   pool 0x0565C4: .long 0x000D61E4  CAL
+;   pool 0x0565C8: .long 0x000BE81C  ROM
+;   pool 0x0565CC: .long 0x0000E6E4  ROM
+;   pool 0x0565D0: .long 0x000BE82C  ROM
+
+==== FUNCTION 0x01DC9E .. 0x01DE14 (187 instructions, 1 caller: 0x01D31C at 0x01D39C, after 0x01ED6C in the same pass) ====
+     the reader of records [2150] [2158] [2160] [2168] and the per-pass writer of the records [20F4] / [20FC]
+CONTRACT   S = [2104] + [20EC];   A = [2140] + S;   B = [2148] + S
+           if 0x01DC4A() != 0 (record [20F4] or [20FC] invalid):   record [20F4] = record [20FC] = [0x0C333C] = 10.384
+           else:
+             a = [20F4]; b = [20FC]                                  (kept as they are unless an arm below applies)
+             if byte [A36E] == 1:
+               if   byte [212C] == 0:                       a = b = 10.384
+               elif byte [212E] == 1:                       a = [210C] + A;   b = [2114] + B
+               elif byte [2130] == 1 and byte [366E] == 0:  a = [211C] + A;   b = [2124] + B
+               elif byte [2130] == 1 and byte [366E] == 1 and byte [62A8] == 1 and byte [62A9] == 0
+                    and byte [2174] == 1 and byte [2176] == 1:
+                    [625C] = clamp(([2150] - [2158]) * [0x0C3390] = 1.0, [0x0C3388] = -0.5, [0x0C338C] = 0.5)
+                    [6260] = clamp(([2160] - [2168]) * 1.0, -0.5, 0.5)
+                    a = [211C] + [625C] + A;   b = [2124] + [6260] + B
+             record [20F4] = clamp(a, [0x0C3394] = 9.355, [0x0C3398] = 20.645);   record [20FC] = clamp(b, same)
+           long [6264] = ~(bits of the value handed to record [20F4]), on every path.
+           Bytes [212C], [212E], [2130], [2174], [2176], [366E] are the value bytes of kept pairs.
+MECHANISM  The last arm is the only use of the key-on sample: the stored key-on value minus the value stored by the
+           twin after the last key-off, limited to +-0.5, is one term of the sum that becomes record [20F4].  It needs
+           byte [62A8] == 1 (sample completed in THIS run) and byte [62A9] == 0, so in the forced state, in a run
+           without a sample, and in any pass with the abort byte set, [20F4] is built without that term or left as it
+           is.  "Learned offset" would be a reading: the other terms are kept floats whose writers are not decoded.
+           What [A36E], [212C], [212E], [2130], [210C], [211C], [2140], [2104], [20EC] are is not decoded here.
+EVIDENCE   01DCE6-01DCF8; 01DCFA-01DCFE; 01DD00-01DD10; 01DD12-01DD28; 01DD2A-01DD42; 01DD44-01DD6E the six byte
+           tests; 01DD70-01DD98 and 01DD9A-01DDC6 the two differences; 01DDC8-01DDE6 the two clamps; 01DDEC / 01DDFC.
+           emulated: pass L -- 3,000 random states equal to the model within 2e-6 (208 on the last arm), both records
+           valid afterwards, long [6264] the complement.
+LISTING
+; function 0x01DC9E..0x01DE14  187 instructions  rom AE5L600L 20g rev 20.19c.bin
+01DC9E: 2FC6  mov.l r12,@-r15
+01DCA0: 2FD6  mov.l r13,@-r15
+01DCA2: 2FE6  mov.l r14,@-r15
+01DCA4: 4F22  sts.l pr,@-r15
+01DCA6: FFCB  fmov.s fr12,@-r15
+01DCA8: FFDB  fmov.s fr13,@-r15
+01DCAA: FFEB  fmov.s fr14,@-r15
+01DCAC: FFFB  fmov.s fr15,@-r15
+01DCAE: 7FF8  add #-8,r15
+01DCB0: D260  mov.l @(0x01DE34),r2          ; = 0xFFFF211C RAM
+01DCB2: FD28  fmov.s @r2,fr13               ; fr13 = [211C]
+01DCB4: D260  mov.l @(0x01DE38),r2          ; = 0xFFFF2124 RAM
+01DCB6: F828  fmov.s @r2,fr8
+01DCB8: E004  mov #4,r0
+01DCBA: FF87  fmov.s fr8,@(r0,r15)          ; frame+4 = [2124]
+01DCBC: D65F  mov.l @(0x01DE3C),r6          ; = 0xFFFFA36E RAM
+01DCBE: 6E60  mov.b @r6,r14                 ; r14 = byte [A36E]
+01DCC0: D65F  mov.l @(0x01DE40),r6          ; = 0xFFFF366E RAM
+01DCC2: 6C60  mov.b @r6,r12                 ; r12 = byte [366E], the value byte of pair [366E]
+01DCC4: D65F  mov.l @(0x01DE44),r6          ; = 0xFFFF2130 RAM
+01DCC6: 6D60  mov.b @r6,r13                 ; r13 = byte [2130]
+01DCC8: D256  mov.l @(0x01DE24),r2          ; = 0xFFFF20FC RAM
+01DCCA: E0F8  mov #-8,r0
+01DCCC: F826  fmov.s @(r0,r2),fr8
+01DCCE: FF8A  fmov.s fr8,@r15               ; frame+0 = a = [20F4]
+01DCD0: FE28  fmov.s @r2,fr14               ; fr14 = b = [20FC]
+01DCD2: D25D  mov.l @(0x01DE48),r2          ; = 0xFFFF2104 RAM
+01DCD4: F928  fmov.s @r2,fr9
+01DCD6: D25D  mov.l @(0x01DE4C),r2          ; = 0xFFFF20EC RAM
+01DCD8: F628  fmov.s @r2,fr6
+01DCDA: F960  fadd fr6,fr9                  ; fr9 = S = [2104] + [20EC]
+01DCDC: D25C  mov.l @(0x01DE50),r2          ; = 0xFFFF2140 RAM
+01DCDE: FF28  fmov.s @r2,fr15
+01DCE0: FF90  fadd fr9,fr15                 ; fr15 = A = [2140] + S
+01DCE2: D25C  mov.l @(0x01DE54),r2          ; = 0xFFFF2148 RAM
+01DCE4: FC28  fmov.s @r2,fr12
+01DCE6: BFB0  bsr 0x01DC4A                  ; 0x01DC4A: r0 = 1 if record [20F4] or [20FC] is invalid
+01DCE8: FC90  fadd fr9,fr12                 ; slot: fr12 = B = [2148] + S
+01DCEA: 620C  extu.b r0,r2
+01DCEC: 2228  tst r2,r2
+01DCEE: 8904  bt 0x01DCFA                   ; both valid -> 01DCFA
+01DCF0: D24B  mov.l @(0x01DE20),r2          ; = 0x000C333C CAL
+01DCF2: F828  fmov.s @r2,fr8
+01DCF4: FF8A  fmov.s fr8,@r15               ; a = 10.384
+01DCF6: A077  bra 0x01DDE8
+01DCF8: FE28  fmov.s @r2,fr14               ; slot: b = 10.384
+01DCFA: 60EC  extu.b r14,r0
+01DCFC: 8801  cmp/eq #1,r0                  ; T = ([A36E] == 1)
+01DCFE: 8B63  bf 0x01DDC8                   ; not 1 -> keep a and b
+01DD00: D655  mov.l @(0x01DE58),r6          ; = 0xFFFF212C RAM
+01DD02: 6260  mov.b @r6,r2
+01DD04: 2228  tst r2,r2                     ; T = ([212C] == 0)
+01DD06: 8B04  bf 0x01DD12
+01DD08: D245  mov.l @(0x01DE20),r2          ; = 0x000C333C CAL
+01DD0A: F828  fmov.s @r2,fr8
+01DD0C: FF8A  fmov.s fr8,@r15               ; a = 10.384
+01DD0E: A05B  bra 0x01DDC8
+01DD10: FE28  fmov.s @r2,fr14               ; slot: b = 10.384
+01DD12: D652  mov.l @(0x01DE5C),r6          ; = 0xFFFF212E RAM
+01DD14: 6060  mov.b @r6,r0
+01DD16: 8801  cmp/eq #1,r0                  ; T = ([212E] == 1)
+01DD18: 8B07  bf 0x01DD2A
+01DD1A: D251  mov.l @(0x01DE60),r2          ; = 0xFFFF210C RAM
+01DD1C: F928  fmov.s @r2,fr9
+01DD1E: F9F0  fadd fr15,fr9
+01DD20: FF9A  fmov.s fr9,@r15               ; a = [210C] + A
+01DD22: D250  mov.l @(0x01DE64),r2          ; = 0xFFFF2114 RAM
+01DD24: FE28  fmov.s @r2,fr14
+01DD26: A04F  bra 0x01DDC8
+01DD28: FEC0  fadd fr12,fr14                ; slot: b = [2114] + B
+01DD2A: 62DC  extu.b r13,r2
+01DD2C: 6023  mov r2,r0
+01DD2E: 8801  cmp/eq #1,r0                  ; T = ([2130] == 1)
+01DD30: 8B08  bf 0x01DD44
+01DD32: 2CC8  tst r12,r12                   ; T = ([366E] == 0)
+01DD34: 8B06  bf 0x01DD44
+01DD36: FDF0  fadd fr15,fr13
+01DD38: FFDA  fmov.s fr13,@r15              ; a = [211C] + A
+01DD3A: E004  mov #4,r0
+01DD3C: FEF6  fmov.s @(r0,r15),fr14
+01DD3E: FEC0  fadd fr12,fr14                ; b = [2124] + B
+01DD40: A042  bra 0x01DDC8
+01DD42: F7EC  fmov fr14,fr7
+01DD44: 6023  mov r2,r0
+01DD46: 8801  cmp/eq #1,r0                  ; T = ([2130] == 1)
+01DD48: 8B3E  bf 0x01DDC8
+01DD4A: 60CC  extu.b r12,r0
+01DD4C: 8801  cmp/eq #1,r0                  ; T = ([366E] == 1)
+01DD4E: 8B3B  bf 0x01DDC8
+01DD50: D645  mov.l @(0x01DE68),r6          ; = 0xFFFF62A8 RAM
+01DD52: 6060  mov.b @r6,r0
+01DD54: 8801  cmp/eq #1,r0                  ; T = ([62A8] == 1): the key-on sample was completed in this run
+01DD56: 8B37  bf 0x01DDC8
+01DD58: D644  mov.l @(0x01DE6C),r6          ; = 0xFFFF62A9 RAM
+01DD5A: 6260  mov.b @r6,r2
+01DD5C: 2228  tst r2,r2                     ; T = ([62A9] == 0)
+01DD5E: 8B33  bf 0x01DDC8
+01DD60: D643  mov.l @(0x01DE70),r6          ; = 0xFFFF2174 RAM
+01DD62: 6060  mov.b @r6,r0
+01DD64: 8801  cmp/eq #1,r0                  ; T = ([2174] == 1)
+01DD66: 8B2F  bf 0x01DDC8
+01DD68: D642  mov.l @(0x01DE74),r6          ; = 0xFFFF2176 RAM
+01DD6A: 6060  mov.b @r6,r0
+01DD6C: 8801  cmp/eq #1,r0                  ; T = ([2176] == 1)
+01DD6E: 8B2B  bf 0x01DDC8
+01DD70: D241  mov.l @(0x01DE78),r2          ; = 0xFFFF2150 RAM
+01DD72: F428  fmov.s @r2,fr4                ; fr4 = [2150]
+01DD74: D241  mov.l @(0x01DE7C),r2          ; = 0xFFFF2158 RAM
+01DD76: F828  fmov.s @r2,fr8
+01DD78: F481  fsub fr8,fr4                  ; fr4 = [2150] - [2158]
+01DD7A: D141  mov.l @(0x01DE80),r1          ; = 0x000C3390 CAL
+01DD7C: F818  fmov.s @r1,fr8
+01DD7E: F482  fmul fr8,fr4                  ; times [0x0C3390] = 1.0
+01DD80: D240  mov.l @(0x01DE84),r2          ; = 0x000BE56C ROM
+01DD82: D441  mov.l @(0x01DE88),r4          ; = 0x000C338C CAL
+01DD84: F648  fmov.s @r4,fr6
+01DD86: D641  mov.l @(0x01DE8C),r6          ; = 0x000C3388 CAL
+01DD88: 420B  jsr @r2                       ; -> 0x0BE56C | fr0 = clamp(that, -0.5, 0.5)
+01DD8A: F568  fmov.s @r6,fr5
+01DD8C: D522  mov.l @(0x01DE18),r5          ; = 0xFFFF6264 RAM
+01DD8E: E0F8  mov #-8,r0
+01DD90: F507  fmov.s fr0,@(r0,r5)           ; WRITE [625C] = the clamped difference
+01DD92: F956  fmov.s @(r0,r5),fr9
+01DD94: FD90  fadd fr9,fr13
+01DD96: FDF0  fadd fr15,fr13
+01DD98: FFDA  fmov.s fr13,@r15              ; a = [211C] + [625C] + A
+01DD9A: D23D  mov.l @(0x01DE90),r2          ; = 0xFFFF2160 RAM
+01DD9C: F428  fmov.s @r2,fr4
+01DD9E: D23D  mov.l @(0x01DE94),r2          ; = 0xFFFF2168 RAM
+01DDA0: F828  fmov.s @r2,fr8
+01DDA2: F481  fsub fr8,fr4                  ; fr4 = [2160] - [2168]
+01DDA4: D136  mov.l @(0x01DE80),r1          ; = 0x000C3390 CAL
+01DDA6: F818  fmov.s @r1,fr8
+01DDA8: F482  fmul fr8,fr4
+01DDAA: D236  mov.l @(0x01DE84),r2          ; = 0x000BE56C ROM
+01DDAC: D436  mov.l @(0x01DE88),r4          ; = 0x000C338C CAL
+01DDAE: F648  fmov.s @r4,fr6
+01DDB0: D636  mov.l @(0x01DE8C),r6          ; = 0x000C3388 CAL
+01DDB2: 420B  jsr @r2                       ; -> 0x0BE56C | fr0 = clamp(that * 1.0, -0.5, 0.5)
+01DDB4: F568  fmov.s @r6,fr5
+01DDB6: D518  mov.l @(0x01DE18),r5          ; = 0xFFFF6264 RAM
+01DDB8: E0FC  mov #-4,r0
+01DDBA: F507  fmov.s fr0,@(r0,r5)           ; WRITE [6260]
+01DDBC: E004  mov #4,r0
+01DDBE: FEF6  fmov.s @(r0,r15),fr14
+01DDC0: E0FC  mov #-4,r0
+01DDC2: F956  fmov.s @(r0,r5),fr9
+01DDC4: FE90  fadd fr9,fr14
+01DDC6: FEC0  fadd fr12,fr14                ; b = [2124] + [6260] + B
+01DDC8: D22E  mov.l @(0x01DE84),r2          ; = 0x000BE56C ROM
+01DDCA: F4F8  fmov.s @r15,fr4
+01DDCC: D532  mov.l @(0x01DE98),r5          ; = 0x000C3398 CAL
+01DDCE: F658  fmov.s @r5,fr6
+01DDD0: D632  mov.l @(0x01DE9C),r6          ; = 0x000C3394 CAL
+01DDD2: 420B  jsr @r2                       ; -> 0x0BE56C | fr0 = clamp(a, 9.355, 20.645)
+01DDD4: F568  fmov.s @r6,fr5
+01DDD6: FF0A  fmov.s fr0,@r15
+01DDD8: F4EC  fmov fr14,fr4
+01DDDA: D22A  mov.l @(0x01DE84),r2          ; = 0x000BE56C ROM
+01DDDC: D52E  mov.l @(0x01DE98),r5          ; = 0x000C3398 CAL
+01DDDE: F658  fmov.s @r5,fr6
+01DDE0: D62E  mov.l @(0x01DE9C),r6          ; = 0x000C3394 CAL
+01DDE2: 420B  jsr @r2                       ; -> 0x0BE56C | fr0 = clamp(b, 9.355, 20.645)
+01DDE4: F568  fmov.s @r6,fr5
+01DDE6: FE0C  fmov fr0,fr14
+01DDE8: D40A  mov.l @(0x01DE14),r4          ; = 0xFFFF20F4 RAM
+01DDEA: D50C  mov.l @(0x01DE1C),r5          ; = 0x000BDBCC ROM
+01DDEC: 450B  jsr @r5                       ; -> 0x0BDBCC | record [20F4] = a -- the subtrahend of [62DC] = max([44B4] - [20F4], 0.0)
+01DDEE: F4F8  fmov.s @r15,fr4
+01DDF0: 62F2  mov.l @r15,r2
+01DDF2: 6627  not r2,r6
+01DDF4: D508  mov.l @(0x01DE18),r5          ; = 0xFFFF6264 RAM
+01DDF6: 2562  mov.l r6,@r5                  ; WRITE long [6264] = ~bits of [20F4]
+01DDF8: D40A  mov.l @(0x01DE24),r4          ; = 0xFFFF20FC RAM
+01DDFA: D508  mov.l @(0x01DE1C),r5          ; = 0x000BDBCC ROM
+01DDFC: 450B  jsr @r5                       ; -> 0x0BDBCC | record [20FC] = b
+01DDFE: F4EC  fmov fr14,fr4
+01DE00: 7F08  add #8,r15
+01DE02: FFF9  fmov.s @r15+,fr15
+01DE04: FEF9  fmov.s @r15+,fr14
+01DE06: FDF9  fmov.s @r15+,fr13
+01DE08: FCF9  fmov.s @r15+,fr12
+01DE0A: 4F26  lds.l @r15+,pr
+01DE0C: 6EF6  mov.l @r15+,r14
+01DE0E: 6DF6  mov.l @r15+,r13
+01DE10: 000B  rts
+01DE12: 6CF6  mov.l @r15+,r12
+;   pool 0x01DE14: .long 0xFFFF20F4  RAM
+;   pool 0x01DE18: .long 0xFFFF6264  RAM
+;   pool 0x01DE1C: .long 0x000BDBCC  ROM
+;   pool 0x01DE20: .long 0x000C333C  CAL
+;   pool 0x01DE24: .long 0xFFFF20FC  RAM
+;   pool 0x01DE34: .long 0xFFFF211C  RAM
+;   pool 0x01DE38: .long 0xFFFF2124  RAM
+;   pool 0x01DE3C: .long 0xFFFFA36E  RAM
+;   pool 0x01DE40: .long 0xFFFF366E  RAM
+;   pool 0x01DE44: .long 0xFFFF2130  RAM
+;   pool 0x01DE48: .long 0xFFFF2104  RAM
+;   pool 0x01DE4C: .long 0xFFFF20EC  RAM
+;   pool 0x01DE50: .long 0xFFFF2140  RAM
+;   pool 0x01DE54: .long 0xFFFF2148  RAM
+;   pool 0x01DE58: .long 0xFFFF212C  RAM
+;   pool 0x01DE5C: .long 0xFFFF212E  RAM
+;   pool 0x01DE60: .long 0xFFFF210C  RAM
+;   pool 0x01DE64: .long 0xFFFF2114  RAM
+;   pool 0x01DE68: .long 0xFFFF62A8  RAM
+;   pool 0x01DE6C: .long 0xFFFF62A9  RAM
+;   pool 0x01DE70: .long 0xFFFF2174  RAM
+;   pool 0x01DE74: .long 0xFFFF2176  RAM
+;   pool 0x01DE78: .long 0xFFFF2150  RAM
+;   pool 0x01DE7C: .long 0xFFFF2158  RAM
+;   pool 0x01DE80: .long 0x000C3390  CAL
+;   pool 0x01DE84: .long 0x000BE56C  ROM
+;   pool 0x01DE88: .long 0x000C338C  CAL
+;   pool 0x01DE8C: .long 0x000C3388  CAL
+;   pool 0x01DE90: .long 0xFFFF2160  RAM
+;   pool 0x01DE94: .long 0xFFFF2168  RAM
+;   pool 0x01DE98: .long 0x000C3398  CAL
+;   pool 0x01DE9C: .long 0x000C3394  CAL
+
+======================================================================================================================
+PART 4 -- THE OVERRIDE BIT [6252], THE PLATE VALUE [62DC], AND WHY TASK 8 DOES NOT RUN INSIDE A TASK-9 PASS
+======================================================================================================================
+==== FUNCTION 0x01DA98 .. 0x01DAAE (11 instructions, 1 caller: 0x01D26A at 0x01D280 <- the init 0x047C40), with the lines
+     of 0x01DAAE (152 instructions, the last call of 0x01D31C) that set and clear byte [6252], and the first three
+     instructions of the init 0x04F26C (32 instructions, caller 0x047C40 at 0x048194) ====
+CONTRACT   0x01DA98:  bytes [6252] = [6253] = [6254] = [6255] = [6259] = 1;  word [6250] = word [0x0C3078] = 3.
+                      No input and no condition: the same on every start.
+           0x01DAAE, the lines listed (the whole contract is tipin_enrichment_trace.txt, CONTEXT: byte [6254]; these
+           lines were re-read here from a blind dump), with LO = [8798] + [0x0C32D4] = 0.97, HI = LO + [0x0C32D8] = 0.1221:
+             [6256] = 0 if NOT([62DC] > LO);  1 if [62DC] > HI;  else kept
+             if byte [844E] == 0:                                      [6258] = 1     (no store of 0; 0 after a reset)
+             if [62A8] == 0 and [62A9] == 0 and byte [2170] == 0:      [6252] = 1     (the forced state)
+             elif ([6256] == 0 and [6257] == 1) or [6258] == 1:        [6252] = 0
+             else:                                                     [6252] left as it is
+             (at the end of the function [6257] = [6256])
+           0x04F26C, first three instructions:  byte [844E] = 1.
+MECHANISM  Byte [6252] has three stores: 1 by the init, 1 in every pass of the forced state, 0 by the clear test.
+           So after ANY start it is 1, forced state or not, and outside the forced state it can only go to 0 -- which
+           needs [6258] (a pass that read [844E] == 0) or the fall of [6256].  The [6258] latch stands BEFORE the
+           three-byte test: a pass of the forced state that reads [844E] == 0 latches it, and the bit then falls in the
+           first pass in which the three bytes are not all zero.  [844E] starts at 1 only because the init stores it;
+           from the zero fill alone it would be 0 and the bit would fall with the end of the forced state.
+EVIDENCE   01DA9C..01DAAC (five byte stores of r0 = 1 and the word store).  01DAF6: fcmp/gt fr9,fr15 sets T when fr15 >
+           fr9 ([62DC] > LO); 01DB04: fcmp/gt fr14,fr15 sets T when fr15 > fr14 ([62DC] > HI).  01DB10 tst / 01DB12 bf /
+           01DB18.  01DB1A..01DB2C the three tst and the store of 1; 01DB30..01DB44 the clear.  04F270.
+           emulated: pass M -- the exact write set of 0x01DA98; with the whole of 0x01D31C real: (a) normal start, no
+           request: forced state in passes 1..8, [6252] = [6254] = 1 in all 14 passes; (b) a start that kept byte
+           [2170] = 1: no forced state, [6252] = 1 until the pass that reads [844E] == 0 (1 1 1 0 0 ..), still 1 after
+           12 passes with [844E] held at 1; (d) [844E] == 0 before pass 5 only: [6258] = 1 from pass 5, [6252] = 0 from
+           pass 9; the same start without 0x04F26C: [6258] = 1 in pass 1, [6252] = 0 from pass 9 with no request.
+           Callers (census and call sites): 0x01DA98 <- 0x01D26A (01D280) <- 0x047C40 (047DF4); 0x04F26C <- 0x047C40 (048194).
+LISTING
+; function 0x01DA98..0x01DAAE  11 instructions  rom AE5L600L 20g rev 20.19c.bin
+01DA98: E001  mov #1,r0                     ; r0 = 1
+01DA9A: D551  mov.l @(0x01DBE0),r5          ; = 0xFFFF6250 RAM
+01DA9C: 8052  mov.b r0,@(2,r5)              ; WRITE byte [6252] = 1: the override bit is ON after every init, whatever the three bytes are
+01DA9E: 8053  mov.b r0,@(3,r5)              ; WRITE byte [6253] = 1
+01DAA0: 8059  mov.b r0,@(9,r5)              ; WRITE byte [6259] = 1
+01DAA2: 8055  mov.b r0,@(5,r5)              ; WRITE byte [6255] = 1
+01DAA4: 8054  mov.b r0,@(4,r5)              ; WRITE byte [6254] = 1
+01DAA6: D64F  mov.l @(0x01DBE4),r6          ; = 0x000C3078 CAL
+01DAA8: 6261  mov.w @r6,r2                  ; r2 = word [0x0C3078] = 3
+01DAAA: 000B  rts
+01DAAC: 2521  mov.w r2,@r5                  ; slot: WRITE word [6250] = 3
+;   pool 0x01DBE0: .long 0xFFFF6250  RAM
+;   pool 0x01DBE4: .long 0x000C3078  CAL
+; excerpt 0x01DAF6..0x01DB44 of function 0x01DAAE..0x01DBDE  152 instructions
+01DAF6: FF95  fcmp/gt fr9,fr15              ; T = (fr15 > fr9) = ([62DC] > LO); fr9 = [8798] + [0x0C32D4]
+01DAF8: 8D04  bt/s 0x01DB04                 ; above LO -> 01DB04
+01DAFA: FE60  fadd fr6,fr14                 ; slot: fr14 = HI = [8798] + [0x0C32D4] + [0x0C32D8]
+01DAFC: E000  mov #0,r0
+01DAFE: D738  mov.l @(0x01DBE0),r7          ; = 0xFFFF6250 RAM
+01DB00: A005  bra 0x01DB0E
+01DB02: 8076  mov.b r0,@(6,r7)              ; slot: WRITE byte [6256] = 0 when NOT([62DC] > LO)
+01DB04: FFE5  fcmp/gt fr14,fr15             ; T = (fr15 > fr14) = ([62DC] > HI)
+01DB06: 8B02  bf 0x01DB0E                   ; between LO and HI -> [6256] kept
+01DB08: E001  mov #1,r0
+01DB0A: D735  mov.l @(0x01DBE0),r7          ; = 0xFFFF6250 RAM
+01DB0C: 8076  mov.b r0,@(6,r7)              ; WRITE byte [6256] = 1 when [62DC] > HI
+01DB0E: 65EC  extu.b r14,r5                 ; r5 = u8 [844E] (read at 01DAD8, the value 0x04F2CC stored in the pass before)
+01DB10: 2558  tst r5,r5                     ; T = ([844E] == 0)
+01DB12: 8B02  bf 0x01DB1A                   ; non-zero -> no latch
+01DB14: E001  mov #1,r0
+01DB16: D732  mov.l @(0x01DBE0),r7          ; = 0xFFFF6250 RAM
+01DB18: 8078  mov.b r0,@(8,r7)              ; WRITE byte [6258] = 1 in ANY pass with [844E] == 0 -- before the three-byte test below
+01DB1A: 2DD8  tst r13,r13                   ; T = ([62A8] == 0)
+01DB1C: 8B07  bf 0x01DB2E                   ; non-zero -> 01DB2E
+01DB1E: 2CC8  tst r12,r12                   ; T = ([62A9] == 0)
+01DB20: 8B05  bf 0x01DB2E
+01DB22: 2BB8  tst r11,r11                   ; T = (byte [2170] == 0)
+01DB24: 8B03  bf 0x01DB2E                   ; non-zero -> 01DB2E
+01DB26: E001  mov #1,r0
+01DB28: D72D  mov.l @(0x01DBE0),r7          ; = 0xFFFF6250 RAM
+01DB2A: A00C  bra 0x01DB46
+01DB2C: 8072  mov.b r0,@(2,r7)              ; slot: WRITE byte [6252] = 1: the forced state (all three zero)
+01DB2E: D72C  mov.l @(0x01DBE0),r7          ; = 0xFFFF6250 RAM
+01DB30: 8476  mov.b @(6,r7),r0              ; not all zero: [6252] is NOT set here -- it keeps its value, 1 from the init on.  r0 = byte [6256]
+01DB32: 2008  tst r0,r0
+01DB34: 8B02  bf 0x01DB3C                   ; [6256] != 0 -> 01DB3C
+01DB36: 8477  mov.b @(7,r7),r0              ; r0 = byte [6257] = [6256] of the previous call
+01DB38: 8801  cmp/eq #1,r0
+01DB3A: 8902  bt 0x01DB42                   ; [6256] fell 1 -> 0 -> clear
+01DB3C: 8478  mov.b @(8,r7),r0              ; r0 = byte [6258]
+01DB3E: 8801  cmp/eq #1,r0                  ; T = ([6258] == 1)
+01DB40: 8B01  bf 0x01DB46                   ; not latched -> [6252] left as it is
+01DB42: E000  mov #0,r0
+01DB44: 8072  mov.b r0,@(2,r7)              ; WRITE byte [6252] = 0
+; excerpt 0x04F26C..0x04F270 of function 0x04F26C..0x04F2AC  32 instructions
+04F26C: E201  mov #1,r2
+04F26E: D614  mov.l @(0x04F2C0),r6          ; = 0xFFFF844E RAM
+04F270: 2620  mov.b r2,@r6                  ; WRITE byte [844E] = 1 (init): "target not above zero" until 0x04F2CC first runs
+
+==== FUNCTIONS 0x01F478 .. 0x01F492 (13 instructions) and 0x01F4AE .. 0x01F4E0 (25 instructions), both called by
+     0x01D31C in every pass (its 13th and 14th calls): where record [20F4] is used ====
+CONTRACT   0x01F478:  [62D4] = max([44B4] - [20F4], 0.0)
+           0x01F4AE:  [62DC] = [62D4] if byte [972C] == 0 and byte [972D] == 0;  else [0x0C32D0] = 7.0
+           (the contracts of tipin_enrichment_trace.txt, re-read from a blind dump.  The first version of this file
+           wrote "[62DC] = max([44B4] - [20F4], 0.0)", which leaves out the cell [62D4] and the 7.0 substitute, and
+           called [20F4] a "learned zero offset".)
+MECHANISM  [20F4] is used here as a subtrahend and nothing else.  Its writers: 0x01DC9E in every pass (PART 3: the
+           sum of kept terms, or 10.384, bounded 9.355..20.645) and 0x01DC28 inside 0x01D1FC (10.384).  Nothing in
+           these bytes says the value is learned: that depends on how the terms of 0x01DC9E are produced (N7).
+EVIDENCE   01F482 fsub; 01F486 / 01F488: 0x0BE960 = max(fr4, fr5) with fr5 = 0.0 (helpers_arith_trace.txt); 01F490.
+           01F4C0..01F4C8: either helper result non-zero -> 01F4D2, the constant; 01F4D0 reads [62DC - 8] = [62D4];
+           01F4DE.  0x029AB0 / 0x029AC0 return 2 when byte [972C] / [972D] is non-zero (contract of 0x01EF06 above).
+           emulated: pass H ([20F4] = 10.384 after 0x01D1FC); pass M runs both inside the whole 0x01D31C.
+LISTING
+; function 0x01F478..0x01F492  13 instructions  rom AE5L600L 20g rev 20.19c.bin
+01F478: 4F22  sts.l pr,@-r15
+01F47A: D26B  mov.l @(0x01F628),r2          ; = 0xFFFF44B4 RAM
+01F47C: F428  fmov.s @r2,fr4                ; fr4 = [44B4]
+01F47E: D27A  mov.l @(0x01F668),r2          ; = 0xFFFF20F4 RAM
+01F480: F828  fmov.s @r2,fr8                ; fr8 = record [20F4] (the float)
+01F482: F481  fsub fr8,fr4                  ; fr4 = [44B4] - [20F4]
+01F484: D279  mov.l @(0x01F66C),r2          ; = 0x000BE960 ROM
+01F486: 420B  jsr @r2                       ; -> 0x0BE960 | fr0 = max(fr4, fr5)
+01F488: F58D  fldi0 fr5                     ; slot: fr5 = 0.0
+01F48A: D279  mov.l @(0x01F670),r2          ; = 0xFFFF62D4 RAM
+01F48C: 4F26  lds.l @r15+,pr
+01F48E: 000B  rts
+01F490: F20A  fmov.s fr0,@r2                ; slot: WRITE [62D4] = max([44B4] - [20F4], 0.0)
+;   pool 0x01F628: .long 0xFFFF44B4  RAM
+;   pool 0x01F668: .long 0xFFFF20F4  RAM
+;   pool 0x01F66C: .long 0x000BE960  ROM
+;   pool 0x01F670: .long 0xFFFF62D4  RAM
+; function 0x01F4AE..0x01F4E0  25 instructions  rom AE5L600L 20g rev 20.19c.bin
+01F4AE: 4F22  sts.l pr,@-r15
+01F4B0: 7FFC  add #-4,r15
+01F4B2: D268  mov.l @(0x01F654),r2          ; = 0x00029AB0 ROM
+01F4B4: 420B  jsr @r2                       ; -> 0x029AB0 | r0 = 2 if byte [972C] != 0 else 0
+01F4B6: 0009  nop
+01F4B8: D667  mov.l @(0x01F658),r6          ; = 0x00029AC0 ROM
+01F4BA: 460B  jsr @r6                       ; -> 0x029AC0 | r0 = 2 if byte [972D] != 0 else 0
+01F4BC: 2F00  mov.b r0,@r15                 ; slot: @r15 = the first result
+01F4BE: 62F0  mov.b @r15,r2
+01F4C0: 2228  tst r2,r2                     ; T = (first result == 0)
+01F4C2: 8F06  bf/s 0x01F4D2                 ; [972C] != 0 -> the constant
+01F4C4: 660C  extu.b r0,r6                  ; slot: r6 = the second result
+01F4C6: 2668  tst r6,r6
+01F4C8: 8B03  bf 0x01F4D2                   ; [972D] != 0 -> the constant
+01F4CA: D26C  mov.l @(0x01F67C),r2          ; = 0xFFFF62DC RAM
+01F4CC: E0F8  mov #-8,r0
+01F4CE: A003  bra 0x01F4D8
+01F4D0: F826  fmov.s @(r0,r2),fr8           ; slot: fr8 = [62DC - 8] = [62D4]
+01F4D2: D26B  mov.l @(0x01F680),r2          ; = 0x000C32D0 CAL
+01F4D4: F828  fmov.s @r2,fr8                ; fr8 = [0x0C32D0] = 7.0
+01F4D6: D269  mov.l @(0x01F67C),r2          ; = 0xFFFF62DC RAM
+01F4D8: 7F04  add #4,r15
+01F4DA: 4F26  lds.l @r15+,pr
+01F4DC: 000B  rts
+01F4DE: F28A  fmov.s fr8,@r2                ; slot: WRITE [62DC] = [62D4], or 7.0 while byte [972C] or [972D] is non-zero
+;   pool 0x01F654: .long 0x00029AB0  ROM
+;   pool 0x01F658: .long 0x00029AC0  ROM
+;   pool 0x01F67C: .long 0xFFFF62DC  RAM
+;   pool 0x01F680: .long 0x000C32D0  CAL
+
+==== EXCERPTS: the kernel rule for two tasks of one ring index (0x003206, interrupt exit 0x002BD4) and task 8's
+     body 0x00E3B2 -- why byte [65A9] does not change between call 13 and call 148 of a task-9 pass ====
+CONTRACT   (bytes here; the full contracts are rtos_core_trace.txt ESTABLISHED 13, 24, 25, 28 and startup_order_trace.txt
+           K1..K4, D4 -- both verified)
+           ROM task records 0x003F84 + 16 * id, byte +2 = ring index, long +8 = entry:
+;            id 8   0x004004:  04 00 02 00  FFFF1208  0000E3B2  02 ..     index 2, entry 0x00E3B2
+;            id 9   0x004014:  04 00 02 00  FFFF1210  0000E448  02 ..     index 2, entry 0x00E448 (-> 0x04907C)
+           0x003206(KCB, id, index):  ring of that index NOT empty -> the id is appended, return 0.
+                                      ring empty -> the id is queued; if index > byte [KCB+0] (signed): byte [KCB+0] =
+                                      index, word [KCB+6] ("next") = id, return 1; else return 0.
+           Interrupt exit 0x002BD4:   preempts only when byte [KCB+0] > byte +1 of the running task's record (unsigned).
+           Task 8 (activated by event 1, every 4 ticks) calls 0x00CFB0 and later 0x048E16 -> 0x02273A -> 0x022760 ->
+           0x022CB6, then ends through 0x0035A4.  0x022CB6 has no other route: census callers 0x022760 <- 0x02272C <-
+           0x047C40 (the init) and <- 0x02273A <- 0x048E16 <- 0x00E3B2.
+MECHANISM  While task 9 is ready or running its id is on ring 2, so an activation of task 8 finds that ring not empty:
+           it is appended behind 9, no switch is marked, and at an interrupt exit the top index (2, unless a task of
+           index 3 or 4 is ready) is not above task 9's own.  Tasks of one index run in the order queued
+           (startup_order_trace.txt D4: 8, 9, 8, 9 on the real kernel).  So the two stores found for [65A9] execute
+           between task-9 passes, never between call 13 and call 148 of one pass.  A task of index 3 or 4, or an
+           interrupt handler, CAN run inside a pass; no store into [65A9] was found in any (find_writers: 022CD6 and
+           022CE2 only) -- a lower bound, N11.
+EVIDENCE   003214 cmp/eq #-1,r0 / 003216 bf 0x003252 (not empty -> append, 00326E r0 = 0).  003244: cmp/gt r2,r6 sets T
+           when r6 > r2 (index > top index, signed); 003246 bf -> return 0.  002C2E: cmp/hi r1,r0 sets T when r0 > r1
+           unsigned (top index > the running task's); 002C30 bt -> preempt.  00E3BC, 00E3DA, 00E3E0.
+           emulated: pass M (g) -- 0x0031B0, then 0x003206(id 9, index 2) -> r0 = 1, next = 9; 0x003206(id 8, index 2) ->
+           r0 = 0, next still 9; 0x003206(id 7, index 3) -> r0 = 1, next = 7.  The interrupt exit and the ring order
+           are NOT re-emulated here (the emulator refuses SR writes); they are taken from the two verified traces.
+LISTING
+; excerpt 0x003210..0x003216, 0x003242..0x003250, 0x00326E..0x003272 of function 0x003206..0x003274  55 instructions
+003210: 5711  mov.l @(4,r1),r7              ; r7 = long +4 of the ring entry of this index: its head / tail words
+003212: 6071  mov.w @r7,r0                  ; r0 = the head word
+003214: 88FF  cmp/eq #-1,r0                 ; T = (head == 0xFFFF): the ring is empty
+003216: 8B1C  bf 0x003252                   ; NOT empty -> 003252: the id is appended and r0 = 0 -- "next" is not touched
+003242: 6240  mov.b @r4,r2                  ; r2 = byte [KCB+0], the top ready index (sign-extended)
+003244: 3627  cmp/gt r2,r6                  ; T = (r6 > r2) signed = (index > top index)
+003246: 8B12  bf 0x00326E                   ; not above -> 00326E, r0 = 0
+003248: 2460  mov.b r6,@r4                  ; byte [KCB+0] = index
+00324A: 6053  mov r5,r0
+00324C: 8143  mov.w r0,@(6,r4)              ; word [KCB+6] ("next") = id
+00324E: 000B  rts
+003250: E001  mov #1,r0                     ; slot: r0 = 1 -- a switch is due
+00326E: E000  mov #0,r0                     ; r0 = 0: no switch
+003270: 000B  rts
+003272: 0009  nop
+; excerpt 0x002C26..0x002C30 of function 0x002BD4..0x002CFC  132 instructions (the interrupt exit)
+002C26: 5025  mov.l @(20,r2),r0             ; r0 = long [KCB+20]: the running task's record
+002C28: 8401  mov.b @(1,r0),r0              ; r0 = its byte +1
+002C2A: 6103  mov r0,r1
+002C2C: 8420  mov.b @(0,r2),r0              ; r0 = byte [KCB+0], the top ready index
+002C2E: 3016  cmp/hi r1,r0                  ; T = (r0 > r1) UNSIGNED = (top ready index above the running task's)
+002C30: 890A  bt 0x002C48                   ; only then preempt; an equal index falls into the plain return
+; excerpt 0x00E3BA..0x00E3BE, 0x00E3D8..0x00E3E2 of function 0x00E3B2..0x00E3E4  25 instructions (the body of task 8)
+00E3BA: D21D  mov.l @(0x00E430),r2          ; = 0x0000CFB0 ROM
+00E3BC: 420B  jsr @r2                       ; -> 0x00CFB0 | the port mirror: byte [4483] from external register 17
+00E3BE: 0009  nop
+00E3D8: D31A  mov.l @(0x00E444),r3          ; = 0x00048E16 ROM
+00E3DA: 430B  jsr @r3                       ; -> 0x048E16 | ... -> 0x02273A -> 0x022760 -> 0x022CB6: byte [65A9]
+00E3DC: 0009  nop
+00E3DE: D213  mov.l @(0x00E42C),r2          ; = 0x000035A4 ROM
+00E3E0: 422B  jmp @r2                       ; -> 0x0035A4 | the task ends
+00E3E2: 4F26  lds.l @r15+,pr
+
+==== NOTE: byte [844E] and the throttle target (no new listing; the two verified traces joined) ====
+  tipin_enrichment_trace.txt: byte [844E] = NOT([8434] > [0x0D63C0] = 0.0) (0x04F2CC), [8434] = [8550] (0x04F2E8), "what
+  [8550] is: not decoded".  requested_torque_trace.txt, FUNCTION 0x0BC468: [8550] = clamp([8578] + (1 - [90A8]) * cruise +
+  [90A8] * nonc, 0.0, mx), the three tables being the definitions "Target Throttle Plate Position Cruise / Non-Cruise /
+  Maximum (Requested Torque Ratio)" read at (x = ratio [8554], y = [679C]).  Added here (bytes + emulated, pass L):
+    * 0x04FAA8 (16 instructions, not listed): [8578] = record 0x0AF37C([8554], [679C]) * [857C]; that record is 8 x 4
+      uint16 at 0x0FA158, no definition, all 32 cells zero in the stock bin, 20.19c and 20.19e -> [8578] = 0.0.
+    * both plate tables hold 0.0 in every cell of their ratio-0 column in all three bins.  In 20.19c and 20.19e every
+      other cell is positive.  In the STOCK bin the Cruise table has one more 0.0 cell: (800 rev/min, ratio 0.05), raw
+      word 0x0000 at 0x0F9006 (0x004F in 20.19c and 20.19e).  The records' own scale is 0.0019073486 per count: the
+      stored unit is 0.84 of the definitions' display unit (0.002270655 per count), so "102.4 %" on screen is 86.02
+      in [8550].
+    * 300 random inputs of 0x0BC468(r4 = 0) against the library lookups (20.19c): the formula holds; [8558] = 0 gives
+      [8550] = 0.0 and [844E] = 1, [8558] = 0.5 at 800 rev/min gives 0.009 and [844E] = 0.
+    * the same function on each of the three bins, [8578] = 0, at 700 / 800 / 1000 rev/min, ratio 0 / 0.006 / 0.03 /
+      0.05 / 0.051, [90A8] = 0 / 0.5:
+;         bin      rev/min  [90A8]   ratio 0    0.006     0.03      0.05      0.051      ([8550]; [844E] = 1 where it is 0)
+;         stock      700      0      0.0000    0.0000    0.0000    0.0000    0.0100
+;         stock      800      0      0.0000    0.0000    0.0000    0.0000    0.0100
+;         stock     1000      0      0.0000    0.0386    0.1928    0.3214    0.3370
+;         stock      800      0.5    0.0000    0.0092    0.0458    0.0763    0.0868
+;         20.19c     700      0      0.0000    0.0181    0.0904    0.1507    0.1574
+;         20.19c     800      0      0.0000    0.0181    0.0904    0.1507    0.1574
+;         20.19c    1000      0      0.0000    0.0589    0.2947    0.4911    0.4959
+;         20.19c     800      0.5    0.0000    0.0181    0.0904    0.1507    0.1574
+;         20.19e    (the four rows of 20.19c, digit for digit)
+  So byte [844E] == 0 means "the throttle target is above zero".  In 20.19c and 20.19e that needs a torque-request
+  ratio above zero, and any ratio above zero suffices.  In the stock bin, at or below 800 rev/min with [90A8] = 0, it
+  needs a ratio above 0.05; above 800 rev/min or with [90A8] > 0 any ratio above zero suffices there too.
+
+======================================================================================================================
+COMPARISON WITH EXISTING CLAIMS (made after the trace; nothing above was changed to fit a label)
+======================================================================================================================
+CONTRADICTED BY THE BYTES
+  X1  disassembly/analysis/tipin_enrichment_trace.txt:150, :256, :2679  "No writer of byte [62A9] was found" /
+      "byte [62A9]: NO writer found".  WRONG as a state of the ROM (it was reported as a failed search): 0x01EF06
+      stores it at 01EF5A (0) and 01EF60 (1) through long [0x0637E8], called from 0x01ED6C at 01EDBA in every pass
+      whose check passed.  That trace emulated 0x01ED6C with its six callees stubbed.
+  X2  tipin_enrichment_trace.txt:2670 "Four stores found" for word [2170], and :253.  INCOMPLETE: a fifth, 0x01EF06
+      at 01EF6A (0x01FE) through long [0x0637E4].
+  X3  tipin_enrichment_trace.txt:2682-2684 "after a reset the override ... rests on byte [2170] alone ... otherwise it
+      lasts until byte [65A9] has been 1 for 8 passes in a row with the records valid".  MISLEADING: the forced state
+      also ends in the first pass with [65A9] == 0 or a fault byte (X1, X2), and at an init with byte [366C] == 1 the
+      kept value of [2170] does not survive (0x01EBE0) -- so "stored as 1 before the reset" is the exception (a
+      restart without a completed key-off), not the rule.  And "it is off when the pair was stored as 1" is true of
+      the forced state only: the bit [6252] is 1 from the init on every start (that trace's own CONTEXT section says
+      so) until [844E] == 0 has been seen.
+  X4  docs/open-holes.md:620-626 (#15) and docs/analysis-plan.md:351, :357 treat the override as a state that may be
+      permanently on ("it is forced to 1 on every pass, and tip-in never fires").  UNSUPPORTED: the forced state is
+      eight passes after a start in the normal case; a failed stored-cell check prolongs it by one pass when it falls
+      in the storing pass and by eight when it coincides with [65A9] == 0; the only other way found needs a store
+      that was not found (N11).  The bit falls with the first throttle target above zero.  The open question that
+      remains is only the log check under WHAT A LOG WOULD SETTLE.
+  X5  disassembly/analysis/ol_bypass_state_machine.txt:1-45, :540-640 reads 0x05AB44 as an "OL bypass / CL transition
+      state machine" (states IDLE / ACTIVE / CONVERGED, "runs when the engine is in closed-loop mode", [8CAD]
+      "sensor_ready_flag", [366C] "io_output_register", [6C4E] "warmup_complete_flag", "20ms tick").  WRONG: the
+      function reads bytes [65A9] [65BC] [8CA0] [8CAD] [65F6] [6C4E] [B000] and pair [8ECC], and nothing else outside
+      its own block.  State 0 is held by byte [65A9] == 1, the other states count calls with it off and end in the
+      shutdown loop 0x00FACA; [366C] / [366E] / [3670] are kept value:~value pairs, not registers; [8CAD] is the
+      delayed copy of [65A9] (0x0565A2).  It is called on every arm of task 0x049CF0, also with byte [8EDC] == 0
+      (0x049F2A; pass J).  The tick length is not in the bytes.
+  X6  ImportAE5L600L.java:2219-2221 0xFFFF8E98 "cl_state_struct" ("CL monitoring state struct ... state_phase 0=IDLE,
+      1=ACTIVE, 2=CONVERGED") and :1648-1650 "cl_inhibit_sensor_flag"; function_census.json label_claim 0x05AB44
+      "cl_monitor_state_machine" [TRACED], 0x00FACA "cl_finalize_injection_sync" [TRACED].  WRONG for the same reason
+      (X5); 0x00FACA is the shutdown loop of startup_order_trace.txt.
+  X7  ImportAE5L600L.java:2205-2206 0xFFFF366C "timer_counter_A" ("Timer/counter A") and :4551-4552 "io_inj_driver_ctrl"
+      ("InternalIO injection driver control register"); docs/verification-status.md:422 carries the second name.
+      WRONG: a kept value:~value pair, 0x01FE after a completed key-off or a re-initialisation, 0x00FF while the
+      ignition bit is on; read by the init functions.
+  X8  ImportAE5L600L.java:6420-6421 0xFFFF366E "io_output_packed" ("I/O output register packed status").  WRONG: the
+      second pair of the same group (0x01FE at the final key-off step 05AD6A, 0x00FF at 05ADA8).
+  X9  ImportAE5L600L.java:4856-4857 0xFFFF65A9 "engine_state_extended" ("Engine state extended byte"), repeated in
+      ol_bypass_state_machine.txt:83 and diag_tasks_analysis.txt:514, :539; docs/verification-status.md:437.
+      UNSUPPORTED name: the byte is 0 or 1 and follows bit 1 of external register 17 (0x022CB6).
+  X10 ImportAE5L600L.java:6376-6377 0xFFFF20F4 "system_config_timer_A"; disassembly/maps/ram_reference.txt:268, :907;
+      region_080000_descriptor_tables.txt:48 "scheduler/timer workspace".  WRONG (already X15 of the tip-in trace):
+      a guarded float record, the value subtracted from [44B4] (0x01F478), rewritten every pass by 0x01DC9E.
+  X11 function_census.json label_claim 0x00D658 "isr3_crank_angle_interp_CD" [TRACED].  UNSUPPORTED: the function
+      scales two converter words into the floats [44B4] / [44B8] (25.0 and 31.25 per volt); nothing in it is an angle.
+IMPRECISE
+  X12 ImportAE5L600L.java:6544-6548 0xFFFF8C98 "dtc_counter_struct_8C98" ("uint16 DIAGNOSTIC COUNTER STRUCT: +0 u16
+      counter, +2 u16 counter, +8 u8 verdict flag"); docs/corrections.md:651 (item 18).  The layout is right; "DTC" /
+      "diagnostic" / "verdict" are not: +0 counts passes with the ignition bit on, +2 passes with it off, +8 is "off
+      for at least 6 passes".
+  X13 function_census.json label_claim 0x00DCE4 "desc_table_walk" [TRACED], analysed 100 %: the verified contract
+      (flags_415C_36BE_trace.txt) is call-or-queue by table record; it walks no descriptor.
+CONFIRMED
+  K1  tipin_enrichment_trace.txt, CONTEXT sections: the four stores of word [2170] it lists, the single store of byte
+      [62A8] (01F19C), the condition of 0x01F148, the [8C98] contract of 0x055F62, the rule of 0x01DAAE and of its
+      init 0x01DA98 ("[6254] is 1 from the init on"), the [62D4] / [62DC] contracts of 0x01F478 / 0x01F4AE and the
+      init store of [844E].  All re-derived here from a blind dump and emulated with the callees real.
+  K2  flags_415C_36BE_trace.txt, table of 0x048732: call 5 = 0x01D1FC writes 140 kept bytes 0xFFFF20EC..0xFFFF2179;
+      call 43 = 0x05AAB2 writes 0xFFFF366C..0xFFFF3671.  Reproduced (pass H).
+  K3  ImportAE5L600L.java:2108-2115 0xFFFF6228 "maf_voltage ... NAME REFUTED, replacement unknown ... counts*0.0305176".
+      The scale is confirmed (pass L); its use is now known: the float sampled at key-on and after key-off whose
+      clamped difference is one term of record [20F4] on one arm of 0x01DC9E.
+  K4  requested_torque_trace.txt, FUNCTION 0x0BC468: the [8550] formula, re-emulated against the library lookups.
+  K5  startup_order_trace.txt: 0x006BC4(17) bit 1 as the start condition and 0x00FACA as a no-return shutdown loop --
+      the same register feeds byte [4483] and so byte [65A9].
+  docs/verification-status.json: none of the RAM cells above carries a definition-side identity (0xFFFF65A9, 0xFFFF366C,
+  0xFFFF8E98 are listed with the label names of X6, X7, X9 only).
+======================================================================================================================
+ESTABLISHED (bytes + emulated unless marked)
+======================================================================================================================
+  E1  Byte [62A9] has a writer: 0x01EF06 at 01EF5A / 01EF60, through the pointer record at ROM 0x0637E0 (long [0x0637E8]
+      = 0xFFFF62A9), called by 0x01ED6C at 01EDBA with r5 = 0 and r6 = byte [2EB8].  [62A9] = 1 when byte [65A9] == 0,
+      or [972C] != 0, or [972D] != 0, or [2E3E] == 1, or [2EB8] == 1, or [2F48] == 1; else 0.  (pass C, 6,912 states)
+  E2  The same call stores word [2170] = 0x01FE (01EF6A, long [0x0637E4] = 0xFFFF2170) whenever it sets [62A9] = 1.
+  E3  0x01ED6C, every pass: byte [62D1] = stored-cell check failed (nine cells: 0x01EC90, 0x01ECDC); word [62C8] = word
+      [8C98]; on a failed check words [2170] = [2172] = 0x00FF and no call of 0x01EF06.  (pass B, pass G)
+  E4  0x01EF78: byte [62AA] = (word [62C8] >= 3 and byte [2170] == 0).  (pass D)
+  E5  0x01EFAA: six-deep history of [6228]; means [6298] / [629C] with weight 0.5 while [62AA] == 1; byte [62AC] set
+      (never cleared) by a sample outside 16.534..27.466 or 0.2441 or more away from the sample four passes back.
+      (pass E)
+  E6  0x01F148: on [62D1] == 1 the two records = 22.0, whatever byte [62AC] is (01F15A..01F172; [62AC] is first read
+      at 01F19E).  Else, only with [62A9] == 0, word [8C98] >= 8 (01F184: 7 does not, 8 does) and byte [2170] == 0:
+      word [2170] = 0x01FE and byte [62A8] = 1; and, only if byte [62AC] == 0, word [2172] = 0x01FE and records
+      [2150] / [2160] = the clamped means.  (pass F, 5,670 states)
+  E7  0x01EBE0 (init): words [2170] = [2172] = 0x00FF only when byte [366C] == 1; any other value leaves them as
+      found.  0x01EC2A (0x048732 call 5): unconditionally, with records [2150] / [2160] = 22.0.  (pass H)
+  E8  Byte [65A9]: 0 when bit 1 of external-device register 17 (0x006BC4(17) -> byte [4483] -> 0x022CB6) is 0; 1 when
+      it is 1 and byte [8E98] == 0; left as found when it is 1 and [8E98] != 0.  Stores 022CD6 / 022CE2, the only two
+      found.  (pass I)
+  E9  0x055F62: word [8C98] counts passes with [65A9] == 1, word [8C9A] passes with [65A9] == 0, byte [8CA0] = off for
+      at least 6 passes.  0x0565A2: byte [8CAD] = 1 while [65A9] == 1, cleared at [8C9A] >= 2000 or [8C9C] >= 1225;
+      events 5 / 6 on the falls of [65A9] / [8CAD].  (pass I)
+  E10 Word [366C], three stores found (05AAC0, 05AC3C, 05AD10): 0x01FE by 0x05AAB2 and by arm 5 of 0x05AB44 (fall of
+      [8CAD] with state [8E98] != 0); 0x00FF by arm 4 -- every call with [65A9] == 1 in which none of arms 1..3 is
+      taken.  Arms 1..3 do not write it.  (pass J: 6,000 states, the rule asserted per arm on the emulated cells --
+      arm 1: 617, arm 2: 689, arm 3: 337, arm 4: 1,420, arm 5: 2,937 -- and the all-real key-off sequence)
+  E11 0x05AB44 reaches 0x00FACA exactly (a) on arm 2 with long [8EA0] >= 112500, or word [8E9E] + 1 >= 6 and [8E9A]
+      == [8E9B]; (b) on arm 5 with state != 0 and word [8E9E] + 1 >= 18750, or word [8E9E] + 1 >= 6 and [8E9A] ==
+      [8E9B] and byte [65F6] == 1 and byte [6C4E] == 1.  It reaches 0x00FBA4 exactly on arm 3.  (pass J: 437 + 665
+      exits to 0x00FACA)
+  E12 The forced state, normal case: with byte [2170] == 0 at the first pass, [65A9] == 1 and no failed check the
+      three bytes are all zero in passes 1..8 and not from pass 9 on.  A pass with [65A9] == 0 or a fault byte, its
+      check passed, ends it at once (no sample stored in that run).  A failed stored-cell check postpones the store
+      by one pass only when it falls in a pass that would have stored (the ninth or later); in passes 1..8 it changes
+      nothing -- unless [65A9] == 0 in that same pass: 0x01EF06 is then not called (01EDB2), the count is zeroed
+      without abort and the eight passes start again.  With a kept byte [2170] = 1 and byte [366C] != 1 there is no
+      forced state.  (pass K; pass M (a), (b), (c), (e) with the whole of 0x01D31C real)
+  E13 The forced state follows any start whose first pass finds byte [2170] == 0: an init with byte [366C] == 1; an
+      init with byte [366C] != 1 over a kept pair that is already 0; a failed check in pass 1.  In mid-run a failed
+      check gives byte [2170] = 0 for one pass, which is a forced state only while byte [62A8] is still 0.
+      (pass H; pass M (c), (e))
+  E14 The override bit: the init 0x01DA98 stores [6252] = 1 on every start (01DA9C); 0x01DAAE stores 1 only in the
+      forced state (01DB2C) and 0 only when, outside it, [6258] == 1 or [6256] has fallen 1 -> 0 (01DB44); [6258] is
+      latched by any pass that reads [844E] == 0, the passes of the forced state included (01DB18 precedes 01DB1A);
+      the init 0x04F26C stores [844E] = 1.  With no such pass and no fall of [6256], [6252] = [6254] = 1 for as long
+      as the run lasts.  (pass M (a), (b), (d); pass K)
+  E15 0x01D31C calls 0x01ED6C sixth, 0x01DC9E eleventh, 0x01F478 / 0x01F4AE 13th / 14th and 0x01DAAE last of 22; in the
+      task-9 pass 0x01D31C is call 13, 0x04F1E8 call 147 and 0x055F62 call 148 -- all leaving out the helpers 0x00317C /
+      0x003190; counting every call they are the 13th, 147th and 149th.  0x055F62 runs inside a mask-16 section; so
+      do 0x01ED6C + 0x01EDD4 + 0x01EECC together, and 0x01DAAE.  (pass A: four RAM fills x byte [8320] = 0 / 1, byte
+      [8EDC] = 0; 233 calls and a tail jump without the helpers, 221 when byte [8320] == 1)
+  E16 0x0567A6 -> byte [8CA1] and 0x0563D8 -> byte [8CA8] and bit 0x0200 of 0xFFFFF75E read the same all-zero test.
+      (pass L)
+  E17 0x01DC9E: records [20F4] / [20FC] rewritten every pass; the difference [2150] - [2158] (clamped to +-0.5)
+      enters only with byte [62A8] == 1, [62A9] == 0 and the kept bytes [2130] [366E] [2174] [2176] == 1, [212E] != 1,
+      [212C] != 0, [A36E] == 1.  (pass L, 3,000 states)
+  E18 [8578] = 0.0 in the stock bin, 20.19c and 20.19e (0x04FAA8 times an all-zero record).  Both plate tables are 0.0
+      in their whole ratio-0 column in all three bins.  In 20.19c and 20.19e they are 0.0 nowhere else: byte [844E]
+      == 0 needs a ratio above zero, and any ratio above zero suffices.  In the stock bin the Cruise table is also
+      0.0 at (800 rev/min, ratio 0.05): at or below 800 rev/min with [90A8] = 0 a ratio up to 0.05 still gives [8550]
+      = 0.0 and [844E] = 1.  (pass L: table bytes and 0x0BC468 run on each of the three bins)
+  E19 (bytes) The stored-cell check is also a warm-start check: 0x04793C -> 0x01CA48 -> 0x01D1A0 -> 0x01ED36.
+  E20 (bytes) 44 ranges are identical in the stock bin, 20.19c and 20.19e: every code range listed or emulated here
+      (0x01D1FC..0x01D401, 0x01DA98..0x01DE13, 0x01EBE0..0x01F38F, 0x01F478.., 0x022CB6.., 0x00CF58.., 0x00E3B2..,
+      0x047C40..0x048B4F, 0x04907C.., 0x049CF0.., 0x04F1E8.., 0x04F26C.., 0x04F2CC.., 0x04FAA8.., 0x055F62.., 0x05604E..,
+      0x0563D8.., 0x0565A2.., 0x0567A6.., 0x05AAB2..0x05ADF1, 0x05AE18.., 0x05CC9A.., 0x0BC468.., 0x01D8F4.., 0x00D658..,
+      the kernel excerpts and the task records), the two pointer records, and the calibration cells and records used
+      (0x0C303B, 0x0C3078.., 0x0C32D0.., 0x0C32F4.., 0x0C333C, 0x0C3388.., 0x0C4B04, 0x0D61C8.., 0x0D63C0, 0x0D97E4..,
+      0x0C00D4.., records 0x0AF144, 0x0AF22C.., 0x0AF37C and its data).  The DATA of the plate tables differ (E18).
+      (pass A)
+  E21 (bytes; 0x003206 emulated, pass M (g)) ROM task record 8 (entry 0x00E3B2, the only run-time route found to
+      0x022CB6) and record 9 (entry 0x00E448 -> 0x04907C) both have ring index 2 (bytes 0x004006, 0x004016).  0x003206
+      appends an id to a non-empty ring and returns 0 (003216), and marks a switch only for an index above the top one
+      (003244); the interrupt exit preempts only for a top index above the running task's (002C2E).
+  E22 (bytes) [62D4] = max([44B4] - [20F4], 0.0) (0x01F478); [62DC] = [62D4], or 7.0 while byte [972C] or [972D] is
+      non-zero (0x01F4AE).  Record [20F4] is stored by 0x01DC9E in every pass (01DDEC) and reset to 10.384 by 0x01DC28
+      (emulated, pass H).
+======================================================================================================================
+NOT ESTABLISHED (and what would settle it)
+======================================================================================================================
+  N1  That the device bit is the ignition switch.  The bytes show: its absence at start ends in the shutdown loop; with
+      [65A9] != 1 the sequence of 0x05AB44 reaches the same loop under the conditions of E11; its return during that
+      sequence posts a restart.  The pin, the device behind 0x006BC4 and the tick length are not in the ROM.  Settle:
+      the hardware manual / wiring, or a log of 0xFFFF65A9 through a key cycle.
+  N2  Whether the kept block survives the power-down after 0x00FACA.  If it does, a normal start is warm with word
+      [366C] = 0x01FE; if it does not, it is cold (0x048732).  Both give byte [2170] = 0 at the first pass, so the
+      answer above does not depend on it.  Settle: log 0xFFFF2150 / 0xFFFF2160 across a key cycle (kept values other
+      than 22.0 right after key-on mean the block survived).
+  N3  What [6228] / [622C] measure and that [44B4] / [62DC] are the same sensor.  Bytes: [6228] = word [6246] / 32.768
+      (0x01D8F4), [622C] likewise from word [6248] (0x01D742, not emulated); [44B4] = 25.0 * 7.6294e-5 * converter word
+      [4024] (0x00D658).  The accept band 16.534..27.466, the default 22.0 and the use as one term of record [20F4]
+      are facts; "the plate at rest with its motor unpowered" is a reading.  Settle: trace 0x01D742 / 0x01D85A to the
+      converter channel, or log 0xFFFF6228 with the plate angle.
+  N4  The kept bytes [2E3E], [2EB8], [2F48] (each == 1 aborts the sample) and the volatile bytes [972C], [972D], [973C].
+      [2EB8] is the value byte of a pair that 0x082974 writes (bytes only); its two siblings have twin modules
+      (0x07FD08, 0x087F4A).  None is decoded.  If one of the kept three were 1, [62A9] would be 1 in every pass: no
+      forced state, and no key-on sample either (the bit [6252] would still be 1 from the init until [844E] == 0 is
+      seen).  Settle: decode 0x082974 / 0x07FE5C / 0x08804A; log the three bytes.
+  N5  The counter word [8C9C] (0x056220) that can make [8CAD] fall before 2,000 passes, and what output bit 0x0200 of
+      0xFFFFF75E drives.
+  N6  The twin 0x01EDD4 / 0x01F08A / 0x01F20E beyond its two shared callees: when exactly records [2158] / [2168] are
+      stored after key-off (counter word [627A], bytes [A44B] [A5DF] [8CA0]).
+  N7  The other bytes of 0x01DC9E's arms ([A36E], [212C], [212E], [2130]) and the terms [2104] [20EC] [2140] [2148]
+      [210C] [211C]: how record [20F4] comes by its value -- and so whether "learned zero offset" describes it.  The
+      pointer records at ROM 0x0637C0 / 0x0637D0 name {[212E], [2132], [210C], [2114]} and {[2130], [2134], [211C],
+      [2124]} (bytes only).
+  N8  Task 9 with byte [8EDC] != 0 (revlim_freeze_gate_trace.txt): 0x01D31C and 0x055F62 are then not called (pass A,
+      three values of the byte), so none of this runs and [6254] keeps its last value.  When that byte is non-zero is
+      the subject of that trace, not of this one.
+  N9  The writer lists are searches (literal pools, raw longs anywhere in the ROM, GBR-relative byte stores in census
+      functions, find_writers).  A store through a register computed at run time would escape them -- exactly how
+      [62A9] escaped before.  The emulated passes show what the decoded functions do, not that no other function
+      writes these cells.
+  N10 The measured behaviour on the car.  No log was read here.
+  N11 That byte [65A9] cannot change between call 13 and call 148 of one task-9 pass.  Shown: its two stores found run
+      in the init and in task 8, which has task 9's ring index and so is neither switched to nor preempts (E21).  Not
+      shown: that no other store exists (N9); and the interrupt exit and the ring order were taken from the verified
+      kernel traces, not re-emulated here.  If such a store existed, a 0 seen by 0x055F62 alone would restart the
+      eight passes without ending the forced state (pass M (f)).  Settle: log word 0xFFFF8C98 with bytes 0xFFFF62A9
+      and 0xFFFF2170 from key-on; or search the closure of the tasks of index 3 and 4 and of the interrupt handlers
+      for indexed and pointer stores into 0xFFFF65A8..0xFFFF65BD.
+  N12 When arms 2 and 3 of 0x05AB44 are taken (0x05CC9A() == 1: the value 1 in pair [8ECC], or in byte [8EF6] when the
+      pair is inconsistent; byte [B000] == 1 with byte [65F6] == 1).  In such calls word [366C] is not rewritten even
+      with [65A9] == 1, and both arms have a no-return exit.  The writers of pair [8ECC] and byte [B000] are not
+      decoded here.
+  N13 What the requested torque [8558] is with the pedal released, hence whether [844E] can read 0 -- and the bit
+      [6252] fall -- before the driver touches the pedal.  requested_torque_trace.txt decodes that chain; it was not
+      re-read for this point.  Either way the bit is off once a throttle target above zero has been seen.
+======================================================================================================================
+REVIEW HISTORY (2026-11-29: tracer -> adversarial reviewer -> this third decode.  Instruction lines are fn_dump output)
+======================================================================================================================
+Seven claims of the first version were disputed as imprecise, five points were reported as missed and six file
+problems were listed.  No disputed claim was wrong in its normal case; all seven were worded more strongly than the
+bytes allow, and the reviewer's corrections hold -- with three amendments (R2, R4 (a), R4 (b)), the last of which goes
+against a reason the reviewer gave.
+
+R1  C5 -- "records [2150] / [2160] and word [2172] are written only if byte [62AC] == 0".
+    REVIEWER RIGHT.  On the [62D1] == 1 arm both records are written = 22.0 before byte [62AC] is read at all:
+01F156: C439  mov.b @(57,gbr),r0            ; gbr+57 = 0xFFFF62D1
+01F158: 8801  cmp/eq #1,r0                  ; T = ([62D1] == 1)
+01F15A: 8B0C  bf 0x01F176
+01F162: 420B  jsr @r2                       ; -> 0x0BDBCC | record [2150] = 22.0
+01F172: 422B  jmp @r2                       ; -> 0x0BDBCC | record [2160] = 22.0, and return
+01F19E: C414  mov.b @(20,gbr),r0            ; gbr+20 = 0xFFFF62AC | the FIRST read of byte [62AC]: only on the other arm
+    emulated: pass F, 5,670 states -- the [62D1] == 1 arm writes both records, and nothing else, for [62AC] = 0, 1 and
+    0x80 (630 states each); [62A9] = 2 / 0x80 / 0xFF and byte [2170] = 1 / 0xFF block; word [8C98] = 7 does not store,
+    8 / 9 / 0x7FFF / 0x8000 / 0xFFFF do; [62AC] = 1 / 0x80 leaves [2172] and the records but still stores [2170] and
+    [62A8].  Repaired: E6, the contract of 0x01F148 (which already had it) and the comment at 01F1A2.
+
+R2  C10 -- "byte [65A9] acts as the ignition-on bit ... with [65A9] != 1 the routine 0x05AB44 runs a sequence ending
+    in 0x00FACA".
+    REVIEWER RIGHT: the sequence reaches 0x00FACA only under conditions, and "ignition" is a reading.  Two amendments
+    to the reviewer's wording: the exit also needs state [8E98] != 0 (state 0 only counts word [8E9C] to 6), and
+    "[8E9A] == [8E9B]" also holds when neither event was posted, not only after [8CAD] fell.
+05AC26: 8801  cmp/eq #1,r0                  ; T = ([65A9] == 1): arm 4
+05AC28: 8B11  bf 0x05AC4E                   ; else arm 5
+05AC52: 2228  tst r2,r2                     ; T = (state == 0)
+05AC54: 8B52  bf 0x05ACFC                   ; state != 0 -> 05ACFC; state 0 only counts word [8E9C] to 6
+05AD28: 3253  cmp/ge r5,r2                  ; T = (word [8E9E] >= 18750)
+05AD2A: 8915  bt 0x05AD58                   ; the timeout exit
+05AD3C: 3500  cmp/eq r0,r5                  ; T = ([8E9A] == [8E9B])
+05AD4E: 8801  cmp/eq #1,r0                  ; T = (byte [65F6] == 1)
+05AD54: 8801  cmp/eq #1,r0                  ; T = (byte [6C4E] == 1)
+05AD80: 460B  jsr @r6                       ; -> 0x00FACA | 0x00FACA: reached only through 05AD58
+    emulated: pass J -- over 6,000 states 0x00FACA is reached exactly on arm 2 with long [8EA0] >= 112500 or (word
+    [8E9E] + 1 >= 6 and [8E9A] == [8E9B]) (437 states), and on arm 5 with state != 0 and (word [8E9E] + 1 >= 18750, or
+    >= 6 with [8E9A] == [8E9B], byte [65F6] == 1 and byte [6C4E] == 1) (665 states).  Repaired: INPUTS, the contract of
+    0x05AB44, E8, E11, N1.
+
+R3  C12 -- "[366C] is set to 0x00FF by 0x05AB44 at 05AC3C in every call with [65A9] == 1".
+    REVIEWER RIGHT: three arms are tested first, and none of them writes the word.
+05ABA0: 890D  bt 0x05ABBE                   ; arm 1 (taken when state != 0) ends at 05ABBA: bra 0x05ADAA
+05ABC0: 8801  cmp/eq #1,r0                  ; arm 2
+05AC10: 8801  cmp/eq #1,r0                  ; arm 3
+05AC1C: 460B  jsr @r6                       ; -> 0x00FBA4 | no return
+05AC26: 8801  cmp/eq #1,r0                  ; arm 4 is tested only here, after the three
+05AC3C: 2101  mov.w r0,@r1                  ; the store of 0x00FF
+    emulated: pass J -- arms 1 / 2 / 3 (617 / 689 / 337 states) leave word [366C] as found; arm 4 (1,420) always stores
+    0x00FF; arm 5 (2,937) stores 0x01FE exactly with state != 0, [8CAD] == 0, [8EA5] == 1.  The three stores 05AAC0,
+    05AC3C, 05AD10 are the only ones find_writers and the raw-long scan show.  Repaired: INPUTS, the contract of
+    0x05AB44 and its comments at 05ABC2, 05AC18, 05AC3C, E10, N12.
+
+R4  C18 -- "the override cannot outlast the ninth task-9 pass".
+    (a) REVIEWER RIGHT that a failed stored-cell check can prolong it.  AMENDED: not "each failed check adds a pass".
+        emulated, pass M (e), whole 0x01D31C real: record [2160] damaged before pass 9 -> forced state in passes 1..9,
+        store in pass 10; before passes 9, 10 and 11 -> passes 1..11; but damaged before pass 1, 5 or 8, before 2 + 4
+        + 6 + 8, or before every one of passes 1..8 -> passes 1..8 as in the normal case.  Only a failure in a pass
+        that would have stored postpones the store.
+        FOUND BY THE THIRD DECODE: 0x01ED6C skips 0x01EF06 in a pass whose check failed, so a [65A9] == 0 in that pass
+        sets no abort while 0x055F62 zeroes the count -- damaged AND [65A9] == 0 in pass 5 -> forced state in passes
+        1..13.  This needs no store inside a pass, only the coincidence:
+01ED98: 8801  cmp/eq #1,r0                  ; T = ([62D1] == 1)
+01ED9A: 8B0C  bf 0x01EDB6                   ; check passed -> 01EDB6, the 0x01EF06 arm
+01EDB2: A004  bra 0x01EDBE                  ; check FAILED: 0x01EF06 is skipped -- no abort can be set in this pass
+    (b) REVIEWER RIGHT that the two readers of [65A9] are separate, and that a 0 seen by 0x055F62 alone restarts the
+        count with no abort (pass M (f): forced state in passes 1..14; every sixth pass: in all 30):
+01EF2A: 6620  mov.b @r2,r6                  ; the read of 0x01EF06 (call 13)
+01EF30: 3420  cmp/eq r2,r4                  ; T = ([65A9] == r5 = 0)
+01EF32: 8D13  bt/s 0x01EF5C                 ; the only path to [62A9] = 1 and pair [2170] = 1 for this reason
+055F68: 6620  mov.b @r2,r6                  ; the read of 0x055F62 (call 148)
+055F9A: 8801  cmp/eq #1,r0
+055FB0: 2121  mov.w r2,@r1                  ; word [8C98] = 0: the count restarts, nothing else happens
+        THE REVIEWER'S REASON IS NOT SUPPORTED: "0x022CB6 runs from another task ..., so the two readers need not see
+        the same value".  That task is task 8, ring index 2 -- the index of task 9 -- and the kernel neither switches
+        to nor preempts for a task of the same index:
+003216: 8B1C  bf 0x003252                   ; ring 2 not empty (task 9 is on it): task 8 is appended, r0 = 0
+003244: 3627  cmp/gt r2,r6                  ; T = (index > top index): reached only for the first id of a ring
+002C2E: 3016  cmp/hi r1,r0                  ; T = (top index > the running task's) unsigned
+002C30: 890A  bt 0x002C48                   ; equal index: no preemption
+;       ROM task records: 0x004004 = 04 00 02 00 .. 0000E3B2 (id 8, index 2);  0x004014 = 04 00 02 00 .. 0000E448 (id 9)
+        emulated: pass M (g) -- 0x003206(id 9, index 2) -> 1, next = 9; 0x003206(id 8, index 2) -> 0, next still 9.
+        So this case needs a store into [65A9] that nobody has found; it stays in the file as a WHAT-IF and as N11.
+    THE TRACER'S "cannot" IS NOT SUPPORTED either: nine passes is the normal case, the two cases of (a) extend it,
+    and the rest rests on writer lists that are lower bounds.  Repaired: ANSWER, LIFE CYCLE, PART 4, the MECHANISM of
+    0x01ED6C, E12, E21, N11, X4.
+
+R5  C21 -- "[20F4] is a learned zero offset ... [62DC] = max([44B4] - [20F4], 0)".
+    REVIEWER RIGHT on both points: the maximum is stored in [62D4], [62DC] is that cell or 7.0, and nothing decoded
+    shows the record to be learned.
+01F482: F481  fsub fr8,fr4
+01F490: F20A  fmov.s fr0,@r2                ; the cell is [62D4], not [62DC]
+01F4D0: F826  fmov.s @(r0,r2),fr8           ; [62DC] = [62D4] ...
+01F4D4: F828  fmov.s @r2,fr8                ; ... or 7.0
+01DDEC: 450B  jsr @r5                       ; -> 0x0BDBCC | stored in every pass, whatever arm built it
+    Repaired: WHAT THE SAMPLE IS FOR, PART 4 (both functions listed), the MECHANISM of 0x01DC9E, E22, N7.
+
+R6  C24 -- "both plate tables hold 0.0 only in their ratio-0 column" (said after naming all three bins).
+    REVIEWER RIGHT: true of 20.19c and 20.19e; the stock Cruise table has a second 0.0 cell.
+;   raw word at 0x0F9006 (Cruise, row 800 rev/min, ratio 0.05):  stock 0x0000,  20.19c 0x004F,  20.19e 0x004F
+    emulated: pass L, 0x0BC468(r4 = 0) on each bin with [90A8] = 0: stock, 700 and 800 rev/min, ratio 0.006 / 0.03 /
+    0.05 -> [8550] = 0.0 and [844E] = 1 (0.0100 at ratio 0.051); 20.19c and 20.19e -> 0.0181 / 0.0904 / 0.1507.
+    [8578] = 0.0 in all three bins: confirmed.  Repaired: ANSWER, the NOTE on [844E], E18; pass L now reads the tables
+    of all three bins (the first version asserted them on 20.19c only).
+
+R7  C28 -- BOTTOM LINE "on only in passes 1..8 after an ECU start that zeroed pair [2170] ... No user action leaves it
+    on for a drive".
+    REVIEWER RIGHT on both points: the init sets the bit on every start, and "passes 1..8" is the normal case.
+01DA9C: 8052  mov.b r0,@(2,r5)              ; the init: [6252] = 1 on every start
+01DB18: 8078  mov.b r0,@(8,r7)              ; the latch [6258], before the three-byte test
+01DB2C: 8072  mov.b r0,@(2,r7)              ; forced state: [6252] = 1
+01DB44: 8072  mov.b r0,@(2,r7)              ; the store of 0: reached only outside the forced state
+    emulated: pass M (a): normal start, no request -- [6252] = [6254] = 1 in all 14 passes; (b): start that kept byte
+    [2170] = 1 -- no forced state, [6252] = 1 until the pass that reads [844E] == 0; (d): a request inside the forced
+    state -- the bit falls in pass 9.  The conclusion survives in this form: in a driven car the bit is off, from the
+    first throttle target above zero.  Repaired: ANSWER (forced state and bit stated separately), PART 4, E14.
+
+MISSED BY THE FIRST VERSION (all five checked from bytes and added)
+  M1  The init stores [6252] = 1 on every start, so the bit is on after a start with no forced state too.  CONFIRMED:
+      R7, PART 4, E14.
+  M2  The nine-pass bound is not strict.  CONFIRMED for a failed check in the storing pass (a failed check in passes
+      1..8 does not prolong anything by itself, R4 (a)); the [65A9] case is kept as a what-if for the reason under
+      R4 (b).
+  M3  [844E] is 1 at the first pass only because the init 0x04F26C stores it, and [6258] is latched inside the forced
+      state.  CONFIRMED (01DB18 precedes 01DB1A; 04F270): PART 4, pass M (d), E14.
+  M4  The forced state needs no init that zeroed the pair.  CONFIRMED: ANSWER, pass M (c) (word [366C] = 0x00FF and
+      0x41BE over a kept word [2170] = 0x00FF; nine stored cells filled at random), E13.
+  M5  Arms 2 and 3 of 0x05AB44 precede the [65A9] == 1 arm and have their own no-return exits.  CONFIRMED: R3.
+
+FILE PROBLEMS REPORTED (all six repaired)
+  F1  Plate tables stated without naming the bin: R6.
+  F2  "cannot outlast pass 9" / "it lasts eight passes" stated as a bound (ANSWER, X4, E11): R4.
+  F3  Bottom line tied to "an init that zeroed pair [2170]": R7, M4.
+  F4  Call ordinals left out the helpers 0x00317C / 0x003190 without saying so.  REVIEWER RIGHT: counting every call,
+      0x055F62 is the 149th.
+0495F6: 4C0B  jsr @r12                      ; -> 0x00317C | the 148th call when every call is counted
+0495FC: 420B  jsr @r2                       ; -> 0x055F62 | the 149th
+049602: 4D0B  jsr @r13                      ; -> 0x003190 | the 150th
+      The convention is now stated in the header, SCOPE, the 0x055F62 section and E15.  The reviewer's "233 or 221
+      recorded calls" is reproduced: 234 / 222 recorded transfers, the last being the tail jump at 0x049A6A.
+  F5  The three-bin comparison covered fewer ranges than E17 claimed.  REVIEWER RIGHT; pass A now compares 44 ranges,
+      all identical (E20).
+  F6  Claim C5 contradicted the file's own contract of 0x01F148: R1.
+
+ADDED BY THE THIRD DECODE (raised by neither side)
+  T0  A failed stored-cell check that coincides with [65A9] == 0 in the same pass restarts the eight passes with no
+      abort, because 0x01ED6C does not call 0x01EF06 in such a pass (R4 (a); pass M (e): passes 1..13).  A second
+      real exception to the nine-pass normal case, and one that needs no store inside a pass.
+  T1  A failed stored-cell check in mid-run is a forced state only while byte [62A8] is still 0; after a completed
+      sample byte [2170] is 0 for that pass but [6252] is not forced (pass M (e)).
+  T2  0x055F62 runs inside a mask-16 critical section (0x00317C(16) before it, 0x003190 after), as do 0x01ED6C +
+      0x01EDD4 + 0x01EECC together and 0x01DAAE (pass A).
+  T3  The 0x00FACA exit of arm 5 needs state != 0 (05AC54); the contract of 0x05AB44 had it, the first version's INPUTS
+      text and the reviewer's correction did not state it (R2).

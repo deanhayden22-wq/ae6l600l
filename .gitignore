@@ -25,3 +25,5 @@ _to_delete/
 # Live view: compiled 32-bit bridge (build with scripts/liveview/build_bridge.ps1)
 scripts/liveview/j2534_bridge.exe
 scripts/liveview/selection.json
+# Patch build outputs (reproducible from scripts/patchbuild/*). Never flash from here without the gates.
+out/

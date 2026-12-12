@@ -3,6 +3,10 @@
 > Every FIX and DIG item here is closed. Outcomes in `docs/corrections.md`
 > items 48-69. Live work is in **`docs/open-holes.md`**.
 >
+> Settled since (2026-11-29, corrections items 122-123): `0xFFFF798C` is the open-loop
+> enrichment value AND the GBR base of `0x03606C` (both; D2 below), and `FFFF85D7` is the
+> accelerator-released flag written by `0x04FBE0`.
+>
 > Specifically wrong here, corrected later:
 > * **D1**: it INFERRED `0xFFFF4130` is baro and named tracing the writer as its
 >   weakest link. The weakest link broke — it is **battery voltage** (0..20 V
@@ -167,7 +171,7 @@ Harvesting `FFFFxxxx <label>` associations across `disassembly/analysis/*.txt` +
 |---|---|
 | `FFFF6254` | `maf_current (u8)` (`avcs_analysis.txt`) vs "torque-related condition (byte)" (`accel_enrichment_analysis.txt`) |
 | `FFFF65C0` | `throttle_position (u8)` (`boost_control_analysis.txt`, `diag_tasks_analysis.txt`) vs "engine running state" (`cl_ol_analysis.txt`) |
-| `FFFF85D7` | `fuel_system_state` (`ignition_timing_analysis.txt`, `startup_enrichment_analysis.txt`) vs "warmup complete flag" (`dtc_diagnostics_analysis.txt`) **Settled 2026-12-11 (corrections item 101): neither -- "accelerator released for 3 passes", writer `0x04FC4A`.** |
+| `FFFF85D7` | `fuel_system_state` (`ignition_timing_analysis.txt`, `startup_enrichment_analysis.txt`) vs "warmup complete flag" (`dtc_diagnostics_analysis.txt`) **Settled 2026-12-11 (corrections items 120 and 134): neither -- "accelerator released for 3 passes", writer `0x04FC4A`.** |
 | `FFFF4042` | filtered slot "addr29" (`adc_pipeline_trace.txt`) vs "raw MAF ADC uint16 (**addr15**)" (`merpmod_sd_port_analysis.txt`) — the ADC index disagrees too |
 | `FFFF67EC` | `atm_pressure_current` (`avcs_analysis.txt`) vs a speed/counter compare (`clol_gap_closure.txt`, `cl_ol_master_analysis.txt`) |
 
