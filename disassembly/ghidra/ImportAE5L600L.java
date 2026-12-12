@@ -1557,7 +1557,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] AFC final blend = P_total*alpha + I_total*(1-alpha). Written by afc_pi_output.");
         count += labelComment(0xFFFF8E7EL, "afc_enable_flag_A",
             "[TRACED] PI output enable flag A (byte). Must == 1 for afc_pi_output to compute.");
-        // REMOVED: 0xFFFF85D7 "afc_enable_flag_B" — wrong. Correct: fuel_system_state (line 2238)
+        // REMOVED: 0xFFFF85D7 "afc_enable_flag_B" — wrong. Later fuel_system_state, also wrong; now accel_released_flag (item 102)
 
         // Additional RAM used by fuel_correction_final
         count += labelComment(0xFFFF78B0L, "afc_axis_val_A",
@@ -2624,8 +2624,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "+12=prev_sensor_status(u8), +13=prev_sensor_ready(u8), "
             + "+14=prev_cl_transition_ready(u8). "
             + "Also read by frontO2, AFL, idle (copied to cl_inhibit FFFF744B).");
-        count += labelComment(0xFFFF85D7L, "fuel_system_state",
-            "[TRACED] 60 refs. Fuel system state byte. Read by AFC, AFL, idle.");
+        count += labelComment(0xFFFF85D7L, "accel_released_flag",
+            "[TRACED] 60 refs. 1 once the pedal-driven figure 0xFFFF8584 has been below 0.001 for 3 passes "
+            + "(writer 0x04FC4A mov.b r0,@(83,gbr), GBR=0xFFFF8584; count [0xC30B0]=3). Gates the SSM timing "
+            + "retard and the dealer tests. Was fuel_system_state -- wrong (corrections item 101/102).");
         count += labelComment(0xFFFF81F0L, "knock_state_base",
             "[TRACED] 30 refs. Knock state workspace base. GBR base (5 uses). Read by task11 knock.");
         count += labelComment(0xFFFF895CL, "injector_data",
@@ -3904,7 +3906,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0ACB18L, "desc_1D_ECT_u16_16_ACB18");
         count += label(0x0ACB2CL, "desc_1D_ECT_u16_16_ACB2C");
         count += labelComment(0x0ACB40L, "desc_1D_ECT_u16_16_ACB40",
-            "[UNVERIFIED] RR: Tau Input A Rising Load Activation");
+            "[CITED] RR: Tau Input A Rising Load Activation");
         count += label(0x0ACB54L, "desc_1D_ECT_u16_16_ACB54");
         count += label(0x0ACB68L, "desc_1D_ECT_u16_16_ACB68");
         count += labelComment(0x0ACB7CL, "desc_1D_ECT_u16_16_ACB7C",
@@ -4594,7 +4596,7 @@ public class ImportAE5L600L extends GhidraScript {
 
         // --- 2D_ThrottlexRPM (5 descriptors) ---
         count += labelComment(0x0AF2D4L, "desc_2D_ThrottlexRPM_u16_15x17_AF2D4",
-            "[UNVERIFIED] RR: Requested Torque (Accelerator Pedal) SI-DRIVE Sport");
+            "[TRACED] RR: Requested Torque (Accelerator Pedal) SI-DRIVE Sport");
         count += labelComment(0x0AF2F0L, "desc_2D_ThrottlexRPM_u16_15x17_AF2F0",
             "[UNVERIFIED] RR: Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp");
         count += labelComment(0x0AF30CL, "desc_2D_ThrottlexRPM_u16_15x17_AF30C",
@@ -5742,9 +5744,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0003CD34, "warmup_coldstart_enrichment",
             "[TRACED] ECT/IAT indexed warmup enrichment.");
 
-        // ── ECT Warmup Consumer ──
-        count += labelComment(0x0003F374, "ect_warmup_consumer",
-            "[TRACED] ECT warmup consumer (2050 bytes). Reads FFFF7F68, outputs 8 per-channel corrections.");
+        // ── Final ignition-timing assembly ──
+        count += labelComment(0x0003F374, "ignition_timing_final_assembly",
+            "[TRACED] Final ignition-timing assembly (2050 bytes): map-switching thresholds, knock terms, "
+            + "the 0xFFFF8038 SSM retard, test overrides from 8F16/8F22. Reads FFFF7F68 (ECT timing comp). "
+            + "Was ect_warmup_consumer -- wrong (corrections item 101/102).");
         count += labelComment(0x0003FA8C, "warmup_state_init",
             "[TRACED] Embedded sub: initializes warmup state struct.");
         count += labelComment(0x0003FACE, "warmup_mode_transition",
@@ -7185,9 +7189,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8570L, "knock_flkc_event_flag",
             "[TRACED] Knock/FLKC interrupt or event flag. Knock processing region.");
         count += labelComment(0xFFFF85DCL, "knock_fuel_interlock",
-            "[UNVERIFIED] Knock/fuel interlock control byte. Between fuel_system_state and fuel_knock_state_var; gates knoc...");
+            "[UNVERIFIED] Knock/fuel interlock control byte. Between accel_released_flag and fuel_knock_state_var; gates knoc...");
         count += labelComment(0xFFFF85E4L, "fuel_knock_state_var",
-            "[TRACED] Fuel/knock state variable. Near fuel_system_state (0xFFFF85D7L).");
+            "[TRACED] Fuel/knock state variable. Near accel_released_flag (0xFFFF85D7L).");
         count += labelComment(0xFFFF8910L, "ignition_system_state",
             "[TRACED] Ignition system state. Referenced in ignition timing an");
         count += labelComment(0xFFFF89E8L, "knock_sensor_state_B",
@@ -7952,7 +7956,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8564L, "gbr_eng_8564",
             "[UNVERIFIED] GBR workspace base (1 use). Region: engine state.");
         count += labelComment(0xFFFF8574L, "gbr_eng_8574",
-            "[UNVERIFIED] GBR workspace base (1 use). Region: engine state.");
+            "[TRACED] GBR workspace base (1 use). Region: engine state.");
         count += labelComment(0xFFFF8584L, "gbr_eng_8584",
             "[TRACED] GBR workspace base (1 use). Region: engine state.");
         count += labelComment(0xFFFF85C4L, "gbr_eng_85C4",
@@ -8038,7 +8042,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8E02L, "gbr_sched_8E02",
             "[UNVERIFIED] GBR workspace base (1 use). Region: scheduler/CL-OL.");
         count += labelComment(0xFFFF8E06L, "gbr_sched_8E06",
-            "[UNVERIFIED] GBR workspace base (1 use). Region: scheduler/CL-OL.");
+            "[CITED] GBR workspace base (1 use). Region: scheduler/CL-OL.");
         count += labelComment(0xFFFF8E0EL, "gbr_sched_8E0E",
             "[UNVERIFIED] GBR workspace base (1 use). Region: scheduler/CL-OL.");
         count += labelComment(0xFFFF8E34L, "gbr_sched_8E34",
@@ -8593,7 +8597,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0xFFFF64F0L, "pedal_released_counter");
         count += labelComment(0xFFFF64F5L, "pedal_released_debounced",
             "[TRACED] = (pedal_released_counter > 2). OVERLOADED: when adc_channel_status==1 "
-            + "this slot instead carries fuel_system_state verbatim. NOT a boost flag "
+            + "this slot instead carries accel_released_flag (0xFFFF85D7) verbatim. NOT a boost flag "
             + "and NOT an engine state code -- both earlier names were wrong.");
         count += label(0xFFFF64F6L, "pedal_released_mode_latch");
 

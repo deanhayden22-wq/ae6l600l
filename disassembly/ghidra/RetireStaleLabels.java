@@ -1,5 +1,5 @@
 // Removes the label names retired on 2026-08-19 by corrections items 91, 92 and 93,
-// and on 2026-10-11 by items 96 and 97.
+// on 2026-10-11 by items 96 and 97, and on 2026-12-11 by item 102.
 //
 // WHY THIS EXISTS
 // ImportAE5L600L.java labels with createLabel(addr, name, true), which ADDS a
@@ -18,6 +18,10 @@
 //
 // A further 21 names (19 on code, 2 on RAM) were retired by items 96 and 97: each
 // described a larger or different body than the code at the labelled address.
+//
+// Item 102 (2026-12-11) retired 2 more, renamed from decoded consumers:
+//   0xFFFF85D7 fuel_system_state   -> accel_released_flag
+//   0x0003F374 ect_warmup_consumer -> ignition_timing_final_assembly
 //
 // Safe to run more than once: a name that is already gone just reports 0.
 // It removes ONLY these exact (address, name) pairs -- your own labels, and the
@@ -203,7 +207,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00071D14L, "sensor_float_clamp_b");
         n += drop(0xFFFF31A4L, "afl_interp_secondary");
         n += drop(0xFFFF31ACL, "afl_interp_primary");
-        println("RetireStaleLabels: removed " + n + " of 150 stale label(s).");
+        // item 102
+        n += drop(0xFFFF85D7L, "fuel_system_state");
+        n += drop(0x0003F374L, "ect_warmup_consumer");
+        println("RetireStaleLabels: removed " + n + " of 152 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

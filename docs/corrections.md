@@ -6111,3 +6111,29 @@ holds (8F22 b5 fixed timing); which cylinder each 8F23 bit cuts; pins for
 outputs `0xFFFF69F0`, `0xFFFF8E06`, `0xFFFF8E7F`, `0xFFFF8E80`; whether the
 boot check `0x04793C` runs before `0x010124`; what `0x0A50A0` does; the
 SH7058 peripheral clock (needed to turn BRR values into baud).
+
+## 102. Two labels renamed from item 101: `0xFFFF85D7` → `accel_released_flag`, `0x03F374` → `ignition_timing_final_assembly` — **2026-12-11**
+
+**Status: `ImportAE5L600L.java` renamed; both old names added to
+`RetireStaleLabels.java` (now 152). Provenance re-stamped. NOT yet applied in
+Ghidra.**
+
+| Address | Old label | New label | Evidence |
+|---|---|---|---|
+| `0xFFFF85D7` | `fuel_system_state` | `accel_released_flag` | Item 101: writer `0x04FC4A C053 mov.b r0,@(83,gbr)`, GBR = `0xFFFF8584`; 1 after the pedal-driven figure 8584 is below 0.001 for 3 passes. Agrees with the existing pedal-released latch labels `0xFFFF8910` and `0xFFFF64F5` (same 0.001 / 0.252 thresholds), whose comment already says 64F5 "carries" this byte. |
+| `0x0003F374` | `ect_warmup_consumer` | `ignition_timing_final_assembly` | Item 101: the routine assembles final ignition timing (map-switching thresholds, knock terms, the `0xFFFF8038` SSM retard, the 8F16 / 8F22 test overrides); it reads the ECT timing comp `0xFFFF7F68` as one input. |
+
+Comments in the import script that named `fuel_system_state` (on
+`0xFFFF85DC`, `0xFFFF85E4`, `0xFFFF64F5` and the `afc_enable_flag_B` removal
+note) now name `accel_released_flag`. The stamper also upgraded four unrelated
+labels' classes because item 101 and its analysis file now mention their
+addresses.
+
+Prose in older `disassembly/analysis/*.txt` files and the derived
+`disassembly/maps/ram_reference.txt` / `task_call_graph.txt` still say
+`fuel_system_state`; they are historical and were not rewritten.
+
+**To apply in Ghidra** (CLAUDE.md, "Ghidra labels are ADDITIVE"): copy both
+scripts to `~/ghidra_scripts`, touch them, Refresh, run `RetireStaleLabels`
+(expect "removed 2 of 152" on a program that already had the other 150
+removed), then `ImportAE5L600L`, on each of the four programs.
