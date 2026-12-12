@@ -420,6 +420,9 @@ choice of rev is nearly irrelevant.
 
 1. **`0x09A3C2`–`0x09A473` (178 bytes)** — the SSM read-addresses patch that makes
    extended datalogging possible. See [`docs/ssm-read-patch.md`](docs/ssm-read-patch.md).
+   For SSM **writes** (not a patch, stock code) see
+   [`docs/ssm-writable-settings.md`](docs/ssm-writable-settings.md): over CAN
+   only setting 0x60 (reset ECU) is accepted, while K-line accepts all 32.
 2. **`0x0F1000`–`0x0F1057` (88 bytes)** — launch control / 2-step. Injected into
    the big ROM hole, reached by literal redirects at `0x03B79C`/`0x03B7A8`. When
    vehicle speed (`0xFFFF65FC`) is below ~8.05 km/h (5 mph) it adds **2700 RPM** to the value the rev limiter

@@ -54,6 +54,12 @@ before making a decision.
 - [cruise-tables.md](cruise-tables.md) — verified addresses and
   scalings for the five RPM × Load tables used in cruise residency
   analysis.
+- [ssm-read-patch.md](ssm-read-patch.md) — the 178-byte SSM
+  read-addresses patch that makes extended logging possible.
+- [ssm-writable-settings.md](ssm-writable-settings.md) — the 32 settings
+  a scan tool can write. Over CAN only "reset ECU" (0x60) is accepted. Over
+  K-line all 32 are, including idle adjust, timing retard and the dealer
+  test mode.
 - [logs.md](logs.md) — log file inventory, schema notes, logger column
   meanings (FFB vs AFR vs wbo2, EGT in ohms, CL/OL state codes, AFC
   sign convention — all the non-obvious things).
