@@ -1,0 +1,326 @@
+================================================================================
+SSM WRITABLE SETTINGS -- what each of the 32 write routines' targets does
+================================================================================
+Reference bin : rom/AE5L600L 20g rev 20.19e.bin   md5 8218227088515ae8565b136be6377e73
+                (write handlers, routine table 0x064F7C and allow-list are
+                byte-identical in stock and every 20.x rev; see
+                docs/ssm-writable-settings.md)
+Date          : 2026-12-11
+Feeds         : docs/ssm-writable-settings.md section 3, corrections item 101
+
+Tiers: VERIFIED (cited to address:bytes, re-decoded for this file) /
+       TRACED (decoded by a tracing pass, addresses cited, not re-decoded
+               here) / INFERRED (chain + weakest link named) / UNKNOWN
+
+Scan coverage for "no consumer" claims: direct literal-pool loads,
+base+offset, and GBR-relative accesses with GBR loaded from a literal. An
+@(r0,Rn) read with a computed r0 would not be found.
+
+--------------------------------------------------------------------------------
+1. CAN 0xB8 handler accepts only setting 0x60  (VERIFIED)
+--------------------------------------------------------------------------------
+Caller tests the allow-list helper's result; non-zero -> NRC 0x22 at 0x09A6AA.
+  09A668: B052  bsr 0x09A710
+  09A66A: 0009  nop
+  09A66C: 620C  extu.b r0,r2
+  09A66E: 2228  tst r2,r2
+  09A670: 8B1B  bf 0x09A6AA
+  09A672: 52F8  mov.l @(32,r15),r2
+  09A710: 6743  mov r4,r7
+  09A712: E101  mov #1,r1
+  09A714: E500  mov #0,r5
+  09A716: A009  bra 0x09A72C
+  09A718: 6453  mov r5,r4
+  09A71A: D610  mov.l @(0x09A75C),r6
+  09A71C: 6043  mov r4,r0
+  09A71E: 026E  mov.l @(r0,r6),r2
+  09A720: 3270  cmp/eq r7,r2
+  09A722: 8B01  bf 0x09A728
+  09A724: A004  bra 0x09A730
+  09A726: E100  mov #0,r1
+  09A728: 7501  add #1,r5
+  09A72A: 7404  add #4,r4
+  09A72C: 3512  cmp/hs r1,r5
+  09A72E: 8BF4  bf 0x09A71A
+  09A730: 000B  rts
+  09A732: 6013  mov r1,r0
+Helper returns 0 only when the index equals the single entry at 0x09CA0C
+(= 0x00000060); the loop bound and the result share r1 = 1.
+
+--------------------------------------------------------------------------------
+2. Test-mode unlock 0xFFFF8F24  (VERIFIED)
+--------------------------------------------------------------------------------
+Pool 0x05EBB4 = 0xFFFF8F12, 0x05EBB8 = 0xFFFF8F1C. 8F12 == 90 -> 8F1C+8 =
+0xFFFF8F24 = 1; otherwise 8F24 = 0 once the counter 8F1C reaches 6.
+  05E9AC: D281  mov.l @(0x05EBB4),r2
+  05E9AE: 6020  mov.b @r2,r0
+  05E9B0: 885A  cmp/eq #90,r0
+  05E9B2: 8B02  bf 0x05E9BA
+  05E9B4: D180  mov.l @(0x05EBB8),r1
+  05E9B6: A006  bra 0x05E9C6
+  05E9B8: E001  mov #1,r0
+  05E9BA: D17F  mov.l @(0x05EBB8),r1
+  05E9BC: 6210  mov.b @r1,r2
+  05E9BE: E606  mov #6,r6
+  05E9C0: 3262  cmp/hs r6,r2
+  05E9C2: 8B04  bf 0x05E9CE
+  05E9C4: E000  mov #0,r0
+  05E9C6: 8018  mov.b r0,@(8,r1)
+
+--------------------------------------------------------------------------------
+3. Setting 0x198 -> SCI0 bit-rate select  (VERIFIED register writes)
+--------------------------------------------------------------------------------
+r13 = 0xFFFFF000 (SCI0 base). Value 90 -> BRR = 59; anything else -> BRR =
+-14 + -113 = -127 = 0x81 = 129. Both write SMR = 0, clear SCR bits 1:0,
+SDCR = 0xF2. Afterwards 0x05F7BE (0xF0) or 0x05F7C8 (0xF2) sets the expected
+tester address 0xFFFF904E. Baud figures INFERRED: need the peripheral clock.
+  05A984: D136  mov.l @(0x05AA60),r1
+  05A986: 6E10  mov.b @r1,r14
+  05A988: EDF0  mov #-16,r13
+  05A98A: 4D18  shll8 r13
+  05A98C: 84D4  mov.b @(4,r13),r0
+  05A98E: C804  tst #4,r0
+  05A9B0: 6053  mov r5,r0
+  05A9B2: 885A  cmp/eq #90,r0
+  05A9B4: 8915  bt 0x05A9E2
+  05A9C0: E200  mov #0,r2
+  05A9C2: 2D20  mov.b r2,@r13
+  05A9C4: 84D2  mov.b @(2,r13),r0
+  05A9C6: C9FC  and #252,r0
+  05A9C8: 80D2  mov.b r0,@(2,r13)
+  05A9CA: E0F2  mov #-14,r0
+  05A9CC: 80D6  mov.b r0,@(6,r13)
+  05A9CE: 708F  add #-113,r0
+  05A9D0: 80D1  mov.b r0,@(1,r13)
+  05A9EE: E200  mov #0,r2
+  05A9F0: 2D20  mov.b r2,@r13
+  05A9F2: 84D2  mov.b @(2,r13),r0
+  05A9F4: C9FC  and #252,r0
+  05A9F6: 80D2  mov.b r0,@(2,r13)
+  05A9F8: E0F2  mov #-14,r0
+  05A9FA: 80D6  mov.b r0,@(6,r13)
+  05A9FC: E03B  mov #59,r0
+  05A9FE: 80D1  mov.b r0,@(1,r13)
+
+--------------------------------------------------------------------------------
+4. Setting 0x191 -> test-mode enrichment multiplier  (VERIFIED)
+--------------------------------------------------------------------------------
+Pool 0x030174 = 0xFFFF8F08, 0x030178 = 0xFFFF8F24, 0x030164 = 0xFFFF7340.
+[0x030180] = 100.0, [0x030188] = 1.2. 0x0BE56C is the clamp (fr5 = 1.0 low,
+fr6 = 1.2 high). Result [7340] multiplies the commanded equivalence ratio
+(TRACED: 0x0300C4 fmul, per-cylinder 0x0300D2-0x030106). Also TRACED:
+0x03152A-0x031586 forces 0xFFFF7448 = 0 under the same condition (the A/F
+feedback gate read at 0x0342BA).
+  02FFA2: 4F22  sts.l pr,@-r15
+  02FFA4: D673  mov.l @(0x030174),r6
+  02FFA6: 6660  mov.b @r6,r6
+  02FFA8: D273  mov.l @(0x030178),r2
+  02FFAA: 6020  mov.b @r2,r0
+  02FFAC: 8801  cmp/eq #1,r0
+  02FFAE: 8B11  bf 0x02FFD4
+  02FFB0: 2668  tst r6,r6
+  02FFB2: 890F  bt 0x02FFD4
+  02FFB4: 465A  lds r6,fpul
+  02FFB6: F42D  float fpul,fr4
+  02FFB8: D270  mov.l @(0x03017C),r2
+  02FFBA: C771  mova @(0x030180),r0
+  02FFBC: 420B  jsr @r2
+  02FFBE: F508  fmov.s @r0,fr5
+  02FFC0: F59D  fldi1 fr5
+  02FFC2: F050  fadd fr5,fr0
+  02FFC4: F40C  fmov fr0,fr4
+  02FFC6: D26F  mov.l @(0x030184),r2
+  02FFC8: C76F  mova @(0x030188),r0
+  02FFCA: 420B  jsr @r2
+  02FFCC: F608  fmov.s @r0,fr6
+  02FFCE: D265  mov.l @(0x030164),r2
+  02FFD0: A003  bra 0x02FFDA
+  02FFD2: F20A  fmov.s fr0,@r2
+  02FFD4: F59D  fldi1 fr5
+  02FFD6: D263  mov.l @(0x030164),r2
+  02FFD8: F25A  fmov.s fr5,@r2
+
+--------------------------------------------------------------------------------
+5. Setting 0x2B5 -> timing override, value 1  (VERIFIED branch + constant)
+--------------------------------------------------------------------------------
+r14 = byte 8F16. Value 1 -> fr15 = [0xFFFF7F04 - 40] = [0xFFFF7EDC]; that
+slot is written with [0x03FB94] = 12.0 at 0x03FAB0 (TRACED: r5 base). The
+cap/limit changes (7EC0 = 69.65, 7EE4 = -20) and the value-3 path are TRACED.
+  03F460: 1F55  mov.l r5,@(20,r15)
+  03F462: 60E3  mov r14,r0
+  03F464: 8801  cmp/eq #1,r0
+  03F466: 8B03  bf 0x03F470
+  03F468: DC3D  mov.l @(0x03F560),r12
+  03F46A: E0D8  mov #-40,r0
+  03F46C: A0AA  bra 0x03F5C4
+  03F46E: FFC6  fmov.s @(r0,r12),fr15
+  03FAAA: C73A  mova @(0x03FB94),r0
+  03FAAC: F808  fmov.s @r0,fr8
+  03FAAE: E0E0  mov #-32,r0
+  03FAB0: F587  fmov.s fr8,@(r0,r5)
+
+--------------------------------------------------------------------------------
+6. Setting 0x190 (8F23 b7..b4) -> single-injector cut  (VERIFIED data flow)
+--------------------------------------------------------------------------------
+Pool 0x03CC58 = 0xFFFF85D7, 0x03CC5C = 0xFFFF8F24, 0x03CC60.. = the bit
+helpers 0x05EB4A..0x05EB86. First set bit wins; results to 0xFFFF7D4C..7D50.
+OR into the per-cylinder mask 0xFFFF7D80 is TRACED (0x03D388/0x03D3C0/
+0x03D3FA/0x03D434). "Injector cut" INFERRED; cylinder order UNKNOWN.
+  03CBBE: 4F22  sts.l pr,@-r15
+  03CBC0: 7FF0  add #-16,r15
+  03CBC2: D625  mov.l @(0x03CC58),r6
+  03CBC4: 6E60  mov.b @r6,r14
+  03CBC6: D625  mov.l @(0x03CC5C),r6
+  03CBC8: D225  mov.l @(0x03CC60),r2
+  03CBCA: 420B  jsr @r2
+  03CBCC: 6A60  mov.b @r6,r10
+  03CBCE: D225  mov.l @(0x03CC64),r2
+  03CBD0: 420B  jsr @r2
+  03CBD2: 2F00  mov.b r0,@r15
+  03CBD4: D224  mov.l @(0x03CC68),r2
+  03CBD6: 420B  jsr @r2
+  03CBD8: 80F4  mov.b r0,@(4,r15)
+  03CBDA: D224  mov.l @(0x03CC6C),r2
+  03CBDC: 420B  jsr @r2
+  03CBDE: 80F8  mov.b r0,@(8,r15)
+  03CBE0: D223  mov.l @(0x03CC70),r2
+  03CBE2: 420B  jsr @r2
+  03CBE4: 80FC  mov.b r0,@(12,r15)
+  03CBE6: D223  mov.l @(0x03CC74),r2
+  03CBE8: 420B  jsr @r2
+  03CBEA: 0009  nop
+  03CBEC: E200  mov #0,r2
+  03CBEE: 6723  mov r2,r7
+  03CBF0: 6D23  mov r2,r13
+  03CC02: 60F0  mov.b @r15,r0
+  03CC04: 8801  cmp/eq #1,r0
+  03CC06: 8B02  bf 0x03CC0E
+  03CC08: E201  mov #1,r2
+  03CC0A: A011  bra 0x03CC30
+  03CC0C: 6723  mov r2,r7
+  03CC0E: 84F4  mov.b @(4,r15),r0
+  03CC10: 8801  cmp/eq #1,r0
+  03CC12: 8B02  bf 0x03CC1A
+  03CC14: E201  mov #1,r2
+  03CC16: A00B  bra 0x03CC30
+  03CC18: 6D23  mov r2,r13
+  03CC1A: 84F8  mov.b @(8,r15),r0
+  03CC1C: 8801  cmp/eq #1,r0
+  03CC1E: 8B02  bf 0x03CC26
+  03CC20: E201  mov #1,r2
+  03CC22: A005  bra 0x03CC30
+  03CC24: 6C23  mov r2,r12
+  03CC26: 84FC  mov.b @(12,r15),r0
+  03CC28: 8801  cmp/eq #1,r0
+  03CC2A: 8B01  bf 0x03CC30
+  03CC2C: E201  mov #1,r2
+  03CC2E: 6B23  mov r2,r11
+  03CC30: D511  mov.l @(0x03CC78),r5
+  03CC32: 2520  mov.b r2,@r5
+  03CC34: 6073  mov r7,r0
+  03CC36: 8051  mov.b r0,@(1,r5)
+  03CC38: 60D3  mov r13,r0
+  03CC3A: 8052  mov.b r0,@(2,r5)
+  03CC3C: 60C3  mov r12,r0
+  03CC3E: 8053  mov.b r0,@(3,r5)
+  03CC40: 60B3  mov r11,r0
+  03CC42: 8054  mov.b r0,@(4,r5)
+
+--------------------------------------------------------------------------------
+7. 0xFFFF85D7 = accelerator released for 3 passes  (VERIFIED writer)
+--------------------------------------------------------------------------------
+GBR = 0xFFFF8584, so @(83,gbr) = 0xFFFF85D7. [0xC30B0] = 0x0003. The latch
+rule (8584 < 0.001 sets 0xFFFF8731, > 0.252 clears it) and the source of
+8584 (2-D table 0xAF2D4, axes 0xFFFF85A0 RPM-like and 0xFFFF8574 0-100 %)
+are TRACED. INFERRED weakest link: that 8574 is the pedal.
+  04FBE4: D044  mov.l @(0x04FCF8),r0
+  04FBE6: 401E  ldc r0,gbr
+  04FC3C: D536  mov.l @(0x04FD18),r5
+  04FC3E: 6251  mov.w @r5,r2
+  04FC40: 3022  cmp/hs r2,r0
+  04FC42: 8B01  bf 0x04FC48
+  04FC44: A001  bra 0x04FC4A
+  04FC46: E001  mov #1,r0
+  04FC48: E000  mov #0,r0
+  04FC4A: C053  mov.b r0,@(83,gbr)
+
+--------------------------------------------------------------------------------
+8. 0xFFFF96A8 = engine stopped, self-test allowed  (VERIFIED store)
+--------------------------------------------------------------------------------
+Store at 0x06F220 (mov.b r12,@r6, r6 = 0xFFFF96A8). Conditions (byte 65A9
+= 1, RPM 0xFFFF6624 within +/-0.195 of 0, byte 36F4 = 0xFF via helper
+0x0582AC) are TRACED. The 8F1D/8F1E/8F21 self-tests read 96A8 through
+0x0281DC (returns 1 for 96A8, 2 for 96A9 the running branch).
+  06F214: 8801  cmp/eq #1,r0
+  06F216: 8901  bt 0x06F21C
+  06F218: 8802  cmp/eq #2,r0
+  06F21A: 8B00  bf 0x06F21E
+  06F21C: EB01  mov #1,r11
+  06F21E: D60F  mov.l @(0x06F25C),r6
+
+--------------------------------------------------------------------------------
+9. Setting 0x060 -> learned-value reset at next start  (VERIFIED compare)
+--------------------------------------------------------------------------------
+[0x047EF6] = 0x4055. Boot leaves word 36BE = 0xAA55 (TRACED 0x05D032); the
+SSM write of 0x40 to its high byte makes 0x4055, which selects bsr 0x048732
+(the large init). What 0x048732 clears is INFERRED from its callees.
+  047DA0: 96A9  mov.w @(0x047EF6),r6
+  047DA2: 3260  cmp/eq r6,r2
+  047DA4: 8B01  bf 0x047DAA
+  047DA6: B4C4  bsr 0x048732
+
+--------------------------------------------------------------------------------
+10. Setting 0x0E8 -> trouble-code mode 0xA5  (VERIFIED compare)
+--------------------------------------------------------------------------------
+mov #-91 = 0xA5. Downstream effects TRACED (0x02DA7A clear, 0x09F2BC /
+0x0A61F8 path switch, 0x047B1A boot flag). 0x0A50A0 UNKNOWN.
+  02DA72: 6260  mov.b @r6,r2
+  02DA74: D756  mov.l @(0x02DBD0),r7
+  02DA76: 2720  mov.b r2,@r7
+  02DA78: 6270  mov.b @r7,r2
+  02DA7A: E6A5  mov #-91,r6
+
+--------------------------------------------------------------------------------
+11. Setting 0x2A3 -> crank/cam reference reset when 90  (VERIFIED compare)
+--------------------------------------------------------------------------------
+r5 = byte 8F15; cmp/eq #90 then flag 24F0 = 0 and learning skipped (TRACED
+0x06EF8A). P0016/P0018 identification INFERRED (trouble-code table layout).
+  06EDD4: 6560  mov.b @r6,r5
+  06EDD6: D276  mov.l @(0x06EFB0),r2
+  06EDD8: FE28  fmov.s @r2,fr14
+  06EDDA: E040  mov #64,r0
+  06EDDC: 024E  mov.l @(r0,r4),r2
+  06EDDE: 6053  mov r5,r0
+  06EDE0: 885A  cmp/eq #90,r0
+
+--------------------------------------------------------------------------------
+12. 8F22 b7 -> fuel pump forced off  (VERIFIED gate)
+--------------------------------------------------------------------------------
+Three cmp/eq #1 tests (8F24, 85D7, the b7 helper result) all true -> fall
+through to bra 0x04BBFC (TRACED: writes 8368 = 8369 = 0, duty 0).
+  04BAA0: 2DD8  tst r13,r13
+  04BAA2: 8901  bt 0x04BAA8
+  04BAA4: A0AA  bra 0x04BBFC
+  04BAA6: 0009  nop
+  04BAA8: 65EC  extu.b r14,r5
+  04BAAA: 6053  mov r5,r0
+  04BAAC: 8801  cmp/eq #1,r0
+  04BAAE: 8B07  bf 0x04BAC0
+  04BAB0: 60CC  extu.b r12,r0
+  04BAB2: 8801  cmp/eq #1,r0
+  04BAB4: 8B04  bf 0x04BAC0
+  04BAB6: 84F4  mov.b @(4,r15),r0
+  04BAB8: 8801  cmp/eq #1,r0
+  04BABA: 8B01  bf 0x04BAC0
+
+--------------------------------------------------------------------------------
+13. TRACED only (addresses in docs/ssm-writable-settings.md section 3)
+--------------------------------------------------------------------------------
+8F1D b7/b6/b5/b4/b1, 8F1E b2/b0, 8F21 b7/b6/b5/b2/b1 self-test toggles;
+8F22 b6/b5/b4; setting 0x120 storage rewrite (0x02E36C, 0x02E45C);
+0x000 read-protection bit (0x05F6AC tst #4); no-consumer settings 0x083,
+0x188, 0x18F, 0x192, 0x274; no-op routines 0x0DD/0x0DE/0x0DF.
+
+Settings 0x0E0, 0x0E1, 0x0E2-0x0E4 and 0x1B2 feed a self-contained module at
+0x04B000-0x04F400 that looks like the anti-theft (immobilizer) exchange.
+Deliberately not traced or documented further: it is not a tuning subject.

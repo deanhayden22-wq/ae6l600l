@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-08-19 20:15",
+ "generated": "2026-12-11 22:44",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 101
+  "disassembly_corpus_files": 102
  },
  "taxonomy": [
   {
@@ -9158,7 +9158,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "29 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/avcs_raw.txt ..."
+     "detail": "30 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/avcs_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -31482,7 +31482,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/map_switching_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32336,7 +32336,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_diagnostics_analysis.txt ..."
+     "detail": "15 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_diagnostics_analysis.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32890,7 +32890,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ffb_command_chain_trace.txt, disassembly/analysis/ffb_gap_resolved_2026-08-19.txt, disassembly/maps/ram_map_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/ffb_command_chain_trace.txt, disassembly/analysis/ffb_gap_resolved_2026-08-19.txt, disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -69961,7 +69961,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/ffb_command_chain_trace.txt, disassembly/analysis/ffb_gap_resolved_2026-08-19.txt"
+     "detail": "3 file(s): disassembly/analysis/ffb_command_chain_trace.txt, disassembly/analysis/ffb_gap_resolved_2026-08-19.txt, disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -70367,7 +70367,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/disasm_3952C_annotated.txt, disassembly/maps/disassembly.txt ..."
+     "detail": "6 file(s): disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/disasm_3952C_annotated.txt, disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -73658,6 +73658,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -73822,6 +73826,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -77054,7 +77062,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/gbr_registry.txt"
+     "detail": "2 file(s): disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt, disassembly/maps/gbr_registry.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -77110,7 +77118,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/region_080000_descriptor_tables.txt, disassembly/maps/gbr_registry.txt, disassembly/maps/task_call_graph.txt"
+     "detail": "4 file(s): disassembly/analysis/region_080000_descriptor_tables.txt, disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt, disassembly/maps/gbr_registry.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77124,6 +77132,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -77973,6 +77985,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81226,6 +81242,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81308,6 +81328,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81443,7 +81467,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/ffb_command_chain_trace.txt, disassembly/analysis/ffb_gap_resolved_2026-08-19.txt ..."
+     "detail": "12 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/ffb_command_chain_trace.txt, disassembly/analysis/ffb_gap_resolved_2026-08-19.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -81716,6 +81740,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -84415,7 +84443,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_diagnostics_analysis.txt, disassembly/analysis/fuel_pump_raw.txt ..."
+     "detail": "6 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_diagnostics_analysis.txt, disassembly/analysis/fuel_pump_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"

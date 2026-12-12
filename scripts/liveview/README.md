@@ -94,7 +94,7 @@ serial path accepts these writes. See `docs/ssm-writable-settings.md`.
 
 | setting | SSM address | raw byte | effect (from the ROM) |
 |---|---|---|---|
-| Timing retard | 0x6F | degrees, 0-5 | float RAM 0xFFFF8F04; consumer 0x041DAA clamps to 0..5 and removes it from total timing |
+| Timing retard | 0x6F | degrees, 0-5 | float RAM 0xFFFF8F04; consumer 0x041DAA clamps to 0..5 and removes it from total timing. **Only applies while the accelerator is pressed**: it is zeroed while 0xFFFF85D7 = 1 (accelerator released for 3 passes; corrections item 101) |
 | Idle adjust, A/C off | 0x70 | (rpm + 3200) / 25 | RAM 0xFFFF36BA; consumer 0x0517AE: rpm = raw*25 - 3200, clamped -100..+300 |
 | Idle adjust, A/C on | 0x71 | (rpm + 3200) / 25 | RAM 0xFFFF36BC; same consumer |
 

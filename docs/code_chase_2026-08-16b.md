@@ -167,7 +167,7 @@ Harvesting `FFFFxxxx <label>` associations across `disassembly/analysis/*.txt` +
 |---|---|
 | `FFFF6254` | `maf_current (u8)` (`avcs_analysis.txt`) vs "torque-related condition (byte)" (`accel_enrichment_analysis.txt`) |
 | `FFFF65C0` | `throttle_position (u8)` (`boost_control_analysis.txt`, `diag_tasks_analysis.txt`) vs "engine running state" (`cl_ol_analysis.txt`) |
-| `FFFF85D7` | `fuel_system_state` (`ignition_timing_analysis.txt`, `startup_enrichment_analysis.txt`) vs "warmup complete flag" (`dtc_diagnostics_analysis.txt`) |
+| `FFFF85D7` | `fuel_system_state` (`ignition_timing_analysis.txt`, `startup_enrichment_analysis.txt`) vs "warmup complete flag" (`dtc_diagnostics_analysis.txt`) **Settled 2026-12-11 (corrections item 101): neither -- "accelerator released for 3 passes", writer `0x04FC4A`.** |
 | `FFFF4042` | filtered slot "addr29" (`adc_pipeline_trace.txt`) vs "raw MAF ADC uint16 (**addr15**)" (`merpmod_sd_port_analysis.txt`) — the ADC index disagrees too |
 | `FFFF67EC` | `atm_pressure_current` (`avcs_analysis.txt`) vs a speed/counter compare (`clol_gap_closure.txt`, `cl_ol_master_analysis.txt`) |
 

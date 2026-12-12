@@ -6062,3 +6062,52 @@ that really applies the tau tables (it loads seven descriptors,
 remaining new dispute, in `ssm-read-patch.md` (claim `doc-ssm-read-patch-02`). The labels
 `fuel_accel_enrich`, `tau_rising_handler` and `tau_falling_handler` are
 candidates for the next rename pass.
+
+## 101. All 32 SSM-writable settings traced; `0xFFFF85D7` is "accelerator released", not "engine off"; `0x03F374` is final timing, not ECT warm-up; K-line baud found — **2026-12-11**
+
+**Status: `docs/ssm-writable-settings.md` rewritten (section 3). Evidence:
+`disassembly/analysis/ssm_writable_settings_trace_2026-12-11.txt` (210
+instruction lines, 100 % verified). Labels NOT changed.**
+
+Corrections to that doc's 2026-12-11 morning version:
+
+- **`0xFFFF85D7` = accelerator released for 3 passes**, not the "engine not
+  running" hunch. Writer `0x04FC4A C053 mov.b r0,@(83,gbr)` with GBR =
+  `0xFFFF8584` (`0x04FBE4 D044` / `0x04FBE6 401E`); count limit
+  `[0xC30B0]` = 3. INFERRED weakest link: that axis input `0xFFFF8574` is the
+  pedal. Consequence: the SSM timing retard (setting `0x6F`; `0x041DC6`
+  `tst r14,r14` / `bf 0x041DD4` writes 0 when 85D7 ≠ 0) applies only with
+  the foot on the pedal.
+- **`0x03F374` is the final ignition-timing assembly**, not an "ECT warm-up
+  routine" (that wording came from the repo label `ect_warmup_consumer`,
+  `[UNVERIFIED]`-class reasoning). Candidate for the next label rename pass.
+- **SCI0 baud rate is set at `0x05A97C`** through base register r13 =
+  `0xFFFFF000` (`0x05A988 EDF0` / `0x05A98A 4D18`), which is why no literal
+  `0xFFFFF001` exists. BRR = 129 normally (`0x05A9CA E0F2`, `0x05A9CE 708F`),
+  59 when setting `0x198` = 90 (`0x05A9FC E03B`).
+- **`0x05E6AE` is not a reader of `0xFFFF8F08`**; it is a literal pool. The
+  `0xFFFF36BE` word read at `0x048740` is dead (r6 is overwritten before use).
+- **The test switches are two families.** 8F1D / 8F1E / 8F21 are self-test
+  enables gated on `0xFFFF96A8` (engine stopped; store at `0x06F220`), not on
+  the 0x5A unlock. Only 8F22 / 8F23 need the unlock `0xFFFF8F24`.
+
+New, settled from bytes (details and tiers in the doc and analysis file):
+`0x060` = learned-value reset at next start via magic word `0x4055`
+(`[0x047EF6]`, compare `0x047DA0`); `0x191` = test-mode enrichment clamped to
+1.0–1.2 (`0x02FFA2`); `0x2B5` = timing test override (value 1 → 12.0 at
+`[0x03FB94]`); `0x190` b7–b4 = single-injector cut (else-if chain
+`0x03CC02`); `0x0E8` = trouble-code mode 0xA5; `0x2A3` = crank/cam reference
+reset at 90; `0x120` = 0x03 rewrites an 18-byte non-volatile block;
+`0x083`, `0x188`, `0x18F`, `0x192`, `0x274` and `0x0DD`–`0x0DF` have no effect.
+
+Deliberately not traced: settings `0x0E0`–`0x0E4` and `0x1B2` feed a module at
+`0x04B000`–`0x04F400` that looks like the anti-theft (immobilizer) exchange.
+Not a tuning subject.
+
+### Not checked
+
+What `0xFFFF36F4` holds (gates the self-tests); what float `0xFFFF7F1C`
+holds (8F22 b5 fixed timing); which cylinder each 8F23 bit cuts; pins for
+outputs `0xFFFF69F0`, `0xFFFF8E06`, `0xFFFF8E7F`, `0xFFFF8E80`; whether the
+boot check `0x04793C` runs before `0x010124`; what `0x0A50A0` does; the
+SH7058 peripheral clock (needed to turn BRR values into baud).
