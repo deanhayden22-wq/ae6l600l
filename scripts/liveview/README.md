@@ -1,8 +1,13 @@
 # Live view
 
 Gauges, live position on any ROM table, and CSV recording, from the car
-through the Tactrix OpenPort 2.0 over CAN. **Read-only**: it only sends SSM
-0xA8 (read addresses) and 0xAA (ECU info). Nothing is written to the ECU.
+through the Tactrix OpenPort 2.0 over CAN. **Logging is read-only**: over CAN
+it only sends SSM 0xA8 (read addresses) and 0xAA (ECU info).
+
+The one thing it can write is the three **ECU adjustments**, over K-line, and
+only when you press Set: timing retard (0-5 degrees) and idle speed adjust
+with the A/C off and on (-100 to +300 rpm). These are the same three settings
+RomRaider's Global Adjustment writes.
 
 ## Run it
 
@@ -46,6 +51,11 @@ Options: `--speed 2` (replay faster), `--start <seconds>`, `--loop`,
 - **Tiles**: value, 30-second sparkline and min/max for each picked channel.
   FBKC < 0, KNOCK_FLAG = 1, FLKC < 0 and IAM < 1 get a red outline and a
   label.
+- **ECU adjustments** (live mode only): read the three settings from the
+  ECU, pick a value from the list (no free typing), and press Set. A confirm
+  box comes up before every write. After each write the server reads the
+  value back and shows what the ECU actually holds; a non-zero value is shown
+  in orange. "Reset all to 0" puts all three back to neutral.
 - **Record**: writes the picked channels to `logs/liveview/liveview_<date>.csv`
   (`sample,time,<channels>`), the same column names as the combined logs.
   Channels can't be changed while recording.
@@ -77,6 +87,36 @@ The category groups for RomRaider entries are keyword matches on the
 parameter name (`CATEGORY_RULES` in `catalog.py`). They're for finding
 things only, not a claim about what a parameter does.
 
+## ECU adjustments, in detail
+
+Why K-line: over CAN this ECU accepts only "reset ECU" (0x60). The K-line
+serial path accepts these writes. See `docs/ssm-writable-settings.md`.
+
+| setting | SSM address | raw byte | effect (from the ROM) |
+|---|---|---|---|
+| Timing retard | 0x6F | degrees, 0-5 | float RAM 0xFFFF8F04; consumer 0x041DAA clamps to 0..5 and removes it from total timing |
+| Idle adjust, A/C off | 0x70 | (rpm + 3200) / 25 | RAM 0xFFFF36BA; consumer 0x0517AE: rpm = raw*25 - 3200, clamped -100..+300 |
+| Idle adjust, A/C on | 0x71 | (rpm + 3200) / 25 | RAM 0xFFFF36BC; same consumer |
+
+Two separate guards on what can be written:
+- `kline.py` only builds frames for those three addresses and only for the
+  values in its lists.
+- `j2534_bridge.exe` checks every K-line frame itself (`KlineAllowed`):
+  well-formed, addressed to the ECU, and only 0xA8 reads of, or 0xB8
+  writes to, 0x6F / 0x70 / 0x71. Anything else is refused before it reaches
+  the cable. Tested offline: reset (0x60), RAM writes, block writes (0xB0),
+  reads of other addresses and bad checksums are all refused.
+
+The K-line setup copies RomRaider's `J2534ConnectionISO9141`: ISO9141 at
+4800 baud with the driver checksum off, P1_MAX=1, P3_MIN=1, P4_MIN=0,
+loopback on, 8 data bits, no parity, pass-all filter. If the cable can't
+open K-line while CAN is open, the server closes CAN, does the write and
+read-back, then reopens CAN (logging pauses briefly). The status message
+says which happened ("alongside CAN" or "switching off CAN").
+
+Values live in ECU RAM, so they are expected to clear at key-off. Not
+confirmed yet.
+
 ## Files
 
 | file | what |
@@ -84,7 +124,8 @@ things only, not a claim about what a parameter does.
 | `liveview.py` | server: sources (live / replay), selection, recording, HTTP + event stream |
 | `catalog.py` | channel catalog, support flags from ROM, request packing (`Plan`) |
 | `channels.py` | `logcfg.txt` parser and RPN scaling |
-| `j2534_bridge.cs` | 32-bit J2534 helper (op20pt32.dll is 32-bit only; Python here is 64-bit) |
+| `kline.py` | the three adjustments: allowed values, scaling, K-line frames |
+| `j2534_bridge.cs` | 32-bit J2534 helper (op20pt32.dll is 32-bit only; Python here is 64-bit); CAN reads, K-line with its own write allow-list |
 | `build_bridge.ps1` | builds `j2534_bridge.exe` (not tracked) |
 | `static/index.html` | the page |
 
@@ -98,5 +139,8 @@ things only, not a claim about what a parameter does.
   to end.
 - The sample rate over USB is unknown until it's tried. The SD logger does
   25 Hz with the logcfg set.
-- K-line writes (idle and timing adjustments,
-  `docs/ssm-writable-settings.md`) are not in here yet.
+- The adjustments were tested against a stand-in for the cable that answers
+  like the ECU (read, set, reset, bad values refused, and the close-CAN
+  fallback). The real K-line link hasn't been tried. Whether the OpenPort
+  can run K-line and CAN at the same time is unknown; the fallback covers
+  either case.

@@ -84,6 +84,15 @@ svg.overlay { position: absolute; left: 0; top: 0; pointer-events: none; overflo
 .tile.alert { box-shadow: inset 0 0 0 2px var(--critical); }
 .tile .flag { color: var(--critical); font-size: 11px; font-weight: 600; white-space: nowrap; }
 .err { color: var(--critical); }
+.okmsg { color: var(--good); }
+.adj { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+.adj h2 { font-size: 13px; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; }
+.adj h2 span { color: var(--text-secondary); font-weight: 400; font-size: 11px; }
+.adj .row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; align-items: center; padding: 3px 0; }
+.adj .cur { font-variant-numeric: tabular-nums; min-width: 70px; text-align: right; }
+.adj .cur.nonzero { color: var(--marker); font-weight: 600; }
+.adj .acts { display: flex; gap: 8px; margin-top: 6px; }
+.adj .msg { color: var(--text-secondary); font-size: 12px; margin-top: 4px; }
 .empty { color: var(--text-secondary); padding: 20px 4px; }
 
 /* channel picker */
@@ -152,6 +161,15 @@ svg.overlay { position: absolute; left: 0; top: 0; pointer-events: none; overflo
     <div class="live-axes" id="liveaxes"></div>
   </section>
   <section>
+    <div class="adj" id="adj" hidden>
+      <h2>ECU adjustments <span>K-line · same as RomRaider Global Adjustment</span></h2>
+      <div id="adjrows"></div>
+      <div class="acts">
+        <button id="adjread">Read from ECU</button>
+        <button id="adjreset">Reset all to 0</button>
+      </div>
+      <div class="msg" id="adjmsg"></div>
+    </div>
     <div class="tiles" id="tiles"></div>
   </section>
 </main>
@@ -478,6 +496,67 @@ function drawTable() {
 }
 $("btnreload").onclick = async () => { await fetch("/api/rom/reload", {method: "POST"}); loadTable($("tsel").value); };
 
+/* ---------- ECU adjustments (K-line) ---------- */
+let adj = null;
+const adjFmt = (s, v) => v === undefined || v === null ? "?" :
+  s.key === "timing_retard" ? (v ? `${v}° retard` : "0° (none)") : (v > 0 ? `+${v} rpm` : v < 0 ? `${v} rpm` : "0 rpm (none)");
+
+async function loadAdjust() {
+  adj = await (await fetch("/api/adjust")).json();
+  const box = $("adj");
+  box.hidden = false;
+  if (!adj.available) {
+    $("adjrows").innerHTML = "";
+    box.querySelector(".acts").hidden = true;
+    $("adjmsg").textContent = "Available in --live mode only (writes go to the car over K-line).";
+    return;
+  }
+  $("adjrows").innerHTML = adj.settings.map(s => `<div class="row" data-k="${s.key}">
+      <span>${esc(s.label)}</span>
+      <span class="cur" title="value the ECU reports">?</span>
+      <select aria-label="${esc(s.label)}">${s.values.map(v =>
+        `<option value="${v}" ${v === s.neutral ? "selected" : ""}>${esc(adjFmt(s, v))}</option>`).join("")}</select>
+      <button>Set</button></div>`).join("");
+  $("adjrows").querySelectorAll(".row").forEach(row => {
+    const s = adj.settings.find(x => x.key === row.dataset.k);
+    row.querySelector("button").onclick = async () => {
+      const v = +row.querySelector("select").value;
+      if (!confirm(`Write to the ECU now: ${s.label} = ${adjFmt(s, v)}?`)) return;
+      await adjustCall("/api/adjust/set", {key: s.key, value: v});
+    };
+  });
+  drawAdjust(adj.state);
+}
+
+async function adjustCall(url, body) {
+  $("adjmsg").textContent = "talking to the ECU over K-line…";
+  document.querySelectorAll("#adj button").forEach(b => b.disabled = true);
+  try {
+    const r = await (await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(body || {})})).json();
+    if (r.values) drawAdjust(r);
+    $("adjmsg").innerHTML = r.ok ? `<span class="okmsg">${esc(r.message)}</span>` : `<span class="err">${esc(r.message)}</span>`;
+  } finally {
+    document.querySelectorAll("#adj button").forEach(b => b.disabled = false);
+  }
+}
+
+function drawAdjust(st) {
+  if (!adj || !adj.available || !st || !st.values) return;
+  for (const s of adj.settings) {
+    const row = $("adjrows").querySelector(`.row[data-k="${s.key}"]`); if (!row) continue;
+    const v = st.values[s.key];
+    const cur = row.querySelector(".cur");
+    cur.textContent = adjFmt(s, v);
+    cur.classList.toggle("nonzero", v !== undefined && v !== s.neutral);
+    if (v !== undefined) row.querySelector("select").value = String(v);
+  }
+}
+$("adjread").onclick = () => adjustCall("/api/adjust/read");
+$("adjreset").onclick = () => {
+  if (confirm("Write to the ECU now: timing retard 0° and both idle adjustments 0 rpm?")) adjustCall("/api/adjust/reset");
+};
+
 /* ---------- status / controls ---------- */
 function drawStatus() {
   const s = status;
@@ -521,9 +600,10 @@ function frame() {
 async function start() {
   await loadCatalog();
   await loadTableList();
+  await loadAdjust();
   const es = new EventSource("/api/stream");
   es.addEventListener("sample", e => onSample(JSON.parse(e.data)));
-  es.addEventListener("status", e => { status = JSON.parse(e.data); drawStatus(); });
+  es.addEventListener("status", e => { status = JSON.parse(e.data); drawStatus(); if (status.adjust) drawAdjust(status.adjust); });
   es.onerror = () => { status = Object.assign({}, status, {state: "error", message: "lost connection to liveview.py"}); drawStatus(); };
   requestAnimationFrame(frame);
 }

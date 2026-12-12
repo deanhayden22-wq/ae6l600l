@@ -359,7 +359,7 @@ wrong answer. Import them; do not re-derive.
 | `scripts/mapping/reconcile_ram_labels.py` | Harvest and rank conflicting RAM-address label claims across the artifacts. Reports; does not adjudicate. |
 | `scripts/mapping/sync_import_java_labels.py` | Sync descriptor labels into `ImportAE5L600L.java`. Address-keyed, additive, idempotent. **Use this, not `update_import_java.py`** (insert-only, would duplicate every label). |
 | `scripts/mapping/dedupe_import_java_labels.py` | Resolve addresses carrying two `desc_*` labels. |
-| `scripts/liveview/` | **Live view**: read-only gauges, live cell on any ROM table, CSV recording, from the car over CAN (OpenPort) or replaying a log. Searchable channel picker built from `logs/logcfg.txt` + RomRaider's logger def, with ECU support read from the ROM's 0xAA info block (0x0D97ED). See its `README.md`. Not yet tested on the car. |
+| `scripts/liveview/` | **Live view**: gauges, live cell on any ROM table, CSV recording, from the car over CAN (OpenPort) or replaying a log. Reads only over CAN; the only writes are the three K-line ECU adjustments (timing retard, idle A/C off/on), allow-listed in the bridge itself. Searchable channel picker built from `logs/logcfg.txt` + RomRaider's logger def, with ECU support read from the ROM's 0xAA info block (0x0D97ED). See its `README.md`. Not yet tested on the car. |
 | `scripts/analysis/flkc_cell_trace.py` | Replicate the FLKC band selector over a log and classify FLKC steps as cell traversal vs in-cell learning. |
 
 ### The method that actually settles things

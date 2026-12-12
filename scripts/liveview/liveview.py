@@ -6,8 +6,11 @@ are on any ROM table, record to CSV.
     python scripts/liveview/liveview.py --replay "logs/12-9 20.19e/12-9 20.19e.csv"
 then open http://127.0.0.1:8765
 
-Read-only. Live mode only sends SSM 0xA8 (read addresses) and 0xAA (ECU info)
+Over CAN it only reads: SSM 0xA8 (read addresses) and 0xAA (ECU info),
 through the 32-bit bridge (j2534_bridge.exe; build with build_bridge.ps1).
+The one thing it can write is the three ECU adjustments in kline.py (timing
+retard 0-5 deg, idle adjust A/C off / on), over K-line, only when you press
+Set in the page. The bridge refuses any other K-line write on its own.
 
 What can be read: catalog.py (logs/logcfg.txt + combine_logs derived columns
 + RomRaider's logger definition, filtered by the capability bits in the ROM).
@@ -39,6 +42,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 import catalog                    # noqa: E402
 import channels as chmod          # noqa: E402
+import kline                      # noqa: E402
 
 BRIDGE = HERE / "j2534_bridge.exe"
 STATIC = HERE / "static"
@@ -195,6 +199,97 @@ class LiveSource(threading.Thread):
         super().__init__()
         self.hub, self.sel = hub, sel
         self.proc: Optional[subprocess.Popen] = None
+        self.jobs: queue.Queue = queue.Queue()
+        self.kline_open = False
+        self.kline_mode = ""          # "alongside CAN" | "switching off CAN"
+
+    # ---- adjustment jobs (run on this thread, between polls) -------------
+    def submit(self, fn, timeout: float = 15.0) -> Dict[str, object]:
+        if self.hub.status.get("state") != "connected":
+            return {"ok": False, "message": "not connected to the car (%s)" % (self.hub.status.get("message") or self.hub.status.get("state"))}
+        done = threading.Event()
+        box: Dict[str, object] = {}
+
+        def job():
+            try:
+                box.update(fn())
+            except Exception as e:                      # noqa: BLE001
+                box.update({"ok": False, "message": str(e)})
+            done.set()
+        self.jobs.put(job)
+        if not done.wait(timeout):
+            return {"ok": False, "message": "timed out waiting for the cable"}
+        return box
+
+    def _run_jobs(self):
+        while True:
+            try:
+                job = self.jobs.get_nowait()
+            except queue.Empty:
+                return
+            job()
+
+    def _kreq(self, frame: bytes) -> bytes:
+        r = self._cmd("KREQ " + frame.hex())
+        if not r.startswith("KRSP"):
+            raise RuntimeError(r[4:] if r.startswith("ERR") else r)
+        return kline.reply_payload(bytes.fromhex(r[5:]))
+
+    def _with_kline(self, work):
+        """Run work() with a K-line channel open. Keep CAN open if the cable
+        allows both at once; otherwise close CAN, do the work, reopen CAN."""
+        if not self.kline_open:
+            r = self._cmd("KOPEN")
+            if r.startswith("OK"):
+                self.kline_open, self.kline_mode = True, "alongside CAN"
+            else:
+                self._cmd("CANCLOSE")
+                r2 = self._cmd("KOPEN")
+                if not r2.startswith("OK"):
+                    self._cmd("OPEN")
+                    raise RuntimeError("could not open K-line: %s / %s" % (r[4:], r2[4:]))
+                try:
+                    self.kline_mode = "switching off CAN"
+                    return work()
+                finally:
+                    self._cmd("KCLOSE")
+                    self._cmd("OPEN")
+        return work()
+
+    def _read_adjust(self) -> Dict[str, float]:
+        order = list(kline.SETTINGS.values())
+        p = self._kreq(kline.read_frame(order))
+        if p[0] != 0xE8 or len(p) != 1 + len(order):
+            raise RuntimeError("unexpected read reply %s" % p.hex(" "))
+        return {s.key: s.display(p[1 + i]) for i, s in enumerate(order)}
+
+    def adjust_read(self):
+        vals = self._with_kline(self._read_adjust)
+        st = {"values": vals, "message": "read from ECU over K-line (%s)" % self.kline_mode,
+              "time": datetime.now().strftime("%H:%M:%S")}
+        self.hub.set_status(adjust=st)
+        return {"ok": True, **st}
+
+    def adjust_set(self, changes: Dict[str, float]):
+        def work():
+            acks = {}
+            for key, val in changes.items():
+                s = kline.SETTINGS[key]
+                p = self._kreq(kline.write_frame(s, val))
+                if p[0] != 0xF8 or len(p) != 2:
+                    raise RuntimeError("unexpected write reply %s" % p.hex(" "))
+                acks[key] = s.display(p[1])
+            return acks, self._read_adjust()
+        acks, vals = self._with_kline(work)
+        bad = [k for k, v in changes.items() if vals.get(k) != v]
+        msg = ("ECU accepted; reads back %s" % ", ".join(
+            "%s %g" % (kline.SETTINGS[k].label, vals[k]) for k in changes))
+        if bad:
+            msg = "ECU replied but reads back a different value for %s" % ", ".join(bad)
+        st = {"values": vals, "message": msg + " (K-line, %s)" % self.kline_mode,
+              "time": datetime.now().strftime("%H:%M:%S")}
+        self.hub.set_status(adjust=st)
+        return {"ok": not bad, **st}
 
     def _cmd(self, line: str) -> str:
         assert self.proc and self.proc.stdin and self.proc.stdout
@@ -208,7 +303,8 @@ class LiveSource(threading.Thread):
     def _start_bridge(self):
         if not BRIDGE.exists():
             raise RuntimeError("j2534_bridge.exe not built - run scripts\\liveview\\build_bridge.ps1")
-        self.proc = subprocess.Popen([str(BRIDGE)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+        cmd = [sys.executable, str(BRIDGE)] if BRIDGE.suffix == ".py" else [str(BRIDGE)]
+        self.proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                      text=True, bufsize=1,
                                      creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
@@ -233,6 +329,7 @@ class LiveSource(threading.Thread):
                 last_vbatt = time.monotonic()
                 plan, plan_ver = None, -1
                 while True:
+                    self._run_jobs()
                     if plan_ver != self.sel.version:
                         with self.sel.lock:
                             plan, plan_ver = catalog.Plan(self.sel.reads), self.sel.version
@@ -255,6 +352,8 @@ class LiveSource(threading.Thread):
                             self.hub.set_status(vbatt=round(int(v.split()[1]) / 1000, 2))
             except Exception as e:                      # noqa: BLE001
                 self.hub.set_status(state="error", message=str(e), rate_hz=0.0)
+                self.kline_open = False
+                self._run_jobs()      # jobs queued before the drop fail fast via submit()'s state check next time
                 try:
                     if self.proc and self.proc.poll() is None:
                         self._cmd("CLOSE")
@@ -429,6 +528,12 @@ def make_handler(hub: Hub, sel: Selection, tables: Tables, source, mode: str):
                 self._json({"mode": mode, "entries": [e.public() for e in sel.entries.values()],
                             "selected": sel.selected, "addresses": len(plan.addresses),
                             "requests": len(plan.requests), "max_per_request": catalog.Plan.MAX})
+            elif u.path == "/api/adjust":
+                self._json({"available": mode == "live",
+                            "settings": [{"key": s.key, "label": s.label, "units": s.units,
+                                          "values": list(s.values), "neutral": s.neutral}
+                                         for s in kline.SETTINGS.values()],
+                            "state": hub.status.get("adjust")})
             elif u.path == "/api/tables":
                 self._json({"tables": tables.listing(), "rom": tables.rom_path.name})
             elif u.path == "/api/table":
@@ -473,6 +578,28 @@ def make_handler(hub: Hub, sel: Selection, tables: Tables, source, mode: str):
                 plan = catalog.Plan(sel.reads)
                 self._json({"selected": sel.selected, "addresses": len(plan.addresses),
                             "requests": len(plan.requests)})
+            elif u.path.startswith("/api/adjust/"):
+                if not isinstance(source, LiveSource):
+                    self._json({"ok": False, "message": "adjustments only work in --live mode"}, 409)
+                    return
+                body = self._body()
+                try:
+                    if u.path == "/api/adjust/read":
+                        res = source.submit(source.adjust_read)
+                    elif u.path == "/api/adjust/set":
+                        key, val = body.get("key"), body.get("value")
+                        if key not in kline.SETTINGS:
+                            raise ValueError("unknown setting %r" % key)
+                        kline.SETTINGS[key].raw(val)          # validates before queueing
+                        res = source.submit(lambda: source.adjust_set({key: val}))
+                    elif u.path == "/api/adjust/reset":
+                        res = source.submit(lambda: source.adjust_set(
+                            {k: s.neutral for k, s in kline.SETTINGS.items()}))
+                    else:
+                        self.send_error(404); return
+                except ValueError as e:
+                    res = {"ok": False, "message": str(e)}
+                self._json(res, 200 if res.get("ok") else 409)
             elif u.path == "/api/record/start":
                 self._json({"path": hub.start_recording()})
             elif u.path == "/api/record/stop":
@@ -500,7 +627,11 @@ def main():
     ap.add_argument("--rom", help="ROM bin for tables and ECU capabilities (default: newest rom/AE5L600L 20g rev *.bin)")
     ap.add_argument("--logcfg", default=str(chmod.LOGCFG), help="channel config (default logs/logcfg.txt)")
     ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--bridge", help=argparse.SUPPRESS)   # testing: a stand-in bridge program (.exe or .py)
     a = ap.parse_args()
+    if a.bridge:
+        global BRIDGE
+        BRIDGE = Path(a.bridge)
 
     logcfg = chmod.load_logcfg(Path(a.logcfg))
     rom = Path(a.rom) if a.rom else newest_rom()
