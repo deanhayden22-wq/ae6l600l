@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AE5L600L live view</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --surface-2: #f2f2f2;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #e7e7e7;
+  --series-1: #257de0; --marker: #f47230;
+  --critical: #dc3c3d; --good: #0aac23;
+  --seq-0: #cce3fd; --seq-1: #9dc8f7; --seq-2: #6aabf1; --seq-3: #338ced;
+  --seq-4: #2370cd; --seq-5: #1757ac; --seq-6: #0e3d7e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --surface-2: #222222;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #303030;
+    --series-1: #338ced; --marker: #e76624;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919; --surface-2: #222222;
+  --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #303030;
+  --series-1: #338ced; --marker: #e76624;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body.viz-root { display: flex; flex-direction: column; }
+body.viz-root { background: var(--page); color: var(--text-primary);
+  font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, select, input[type=search] { font: inherit; color: var(--text-primary); background: var(--surface-2);
+  border: 1px solid var(--grid); border-radius: 6px; padding: 4px 10px; }
+button:hover { border-color: var(--text-secondary); cursor: pointer; }
+button.on { border-color: var(--critical); color: var(--critical); }
+button.primary { border-color: var(--series-1); }
+header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+  padding: 8px 14px; background: var(--surface-1); border-bottom: 1px solid var(--grid); position: relative; }
+header h1 { font-size: 14px; margin: 0 8px 0 0; font-weight: 600; }
+.stat { color: var(--text-secondary); white-space: nowrap; }
+.stat b { color: var(--text-primary); font-weight: 600; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px;
+  background: var(--text-secondary); vertical-align: 1px; }
+.dot.ok { background: var(--good); } .dot.err { background: var(--critical); }
+.spacer { flex: 1; }
+#stmsg { max-width: 38ch; overflow: hidden; text-overflow: ellipsis; }
+main { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr);
+  gap: 12px; padding: 12px; flex: 1; min-height: 0; }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; height: auto; } }
+section { background: var(--surface-1); border: 1px solid var(--grid); border-radius: 8px;
+  padding: 10px 12px; min-height: 0; overflow: auto; }
+.tbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.tbar select { max-width: 100%; flex: 1; min-width: 240px; }
+.ttitle { font-weight: 600; margin: 2px 0 2px; }
+.tsub { color: var(--text-secondary); margin-bottom: 8px; }
+.live-axes { color: var(--text-secondary); margin: 6px 0 0; }
+.live-axes b { color: var(--text-primary); }
+.need { margin: 6px 0; color: var(--text-secondary); }
+.gridwrap { position: relative; display: inline-block; }
+table.cal { border-collapse: separate; border-spacing: 2px; font-variant-numeric: tabular-nums; }
+table.cal th { color: var(--text-secondary); font-weight: 500; padding: 2px 5px; text-align: right;
+  font-size: 11px; white-space: nowrap; }
+table.cal th.corner { text-align: left; font-size: 10px; }
+table.cal td { padding: 3px 5px; text-align: right; border-radius: 3px; font-size: 11px;
+  min-width: 38px; white-space: nowrap; }
+table.cal td.now { outline: 2px solid var(--text-primary); outline-offset: -1px; }
+table.cal th.nowaxis { color: var(--marker); font-weight: 700; }
+svg.overlay { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+#tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--grid); border-radius: 6px; padding: 6px 8px; font-size: 12px; max-width: 360px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25); display: none; z-index: 30; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.tile { background: var(--surface-2); border-radius: 8px; padding: 8px 10px 6px; position: relative; }
+.tile .nm { color: var(--text-secondary); font-size: 12px; display: flex; justify-content: space-between; gap: 4px; }
+.tile .nm span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile .val { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.tile .un { color: var(--text-secondary); font-size: 11px; margin-left: 3px; font-weight: 400; }
+.tile svg { display: block; width: 100%; height: 30px; margin-top: 2px; }
+.tile .rng { color: var(--text-secondary); font-size: 10px; font-variant-numeric: tabular-nums; }
+.tile.alert { box-shadow: inset 0 0 0 2px var(--critical); }
+.tile .flag { color: var(--critical); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.err { color: var(--critical); }
+.empty { color: var(--text-secondary); padding: 20px 4px; }
+
+/* channel picker */
+#picker { position: absolute; top: 100%; left: 14px; z-index: 20; width: min(560px, calc(100vw - 28px));
+  background: var(--surface-1); border: 1px solid var(--grid); border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.3); display: none; flex-direction: column; max-height: 75vh; }
+#picker.open { display: flex; }
+#picker .ptop { padding: 10px; border-bottom: 1px solid var(--grid); display: flex; flex-direction: column; gap: 6px; }
+#picker input[type=search] { width: 100%; }
+#picker .prow { display: flex; gap: 10px; align-items: center; color: var(--text-secondary); flex-wrap: wrap; }
+#picker .plist { overflow: auto; padding: 4px 0; }
+#picker .grp { position: sticky; top: 0; background: var(--surface-2); padding: 4px 10px; font-weight: 600;
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+#picker .grp .gc { color: var(--text-secondary); font-weight: 400; }
+#picker .grp button { padding: 0 8px; font-size: 11px; }
+#picker label.it { display: flex; gap: 8px; align-items: baseline; padding: 3px 10px 3px 14px; cursor: pointer; }
+#picker label.it:hover { background: var(--surface-2); }
+#picker label.it.na { opacity: .5; cursor: not-allowed; }
+#picker .iu { color: var(--text-secondary); font-size: 11px; margin-left: auto; white-space: nowrap; }
+#picker .iid { color: var(--text-secondary); font-size: 10px; }
+#picker .pbot { padding: 8px 10px; border-top: 1px solid var(--grid); display: flex; gap: 8px; align-items: center; }
+#picker .pbot .msg { color: var(--text-secondary); flex: 1; }
+</style>
+</head>
+<body class="viz-root">
+<header>
+  <h1>AE5L600L live view</h1>
+  <button id="btnpick" aria-haspopup="true" aria-expanded="false">Channels ▾</button>
+  <span class="stat"><span id="stdot" class="dot"></span><b id="stmode">-</b> <span id="ststate"></span></span>
+  <span class="stat">rate <b id="strate">-</b> Hz</span>
+  <span class="stat" id="stload"></span>
+  <span class="stat">battery <b id="stvb">-</b></span>
+  <span class="stat" id="stmsg"></span>
+  <span class="spacer"></span>
+  <button id="btnpause" hidden>Pause</button>
+  <button id="btnrec">Record</button>
+  <button id="btntheme" title="Switch light/dark">Theme</button>
+
+  <div id="picker" role="dialog" aria-label="Choose channels">
+    <div class="ptop">
+      <input type="search" id="psearch" placeholder="Search channels (name, id, units, description)" autocomplete="off">
+      <div class="prow">
+        <label><input type="checkbox" id="pshowna"> show channels this ECU doesn't support</label>
+        <label><input type="checkbox" id="ponlysel"> only picked</label>
+      </div>
+    </div>
+    <div class="plist" id="plist"></div>
+    <div class="pbot">
+      <span class="msg" id="pmsg"></span>
+      <button id="pclear">Clear</button>
+      <button id="pcancel">Cancel</button>
+      <button id="papply" class="primary">Apply</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="tablesec">
+    <div class="tbar">
+      <select id="tsel" aria-label="ROM table"></select>
+      <button id="btnreload" title="Re-read the ROM bin from disk">Reload ROM</button>
+    </div>
+    <div class="ttitle" id="ttitle"></div>
+    <div class="tsub" id="tsub"></div>
+    <div class="need" id="need" hidden></div>
+    <div class="gridwrap" id="gridwrap"></div>
+    <div class="live-axes" id="liveaxes"></div>
+  </section>
+  <section>
+    <div class="tiles" id="tiles"></div>
+  </section>
+</main>
+<div id="tip"></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SEQ = [0,1,2,3,4,5,6].map(i => `var(--seq-${i})`);
+const SEQ_DARK_TEXT = 3;                  // steps 0-2 take dark text, 3+ white
+const WINDOW_S = 30;                      // sparkline window
+const TRAIL = 40;                         // live-position trail length
+const DECIMALS = {RPM:0, MPH:1, Timing:1, IAT:0, ECT:0, MAF:1, "MAF(V)":2, Accelerator:1, Throttle:1,
+  RQTQ:1, "ATM(psi)":2, MAP:2, Trgt_Boost:1, IAM:3, "CL/OL":0, FLKC:2, FBKC:2, avcs:1, wgdc:1,
+  tdi:1, Tdp:1, IPW:2, KNOCK_FLAG:0, EGT:0, AFC:1, AFL:1, AFR:2, FFB:2, wbo2:2,
+  correction:1, load:2, mrp:1, IDC:0, MAP_rel:2};
+const GROUP_ORDER = ["Your logcfg", "From this log", "Knock & timing", "Fueling", "Boost & wastegate",
+  "Airflow & load", "Throttle, pedal & torque", "AVCS & cams", "Temperatures", "Speed, gear & clutch",
+  "Idle", "Electrical", "Switches", "Calculated (RomRaider)", "Other"];
+
+let cat = {entries: [], selected: [], mode: ""};
+let byId = {}, byName = {};
+let latest = {}, hist = {}, table = null, trail = [], dirty = false, status = {};
+let draft = [];                           // picker working copy of the selection (ids)
+let collapsed = new Set(JSON.parse(localStorage.getItem("lv.collapsed") || "[]"));
+
+function fmt(name, v) {
+  if (v === null || v === undefined || !isFinite(v)) return "–";
+  const d = DECIMALS[name] ?? (Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2);
+  return v.toFixed(d);
+}
+const selNames = () => cat.selected.map(i => byId[i]?.name).filter(Boolean);
+const unitsOf = name => byName[name]?.units || "";
+
+/* ---------- theme ---------- */
+if (localStorage.getItem("lv.theme")) document.documentElement.dataset.theme = localStorage.getItem("lv.theme");
+$("btntheme").onclick = () => {
+  const cur = document.documentElement.dataset.theme ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("lv.theme", next);
+};
+
+/* ---------- catalog / picker ---------- */
+async function loadCatalog() {
+  cat = await (await fetch("/api/catalog")).json();
+  byId = {}; byName = {};
+  for (const e of cat.entries) { byId[e.id] = e; byName[e.name] = e; }
+  $("btnpick").textContent = `Channels (${cat.selected.length}) ▾`;
+  $("stload").innerHTML = cat.mode === "live"
+    ? `<b>${cat.addresses}</b> addresses, <b>${cat.requests}</b> request${cat.requests === 1 ? "" : "s"}` : "";
+  buildTiles();
+  if (table) checkNeeds();
+}
+
+function openPicker() {
+  draft = [...cat.selected];
+  $("picker").classList.add("open"); $("btnpick").setAttribute("aria-expanded", "true");
+  $("psearch").value = ""; renderPicker(); $("psearch").focus();
+}
+function closePicker() { $("picker").classList.remove("open"); $("btnpick").setAttribute("aria-expanded", "false"); }
+$("btnpick").onclick = () => $("picker").classList.contains("open") ? closePicker() : openPicker();
+$("pcancel").onclick = closePicker;
+$("pclear").onclick = () => { draft = []; renderPicker(); };
+$("psearch").oninput = renderPicker;
+$("pshowna").onchange = renderPicker;
+$("ponlysel").onchange = renderPicker;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePicker(); });
+document.addEventListener("mousedown", e => {
+  if ($("picker").classList.contains("open") && !$("picker").contains(e.target) && e.target !== $("btnpick")) closePicker();
+});
+
+function draftCost() {
+  // estimate addresses the same way the server packs them (deduplicated, deps included)
+  const seen = new Set(), addrs = new Set();
+  const add = id => { const e = byId[id]; if (!e || seen.has(id) || !e.supported) return; seen.add(id);
+    (e.deps || []).forEach(add); (e.addrs || []).forEach(a => addrs.add(a)); };
+  draft.forEach(add);
+  return addrs.size;
+}
+
+function renderPicker() {
+  const q = $("psearch").value.trim().toLowerCase();
+  const showNA = $("pshowna").checked, onlySel = $("ponlysel").checked;
+  const words = q.split(/\s+/).filter(Boolean);
+  const groups = {};
+  for (const e of cat.entries) {
+    if (!e.supported && !showNA) continue;
+    const on = draft.includes(e.id);
+    if (onlySel && !on) continue;
+    const hay = `${e.name} ${e.id} ${e.units} ${e.desc} ${e.category}`.toLowerCase();
+    if (words.length && !words.every(w => hay.includes(w))) continue;
+    (groups[e.category] ||= []).push(e);
+  }
+  const order = Object.keys(groups).sort((a, b) =>
+    ((GROUP_ORDER.indexOf(a) + 1 || 99) - (GROUP_ORDER.indexOf(b) + 1 || 99)) || a.localeCompare(b));
+  let h = "";
+  for (const g of order) {
+    const items = groups[g];
+    const nOn = items.filter(e => draft.includes(e.id)).length;
+    const isCol = collapsed.has(g) && !words.length;
+    h += `<div class="grp" data-g="${esc(g)}"><span>${isCol ? "▸" : "▾"} ${esc(g)} <span class="gc">${nOn}/${items.length}</span></span>
+      <span><button data-all="${esc(g)}">all</button> <button data-none="${esc(g)}">none</button></span></div>`;
+    if (isCol) continue;
+    for (const e of items) {
+      const on = draft.includes(e.id);
+      h += `<label class="it${e.supported ? "" : " na"}" title="${esc(e.supported ? e.desc : e.why)}">
+        <input type="checkbox" data-id="${esc(e.id)}" ${on ? "checked" : ""} ${e.supported ? "" : "disabled"}>
+        <span>${esc(e.name)} <span class="iid">${esc(e.id.startsWith("cfg:") || e.id.startsWith("drv:") || e.id.startsWith("csv:") ? "" : e.id)}</span></span>
+        <span class="iu">${esc(e.units)}</span></label>`;
+    }
+  }
+  $("plist").innerHTML = h || `<div class="empty">No channels match.</div>`;
+  const n = draftCost();
+  const reqs = Math.ceil(n / (cat.max_per_request || 84));
+  $("pmsg").textContent = cat.mode === "live"
+    ? `${draft.length} picked · ${n} addresses · ${reqs || 0} request${reqs === 1 ? "" : "s"} per sample` +
+      (reqs > 1 ? " (more requests = lower rate)" : "")
+    : `${draft.length} picked (replay: only columns in the log)`;
+  $("plist").querySelectorAll("input[data-id]").forEach(cb => cb.onchange = () => {
+    const id = cb.dataset.id;
+    draft = cb.checked ? [...draft, id] : draft.filter(x => x !== id);
+    renderPicker();
+  });
+  const visibleIn = g => (groups[g] || []).filter(e => e.supported).map(e => e.id);
+  $("plist").querySelectorAll("button[data-all]").forEach(b => b.onclick = ev => {
+    ev.stopPropagation(); const ids = visibleIn(b.dataset.all);
+    draft = [...draft, ...ids.filter(i => !draft.includes(i))]; renderPicker(); });
+  $("plist").querySelectorAll("button[data-none]").forEach(b => b.onclick = ev => {
+    ev.stopPropagation(); const ids = new Set(visibleIn(b.dataset.none));
+    draft = draft.filter(i => !ids.has(i)); renderPicker(); });
+  $("plist").querySelectorAll(".grp").forEach(el => el.onclick = () => {
+    const g = el.dataset.g; collapsed.has(g) ? collapsed.delete(g) : collapsed.add(g);
+    localStorage.setItem("lv.collapsed", JSON.stringify([...collapsed])); renderPicker(); });
+}
+
+async function applySelection(ids) {
+  const r = await fetch("/api/select", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({selected: ids})});
+  const j = await r.json();
+  if (j.error) { $("pmsg").innerHTML = `<span class="err">${esc(j.error)}</span>`; return false; }
+  await loadCatalog(); return true;
+}
+$("papply").onclick = async () => { if (await applySelection(draft)) closePicker(); };
+
+/* ---------- tiles ---------- */
+function buildTiles() {
+  const wrap = $("tiles"); wrap.innerHTML = "";
+  const names = selNames();
+  if (!names.length) { wrap.innerHTML = `<div class="empty">No channels picked. Use <b>Channels ▾</b> above.</div>`; return; }
+  for (const n of names) {
+    const el = document.createElement("div");
+    el.className = "tile"; el.dataset.name = n;
+    el.title = byName[n]?.desc || "";
+    el.innerHTML = `<div class="nm"><span>${esc(n)}</span><span class="flag"></span></div>
+      <div class="val"><span class="v">–</span><span class="un">${esc(unitsOf(n))}</span></div>
+      <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+        <polyline fill="none" stroke="var(--series-1)" stroke-width="2" vector-effect="non-scaling-stroke"
+          stroke-linejoin="round" stroke-linecap="round" points=""/></svg>
+      <div class="rng"></div>`;
+    wrap.appendChild(el);
+  }
+}
+
+function alertFor(n, v) {
+  if (n === "FBKC" && v < 0) return "knock retard";
+  if (n === "KNOCK_FLAG" && v >= 1) return "knock";
+  if (n === "FLKC" && v < 0) return "learned retard";
+  if (n === "IAM" && v < 1) return "IAM below 1";
+  return "";
+}
+
+function drawTiles() {
+  const tNow = latest.__t;
+  for (const el of $("tiles").querySelectorAll(".tile")) {
+    const n = el.dataset.name, v = latest[n];
+    el.querySelector(".v").textContent = fmt(n, v);
+    const a = (v !== null && isFinite(v)) ? alertFor(n, v) : "";
+    el.classList.toggle("alert", !!a);
+    el.querySelector(".flag").textContent = a ? "⚠ " + a : "";
+    const h = (hist[n] || []).filter(p => p[0] >= tNow - WINDOW_S && isFinite(p[1]));
+    const pl = el.querySelector("polyline");
+    if (h.length < 2) { pl.setAttribute("points", ""); el.querySelector(".rng").textContent = ""; continue; }
+    let lo = Infinity, hi = -Infinity;
+    for (const [, y] of h) { if (y < lo) lo = y; if (y > hi) hi = y; }
+    const span = hi - lo || 1;
+    pl.setAttribute("points", h.map(([t, y]) =>
+      `${((t - (tNow - WINDOW_S)) / WINDOW_S * 100).toFixed(2)},${(28 - (y - lo) / span * 26).toFixed(2)}`).join(" "));
+    el.querySelector(".rng").textContent = `last ${WINDOW_S}s: ${fmt(n, lo)} to ${fmt(n, hi)}`;
+  }
+}
+
+/* ---------- table ---------- */
+function fracIndex(axis, x) {
+  const n = axis.length;
+  if (!n || x === null || x === undefined || !isFinite(x)) return null;
+  if (n === 1) return 0;
+  const asc = axis[n - 1] >= axis[0];
+  const v = asc ? axis : [...axis].reverse();
+  let f;
+  if (x <= v[0]) f = 0;
+  else if (x >= v[n - 1]) f = n - 1;
+  else { let i = 0; while (v[i + 1] < x) i++; f = i + (x - v[i]) / (v[i + 1] - v[i]); }
+  return asc ? f : (n - 1) - f;
+}
+
+async function loadTableList() {
+  const r = await (await fetch("/api/tables")).json();
+  const sel = $("tsel"); sel.innerHTML = "";
+  let grp = null, og = null;
+  for (const t of r.tables) {
+    if (t.category !== grp) { grp = t.category; og = document.createElement("optgroup"); og.label = grp; sel.appendChild(og); }
+    const o = document.createElement("option"); o.value = t.name;
+    o.textContent = `${t.name}  (${t.axes.join(" × ")})`; og.appendChild(o);
+  }
+  const want = localStorage.getItem("lv.table") || "Base Timing Primary Non-Cruise";
+  sel.value = [...sel.options].some(o => o.value === want) ? want : sel.options[0].value;
+  sel.onchange = () => { localStorage.setItem("lv.table", sel.value); loadTable(sel.value); };
+  await loadTable(sel.value);
+}
+
+function neededChannels() {
+  if (!table) return [];
+  return [table.x.channel, table.type === "3D" ? table.y.channel : null].filter(Boolean);
+}
+
+function checkNeeds() {
+  const have = new Set(selNames());
+  const missing = neededChannels().filter(n => !have.has(n));
+  const el = $("need");
+  if (!missing.length) { el.hidden = true; return; }
+  const ids = missing.map(n => byName[n]?.id).filter(Boolean);
+  el.hidden = false;
+  el.innerHTML = `To track this table live, pick <b>${missing.map(esc).join("</b> and <b>")}</b>. ` +
+    (ids.length === missing.length ? `<button id="needadd">Add ${ids.length > 1 ? "them" : "it"}</button>`
+      : `<span class="err">Not available in this ${cat.mode === "replay" ? "log" : "catalog"}.</span>`);
+  const b = $("needadd");
+  if (b) b.onclick = () => applySelection([...cat.selected, ...ids.filter(i => !cat.selected.includes(i))]);
+}
+
+async function loadTable(name) {
+  const r = await (await fetch("/api/table?name=" + encodeURIComponent(name))).json();
+  if (r.error) { $("gridwrap").innerHTML = `<p class="err">${esc(r.error)}</p>`; return; }
+  table = r; trail = [];
+  $("ttitle").textContent = r.name;
+  $("tsub").textContent = `${r.category} · ${r.address} · values in ${r.units || "?"} · from ${r.rom} (read ${r.loaded_at})`;
+  let lo = Infinity, hi = -Infinity;
+  for (const row of r.data) for (const v of row) if (isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  const span = hi - lo || 1;
+  const is3d = r.type === "3D";
+  let h = `<table class="cal"><thead><tr><th class="corner">${is3d ? esc(r.y.name) + " ↓ / " : ""}${esc(r.x.name)} →</th>`;
+  r.x.labels.forEach((l, j) => h += `<th data-x="${j}">${esc(l)}</th>`);
+  h += `</tr></thead><tbody>`;
+  r.data.forEach((row, i) => {
+    h += `<tr><th data-y="${i}">${is3d ? esc(r.y.labels[i]) : ""}</th>`;
+    row.forEach((v, j) => {
+      const s = Math.max(0, Math.min(6, Math.round((v - lo) / span * 6)));
+      const ink = s < SEQ_DARK_TEXT ? "#191919" : "#ffffff";
+      h += `<td data-r="${i}" data-c="${j}" style="background:${SEQ[s]};color:${ink}">${esc(r.text[i][j])}</td>`;
+    });
+    h += `</tr>`;
+  });
+  h += `</tbody></table><svg class="overlay" id="ovl"></svg>`;
+  $("gridwrap").innerHTML = h;
+  const wrap = $("gridwrap");
+  wrap.onmousemove = e => {
+    const td = e.target.closest("td"); const tip = $("tip");
+    if (!td) { tip.style.display = "none"; return; }
+    const i = +td.dataset.r, j = +td.dataset.c;
+    tip.innerHTML = `<b>${esc(r.text[i][j])}</b> ${esc(r.units)}<br>${esc(r.x.name)}: ${esc(r.x.labels[j])} ${esc(r.x.units)}` +
+      (is3d ? `<br>${esc(r.y.name)}: ${esc(r.y.labels[i])} ${esc(r.y.units)}` : "");
+    tip.style.display = "block"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px";
+  };
+  wrap.onmouseleave = () => $("tip").style.display = "none";
+  checkNeeds();
+  dirty = true;
+}
+
+function cellCenter(i, j) {
+  const wrap = $("gridwrap").getBoundingClientRect();
+  const td = $("gridwrap").querySelector(`td[data-r="${i}"][data-c="${j}"]`);
+  if (!td) return null;
+  const b = td.getBoundingClientRect();
+  return [b.left - wrap.left + b.width / 2, b.top - wrap.top + b.height / 2];
+}
+
+function posFor(sample) {
+  if (!table) return null;
+  const fx = fracIndex(table.x.values, sample[table.x.channel]);
+  const fy = table.type === "3D" ? fracIndex(table.y.values, sample[table.y.channel]) : 0;
+  if (fx === null || fy === null) return null;
+  const nx = table.x.values.length - 1, ny = table.type === "3D" ? table.y.values.length - 1 : 0;
+  const c00 = cellCenter(0, 0), c11 = cellCenter(ny, nx);
+  if (!c00 || !c11) return null;
+  return {px: nx ? c00[0] + (c11[0] - c00[0]) * fx / nx : c00[0],
+          py: ny ? c00[1] + (c11[1] - c00[1]) * fy / ny : c00[1],
+          ci: Math.round(fy), cj: Math.round(fx)};
+}
+
+function drawTable() {
+  if (!table) return;
+  const ovl = $("ovl"); if (!ovl) return;
+  const wrap = $("gridwrap");
+  const p = posFor(latest);
+  ovl.setAttribute("width", wrap.scrollWidth); ovl.setAttribute("height", wrap.scrollHeight);
+  wrap.querySelectorAll("td.now").forEach(e => e.classList.remove("now"));
+  wrap.querySelectorAll("th.nowaxis").forEach(e => e.classList.remove("nowaxis"));
+  let s = "";
+  trail.forEach((q, k) => {
+    s += `<circle cx="${q.px}" cy="${q.py}" r="3" fill="var(--marker)" opacity="${((k + 1) / trail.length * 0.6).toFixed(2)}"/>`;
+  });
+  if (p) {
+    wrap.querySelector(`td[data-r="${p.ci}"][data-c="${p.cj}"]`)?.classList.add("now");
+    wrap.querySelector(`th[data-x="${p.cj}"]`)?.classList.add("nowaxis");
+    if (table.type === "3D") wrap.querySelector(`th[data-y="${p.ci}"]`)?.classList.add("nowaxis");
+    s += `<circle cx="${p.px}" cy="${p.py}" r="6" fill="var(--marker)" stroke="var(--surface-1)" stroke-width="2"/>`;
+  }
+  ovl.innerHTML = s;
+  const xs = table.x.channel, ys = table.type === "3D" ? table.y.channel : null;
+  $("liveaxes").innerHTML = `live: <b>${esc(xs)} ${fmt(xs, latest[xs])}</b> ${esc(unitsOf(xs))}` +
+    (ys ? ` · <b>${esc(ys)} ${fmt(ys, latest[ys])}</b> ${esc(unitsOf(ys))}` : "") +
+    (p ? ` · cell value <b>${esc(table.text[p.ci][p.cj])}</b> ${esc(table.units)}` : "");
+}
+$("btnreload").onclick = async () => { await fetch("/api/rom/reload", {method: "POST"}); loadTable($("tsel").value); };
+
+/* ---------- status / controls ---------- */
+function drawStatus() {
+  const s = status;
+  $("stmode").textContent = s.mode || "-";
+  $("ststate").textContent = s.state || "";
+  $("stdot").className = "dot " + (["connected", "playing"].includes(s.state) ? "ok" : s.state === "error" ? "err" : "");
+  $("strate").textContent = s.rate_hz ? s.rate_hz.toFixed(1) : "-";
+  $("stvb").textContent = s.vbatt ? s.vbatt.toFixed(2) + " V" : "-";
+  $("stmsg").title = s.message || "";
+  $("stmsg").innerHTML = s.state === "error" ? `<span class="err">${esc(s.message)}</span>`
+    : (s.mode === "replay" ? esc(s.message) : (s.ecu ? "ECU ID " + esc(s.ecu) : ""));
+  $("btnpause").hidden = s.mode !== "replay";
+  $("btnpause").textContent = s.state === "paused" ? "Resume" : "Pause";
+  const rec = $("btnrec");
+  rec.classList.toggle("on", !!s.recording);
+  rec.textContent = s.recording ? "● Stop recording" : "Record";
+  rec.title = s.recording ? "Recording to " + s.recording : "Writes the picked channels to a CSV in logs/liveview/";
+}
+$("btnpause").onclick = () => fetch("/api/replay/pause", {method: "POST"});
+$("btnrec").onclick = () => fetch(status.recording ? "/api/record/stop" : "/api/record/start", {method: "POST"});
+
+/* ---------- stream ---------- */
+function onSample(d) {
+  latest = Object.assign({}, d.v); latest.__t = d.t;
+  for (const [k, v] of Object.entries(d.v)) {
+    let h = hist[k] || (hist[k] = []);
+    if (h.length && d.t < h[h.length - 1][0]) h = hist[k] = [];      // replay restarted
+    h.push([d.t, v === null ? NaN : v]);
+    while (h.length && h[0][0] < d.t - WINDOW_S - 1) h.shift();
+  }
+  const p = posFor(latest);
+  if (p) { trail.push(p); if (trail.length > TRAIL) trail.shift(); }
+  dirty = true;
+}
+
+function frame() {
+  if (dirty) { dirty = false; drawTiles(); drawTable(); }
+  requestAnimationFrame(frame);
+}
+
+async function start() {
+  await loadCatalog();
+  await loadTableList();
+  const es = new EventSource("/api/stream");
+  es.addEventListener("sample", e => onSample(JSON.parse(e.data)));
+  es.addEventListener("status", e => { status = JSON.parse(e.data); drawStatus(); });
+  es.onerror = () => { status = Object.assign({}, status, {state: "error", message: "lost connection to liveview.py"}); drawStatus(); };
+  requestAnimationFrame(frame);
+}
+start();
+</script>
+</body>
+</html>
