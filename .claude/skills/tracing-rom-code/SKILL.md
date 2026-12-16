@@ -34,7 +34,7 @@ Read `docs/open-holes.md` and `docs/analysis-plan.md`. Look the address up in `d
 2. `.\scripts\check.ps1` (verifier and doc coherence). Keep known errors at 0.
 3. Add the item to `docs/corrections.md`; close or update `docs/open-holes.md`.
 4. `python scripts/coverage_map.py`, then `python scripts/mapping/label_provenance.py`.
-5. Label changes: `sync_import_java_labels.py`, matching on parsed address. Retired labels need `RetireStaleLabels.java` before re-import.
+5. Label changes: use the updating-ghidra-labels skill. It covers which sync script to use, retiring the old names, and the counts Dean should see in Ghidra.
 6. Do not edit the definition XMLs; run `.\scripts\sync_defs.ps1` to report divergence.
 
 ## Answer shape
