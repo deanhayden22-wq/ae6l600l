@@ -647,6 +647,13 @@ open-loop enrichment ramp step — nothing AFL reads it; and "CL to OL Enrichmen
 calibration, the tip-in **A** tables and "Compensation B (ECT)" are never read (item 121), and
 "Minimum Tip-in Enrichment Activation" displays four times its real value.
 
+**Written up 2026-12-19: [`definition-renames.md`](definition-renames.md)** — every pending definition change in
+one list (7 renames / deletions, 2 scaling fixes, 5 never-read notes, 3 stale descriptions), each re-checked
+against the XMLs and three bins. Two things it adds: "CL to OL Enrichment Threshold (MAF)" is a wrong-shaped
+**duplicate** of the correct base entry "Minimum Primary Open Loop Enrichment (Throttle)" at the same address
+(delete, do not rename); and 20.19e edited the two never-read "KCA Additive B" maps along with the live one.
+The XMLs are untouched; the decision is still the owner's.
+
 ---
 
 ## 15. Is tip-in enrichment firing at all? (NEW 2026-11-29, corrections item 121)
