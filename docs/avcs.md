@@ -167,3 +167,24 @@ Sessions queued, not yet built:
   the margin, log floats `0xFFFF91A4` / `0xFFFF91A8` (error) beside the targets `0xFFFF9244` / `0xFFFF9248`.
 - The four solenoid circuit codes (P2088 / P2089 / P2092 / P2093, `0x072674`, item 144) are electrical only: full
   duty with no current, or no duty with current, for 2 s. They read no target, position or map.
+
+## The cam monitor that sets P0016 / P0018 (added 2026-12-19, single reader)
+
+`disassembly/analysis/cam_correlation_monitor_trace.txt`, corrections item 145. Not audited.
+
+- **No cam-map cell is involved here either.** The monitor (`0x06E7D8`, every 8 ticks) runs only with the car
+  standing at a warm idle with the accelerator released — the control's own base-angle-learning state, in which the
+  target is forced to 0 whatever the maps hold (`avcs_target_trace.txt`, ANSWER 2a / 2b / 2d).
+- There it **learns a reference** for each cam's resting value: 5 s of steady idle with less than 2° of spread (and
+  less than 100 rpm), stored in kept RAM (`0xFFFF24E8` / `0xFFFF24EC`, not cleared at reset). It goes on re-learning
+  while the cam rests within 8.5° of the reference, so slow drift is followed, not failed.
+- It fails P0016 (cam 0) / P0018 (cam 1) when the resting value sits more than **8.5°** from the learned reference
+  for 20 s of qualifying idle, or the measured edge angle `0xFFFF9154` / `0xFFFF9158` is outside **17..55°** for
+  20 s. It passes when within 8.5° and inside the range.
+- From nothing learned: 3 s of unchanged idle state, 3 s of readiness, 5 s of window — the reference is stored
+  after 11 s of qualifying idle and the first pass is reported on the next 8-tick pass.
+- This reference is **not** the control's learned base angle (`0xFFFF36D8` / `0xFFFF36E0`); the monitor keeps its own.
+- SSM setting 0x2A3 = 90 marks the reference as not learned and blocks learning while held; the 17..55° half still
+  judges (`ssm-writable-settings.md`).
+- Whether the monitor is enabled on this car is not established: the same undecoded enable list (`0x0A6742`),
+  asked for monitor 76.

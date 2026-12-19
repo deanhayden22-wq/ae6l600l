@@ -38,8 +38,8 @@ functions partly listed     198
 functions never touched   3,493      (3,754 after batch 5; 4,797 before batch 1, old census)
 ```
 
-Re-measured 2026-12-19 after the single-reader items 136-144 (no batch): 83,218 listed (29.1%), 78,463
-analysed (27.4%); 1,463 functions >= 90% listed, 1,329 >= 90% analysed, 196 partly, 3,436 never touched.
+Re-measured 2026-12-19 after the single-reader items 136-145 (no batch): 84,029 listed (29.4%), 79,274
+analysed (27.7%); 1,474 functions >= 90% listed, 1,340 >= 90% analysed, 195 partly, 3,426 never touched.
 45 entries are run into by the function above (`fallen_into_from` / `falls_into` in the census rows, item 141).
 
 **"Listed" is not "decoded".** Until item 108 every figure here, and the `[DECODED]`
@@ -378,7 +378,7 @@ the journal on another model. About 3 hours.
 | # | cluster | entries | why |
 |---|---|---|---|
 | 1 | ~~**Throttle servo**~~ — **done 2026-12-19, single reader, no audit (item 142)** | `0x057018` and callees | a PI loop on a lead-filtered count; no standing error beyond 0–9 counts. Left: the measured side `0x01D2FC`, the enable bytes |
-| 2 | **AVCS monitors** — `0x090930` and `0x072674` **done 2026-12-19, single reader, no audit (items 143, 144)**; `0x06E7D8` and the second entry `0x090942` not started | `0x090930` (and `0x06E7D8`, `0x072674`) | the thresholds a cam-map edit must stay inside (item 127). Answer so far: none on the map; 16.9° of average error over 20 s of steady target fails P0011 / P0021 |
+| 2 | **AVCS monitors** — all three listed families **done 2026-12-19, single reader, no audit (items 143, 144, 145)**; found on the way and not started: the second entry `0x090942` of the `0x090930` block | `0x090930` (and `0x06E7D8`, `0x072674`) | the thresholds a cam-map edit must stay inside (item 127). Answer: none on the map. 16.9° of average error over 20 s of steady non-zero target fails P0011 / P0021; the solenoid circuit codes are electrical; P0016 / P0018 are judged only at a standing warm idle, where the target is forced to 0 (8.5° from a learned rest reference, or an edge angle outside 17..55°, for 20 s) |
 | 3 | **Boost-disable inputs** | writers of `[97F9]`, `[AE08]`; `0x0582D2` lists 70/71 | whether the duty monitor and the cut → duty link are enabled on the car (item 126) |
 | 4 | **Idle-air sum terms** | `0x052BCE`, `0x053ED8`, `0x054260`, `0x054852` | bound the non-feedback air demand while driving (item 130) |
 | 5 | **Misfire signal writer** | `0x0764EE` (1,671) and the five readers of `[9FA8]` | what the monitor's counts do outside it (item 131) |

@@ -8074,3 +8074,50 @@ result recorder `0x058318`, the second entry `0x090942`, and the other two famil
 * Code and constants identical in stock, 20.19c and 20.19e; no definition names a constant.
 
 Left in cluster 2: the `0x06E7D8` family and the second entry `0x090942`.
+
+## 145. Function programme batch 7, cluster 2 (third family): `0x06E7D8` learns a cam rest reference at a standing idle and reports P0016 / P0018 against it; it never sees a cam-map value — **NEW; confirms `ssm_writable_settings_trace_2026-12-11.txt` part 11 and settles its inferred P0016 / P0018; NARROWS row 0x2A3 of `docs/ssm-writable-settings.md`; SINGLE READER, 2026-12-19**
+
+`cam_correlation_monitor_trace.txt` (825 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_cam_correlation_monitor.py` (130,748 checks, exit 0, about five minutes; `--quick` about three
+and a half).
+
+**Status: one reader plus emulation; no second reader, no audit. Changed besides the new files: one row of
+`docs/ssm-writable-settings.md`, a section in `docs/avcs.md`.**
+
+* Every 8 ticks (task 9), per cam: V = cam-block cell `[91AC]` / `[91B0]` + a coolant term + a speed term, and F = V
+  filtered halfway per pass.
+* **Learning.** With the conditions below held, a 625-pass (5 s) window keeps the maximum and minimum of each F and
+  of engine speed. Spreads under 2.0° (both cams) and 100 rpm: each reference becomes the middle of its range, in
+  kept RAM (`0xFFFF24E8` / `0xFFFF24EC`, state word `0xFFFF24F0`). It goes on re-learning while both cams are within
+  8.5° of their reference, so slow drift is followed.
+* **Verdict**, DTC records 117 / 116 = P0016 / P0018: FAIL when |F − reference| > 8.5° for 2,500 passes (20 s), or
+  the edge angle `[9154]` / `[9158]` is outside 17..55° for 2,500 passes. PASS when within 8.5° and the angle has
+  been inside 17..55° for 125 passes; it is then reported again on every pass.
+* **When.** Byte `[AE09]` == 1, `[65BD]` == 1, `[9124]` == 1, 600 ≤ engine speed < 1000, word `[67EE]` ≥ 59, bytes
+  `[65BF]` / `[65C0]` unchanged for 375 passes; then the list `0x0582D2(76)` == 1, both cam targets < 0.01,
+  |`[915C]`| and |`[9160]`| < 1.0, for 375 more passes; coolant ≥ 60 for the range half, ≥ 70 for the reference
+  half and the learning. From zeroed RAM on the ROM: reference stored on pass 1374 (11.0 s), first PASS on pass
+  1375; a value 9° off a kept reference fails on pass 3249 (26 s); 8° off is re-learned instead.
+* **No cam-map cell is involved.** `[9124]` == 1 is the control's idle base-angle-learning state, which needs the
+  accelerator released, and in that state the target is 0 by two routes whatever the maps hold
+  (`avcs_target_trace.txt` ANSWER 2a, 2b, 2d, audited). A deduction from two decodes, not a joint run.
+* **Cluster 2's question — which thresholds a cam-map edit must stay inside — has the same answer in all three
+  families: none on the map.** P0011 / P0021 judge standing error at a steady non-zero target (item 143), the four
+  circuit codes are electrical (item 144), P0016 / P0018 look only at the resting cam.
+* **SSM setting 0x2A3** (byte `[8F15]` == 90): the earlier trace's control flow is confirmed, and its inferred codes
+  now rest on the record numbers this family reports. Narrowed on the ROM: the setting zeroes the learned STATE on
+  every pass, not the reference words; the reference half then neither passes nor fails; **the edge-angle half
+  still fails the two records**. Released, the reference is learned again (the window carries on from where it
+  stopped). The doc row said "the correlation check is off until it relearns".
+* This reference is not the control's learned base angle `[36D8]` / `[36E0]` (item 127); the monitor keeps its own.
+* Code, constants, the three pointer records and the four small tables are identical in stock, 20.19c and 20.19e;
+  no definition names any of them.
+
+### Not established
+
+1. What cell `[91AC]` / `[91B0]` is in the cam block, and so what angle the reference physically is.
+2. The writers of `[AE09]`, `[65BD]`, `[65BF]`, `[65C0]`, `[67EE]`; the list behind `0x0582D2`.
+3. The other writers of the kept cells (`0x06E834` / `0x06E844` / `0x06E854`, the checker `0x06E7F6`); `0x06E760`,
+   `0x06E79C` and `0x06E7C2` were read, not emulated.
+
+The plan's cluster 2 list is complete with this. Found beside it and not in the plan: the second entry `0x090942`.
