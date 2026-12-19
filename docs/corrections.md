@@ -7734,3 +7734,291 @@ changed; NOT yet applied in Ghidra.**
 scripts to `~/ghidra_scripts`, touch them, Refresh, run `RetireStaleLabels`
 (on a program already synced to `function-programme-batch-1`, expect
 "removed 1 of 489"), then `ImportAE5L600L`, on each of the four programs.
+
+---
+
+## 136. The 11 "diagnostic monitor" tables are misfire-monitor thresholds plus the thresholds of a second monitor that reports DTC record 159 (code field 219A); `0xABC1C` is a real table — **CORRECTS item 86's "scanner artefact" row and `unnamed_tables_rpm_load.txt` on `0xABC1C`, and the label claims at `0x07D526` and `0xFFFFA26C`; closes open-holes #7 move 2; SINGLE READER, 2026-12-18**
+
+`crank_monitor_thresholds_trace.txt` (2,743 lines; 1,555 instruction lines, verifier 0 mismatches) and
+`scripts/trace/emu_crank_monitor_thresholds.py` (14,081 cases, exit 0).
+
+**Status: one reader plus emulation.** The second blind reader, the critique pass and the owner gate of
+`docs/analysis-plan.md` have not been run. No label, definition or generated file was changed by this item.
+
+* **None of the 11 tables is a lever.** Each record address occurs once in the image, in the pool of one loader.
+  What the loaders write is read only by functions of the two crank-window chains (static access index plus two
+  whole-chain access traps; both are lower bounds).
+  * `0xABDF0`, `0xABE0C`, `0xABE44`, `0xABE60` — the signed thresholds of `0x077FA0` (already item 131).
+  * `0xABDD4` / `0xABE28` — `0x077BC4`: `[9A24]` = clamp(surface(load, speed) × coolant curve × `[9A48]`, 0, 8000),
+    the record chosen by byte `[6254]`; one pass later (`[9A28]`) it is compared with the window signal in
+    `0x078800`.
+  * `0xAC0DC` / `0xAC0F0` — `0x078142`: f32 `[9A34]`, the lower edge of the windows `0x0782B4` counts into bytes
+    `[9FC9]` / `[9FCA]`.
+  * **`0xABC1C` is a 14 × 10 table of bytes (20..100), not a scanner artefact**: `0x0783C2` keeps its running
+    minimum in `[9FCB]`, `0x079A18` latches it to `[9FCE]` at pass 400, and the 400-pass misfire verdict fails only
+    when the event count `[9FA8]` ≥ `[9FCE]` **and** (count × cal byte `0x0C4765` >> 2) ≥ `[9FC9]`. (Item 98 had
+    already noted it is "a real descriptor read by a different helper"; the helper is the fixed uint8 wrapper
+    `0x0BE928`.)
+  * `0xAC104` / `0xAC12C` — `0x07DB0E`, in a **second chain `0x07D526`** that both event bodies run after the misfire
+    chain: thresholds of two peak detectors on f32 `[99B4]`. Their counts, with the AFL cells `[316C]`..`[3184]` and
+    `[318C]`, decide **DTC record 159, code field `219A`** — the record whose enable byte the definition names
+    "(P219A) BANK 1 AFR IMBALANCE" (enable = 1 in stock, 20.19c and 20.19e).
+* **49 further unnamed records are settled** as inputs of the same two monitors: 32 through the argument blocks
+  `0x097DFC` / `0x097E74` of `0x077BC4`, 2 in its own pool, 6 in `0x078142`, 6 in `0x077A82`, 1 in `0x077B8E`, 2 in
+  `0x07DB0E`. 20 of them sit on `[65B1]` != 1 arms and are never read on this car. **`0xAB51C` and `0xAB880` are
+  not only diagnostic** — the same two records are in the pool of the fuel-side `0x037710`
+  (`ffb_cl_side_trace.txt` item 6).
+* As shipped, every `0x077BC4` output is table × coolant factor, clamped: `[9A4C]` (`0x077ADE`) is 0.0 on every
+  path (cal floats `0x0C4F54`, `0x0C4F58`, `0x0C4F70` are all 0.0), `[9A44]` is 1.0 (record `0xABEB4` is flat 1.0)
+  and cal `0x0C4FD0` is 1.0.
+* **Label claims contradicted (not changed):** `0x07D526` `o2_catalyst_diag_dispatch` runs the record-159 monitor;
+  none of the ten functions listed reads an oxygen-sensor or catalyst cell. `0xFFFFA26C`
+  `diag_trip_tracking_flags` is a u16 pass counter (0..900). `0x07D554`, `0x07D620` and `0x07E014` (`o2_*`) are not
+  decoded here, so their names are untested, not refuted.
+
+### Not established
+
+What the compared window signals are (`[9954]`/`[9958]`, `[9974]`/`[9978]`, `[99B4]`) and the units of any
+threshold; what `0x078446`, `0x078692`, `0x07A7E8`, `0x07E13C` and `0x07E014` do; anything downstream of record 159
+being set. "Not a lever" means no reader of the loader outputs was found outside the two chains.
+
+---
+
+## 137. The two all-zero tables `0xAD6AC` and `0xAE664` are not a dormant FLKC feature: one is an open-loop enrichment adder on a switched-off path, the other feeds an FBKC enable gate and would NOT be inert if populated — **CORRECTS item 86 and open-holes #7 move 3 on `0xAD6AC` / `0xAE664`; SINGLE READER, 2026-12-18**
+
+`zero_tables_AD6AC_AE664_note.txt` (206 lines, 89 instruction lines, verifier 0 mismatches) and
+`scripts/trace/emu_zero_tables_AD6AC_AE664.py` (3,432 checks, exit 0). Both consumers were already decoded and
+emulated by the function programme (`ol_enrichment_trace.txt`, `fn_0448F4_trace.txt`); this item adds the populated
+case, on the three bins in `rom/` today.
+
+**Status: one reader plus emulation; no second reader. No label, definition or generated file was changed.**
+
+* Both are 15 × 18 uint8 on load × engine speed, 270 zero bytes each in stock, 20.19c and 20.19e, one reference each.
+* **`0xAD6AC`** (1/128 per count) is read only on PATH A1 of `0x03606C`:
+  OL value = `0xAD674`(load, speed) + (1 − `[3234]`) × `0xAD6AC`(load, speed). PATH A1 needs cal byte `0x0D299B` = 0
+  **and** cal byte `0x0CBBF2` ≠ 90; the bytes are 0 and 90, so PATH A2 runs. **Filling the table alone changes no
+  byte `0x03606C` writes** (200 cases). Using it means changing `0x0CBBF2` too, which also drops the shipped
+  switch to the "(Failsafe)" map `0xAD690`.
+* **`0xAE664`** (0.3515625 per count) is read on every call of `0x045970` into `[826C]` (+0.0 as shipped). Two uses:
+  a gain on an adder to the knock-advance-max value `[8258]`, taken only when cal byte `0x0D299B` ≠ 0 (off as
+  shipped); and gates G15 / G17 of `0x0448F4`, which compare `[826C]` with 0.3515625 — exactly one count.
+  **With one count in a cell, G17 sets the FBKC enable byte `[8234]` whenever |`[8214]`| > 2⁻⁷** (emulated at the
+  function's every-gate-clear baseline). So this table is live code with zero data, not a dead table.
+* Neither consumer writes an FLKC cell; `[3234]` is only a weight, and `[323C]` is read by neither.
+* Still wrong in `ImportAE5L600L.java` (not changed here): `0xAD6AC` `desc_intake_cam_advance_alt` and its four
+  neighbours `0xAD674`, `0xAD690`, `0xAD6C8`, `0xAD6E4` (`ol_enrichment_trace.txt` C6 found them wrong on
+  2026-11-28), and `0xAE664` `desc_knock_retard_map`.
+
+Not established: what `[8214]`, `[8204]`, `[821C]`, `[8218]` are (writer `0x0450AE` is not decoded). Nothing here is
+a tuning proposal.
+
+---
+
+## 138. The `diag_check_Pxxxx` flag readers are named by position: 32 of 32 P-numbers are not a code of the byte they read; `[9704..9724]` are per-group DTC fault flags — **CORRECTS item 92's "the auto-generated flag-reader labels were RIGHT" and the labels at `0x0297A0`..`0x029A40`, `0xFFFF9704`, `0xFFFF970E`, `0xFFFF971B`; open-holes #8; SINGLE READER, 2026-12-19**
+
+`dtc_flag_bytes_trace.txt` (531 lines, 269 instruction lines, verifier 0 mismatches) and
+`scripts/trace/emu_dtc_flag_bytes.py` (550 checks, exit 0).
+
+**Status: one reader plus emulation; no second reader. Labels changed in the repo scripts on Dean's word
+(2026-12-19); NOT yet applied in Ghidra.**
+
+* **What the bytes are.** `0x028210` (2,541 instructions, not decoded here) rewrites the 33 bytes `[9704..9724]` on
+  every call, each to 1 or 0. A byte is 1 while the mask bit of any DTC record of its group is set in one of two
+  status arrays (A = `0xFFFFAD52` + slot; B = the kept array `0xFFFF3836` + 2 × slot that `0x09ED90` sets). The map
+  was taken from the ROM by emulation: one status bit at a time, then every bit except the ones found (nothing else
+  moves a flag). 110 records appear; the full table is in the trace file.
+* **Examples that change how other traces read.** `[9705]` = coolant-sensor codes (P0117, P0118, P0125, 0116): the
+  byte behind the 70.0 coolant substitute of `idle_speed_trace.txt`. `[970E]` = knock-sensor codes (P0327, P0328):
+  the byte that sets FBKC to −5.0 in `fn_0448F4_trace.txt`. `[9714]` = mass-airflow codes and `[970D]` = idle-control
+  codes: that file's gates G1 / G2. `[9707]` manifold pressure, `[971A]` wastegate, `[971B]` camshaft / AVCS,
+  `[971C]` the CAN (U) codes.
+* **The gate.** 24 of the bytes are computed only while byte `[AD44]` == 1 or byte `[36F4]` is 0xFF / 0xA5, else
+  written 0; `[9713]`, `[9720]`, `[9721]` need `[AD44]` == 1; `[9708]`, `[9709]`, `[971F]`, `[9723]`, `[9724]` have no
+  gate; `[9718]` = (`[9715]` or `[9716]` or `[9719]`) and (byte `[647E]` == 1 or byte `[6480]` == 1).
+* **The names.** The 33 getters (r0 = 2 when the byte is non-zero) carried `diag_check_Pxxxx`: a sorted list of
+  P-codes laid over the stubs in address order. **None of the 32 numbers is a code of its byte.** Item 92 showed
+  from the bytes that they are flag readers, which stands; its conclusion that the names were right does not.
+  Equally wrong: `float_load_from_desc_B` (`0x0297B0`), `flkc_state_flag_reader_table` (`0x029858`),
+  `flkc_state_flag_slot15` (`0x02999C`), and the RAM labels `learning_flag_table_base` (`[970E]`) /
+  `learning_flag_slot15` (`[971B]`) with their "FLKC learning convergence state flag array" comment.
+* **Label changes.** 66 records added to `disassembly/maps/decoded_labels.json` (33 RAM bytes
+  `dtcflag_<group>_<byte>`, 33 getters `get2_dtcflag_<group>_<byte>`) and applied with `sync_decoded_labels.py`:
+  39 old statements removed, 39 names added to `RetireStaleLabels.java` (now 528 drops), `ImportAE5L600L.java` now
+  5,474 label statements. Three of open-holes #8's conflicts close with it (`0x0297A0`, `0x0297B0`, `0x029858`).
+  Comments of other labels that still mention the old names were not swept.
+
+### Not settled
+
+The other twelve `diag_check_*` getters (`0x029AA0`..`0x029B60`): their bytes are written by `0x06FC8A`, `0x06FE28`,
+`0x06FF7C`, `0x06FFDC`, `0x070242`, `0x0703E4`, and no status bit of either array moves them. What `[AD44]`,
+`[647E]` and `[6480]` are. What arrays A and B mean to a scan tool. The body of `0x028210` beyond four excerpts.
+
+**To apply in Ghidra** (CLAUDE.md, "Ghidra labels are ADDITIVE"): copy both scripts to `~/ghidra_scripts`, touch
+them, Refresh, run `RetireStaleLabels` (total printed: 528), then `ImportAE5L600L` (Applied 5474), on each of the
+four programs.
+
+---
+
+## 139. The integer lag `0x0BEA6C` at its 11 call sites: three channels are not filtered at all, and the settle times in three files were wrong by 256 — **CORRECTS `adc_pipeline_trace.txt`, `maf_scaling_analysis.txt`, `maf_scaling_raw.txt` (and a note in `task10_analysis.txt`); closes open-holes #11 thread 2; SINGLE READER, 2026-12-19**
+
+`scripts/trace/emu_lag_filter_sites.py` (35,169 checks, exit 0; `--table` prints the per-site table). The helper
+itself was settled by item 107 (`helpers_wrap_trace.txt`, contract 24 and audit note A9): the constant at
+`0x0BEA94` is `0x3B800000` = 2⁻⁸. A9 left open which coefficient word reaches `r6` at each call site; this item
+closes that from bytes and corrects the three files that still said 1/65536.
+
+**Status: one reader plus emulation; no second reader. No label, definition or generated map was changed.**
+
+* **The routine:** state = new + trunc((1 − k/256) × (old − new)), truncated toward zero. The weight on the new
+  sample is k/256. The error left over is truncated toward zero, so the state always lands on the sample exactly —
+  there is no dead band. For 16-bit operands and k ≤ 256 the float arithmetic is exact (the product is below 2²⁴).
+* **Every caller passes r4 = the new raw word, r5 = the state word, r6 = a ROM word** (registers read at the `jsr` in
+  the emulator, all 11 sites). The same values in stock, 20.19c and 20.19e:
+
+  | k word | k | weight on new | function (called from) | raw → state | calls every | time constant | last count of a 1 V step |
+  |---|---|---|---|---|---|---|---|
+  | `0x0C00B8` | 256 | 1 | `0x00A59C` (task 7 body `0x00E2FC`) | `[4040]` → `[4300]` | 1 tick | none | 1 tick |
+  | `0x0C009C` | 256 | 1 | `0x005A20` (task 8 body `0x00E3B2`) | `[402C]` → `[4134]` | 4 ticks | none | 4 ticks |
+  | `0x0C00BA` | 256 | 1 | `0x0056F4` (task 8 body) | `[402E]` → `[410C]` | 4 ticks | none | 4 ticks |
+  | `0x0AF92E` | 64 | 1/4 | `0x00658C` (event-9 handler `0x00E576`) | `[405E]` → `[4148]` | 128 ticks | 3.5 calls = 0.45 s | 31 calls = 4.0 s |
+  | `0x0AF930` | 64 | 1/4 | `0x005980` (event 9) | `[4060]` → `[412C]` | 128 ticks | 0.45 s | 4.0 s |
+  | `0x0AF932` | 64 | 1/4 | `0x0081C8` (event 9) | `[4058]` → `[41EC]` | 128 ticks | 0.45 s | 4.0 s |
+  | `0x0D8A68` | 64 | 1/4 | `0x00D4FC` (event-8 handler `0x00E55C`) | `[403A]` → `[44B0]`, `[4046]` → `[44B2]` | 64 ticks | 0.22 s | 2.0 s |
+  | `0x0C0104` | 16 | 1/16 | `0x00812C` (event 8) | `[4032]` → `[41E4]` | 64 ticks | 15.5 calls = 1.0 s | 114 calls = 7.3 s |
+  | `0x0AF92C` | 1 | 1/256 | `0x005798` (event-7 handler `0x00E54E`) | `[405C]` → `[4114]` | 32 ticks | 255.5 calls = 8.2 s | 1,156 calls = 37 s |
+  | `0x0C3058` | 1 | 1/256 | `0x022292`, `0x0224DA` (from `0x049CF0`) | `[402E]` → kept word `[2218]` | 32 ticks when reached | 8.2 s | 37 s |
+
+  Seconds assume the 1 ms tick of `startup_order_trace.txt` (Pφ = 20 MHz; Pφ is not in the ROM). Call periods are
+  that file's, with each handler's call list re-read here.
+* **So: manifold pressure, battery voltage and the `[4108]` channel are unfiltered.** The old table gave them
+  "~256 samples to settle". Coolant, intake and fuel temperature have a 0.45 s time constant, not "~1024 samples".
+  With k = 1 the last 256 counts close at exactly one count per call.
+* **Each state word is seeded with the raw word at start-up** by a short entry in front of each function
+  (`0x0056EC`, `0x005790`, `0x005978`, `0x005A18`, `0x006584`, `0x008124`, `0x0081C0`, `0x00A594`; 8 instructions at
+  `0x00D4EC`) that the init task `0x00DF14` calls once and that falls into the function. Emulated per site.
+* **Found on the way, not changed:**
+  * `0x38A00000`, the float every channel multiplies its word by, is 5/65536 (volts per count). `maf_scaling_*`
+    called it 1/32768.
+  * `[42FC]` = −414.0 + 514.2 × V uses the two floats of the definition "Manifold Pressure Sensor Scaling_"
+    (`0x0D8AD8` multiplier, `0x0D8ADC` offset; display psi = mmHg × 0.01933677). By the definition it is manifold
+    absolute pressure in mmHg. The labels `baro_pressure` (`0xFFFF42FC`) and `cal_baro_scale` (`0x0D8AD8`, one of
+    open-holes #8's contradictory pairs) say otherwise and were **not** changed.
+  * `[4108]` = 300.0 + 165.0 × V has no definition. `0x022292` / `0x0224DA` lag the same word into the guarded kept
+    word `[2218]` (and a float lag of `[4108]` into `[2210]`), with a default of 760.0 and limits 400.0 .. 800.0. The
+    numbers fit a barometric pressure in mmHg and do not fit the name "TPS / Throttle Position A" in
+    `adc_pipeline_trace.txt`. Not established: the conditions under which `0x022292` takes its lag path.
+  * `[4110]` = −150.0 + 250.0 × V has no definition; "Front O2 / A-F Sensor" in the same file is unverified.
+
+Files corrected: `adc_pipeline_trace.txt` (the coefficient table, rewritten), `maf_scaling_analysis.txt` (section 5
+and the constants table), `maf_scaling_raw.txt` (sections 7 and 8, comments only — no instruction line changed),
+`task10_analysis.txt` (a note: the "FMAC interpolation via 0xBEA6C" calls are the seed entries). Not swept:
+`task_scheduler_analysis.txt:185` ("injection timing struct" for `0x00A59C`) and the auto-comment
+`fuel_pump_raw.txt:4413`.
+
+---
+
+## 140. `0xFFFF4144` and `0xFFFF6350` are one coolant value, but `[6350]` reads 70.0 on a sensor fault and — once the engine has been at 70 °C in a run — whenever the sensor reads lower; `[6354]`, `[6358]`, `[635C]` are latched copies — **answers open-holes #11 thread 3; extends `idle_speed_trace.txt` on `0x01F6E0`; SINGLE READER, 2026-12-19**
+
+`coolant_cells_trace.txt` (166 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_coolant_cells.py` (88,840 checks, exit 0). The code is byte-identical in stock, 20.19c and 20.19e.
+
+**Status: one reader plus emulation; no second reader. No label, definition or generated map was changed.**
+
+* **One quantity.** `0x00658C` writes `[4144]` (the coolant record of the lagged ADC word, item 139) and, in the same
+  event-9 pass, `0x04A420` calls `0x01F6E0` first, which stores it in `[6350]`. Every 128 ticks; no extra filter and
+  no delay between the two (order emulated).
+* **Two substitutes, both 70.0, both only in `[6350]`:**
+  1. byte `[9705]` non-zero — the coolant-sensor DTC flag of item 138;
+  2. a **warm latch**: byte `[6361]` is set by the first reading ≥ 70.0 taken while byte `[65F6]` == 0 and cleared
+     only while `[65F6]` != 0 (`[65F6]` = "engine stopped", item 124). While it is set, a reading below 70.0 is
+     stored as 70.0, unless byte `[65C0]` == 1, `[65F6]` == 1 or bit 7 of byte `[61F4]` is set.
+* **So a logged coolant value below 70 °C late in a run is not what the tables see.** The logger reads `[4144]`
+  (item 107); the timing, fuel, boost, idle and AVCS tables read `[6350]` (204 literal references, 134 table records
+  with a "Coolant Temperature" axis) and get 70.0. Before 70 °C is first reached the two are equal. On a healthy
+  thermostat this should not show while driving; it would on a stuck-open thermostat or a long cold descent.
+* **`[6354]` is a latched copy, not a running value** (as `idle_speed_trace.txt` said): written at init and at each
+  0 → 1 step of byte `[65C2]`, 70.0 if the fault flag is set then. New here: `[6358]` is latched at the same step
+  unless byte `[72A1]` == 3; `[635C]` takes the sensor value at that step unless `[72A1]` == 3, with no fault
+  substitute; and on a 1 → 0 step of byte `[65BD]` the value (or 70.0) goes to the kept-RAM record `0xFFFF217C`.
+  `[8E38]` (special-exit gate, item 111) is latched on the same `[65C2]` step.
+* Stores to `[6350]`: `01F7C2`, `01F7CC` and the init stub's `01F88E`; `find_writers.py` finds the same three.
+
+Not established: what `[65C0]`, `[65C2]`, `[65BD]`, `[72A1]` and bit 7 of `[61F4]` are (`base_timing_trace.txt` reads
+`[65C0]` == 0 as the "In-Gear" branch); ten further occurrences of the word `0xFFFF4144` beside undecoded code at
+`0x08E61C`..`0x0BF69C`; whether the floor is ever met on the car. **To see it: log float `0xFFFF6350` beside the
+logged coolant value and byte `0xFFFF6361`.**
+
+---
+
+## 141. The census's fall-through entries: 45, not 30, and 41 of them are real second entries; `0x002D10` / `0x002DE4` stay outside the census by decision — **CORRECTS the "30 fall-through targets" of item 107 and open-holes #11 thread 5; census tool and map changed (fields added, partition unchanged); SINGLE READER, 2026-12-19**
+
+`census_fallthrough_note.txt` (the pair table) and `scripts/mapping/census_fallthrough.py` (10,219 checks, exit 0; it
+re-derives every pair from bytes and tests the census fields against that; `--note` prints the boundary instructions).
+
+**Status: mechanical, one reader. No function was decoded. No label or definition changed.**
+
+* **"30" is stale.** It was item 107's count of entries the code above falls into *and nothing calls*. Item 119's
+  census fix rejected the false `ptr` seeds among them; the same rule gives **4** on today's census
+  (`0x082ABE`, `0x083A34`, `0x0A98D8`, `0x0A9AC0`, all `tailbra`: shared tails another function branches into).
+* **Counting every entry the function above runs into, there are 45**, and none is a wrong entry:
+  19 *prefix* pairs (the upper entry is also called from elsewhere; the lower function ends by running it — nine are
+  the start-up seeds of the sensor channels of item 139), 19 *twice* pairs (the lower function calls the upper entry
+  and then falls into it with a second argument set), and 7 *tail* pairs (the 4 above plus 3 long-jump targets inside
+  the giants `0x091AA4` and `0x092F1A`).
+* **What the partition hides, now recorded:** each census row carries `fallen_into_from`, the row above `falls_into`,
+  and `fn_dump.py` prints both in its header. `callers` never included the function above (`0x00658C` showed one
+  caller and has two ways in). A lower function's size stops at the boundary: **the giants `0x091AA4` and `0x092F1A`
+  are 2,382 and 2,492 instructions**, not 2,263 and 2,383.
+* **`0x002D10` (92 instructions) and `0x002DE4` (109)** — unreferenced, listed in `rtos_core_trace.txt` — are skipped
+  by the orphan pass because `0x002D10` sits behind two pool longs (`0x002D08`, `0x002D0C`) that no instruction
+  loads, and `0x002DE4` behind `0x002D10`'s own literals. A rule that accepts that case finds exactly these two and
+  nothing else in the ROM (reported as `unreferenced_not_seeded` in the census summary). **They were not added:**
+  `emu_rtos_core.py` asserts they are outside the code map, and adding them moves the denominator to 5,097 functions /
+  286,375 instructions. Owner's call.
+* **The census map was regenerated** (`disassembly/maps/function_census.json`): same 5,095 entries, extents, evidence
+  and callers; the new fields; and the analysis added by items 136–140 (analysed 74,503 → 76,328 instructions,
+  26.0 % → 26.7 %; functions ≥ 90 % analysed 1,270 → 1,289; never touched 3,493 → 3,473).
+* **Found stale on the way, not fixed:** `scripts/trace/emu_helpers_interp.py` stops at its "E9 continuations"
+  assertion (it expects `0x020000` to be a census entry; item 119 removed it). Same class as the stale scripts
+  listed in `docs/exploration/SESSION_2026-12-18.md`.
+
+---
+
+## 142. Function programme batch 7, cluster 1: the throttle servo `0x057018` is a PI position loop on a lead-filtered count, and it leaves no standing error — **NEW; CORRECTS the label `ol_sensor_processing` at `0x04AFC4`; closes N1 of `throttle_plate_trace.txt` (item 130); SINGLE READER, 2026-12-19**
+
+`throttle_servo_trace.txt` (1,206 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_throttle_servo.py` (157,027 checks, exit 0, about five minutes; `--quick` 30 s).
+
+**Status: one reader plus emulation; no second reader, no audit. No label, definition or table was changed.**
+The emulation is a Python transcription of all 24 functions run against the ROM from the same random and targeted
+RAM: every byte either side writes is compared, per function and for the whole pass. 1,161 of the 1,174 instructions
+ran; the other 13 are two arms no state reaches with the shipped constants.
+
+* **What runs it.** `0x007F44` (every-tick task 7) posts event 27 on every second call; its handler `0x04AFC4`
+  (was `ol_sensor_processing`) runs `0x02262C`, the measured-side routine `0x01D2FC`, the servo, and `0x04B1C4`. So one servo
+  pass per 2 ticks; the target (`0x0579B4`, task 9) changes every 4 passes.
+* **The loop.** Error e = T′ − M on counts of 1/32.768 internal plate unit (T′ = the target, rounded to 4 counts
+  unless byte `[624C]` == 1). The controller acts on ef = T′ − y, where y is M through a lead filter (zero at
+  z = 0.932, pole at z = −0.542: about 13.6 passes of rate). P = Kp·ef/256, an integrator fed by Ki·ef/256 with
+  anti-windup at ±100 %, a kick into the integrator when the target starts to move or reverses, sum × battery factor
+  (3584 / volts), clamp ±2048 = ±100 %, a 0.98 % dead band and a snap to 100 % above 89.3 %.
+* **Gains.** Rest: Kp = 768/256 = 3.0 duty counts per count, integral ≈ 0.586 duty counts per count per pass (about
+  14 % duty per second per count). While |e| > 16 counts, or for the first 12 passes inside that band, both come from
+  tables of |e| (Kp 2.75..3.0).
+* **Does the plate follow the target?** By construction yes: the integrator's input is zero only when y = T′. The
+  filter's rest gain is 0.998, so the measured count rests 0–9 counts above the target (≤ 0.3 logged-percent points),
+  plus ±2 counts of rounding. A model run against an assumed motor settles at target +0..+6 counts. This agrees with
+  the flat residuals of the 11-24 log in `docs/pedal-throttle.md`.
+* **When it does not try.** Byte `[8D54]` = 1 only while byte `[8CA9]` == 1 and byte `[973A]` == 0; otherwise the
+  command is 0 and the plate is on its springs, the integrator is reset and the filter is preset for a bumpless
+  start.
+* **Nothing here is tunable or tuned:** no definition, and the code, the constants (`0x0D6179`..`0x0D620C`) and the
+  five tables (`0x0AE850`..`0x0AE880`) are byte-identical in stock, 20.19c and 20.19e.
+
+Not established: the measured side (`0x01D2FC` and its callees, about 350 instructions — how `[624A]` is built and
+how it relates to the logger's `[62D4]`); what sets `[8CA9]` / `[973A]`; the kept byte `[2172]` and kept float
+`[2150]`; `0x056DB8` (an output on `0xFFFFF754` beside the servo); and the motor. **Log float `0xFFFF8D4C`** (the
+command in percent) beside throttle to see the loop work. Proposed names are at the end of the trace file, NOT
+applied.
+
+After this item the census reads 77,495 instructions analysed (27.1 %), 1,316 functions ≥ 90 % analysed, 3,449 never
+touched.

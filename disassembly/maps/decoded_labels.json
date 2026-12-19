@@ -20753,6 +20753,666 @@
    "item": 114,
    "cluster": "poweron_state",
    "decoded_name": "boot_marker_BFFC"
+  },
+  {
+   "address": "0xFFFF9704",
+   "kind": "ram",
+   "name": "dtcflag_vss_9704",
+   "comment": "byte; vehicle-speed-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 5 P0500, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Also the GBR base of 0x028210 (flags are gbr+0..+32).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_vss_9704"
+  },
+  {
+   "address": "0x0297A0",
+   "kind": "function",
+   "name": "get2_dtcflag_vss_9704",
+   "comment": "r0 = 2 if byte [9704] != 0 else 0. [9704] is the vehicle-speed-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_vss_9704"
+  },
+  {
+   "address": "0xFFFF9705",
+   "kind": "ram",
+   "name": "dtcflag_ect_9705",
+   "comment": "byte; coolant-temperature-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 10 P0117, 11 P0118, 12 P0125, 176 P0116), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_ect_9705"
+  },
+  {
+   "address": "0x0297B0",
+   "kind": "function",
+   "name": "get2_dtcflag_ect_9705",
+   "comment": "r0 = 2 if byte [9705] != 0 else 0. [9705] is the coolant-temperature-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_ect_9705"
+  },
+  {
+   "address": "0xFFFF9706",
+   "kind": "ram",
+   "name": "dtcflag_iat_9706",
+   "comment": "byte; intake-air-temperature-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 45 P0112, 46 P0113, 47 P0111), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_iat_9706"
+  },
+  {
+   "address": "0x0297C0",
+   "kind": "function",
+   "name": "get2_dtcflag_iat_9706",
+   "comment": "r0 = 2 if byte [9706] != 0 else 0. [9706] is the intake-air-temperature-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_iat_9706"
+  },
+  {
+   "address": "0xFFFF9707",
+   "kind": "ram",
+   "name": "dtcflag_map_9707",
+   "comment": "byte; manifold-pressure-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 52 P0107, 53 P0108, 59 P0068), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_map_9707"
+  },
+  {
+   "address": "0x0297D0",
+   "kind": "function",
+   "name": "get2_dtcflag_map_9707",
+   "comment": "r0 = 2 if byte [9707] != 0 else 0. [9707] is the manifold-pressure-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_map_9707"
+  },
+  {
+   "address": "0xFFFF9708",
+   "kind": "ram",
+   "name": "dtcflag_front_o2_5_9708",
+   "comment": "byte; front-O2 (5 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 42 P0131, 43 P0132, 49 P0032, 51 P0031, 61 P0134), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_front_o2_5_9708"
+  },
+  {
+   "address": "0x0297E0",
+   "kind": "function",
+   "name": "get2_dtcflag_front_o2_5_9708",
+   "comment": "r0 = 2 if byte [9708] != 0 else 0. [9708] is the front-O2 (5 records) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_front_o2_5_9708"
+  },
+  {
+   "address": "0xFFFF9709",
+   "kind": "ram",
+   "name": "dtcflag_front_o2_a_9709",
+   "comment": "byte; front-O2 (13 records, array A) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 42 P0131, 43 P0132, 49 P0032, 51 P0031, 61 P0134, 62 P0030, 149 P015B, 150 P015A, 151 P014D, 152 P014C, 173 P2195, 174 P2196, 194 code 0000), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_front_o2_a_9709"
+  },
+  {
+   "address": "0x0297F4",
+   "kind": "function",
+   "name": "get2_dtcflag_front_o2_a_9709",
+   "comment": "r0 = 2 if byte [9709] != 0 else 0. [9709] is the front-O2 (13 records, array A) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_front_o2_a_9709"
+  },
+  {
+   "address": "0xFFFF970A",
+   "kind": "ram",
+   "name": "dtcflag_front_o2_b_970A",
+   "comment": "byte; front-O2 (13 records, array B) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 42 P0131, 43 P0132, 49 P0032, 51 P0031, 61 P0134, 62 P0030, 149 P015B, 150 P015A, 151 P014D, 152 P014C, 173 P2195, 174 P2196, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_front_o2_b_970A"
+  },
+  {
+   "address": "0x029808",
+   "kind": "function",
+   "name": "get2_dtcflag_front_o2_b_970A",
+   "comment": "r0 = 2 if byte [970A] != 0 else 0. [970A] is the front-O2 (13 records, array B) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_front_o2_b_970A"
+  },
+  {
+   "address": "0xFFFF970B",
+   "kind": "ram",
+   "name": "dtcflag_rich_970B",
+   "comment": "byte; system-too-rich DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 28 P0175, 32 P0172), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_rich_970B"
+  },
+  {
+   "address": "0x029828",
+   "kind": "function",
+   "name": "get2_dtcflag_rich_970B",
+   "comment": "r0 = 2 if byte [970B] != 0 else 0. [970B] is the system-too-rich DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_rich_970B"
+  },
+  {
+   "address": "0xFFFF970C",
+   "kind": "ram",
+   "name": "dtcflag_lean_970C",
+   "comment": "byte; system-too-lean DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 27 P0174, 31 P0171), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_lean_970C"
+  },
+  {
+   "address": "0x029838",
+   "kind": "function",
+   "name": "get2_dtcflag_lean_970C",
+   "comment": "r0 = 2 if byte [970C] != 0 else 0. [970C] is the system-too-lean DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_lean_970C"
+  },
+  {
+   "address": "0xFFFF970D",
+   "kind": "ram",
+   "name": "dtcflag_idle_970D",
+   "comment": "byte; idle-control DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 18 P0506, 19 P0507), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_idle_970D"
+  },
+  {
+   "address": "0x029848",
+   "kind": "function",
+   "name": "get2_dtcflag_idle_970D",
+   "comment": "r0 = 2 if byte [970D] != 0 else 0. [970D] is the idle-control DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_idle_970D"
+  },
+  {
+   "address": "0xFFFF970E",
+   "kind": "ram",
+   "name": "dtcflag_knock_sensor_970E",
+   "comment": "byte; knock-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 6 P0327, 7 P0328, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_knock_sensor_970E"
+  },
+  {
+   "address": "0x029858",
+   "kind": "function",
+   "name": "get2_dtcflag_knock_sensor_970E",
+   "comment": "r0 = 2 if byte [970E] != 0 else 0. [970E] is the knock-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_knock_sensor_970E"
+  },
+  {
+   "address": "0xFFFF970F",
+   "kind": "ram",
+   "name": "dtcflag_crank_sensor_970F",
+   "comment": "byte; crankshaft-position-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 0 P0335, 1 P0336, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_crank_sensor_970F"
+  },
+  {
+   "address": "0x029868",
+   "kind": "function",
+   "name": "get2_dtcflag_crank_sensor_970F",
+   "comment": "r0 = 2 if byte [970F] != 0 else 0. [970F] is the crankshaft-position-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_crank_sensor_970F"
+  },
+  {
+   "address": "0xFFFF9710",
+   "kind": "ram",
+   "name": "dtcflag_passcode_39_40_9710",
+   "comment": "byte; records 39 / 40 (code 0000) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 39 code 0000, 40 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_passcode_39_40_9710"
+  },
+  {
+   "address": "0x029878",
+   "kind": "function",
+   "name": "get2_dtcflag_passcode_39_40_9710",
+   "comment": "r0 = 2 if byte [9710] != 0 else 0. [9710] is the records 39 / 40 (code 0000) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_passcode_39_40_9710"
+  },
+  {
+   "address": "0xFFFF9711",
+   "kind": "ram",
+   "name": "dtcflag_rear_o2_a_9711",
+   "comment": "byte; rear-O2 (array A) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 26 P0141, 41 P0137, 44 P0138, 48 P0038, 50 P0037, 114 P0140, 162 P013F, 163 P013E, 164 P013B, 165 P013A), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_rear_o2_a_9711"
+  },
+  {
+   "address": "0x029888",
+   "kind": "function",
+   "name": "get2_dtcflag_rear_o2_a_9711",
+   "comment": "r0 = 2 if byte [9711] != 0 else 0. [9711] is the rear-O2 (array A) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_rear_o2_a_9711"
+  },
+  {
+   "address": "0xFFFF9712",
+   "kind": "ram",
+   "name": "dtcflag_rear_o2_b_9712",
+   "comment": "byte; rear-O2 (array B) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 26 P0141, 41 P0137, 44 P0138, 48 P0038, 50 P0037, 114 P0140, 162 P013F, 163 P013E, 164 P013B, 165 P013A), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_rear_o2_b_9712"
+  },
+  {
+   "address": "0x02989C",
+   "kind": "function",
+   "name": "get2_dtcflag_rear_o2_b_9712",
+   "comment": "r0 = 2 if byte [9712] != 0 else 0. [9712] is the rear-O2 (array B) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_rear_o2_b_9712"
+  },
+  {
+   "address": "0xFFFF9713",
+   "kind": "ram",
+   "name": "dtcflag_sai_5_9713",
+   "comment": "byte; secondary-air (5 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 110 P2431, 111 P2433, 112 P2432; array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_sai_5_9713"
+  },
+  {
+   "address": "0x0298B4",
+   "kind": "function",
+   "name": "get2_dtcflag_sai_5_9713",
+   "comment": "r0 = 2 if byte [9713] != 0 else 0. [9713] is the secondary-air (5 records) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_sai_5_9713"
+  },
+  {
+   "address": "0xFFFF9714",
+   "kind": "ram",
+   "name": "dtcflag_maf_9714",
+   "comment": "byte; mass-airflow-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 3 P0102, 4 P0103, 60 P0101), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_maf_9714"
+  },
+  {
+   "address": "0x0298C8",
+   "kind": "function",
+   "name": "get2_dtcflag_maf_9714",
+   "comment": "r0 = 2 if byte [9714] != 0 else 0. [9714] is the mass-airflow-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_maf_9714"
+  },
+  {
+   "address": "0xFFFF9715",
+   "kind": "ram",
+   "name": "dtcflag_tgv_circuit_9715",
+   "comment": "byte; tumble-valve circuit DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 103 P2009, 104 P2012, 105 P2008, 106 P2011), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_tgv_circuit_9715"
+  },
+  {
+   "address": "0x0298D8",
+   "kind": "function",
+   "name": "get2_dtcflag_tgv_circuit_9715",
+   "comment": "r0 = 2 if byte [9715] != 0 else 0. [9715] is the tumble-valve circuit DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_tgv_circuit_9715"
+  },
+  {
+   "address": "0xFFFF9716",
+   "kind": "ram",
+   "name": "dtcflag_tgv_stuck_closed_9716",
+   "comment": "byte; tumble-valve stuck-closed DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 95 P2006, 97 P2007), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_tgv_stuck_closed_9716"
+  },
+  {
+   "address": "0x0298E8",
+   "kind": "function",
+   "name": "get2_dtcflag_tgv_stuck_closed_9716",
+   "comment": "r0 = 2 if byte [9716] != 0 else 0. [9716] is the tumble-valve stuck-closed DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_tgv_stuck_closed_9716"
+  },
+  {
+   "address": "0xFFFF9717",
+   "kind": "ram",
+   "name": "dtcflag_tgv_stuck_open_9717",
+   "comment": "byte; tumble-valve stuck-open DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 94 P2004, 96 P2005), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_tgv_stuck_open_9717"
+  },
+  {
+   "address": "0x02995C",
+   "kind": "function",
+   "name": "get2_dtcflag_tgv_stuck_open_9717",
+   "comment": "r0 = 2 if byte [9717] != 0 else 0. [9717] is the tumble-valve stuck-open DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_tgv_stuck_open_9717"
+  },
+  {
+   "address": "0xFFFF9718",
+   "kind": "ram",
+   "name": "dtcflag_tgv_gated_9718",
+   "comment": "byte; 1 when [9715], [9716] or [9719] is 1 in this call of 0x028210 and (byte [647E] == 1 or byte [6480] == 1), else 0 (029006-029046).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_tgv_gated_9718"
+  },
+  {
+   "address": "0x02997C",
+   "kind": "function",
+   "name": "get2_dtcflag_tgv_gated_9718",
+   "comment": "r0 = 2 if byte [9718] != 0 else 0. [9718] is the derived tumble-valve DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_tgv_gated_9718"
+  },
+  {
+   "address": "0xFFFF9719",
+   "kind": "ram",
+   "name": "dtcflag_tgv_pos_sensor_9719",
+   "comment": "byte; tumble-valve position-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 99 P2016, 100 P2017, 101 P2021, 102 P2022), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_tgv_pos_sensor_9719"
+  },
+  {
+   "address": "0x02996C",
+   "kind": "function",
+   "name": "get2_dtcflag_tgv_pos_sensor_9719",
+   "comment": "r0 = 2 if byte [9719] != 0 else 0. [9719] is the tumble-valve position-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_tgv_pos_sensor_9719"
+  },
+  {
+   "address": "0xFFFF971A",
+   "kind": "ram",
+   "name": "dtcflag_wastegate_971A",
+   "comment": "byte; wastegate-solenoid DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 55 P0245, 56 P0246, 57 P0244), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_wastegate_971A"
+  },
+  {
+   "address": "0x02998C",
+   "kind": "function",
+   "name": "get2_dtcflag_wastegate_971A",
+   "comment": "r0 = 2 if byte [971A] != 0 else 0. [971A] is the wastegate-solenoid DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_wastegate_971A"
+  },
+  {
+   "address": "0xFFFF971B",
+   "kind": "ram",
+   "name": "dtcflag_cam_avcs_971B",
+   "comment": "byte; camshaft-position / AVCS DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 20 P0011, 21 P0021, 80 P0345, 81 P0340, 87 P2093, 88 P2092, 89 P2089, 90 P2088, 116 P0018, 117 P0016, 186 P0346, 187 P0341, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_cam_avcs_971B"
+  },
+  {
+   "address": "0x02999C",
+   "kind": "function",
+   "name": "get2_dtcflag_cam_avcs_971B",
+   "comment": "r0 = 2 if byte [971B] != 0 else 0. [971B] is the camshaft-position / AVCS DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_cam_avcs_971B"
+  },
+  {
+   "address": "0xFFFF971C",
+   "kind": "ram",
+   "name": "dtcflag_can_971C",
+   "comment": "byte; network (U-code) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 134 U0422, 135 U0140, 136 U0402, 137 U0101, 138 U0416, 139 U0122, 140 U0073, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_can_971C"
+  },
+  {
+   "address": "0x0299BC",
+   "kind": "function",
+   "name": "get2_dtcflag_can_971C",
+   "comment": "r0 = 2 if byte [971C] != 0 else 0. [971C] is the network (U-code) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_can_971C"
+  },
+  {
+   "address": "0xFFFF971D",
+   "kind": "ram",
+   "name": "dtcflag_neutral_sw_971D",
+   "comment": "byte; neutral-switch DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 16 P0851, 17 P0852), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_neutral_sw_971D"
+  },
+  {
+   "address": "0x0299AC",
+   "kind": "function",
+   "name": "get2_dtcflag_neutral_sw_971D",
+   "comment": "r0 = 2 if byte [971D] != 0 else 0. [971D] is the neutral-switch DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_neutral_sw_971D"
+  },
+  {
+   "address": "0xFFFF971E",
+   "kind": "ram",
+   "name": "dtcflag_starter_971E",
+   "comment": "byte; starter (P0617) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 172 P0617), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_starter_971E"
+  },
+  {
+   "address": "0x0299CC",
+   "kind": "function",
+   "name": "get2_dtcflag_starter_971E",
+   "comment": "r0 = 2 if byte [971E] != 0 else 0. [971E] is the starter (P0617) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_starter_971E"
+  },
+  {
+   "address": "0xFFFF971F",
+   "kind": "ram",
+   "name": "dtcflag_cam_sensor_971F",
+   "comment": "byte; camshaft-position-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 80 P0345, 81 P0340, 186 P0346, 187 P0341, 194 code 0000), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_cam_sensor_971F"
+  },
+  {
+   "address": "0x0299DC",
+   "kind": "function",
+   "name": "get2_dtcflag_cam_sensor_971F",
+   "comment": "r0 = 2 if byte [971F] != 0 else 0. [971F] is the camshaft-position-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_cam_sensor_971F"
+  },
+  {
+   "address": "0xFFFF9720",
+   "kind": "ram",
+   "name": "dtcflag_sai_17_9720",
+   "comment": "byte; secondary-air (17 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 108 P0411, 109 P0410, 110 P2431, 111 P2433, 112 P2432, 113 P0413, 115 P0414, 118 P1410, 119 P2443, 120 P2442, 121 P2441, 122 P2440, 123 P0417, 124 P0416, 192 P2258; array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_sai_17_9720"
+  },
+  {
+   "address": "0x0299F0",
+   "kind": "function",
+   "name": "get2_dtcflag_sai_17_9720",
+   "comment": "r0 = 2 if byte [9720] != 0 else 0. [9720] is the secondary-air (17 records) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_sai_17_9720"
+  },
+  {
+   "address": "0xFFFF9721",
+   "kind": "ram",
+   "name": "dtcflag_sai_5b_9721",
+   "comment": "byte; secondary-air (the 5 of [9713]) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 110 P2431, 111 P2433, 112 P2432; array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_sai_5b_9721"
+  },
+  {
+   "address": "0x029A00",
+   "kind": "function",
+   "name": "get2_dtcflag_sai_5b_9721",
+   "comment": "r0 = 2 if byte [9721] != 0 else 0. [9721] is the secondary-air (the 5 of [9713]) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_sai_5b_9721"
+  },
+  {
+   "address": "0xFFFF9722",
+   "kind": "ram",
+   "name": "dtcflag_neutral_sw_low_9722",
+   "comment": "byte; neutral-switch-low (P0851) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 16 P0851), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_neutral_sw_low_9722"
+  },
+  {
+   "address": "0x029A18",
+   "kind": "function",
+   "name": "get2_dtcflag_neutral_sw_low_9722",
+   "comment": "r0 = 2 if byte [9722] != 0 else 0. [9722] is the neutral-switch-low (P0851) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_neutral_sw_low_9722"
+  },
+  {
+   "address": "0xFFFF9723",
+   "kind": "ram",
+   "name": "dtcflag_evap_pressure_9723",
+   "comment": "byte; EVAP-pressure-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 147 P0453, 148 P0452, 156 P0451), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_evap_pressure_9723"
+  },
+  {
+   "address": "0x029A30",
+   "kind": "function",
+   "name": "get2_dtcflag_evap_pressure_9723",
+   "comment": "r0 = 2 if byte [9723] != 0 else 0. [9723] is the EVAP-pressure-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_evap_pressure_9723"
+  },
+  {
+   "address": "0xFFFF9724",
+   "kind": "ram",
+   "name": "dtcflag_evap_4_9724",
+   "comment": "byte; EVAP (4 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 145 P2419, 153 P1451, 154 P1449, 160 P2404), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_evap_4_9724"
+  },
+  {
+   "address": "0x029A40",
+   "kind": "function",
+   "name": "get2_dtcflag_evap_4_9724",
+   "comment": "r0 = 2 if byte [9724] != 0 else 0. [9724] is the EVAP (4 records) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_evap_4_9724"
   }
  ]
 }

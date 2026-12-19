@@ -38,6 +38,10 @@ functions partly listed     198
 functions never touched   3,493      (3,754 after batch 5; 4,797 before batch 1, old census)
 ```
 
+Re-measured 2026-12-19 after the single-reader items 136-142 (no batch): 82,250 listed (28.7%), 77,495
+analysed (27.1%); 1,450 functions >= 90% listed, 1,316 >= 90% analysed, 196 partly, 3,449 never touched.
+45 entries are run into by the function above (`fallen_into_from` / `falls_into` in the census rows, item 141).
+
 **"Listed" is not "decoded".** Until item 108 every figure here, and the `[DECODED]`
 tag, counted the `*_raw.txt` files: byte-correct listing dumps with no contracts (and
 their headers still say "SH-2" and carry old guessed names). The census now reports
@@ -373,7 +377,7 @@ the journal on another model. About 3 hours.
 
 | # | cluster | entries | why |
 |---|---|---|---|
-| 1 | **Throttle servo** | `0x057018` and callees | whether the plate follows its target; the logged-percent formula is target-side only (item 130) |
+| 1 | ~~**Throttle servo**~~ — **done 2026-12-19, single reader, no audit (item 142)** | `0x057018` and callees | a PI loop on a lead-filtered count; no standing error beyond 0–9 counts. Left: the measured side `0x01D2FC`, the enable bytes |
 | 2 | **AVCS monitors** | `0x090930` (and `0x06E7D8`, `0x072674`) | the thresholds a cam-map edit must stay inside (item 127) |
 | 3 | **Boost-disable inputs** | writers of `[97F9]`, `[AE08]`; `0x0582D2` lists 70/71 | whether the duty monitor and the cut → duty link are enabled on the car (item 126) |
 | 4 | **Idle-air sum terms** | `0x052BCE`, `0x053ED8`, `0x054260`, `0x054852` | bound the non-feedback air demand while driving (item 130) |
@@ -388,7 +392,8 @@ the journal on another model. About 3 hours.
 `0xFFFF6BE5` on a cold start (items 111, 128); `0xFFFF73B4` beside FFB through tip-ins (#12); a cold start
 with `0xFFFF8E7E`, `0xFFFF8E66`, `0xFFFF8E65`, `0xFFFF8E68` (#9).
 
-Run it as a FRESH workflow with these targets.
+Run it as a FRESH workflow with these targets. (Cluster 1 was done by one reader in the session of 2026-12-19;
+it has had no second reader and no audit. `0xFFFF8D4C`, the motor command in percent, joins the log list.)
 
 ## Rules this part adds
 

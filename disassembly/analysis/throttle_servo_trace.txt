@@ -1,0 +1,1799 @@
+================================================================================
+THE THROTTLE SERVO: 0x057018 AND ITS CALLEES  (function programme batch 7, cluster 1)
+"whether the plate follows its target; the logged-percent formula is target-side only (item 130)"
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO second reader and NO audit.
+         Anything a patch or a tuning decision will hang on should go through the two-reader pipeline first.
+         Listings are fn_dump.py output with notes appended after "|" (or after ";" where the tool printed none).
+         scripts/trace/emu_throttle_servo.py: a Python transcription of all 24 functions run against the ROM on
+         random and targeted states -- every RAM byte either side writes is compared, function by function and
+         for the whole pass; 1,161 of the 1,174 instructions were executed by those cases and the other 13 are
+         two arms no state can reach with the shipped constants (pass F says which and why).
+         The code 0x056EB4 .. 0x057992, the calibration block 0x0D6160 .. 0x0D6280 and the five table records
+         are byte-identical in stock, 20.19c and 20.19e.  No definition names any of it.
+
+UNITS    A "count" is 1 / 32.768 of the internal plate unit of throttle_plate_trace.txt: the target word is
+         [8D5E] = round(32.768 * [8CE0]) (0x0579B4, task 9).  Internal 80.0 = logged 100 %, so one count is
+         0.038 logged-percent points and full travel is about 2,620 counts (3,460 at the 105.6 ceiling).
+         Duty is in 1 / 2048: 2048 = 100 %.  A "pass" is one run of the servo: every second tick (2 ms at the
+         1 ms tick of startup_order_trace.txt).  The target changes at most every 8 ticks = 4 passes.
+
+ANSWER
+  1. WHAT IT IS.  A position loop in integer arithmetic: proportional and integral action on the error
+     between the target count and a LEAD-FILTERED copy of the measured count, with both gains scheduled on
+     the size of the raw error, a feed-forward kick into the integrator when the target starts to move or
+     reverses, battery-voltage compensation, and a +-100 % limit.  There is no table a definition names, and
+     nothing in it differs from stock in any rev.
+  2. DOES THE PLATE FOLLOW THE TARGET?  As far as the ROM can say, yes, and closely:
+       * The integrator's input is ef = T' - y.  It stops moving only when y = T', where T' is the target
+         (rounded to the nearest multiple of 4 counts unless byte [624C] == 1) and y is the filtered measured
+         count.  So the loop has no steady-state error by construction, EXCEPT:
+       * the filter's gain at rest is 0.998, not 1 (8 * (2883 - 2686) / (1024 * (1 + 2219 / 4096)) = 0.99832,
+         and the truncating divisions take a little more): for a steady 500 / 1000 / 2000 / 3000 / 3400 it
+         returns 499 / 998 / 1997 / 2995 / 3391 (pass G).  So the measured count comes to rest a few counts
+         ABOVE the target: about +2 at 1000, +5 at 3000, up to +9 at 3400 (0.3 logged-percent points at most);
+       * the 4-count rounding of the target and of the filter output (+-2 counts = 0.08 logged points);
+       * the output dead band: a command below 20 / 2048 (0.98 %) is sent as 0, so within a small error the
+         motor is unpowered and the integrator keeps winding until the command reaches 20.  Whether that
+         shows as a slow hunt depends on the motor and its friction, which are not in the ROM.
+     Model runs against an ASSUMED motor (pass E; the plant is not from the ROM) settle at target +0 .. +6
+     counts over 400 .. 3400 with no residual motion beyond one count.  A real motor with friction can sit
+     anywhere the command stays under the dead band, so read these as the controller's aim, not a measurement.
+     So "logged % = 1.25 * internal target" of item 130 holds to within about a third of a logged point at
+     rest -- PROVIDED the measured count the servo uses is the plate angle the logger reports.  That last
+     link is NOT decoded (see NOT ESTABLISHED 1): the servo reads word [624A], built every pass by 0x01D2FC
+     from the ADC words; the logger's throttle comes from f32 [62D4] / [44B4], a different, slower path.
+  3. WHEN IT DOES NOT TRY.  Byte [8D54] = 1 only while byte [8CA9] == 1 and byte [973A] == 0.  Otherwise the
+     command is 0, the integrator is reset and the filter state is preset so that the first enabled pass
+     starts with zero filtered error (no kick).  With the command at 0 the motor is unpowered and the plate
+     is wherever its springs put it.  What sets [8CA9] and [973A] is not decoded.
+  4. HOW FAST.  Rest gains: P = 768 / 256 = 3.0 duty counts per count of filtered error (0.146 % duty per
+     count); integral 1280 / 256 * 240 * 2 / 4096 = 0.586 duty counts per count per pass (about 14 % duty
+     per second per count).  While |raw error| > 16 counts, or for the first 12 passes inside that band,
+     the gains come from two tables of |error| (P 2.75 .. 3.0, I gain 960 .. 1280) with the largest P and
+     smallest I of the move held; once settled they relax 1/16 per pass to the rest values.
+     The lead filter adds about 13.6 passes of rate: y ~ M + 13.6 * (M - M_previous) for a steady ramp.
+  5. LIMITS.  Command clamp +-2048 after the battery factor (record 0x0AE874: 3584 / volts, 1.0 at 14 V).
+     Above 1828 (89.3 %) the duty is sent as 100 %.  The integrator stops integrating while the previous
+     command sits at a limit and the error would push it further (anti-windup).  A kept byte [2172] == 1
+     lets the integrator be zeroed when the target crosses the kept reference position [8D60] against the
+     integrator's sign (the constants that would preload it instead are 0).
+
+SIGNAL FLOW, ONE PASS  (0x057018; every RAM cell is A = 0xFFFF0000 + the four digits)
+    enabled = ([8CA9] == 1 and [973A] == 0)                                             0x056EB4 -> byte [8D54]
+    disabled: x := (23064 * M - 1024 * T) / 4248;  integrator := 0;  command := 0       0x056ED4
+    enabled:
+      T'  = T if [624C] == 1 else (min(T + 2, 0xFFFF) & ~3)                             0x056F40 -> word [8D3C]
+      e   = clamp16(T' - M);   inpos = (|e| <= 16) ? min(inpos + 1, 255) : 0            -> [8D14], byte [8D62]
+      x(k) = clamp16(8 * M + (-2219 * x(k-1)) / 4096)                                   0x05703C -> [8D18], [8D1A]
+      y   = round((2883 * x(k) / 128 + -2686 * x(k-1) / 128) / 8)  [to 4 unless [624C]] 0x0570C0 / 0x0570E4 -> [8D16]
+      ef  = clamp16(T' - y)                                                             0x056FB0 -> [8D1C]
+      moving = not (|e| <= 16 and inpos > 11)                                           -> byte [8D50]
+      gains: moving  Kp = max(230 * maxheld / 256, tblP(|e|)), Ki = min(282 * minheld / 256, tblI(|e|))
+             settled Kp += (768 - Kp) / 16,  Ki += (1280 - Ki) / 16                     0x05721E / 0x0571A4 -> [8D26], pair [8D44]
+      P   = clamp16(Kp * ef / 256)                                                      0x0572FE -> [8D28]
+      in  = 0 if (prev command >= 2048 and ef > 0) or (prev command <= -2048 and ef < 0) else ef   -> [8D2A]
+      ff  = first pass of a moved target only:  +-tblF(|step|) on a reversal,
+            else +-tblF(|step|) * rest / 65536;  0 on the other passes                  0x05735A / 0x0573A2 / 0x057430 -> [8D30]
+      rest = 0 when ff was computed, else min(rest + 1311, 0xFFFF)                      -> [8D3E]
+      base = clamp16(I + ff);   I := clamp16((Ki * in + 256 * base) / 256)              0x05755A -> [8D32], pair [8D48]
+      Iout = clamp16(240 * (I + base) / 4096)                                           0x05763E -> [8D34]
+      sum  = clamp16(P + Iout + offset)          offset = 0 (both constants are 0)      0x057738, 0x056FB0 -> [8D36], [8D38]
+    command = enabled ? clamp(sum * volt_factor / 256, -2048, 2048) : 0                 0x0577E6 -> [8D3A]
+    direction = (command < 0);   magnitude = 0 if |c| < 20, 2048 if |c| > 1828, else |c|  0x05782C / 0x05783C -> byte [8D53], word [8D40]
+    duty = magnitude / 2048, negated for direction 1 -> 0x007DA4 -> on-chip words 0xFFFFF592 / 0xFFFFF590
+    All divisions truncate toward zero.  "pair" = a word stored with its complement (0x0BE9B0 / 0x0BE990);
+    a pair that fails its check is replaced by a constant (0 for the integrator, 1280 for Ki).
+
+WHO RUNS IT
+    0x007F44 (a call of the every-tick task 7 body 0x00E2FC) posts event 27 on every second call; event 27 is
+    row 12 of table 0x011C10 = {0xFFFF, 0, 0x04AFC4}, called at once in task 7's context.  0x04AFC4 (gate
+    byte [8EDC] == 0) calls 0x02262C, 0x01D2FC (the measured side, not decoded), this servo, and tail-jumps
+    to 0x04B1C4 (not decoded).  0x0579B4 (task 9, every 8 ticks; listed in throttle_plate_trace.txt) hands
+    over the target: [8D58] := old target, [8D5E] := new, [8D56] := old step, [8D2C] := new step, [8D60] :=
+    round(32.768 * kept float [2150]), [8D66] := [8D65] := byte [8CAF], and clears bytes [8D52] [8D63] [8D64].
+    0x056E78 (init routine 0x047C40) seeds the gains and the integrator.  0x0579A0 (task 9) publishes the
+    command as a float percent in [8D4C].
+
+CALIBRATION WORDS (all s16 unless noted; none has a definition; identical in the three bins)
+    0x0D6179 byte 11   passes inside the band before "settled"        0x0D617A byte 0   (integrator-base restart enable)
+    0x0D618A 2883, 0x0D6190 -2219, 0x0D6192 -2686   lead filter       0x0D618C -4248    its preset divisor
+    0x0D618E 0         integrator reset value                         0x0D6194 768, 0x0D6196 1280   rest gains
+    0x0D6198 768, 0x0D619A 1280   restart of the held max / min       0x0D619C 230, 0x0D619E 282   hold factors / 256
+    0x0D61A0 2048, 0x0D61A2 -2048   anti-windup thresholds            0x0D61A4 0, 0x0D61A6 0   integrator preloads at a crossing
+    0x0D61A8 0         integrator base at a restart                   0x0D61AA 240, 0x0D61AC 240   integral output weights / 4096
+    0x0D61AE 0, 0x0D61B0 0   offsets by the sign of ef                 0x0D61FA 16       in-position band, counts
+    0x0D61FC 1311      rest-timer step per pass (full after 50)       0x0D61FE 10       smallest step that may clear the integrator
+    0x0D6200 5, 0x0D6202 5   crossing margins                         0x0D6204 2048     command limit
+    0x0D6206 1828      above this the duty is 2048 (0x0D620A)         0x0D6208 20       below this the duty is 0 (0x0D620C)
+TABLE RECORDS (u16 cells; the first three on an integer axis through 0x0BE8C4 with 0x8000 subtracted, the
+last two on battery volts through 0x0BE8AC)
+    0x0AE850  P gain by |e|:        768, 768, 768, 704          at 33, 66, 132, 198
+    0x0AE85C  I gain by |e|:        1280, 1024, 1024, 960       at 33, 66, 132, 198
+    0x0AE868  feed-forward by |step|: 0, 1638, 2294, 819        at 0, 16, 66, 197
+    0x0AE874  voltage factor:       597, 448, 358, 299, 256, 224   at 6, 8, 10, 12, 14, 16 V
+    0x0AE880  duty ceiling:         2048, 2048                  at 6, 16 V
+
+==== THE TASK AND THE DISPATCHER: 0x007F44 (18 instructions), 0x04AFC4 (19), 0x057018 (17), 0x056EB4 (16) ====
+CONTRACT   0x007F44: if bit 0 of byte [41D9] is set, post event 27 with argument 0; then byte [41D9] += 1.
+           0x04AFC4: if byte [8EDC] != 0 return; else 0x02262C(), 0x01D2FC(), 0x057018(), tail 0x04B1C4.
+           0x057018: 0x056EB4(); if byte [8D54] == 0: 0x056ED4() else 0x056F40(), 0x056FB0(); tail 0x0578CE.
+           0x056EB4: byte [8D54] = 1 if (byte [8CA9] == 1 and byte [973A] == 0) else 0.
+EVIDENCE   emulated: pass D (event 27 on calls 2, 4, 6, 8 of 0x007F44; row 12 of table 0x011C10 read from the
+           ROM), pass B (0x056EB4, 3,000 states), pass C (the whole pass, 6,000 states, to the float handed to
+           0x007DA4).
+LISTING
+; function 0x007F44..0x007F68  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+007F44: 2FE6  mov.l r14,@-r15
+007F46: 4F22  sts.l pr,@-r15
+007F48: DE21  mov.l @(0x007FD0),r14         ; = 0xFFFF41D9 RAM
+007F4A: 60E0  mov.b @r14,r0
+007F4C: 600C  extu.b r0,r0
+007F4E: C801  tst #1,r0                     ; T = (bit 0 of byte [41D9] == 0)
+007F50: 8D04  bt/s 0x007F5C                 ; T=1: skip the post
+007F52: 0009  nop
+007F54: D21F  mov.l @(0x007FD4),r2          ; = 0x0000FDB4 ROM
+007F56: E500  mov #0,r5
+007F58: 420B  jsr @r2                       ; -> 0x00FDB4 | post event 27 (argument 0): row 12 of table 0x011C10 = {0xFFFF, 0, 0x04AFC4}, called at once
+007F5A: E41B  mov #27,r4
+007F5C: 63E0  mov.b @r14,r3
+007F5E: 7301  add #1,r3
+007F60: 2E30  mov.b r3,@r14                 ; byte [41D9] += 1: so the servo runs on every second call
+007F62: 4F26  lds.l @r15+,pr
+007F64: 000B  rts
+007F66: 6EF6  mov.l @r15+,r14
+;   pool 0x007FD0: .long 0xFFFF41D9  RAM
+;   pool 0x007FD4: .long 0x0000FDB4  ROM
+; function 0x04AFC4..0x04AFEA  19 instructions  rom AE5L600L 20g rev 20.19c.bin
+04AFC4: 4F22  sts.l pr,@-r15
+04AFC6: D228  mov.l @(0x04B068),r2          ; = 0xFFFF8EDC RAM
+04AFC8: 6620  mov.b @r2,r6                  ; r6 = gate byte [8EDC] (revlim_freeze_gate_trace.txt)
+04AFCA: 2668  tst r6,r6
+04AFCC: 8B0A  bf 0x04AFE4                   ; non-zero gate: return, nothing called
+04AFCE: D23D  mov.l @(0x04B0C4),r2          ; = 0x0002262C ROM
+04AFD0: 420B  jsr @r2                       ; -> 0x02262C
+04AFD2: 0009  nop
+04AFD4: D23C  mov.l @(0x04B0C8),r2          ; = 0x0001D2FC ROM
+04AFD6: 420B  jsr @r2                       ; -> 0x01D2FC
+04AFD8: 0009  nop
+04AFDA: D23C  mov.l @(0x04B0CC),r2          ; = 0x00057018 ROM
+04AFDC: 420B  jsr @r2                       ; -> 0x057018 | the servo
+04AFDE: 0009  nop
+04AFE0: A0F0  bra 0x04B1C4                  ; tail: 0x04B1C4 (not decoded here)
+04AFE2: 4F26  lds.l @r15+,pr
+04AFE4: 4F26  lds.l @r15+,pr
+04AFE6: 000B  rts
+04AFE8: 0009  nop
+;   pool 0x04B068: .long 0xFFFF8EDC  RAM
+;   pool 0x04B0C4: .long 0x0002262C  ROM
+;   pool 0x04B0C8: .long 0x0001D2FC  ROM
+;   pool 0x04B0CC: .long 0x00057018  ROM
+; function 0x057018..0x05703A  17 instructions  rom AE5L600L 20g rev 20.19c.bin
+057018: 4F22  sts.l pr,@-r15
+05701A: BF4B  bsr 0x056EB4                  ; byte [8D54] := enabled ? 1 : 0
+05701C: 0009  nop
+05701E: D641  mov.l @(0x057124),r6          ; = 0xFFFF8D54 RAM
+057020: 6260  mov.b @r6,r2                  ; r2 = byte [8D54]
+057022: 2228  tst r2,r2
+057024: 8B03  bf 0x05702E                   ; T=0 (enabled): 05702E
+057026: BF55  bsr 0x056ED4                  ; disabled: preset the filter state, integrator to its reset value
+057028: 0009  nop
+05702A: A004  bra 0x057036
+05702C: 0009  nop
+05702E: BF87  bsr 0x056F40                  ; enabled: target rounding, raw error, in-position counter
+057030: 0009  nop
+057032: BFBD  bsr 0x056FB0                  ; enabled: filter, gains, P, feed-forward, integrator, sum
+057034: 0009  nop
+057036: A44A  bra 0x0578CE                  ; tail: the output stage 0x0578CE (listed in throttle_plate_trace.txt)
+057038: 4F26  lds.l @r15+,pr
+;   pool 0x057124: .long 0xFFFF8D54  RAM
+; function 0x056EB4..0x056ED4  16 instructions  rom AE5L600L 20g rev 20.19c.bin
+056EB4: D699  mov.l @(0x05711C),r6          ; = 0xFFFF8CA9 RAM
+056EB6: 6060  mov.b @r6,r0
+056EB8: 8801  cmp/eq #1,r0                  ; T = (byte [8CA9] == 1)
+056EBA: 8B03  bf 0x056EC4                   ; T=0: disabled
+056EBC: D698  mov.l @(0x057120),r6          ; = 0xFFFF973A RAM
+056EBE: 6260  mov.b @r6,r2
+056EC0: 2228  tst r2,r2                     ; T = (byte [973A] == 0)
+056EC2: 8903  bt 0x056ECC                   ; T=1: enabled
+056EC4: E200  mov #0,r2
+056EC6: D697  mov.l @(0x057124),r6          ; = 0xFFFF8D54 RAM
+056EC8: 000B  rts
+056ECA: 2620  mov.b r2,@r6                  ; [slot] byte [8D54] = 0
+056ECC: E201  mov #1,r2
+056ECE: D695  mov.l @(0x057124),r6          ; = 0xFFFF8D54 RAM
+056ED0: 000B  rts
+056ED2: 2620  mov.b r2,@r6                  ; [slot] byte [8D54] = 1
+;   pool 0x05711C: .long 0xFFFF8CA9  RAM
+;   pool 0x057120: .long 0xFFFF973A  RAM
+;   pool 0x057124: .long 0xFFFF8D54  RAM
+
+==== DISABLED: 0x056ED4 .. 0x056F40 (54 instructions) ====
+CONTRACT   word [8D18] = clamp16( ((128 * T - clamp(2883 * M, 0xF07FFF81, 0x10000000)) * 8) / -4248 )
+                       T = u16 [8D5E], M = u16 [624A];  the division is 0x0BE654 (16.16, truncating, saturating)
+           long [8D48] = pair(word 0x0D618E) = pair(0);   word [8D32] = word 0x0D618E = 0.
+MECHANISM  The value stored is the filter state x for which the NEXT filter output is T: with
+           y = (2883 * x(k) - 2686 * x(k-1)) / 1024 and x(k) = 8 * M - (2219 / 4096) * x(k-1),
+           y = T  <=>  x(k-1) = (23064 * M - 1024 * T) / 4248  (2883 * 2219 / 4096 + 2686 = 4247.9).
+           So enabling the servo starts from zero filtered error whatever the plate position is.
+EVIDENCE   emulated: pass B, 3,000 states, every byte.
+LISTING
+; function 0x056ED4..0x056F40  54 instructions  rom AE5L600L 20g rev 20.19c.bin
+056ED4: 2FE6  mov.l r14,@-r15
+056ED6: 4F22  sts.l pr,@-r15
+056ED8: 4F12  sts.l macl,@-r15
+056EDA: D693  mov.l @(0x057128),r6          ; = 0xFFFF8D5E RAM
+056EDC: 6261  mov.w @r6,r2
+056EDE: 6E2D  extu.w r2,r14                 ; r14 = u16 [8D5E] = T, the target count
+056EE0: D692  mov.l @(0x05712C),r6          ; = 0x000D618A CAL
+056EE2: 6661  mov.w @r6,r6                  ; r6 = s16 0x0D618A = 2883
+056EE4: D592  mov.l @(0x057130),r5          ; = 0xFFFF624A RAM
+056EE6: 6251  mov.w @r5,r2
+056EE8: 652D  extu.w r2,r5                  ; r5 = u16 [624A] = M, the measured count
+056EEA: 0567  mul.l r6,r5
+056EEC: 041A  sts macl,r4                   ; r4 = 2883 * M
+056EEE: D191  mov.l @(0x057134),r1          ; = 0x000BDD5A ROM
+056EF0: D691  mov.l @(0x057138),r6          ; = 0xF07FFF81 const | r6 = lower bound 0xF07FFF81
+056EF2: E510  mov #16,r5
+056EF4: 4518  shll8 r5
+056EF6: 410B  jsr @r1                       ; -> 0x0BDD5A | r0 = clamp(2883 * M, 0xF07FFF81, 0x10000000)   [0x0BDD5A(value, UPPER, LOWER)]
+056EF8: 4528  shll16 r5                     ; [slot] r5 = 0x10000000, the upper bound
+056EFA: D290  mov.l @(0x05713C),r2          ; = 0x000D618C CAL
+056EFC: 6521  mov.w @r2,r5
+056EFE: 4528  shll16 r5                     ; r5 = s16 0x0D618C << 16 = -4248 * 65536, the divisor
+056F00: 4E08  shll2 r14
+056F02: 4E08  shll2 r14
+056F04: 4E08  shll2 r14
+056F06: 4E00  shll r14                      ; r14 = T << 7
+056F08: 3E08  sub r0,r14                    ; r14 = 128 * T - 2883 * M
+056F0A: 4E08  shll2 r14
+056F0C: 4E00  shll r14                      ; r14 = (128 * T - 2883 * M) << 3
+056F0E: D28C  mov.l @(0x057140),r2          ; = 0x000BE654 ROM
+056F10: 420B  jsr @r2                       ; -> 0x0BE654 | r0 = (r14 * 65536) / (-4248 * 65536) = (2883 * 8 * M - 1024 * T) / 4248, truncated  [0x0BE654, item 102]
+056F12: 64E3  mov r14,r4
+056F14: 6403  mov r0,r4
+056F16: D187  mov.l @(0x057134),r1          ; = 0x000BDD5A ROM
+056F18: E680  mov #-128,r6
+056F1A: 958E  mov.w @(0x05703A),r5          ; = 0x7FFF (32767)
+056F1C: 410B  jsr @r1                       ; -> 0x0BDD5A | r0 = clamp to -32768 .. 32767
+056F1E: 4618  shll8 r6
+056F20: D588  mov.l @(0x057144),r5          ; = 0xFFFF8D18 RAM
+056F22: 2501  mov.w r0,@r5                  ; word [8D18] = the filter state x that makes the first filter output equal T
+056F24: D17B  mov.l @(0x057114),r1          ; = 0x000D618E CAL
+056F26: 6411  mov.w @r1,r4
+056F28: D279  mov.l @(0x057110),r2          ; = 0x000BE9B0 ROM
+056F2A: 420B  jsr @r2                       ; -> 0x0BE9B0 | r0 = pair(u16 0x0D618E) = pair(0)
+056F2C: 644D  extu.w r4,r4
+056F2E: D585  mov.l @(0x057144),r5          ; = 0xFFFF8D18 RAM
+056F30: 150C  mov.l r0,@(48,r5)             ; long [8D48] = that pair: the integrator, reset
+056F32: D178  mov.l @(0x057114),r1          ; = 0x000D618E CAL
+056F34: 6011  mov.w @r1,r0
+056F36: 815D  mov.w r0,@(26,r5)             ; word [8D32] = word 0x0D618E = 0
+056F38: 4F16  lds.l @r15+,macl
+056F3A: 4F26  lds.l @r15+,pr
+056F3C: 000B  rts
+056F3E: 6EF6  mov.l @r15+,r14
+;   pool 0x057038: .long 0x4F267FFF  const
+;   pool 0x057110: .long 0x000BE9B0  ROM
+;   pool 0x057114: .long 0x000D618E  CAL
+;   pool 0x057128: .long 0xFFFF8D5E  RAM
+;   pool 0x05712C: .long 0x000D618A  CAL
+;   pool 0x057130: .long 0xFFFF624A  RAM
+;   pool 0x057134: .long 0x000BDD5A  ROM
+;   pool 0x057138: .long 0xF07FFF81  const
+;   pool 0x05713C: .long 0x000D618C  CAL
+;   pool 0x057140: .long 0x000BE654  ROM
+;   pool 0x057144: .long 0xFFFF8D18  RAM
+
+==== TARGET, RAW ERROR, IN-POSITION COUNTER: 0x056F40 .. 0x056FB0 (56 instructions) ====
+CONTRACT   word [8D3C] = T' = [8D5E] if byte [624C] == 1 else (min([8D5E] + 2, 0xFFFF) & 0xFFFC)
+           word [8D14] = e = clamp16(T' - u16 [624A])
+           byte [8D62] = 0 if |e| > word 0x0D61FA (16) else min([8D62] + 1, 255)
+EVIDENCE   emulated: pass B, 3,000 states.
+LISTING
+; function 0x056F40..0x056FB0  56 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8D14
+056F40: 4F22  sts.l pr,@-r15
+056F42: 4F13  stc.l gbr,@-r15
+056F44: D080  mov.l @(0x057148),r0          ; = 0xFFFF8D14 RAM
+056F46: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8D14
+056F48: 7FFC  add #-4,r15
+056F4A: D680  mov.l @(0x05714C),r6          ; = 0xFFFF624C RAM
+056F4C: 6060  mov.b @r6,r0
+056F4E: 8801  cmp/eq #1,r0                  ; T = (byte [624C] == 1)
+056F50: 8F02  bf/s 0x056F58                 ; T=0: round the target
+056F52: C525  mov.w @(74,gbr),r0            ; gbr+74 = 0xFFFF8D5E | [slot] r0 = word [8D5E] = T
+056F54: A008  bra 0x056F68
+056F56: 2F02  mov.l r0,@r15
+056F58: 640D  extu.w r0,r4
+056F5A: 7402  add #2,r4                     ; r4 = T + 2
+056F5C: D27C  mov.l @(0x057150),r2          ; = 0x000BDD6E ROM
+056F5E: E5FF  mov #-1,r5
+056F60: 420B  jsr @r2                       ; -> 0x0BDD6E | r0 = min(T + 2, 0xFFFF), unsigned
+056F62: 655D  extu.w r5,r5
+056F64: E6FC  mov #-4,r6
+056F66: 2069  and r6,r0                     ; r0 &= 0xFFFFFFFC: T rounded to the nearest multiple of 4
+056F68: C114  mov.w r0,@(40,gbr)            ; gbr+40 = 0xFFFF8D3C | word [8D3C] = T', the target the loop works to
+056F6A: C514  mov.w @(40,gbr),r0            ; gbr+40 = 0xFFFF8D3C
+056F6C: 640D  extu.w r0,r4
+056F6E: D670  mov.l @(0x057130),r6          ; = 0xFFFF624A RAM
+056F70: 6261  mov.w @r6,r2
+056F72: 662D  extu.w r2,r6
+056F74: 3468  sub r6,r4                     ; r4 = T' - M
+056F76: D26F  mov.l @(0x057134),r2          ; = 0x000BDD5A ROM
+056F78: E680  mov #-128,r6
+056F7A: 955E  mov.w @(0x05703A),r5          ; = 0x7FFF (32767)
+056F7C: 420B  jsr @r2                       ; -> 0x0BDD5A | clamp to s16
+056F7E: 4618  shll8 r6
+056F80: C100  mov.w r0,@(0,gbr)             ; gbr+0 = 0xFFFF8D14 | word [8D14] = e = T' - M, the raw error
+056F82: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D14
+056F84: 6403  mov r0,r4
+056F86: D273  mov.l @(0x057154),r2          ; = 0x000BDD88 ROM
+056F88: 420B  jsr @r2                       ; -> 0x0BDD88 | r0 = |e|
+056F8A: E500  mov #0,r5
+056F8C: D572  mov.l @(0x057158),r5          ; = 0x000D61FA CAL
+056F8E: 6651  mov.w @r5,r6
+056F90: 656D  extu.w r6,r5                  ; r5 = u16 0x0D61FA = 16
+056F92: 620D  extu.w r0,r2
+056F94: 3257  cmp/gt r5,r2                  ; T = (|e| > 16)
+056F96: 8D05  bt/s 0x056FA4                 ; T=1: counter to 0
+056F98: E000  mov #0,r0                     ; [slot] r0 = 0
+056F9A: D270  mov.l @(0x05715C),r2          ; = 0x000BE53C ROM
+056F9C: E501  mov #1,r5
+056F9E: C44E  mov.b @(78,gbr),r0            ; gbr+78 = 0xFFFF8D62
+056FA0: 420B  jsr @r2                       ; -> 0x0BE53C | r0 = min(byte [8D62] + 1, 255)
+056FA2: 640C  extu.b r0,r4
+056FA4: C04E  mov.b r0,@(78,gbr)            ; gbr+78 = 0xFFFF8D62 | byte [8D62] = passes in a row with |e| <= 16
+056FA6: 7F04  add #4,r15
+056FA8: 4F17  ldc.l @r15+,gbr
+056FAA: 4F26  lds.l @r15+,pr
+056FAC: 000B  rts
+056FAE: 0009  nop
+;   pool 0x057038: .long 0x4F267FFF  const
+;   pool 0x057130: .long 0xFFFF624A  RAM
+;   pool 0x057134: .long 0x000BDD5A  ROM
+;   pool 0x057148: .long 0xFFFF8D14  RAM
+;   pool 0x05714C: .long 0xFFFF624C  RAM
+;   pool 0x057150: .long 0x000BDD6E  ROM
+;   pool 0x057154: .long 0x000BDD88  ROM
+;   pool 0x057158: .long 0x000D61FA  CAL
+;   pool 0x05715C: .long 0x000BE53C  ROM
+
+==== THE LEAD FILTER: 0x057194 (8), 0x05703C (66), 0x0570C0 (18), 0x0570E4 (28) ====
+CONTRACT   0x05703C: word [8D1A] = word [8D18]                                   x(k-1)
+                     long [8D08] = A = (-2219 * x(k-1)) / 4096
+                     word [8D18] = x(k) = clamp16(8 * u16 [624A] + A)
+                     long [8D0C] = B = (2883 * x(k)) / 128;   long [8D10] = C = (-2686 * x(k-1)) / 128
+           0x0570C0: r0 = (B + C + 4) / 8 for B + C >= 0, (B + C - 4) / 8 otherwise
+           0x0570E4(r4): word [8D16] = y = clamp16(r4) if byte [624C] == 1
+                                         else clamp16(r4 +- 2) & 0xFFFC                  (rounded to a multiple of 4)
+           0x057194: 0x05703C(); 0x0570E4(0x0570C0()).
+           Every division truncates toward zero (the code adds divisor - 1 to a negative dividend, then shifts).
+MECHANISM  Y / M = 8 * (2883 - 2686 z^-1) / (1024 * (1 + 0.5417 z^-1)): a zero at z = 0.932, a pole at z = -0.542.
+           Gain at rest 0.99832; gain at the highest frequency about 95.  For a steady ramp of v counts per pass
+           y leads M by about 13.6 * v.  It is the derivative action of the loop, taken on the measurement.
+EVIDENCE   emulated: pass B, 3,000 states for each of the four entries (0x0570C0's r0 compared too).
+LISTING
+; function 0x057194..0x0571A4  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+057194: 4F22  sts.l pr,@-r15
+057196: BF51  bsr 0x05703C                  ; state update
+057198: 0009  nop
+05719A: BF91  bsr 0x0570C0                  ; r0 = round((B + C) / 8)
+05719C: 0009  nop
+05719E: 6403  mov r0,r4
+0571A0: AFA0  bra 0x0570E4                  ; tail: store y
+0571A2: 4F26  lds.l @r15+,pr
+; function 0x05703C..0x0570C0  66 instructions  rom AE5L600L 20g rev 20.19c.bin
+05703C: 4F22  sts.l pr,@-r15
+05703E: 4F12  sts.l macl,@-r15
+057040: 4F02  sts.l mach,@-r15
+057042: D148  mov.l @(0x057164),r1          ; = 0xFFFF8D08 RAM
+057044: 8518  mov.w @(16,r1),r0
+057046: 8119  mov.w r0,@(18,r1)             ; word [8D1A] = word [8D18]: x(k-1) := x(k)
+057048: 8519  mov.w @(18,r1),r0
+05704A: D547  mov.l @(0x057168),r5          ; = 0x000D6190 CAL
+05704C: 6251  mov.w @r5,r2                  ; r2 = s16 0x0D6190 = -2219
+05704E: 0027  mul.l r2,r0
+057050: 061A  sts macl,r6                   ; r6 = -2219 * x(k-1)
+057052: 4611  cmp/pz r6
+057054: 8901  bt 0x05705A
+057056: 9251  mov.w @(0x0570FC),r2          ; = 0x0FFF (4095)
+057058: 362C  add r2,r6                     ; negative: + 4095, so that the shift truncates toward zero
+05705A: E210  mov #16,r2
+05705C: 4228  shll16 r2
+05705E: 326D  dmuls.l r6,r2                 ; MACH = r6 >> 12
+057060: 020A  sts mach,r2
+057062: 2122  mov.l r2,@r1                  ; long [8D08] = A = (-2219 * x(k-1)) / 4096
+057064: D232  mov.l @(0x057130),r2          ; = 0xFFFF624A RAM
+057066: 6621  mov.w @r2,r6
+057068: 646D  extu.w r6,r4
+05706A: 4408  shll2 r4
+05706C: 4400  shll r4                       ; r4 = 8 * M
+05706E: 6212  mov.l @r1,r2
+057070: 342C  add r2,r4                     ; r4 = 8 * M + A
+057072: D230  mov.l @(0x057134),r2          ; = 0x000BDD5A ROM
+057074: E680  mov #-128,r6
+057076: 9542  mov.w @(0x0570FE),r5          ; = 0x7FFF (32767)
+057078: 420B  jsr @r2                       ; -> 0x0BDD5A | clamp to s16
+05707A: 4618  shll8 r6
+05707C: D139  mov.l @(0x057164),r1          ; = 0xFFFF8D08 RAM
+05707E: 8118  mov.w r0,@(16,r1)             ; word [8D18] = x(k) = 8 * M - 0.5417 * x(k-1)
+057080: 8518  mov.w @(16,r1),r0
+057082: D52A  mov.l @(0x05712C),r5          ; = 0x000D618A CAL
+057084: 6251  mov.w @r5,r2                  ; r2 = s16 0x0D618A = 2883
+057086: 0027  mul.l r2,r0
+057088: 051A  sts macl,r5
+05708A: 4511  cmp/pz r5
+05708C: 8900  bt 0x057090
+05708E: 757F  add #127,r5                   ; negative: + 127
+057090: E202  mov #2,r2
+057092: 4218  shll8 r2
+057094: 4228  shll16 r2
+057096: 325D  dmuls.l r5,r2                 ; MACH = r5 >> 7
+057098: 020A  sts mach,r2
+05709A: 1121  mov.l r2,@(4,r1)              ; long [8D0C] = B = (2883 * x(k)) / 128
+05709C: 8519  mov.w @(18,r1),r0
+05709E: D533  mov.l @(0x05716C),r5          ; = 0x000D6192 CAL
+0570A0: 6251  mov.w @r5,r2                  ; r2 = s16 0x0D6192 = -2686
+0570A2: 0027  mul.l r2,r0
+0570A4: 061A  sts macl,r6
+0570A6: 4611  cmp/pz r6
+0570A8: 8900  bt 0x0570AC
+0570AA: 767F  add #127,r6
+0570AC: E502  mov #2,r5
+0570AE: 4518  shll8 r5
+0570B0: 4528  shll16 r5
+0570B2: 356D  dmuls.l r6,r5                 ; MACH = r6 >> 7
+0570B4: 020A  sts mach,r2
+0570B6: 4F06  lds.l @r15+,mach
+0570B8: 4F16  lds.l @r15+,macl
+0570BA: 4F26  lds.l @r15+,pr
+0570BC: 000B  rts
+0570BE: 1122  mov.l r2,@(8,r1)              ; [slot] long [8D10] = C = (-2686 * x(k-1)) / 128
+;   pool 0x0570FC: .long 0x0FFF7FFF  const
+;   pool 0x05712C: .long 0x000D618A  CAL
+;   pool 0x057130: .long 0xFFFF624A  RAM
+;   pool 0x057134: .long 0x000BDD5A  ROM
+;   pool 0x057164: .long 0xFFFF8D08  RAM
+;   pool 0x057168: .long 0x000D6190  CAL
+;   pool 0x05716C: .long 0x000D6192  CAL
+; function 0x0570C0..0x0570E4  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+0570C0: D52B  mov.l @(0x057170),r5          ; = 0xFFFF8D0C RAM
+0570C2: 6252  mov.l @r5,r2
+0570C4: 5651  mov.l @(4,r5),r6
+0570C6: 326C  add r6,r2                     ; r2 = B + C
+0570C8: 4211  cmp/pz r2
+0570CA: 8F02  bf/s 0x0570D2
+0570CC: 6623  mov r2,r6
+0570CE: A001  bra 0x0570D4
+0570D0: 7604  add #4,r6                     ; [slot] >= 0: + 4
+0570D2: 76FC  add #-4,r6                    ; < 0: - 4
+0570D4: 4611  cmp/pz r6
+0570D6: 8900  bt 0x0570DA
+0570D8: 7607  add #7,r6                     ; negative: + 7, so that the shift truncates toward zero
+0570DA: 4621  shar r6
+0570DC: 4621  shar r6
+0570DE: 4621  shar r6
+0570E0: 000B  rts
+0570E2: 6063  mov r6,r0                     ; [slot] r0 = (B + C +- 4) / 8: rounded to nearest
+;   pool 0x057170: .long 0xFFFF8D0C  RAM
+; function 0x0570E4..0x057194  28 instructions  rom AE5L600L 20g rev 20.19c.bin
+0570E4: 4F22  sts.l pr,@-r15
+0570E6: D619  mov.l @(0x05714C),r6          ; = 0xFFFF624C RAM
+0570E8: 6060  mov.b @r6,r0
+0570EA: 8801  cmp/eq #1,r0                  ; T = (byte [624C] == 1)
+0570EC: 8B42  bf 0x057174                   ; T=0: round to a multiple of 4
+0570EE: D211  mov.l @(0x057134),r2          ; = 0x000BDD5A ROM
+0570F0: E680  mov #-128,r6
+0570F2: 9504  mov.w @(0x0570FE),r5          ; = 0x7FFF (32767)
+0570F4: 420B  jsr @r2                       ; -> 0x0BDD5A | clamp to s16, no rounding
+0570F6: 4618  shll8 r6
+0570F8: A048  bra 0x05718C
+0570FA: 0009  nop
+;   pool 0x0570FC: .long 0x0FFF7FFF  const
+;   pool 0x057100: .long 0x000D6198  CAL
+;   pool 0x057104: .long 0xFFFF8D22  RAM
+;   pool 0x057108: .long 0x000D619A  CAL
+;   pool 0x05710C: .long 0xFFFF8D24  RAM
+;   pool 0x057110: .long 0x000BE9B0  ROM
+;   pool 0x057114: .long 0x000D618E  CAL
+;   pool 0x057118: .long 0xFFFF8D63  RAM
+;   pool 0x05711C: .long 0xFFFF8CA9  RAM
+;   pool 0x057120: .long 0xFFFF973A  RAM
+;   pool 0x057124: .long 0xFFFF8D54  RAM
+;   pool 0x057128: .long 0xFFFF8D5E  RAM
+;   pool 0x05712C: .long 0x000D618A  CAL
+;   pool 0x057130: .long 0xFFFF624A  RAM
+;   pool 0x057134: .long 0x000BDD5A  ROM
+;   pool 0x057138: .long 0xF07FFF81  const
+;   pool 0x05713C: .long 0x000D618C  CAL
+;   pool 0x057140: .long 0x000BE654  ROM
+;   pool 0x057144: .long 0xFFFF8D18  RAM
+;   pool 0x057148: .long 0xFFFF8D14  RAM
+;   pool 0x05714C: .long 0xFFFF624C  RAM
+;   pool 0x057150: .long 0x000BDD6E  ROM
+;   pool 0x057154: .long 0x000BDD88  ROM
+;   pool 0x057158: .long 0x000D61FA  CAL
+;   pool 0x05715C: .long 0x000BE53C  ROM
+;   pool 0x057160: .long 0x000D6179  CAL
+;   pool 0x057164: .long 0xFFFF8D08  RAM
+;   pool 0x057168: .long 0x000D6190  CAL
+;   pool 0x05716C: .long 0x000D6192  CAL
+;   pool 0x057170: .long 0xFFFF8D0C  RAM
+057174: 4411  cmp/pz r4
+057176: 8B01  bf 0x05717C
+057178: A001  bra 0x05717E
+05717A: 7402  add #2,r4                     ; [slot] >= 0: + 2
+05717C: 74FE  add #-2,r4                    ; < 0: - 2
+05717E: D293  mov.l @(0x0573CC),r2          ; = 0x000BDD5A ROM
+057180: E680  mov #-128,r6
+057182: 95BB  mov.w @(0x0572FC),r5          ; = 0x7FFF (32767)
+057184: 420B  jsr @r2                       ; -> 0x0BDD5A | clamp to s16
+057186: 4618  shll8 r6
+057188: E6FC  mov #-4,r6
+05718A: 2069  and r6,r0                     ; r0 &= 0xFFFFFFFC
+05718C: D290  mov.l @(0x0573D0),r2          ; = 0xFFFF8D16 RAM
+05718E: 4F26  lds.l @r15+,pr
+057190: 000B  rts
+057192: 2201  mov.w r0,@r2                  ; [slot] word [8D16] = y, the lead-filtered position
+;   pool 0x0572FC: .long 0x7FFF4F22  const
+;   pool 0x0573CC: .long 0x000BDD5A  ROM
+;   pool 0x0573D0: .long 0xFFFF8D16  RAM
+
+==== FILTERED ERROR, SETTLED / MOVING, THE SUM: 0x056FB0 .. 0x057018 (52 instructions) ====
+CONTRACT   0x057194();  word [8D1C] = ef = clamp16(u16 [8D3C] - s16 [8D16])
+           byte [8D50] = 0 if (|s16 [8D14]| <= 16 and byte [8D62] > byte 0x0D6179 (11), unsigned) else 1
+           0x05776A();  word [8D38] = clamp16(s16 [8D28] + s16 [8D34] + s16 [8D36])
+EVIDENCE   emulated: pass B, 3,000 states.
+LISTING
+; function 0x056FB0..0x057018  52 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8D14
+056FB0: 4F22  sts.l pr,@-r15
+056FB2: 4F13  stc.l gbr,@-r15
+056FB4: D064  mov.l @(0x057148),r0          ; = 0xFFFF8D14 RAM
+056FB6: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8D14
+056FB8: B0EC  bsr 0x057194                  ; the lead filter: word [8D16] = y
+056FBA: 0009  nop
+056FBC: C514  mov.w @(40,gbr),r0            ; gbr+40 = 0xFFFF8D3C
+056FBE: 640D  extu.w r0,r4
+056FC0: C501  mov.w @(2,gbr),r0             ; gbr+2 = 0xFFFF8D16
+056FC2: 3408  sub r0,r4                     ; r4 = T' - y
+056FC4: D15B  mov.l @(0x057134),r1          ; = 0x000BDD5A ROM
+056FC6: E680  mov #-128,r6
+056FC8: 9537  mov.w @(0x05703A),r5          ; = 0x7FFF (32767)
+056FCA: 410B  jsr @r1                       ; -> 0x0BDD5A | clamp to s16
+056FCC: 4618  shll8 r6
+056FCE: C104  mov.w r0,@(8,gbr)             ; gbr+8 = 0xFFFF8D1C | word [8D1C] = ef = T' - y, the error the controller acts on
+056FD0: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D14
+056FD2: 6403  mov r0,r4
+056FD4: D25F  mov.l @(0x057154),r2          ; = 0x000BDD88 ROM
+056FD6: 420B  jsr @r2                       ; -> 0x0BDD88 | r0 = |e| (raw error)
+056FD8: E500  mov #0,r5
+056FDA: D55F  mov.l @(0x057158),r5          ; = 0x000D61FA CAL
+056FDC: 6651  mov.w @r5,r6
+056FDE: 656D  extu.w r6,r5
+056FE0: 620D  extu.w r0,r2
+056FE2: 3257  cmp/gt r5,r2                  ; T = (|e| > 16)
+056FE4: 8905  bt 0x056FF2                   ; T=1: moving
+056FE6: C44E  mov.b @(78,gbr),r0            ; gbr+78 = 0xFFFF8D62
+056FE8: D55D  mov.l @(0x057160),r5          ; = 0x000D6179 CAL
+056FEA: 6250  mov.b @r5,r2                  ; r2 = s8 0x0D6179 = 11
+056FEC: 3026  cmp/hi r2,r0                  ; T = (byte [8D62] > 11), unsigned
+056FEE: 8D01  bt/s 0x056FF4                 ; T=1: settled, r0 = 0
+056FF0: E000  mov #0,r0                     ; [slot] r0 = 0
+056FF2: E001  mov #1,r0                     ; r0 = 1
+056FF4: B3B9  bsr 0x05776A                  ; the controller core
+056FF6: C03C  mov.b r0,@(60,gbr)            ; gbr+60 = 0xFFFF8D50 | [slot] byte [8D50] = 1 while moving, 0 once settled (|e| <= 16 for 12 passes)
+056FF8: C50A  mov.w @(20,gbr),r0            ; gbr+20 = 0xFFFF8D28
+056FFA: 6403  mov r0,r4
+056FFC: C510  mov.w @(32,gbr),r0            ; gbr+32 = 0xFFFF8D34
+056FFE: 340C  add r0,r4
+057000: C511  mov.w @(34,gbr),r0            ; gbr+34 = 0xFFFF8D36
+057002: 340C  add r0,r4                     ; r4 = P [8D28] + I [8D34] + offset [8D36]
+057004: D14B  mov.l @(0x057134),r1          ; = 0x000BDD5A ROM
+057006: E680  mov #-128,r6
+057008: 9517  mov.w @(0x05703A),r5          ; = 0x7FFF (32767)
+05700A: 410B  jsr @r1                       ; -> 0x0BDD5A | clamp to s16
+05700C: 4618  shll8 r6
+05700E: C112  mov.w r0,@(36,gbr)            ; gbr+36 = 0xFFFF8D38 | word [8D38] = the controller sum
+057010: 4F17  ldc.l @r15+,gbr
+057012: 4F26  lds.l @r15+,pr
+057014: 000B  rts
+057016: 0009  nop
+;   pool 0x057038: .long 0x4F267FFF  const
+;   pool 0x057134: .long 0x000BDD5A  ROM
+;   pool 0x057148: .long 0xFFFF8D14  RAM
+;   pool 0x057154: .long 0x000BDD88  ROM
+;   pool 0x057158: .long 0x000D61FA  CAL
+;   pool 0x057160: .long 0x000D6179  CAL
+
+==== THE CONTROLLER CORE: 0x05776A .. 0x0577E6 (62 instructions) ====
+CONTRACT   byte [8D50] == 0: 0x0571A4() else 0x05721E()                        the two gains
+           word [8D5C] = |s16 [8D2C]|                                          size of the last target step
+           0x0572FE()                                                          P, integrator input
+           0x05735A()                                                          reversal flag, feed-forward size
+           if byte [8D52] == 1 or word [8D2C] == 0:  word [8D30] = 0;  rest = min(u16 [8D3E] + 1311, 0xFFFF)
+           else: byte [8D51] == 1 ? 0x0573A2() : 0x057430();  rest = 0
+           word [8D3E] = rest
+           0x057492(); 0x05755A(); 0x05763E(); 0x057738();  byte [8D52] = 1
+MECHANISM  [8D52] is cleared by 0x0579B4 with every new target sample (every 8 ticks), so the feed-forward arm
+           runs on the first of the four passes of a target sample, and only if that sample moved the target.
+EVIDENCE   emulated: pass B, 3,000 states.
+LISTING
+; function 0x05776A..0x0577E6  62 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8D2C
+05776A: 4F22  sts.l pr,@-r15
+05776C: 4F13  stc.l gbr,@-r15
+05776E: D078  mov.l @(0x057950),r0          ; = 0xFFFF8D2C RAM
+057770: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8D2C
+057772: C424  mov.b @(36,gbr),r0            ; gbr+36 = 0xFFFF8D50
+057774: 2008  tst r0,r0                     ; T = (byte [8D50] == 0)
+057776: 8B03  bf 0x057780                   ; T=0 (moving): 057780
+057778: BD14  bsr 0x0571A4                  ; settled: gains relax toward their rest values
+05777A: 0009  nop
+05777C: A002  bra 0x057784
+05777E: 0009  nop
+057780: BD4D  bsr 0x05721E                  ; moving: gains from the tables of |e|
+057782: 0009  nop
+057784: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D2C
+057786: 6403  mov r0,r4
+057788: D272  mov.l @(0x057954),r2          ; = 0x000BDD88 ROM
+05778A: 420B  jsr @r2                       ; -> 0x0BDD88 | r0 = |word [8D2C]|, the size of the last target step
+05778C: E500  mov #0,r5
+05778E: BDB6  bsr 0x0572FE                  ; P term and the integrator input
+057790: C118  mov.w r0,@(48,gbr)            ; gbr+48 = 0xFFFF8D5C | [slot] word [8D5C] = |target step|
+057792: BDE2  bsr 0x05735A                  ; reversal flag, feed-forward size
+057794: 0009  nop
+057796: C426  mov.b @(38,gbr),r0            ; gbr+38 = 0xFFFF8D52
+057798: 8801  cmp/eq #1,r0                  ; T = (byte [8D52] == 1): this target sample was already used
+05779A: 890D  bt 0x0577B8                   ; T=1: no feed-forward
+05779C: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D2C
+05779E: 2008  tst r0,r0                     ; T = (target step == 0)
+0577A0: 890A  bt 0x0577B8                   ; T=1: no feed-forward
+0577A2: C425  mov.b @(37,gbr),r0            ; gbr+37 = 0xFFFF8D51
+0577A4: 8801  cmp/eq #1,r0                  ; T = (byte [8D51] == 1): the target reversed
+0577A6: 8B03  bf 0x0577B0
+0577A8: BDFB  bsr 0x0573A2                  ; reversal: the full feed-forward
+0577AA: 0009  nop
+0577AC: A002  bra 0x0577B4
+0577AE: 0009  nop
+0577B0: BE3E  bsr 0x057430                  ; otherwise: scaled by the rest timer
+0577B2: 0009  nop
+0577B4: A009  bra 0x0577CA
+0577B6: E000  mov #0,r0                     ; [slot] r0 = 0: the rest timer restarts
+0577B8: E000  mov #0,r0
+0577BA: C102  mov.w r0,@(4,gbr)             ; gbr+4 = 0xFFFF8D30 | word [8D30] = 0: no feed-forward this pass
+0577BC: D266  mov.l @(0x057958),r2          ; = 0x000BE554 ROM
+0577BE: C509  mov.w @(18,gbr),r0            ; gbr+18 = 0xFFFF8D3E
+0577C0: 640D  extu.w r0,r4
+0577C2: D566  mov.l @(0x05795C),r5          ; = 0x000D61FC CAL
+0577C4: 6651  mov.w @r5,r6
+0577C6: 420B  jsr @r2                       ; -> 0x0BE554 | r0 = min(word [8D3E] + 1311, 0xFFFF)
+0577C8: 656D  extu.w r6,r5
+0577CA: BE62  bsr 0x057492                  ; clear the integrator on a crossing of the reference position
+0577CC: C109  mov.w r0,@(18,gbr)            ; gbr+18 = 0xFFFF8D3E | [slot] word [8D3E] = the rest timer
+0577CE: BEC4  bsr 0x05755A                  ; the integrator
+0577D0: 0009  nop
+0577D2: BF34  bsr 0x05763E                  ; the integral term
+0577D4: 0009  nop
+0577D6: BFAF  bsr 0x057738                  ; the offset term
+0577D8: 0009  nop
+0577DA: E001  mov #1,r0
+0577DC: C026  mov.b r0,@(38,gbr)            ; gbr+38 = 0xFFFF8D52 | byte [8D52] = 1: sample used (0x0579B4 clears it with each new target, every 8 ticks)
+0577DE: 4F17  ldc.l @r15+,gbr
+0577E0: 4F26  lds.l @r15+,pr
+0577E2: 000B  rts
+0577E4: 0009  nop
+;   pool 0x057950: .long 0xFFFF8D2C  RAM
+;   pool 0x057954: .long 0x000BDD88  ROM
+;   pool 0x057958: .long 0x000BE554  ROM
+;   pool 0x05795C: .long 0x000D61FC  CAL
+
+==== THE GAINS: 0x0571A4 (settled, 61 instructions) and 0x05721E (moving, 111) ====
+CONTRACT   0x0571A4: word [8D26] = Kp moved 1/16 of the way to word 0x0D6194 (768)        (0x0BDD1C, weight 0x1000)
+                     pair [8D44] = Ki moved 1/16 of the way to word 0x0D6196 (1280), or pair(1280) if the pair
+                                   was broken
+                     word [8D22] = word 0x0D6198 (768);  word [8D24] = word 0x0D619A (1280)
+           0x05721E: word [8D5A] = |s16 [8D14]|
+                     word [8D1E] = record 0x0AE850([8D5A]) - 0x8000;   word [8D20] = record 0x0AE85C([8D5A]) - 0x8000
+                     word [8D22] = max([8D22], [8D1E]);                word [8D24] = min([8D24], [8D20])
+                     word [8D26] = Kp = max(min((230 * [8D22]) / 256, 0x7FFF), [8D1E])
+                     pair [8D44] = Ki = min(max((282 * [8D24]) / 256, -32768), [8D20])
+MECHANISM  With the shipped tables Kp is 704 .. 768 and Ki 960 .. 1280 while moving: a large error lowers
+           both a little.  The held maximum / minimum keep the gain from changing direction during one move.
+EVIDENCE   emulated: pass B, 3,000 states each.  The +255 rounding and the 0x7FFF ceiling of the Kp product
+           (05728A .. 05728E, 05729E) cannot be reached: [8D22] is at least 704 after the max (pass F).
+LISTING
+; function 0x0571A4..0x05721E  61 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8D22
+0571A4: 2FE6  mov.l r14,@-r15
+0571A6: 4F22  sts.l pr,@-r15
+0571A8: 4F13  stc.l gbr,@-r15
+0571AA: D08A  mov.l @(0x0573D4),r0          ; = 0xFFFF8D22 RAM
+0571AC: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8D22
+0571AE: D68A  mov.l @(0x0573D8),r6          ; = 0x000D6194 CAL
+0571B0: 6461  mov.w @r6,r4                  ; r4 = s16 0x0D6194 = 768, the rest value of the P gain
+0571B2: DE8A  mov.l @(0x0573DC),r14         ; = 0x00008000 ROM
+0571B4: 34EC  add r14,r4                    ; + 0x8000: to offset-binary for the unsigned mean
+0571B6: C502  mov.w @(4,gbr),r0             ; gbr+4 = 0xFFFF8D26
+0571B8: 30EC  add r14,r0
+0571BA: D189  mov.l @(0x0573E0),r1          ; = 0x000BDD1C ROM
+0571BC: 644D  extu.w r4,r4
+0571BE: 650D  extu.w r0,r5
+0571C0: E610  mov #16,r6
+0571C2: 410B  jsr @r1                       ; -> 0x0BDD1C | r0 = mean with weight 0x1000 / 65536 = 1/16 on the rest value  [0x0BDD1C]
+0571C4: 4618  shll8 r6
+0571C6: 600F  exts.w r0,r0
+0571C8: 30E8  sub r14,r0                    ; back from offset-binary
+0571CA: D486  mov.l @(0x0573E4),r4          ; = 0xFFFF8D44 RAM
+0571CC: D286  mov.l @(0x0573E8),r2          ; = 0x000BE990 ROM
+0571CE: 420B  jsr @r2                       ; -> 0x0BE990 | r0 = 0 when the pair [8D44] is consistent  [0x0BE990]
+0571D0: C102  mov.w r0,@(4,gbr)             ; gbr+4 = 0xFFFF8D26 | [slot] word [8D26] = P gain, 1/16 of the way to 768
+0571D2: 620D  extu.w r0,r2
+0571D4: 2228  tst r2,r2
+0571D6: 8B10  bf 0x0571FA                   ; T=0: broken pair, 0571FA
+0571D8: D684  mov.l @(0x0573EC),r6          ; = 0x000D6196 CAL
+0571DA: 6461  mov.w @r6,r4                  ; r4 = s16 0x0D6196 = 1280, the rest value of the I gain
+0571DC: DE7F  mov.l @(0x0573DC),r14         ; = 0x00008000 ROM
+0571DE: 34EC  add r14,r4
+0571E0: C511  mov.w @(34,gbr),r0            ; gbr+34 = 0xFFFF8D44
+0571E2: 30EC  add r14,r0
+0571E4: 650D  extu.w r0,r5
+0571E6: D17E  mov.l @(0x0573E0),r1          ; = 0x000BDD1C ROM
+0571E8: E610  mov #16,r6
+0571EA: 4618  shll8 r6
+0571EC: 410B  jsr @r1                       ; -> 0x0BDD1C | the same 1/16 step
+0571EE: 644D  extu.w r4,r4
+0571F0: 660F  exts.w r0,r6
+0571F2: 36E8  sub r14,r6
+0571F4: D27E  mov.l @(0x0573F0),r2          ; = 0x000BE9B0 ROM
+0571F6: A004  bra 0x057202
+0571F8: 646D  extu.w r6,r4
+0571FA: D67E  mov.l @(0x0573F4),r6          ; = 0x000D619A CAL
+0571FC: 6461  mov.w @r6,r4                  ; r4 = word 0x0D619A = 1280: a broken pair is replaced
+0571FE: D27C  mov.l @(0x0573F0),r2          ; = 0x000BE9B0 ROM
+057200: 644D  extu.w r4,r4
+057202: 420B  jsr @r2                       ; -> 0x0BE9B0
+057204: 0009  nop
+057206: D277  mov.l @(0x0573E4),r2          ; = 0xFFFF8D44 RAM
+057208: 2202  mov.l r0,@r2                  ; long [8D44] = pair(I gain)
+05720A: D67B  mov.l @(0x0573F8),r6          ; = 0x000D6198 CAL
+05720C: 6061  mov.w @r6,r0
+05720E: C100  mov.w r0,@(0,gbr)             ; gbr+0 = 0xFFFF8D22 | word [8D22] = word 0x0D6198 = 768: the held maximum restarts
+057210: D678  mov.l @(0x0573F4),r6          ; = 0x000D619A CAL
+057212: 6061  mov.w @r6,r0
+057214: C101  mov.w r0,@(2,gbr)             ; gbr+2 = 0xFFFF8D24 | word [8D24] = word 0x0D619A = 1280: the held minimum restarts
+057216: 4F17  ldc.l @r15+,gbr
+057218: 4F26  lds.l @r15+,pr
+05721A: 000B  rts
+05721C: 6EF6  mov.l @r15+,r14
+;   pool 0x0573D4: .long 0xFFFF8D22  RAM
+;   pool 0x0573D8: .long 0x000D6194  CAL
+;   pool 0x0573DC: .long 0x00008000  ROM
+;   pool 0x0573E0: .long 0x000BDD1C  ROM
+;   pool 0x0573E4: .long 0xFFFF8D44  RAM
+;   pool 0x0573E8: .long 0x000BE990  ROM
+;   pool 0x0573EC: .long 0x000D6196  CAL
+;   pool 0x0573F0: .long 0x000BE9B0  ROM
+;   pool 0x0573F4: .long 0x000D619A  CAL
+;   pool 0x0573F8: .long 0x000D6198  CAL
+; function 0x05721E..0x0572FC  111 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8D14
+05721E: 2FD6  mov.l r13,@-r15
+057220: 2FE6  mov.l r14,@-r15
+057222: 4F22  sts.l pr,@-r15
+057224: 4F12  sts.l macl,@-r15
+057226: 4F13  stc.l gbr,@-r15
+057228: D074  mov.l @(0x0573FC),r0          ; = 0xFFFF8D14 RAM
+05722A: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8D14
+05722C: 7FF4  add #-12,r15
+05722E: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D14
+057230: 6403  mov r0,r4
+057232: D273  mov.l @(0x057400),r2          ; = 0x000BDD88 ROM
+057234: 420B  jsr @r2                       ; -> 0x0BDD88
+057236: E500  mov #0,r5
+057238: C123  mov.w r0,@(70,gbr)            ; gbr+70 = 0xFFFF8D5A | word [8D5A] = |e|
+05723A: C523  mov.w @(70,gbr),r0            ; gbr+70 = 0xFFFF8D5A
+05723C: D471  mov.l @(0x057404),r4          ; = 0x000AE850 DESC
+05723E: D172  mov.l @(0x057408),r1          ; = 0x000BE8C4 ROM
+057240: 410B  jsr @r1                       ; -> 0x0BE8C4 | r0 = record 0x0AE850(|e|)  [0x0BE8C4: u16 cells, integer axis]
+057242: 650D  extu.w r0,r5
+057244: DE65  mov.l @(0x0573DC),r14         ; = 0x00008000 ROM
+057246: 600F  exts.w r0,r0
+057248: 30E8  sub r14,r0
+05724A: C105  mov.w r0,@(10,gbr)            ; gbr+10 = 0xFFFF8D1E | word [8D1E] = that - 0x8000: P gain by |e| (768, 768, 768, 704 at 33, 66, 132, 198)
+05724C: C523  mov.w @(70,gbr),r0            ; gbr+70 = 0xFFFF8D5A
+05724E: D46F  mov.l @(0x05740C),r4          ; = 0x000AE85C DESC
+057250: D16D  mov.l @(0x057408),r1          ; = 0x000BE8C4 ROM
+057252: 410B  jsr @r1                       ; -> 0x0BE8C4 | r0 = record 0x0AE85C(|e|)
+057254: 650D  extu.w r0,r5
+057256: 600F  exts.w r0,r0
+057258: 30E8  sub r14,r0
+05725A: C106  mov.w r0,@(12,gbr)            ; gbr+12 = 0xFFFF8D20 | word [8D20] = that - 0x8000: I gain by |e| (1280, 1024, 1024, 960)
+05725C: C505  mov.w @(10,gbr),r0            ; gbr+10 = 0xFFFF8D1E
+05725E: 6D03  mov r0,r13
+057260: C507  mov.w @(14,gbr),r0            ; gbr+14 = 0xFFFF8D22
+057262: 3D07  cmp/gt r0,r13                 ; T = ([8D1E] > [8D22])
+057264: 8B02  bf 0x05726C
+057266: C505  mov.w @(10,gbr),r0            ; gbr+10 = 0xFFFF8D1E
+057268: 2F02  mov.l r0,@r15
+05726A: C107  mov.w r0,@(14,gbr)            ; gbr+14 = 0xFFFF8D22 | word [8D22] = max([8D22], [8D1E]): the largest P gain of this move
+05726C: C506  mov.w @(12,gbr),r0            ; gbr+12 = 0xFFFF8D20
+05726E: 6D03  mov r0,r13
+057270: C508  mov.w @(16,gbr),r0            ; gbr+16 = 0xFFFF8D24
+057272: 3D03  cmp/ge r0,r13                 ; T = ([8D20] >= [8D24])
+057274: 8902  bt 0x05727C
+057276: C506  mov.w @(12,gbr),r0            ; gbr+12 = 0xFFFF8D20
+057278: 1F01  mov.l r0,@(4,r15)
+05727A: C108  mov.w r0,@(16,gbr)            ; gbr+16 = 0xFFFF8D24 | word [8D24] = min([8D24], [8D20]): the smallest I gain of this move
+05727C: C507  mov.w @(14,gbr),r0            ; gbr+14 = 0xFFFF8D22
+05727E: D664  mov.l @(0x057410),r6          ; = 0x000D619C CAL
+057280: 6261  mov.w @r6,r2                  ; r2 = s16 0x0D619C = 230
+057282: 0207  mul.l r0,r2
+057284: 061A  sts macl,r6                   ; r6 = 230 * [8D22]
+057286: 4611  cmp/pz r6
+057288: 8902  bt 0x057290
+05728A: E2FF  mov #-1,r2
+05728C: 622C  extu.b r2,r2
+05728E: 362C  add r2,r6
+057290: 4619  shlr8 r6
+057292: 6669  swap.w r6,r6
+057294: 626E  exts.b r6,r2
+057296: 262D  xtrct r2,r6                   ; r6 = (230 * [8D22]) / 256, truncated toward zero
+057298: 9230  mov.w @(0x0572FC),r2          ; = 0x7FFF (32767)
+05729A: 3623  cmp/ge r2,r6
+05729C: 8B00  bf 0x0572A0
+05729E: 962D  mov.w @(0x0572FC),r6          ; = 0x7FFF (32767) | ceiling 0x7FFF (not reachable: [8D22] <= 768)
+0572A0: C505  mov.w @(10,gbr),r0            ; gbr+10 = 0xFFFF8D1E
+0572A2: 3607  cmp/gt r0,r6                  ; T = (r6 > [8D1E])
+0572A4: 8D02  bt/s 0x0572AC
+0572A6: 6063  mov r6,r0
+0572A8: C505  mov.w @(10,gbr),r0            ; gbr+10 = 0xFFFF8D1E
+0572AA: 1F02  mov.l r0,@(8,r15)
+0572AC: C109  mov.w r0,@(18,gbr)            ; gbr+18 = 0xFFFF8D26 | word [8D26] = P gain = max(0.898 * held maximum, table value)
+0572AE: C508  mov.w @(16,gbr),r0            ; gbr+16 = 0xFFFF8D24
+0572B0: D658  mov.l @(0x057414),r6          ; = 0x000D619E CAL
+0572B2: 6261  mov.w @r6,r2                  ; r2 = s16 0x0D619E = 282
+0572B4: 0207  mul.l r0,r2
+0572B6: 061A  sts macl,r6
+0572B8: 4611  cmp/pz r6
+0572BA: 8902  bt 0x0572C2
+0572BC: E2FF  mov #-1,r2
+0572BE: 622C  extu.b r2,r2
+0572C0: 362C  add r2,r6
+0572C2: 4619  shlr8 r6
+0572C4: 6669  swap.w r6,r6
+0572C6: 626E  exts.b r6,r2
+0572C8: 262D  xtrct r2,r6                   ; r6 = (282 * [8D24]) / 256
+0572CA: E280  mov #-128,r2
+0572CC: 4218  shll8 r2
+0572CE: 3627  cmp/gt r2,r6
+0572D0: 8901  bt 0x0572D6
+0572D2: E680  mov #-128,r6
+0572D4: 4618  shll8 r6                      ; floor -32768
+0572D6: C506  mov.w @(12,gbr),r0            ; gbr+12 = 0xFFFF8D20
+0572D8: 3603  cmp/ge r0,r6                  ; T = (r6 >= [8D20])
+0572DA: 8902  bt 0x0572E2
+0572DC: D244  mov.l @(0x0573F0),r2          ; = 0x000BE9B0 ROM
+0572DE: A003  bra 0x0572E8
+0572E0: 646D  extu.w r6,r4
+0572E2: C506  mov.w @(12,gbr),r0            ; gbr+12 = 0xFFFF8D20
+0572E4: D242  mov.l @(0x0573F0),r2          ; = 0x000BE9B0 ROM
+0572E6: 640D  extu.w r0,r4
+0572E8: 420B  jsr @r2                       ; -> 0x0BE9B0 | r0 = pair(min(1.102 * held minimum, table value))
+0572EA: 0009  nop
+0572EC: C20C  mov.l r0,@(48,gbr)            ; gbr+48 = 0xFFFF8D44 | long [8D44] = pair(I gain)
+0572EE: 7F0C  add #12,r15
+0572F0: 4F17  ldc.l @r15+,gbr
+0572F2: 4F16  lds.l @r15+,macl
+0572F4: 4F26  lds.l @r15+,pr
+0572F6: 6EF6  mov.l @r15+,r14
+0572F8: 000B  rts
+0572FA: 6DF6  mov.l @r15+,r13
+;   pool 0x0572FC: .long 0x7FFF4F22  const
+;   pool 0x0573DC: .long 0x00008000  ROM
+;   pool 0x0573F0: .long 0x000BE9B0  ROM
+;   pool 0x0573FC: .long 0xFFFF8D14  RAM
+;   pool 0x057400: .long 0x000BDD88  ROM
+;   pool 0x057404: .long 0x000AE850  DESC
+;   pool 0x057408: .long 0x000BE8C4  ROM
+;   pool 0x05740C: .long 0x000AE85C  DESC
+;   pool 0x057410: .long 0x000D619C  CAL
+;   pool 0x057414: .long 0x000D619E  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AE850 1D uint16 x4 data 33472..33536 (cell type set by wrapper 0x0BE8C4, typecode byte 0x00 not read; axis int32)
+;   DESC 0x0AE85C 1D uint16 x4 data 33728..34048 (cell type set by wrapper 0x0BE8C4, typecode byte 0x00 not read; axis int32)
+
+==== P AND THE INTEGRATOR INPUT: 0x0572FE .. 0x05735A (46 instructions) ====
+CONTRACT   word [8D28] = P = clamp16((s16 [8D26] * s16 [8D1C]) / 256)
+           word [8D2A] = 0     if s16 [8D3A] >= word 0x0D61A0 (2048) and ef > 0
+                       = ef    else if s16 [8D3A] > word 0x0D61A2 (-2048) or ef >= 0
+                       = 0     otherwise                                       ([8D3A] = last pass's command)
+           r0 = the value stored in [8D2A].
+EVIDENCE   emulated: pass B, 3,000 states.
+LISTING
+; function 0x0572FE..0x05735A  46 instructions  rom AE5L600L 20g rev 20.19c.bin
+0572FE: 4F22  sts.l pr,@-r15
+057300: 4F12  sts.l macl,@-r15
+057302: D145  mov.l @(0x057418),r1          ; = 0xFFFF8D1C RAM
+057304: 8515  mov.w @(10,r1),r0             ; r0 = s16 [8D26], the P gain
+057306: 6211  mov.w @r1,r2                  ; r2 = s16 [8D1C] = ef
+057308: 0207  mul.l r0,r2
+05730A: 061A  sts macl,r6
+05730C: 4611  cmp/pz r6
+05730E: 8902  bt 0x057316
+057310: E2FF  mov #-1,r2
+057312: 622C  extu.b r2,r2
+057314: 362C  add r2,r6
+057316: 4619  shlr8 r6
+057318: 6469  swap.w r6,r4
+05731A: 624E  exts.b r4,r2
+05731C: 242D  xtrct r2,r4                   ; r4 = (gain * ef) / 256, truncated toward zero
+05731E: D22B  mov.l @(0x0573CC),r2          ; = 0x000BDD5A ROM
+057320: E680  mov #-128,r6
+057322: 9551  mov.w @(0x0573C8),r5          ; = 0x7FFF (32767)
+057324: 420B  jsr @r2                       ; -> 0x0BDD5A | clamp to s16
+057326: 4618  shll8 r6
+057328: D13B  mov.l @(0x057418),r1          ; = 0xFFFF8D1C RAM
+05732A: 8116  mov.w r0,@(12,r1)             ; word [8D28] = P
+05732C: D23B  mov.l @(0x05741C),r2          ; = 0x000D61A0 CAL
+05732E: 6621  mov.w @r2,r6                  ; r6 = s16 0x0D61A0 = 2048
+057330: 851F  mov.w @(30,r1),r0             ; r0 = s16 [8D3A], the limited command of the previous pass
+057332: 3063  cmp/ge r6,r0                  ; T = ([8D3A] >= 2048)
+057334: 8B02  bf 0x05733C
+057336: 6211  mov.w @r1,r2
+057338: 4215  cmp/pl r2                     ; T = (ef > 0)
+05733A: 8907  bt 0x05734C                   ; T=1: output at +100 % and the error still asks for more: integrate nothing
+05733C: 851F  mov.w @(30,r1),r0
+05733E: D538  mov.l @(0x057420),r5          ; = 0x000D61A2 CAL
+057340: 6251  mov.w @r5,r2                  ; r2 = s16 0x0D61A2 = -2048
+057342: 3027  cmp/gt r2,r0                  ; T = ([8D3A] > -2048)
+057344: 8904  bt 0x057350                   ; T=1: not at -100 %: integrate ef
+057346: 6211  mov.w @r1,r2
+057348: 4211  cmp/pz r2                     ; T = (ef >= 0)
+05734A: 8901  bt 0x057350                   ; T=1: integrate ef
+05734C: A001  bra 0x057352
+05734E: E000  mov #0,r0                     ; [slot] r0 = 0
+057350: 6011  mov.w @r1,r0                  ; r0 = ef
+057352: 4F16  lds.l @r15+,macl
+057354: 4F26  lds.l @r15+,pr
+057356: 000B  rts
+057358: 8117  mov.w r0,@(14,r1)             ; [slot] word [8D2A] = the integrator input
+;   pool 0x0573C8: .long 0x7FFF0000  const
+;   pool 0x0573CC: .long 0x000BDD5A  ROM
+;   pool 0x057418: .long 0xFFFF8D1C  RAM
+;   pool 0x05741C: .long 0x000D61A0  CAL
+;   pool 0x057420: .long 0x000D61A2  CAL
+
+==== FEED-FORWARD: 0x05735A (36 instructions), 0x0573A2 (19), 0x057430 (49) ====
+CONTRACT   0x05735A: byte [8D51] = 1 if (byte [8D64] == 0 and step > 0 and previous step < 0)
+                                       or (step < 0 and previous step > 0)       step = s16 [8D2C], previous = s16 [8D56]
+                     byte [8D64] = 1;   word [8D2E] = record 0x0AE868(u16 [8D5C]) - 0x8000
+           0x0573A2: word [8D30] = [8D2E] if step > 0 else clamp16(-[8D2E]);   byte [8D51] = 0
+           0x057430: word [8D30] = ((+-[8D2E] * u16 [8D3E]) / 16384) / 4        sign of the step; both truncating
+MECHANISM  The kick is largest for a step of about 66 counts per target sample (2294) and smaller for a
+           bigger one (819 at 197): a breakaway aid, not a velocity feed-forward.  From rest it is scaled by
+           the rest timer (full after 50 passes without motion); on a reversal it is applied in full.
+EVIDENCE   emulated: pass B, 3,000 states each.
+LISTING
+; function 0x05735A..0x0573A2  36 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8D2C
+05735A: 4F22  sts.l pr,@-r15
+05735C: 4F13  stc.l gbr,@-r15
+05735E: D031  mov.l @(0x057424),r0          ; = 0xFFFF8D2C RAM
+057360: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8D2C
+057362: C438  mov.b @(56,gbr),r0            ; gbr+56 = 0xFFFF8D64
+057364: 2008  tst r0,r0                     ; T = (byte [8D64] == 0): first pass after a new target sample
+057366: 8B05  bf 0x057374
+057368: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D2C
+05736A: 4015  cmp/pl r0                     ; T = (step > 0)
+05736C: 8B02  bf 0x057374
+05736E: C515  mov.w @(42,gbr),r0            ; gbr+42 = 0xFFFF8D56
+057370: 4011  cmp/pz r0                     ; T = (previous step [8D56] >= 0)
+057372: 8B05  bf 0x057380                   ; T=0: positive step after a negative one: reversal
+057374: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D2C
+057376: 4011  cmp/pz r0                     ; T = (step >= 0)
+057378: 8904  bt 0x057384
+05737A: C515  mov.w @(42,gbr),r0            ; gbr+42 = 0xFFFF8D56
+05737C: 4015  cmp/pl r0                     ; T = (previous step > 0)
+05737E: 8B01  bf 0x057384                   ; T=0: no reversal
+057380: E001  mov #1,r0
+057382: C025  mov.b r0,@(37,gbr)            ; gbr+37 = 0xFFFF8D51 | byte [8D51] = 1: the target reversed
+057384: E001  mov #1,r0
+057386: C038  mov.b r0,@(56,gbr)            ; gbr+56 = 0xFFFF8D64 | byte [8D64] = 1
+057388: C518  mov.w @(48,gbr),r0            ; gbr+48 = 0xFFFF8D5C
+05738A: D427  mov.l @(0x057428),r4          ; = 0x000AE868 DESC
+05738C: D21E  mov.l @(0x057408),r2          ; = 0x000BE8C4 ROM
+05738E: 420B  jsr @r2                       ; -> 0x0BE8C4 | r0 = record 0x0AE868(|step|)
+057390: 650D  extu.w r0,r5
+057392: 600F  exts.w r0,r0
+057394: D511  mov.l @(0x0573DC),r5          ; = 0x00008000 ROM
+057396: 3058  sub r5,r0
+057398: C101  mov.w r0,@(2,gbr)             ; gbr+2 = 0xFFFF8D2E | word [8D2E] = that - 0x8000: feed-forward size (0, 1638, 2294, 819 at |step| 0, 16, 66, 197)
+05739A: 4F17  ldc.l @r15+,gbr
+05739C: 4F26  lds.l @r15+,pr
+05739E: 000B  rts
+0573A0: 0009  nop
+;   pool 0x0573DC: .long 0x00008000  ROM
+;   pool 0x057408: .long 0x000BE8C4  ROM
+;   pool 0x057424: .long 0xFFFF8D2C  RAM
+;   pool 0x057428: .long 0x000AE868  DESC
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AE868 1D uint16 x4 data 32768..35062 (cell type set by wrapper 0x0BE8C4, typecode byte 0x00 not read; axis int32)
+; function 0x0573A2..0x0573C8  19 instructions  rom AE5L600L 20g rev 20.19c.bin
+0573A2: 4F22  sts.l pr,@-r15
+0573A4: D11F  mov.l @(0x057424),r1          ; = 0xFFFF8D2C RAM
+0573A6: 6211  mov.w @r1,r2
+0573A8: 4215  cmp/pl r2                     ; T = (step > 0)
+0573AA: 8D07  bt/s 0x0573BC
+0573AC: 8511  mov.w @(2,r1),r0              ; [slot] r0 = s16 [8D2E]
+0573AE: 640B  neg r0,r4                     ; r4 = -[8D2E]
+0573B0: D206  mov.l @(0x0573CC),r2          ; = 0x000BDD5A ROM
+0573B2: E680  mov #-128,r6
+0573B4: 9508  mov.w @(0x0573C8),r5          ; = 0x7FFF (32767)
+0573B6: 420B  jsr @r2                       ; -> 0x0BDD5A
+0573B8: 4618  shll8 r6
+0573BA: D11A  mov.l @(0x057424),r1          ; = 0xFFFF8D2C RAM
+0573BC: 8112  mov.w r0,@(4,r1)              ; word [8D30] = +[8D2E] for a positive step, -[8D2E] for a negative one
+0573BE: E200  mov #0,r2
+0573C0: D61A  mov.l @(0x05742C),r6          ; = 0xFFFF8D51 RAM
+0573C2: 4F26  lds.l @r15+,pr
+0573C4: 000B  rts
+0573C6: 2620  mov.b r2,@r6                  ; [slot] byte [8D51] = 0
+;   pool 0x0573C8: .long 0x7FFF0000  const
+;   pool 0x0573CC: .long 0x000BDD5A  ROM
+;   pool 0x057424: .long 0xFFFF8D2C  RAM
+;   pool 0x05742C: .long 0xFFFF8D51  RAM
+; function 0x057430..0x057492  49 instructions  rom AE5L600L 20g rev 20.19c.bin
+057430: 4F12  sts.l macl,@-r15
+057432: D499  mov.l @(0x057698),r4          ; = 0xFFFF8D2C RAM
+057434: 6241  mov.w @r4,r2
+057436: 4215  cmp/pl r2                     ; T = (step > 0)
+057438: 8F13  bf/s 0x057462
+05743A: 8541  mov.w @(2,r4),r0              ; [slot] r0 = s16 [8D2E]
+05743C: 6603  mov r0,r6
+05743E: 8549  mov.w @(18,r4),r0
+057440: 650D  extu.w r0,r5                  ; r5 = u16 [8D3E], the rest timer
+057442: 0567  mul.l r6,r5
+057444: 061A  sts macl,r6                   ; r6 = [8D2E] * [8D3E]
+057446: 4611  cmp/pz r6
+057448: 8901  bt 0x05744E
+05744A: 92A2  mov.w @(0x057592),r2          ; = 0x3FFF (16383)
+05744C: 362C  add r2,r6
+05744E: 4600  shll r6
+057450: 322A  subc r2,r2
+057452: 4600  shll r6
+057454: 4224  rotcl r2
+057456: 262D  xtrct r2,r6                   ; r6 = that / 16384, truncated toward zero
+057458: 4611  cmp/pz r6
+05745A: 8D14  bt/s 0x057486
+05745C: 6263  mov r6,r2
+05745E: A012  bra 0x057486
+057460: 7203  add #3,r2                     ; [slot] negative: + 3
+057462: 660B  neg r0,r6                     ; r6 = -[8D2E]
+057464: 8549  mov.w @(18,r4),r0
+057466: 650D  extu.w r0,r5
+057468: 0567  mul.l r6,r5
+05746A: 061A  sts macl,r6
+05746C: 4611  cmp/pz r6
+05746E: 8901  bt 0x057474
+057470: 928F  mov.w @(0x057592),r2          ; = 0x3FFF (16383)
+057472: 362C  add r2,r6
+057474: 4600  shll r6
+057476: 322A  subc r2,r2
+057478: 4600  shll r6
+05747A: 4224  rotcl r2
+05747C: 262D  xtrct r2,r6                   ; r6 = (-[8D2E] * [8D3E]) / 16384
+05747E: 4611  cmp/pz r6
+057480: 8D01  bt/s 0x057486
+057482: 6263  mov r6,r2
+057484: 7203  add #3,r2
+057486: 4221  shar r2
+057488: 4221  shar r2                       ; r2 = that / 4
+05748A: 6023  mov r2,r0
+05748C: 8142  mov.w r0,@(4,r4)              ; word [8D30] = +-[8D2E] * [8D3E] / 65536
+05748E: 000B  rts
+057490: 4F16  lds.l @r15+,macl
+;   pool 0x057590: .long 0x2F723FFF  const
+;   pool 0x057698: .long 0xFFFF8D2C  RAM
+
+==== INTEGRATOR RESET AT A CROSSING: 0x057492 .. 0x05755A (100 instructions) ====
+CONTRACT   Acts only if kept byte [2172] == 1 and |step| [8D5C] > word 0x0D61FE (10, unsigned) and byte [8D52] == 0.
+           A broken pair [8D48] is first replaced by pair(word 0x0D618E).  With I = s16 [8D48], T' = u16 [8D3C],
+           R = u16 [8D60]:
+             I < 0:  T' > R + 5 -> I := word 0x0D61A4 (0);   else T' >= R -> I := 0
+             I > 0:  T' < R - 5 -> I := word 0x0D61A6 (0);   else T' <= R -> I := 0
+           (5 = words 0x0D6200 / 0x0D6202.)  Otherwise nothing is written.
+MECHANISM  R = round(32.768 * kept float [2150]).  A negative integrator is dropped once the target is at or
+           above R, a positive one once it is at or below R.  What [2150] is, is not decoded; the logic fits a
+           rest position of the plate about which the spring load changes sign.
+EVIDENCE   emulated: pass B (3,000 random states) and pass B2 (880 targeted states over both signs, every
+           margin and both values of [8D52]).
+LISTING
+; function 0x057492..0x05755A  100 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8D3C
+057492: 4F22  sts.l pr,@-r15
+057494: 4F13  stc.l gbr,@-r15
+057496: D081  mov.l @(0x05769C),r0          ; = 0xFFFF8D3C RAM
+057498: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8D3C
+05749A: 7FD4  add #-44,r15
+05749C: D680  mov.l @(0x0576A0),r6          ; = 0xFFFF2172 RAM
+05749E: 6060  mov.b @r6,r0
+0574A0: 8801  cmp/eq #1,r0                  ; T = (kept byte [2172] == 1)
+0574A2: 8B55  bf 0x057550                   ; T=0: return
+0574A4: C510  mov.w @(32,gbr),r0            ; gbr+32 = 0xFFFF8D5C
+0574A6: D57F  mov.l @(0x0576A4),r5          ; = 0x000D61FE CAL
+0574A8: 6251  mov.w @r5,r2                  ; r2 = s16 0x0D61FE = 10
+0574AA: 3026  cmp/hi r2,r0                  ; T = (|step| > 10), unsigned
+0574AC: 8B50  bf 0x057550
+0574AE: C416  mov.b @(22,gbr),r0            ; gbr+22 = 0xFFFF8D52
+0574B0: 2008  tst r0,r0                     ; T = (byte [8D52] == 0)
+0574B2: 8F4D  bf/s 0x057550                 ; T=0: only on the first pass of a target sample
+0574B4: 2F02  mov.l r0,@r15
+0574B6: D47C  mov.l @(0x0576A8),r4          ; = 0xFFFF8D48 RAM
+0574B8: D27C  mov.l @(0x0576AC),r2          ; = 0x000BE990 ROM
+0574BA: 420B  jsr @r2                       ; -> 0x0BE990 | pair [8D48] consistent?
+0574BC: 0009  nop
+0574BE: 620D  extu.w r0,r2
+0574C0: 2228  tst r2,r2
+0574C2: 8905  bt 0x0574D0
+0574C4: D67A  mov.l @(0x0576B0),r6          ; = 0x000D618E CAL
+0574C6: 6461  mov.w @r6,r4
+0574C8: D27A  mov.l @(0x0576B4),r2          ; = 0x000BE9B0 ROM
+0574CA: 420B  jsr @r2                       ; -> 0x0BE9B0
+0574CC: 644D  extu.w r4,r4
+0574CE: C203  mov.l r0,@(12,gbr)            ; gbr+12 = 0xFFFF8D48 | long [8D48] = pair(word 0x0D618E): a broken pair is replaced
+0574D0: C506  mov.w @(12,gbr),r0            ; gbr+12 = 0xFFFF8D48
+0574D2: 4011  cmp/pz r0                     ; T = (integrator >= 0)
+0574D4: 8D19  bt/s 0x05750A
+0574D6: 1F01  mov.l r0,@(4,r15)
+0574D8: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D3C
+0574DA: 1F02  mov.l r0,@(8,r15)
+0574DC: 650D  extu.w r0,r5
+0574DE: C512  mov.w @(36,gbr),r0            ; gbr+36 = 0xFFFF8D60
+0574E0: 1F03  mov.l r0,@(12,r15)
+0574E2: 660D  extu.w r0,r6
+0574E4: D474  mov.l @(0x0576B8),r4          ; = 0x000D6200 CAL
+0574E6: 6241  mov.w @r4,r2
+0574E8: 642D  extu.w r2,r4
+0574EA: 364C  add r4,r6                     ; r6 = [8D60] + word 0x0D6200 (5)
+0574EC: 3566  cmp/hi r6,r5                  ; T = (T' > [8D60] + 5), unsigned
+0574EE: 8B02  bf 0x0574F6
+0574F0: D672  mov.l @(0x0576BC),r6          ; = 0x000D61A4 CAL
+0574F2: A01C  bra 0x05752E
+0574F4: 6461  mov.w @r6,r4                  ; [slot] r4 = word 0x0D61A4 = 0
+0574F6: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D3C
+0574F8: 1F04  mov.l r0,@(16,r15)
+0574FA: 660D  extu.w r0,r6
+0574FC: C512  mov.w @(36,gbr),r0            ; gbr+36 = 0xFFFF8D60
+0574FE: 650D  extu.w r0,r5
+057500: 3653  cmp/ge r5,r6                  ; T = (T' >= [8D60])
+057502: 8D21  bt/s 0x057548
+057504: 1F05  mov.l r0,@(20,r15)
+057506: A023  bra 0x057550
+057508: 0009  nop
+05750A: C506  mov.w @(12,gbr),r0            ; gbr+12 = 0xFFFF8D48
+05750C: 4015  cmp/pl r0                     ; T = (integrator > 0)
+05750E: 8F1F  bf/s 0x057550
+057510: 1F06  mov.l r0,@(24,r15)
+057512: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D3C
+057514: 1F07  mov.l r0,@(28,r15)
+057516: 650D  extu.w r0,r5
+057518: C512  mov.w @(36,gbr),r0            ; gbr+36 = 0xFFFF8D60
+05751A: 1F08  mov.l r0,@(32,r15)
+05751C: 660D  extu.w r0,r6
+05751E: D468  mov.l @(0x0576C0),r4          ; = 0x000D6202 CAL
+057520: 6241  mov.w @r4,r2
+057522: 642D  extu.w r2,r4
+057524: 3648  sub r4,r6                     ; r6 = [8D60] - word 0x0D6202 (5)
+057526: 3563  cmp/ge r6,r5                  ; T = (T' >= [8D60] - 5)
+057528: 8906  bt 0x057538
+05752A: D666  mov.l @(0x0576C4),r6          ; = 0x000D61A6 CAL
+05752C: 6461  mov.w @r6,r4                  ; r4 = word 0x0D61A6 = 0
+05752E: D261  mov.l @(0x0576B4),r2          ; = 0x000BE9B0 ROM
+057530: 420B  jsr @r2                       ; -> 0x0BE9B0
+057532: 644D  extu.w r4,r4
+057534: A00C  bra 0x057550
+057536: C203  mov.l r0,@(12,gbr)            ; gbr+12 = 0xFFFF8D48 | [slot] long [8D48] = pair(that)
+057538: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D3C
+05753A: 1F09  mov.l r0,@(36,r15)
+05753C: 660D  extu.w r0,r6
+05753E: C512  mov.w @(36,gbr),r0            ; gbr+36 = 0xFFFF8D60
+057540: 650D  extu.w r0,r5
+057542: 3657  cmp/gt r5,r6                  ; T = (T' > [8D60])
+057544: 8D04  bt/s 0x057550
+057546: 1F0A  mov.l r0,@(40,r15)
+057548: D25A  mov.l @(0x0576B4),r2          ; = 0x000BE9B0 ROM
+05754A: 420B  jsr @r2                       ; -> 0x0BE9B0
+05754C: E400  mov #0,r4
+05754E: C203  mov.l r0,@(12,gbr)            ; gbr+12 = 0xFFFF8D48 | long [8D48] = pair(0)
+057550: 7F2C  add #44,r15
+057552: 4F17  ldc.l @r15+,gbr
+057554: 4F26  lds.l @r15+,pr
+057556: 000B  rts
+057558: 0009  nop
+;   pool 0x05769C: .long 0xFFFF8D3C  RAM
+;   pool 0x0576A0: .long 0xFFFF2172  RAM
+;   pool 0x0576A4: .long 0x000D61FE  CAL
+;   pool 0x0576A8: .long 0xFFFF8D48  RAM
+;   pool 0x0576AC: .long 0x000BE990  ROM
+;   pool 0x0576B0: .long 0x000D618E  CAL
+;   pool 0x0576B4: .long 0x000BE9B0  ROM
+;   pool 0x0576B8: .long 0x000D6200  CAL
+;   pool 0x0576BC: .long 0x000D61A4  CAL
+;   pool 0x0576C0: .long 0x000D6202  CAL
+;   pool 0x0576C4: .long 0x000D61A6  CAL
+
+==== THE INTEGRATOR AND ITS OUTPUT: 0x05755A (113 instructions), 0x05763E (78), 0x057738 (25) ====
+CONTRACT   0x05755A: if byte [8D63] == 0 and cal byte 0x0D617A == 0 and byte [8D66] == 1 and byte [8D65] == 0:
+                         word [8D32] = word 0x0D61A8 (0)                              the base restarts
+                     else (a broken pair [8D48] is replaced by pair(0) first):
+                         word [8D32] = base = clamp16(s16 [8D48] + s16 [8D30])        integrator + feed-forward
+                     then: pair [8D48] broken -> pair(word 0x0D618E);  else (a broken pair [8D44] -> pair(1280))
+                         pair [8D48] = clamp16((s16 [8D44] * s16 [8D2A] + 256 * base) / 256)
+           0x05763E: (a broken pair [8D48] -> pair(0))
+                     word [8D34] = clamp16((240 * s16 [8D48] + 240 * s16 [8D32]) / 4096);   byte [8D63] = 1
+                     (0x7FFF instead if [8D48], [8D32] and both constants are all -32768: unreachable, they are 240)
+           0x057738: word [8D36] = 0 if ef == 0 or (byte [8D52] == 0 and step != 0)
+                                 = word 0x0D61AE (0) if ef > 0, word 0x0D61B0 (0) if ef < 0
+MECHANISM  Per pass the integrator moves by Ki * in / 256 (5.0 per count at rest) plus the feed-forward of
+           that pass, and the term that reaches the sum is 240 / 4096 = 0.0586 of (new + base), i.e. about
+           0.117 of the integrator.  [8D65] / [8D66] are the current and previous copies of byte [8CAF].
+EVIDENCE   emulated: pass B, 3,000 states each, with valid and broken pairs.
+LISTING
+; function 0x05755A..0x05763E  113 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8D2A
+05755A: 2FE6  mov.l r14,@-r15
+05755C: 4F22  sts.l pr,@-r15
+05755E: 4F12  sts.l macl,@-r15
+057560: 4F13  stc.l gbr,@-r15
+057562: D059  mov.l @(0x0576C8),r0          ; = 0xFFFF8D2A RAM
+057564: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8D2A
+057566: 7FF4  add #-12,r15
+057568: C439  mov.b @(57,gbr),r0            ; gbr+57 = 0xFFFF8D63
+05756A: 2008  tst r0,r0                     ; T = (byte [8D63] == 0)
+05756C: 8B12  bf 0x057594
+05756E: D657  mov.l @(0x0576CC),r6          ; = 0x000D617A CAL
+057570: 6260  mov.b @r6,r2
+057572: 2228  tst r2,r2                     ; T = (cal byte 0x0D617A == 0)
+057574: 8B0E  bf 0x057594
+057576: C43C  mov.b @(60,gbr),r0            ; gbr+60 = 0xFFFF8D66
+057578: 8801  cmp/eq #1,r0                  ; T = (byte [8D66] == 1)
+05757A: 8B0B  bf 0x057594
+05757C: C43B  mov.b @(59,gbr),r0            ; gbr+59 = 0xFFFF8D65
+05757E: 2008  tst r0,r0                     ; T = (byte [8D65] == 0)
+057580: 8F08  bf/s 0x057594
+057582: 1F02  mov.l r0,@(8,r15)
+057584: D652  mov.l @(0x0576D0),r6          ; = 0x000D61A8 CAL
+057586: 6061  mov.w @r6,r0
+057588: C104  mov.w r0,@(8,gbr)             ; gbr+8 = 0xFFFF8D32 | word [8D32] = word 0x0D61A8 = 0: restart of the integrator base
+05758A: DE52  mov.l @(0x0576D4),r14         ; = 0xFFFF8D44 RAM
+05758C: D747  mov.l @(0x0576AC),r7          ; = 0x000BE990 ROM
+05758E: A01B  bra 0x0575C8
+057590: 2F72  mov.l r7,@r15
+;   pool 0x057592: .word 0x3FFF
+057594: DE4F  mov.l @(0x0576D4),r14         ; = 0xFFFF8D44 RAM
+057596: 64E3  mov r14,r4
+057598: D744  mov.l @(0x0576AC),r7          ; = 0x000BE990 ROM
+05759A: 2F72  mov.l r7,@r15
+05759C: 470B  jsr @r7                       ; -> 0x0BE990 | pair [8D48] consistent?
+05759E: 7404  add #4,r4
+0575A0: 620D  extu.w r0,r2
+0575A2: 2228  tst r2,r2
+0575A4: 8906  bt 0x0575B4
+0575A6: D642  mov.l @(0x0576B0),r6          ; = 0x000D618E CAL
+0575A8: 6461  mov.w @r6,r4
+0575AA: D242  mov.l @(0x0576B4),r2          ; = 0x000BE9B0 ROM
+0575AC: 420B  jsr @r2                       ; -> 0x0BE9B0
+0575AE: 644D  extu.w r4,r4
+0575B0: D248  mov.l @(0x0576D4),r2          ; = 0xFFFF8D44 RAM
+0575B2: 1201  mov.l r0,@(4,r2)              ; long [8D48] = pair(word 0x0D618E)
+0575B4: C50F  mov.w @(30,gbr),r0            ; gbr+30 = 0xFFFF8D48
+0575B6: 6403  mov r0,r4
+0575B8: C503  mov.w @(6,gbr),r0             ; gbr+6 = 0xFFFF8D30
+0575BA: 340C  add r0,r4                     ; r4 = integrator [8D48] + feed-forward [8D30]
+0575BC: D246  mov.l @(0x0576D8),r2          ; = 0x000BDD5A ROM
+0575BE: E680  mov #-128,r6
+0575C0: 9569  mov.w @(0x057696),r5          ; = 0x7FFF (32767)
+0575C2: 420B  jsr @r2                       ; -> 0x0BDD5A
+0575C4: 4618  shll8 r6
+0575C6: C104  mov.w r0,@(8,gbr)             ; gbr+8 = 0xFFFF8D32 | word [8D32] = clamp of that: the integrator base of this pass
+0575C8: D13A  mov.l @(0x0576B4),r1          ; = 0x000BE9B0 ROM
+0575CA: 1F11  mov.l r1,@(4,r15)
+0575CC: 64E3  mov r14,r4
+0575CE: 67F2  mov.l @r15,r7
+0575D0: 470B  jsr @r7                       ; -> target NOT statically resolved | pair [8D48] consistent?  [0x0BE990 through r7]
+0575D2: 7404  add #4,r4
+0575D4: 620D  extu.w r0,r2
+0575D6: 2228  tst r2,r2
+0575D8: 8B24  bf 0x057624                   ; T=0: broken, 057624
+0575DA: 67F2  mov.l @r15,r7
+0575DC: 470B  jsr @r7                       ; -> target NOT statically resolved | pair [8D44] consistent?
+0575DE: 64E3  mov r14,r4
+0575E0: 620D  extu.w r0,r2
+0575E2: 2228  tst r2,r2
+0575E4: 8906  bt 0x0575F4
+0575E6: D63D  mov.l @(0x0576DC),r6          ; = 0x000D619A CAL
+0575E8: 6261  mov.w @r6,r2
+0575EA: 51F1  mov.l @(4,r15),r1
+0575EC: 410B  jsr @r1                       ; -> target NOT statically resolved
+0575EE: 642D  extu.w r2,r4
+0575F0: D238  mov.l @(0x0576D4),r2          ; = 0xFFFF8D44 RAM
+0575F2: 2202  mov.l r0,@r2                  ; long [8D44] = pair(word 0x0D619A = 1280)
+0575F4: C50D  mov.w @(26,gbr),r0            ; gbr+26 = 0xFFFF8D44
+0575F6: 6203  mov r0,r2
+0575F8: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D2A
+0575FA: 0027  mul.l r2,r0                   ; MACL = I gain [8D44] * integrator input [8D2A]
+0575FC: 061A  sts macl,r6
+0575FE: C504  mov.w @(8,gbr),r0             ; gbr+8 = 0xFFFF8D32
+057600: 4018  shll8 r0
+057602: 360C  add r0,r6                     ; r6 = gain * input + 256 * base
+057604: 4611  cmp/pz r6
+057606: 8902  bt 0x05760E
+057608: E2FF  mov #-1,r2
+05760A: 622C  extu.b r2,r2
+05760C: 362C  add r2,r6
+05760E: 4619  shlr8 r6
+057610: 6469  swap.w r6,r4
+057612: 624E  exts.b r4,r2
+057614: 242D  xtrct r2,r4                   ; r4 = that / 256, truncated toward zero
+057616: D230  mov.l @(0x0576D8),r2          ; = 0x000BDD5A ROM
+057618: E680  mov #-128,r6
+05761A: 953C  mov.w @(0x057696),r5          ; = 0x7FFF (32767)
+05761C: 420B  jsr @r2                       ; -> 0x0BDD5A
+05761E: 4618  shll8 r6                      ; clamp to s16
+057620: A002  bra 0x057628
+057622: 6403  mov r0,r4
+057624: D622  mov.l @(0x0576B0),r6          ; = 0x000D618E CAL
+057626: 6461  mov.w @r6,r4                  ; r4 = word 0x0D618E
+057628: 51F1  mov.l @(4,r15),r1
+05762A: 410B  jsr @r1                       ; -> target NOT statically resolved
+05762C: 644D  extu.w r4,r4
+05762E: D229  mov.l @(0x0576D4),r2          ; = 0xFFFF8D44 RAM
+057630: 1201  mov.l r0,@(4,r2)              ; long [8D48] = pair(new integrator)
+057632: 7F0C  add #12,r15
+057634: 4F17  ldc.l @r15+,gbr
+057636: 4F16  lds.l @r15+,macl
+057638: 4F26  lds.l @r15+,pr
+05763A: 000B  rts
+05763C: 6EF6  mov.l @r15+,r14
+;   pool 0x057694: .long 0x21217FFF  const
+;   pool 0x0576AC: .long 0x000BE990  ROM
+;   pool 0x0576B0: .long 0x000D618E  CAL
+;   pool 0x0576B4: .long 0x000BE9B0  ROM
+;   pool 0x0576C8: .long 0xFFFF8D2A  RAM
+;   pool 0x0576CC: .long 0x000D617A  CAL
+;   pool 0x0576D0: .long 0x000D61A8  CAL
+;   pool 0x0576D4: .long 0xFFFF8D44  RAM
+;   pool 0x0576D8: .long 0x000BDD5A  ROM
+;   pool 0x0576DC: .long 0x000D619A  CAL
+; function 0x05763E..0x057738  78 instructions  rom AE5L600L 20g rev 20.19c.bin
+05763E: 4F22  sts.l pr,@-r15
+057640: 4F12  sts.l macl,@-r15
+057642: 4F02  sts.l mach,@-r15
+057644: D426  mov.l @(0x0576E0),r4          ; = 0xFFFF8D48 RAM
+057646: D219  mov.l @(0x0576AC),r2          ; = 0x000BE990 ROM
+057648: 420B  jsr @r2                       ; -> 0x0BE990 | pair [8D48] consistent?
+05764A: 0009  nop
+05764C: 620D  extu.w r0,r2
+05764E: 2228  tst r2,r2
+057650: 8906  bt 0x057660
+057652: D617  mov.l @(0x0576B0),r6          ; = 0x000D618E CAL
+057654: 6461  mov.w @r6,r4
+057656: D217  mov.l @(0x0576B4),r2          ; = 0x000BE9B0 ROM
+057658: 420B  jsr @r2                       ; -> 0x0BE9B0
+05765A: 644D  extu.w r4,r4
+05765C: D121  mov.l @(0x0576E4),r1          ; = 0xFFFF8D34 RAM
+05765E: 1105  mov.l r0,@(20,r1)             ; long [8D48] = pair(word 0x0D618E)
+057660: D120  mov.l @(0x0576E4),r1          ; = 0xFFFF8D34 RAM
+057662: 851A  mov.w @(20,r1),r0             ; r0 = s16 [8D48], the new integrator
+057664: E680  mov #-128,r6
+057666: 4618  shll8 r6
+057668: 3060  cmp/eq r6,r0                  ; T = (it is -32768)
+05766A: 8B43  bf 0x0576F4
+05766C: D21E  mov.l @(0x0576E8),r2          ; = 0xFFFF8D32 RAM
+05766E: 6621  mov.w @r2,r6
+057670: E280  mov #-128,r2
+057672: 4218  shll8 r2
+057674: 3620  cmp/eq r2,r6
+057676: 8B3D  bf 0x0576F4
+057678: D51C  mov.l @(0x0576EC),r5          ; = 0x000D61AA CAL
+05767A: 6651  mov.w @r5,r6                  ; r6 = s16 0x0D61AA = 240
+05767C: E280  mov #-128,r2
+05767E: 4218  shll8 r2
+057680: 3620  cmp/eq r2,r6                  ; T = (it is -32768): never, the word is 240
+057682: 8B37  bf 0x0576F4
+057684: E280  mov #-128,r2
+057686: 4218  shll8 r2
+057688: D419  mov.l @(0x0576F0),r4          ; = 0x000D61AC CAL
+05768A: 6641  mov.w @r4,r6
+05768C: 3620  cmp/eq r2,r6
+05768E: 8B31  bf 0x0576F4
+057690: 9201  mov.w @(0x057696),r2          ; = 0x7FFF (32767)
+057692: A04A  bra 0x05772A
+057694: 2121  mov.w r2,@r1
+;   pool 0x057696: .word 0x7FFF
+;   pool 0x057698: .long 0xFFFF8D2C  RAM
+;   pool 0x05769A: .word 0x8D2C
+;   pool 0x05769C: .long 0xFFFF8D3C  RAM
+;   pool 0x05769E: .word 0x8D3C
+;   pool 0x0576A0: .long 0xFFFF2172  RAM
+;   pool 0x0576A2: .word 0x2172
+;   pool 0x0576A4: .long 0x000D61FE  CAL
+;   pool 0x0576A6: .word 0x61FE
+;   pool 0x0576A8: .long 0xFFFF8D48  RAM
+;   pool 0x0576AA: .word 0x8D48
+;   pool 0x0576AC: .long 0x000BE990  ROM
+;   pool 0x0576AE: .word 0xE990
+;   pool 0x0576B0: .long 0x000D618E  CAL
+;   pool 0x0576B2: .word 0x618E
+;   pool 0x0576B4: .long 0x000BE9B0  ROM
+;   pool 0x0576B6: .word 0xE9B0
+;   pool 0x0576B8: .long 0x000D6200  CAL
+;   pool 0x0576BA: .word 0x6200
+;   pool 0x0576BC: .long 0x000D61A4  CAL
+;   pool 0x0576BE: .word 0x61A4
+;   pool 0x0576C0: .long 0x000D6202  CAL
+;   pool 0x0576C2: .word 0x6202
+;   pool 0x0576C4: .long 0x000D61A6  CAL
+;   pool 0x0576C6: .word 0x61A6
+;   pool 0x0576C8: .long 0xFFFF8D2A  RAM
+;   pool 0x0576CA: .word 0x8D2A
+;   pool 0x0576CC: .long 0x000D617A  CAL
+;   pool 0x0576CE: .word 0x617A
+;   pool 0x0576D0: .long 0x000D61A8  CAL
+;   pool 0x0576D2: .word 0x61A8
+;   pool 0x0576D4: .long 0xFFFF8D44  RAM
+;   pool 0x0576D6: .word 0x8D44
+;   pool 0x0576D8: .long 0x000BDD5A  ROM
+;   pool 0x0576DA: .word 0xDD5A
+;   pool 0x0576DC: .long 0x000D619A  CAL
+;   pool 0x0576DE: .word 0x619A
+;   pool 0x0576E0: .long 0xFFFF8D48  RAM
+;   pool 0x0576E2: .word 0x8D48
+;   pool 0x0576E4: .long 0xFFFF8D34  RAM
+;   pool 0x0576E6: .word 0x8D34
+;   pool 0x0576E8: .long 0xFFFF8D32  RAM
+;   pool 0x0576EA: .word 0x8D32
+;   pool 0x0576EC: .long 0x000D61AA  CAL
+;   pool 0x0576EE: .word 0x61AA
+;   pool 0x0576F0: .long 0x000D61AC  CAL
+;   pool 0x0576F2: .word 0x61AC
+0576F4: D58C  mov.l @(0x057928),r5          ; = 0x000D61AA CAL
+0576F6: 6651  mov.w @r5,r6                  ; r6 = s16 0x0D61AA = 240
+0576F8: 851A  mov.w @(20,r1),r0
+0576FA: 0067  mul.l r6,r0
+0576FC: 061A  sts macl,r6                   ; r6 = 240 * new integrator
+0576FE: D28B  mov.l @(0x05792C),r2          ; = 0xFFFF8D32 RAM
+057700: 6521  mov.w @r2,r5
+057702: D48B  mov.l @(0x057930),r4          ; = 0x000D61AC CAL
+057704: 6241  mov.w @r4,r2                  ; r2 = s16 0x0D61AC = 240
+057706: 0527  mul.l r2,r5
+057708: 021A  sts macl,r2
+05770A: 362C  add r2,r6                     ; r6 = 240 * new + 240 * base
+05770C: 4611  cmp/pz r6
+05770E: 8901  bt 0x057714
+057710: 92B0  mov.w @(0x057874),r2          ; = 0x0FFF (4095)
+057712: 362C  add r2,r6
+057714: E210  mov #16,r2
+057716: 4228  shll16 r2
+057718: 326D  dmuls.l r6,r2                 ; MACH = r6 >> 12, truncated toward zero
+05771A: 040A  sts mach,r4
+05771C: D285  mov.l @(0x057934),r2          ; = 0x000BDD5A ROM
+05771E: E680  mov #-128,r6
+057720: 95A9  mov.w @(0x057876),r5          ; = 0x7FFF (32767)
+057722: 420B  jsr @r2                       ; -> 0x0BDD5A | clamp to s16
+057724: 4618  shll8 r6
+057726: D184  mov.l @(0x057938),r1          ; = 0xFFFF8D34 RAM
+057728: 2101  mov.w r0,@r1                  ; word [8D34] = I = 240 * (new integrator + base) / 4096
+05772A: E201  mov #1,r2
+05772C: D683  mov.l @(0x05793C),r6          ; = 0xFFFF8D63 RAM
+05772E: 4F06  lds.l @r15+,mach
+057730: 4F16  lds.l @r15+,macl
+057732: 4F26  lds.l @r15+,pr
+057734: 000B  rts
+057736: 2620  mov.b r2,@r6                  ; [slot] byte [8D63] = 1
+;   pool 0x057874: .long 0x0FFF7FFF  const
+;   pool 0x057928: .long 0x000D61AA  CAL
+;   pool 0x05792C: .long 0xFFFF8D32  RAM
+;   pool 0x057930: .long 0x000D61AC  CAL
+;   pool 0x057934: .long 0x000BDD5A  ROM
+;   pool 0x057938: .long 0xFFFF8D34  RAM
+;   pool 0x05793C: .long 0xFFFF8D63  RAM
+; function 0x057738..0x05776A  25 instructions  rom AE5L600L 20g rev 20.19c.bin
+057738: D581  mov.l @(0x057940),r5          ; = 0xFFFF8D1C RAM
+05773A: 6651  mov.w @r5,r6
+05773C: 2668  tst r6,r6                     ; T = (ef == 0)
+05773E: 890D  bt 0x05775C
+057740: D680  mov.l @(0x057944),r6          ; = 0xFFFF8D52 RAM
+057742: 6260  mov.b @r6,r2
+057744: 2228  tst r2,r2                     ; T = (byte [8D52] == 0)
+057746: 8B02  bf 0x05774E
+057748: 8558  mov.w @(16,r5),r0
+05774A: 2008  tst r0,r0                     ; T = (target step == 0)
+05774C: 8B06  bf 0x05775C
+05774E: 6251  mov.w @r5,r2
+057750: 4215  cmp/pl r2                     ; T = (ef > 0)
+057752: 8906  bt 0x057762
+057754: D67C  mov.l @(0x057948),r6          ; = 0x000D61B0 CAL
+057756: 6061  mov.w @r6,r0                  ; r0 = word 0x0D61B0 = 0
+057758: 000B  rts
+05775A: 815D  mov.w r0,@(26,r5)             ; [slot] word [8D36] = offset for ef < 0
+05775C: E000  mov #0,r0
+05775E: 000B  rts
+057760: 815D  mov.w r0,@(26,r5)             ; [slot] word [8D36] = 0
+057762: D67A  mov.l @(0x05794C),r6          ; = 0x000D61AE CAL
+057764: 6061  mov.w @r6,r0                  ; r0 = word 0x0D61AE = 0
+057766: 000B  rts
+057768: 815D  mov.w r0,@(26,r5)             ; [slot] word [8D36] = offset for ef > 0
+;   pool 0x057940: .long 0xFFFF8D1C  RAM
+;   pool 0x057944: .long 0xFFFF8D52  RAM
+;   pool 0x057948: .long 0x000D61B0  CAL
+;   pool 0x05794C: .long 0x000D61AE  CAL
+
+==== BATTERY FACTOR, DIRECTION, MAGNITUDE: 0x0577E6 (35 instructions), 0x05782C (8), 0x05783C (71) ====
+CONTRACT   0x0577E6: word [8D3A] = clamp((record 0x0AE874(f32 [6598]) * s16 [8D38]) / 256, -2048, 2048)
+           0x05782C: byte [8D53] = 1 if s16 [8D3A] < 0 else 0
+           0x05783C: m = |s16 [8D3A]|, L = record 0x0AE880(f32 [6598]) (2048)
+                     if m > L and byte [8D65] == 1: word [8D40] = L, byte [8D55] = 1
+                     else: word [8D40] = 2048 if m > 1828;  m if m >= 20;  0 otherwise;   byte [8D55] = 0
+           The stage 0x0578CE that calls them (throttle_plate_trace.txt) runs 0x0577E6 only when byte [8D54] == 1,
+           else stores word [8D3A] = 0; then duty = [8D40] / 2048, negated when [8D53] == 1, to 0x007DA4.
+MECHANISM  f32 [6598] is read against an axis of 6 .. 16, and the cells are 3584 / axis: by its numbers a
+           battery voltage, normalised to 14 V.  Not traced to its writer here.
+EVIDENCE   emulated: pass B, 3,000 states each at ten voltages; pass C checks the float handed to 0x007DA4.
+LISTING
+; function 0x0577E6..0x05782C  35 instructions  rom AE5L600L 20g rev 20.19c.bin
+0577E6: 4F22  sts.l pr,@-r15
+0577E8: 4F12  sts.l macl,@-r15
+0577EA: D45D  mov.l @(0x057960),r4          ; = 0x000AE874 DESC
+0577EC: D25D  mov.l @(0x057964),r2          ; = 0x000BE8AC ROM
+0577EE: D65E  mov.l @(0x057968),r6          ; = 0xFFFF6598 RAM
+0577F0: 420B  jsr @r2                       ; -> 0x0BE8AC | r0 = record 0x0AE874(f32 [6598])  [0x0BE8AC: u16 cells, float axis]: 597, 448, 358, 299, 256, 224 at 6 .. 16
+0577F2: F468  fmov.s @r6,fr4
+0577F4: 660D  extu.w r0,r6
+0577F6: D75D  mov.l @(0x05796C),r7          ; = 0xFFFF8D38 RAM
+0577F8: 6271  mov.w @r7,r2                  ; r2 = s16 [8D38], the controller sum
+0577FA: 0267  mul.l r6,r2
+0577FC: 051A  sts macl,r5                   ; r5 = factor * sum
+0577FE: D45C  mov.l @(0x057970),r4          ; = 0x000D6204 CAL
+057800: 6241  mov.w @r4,r2
+057802: 612D  extu.w r2,r1                  ; r1 = u16 0x0D6204 = 2048, the upper bound
+057804: 6241  mov.w @r4,r2
+057806: 642D  extu.w r2,r4
+057808: 4511  cmp/pz r5
+05780A: 8D03  bt/s 0x057814
+05780C: 664B  neg r4,r6                     ; [slot] r6 = -2048, the lower bound
+05780E: E2FF  mov #-1,r2
+057810: 622C  extu.b r2,r2
+057812: 352C  add r2,r5
+057814: 4519  shlr8 r5
+057816: 6459  swap.w r5,r4
+057818: 624E  exts.b r4,r2
+05781A: 242D  xtrct r2,r4                   ; r4 = (factor * sum) / 256, truncated toward zero
+05781C: D245  mov.l @(0x057934),r2          ; = 0x000BDD5A ROM
+05781E: 420B  jsr @r2                       ; -> 0x0BDD5A | clamp to -2048 .. 2048
+057820: 6513  mov r1,r5
+057822: D752  mov.l @(0x05796C),r7          ; = 0xFFFF8D38 RAM
+057824: 4F16  lds.l @r15+,macl
+057826: 4F26  lds.l @r15+,pr
+057828: 000B  rts
+05782A: 8171  mov.w r0,@(2,r7)              ; [slot] word [8D3A] = the limited command; 2048 = 100 %
+;   pool 0x057934: .long 0x000BDD5A  ROM
+;   pool 0x057960: .long 0x000AE874  DESC
+;   pool 0x057964: .long 0x000BE8AC  ROM
+;   pool 0x057968: .long 0xFFFF6598  RAM
+;   pool 0x05796C: .long 0xFFFF8D38  RAM
+;   pool 0x057970: .long 0x000D6204  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AE874 1D uint16 x6 data 224..597 (cell type set by wrapper 0x0BE8AC, typecode byte 0x00 not read; axis float32)
+; function 0x05782C..0x05783C  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+05782C: D651  mov.l @(0x057974),r6          ; = 0xFFFF8D3A RAM
+05782E: 6261  mov.w @r6,r2
+057830: 4211  cmp/pz r2                     ; T = ([8D3A] >= 0)
+057832: 0029  movt r0
+057834: CA01  xor #1,r0                     ; r0 = 1 when negative
+057836: D650  mov.l @(0x057978),r6          ; = 0xFFFF8D53 RAM
+057838: 000B  rts
+05783A: 2600  mov.b r0,@r6                  ; [slot] byte [8D53] = direction: 1 = negative
+;   pool 0x057974: .long 0xFFFF8D3A  RAM
+;   pool 0x057978: .long 0xFFFF8D53  RAM
+; function 0x05783C..0x0578CE  71 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8D3A
+05783C: 4F22  sts.l pr,@-r15
+05783E: 4F13  stc.l gbr,@-r15
+057840: D04C  mov.l @(0x057974),r0          ; = 0xFFFF8D3A RAM
+057842: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8D3A
+057844: 7FF4  add #-12,r15
+057846: D44D  mov.l @(0x05797C),r4          ; = 0x000AE880 DESC
+057848: D246  mov.l @(0x057964),r2          ; = 0x000BE8AC ROM
+05784A: D647  mov.l @(0x057968),r6          ; = 0xFFFF6598 RAM
+05784C: 420B  jsr @r2                       ; -> 0x0BE8AC | r0 = record 0x0AE880(f32 [6598]): 2048 at 6 and at 16
+05784E: F468  fmov.s @r6,fr4
+057850: 2F01  mov.w r0,@r15
+057852: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D3A
+057854: 6403  mov r0,r4
+057856: D13F  mov.l @(0x057954),r1          ; = 0x000BDD88 ROM
+057858: 410B  jsr @r1                       ; -> 0x0BDD88 | r0 = |[8D3A]|
+05785A: E500  mov #0,r5
+05785C: 650D  extu.w r0,r5
+05785E: 66F1  mov.w @r15,r6
+057860: 626D  extu.w r6,r2
+057862: 3527  cmp/gt r2,r5                  ; T = (|command| > the record value): never, both are capped at 2048
+057864: 8B08  bf 0x057878
+057866: C42B  mov.b @(43,gbr),r0            ; gbr+43 = 0xFFFF8D65
+057868: 8801  cmp/eq #1,r0                  ; T = (byte [8D65] == 1)
+05786A: 8B05  bf 0x057878
+05786C: 6063  mov r6,r0
+05786E: C103  mov.w r0,@(6,gbr)             ; gbr+6 = 0xFFFF8D40 | word [8D40] = the record value
+057870: A027  bra 0x0578C2
+057872: E001  mov #1,r0                     ; [slot] r0 = 1 for byte [8D55]
+;   pool 0x057874: .long 0x0FFF7FFF  const
+057878: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D3A
+05787A: 6403  mov r0,r4
+05787C: D135  mov.l @(0x057954),r1          ; = 0x000BDD88 ROM
+05787E: 410B  jsr @r1                       ; -> 0x0BDD88
+057880: E500  mov #0,r5
+057882: D53F  mov.l @(0x057980),r5          ; = 0x000D6206 CAL
+057884: 6251  mov.w @r5,r2                  ; r2 = word 0x0D6206 = 1828
+057886: 642D  extu.w r2,r4
+057888: 620D  extu.w r0,r2
+05788A: 3247  cmp/gt r4,r2                  ; T = (|command| > 1828)
+05788C: 8B02  bf 0x057894
+05788E: D63D  mov.l @(0x057984),r6          ; = 0x000D620A CAL
+057890: A015  bra 0x0578BE
+057892: 6061  mov.w @r6,r0                  ; [slot] r0 = word 0x0D620A = 2048: above 89.3 % the duty is 100 %
+057894: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D3A
+057896: 1F01  mov.l r0,@(4,r15)
+057898: 6403  mov r0,r4
+05789A: D12E  mov.l @(0x057954),r1          ; = 0x000BDD88 ROM
+05789C: 410B  jsr @r1                       ; -> 0x0BDD88
+05789E: E500  mov #0,r5
+0578A0: D639  mov.l @(0x057988),r6          ; = 0x000D6208 CAL
+0578A2: 6261  mov.w @r6,r2                  ; r2 = word 0x0D6208 = 20
+0578A4: 642D  extu.w r2,r4
+0578A6: 620D  extu.w r0,r2
+0578A8: 3243  cmp/ge r4,r2                  ; T = (|command| >= 20)
+0578AA: 8902  bt 0x0578B2
+0578AC: D637  mov.l @(0x05798C),r6          ; = 0x000D620C CAL
+0578AE: A006  bra 0x0578BE
+0578B0: 6061  mov.w @r6,r0                  ; [slot] r0 = word 0x0D620C = 0: below 0.98 % the duty is 0
+0578B2: C500  mov.w @(0,gbr),r0             ; gbr+0 = 0xFFFF8D3A
+0578B4: 1F02  mov.l r0,@(8,r15)
+0578B6: 6403  mov r0,r4
+0578B8: D126  mov.l @(0x057954),r1          ; = 0x000BDD88 ROM
+0578BA: 410B  jsr @r1                       ; -> 0x0BDD88 | r0 = |command|
+0578BC: E500  mov #0,r5
+0578BE: C103  mov.w r0,@(6,gbr)             ; gbr+6 = 0xFFFF8D40 | word [8D40] = the duty magnitude; duty = [8D40] / 2048
+0578C0: E000  mov #0,r0
+0578C2: C01B  mov.b r0,@(27,gbr)            ; gbr+27 = 0xFFFF8D55 | byte [8D55] = 1 only on the ceiling arm
+0578C4: 7F0C  add #12,r15
+0578C6: 4F17  ldc.l @r15+,gbr
+0578C8: 4F26  lds.l @r15+,pr
+0578CA: 000B  rts
+0578CC: 0009  nop
+;   pool 0x057954: .long 0x000BDD88  ROM
+;   pool 0x057964: .long 0x000BE8AC  ROM
+;   pool 0x057968: .long 0xFFFF6598  RAM
+;   pool 0x057974: .long 0xFFFF8D3A  RAM
+;   pool 0x05797C: .long 0x000AE880  DESC
+;   pool 0x057980: .long 0x000D6206  CAL
+;   pool 0x057984: .long 0x000D620A  CAL
+;   pool 0x057988: .long 0x000D6208  CAL
+;   pool 0x05798C: .long 0x000D620C  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AE880 1D uint16 x2 data 2048..2048 (cell type set by wrapper 0x0BE8AC, typecode byte 0x00 not read; axis float32)
+
+==== INIT AND THE PUBLISHED COMMAND: 0x056E78 (30 instructions), 0x0579A0 (10) ====
+CONTRACT   0x056E78 (called by the init routine 0x047C40): word [8D22] = 768, word [8D24] = 1280, word [8D26] = 768,
+                     pair [8D44] = pair(1280), pair [8D48] = pair(0), bytes [8D64] = [8D63] = 1.
+           0x0579A0 (task 9, 0x04907C): f32 [8D4C] = (float) s16 [8D3A] * 0.04882812 = the command in percent.
+EVIDENCE   emulated: pass D (every byte 0x056E78 writes; [8D4C] at eight commands).
+LISTING
+; function 0x056E78..0x056EB4  30 instructions  rom AE5L600L 20g rev 20.19c.bin
+056E78: 2FE6  mov.l r14,@-r15
+056E7A: 4F22  sts.l pr,@-r15
+056E7C: D5A0  mov.l @(0x057100),r5          ; = 0x000D6198 CAL
+056E7E: 6251  mov.w @r5,r2
+056E80: D6A0  mov.l @(0x057104),r6          ; = 0xFFFF8D22 RAM
+056E82: 2621  mov.w r2,@r6                  ; word [8D22] = word 0x0D6198 = 768
+056E84: D6A0  mov.l @(0x057108),r6          ; = 0x000D619A CAL
+056E86: 6261  mov.w @r6,r2
+056E88: DEA0  mov.l @(0x05710C),r14         ; = 0xFFFF8D24 RAM
+056E8A: 2E21  mov.w r2,@r14                 ; word [8D24] = word 0x0D619A = 1280
+056E8C: 6051  mov.w @r5,r0
+056E8E: 81E1  mov.w r0,@(2,r14)             ; word [8D26] = 768: the P gain
+056E90: 6261  mov.w @r6,r2
+056E92: D69F  mov.l @(0x057110),r6          ; = 0x000BE9B0 ROM
+056E94: 460B  jsr @r6                       ; -> 0x0BE9B0
+056E96: 642D  extu.w r2,r4
+056E98: 1E08  mov.l r0,@(32,r14)            ; long [8D44] = pair(1280): the I gain
+056E9A: D69E  mov.l @(0x057114),r6          ; = 0x000D618E CAL
+056E9C: 6261  mov.w @r6,r2
+056E9E: D69C  mov.l @(0x057110),r6          ; = 0x000BE9B0 ROM
+056EA0: 460B  jsr @r6                       ; -> 0x0BE9B0
+056EA2: 642D  extu.w r2,r4
+056EA4: 1E09  mov.l r0,@(36,r14)            ; long [8D48] = pair(word 0x0D618E = 0): the integrator
+056EA6: E001  mov #1,r0
+056EA8: D69B  mov.l @(0x057118),r6          ; = 0xFFFF8D63 RAM
+056EAA: 8061  mov.b r0,@(1,r6)              ; byte [8D64] = 1
+056EAC: 2600  mov.b r0,@r6                  ; byte [8D63] = 1
+056EAE: 4F26  lds.l @r15+,pr
+056EB0: 000B  rts
+056EB2: 6EF6  mov.l @r15+,r14
+;   pool 0x057100: .long 0x000D6198  CAL
+;   pool 0x057104: .long 0xFFFF8D22  RAM
+;   pool 0x057108: .long 0x000D619A  CAL
+;   pool 0x05710C: .long 0xFFFF8D24  RAM
+;   pool 0x057110: .long 0x000BE9B0  ROM
+;   pool 0x057114: .long 0x000D618E  CAL
+;   pool 0x057118: .long 0xFFFF8D63  RAM
+; function 0x0579A0..0x0579B4  10 instructions  rom AE5L600L 20g rev 20.19c.bin
+0579A0: D22B  mov.l @(0x057A50),r2          ; = 0xFFFF8D3A RAM
+0579A2: 6221  mov.w @r2,r2
+0579A4: 425A  lds r2,fpul
+0579A6: F82D  float fpul,fr8                ; fr8 = (float) s16 [8D3A]
+0579A8: C72A  mova @(0x057A54),r0           ; -> 0x057A54: long 0x3D480000 f32 0.04882812
+0579AA: F908  fmov.s @r0,fr9
+0579AC: F892  fmul fr9,fr8                  ; fr8 *= 0.04882812 = 100 / 2048
+0579AE: D22A  mov.l @(0x057A58),r2          ; = 0xFFFF8D4C RAM
+0579B0: 000B  rts
+0579B2: F28A  fmov.s fr8,@r2                ; [slot] f32 [8D4C] = the limited command in percent, signed
+;   pool 0x057A50: .long 0xFFFF8D3A  RAM
+;   pool 0x057A58: .long 0xFFFF8D4C  RAM
+
+COMPARISON WITH EXISTING CLAIMS (made after the decode)
+  C1  throttle_plate_trace.txt ANSWER 6 / N1: "the servo between word [8D5E] and word [8D40] is not decoded ...
+      about 1,100 instructions".  Now decoded: 24 functions, 1,174 instructions.  Its output-stage contract
+      (0x0578CE, 0x007DA4, 0x007F68) is used unchanged and agrees with pass C.
+  C2  Label ol_sensor_processing on 0x04AFC4 (tag TRACED).  CONTRADICTED: it is the entry that runs the
+      measured-side routine, the throttle servo and 0x04B1C4 on every second tick.  Nothing open-loop.
+  C3  Of the functions listed here only the output stage carried labels (0x0578CE motor_duty_output_stage,
+      0x007DA4, 0x007F68, all from throttle_plate_trace.txt and kept).  No new name is applied here.
+  C4  corrections item 130: "logged Throttle = 1.25 * internal" and "whether the plate does sit on its target is
+      the servo's business".  The servo side now holds (ANSWER 2); the sensor side is still open.
+
+NOT ESTABLISHED
+  1. THE MEASURED SIDE.  Word [624A] and byte [624C] come from 0x01D2FC (0x01D700, 0x01D742, 0x01D85A, 0x01D8F4,
+     0x01D968 and their callees 0x01D9F0, 0x01DA36: about 350 instructions), called just before the servo on
+     every pass.  Read from the listing, NOT emulated: 0x01D968 stores [624A] = word [6246], or word [6248]
+     while byte [9739] == 1;  0x01D8F4 stores [6246] = clamp(u16 [6244] - u16 [6238] + 0x8000, 0, 0xFFFF) with
+     byte [624C] = 1, or (min([6242] + 2, 0xFFFF) & ~3) with [624C] = 0 while byte [624F] == 1 or byte [9738] ==
+     1;  f32 [6228] = [6246] * 0.03051758 (1 / 32.768, the target's scale).  How [6244], [6242] and the zero
+     [6238] are made from the ADC words, and how they relate to the logger's [62D4], is the next thing to
+     decode if the question is "does the LOGGED throttle equal the target".
+  2. What sets byte [8CA9] (pool words at 0x01E094, 0x01E9B0) and byte [973A]; what kept byte [2172] and kept
+     float [2150] are; what byte [8CAF] is.
+  3. 0x056DB8 (task 9, 73 instructions, beside the servo): drives an output through 0x00E6E4 on the on-chip
+     word 0xFFFFF754 from byte [8D04], decided from bytes [8CA1], [8D54], [65A1] and word [8C9C] against
+     words 0x0D61DC / 0x0D61E0 / 0x0D61E2.  Not decoded.  By position it is the motor's supply or enable.
+  4. The motor itself.  Everything about how fast and how closely the plate moves beyond the controller's
+     own arithmetic is outside the ROM.  A LOG settles it: the logged throttle angle beside the target, and
+     f32 0xFFFF8D4C (the command in percent) to see whether the loop sits at a limit.
+  5. 0x02262C and 0x04B1C4, the other two calls of the task entry 0x04AFC4.
+
+PROPOSED NAMES (NOT APPLIED: single reader, and label changes in this repo go in on the owner's word)
+  functions   0x04AFC4 task_2tick_throttle_servo_entry (retires ol_sensor_processing)   0x057018 throttle_servo_pass
+              0x056EB4 servo_enable_8D54            0x056ED4 servo_disabled_preset      0x056F40 servo_target_and_raw_error
+              0x056FB0 servo_filtered_error_and_sum 0x057194 servo_lead_filter          0x05703C servo_lead_filter_state
+              0x0570C0 servo_lead_filter_round      0x0570E4 servo_lead_filter_store    0x05776A servo_core
+              0x0571A4 servo_gains_settled          0x05721E servo_gains_moving         0x0572FE servo_p_and_i_input
+              0x05735A servo_ff_size_and_reversal   0x0573A2 servo_ff_on_reversal       0x057430 servo_ff_from_rest
+              0x057492 servo_i_clear_at_reference   0x05755A servo_integrator           0x05763E servo_i_term
+              0x057738 servo_offset_term            0x0577E6 servo_volt_factor_limit    0x05782C servo_direction_8D53
+              0x05783C servo_duty_magnitude_8D40    0x056E78 servo_init_seeds           0x0579A0 servo_command_percent_8D4C
+              0x007F44 post_event27_every_second_call
+  RAM         0xFFFF624A servo_measured_count       0xFFFF624C servo_fine_position_flag 0xFFFF8D14 servo_raw_error
+              0xFFFF8D16 servo_filtered_position    0xFFFF8D18 servo_filter_state       0xFFFF8D1C servo_filtered_error
+              0xFFFF8D26 servo_kp                   0xFFFF8D44 servo_ki_pair            0xFFFF8D48 servo_integrator_pair
+              0xFFFF8D28 servo_p_term               0xFFFF8D34 servo_i_term             0xFFFF8D30 servo_feed_forward
+              0xFFFF8D38 servo_sum                  0xFFFF8D3A servo_command_pm2048     0xFFFF8D3C servo_target_rounded
+              0xFFFF8D3E servo_rest_timer           0xFFFF8D40 servo_duty_magnitude     0xFFFF8D4C servo_command_percent
+              0xFFFF8D50 servo_moving_flag          0xFFFF8D52 servo_target_sample_used 0xFFFF8D53 servo_direction
+              0xFFFF8D54 servo_enabled              0xFFFF8D60 servo_reference_count    0xFFFF8D62 servo_in_position_count

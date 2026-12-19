@@ -1,0 +1,105 @@
+================================================================================
+CENSUS ENTRIES THE FUNCTION ABOVE RUNS INTO, AND TWO ROUTINES OUTSIDE THE CENSUS
+open-holes #11 thread 5 -- "The 30 census entries that are fall-through targets (function splits), and the
+dead function 0x002D10 the orphan pass does not seed."
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  Mechanical: the table below is scripts/mapping/census_fallthrough.py's
+         pair list; the script re-derives each pair from ROM bytes with the canonical decoder, independently
+         of the census fields, and exits 0 (10,219 checks).
+         No function was decoded here.  The census PARTITION is unchanged (5,095 functions, 286,174
+         instructions); what changed is two new fields per row and three summary keys.
+
+WHAT WAS ASKED, AND WHAT THE BYTES SAY
+  1. "30 census entries that are fall-through targets" is stale.  That figure is item 107's count of entries
+     the code before them falls into AND that nothing calls (scripts/trace/emu_helpers_interp.py,
+     continuations()).  It was 33, then 30, on the censuses of 2026-11-27.  The census fix of item 119
+     rejected the false `ptr` seeds among them (0x020000, 0x008000, 0x003132 ... are now under
+     rejected_seeds with "fallen into from ..."), and the same rule gives 4 today (that script's own run on the
+     current census prints "4 census entries are fall-through continuations ...: tailbra 4").  That script
+     then stops at its own assertion that 0x020000 / 0x020012 are continuations ("E9"): it has been stale
+     since item 119 took 0x020000 out of the census.  NOT FIXED here.
+  2. Counting every entry the function above runs into -- called or not -- there are 45:
+       prefix  19   the upper entry is also called from elsewhere; the lower function ends by running it
+       twice   19   the lower function calls the upper entry and then falls into it (two runs, two argument sets)
+       tail     7   nothing calls the upper entry: 4 shared tails another function branches into (`tailbra`),
+                    3 long-jump targets inside the two giants 0x091AA4 and 0x092F1A (`tailjmp`)
+     None of the 45 is a wrong entry.  Each is a real address execution is transferred to from outside the
+     function above.  What the partition hides is the OTHER way in:
+       * `callers` never lists the function above.  0x00658C shows one caller (0x00E576); the init task also
+         enters it, through 0x006584.  Nine of the 19 prefix pairs are the sensor channels of item 139.
+       * The lower function's instruction count stops at the boundary.  0x091AA4 is listed as 2,263
+         instructions and 0x092F1A as 2,383; with the pieces they run into they are 2,382 and 2,492.
+       * A listing or a constant propagation started at the upper entry knows nothing the lower function set
+         up (the six lost call sites of item 107, E9).
+  3. The census now says so: each row has `fallen_into_from` (the pc execution arrives from) and the row above
+     has `falls_into`; the summary has `fallthrough_entries` and `fallthrough_entries_nothing_calls`.
+     fn_dump.py prints both facts in its header.
+  4. 0x002D10 (92 instructions) and 0x002DE4 (109) are still NOT census entries, by decision, not by oversight:
+       * Why the orphan pass skips them: seed_orphans() takes a candidate only if it starts right after
+         reached code that ends in a terminator, or right after a literal that reached code loads.  The eight
+         bytes before 0x002D10 are two aligned longs, 0xFFFF1288 at 0x002D08 and 0x00003F44 at 0x002D0C, that
+         no instruction in the image loads (no mov.l @(disp,PC) within reach resolves to either -- checked);
+         0x002DE4 starts after 0x002D10's own literals, which are not "reached" for the same reason.
+       * Nothing refers to either address: no aligned or unaligned long of the value, no bsr / bra from reached
+         code (re-checked here; rtos_core_trace.txt conclusion 27 found the same and lists both in full).
+       * A rule that would seed them -- "also accept a 4-aligned candidate behind one or two unclaimed
+         aligned longs that follow a loaded literal" -- finds exactly these two in this ROM and nothing else
+         (the summary key `unreferenced_not_seeded` is that rule run as a report).
+       * They were not added because scripts/trace/emu_rtos_core.py asserts they are outside the code map,
+         and because it moves the denominator (5,097 functions, 286,375 instructions) that every batch
+         figure is quoted against.  OWNER'S CALL; it is a small change to the adjacency test in
+         seed_orphans(), and emu_rtos_core.py's two "not in the code map" assertions would have to follow.
+
+THE 45 PAIRS
+  (For the last instruction of each lower function and the first of each upper entry, run
+   scripts/mapping/census_fallthrough.py --note.  They are deliberately not listed here: a line in instruction
+   format in this directory counts as "listed" for both functions in the census, and one boundary instruction
+   is not a decode.)
+  kind    lower function (instructions)  ->  upper entry (instructions)   evidence   callers of the upper entry
+  prefix  0x003944 (   4)                 ->  0x00394C ( 106)             call       0x0038F4, 0x085500
+  prefix  0x0056EC (   4)                 ->  0x0056F4 (  33)             call       0x00E3B2
+  prefix  0x005790 (   4)                 ->  0x005798 (  33)             call       0x00E54E
+  prefix  0x005834 (   6)                 ->  0x005840 (  96)             call       0x00E448
+  prefix  0x005978 (   4)                 ->  0x005980 (  32)             call       0x00E576
+  prefix  0x005A18 (   4)                 ->  0x005A20 (  33)             call       0x00E3B2
+  prefix  0x006584 (   4)                 ->  0x00658C (  32)             call       0x00E576
+  prefix  0x008124 (   4)                 ->  0x00812C (  34)             call       0x00E55C
+  prefix  0x0081C0 (   4)                 ->  0x0081C8 (  33)             call       0x00E576
+  prefix  0x00A594 (   4)                 ->  0x00A59C (  33)             call       0x00E2FC
+  prefix  0x00ACF4 (   4)                 ->  0x00ACFC (  55)             call       0x00E55C
+  prefix  0x00D4EC (   8)                 ->  0x00D4FC (  75)             call       0x00E55C
+  prefix  0x00D64C (   6)                 ->  0x00D658 (  96)             call       0x00E448
+  prefix  0x01FBF2 (   4)                 ->  0x01FBFA (  23)             call       0x01FAFC
+  prefix  0x038D16 (  15)                 ->  0x038D34 (  12)             call       0x038928
+  prefix  0x0402D6 (   7)                 ->  0x0402E4 (  24)             call       0x04907C
+  prefix  0x042E28 (   3)                 ->  0x042E2E (  30)             call       0x04907C
+  prefix  0x0731C4 (  64)                 ->  0x073244 (  20)             call       0x073164
+  prefix  0x074C7E ( 118)                 ->  0x074E30 ( 169)             call       0x074C4C
+  twice   0x06E864 (   9)                 ->  0x06E876 (  53)             call       0x06E864
+  twice   0x06EBAE (   8)                 ->  0x06EBBE (  72)             call       0x06EBAE
+  twice   0x06EC4E (  11)                 ->  0x06EC64 (  77)             call       0x06EC4E
+  twice   0x06ED56 (   7)                 ->  0x06ED64 (  49)             call       0x06ED56
+  twice   0x06F26A (  26)                 ->  0x06F29E (  66)             call       0x06F26A
+  twice   0x06F322 (  26)                 ->  0x06F356 (  64)             call       0x06F322
+  twice   0x08DC80 (   9)                 ->  0x08DC92 (  41)             call       0x08DC80
+  twice   0x08DCE4 (   7)                 ->  0x08DCF2 (  20)             call       0x08DCE4
+  twice   0x08DD1A (   7)                 ->  0x08DD28 (  20)             call       0x08DD1A
+  twice   0x08E13C (   6)                 ->  0x08E148 (  46)             call       0x08E13C
+  twice   0x08E1F6 (   6)                 ->  0x08E202 (  39)             call       0x08E1F6
+  twice   0x08E2DE (  15)                 ->  0x08E2FC (  37)             call       0x08E2DE
+  twice   0x08E346 (  15)                 ->  0x08E364 (  37)             call       0x08E346
+  twice   0x0900D2 (  66)                 ->  0x090156 (  98)             call       0x0900D2
+  twice   0x09021A (  44)                 ->  0x090272 (  54)             call       0x09021A
+  twice   0x090E8A (  52)                 ->  0x090EF2 (  80)             call       0x090E8A
+  twice   0x090F92 (   6)                 ->  0x090F9E (  45)             call       0x090F92
+  twice   0x090FFC (   6)                 ->  0x091008 (  41)             call       0x090FFC
+  twice   0x09111A (   7)                 ->  0x091128 (  23)             call       0x09111A
+  tail    0x082AA4 (  13)                 ->  0x082ABE (   9)             tailbra    0x082A9C
+  tail    0x083A18 (  14)                 ->  0x083A34 (  10)             tailbra    0x0839F8
+  tail    0x091AA4 (2263)                 ->  0x092E2C ( 119)             tailjmp    0x091AA4
+  tail    0x092F1A (2383)                 ->  0x0942B4 (  87)             tailjmp    0x092F1A
+  tail    0x0942B4 (  87)                 ->  0x094362 (  22)             tailjmp    0x092F1A
+  tail    0x0A98C4 (  10)                 ->  0x0A98D8 (  21)             tailbra    0x0A9D78
+  tail    0x0A9A96 (  21)                 ->  0x0A9AC0 (  18)             tailbra    0x0A9F5C

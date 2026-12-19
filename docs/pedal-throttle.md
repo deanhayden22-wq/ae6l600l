@@ -218,3 +218,21 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
   undelayed. `[87B0]` is written by `0x04FE00`; off idle its floor is **"Idle Airflow Min Target Decel Adder (RPM
   x ECT)" (`0x0D7E40`), which is NOT stock in 20.19c/e** — "all of those tables are stock" above was wrong. That
   table is the lever for the extra throttle at light pedal while driving.
+
+## Past the target: the throttle motor loop (added 2026-12-19, single reader)
+
+`disassembly/analysis/throttle_servo_trace.txt`, corrections item 142. Not audited.
+
+- The plate target becomes a count (`0xFFFF8D5E` = 32.768 × internal angle, refreshed every 8 ticks) and a
+  position loop at `0x057018` runs every second tick: proportional and integral action on the error between
+  that count and a lead-filtered copy of the measured count, gains scheduled on the size of the error, a
+  breakaway kick when the target starts moving or reverses, battery-voltage compensation, ±100 % limit.
+- **It aims the plate at the target with no standing error** beyond its own arithmetic: the measured count
+  rests 0–9 counts above the target (at most 0.3 logged-percent points) plus a ±2-count rounding. So the rule of
+  thumb above (logged Throttle ≈ 1.05 × ECUFlash cell + 1.25 × idle-air plate) is not hiding a servo offset —
+  as the flat residuals of the 11-24 log already suggested.
+- **Nothing in it is tunable from a defined table**, and nothing in it differs from stock in any rev. Its
+  constants are at `0x0D6179`..`0x0D620C` and five small tables at `0x0AE850`..`0x0AE880`.
+- With the loop disabled (byte `0xFFFF8D54` = 0) the motor command is zero and the plate is on its springs.
+- Still open: how the measured count `0xFFFF624A` is built from the sensors (`0x01D2FC`), and what enables the
+  loop. To watch the loop on the car, log float `0xFFFF8D4C` (the motor command in percent, signed).
