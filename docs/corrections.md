@@ -8348,3 +8348,32 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
 2. Whether the term acts while driving: the function reads neither speed nor pedal. Log `0xFFFF8B30`, `0xFFFF8B28`
    and bytes `0xFFFF8B1C`, `0xFFFF8B1D`.
 3. The six state bytes; the second reader of `[8B30]`, `0x01D540`.
+
+## 153. Function programme batch 7, cluster 5 (reader side): the misfire count word `0xFFFF9FA8` does nothing outside the misfire monitor below 65,535 — all five readers test it against a word that is 65535 — **NEW; answers point (c) "NOT TRACED" of `fn_077FA0_trace.txt` (item 131) for the count word; SINGLE READER, 2026-12-19**
+
+`misfire_count_readers_trace.txt` (excerpts only, 42 instruction lines, verifier 0 mismatches against stock and
+20.19c) and `scripts/trace/emu_misfire_count_readers.py` (16,105 checks, exit 0, about five minutes).
+
+**Status: one reader; no second reader, no audit. The five readers (709 instructions) are NOT decoded: only their
+use of the count is settled, by asking the ROM. Nothing else changed.**
+
+* Each reader — `0x073A74`, `0x074568`, `0x08054A`, `0x080E92`, `0x081240` — has one instruction that looks at the
+  count: `cmp/ge limit, count`, true → the reader's "not ready" side. The limit is word `0x0C486C` (first two) or
+  word `0x0C4944` (last three, two of them through record `0x097F64` + 52). **Both words are 65535 in stock, 20.19c
+  and 20.19e.**
+* Emulated: in 25 states per reader that reach the compare, the count at 0, 1, 2, 399, 400, 1600, 0x7FFF, 0x8000
+  and 0xFFFE gives byte-identical writes. A state where 0xFFFF itself changes the writes was found for three of
+  the five readers.
+* In a running window the count cannot reach 0xFFFF: the monitor adds 1 per count event and zeroes the word at the
+  end of every 400-pass window (cited from item 131's trace). Whether counts can pile up while the window's pass
+  counter stands still is not stated there.
+* **So the misfire count holds off another monitor at most when it has saturated at 65,535, and otherwise never,
+  on this calibration.** The readers are "may this monitor run"
+  routines (two belong to DTC record 29, P0420); lowering the two words is what would make the count matter.
+
+### Not established
+
+1. The five readers themselves and the monitors they serve.
+2. The monitor's other ways out: the per-index count bytes `[9FD1]`..`[9FD4]` (four getters) and the status bits of
+   records 39 / 40.
+3. **The other half of cluster 5: the signal writer `0x0764EE` (1,671 instructions). Not started.**

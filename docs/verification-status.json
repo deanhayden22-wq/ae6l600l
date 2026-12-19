@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-19 16:56",
+ "generated": "2026-12-19 17:23",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 169
+  "disassembly_corpus_files": 170
  },
  "taxonomy": [
   {
@@ -33234,7 +33234,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/maps/gbr_registry.txt ..."
+     "detail": "6 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/analysis/misfire_count_readers_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
