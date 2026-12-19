@@ -8054,3 +8054,23 @@ records are byte-identical in stock, 20.19c and 20.19e.
 Not established: the enable list `0x0A6742` (so whether this monitor runs on the car), what sets `[AE09]`, the
 result recorder `0x058318`, the second entry `0x090942`, and the other two families of the cluster (`0x06E7D8`,
 `0x072674`). **Log floats `0xFFFF91A4` / `0xFFFF91A8` beside the targets** to see the real margin.
+
+---
+
+## 144. Function programme batch 7, cluster 2 (second family): `0x072674` is the cam-solenoid circuit monitor (P2088 / P2089 / P2092 / P2093) — electrical, nothing to do with the cam map — **NEW; SINGLE READER, 2026-12-19**
+
+`ocv_circuit_monitor_trace.txt` (369 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_ocv_circuit_monitor.py` (50,267 checks, exit 0, 23 s).
+
+**Status: one reader plus emulation; no second reader, no audit. Nothing changed besides the new files.**
+
+* Every 16 ticks, per solenoid, from the output duty `[91CC]` / `[91D0]`, the wanted current `[9300]` / `[9304]` and
+  the measured current `[92F0]` / `[92F4]`:
+  **open** (records 90 / 88): duty ≥ 99.61 % with measured < 0.306; **short** (records 89 / 87): duty < 0.39 % with
+  measured ≥ 0.306. Each must hold 125 passes in a row (2.0 s). The pass verdicts need |wanted − measured| < 0.08
+  (and, for "open", wanted ≥ 0.14) for 125 passes.
+* Enabled while byte `[AE09]` == 1, the enable list answers 1 for monitor 74 and cal byte `0x0D9E5C` == 0.
+* **No cam target, position or map is read.** A cam-map edit cannot trip these four codes.
+* Code and constants identical in stock, 20.19c and 20.19e; no definition names a constant.
+
+Left in cluster 2: the `0x06E7D8` family and the second entry `0x090942`.

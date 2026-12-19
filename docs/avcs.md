@@ -165,3 +165,5 @@ Sessions queued, not yet built:
   is what would.
 - Whether the monitor is enabled on this car is not established (an enable list, `0x0A6742`, is not decoded). To see
   the margin, log floats `0xFFFF91A4` / `0xFFFF91A8` (error) beside the targets `0xFFFF9244` / `0xFFFF9248`.
+- The four solenoid circuit codes (P2088 / P2089 / P2092 / P2093, `0x072674`, item 144) are electrical only: full
+  duty with no current, or no duty with current, for 2 s. They read no target, position or map.

@@ -1,0 +1,509 @@
+================================================================================
+THE CAM-SOLENOID CIRCUIT MONITORS: 0x072674 = 0x07267E + 0x0727F0  (batch 7, cluster 2, second of three families)
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO second reader and NO audit.
+         scripts/trace/emu_ocv_circuit_monitor.py (50,267 checks, exit 0, 23 s): a Python transcription of both
+         functions against the ROM from the same random and boundary RAM, every byte written and every report
+         call compared; 367 of the 369 instructions executed, the other two need cal byte 0x0D9E5C != 0.
+         Code and constants are byte-identical in stock, 20.19c and 20.19e; no definition names a constant.
+
+ANSWER
+  1. They are ELECTRICAL monitors of the two cam oil-control-valve solenoids, not monitors of cam timing.
+     Nothing in them reads a cam target, a cam position or a map.  A cam-map edit cannot trip them.
+  2. Caller: 0x049BA4 (event 6, every 16 ticks), right after the duty is written.  Inputs per channel:
+     output duty [91CC] / [91D0] in percent, wanted current [9300] / [9304] and lagged measured current
+     [92F0] / [92F4] (identities from avcs_target_trace.txt:122, :3879-3881, audited).
+  3. CIRCUIT OPEN (0x07267E; DTC records 90 and 88 = P2088 / P2092 in dtc_flag_bytes_trace.txt):
+         fail condition  duty >= 99.61 and measured < 0.306
+         pass condition  otherwise, |wanted - measured| < 0.08 and wanted >= 0.14
+     CIRCUIT SHORT (0x0727F0; records 89 and 87 = P2089 / P2093):
+         fail condition  duty < 0.39 and measured >= 0.306
+         pass condition  otherwise, |wanted - measured| < 0.08
+     A condition must hold on 125 passes in a row (2.0 s) and is reported on the 126th and on every pass
+     after that while it lasts; the other counter of the pair is zeroed on every pass.  A pass that meets
+     neither condition zeroes both counters.
+  4. Enabled only while byte [AE09] == 1 and the enable list answers 1 for monitor 74 (0x0582D2, not decoded)
+     and cal byte 0x0D9E5C == 0 (it is 0); otherwise all eight counters are held at 0.
+  5. With the duty parked at 9.36 % and a wanted current below 0.14 the OPEN monitor neither passes nor fails
+     (scenario, pass D): its verdict needs the solenoid to be driven.
+
+RAM      bytes [97E8] [97E9] open, channel 0: fail count, pass count     [97EA] [97EB] open, channel 1
+         bytes [97EC] [97ED] short, channel 0                            [97EE] [97EF] short, channel 1
+CONSTANTS  f32 0x0D8B2C 99.61  0x0D8B30 0.306  0x0D8B34 0.08  0x0D8B38 0.14  0x0D8B3C 0.39  0x0D8B40 0.306
+           bytes 0x0D8A55 125 (fail passes)  0x0D8A56 125 (pass passes)  0x0D9E5C 0 (monitor switch)
+
+==== FUNCTIONS 0x072674 (5 instructions), 0x07267E (185), 0x0727F0 (179) ====
+CONTRACT   0x072674: 0x07267E(); tail 0x0727F0.
+           Both: en = (byte [AE09] == 1) and (0x0582D2(74) == 1) and (cal byte 0x0D9E5C == 0);
+                 not en: the function's four counter bytes = 0.
+                 per channel, with F / P its fail / pass condition (ANSWER 3) and cf / cp its two counters:
+                     F:        if cf >= 125: 0x09ED90(record) else cf += 1;    cp = 0
+                     else P:   if cp >= 125: 0x09EDEC(record) else cp += 1;    cf = 0
+                     else:     cf = 0; cp = 0
+           (counters compared unsigned after sign extension; increments saturate at 255.)
+EVIDENCE   emulated: pass B, 4,000 states per entry with every threshold bracketed; pass D, four scenarios run on
+           ROM and model together (open, short, healthy, parked).
+LISTING
+; function 0x072674..0x07267E  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+072674: 4F22  sts.l pr,@-r15
+072676: B002  bsr 0x07267E                  ; circuit OPEN, both channels
+072678: 0009  nop
+07267A: A0B9  bra 0x0727F0                  ; tail: circuit SHORT, both channels
+07267C: 4F26  lds.l @r15+,pr
+; function 0x07267E..0x0727F0  185 instructions  rom AE5L600L 20g rev 20.19c.bin
+07267E: 2FE6  mov.l r14,@-r15
+072680: 4F22  sts.l pr,@-r15
+072682: FFCB  fmov.s fr12,@-r15
+072684: FFDB  fmov.s fr13,@-r15
+072686: FFEB  fmov.s fr14,@-r15
+072688: FFFB  fmov.s fr15,@-r15
+07268A: 7FF4  add #-12,r15
+07268C: D28B  mov.l @(0x0728BC),r2          ; = 0x000584C8 ROM
+07268E: 420B  jsr @r2                       ; -> 0x0584C8 | r0 = (byte [AE09] == 1)   (0x0584C8)
+072690: 0009  nop
+072692: 2F00  mov.b r0,@r15
+072694: D28A  mov.l @(0x0728C0),r2          ; = 0xFFFF91CC RAM
+072696: FE28  fmov.s @r2,fr14               ; fr14 = f32 [91CC], output duty of channel 0 (percent)
+072698: D28A  mov.l @(0x0728C4),r2          ; = 0xFFFF91D0 RAM
+07269A: F928  fmov.s @r2,fr9                ; fr9 = f32 [91D0], output duty of channel 1 -> stack + 4
+07269C: E004  mov #4,r0
+07269E: FF97  fmov.s fr9,@(r0,r15)
+0726A0: D289  mov.l @(0x0728C8),r2          ; = 0xFFFF92F0 RAM
+0726A2: FF28  fmov.s @r2,fr15               ; fr15 = f32 [92F0], measured current of channel 0 (lagged)
+0726A4: D289  mov.l @(0x0728CC),r2          ; = 0xFFFF92F4 RAM
+0726A6: FD28  fmov.s @r2,fr13               ; fr13 = f32 [92F4], measured current of channel 1
+0726A8: D289  mov.l @(0x0728D0),r2          ; = 0xFFFF9300 RAM
+0726AA: FC28  fmov.s @r2,fr12               ; fr12 = f32 [9300], wanted current of channel 0
+0726AC: D289  mov.l @(0x0728D4),r2          ; = 0xFFFF9304 RAM
+0726AE: F828  fmov.s @r2,fr8                ; fr8 = f32 [9304], wanted current of channel 1 -> stack + 8
+0726B0: E008  mov #8,r0
+0726B2: FF87  fmov.s fr8,@(r0,r15)
+0726B4: D688  mov.l @(0x0728D8),r6          ; = 0x000582D2 ROM
+0726B6: 460B  jsr @r6                       ; -> 0x0582D2 | r0 = the enable-list answer for monitor 74  (0x0582D2, not decoded)
+0726B8: E44A  mov #74,r4
+0726BA: 6603  mov r0,r6
+0726BC: 60F0  mov.b @r15,r0
+0726BE: 8801  cmp/eq #1,r0                  ; T = ([AE09] answer == 1)
+0726C0: 8901  bt 0x0726C6
+0726C2: A085  bra 0x0727D0
+0726C4: 0009  nop
+0726C6: 606E  exts.b r6,r0
+0726C8: 8801  cmp/eq #1,r0                  ; T = (list answer == 1)
+0726CA: 8901  bt 0x0726D0
+0726CC: A080  bra 0x0727D0
+0726CE: 0009  nop
+0726D0: D682  mov.l @(0x0728DC),r6          ; = 0x000D9E5C CAL
+0726D2: 6260  mov.b @r6,r2
+0726D4: 2228  tst r2,r2                     ; T = (cal byte 0x0D9E5C == 0)
+0726D6: 8B7B  bf 0x0727D0                   ; T=0: all four counters to 0
+0726D8: D181  mov.l @(0x0728E0),r1          ; = 0x000BEAB0 ROM
+0726DA: F5FC  fmov fr15,fr5
+0726DC: 410B  jsr @r1                       ; -> 0x0BEAB0 | fr0 = |wanted - measured|, channel 0
+0726DE: F4CC  fmov fr12,fr4
+0726E0: D780  mov.l @(0x0728E4),r7          ; = 0x000D8B2C CAL
+0726E2: F878  fmov.s @r7,fr8
+0726E4: F8E5  fcmp/gt fr14,fr8              ; T = (99.61 > duty)   [fcmp/gt FRm,FRn: T = FRn > FRm]
+0726E6: 8915  bt 0x072714                   ; T=1: not at full duty, 072714
+0726E8: D27F  mov.l @(0x0728E8),r2          ; = 0x000D8B30 CAL
+0726EA: F828  fmov.s @r2,fr8
+0726EC: F8F5  fcmp/gt fr15,fr8              ; T = (0.306 > measured)
+0726EE: 8B11  bf 0x072714                   ; T=0: current flows, 072714
+0726F0: DE7E  mov.l @(0x0728EC),r14         ; = 0xFFFF97E8 RAM
+0726F2: 66E0  mov.b @r14,r6
+0726F4: D57E  mov.l @(0x0728F0),r5          ; = 0x000D8A55 CAL
+0726F6: 6250  mov.b @r5,r2                  ; r2 = s8 0x0D8A55 = 125
+0726F8: 3622  cmp/hs r2,r6                  ; T = (fail count >= 125), unsigned
+0726FA: 8B04  bf 0x072706
+0726FC: D27D  mov.l @(0x0728F4),r2          ; = 0x0009ED90 ROM
+0726FE: 420B  jsr @r2                       ; -> 0x09ED90 | report FAIL, DTC record 90
+072700: E45A  mov #90,r4
+072702: A026  bra 0x072752
+072704: 0009  nop
+072706: D27C  mov.l @(0x0728F8),r2          ; = 0x000BE53C ROM
+072708: 66E0  mov.b @r14,r6
+07270A: 646C  extu.b r6,r4
+07270C: 420B  jsr @r2                       ; -> 0x0BE53C
+07270E: E501  mov #1,r5
+072710: A01F  bra 0x072752
+072712: 2E00  mov.b r0,@r14                 ; [slot] byte [97E8] = fail count + 1
+072714: D279  mov.l @(0x0728FC),r2          ; = 0x000D8B34 CAL
+072716: F828  fmov.s @r2,fr8
+072718: F805  fcmp/gt fr0,fr8               ; T = (0.08 > |wanted - measured|)
+07271A: 8B17  bf 0x07274C
+07271C: D278  mov.l @(0x072900),r2          ; = 0x000D8B38 CAL
+07271E: F828  fmov.s @r2,fr8
+072720: F8C5  fcmp/gt fr12,fr8              ; T = (0.14 > wanted)
+072722: 8913  bt 0x07274C                   ; T=1: wanted too small to judge
+072724: DE71  mov.l @(0x0728EC),r14         ; = 0xFFFF97E8 RAM
+072726: 84E1  mov.b @(1,r14),r0
+072728: D576  mov.l @(0x072904),r5          ; = 0x000D8A56 CAL
+07272A: 6250  mov.b @r5,r2                  ; r2 = s8 0x0D8A56 = 125
+07272C: 3022  cmp/hs r2,r0
+07272E: 8B04  bf 0x07273A
+072730: D275  mov.l @(0x072908),r2          ; = 0x0009EDEC ROM
+072732: 420B  jsr @r2                       ; -> 0x09EDEC | report PASS, DTC record 90
+072734: E45A  mov #90,r4
+072736: A006  bra 0x072746
+072738: 0009  nop
+07273A: D26F  mov.l @(0x0728F8),r2          ; = 0x000BE53C ROM
+07273C: 84E1  mov.b @(1,r14),r0
+07273E: 640C  extu.b r0,r4
+072740: 420B  jsr @r2                       ; -> 0x0BE53C
+072742: E501  mov #1,r5
+072744: 80E1  mov.b r0,@(1,r14)             ; byte [97E9] = pass count + 1
+072746: E200  mov #0,r2
+072748: A005  bra 0x072756
+07274A: 2E20  mov.b r2,@r14                 ; [slot] byte [97E8] = 0
+07274C: E200  mov #0,r2
+07274E: DE67  mov.l @(0x0728EC),r14         ; = 0xFFFF97E8 RAM
+072750: 2E20  mov.b r2,@r14                 ; byte [97E8] = 0
+072752: E000  mov #0,r0
+072754: 80E1  mov.b r0,@(1,r14)             ; byte [97E9] = 0
+072756: F5DC  fmov fr13,fr5
+072758: E008  mov #8,r0
+07275A: D161  mov.l @(0x0728E0),r1          ; = 0x000BEAB0 ROM
+07275C: 410B  jsr @r1                       ; -> 0x0BEAB0 | fr0 = |wanted - measured|, channel 1
+07275E: F4F6  fmov.s @(r0,r15),fr4
+072760: E004  mov #4,r0
+072762: F8F6  fmov.s @(r0,r15),fr8
+072764: D75F  mov.l @(0x0728E4),r7          ; = 0x000D8B2C CAL
+072766: F978  fmov.s @r7,fr9
+072768: F985  fcmp/gt fr8,fr9               ; T = (99.61 > duty of channel 1)
+07276A: 8914  bt 0x072796
+07276C: D25E  mov.l @(0x0728E8),r2          ; = 0x000D8B30 CAL
+07276E: F828  fmov.s @r2,fr8
+072770: F8D5  fcmp/gt fr13,fr8              ; T = (0.306 > measured of channel 1)
+072772: 8B10  bf 0x072796
+072774: 84E2  mov.b @(2,r14),r0
+072776: D55E  mov.l @(0x0728F0),r5          ; = 0x000D8A55 CAL
+072778: 6250  mov.b @r5,r2
+07277A: 3022  cmp/hs r2,r0
+07277C: 8B04  bf 0x072788
+07277E: D25D  mov.l @(0x0728F4),r2          ; = 0x0009ED90 ROM
+072780: 420B  jsr @r2                       ; -> 0x09ED90 | report FAIL, DTC record 88
+072782: E458  mov #88,r4
+072784: A02A  bra 0x0727DC
+072786: 0009  nop
+072788: D25B  mov.l @(0x0728F8),r2          ; = 0x000BE53C ROM
+07278A: 84E2  mov.b @(2,r14),r0
+07278C: 640C  extu.b r0,r4
+07278E: 420B  jsr @r2                       ; -> 0x0BE53C
+072790: E501  mov #1,r5
+072792: A023  bra 0x0727DC
+072794: 80E2  mov.b r0,@(2,r14)             ; [slot] byte [97EA] = fail count + 1
+072796: D259  mov.l @(0x0728FC),r2          ; = 0x000D8B34 CAL
+072798: F828  fmov.s @r2,fr8
+07279A: F805  fcmp/gt fr0,fr8               ; T = (0.08 > |wanted - measured|)
+07279C: 8B1C  bf 0x0727D8
+07279E: E008  mov #8,r0
+0727A0: F9F6  fmov.s @(r0,r15),fr9
+0727A2: D257  mov.l @(0x072900),r2          ; = 0x000D8B38 CAL
+0727A4: F828  fmov.s @r2,fr8
+0727A6: F895  fcmp/gt fr9,fr8               ; T = (0.14 > wanted)
+0727A8: 8916  bt 0x0727D8
+0727AA: 84E3  mov.b @(3,r14),r0
+0727AC: D555  mov.l @(0x072904),r5          ; = 0x000D8A56 CAL
+0727AE: 6250  mov.b @r5,r2
+0727B0: 3022  cmp/hs r2,r0
+0727B2: 8B04  bf 0x0727BE
+0727B4: D254  mov.l @(0x072908),r2          ; = 0x0009EDEC ROM
+0727B6: 420B  jsr @r2                       ; -> 0x09EDEC | report PASS, DTC record 88
+0727B8: E458  mov #88,r4
+0727BA: A006  bra 0x0727CA
+0727BC: 0009  nop
+0727BE: D24E  mov.l @(0x0728F8),r2          ; = 0x000BE53C ROM
+0727C0: E501  mov #1,r5
+0727C2: 84E3  mov.b @(3,r14),r0
+0727C4: 420B  jsr @r2                       ; -> 0x0BE53C
+0727C6: 640C  extu.b r0,r4
+0727C8: 80E3  mov.b r0,@(3,r14)             ; byte [97EB] = pass count + 1
+0727CA: E000  mov #0,r0
+0727CC: A008  bra 0x0727E0
+0727CE: 80E2  mov.b r0,@(2,r14)             ; [slot] byte [97EA] = 0
+0727D0: E000  mov #0,r0
+0727D2: DE46  mov.l @(0x0728EC),r14         ; = 0xFFFF97E8 RAM
+0727D4: 2E00  mov.b r0,@r14
+0727D6: 80E1  mov.b r0,@(1,r14)             ; bytes [97E8] = [97E9] = 0 (disabled)
+0727D8: E000  mov #0,r0
+0727DA: 80E2  mov.b r0,@(2,r14)             ; byte [97EA] = 0
+0727DC: E000  mov #0,r0
+0727DE: 80E3  mov.b r0,@(3,r14)             ; byte [97EB] = 0
+0727E0: 7F0C  add #12,r15
+0727E2: FFF9  fmov.s @r15+,fr15
+0727E4: FEF9  fmov.s @r15+,fr14
+0727E6: FDF9  fmov.s @r15+,fr13
+0727E8: FCF9  fmov.s @r15+,fr12
+0727EA: 4F26  lds.l @r15+,pr
+0727EC: 000B  rts
+0727EE: 6EF6  mov.l @r15+,r14
+;   pool 0x0728BC: .long 0x000584C8  ROM
+;   pool 0x0728C0: .long 0xFFFF91CC  RAM
+;   pool 0x0728C4: .long 0xFFFF91D0  RAM
+;   pool 0x0728C8: .long 0xFFFF92F0  RAM
+;   pool 0x0728CC: .long 0xFFFF92F4  RAM
+;   pool 0x0728D0: .long 0xFFFF9300  RAM
+;   pool 0x0728D4: .long 0xFFFF9304  RAM
+;   pool 0x0728D8: .long 0x000582D2  ROM
+;   pool 0x0728DC: .long 0x000D9E5C  CAL
+;   pool 0x0728E0: .long 0x000BEAB0  ROM
+;   pool 0x0728E4: .long 0x000D8B2C  CAL
+;   pool 0x0728E8: .long 0x000D8B30  CAL
+;   pool 0x0728EC: .long 0xFFFF97E8  RAM
+;   pool 0x0728F0: .long 0x000D8A55  CAL
+;   pool 0x0728F4: .long 0x0009ED90  ROM
+;   pool 0x0728F8: .long 0x000BE53C  ROM
+;   pool 0x0728FC: .long 0x000D8B34  CAL
+;   pool 0x072900: .long 0x000D8B38  CAL
+;   pool 0x072904: .long 0x000D8A56  CAL
+;   pool 0x072908: .long 0x0009EDEC  ROM
+; function 0x0727F0..0x0729B4  179 instructions  rom AE5L600L 20g rev 20.19c.bin
+0727F0: 2FE6  mov.l r14,@-r15
+0727F2: 4F22  sts.l pr,@-r15
+0727F4: FFCB  fmov.s fr12,@-r15
+0727F6: FFDB  fmov.s fr13,@-r15
+0727F8: FFEB  fmov.s fr14,@-r15
+0727FA: FFFB  fmov.s fr15,@-r15
+0727FC: 7FF4  add #-12,r15
+0727FE: D22F  mov.l @(0x0728BC),r2          ; = 0x000584C8 ROM
+072800: 420B  jsr @r2                       ; -> 0x0584C8
+072802: 0009  nop
+072804: 2F00  mov.b r0,@r15
+072806: D22E  mov.l @(0x0728C0),r2          ; = 0xFFFF91CC RAM
+072808: FF28  fmov.s @r2,fr15               ; fr15 = f32 [91CC], duty of channel 0
+07280A: D22E  mov.l @(0x0728C4),r2          ; = 0xFFFF91D0 RAM
+07280C: F828  fmov.s @r2,fr8
+07280E: E004  mov #4,r0
+072810: FF87  fmov.s fr8,@(r0,r15)
+072812: D22D  mov.l @(0x0728C8),r2          ; = 0xFFFF92F0 RAM
+072814: FC28  fmov.s @r2,fr12               ; fr12 = f32 [92F0], measured current of channel 0
+072816: D22D  mov.l @(0x0728CC),r2          ; = 0xFFFF92F4 RAM
+072818: F928  fmov.s @r2,fr9
+07281A: E008  mov #8,r0
+07281C: FF97  fmov.s fr9,@(r0,r15)
+07281E: D22C  mov.l @(0x0728D0),r2          ; = 0xFFFF9300 RAM
+072820: FE28  fmov.s @r2,fr14               ; fr14 = f32 [9300], wanted current of channel 0
+072822: D22C  mov.l @(0x0728D4),r2          ; = 0xFFFF9304 RAM
+072824: FD28  fmov.s @r2,fr13               ; fr13 = f32 [9304], wanted current of channel 1
+072826: D62C  mov.l @(0x0728D8),r6          ; = 0x000582D2 ROM
+072828: 460B  jsr @r6                       ; -> 0x0582D2 | the enable-list answer for monitor 74
+07282A: E44A  mov #74,r4
+07282C: 6603  mov r0,r6
+07282E: 60F0  mov.b @r15,r0
+072830: 8801  cmp/eq #1,r0
+072832: 8901  bt 0x072838
+072834: A0AE  bra 0x072994
+072836: 0009  nop
+072838: 606E  exts.b r6,r0
+07283A: 8801  cmp/eq #1,r0
+07283C: 8901  bt 0x072842
+07283E: A0A9  bra 0x072994
+072840: 0009  nop
+072842: D626  mov.l @(0x0728DC),r6          ; = 0x000D9E5C CAL
+072844: 6260  mov.b @r6,r2
+072846: 2228  tst r2,r2                     ; T = (cal byte 0x0D9E5C == 0)
+072848: 8901  bt 0x07284E
+07284A: A0A3  bra 0x072994                  ; cal byte != 0: all four counters to 0 (never taken: the byte is 0)
+07284C: 0009  nop
+07284E: D124  mov.l @(0x0728E0),r1          ; = 0x000BEAB0 ROM
+072850: F5CC  fmov fr12,fr5
+072852: 410B  jsr @r1                       ; -> 0x0BEAB0 | fr0 = |wanted - measured|, channel 0
+072854: F4EC  fmov fr14,fr4
+072856: D72D  mov.l @(0x07290C),r7          ; = 0x000D8B3C CAL
+072858: F878  fmov.s @r7,fr8
+07285A: F8F5  fcmp/gt fr15,fr8              ; T = (0.39 > duty)
+07285C: 8B15  bf 0x07288A                   ; T=0: duty is being commanded, 07288A
+07285E: D22C  mov.l @(0x072910),r2          ; = 0x000D8B40 CAL
+072860: F828  fmov.s @r2,fr8
+072862: F8C5  fcmp/gt fr12,fr8              ; T = (0.306 > measured)
+072864: 8911  bt 0x07288A                   ; T=1: no current, 07288A
+072866: DE2B  mov.l @(0x072914),r14         ; = 0xFFFF97EC RAM
+072868: 66E0  mov.b @r14,r6
+07286A: D521  mov.l @(0x0728F0),r5          ; = 0x000D8A55 CAL
+07286C: 6250  mov.b @r5,r2
+07286E: 3622  cmp/hs r2,r6
+072870: 8B04  bf 0x07287C
+072872: D220  mov.l @(0x0728F4),r2          ; = 0x0009ED90 ROM
+072874: 420B  jsr @r2                       ; -> 0x09ED90 | report FAIL, DTC record 89
+072876: E459  mov #89,r4
+072878: A051  bra 0x07291E
+07287A: 0009  nop
+07287C: D21E  mov.l @(0x0728F8),r2          ; = 0x000BE53C ROM
+07287E: 66E0  mov.b @r14,r6
+072880: 646C  extu.b r6,r4
+072882: 420B  jsr @r2                       ; -> 0x0BE53C
+072884: E501  mov #1,r5
+072886: A04A  bra 0x07291E
+072888: 2E00  mov.b r0,@r14                 ; [slot] byte [97EC] = fail count + 1
+07288A: D21C  mov.l @(0x0728FC),r2          ; = 0x000D8B34 CAL
+07288C: F828  fmov.s @r2,fr8
+07288E: F805  fcmp/gt fr0,fr8               ; T = (0.08 > |wanted - measured|)
+072890: 8B42  bf 0x072918
+072892: DE20  mov.l @(0x072914),r14         ; = 0xFFFF97EC RAM
+072894: 84E1  mov.b @(1,r14),r0
+072896: D51B  mov.l @(0x072904),r5          ; = 0x000D8A56 CAL
+072898: 6250  mov.b @r5,r2
+07289A: 3022  cmp/hs r2,r0
+07289C: 8B04  bf 0x0728A8
+07289E: D21A  mov.l @(0x072908),r2          ; = 0x0009EDEC ROM
+0728A0: 420B  jsr @r2                       ; -> 0x09EDEC | report PASS, DTC record 89
+0728A2: E459  mov #89,r4
+0728A4: A006  bra 0x0728B4
+0728A6: 0009  nop
+0728A8: D213  mov.l @(0x0728F8),r2          ; = 0x000BE53C ROM
+0728AA: 84E1  mov.b @(1,r14),r0
+0728AC: 640C  extu.b r0,r4
+0728AE: 420B  jsr @r2                       ; -> 0x0BE53C
+0728B0: E501  mov #1,r5
+0728B2: 80E1  mov.b r0,@(1,r14)             ; byte [97ED] = pass count + 1
+0728B4: E200  mov #0,r2
+0728B6: A034  bra 0x072922
+0728B8: 2E20  mov.b r2,@r14                 ; [slot] byte [97EC] = 0
+;   pool 0x0728BA: .word 0x0000
+;   pool 0x0728BC: .long 0x000584C8  ROM
+;   pool 0x0728BE: .word 0x84C8
+;   pool 0x0728C0: .long 0xFFFF91CC  RAM
+;   pool 0x0728C2: .word 0x91CC
+;   pool 0x0728C4: .long 0xFFFF91D0  RAM
+;   pool 0x0728C6: .word 0x91D0
+;   pool 0x0728C8: .long 0xFFFF92F0  RAM
+;   pool 0x0728CA: .word 0x92F0
+;   pool 0x0728CC: .long 0xFFFF92F4  RAM
+;   pool 0x0728CE: .word 0x92F4
+;   pool 0x0728D0: .long 0xFFFF9300  RAM
+;   pool 0x0728D2: .word 0x9300
+;   pool 0x0728D4: .long 0xFFFF9304  RAM
+;   pool 0x0728D6: .word 0x9304
+;   pool 0x0728D8: .long 0x000582D2  ROM
+;   pool 0x0728DA: .word 0x82D2
+;   pool 0x0728DC: .long 0x000D9E5C  CAL
+;   pool 0x0728DE: .word 0x9E5C
+;   pool 0x0728E0: .long 0x000BEAB0  ROM
+;   pool 0x0728E2: .word 0xEAB0
+;   pool 0x0728E4: .long 0x000D8B2C  CAL
+;   pool 0x0728E6: .word 0x8B2C
+;   pool 0x0728E8: .long 0x000D8B30  CAL
+;   pool 0x0728EA: .word 0x8B30
+;   pool 0x0728EC: .long 0xFFFF97E8  RAM
+;   pool 0x0728EE: .word 0x97E8
+;   pool 0x0728F0: .long 0x000D8A55  CAL
+;   pool 0x0728F2: .word 0x8A55
+;   pool 0x0728F4: .long 0x0009ED90  ROM
+;   pool 0x0728F6: .word 0xED90
+;   pool 0x0728F8: .long 0x000BE53C  ROM
+;   pool 0x0728FA: .word 0xE53C
+;   pool 0x0728FC: .long 0x000D8B34  CAL
+;   pool 0x0728FE: .word 0x8B34
+;   pool 0x072900: .long 0x000D8B38  CAL
+;   pool 0x072902: .word 0x8B38
+;   pool 0x072904: .long 0x000D8A56  CAL
+;   pool 0x072906: .word 0x8A56
+;   pool 0x072908: .long 0x0009EDEC  ROM
+;   pool 0x07290A: .word 0xEDEC
+;   pool 0x07290C: .long 0x000D8B3C  CAL
+;   pool 0x07290E: .word 0x8B3C
+;   pool 0x072910: .long 0x000D8B40  CAL
+;   pool 0x072912: .word 0x8B40
+;   pool 0x072914: .long 0xFFFF97EC  RAM
+;   pool 0x072916: .word 0x97EC
+072918: E200  mov #0,r2
+07291A: DE26  mov.l @(0x0729B4),r14         ; = 0xFFFF97EC RAM
+07291C: 2E20  mov.b r2,@r14                 ; byte [97EC] = 0
+07291E: E000  mov #0,r0
+072920: 80E1  mov.b r0,@(1,r14)             ; byte [97ED] = 0
+072922: E008  mov #8,r0
+072924: F5F6  fmov.s @(r0,r15),fr5
+072926: D124  mov.l @(0x0729B8),r1          ; = 0x000BEAB0 ROM
+072928: 410B  jsr @r1                       ; -> 0x0BEAB0 | fr0 = |wanted - measured|, channel 1
+07292A: F4DC  fmov fr13,fr4
+07292C: E004  mov #4,r0
+07292E: F9F6  fmov.s @(r0,r15),fr9
+072930: D722  mov.l @(0x0729BC),r7          ; = 0x000D8B3C CAL
+072932: F878  fmov.s @r7,fr8
+072934: F895  fcmp/gt fr9,fr8               ; T = (0.39 > duty of channel 1)
+072936: 8B16  bf 0x072966
+072938: E008  mov #8,r0
+07293A: F8F6  fmov.s @(r0,r15),fr8
+07293C: D220  mov.l @(0x0729C0),r2          ; = 0x000D8B40 CAL
+07293E: F928  fmov.s @r2,fr9
+072940: F985  fcmp/gt fr8,fr9               ; T = (0.306 > measured of channel 1)
+072942: 8910  bt 0x072966
+072944: 84E2  mov.b @(2,r14),r0
+072946: D51F  mov.l @(0x0729C4),r5          ; = 0x000D8A55 CAL
+072948: 6250  mov.b @r5,r2
+07294A: 3022  cmp/hs r2,r0
+07294C: 8B04  bf 0x072958
+07294E: D21E  mov.l @(0x0729C8),r2          ; = 0x0009ED90 ROM
+072950: 420B  jsr @r2                       ; -> 0x09ED90 | report FAIL, DTC record 87
+072952: E457  mov #87,r4
+072954: A024  bra 0x0729A0
+072956: 0009  nop
+072958: D21C  mov.l @(0x0729CC),r2          ; = 0x000BE53C ROM
+07295A: 84E2  mov.b @(2,r14),r0
+07295C: 640C  extu.b r0,r4
+07295E: 420B  jsr @r2                       ; -> 0x0BE53C
+072960: E501  mov #1,r5
+072962: A01D  bra 0x0729A0
+072964: 80E2  mov.b r0,@(2,r14)             ; [slot] byte [97EE] = fail count + 1
+072966: D21A  mov.l @(0x0729D0),r2          ; = 0x000D8B34 CAL
+072968: F828  fmov.s @r2,fr8
+07296A: F805  fcmp/gt fr0,fr8               ; T = (0.08 > |wanted - measured|)
+07296C: 8B16  bf 0x07299C
+07296E: 84E3  mov.b @(3,r14),r0
+072970: D518  mov.l @(0x0729D4),r5          ; = 0x000D8A56 CAL
+072972: 6250  mov.b @r5,r2
+072974: 3022  cmp/hs r2,r0
+072976: 8B04  bf 0x072982
+072978: D217  mov.l @(0x0729D8),r2          ; = 0x0009EDEC ROM
+07297A: 420B  jsr @r2                       ; -> 0x09EDEC | report PASS, DTC record 87
+07297C: E457  mov #87,r4
+07297E: A006  bra 0x07298E
+072980: 0009  nop
+072982: D212  mov.l @(0x0729CC),r2          ; = 0x000BE53C ROM
+072984: E501  mov #1,r5
+072986: 84E3  mov.b @(3,r14),r0
+072988: 420B  jsr @r2                       ; -> 0x0BE53C
+07298A: 640C  extu.b r0,r4
+07298C: 80E3  mov.b r0,@(3,r14)             ; byte [97EF] = pass count + 1
+07298E: E000  mov #0,r0
+072990: A008  bra 0x0729A4
+072992: 80E2  mov.b r0,@(2,r14)             ; [slot] byte [97EE] = 0
+072994: E000  mov #0,r0
+072996: DE07  mov.l @(0x0729B4),r14         ; = 0xFFFF97EC RAM
+072998: 2E00  mov.b r0,@r14
+07299A: 80E1  mov.b r0,@(1,r14)             ; bytes [97EC] = [97ED] = 0 (disabled)
+07299C: E000  mov #0,r0
+07299E: 80E2  mov.b r0,@(2,r14)             ; byte [97EE] = 0
+0729A0: E000  mov #0,r0
+0729A2: 80E3  mov.b r0,@(3,r14)             ; byte [97EF] = 0
+0729A4: 7F0C  add #12,r15
+0729A6: FFF9  fmov.s @r15+,fr15
+0729A8: FEF9  fmov.s @r15+,fr14
+0729AA: FDF9  fmov.s @r15+,fr13
+0729AC: FCF9  fmov.s @r15+,fr12
+0729AE: 4F26  lds.l @r15+,pr
+0729B0: 000B  rts
+0729B2: 6EF6  mov.l @r15+,r14
+;   pool 0x0729B4: .long 0xFFFF97EC  RAM
+;   pool 0x0729B8: .long 0x000BEAB0  ROM
+;   pool 0x0729BC: .long 0x000D8B3C  CAL
+;   pool 0x0729C0: .long 0x000D8B40  CAL
+;   pool 0x0729C4: .long 0x000D8A55  CAL
+;   pool 0x0729C8: .long 0x0009ED90  ROM
+;   pool 0x0729CC: .long 0x000BE53C  ROM
+;   pool 0x0729D0: .long 0x000D8B34  CAL
+;   pool 0x0729D4: .long 0x000D8A56  CAL
+;   pool 0x0729D8: .long 0x0009EDEC  ROM
+
+COMPARISON WITH EXISTING CLAIMS (made after the decode)
+  C1  avcs_target_trace.txt:6366 "0x07267E / 0x0727F0 ... monitor: output duty, lagged measurement and wanted value,
+      per channel".  CONFIRMED; the conditions, the counts and the four DTC records are new.
+  C2  Label call_07267E_then_0727F0 on 0x072674: a shape name, right.
+
+NOT ESTABLISHED
+  1. The enable list 0x0A6742 behind 0x0582D2 (monitor 74 here, 75 for the following monitor), and byte [AE09].
+  2. The units of the three current values: the ROM only compares them with 0.306, 0.14 and 0.08.
+
+PROPOSED NAMES (NOT APPLIED)
+  0x07267E ocv_circuit_open_monitor     0x0727F0 ocv_circuit_short_monitor     0x072674 ocv_circuit_monitors_16tick
