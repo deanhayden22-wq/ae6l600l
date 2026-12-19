@@ -40,9 +40,20 @@ LIMITS, STATED UP FRONT
 * `ptr` and `orphan` entries are a heuristic. They are reported separately so a
   count never silently mixes proven and inferred entries, and a seed whose bytes
   look like data (data_signature) is rejected and listed in `rejected_seeds`.
-* Some census entries are fall-through targets of the code before them, so one
-  function is split in two (30 in the corrected census; the batch-1
-  helpers_interp trace counts them).
+* Some census entries are fall-through targets of the code before them: the
+  function above has no terminator and runs into the entry. Each row carries
+  `fallen_into_from` (the pc of the instruction execution arrives from) and the
+  function above carries `falls_into`. 45 in this ROM (corrections item 141):
+  41 are also called or jumped to, so they are real second entries -- most are a
+  short start-up entry that seeds a state word and falls into the periodic
+  function -- and 4 (`tailbra` only) are a split inside one routine. The "30"
+  of item 107 was the second kind, counted before item 119 removed the false
+  `ptr` seeds among them. A caller list does NOT include the function above.
+* Two unreferenced routines are known to be outside the census, 0x002D10 and
+  0x002DE4 (rtos_core_trace.txt, conclusion 27): seed_orphans() only takes a
+  candidate that starts right after reached code or after a literal reached
+  code loads, and 0x002D10 sits behind two pool longs nothing loads. They are
+  reported in the summary as `unreferenced_not_seeded` and are NOT entries.
 """
 import argparse
 import collections
@@ -789,6 +800,61 @@ class Census:
                 changed = True
         return added
 
+    def fall_from(self, e):
+        """pc of the instruction after which execution continues at e by falling
+        through (a plain or conditional instruction, or a call / conditional branch
+        whose delay slot is the word before e), or None."""
+        code = self.code
+        if (e - 4) in code:
+            k, _, d = flow_of(code[e - 4], e - 4)
+            if d:                                   # e - 2 is its delay slot
+                return (e - 4) if (e - 2) in code and k in ('call', 'icall', 'cond') else None
+        if (e - 2) in code:
+            k, _, d = flow_of(code[e - 2], e - 2)
+            if not d and k in ('seq', 'cond'):
+                return e - 2
+        return None
+
+    def unseeded_orphans(self, lo=CODE_LO, hi=CAL_LO):
+        """REPORT ONLY -- adds no entry. Clean code that seed_orphans() skips for
+        one reason: it does not start right after reached code or a loaded literal,
+        but after one or two further aligned longs that nothing loads (dead pool
+        words), or after the literals of a routine found this way. Returns
+        {addr: (instructions, reason)}. In this ROM: 0x002D10 and 0x002DE4."""
+        rom = self.rom
+        code, lits = set(self.code), set(self.lit_addrs)
+        found = {}
+        changed = True
+        while changed:
+            changed = False
+            for a in range((lo + 3) & ~3, hi, 4):
+                if a in code or a in lits or a in self.known_data or a in found:
+                    continue
+                why = None
+                if (a - 2) in lits and (a - 2) not in self.lit_addrs:
+                    why = 'starts after the literals of an unseeded routine'
+                else:
+                    for gap in (4, 8):
+                        span = range(a - gap, a, 2)
+                        if any(x in code or x in lits or x in self.known_data for x in span):
+                            break
+                        if (a - gap - 2) in lits:
+                            why = 'behind %d pool long(s) at 0x%06X that nothing loads' % (gap // 4, a - gap)
+                            break
+                if why is None or u16(rom, a) in (0xFFFF, 0x0000, 0x0009):
+                    continue
+                ok, visited, _ = self.walk(a, commit=False, limit=4000)
+                if not ok or len(visited) < 8 or self.data_signature(visited, a):
+                    continue
+                own = own_literals(visited)
+                if any(p in lits or p in self.known_data or p in code for p in visited) or own & set(visited):
+                    continue
+                found[a] = (len(visited), why)
+                code |= set(visited)
+                lits |= own
+                changed = True
+        return found
+
     def _inline_reach(self):
         """Return f(addr, kinds) -> reason or None: is `addr` reached from the
         instruction just before it (falling through) or by a conditional branch?
@@ -1077,6 +1143,11 @@ def build(rom_path):
         for t in tgts:
             callers[t].add(o)
 
+    # entries the function above runs into (no terminator in between)
+    fallen = {e: c.fall_from(e) for e in entries}
+    fallen = {e: pc for e, pc in fallen.items() if pc is not None}
+    falls_into = {owner(pc): e for e, pc in fallen.items()}
+
     funcs = []
     for i, e in enumerate(entries):
         hi = entries[i + 1] if i + 1 < len(entries) else ROM_SIZE
@@ -1141,6 +1212,11 @@ def build(rom_path):
             descriptors=sorted(f'0x{x:06X}' for x in descr),
             cal=sorted(f'0x{x:06X}' for x in cal),
             label_claim=name, label_tag=tag,
+            # fall-through: this entry is also reached from the instruction at
+            # `fallen_into_from` (in the function above); `falls_into` is the
+            # entry this function's code runs into. Neither is in `callers`.
+            fallen_into_from=(f'0x{fallen[e]:06X}' if e in fallen else None),
+            falls_into=(f'0x{falls_into[e]:06X}' if e in falls_into else None),
         ))
 
     total = sum(f['insns'] for f in funcs)
@@ -1183,6 +1259,10 @@ def build(rom_path):
         # all are literal-pool words a *_raw.txt file printed in instruction
         # format, so they inflate any "instructions traced" count taken from
         # the verifier's line total.
+        fallthrough_entries=dict(collections.Counter(c.entries[e] for e in fallen)),
+        fallthrough_entries_nothing_calls=sorted(f'0x{e:06X}' for e in fallen
+                                                 if c.entries[e] in ('tailbra', 'ptr', 'orphan')),
+        unreferenced_not_seeded={f'0x{a:06X}': [n_, why] for a, (n_, why) in sorted(c.unseeded_orphans().items())},
         quoted_lines_not_code=sum(1 for a in traced if a not in c.code),
         quoted_lines_that_are_pool_words=sum(1 for a in traced if a not in c.code and a in c.lit_addrs),
     )

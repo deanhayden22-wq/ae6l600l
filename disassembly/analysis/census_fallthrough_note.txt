@@ -1,0 +1,193 @@
+================================================================================
+CENSUS ENTRIES THE FUNCTION ABOVE RUNS INTO, AND TWO ROUTINES OUTSIDE THE CENSUS
+open-holes #11 thread 5 -- "The 30 census entries that are fall-through targets (function splits), and the
+dead function 0x002D10 the orphan pass does not seed."
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  Mechanical: every line below is printed by
+         scripts/mapping/census_fallthrough.py --note from ROM bytes with the canonical decoder; the script
+         re-derives each pair independently of the census fields and exits 0 (10,219 checks).
+         No function was decoded here.  The census PARTITION is unchanged (5,095 functions, 286,174
+         instructions); what changed is two new fields per row and three summary keys.
+
+WHAT WAS ASKED, AND WHAT THE BYTES SAY
+  1. "30 census entries that are fall-through targets" is stale.  That figure is item 107's count of entries
+     the code before them falls into AND that nothing calls (scripts/trace/emu_helpers_interp.py,
+     continuations()).  It was 33, then 30, on the censuses of 2026-11-27.  The census fix of item 119
+     rejected the false `ptr` seeds among them (0x020000, 0x008000, 0x003132 ... are now under
+     rejected_seeds with "fallen into from ..."), and the same rule gives 4 today (that script's own run on the
+     current census prints "4 census entries are fall-through continuations ...: tailbra 4").  That script
+     then stops at its own assertion that 0x020000 / 0x020012 are continuations ("E9"): it has been stale
+     since item 119 took 0x020000 out of the census.  NOT FIXED here.
+  2. Counting every entry the function above runs into -- called or not -- there are 45:
+       prefix  19   the upper entry is also called from elsewhere; the lower function ends by running it
+       twice   19   the lower function calls the upper entry and then falls into it (two runs, two argument sets)
+       tail     7   nothing calls the upper entry: 4 shared tails another function branches into (`tailbra`),
+                    3 long-jump targets inside the two giants 0x091AA4 and 0x092F1A (`tailjmp`)
+     None of the 45 is a wrong entry.  Each is a real address execution is transferred to from outside the
+     function above.  What the partition hides is the OTHER way in:
+       * `callers` never lists the function above.  0x00658C shows one caller (0x00E576); the init task also
+         enters it, through 0x006584.  Nine of the 19 prefix pairs are the sensor channels of item 139.
+       * The lower function's instruction count stops at the boundary.  0x091AA4 is listed as 2,263
+         instructions and 0x092F1A as 2,383; with the pieces they run into they are 2,382 and 2,492.
+       * A listing or a constant propagation started at the upper entry knows nothing the lower function set
+         up (the six lost call sites of item 107, E9).
+  3. The census now says so: each row has `fallen_into_from` (the pc execution arrives from) and the row above
+     has `falls_into`; the summary has `fallthrough_entries` and `fallthrough_entries_nothing_calls`.
+     fn_dump.py prints both facts in its header.
+  4. 0x002D10 (92 instructions) and 0x002DE4 (109) are still NOT census entries, by decision, not by oversight:
+       * Why the orphan pass skips them: seed_orphans() takes a candidate only if it starts right after
+         reached code that ends in a terminator, or right after a literal that reached code loads.  The eight
+         bytes before 0x002D10 are two aligned longs, 0xFFFF1288 at 0x002D08 and 0x00003F44 at 0x002D0C, that
+         no instruction in the image loads (no mov.l @(disp,PC) within reach resolves to either -- checked);
+         0x002DE4 starts after 0x002D10's own literals, which are not "reached" for the same reason.
+       * Nothing refers to either address: no aligned or unaligned long of the value, no bsr / bra from reached
+         code (re-checked here; rtos_core_trace.txt conclusion 27 found the same and lists both in full).
+       * A rule that would seed them -- "also accept a 4-aligned candidate behind one or two unclaimed
+         aligned longs that follow a loaded literal" -- finds exactly these two in this ROM and nothing else
+         (the summary key `unreferenced_not_seeded` is that rule run as a report).
+       * They were not added because scripts/trace/emu_rtos_core.py asserts they are outside the code map,
+         and because it moves the denominator (5,097 functions, 286,375 instructions) that every batch
+         figure is quoted against.  OWNER'S CALL; it is a small change to the adjacency test in
+         seed_orphans(), and emu_rtos_core.py's two "not in the code map" assertions would have to follow.
+
+THE 45 PAIRS  (the last instruction of the lower function, then the first of the upper entry)
+---- prefix: 19 pairs ----
+; lower function 0x003944 (4 instructions) falls into 0x00394C (106 instructions, census evidence call, callers 0x0038F4, 0x085500)
+00394A: 8BF8  bf 0x00393E
+00394C: 2F26  mov.l r2,@-r15
+; lower function 0x0056EC (4 instructions) falls into 0x0056F4 (33 instructions, census evidence call, callers 0x00E3B2)
+0056F2: 2121  mov.w r2,@r1
+0056F4: 2FE6  mov.l r14,@-r15
+; lower function 0x005790 (4 instructions) falls into 0x005798 (33 instructions, census evidence call, callers 0x00E54E)
+005796: 2121  mov.w r2,@r1
+005798: 2FE6  mov.l r14,@-r15
+; lower function 0x005834 (6 instructions) falls into 0x005840 (96 instructions, census evidence call, callers 0x00E448)
+00583E: 8141  mov.w r0,@(2,r4)
+005840: 2FE6  mov.l r14,@-r15
+; lower function 0x005978 (4 instructions) falls into 0x005980 (32 instructions, census evidence call, callers 0x00E576)
+00597E: 2121  mov.w r2,@r1
+005980: 2FE6  mov.l r14,@-r15
+; lower function 0x005A18 (4 instructions) falls into 0x005A20 (33 instructions, census evidence call, callers 0x00E3B2)
+005A1E: 2121  mov.w r2,@r1
+005A20: 4F22  sts.l pr,@-r15
+; lower function 0x006584 (4 instructions) falls into 0x00658C (32 instructions, census evidence call, callers 0x00E576)
+00658A: 2121  mov.w r2,@r1
+00658C: 2FE6  mov.l r14,@-r15
+; lower function 0x008124 (4 instructions) falls into 0x00812C (34 instructions, census evidence call, callers 0x00E55C)
+00812A: 2121  mov.w r2,@r1
+00812C: 2FE6  mov.l r14,@-r15
+; lower function 0x0081C0 (4 instructions) falls into 0x0081C8 (33 instructions, census evidence call, callers 0x00E576)
+0081C6: 2121  mov.w r2,@r1
+0081C8: 2FE6  mov.l r14,@-r15
+; lower function 0x00A594 (4 instructions) falls into 0x00A59C (33 instructions, census evidence call, callers 0x00E2FC)
+00A59A: 2121  mov.w r2,@r1
+00A59C: 2FE6  mov.l r14,@-r15
+; lower function 0x00ACF4 (4 instructions) falls into 0x00ACFC (55 instructions, census evidence call, callers 0x00E55C)
+00ACFA: 2121  mov.w r2,@r1
+00ACFC: 2FE6  mov.l r14,@-r15
+; lower function 0x00D4EC (8 instructions) falls into 0x00D4FC (75 instructions, census evidence call, callers 0x00E55C)
+00D4FA: 8141  mov.w r0,@(2,r4)
+00D4FC: 2FE6  mov.l r14,@-r15
+; lower function 0x00D64C (6 instructions) falls into 0x00D658 (96 instructions, census evidence call, callers 0x00E448)
+00D656: 8141  mov.w r0,@(2,r4)
+00D658: 2FE6  mov.l r14,@-r15
+; lower function 0x01FBF2 (4 instructions) falls into 0x01FBFA (23 instructions, census evidence call, callers 0x01FAFC)
+01FBF8: 4F26  lds.l @r15+,pr
+01FBFA: 4F13  stc.l gbr,@-r15
+; lower function 0x038D16 (15 instructions) falls into 0x038D34 (12 instructions, census evidence call, callers 0x038928)
+038D32: F597  fmov.s fr9,@(r0,r5)
+038D34: 4F22  sts.l pr,@-r15
+; lower function 0x0402D6 (7 instructions) falls into 0x0402E4 (24 instructions, census evidence call, callers 0x04907C)
+0402E2: F587  fmov.s fr8,@(r0,r5)
+0402E4: 4F22  sts.l pr,@-r15
+; lower function 0x042E28 (3 instructions) falls into 0x042E2E (30 instructions, census evidence call, callers 0x04907C)
+042E2C: 2261  mov.w r6,@r2
+042E2E: 4F22  sts.l pr,@-r15
+; lower function 0x0731C4 (64 instructions) falls into 0x073244 (20 instructions, census evidence call, callers 0x073164)
+073242: 6BF6  mov.l @r15+,r11
+073244: 4F13  stc.l gbr,@-r15
+; lower function 0x074C7E (118 instructions) falls into 0x074E30 (169 instructions, census evidence call, callers 0x074C4C)
+074E2E: 68F6  mov.l @r15+,r8
+074E30: 2FD6  mov.l r13,@-r15
+---- twice: 19 pairs ----
+; lower function 0x06E864 (9 instructions) falls into 0x06E876 (53 instructions, census evidence call, callers 0x06E864)
+06E874: 4F26  lds.l @r15+,pr
+06E876: 2FE6  mov.l r14,@-r15
+; lower function 0x06EBAE (8 instructions) falls into 0x06EBBE (72 instructions, census evidence call, callers 0x06EBAE)
+06EBBC: 4F26  lds.l @r15+,pr
+06EBBE: 2FD6  mov.l r13,@-r15
+; lower function 0x06EC4E (11 instructions) falls into 0x06EC64 (77 instructions, census evidence call, callers 0x06EC4E)
+06EC62: 4F26  lds.l @r15+,pr
+06EC64: 2FE6  mov.l r14,@-r15
+; lower function 0x06ED56 (7 instructions) falls into 0x06ED64 (49 instructions, census evidence call, callers 0x06ED56)
+06ED62: 4F26  lds.l @r15+,pr
+06ED64: 2FD6  mov.l r13,@-r15
+; lower function 0x06F26A (26 instructions) falls into 0x06F29E (66 instructions, census evidence call, callers 0x06F26A)
+06F29C: 6EF6  mov.l @r15+,r14
+06F29E: 2FB6  mov.l r11,@-r15
+; lower function 0x06F322 (26 instructions) falls into 0x06F356 (64 instructions, census evidence call, callers 0x06F322)
+06F354: 6EF6  mov.l @r15+,r14
+06F356: 2FB6  mov.l r11,@-r15
+; lower function 0x08DC80 (9 instructions) falls into 0x08DC92 (41 instructions, census evidence call, callers 0x08DC80)
+08DC90: 4F26  lds.l @r15+,pr
+08DC92: 2FE6  mov.l r14,@-r15
+; lower function 0x08DCE4 (7 instructions) falls into 0x08DCF2 (20 instructions, census evidence call, callers 0x08DCE4)
+08DCF0: 4F26  lds.l @r15+,pr
+08DCF2: 6153  mov r5,r1
+; lower function 0x08DD1A (7 instructions) falls into 0x08DD28 (20 instructions, census evidence call, callers 0x08DD1A)
+08DD26: 4F26  lds.l @r15+,pr
+08DD28: 6153  mov r5,r1
+; lower function 0x08E13C (6 instructions) falls into 0x08E148 (46 instructions, census evidence call, callers 0x08E13C)
+08E146: 4F26  lds.l @r15+,pr
+08E148: 2FE6  mov.l r14,@-r15
+; lower function 0x08E1F6 (6 instructions) falls into 0x08E202 (39 instructions, census evidence call, callers 0x08E1F6)
+08E200: 4F26  lds.l @r15+,pr
+08E202: 2FE6  mov.l r14,@-r15
+; lower function 0x08E2DE (15 instructions) falls into 0x08E2FC (37 instructions, census evidence call, callers 0x08E2DE)
+08E2FA: 4F26  lds.l @r15+,pr
+08E2FC: 2FE6  mov.l r14,@-r15
+; lower function 0x08E346 (15 instructions) falls into 0x08E364 (37 instructions, census evidence call, callers 0x08E346)
+08E362: 4F26  lds.l @r15+,pr
+08E364: 2FE6  mov.l r14,@-r15
+; lower function 0x0900D2 (66 instructions) falls into 0x090156 (98 instructions, census evidence call, callers 0x0900D2)
+090154: 6EF6  mov.l @r15+,r14
+090156: 2FE6  mov.l r14,@-r15
+; lower function 0x09021A (44 instructions) falls into 0x090272 (54 instructions, census evidence call, callers 0x09021A)
+090270: 6EF6  mov.l @r15+,r14
+090272: 2FE6  mov.l r14,@-r15
+; lower function 0x090E8A (52 instructions) falls into 0x090EF2 (80 instructions, census evidence call, callers 0x090E8A)
+090EF0: 6DF6  mov.l @r15+,r13
+090EF2: 2FC6  mov.l r12,@-r15
+; lower function 0x090F92 (6 instructions) falls into 0x090F9E (45 instructions, census evidence call, callers 0x090F92)
+090F9C: 4F26  lds.l @r15+,pr
+090F9E: 2FE6  mov.l r14,@-r15
+; lower function 0x090FFC (6 instructions) falls into 0x091008 (41 instructions, census evidence call, callers 0x090FFC)
+091006: 4F26  lds.l @r15+,pr
+091008: 2FE6  mov.l r14,@-r15
+; lower function 0x09111A (7 instructions) falls into 0x091128 (23 instructions, census evidence call, callers 0x09111A)
+091126: 4F26  lds.l @r15+,pr
+091128: 655C  extu.b r5,r5
+---- tail: 7 pairs ----
+; lower function 0x082AA4 (13 instructions) falls into 0x082ABE (9 instructions, census evidence tailbra, callers 0x082A9C)
+082ABC: 4F26  lds.l @r15+,pr
+082ABE: E000  mov #0,r0
+; lower function 0x083A18 (14 instructions) falls into 0x083A34 (10 instructions, census evidence tailbra, callers 0x0839F8)
+083A32: 4F26  lds.l @r15+,pr
+083A34: E000  mov #0,r0
+; lower function 0x091AA4 (2263 instructions) falls into 0x092E2C (119 instructions, census evidence tailjmp, callers 0x091AA4)
+092E2A: C07A  mov.b r0,@(122,gbr)
+092E2C: E030  mov #48,r0
+; lower function 0x092F1A (2383 instructions) falls into 0x0942B4 (87 instructions, census evidence tailjmp, callers 0x092F1A)
+0942B2: 7F04  add #4,r15
+0942B4: 84F4  mov.b @(4,r15),r0
+; lower function 0x0942B4 (87 instructions) falls into 0x094362 (22 instructions, census evidence tailjmp, callers 0x092F1A)
+094360: C215  mov.l r0,@(84,gbr)
+094362: 60F0  mov.b @r15,r0
+; lower function 0x0A98C4 (10 instructions) falls into 0x0A98D8 (21 instructions, census evidence tailbra, callers 0x0A9D78)
+0A98D6: 8B0D  bf 0x0A98F4
+0A98D8: D49B  mov.l @(0x0A9B48),r4
+; lower function 0x0A9A96 (21 instructions) falls into 0x0A9AC0 (18 instructions, census evidence tailbra, callers 0x0A9F5C)
+0A9ABE: D635  mov.l @(0x0A9B94),r6
+0A9AC0: 6060  mov.b @r6,r0

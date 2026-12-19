@@ -7913,3 +7913,70 @@ and the constants table), `maf_scaling_raw.txt` (sections 7 and 8, comments only
 `task10_analysis.txt` (a note: the "FMAC interpolation via 0xBEA6C" calls are the seed entries). Not swept:
 `task_scheduler_analysis.txt:185` ("injection timing struct" for `0x00A59C`) and the auto-comment
 `fuel_pump_raw.txt:4413`.
+
+---
+
+## 140. `0xFFFF4144` and `0xFFFF6350` are one coolant value, but `[6350]` reads 70.0 on a sensor fault and — once the engine has been at 70 °C in a run — whenever the sensor reads lower; `[6354]`, `[6358]`, `[635C]` are latched copies — **answers open-holes #11 thread 3; extends `idle_speed_trace.txt` on `0x01F6E0`; SINGLE READER, 2026-12-19**
+
+`coolant_cells_trace.txt` (166 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_coolant_cells.py` (88,840 checks, exit 0). The code is byte-identical in stock, 20.19c and 20.19e.
+
+**Status: one reader plus emulation; no second reader. No label, definition or generated map was changed.**
+
+* **One quantity.** `0x00658C` writes `[4144]` (the coolant record of the lagged ADC word, item 139) and, in the same
+  event-9 pass, `0x04A420` calls `0x01F6E0` first, which stores it in `[6350]`. Every 128 ticks; no extra filter and
+  no delay between the two (order emulated).
+* **Two substitutes, both 70.0, both only in `[6350]`:**
+  1. byte `[9705]` non-zero — the coolant-sensor DTC flag of item 138;
+  2. a **warm latch**: byte `[6361]` is set by the first reading ≥ 70.0 taken while byte `[65F6]` == 0 and cleared
+     only while `[65F6]` != 0 (`[65F6]` = "engine stopped", item 124). While it is set, a reading below 70.0 is
+     stored as 70.0, unless byte `[65C0]` == 1, `[65F6]` == 1 or bit 7 of byte `[61F4]` is set.
+* **So a logged coolant value below 70 °C late in a run is not what the tables see.** The logger reads `[4144]`
+  (item 107); the timing, fuel, boost, idle and AVCS tables read `[6350]` (204 literal references, 134 table records
+  with a "Coolant Temperature" axis) and get 70.0. Before 70 °C is first reached the two are equal. On a healthy
+  thermostat this should not show while driving; it would on a stuck-open thermostat or a long cold descent.
+* **`[6354]` is a latched copy, not a running value** (as `idle_speed_trace.txt` said): written at init and at each
+  0 → 1 step of byte `[65C2]`, 70.0 if the fault flag is set then. New here: `[6358]` is latched at the same step
+  unless byte `[72A1]` == 3; `[635C]` takes the sensor value at that step unless `[72A1]` == 3, with no fault
+  substitute; and on a 1 → 0 step of byte `[65BD]` the value (or 70.0) goes to the kept-RAM record `0xFFFF217C`.
+  `[8E38]` (special-exit gate, item 111) is latched on the same `[65C2]` step.
+* Stores to `[6350]`: `01F7C2`, `01F7CC` and the init stub's `01F88E`; `find_writers.py` finds the same three.
+
+Not established: what `[65C0]`, `[65C2]`, `[65BD]`, `[72A1]` and bit 7 of `[61F4]` are (`base_timing_trace.txt` reads
+`[65C0]` == 0 as the "In-Gear" branch); ten further occurrences of the word `0xFFFF4144` beside undecoded code at
+`0x08E61C`..`0x0BF69C`; whether the floor is ever met on the car. **To see it: log float `0xFFFF6350` beside the
+logged coolant value and byte `0xFFFF6361`.**
+
+---
+
+## 141. The census's fall-through entries: 45, not 30, and 41 of them are real second entries; `0x002D10` / `0x002DE4` stay outside the census by decision — **CORRECTS the "30 fall-through targets" of item 107 and open-holes #11 thread 5; census tool and map changed (fields added, partition unchanged); SINGLE READER, 2026-12-19**
+
+`census_fallthrough_note.txt` (90 instruction lines, verifier 0 mismatches) and `scripts/mapping/census_fallthrough.py`
+(10,219 checks, exit 0; it re-derives every pair from bytes and tests the census fields against that).
+
+**Status: mechanical, one reader. No function was decoded. No label or definition changed.**
+
+* **"30" is stale.** It was item 107's count of entries the code above falls into *and nothing calls*. Item 119's
+  census fix rejected the false `ptr` seeds among them; the same rule gives **4** on today's census
+  (`0x082ABE`, `0x083A34`, `0x0A98D8`, `0x0A9AC0`, all `tailbra`: shared tails another function branches into).
+* **Counting every entry the function above runs into, there are 45**, and none is a wrong entry:
+  19 *prefix* pairs (the upper entry is also called from elsewhere; the lower function ends by running it — nine are
+  the start-up seeds of the sensor channels of item 139), 19 *twice* pairs (the lower function calls the upper entry
+  and then falls into it with a second argument set), and 7 *tail* pairs (the 4 above plus 3 long-jump targets inside
+  the giants `0x091AA4` and `0x092F1A`).
+* **What the partition hides, now recorded:** each census row carries `fallen_into_from`, the row above `falls_into`,
+  and `fn_dump.py` prints both in its header. `callers` never included the function above (`0x00658C` showed one
+  caller and has two ways in). A lower function's size stops at the boundary: **the giants `0x091AA4` and `0x092F1A`
+  are 2,382 and 2,492 instructions**, not 2,263 and 2,383.
+* **`0x002D10` (92 instructions) and `0x002DE4` (109)** — unreferenced, listed in `rtos_core_trace.txt` — are skipped
+  by the orphan pass because `0x002D10` sits behind two pool longs (`0x002D08`, `0x002D0C`) that no instruction
+  loads, and `0x002DE4` behind `0x002D10`'s own literals. A rule that accepts that case finds exactly these two and
+  nothing else in the ROM (reported as `unreferenced_not_seeded` in the census summary). **They were not added:**
+  `emu_rtos_core.py` asserts they are outside the code map, and adding them moves the denominator to 5,097 functions /
+  286,375 instructions. Owner's call.
+* **The census map was regenerated** (`disassembly/maps/function_census.json`): same 5,095 entries, extents, evidence
+  and callers; the new fields; and the analysis added by items 136–140 (analysed 74,503 → 76,328 instructions,
+  26.0 % → 26.7 %; functions ≥ 90 % analysed 1,270 → 1,289; never touched 3,493 → 3,473).
+* **Found stale on the way, not fixed:** `scripts/trace/emu_helpers_interp.py` stops at its "E9 continuations"
+  assertion (it expects `0x020000` to be a census entry; item 119 removed it). Same class as the stale scripts
+  listed in `docs/exploration/SESSION_2026-12-18.md`.

@@ -38,6 +38,10 @@ functions partly listed     198
 functions never touched   3,493      (3,754 after batch 5; 4,797 before batch 1, old census)
 ```
 
+Re-measured 2026-12-19 after the single-reader items 136-141 (no batch): 81,083 listed (28.3%), 76,328
+analysed (26.7%); 1,423 functions >= 90% listed, 1,289 >= 90% analysed, 199 partly, 3,473 never touched.
+45 entries are run into by the function above (`fallen_into_from` / `falls_into` in the census rows, item 141).
+
 **"Listed" is not "decoded".** Until item 108 every figure here, and the `[DECODED]`
 tag, counted the `*_raw.txt` files: byte-correct listing dumps with no contracts (and
 their headers still say "SH-2" and carry old guessed names). The census now reports

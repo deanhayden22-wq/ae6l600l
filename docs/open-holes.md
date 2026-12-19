@@ -506,7 +506,8 @@ traced.
 
 `docs/analysis-plan.md` Part 1 is the plan; `disassembly/maps/function_census.json`
 the denominator (5,095 functions since item 119; after batch 6, 26.0% of code analysed and 27.7%
-listed — raw dumps are not analysis, item 108 — and 3,493 functions untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
+listed — raw dumps are not analysis, item 108 — and 3,493 functions untouched; re-measured 2026-12-19 after
+items 136-141: 26.7% analysed, 28.3% listed, 3,473 untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
 core, the diagnostic tables, hole #9 and `0x042506`; batch 2 (item 108) the
 launch-patch closure, hole #9's identity, five tuned-region functions and the
 1,278 classified small functions; batch 3 (items 111-113) logged AFC's controller, the
@@ -526,15 +527,21 @@ Threads worth a trace of their own, in order:
    (corrections item 139, single reader):** all 11 call sites decoded and run. Manifold pressure, battery
    voltage and `[4108]` pass k = 256, which is no filter at all; the temperatures have a 0.45 s time
    constant; the three files are corrected.
-3. `0xFFFF4144` vs `0xFFFF6350`: the logged ECT is the first; the project's ECT
-   identity is the second. Are they one quantity?
+3. ~~`0xFFFF4144` vs `0xFFFF6350`: are they one quantity?~~ — **answered 2026-12-19 (corrections item 140,
+   single reader):** yes — `0x01F6E0` copies the first into the second in the same 128-tick pass — except that
+   `[6350]` reads 70.0 on a coolant-sensor fault and, once the engine has been at 70 °C in a run, whenever the
+   sensor reads lower. `[6354]` / `[6358]` / `[635C]` are copies latched at a 0 → 1 step of `[65C2]`.
+   **Left: a log** of float `0xFFFF6350` beside logged coolant and byte `0xFFFF6361`.
 4. ~~**The FPU rounding mode after init.**~~ — **settled 2026-11-27 (corrections item
    110):** the SH7058 hardware manual's FPU feature list says it supports round to zero
    only ("subset of IEEE standard"), so FPSCR = 0 at `05873E` cannot select
    round-to-nearest; the emulator's round-toward-zero holds for all running code. Not
    read: the manual's FPSCR bit table (what the RM field does when written 00).
-5. The 30 census entries that are fall-through targets (function splits), and the
-   dead function `0x002D10` the orphan pass does not seed.
+5. ~~The 30 census entries that are fall-through targets, and the dead function `0x002D10`~~ — **done
+   2026-12-19 (corrections item 141, single reader):** 45 entries are run into by the function above (19
+   prefixes, 19 call-then-fall "twice" pairs, 7 shared tails / long-jump targets); the census rows now say so
+   (`fallen_into_from` / `falls_into`). `0x002D10` and `0x002DE4` are reported in the census summary but
+   **not seeded — owner's call** (it moves the denominator and one audited script asserts their absence).
 
 ---
 
