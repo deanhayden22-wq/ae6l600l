@@ -8169,3 +8169,42 @@ No label was changed.**
    trace).
 4. A status bit that was set before its record was switched off; what clears the kept array besides a "pass".
 5. What each monitor number is, beyond the callers named in the trace's table.
+
+## 147. The monitor gate bytes `0xFFFFAE08`–`0xFFFFAE0E` are a chain of plain conditions rewritten every 32 ticks; `[AE09]` — which the cam monitors and the boost duty monitor need — is "key on, no test mode, 2 s after a code clear, battery ≥ 10.9 V" — **NEW; settles "who writes `[AE08]` / `[AE09]`" of `boost_control_trace.txt` (item 126) and of items 143–145; second part of batch 7 cluster 3; SINGLE READER, 2026-12-19**
+
+`monitor_gate_bytes_trace.txt` (170 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_monitor_gate_bytes.py` (50,076 checks, exit 0, about 10 s; all 170 instructions executed).
+
+**Status: one reader plus emulation; no second reader, no audit. Changed besides the new files: pointer notes in the
+three cam-monitor traces and (marked as added, outside its audit) in `boost_control_trace.txt`; `docs/avcs.md`.**
+
+* The 32-tick task `0x049CF0` calls `0x09EED8` (six small functions, interrupts masked) and `0x09E1CA` → `0x0A6122`:
+
+  | byte | is 1 when |
+  |---|---|
+  | `[AE08]` | byte `[8E98]` == 0 (key-off state, cited) and byte `[AE10]` == 0 and byte `[8F24]` ≠ 1 (test mode, cited) |
+  | `[AE09]` | `[AE08]` and battery `[4130]` not below 10.9 |
+  | `[AE0A]` | `[AE09]` and barometric pressure `[6898]` not below `0x0D88F8` = 563.0 |
+  | `[AE0B]` | `[AE0A]` and `[637C]` not below `0x0D88FC` = 9.6 |
+  | `[AE0C]` | `[AE09]` and `[682C]` not below `0x0D8900` = −7.0 |
+  | `[AE0D]` | `[AE08]` and byte `[7D18]` == 0 |
+  | `[AE0E]` | battery not below 10.9 (no chain) |
+
+  No hysteresis and no count: a value on the limit passes, one below fails on that pass.
+* **`[AE10]` is a hold after a code clear.** Only the service-0x04 handler `0x098FE4` loads it (byte `0x0D88A0` = 63)
+  and zeroes the gates; `0x0A603A` steps it down once a pass. Every monitor behind these bytes stands still for 63
+  passes (2.0 s) after a "clear codes" and resumes on the 64th; after a reset there is no hold (both run on the ROM).
+* **So the cam monitors' and the boost duty monitor's `[AE09]` == 1 is nothing a tune touches**, and on a running
+  car with a healthy battery it is 1. With item 146 every enabling condition of the three cam monitors is now read.
+* Readers: seven getters at `0x0584BE + 10·i` (43, 59, 6, 2, 0, 0, 9 callers) and one direct reader of `[AE08]`,
+  `0x0A8D14`. `[AE0C]` and `[AE0D]` have no reader found.
+* Thresholds, delay and code are the same in stock, 20.19c and 20.19e; no definition names them.
+
+### Not established
+
+1. What `[637C]` and `[682C]` are (a fuel level and a temperature would fit their axis spans), and byte `[7D18]`.
+2. What `0x0A8D14` gates on `[AE08]`; byte `[AE0F]` and its writer `0x09DEAC`.
+3. **Byte `[97F9]`**, the last open input of the boost duty monitor. Read, not emulated in this item: `0x072F5E`
+   (task 9, through `0x072F54`) stores seventeen results of `0x00C9E8(chip, channel)` into `[97F1]`..`[9801]`, and
+   `[97F9]` = `0x00C9E8(1, 4)`. `find_writers.py` missed that store. About 280 instructions with the routines that
+   read the bytes back (`0x073006` / `0x07307E`); that is what is left of cluster 3.

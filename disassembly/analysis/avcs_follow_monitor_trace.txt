@@ -885,7 +885,8 @@ NOT ESTABLISHED
      one of ten DTC records is set -- the cam sensors (P0340, P0345, P0341, P0346), the four solenoid-circuit
      codes (P2088, P2089, P2092, P2093), P0366, P0391.  It is a fault inhibit, not a switch.  (Was: "what the
      enable list says for monitor 75, and so whether this monitor runs on the car at all".)
-  2. What sets byte [AE09].
+  2. SETTLED 2026-12-19 (item 147, monitor_gate_bytes_trace.txt): byte [AE09] is rewritten every 32 ticks as
+     "key on, not in scan-tool test mode, more than 2 s after a code clear, battery not below 10.9 V".
   3. 0x058318 and the six kept cells per channel it is handed.
   4. DONE 2026-12-19: the second entry 0x090942 (item 146, monitor_inhibit_list_trace.txt) and the other two
      families (items 144, 145).  CORRECTED there: this line gave 0x090942's caller as 0x0729DC and put 0x090FFC /

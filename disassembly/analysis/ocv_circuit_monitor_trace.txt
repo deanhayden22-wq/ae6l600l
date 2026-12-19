@@ -502,8 +502,9 @@ COMPARISON WITH EXISTING CLAIMS (made after the decode)
   C2  Label call_07267E_then_0727F0 on 0x072674: a shape name, right.
 
 NOT ESTABLISHED
-  1. Byte [AE09].  (The list behind 0x0582D2 is SETTLED, item 146, monitor_inhibit_list_trace.txt: the list of
-     monitor 74 is empty, so that answer is always 1.)
+  1. SETTLED 2026-12-19.  Byte [AE09] (item 147, monitor_gate_bytes_trace.txt): key on, not in scan-tool test
+     mode, more than 2 s after a code clear, battery not below 10.9 V.  The list behind 0x0582D2 (item 146,
+     monitor_inhibit_list_trace.txt): the list of monitor 74 is empty, so that answer is always 1.
   2. The units of the three current values: the ROM only compares them with 0.306, 0.14 and 0.08.
 
 PROPOSED NAMES (NOT APPLIED)

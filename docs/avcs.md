@@ -165,7 +165,8 @@ Sessions queued, not yet built:
   is what would.
 - It is held off while a cam-sensor code (P0340, P0345, P0341, P0346) or a solenoid-circuit code (P2088, P2089,
   P2092, P2093) is stored: that is all the "enable list" `0x0582D2(75)` is (item 146,
-  `monitor_inhibit_list_trace.txt`). What sets its other condition, byte `0xFFFFAE09`, is still open. To see the
+  `monitor_inhibit_list_trace.txt`). Its other condition, byte `0xFFFFAE09`, is no more than: key on, not in scan-tool test mode, more than 2 s after
+  a code clear, battery at 10.9 V or more (item 147, `monitor_gate_bytes_trace.txt`). To see the
   margin, log floats `0xFFFF91A4` / `0xFFFF91A8` (error) beside the targets `0xFFFF9244` / `0xFFFF9248`.
 - The four solenoid circuit codes (P2088 / P2089 / P2092 / P2093, `0x072674`, item 144) are electrical only: full
   duty with no current, or no duty with current, for 2 s. They read no target, position or map.
@@ -189,6 +190,6 @@ Sessions queued, not yet built:
 - SSM setting 0x2A3 = 90 marks the reference as not learned and blocks learning while held; the 17..55° half still
   judges (`ssm-writable-settings.md`).
 - No stored code holds it off: its list in `0x0582D2` (monitor 76) is empty, as is the circuit monitors' (74)
-  (item 146). What sets byte `0xFFFFAE09`, which all three cam monitors need, is still open.
+  (item 146). Byte `0xFFFFAE09`, which all three cam monitors need, is the general gate described above (item 147).
 - Beside the monitors the ECU keeps an in-use ratio for the P0011 / P0021 monitor (verdicts reached over qualifying
   runs, kept words `0xFFFF30DC` / `0xFFFF30E0` and `0xFFFF310C` / `0xFFFF3110`). Bookkeeping only (item 146).

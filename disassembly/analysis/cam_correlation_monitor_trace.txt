@@ -1141,9 +1141,11 @@ COMPARISON WITH EXISTING CLAIMS (made after the decode)
 
 NOT ESTABLISHED
   1. What cell [91AC] / [91B0] is, and so what angle the reference physically is.
-  2. Byte [AE09], bytes [65BD] [65BF] [65C0] and word [67EE].  base_timing_trace.txt reads [65C0] == 0 as "in
-     gear"; none of the others has a decoded writer cited here.  (The list behind 0x0582D2 is SETTLED, item
-     146, monitor_inhibit_list_trace.txt: the list of monitor 76 is empty, so that answer is always 1.)  ([9124] is the control's idle base-learning state, avcs_target_trace.txt ANSWER 2d; [8F15]
+  2. Bytes [65BD] [65BF] [65C0] and word [67EE].  base_timing_trace.txt reads [65C0] == 0 as "in gear"; none
+     of the others has a decoded writer cited here.  (SETTLED 2026-12-19: byte [AE09], item 147,
+     monitor_gate_bytes_trace.txt -- key on, not in scan-tool test mode, more than 2 s after a code clear,
+     battery not below 10.9 V; and the list behind 0x0582D2, item 146, monitor_inhibit_list_trace.txt -- the
+     list of monitor 76 is empty, so that answer is always 1.)  ([9124] is the control's idle base-learning state, avcs_target_trace.txt ANSWER 2d; [8F15]
      is SSM setting 0x2A3, C4.)
   3. The other writers of the kept cells: 0x06E834 / 0x06E844 / 0x06E854 (callers 0x02E81E) and the checker
      0x06E7F6 (callers 0x02EA98, 0x06E784).  Read, not emulated: 0x06E760 writes pair(0), pair(0) and the byte

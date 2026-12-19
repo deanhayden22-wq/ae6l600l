@@ -2337,6 +2337,9 @@ CONTRACT
   not 0xFF / 0xA5) and byte [AE08] == 1 and 0x0582D2(71) == 1: TAIL 0x09ED90(57) when byte [7CE8] == 1, else
   TAIL 0x09EDEC(57).  0x0582D2(71) is 1 unless a status bit of a record of list 71 (= records 55, 56) is set
   (emu K; 0x0582D2 / 0x0A6728 themselves are not listed here).
+  (ADDED 2026-12-19 by a single reader, not part of the audit: bytes [AE08] / [AE09] are decoded in
+  monitor_gate_bytes_trace.txt, item 147, and 0x0582D2 with its lists in monitor_inhibit_list_trace.txt, item
+  146; a lead on the writer of [97F9] is NOT ESTABLISHED 4 of the first.)
   NOT ESTABLISHED: what byte [97F9] is (no writer found -- a lower bound; its values 1 / 2 / 3 select the two
   monitors), who writes bytes [AE08] / [AE09], whether the definitions' names for records 55 / 56 / 57 (P0245 /
   P0246 / P0244, H) describe these monitors, and whether the path to 04973C is taken on the car.

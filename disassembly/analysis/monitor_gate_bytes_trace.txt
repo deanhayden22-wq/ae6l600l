@@ -1,0 +1,340 @@
+================================================================================
+THE MONITOR GATE BYTES [AE08] .. [AE0E]: 0x09EED8 AND ITS SIX CALLEES, 0x09E1CA / 0x0A6122, AND THEIR LOADERS
+(batch 7, cluster 3: "the writers of [AE08]" -- and of [AE09], which the three cam monitors of cluster 2 need)
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO second reader and NO audit.
+         Listings are fn_dump.py output with notes after "|" (or ";").
+         scripts/trace/emu_monitor_gate_bytes.py (50,076 checks, exit 0, about 10 s): a Python transcription
+         against the ROM from random and targeted RAM, every byte written compared, plus scenarios.  All 170
+         instructions executed.
+         Code, the three calibration floats and the delay byte are identical in stock, 20.19c and 20.19e.  No
+         definition names any of them.
+         Cited, not re-derived: the identities of the input cells (each with its source below); 0x098FE4 as the
+         service-0x04 ("clear codes") handler and its calls of the two loaders (flags_415C_36BE_trace.txt PART B);
+         0x049CF0 as the 32-tick task (startup_order_trace.txt).
+
+ANSWER
+  1. SEVEN BYTES, REWRITTEN EVERY 32 TICKS.  The 32-tick task 0x049CF0 calls 0x09EED8, which runs six small
+     functions with interrupts masked, and 0x09E1CA -> 0x0A6122.  Each byte is 1 or 0:
+       [AE08] = byte [8E98] == 0  and  byte [AE10] == 0  and  byte [8F24] != 1
+       [AE09] = [AE08]  and  battery voltage [4130] not below 10.9
+       [AE0A] = [AE09]  and  barometric pressure [6898] not below [0D88F8] = 563.0
+       [AE0B] = [AE0A]  and  [637C] not below [0D88FC] = 9.6
+       [AE0C] = [AE09]  and  [682C] not below [0D8900] = -7.0
+       [AE0D] = [AE08]  and  byte [7D18] == 0
+       [AE0E] = battery voltage not below 10.9                         (on its own, no chain)
+     (Each link reads the latch copy [AF55] .. [AF5A] written just before it; the copies equal the bytes.)
+     There is no hysteresis and no count on any of them: a value on the limit passes, one below it fails on
+     the same pass.
+  2. WHAT [AE08] WAITS FOR.  [8E98] is the key-off state byte (tipin_gate_trace.txt:139; its writer 0x05AB44 is
+     named in idle_speed_trace.txt), [8F24] == 1 is the scan-tool test mode (docs/ssm-writable-settings.md), and
+     [AE10] is a count that 0x0A603A steps down by one a pass.  The count is loaded with byte [0D88A0] = 63 --
+     and the six gates zeroed -- only by the service-0x04 handler 0x098FE4.  So: after a "clear codes" every
+     monitor that reads these bytes stands still for 63 passes (2.0 s) and resumes on the 64th; after a reset
+     the count is 0 and the gates open on the first pass (both run on the ROM).
+  3. FOR THE CAM MONITORS (items 143, 144, 145) AND BOOST (item 126).  Their condition "byte [AE09] == 1" is:
+     key on, not in test mode, not within 2 s of a code clear, battery at 10.9 V or more.  Nothing in it is
+     tuned or tunable short of the 10.9 literal.  The boost-cut report 0x08DBC0 reads [AE08], the same without
+     the voltage test.  With item 146 (the lists) the cam monitors' enabling conditions are now all read; what
+     is left of cluster 3 is byte [97F9] (NOT ESTABLISHED 4).
+  4. WHO READS THEM.  Seven getters of one shape at 0x0584BE + 10 i ("byte == 1"): 43 callers for [AE08], 59
+     for [AE09], 6 for [AE0A], 2 for [AE0B], none for [AE0C] and [AE0D], 9 for [AE0E] (census).  One more
+     function reads [AE08] itself: 0x0A8D14 runs 0x0A8D30, 0x0A8F22 and 0x0A8FAA only while it is 1 (not
+     decoded).  Those are all the literal references to the seven bytes; the next byte of the row, [AE0F] (8
+     callers of its getter), is written elsewhere, by 0x09DEAC, and is not part of this.
+  5. THE THRESHOLDS ARE OFF-TABLE CALIBRATION.  0x0D88F8 = 563.0 (by the size of the cell's axes elsewhere, mmHg:
+     75 kPa, about 2,400 m), 0x0D88FC = 9.6, 0x0D8900 = -7.0, byte 0x0D88A0 = 63.  The same in the three bins.
+
+RAM        [AE08] .. [AE0E] the gates       [AF55] .. [AF5A] their latch copies       [AE10] the delay count
+INPUTS     byte [8E98] key-off state (cited)      byte [8F24] test mode (cited)      byte [7D18] (not identified)
+           f32 [4130] battery voltage (feeds the definition axis "Battery Volts" of Ignition Dwell, registry)
+           f32 [6898] barometric pressure (feeds four definition axes named "Atmospheric Pressure", registry)
+           f32 [637C] not identified (feeds two unnamed axes spanning 0 .. 54)
+           f32 [682C] not identified (feeds five unnamed axes spanning -30 .. 25)
+
+==== THE CALLER: 0x09EED8 (28 instructions; caller 0x049CF0, every 32 ticks) ====
+CONTRACT   mask = 0x00317C(16);  0x0A603A();  0x0A6070();  0x0A6096();  0x0A60BA();  0x0A60DE();  0x0A6102();
+           tail 0x003190(mask).
+EVIDENCE   emulated: pass B (1,500 random states, the two mask calls compared), pass C.
+LISTING
+; function 0x09EED8..0x09EF10  28 instructions  rom AE5L600L 20g rev 20.19c.bin
+09EED8: 4F22  sts.l pr,@-r15
+09EEDA: 7FFC  add #-4,r15
+09EEDC: D219  mov.l @(0x09EF44),r2          ; = 0x0000317C ROM
+09EEDE: 420B  jsr @r2                       ; -> 0x00317C | r0 = the old interrupt mask; interrupts masked to level 16
+09EEE0: E410  mov #16,r4
+09EEE2: D32F  mov.l @(0x09EFA0),r3          ; = 0x000A603A ROM
+09EEE4: 430B  jsr @r3                       ; -> 0x0A603A | G0: [AE08], and the delay count [AE10]
+09EEE6: 2F02  mov.l r0,@r15
+09EEE8: D32E  mov.l @(0x09EFA4),r3          ; = 0x000A6070 ROM
+09EEEA: 430B  jsr @r3                       ; -> 0x0A6070 | G1: [AE09]
+09EEEC: 0009  nop
+09EEEE: D32E  mov.l @(0x09EFA8),r3          ; = 0x000A6096 ROM
+09EEF0: 430B  jsr @r3                       ; -> 0x0A6096 | G2: [AE0A]
+09EEF2: 0009  nop
+09EEF4: D32D  mov.l @(0x09EFAC),r3          ; = 0x000A60BA ROM
+09EEF6: 430B  jsr @r3                       ; -> 0x0A60BA | G3: [AE0B]
+09EEF8: 0009  nop
+09EEFA: D32D  mov.l @(0x09EFB0),r3          ; = 0x000A60DE ROM
+09EEFC: 430B  jsr @r3                       ; -> 0x0A60DE | G4: [AE0C]
+09EEFE: 0009  nop
+09EF00: D32C  mov.l @(0x09EFB4),r3          ; = 0x000A6102 ROM
+09EF02: 430B  jsr @r3                       ; -> 0x0A6102 | G5: [AE0D]
+09EF04: 0009  nop
+09EF06: D213  mov.l @(0x09EF54),r2          ; = 0x00003190 ROM
+09EF08: 64F2  mov.l @r15,r4
+09EF0A: 7F04  add #4,r15
+09EF0C: 422B  jmp @r2                       ; -> 0x003190 | tail: restore the mask
+09EF0E: 4F26  lds.l @r15+,pr
+;   pool 0x09EF44: .long 0x0000317C  ROM
+;   pool 0x09EF54: .long 0x00003190  ROM
+;   pool 0x09EFA0: .long 0x000A603A  ROM
+;   pool 0x09EFA4: .long 0x000A6070  ROM
+;   pool 0x09EFA8: .long 0x000A6096  ROM
+;   pool 0x09EFAC: .long 0x000A60BA  ROM
+;   pool 0x09EFB0: .long 0x000A60DE  ROM
+;   pool 0x09EFB4: .long 0x000A6102  ROM
+
+==== [AE08] AND THE DELAY: 0x0A603A (27 instructions) ====
+CONTRACT   g = (byte [8E98] == 0 and byte [AE10] == 0 and byte [8F24] != 1);   [AF55] = g;   [AE08] = g
+           if byte [AE10] != 0:  [AE10] -= 1
+EVIDENCE   emulated: pass B (random, and all 54 combinations of the three inputs), pass C.
+LISTING
+; function 0x0A603A..0x0A6070  27 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A603A: D14D  mov.l @(0x0A6170),r1          ; = 0xFFFFAE08 RAM
+0A603C: 8418  mov.b @(8,r1),r0              ; r0 = byte [AE10]: the delay count
+0A603E: D24D  mov.l @(0x0A6174),r2          ; = 0xFFFF8E98 RAM
+0A6040: 6220  mov.b @r2,r2                  ; r2 = byte [8E98]: the key-off state
+0A6042: D54D  mov.l @(0x0A6178),r5          ; = 0xFFFF8F24 RAM
+0A6044: 6450  mov.b @r5,r4                  ; r4 = byte [8F24]: test mode
+0A6046: 2228  tst r2,r2
+0A6048: 8F06  bf/s 0x0A6058                 ; T=0 ([8E98] != 0) -> 0
+0A604A: 660C  extu.b r0,r6
+0A604C: 4615  cmp/pl r6
+0A604E: 8903  bt 0x0A6058                   ; T=1 ([AE10] > 0) -> 0
+0A6050: 604C  extu.b r4,r0
+0A6052: 8801  cmp/eq #1,r0
+0A6054: 8F01  bf/s 0x0A605A                 ; T=0 ([8F24] != 1) -> 1 (r2 from the slot)
+0A6056: E201  mov #1,r2
+0A6058: E200  mov #0,r2                     ; r2 = 0
+0A605A: D548  mov.l @(0x0A617C),r5          ; = 0xFFFFAF55 RAM
+0A605C: 2520  mov.b r2,@r5                  ; [AF55] = G0
+0A605E: 6250  mov.b @r5,r2
+0A6060: 2668  tst r6,r6
+0A6062: 8D03  bt/s 0x0A606C                 ; T=1 ([AE10] == 0) -> return
+0A6064: 2120  mov.b r2,@r1                  ; [slot] [AE08] = G0
+0A6066: 8418  mov.b @(8,r1),r0
+0A6068: 70FF  add #-1,r0
+0A606A: 8018  mov.b r0,@(8,r1)              ; [AE10] -= 1
+0A606C: 000B  rts
+0A606E: 0009  nop
+;   pool 0x0A6170: .long 0xFFFFAE08  RAM
+;   pool 0x0A6174: .long 0xFFFF8E98  RAM
+;   pool 0x0A6178: .long 0xFFFF8F24  RAM
+;   pool 0x0A617C: .long 0xFFFFAF55  RAM
+
+==== [AE09] .. [AE0C]: 0x0A6070, 0x0A6096, 0x0A60BA, 0x0A60DE (18 instructions each) ====
+CONTRACT   0x0A6070: g = (byte [AF55] == 1 and not (10.9 > f32 [4130]));        [AF56] = g;  [AE09] = g
+           0x0A6096: g = (byte [AF56] == 1 and not ([0D88F8] > f32 [6898]));    [AF57] = g;  [AE0A] = g
+           0x0A60BA: g = (byte [AF57] == 1 and not ([0D88FC] > f32 [637C]));    [AF58] = g;  [AE0B] = g
+           0x0A60DE: g = (byte [AF56] == 1 and not ([0D8900] > f32 [682C]));    [AF59] = g;  [AE0C] = g
+           The test is fcmp/gt limit, value: a value equal to the limit passes, and so does a NaN.
+EVIDENCE   emulated: pass B (1,500 random states each, values on and beside each limit, NaN and infinities),
+           pass C (10.89 V closes [AE09] and what follows it; 10.9 does not).
+LISTING
+; function 0x0A6070..0x0A6094  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A6070: D243  mov.l @(0x0A6180),r2          ; = 0xFFFF4130 RAM
+0A6072: F828  fmov.s @r2,fr8                ; fr8 = f32 [4130]: battery voltage
+0A6074: D541  mov.l @(0x0A617C),r5          ; = 0xFFFFAF55 RAM
+0A6076: 6050  mov.b @r5,r0
+0A6078: 8801  cmp/eq #1,r0
+0A607A: 8B05  bf 0x0A6088                   ; T=0 ([AF55] != 1) -> 0
+0A607C: C741  mova @(0x0A6184),r0           ; -> 0x0A6184: long 0x412E6666 f32 10.9
+0A607E: F908  fmov.s @r0,fr9
+0A6080: F985  fcmp/gt fr8,fr9               ; T = (10.9 > voltage)
+0A6082: 8901  bt 0x0A6088                   ; T=1 -> 0
+0A6084: A001  bra 0x0A608A
+0A6086: E001  mov #1,r0
+0A6088: E000  mov #0,r0
+0A608A: 8051  mov.b r0,@(1,r5)              ; [AF56] = G1
+0A608C: 8451  mov.b @(1,r5),r0
+0A608E: D63E  mov.l @(0x0A6188),r6          ; = 0xFFFFAE09 RAM
+0A6090: 000B  rts
+0A6092: 2600  mov.b r0,@r6                  ; [slot] [AE09] = G1
+;   pool 0x0A617C: .long 0xFFFFAF55  RAM
+;   pool 0x0A6180: .long 0xFFFF4130  RAM
+;   pool 0x0A6188: .long 0xFFFFAE09  RAM
+; function 0x0A6096..0x0A60BA  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A6096: D23D  mov.l @(0x0A618C),r2          ; = 0xFFFF6898 RAM
+0A6098: F828  fmov.s @r2,fr8                ; fr8 = f32 [6898]: barometric pressure
+0A609A: D53D  mov.l @(0x0A6190),r5          ; = 0xFFFFAF56 RAM
+0A609C: 6050  mov.b @r5,r0
+0A609E: 8801  cmp/eq #1,r0
+0A60A0: 8B05  bf 0x0A60AE                   ; T=0 ([AF56] != 1) -> 0
+0A60A2: D23C  mov.l @(0x0A6194),r2          ; = 0x000D88F8 CAL
+0A60A4: F928  fmov.s @r2,fr9
+0A60A6: F985  fcmp/gt fr8,fr9               ; T = ([0D88F8] = 563.0 > pressure)
+0A60A8: 8901  bt 0x0A60AE
+0A60AA: A001  bra 0x0A60B0
+0A60AC: E001  mov #1,r0
+0A60AE: E000  mov #0,r0
+0A60B0: 8051  mov.b r0,@(1,r5)              ; [AF57] = G2
+0A60B2: 8451  mov.b @(1,r5),r0
+0A60B4: D638  mov.l @(0x0A6198),r6          ; = 0xFFFFAE0A RAM
+0A60B6: 000B  rts
+0A60B8: 2600  mov.b r0,@r6                  ; [slot] [AE0A] = G2
+;   pool 0x0A618C: .long 0xFFFF6898  RAM
+;   pool 0x0A6190: .long 0xFFFFAF56  RAM
+;   pool 0x0A6194: .long 0x000D88F8  CAL
+;   pool 0x0A6198: .long 0xFFFFAE0A  RAM
+; function 0x0A60BA..0x0A60DE  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A60BA: D238  mov.l @(0x0A619C),r2          ; = 0xFFFF637C RAM
+0A60BC: F828  fmov.s @r2,fr8                ; fr8 = f32 [637C]
+0A60BE: D538  mov.l @(0x0A61A0),r5          ; = 0xFFFFAF57 RAM
+0A60C0: 6050  mov.b @r5,r0
+0A60C2: 8801  cmp/eq #1,r0
+0A60C4: 8B05  bf 0x0A60D2                   ; T=0 ([AF57] != 1) -> 0
+0A60C6: D237  mov.l @(0x0A61A4),r2          ; = 0x000D88FC CAL
+0A60C8: F928  fmov.s @r2,fr9
+0A60CA: F985  fcmp/gt fr8,fr9               ; T = ([0D88FC] = 9.6 > [637C])
+0A60CC: 8901  bt 0x0A60D2
+0A60CE: A001  bra 0x0A60D4
+0A60D0: E001  mov #1,r0
+0A60D2: E000  mov #0,r0
+0A60D4: 8051  mov.b r0,@(1,r5)              ; [AF58] = G3
+0A60D6: 8451  mov.b @(1,r5),r0
+0A60D8: D633  mov.l @(0x0A61A8),r6          ; = 0xFFFFAE0B RAM
+0A60DA: 000B  rts
+0A60DC: 2600  mov.b r0,@r6                  ; [slot] [AE0B] = G3
+;   pool 0x0A619C: .long 0xFFFF637C  RAM
+;   pool 0x0A61A0: .long 0xFFFFAF57  RAM
+;   pool 0x0A61A4: .long 0x000D88FC  CAL
+;   pool 0x0A61A8: .long 0xFFFFAE0B  RAM
+; function 0x0A60DE..0x0A6102  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A60DE: D233  mov.l @(0x0A61AC),r2          ; = 0xFFFF682C RAM
+0A60E0: F828  fmov.s @r2,fr8                ; fr8 = f32 [682C]
+0A60E2: D52B  mov.l @(0x0A6190),r5          ; = 0xFFFFAF56 RAM
+0A60E4: 6050  mov.b @r5,r0
+0A60E6: 8801  cmp/eq #1,r0
+0A60E8: 8B05  bf 0x0A60F6                   ; T=0 ([AF56] != 1) -> 0
+0A60EA: D231  mov.l @(0x0A61B0),r2          ; = 0x000D8900 CAL
+0A60EC: F928  fmov.s @r2,fr9
+0A60EE: F985  fcmp/gt fr8,fr9               ; T = ([0D8900] = -7.0 > [682C])
+0A60F0: 8901  bt 0x0A60F6
+0A60F2: A001  bra 0x0A60F8
+0A60F4: E001  mov #1,r0
+0A60F6: E000  mov #0,r0
+0A60F8: 8053  mov.b r0,@(3,r5)              ; [AF59] = G4
+0A60FA: 8453  mov.b @(3,r5),r0
+0A60FC: D62D  mov.l @(0x0A61B4),r6          ; = 0xFFFFAE0C RAM
+0A60FE: 000B  rts
+0A6100: 2600  mov.b r0,@r6                  ; [slot] [AE0C] = G4
+;   pool 0x0A6190: .long 0xFFFFAF56  RAM
+;   pool 0x0A61AC: .long 0xFFFF682C  RAM
+;   pool 0x0A61B0: .long 0x000D8900  CAL
+;   pool 0x0A61B4: .long 0xFFFFAE0C  RAM
+
+==== [AE0D] AND [AE0E]: 0x0A6102 (16 instructions), 0x09E1CA (3), 0x0A6122 (10) ====
+CONTRACT   0x0A6102: g = (byte [7D18] == 0 and byte [AF55] == 1);   [AF5A] = g;   [AE0D] = g
+           0x09E1CA (caller 0x049CF0): jump to 0x0A6122.
+           0x0A6122: [AE0E] = not (10.9 > f32 [4130])
+EVIDENCE   emulated: pass B, pass C.
+LISTING
+; function 0x0A6102..0x0A6122  16 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A6102: D22D  mov.l @(0x0A61B8),r2          ; = 0xFFFF7D18 RAM
+0A6104: 6620  mov.b @r2,r6
+0A6106: 2668  tst r6,r6
+0A6108: 8B04  bf 0x0A6114                   ; T=0 ([7D18] != 0) -> 0
+0A610A: D51C  mov.l @(0x0A617C),r5          ; = 0xFFFFAF55 RAM
+0A610C: 6050  mov.b @r5,r0
+0A610E: 8801  cmp/eq #1,r0
+0A6110: 8D02  bt/s 0x0A6118                 ; T=1 ([AF55] == 1) -> 1 (r0 from the slot)
+0A6112: E001  mov #1,r0
+0A6114: E000  mov #0,r0
+0A6116: D519  mov.l @(0x0A617C),r5          ; = 0xFFFFAF55 RAM
+0A6118: 8055  mov.b r0,@(5,r5)              ; [AF5A] = G5
+0A611A: 8455  mov.b @(5,r5),r0
+0A611C: D627  mov.l @(0x0A61BC),r6          ; = 0xFFFFAE0D RAM
+0A611E: 000B  rts
+0A6120: 2600  mov.b r0,@r6                  ; [slot] [AE0D] = G5
+;   pool 0x0A617C: .long 0xFFFFAF55  RAM
+;   pool 0x0A61B8: .long 0xFFFF7D18  RAM
+;   pool 0x0A61BC: .long 0xFFFFAE0D  RAM
+; function 0x09E1CA..0x09E1D0  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+09E1CA: D311  mov.l @(0x09E210),r3          ; = 0x000A6122 ROM
+09E1CC: 432B  jmp @r3                       ; -> 0x0A6122
+09E1CE: 0009  nop
+;   pool 0x09E210: .long 0x000A6122  ROM
+; function 0x0A6122..0x0A6136  10 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A6122: D217  mov.l @(0x0A6180),r2          ; = 0xFFFF4130 RAM
+0A6124: F828  fmov.s @r2,fr8
+0A6126: C717  mova @(0x0A6184),r0           ; -> 0x0A6184: long 0x412E6666 f32 10.9
+0A6128: F908  fmov.s @r0,fr9
+0A612A: F985  fcmp/gt fr8,fr9               ; T = (10.9 > battery voltage)
+0A612C: 0029  movt r0
+0A612E: CA01  xor #1,r0                     ; r0 = 1 when the voltage is not below 10.9
+0A6130: D623  mov.l @(0x0A61C0),r6          ; = 0xFFFFAE0E RAM
+0A6132: 000B  rts
+0A6134: 2600  mov.b r0,@r6                  ; [slot] [AE0E] = r0
+;   pool 0x0A6180: .long 0xFFFF4130  RAM
+;   pool 0x0A61C0: .long 0xFFFFAE0E  RAM
+
+==== THE TWO LOADERS: 0x0A6136 (9 instructions), 0x09EB58 (5); caller of both: 0x098FE4 ====
+CONTRACT   0x0A6136: bytes [AE08] .. [AE0D] = 0.        0x09EB58: byte [AE10] = byte [0D88A0] (63).
+EVIDENCE   emulated: pass B; pass C (the two run in the handler's order, then 65 passes of 0x09EED8: closed for
+           63, open from the 64th).  Both are also listed in flags_415C_36BE_trace.txt.
+LISTING
+; function 0x0A6136..0x0A6148  9 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A6136: E000  mov #0,r0
+0A6138: D60D  mov.l @(0x0A6170),r6          ; = 0xFFFFAE08 RAM
+0A613A: 2600  mov.b r0,@r6
+0A613C: 8061  mov.b r0,@(1,r6)
+0A613E: 8062  mov.b r0,@(2,r6)
+0A6140: 8063  mov.b r0,@(3,r6)
+0A6142: 8064  mov.b r0,@(4,r6)
+0A6144: 000B  rts
+0A6146: 8065  mov.b r0,@(5,r6)              ; [slot] bytes [AE08] .. [AE0D] = 0
+;   pool 0x0A6170: .long 0xFFFFAE08  RAM
+; function 0x09EB58..0x09EB62  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+09EB58: D647  mov.l @(0x09EC78),r6          ; = 0x000D88A0 CAL
+09EB5A: 6260  mov.b @r6,r2
+09EB5C: D647  mov.l @(0x09EC7C),r6          ; = 0xFFFFAE10 RAM
+09EB5E: 000B  rts
+09EB60: 2620  mov.b r2,@r6
+;   pool 0x09EC78: .long 0x000D88A0  CAL
+;   pool 0x09EC7C: .long 0xFFFFAE10  RAM
+
+COMPARISON WITH EXISTING CLAIMS (made after the decode)
+  C1  boost_control_trace.txt (item 126): "NOT ESTABLISHED ... who writes bytes [AE08] / [AE09]".  SETTLED here.
+  C2  avcs_follow_monitor_trace.txt, ocv_circuit_monitor_trace.txt, cam_correlation_monitor_trace.txt: "what
+      sets byte [AE09]" was open in all three.  SETTLED (ANSWER 3); the three files now point here.
+  C3  flags_415C_36BE_trace.txt PART B: the handler 0x098FE4 does "byte [AE10] = byte [0x0D88A0], bytes
+      [AE08..AE0D] = 0".  CONFIRMED by emulation of the two callees; what the count then does is new.
+  C4  special_exit_gate_trace.txt:122 "the 10.9 / 8.9 hysteresis on [4130]" is a different cell ([8E58]).  The
+      gates here use the same 10.9 with no hysteresis.
+  C5  Labels: 0x0584BE check_diag_preconditions, 0x0584C8 check_monitor_enable, 0x0584D2 .. is_AE0A_eq1 and so
+      on.  Each getter only tests one byte for 1; the first two names say more than that, and what they say
+      is now readable from ANSWER 1.  0xFFFF8E98 carries the label bit_off_sequence_state and, in the registry,
+      cl_state_struct; this file uses the reading of tipin_gate_trace.txt and did not re-derive it.
+
+NOT ESTABLISHED
+  1. What cells [637C] and [682C] are, and byte [7D18].  By the axes they feed, [637C] spans 0 .. 54 and [682C]
+     -30 .. 25; afl_other_readers_trace.txt uses "[637C] < 9.6" to hold off the fuel-trim codes.  A fuel
+     level and a temperature would fit; neither was traced to its source.
+  2. The writers of [8E98], [8F24] and [7D18] (cited or unknown).  [AE10] has one literal reference besides
+     the "+ 8" of 0x0A603A: its loader 0x09EB58, whose one caller is the handler.
+  3. What 0x0A8D14 gates on [AE08] (0x0A8D30, 0x0A8F22, 0x0A8FAA), and byte [AE0F] with its writer 0x09DEAC.
+  4. Byte [97F9], the other open input of the boost duty monitor (item 126).  READ, NOT EMULATED HERE: task 9
+     reaches 0x072F5E through 0x072F54; it stores seventeen results of 0x00C9E8(chip, channel) into [97F1] ..
+     [9801], and [97F9] = 0x00C9E8(1, 4) (072FB4 / 072FB8: mov.b r0,@(7,r11) with r11 = 0xFFFF97F2).
+     0x00C9E8 returns byte [4452 + 20 * chip + channel] and leaves 0xFF there.  find_writers.py missed the
+     store.  The (pointer, flag) table at 0x097BB0 that lists the same bytes is their READ side (0x073006 /
+     0x07307E).  Who fills [4452 ..] is not known.  About 280 instructions, the next piece of cluster 3.
+
+PROPOSED NAMES (NOT APPLIED)
+  0x09EED8 monitor_gates_32tick      0x0A603A gate_key_on_no_test_delay     0x0A6070 gate_battery_ok
+  0x0A6096 gate_baro_ok              0x0A60BA gate_637C_ok                  0x0A60DE gate_682C_ok
+  0x0A6102 gate_7D18_clear           0x0A6122 battery_ok_flag               0x09EB58 load_gate_delay
+  0xFFFFAE08 gate_key_on   0xFFFFAE09 gate_battery   0xFFFFAE0A gate_baro   0xFFFFAE10 gate_delay_after_clear
