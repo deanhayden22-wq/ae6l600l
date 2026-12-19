@@ -507,7 +507,7 @@ traced.
 `docs/analysis-plan.md` Part 1 is the plan; `disassembly/maps/function_census.json`
 the denominator (5,095 functions since item 119; after batch 6, 26.0% of code analysed and 27.7%
 listed — raw dumps are not analysis, item 108 — and 3,493 functions untouched; re-measured 2026-12-19 after
-items 136-145: 27.7% analysed, 29.4% listed, 3,426 untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
+items 136-146: 27.8% analysed, 29.5% listed, 3,414 untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
 core, the diagnostic tables, hole #9 and `0x042506`; batch 2 (item 108) the
 launch-patch closure, hole #9's identity, five tuned-region functions and the
 1,278 classified small functions; batch 3 (items 111-113) logged AFC's controller, the
@@ -519,7 +519,8 @@ torque, idle speed, base timing, OL enrichment, start-up order and the learned-s
 (items 125-133) boost control, the AVCS target, the timing sum, the tip-in gate, throttle and idle
 air, the misfire monitor, a torque-flooring hold controller and the map speed `[679C]`. Batch 7 cluster 1
 (item 142, single reader, 2026-12-19): the throttle servo; cluster 2 (items 143, 144, 145): the cam
-target-following monitor, the cam-solenoid circuit monitors and the cam reference / correlation monitor.
+target-following monitor, the cam-solenoid circuit monitors and the cam reference / correlation monitor; item
+146: the monitor inhibit list `0x0582D2` (all 111 lists) and the cam monitor's in-use ratio counters.
 Threads worth a trace of their own, in order:
 
 1. ~~Readers of `0xFFFF77BC`~~ — done in batches 2-4 (items 108, 111, 115): it is the CL lambda

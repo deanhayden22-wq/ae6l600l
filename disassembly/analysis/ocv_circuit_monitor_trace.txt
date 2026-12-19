@@ -24,7 +24,7 @@ ANSWER
      A condition must hold on 125 passes in a row (2.0 s) and is reported on the 126th and on every pass
      after that while it lasts; the other counter of the pair is zeroed on every pass.  A pass that meets
      neither condition zeroes both counters.
-  4. Enabled only while byte [AE09] == 1 and the enable list answers 1 for monitor 74 (0x0582D2, not decoded)
+  4. Enabled only while byte [AE09] == 1 and 0x0582D2(74) == 1 (always: its list is empty, item 146)
      and cal byte 0x0D9E5C == 0 (it is 0); otherwise all eight counters are held at 0.
   5. With the duty parked at 9.36 % and a wanted current below 0.14 the OPEN monitor neither passes nor fails
      (scenario, pass D): its verdict needs the solenoid to be driven.
@@ -502,7 +502,8 @@ COMPARISON WITH EXISTING CLAIMS (made after the decode)
   C2  Label call_07267E_then_0727F0 on 0x072674: a shape name, right.
 
 NOT ESTABLISHED
-  1. The enable list 0x0A6742 behind 0x0582D2 (monitor 74 here, 75 for the following monitor), and byte [AE09].
+  1. Byte [AE09].  (The list behind 0x0582D2 is SETTLED, item 146, monitor_inhibit_list_trace.txt: the list of
+     monitor 74 is empty, so that answer is always 1.)
   2. The units of the three current values: the ROM only compares them with 0.306, 0.14 and 0.08.
 
 PROPOSED NAMES (NOT APPLIED)

@@ -163,8 +163,10 @@ Sessions queued, not yet built:
 - So the ramp-lag and pinned-at-0 questions in `open-issues.md` do not by themselves risk the code: lag during a
   ramp is not counted, and a 0° target never accumulates. A cell the cam cannot reach or hold, held steady for 20 s,
   is what would.
-- Whether the monitor is enabled on this car is not established (an enable list, `0x0A6742`, is not decoded). To see
-  the margin, log floats `0xFFFF91A4` / `0xFFFF91A8` (error) beside the targets `0xFFFF9244` / `0xFFFF9248`.
+- It is held off while a cam-sensor code (P0340, P0345, P0341, P0346) or a solenoid-circuit code (P2088, P2089,
+  P2092, P2093) is stored: that is all the "enable list" `0x0582D2(75)` is (item 146,
+  `monitor_inhibit_list_trace.txt`). What sets its other condition, byte `0xFFFFAE09`, is still open. To see the
+  margin, log floats `0xFFFF91A4` / `0xFFFF91A8` (error) beside the targets `0xFFFF9244` / `0xFFFF9248`.
 - The four solenoid circuit codes (P2088 / P2089 / P2092 / P2093, `0x072674`, item 144) are electrical only: full
   duty with no current, or no duty with current, for 2 s. They read no target, position or map.
 
@@ -186,5 +188,7 @@ Sessions queued, not yet built:
 - This reference is **not** the control's learned base angle (`0xFFFF36D8` / `0xFFFF36E0`); the monitor keeps its own.
 - SSM setting 0x2A3 = 90 marks the reference as not learned and blocks learning while held; the 17..55° half still
   judges (`ssm-writable-settings.md`).
-- Whether the monitor is enabled on this car is not established: the same undecoded enable list (`0x0A6742`),
-  asked for monitor 76.
+- No stored code holds it off: its list in `0x0582D2` (monitor 76) is empty, as is the circuit monitors' (74)
+  (item 146). What sets byte `0xFFFFAE09`, which all three cam monitors need, is still open.
+- Beside the monitors the ECU keeps an in-use ratio for the P0011 / P0021 monitor (verdicts reached over qualifying
+  runs, kept words `0xFFFF30DC` / `0xFFFF30E0` and `0xFFFF310C` / `0xFFFF3110`). Bookkeeping only (item 146).

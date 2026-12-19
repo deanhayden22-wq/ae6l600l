@@ -28,8 +28,9 @@ ANSWER
      fails (run on the ROM, pass E).  Mixed signs are summed separately, so +10 for half the window and -10 for
      the other half passes.
      While byte [36F4] == 0xA5 the window is 469 passes and the thresholds +-3000 (6.4 degrees average).
-  4. WHEN IT LOOKS AT ALL.  Per pass, ALL of: byte [AE09] == 1; the enable list answers 1 for monitor 75
-     (0x0582D2, not decoded); coolant [6350] > 60; engine speed [6624] >= 1300; cam feedback active (byte [91F9]
+  4. WHEN IT LOOKS AT ALL.  Per pass, ALL of: byte [AE09] == 1; the list answers 1 for monitor 75 (0x0582D2:
+     1 unless a cam-sensor or solenoid-circuit code is flagged, item 146); coolant [6350] > 60; engine speed
+     [6624] >= 1300; cam feedback active (byte [91F9]
      == 1); and since the engine last stopped the summed target of BOTH cams has reached 8000 degree-passes
      (320 passes at a 25 degree target).  Then, in addition, the target of both cams must have changed by less
      than 1.07 degrees per pass for 47 passes in a row (3.0 s) before the steady flag sets; one larger step
@@ -880,15 +881,16 @@ COMPARISON WITH EXISTING CLAIMS (made after the decode)
       well as for one ahead of it.  Whether another monitor reports the "over-retarded" records is not known.
 
 NOT ESTABLISHED
-  1. 0x0A6742 (61 instructions): what the enable list says for monitor 75, and so whether this monitor runs on
-     the car at all.  Cal byte 0x0C474A is 0 in every bin, so the list IS consulted.  Cluster 3 of batch 7
-     names the same routine (lists 70 / 71).
+  1. SETTLED 2026-12-19 (item 146, monitor_inhibit_list_trace.txt): 0x0582D2(75) is 1 unless the status bit of
+     one of ten DTC records is set -- the cam sensors (P0340, P0345, P0341, P0346), the four solenoid-circuit
+     codes (P2088, P2089, P2092, P2093), P0366, P0391.  It is a fault inhibit, not a switch.  (Was: "what the
+     enable list says for monitor 75, and so whether this monitor runs on the car at all".)
   2. What sets byte [AE09].
   3. 0x058318 and the six kept cells per channel it is handed.
-  4. The second entry 0x090942 (caller 0x0729DC; runs 0x0910D4, 0x090E8A / 0x090EF2, 0x090F92 / 0x090F9E,
-     0x090FFC / 0x091008 unless byte [36F4] is 0xFF or 0xA5) and the other two families, 0x06E7D8 and 0x072674.
-     0x0910D4, read not emulated: it only counts -- byte [AC04] += 1 while byte [AC03] == 2; with byte [91F9] == 1
-     bytes [AC02] and [AC03] += 1, else [AC03] = 0 (all saturating).
+  4. DONE 2026-12-19: the second entry 0x090942 (item 146, monitor_inhibit_list_trace.txt) and the other two
+     families (items 144, 145).  CORRECTED there: this line gave 0x090942's caller as 0x0729DC and put 0x090FFC /
+     0x091008 in its call tree.  Its caller is 0x04A6FA (task 12); 0x0729DC calls 0x0906B2; 0x090FFC / 0x091008
+     belong to a third entry, 0x090962.  The reading of 0x0910D4 given here held under emulation.
   5. How large the cam error actually is on the car.  LOG f32 0xFFFF91A4 / 0xFFFF91A8 (error) with 0xFFFF9244 /
      0xFFFF9248 (target) and byte 0xFFFFAC06 (steady) on a warm drive.
 

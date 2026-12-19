@@ -40,7 +40,7 @@ ANSWER
      9 degrees away fails on the 2,500th counted pass; 8 degrees never does (run on the ROM).
   4. WHEN IT RUNS.  Steady idle, byte [967A] = 1: byte [AE09] == 1, byte [65BD] == 1, byte [9124] == 1,
      600 <= engine speed < 1000, word [67EE] >= 59, and bytes [65BF] and [65C0] each unchanged for 375 passes
-     (3 s).  Then the enable list must answer 1 for monitor 76 (0x0582D2, not decoded), both targets < 0.01, and
+     (3 s).  Then 0x0582D2(76) == 1 (always: its list is empty, item 146), both targets < 0.01, and
      |[915C]| and |[9160]| < 1.0.  With all that held for 375 more passes: "ready at 60" (coolant >= 60) and
      "ready at 70" (coolant >= 70; "with a reference" once the kept state byte is 1).
      Byte [9124] == 1 brings its own conditions (avcs_target_trace.txt ANSWER 2d, audited; not re-derived
@@ -1141,9 +1141,9 @@ COMPARISON WITH EXISTING CLAIMS (made after the decode)
 
 NOT ESTABLISHED
   1. What cell [91AC] / [91B0] is, and so what angle the reference physically is.
-  2. The enable list 0x0A6742 behind 0x0582D2 (monitor 76), byte [AE09], bytes [65BD] [65BF] [65C0] and word
-     [67EE].  base_timing_trace.txt reads [65C0] == 0 as "in gear"; none of the others has a decoded writer
-     cited here.  ([9124] is the control's idle base-learning state, avcs_target_trace.txt ANSWER 2d; [8F15]
+  2. Byte [AE09], bytes [65BD] [65BF] [65C0] and word [67EE].  base_timing_trace.txt reads [65C0] == 0 as "in
+     gear"; none of the others has a decoded writer cited here.  (The list behind 0x0582D2 is SETTLED, item
+     146, monitor_inhibit_list_trace.txt: the list of monitor 76 is empty, so that answer is always 1.)  ([9124] is the control's idle base-learning state, avcs_target_trace.txt ANSWER 2d; [8F15]
      is SSM setting 0x2A3, C4.)
   3. The other writers of the kept cells: 0x06E834 / 0x06E844 / 0x06E854 (callers 0x02E81E) and the checker
      0x06E7F6 (callers 0x02EA98, 0x06E784).  Read, not emulated: 0x06E760 writes pair(0), pair(0) and the byte

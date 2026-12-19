@@ -8121,3 +8121,51 @@ and a half).
    `0x06E79C` and `0x06E7C2` were read, not emulated.
 
 The plan's cluster 2 list is complete with this. Found beside it and not in the plan: the second entry `0x090942`.
+
+## 146. The "enable list" `0x0582D2` is a fault inhibit — a per-monitor list of DTC records whose stored bit holds the monitor off; it is empty for the cam circuit and correlation monitors. `0x090942` / `0x090962` keep an in-use ratio for the cam monitor — **CORRECTS the labels `check_engine_running_diag` (`0x0582D2`) and `engine_running_state_eval` (`0x0A6728`), and a caller note in `avcs_follow_monitor_trace.txt` (item 143); settles "is it enabled on the car?" of items 143–145 as far as the list goes; first part of batch 7 cluster 3 ("lists 70 / 71"); SINGLE READER, 2026-12-19**
+
+`monitor_inhibit_list_trace.txt` (398 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_monitor_inhibit_list.py` (52,530 checks, exit 0, about two minutes; `--quick` 15 s).
+
+**Status: one reader plus emulation; no second reader, no audit. Changed besides the new files: prose in
+`avcs_follow_monitor_trace.txt`, `ocv_circuit_monitor_trace.txt`, `cam_correlation_monitor_trace.txt`; `docs/avcs.md`.
+No label was changed.**
+
+* **`0x0582D2(n)`** hands n to `0x0A6728`, which calls `0x0A6742` (or answers 1 for everything when calibration byte
+  `0x0C474A` ≠ 0; it is 0 in all three bins). `0x0A6742` walks the list at `*(0x0AA3E4 + 8n)` — DTC record numbers
+  ended by 0xC3 — and answers **0 when the status bit of any listed record is set in the kept array
+  `0xFFFF3836 + 2·slot`, else 1**. 111 lists; 50 are empty. Table, lists and code identical in stock, 20.19c, 20.19e.
+* So it is not a switch. The bit is set by the record's "fail" report and cleared by its "pass" (cited from
+  `afl_other_readers_trace.txt`). With nothing stored every monitor gets 1.
+* **The cam monitors.** Lists 74 (solenoid circuit, item 144) and 76 (correlation, item 145) are empty: always 1.
+  List 75 (P0011 / P0021, item 143) holds the cam-sensor codes P0340, P0345, P0341, P0346, the four circuit codes
+  P2088, P2089, P2092, P2093, and P0366, P0391 (the last two switched off in every bin).
+* **Boost.** List 70 is empty; list 71 is P0245 / P0246 — as `boost_control_trace.txt` found by emulation (item 126).
+* **The codes the tune switches off.** 20.19c / 20.19e clear the enable byte of 34 records stock has on. Nine of
+  them are in lists (P0458, P0459, P0037, P0038, P0137, P0138, P0140, P2096, P2097). Their monitors can no longer
+  set the bit (cited contract of `0x09ED90`), so they no longer hold off the monitors of lists 0–9, 11, 12, 18, 20
+  and 42. A bit set before the flash is not followed.
+* **Who asks.** 110 call sites of `0x0582D2` in 100 functions, every one with a constant number; 67 different
+  numbers. `0x0A7B32` (not decoded) asks `0x0A6728` directly for 20. 36 lists have no caller found (a lower bound).
+* **`0x090942`** (task 12, about once a second) keeps, per cam, how often the P0011 / P0021 monitor reached a
+  verdict (kept words `0xFFFF30DC` / `0xFFFF310C`) against how often a run qualified (`0xFFFF30E0` / `0xFFFF3110`:
+  cam feedback active on more than 10 passes, or on two separate runs of two), each counted once a run; and the
+  ratio in 1/8192 (`0xFFFFAC1A` / `0xFFFFAC36`). "Reached a verdict" = the record's bit in the volatile array
+  `0xFFFFADAC` is clear: the start-up routine `0x09EB62` sets it for every enabled record (first loop read and
+  emulated; the rest of that function is not decoded), and a "fail" or "pass" report clears it. **`0x090962`** halves both counts when one reaches 0xFFFF. By that
+  arithmetic it is an in-use performance ratio — an inference; no reader was decoded. It feeds no control and no
+  verdict found.
+* **Labels.** `check_engine_running_diag` and `engine_running_state_eval` are contradicted: nothing about a running
+  engine is read. Proposed names are at the end of the trace; not applied.
+* **Own error corrected.** Item 143's trace gave `0x090942`'s caller as `0x0729DC` and listed `0x090FFC` / `0x091008`
+  under it. The caller is `0x04A6FA`; those two belong to `0x090962`.
+
+### Not established
+
+1. Bytes `0xFFFFA59D` and `0xFFFFA5A3` (read by some fifteen functions of other monitors in the same way).
+2. Whether anything sets bits of the volatile array `0xFFFFADAC` again within a run, and whether anything but a
+   reset clears the once-bytes and the counters (no other writer found; a lower bound).
+3. The readers of the counts (`0x0878E2`), `0x0A7B32`, and the block's other entries (442 instructions, listed in the
+   trace).
+4. A status bit that was set before its record was switched off; what clears the kept array besides a "pass".
+5. What each monitor number is, beyond the callers named in the trace's table.
