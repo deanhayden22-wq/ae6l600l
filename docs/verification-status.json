@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-11 23:00",
+ "generated": "2026-12-19 18:45",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 153
+  "disassembly_corpus_files": 156
  },
  "taxonomy": [
   {
@@ -9024,7 +9024,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "63 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/ad258_wot_enrichment_trace.txt ..."
+     "detail": "64 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/ad258_wot_enrichment_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9128,7 +9128,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "38 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
+     "detail": "39 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "69 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afc_coefficients_trace.txt ..."
+     "detail": "70 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afc_coefficients_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -11025,7 +11025,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/ffb_cl_side_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/ffb_cl_side_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -11065,7 +11065,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/ffb_cl_side_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/ffb_cl_side_trace.txt ..."
     }
    ],
    "notes": [
@@ -20023,7 +20023,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/clol_gap_closure.txt ..."
+     "detail": "13 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/clol_gap_closure.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
@@ -29672,7 +29672,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30680,7 +30680,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "32 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
+     "detail": "33 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31106,7 +31106,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "31 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_raw.txt ..."
+     "detail": "32 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31132,7 +31132,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "42 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "43 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31592,7 +31592,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "18 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/fueling_pipeline_analysis.txt ..."
+     "detail": "19 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_0448F4_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31812,7 +31812,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_0382C2_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
+     "detail": "15 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_0382C2_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31900,7 +31900,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_0410D4_0415B8_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/map_switching_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31922,7 +31922,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/map_switching_raw.txt ..."
+     "detail": "10 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32028,7 +32028,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_0410D4_0415B8_trace.txt, disassembly/analysis/timing_sum_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_0410D4_0415B8_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32464,7 +32464,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "34 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_trace.txt ..."
+     "detail": "35 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33234,7 +33234,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_077FA0_trace.txt, disassembly/maps/gbr_registry.txt, disassembly/maps/ram_map_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/maps/gbr_registry.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33278,7 +33278,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/ffb_cl_side_trace.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/maps/gbr_registry.txt ..."
+     "detail": "6 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/ffb_cl_side_trace.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33384,7 +33384,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_077FA0_trace.txt, disassembly/maps/gbr_registry.txt, disassembly/maps/ram_map_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/maps/gbr_registry.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33428,7 +33428,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/ffb_cl_side_trace.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/ffb_cl_side_trace.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33454,7 +33454,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/analysis/helpers_arith_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33476,7 +33476,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/maps/gbr_registry.txt, disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/maps/gbr_registry.txt, disassembly/maps/ram_map_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33498,7 +33498,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/injector_path_trace.txt, disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/maps/ram_map_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33780,7 +33780,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "13 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_diagnostics_analysis.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
+     "detail": "14 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_diagnostics_analysis.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -45255,7 +45255,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/avcs_raw.txt, disassembly/analysis/ol_enrichment_trace.txt, disassembly/analysis/unnamed_tables_rpm_load.txt ..."
+     "detail": "6 file(s): disassembly/analysis/avcs_raw.txt, disassembly/analysis/ol_enrichment_trace.txt, disassembly/analysis/unnamed_tables_rpm_load.txt ..."
     }
    ],
    "notes": [
@@ -48330,7 +48330,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/rpm_679C_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/rpm_679C_trace.txt ..."
     }
    ],
    "notes": [
@@ -54575,7 +54575,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55606,7 +55606,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/ffb_cl_side_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/ffb_cl_side_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -55623,7 +55623,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/diag_tasks_raw.txt ..."
+     "detail": "10 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/crank_monitor_thresholds_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57002,7 +57002,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_diagnostics_analysis.txt, disassembly/analysis/dtc_helpers_raw.txt ..."
+     "detail": "11 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_diagnostics_analysis.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -63135,7 +63135,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "12 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -67002,7 +67002,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -74877,7 +74877,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -74891,6 +74891,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76262,6 +76266,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76346,7 +76354,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/map_switching_analysis.txt ..."
+     "detail": "13 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77085,7 +77093,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/rpm_679C_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/rpm_679C_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77102,7 +77110,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/rpm_679C_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/rpm_679C_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77119,7 +77127,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/rpm_679C_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/rpm_679C_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77136,7 +77144,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/rpm_679C_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/rpm_679C_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77238,7 +77246,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/fn_0448F4_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/fn_0448F4_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77429,7 +77437,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/rpm_679C_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/rpm_679C_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -84949,6 +84957,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -87660,7 +87672,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/fn_0448F4_trace.txt ..."
+     "detail": "13 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/fn_042506_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -87677,7 +87689,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/map_switching_analysis.txt, disassembly/analysis/special_exit_gate_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/map_switching_analysis.txt, disassembly/analysis/special_exit_gate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -87830,7 +87842,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -87949,7 +87961,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -87966,7 +87978,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -88000,7 +88012,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/fn_0448F4_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -88017,7 +88029,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -90366,7 +90378,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90383,7 +90395,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90468,7 +90480,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/ffb_cl_side_trace.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/analysis/ol_enrichment_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/ffb_cl_side_trace.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -90542,6 +90554,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90555,6 +90571,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90568,6 +90588,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90584,7 +90608,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/fn_077FA0_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90598,6 +90622,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x5"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90691,7 +90719,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90785,7 +90813,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/maps/gbr_registry.txt ..."
+     "detail": "5 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -90802,7 +90830,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90956,7 +90984,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90973,7 +91001,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -91832,7 +91860,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -91859,6 +91887,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -91875,7 +91907,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92131,7 +92163,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92444,6 +92476,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92457,6 +92493,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92470,6 +92510,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -92483,6 +92527,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -97392,7 +97440,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/special_exit_gate_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/special_exit_gate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

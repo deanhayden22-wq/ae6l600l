@@ -1,0 +1,206 @@
+THE TWO ALL-ZERO 15 x 18 TABLES 0x0AD6AC AND 0x0AE664 -- OPEN-HOLES #7, MOVE 3
+WHAT EACH WOULD DO IF IT WERE POPULATED.  NEITHER IS AN FLKC FEATURE.
+SINGLE READER; BOTH CONSUMERS WERE DECODED AND EMULATED BEFORE (FILES NAMED BELOW); THIS NOTE ADDS THE POPULATED CASE
+==================================================================================================================
+
+Date           2026-12-18
+Recorded as    docs/corrections.md item 137; docs/open-holes.md #7, move 3
+Reference bin  rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+               Stock rom/ae5l600l.bin and rom/AE5L600L 20g rev 20.19e.bin as it is on main today (md5
+               8218227088515ae8565b136be6377e73) are byte-identical to it in both records, their axes and data, the
+               three functions and the two selector bytes (emu pass A).
+Sources        0x03606C: disassembly/analysis/ol_enrichment_trace.txt (verified; ESTABLISHED 2 and 4, CONTRACT).
+               0x045970 and 0x0448F4: disassembly/analysis/fn_0448F4_trace.txt (verified; ANSWER G15 / G17, its
+               listing of 0x045970, section D of scripts/trace/emu_fn_0448F4.py -- section D re-run today: 5,829
+               assertions pass).  Neither file is re-derived here; their contracts are quoted.
+Emulation      scripts/trace/emu_zero_tables_AD6AC_AE664.py: 3,432 checks, exit 0, about 10 s (passes A, B, C, D).
+               The image is patched in memory only.
+EVIDENCE CLASS bytes + emulated for every statement in ANSWER; the excerpts below are generator output
+               (scripts/mapping/fn_dump.py) with notes added.  Cited, not re-derived: what [8234] enables
+               (fn_0448F4_trace.txt), the frame slots and registers of 0x03606C before the excerpt
+               (ol_enrichment_trace.txt).
+Notation       [xxxx] is RAM 0xFFFFxxxx.  "lookup(record, a, b)" is 0x0BE8E4 with a on the axis at record +4 and b on
+               the axis at record +8.
+
+ANSWER
+======
+Both records are 2-D uint8, 15 x 18: 15 breakpoints 0.27 .. 2.56 on the axis at record +4, which both consumers
+feed with f32 [63F8] (engine load), and 18 breakpoints 800 .. 7600 on the axis at record +8, fed with f32 [6624]
+by 0x03606C and with f32 [7F4C] by 0x045970 (engine-speed cells).  All 270 data bytes of each are 0 in stock,
+20.19c and 20.19e.  Each record address occurs once in the image, in the pool of one function.  No definition
+names either data block (0x0D00A8, 0x0D5768).
+
+1. 0x0AD6AC (scale 1/128 per count: 0 .. 1.99) IS AN OPEN-LOOP ENRICHMENT ADDER WEIGHTED BY (1 - [3234]), ON A CODE
+   PATH THE CALIBRATION SWITCHES OFF.  Populating it alone changes nothing.
+   0x03606C reads it on "PATH A1" only:
+       value = lookup(0x0AD674, load, speed) + (1 - [3234]) * lookup(0x0AD6AC, load, speed)        [79E4] = the 2nd
+   PATH A1 runs only when cal byte 0x0D299B == 0 AND cal byte 0x0CBBF2 != 90.  The bytes are 0 and 90 in the three
+   bins, which selects PATH A2 (one of two maps chosen by [3234] against the scalar 0x0CC16C, plus the all-zero
+   1-D record 0x0AC5A8; 0x0AD6AC is not read).
+   Pass D1: with the shipped selector bytes and the table filled with 1, 64, 255 or random bytes, 0x03606C writes
+   exactly the same bytes as with the table empty, and never writes [79E4] (200 cases).
+   Pass D2: with byte 0x0CBBF2 = 0 in a copy, [79E4] is the lookup of 0x0AD6AC bit for bit and [7994] is the sum
+   above, or 0.0 below the floor 0x0CC170 (200 cases).
+   [3234] is the float 0x03606C compares with the scalar the definitions name "Primary Open Loop Fuel Map Switch
+   (IAM)" (ol_enrichment_trace.txt ANSWER, TASK A 1), so in the definitions' terms the adder is "extra enrichment
+   as IAM falls below 1".  To use it a tuner would have to change byte 0x0CBBF2 as well, and that also removes the
+   shipped switch to the "(Failsafe)" map 0x0AD690: PATH A1 reads 0x0AD674 only.
+
+2. 0x0AE664 (scale 0.3515625 per count, the step of the "Knock Correction Advance Max" maps) IS READ ON EVERY CALL
+   OF 0x045970 INTO f32 [826C].  As shipped that is +0.0.  POPULATING IT IS NOT INERT.
+   [826C] has two uses (static: fn_0448F4_trace.txt; emulated here on populated copies):
+   a. In 0x045970 itself, only when cal byte 0x0D299B != 0:
+          [825C] = [8214] * [8204] * [821C] * [8218]
+          [8258] = (the Cruise / Non-Cruise blend of "Knock Correction Advance Max") + [826C] * [825C]
+      With the byte 0 (shipped) [8258] is the blend alone, bit for bit, whatever the table holds (pass B2, 360
+      cases); with the byte 1 in a copy the sum above holds (pass B3, 360 cases).
+   b. In 0x0448F4, the function that sets the byte [8234] the FBKC routine tests before it steps
+      (fn_0448F4_trace.txt): two of its 23 OR-ed conditions read [826C],
+          G15   byte [822D] == 10          and not (0.3515625 > [826C])
+          G17   byte [822D] is 0 or 95     and not (0.3515625 > [826C])  and  |[8214]| > 2^-7
+      0.3515625 is exactly ONE count of this table.  Byte [822D] is 0 on every call as shipped (0x044E04, byte
+      0x0D299B = 0: section D of emu_fn_0448F4.py), so G17 is the live one.
+      Pass C: at the every-gate-clear baseline of 0x0448F4, the shipped table gives [8234] = 0; one count in every
+      cell gives [826C] = 0.3515625 and [8234] = 1 whenever |[8214]| > 2^-7, and 0 when [8214] = 0 (12 points x 9
+      gate cases; half a count does not pass).
+   So a non-zero cell would add one more state in which [8234] is 1 -- "the enable of FBKC's knock step and of
+   its delayed recovery" in that file's words -- at that load and speed, while |[8214]| > 2^-7.  It moves no
+   timing by itself.  What [8214] is has not been decoded (writer 0x0450AE).
+
+3. "A DORMANT FLKC FEATURE" (open-holes #7, unnamed_tables_rpm_load.txt NEXT) IS RETIRED.  Neither consumer writes
+   an FLKC cell.  The hint came from RAM near the call sites: [3234] is read by 0x03606C itself and by 0x0459F6,
+   the function after 0x045970, each time as a weight; [323C] is read by neither (static access index: 0x045BFE
+   and 0x045F68 only -- a lower bound).
+
+NOT ESTABLISHED
+  N1  What [8214], [8204], [821C] and [8218] are (0x0450AE and the other writers are not decoded).
+  N2  Whether a populated 0x0AE664 would be useful: this note shows what the code does with it, not that it should
+      be used.  Nothing here is a tuning proposal.
+  N3  "One reference in the image" is a scan for the record address as an aligned or unaligned long; a record
+      address computed at run time would be invisible to it.
+
+EXCERPTS (generator output; notes after "|" or the second ";")
+=============================================================
+
+---- 0x03606C: the path select and PATH A1 ----
+Before this excerpt the function has put [6624] in frame +0, [63F8] in frame +4, [3234] in fr13 and 0xFFFF79F0 in
+r12 (ol_enrichment_trace.txt, listing 03606C..0360E4).
+0360E6: D673  mov.l @(0x0362B4),r6          ; = 0x000D299B CAL
+0360E8: 6260  mov.b @r6,r2                    ; r2 = cal byte 0x0D299B
+0360EA: 2228  tst r2,r2                       ; T-bit = (that byte == 0)
+0360EC: 8B33  bf 0x036156                     ; non-zero -> PATH B at 0x036156
+0360EE: D672  mov.l @(0x0362B8),r6          ; = 0x000CBBF2 CAL
+0360F0: 6060  mov.b @r6,r0                    ; r0 = cal byte 0x0CBBF2
+0360F2: 885A  cmp/eq #90,r0                   ; T-bit = (that byte == 90)
+0360F4: 8918  bt 0x036128                     ; 90 -> PATH A2 at 0x036128: the shipped path
+0360F6: D471  mov.l @(0x0362BC),r4          ; = 0x000AD674 DESC | PATH A1 starts here
+0360F8: D271  mov.l @(0x0362C0),r2          ; = 0x000BE8E4 ROM
+0360FA: F5F8  fmov.s @r15,fr5
+0360FC: E004  mov #4,r0
+0360FE: 420B  jsr @r2                       ; -> 0x0BE8E4 | fr0 = lookup(0x0AD674, fr4, fr5)
+036100: F4F6  fmov.s @(r0,r15),fr4            ; (delay slot) fr4 = frame +4
+036102: E010  mov #16,r0
+036104: FF07  fmov.s fr0,@(r0,r15)            ; frame +16 = that value
+036106: D46F  mov.l @(0x0362C4),r4          ; = 0x000AD6AC DESC
+036108: F5F8  fmov.s @r15,fr5
+03610A: E004  mov #4,r0
+03610C: D26C  mov.l @(0x0362C0),r2          ; = 0x000BE8E4 ROM
+03610E: 420B  jsr @r2                       ; -> 0x0BE8E4 | fr0 = lookup(0x0AD6AC, fr4, fr5)
+036110: F4F6  fmov.s @(r0,r15),fr4
+036112: E0F4  mov #-12,r0
+036114: FC07  fmov.s fr0,@(r0,r12)            ; f32 [79F0 - 12] = [79E4] = fr0
+036116: F79D  fldi1 fr7
+036118: F07C  fmov fr7,fr0
+03611A: F0D1  fsub fr13,fr0                   ; fr0 = 1.0 - fr13
+03611C: E010  mov #16,r0
+03611E: F5F6  fmov.s @(r0,r15),fr5            ; fr5 = frame +16, the first lookup
+036120: E0F4  mov #-12,r0
+036122: F9C6  fmov.s @(r0,r12),fr9            ; fr9 = [79E4], the second lookup
+036124: A045  bra 0x0361B2
+036126: F59E  fmac fr0,fr9,fr5                ; (delay slot) fr5 = fr5 + fr0 * fr9
+
+---- 0x045970: the read of 0x0AE664 and the arm that uses [826C] as a gain ----
+fr14 = [63F8] and fr15 = [7F4C] (the function's first loads); fr8 holds the blend when 0459B8 is reached.
+The whole function is listed in fn_0448F4_trace.txt.
+0459A0: D45A  mov.l @(0x045B0C),r4          ; = 0x000AE664 DESC
+0459A2: F5FC  fmov fr15,fr5
+0459A4: 4E0B  jsr @r14                      ; -> 0x0BE8E4 | fr0 = lookup(0x0AE664, fr4, fr5)
+0459A6: F4EC  fmov fr14,fr4
+0459A8: D559  mov.l @(0x045B10),r5          ; = 0xFFFF826C RAM
+0459AA: F50A  fmov.s fr0,@r5                  ; f32 [826C] = fr0
+0459B8: D656  mov.l @(0x045B14),r6          ; = 0x000D299B CAL
+0459BA: 6260  mov.b @r6,r2                    ; r2 = cal byte 0x0D299B
+0459BC: 2228  tst r2,r2                       ; T-bit = (that byte == 0)
+0459BE: 8D10  bt/s 0x0459E2                   ; 0 (shipped) -> 0x0459E2, skipping the product
+0459C0: F98C  fmov fr8,fr9                    ; (delay slot) fr9 = fr8, the blend
+0459C2: D255  mov.l @(0x045B18),r2          ; = 0xFFFF8214 RAM
+0459C4: F828  fmov.s @r2,fr8                  ; fr8 = f32 [8214]
+0459C6: D255  mov.l @(0x045B1C),r2          ; = 0xFFFF8204 RAM
+0459C8: F628  fmov.s @r2,fr6
+0459CA: F862  fmul fr6,fr8                    ; fr8 = fr8 * f32 [8204]
+0459CC: D254  mov.l @(0x045B20),r2          ; = 0xFFFF821C RAM
+0459CE: F628  fmov.s @r2,fr6
+0459D0: F862  fmul fr6,fr8                    ; fr8 = fr8 * f32 [821C]
+0459D2: D254  mov.l @(0x045B24),r2          ; = 0xFFFF8218 RAM
+0459D4: F628  fmov.s @r2,fr6
+0459D6: F862  fmul fr6,fr8                    ; fr8 = fr8 * f32 [8218]
+0459D8: E0F0  mov #-16,r0
+0459DA: F587  fmov.s fr8,@(r0,r5)             ; f32 [826C - 16] = [825C] = fr8
+0459DC: F058  fmov.s @r5,fr0                  ; fr0 = f32 [826C]
+0459DE: F856  fmov.s @(r0,r5),fr8             ; fr8 = f32 [825C]
+0459E0: F98E  fmac fr0,fr8,fr9                ; fr9 = fr9 + fr0 * fr8
+0459E2: E0EC  mov #-20,r0
+0459E4: F597  fmov.s fr9,@(r0,r5)             ; f32 [826C - 20] = [8258] = fr9
+
+---- 0x0448F4: the two conditions that read [826C] ----
+044958: D25E  mov.l @(0x044AD4),r2          ; = 0xFFFF826C RAM
+04495A: F828  fmov.s @r2,fr8
+04495C: E010  mov #16,r0
+04495E: FF87  fmov.s fr8,@(r0,r15)            ; stack +16 = f32 [826C] as read at entry
+044C0A: 880A  cmp/eq #10,r0                   ; T-bit = (r0 == 10); r0 is byte [822D] (fn_0448F4_trace.txt 044BFC..044C08)
+044C0C: 8B05  bf 0x044C1A
+044C0E: D25C  mov.l @(0x044D80),r2          ; = 0xFFFF826C RAM
+044C10: F628  fmov.s @r2,fr6                  ; fr6 = f32 [826C], read again
+044C12: C75C  mova @(0x044D84),r0           ; -> 0x044D84: long 0x3EB40000 f32 0.3515625
+044C14: F808  fmov.s @r0,fr8
+044C16: F865  fcmp/gt fr6,fr8                 ; G15: T-bit = (0.3515625 > [826C])
+044C18: 8B56  bf 0x044CC8                     ; not below one count -> 0x044CC8, result 1
+044C4A: 2668  tst r6,r6                       ; T-bit = (byte [822D] == 0); the == 95 case arrives at 0x044C50 from 044C40
+044C4C: 8F0A  bf/s 0x044C64
+044C4E: 0F26  mov.l r2,@(r0,r15)
+044C50: E010  mov #16,r0
+044C52: F0F6  fmov.s @(r0,r15),fr0            ; fr0 = stack +16 = [826C] at entry
+044C54: C74B  mova @(0x044D84),r0           ; -> 0x044D84: long 0x3EB40000 f32 0.3515625
+044C56: F808  fmov.s @r0,fr8
+044C58: F805  fcmp/gt fr0,fr8                 ; G17: T-bit = (0.3515625 > [826C])
+044C5A: 8903  bt 0x044C64                     ; below one count -> 0x044C64, G17 false
+044C5C: E03C  mov #60,r0
+044C5E: 00FC  mov.b @(r0,r15),r0
+044C60: 8801  cmp/eq #1,r0                    ; T-bit = (stack +60 == 1); the slot holds (|[8214]| > 2^-7) (fn_0448F4_trace.txt 044A1A..044A24)
+044C62: 8931  bt 0x044CC8                     ; true -> 0x044CC8, result 1
+044CC8: E001  mov #1,r0                       ; r0 = 1
+044CCA: C03C  mov.b r0,@(60,gbr)            ; gbr+60 = 0xFFFF8234 | byte [8234] = r0
+
+COMPARISON WITH EXISTING CLAIMS
+===============================
+K1  docs/open-holes.md #7 move 3 and unnamed_tables_rpm_load.txt NEXT: "consumers touch the FLKC workspace ... a
+    dormant FLKC feature".  CONTRADICTED (ANSWER 3).  "18 x 15 RPM x load, entirely zero": CONFIRMED (15 load
+    points on the +4 axis, 18 speed points on the +8 axis).
+K2  ol_enrichment_trace.txt, "the unnamed all-zero 0x0AD6AC of PATH A1 ... DEAD in stock, 20.19c and 20.19e":
+    CONFIRMED on today's three bins, and extended by the populated case (pass D).
+K3  fn_0448F4_trace.txt, "G17: [826C] is written 0.0 by 0x045970 ... from the all-zero table 0x0AE664" (listed
+    under DEAD): CONFIRMED for the shipped data.  The word "dead" there describes the shipped table; G17 is live
+    code and would fire on one count (pass C).
+K4  disassembly/analysis/ignition_timing_analysis.txt:529 and :731 call 0xAE664 "Knock retard map".  CONTRADICTED:
+    it retards nothing; [826C] is a gain on an adder to the knock-advance-max value and a gate input.
+K5  disassembly/ghidra/ImportAE5L600L.java:4540 labels record 0x0AD6AC "desc_intake_cam_advance_alt" [TRACED] and
+    :4925 labels record 0x0AE664 "desc_knock_retard_map" [TRACED].  BOTH WRONG.  The first was already found wrong
+    by ol_enrichment_trace.txt C6 (with its four neighbours 0x0AD674 / 0x0AD690 / 0x0AD6C8 / 0x0AD6E4, all
+    open-loop fuelling records) and is still in the import script; the second is K4's claim again.  Neither is
+    changed here: label changes follow a second reader (docs/analysis-plan.md step 7).
+
+REVIEW STATUS
+=============
+Single reader.  The consumers' decodes are the settled, reviewed ones of the function programme; what is new here is
+the populated-table emulation and the reading of what it means.  A second reader should check pass C's baseline
+(taken from emu_fn_0448F4.py) and the sentence in ANSWER 1 about losing the "(Failsafe)" switch.
