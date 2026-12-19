@@ -38,8 +38,8 @@ functions partly listed     198
 functions never touched   3,493      (3,754 after batch 5; 4,797 before batch 1, old census)
 ```
 
-Re-measured 2026-12-19 after the single-reader items 136-147 (no batch): 84,576 listed (29.6%), 79,828
-analysed (27.9%); 1,494 functions >= 90% listed, 1,361 >= 90% analysed, 196 partly, 3,405 never touched.
+Re-measured 2026-12-19 after the single-reader items 136-148 (no batch): 84,854 listed (29.7%), 80,106
+analysed (28.0%); 1,500 functions >= 90% listed, 1,367 >= 90% analysed, 196 partly, 3,399 never touched.
 45 entries are run into by the function above (`fallen_into_from` / `falls_into` in the census rows, item 141).
 
 **"Listed" is not "decoded".** Until item 108 every figure here, and the `[DECODED]`
@@ -379,7 +379,7 @@ the journal on another model. About 3 hours.
 |---|---|---|---|
 | 1 | ~~**Throttle servo**~~ — **done 2026-12-19, single reader, no audit (item 142)** | `0x057018` and callees | a PI loop on a lead-filtered count; no standing error beyond 0–9 counts. Left: the measured side `0x01D2FC`, the enable bytes |
 | 2 | **AVCS monitors** — all three listed families **done 2026-12-19, single reader, no audit (items 143, 144, 145)**; the block's second and third entries `0x090942` / `0x090962` (an in-use ratio for the monitor) done with item 146; its kept-cell service entries (442 instructions, listed in `monitor_inhibit_list_trace.txt`) not started | `0x090930` (and `0x06E7D8`, `0x072674`) | the thresholds a cam-map edit must stay inside (item 127). Answer: none on the map. 16.9° of average error over 20 s of steady non-zero target fails P0011 / P0021; the solenoid circuit codes are electrical; P0016 / P0018 are judged only at a standing warm idle, where the target is forced to 0 (8.5° from a learned rest reference, or an edge angle outside 17..55°, for 20 s) |
-| 3 | **Boost-disable inputs** — `0x0582D2` and its lists, and the gate bytes `[AE08]`..`[AE0E]`, **done 2026-12-19, single reader, no audit (items 146, 147)**; the writer of `[97F9]` read but not emulated: `0x072F5E` stores `0x00C9E8(1, 4)` there (task 9, through `0x072F54`; about 280 instructions with its readers `0x073006` / `0x07307E`) | writers of `[97F9]`, `[AE08]`; `0x0582D2` lists 70/71 | whether the duty monitor and the cut → duty link are enabled on the car (item 126). Answer so far: `0x0582D2` is a fault inhibit, not a switch — list 70 is empty (always 1), list 71 is P0245 / P0246; `[AE09]` / `[AE08]` are key on, no test mode, 2 s after a code clear (and battery ≥ 10.9 V for `[AE09]`), so both are enabled on a running car unless `[97F9]` says otherwise |
+| 3 | **Boost-disable inputs** — **done 2026-12-19, single reader, no audit (items 146, 147, 148)**: `0x0582D2` and its lists, the gate bytes `[AE08]`..`[AE0E]`, the writer of `[97F9]` | writers of `[97F9]`, `[AE08]`; `0x0582D2` lists 70/71 | whether the duty monitor and the cut → duty link are enabled on the car (item 126). Answer so far: `0x0582D2` is a fault inhibit, not a switch — list 70 is empty (always 1), list 71 is P0245 / P0246; `[AE09]` / `[AE08]` are key on, no test mode, 2 s after a code clear (and battery ≥ 10.9 V for `[AE09]`), so both are enabled on a running car; `[97F9]` is a status fetched from a mailbox every 8 ticks (`0x00C9E8(1, 4)`), and the monitor acts only when it is 1, 2 or 3. Not established: who fills the mailbox |
 | 4 | **Idle-air sum terms** | `0x052BCE`, `0x053ED8`, `0x054260`, `0x054852` | bound the non-feedback air demand while driving (item 130) |
 | 5 | **Misfire signal writer** | `0x0764EE` (1,671) and the five readers of `[9FA8]` | what the monitor's counts do outside it (item 131) |
 | 6 | **Timing monitor group** | `0x02BDDC`, `0x02B334`, readers of `[6BEC]` | what a 157-call exceedance does (item 128) |

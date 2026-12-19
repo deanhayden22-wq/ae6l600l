@@ -8208,3 +8208,31 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
    (task 9, through `0x072F54`) stores seventeen results of `0x00C9E8(chip, channel)` into `[97F1]`..`[9801]`, and
    `[97F9]` = `0x00C9E8(1, 4)`. `find_writers.py` missed that store. About 280 instructions with the routines that
    read the bytes back (`0x073006` / `0x07307E`); that is what is left of cluster 3.
+
+## 148. Byte `0xFFFF97F9`, the boost duty monitor's fault input, is a status fetched from a mailbox every 8 ticks — one of seventeen output-driver status bytes `[97F1]`..`[9801]` written by `0x072F5E` — **NEW; settles "what byte `[97F9]` is (no writer found)" of `boost_control_trace.txt` (item 126) as far as the code goes; closes batch 7 cluster 3; SINGLE READER, 2026-12-19**
+
+`driver_status_bytes_trace.txt` (278 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_driver_status_bytes.py` (35,113 checks, exit 0, about two minutes; `--quick` 16 s; all 278 instructions executed).
+
+**Status: one reader plus emulation; no second reader, no audit. Changed besides the new files: a section in
+`docs/boost-control.md`.**
+
+* Task 9 calls `0x072F54` every 8 ticks. `0x072F5E` calls `0x00C9E8(chip, channel)` seventeen times and stores each
+  answer in its own byte, `[97F1]`..`[9801]`; **`[97F9]` = `0x00C9E8(1, 4)`**. The stores use a base register held
+  across the calls, which is why `find_writers.py` shows no writer for any of these bytes.
+* `0x00C9E8` returns byte `[4452 + 20·chip + channel]` of a mailbox and leaves 0xFF there: each status is delivered
+  once, and a read with nothing new returns 0xFF.
+* `0x073006` / `0x07307E` then walk a table of the same seventeen bytes (`0x097BB0`, 28 pairs of pointer and chip)
+  and set `[97F0]` = 1 when chip 0 or chip 1 gave no status 0..3 on this pass.
+* **Cluster 3's question — is the duty monitor, and its link to the duty, enabled on the car — is answered:** it
+  runs on any running car (items 146, 147) and acts only when that reported status is 1, 2 or 3. Nothing in a tune
+  sets it off.
+
+### Not established
+
+1. Who fills the mailbox (`0x00CEE6` loads its address; `0x00CB08`, read, initialises it to 0xFF), so what a "chip"
+   and a "channel" are, what 1 / 2 / 3 mean electrically, and how often a status arrives. If it arrives less often
+   than every 8 ticks, the parts of item 126's contract that need `[97F9]` == 0 on two calls in a row would not be
+   met — not checked.
+2. The readers of the other sixteen bytes and of `[97F0]` (listed in the trace), and `0x08CF84`, the second caller
+   of `0x00C9E8`.

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-19 16:17",
+ "generated": "2026-12-19 16:24",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 164
+  "disassembly_corpus_files": 165
  },
  "taxonomy": [
   {
@@ -60316,6 +60316,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/driver_status_bytes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89395,7 +89399,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/gbr_registry.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/driver_status_bytes_trace.txt, disassembly/maps/gbr_registry.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89412,7 +89416,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/driver_status_bytes_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89429,7 +89433,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/monitor_gate_bytes_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/driver_status_bytes_trace.txt, disassembly/analysis/monitor_gate_bytes_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89548,7 +89552,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/boost_control_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/driver_status_bytes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
