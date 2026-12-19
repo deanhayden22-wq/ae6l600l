@@ -7951,8 +7951,8 @@ logged coolant value and byte `0xFFFF6361`.**
 
 ## 141. The census's fall-through entries: 45, not 30, and 41 of them are real second entries; `0x002D10` / `0x002DE4` stay outside the census by decision — **CORRECTS the "30 fall-through targets" of item 107 and open-holes #11 thread 5; census tool and map changed (fields added, partition unchanged); SINGLE READER, 2026-12-19**
 
-`census_fallthrough_note.txt` (90 instruction lines, verifier 0 mismatches) and `scripts/mapping/census_fallthrough.py`
-(10,219 checks, exit 0; it re-derives every pair from bytes and tests the census fields against that).
+`census_fallthrough_note.txt` (the pair table) and `scripts/mapping/census_fallthrough.py` (10,219 checks, exit 0; it
+re-derives every pair from bytes and tests the census fields against that; `--note` prints the boundary instructions).
 
 **Status: mechanical, one reader. No function was decoded. No label or definition changed.**
 
@@ -7980,3 +7980,45 @@ logged coolant value and byte `0xFFFF6361`.**
 * **Found stale on the way, not fixed:** `scripts/trace/emu_helpers_interp.py` stops at its "E9 continuations"
   assertion (it expects `0x020000` to be a census entry; item 119 removed it). Same class as the stale scripts
   listed in `docs/exploration/SESSION_2026-12-18.md`.
+
+---
+
+## 142. Function programme batch 7, cluster 1: the throttle servo `0x057018` is a PI position loop on a lead-filtered count, and it leaves no standing error — **NEW; CORRECTS the label `ol_sensor_processing` at `0x04AFC4`; closes N1 of `throttle_plate_trace.txt` (item 130); SINGLE READER, 2026-12-19**
+
+`throttle_servo_trace.txt` (1,206 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_throttle_servo.py` (157,027 checks, exit 0, about five minutes; `--quick` 30 s).
+
+**Status: one reader plus emulation; no second reader, no audit. No label, definition or table was changed.**
+The emulation is a Python transcription of all 24 functions run against the ROM from the same random and targeted
+RAM: every byte either side writes is compared, per function and for the whole pass. 1,161 of the 1,174 instructions
+ran; the other 13 are two arms no state reaches with the shipped constants.
+
+* **What runs it.** `0x007F44` (every-tick task 7) posts event 27 on every second call; its handler `0x04AFC4`
+  (was `ol_sensor_processing`) runs `0x02262C`, the measured-side routine `0x01D2FC`, the servo, and `0x04B1C4`. So one servo
+  pass per 2 ticks; the target (`0x0579B4`, task 9) changes every 4 passes.
+* **The loop.** Error e = T′ − M on counts of 1/32.768 internal plate unit (T′ = the target, rounded to 4 counts
+  unless byte `[624C]` == 1). The controller acts on ef = T′ − y, where y is M through a lead filter (zero at
+  z = 0.932, pole at z = −0.542: about 13.6 passes of rate). P = Kp·ef/256, an integrator fed by Ki·ef/256 with
+  anti-windup at ±100 %, a kick into the integrator when the target starts to move or reverses, sum × battery factor
+  (3584 / volts), clamp ±2048 = ±100 %, a 0.98 % dead band and a snap to 100 % above 89.3 %.
+* **Gains.** Rest: Kp = 768/256 = 3.0 duty counts per count, integral ≈ 0.586 duty counts per count per pass (about
+  14 % duty per second per count). While |e| > 16 counts, or for the first 12 passes inside that band, both come from
+  tables of |e| (Kp 2.75..3.0).
+* **Does the plate follow the target?** By construction yes: the integrator's input is zero only when y = T′. The
+  filter's rest gain is 0.998, so the measured count rests 0–9 counts above the target (≤ 0.3 logged-percent points),
+  plus ±2 counts of rounding. A model run against an assumed motor settles at target +0..+6 counts. This agrees with
+  the flat residuals of the 11-24 log in `docs/pedal-throttle.md`.
+* **When it does not try.** Byte `[8D54]` = 1 only while byte `[8CA9]` == 1 and byte `[973A]` == 0; otherwise the
+  command is 0 and the plate is on its springs, the integrator is reset and the filter is preset for a bumpless
+  start.
+* **Nothing here is tunable or tuned:** no definition, and the code, the constants (`0x0D6179`..`0x0D620C`) and the
+  five tables (`0x0AE850`..`0x0AE880`) are byte-identical in stock, 20.19c and 20.19e.
+
+Not established: the measured side (`0x01D2FC` and its callees, about 350 instructions — how `[624A]` is built and
+how it relates to the logger's `[62D4]`); what sets `[8CA9]` / `[973A]`; the kept byte `[2172]` and kept float
+`[2150]`; `0x056DB8` (an output on `0xFFFFF754` beside the servo); and the motor. **Log float `0xFFFF8D4C`** (the
+command in percent) beside throttle to see the loop work. Proposed names are at the end of the trace file, NOT
+applied.
+
+After this item the census reads 77,495 instructions analysed (27.1 %), 1,316 functions ≥ 90 % analysed, 3,449 never
+touched.
