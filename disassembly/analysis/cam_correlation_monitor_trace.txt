@@ -99,7 +99,7 @@ CONTRACT   0x06E7D8: 0x06E864(); 0x06E8E0(); 0x06EA58(); 0x06EBAE(); 0x06EC4E();
            0x06E876(rec, 0, cam): V = f32 [91AC] (cam 0) or [91B0] (cam 1) + record *(rec + 52)([6350])
                                       + record *(rec + 56)([6624]);                 *(rec + 0) = V
                                   *(rec + 4) = 0x0BEA40(A = V, B = *(rec + 4), k = 0.5, snap 0.0027)
-                                             = V + 0.5 * (old - V), or V when that is within 0.0027 of V
+                                             = old + 0.5 * (V - old), or V when that is within 0.0027 of V
 EVIDENCE   emulated: pass B, 2,500 random states.
 LISTING
 ; function 0x06E7D8..0x06E7F6  15 instructions  rom AE5L600L 20g rev 20.19c.bin

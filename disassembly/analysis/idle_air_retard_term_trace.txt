@@ -1,0 +1,282 @@
+================================================================================
+THE IDLE-AIR TERM [8AFC] OF 0x053ED8: AIR ADDED FOR IGNITION RETARD
+(batch 7, cluster 4: "the idle-air sum terms -- bound the non-feedback air demand while driving", first of four)
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO second reader and NO audit.
+         The listing is fn_dump.py output with notes after "|" (or ";").
+         scripts/trace/emu_idle_air_retard_term.py (8,812 checks, exit 0, about 50 s; --quick 8 s): a Python
+         transcription against the ROM from random and targeted RAM, every byte written compared, plus
+         scenarios.  All 162 instructions executed.
+         Code, the five records and the eight constants are identical in stock, 20.19c and 20.19e.  No
+         definition names any of them.
+         Cited, not re-derived: [7FBC] and [8000] as two ignition retards (timing_sum_trace.txt:49-50, :110-112);
+         [895C] the idle speed target and [8970] the idle state (idle_speed_trace.txt); [6354] the latched
+         coolant (item 140); the place of [8AFC] in the air sum (throttle_plate_trace.txt:117).
+
+ANSWER
+  1. WHAT IT IS.  Task 9 (0x04907C, every 8 ticks) calls 0x053ED8.  It writes one addend of the idle-air sum:
+         P      = T(X) * W(coolant) * K
+         X      = [7FBC] + [8000]          the timing integrator plus the cold-running retard, in degrees
+         [8AFC] = P at once when P is above it; else it moves half the distance to P per pass (a sixteenth
+                  while byte [67FC] == 1) and lands on P when within 0.0046 of it.
+     So it is air added to make up for ignition retard, and it is 0 when there is none.
+  2. THE THREE FACTORS AS SHIPPED.
+       T  a record on (X, idle speed target [895C]); every row is the same, so the target does not matter.
+          byte [647C] != 1:  0 at X = 0,  0.70 at 2,  0.90 at 4,  1.10 at 6 .. 1.90 at 14 and above
+          byte [647C] == 1:  0 at X = 0,  0.11 at 3,  0.23 at 6,  0.38 at 9 .. 1.28 at 21 and above
+          (byte [8E7E] chooses between two records of each kind that hold the same data)
+       W  record 0x0AF0E4 on coolant [6350]: 3.8 up to 0 C, 3.6 at 20, 3.5 from 40 to 60, 1.6 at 70, 1.0 from
+          80 C.  Its second axis, the latched coolant [6354], changes nothing: every row is the same.
+       K  one of five calibration floats chosen by byte [65C5], byte [65C0] and the idle state (4 / 7 / 8
+          against the rest): all five are 1.0, and the sixth arm is a literal 1.0.  K = 1.0.
+     Calibration byte 0x0D6184 is 90, which is what adds [8000] to [7FBC]; any other value would use [7FBC]
+     alone.
+  3. THE BOUND (the plan's question).  Warm, 80 C and above: the term is at most 1.90 air units, reached at 14
+     degrees of retard, and it is 0 with no retard.  Cold it is up to 3.8 times that: 20 degrees of
+     cold-running retard at 20 C gives 6.83 (run on the ROM).
+     timing_sum_trace.txt has [8000] at 0 once the latched coolant is 70 C or more, and [7FBC] pinned at 0 by
+     a one-way latch.  If both hold on a warm drive this term is 0 there; neither was re-derived here, and
+     whether [7FBC] is ever non-zero on the car is open (corrections item 111).
+  4. NOT A THERMAL PROTECTION.  The label at 0x053ED8 is etb_thermal_protection; throttle_plate_trace.txt had
+     already called it unsupported.  Nothing here protects anything: it is a feed-forward adder.
+
+RAM        [8AFC] f32 the term      [8B00] P      [8B04] T      [8B08] W      [8B0C] K      [8B10] X
+INPUTS     f32 [7FBC] [8000] [895C] [6350] [6354];  bytes [8970] [8E7E] [65C0] [65C5] [67FC] [647C]
+CONSTANTS  f32 0x0D66F0 0.5 / 0x0D66F4 0.0625 the step per pass    0x0D66F8 .. 0x0D6708 five state factors, all 1.0
+           byte 0x0D6184 90      literal 0x054080 0.004577637 (the snap distance)
+RECORDS    0x0AF020 / 0x0AF03C (X 0 .. 14)      0x0AF058 / 0x0AF074 (X 0 .. 21)      0x0AF0E4 (coolant -40 .. 110)
+
+==== 0x053ED8 (162 instructions; caller 0x04907C) ====
+CONTRACT   b4 = (byte [65C5] == 1);  b8 = (byte [67FC] == 1);  A = (byte [647C] != 1)      (0x022CF4, 0x023E48, 0x021016)
+           [8B08] = W = record 0x0AF0E4([6350], [6354])
+           [8B0C] = K = b4:               [0D6708] in states 4, 7, 8, else [0D6704]
+                        byte [65C0] == 1:  [0D66F8] in states 4, 7, 8, else 1.0
+                        otherwise:         [0D6700] in states 4, 7, 8, else [0D66FC]
+           [8B10] = X = [7FBC] + [8000] if byte [0D6184] == 90, else [7FBC]
+           [8B04] = T = record(X, [895C]):  byte [8E7E] == 1: 0x0AF020 if A else 0x0AF058
+                                            otherwise:        0x0AF03C if A else 0x0AF074
+           [8B00] = P = (T * W) * K
+           [8AFC] = P if P > [8AFC], else 0x0BEA40(P, [8AFC], step, 0.0046) = [8AFC] + step * (P - [8AFC]),
+                    or P when that is within 0.0046 of P;   step = [0D66F4] if b8 else [0D66F0]
+EVIDENCE   emulated: pass B (4,000 random states; 240 targeted states over the idle state and the four selector
+           bytes, K = 1.0 in every one), pass C (seven scenarios), pass A (the record values quoted above, read
+           through the ROM's own lookup).
+LISTING
+; function 0x053ED8..0x05401C  162 instructions  rom AE5L600L 20g rev 20.19c.bin
+053ED8: 2FB6  mov.l r11,@-r15
+053EDA: 2FC6  mov.l r12,@-r15
+053EDC: 2FD6  mov.l r13,@-r15
+053EDE: 2FE6  mov.l r14,@-r15
+053EE0: 4F22  sts.l pr,@-r15
+053EE2: FFCB  fmov.s fr12,@-r15
+053EE4: FFDB  fmov.s fr13,@-r15
+053EE6: FFEB  fmov.s fr14,@-r15
+053EE8: FFFB  fmov.s fr15,@-r15
+053EEA: 7FF0  add #-16,r15
+053EEC: D64B  mov.l @(0x05401C),r6          ; = 0xFFFF8970 RAM
+053EEE: 6E60  mov.b @r6,r14                 ; r14 = byte [8970]: the idle state
+053EF0: D24B  mov.l @(0x054020),r2          ; = 0xFFFF895C RAM
+053EF2: F828  fmov.s @r2,fr8
+053EF4: FF8A  fmov.s fr8,@r15               ; stack + 0 = f32 [895C]: the idle speed target
+053EF6: D24B  mov.l @(0x054024),r2          ; = 0xFFFF7FBC RAM
+053EF8: FC28  fmov.s @r2,fr12               ; fr12 = f32 [7FBC]: the timing integrator (a retard)
+053EFA: D24B  mov.l @(0x054028),r2          ; = 0xFFFF8000 RAM
+053EFC: FD28  fmov.s @r2,fr13               ; fr13 = f32 [8000]: the cold-running retard
+053EFE: D24B  mov.l @(0x05402C),r2          ; = 0xFFFF6350 RAM
+053F00: FF28  fmov.s @r2,fr15               ; fr15 = f32 [6350]: coolant
+053F02: D24B  mov.l @(0x054030),r2          ; = 0xFFFF6354 RAM
+053F04: FE28  fmov.s @r2,fr14               ; fr14 = f32 [6354]: the latched coolant
+053F06: D64B  mov.l @(0x054034),r6          ; = 0xFFFF8E7E RAM
+053F08: 6C60  mov.b @r6,r12                 ; r12 = byte [8E7E]
+053F0A: D64B  mov.l @(0x054038),r6          ; = 0xFFFF65C0 RAM
+053F0C: D24B  mov.l @(0x05403C),r2          ; = 0x00022CF4 ROM
+053F0E: 420B  jsr @r2                       ; -> 0x022CF4
+053F10: 6D60  mov.b @r6,r13                 ; [slot] r13 = byte [65C0]
+053F12: D64B  mov.l @(0x054040),r6          ; = 0x00023E48 ROM
+053F14: 460B  jsr @r6                       ; -> 0x023E48
+053F16: 80F4  mov.b r0,@(4,r15)             ; [slot] stack + 4 = (byte [65C5] == 1)
+053F18: D64A  mov.l @(0x054044),r6          ; = 0x00021016 ROM
+053F1A: 460B  jsr @r6                       ; -> 0x021016
+053F1C: 80F8  mov.b r0,@(8,r15)             ; [slot] stack + 8 = (byte [67FC] == 1)
+053F1E: 80FC  mov.b r0,@(12,r15)            ; stack + 12 = 0 if byte [647C] == 1, else 2
+053F20: D449  mov.l @(0x054048),r4          ; = 0x000AF0E4 DESC
+053F22: D74A  mov.l @(0x05404C),r7          ; = 0x000BE8E4 ROM
+053F24: F4FC  fmov fr15,fr4
+053F26: 470B  jsr @r7                       ; -> 0x0BE8E4 | fr0 = record 0x0AF0E4(coolant, latched coolant)
+053F28: F5EC  fmov fr14,fr5
+053F2A: DB49  mov.l @(0x054050),r11         ; = 0xFFFF8B10 RAM
+053F2C: E0F8  mov #-8,r0
+053F2E: FB07  fmov.s fr0,@(r0,r11)          ; [8B08] = W, the coolant factor
+053F30: 84FC  mov.b @(12,r15),r0
+053F32: 6103  mov r0,r1
+053F34: 84F4  mov.b @(4,r15),r0
+053F36: 2008  tst r0,r0
+053F38: 8F1B  bf/s 0x053F72                 ; T=0 ([65C5] == 1) -> the pair 0x0D6704 / 0x0D6708
+053F3A: 64EC  extu.b r14,r4
+053F3C: 60DC  extu.b r13,r0
+053F3E: 8801  cmp/eq #1,r0
+053F40: 8F0B  bf/s 0x053F5A                 ; T=0 ([65C0] != 1) -> the pair 0x0D66FC / 0x0D6700
+053F42: 6043  mov r4,r0
+053F44: 8804  cmp/eq #4,r0
+053F46: 8905  bt 0x053F54
+053F48: 6043  mov r4,r0
+053F4A: 8807  cmp/eq #7,r0
+053F4C: 8902  bt 0x053F54
+053F4E: 8808  cmp/eq #8,r0
+053F50: 8F1B  bf/s 0x053F8A                 ; T=0 (state not 4, 7, 8) -> K = 1.0 (the fldi1 of the slot)
+053F52: F89D  fldi1 fr8
+053F54: D23F  mov.l @(0x054054),r2          ; = 0x000D66F8 CAL
+053F56: A018  bra 0x053F8A
+053F58: F828  fmov.s @r2,fr8                ; [slot] K = [0D66F8] (states 4, 7, 8)
+053F5A: 8804  cmp/eq #4,r0
+053F5C: 8906  bt 0x053F6C
+053F5E: 8807  cmp/eq #7,r0
+053F60: 8904  bt 0x053F6C
+053F62: 8808  cmp/eq #8,r0
+053F64: 8902  bt 0x053F6C
+053F66: D23C  mov.l @(0x054058),r2          ; = 0x000D66FC CAL
+053F68: A00F  bra 0x053F8A
+053F6A: F828  fmov.s @r2,fr8                ; [slot] K = [0D66FC]
+053F6C: D23B  mov.l @(0x05405C),r2          ; = 0x000D6700 CAL
+053F6E: A00C  bra 0x053F8A
+053F70: F828  fmov.s @r2,fr8                ; [slot] K = [0D6700] (states 4, 7, 8)
+053F72: 6043  mov r4,r0
+053F74: 8804  cmp/eq #4,r0
+053F76: 8906  bt 0x053F86
+053F78: 8807  cmp/eq #7,r0
+053F7A: 8904  bt 0x053F86
+053F7C: 8808  cmp/eq #8,r0
+053F7E: 8902  bt 0x053F86
+053F80: D237  mov.l @(0x054060),r2          ; = 0x000D6704 CAL
+053F82: A002  bra 0x053F8A
+053F84: F828  fmov.s @r2,fr8                ; [slot] K = [0D6704]
+053F86: D237  mov.l @(0x054064),r2          ; = 0x000D6708 CAL
+053F88: F828  fmov.s @r2,fr8                ; K = [0D6708] (states 4, 7, 8)
+053F8A: E0FC  mov #-4,r0
+053F8C: FB87  fmov.s fr8,@(r0,r11)          ; [8B0C] = K, the state factor (1.0 in every arm as shipped)
+053F8E: D636  mov.l @(0x054068),r6          ; = 0x000D6184 CAL
+053F90: 6060  mov.b @r6,r0
+053F92: 885A  cmp/eq #90,r0                 ; T = (calibration byte [0D6184] == 90)
+053F94: 8B00  bf 0x053F98
+053F96: FCD0  fadd fr13,fr12                ; X = [7FBC] + [8000]
+053F98: 60CC  extu.b r12,r0
+053F9A: 8801  cmp/eq #1,r0
+053F9C: 8F06  bf/s 0x053FAC
+053F9E: FBCA  fmov.s fr12,@r11              ; [slot] [8B10] = X, the retard
+053FA0: 2118  tst r1,r1
+053FA2: D432  mov.l @(0x05406C),r4          ; = 0x000AF020 DESC
+053FA4: 8B06  bf 0x053FB4                   ; T=0 ([647C] != 1) -> record 0x0AF020
+053FA6: D432  mov.l @(0x054070),r4          ; = 0x000AF058 DESC | [647C] == 1: record 0x0AF058
+053FA8: A004  bra 0x053FB4
+053FAA: 0009  nop
+053FAC: 2118  tst r1,r1
+053FAE: D431  mov.l @(0x054074),r4          ; = 0x000AF03C DESC
+053FB0: 8B00  bf 0x053FB4                   ; T=0 ([647C] != 1) -> record 0x0AF03C
+053FB2: D431  mov.l @(0x054078),r4          ; = 0x000AF074 DESC | [647C] == 1: record 0x0AF074
+053FB4: F5F8  fmov.s @r15,fr5
+053FB6: D725  mov.l @(0x05404C),r7          ; = 0x000BE8E4 ROM
+053FB8: 470B  jsr @r7                       ; -> 0x0BE8E4 | fr0 = record(X, idle speed target)
+053FBA: F4B8  fmov.s @r11,fr4
+053FBC: E0F4  mov #-12,r0
+053FBE: FB07  fmov.s fr0,@(r0,r11)          ; [8B04] = T
+053FC0: F8B6  fmov.s @(r0,r11),fr8
+053FC2: E0F8  mov #-8,r0
+053FC4: F9B6  fmov.s @(r0,r11),fr9
+053FC6: F892  fmul fr9,fr8                  ; fr8 = T * W
+053FC8: E0FC  mov #-4,r0
+053FCA: F9B6  fmov.s @(r0,r11),fr9
+053FCC: F892  fmul fr9,fr8                  ; fr8 = T * W * K
+053FCE: E0F0  mov #-16,r0
+053FD0: FB87  fmov.s fr8,@(r0,r11)          ; [8B00] = P, the wanted value
+053FD2: F4B6  fmov.s @(r0,r11),fr4
+053FD4: E0EC  mov #-20,r0
+053FD6: F8B6  fmov.s @(r0,r11),fr8
+053FD8: F485  fcmp/gt fr8,fr4               ; T = (P > [8AFC])
+053FDA: 8B01  bf 0x053FE0
+053FDC: A013  bra 0x054006
+053FDE: FB47  fmov.s fr4,@(r0,r11)          ; [slot] rising: [8AFC] = P at once
+053FE0: 84F8  mov.b @(8,r15),r0
+053FE2: 8801  cmp/eq #1,r0
+053FE4: D225  mov.l @(0x05407C),r2          ; = 0x000BEA40 ROM
+053FE6: E0EC  mov #-20,r0
+053FE8: F5B6  fmov.s @(r0,r11),fr5
+053FEA: C725  mova @(0x054080),r0           ; -> 0x054080: long 0x3B960000 f32 0.004577637
+053FEC: 8D06  bt/s 0x053FFC                 ; T=1 ([67FC] == 1) -> the step 0x0D66F4 = 0.0625
+053FEE: F708  fmov.s @r0,fr7
+053FF0: D624  mov.l @(0x054084),r6          ; = 0x000D66F0 CAL
+053FF2: 420B  jsr @r2                       ; -> 0x0BEA40 | fr0 = [8AFC] + 0.5 * (P - [8AFC]), or P when within 0.0046 of it
+053FF4: F668  fmov.s @r6,fr6
+053FF6: E0EC  mov #-20,r0
+053FF8: A005  bra 0x054006
+053FFA: FB07  fmov.s fr0,@(r0,r11)          ; [slot] [8AFC] = fr0
+053FFC: D622  mov.l @(0x054088),r6          ; = 0x000D66F4 CAL
+053FFE: 420B  jsr @r2                       ; -> 0x0BEA40 | the same with a step of 0.0625
+054000: F668  fmov.s @r6,fr6
+054002: E0EC  mov #-20,r0
+054004: FB07  fmov.s fr0,@(r0,r11)          ; [8AFC] = fr0
+054006: 7F10  add #16,r15
+054008: FFF9  fmov.s @r15+,fr15
+05400A: FEF9  fmov.s @r15+,fr14
+05400C: FDF9  fmov.s @r15+,fr13
+05400E: FCF9  fmov.s @r15+,fr12
+054010: 4F26  lds.l @r15+,pr
+054012: 6EF6  mov.l @r15+,r14
+054014: 6DF6  mov.l @r15+,r13
+054016: 6CF6  mov.l @r15+,r12
+054018: 000B  rts
+05401A: 6BF6  mov.l @r15+,r11
+;   pool 0x05401C: .long 0xFFFF8970  RAM
+;   pool 0x054020: .long 0xFFFF895C  RAM
+;   pool 0x054024: .long 0xFFFF7FBC  RAM
+;   pool 0x054028: .long 0xFFFF8000  RAM
+;   pool 0x05402C: .long 0xFFFF6350  RAM
+;   pool 0x054030: .long 0xFFFF6354  RAM
+;   pool 0x054034: .long 0xFFFF8E7E  RAM
+;   pool 0x054038: .long 0xFFFF65C0  RAM
+;   pool 0x05403C: .long 0x00022CF4  ROM
+;   pool 0x054040: .long 0x00023E48  ROM
+;   pool 0x054044: .long 0x00021016  ROM
+;   pool 0x054048: .long 0x000AF0E4  DESC
+;   pool 0x05404C: .long 0x000BE8E4  ROM
+;   pool 0x054050: .long 0xFFFF8B10  RAM
+;   pool 0x054054: .long 0x000D66F8  CAL
+;   pool 0x054058: .long 0x000D66FC  CAL
+;   pool 0x05405C: .long 0x000D6700  CAL
+;   pool 0x054060: .long 0x000D6704  CAL
+;   pool 0x054064: .long 0x000D6708  CAL
+;   pool 0x054068: .long 0x000D6184  CAL
+;   pool 0x05406C: .long 0x000AF020  DESC
+;   pool 0x054070: .long 0x000AF058  DESC
+;   pool 0x054074: .long 0x000AF03C  DESC
+;   pool 0x054078: .long 0x000AF074  DESC
+;   pool 0x05407C: .long 0x000BEA40  ROM
+;   pool 0x054084: .long 0x000D66F0  CAL
+;   pool 0x054088: .long 0x000D66F4  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AF020 2D uint8 8x6 data 0..1.89844
+;   DESC 0x0AF03C 2D uint8 8x6 data 0..1.89844
+;   DESC 0x0AF058 2D uint8 8x6 data 0..1.28125
+;   DESC 0x0AF074 2D uint8 8x6 data 0..1.28125
+;   DESC 0x0AF0E4 2D uint16 16x6 data 1.00006..3.80005
+
+COMPARISON WITH EXISTING CLAIMS (made after the decode)
+  C1  throttle_plate_trace.txt:233 "[8AFC] 0x053ED8: four 2-D records and one coolant x [6354] record; not decoded".
+      CONFIRMED as to the records; the contract is new.
+  C2  Label 0x053ED8 etb_thermal_protection.  CONTRADICTED (ANSWER 4).
+  C3  cam_correlation_monitor_trace.txt (this reader, item 145) wrote the lag 0x0BEA40 as "V + 0.5 * (old - V)".
+      With a step of 0.5 that is the same number as "old + 0.5 * (V - old)"; the run with the 0.0625 step here
+      shows the second form is the general one (2.0 -> 1.875 -> 1.758 towards 0).  No value there changes.
+
+NOT ESTABLISHED
+  1. Whether [7FBC] is ever non-zero on the car, and the size of [8000] on a cold start (both cited).
+  2. Bytes [65C5], [67FC], [8E7E] and [647C]: base_timing_trace.txt reads [647C] == 1 as selecting its "A"
+     records and [65C0] == 0 as "in gear"; none was traced to a writer here.
+  3. The air unit (throttle_plate_trace.txt leaves it open too).
+  4. The other three terms of cluster 4: [8A14] (0x052BCE), [8B30] (0x054260), [8B5C] (0x054852).
+
+PROPOSED NAMES (NOT APPLIED)
+  0x053ED8 idle_air_for_ignition_retard (retire etb_thermal_protection)      0xFFFF8AFC idle_air_retard_term
+  0xFFFF8B10 idle_air_retard_degrees

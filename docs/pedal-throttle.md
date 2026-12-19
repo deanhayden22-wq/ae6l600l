@@ -236,3 +236,16 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
 - With the loop disabled (byte `0xFFFF8D54` = 0) the motor command is zero and the plate is on its springs.
 - Still open: how the measured count `0xFFFF624A` is built from the sensors (`0x01D2FC`), and what enables the
   loop. To watch the loop on the car, log float `0xFFFF8D4C` (the motor command in percent, signed).
+
+## The idle-air sum's other terms (added 2026-12-19, single reader)
+
+The idle-air plate (item 130) is a sum; four of its addends were not decoded then. Not audited.
+
+- **`0xFFFF8AFC` — air for ignition retard** (`0x053ED8`, corrections item 149,
+  `disassembly/analysis/idle_air_retard_term_trace.txt`). A table of the retard in degrees
+  (`0xFFFF7FBC` + `0xFFFF8000`, the timing integrator plus the cold-running retard) times a coolant factor (3.8
+  cold, 1.0 from 80 °C). 0 with no retard; at most 1.90 units warm (14° of retard and more); 6.8 at 20 °C with 20°
+  of cold-running retard. It rises at once and falls by half the distance every 8 ticks. No definition names its
+  tables.
+- `0xFFFF8A14` (`0x052BCE`), `0xFFFF8B30` (`0x054260`), `0xFFFF8B5C` (`0x054852`): not decoded yet.
+

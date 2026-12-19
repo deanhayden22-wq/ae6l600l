@@ -8236,3 +8236,30 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
    met — not checked.
 2. The readers of the other sixteen bytes and of `[97F0]` (listed in the trace), and `0x08CF84`, the second caller
    of `0x00C9E8`.
+
+## 149. Function programme batch 7, cluster 4 (first term): `0x053ED8` writes the idle-air addend `0xFFFF8AFC` — air for ignition retard, 0 when there is none — **NEW; CORRECTS the label `etb_thermal_protection` at `0x053ED8` (already called unsupported by `throttle_plate_trace.txt`, item 130); SINGLE READER, 2026-12-19**
+
+`idle_air_retard_term_trace.txt` (162 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_idle_air_retard_term.py` (8,812 checks, exit 0, about 50 s; all 162 instructions executed).
+
+**Status: one reader plus emulation; no second reader, no audit. Changed besides the new files: a section in
+`docs/pedal-throttle.md`. No label changed.**
+
+* Every 8 ticks: P = T(X) · W(coolant) · K, with X = `[7FBC]` + `[8000]` (the timing integrator plus the
+  cold-running retard, both cited from `timing_sum_trace.txt`). `[8AFC]` takes P at once when P is higher, else moves
+  half the distance per pass (a sixteenth while byte `[67FC]` == 1) and lands on P within 0.0046.
+* T: 0 at X = 0, 0.70 at 2°, 1.90 from 14° (byte `[647C]` ≠ 1) or 0.11 at 3° to 1.28 from 21° (`[647C]` == 1); the
+  record's second axis, the idle speed target, changes nothing. W: 3.8 cold, 3.5 at 40–60 °C, 1.6 at 70, 1.0 from
+  80 °C. K: five calibration floats chosen by state, all 1.0.
+* **The bound the plan asked for:** warm, the term is at most 1.90 air units and 0 with no retard; cold, up to 3.8
+  times that (20° at 20 °C gives 6.83, run on the ROM).
+* Code, records and constants identical in stock, 20.19c and 20.19e; no definition names any of them.
+* The 0.0625 step also shows the general form of the lag `0x0BEA40`: old + step · (new − old). Item 145's trace wrote
+  it the other way round for a step of 0.5, where the two forms give the same number; its wording is corrected.
+
+### Not established
+
+1. Whether `[7FBC]` is ever non-zero on the car (item 111) and how large `[8000]` is on a cold start.
+2. Bytes `[65C5]`, `[67FC]`, `[8E7E]`, `[647C]`; the air unit.
+3. The other three terms of cluster 4: `[8A14]` (`0x052BCE`, 256 instructions), `[8B30]` (`0x054260`, 327),
+   `[8B5C]` (`0x054852`, 193).
