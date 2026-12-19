@@ -8287,3 +8287,34 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
 1. What `[6640]` and `[6644]` are exactly (an engine speed and its change per step, by their use; label
    `rpm_mean_last_revolution` untested); bytes `[65C5]` and `[65C0]`.
 2. The other two terms of cluster 4: `[8A14]` (`0x052BCE`, 256 instructions), `[8B30]` (`0x054260`, 327).
+
+## 151. Function programme batch 7, cluster 4 (third term): `0x052BCE` writes the idle-air addend `0xFFFF8A14` — the learned air, three kept cells stepped from the idle feedback — **NEW; CORRECTS the label `etb_torque_map` at `0x052BCE` (already called unsupported by `throttle_plate_trace.txt`, item 130); SINGLE READER, 2026-12-19**
+
+`idle_air_learned_term_trace.txt` (256 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_idle_air_learned_term.py` (19,845 checks, exit 0, about 27 s; all 256 instructions executed).
+
+**Status: one reader plus emulation; no second reader, no audit. Changed besides the new files: the section in
+`docs/pedal-throttle.md`. No label changed.**
+
+* `[8A14]` = clamp(`[8A1C]` + `[3428]` + load cell, ±150); load cell = `[3430]` or `[3438]` (by byte `[65C3]`) while
+  byte `[5BE3]` == 1, else nothing. The three are guarded records in kept RAM. `[8A1C]` belongs to a condition that
+  needs a latched coolant below −40 °C and stays 0.
+* **Learning.** While byte `[8A20]` == 1 two counts run on the idle feedback `[8998]`: passes at +0.1 or more, and
+  passes under −0.1. On a sample pass (one in eight) the cell of the present condition steps +0.08 or −0.08 when its
+  count has reached 250 (2.0 s), is clamped and written back. Under a steady feedback the cell steps every 256
+  passes (run on the ROM).
+* **Bounds:** base −0.6..6.0, load cells −1.0..6.0; with the kept flag `[3470]` == 1 they become ±0.6 and ±1.0, and
+  the clamp acts on the next sample pass without any step (a cell at 3.0 is cut to 0.6).
+* **The bound the plan asked for:** the term is within ±1.6 air units once `[3470]` is 1 (up to +12 before). It is in
+  the sum on every pass, and its positive part, times 0.5 in that state, is in the off-idle floor target of item
+  130: at most +0.8 on the floor while driving.
+* The routine reads no vehicle speed and no pedal: whether learning pauses while driving rests on byte `[8A20]`,
+  which is not established.
+* Code and constants identical in stock, 20.19c and 20.19e; no definition names any of them.
+
+### Not established
+
+1. Byte `[8A20]`; bytes `[5BE3]` / `[65C3]` (a load and its level, by `idle_speed_trace.txt`).
+2. When `[3470]` becomes 1 on the car, and the cells' values there — log `0xFFFF3428`, `0xFFFF3430`, `0xFFFF3438`
+   and byte `0xFFFF3470`.
+3. The last term of cluster 4: `[8B30]` (`0x054260`, 327 instructions).

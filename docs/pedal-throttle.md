@@ -253,5 +253,12 @@ The idle-air plate (item 130) is a sum; four of its addends were not decoded the
   speed falls below it, up to 10. Above 5 km/h it only decays (0.01 per step); with the accelerator released,
   1.0 per step. So while driving it is 0 except for the tail of a pull-away. Its labels call it a wastegate duty;
   it is not.
-- `0xFFFF8A14` (`0x052BCE`), `0xFFFF8B30` (`0x054260`): not decoded yet.
+- **`0xFFFF8A14` — the learned air** (`0x052BCE`, item 151,
+  `disassembly/analysis/idle_air_learned_term_trace.txt`). The sum of a kept base cell `0xFFFF3428` and, with the
+  load byte `0xFFFF5BE3` on, one of two kept load cells (`0xFFFF3430` / `0xFFFF3438`). A cell steps ±0.08 when the
+  idle feedback has stayed beyond ±0.1 for 2 s — the standing part of the feedback moves into it. Bounds: base
+  −0.6..6.0, load cells −1.0..6.0; once the kept flag `0xFFFF3470` is 1 they narrow to ±0.6 and ±1.0, so the term
+  is then within ±1.6. Its positive part, halved, also raises the off-idle floor. Worth logging: the three cells
+  and the flag.
+- `0xFFFF8B30` (`0x054260`): not decoded yet.
 

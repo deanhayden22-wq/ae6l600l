@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-19 16:41",
+ "generated": "2026-12-19 16:48",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 167
+  "disassembly_corpus_files": 168
  },
  "taxonomy": [
   {
@@ -9050,7 +9050,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "30 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "31 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -29350,7 +29350,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "3 file(s): disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30178,7 +30178,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "16 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
+     "detail": "17 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/analysis/idle_speed_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32596,7 +32596,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/fn_0382C2_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/maps/gbr_registry.txt ..."
+     "detail": "6 file(s): disassembly/analysis/fn_0382C2_trace.txt, disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -55989,7 +55989,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56040,7 +56040,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/throttle_plate_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/analysis/throttle_plate_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -68018,7 +68018,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/stub_tables_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/stub_tables_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -80744,7 +80744,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/timing_040528_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -81071,7 +81071,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/throttle_plate_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/analysis/throttle_plate_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81088,7 +81088,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/gbr_registry.txt"
+     "detail": "2 file(s): disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/maps/gbr_registry.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81102,6 +81102,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x5"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/idle_air_learned_term_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
