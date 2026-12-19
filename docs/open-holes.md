@@ -507,7 +507,7 @@ traced.
 `docs/analysis-plan.md` Part 1 is the plan; `disassembly/maps/function_census.json`
 the denominator (5,095 functions since item 119; after batch 6, 26.0% of code analysed and 27.7%
 listed — raw dumps are not analysis, item 108 — and 3,493 functions untouched; re-measured 2026-12-19 after
-items 136-149: 28.0% analysed, 29.7% listed, 3,398 untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
+items 136-150: 28.1% analysed, 29.7% listed, 3,398 untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
 core, the diagnostic tables, hole #9 and `0x042506`; batch 2 (item 108) the
 launch-patch closure, hole #9's identity, five tuned-region functions and the
 1,278 classified small functions; batch 3 (items 111-113) logged AFC's controller, the
@@ -522,7 +522,7 @@ air, the misfire monitor, a torque-flooring hold controller and the map speed `[
 target-following monitor, the cam-solenoid circuit monitors and the cam reference / correlation monitor; item
 146: the monitor inhibit list `0x0582D2` (all 111 lists) and the cam monitor's in-use ratio counters; item 147:
 the monitor gate bytes `[AE08]`..`[AE0E]`; item 148: the output-driver status bytes `[97F1]`..`[9801]` (cluster 3
-closed); item 149: the first of cluster 4's four idle-air terms, `[8AFC]`.
+closed); items 149, 150: two of cluster 4's four idle-air terms, `[8AFC]` and `[8B5C]`.
 Threads worth a trace of their own, in order:
 
 1. ~~Readers of `0xFFFF77BC`~~ — done in batches 2-4 (items 108, 111, 115): it is the CL lambda

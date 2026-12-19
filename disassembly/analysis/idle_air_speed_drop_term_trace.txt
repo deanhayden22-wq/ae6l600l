@@ -1,0 +1,309 @@
+================================================================================
+THE IDLE-AIR TERM [8B5C] OF 0x054852: AIR ADDED WHEN ENGINE SPEED SAGS AT WALKING PACE
+(batch 7, cluster 4: "the idle-air sum terms -- bound the non-feedback air demand while driving", second of four)
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO second reader and NO audit.
+         The listing is fn_dump.py output with notes after "|" (or ";").
+         scripts/trace/emu_idle_air_speed_drop_term.py (13,005 checks, exit 0, about 17 s; --quick 3 s): a Python
+         transcription against the ROM from random and targeted RAM, every byte written compared, plus a
+         scenario.  All 193 instructions executed.  fmac is taken fused, as the emulator does.
+         Code, the three records and the eight constants are identical in stock, 20.19c and 20.19e.  No
+         definition names any of them.
+         Cited, not re-derived: [64F5] as the debounced "accelerator released" byte (overrun_ladder_trace.txt
+         :1079-1088); [65C0] == 0 read as "in gear" (base_timing_trace.txt); 0x04AA58 as a crank-synchronous
+         task, one step per 30 degrees of crank (CLAUDE.md, item 120); the place of [8B5C] in the air sum.
+
+ANSWER
+  1. WHAT IT IS.  The crank-synchronous task 0x04AA58 calls 0x054852 on each of its steps.  It keeps a
+     REFERENCE speed a little under the engine speed N = [6640] and adds air by how far N has dropped below it:
+         reference [8B50] = max( N_before - below(rpm) + gain * D_before ,  reference - fall(rpm) )
+         gap              = N - reference
+         term [8B5C]      = max( term - 0.005 ,  air(gap) )
+     below  record 0x0AEFF0: 10 up to 1000 rpm, 20 at 2000, 30 at 3000 .. 50 at 5000
+     fall   record 0x0AEFE4: 10 a step up to 2000 rpm, 100 from 3000
+     gain   0.7 while the change D = [6644] is not negative, 2.0 while it is
+     air    record 0x0AEFFC: 0 at no gap, 0.1 at -1, 2 at -100, 4 at -200 .. 10 at -500 and beyond
+     So a steady or rising engine gives 0, and an engine speed that falls faster than the reference is allowed
+     to gives 2 air units per 100 of gap, up to 10.
+  2. ONLY WHEN PULLING AWAY.  That arm runs when ALL of: byte [65C5] == 1; accelerator not released ([64F5] !=
+     1); byte [65C0] != 1; the walking-pace flag [8BD0] set (vehicle speed 4.0 or less; cleared above 5.0); and
+     those three conditions held for 8 steps (count [8BCC] against byte 0x0D6185).  Otherwise the reference is
+     0 and the term only falls:
+         not enabled ([65C5] != 1)                      term = 0 at once
+         accelerator released, or [65C0] == 1           1.0 a step
+         faster than walking pace, or count under 8     0.01 a step
+  3. THE BOUND (the plan's question).  0 .. 10 air units.  Above 5 km/h it can only fall, 0.01 per crank step
+     -- 12 steps a revolution, so from its maximum it is gone in about 83 revolutions (2.5 s at 2000 rpm) -- and
+     it cannot rise again until the car is back under 4 km/h.  So while driving it is 0 except for the tail of
+     a pull-away.
+     On the ROM: steady 900 rpm at 3 km/h gives 0; a sag of 60 a step from there gives 1.04, 2, 3 .. 8 over
+     eight steps; back at 900 the term falls 0.005 a step.
+  4. NOT A WASTEGATE DUTY.  The labels are task51_boost_wg_calc (0x054852) and boost_wg_duty_final ([8B5C]).
+     throttle_plate_trace.txt had already shown the cell is read only as an addend of the idle-air sum.
+
+RAM        [8B5C] f32 the term        [8B50] reference        [8B54] reference - fall        [8B58] gap
+           [8BA4] / [8BA8] N and D of the step before         [8BAC] fall      [8BB0] below      [8BB4] air(gap)
+           [8BCC] byte: steps the conditions have held        [8BD0] byte: walking-pace flag
+INPUTS     f32 [6640] N, [6644] D, [6624] engine speed, [65FC] vehicle speed;  bytes [65C5] [64F5] [65C0]
+CONSTANTS  f32 0x0D670C 0.005 / 0x0D6710 0.01 / 0x0D6714 1.0 the three falls      0x0D6718 0.7 / 0x0D671C 2.0 gain
+           0x0D6720 4.0 / 0x0D6724 5.0 vehicle speed      byte 0x0D6185 8
+
+==== 0x054852 (193 instructions; caller 0x04AA58) ====
+CONTRACT   flag [8BD0] = 1 when not ([65FC] > 4.0); = 0 when [65FC] > 5.0; else kept
+           gain = [0D671C] if 0 > [6644], else [0D6718]
+           byte [65C5] != 1:                              [8B50] = 0;  [8B5C] = 0
+           [65C0] == 1 or [64F5] == 1:                    [8B50] = 0;  [8B5C] = max([8B5C] - [0D6714], 0)
+           flag == 0 or [8BCC] < byte [0D6185]:           [8B50] = 0;  [8B5C] = max([8B5C] - [0D6710], 0)
+           otherwise:  [8BAC] = rec 0x0AEFE4([6624]);  [8BB0] = rec 0x0AEFF0([6624]);  [8B54] = [8B50] - [8BAC]
+                       [8B50] = max([8BA8] * gain + ([8BA4] - [8BB0]), [8B54])            (fmac)
+                       [8B58] = [6640] - [8B50];   [8BB4] = rec 0x0AEFFC([8B58])
+                       [8B5C] = max([8B5C] - [0D670C], [8BB4])
+           then, always:  [8BCC] = [8BCC] + 1 (saturating) if [65C0] == 0 and [64F5] == 0 and flag == 1, else 0
+                          [8BA4] = [6640];   [8BA8] = [6644]
+EVIDENCE   emulated: pass B (6,000 random states; 432 targeted states over the enable, the two bytes, the flag,
+           the count and the vehicle speed), pass C (the scenario of ANSWER 3), pass A (the record values).
+LISTING
+; function 0x054852..0x0549D4  193 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8B50
+054852: 2FC6  mov.l r12,@-r15
+054854: 2FD6  mov.l r13,@-r15
+054856: 2FE6  mov.l r14,@-r15
+054858: 4F22  sts.l pr,@-r15
+05485A: FFCB  fmov.s fr12,@-r15
+05485C: FFDB  fmov.s fr13,@-r15
+05485E: FFEB  fmov.s fr14,@-r15
+054860: FFFB  fmov.s fr15,@-r15
+054862: 4F13  stc.l gbr,@-r15
+054864: D08F  mov.l @(0x054AA4),r0          ; = 0xFFFF8B50 RAM
+054866: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8B50
+054868: 7FF0  add #-16,r15
+05486A: D28F  mov.l @(0x054AA8),r2          ; = 0x00022CF4 ROM
+05486C: 420B  jsr @r2                       ; -> 0x022CF4 | r0 = (byte [65C5] == 1): the enable
+05486E: 0009  nop
+054870: D58E  mov.l @(0x054AAC),r5          ; = 0xFFFF64F5 RAM
+054872: 6650  mov.b @r5,r6
+054874: 6E6C  extu.b r6,r14                 ; r14 = byte [64F5]: accelerator released (overrun_ladder_trace.txt)
+054876: D68E  mov.l @(0x054AB0),r6          ; = 0xFFFF65C0 RAM
+054878: 6660  mov.b @r6,r6
+05487A: D58E  mov.l @(0x054AB4),r5          ; = 0xFFFF65FC RAM
+05487C: F858  fmov.s @r5,fr8                ; fr8 = f32 [65FC]: vehicle speed
+05487E: D58E  mov.l @(0x054AB8),r5          ; = 0xFFFF6624 RAM
+054880: FF58  fmov.s @r5,fr15               ; fr15 = f32 [6624]: engine speed
+054882: D58E  mov.l @(0x054ABC),r5          ; = 0xFFFF6640 RAM
+054884: FD58  fmov.s @r5,fr13               ; fr13 = f32 [6640]: engine speed N of this step
+054886: D58E  mov.l @(0x054AC0),r5          ; = 0xFFFF6644 RAM
+054888: FC58  fmov.s @r5,fr12               ; fr12 = f32 [6644]: its change D
+05488A: 6D6C  extu.b r6,r13                 ; r13 = byte [65C0]
+05488C: D68D  mov.l @(0x054AC4),r6          ; = 0x000D6720 CAL
+05488E: F968  fmov.s @r6,fr9
+054890: F895  fcmp/gt fr9,fr8               ; T = (speed > [0D6720] = 4.0)
+054892: 8D03  bt/s 0x05489C                 ; T=1 -> the clear test
+054894: 620C  extu.b r0,r2
+054896: E001  mov #1,r0
+054898: A006  bra 0x0548A8
+05489A: C080  mov.b r0,@(128,gbr)           ; gbr+128 = 0xFFFF8BD0 | [slot] speed 4.0 and below: flag [8BD0] = 1
+05489C: D68A  mov.l @(0x054AC8),r6          ; = 0x000D6724 CAL
+05489E: F968  fmov.s @r6,fr9
+0548A0: F895  fcmp/gt fr9,fr8               ; T = (speed > [0D6724] = 5.0)
+0548A2: 8B01  bf 0x0548A8
+0548A4: E000  mov #0,r0
+0548A6: C080  mov.b r0,@(128,gbr)           ; gbr+128 = 0xFFFF8BD0 | above 5.0: flag [8BD0] = 0
+0548A8: F58D  fldi0 fr5
+0548AA: F5C5  fcmp/gt fr12,fr5              ; T = (0 > D)
+0548AC: 8902  bt 0x0548B4
+0548AE: D687  mov.l @(0x054ACC),r6          ; = 0x000D6718 CAL
+0548B0: A002  bra 0x0548B8
+0548B2: FE68  fmov.s @r6,fr14               ; [slot] D not negative: gain = [0D6718] = 0.7
+0548B4: D686  mov.l @(0x054AD0),r6          ; = 0x000D671C CAL
+0548B6: FE68  fmov.s @r6,fr14               ; D negative: gain = [0D671C] = 2.0
+0548B8: 2228  tst r2,r2
+0548BA: 8B05  bf 0x0548C8                   ; T=0 (enabled) -> go on
+0548BC: D679  mov.l @(0x054AA4),r6          ; = 0xFFFF8B50 RAM
+0548BE: F65A  fmov.s fr5,@r6                ; not enabled: reference [8B50] = 0.0
+0548C0: DC77  mov.l @(0x054AA0),r12         ; = 0xFFFF8BD0 RAM
+0548C2: E08C  mov #-116,r0
+0548C4: A064  bra 0x054990
+0548C6: FC57  fmov.s fr5,@(r0,r12)          ; [slot] and the term [8B5C] = 0.0
+0548C8: 60D3  mov r13,r0
+0548CA: 8801  cmp/eq #1,r0
+0548CC: 8954  bt 0x054978                   ; T=1 ([65C0] == 1) -> the quick fall
+0548CE: 60E3  mov r14,r0
+0548D0: 8801  cmp/eq #1,r0
+0548D2: 8951  bt 0x054978                   ; T=1 (accelerator released) -> the quick fall
+0548D4: C480  mov.b @(128,gbr),r0           ; gbr+128 = 0xFFFF8BD0
+0548D6: 2008  tst r0,r0
+0548D8: 8D41  bt/s 0x05495E                 ; T=1 (flag [8BD0] == 0) -> the middle fall
+0548DA: 2F02  mov.l r0,@r15
+0548DC: C47C  mov.b @(124,gbr),r0           ; gbr+124 = 0xFFFF8BCC
+0548DE: 1F01  mov.l r0,@(4,r15)
+0548E0: 660C  extu.b r0,r6
+0548E2: D57C  mov.l @(0x054AD4),r5          ; = 0x000D6185 CAL
+0548E4: 6250  mov.b @r5,r2
+0548E6: 652C  extu.b r2,r5
+0548E8: 3653  cmp/ge r5,r6
+0548EA: 8B38  bf 0x05495E                   ; T=0 (count [8BCC] < byte [0D6185] = 8) -> the middle fall
+0548EC: D47A  mov.l @(0x054AD8),r4          ; = 0x000AEFE4 DESC
+0548EE: D67B  mov.l @(0x054ADC),r6          ; = 0x000BE830 ROM
+0548F0: 460B  jsr @r6                       ; -> 0x0BE830
+0548F2: F4FC  fmov fr15,fr4
+0548F4: DC6A  mov.l @(0x054AA0),r12         ; = 0xFFFF8BD0 RAM
+0548F6: E0DC  mov #-36,r0
+0548F8: FC07  fmov.s fr0,@(r0,r12)          ; [8BAC] = record 0x0AEFE4(engine speed): the fall of the reference per step
+0548FA: D479  mov.l @(0x054AE0),r4          ; = 0x000AEFF0 DESC
+0548FC: D677  mov.l @(0x054ADC),r6          ; = 0x000BE830 ROM
+0548FE: 460B  jsr @r6                       ; -> 0x0BE830
+054900: F4FC  fmov fr15,fr4
+054902: E0E0  mov #-32,r0
+054904: FC07  fmov.s fr0,@(r0,r12)          ; [8BB0] = record 0x0AEFF0(engine speed): how far below N the reference follows
+054906: D667  mov.l @(0x054AA4),r6          ; = 0xFFFF8B50 RAM
+054908: F868  fmov.s @r6,fr8
+05490A: E0DC  mov #-36,r0
+05490C: F9C6  fmov.s @(r0,r12),fr9
+05490E: F891  fsub fr9,fr8
+054910: E084  mov #-124,r0
+054912: FC87  fmov.s fr8,@(r0,r12)          ; [8B54] = [8B50] - [8BAC]
+054914: E0D4  mov #-44,r0
+054916: F4C6  fmov.s @(r0,r12),fr4
+054918: E0E0  mov #-32,r0
+05491A: F8C6  fmov.s @(r0,r12),fr8
+05491C: F481  fsub fr8,fr4                  ; fr4 = [8BA4] - [8BB0]      ([8BA4] is N of the step before)
+05491E: E0D8  mov #-40,r0
+054920: F0C6  fmov.s @(r0,r12),fr0
+054922: F4EE  fmac fr0,fr14,fr4             ; fr4 += [8BA8] * gain       ([8BA8] is D of the step before)
+054924: D26F  mov.l @(0x054AE4),r2          ; = 0x000BE960 ROM
+054926: E084  mov #-124,r0
+054928: 420B  jsr @r2                       ; -> 0x0BE960 | fr0 = max(fr4, [8B54])
+05492A: F5C6  fmov.s @(r0,r12),fr5
+05492C: D65D  mov.l @(0x054AA4),r6          ; = 0xFFFF8B50 RAM
+05492E: F60A  fmov.s fr0,@r6                ; reference [8B50] = fr0
+054930: F8DC  fmov fr13,fr8
+054932: F968  fmov.s @r6,fr9
+054934: F891  fsub fr9,fr8
+054936: E088  mov #-120,r0
+054938: FC87  fmov.s fr8,@(r0,r12)          ; [8B58] = N - reference: negative when the speed is under it
+05493A: D46B  mov.l @(0x054AE8),r4          ; = 0x000AEFFC DESC
+05493C: D667  mov.l @(0x054ADC),r6          ; = 0x000BE830 ROM
+05493E: 460B  jsr @r6                       ; -> 0x0BE830 | fr0 = record 0x0AEFFC([8B58])
+054940: F4C6  fmov.s @(r0,r12),fr4
+054942: E0E4  mov #-28,r0
+054944: FC07  fmov.s fr0,@(r0,r12)          ; [8BB4] = the air for that gap
+054946: E08C  mov #-116,r0
+054948: F4C6  fmov.s @(r0,r12),fr4
+05494A: D268  mov.l @(0x054AEC),r2          ; = 0x000D670C CAL
+05494C: F828  fmov.s @r2,fr8
+05494E: F481  fsub fr8,fr4                  ; fr4 = [8B5C] - [0D670C] = 0.005
+054950: D264  mov.l @(0x054AE4),r2          ; = 0x000BE960 ROM
+054952: E0E4  mov #-28,r0
+054954: 420B  jsr @r2                       ; -> 0x0BE960 | fr0 = max(fr4, [8BB4])
+054956: F5C6  fmov.s @(r0,r12),fr5
+054958: E08C  mov #-116,r0
+05495A: A019  bra 0x054990
+05495C: FC07  fmov.s fr0,@(r0,r12)          ; [slot] the term [8B5C] = fr0
+05495E: D651  mov.l @(0x054AA4),r6          ; = 0xFFFF8B50 RAM
+054960: F65A  fmov.s fr5,@r6                ; the middle fall: reference = 0.0
+054962: DC4F  mov.l @(0x054AA0),r12         ; = 0xFFFF8BD0 RAM
+054964: E08C  mov #-116,r0
+054966: F4C6  fmov.s @(r0,r12),fr4
+054968: D261  mov.l @(0x054AF0),r2          ; = 0x000D6710 CAL
+05496A: F828  fmov.s @r2,fr8
+05496C: D25D  mov.l @(0x054AE4),r2          ; = 0x000BE960 ROM
+05496E: 420B  jsr @r2                       ; -> 0x0BE960
+054970: F481  fsub fr8,fr4                  ; [slot] fr4 = [8B5C] - [0D6710] = 0.01
+054972: E08C  mov #-116,r0
+054974: A00C  bra 0x054990
+054976: FC07  fmov.s fr0,@(r0,r12)          ; [slot] [8B5C] = max(fr4, 0.0)
+054978: D64A  mov.l @(0x054AA4),r6          ; = 0xFFFF8B50 RAM
+05497A: F65A  fmov.s fr5,@r6                ; the quick fall: reference = 0.0
+05497C: DC48  mov.l @(0x054AA0),r12         ; = 0xFFFF8BD0 RAM
+05497E: E08C  mov #-116,r0
+054980: F4C6  fmov.s @(r0,r12),fr4
+054982: D25C  mov.l @(0x054AF4),r2          ; = 0x000D6714 CAL
+054984: F828  fmov.s @r2,fr8
+054986: D257  mov.l @(0x054AE4),r2          ; = 0x000BE960 ROM
+054988: 420B  jsr @r2                       ; -> 0x0BE960
+05498A: F481  fsub fr8,fr4                  ; [slot] fr4 = [8B5C] - [0D6714] = 1.0
+05498C: E08C  mov #-116,r0
+05498E: FC07  fmov.s fr0,@(r0,r12)          ; [8B5C] = max(fr4, 0.0)
+054990: 2DD8  tst r13,r13
+054992: 8B0E  bf 0x0549B2                   ; T=0 ([65C0] != 0) -> count 0
+054994: 2EE8  tst r14,r14
+054996: 8B0C  bf 0x0549B2                   ; T=0 ([64F5] != 0) -> count 0
+054998: C480  mov.b @(128,gbr),r0           ; gbr+128 = 0xFFFF8BD0
+05499A: 1F02  mov.l r0,@(8,r15)
+05499C: 600C  extu.b r0,r0
+05499E: 8801  cmp/eq #1,r0
+0549A0: 8B07  bf 0x0549B2                   ; T=0 (flag != 1) -> count 0
+0549A2: D255  mov.l @(0x054AF8),r2          ; = 0x000BE53C ROM
+0549A4: C47C  mov.b @(124,gbr),r0           ; gbr+124 = 0xFFFF8BCC
+0549A6: 1F03  mov.l r0,@(12,r15)
+0549A8: 640C  extu.b r0,r4
+0549AA: 420B  jsr @r2                       ; -> 0x0BE53C | r0 = count + 1, saturating
+0549AC: E501  mov #1,r5
+0549AE: A001  bra 0x0549B4
+0549B0: 0009  nop
+0549B2: E000  mov #0,r0
+0549B4: C07C  mov.b r0,@(124,gbr)           ; gbr+124 = 0xFFFF8BCC | count [8BCC] = r0
+0549B6: E0D4  mov #-44,r0
+0549B8: FCD7  fmov.s fr13,@(r0,r12)         ; [8BA4] = N, for the next step
+0549BA: E0D8  mov #-40,r0
+0549BC: FCC7  fmov.s fr12,@(r0,r12)         ; [8BA8] = D, for the next step
+0549BE: 7F10  add #16,r15
+0549C0: 4F17  ldc.l @r15+,gbr
+0549C2: FFF9  fmov.s @r15+,fr15
+0549C4: FEF9  fmov.s @r15+,fr14
+0549C6: FDF9  fmov.s @r15+,fr13
+0549C8: FCF9  fmov.s @r15+,fr12
+0549CA: 4F26  lds.l @r15+,pr
+0549CC: 6EF6  mov.l @r15+,r14
+0549CE: 6DF6  mov.l @r15+,r13
+0549D0: 000B  rts
+0549D2: 6CF6  mov.l @r15+,r12
+;   pool 0x054AA0: .long 0xFFFF8BD0  RAM
+;   pool 0x054AA4: .long 0xFFFF8B50  RAM
+;   pool 0x054AA8: .long 0x00022CF4  ROM
+;   pool 0x054AAC: .long 0xFFFF64F5  RAM
+;   pool 0x054AB0: .long 0xFFFF65C0  RAM
+;   pool 0x054AB4: .long 0xFFFF65FC  RAM
+;   pool 0x054AB8: .long 0xFFFF6624  RAM
+;   pool 0x054ABC: .long 0xFFFF6640  RAM
+;   pool 0x054AC0: .long 0xFFFF6644  RAM
+;   pool 0x054AC4: .long 0x000D6720  CAL
+;   pool 0x054AC8: .long 0x000D6724  CAL
+;   pool 0x054ACC: .long 0x000D6718  CAL
+;   pool 0x054AD0: .long 0x000D671C  CAL
+;   pool 0x054AD4: .long 0x000D6185  CAL
+;   pool 0x054AD8: .long 0x000AEFE4  DESC
+;   pool 0x054ADC: .long 0x000BE830  ROM
+;   pool 0x054AE0: .long 0x000AEFF0  DESC
+;   pool 0x054AE4: .long 0x000BE960  ROM
+;   pool 0x054AE8: .long 0x000AEFFC  DESC
+;   pool 0x054AEC: .long 0x000D670C  CAL
+;   pool 0x054AF0: .long 0x000D6710  CAL
+;   pool 0x054AF4: .long 0x000D6714  CAL
+;   pool 0x054AF8: .long 0x000BE53C  ROM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AEFE4 1D float32 x6 data 10..100
+;   DESC 0x0AEFF0 1D float32 x6 data 10..50
+;   DESC 0x0AEFFC 1D float32 x10 data 0..10
+
+COMPARISON WITH EXISTING CLAIMS (made after the decode)
+  C1  throttle_plate_trace.txt:234 "[8B5C] 0x054852 / 0x054A5A: crank-synchronous (caller 0x04AA58); not decoded";
+      :5917-5920 "whatever it computes, its output is not a wastegate duty".  CONFIRMED; the contract is new.
+      (0x054A5A is not part of this function; it was not read here.)
+  C2  Labels 0x054852 task51_boost_wg_calc and 0xFFFF8B5C boost_wg_duty_final.  CONTRADICTED (ANSWER 4).
+  C3  Label 0xFFFF6640 rpm_mean_last_revolution: not tested here.  The cell is used as an engine speed, in the
+      units of the records' axes; its writer (stores at 0x0233F6 and 0x023926) is not decoded.
+
+NOT ESTABLISHED
+  1. What [6640] and [6644] are exactly (an engine speed and its change per step, by their use), and so the
+     time scale of "a step".  Their writers are in the routine around 0x0232B8 (not decoded).
+  2. Byte [65C5] (the enable) and byte [65C0].
+  3. 0x054A5A, named beside this function in throttle_plate_trace.txt.
+  4. The other two terms of cluster 4: [8A14] (0x052BCE), [8B30] (0x054260).
+
+PROPOSED NAMES (NOT APPLIED)
+  0x054852 idle_air_speed_drop_term (retire task51_boost_wg_calc)      0xFFFF8B5C idle_air_speed_drop (retire
+  boost_wg_duty_final)      0xFFFF8B50 speed_drop_reference      0xFFFF8BD0 walking_pace_flag

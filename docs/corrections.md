@@ -8263,3 +8263,27 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
 2. Bytes `[65C5]`, `[67FC]`, `[8E7E]`, `[647C]`; the air unit.
 3. The other three terms of cluster 4: `[8A14]` (`0x052BCE`, 256 instructions), `[8B30]` (`0x054260`, 327),
    `[8B5C]` (`0x054852`, 193).
+
+## 150. Function programme batch 7, cluster 4 (second term): `0x054852` writes the idle-air addend `0xFFFF8B5C` — air when engine speed sags while pulling away at walking pace, 0 to 10 — **NEW; CORRECTS the labels `task51_boost_wg_calc` (`0x054852`) and `boost_wg_duty_final` (`0xFFFF8B5C`), already doubted by `throttle_plate_trace.txt` (item 130); SINGLE READER, 2026-12-19**
+
+`idle_air_speed_drop_term_trace.txt` (193 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_idle_air_speed_drop_term.py` (13,005 checks, exit 0, about 17 s; all 193 instructions executed).
+
+**Status: one reader plus emulation; no second reader, no audit. Changed besides the new files: the section in
+`docs/pedal-throttle.md`. No label changed.**
+
+* Called on every step of the crank-synchronous task `0x04AA58`. It keeps a reference speed `[8B50]` just under the
+  engine speed N = `[6640]` — max(N of the step before − 10..50 + gain × its change, reference − 10..100) — and sets
+  the term to max(term − 0.005, air(N − reference)); air is 2 units per 100 of drop, 10 at 500 and beyond.
+* That arm needs: byte `[65C5]` == 1, accelerator not released (`[64F5]`), byte `[65C0]` ≠ 1, vehicle speed at 4.0 or
+  less (flag cleared above 5.0), all held for 8 steps. Otherwise the term only falls: to 0 at once when not enabled,
+  1.0 a step with the accelerator released or `[65C0]` == 1, 0.01 a step above walking pace.
+* **The bound the plan asked for:** 0..10 air units, and above 5 km/h it can only decay — from its maximum it is
+  gone in about 83 engine revolutions. While driving it is 0 except for the tail of a pull-away.
+* Code, records and constants identical in stock, 20.19c and 20.19e; no definition names any of them.
+
+### Not established
+
+1. What `[6640]` and `[6644]` are exactly (an engine speed and its change per step, by their use; label
+   `rpm_mean_last_revolution` untested); bytes `[65C5]` and `[65C0]`.
+2. The other two terms of cluster 4: `[8A14]` (`0x052BCE`, 256 instructions), `[8B30]` (`0x054260`, 327).

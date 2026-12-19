@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-19 16:32",
+ "generated": "2026-12-19 16:41",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 166
+  "disassembly_corpus_files": 167
  },
  "taxonomy": [
   {
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "72 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afc_coefficients_trace.txt ..."
+     "detail": "73 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afc_coefficients_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -31106,7 +31106,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "35 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_raw.txt ..."
+     "detail": "36 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31132,7 +31132,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "43 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "44 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -67281,7 +67281,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -68567,7 +68567,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/maps/disassembly.txt, disassembly/maps/task_call_graph.txt"
+     "detail": "4 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/analysis/idle_air_speed_drop_term_trace.txt, disassembly/maps/disassembly.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -68588,7 +68588,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/maps/axis_names.txt ..."
+     "detail": "5 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/analysis/idle_air_speed_drop_term_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -81659,7 +81659,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -81676,7 +81676,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/maps/ram_reference.txt"
+     "detail": "3 file(s): disassembly/analysis/idle_air_speed_drop_term_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/maps/ram_reference.txt"
     }
    ],
    "flag": "UNMAPPED"

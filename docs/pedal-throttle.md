@@ -247,5 +247,11 @@ The idle-air plate (item 130) is a sum; four of its addends were not decoded the
   cold, 1.0 from 80 °C). 0 with no retard; at most 1.90 units warm (14° of retard and more); 6.8 at 20 °C with 20°
   of cold-running retard. It rises at once and falls by half the distance every 8 ticks. No definition names its
   tables.
-- `0xFFFF8A14` (`0x052BCE`), `0xFFFF8B30` (`0x054260`), `0xFFFF8B5C` (`0x054852`): not decoded yet.
+- **`0xFFFF8B5C` — air when engine speed sags at walking pace** (`0x054852`, item 150,
+  `disassembly/analysis/idle_air_speed_drop_term_trace.txt`). Runs once per 30° of crank. With the accelerator on,
+  under 4 km/h (until above 5), it keeps a reference just under engine speed and adds 2 units per 100 rpm that the
+  speed falls below it, up to 10. Above 5 km/h it only decays (0.01 per step); with the accelerator released,
+  1.0 per step. So while driving it is 0 except for the tail of a pull-away. Its labels call it a wastegate duty;
+  it is not.
+- `0xFFFF8A14` (`0x052BCE`), `0xFFFF8B30` (`0x054260`): not decoded yet.
 
