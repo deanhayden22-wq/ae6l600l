@@ -8022,3 +8022,35 @@ applied.
 
 After this item the census reads 77,495 instructions analysed (27.1 %), 1,316 functions ≥ 90 % analysed, 3,449 never
 touched.
+
+---
+
+## 143. Function programme batch 7, cluster 2 (first family): `0x090930` is the cam target-following monitor that reports P0011 / P0021; it checks the error, never the map — **NEW; narrows N9 of `avcs_target_trace.txt` (item 127); SINGLE READER, 2026-12-19**
+
+`avcs_follow_monitor_trace.txt` (599 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_avcs_follow_monitor.py` (104,681 checks, exit 0, about 95 s; `--quick` 40 s).
+
+**Status: one reader plus emulation; no second reader, no audit. No label, definition or table was changed.** The
+emulation is a Python transcription of the ten functions run against the ROM from the same random RAM, comparing
+every byte written and every call that leaves the family; all 599 instructions ran. Code, constants and pointer
+records are byte-identical in stock, 20.19c and 20.19e.
+
+* **What it reports:** DTC records 20 and 21 (P0011 / P0021 in the record table of item 138), once per 64 ticks, per cam.
+* **What it judges:** the error = unlagged target − position (`[91A4]` / `[91A8]`), summed by sign while the target
+  is steady and non-zero. After 313 accumulating passes (20 s): FAIL if the positive sum > +5300 or the negative sum
+  < −5300, else PASS; then it restarts. **That is 16.9° of average standing error** (16.9 passes and 17.0 fails on the
+  ROM). With byte `[36F4]` == 0xA5: 469 passes and ±3000 (6.4°). **No threshold is a limit on a cam-map value.**
+* **When it looks:** byte `[AE09]` == 1, the enable list answers 1 for monitor 75, coolant > 60, engine speed ≥ 1300,
+  cam feedback active (`[91F9]`), both cams' targets summed since the start ≥ 8000 degree-passes, and both targets
+  changing by less than 1.07° per pass for 47 passes. A healthy cam gets its first PASS 680 passes (43.5 s) after a
+  start at a steady 25° target.
+* **A second half is inert:** `0x090B38` wants the error outside ±100° for 313 passes. It only ever passes.
+* **For a cam-map edit:** a moving target is not judged, a target of 0 never is, and a cell the cam cannot reach or
+  hold is what fails — only after 20 s of holding it.
+* `0x0582D2` (`check_engine_running_diag`) and `0x0A6728` (`engine_running_state_eval`) are not about a running
+  engine as far as their 20 instructions show: `0x0582D2(n)` returns a per-monitor answer from a list. Labels not
+  changed.
+
+Not established: the enable list `0x0A6742` (so whether this monitor runs on the car), what sets `[AE09]`, the
+result recorder `0x058318`, the second entry `0x090942`, and the other two families of the cluster (`0x06E7D8`,
+`0x072674`). **Log floats `0xFFFF91A4` / `0xFFFF91A8` beside the targets** to see the real margin.

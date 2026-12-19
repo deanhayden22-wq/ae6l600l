@@ -147,3 +147,21 @@ Sessions queued, not yet built:
   the cruise filter and cliff thresholds these tools use.
 - [open-issues.md](open-issues.md) — AVCS-pinned-at-0° in non-cruise
   high-load and AVCS ramp-lag issues.
+
+## The cam monitor that sets P0011 / P0021 (added 2026-12-19, single reader)
+
+`disassembly/analysis/avcs_follow_monitor_trace.txt`, corrections item 143. Not audited.
+
+- **No cam-map cell is checked against a limit.** The monitor (`0x090930`, every 64 ticks) judges the error =
+  target − measured position, not the target.
+- It sums that error, positive and negative separately, over 313 passes (20 s) of **steady, non-zero** target, and
+  fails when either sum passes ±5300 — an average of **16.9°** of standing error. (With byte `0xFFFF36F4` = 0xA5:
+  469 passes, ±3000, 6.4°.)
+- It only looks when: coolant > 60, engine speed ≥ 1300, cam feedback active, both cams have accumulated 8000
+  degree-passes of target since the start (320 passes at 25°), and both targets have moved less than 1.07° per pass
+  for 47 passes. A moving target is not judged; a target of 0 is never judged.
+- So the ramp-lag and pinned-at-0 questions in `open-issues.md` do not by themselves risk the code: lag during a
+  ramp is not counted, and a 0° target never accumulates. A cell the cam cannot reach or hold, held steady for 20 s,
+  is what would.
+- Whether the monitor is enabled on this car is not established (an enable list, `0x0A6742`, is not decoded). To see
+  the margin, log floats `0xFFFF91A4` / `0xFFFF91A8` (error) beside the targets `0xFFFF9244` / `0xFFFF9248`.

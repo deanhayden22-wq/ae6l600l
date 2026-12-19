@@ -38,8 +38,8 @@ functions partly listed     198
 functions never touched   3,493      (3,754 after batch 5; 4,797 before batch 1, old census)
 ```
 
-Re-measured 2026-12-19 after the single-reader items 136-142 (no batch): 82,250 listed (28.7%), 77,495
-analysed (27.1%); 1,450 functions >= 90% listed, 1,316 >= 90% analysed, 196 partly, 3,449 never touched.
+Re-measured 2026-12-19 after the single-reader items 136-143 (no batch): 82,849 listed (29.0%), 78,094
+analysed (27.3%); 1,460 functions >= 90% listed, 1,326 >= 90% analysed, 196 partly, 3,439 never touched.
 45 entries are run into by the function above (`fallen_into_from` / `falls_into` in the census rows, item 141).
 
 **"Listed" is not "decoded".** Until item 108 every figure here, and the `[DECODED]`
@@ -378,7 +378,7 @@ the journal on another model. About 3 hours.
 | # | cluster | entries | why |
 |---|---|---|---|
 | 1 | ~~**Throttle servo**~~ — **done 2026-12-19, single reader, no audit (item 142)** | `0x057018` and callees | a PI loop on a lead-filtered count; no standing error beyond 0–9 counts. Left: the measured side `0x01D2FC`, the enable bytes |
-| 2 | **AVCS monitors** | `0x090930` (and `0x06E7D8`, `0x072674`) | the thresholds a cam-map edit must stay inside (item 127) |
+| 2 | **AVCS monitors** — `0x090930` **done 2026-12-19, single reader, no audit (item 143)**; `0x06E7D8`, `0x072674` and the second entry `0x090942` not started | `0x090930` (and `0x06E7D8`, `0x072674`) | the thresholds a cam-map edit must stay inside (item 127). Answer so far: none on the map; 16.9° of average error over 20 s of steady target fails P0011 / P0021 |
 | 3 | **Boost-disable inputs** | writers of `[97F9]`, `[AE08]`; `0x0582D2` lists 70/71 | whether the duty monitor and the cut → duty link are enabled on the car (item 126) |
 | 4 | **Idle-air sum terms** | `0x052BCE`, `0x053ED8`, `0x054260`, `0x054852` | bound the non-feedback air demand while driving (item 130) |
 | 5 | **Misfire signal writer** | `0x0764EE` (1,671) and the five readers of `[9FA8]` | what the monitor's counts do outside it (item 131) |
