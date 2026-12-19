@@ -7856,3 +7856,60 @@ The other twelve `diag_check_*` getters (`0x029AA0`..`0x029B60`): their bytes ar
 **To apply in Ghidra** (CLAUDE.md, "Ghidra labels are ADDITIVE"): copy both scripts to `~/ghidra_scripts`, touch
 them, Refresh, run `RetireStaleLabels` (total printed: 528), then `ImportAE5L600L` (Applied 5474), on each of the
 four programs.
+
+---
+
+## 139. The integer lag `0x0BEA6C` at its 11 call sites: three channels are not filtered at all, and the settle times in three files were wrong by 256 — **CORRECTS `adc_pipeline_trace.txt`, `maf_scaling_analysis.txt`, `maf_scaling_raw.txt` (and a note in `task10_analysis.txt`); closes open-holes #11 thread 2; SINGLE READER, 2026-12-19**
+
+`scripts/trace/emu_lag_filter_sites.py` (35,169 checks, exit 0; `--table` prints the per-site table). The helper
+itself was settled by item 107 (`helpers_wrap_trace.txt`, contract 24 and audit note A9): the constant at
+`0x0BEA94` is `0x3B800000` = 2⁻⁸. A9 left open which coefficient word reaches `r6` at each call site; this item
+closes that from bytes and corrects the three files that still said 1/65536.
+
+**Status: one reader plus emulation; no second reader. No label, definition or generated map was changed.**
+
+* **The routine:** state = new + trunc((1 − k/256) × (old − new)), truncated toward zero. The weight on the new
+  sample is k/256. The error left over is truncated toward zero, so the state always lands on the sample exactly —
+  there is no dead band. For 16-bit operands and k ≤ 256 the float arithmetic is exact (the product is below 2²⁴).
+* **Every caller passes r4 = the new raw word, r5 = the state word, r6 = a ROM word** (registers read at the `jsr` in
+  the emulator, all 11 sites). The same values in stock, 20.19c and 20.19e:
+
+  | k word | k | weight on new | function (called from) | raw → state | calls every | time constant | last count of a 1 V step |
+  |---|---|---|---|---|---|---|---|
+  | `0x0C00B8` | 256 | 1 | `0x00A59C` (task 7 body `0x00E2FC`) | `[4040]` → `[4300]` | 1 tick | none | 1 tick |
+  | `0x0C009C` | 256 | 1 | `0x005A20` (task 8 body `0x00E3B2`) | `[402C]` → `[4134]` | 4 ticks | none | 4 ticks |
+  | `0x0C00BA` | 256 | 1 | `0x0056F4` (task 8 body) | `[402E]` → `[410C]` | 4 ticks | none | 4 ticks |
+  | `0x0AF92E` | 64 | 1/4 | `0x00658C` (event-9 handler `0x00E576`) | `[405E]` → `[4148]` | 128 ticks | 3.5 calls = 0.45 s | 31 calls = 4.0 s |
+  | `0x0AF930` | 64 | 1/4 | `0x005980` (event 9) | `[4060]` → `[412C]` | 128 ticks | 0.45 s | 4.0 s |
+  | `0x0AF932` | 64 | 1/4 | `0x0081C8` (event 9) | `[4058]` → `[41EC]` | 128 ticks | 0.45 s | 4.0 s |
+  | `0x0D8A68` | 64 | 1/4 | `0x00D4FC` (event-8 handler `0x00E55C`) | `[403A]` → `[44B0]`, `[4046]` → `[44B2]` | 64 ticks | 0.22 s | 2.0 s |
+  | `0x0C0104` | 16 | 1/16 | `0x00812C` (event 8) | `[4032]` → `[41E4]` | 64 ticks | 15.5 calls = 1.0 s | 114 calls = 7.3 s |
+  | `0x0AF92C` | 1 | 1/256 | `0x005798` (event-7 handler `0x00E54E`) | `[405C]` → `[4114]` | 32 ticks | 255.5 calls = 8.2 s | 1,156 calls = 37 s |
+  | `0x0C3058` | 1 | 1/256 | `0x022292`, `0x0224DA` (from `0x049CF0`) | `[402E]` → kept word `[2218]` | 32 ticks when reached | 8.2 s | 37 s |
+
+  Seconds assume the 1 ms tick of `startup_order_trace.txt` (Pφ = 20 MHz; Pφ is not in the ROM). Call periods are
+  that file's, with each handler's call list re-read here.
+* **So: manifold pressure, battery voltage and the `[4108]` channel are unfiltered.** The old table gave them
+  "~256 samples to settle". Coolant, intake and fuel temperature have a 0.45 s time constant, not "~1024 samples".
+  With k = 1 the last 256 counts close at exactly one count per call.
+* **Each state word is seeded with the raw word at start-up** by a short entry in front of each function
+  (`0x0056EC`, `0x005790`, `0x005978`, `0x005A18`, `0x006584`, `0x008124`, `0x0081C0`, `0x00A594`; 8 instructions at
+  `0x00D4EC`) that the init task `0x00DF14` calls once and that falls into the function. Emulated per site.
+* **Found on the way, not changed:**
+  * `0x38A00000`, the float every channel multiplies its word by, is 5/65536 (volts per count). `maf_scaling_*`
+    called it 1/32768.
+  * `[42FC]` = −414.0 + 514.2 × V uses the two floats of the definition "Manifold Pressure Sensor Scaling_"
+    (`0x0D8AD8` multiplier, `0x0D8ADC` offset; display psi = mmHg × 0.01933677). By the definition it is manifold
+    absolute pressure in mmHg. The labels `baro_pressure` (`0xFFFF42FC`) and `cal_baro_scale` (`0x0D8AD8`, one of
+    open-holes #8's contradictory pairs) say otherwise and were **not** changed.
+  * `[4108]` = 300.0 + 165.0 × V has no definition. `0x022292` / `0x0224DA` lag the same word into the guarded kept
+    word `[2218]` (and a float lag of `[4108]` into `[2210]`), with a default of 760.0 and limits 400.0 .. 800.0. The
+    numbers fit a barometric pressure in mmHg and do not fit the name "TPS / Throttle Position A" in
+    `adc_pipeline_trace.txt`. Not established: the conditions under which `0x022292` takes its lag path.
+  * `[4110]` = −150.0 + 250.0 × V has no definition; "Front O2 / A-F Sensor" in the same file is unverified.
+
+Files corrected: `adc_pipeline_trace.txt` (the coefficient table, rewritten), `maf_scaling_analysis.txt` (section 5
+and the constants table), `maf_scaling_raw.txt` (sections 7 and 8, comments only — no instruction line changed),
+`task10_analysis.txt` (a note: the "FMAC interpolation via 0xBEA6C" calls are the seed entries). Not swept:
+`task_scheduler_analysis.txt:185` ("injection timing struct" for `0x00A59C`) and the auto-comment
+`fuel_pump_raw.txt:4413`.

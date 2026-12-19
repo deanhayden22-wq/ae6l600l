@@ -522,8 +522,10 @@ Threads worth a trace of their own, in order:
 1. ~~Readers of `0xFFFF77BC`~~ — done in batches 2-4 (items 108, 111, 115): it is the CL lambda
    target, it drives logged AFC, and AFC multiplies the injector pulse. **Batch 6's list is in
    `docs/analysis-plan.md`.**
-2. The settle times that used the integer lag filter `0x0BEA6C` at 1/65536 — they
-   are off by 256× (`maf_scaling_analysis.txt`, `adc_pipeline_trace.txt`).
+2. ~~The settle times that used the integer lag filter `0x0BEA6C` at 1/65536~~ — **done 2026-12-19
+   (corrections item 139, single reader):** all 11 call sites decoded and run. Manifold pressure, battery
+   voltage and `[4108]` pass k = 256, which is no filter at all; the temperatures have a 0.45 s time
+   constant; the three files are corrected.
 3. `0xFFFF4144` vs `0xFFFF6350`: the logged ECT is the first; the project's ECT
    identity is the second. Are they one quantity?
 4. ~~**The FPU rounding mode after init.**~~ — **settled 2026-11-27 (corrections item

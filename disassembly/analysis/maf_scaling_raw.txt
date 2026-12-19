@@ -288,8 +288,14 @@ Literal pool:
 SECTION 6: MAP/BARO PROCESSING @ 0x0A594
 ================================================================================
 
-Processes MAP sensor (ADDR14) with IIR filtering and barometric
-pressure calculation. Runs inline after the A470 loop.
+Processes MAP sensor (ADDR14): lag routine, then pressure scaling.
+[CORRECTED 2026-12-19, corrections.md item 139] The coefficient is 256, which
+the routine at 0x0BEA6C treats as "take the new sample" (SECTION 8): there is
+no filtering on this channel. 0x00A594 is the 4-instruction seed entry the init
+task calls; the event-0 task body 0x00E2FC calls 0x00A59C once per tick.
+The two scaling floats (0x0D8AD8, 0x0D8ADC) are the definition "Manifold
+Pressure Sensor Scaling_": by the definition 0xFFFF42FC is manifold absolute
+pressure in mmHg. The "baro" wording in the comments below is the old reading.
 
 ; --- Direct MAP copy ---
 00A594: D31D  mov.l  @(0x00A60C),R3       ; R3 = 0xFFFF4040 (ADDR14 raw MAP)
@@ -297,21 +303,21 @@ pressure calculation. Runs inline after the A470 loop.
 00A598: D11D  mov.l  @(0x00A610),R1       ; R1 = 0xFFFF4300 (MAP filtered input)
 00A59A: 2121  mov.w  R2,@R1               ; copy raw -> filtered input
 
-; --- MAP IIR filter ---
+; --- MAP lag call (coefficient 256 = no filter) ---
 00A59C: 2FE6  mov.l  R14,@-R15
 00A59E: 4F22  sts.l  PR,@-R15
 00A5A0: D31A  mov.l  @(0x00A60C),R3       ; R3 = 0xFFFF4040 (ADDR14 raw)
 00A5A2: 7FFC  add    #-4,R15
 00A5A4: DE1A  mov.l  @(0x00A610),R14      ; R14 = 0xFFFF4300 (filtered)
 00A5A6: 6231  mov.w  @R3,R2               ; new = raw MAP
-00A5A8: D11B  mov.l  @(0x00A618),R1       ; R1 = 0x000BEA6C (iir_filter)
+00A5A8: D11B  mov.l  @(0x00A618),R1       ; R1 = 0x000BEA6C (integer lag)
 00A5AA: 2F21  mov.w  R2,@R15              ; stack = new
-00A5AC: D219  mov.l  @(0x00A614),R2       ; R2 = 0x000C00B8 (IIR coeff addr)
+00A5AC: D219  mov.l  @(0x00A614),R2       ; R2 = 0x000C00B8 (lag coefficient addr)
 00A5AE: 6621  mov.w  @R2,R6               ; R6 = coeff (0x0100 = 256)
 00A5B0: 65E1  mov.w  @R14,R5              ; R5 = old filtered
 00A5B2: 655D  extu.w R5,R5
 00A5B4: 64F1  mov.w  @R15,R4              ; R4 = new raw
-00A5B6: 410B  jsr    @R1                   ; result = iir_filter(new, old, coeff)
+00A5B6: 410B  jsr    @R1                   ; result = new + trunc((1 - coeff/256)*(old - new)) = new
 00A5B8: 644D  extu.w R4,R4
 
 ; --- Barometric pressure calculation ---
@@ -319,7 +325,7 @@ pressure calculation. Runs inline after the A470 loop.
 00A5BC: D318  mov.l  @(0x00A620),R3       ; R3 = 0x000BE598 (uint16_to_float)
 00A5BE: 2E01  mov.w  R0,@R14              ; store filtered MAP
 00A5C0: C716  mova   @(0x00A61C),R0       ; load 0x38A00000 (0.000076...)
-00A5C2: F408  fmov.s @R0,FR4              ; FR4 = 1/32768 scale factor
+00A5C2: F408  fmov.s @R0,FR4              ; FR4 = 5/65536 (volts per count), not 1/32768
 00A5C4: 430B  jsr    @R3                   ; FR0 = float(filtered_MAP) * scale
 00A5C6: 64E1  mov.w  @R14,R4              ;   R4 = filtered MAP
 00A5C8: D316  mov.l  @(0x00A624),R3       ; R3 = 0x000D8ADC
@@ -338,9 +344,9 @@ pressure calculation. Runs inline after the A470 loop.
 Literal pool:
   0x00A60C: 0xFFFF4040  (ADDR14 raw MAP sensor)
   0x00A610: 0xFFFF4300  (MAP filtered accumulator)
-  0x00A614: 0x000C00B8  (IIR filter coefficient = 0x0100 = 256)
-  0x00A618: 0x000BEA6C  (iir_filter routine)
-  0x00A61C: 0x38A00000  (1/32768 ≈ 0.0000305 — ADC scale)
+  0x00A614: 0x000C00B8  (lag coefficient = 0x0100 = 256 = no filter)
+  0x00A618: 0x000BEA6C  (integer lag routine)
+  0x00A61C: 0x38A00000  (5/65536 = 0.0000763 — volts per ADC count; was misread as 1/32768)
   0x00A620: 0x000BE598  (uint16_to_float_scale)
   0x00A624: 0x000D8ADC  (-414.0 baro offset)
   0x00A628: 0x000D8AD8  (514.2 baro scale)
@@ -383,20 +389,28 @@ Literal pool:
 
 
 ================================================================================
-SECTION 8: IIR FILTER @ 0x0BEA6C
+SECTION 8: INTEGER LAG @ 0x0BEA6C
 ================================================================================
 
-filtered = old + (new - old) * coeff/65536
+[CORRECTED 2026-12-19, corrections.md item 139; decode of record:
+helpers_wrap_trace.txt contract 24.]  The constant is 2^-8, so the scale is
+coeff/256, not coeff/65536 as this section said until 2026-12-19:
+
+filtered = new + trunc((1 - coeff/256) * (old - new))      trunc toward zero
+         ~ old + (new - old) * coeff/256
 Inputs: R4 = new (uint16), R5 = old (uint16), R6 = coeff (uint16)
 Output: R0 = filtered (uint16)
+coeff 256 returns the new sample (no filter); coeff 64 / 16 / 1 leave 3/4,
+15/16, 255/256 of the error per call. All 11 call sites, their coefficient
+words and call rates: scripts/trace/emu_lag_filter_sites.py --table.
 
-0BEA6C: C709  mova   @(0x0BEA94),R0       ; 0x3B800000 (1/65536)
+0BEA6C: C709  mova   @(0x0BEA94),R0       ; 0x3B800000 (1/256)
 0BEA6E: F19D  fldi1  FR1                   ; FR1 = 1.0
-0BEA70: F208  fmov.s @R0,FR2              ; FR2 = 1/65536
+0BEA70: F208  fmov.s @R0,FR2              ; FR2 = 1/256
 0BEA72: 666D  extu.w R6,R6
 0BEA74: 465A  lds    R6,FPUL              ; FPUL = coeff
 0BEA76: F32D  float  FPUL,FR3             ; FR3 = (float)coeff
-0BEA78: F322  fmul   FR2,FR3              ; FR3 = coeff/65536 (alpha)
+0BEA78: F322  fmul   FR2,FR3              ; FR3 = coeff/256 (alpha)
 0BEA7A: F131  fsub   FR3,FR1              ; FR1 = 1 - alpha
 0BEA7C: 455A  lds    R5,FPUL              ; FPUL = old
 0BEA7E: F32D  float  FPUL,FR3             ; FR3 = (float)old
@@ -411,7 +425,7 @@ Output: R0 = filtered (uint16)
 0BEA90: 6043  mov    R4,R0
 
 Literal pool:
-  0x0BEA94: 0x3B800000  (1/65536 ≈ 0.0000153)
+  0x0BEA94: 0x3B800000  (1/256 = 0.00390625)
 
 
 ================================================================================

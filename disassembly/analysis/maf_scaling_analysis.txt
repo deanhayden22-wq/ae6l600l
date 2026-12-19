@@ -174,13 +174,22 @@ SECTION 5: MAP/BAROMETRIC PRESSURE (inline @ 0x0A594)
 Immediately following the MAF channel loop, MAP sensor processing runs:
 
   1. Copy raw MAP (ADDR14, 0xFFFF4040) -> 0xFFFF4300
-  2. Apply IIR filter (coeff=256, ~256 samples to settle)
-     filtered = old + (new - old) * 256/65536
-     Filter routine: 0xBEA6C
-  3. Convert to float: normalized = filtered * (1/32768)
-  4. Compute barometric pressure:
-     baro = -414.0 + normalized * 514.2
-     Output: 0xFFFF42FC (baro_pressure, float, mmHg)
+  2. Call the lag routine 0xBEA6C with the coefficient word at 0x0C00B8 = 256.
+     [CORRECTED 2026-12-19, corrections.md item 139]  The routine computes
+         state = new + trunc((1 - coeff/256) * (old - new))
+     (its constant 0x3B800000 is 2^-8, not 2^-16), so coeff = 256 is NO filter:
+     word 0xFFFF4300 is the raw sample on every call, once per tick. The old
+     text here said "~256 samples to settle"; nothing settles.
+  3. Convert to volts: V = word * 5/65536  (the float 0x38A00000 = 7.629e-05;
+     it is not 1/32768)
+  4. Scale:
+     pressure = -414.0 + V * 514.2
+     Output: 0xFFFF42FC (float, mmHg)
+     The two floats (0x0D8AD8 multiplier, 0x0D8ADC offset) are the definition
+     "Manifold Pressure Sensor Scaling_" (psi absolute = mmHg * 0.01933677), so
+     by the definition this value is manifold absolute pressure, not a
+     barometric reading. The label `baro_pressure` on 0xFFFF42FC and the
+     heading of this section predate that check.
 
   The barometric pressure feeds into altitude compensation for MAF
   correction and is also used by the boost control system.
@@ -435,7 +444,7 @@ SECTION 12: CALIBRATION TABLE SUMMARY
   │ 0x0D2A6C │ Map Switch MAF Threshold B            │ 0.0 g/s      │
   │ 0x0D8AD8 │ Baro Scale Factor                    │ 514.2        │
   │ 0x0D8ADC │ Baro Offset                          │ -414.0       │
-  │ 0x0C00B8 │ MAP IIR Filter Coefficient            │ 0x0100 (256) │
+  │ 0x0C00B8 │ MAP lag coefficient (256 = no filter) │ 0x0100 (256) │
   └──────────┴──────────────────────────────────────┴──────────────┘
 
 

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-19 18:45",
+ "generated": "2026-12-19 14:06",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -2554,7 +2554,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/maf_scaling_raw.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/maf_scaling_raw.txt ..."
     }
    ],
    "notes": [
@@ -53247,6 +53247,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x4, int32 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/adc_pipeline_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60615,7 +60619,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_038E64_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fn_038E64_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60629,6 +60633,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/adc_pipeline_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
