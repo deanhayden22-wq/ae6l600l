@@ -8318,3 +8318,33 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
 2. When `[3470]` becomes 1 on the car, and the cells' values there — log `0xFFFF3428`, `0xFFFF3430`, `0xFFFF3438`
    and byte `0xFFFF3470`.
 3. The last term of cluster 4: `[8B30]` (`0x054260`, 327 instructions).
+
+## 152. Function programme batch 7, cluster 4 (last term): `0x054260` writes the idle-air addend `0xFFFF8B30` — a slow and a quick correction towards a kept reference, added after the clamp of the sum — **NEW; CORRECTS the label `etb_altitude_temp_comp` at `0x054260` as far as the function goes; closes batch 7 cluster 4; SINGLE READER, 2026-12-19**
+
+`idle_air_reference_term_trace.txt` (327 instruction lines, verifier 0 mismatches against stock and 20.19c) and
+`scripts/trace/emu_idle_air_reference_term.py` (25,423 checks, exit 0, about 40 s; all 327 instructions executed).
+
+**Status: one reader plus emulation; no second reader, no audit. Changed besides the new files: the section in
+`docs/pedal-throttle.md`. No label changed.**
+
+* Error `[8B38]` = kept reference − `[8B28]`; the reference is `[344C]` with the load byte `[5BE3]` on and `[3454]`
+  with it off, each with a kept "valid" byte. Term `[8B30]` = slow part `[8B2C]` + quick part `[8B34]`.
+* It acts only with byte `[8B1C]` == 1, a valid reference, and six state bytes (`[5BE3]`, `[65BF]`, `[65C6]`..`[65C9]`)
+  unchanged for 125 passes (1.0 s). On other passes the term keeps its value.
+* Slow part: +0.0008 a pass while the error is 0.3 or more and the term under 0.7; −0.0008 while the error is −0.5
+  or less and the term above −1.25; else 0.0002 towards 0; clamp −1.8..1.8 (0..1.8 while kept byte `[3444]` == 1).
+  Quick part: set once to (error ∓ 0.5) × 1.0 clamped to 0..0.5, then left alone until byte `[8B1D]` is cleared
+  elsewhere.
+* **The bound the plan asked for:** −1.8..+2.3 by the clamps, −1.25..+1.2 by the stepping rules. It is added after
+  the sum's clamp (item 130), so the ceiling does not limit it.
+* **Cluster 4 as a whole** (items 149–152), warm and without ignition retard: `[8AFC]` = 0; `[8B5C]` = 0 above 5 km/h;
+  `[8A14]` within ±1.6 once its kept flag is 1; `[8B30]` within −1.25..+1.2. Code and constants of all four are
+  identical in stock, 20.19c and 20.19e, and no definition names any of them.
+
+### Not established
+
+1. What `[8B28]` measures; who sets `[8B1C]`, clears `[8B1D]` and writes the kept references. The neighbours
+   `0x05456E` (61 instructions) and `0x054640` (166) load the same bases and are not decoded.
+2. Whether the term acts while driving: the function reads neither speed nor pedal. Log `0xFFFF8B30`, `0xFFFF8B28`
+   and bytes `0xFFFF8B1C`, `0xFFFF8B1D`.
+3. The six state bytes; the second reader of `[8B30]`, `0x01D540`.

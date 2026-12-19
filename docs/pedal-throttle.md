@@ -260,5 +260,15 @@ The idle-air plate (item 130) is a sum; four of its addends were not decoded the
   −0.6..6.0, load cells −1.0..6.0; once the kept flag `0xFFFF3470` is 1 they narrow to ±0.6 and ±1.0, so the term
   is then within ±1.6. Its positive part, halved, also raises the off-idle floor. Worth logging: the three cells
   and the flag.
-- `0xFFFF8B30` (`0x054260`): not decoded yet.
+- **`0xFFFF8B30` — a correction towards a kept reference** (`0x054260`, item 152,
+  `disassembly/analysis/idle_air_reference_term_trace.txt`). Added after the clamp of the sum, so the ceiling does
+  not hold it back. Error = a kept reference (`0xFFFF344C` with the load byte on, `0xFFFF3454` with it off) minus
+  the cell `0xFFFF8B28`. It acts only after six state bytes have held still for 1 s. A slow part moves 0.1 per
+  second while the error is beyond +0.3 / −0.5 and stops when the term reaches 0.7 / −1.25; a quick part of up to
+  0.5 is set once. The most the rules allow is −1.25..+1.2. What `0xFFFF8B28` measures and what enables the term
+  (byte `0xFFFF8B1C`) are not established — log them with the term.
+
+**Summing up the four** (non-feedback air while driving, warm, no ignition retard): the retard term is 0, the
+speed-sag term is 0 above 5 km/h, the learned term is within ±1.6 once its kept flag is set, and the reference
+term is within −1.25..+1.2. None of the four is tuned or named by a definition.
 
