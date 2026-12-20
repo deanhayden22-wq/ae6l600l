@@ -43,7 +43,7 @@ Two periodic scheduler tasks plus a reset:
 > "What `0x054852` does" below.
 
 The wastegate solenoid is driven via PWM at the frequency set by
-`WastegateDutyCycleFreq` (0xC009E, ~1.93 Hz stock).
+`WastegateDutyCycleFreq` (0xC009E): 15.3 Hz stock, 25.0 Hz in 20.19e (16375 / 10000 counts; Hz = 250000/x per `definitions/32BITBASE.xml:93`, count rate not confirmed from ROM bytes).
 
 GBR workspace base for boost: **0xFFFF8B50**.
 
@@ -62,7 +62,7 @@ GBR workspace base for boost: **0xFFFF8B50**.
 | Init Max WG Duty Comp IAT | 0xC0C94 | IAT compensation on WG duty |
 | Init Max WG Duty Comp Atm | 0xC0E7C | altitude compensation on WG duty |
 | Boost Limit Fuel Cut | 0xD2560 | boost-pressure overpressure cut |
-| Wastegate Duty Cycle Freq | 0xC009E | 1.93 Hz stock |
+| Wastegate Duty Cycle Freq | 0xC009E | 15.3 Hz stock, 25.0 Hz in 20.19e |
 
 **RQTQ axis dependency:** Target Boost, Initial WG Duty, and Max WG
 Duty all use RQTQ as their X-axis. Pedal-map changes shift these

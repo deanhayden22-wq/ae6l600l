@@ -23,7 +23,8 @@ Task 52 provides a feedback/trim loop using filtered boost pressure
 error and an IIR (exponential moving average) filter.
 
 The wastegate solenoid is driven via PWM at a frequency set by the
-WastegateDutyCycleFreq calibration (0xC009E, stock ~1.93 Hz).
+WastegateDutyCycleFreq calibration (0xC009E, u16 16375 stock = 15.3 Hz by
+the 250000/x scaling in definitions/32BITBASE.xml:93; not byte-confirmed).
 
 Architecture:
   1. Engine running check (task 51 preamble)
@@ -348,7 +349,7 @@ SECTION 7: CALIBRATION ADDRESS MAP
   0xD6748    0.5         (feedback filter coefficient)            IIR alpha for task 52
 
   Known definition tables (from XML):
-  0xC009E    1.93        WastegateDutyCycleFreq                   PWM frequency
+  0xC009E    16375       WastegateDutyCycleFreq                   PWM period, u16 counts (15.3 Hz)
   0xC0F58    --          MaxWastegateDuty                         3D table (RPM x Load)
   0xC1150    --          InitialWastegateDuty                     3D table (RPM x Load)
   0xC1340    --          TargetBoost                              3D table (RPM x Load)
