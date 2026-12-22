@@ -209,6 +209,11 @@ SECTION 3: SUBSYSTEM OWNERSHIP
   Sensor bytes / timer   02, 05, 13, 51           FFFF5B8A-8D, 0x80 range  CKP/CMP pulse counters
   ATU hardware regs      03, 10                   HW: 0xF710, 0xF746        Timer output channels
   FMAC map interpolation 17-28, 36                0xBEA6C helper            ADC-to-float conversion
+      [CORRECTED 2026-12-19, corrections.md item 139]  0xBEA6C is not an interpolation: it is the integer lag
+      new + trunc((1 - coeff/256) * (old - new)).  Calls 16, 18, 19, 21, 22, 26, 27, 28 (and 25, two channels)
+      enter the 4-instruction SEED in front of a sensor channel function -- state word = raw word -- and fall
+      into the function, so on this first pass the lag sees old == new.  Per-site table:
+      adc_pipeline_trace.txt, "LAG FILTER COEFFICIENTS".
   TPS / Throttle         16, 33, 42, 54, 55, 41   FFFF40EA-40F2, 4104-4140  TPS output pipeline
   Baro / Atm Pressure    44, 58                   FFFF4138                  Atmospheric correction
   IAT (Intake Air Temp)  (via FMAC cluster)       FFFF4128-412C             ---

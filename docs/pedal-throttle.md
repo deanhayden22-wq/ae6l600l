@@ -218,3 +218,57 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
   undelayed. `[87B0]` is written by `0x04FE00`; off idle its floor is **"Idle Airflow Min Target Decel Adder (RPM
   x ECT)" (`0x0D7E40`), which is NOT stock in 20.19c/e** — "all of those tables are stock" above was wrong. That
   table is the lever for the extra throttle at light pedal while driving.
+
+## Past the target: the throttle motor loop (added 2026-12-19, single reader)
+
+`disassembly/analysis/throttle_servo_trace.txt`, corrections item 142. Not audited.
+
+- The plate target becomes a count (`0xFFFF8D5E` = 32.768 × internal angle, refreshed every 8 ticks) and a
+  position loop at `0x057018` runs every second tick: proportional and integral action on the error between
+  that count and a lead-filtered copy of the measured count, gains scheduled on the size of the error, a
+  breakaway kick when the target starts moving or reverses, battery-voltage compensation, ±100 % limit.
+- **It aims the plate at the target with no standing error** beyond its own arithmetic: the measured count
+  rests 0–9 counts above the target (at most 0.3 logged-percent points) plus a ±2-count rounding. So the rule of
+  thumb above (logged Throttle ≈ 1.05 × ECUFlash cell + 1.25 × idle-air plate) is not hiding a servo offset —
+  as the flat residuals of the 11-24 log already suggested.
+- **Nothing in it is tunable from a defined table**, and nothing in it differs from stock in any rev. Its
+  constants are at `0x0D6179`..`0x0D620C` and five small tables at `0x0AE850`..`0x0AE880`.
+- With the loop disabled (byte `0xFFFF8D54` = 0) the motor command is zero and the plate is on its springs.
+- Still open: how the measured count `0xFFFF624A` is built from the sensors (`0x01D2FC`), and what enables the
+  loop. To watch the loop on the car, log float `0xFFFF8D4C` (the motor command in percent, signed).
+
+## The idle-air sum's other terms (added 2026-12-19, single reader)
+
+The idle-air plate (item 130) is a sum; four of its addends were not decoded then. Not audited.
+
+- **`0xFFFF8AFC` — air for ignition retard** (`0x053ED8`, corrections item 149,
+  `disassembly/analysis/idle_air_retard_term_trace.txt`). A table of the retard in degrees
+  (`0xFFFF7FBC` + `0xFFFF8000`, the timing integrator plus the cold-running retard) times a coolant factor (3.8
+  cold, 1.0 from 80 °C). 0 with no retard; at most 1.90 units warm (14° of retard and more); 6.8 at 20 °C with 20°
+  of cold-running retard. It rises at once and falls by half the distance every 8 ticks. No definition names its
+  tables.
+- **`0xFFFF8B5C` — air when engine speed sags at walking pace** (`0x054852`, item 150,
+  `disassembly/analysis/idle_air_speed_drop_term_trace.txt`). Runs once per 30° of crank. With the accelerator on,
+  under 4 km/h (until above 5), it keeps a reference just under engine speed and adds 2 units per 100 rpm that the
+  speed falls below it, up to 10. Above 5 km/h it only decays (0.01 per step); with the accelerator released,
+  1.0 per step. So while driving it is 0 except for the tail of a pull-away. Its labels call it a wastegate duty;
+  it is not.
+- **`0xFFFF8A14` — the learned air** (`0x052BCE`, item 151,
+  `disassembly/analysis/idle_air_learned_term_trace.txt`). The sum of a kept base cell `0xFFFF3428` and, with the
+  load byte `0xFFFF5BE3` on, one of two kept load cells (`0xFFFF3430` / `0xFFFF3438`). A cell steps ±0.08 when the
+  idle feedback has stayed beyond ±0.1 for 2 s — the standing part of the feedback moves into it. Bounds: base
+  −0.6..6.0, load cells −1.0..6.0; once the kept flag `0xFFFF3470` is 1 they narrow to ±0.6 and ±1.0, so the term
+  is then within ±1.6. Its positive part, halved, also raises the off-idle floor. Worth logging: the three cells
+  and the flag.
+- **`0xFFFF8B30` — a correction towards a kept reference** (`0x054260`, item 152,
+  `disassembly/analysis/idle_air_reference_term_trace.txt`). Added after the clamp of the sum, so the ceiling does
+  not hold it back. Error = a kept reference (`0xFFFF344C` with the load byte on, `0xFFFF3454` with it off) minus
+  the cell `0xFFFF8B28`. It acts only after six state bytes have held still for 1 s. A slow part moves 0.1 per
+  second while the error is beyond +0.3 / −0.5 and stops when the term reaches 0.7 / −1.25; a quick part of up to
+  0.5 is set once. The most the rules allow is −1.25..+1.2. What `0xFFFF8B28` measures and what enables the term
+  (byte `0xFFFF8B1C`) are not established — log them with the term.
+
+**Summing up the four** (non-feedback air while driving, warm, no ignition retard): the retard term is 0, the
+speed-sag term is 0 above 5 km/h, the learned term is within ±1.6 once its kept flag is set, and the reference
+term is within −1.25..+1.2. None of the four is tuned or named by a definition.
+

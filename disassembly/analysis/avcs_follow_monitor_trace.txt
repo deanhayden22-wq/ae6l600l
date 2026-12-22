@@ -1,0 +1,902 @@
+================================================================================
+THE CAM TARGET-FOLLOWING MONITOR: 0x090930 AND ITS CALLEES  (batch 7, cluster 2, first of three families)
+"the thresholds a cam-map edit must stay inside (item 127)"
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO second reader and NO audit.
+         Listings are fn_dump.py output with notes after "|" (or ";").
+         scripts/trace/emu_avcs_follow_monitor.py: a Python transcription of the ten functions run against the
+         ROM from the same random RAM -- every byte written and every call that leaves the family compared --
+         plus scenarios run on both.  All 599 instructions of the family were executed.
+         Code 0x090930 .. 0x091260, the constants and the two pointer records are byte-identical in stock,
+         20.19c and 20.19e.  No definition names any constant here.
+         The other two families of cluster 2 (0x06E7D8, 0x072674) and the second entry 0x090942 are NOT decoded.
+
+ANSWER
+  1. WHAT IT IS.  The monitor that reports DTC records 20 and 21 -- "P0011 CAMSHAFT POS. - TIMING OVER-ADVANCED 1"
+     and P0021 for the second cam in the record table of dtc_flag_bytes_trace.txt.  It runs once per 64 ticks
+     (0x04A03E), per cam, and judges how well the measured cam position follows the target.
+  2. A CAM MAP CELL IS NOT COMPARED WITH ANYTHING.  No threshold here is a limit on the target.  What is judged
+     is the ERROR = unlagged target - position ([91A4] / [91A8], cell 13 of avcs_target_trace.txt), summed while
+     the target is steady and non-zero.  So a map edit matters only through what the cam can physically reach
+     and hold.
+  3. THE JUDGEMENT.  While the steady flag is up and the target is not 0, each pass adds the error to a positive
+     or a negative sum.  After 313 such passes (20.0 s at a 1 ms tick) the window is judged:
+         FAIL if the positive sum > +5300 or the negative sum < -5300, else PASS,
+     then both sums and the count restart.  5300 / 313 = 16.9 degrees: a standing error of 16.9 passes, 17.0
+     fails (run on the ROM, pass E).  Mixed signs are summed separately, so +10 for half the window and -10 for
+     the other half passes.
+     While byte [36F4] == 0xA5 the window is 469 passes and the thresholds +-3000 (6.4 degrees average).
+  4. WHEN IT LOOKS AT ALL.  Per pass, ALL of: byte [AE09] == 1; the list answers 1 for monitor 75 (0x0582D2:
+     1 unless a cam-sensor or solenoid-circuit code is flagged, item 146); coolant [6350] > 60; engine speed
+     [6624] >= 1300; cam feedback active (byte [91F9]
+     == 1); and since the engine last stopped the summed target of BOTH cams has reached 8000 degree-passes
+     (320 passes at a 25 degree target).  Then, in addition, the target of both cams must have changed by less
+     than 1.07 degrees per pass for 47 passes in a row (3.0 s) before the steady flag sets; one larger step
+     drops it and the 47 start again.  A window in progress is NOT reset by that: its sums simply wait.
+     Cells where the target is exactly 0 never accumulate.
+  5. A SECOND SUB-MONITOR IS INERT.  0x090B38 counts passes with the error outside -100 .. +100 degrees and the
+     position at 27 or more, and fails after 313 of them.  An error of 100 degrees cannot occur, so this half only
+     ever produces its "pass" (16 passes inside the band).  The report needs both halves to pass, and either to
+     fail.
+  6. WHAT THAT MEANS FOR A CAM MAP.  (a) Nothing in the monitor reads the map.  (b) A target the cam cannot reach
+     -- beyond its travel, or at an oil pressure / speed where it cannot hold -- fails the monitor once the
+     average shortfall over 20 s of steady, non-zero target at >= 1300 rpm, warm, exceeds 16.9 degrees.
+     (c) A busy map (more than 1.07 degrees of target change per 64 ticks) is not judged while it moves.
+     (d) A target of 0 is never judged.  Whether the car's cams ever come near 17 degrees of error is a
+     question for a log of target and position, not for the ROM.
+
+TIMELINE FROM A START (scenario on the ROM: warm, 2500 rpm, both targets 25.0, no error)
+    passes 0 .. 319    the since-start target sums climb to 8000;  byte [AC07] = 1 on pass 319
+    passes 319 .. 366  the steady count runs to 47;  byte [AC06] = 1 on pass 366
+    passes 366 .. 678  313 error sums
+    pass 679           the window is judged: PASS reported for records 20 and 21      (43.5 s after the start)
+    then one verdict per 313 accumulating passes.
+
+RAM (channel 0 / channel 1; the per-channel cells are reached through the pointer records 0x0982F4 / 0x098354)
+    [AC00] word   window length in passes                 [AC05] byte  preconditions met this pass
+    [AC06] byte   target steady                           [AC07] byte  since-start target sums both >= 8000
+    [AC60] word   steady count
+    [AC08] / [AC24] f32  target change per pass (rec + 44)      [AC48] / [AC58] f32  previous target (rec + 40)
+    [AC0C] / [AC28] f32  since-start target sum
+    [AC10] / [AC2C] f32  positive-sum threshold (rec + 24)      [AC14] / [AC30] f32  negative-sum threshold (rec + 28)
+    [AC18] / [AC34] word window count (rec + 8)                 [AC40] / [AC50] f32  positive error sum (rec + 16)
+    [AC44] / [AC54] f32  negative error sum (rec + 20)
+    [AC4C] / [AC5C] word out-of-range count (rec + 0)           [AC4E] / [AC5E] word in-range count (rec + 4)
+    [AC1E] [AC1F] [AC20] [AC21] / [AC3A] [AC3B] [AC3C] [AC3D]  bytes: fail A, pass A, fail B, pass B (records
+                                                              0x098344 / 0x0983A4; A = out-of-range, B = sums)
+    rec + 48 .. + 68  six kept-RAM pointers per channel ([30E4] .. [3108] / [3114] .. [3138]) handed to the
+                      recorder 0x058318 with the sums and thresholds doubled; rec + 32, + 36, + 12 and + 72 ..
+                      + 76 are not used by this family.
+CONSTANTS (no definition; identical in the three bins)
+    0x0C54B8 60.0 coolant     0x0C54BC 1300.0 rpm     0x0C54C0 1.07 steady band     0x0C54C4 8000.0 since-start sum
+    0x0C54C8 27.0 position    0x0C54CC -100.0 / 0x0C54D0 100.0 out-of-range band    0x0C54D4 0.0 target
+    0x0C54D8 5300 / 0x0C54DC -5300 (channel 0), 0x0C54E0 5300 / 0x0C54E4 -5300 (channel 1): sum thresholds
+    0x0C54E8 3000 / 0x0C54EC -3000 / 0x0C54F0 3000 / 0x0C54F4 -3000: the same with byte [36F4] == 0xA5
+    0x0C54F8 500.0 rpm for the target-change cell
+    words 0x0C49BC 47 steady passes, 0x0C49BE 313 out-of-range passes, 0x0C49C0 16 in-range passes,
+          0x0C49C2 313 window, 0x0C49C4 469 window with 0xA5
+
+==== ENTRY AND TARGET BOOK-KEEPING: 0x090930 (9 instructions), 0x09111A (7), 0x091128 (23), 0x090A2C (55) ====
+CONTRACT   0x090930: 0x09111A(); 0x090A2C(); 0x090966(); tail 0x090AFC.     Caller: 0x04A03E (every 64 ticks).
+           0x09111A: 0x091128(record 0x0982F4, 0), then falls into 0x091128(record 0x098354, 1).
+           0x091128(rec, ch): T = f32 [9244] (ch 0) or [9248] (ch 1);
+                     if not (500.0 > f32 [6624]): *(rec + 44) = T - *(rec + 40);     *(rec + 40) = T.
+           0x090A2C: if byte [65F6] == 1: byte [AC07] = 0, f32 [AC0C] = [AC28] = 0.0
+                     else if byte [AC07] != 1 and byte [91F9] == 1:
+                          [AC0C] += [9244]; [AC28] += [9248];  if neither is below 8000.0: byte [AC07] = 1
+EVIDENCE   emulated: passes B, C (2,500 random states each), every byte.
+LISTING
+; function 0x090930..0x090942  9 instructions  rom AE5L600L 20g rev 20.19c.bin
+090930: 4F22  sts.l pr,@-r15
+090932: B3F2  bsr 0x09111A                  ; target and its change per pass, both channels
+090934: 0009  nop
+090936: B079  bsr 0x090A2C                  ; the since-start target sum, byte [AC07]
+090938: 0009  nop
+09093A: B014  bsr 0x090966                  ; preconditions [AC05], steady flag [AC06]
+09093C: 0009  nop
+09093E: A0DD  bra 0x090AFC                  ; tail: thresholds, both sub-monitors, the report
+090940: 4F26  lds.l @r15+,pr
+; function 0x09111A..0x091128  7 instructions  rom AE5L600L 20g rev 20.19c.bin
+; has no terminator on its last path: execution FALLS INTO 0x091128 (next census entry)
+09111A: 4F22  sts.l pr,@-r15
+09111C: D43E  mov.l @(0x091218),r4          ; = 0x000982F4 ROM
+09111E: B003  bsr 0x091128                  ; channel 0, record 0x0982F4
+091120: E500  mov #0,r5
+091122: D43E  mov.l @(0x09121C),r4          ; = 0x00098354 ROM
+091124: E501  mov #1,r5                     ; channel 1, record 0x098354; falls into 0x091128
+091126: 4F26  lds.l @r15+,pr
+;   pool 0x091218: .long 0x000982F4  ROM
+;   pool 0x09121C: .long 0x00098354  ROM
+; function 0x091128..0x091156  23 instructions  rom AE5L600L 20g rev 20.19c.bin
+; also entered by FALL-THROUGH from 0x091126 (the function above has no terminator); register values below assume a call
+091128: 655C  extu.b r5,r5
+09112A: D23D  mov.l @(0x091220),r2          ; = 0xFFFF6624 RAM
+09112C: 2558  tst r5,r5
+09112E: 8F03  bf/s 0x091138
+091130: F828  fmov.s @r2,fr8                ; [slot] fr8 = f32 [6624], engine speed
+091132: D23C  mov.l @(0x091224),r2          ; = 0xFFFF9244 RAM
+091134: A002  bra 0x09113C
+091136: F628  fmov.s @r2,fr6                ; [slot] fr6 = f32 [9244], target of channel 0
+091138: D23B  mov.l @(0x091228),r2          ; = 0xFFFF9248 RAM
+09113A: F628  fmov.s @r2,fr6                ; fr6 = f32 [9248], target of channel 1
+09113C: D23B  mov.l @(0x09122C),r2          ; = 0x000C54F8 CAL
+09113E: F928  fmov.s @r2,fr9                ; fr9 = f32 0x0C54F8 = 500.0
+091140: F985  fcmp/gt fr8,fr9               ; T = (500 > rpm)   [fcmp/gt FRm,FRn: T = FRn > FRm]
+091142: 8905  bt 0x091150                   ; T=1: no change stored
+091144: F96C  fmov fr6,fr9
+091146: 524A  mov.l @(40,r4),r2
+091148: F828  fmov.s @r2,fr8
+09114A: F981  fsub fr8,fr9                  ; fr9 = target - previous target
+09114C: 524B  mov.l @(44,r4),r2
+09114E: F29A  fmov.s fr9,@r2                ; *(rec + 44) = that: [AC08] / [AC24], the target change per pass
+091150: 524A  mov.l @(40,r4),r2
+091152: 000B  rts
+091154: F26A  fmov.s fr6,@r2                ; [slot] *(rec + 40) = target: [AC48] / [AC58], remembered
+;   pool 0x091220: .long 0xFFFF6624  RAM
+;   pool 0x091224: .long 0xFFFF9244  RAM
+;   pool 0x091228: .long 0xFFFF9248  RAM
+;   pool 0x09122C: .long 0x000C54F8  CAL
+; function 0x090A2C..0x090A9A  55 instructions  rom AE5L600L 20g rev 20.19c.bin
+090A2C: 4F22  sts.l pr,@-r15
+090A2E: FFEB  fmov.s fr14,@-r15
+090A30: FFFB  fmov.s fr15,@-r15
+090A32: D22C  mov.l @(0x090AE4),r2          ; = 0xFFFF9244 RAM
+090A34: FE28  fmov.s @r2,fr14
+090A36: D22C  mov.l @(0x090AE8),r2          ; = 0xFFFF9248 RAM
+090A38: FF28  fmov.s @r2,fr15
+090A3A: D22C  mov.l @(0x090AEC),r2          ; = 0x00022F92 ROM
+090A3C: 420B  jsr @r2                       ; -> 0x022F92 | r0 = 1 when byte [65F6] == 1 (engine stopped)
+090A3E: 0009  nop
+090A40: 600C  extu.b r0,r0
+090A42: D61D  mov.l @(0x090AB8),r6          ; = 0xFFFF91F9 RAM
+090A44: 8801  cmp/eq #1,r0
+090A46: 8F09  bf/s 0x090A5C                 ; T=0: 090A5C
+090A48: 6560  mov.b @r6,r5                  ; [slot] r5 = byte [91F9] (cam feedback active)
+090A4A: E200  mov #0,r2
+090A4C: D428  mov.l @(0x090AF0),r4          ; = 0xFFFFAC07 RAM
+090A4E: 2420  mov.b r2,@r4                  ; byte [AC07] = 0
+090A50: F88D  fldi0 fr8
+090A52: D228  mov.l @(0x090AF4),r2          ; = 0xFFFFAC28 RAM
+090A54: E0E4  mov #-28,r0
+090A56: F287  fmov.s fr8,@(r0,r2)           ; f32 [AC0C] = 0.0
+090A58: A01A  bra 0x090A90
+090A5A: F28A  fmov.s fr8,@r2                ; [slot] f32 [AC28] = 0.0
+090A5C: D424  mov.l @(0x090AF0),r4          ; = 0xFFFFAC07 RAM
+090A5E: 6040  mov.b @r4,r0
+090A60: 8801  cmp/eq #1,r0                  ; T = (byte [AC07] == 1): done for this run
+090A62: 8915  bt 0x090A90
+090A64: 605C  extu.b r5,r0
+090A66: 8801  cmp/eq #1,r0                  ; T = (byte [91F9] == 1)
+090A68: 8B12  bf 0x090A90
+090A6A: D222  mov.l @(0x090AF4),r2          ; = 0xFFFFAC28 RAM
+090A6C: E0E4  mov #-28,r0
+090A6E: F826  fmov.s @(r0,r2),fr8
+090A70: F8E0  fadd fr14,fr8
+090A72: F287  fmov.s fr8,@(r0,r2)           ; f32 [AC0C] += target of channel 0
+090A74: F828  fmov.s @r2,fr8
+090A76: F8F0  fadd fr15,fr8
+090A78: F28A  fmov.s fr8,@r2                ; f32 [AC28] += target of channel 1
+090A7A: F926  fmov.s @(r0,r2),fr9
+090A7C: D61E  mov.l @(0x090AF8),r6          ; = 0x000C54C4 CAL
+090A7E: F868  fmov.s @r6,fr8                ; fr8 = f32 0x0C54C4 = 8000.0
+090A80: F895  fcmp/gt fr9,fr8               ; T = (8000 > [AC0C])
+090A82: 8905  bt 0x090A90
+090A84: F928  fmov.s @r2,fr9
+090A86: F868  fmov.s @r6,fr8
+090A88: F895  fcmp/gt fr9,fr8               ; T = (8000 > [AC28])
+090A8A: 8901  bt 0x090A90
+090A8C: E201  mov #1,r2
+090A8E: 2420  mov.b r2,@r4                  ; byte [AC07] = 1: both sums have reached 8000
+090A90: FFF9  fmov.s @r15+,fr15
+090A92: FEF9  fmov.s @r15+,fr14
+090A94: 4F26  lds.l @r15+,pr
+090A96: 000B  rts
+090A98: 0009  nop
+;   pool 0x090AB8: .long 0xFFFF91F9  RAM
+;   pool 0x090AE4: .long 0xFFFF9244  RAM
+;   pool 0x090AE8: .long 0xFFFF9248  RAM
+;   pool 0x090AEC: .long 0x00022F92  ROM
+;   pool 0x090AF0: .long 0xFFFFAC07  RAM
+;   pool 0x090AF4: .long 0xFFFFAC28  RAM
+;   pool 0x090AF8: .long 0x000C54C4  CAL
+
+==== PRECONDITIONS AND THE STEADY FLAG: 0x090966 .. 0x090A2C (99 instructions) ====
+CONTRACT   ok = (byte [AE09] == 1) and (0x0582D2(75) == 1) and ([6350] > 60.0) and not (1300.0 > [6624])
+                and (byte [91F9] == 1) and (byte [AC07] == 1)
+           not ok:  bytes [AC05] = [AC06] = 0, word [AC60] = 0
+           ok:      byte [AC05] = 1;
+                    if 1.07 > |f32 [AC08]| and 1.07 > |f32 [AC24]|:
+                         if word [AC60] >= 47: byte [AC06] = 1;      word [AC60] = min([AC60] + 1, 0xFFFF)
+                    else: byte [AC06] = 0, word [AC60] = 0
+MECHANISM  [AC06] is set on the pass that finds the count already at 47, i.e. the 48th steady pass, and is not
+           cleared by a count below 47 -- only by a step of 1.07 or more, or by a lost precondition.
+EVIDENCE   emulated: pass B (2,500 random states) and pass B2 (672 targeted states around 1.07, 47, 60.0, 1300.0).
+           0x0582D2 is stubbed with the case's value: its body 0x0A6742 is not decoded.
+LISTING
+; function 0x090966..0x090A2C  99 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFFAC06
+090966: 2FE6  mov.l r14,@-r15
+090968: 4F22  sts.l pr,@-r15
+09096A: FFCB  fmov.s fr12,@-r15
+09096C: FFEB  fmov.s fr14,@-r15
+09096E: FFFB  fmov.s fr15,@-r15
+090970: 4F13  stc.l gbr,@-r15
+090972: D04E  mov.l @(0x090AAC),r0          ; = 0xFFFFAC06 RAM
+090974: 401E  ldc r0,gbr                    ; GBR = 0xFFFFAC06
+090976: 7FEC  add #-20,r15
+090978: D24D  mov.l @(0x090AB0),r2          ; = 0xFFFF6350 RAM
+09097A: FE28  fmov.s @r2,fr14               ; fr14 = f32 [6350], coolant
+09097C: D24D  mov.l @(0x090AB4),r2          ; = 0xFFFF6624 RAM
+09097E: FF28  fmov.s @r2,fr15               ; fr15 = f32 [6624], engine speed
+090980: D64D  mov.l @(0x090AB8),r6          ; = 0xFFFF91F9 RAM
+090982: D24E  mov.l @(0x090ABC),r2          ; = 0x000584C8 ROM
+090984: 420B  jsr @r2                       ; -> 0x0584C8 | r0 = (byte [AE09] == 1)   (0x0584C8)
+090986: 6E60  mov.b @r6,r14                 ; [slot] r14 = byte [91F9]
+090988: 2F00  mov.b r0,@r15
+09098A: D24D  mov.l @(0x090AC0),r2          ; = 0x000582D2 ROM
+09098C: 420B  jsr @r2                       ; -> 0x0582D2 | r0 = the enable-list answer for monitor 75  (0x0582D2 -> 0x0A6742, not decoded)
+09098E: E44B  mov #75,r4
+090990: 80F4  mov.b r0,@(4,r15)
+090992: D54C  mov.l @(0x090AC4),r5          ; = 0x000BEAB0 ROM
+090994: F58D  fldi0 fr5
+090996: D24C  mov.l @(0x090AC8),r2          ; = 0xFFFFAC60 RAM
+090998: E0A8  mov #-88,r0
+09099A: 450B  jsr @r5                       ; -> 0x0BEAB0 | fr0 = |f32 [AC08]|: target change of channel 0
+09099C: F426  fmov.s @(r0,r2),fr4
+09099E: FC0C  fmov fr0,fr12                 ; fr12 = that
+0909A0: D548  mov.l @(0x090AC4),r5          ; = 0x000BEAB0 ROM
+0909A2: F58D  fldi0 fr5
+0909A4: D248  mov.l @(0x090AC8),r2          ; = 0xFFFFAC60 RAM
+0909A6: E0C4  mov #-60,r0
+0909A8: 450B  jsr @r5                       ; -> 0x0BEAB0 | fr0 = |f32 [AC24]|: target change of channel 1
+0909AA: F426  fmov.s @(r0,r2),fr4
+0909AC: 60F0  mov.b @r15,r0
+0909AE: 8801  cmp/eq #1,r0                  ; T = ([AE09] answer == 1)
+0909B0: 8B2E  bf 0x090A10
+0909B2: 84F4  mov.b @(4,r15),r0
+0909B4: 8801  cmp/eq #1,r0                  ; T = (list answer == 1)
+0909B6: 8B2B  bf 0x090A10
+0909B8: D244  mov.l @(0x090ACC),r2          ; = 0x000C54B8 CAL
+0909BA: F828  fmov.s @r2,fr8
+0909BC: FE85  fcmp/gt fr8,fr14              ; T = (coolant > 60.0)
+0909BE: 8B27  bf 0x090A10
+0909C0: D243  mov.l @(0x090AD0),r2          ; = 0x000C54BC CAL
+0909C2: F828  fmov.s @r2,fr8
+0909C4: F8F5  fcmp/gt fr15,fr8              ; T = (1300.0 > rpm)
+0909C6: 8923  bt 0x090A10                   ; T=1: not enabled
+0909C8: 60EC  extu.b r14,r0
+0909CA: 8801  cmp/eq #1,r0                  ; T = (byte [91F9] == 1)
+0909CC: 8B20  bf 0x090A10
+0909CE: C401  mov.b @(1,gbr),r0             ; gbr+1 = 0xFFFFAC07
+0909D0: 1F02  mov.l r0,@(8,r15)
+0909D2: 600C  extu.b r0,r0
+0909D4: 8801  cmp/eq #1,r0                  ; T = (byte [AC07] == 1)
+0909D6: 8B1B  bf 0x090A10
+0909D8: E201  mov #1,r2
+0909DA: D63E  mov.l @(0x090AD4),r6          ; = 0xFFFFAC05 RAM
+0909DC: 2620  mov.b r2,@r6                  ; byte [AC05] = 1: preconditions met
+0909DE: D23E  mov.l @(0x090AD8),r2          ; = 0x000C54C0 CAL
+0909E0: F828  fmov.s @r2,fr8
+0909E2: F8C5  fcmp/gt fr12,fr8              ; T = (1.07 > |change 0|)
+0909E4: 8B17  bf 0x090A16
+0909E6: F828  fmov.s @r2,fr8
+0909E8: F805  fcmp/gt fr0,fr8               ; T = (1.07 > |change 1|)
+0909EA: 8B14  bf 0x090A16
+0909EC: C52D  mov.w @(90,gbr),r0            ; gbr+90 = 0xFFFFAC60
+0909EE: 1F03  mov.l r0,@(12,r15)
+0909F0: 660D  extu.w r0,r6
+0909F2: D53A  mov.l @(0x090ADC),r5          ; = 0x000C49BC CAL
+0909F4: 6251  mov.w @r5,r2                  ; r2 = word 0x0C49BC = 47
+0909F6: 652D  extu.w r2,r5
+0909F8: 3653  cmp/ge r5,r6                  ; T = (count >= 47)
+0909FA: 8B01  bf 0x090A00
+0909FC: E001  mov #1,r0
+0909FE: C000  mov.b r0,@(0,gbr)             ; gbr+0 = 0xFFFFAC06 | byte [AC06] = 1: target steady for 47 passes
+090A00: D237  mov.l @(0x090AE0),r2          ; = 0x000BE554 ROM
+090A02: C52D  mov.w @(90,gbr),r0            ; gbr+90 = 0xFFFFAC60
+090A04: 1F04  mov.l r0,@(16,r15)
+090A06: 640D  extu.w r0,r4
+090A08: 420B  jsr @r2                       ; -> 0x0BE554 | r0 = min(count + 1, 0xFFFF)
+090A0A: E501  mov #1,r5
+090A0C: A005  bra 0x090A1A
+090A0E: 0009  nop
+090A10: E200  mov #0,r2
+090A12: D630  mov.l @(0x090AD4),r6          ; = 0xFFFFAC05 RAM
+090A14: 2620  mov.b r2,@r6                  ; byte [AC05] = 0
+090A16: E000  mov #0,r0
+090A18: C000  mov.b r0,@(0,gbr)             ; gbr+0 = 0xFFFFAC06 | byte [AC06] = 0
+090A1A: C12D  mov.w r0,@(90,gbr)            ; gbr+90 = 0xFFFFAC60 | word [AC60] = the steady count (0 on the two reset paths)
+090A1C: 7F14  add #20,r15
+090A1E: 4F17  ldc.l @r15+,gbr
+090A20: FFF9  fmov.s @r15+,fr15
+090A22: FEF9  fmov.s @r15+,fr14
+090A24: FCF9  fmov.s @r15+,fr12
+090A26: 4F26  lds.l @r15+,pr
+090A28: 000B  rts
+090A2A: 6EF6  mov.l @r15+,r14
+;   pool 0x090AAC: .long 0xFFFFAC06  RAM
+;   pool 0x090AB0: .long 0xFFFF6350  RAM
+;   pool 0x090AB4: .long 0xFFFF6624  RAM
+;   pool 0x090AB8: .long 0xFFFF91F9  RAM
+;   pool 0x090ABC: .long 0x000584C8  ROM
+;   pool 0x090AC0: .long 0x000582D2  ROM
+;   pool 0x090AC4: .long 0x000BEAB0  ROM
+;   pool 0x090AC8: .long 0xFFFFAC60  RAM
+;   pool 0x090ACC: .long 0x000C54B8  CAL
+;   pool 0x090AD0: .long 0x000C54BC  CAL
+;   pool 0x090AD4: .long 0xFFFFAC05  RAM
+;   pool 0x090AD8: .long 0x000C54C0  CAL
+;   pool 0x090ADC: .long 0x000C49BC  CAL
+;   pool 0x090AE0: .long 0x000BE554  ROM
+
+==== THRESHOLDS AND THE DISPATCH: 0x090AFC (30 instructions), 0x090E2A (48) ====
+CONTRACT   0x090E2A: byte [36F4] != 0xA5:  word [AC00] = 313;  [AC10] = 5300, [AC14] = -5300, [AC2C] = 5300, [AC30] = -5300
+                     byte [36F4] == 0xA5:  word [AC00] = 469;  the four = 3000, -3000, 3000, -3000
+                     (rewritten on every pass from the calibration words and floats listed above)
+           0x090AFC: 0x090E2A(); for channel 0 then 1: 0x090B38(rec, res, ch); 0x090BE0(rec, res, ch);
+                     0x090DC8(res, 20 or 21).
+EVIDENCE   emulated: pass B.
+LISTING
+; function 0x090AFC..0x090B38  30 instructions  rom AE5L600L 20g rev 20.19c.bin
+090AFC: 2FE6  mov.l r14,@-r15
+090AFE: 4F22  sts.l pr,@-r15
+090B00: B193  bsr 0x090E2A                  ; window length and the four sum thresholds
+090B02: 0009  nop
+090B04: DE8F  mov.l @(0x090D44),r14         ; = 0x00098344 ROM
+090B06: 65E3  mov r14,r5
+090B08: D48F  mov.l @(0x090D48),r4          ; = 0x000982F4 ROM
+090B0A: B015  bsr 0x090B38                  ; channel 0: the out-of-range sub-monitor
+090B0C: E600  mov #0,r6
+090B0E: 65E3  mov r14,r5
+090B10: D48D  mov.l @(0x090D48),r4          ; = 0x000982F4 ROM
+090B12: B065  bsr 0x090BE0                  ; channel 0: the error-sum sub-monitor
+090B14: E600  mov #0,r6
+090B16: 64E3  mov r14,r4
+090B18: B156  bsr 0x090DC8                  ; channel 0: report DTC record 20
+090B1A: E514  mov #20,r5                    ; [slot] r5 = 20
+090B1C: DE8B  mov.l @(0x090D4C),r14         ; = 0x000983A4 ROM
+090B1E: 65E3  mov r14,r5
+090B20: D48B  mov.l @(0x090D50),r4          ; = 0x00098354 ROM
+090B22: B009  bsr 0x090B38                  ; channel 1
+090B24: E601  mov #1,r6
+090B26: 65E3  mov r14,r5
+090B28: D489  mov.l @(0x090D50),r4          ; = 0x00098354 ROM
+090B2A: B059  bsr 0x090BE0                  ; channel 1
+090B2C: E601  mov #1,r6
+090B2E: 64E3  mov r14,r4
+090B30: E515  mov #21,r5                    ; r5 = 21
+090B32: 4F26  lds.l @r15+,pr
+090B34: A148  bra 0x090DC8                  ; tail: report DTC record 21
+090B36: 6EF6  mov.l @r15+,r14
+;   pool 0x090D44: .long 0x00098344  ROM
+;   pool 0x090D48: .long 0x000982F4  ROM
+;   pool 0x090D4C: .long 0x000983A4  ROM
+;   pool 0x090D50: .long 0x00098354  ROM
+; function 0x090E2A..0x090E8A  48 instructions  rom AE5L600L 20g rev 20.19c.bin
+090E2A: 4F22  sts.l pr,@-r15
+090E2C: D28A  mov.l @(0x091058),r2          ; = 0x000582AC ROM
+090E2E: 420B  jsr @r2                       ; -> 0x0582AC | r0 = 2 when byte [36F4] == 0xA5, 1 when 0xFF, else 0  (0x0582AC)
+090E30: 0009  nop
+090E32: 600C  extu.b r0,r0
+090E34: 8802  cmp/eq #2,r0
+090E36: 8912  bt 0x090E5E                   ; T=1 (0xA5): the second set
+090E38: D688  mov.l @(0x09105C),r6          ; = 0x000C49C2 CAL
+090E3A: 6261  mov.w @r6,r2
+090E3C: D688  mov.l @(0x091060),r6          ; = 0xFFFFAC00 RAM
+090E3E: 2621  mov.w r2,@r6                  ; word [AC00] = word 0x0C49C2 = 313, the window in passes
+090E40: D288  mov.l @(0x091064),r2          ; = 0x000C54D8 CAL
+090E42: F828  fmov.s @r2,fr8
+090E44: E010  mov #16,r0
+090E46: F687  fmov.s fr8,@(r0,r6)           ; f32 [AC10] = 5300.0
+090E48: D287  mov.l @(0x091068),r2          ; = 0x000C54DC CAL
+090E4A: F828  fmov.s @r2,fr8
+090E4C: E014  mov #20,r0
+090E4E: F687  fmov.s fr8,@(r0,r6)           ; f32 [AC14] = -5300.0
+090E50: D286  mov.l @(0x09106C),r2          ; = 0x000C54E0 CAL
+090E52: F828  fmov.s @r2,fr8
+090E54: E02C  mov #44,r0
+090E56: F687  fmov.s fr8,@(r0,r6)           ; f32 [AC2C] = 5300.0
+090E58: D285  mov.l @(0x091070),r2          ; = 0x000C54E4 CAL
+090E5A: A012  bra 0x090E82
+090E5C: F828  fmov.s @r2,fr8                ; [slot] fr8 = -5300.0
+090E5E: D685  mov.l @(0x091074),r6          ; = 0x000C49C4 CAL
+090E60: 6261  mov.w @r6,r2
+090E62: D67F  mov.l @(0x091060),r6          ; = 0xFFFFAC00 RAM
+090E64: 2621  mov.w r2,@r6                  ; word [AC00] = word 0x0C49C4 = 469
+090E66: D284  mov.l @(0x091078),r2          ; = 0x000C54E8 CAL
+090E68: F828  fmov.s @r2,fr8
+090E6A: E010  mov #16,r0
+090E6C: F687  fmov.s fr8,@(r0,r6)           ; f32 [AC10] = 3000.0
+090E6E: D283  mov.l @(0x09107C),r2          ; = 0x000C54EC CAL
+090E70: F828  fmov.s @r2,fr8
+090E72: E014  mov #20,r0
+090E74: F687  fmov.s fr8,@(r0,r6)           ; f32 [AC14] = -3000.0
+090E76: D282  mov.l @(0x091080),r2          ; = 0x000C54F0 CAL
+090E78: F828  fmov.s @r2,fr8
+090E7A: E02C  mov #44,r0
+090E7C: F687  fmov.s fr8,@(r0,r6)           ; f32 [AC2C] = 3000.0
+090E7E: D281  mov.l @(0x091084),r2          ; = 0x000C54F4 CAL
+090E80: F828  fmov.s @r2,fr8
+090E82: E030  mov #48,r0
+090E84: 4F26  lds.l @r15+,pr
+090E86: 000B  rts
+090E88: F687  fmov.s fr8,@(r0,r6)           ; [slot] f32 [AC30] = fr8
+;   pool 0x091058: .long 0x000582AC  ROM
+;   pool 0x09105C: .long 0x000C49C2  CAL
+;   pool 0x091060: .long 0xFFFFAC00  RAM
+;   pool 0x091064: .long 0x000C54D8  CAL
+;   pool 0x091068: .long 0x000C54DC  CAL
+;   pool 0x09106C: .long 0x000C54E0  CAL
+;   pool 0x091070: .long 0x000C54E4  CAL
+;   pool 0x091074: .long 0x000C49C4  CAL
+;   pool 0x091078: .long 0x000C54E8  CAL
+;   pool 0x09107C: .long 0x000C54EC  CAL
+;   pool 0x091080: .long 0x000C54F0  CAL
+;   pool 0x091084: .long 0x000C54F4  CAL
+
+==== SUB-MONITOR A, OUT OF RANGE: 0x090B38 .. 0x090BE0 (84 instructions) ====
+CONTRACT   e = error ([91A4] / [91A8]), p = position ([9164] / [9168]).
+           byte [AC05] != 1:  word *(rec + 0) = 0, word *(rec + 4) = 0
+           e > 100.0 or -100.0 > e:  *(rec + 4) = 0;
+                                     27.0 > p:  *(rec + 0) = 0
+                                     else:      if *(rec + 0) >= 313: byte *(res + 0) = 1 (FAIL A);  *(rec + 0) += 1 (saturating)
+           otherwise:                *(rec + 0) = 0;  if *(rec + 4) >= 16: byte *(res + 4) = 1 (PASS A);  *(rec + 4) += 1
+EVIDENCE   emulated: pass B, both channels, 2,500 states each.
+LISTING
+; function 0x090B38..0x090BE0  84 instructions  rom AE5L600L 20g rev 20.19c.bin
+090B38: 2FE6  mov.l r14,@-r15
+090B3A: 4F22  sts.l pr,@-r15
+090B3C: 666C  extu.b r6,r6
+090B3E: 2668  tst r6,r6
+090B40: 8F05  bf/s 0x090B4E
+090B42: 6E43  mov r4,r14
+090B44: D283  mov.l @(0x090D54),r2          ; = 0xFFFF91A4 RAM
+090B46: F828  fmov.s @r2,fr8                ; fr8 = f32 [91A4], the error of channel 0
+090B48: D283  mov.l @(0x090D58),r2          ; = 0xFFFF9164 RAM
+090B4A: A004  bra 0x090B56
+090B4C: F928  fmov.s @r2,fr9                ; [slot] fr9 = f32 [9164], the position of channel 0
+090B4E: D283  mov.l @(0x090D5C),r2          ; = 0xFFFF91A8 RAM
+090B50: F828  fmov.s @r2,fr8                ; fr8 = f32 [91A8]
+090B52: D283  mov.l @(0x090D60),r2          ; = 0xFFFF9168 RAM
+090B54: F928  fmov.s @r2,fr9                ; fr9 = f32 [9168]
+090B56: D683  mov.l @(0x090D64),r6          ; = 0xFFFFAC05 RAM
+090B58: 6060  mov.b @r6,r0
+090B5A: 8801  cmp/eq #1,r0                  ; T = (byte [AC05] == 1)
+090B5C: 8B38  bf 0x090BD0                   ; T=0: both counters to 0
+090B5E: D282  mov.l @(0x090D68),r2          ; = 0x000C54D0 CAL
+090B60: F628  fmov.s @r2,fr6
+090B62: F865  fcmp/gt fr6,fr8               ; T = (error > 100.0)
+090B64: 8918  bt 0x090B98
+090B66: D281  mov.l @(0x090D6C),r2          ; = 0x000C54CC CAL
+090B68: F628  fmov.s @r2,fr6
+090B6A: F685  fcmp/gt fr8,fr6               ; T = (-100.0 > error)
+090B6C: 8914  bt 0x090B98
+090B6E: 62E2  mov.l @r14,r2
+090B70: E600  mov #0,r6
+090B72: 2261  mov.w r6,@r2                  ; word *(rec + 0) = 0: the out-of-range count
+090B74: 52E1  mov.l @(4,r14),r2
+090B76: 6621  mov.w @r2,r6
+090B78: D47D  mov.l @(0x090D70),r4          ; = 0x000C49C0 CAL
+090B7A: 6241  mov.w @r4,r2                  ; r2 = word 0x0C49C0 = 16
+090B7C: 3622  cmp/hs r2,r6                  ; T = (in-range count >= 16), unsigned
+090B7E: 8B02  bf 0x090B86
+090B80: 5251  mov.l @(4,r5),r2
+090B82: E601  mov #1,r6
+090B84: 2260  mov.b r6,@r2                  ; byte *(res + 4) = 1: pass A
+090B86: 52E1  mov.l @(4,r14),r2
+090B88: 6421  mov.w @r2,r4
+090B8A: D27A  mov.l @(0x090D74),r2          ; = 0x000BE554 ROM
+090B8C: 644D  extu.w r4,r4
+090B8E: 420B  jsr @r2                       ; -> 0x0BE554
+090B90: E501  mov #1,r5
+090B92: 52E1  mov.l @(4,r14),r2
+090B94: A021  bra 0x090BDA
+090B96: 2201  mov.w r0,@r2                  ; [slot] word *(rec + 4) = in-range count + 1, saturating
+090B98: 52E1  mov.l @(4,r14),r2
+090B9A: E600  mov #0,r6
+090B9C: 2261  mov.w r6,@r2                  ; word *(rec + 4) = 0: the in-range count
+090B9E: D276  mov.l @(0x090D78),r2          ; = 0x000C54C8 CAL
+090BA0: F828  fmov.s @r2,fr8
+090BA2: F895  fcmp/gt fr9,fr8               ; T = (27.0 > position)
+090BA4: 8911  bt 0x090BCA                   ; T=1: out-of-range count to 0
+090BA6: 66E2  mov.l @r14,r6
+090BA8: 6661  mov.w @r6,r6
+090BAA: D474  mov.l @(0x090D7C),r4          ; = 0x000C49BE CAL
+090BAC: 6241  mov.w @r4,r2                  ; r2 = word 0x0C49BE = 313
+090BAE: 3622  cmp/hs r2,r6                  ; T = (out-of-range count >= 313), unsigned
+090BB0: 8B02  bf 0x090BB8
+090BB2: 6252  mov.l @r5,r2
+090BB4: E601  mov #1,r6
+090BB6: 2260  mov.b r6,@r2                  ; byte *(res + 0) = 1: fail A
+090BB8: 62E2  mov.l @r14,r2
+090BBA: 6421  mov.w @r2,r4
+090BBC: D26D  mov.l @(0x090D74),r2          ; = 0x000BE554 ROM
+090BBE: E501  mov #1,r5
+090BC0: 420B  jsr @r2                       ; -> 0x0BE554
+090BC2: 644D  extu.w r4,r4
+090BC4: 62E2  mov.l @r14,r2
+090BC6: A008  bra 0x090BDA
+090BC8: 2201  mov.w r0,@r2                  ; [slot] word *(rec + 0) = out-of-range count + 1
+090BCA: 62E2  mov.l @r14,r2
+090BCC: A005  bra 0x090BDA
+090BCE: 2261  mov.w r6,@r2                  ; [slot] word *(rec + 0) = 0
+090BD0: 62E2  mov.l @r14,r2
+090BD2: E600  mov #0,r6
+090BD4: 2261  mov.w r6,@r2
+090BD6: 52E1  mov.l @(4,r14),r2
+090BD8: 2261  mov.w r6,@r2
+090BDA: 4F26  lds.l @r15+,pr
+090BDC: 000B  rts
+090BDE: 6EF6  mov.l @r15+,r14
+;   pool 0x090D54: .long 0xFFFF91A4  RAM
+;   pool 0x090D58: .long 0xFFFF9164  RAM
+;   pool 0x090D5C: .long 0xFFFF91A8  RAM
+;   pool 0x090D60: .long 0xFFFF9168  RAM
+;   pool 0x090D64: .long 0xFFFFAC05  RAM
+;   pool 0x090D68: .long 0x000C54D0  CAL
+;   pool 0x090D6C: .long 0x000C54CC  CAL
+;   pool 0x090D70: .long 0x000C49C0  CAL
+;   pool 0x090D74: .long 0x000BE554  ROM
+;   pool 0x090D78: .long 0x000C54C8  CAL
+;   pool 0x090D7C: .long 0x000C49BE  CAL
+
+==== SUB-MONITOR B, THE ERROR SUMS: 0x090BE0 .. 0x090DC8 (195 instructions) ====
+CONTRACT   byte [AC06] != 1: return, nothing written.
+           word *(rec + 8) >= word [AC00] (unsigned):                              the window is full
+               FAIL B (byte *(res + 8) = 1) if *(rec + 16) > *(rec + 24) or *(rec + 28) > *(rec + 20), else
+               PASS B (byte *(res + 12) = 1)
+               0x058318(*(rec + 64), *(rec + 48), trunc(clamp(2 * *(rec + 16))), *(rec + 56), stack: trunc(clamp(2 * *(rec + 24))))
+               0x058318(*(rec + 68), *(rec + 52), trunc(clamp(2 * *(rec + 20))), *(rec + 60), stack: trunc(clamp(2 * *(rec + 28))))
+               word *(rec + 8) = 0;  f32 *(rec + 16) = *(rec + 20) = 0.0           clamp is to -32768 .. 32767
+           else, if |target| > 0.0:
+               0.0 > e:  *(rec + 20) += e      else:  *(rec + 16) += e;      *(rec + 8) += 1 (saturating)
+MECHANISM  The sums are float adds rounded toward zero.  The doubled values handed to 0x058318 are the sum and
+           its threshold in half-degree-pass units; what that routine does with them (labelled
+           comms_pack_response, tag TRACED) is not decoded -- by its arguments it stores the result of a test.
+EVIDENCE   emulated: pass B, both channels, 2,500 states each (NaN and infinities among them), the two calls'
+           arguments compared; pass E scenarios.
+LISTING
+; function 0x090BE0..0x090DC8  195 instructions  rom AE5L600L 20g rev 20.19c.bin
+090BE0: 2FD6  mov.l r13,@-r15
+090BE2: 2FE6  mov.l r14,@-r15
+090BE4: 4F22  sts.l pr,@-r15
+090BE6: FFEB  fmov.s fr14,@-r15
+090BE8: 6E53  mov r5,r14
+090BEA: 666C  extu.b r6,r6
+090BEC: 2668  tst r6,r6
+090BEE: 8F05  bf/s 0x090BFC
+090BF0: 6D43  mov r4,r13
+090BF2: D258  mov.l @(0x090D54),r2          ; = 0xFFFF91A4 RAM
+090BF4: FE28  fmov.s @r2,fr14               ; fr14 = f32 [91A4], the error
+090BF6: D262  mov.l @(0x090D80),r2          ; = 0xFFFF9244 RAM
+090BF8: A004  bra 0x090C04
+090BFA: F428  fmov.s @r2,fr4                ; [slot] fr4 = f32 [9244], the target
+090BFC: D257  mov.l @(0x090D5C),r2          ; = 0xFFFF91A8 RAM
+090BFE: FE28  fmov.s @r2,fr14
+090C00: D260  mov.l @(0x090D84),r2          ; = 0xFFFF9248 RAM
+090C02: F428  fmov.s @r2,fr4
+090C04: D260  mov.l @(0x090D88),r2          ; = 0x000BEAB0 ROM
+090C06: 420B  jsr @r2                       ; -> 0x0BEAB0 | fr0 = |target|
+090C08: F58D  fldi0 fr5
+090C0A: D560  mov.l @(0x090D8C),r5          ; = 0xFFFFAC00 RAM
+090C0C: 8456  mov.b @(6,r5),r0
+090C0E: 8801  cmp/eq #1,r0                  ; T = (byte [AC06] == 1)
+090C10: 8901  bt 0x090C16
+090C12: A0D4  bra 0x090DBE                  ; not steady: return, nothing touched
+090C14: 0009  nop
+090C16: 56D2  mov.l @(8,r13),r6
+090C18: 6661  mov.w @r6,r6                  ; r6 = word *(rec + 8), the window count
+090C1A: 6251  mov.w @r5,r2                  ; r2 = word [AC00], the window length
+090C1C: 3622  cmp/hs r2,r6                  ; T = (count >= length), unsigned
+090C1E: 8901  bt 0x090C24
+090C20: A083  bra 0x090D2A                  ; window not full: accumulate
+090C22: 0009  nop
+090C24: 52D4  mov.l @(16,r13),r2
+090C26: F928  fmov.s @r2,fr9
+090C28: 52D6  mov.l @(24,r13),r2
+090C2A: F828  fmov.s @r2,fr8
+090C2C: F985  fcmp/gt fr8,fr9               ; T = (positive sum > its threshold)
+090C2E: 8907  bt 0x090C40                   ; T=1: fail
+090C30: 52D5  mov.l @(20,r13),r2
+090C32: F928  fmov.s @r2,fr9
+090C34: 52D7  mov.l @(28,r13),r2
+090C36: F828  fmov.s @r2,fr8
+090C38: F895  fcmp/gt fr9,fr8               ; T = (negative threshold > negative sum)
+090C3A: 8901  bt 0x090C40                   ; T=1: fail
+090C3C: A001  bra 0x090C42
+090C3E: 52E3  mov.l @(12,r14),r2            ; [slot] r2 = *(res + 12): pass B
+090C40: 52E2  mov.l @(8,r14),r2             ; r2 = *(res + 8): fail B
+090C42: E601  mov #1,r6
+090C44: 2260  mov.b r6,@r2                  ; the verdict byte = 1
+090C46: 52D4  mov.l @(16,r13),r2
+090C48: F828  fmov.s @r2,fr8
+090C4A: C751  mova @(0x090D90),r0           ; -> 0x090D90: long 0x3F000000 f32 0.5
+090C4C: F408  fmov.s @r0,fr4
+090C4E: F843  fdiv fr4,fr8                  ; fr8 = positive sum / 0.5
+090C50: C750  mova @(0x090D94),r0           ; -> 0x090D94: long 0x46FFFE00 f32 32767
+090C52: F508  fmov.s @r0,fr5
+090C54: F585  fcmp/gt fr8,fr5
+090C56: 8901  bt 0x090C5C
+090C58: A00B  bra 0x090C72
+090C5A: F85C  fmov fr5,fr8
+090C5C: 52D4  mov.l @(16,r13),r2
+090C5E: F828  fmov.s @r2,fr8
+090C60: F843  fdiv fr4,fr8
+090C62: C74D  mova @(0x090D98),r0           ; -> 0x090D98: long 0xC7000000 f32 -32768
+090C64: F608  fmov.s @r0,fr6
+090C66: F865  fcmp/gt fr6,fr8
+090C68: 8F03  bf/s 0x090C72
+090C6A: F86C  fmov fr6,fr8
+090C6C: 52D4  mov.l @(16,r13),r2
+090C6E: F828  fmov.s @r2,fr8
+090C70: F843  fdiv fr4,fr8
+090C72: F83D  ftrc fr8,fpul                 ; FPUL = trunc(clamp(that, -32768, 32767))
+090C74: 52D6  mov.l @(24,r13),r2
+090C76: F828  fmov.s @r2,fr8
+090C78: F843  fdiv fr4,fr8                  ; fr8 = positive threshold / 0.5
+090C7A: F585  fcmp/gt fr8,fr5
+090C7C: 8D02  bt/s 0x090C84
+090C7E: 065A  sts fpul,r6
+090C80: A00B  bra 0x090C9A
+090C82: F85C  fmov fr5,fr8
+090C84: 52D6  mov.l @(24,r13),r2
+090C86: F828  fmov.s @r2,fr8
+090C88: F843  fdiv fr4,fr8
+090C8A: C743  mova @(0x090D98),r0           ; -> 0x090D98: long 0xC7000000 f32 -32768
+090C8C: F708  fmov.s @r0,fr7
+090C8E: F875  fcmp/gt fr7,fr8
+090C90: 8B02  bf 0x090C98
+090C92: 52D6  mov.l @(24,r13),r2
+090C94: F728  fmov.s @r2,fr7
+090C96: F743  fdiv fr4,fr7
+090C98: F87C  fmov fr7,fr8
+090C9A: F83D  ftrc fr8,fpul                 ; FPUL = trunc(clamp(that, -32768, 32767))
+090C9C: 025A  sts fpul,r2
+090C9E: 622D  extu.w r2,r2
+090CA0: 2F26  mov.l r2,@-r15
+090CA2: 57DE  mov.l @(56,r13),r7
+090CA4: 55DC  mov.l @(48,r13),r5
+090CA6: E040  mov #64,r0
+090CA8: D13C  mov.l @(0x090D9C),r1          ; = 0x00058318 ROM
+090CAA: 410B  jsr @r1                       ; -> 0x058318 | 0x058318(*(rec + 64), *(rec + 48), sum * 2, *(rec + 56), stacked threshold * 2): the result recorder, not decoded
+090CAC: 04DE  mov.l @(r0,r13),r4
+090CAE: 52D5  mov.l @(20,r13),r2
+090CB0: F828  fmov.s @r2,fr8
+090CB2: C737  mova @(0x090D90),r0           ; -> 0x090D90: long 0x3F000000 f32 0.5
+090CB4: F408  fmov.s @r0,fr4
+090CB6: F843  fdiv fr4,fr8
+090CB8: C736  mova @(0x090D94),r0           ; -> 0x090D94: long 0x46FFFE00 f32 32767
+090CBA: F508  fmov.s @r0,fr5
+090CBC: F585  fcmp/gt fr8,fr5
+090CBE: 8D02  bt/s 0x090CC6
+090CC0: 7F04  add #4,r15
+090CC2: A00B  bra 0x090CDC
+090CC4: F85C  fmov fr5,fr8
+090CC6: 52D5  mov.l @(20,r13),r2
+090CC8: F828  fmov.s @r2,fr8
+090CCA: F843  fdiv fr4,fr8
+090CCC: C732  mova @(0x090D98),r0           ; -> 0x090D98: long 0xC7000000 f32 -32768
+090CCE: F908  fmov.s @r0,fr9
+090CD0: F895  fcmp/gt fr9,fr8
+090CD2: 8B02  bf 0x090CDA
+090CD4: 52D5  mov.l @(20,r13),r2
+090CD6: F928  fmov.s @r2,fr9
+090CD8: F943  fdiv fr4,fr9
+090CDA: F89C  fmov fr9,fr8
+090CDC: F83D  ftrc fr8,fpul
+090CDE: 52D7  mov.l @(28,r13),r2
+090CE0: F828  fmov.s @r2,fr8
+090CE2: F843  fdiv fr4,fr8
+090CE4: F585  fcmp/gt fr8,fr5
+090CE6: 8D02  bt/s 0x090CEE
+090CE8: 065A  sts fpul,r6
+090CEA: A00A  bra 0x090D02
+090CEC: F65C  fmov fr5,fr6
+090CEE: 52D7  mov.l @(28,r13),r2
+090CF0: F828  fmov.s @r2,fr8
+090CF2: F843  fdiv fr4,fr8
+090CF4: C728  mova @(0x090D98),r0           ; -> 0x090D98: long 0xC7000000 f32 -32768
+090CF6: F608  fmov.s @r0,fr6
+090CF8: F865  fcmp/gt fr6,fr8
+090CFA: 8B02  bf 0x090D02
+090CFC: 52D7  mov.l @(28,r13),r2
+090CFE: F628  fmov.s @r2,fr6
+090D00: F643  fdiv fr4,fr6
+090D02: F63D  ftrc fr6,fpul
+090D04: 025A  sts fpul,r2
+090D06: 622D  extu.w r2,r2
+090D08: 2F26  mov.l r2,@-r15
+090D0A: 57DF  mov.l @(60,r13),r7
+090D0C: 55DD  mov.l @(52,r13),r5
+090D0E: E044  mov #68,r0
+090D10: D122  mov.l @(0x090D9C),r1          ; = 0x00058318 ROM
+090D12: 410B  jsr @r1                       ; -> 0x058318 | the same for the negative sum: 0x058318(*(rec + 68), *(rec + 52), ..., *(rec + 60), ...)
+090D14: 04DE  mov.l @(r0,r13),r4
+090D16: 7F04  add #4,r15
+090D18: 52D2  mov.l @(8,r13),r2
+090D1A: E600  mov #0,r6
+090D1C: 2261  mov.w r6,@r2                  ; word *(rec + 8) = 0: a new window
+090D1E: 52D4  mov.l @(16,r13),r2
+090D20: F18D  fldi0 fr1
+090D22: F21A  fmov.s fr1,@r2                ; positive sum = 0.0
+090D24: 52D5  mov.l @(20,r13),r2
+090D26: A04A  bra 0x090DBE
+090D28: F21A  fmov.s fr1,@r2                ; [slot] negative sum = 0.0
+090D2A: D21D  mov.l @(0x090DA0),r2          ; = 0x000C54D4 CAL
+090D2C: F828  fmov.s @r2,fr8                ; fr8 = f32 0x0C54D4 = 0.0
+090D2E: F085  fcmp/gt fr8,fr0               ; T = (|target| > 0.0)
+090D30: 8B45  bf 0x090DBE                   ; T=0: target is zero, nothing accumulates
+090D32: F18D  fldi0 fr1
+090D34: F1E5  fcmp/gt fr14,fr1              ; T = (0.0 > error)
+090D36: 8935  bt 0x090DA4
+090D38: 52D4  mov.l @(16,r13),r2
+090D3A: F828  fmov.s @r2,fr8
+090D3C: F8E0  fadd fr14,fr8                 ; positive sum + error
+090D3E: A035  bra 0x090DAC
+090D40: 52D4  mov.l @(16,r13),r2
+;   pool 0x090D42: .word 0x0000
+;   pool 0x090D44: .long 0x00098344  ROM
+;   pool 0x090D46: .word 0x8344
+;   pool 0x090D48: .long 0x000982F4  ROM
+;   pool 0x090D4A: .word 0x82F4
+;   pool 0x090D4C: .long 0x000983A4  ROM
+;   pool 0x090D4E: .word 0x83A4
+;   pool 0x090D50: .long 0x00098354  ROM
+;   pool 0x090D52: .word 0x8354
+;   pool 0x090D54: .long 0xFFFF91A4  RAM
+;   pool 0x090D56: .word 0x91A4
+;   pool 0x090D58: .long 0xFFFF9164  RAM
+;   pool 0x090D5A: .word 0x9164
+;   pool 0x090D5C: .long 0xFFFF91A8  RAM
+;   pool 0x090D5E: .word 0x91A8
+;   pool 0x090D60: .long 0xFFFF9168  RAM
+;   pool 0x090D62: .word 0x9168
+;   pool 0x090D64: .long 0xFFFFAC05  RAM
+;   pool 0x090D66: .word 0xAC05
+;   pool 0x090D68: .long 0x000C54D0  CAL
+;   pool 0x090D6A: .word 0x54D0
+;   pool 0x090D6C: .long 0x000C54CC  CAL
+;   pool 0x090D6E: .word 0x54CC
+;   pool 0x090D70: .long 0x000C49C0  CAL
+;   pool 0x090D72: .word 0x49C0
+;   pool 0x090D74: .long 0x000BE554  ROM
+;   pool 0x090D76: .word 0xE554
+;   pool 0x090D78: .long 0x000C54C8  CAL
+;   pool 0x090D7A: .word 0x54C8
+;   pool 0x090D7C: .long 0x000C49BE  CAL
+;   pool 0x090D7E: .word 0x49BE
+;   pool 0x090D80: .long 0xFFFF9244  RAM
+;   pool 0x090D82: .word 0x9244
+;   pool 0x090D84: .long 0xFFFF9248  RAM
+;   pool 0x090D86: .word 0x9248
+;   pool 0x090D88: .long 0x000BEAB0  ROM
+;   pool 0x090D8A: .word 0xEAB0
+;   pool 0x090D8C: .long 0xFFFFAC00  RAM
+;   pool 0x090D8E: .word 0xAC00
+;   pool 0x090D90: .long 0x3F000000  const f32 0.5
+;   pool 0x090D92: .word 0x0000
+;   pool 0x090D94: .long 0x46FFFE00  const f32 32767
+;   pool 0x090D96: .word 0xFE00
+;   pool 0x090D98: .long 0xC7000000  const f32 -32768
+;   pool 0x090D9A: .word 0x0000
+;   pool 0x090D9C: .long 0x00058318  ROM
+;   pool 0x090D9E: .word 0x8318
+;   pool 0x090DA0: .long 0x000C54D4  CAL
+;   pool 0x090DA2: .word 0x54D4
+090DA4: 52D5  mov.l @(20,r13),r2
+090DA6: F828  fmov.s @r2,fr8
+090DA8: F8E0  fadd fr14,fr8                 ; negative sum + error
+090DAA: 52D5  mov.l @(20,r13),r2
+090DAC: F28A  fmov.s fr8,@r2                ; store the sum
+090DAE: 52D2  mov.l @(8,r13),r2
+090DB0: 6421  mov.w @r2,r4
+090DB2: D2A6  mov.l @(0x09104C),r2          ; = 0x000BE554 ROM
+090DB4: 644D  extu.w r4,r4
+090DB6: 420B  jsr @r2                       ; -> 0x0BE554
+090DB8: E501  mov #1,r5
+090DBA: 56D2  mov.l @(8,r13),r6
+090DBC: 2601  mov.w r0,@r6                  ; word *(rec + 8) = window count + 1
+090DBE: FEF9  fmov.s @r15+,fr14
+090DC0: 4F26  lds.l @r15+,pr
+090DC2: 6EF6  mov.l @r15+,r14
+090DC4: 000B  rts
+090DC6: 6DF6  mov.l @r15+,r13
+;   pool 0x09104C: .long 0x000BE554  ROM
+
+==== THE REPORT: 0x090DC8 .. 0x090E2A (49 instructions) ====
+CONTRACT   0x090DC8(res, n): if byte *(res + 0) == 1 or byte *(res + 8) == 1:  0x09ED90(n);  all four bytes = 0
+                             if byte *(res + 4) == 1 and byte *(res + 12) == 1: 0x09EDEC(n);  all four bytes = 0
+MECHANISM  0x09ED90 / 0x09EDEC are the DTC record "fail" / "pass" reports (fn_077FA0_trace.txt, item 131: the two
+           labels had been swapped).  n = 20 for channel 0, 21 for channel 1.
+EVIDENCE   emulated: pass B, both channels.
+LISTING
+; function 0x090DC8..0x090E2A  49 instructions  rom AE5L600L 20g rev 20.19c.bin
+090DC8: 2FD6  mov.l r13,@-r15
+090DCA: 2FE6  mov.l r14,@-r15
+090DCC: 4F22  sts.l pr,@-r15
+090DCE: 6D53  mov r5,r13
+090DD0: 6642  mov.l @r4,r6
+090DD2: 6060  mov.b @r6,r0
+090DD4: 8801  cmp/eq #1,r0                  ; T = (fail A == 1)
+090DD6: 8D04  bt/s 0x090DE2
+090DD8: 6E43  mov r4,r14
+090DDA: 56E2  mov.l @(8,r14),r6
+090DDC: 6060  mov.b @r6,r0
+090DDE: 8801  cmp/eq #1,r0                  ; T = (fail B == 1)
+090DE0: 8B0B  bf 0x090DFA                   ; neither: 090DFA
+090DE2: D29B  mov.l @(0x091050),r2          ; = 0x0009ED90 ROM
+090DE4: 420B  jsr @r2                       ; -> 0x09ED90 | report FAIL for DTC record r13  (0x09ED90)
+090DE6: 64D3  mov r13,r4
+090DE8: 62E2  mov.l @r14,r2
+090DEA: E600  mov #0,r6
+090DEC: 2260  mov.b r6,@r2
+090DEE: 52E2  mov.l @(8,r14),r2
+090DF0: 2260  mov.b r6,@r2
+090DF2: 52E1  mov.l @(4,r14),r2
+090DF4: 2260  mov.b r6,@r2
+090DF6: 52E3  mov.l @(12,r14),r2
+090DF8: 2260  mov.b r6,@r2                  ; all four verdict bytes to 0
+090DFA: 52E1  mov.l @(4,r14),r2
+090DFC: 6020  mov.b @r2,r0
+090DFE: 8801  cmp/eq #1,r0                  ; T = (pass A == 1)
+090E00: 8B0F  bf 0x090E22
+090E02: 52E3  mov.l @(12,r14),r2
+090E04: 6020  mov.b @r2,r0
+090E06: 8801  cmp/eq #1,r0                  ; T = (pass B == 1)
+090E08: 8B0B  bf 0x090E22
+090E0A: D292  mov.l @(0x091054),r2          ; = 0x0009EDEC ROM
+090E0C: 420B  jsr @r2                       ; -> 0x09EDEC | report PASS for DTC record r13  (0x09EDEC)
+090E0E: 64D3  mov r13,r4
+090E10: 62E2  mov.l @r14,r2
+090E12: E600  mov #0,r6
+090E14: 2260  mov.b r6,@r2
+090E16: 52E2  mov.l @(8,r14),r2
+090E18: 2260  mov.b r6,@r2
+090E1A: 52E1  mov.l @(4,r14),r2
+090E1C: 2260  mov.b r6,@r2
+090E1E: 52E3  mov.l @(12,r14),r2
+090E20: 2260  mov.b r6,@r2
+090E22: 4F26  lds.l @r15+,pr
+090E24: 6EF6  mov.l @r15+,r14
+090E26: 000B  rts
+090E28: 6DF6  mov.l @r15+,r13
+;   pool 0x091050: .long 0x0009ED90  ROM
+;   pool 0x091054: .long 0x0009EDEC  ROM
+
+COMPARISON WITH EXISTING CLAIMS (made after the decode)
+  C1  avcs_target_trace.txt:6372 "0x090A2C ... sums the targets while [91F9] == 1 until both sums reach
+      [0C54C4] = 8000 -> [AC07]".  CONFIRMED.
+  C2  avcs_target_trace.txt:6374 "0x090B38 ... unlagged error outside -100 .. +100 with position >= 27 counts to
+      313".  CONFIRMED, and found inert (ANSWER 5).
+  C3  avcs_target_trace.txt:6376 "0x090BE0 ... sums positive and negative error over a window while |target| > 0".
+      CONFIRMED; the window, the thresholds, the steady condition and the verdict are new here.
+  C4  Labels: 0x090930 chain4_09111A_090AFC (a shape name; fine).  0x0582D2 check_engine_running_diag and
+      0x0A6728 engine_running_state_eval (both TRACED): NOT SUPPORTED by what is read here -- 0x0582D2 takes a
+      monitor number (75) and returns a per-monitor answer; nothing about "engine running" is in these 20
+      instructions.  0x058318 comms_pack_response (TRACED): not decoded here; its arguments are a test result.
+  C5  dtc_flag_bytes_trace.txt:121 gives records 20 / 21 as P0011 / P0021 "TIMING OVER-ADVANCED".  This monitor
+      fails on EITHER sign of the summed error, so the record is reported for a cam that lags its target as
+      well as for one ahead of it.  Whether another monitor reports the "over-retarded" records is not known.
+
+NOT ESTABLISHED
+  1. SETTLED 2026-12-19 (item 146, monitor_inhibit_list_trace.txt): 0x0582D2(75) is 1 unless the status bit of
+     one of ten DTC records is set -- the cam sensors (P0340, P0345, P0341, P0346), the four solenoid-circuit
+     codes (P2088, P2089, P2092, P2093), P0366, P0391.  It is a fault inhibit, not a switch.  (Was: "what the
+     enable list says for monitor 75, and so whether this monitor runs on the car at all".)
+  2. SETTLED 2026-12-19 (item 147, monitor_gate_bytes_trace.txt): byte [AE09] is rewritten every 32 ticks as
+     "key on, not in scan-tool test mode, more than 2 s after a code clear, battery not below 10.9 V".
+  3. 0x058318 and the six kept cells per channel it is handed.
+  4. DONE 2026-12-19: the second entry 0x090942 (item 146, monitor_inhibit_list_trace.txt) and the other two
+     families (items 144, 145).  CORRECTED there: this line gave 0x090942's caller as 0x0729DC and put 0x090FFC /
+     0x091008 in its call tree.  Its caller is 0x04A6FA (task 12); 0x0729DC calls 0x0906B2; 0x090FFC / 0x091008
+     belong to a third entry, 0x090962.  The reading of 0x0910D4 given here held under emulation.
+  5. How large the cam error actually is on the car.  LOG f32 0xFFFF91A4 / 0xFFFF91A8 (error) with 0xFFFF9244 /
+     0xFFFF9248 (target) and byte 0xFFFFAC06 (steady) on a warm drive.
+
+PROPOSED NAMES (NOT APPLIED)
+  0x090930 cam_follow_monitor_64tick      0x091128 cam_target_change_per_pass     0x090A2C cam_target_sum_since_start
+  0x090966 cam_follow_monitor_enable      0x090E2A cam_follow_thresholds_load     0x090B38 cam_error_out_of_range_count
+  0x090BE0 cam_error_sum_window           0x090DC8 cam_follow_report_dtc          0x090AFC cam_follow_judge_both
+  0xFFFFAC05 cam_follow_enabled   0xFFFFAC06 cam_target_steady   0xFFFFAC07 cam_target_sum_reached   0xFFFFAC60 cam_steady_count

@@ -105,11 +105,14 @@ def main():
     labels = fc.java_labels() if args.labels else {}
 
     end = args.end
+    row = {}
     if end is None and os.path.exists(CENSUS):
         with open(CENSUS) as fh:
-            ents = sorted(int(f['entry'], 16) for f in json.load(fh)['functions'])
+            rows = json.load(fh)['functions']
+        ents = sorted(int(f['entry'], 16) for f in rows)
         i = bisect.bisect_right(ents, args.entry)
         end = ents[i] if i < len(ents) else None
+        row = next((f for f in rows if int(f['entry'], 16) == args.entry), {})
     if end is None:
         end = args.entry + 0x1000
 
@@ -150,6 +153,11 @@ def main():
 
     print(f'; function 0x{args.entry:06X}..0x{last + 2:06X}  '
           f'{len(body)} instructions  rom {os.path.basename(args.rom)}')
+    if row.get('fallen_into_from'):
+        print(f'; also entered by FALL-THROUGH from {row["fallen_into_from"]} (the function above has no terminator); '
+              'register values below assume a call')
+    if row.get('falls_into'):
+        print(f'; has no terminator on its last path: execution FALLS INTO {row["falls_into"]} (next census entry)')
     if gbr is not None:
         print(f'; GBR is set once in this function: 0x{gbr:08X}{claim(gbr)}')
     elif gbr_vals:

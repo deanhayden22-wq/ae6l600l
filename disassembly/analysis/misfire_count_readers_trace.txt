@@ -1,0 +1,104 @@
+================================================================================
+WHAT THE MISFIRE COUNT WORD [9FA8] DOES OUTSIDE THE MISFIRE MONITOR: ITS FIVE READERS
+(batch 7, cluster 5: "what the monitor's counts do outside it (item 131)" -- the reader side)
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  NO second reader and NO audit.
+         THE FIVE READERS ARE NOT DECODED HERE (709 instructions).  Only their use of the count is settled:
+         each has one instruction that looks at it, listed below as an excerpt of fn_dump.py output.
+         scripts/trace/emu_misfire_count_readers.py (16,105 checks, exit 0, about five minutes) asks the ROM: for
+         each reader a guided random search finds 25 RAM states in which that compare is executed; in each of
+         them the function is run with the count at 0, 1, 2, 399, 400, 1600, 0x7FFF, 0x8000 and 0xFFFE, and every
+         byte it writes is the same.  A state in which 0xFFFF itself changes the writes -- one where the
+         conditions after the compare hold too -- was found for 0x073A74, 0x074568 and 0x081240; for 0x08054A
+         and 0x080E92 a 3,000-try search did not find one in this run.
+         The compares, the two calibration words and the two records are identical in stock, 20.19c and 20.19e.
+         Cited, not re-derived: how the monitor fills and clears the count (fn_077FA0_trace.txt:2644-2672).
+
+ANSWER
+  1. NOTHING, AS CALIBRATED.  Each of the five readers tests the count once, the same way:
+         count >= limit word  ->  the reader's "not ready" side
+     and the limit word is 65535 in all three bins:
+         0x073A74, 0x074568                     word 0x0C486C = 0xFFFF
+         0x08054A, 0x080E92, 0x081240           word 0x0C4944 = 0xFFFF   (the last two through record 0x097F64 + 52)
+     The count is a 16-bit word, so the test can only be true at exactly 0xFFFF.
+  2. AND THE COUNT DOES NOT GET THERE IN A RUNNING WINDOW.  By the monitor's trace a count event adds 1
+     (saturating) for one of four indices, and both ends of the 400-pass window zero the word; 65,535 inside one
+     window would take 164 counts a pass.  The one corner that trace does not close: the window's pass counter
+     only runs while bit 0 of byte [A176] is set, and whether counts can pile up while it stands still is not
+     stated there.  So on this calibration the count stops another monitor at most when the word has
+     saturated -- 65,535 counts without a window end -- and otherwise never; the monitor acts through its own
+     two DTC records (39 and 40).
+  3. WHAT THE READERS ARE, as far as their first lines show (not decoded): 0x073A74 and 0x074568 belong to the
+     monitor of DTC record 29 (P0420, catalyst efficiency; both look at that record's "awaited" bit and ask
+     list 0); 0x074568 writes one byte, [984C].  0x08054A asks list 19, 0x080E92 and 0x081240 list 18.  All
+     five are "may this monitor run now" routines, and the misfire count was meant as one more reason to say
+     no.  A calibration that wanted that would lower the two words.
+  4. ONE CONSEQUENCE FOR THE TUNE.  20.19c / 20.19e switch record 29 (P0420) off.  Its "awaited" bit is then
+     not set by the start-up loop (item 146), and that bit is the first condition of 0x074568: unless another
+     routine sets it later -- item 146 leaves that open -- byte [984C] is 0 on every pass.  Read, not emulated
+     as a whole.
+
+THE FIVE COMPARES (excerpts: the load of the count and the test; each function goes on before and after)
+---- 0x073A74 (189 instructions; caller 0x0734E6 with r4 = 0x097D3C, r5 = 70, r6 = 77) ----
+073AA2: D67F  mov.l @(0x073CA0),r6          ; = 0xFFFF9FA8 RAM
+073AA4: 6961  mov.w @r6,r9                  ; r9 = word [9FA8], the misfire count
+073BA8: D24F  mov.l @(0x073CE8),r2          ; = 0x000C486C CAL
+073BAA: 6621  mov.w @r2,r6                  ; r6 = word [0C486C] = 65535
+073BAC: 666D  extu.w r6,r6
+073BAE: 629D  extu.w r9,r2
+073BB0: 3263  cmp/ge r6,r2                  ; T = (count >= 65535)
+073BB2: 890C  bt 0x073BCE                   ; T=1 -> the "not ready" exit
+---- 0x074568 (75; caller 0x0737F4) ----
+074584: D657  mov.l @(0x0746E4),r6          ; = 0xFFFF9FA8 RAM
+074586: 6D61  mov.w @r6,r13                 ; r13 = word [9FA8]
+0745DA: D249  mov.l @(0x074700),r2          ; = 0x000C486C CAL
+0745DC: 6621  mov.w @r2,r6                  ; r6 = word [0C486C] = 65535
+0745DE: 666D  extu.w r6,r6
+0745E0: 62DD  extu.w r13,r2
+0745E2: 3263  cmp/ge r6,r2                  ; T = (count >= 65535)
+0745E4: 8901  bt 0x0745EA                   ; T=1 -> byte [984C] = 0
+---- 0x08054A (177; caller 0x080538, the 64-tick task) ----
+0805CA: D675  mov.l @(0x0807A0),r6          ; = 0xFFFF9FA8 RAM
+0805CC: D275  mov.l @(0x0807A4),r2          ; = 0x000584C8 ROM
+0805CE: 420B  jsr @r2                       ; -> 0x0584C8
+0805D0: 6E61  mov.w @r6,r14                 ; [slot] r14 = word [9FA8]
+08060C: D26A  mov.l @(0x0807B8),r2          ; = 0x000C4944 CAL
+08060E: 6621  mov.w @r2,r6                  ; r6 = word [0C4944] = 65535
+080610: 666D  extu.w r6,r6
+080612: 62ED  extu.w r14,r2
+080614: 3263  cmp/ge r6,r2                  ; T = (count >= 65535)
+080616: 891A  bt 0x08064E                   ; T=1 -> the "not ready" exit
+---- 0x080E92 (155; caller 0x080E44) ----
+080F1E: D543  mov.l @(0x08102C),r5          ; = 0xFFFF9FA8 RAM
+080F20: 6451  mov.w @r5,r4                  ; r4 = word [9FA8]
+080F72: 52ED  mov.l @(52,r14),r2
+080F74: 6521  mov.w @r2,r5                  ; r5 = word *(record + 52) = word [0C4944] = 65535
+080F76: 655D  extu.w r5,r5
+080F78: 624D  extu.w r4,r2
+080F7A: 3253  cmp/ge r5,r2                  ; T = (count >= 65535)
+080F7C: 891B  bt 0x080FB6                   ; T=1 -> the "not ready" exit
+---- 0x081240 (113; caller 0x080E44) ----
+081274: D52A  mov.l @(0x081320),r5          ; = 0xFFFF9FA8 RAM
+081276: 6451  mov.w @r5,r4                  ; r4 = word [9FA8]
+081334: 52ED  mov.l @(52,r14),r2
+081336: 6521  mov.w @r2,r5                  ; r5 = word *(record + 52) = word [0C4944] = 65535
+081338: 655D  extu.w r5,r5
+08133A: 624D  extu.w r4,r2
+08133C: 3253  cmp/ge r5,r2                  ; T = (count >= 65535)
+08133E: 891B  bt 0x081378                   ; T=1 -> the "not ready" exit
+
+COMPARISON WITH EXISTING CLAIMS (made after the look)
+  C1  fn_077FA0_trace.txt:123 "(c) NOT TRACED.  Count word [9FA8] is read by 0x073A74, 0x074568, 0x08054A, 0x080E92
+      and 0x081240".  The five are confirmed as the only literal readers outside the monitor (its own excerpt
+      list, :4072-4082), and what they do with the count is settled: nothing below 65535.
+  C2  analysis-plan.md, batch 7 cluster 5: "what the monitor's counts do outside it".  ANSWERED for the count word.
+      The per-index count bytes [9FD1..9FD4] (four getters in a pointer table) and the DTC status bits of
+      records 39 / 40 are the other ways out; they are not followed here.
+
+NOT ESTABLISHED
+  1. The five readers themselves (709 instructions) and the monitors they belong to.
+  2. The other ways out of the monitor: bytes [9FD1..9FD4] through their getters, and the status bits.
+  3. The writer of the signals the monitor compares, 0x0764EE (1,671 instructions): the other half of
+     cluster 5, not started.

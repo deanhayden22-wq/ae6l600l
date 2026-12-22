@@ -1,0 +1,406 @@
+================================================================================
+THE OUTPUT-DRIVER STATUS BYTES [97F1] .. [9801] AND THEIR SUMMARY [97F0]: 0x072F54, 0x072F5E, 0x00C9E8, 0x073006,
+0x07307E, 0x073118        (batch 7, cluster 3: byte [97F9], the last open input of the boost duty monitor, item 126)
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO second reader and NO audit.
+         Listings are fn_dump.py output with notes after "|" (or ";").
+         scripts/trace/emu_driver_status_bytes.py (35,113 checks, exit 0, about two minutes; --quick 16 s): a Python
+         transcription against the ROM from random and targeted RAM, every byte written and the critical-section
+         calls compared, plus scenarios.  All 278 instructions executed.
+         Code and the summary table are identical in stock, 20.19c and 20.19e.  No definition names any of it.
+         "Chip" and "channel" are this file's words for the two arguments of 0x00C9E8: nothing here shows what
+         device they address.
+
+ANSWER
+  1. THE WRITER find_writers.py COULD NOT SEE.  Task 9 (0x04907C, every 8 ticks) calls 0x072F54, which runs
+     0x072F5E and then 0x073006.  0x072F5E calls 0x00C9E8(chip, channel) seventeen times and stores each answer
+     in its own byte, [97F1] .. [9801].  The stores are mov.b r0,@(n,r11) with r11 = 0xFFFF97F2 held across the
+     calls, which is why a writer search on any one of these bytes finds nothing.
+  2. WHAT 0x00C9E8 RETURNS.  Byte [4452 + 20 * chip + channel] of a mailbox, read inside a critical section and
+     replaced by 0xFF.  So each status is delivered once: a second read before the mailbox is filled again
+     returns 0xFF.  Who fills the mailbox is not decoded (NOT ESTABLISHED 1).
+  3. BYTE [97F9] = 0x00C9E8(1, 4): the latest status of chip 1, channel 4, or 0xFF when there is none.
+     boost_control_trace.txt (item 126) has the readers: with [97F9] 2 or 3 and the duty under 75 the "low"
+     count runs towards DTC record 55 (P0245), with [97F9] == 1 and the duty at 25 or more the "high" count
+     towards record 56 (P0246); 0 clears.  So the boost duty monitor and the link from it to the duty are
+     driven by a status reported from outside this code -- by its use, the wastegate solenoid's output stage --
+     and not by anything a tune sets.  With items 146 and 147 that answers cluster 3: the monitor is enabled
+     on a running car, and it acts only when that status is 1, 2 or 3.
+     0xFF (nothing new) is none of 0 .. 3: by the contract quoted from item 126 it neither counts nor clears.
+  4. THE SUMMARY BYTE [97F0].  0x073006 walks a table of 28 (byte pointer, chip) pairs at 0x097BB0 (seven
+     records of four; unused places point at a dummy, 0xFFFF9804).  The table lists exactly the seventeen bytes
+     above, each with the chip it is read from.  [97F0] = 1 when chip 0, or chip 1, has no byte holding a
+     status 0 .. 3 on this pass (every one of its bytes is 0xFF or another value); else 0.  Readers of [97F0]
+     by literal: 0x0825E8 0x082702 (not decoded).
+  5. THE SEVENTEEN BYTES AND WHO LOADS THEIR ADDRESS (besides the writer; from the literal pools):
+    [97F1]   chip 0  channel  0   0x084E80 0x084F86 0x085068 0x085164
+    [97F2]   chip 0  channel 10   0x06E486 0x06E50E
+    [97F3]   chip 1  channel  9   0x06F26A 0x06F322
+    [97F4]   chip 1  channel  8   0x06F26A 0x06F322
+    [97F5]   chip 1  channel 10   0x06CAFE 0x06CB98
+    [97F6]   chip 0  channel  1   0x095E6C 0x095F42 0x095FD0 0x0960EA
+    [97F7]   chip 1  channel  1   0x095AA4 0x095B7E 0x095C10 0x095D28
+    [97F8]   chip 1  channel  0   0x06E5CC
+    [97F9]   chip 1  channel  4   0x08DA2C
+    [97FA]   chip 0  channel  2   0x07CDCE
+    [97FB]   chip 1  channel  2   0x07CDCE
+    [97FC]   chip 0  channel  3   0x07CDCE
+    [97FD]   chip 1  channel  3   0x07CDCE
+    [97FE]   chip 0  channel 16   0x07D070
+    [97FF]   chip 1  channel 16   0x07D070
+    [9800]   chip 0  channel 17   0x07D070
+    [9801]   chip 1  channel 17   0x07D070
+     Only [97F9] is followed into its reader here.
+
+RAM        [97F1] .. [9801] status bytes      [97F0] summary      [9802] / [9803] "no fresh status", chip 0 / 1
+           [9805] / [9806] "no byte listed", chip 0 / 1 (work bytes of one pass)      [9804] the dummy target
+           [4452 ..] the mailbox, 20 bytes a chip
+ROM        0x097C90 seven record pointers       0x097BB0 .. 0x097C8F the records: 4 * (pointer, chip byte, 3 zero bytes)
+
+==== THE ENTRY AND THE WRITER: 0x072F54 (5 instructions), 0x072F5E (84) ====
+CONTRACT   0x072F54: 0x072F5E(); tail 0x073006.
+           0x072F5E: byte [dst] = 0x00C9E8(chip, channel) for the seventeen (dst, chip, channel) of ANSWER 5, in
+                     that order.
+EVIDENCE   emulated: pass B (2,500 random mailboxes; seventeen critical sections each), pass C.
+LISTING
+; function 0x072F54..0x072F5E  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+072F54: 4F22  sts.l pr,@-r15
+072F56: B002  bsr 0x072F5E
+072F58: 0009  nop
+072F5A: A054  bra 0x073006
+072F5C: 4F26  lds.l @r15+,pr
+; function 0x072F5E..0x073006  84 instructions  rom AE5L600L 20g rev 20.19c.bin
+072F5E: 2FB6  mov.l r11,@-r15
+072F60: 2FC6  mov.l r12,@-r15
+072F62: 2FD6  mov.l r13,@-r15
+072F64: 2FE6  mov.l r14,@-r15
+072F66: 4F22  sts.l pr,@-r15
+072F68: DE77  mov.l @(0x073148),r14         ; = 0x0000C9E8 ROM
+072F6A: EC00  mov #0,r12                    ; r12 = 0: chip 0
+072F6C: 65C3  mov r12,r5
+072F6E: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072F70: 64C3  mov r12,r4
+072F72: D276  mov.l @(0x07314C),r2          ; = 0xFFFF97F1 RAM
+072F74: 2200  mov.b r0,@r2                  ; [97F1] = 0x00C9E8(chip 0, channel 0)
+072F76: 64C3  mov r12,r4
+072F78: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072F7A: E50A  mov #10,r5
+072F7C: DB74  mov.l @(0x073150),r11         ; = 0xFFFF97F2 RAM
+072F7E: 2B00  mov.b r0,@r11                 ; [97F2] = 0x00C9E8(chip 0, channel 10)
+072F80: E509  mov #9,r5
+072F82: ED01  mov #1,r13                    ; r13 = 1: chip 1
+072F84: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072F86: 64D3  mov r13,r4
+072F88: 80B1  mov.b r0,@(1,r11)             ; [97F3] = 0x00C9E8(chip 1, channel 9)
+072F8A: 64D3  mov r13,r4
+072F8C: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072F8E: E508  mov #8,r5
+072F90: 80B2  mov.b r0,@(2,r11)             ; [97F4] = 0x00C9E8(chip 1, channel 8)
+072F92: E50A  mov #10,r5
+072F94: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072F96: 64D3  mov r13,r4
+072F98: 80B3  mov.b r0,@(3,r11)             ; [97F5] = 0x00C9E8(chip 1, channel 10)
+072F9A: 64C3  mov r12,r4
+072F9C: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072F9E: 65D3  mov r13,r5
+072FA0: 80B4  mov.b r0,@(4,r11)             ; [97F6] = 0x00C9E8(chip 0, channel 1)
+072FA2: 65D3  mov r13,r5
+072FA4: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072FA6: 64D3  mov r13,r4
+072FA8: 80B5  mov.b r0,@(5,r11)             ; [97F7] = 0x00C9E8(chip 1, channel 1)
+072FAA: 65C3  mov r12,r5
+072FAC: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072FAE: 64D3  mov r13,r4
+072FB0: 80B6  mov.b r0,@(6,r11)             ; [97F8] = 0x00C9E8(chip 1, channel 0)
+072FB2: 64D3  mov r13,r4
+072FB4: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072FB6: E504  mov #4,r5
+072FB8: 80B7  mov.b r0,@(7,r11)             ; [97F9] = 0x00C9E8(chip 1, channel 4)   <- the byte the boost duty monitor reads
+072FBA: 64C3  mov r12,r4
+072FBC: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072FBE: E502  mov #2,r5
+072FC0: 80B8  mov.b r0,@(8,r11)             ; [97FA] = 0x00C9E8(chip 0, channel 2)
+072FC2: 64D3  mov r13,r4
+072FC4: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072FC6: E502  mov #2,r5
+072FC8: 80B9  mov.b r0,@(9,r11)             ; [97FB] = 0x00C9E8(chip 1, channel 2)
+072FCA: 64C3  mov r12,r4
+072FCC: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072FCE: E503  mov #3,r5
+072FD0: 80BA  mov.b r0,@(10,r11)            ; [97FC] = 0x00C9E8(chip 0, channel 3)
+072FD2: 64D3  mov r13,r4
+072FD4: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072FD6: E503  mov #3,r5
+072FD8: 80BB  mov.b r0,@(11,r11)            ; [97FD] = 0x00C9E8(chip 1, channel 3)
+072FDA: 64C3  mov r12,r4
+072FDC: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072FDE: E510  mov #16,r5
+072FE0: 80BC  mov.b r0,@(12,r11)            ; [97FE] = 0x00C9E8(chip 0, channel 16)
+072FE2: 64D3  mov r13,r4
+072FE4: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072FE6: E510  mov #16,r5
+072FE8: 80BD  mov.b r0,@(13,r11)            ; [97FF] = 0x00C9E8(chip 1, channel 16)
+072FEA: 64C3  mov r12,r4
+072FEC: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072FEE: E511  mov #17,r5
+072FF0: 80BE  mov.b r0,@(14,r11)            ; [9800] = 0x00C9E8(chip 0, channel 17)
+072FF2: 64D3  mov r13,r4
+072FF4: 4E0B  jsr @r14                      ; -> 0x00C9E8
+072FF6: E511  mov #17,r5
+072FF8: 80BF  mov.b r0,@(15,r11)            ; [9801] = 0x00C9E8(chip 1, channel 17)
+072FFA: 4F26  lds.l @r15+,pr
+072FFC: 6EF6  mov.l @r15+,r14
+072FFE: 6DF6  mov.l @r15+,r13
+073000: 6CF6  mov.l @r15+,r12
+073002: 000B  rts
+073004: 6BF6  mov.l @r15+,r11
+;   pool 0x073148: .long 0x0000C9E8  ROM
+;   pool 0x07314C: .long 0xFFFF97F1  RAM
+;   pool 0x073150: .long 0xFFFF97F2  RAM
+
+==== THE MAILBOX READ: 0x00C9E8 (29 instructions; callers 0x072F5E and 0x08CF84) ====
+CONTRACT   0x00C9E8(chip r4, channel r5): i = (20 * chip + channel) & 0xFF;  inside 0x0BE81C / 0x0BE82C:
+               v = byte [4452 + i];   byte [4452 + i] = 0xFF;      return v, sign-extended
+EVIDENCE   emulated: pass B (2,500 random argument pairs, also outside the seventeen), pass C.
+LISTING
+; function 0x00C9E8..0x00CA22  29 instructions  rom AE5L600L 20g rev 20.19c.bin
+00C9E8: 4F22  sts.l pr,@-r15
+00C9EA: 6043  mov r4,r0
+00C9EC: 7FF8  add #-8,r15
+00C9EE: 6343  mov r4,r3
+00C9F0: 4008  shll2 r0
+00C9F2: 303C  add r3,r0
+00C9F4: D33E  mov.l @(0x00CAF0),r3          ; = 0x000BE81C ROM
+00C9F6: 4008  shll2 r0
+00C9F8: 305C  add r5,r0                     ; r0 = 20 * chip + channel
+00C9FA: 80F4  mov.b r0,@(4,r15)             ; kept on the stack as a byte
+00C9FC: 9575  mov.w @(0x00CAEA),r5          ; = 0x00E0 (224)
+00C9FE: 430B  jsr @r3                       ; -> 0x0BE81C | critical section in (0x0BE81C(stack slot, 224))
+00CA00: 64F3  mov r15,r4
+00CA02: 84F4  mov.b @(4,r15),r0
+00CA04: D43B  mov.l @(0x00CAF4),r4          ; = 0xFFFF4452 RAM
+00CA06: 600C  extu.b r0,r0
+00CA08: 9370  mov.w @(0x00CAEC),r3          ; = 0x00FF (255)
+00CA0A: 340C  add r0,r4                     ; r4 = 0xFFFF4452 + index
+00CA0C: 6040  mov.b @r4,r0                  ; r0 = the mailbox byte
+00CA0E: 80F4  mov.b r0,@(4,r15)
+00CA10: 2430  mov.b r3,@r4                  ; the mailbox byte = 0xFF: read once
+00CA12: D339  mov.l @(0x00CAF8),r3          ; = 0x000BE82C ROM
+00CA14: 430B  jsr @r3                       ; -> 0x0BE82C | critical section out
+00CA16: 64F2  mov.l @r15,r4
+00CA18: 84F4  mov.b @(4,r15),r0             ; r0 = the byte read (sign-extended)
+00CA1A: 7F08  add #8,r15
+00CA1C: 4F26  lds.l @r15+,pr
+00CA1E: 000B  rts
+00CA20: 0009  nop
+;   pool 0x00CAE8: .long 0x000900E0  ROM
+;   pool 0x00CAEC: .long 0x00FF00D4  const
+;   pool 0x00CAF0: .long 0x000BE81C  ROM
+;   pool 0x00CAF4: .long 0xFFFF4452  RAM
+;   pool 0x00CAF8: .long 0x000BE82C  ROM
+
+==== THE SUMMARY: 0x073006 (60 instructions), 0x07307E (77), 0x073118 (23) ====
+CONTRACT   0x073006: [9802] = [9803] = [9805] = [9806] = 1;  0x07307E(record i) for i = 0 .. 6;
+                     [97F0] = 1 if ([9805] == 0 and [9802] == 1) or ([9806] == 0 and [9803] == 1), else 0
+           0x07307E(rec): for j = 0 .. 3:  p = long *(rec + 8 j);  chip = byte *(rec + 8 j + 4)
+                              p == 0xFFFF9804: next
+                              [9805 + chip] = 0;      0x073118(byte *p) != 0xFF:  [9802 + chip] = 0
+           0x073118(x): x when x is 0, 1, 2 or 3; else 0xFF.
+EVIDENCE   emulated: pass B (random states through 0x073006 and through 0x07307E with each record; 0x073118 with
+           14 values), pass C (one fresh channel per chip keeps [97F0] at 0; either chip silent sets it; a status
+           of 4 is stored but does not count).
+LISTING
+; function 0x073006..0x07307E  60 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF97F0
+073006: 2FC6  mov.l r12,@-r15
+073008: 2FD6  mov.l r13,@-r15
+07300A: 2FE6  mov.l r14,@-r15
+07300C: 4F22  sts.l pr,@-r15
+07300E: 4F13  stc.l gbr,@-r15
+073010: D050  mov.l @(0x073154),r0          ; = 0xFFFF97F0 RAM
+073012: 401E  ldc r0,gbr                    ; GBR = 0xFFFF97F0
+073014: 7FE4  add #-28,r15
+073016: D650  mov.l @(0x073158),r6          ; = 0x00097C90 ROM | r6 = 0x097C90: seven pointers to the summary records 0x097BB0 + 32 i
+073018: 6262  mov.l @r6,r2
+07301A: 2F22  mov.l r2,@r15
+07301C: 5261  mov.l @(4,r6),r2
+07301E: 1F21  mov.l r2,@(4,r15)
+073020: 5262  mov.l @(8,r6),r2
+073022: 1F22  mov.l r2,@(8,r15)
+073024: 5263  mov.l @(12,r6),r2
+073026: 1F23  mov.l r2,@(12,r15)
+073028: 5264  mov.l @(16,r6),r2
+07302A: 1F24  mov.l r2,@(16,r15)
+07302C: 5265  mov.l @(20,r6),r2
+07302E: 1F25  mov.l r2,@(20,r15)
+073030: 5266  mov.l @(24,r6),r2
+073032: 1F26  mov.l r2,@(24,r15)
+073034: E001  mov #1,r0                     ; r0 = 1
+073036: C012  mov.b r0,@(18,gbr)            ; gbr+18 = 0xFFFF9802 | [9802] = 1: "chip 0 has no fresh status" until shown otherwise
+073038: C013  mov.b r0,@(19,gbr)            ; gbr+19 = 0xFFFF9803 | [9803] = 1: the same for chip 1
+07303A: C015  mov.b r0,@(21,gbr)            ; gbr+21 = 0xFFFF9805 | [9805] = 1: "chip 0 has no byte in the table" until one is met
+07303C: C016  mov.b r0,@(22,gbr)            ; gbr+22 = 0xFFFF9806 | [9806] = 1: the same for chip 1
+07303E: EE00  mov #0,r14
+073040: 6DF3  mov r15,r13
+073042: A003  bra 0x07304C
+073044: EC07  mov #7,r12
+073046: B01A  bsr 0x07307E                  ; 0x07307E(record i)
+073048: 64D6  mov.l @r13+,r4
+07304A: 7E01  add #1,r14
+07304C: 3EC3  cmp/ge r12,r14
+07304E: 8BFA  bf 0x073046                   ; T=0 (i < 7) -> next record
+073050: C415  mov.b @(21,gbr),r0            ; gbr+21 = 0xFFFF9805
+073052: 2008  tst r0,r0
+073054: 8B02  bf 0x07305C                   ; T=0 ([9805] != 0) -> try chip 1
+073056: C412  mov.b @(18,gbr),r0            ; gbr+18 = 0xFFFF9802
+073058: 8801  cmp/eq #1,r0
+07305A: 8905  bt 0x073068                   ; T=1 ([9802] == 1: chip 0 listed and silent) -> 1
+07305C: C416  mov.b @(22,gbr),r0            ; gbr+22 = 0xFFFF9806
+07305E: 2008  tst r0,r0
+073060: 8B04  bf 0x07306C                   ; T=0 ([9806] != 0) -> 0
+073062: C413  mov.b @(19,gbr),r0            ; gbr+19 = 0xFFFF9803
+073064: 8801  cmp/eq #1,r0
+073066: 8B01  bf 0x07306C                   ; T=0 ([9803] != 1) -> 0
+073068: A001  bra 0x07306E
+07306A: E001  mov #1,r0
+07306C: E000  mov #0,r0
+07306E: C000  mov.b r0,@(0,gbr)             ; gbr+0 = 0xFFFF97F0 | [97F0] = 1 when a listed chip gave no fresh status this pass, else 0
+073070: 7F1C  add #28,r15
+073072: 4F17  ldc.l @r15+,gbr
+073074: 4F26  lds.l @r15+,pr
+073076: 6EF6  mov.l @r15+,r14
+073078: 6DF6  mov.l @r15+,r13
+07307A: 000B  rts
+07307C: 6CF6  mov.l @r15+,r12
+;   pool 0x073154: .long 0xFFFF97F0  RAM
+;   pool 0x073158: .long 0x00097C90  ROM
+; function 0x07307E..0x073118  77 instructions  rom AE5L600L 20g rev 20.19c.bin
+07307E: 2FA6  mov.l r10,@-r15
+073080: 2FB6  mov.l r11,@-r15
+073082: 2FC6  mov.l r12,@-r15
+073084: 2FD6  mov.l r13,@-r15
+073086: 2FE6  mov.l r14,@-r15
+073088: 4F22  sts.l pr,@-r15
+07308A: 7FEC  add #-20,r15
+07308C: 6242  mov.l @r4,r2                  ; the four byte pointers of the record, to the stack
+07308E: 2F22  mov.l r2,@r15
+073090: 5242  mov.l @(8,r4),r2
+073092: 1F21  mov.l r2,@(4,r15)
+073094: 5244  mov.l @(16,r4),r2
+073096: 1F22  mov.l r2,@(8,r15)
+073098: 5246  mov.l @(24,r4),r2
+07309A: 1F23  mov.l r2,@(12,r15)
+07309C: 8444  mov.b @(4,r4),r0              ; and the four chip flags (record + 4, 12, 20, 28)
+07309E: 6203  mov r0,r2
+0730A0: E010  mov #16,r0
+0730A2: 0F24  mov.b r2,@(r0,r15)
+0730A4: 844C  mov.b @(12,r4),r0
+0730A6: 6203  mov r0,r2
+0730A8: E011  mov #17,r0
+0730AA: 0F24  mov.b r2,@(r0,r15)
+0730AC: E014  mov #20,r0
+0730AE: 024C  mov.b @(r0,r4),r2
+0730B0: E012  mov #18,r0
+0730B2: 0F24  mov.b r2,@(r0,r15)
+0730B4: E01C  mov #28,r0
+0730B6: 024C  mov.b @(r0,r4),r2
+0730B8: E013  mov #19,r0
+0730BA: 0F24  mov.b r2,@(r0,r15)
+0730BC: ED00  mov #0,r13
+0730BE: EB04  mov #4,r11
+0730C0: ECFF  mov #-1,r12
+0730C2: DA26  mov.l @(0x07315C),r10         ; = 0xFFFF9802 RAM | r10 = 0xFFFF9802
+0730C4: A01E  bra 0x073104
+0730C6: 6CCC  extu.b r12,r12
+0730C8: 60D3  mov r13,r0
+0730CA: 4008  shll2 r0
+0730CC: 05FE  mov.l @(r0,r15),r5            ; r5 = pointer j
+0730CE: 62F3  mov r15,r2
+0730D0: 7210  add #16,r2
+0730D2: 60D3  mov r13,r0
+0730D4: 0E2C  mov.b @(r0,r2),r14            ; r14 = chip flag j
+0730D6: D222  mov.l @(0x073160),r2          ; = 0xFFFF9804 RAM
+0730D8: 3520  cmp/eq r2,r5
+0730DA: 8912  bt 0x073102                   ; T=1 (the dummy 0xFFFF9804) -> next
+0730DC: 6450  mov.b @r5,r4                  ; r4 = the status byte
+0730DE: B01B  bsr 0x073118                  ; r0 = it when it is 0 .. 3, else 0xFF
+0730E0: 644C  extu.b r4,r4
+0730E2: 620C  extu.b r0,r2
+0730E4: 2EE8  tst r14,r14
+0730E6: 8F02  bf/s 0x0730EE
+0730E8: E000  mov #0,r0
+0730EA: A001  bra 0x0730F0
+0730EC: 80A3  mov.b r0,@(3,r10)             ; [slot] chip 0: [9805] = 0
+0730EE: 80A4  mov.b r0,@(4,r10)             ; chip 1: [9806] = 0
+0730F0: 32C0  cmp/eq r12,r2
+0730F2: 8906  bt 0x073102                   ; T=1 (not a status 0 .. 3) -> next
+0730F4: 2EE8  tst r14,r14
+0730F6: 8B02  bf 0x0730FE
+0730F8: E200  mov #0,r2
+0730FA: A002  bra 0x073102
+0730FC: 2A20  mov.b r2,@r10                 ; [slot] chip 0: [9802] = 0 (fresh)
+0730FE: E000  mov #0,r0
+073100: 80A1  mov.b r0,@(1,r10)             ; chip 1: [9803] = 0 (fresh)
+073102: 7D01  add #1,r13
+073104: 3DB3  cmp/ge r11,r13
+073106: 8BDF  bf 0x0730C8                   ; T=0 (j < 4) -> next pair
+073108: 7F14  add #20,r15
+07310A: 4F26  lds.l @r15+,pr
+07310C: 6EF6  mov.l @r15+,r14
+07310E: 6DF6  mov.l @r15+,r13
+073110: 6CF6  mov.l @r15+,r12
+073112: 6BF6  mov.l @r15+,r11
+073114: 000B  rts
+073116: 6AF6  mov.l @r15+,r10
+;   pool 0x07315C: .long 0xFFFF9802  RAM
+;   pool 0x073160: .long 0xFFFF9804  RAM
+; function 0x073118..0x073146  23 instructions  rom AE5L600L 20g rev 20.19c.bin
+073118: 604C  extu.b r4,r0
+07311A: 2008  tst r0,r0
+07311C: 8907  bt 0x07312E
+07311E: 8801  cmp/eq #1,r0
+073120: 8907  bt 0x073132
+073122: 8802  cmp/eq #2,r0
+073124: 8907  bt 0x073136
+073126: 8803  cmp/eq #3,r0
+073128: 8907  bt 0x07313A
+07312A: A008  bra 0x07313E
+07312C: 0009  nop
+07312E: A008  bra 0x073142
+073130: E200  mov #0,r2
+073132: A006  bra 0x073142
+073134: E201  mov #1,r2
+073136: A004  bra 0x073142
+073138: E202  mov #2,r2
+07313A: A002  bra 0x073142
+07313C: E203  mov #3,r2
+07313E: E2FF  mov #-1,r2                    ; anything but 0, 1, 2, 3: 0xFF
+073140: 622C  extu.b r2,r2
+073142: 000B  rts
+073144: 6023  mov r2,r0                     ; [slot] r0 = r2
+
+COMPARISON WITH EXISTING CLAIMS (made after the decode)
+  C1  boost_control_trace.txt (item 126): "what byte [97F9] is (no writer found -- a lower bound ...)".  The
+      writer is found (ANSWER 1, 3).  What the values 1 / 2 / 3 mean physically is still only their use there.
+  C2  monitor_gate_bytes_trace.txt (item 147), NOT ESTABLISHED 4, read this before emulating it: CONFIRMED.
+      An earlier draft of that note took the table at 0x097BB0 for the write side; it is the read side.
+  C3  Label 0x072F54 call_072F5E_then_073006 (a shape name): fine.
+
+NOT ESTABLISHED
+  1. Who fills the mailbox [4452 ..], and so what a "chip" and a "channel" are and what the codes 1, 2, 3 mean.
+     0x00CB08 (caller 0x00DF14) and 0x00CEE6 (caller 0x00CA72) load the mailbox address.  0x00CB08, read and
+     not emulated, is the start-up of an exchange on the on-chip peripheral at 0xFFFFF76C: it sets the 40
+     mailbox bytes to 0xFF.  0x00CEE6 is not read.
+  2. The second caller of 0x00C9E8, 0x08CF84 (27 instructions).
+  3. The readers of the other sixteen bytes and of [97F0] (the functions in ANSWER 4 and 5).
+  4. How often a fresh status arrives.  If the mailbox is filled less often than every 8 ticks the bytes read
+     0xFF in between, and [97F0] with them; and the parts of item 126's contract that need [97F9] == 0 on two
+     calls in a row (the "pass" report, a count returning to 0) would then not be met.  Not checked: it needs
+     the routine that fills the mailbox.
+
+PROPOSED NAMES (NOT APPLIED)
+  0x072F5E driver_status_fetch_17      0x00C9E8 driver_status_take(chip, channel)      0x073006 driver_status_summary
+  0x07307E driver_status_scan_record   0x073118 status_code_or_FF      0xFFFF97F9 wastegate_driver_status
+  0xFFFF97F0 driver_status_missing     0xFFFF4452 driver_status_mailbox

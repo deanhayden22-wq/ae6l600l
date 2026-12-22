@@ -623,15 +623,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] FLKC post-run consolidation state for task19 (flkc_post). "
             + "Set to result of flkc_state_flag_slot15 (0x2999C). "
             + "Checked vs 2 to gate IAM/FLKC_BASE_STEP update via 0xBDBCC.");
-        count += labelComment(0xFFFF970EL, "learning_flag_table_base",
-            "[TRACED] FLKC learning convergence state flag array (41 bytes, FFFF970E–FFFF9737). "
-            + "Each byte: 0=cell empty/not converged, non-zero=cell has converged learning data. "
-            + "Read by flkc_state_flag_reader_table dispatch stubs (0x29858). Dead slots "
-            + "in the table return R0=0 for indices with no active learning cell.");
-        count += labelComment(0xFFFF971BL, "learning_flag_slot15",
-            "[TRACED] FLKC learning convergence flag for slot 15. Read by flkc_state_flag_slot15 (0x2999C). "
-            + "When non-zero: task19 consolidates FLKC corrections, task23 propagates per-cell "
-            + "corrections, task56 EVAP precondition passes.");
         count += labelComment(0xFFFF3244L, "flkc_fg_R0_init",
             "[TRACED] Early R0 setup");
         count += labelComment(0xFFFF8233L, "flkc_fg_flag_8233",
@@ -1887,21 +1878,8 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0004E0B8, "gbr_task_dispatcher",
             "[UNVERIFIED] 40 calls. Sets GBR=0xFFFF83AB, allocates 64-byte workspace, copies r4-r7 args. "
             + "Writes multiple GBR-offset bytes from inputs. GBR-relative task setup.");
-        count += labelComment(0x000297B0, "float_load_from_desc_B",
-            "[DECODED] 16 calls. Variant of float_load_from_desc.");
 
         // ── FLKC Learning State Flag Dispatch Table ────────────────────────
-        count += labelComment(0x00029858, "flkc_state_flag_reader_table",
-            "[DECODED] Dispatch table of 16-byte stubs (NOT a single function). Each stub reads one byte "
-            + "from the FFFF970E learning state flag array and returns R0=2 (non-zero/converged) "
-            + "or R0=0 (zero/empty). Callers JSR to a specific offset to check a specific flag slot. "
-            + "Covers FFFF970E-FFFF9737 (41 bytes). Dead slots return R0=0 unconditionally. "
-            + "Called by task11 (knock_flag), task18, task25, task29 (timing_percyl) at offset +0.");
-        count += labelComment(0x0002999C, "flkc_state_flag_slot15",
-            "[DECODED] Both former names agreed; verified 2026-08-19: reads byte[FFFF971B], returns 2 if non-zero else 0. Alias: flkc_flag_slot15. "
-            +             "Offset +0x144 in flkc_state_flag_reader_table (0x29858). Reads FFFF971B "
-            + "(FLKC learning convergence flag, slot 15). Returns R0=2 if converged, R0=0 if not. "
-            + "Called by task19 (flkc_post), task23 (knock_cyl_track), task56 (EVAP precondition).");
 
         // ── Sensor Reading Helpers ─────────────────────────────────────────
         count += labelComment(0x00045EEA, "knock_helper_leaf",
@@ -1924,33 +1902,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += label(0x0002F8F4, "check_fuel_mode_byte_1");
         count += label(0x0002F8FE, "check_fuel_mode_byte_2");
         // Diagnostic monitor flag readers (each reads a DTC status byte)
-        count += label(0x000297A0, "diag_check_P0031");
-        count += label(0x000297B0, "diag_check_P0032");
-        count += label(0x000297C0, "diag_check_P0037");
-        count += label(0x000297D0, "diag_check_P0038");
-        count += label(0x000297E0, "diag_check_P0068");
-        count += label(0x000297F4, "diag_check_P0101");
-        count += label(0x00029808, "diag_check_P0102");
-        count += label(0x00029828, "diag_check_P0103");
-        count += label(0x00029848, "diag_check_P0107");
-        count += label(0x00029858, "diag_check_P0108");
-        count += label(0x00029868, "diag_check_P0111");
-        count += label(0x00029888, "diag_check_P0116");
-        count += label(0x000298B4, "diag_check_P0122");
-        count += label(0x000298C8, "diag_check_P0123");
-        count += label(0x000298D8, "diag_check_P0125");
-        count += label(0x000298E8, "diag_check_P0126");
-        count += label(0x0002995C, "diag_check_P0128");
-        count += label(0x0002997C, "diag_check_P0131");
-        count += label(0x0002996C, "diag_check_P0132");
-        count += label(0x0002998C, "diag_check_P0133");
-        count += label(0x000299AC, "diag_check_P0138");
-        count += label(0x000299DC, "diag_check_P0141");
-        count += label(0x000299F0, "diag_check_P0171");
-        count += label(0x00029A00, "diag_check_P0172");
-        count += label(0x00029A18, "diag_check_P0222");
-        count += label(0x00029A30, "diag_check_P0223");
-        count += label(0x00029A40, "diag_check_P0230");
         count += label(0x00029AB0, "diag_check_P0461");
         count += label(0x00029AC0, "diag_check_P0462");
         count += label(0x00029AA0, "diag_check_P0463");
@@ -6476,15 +6427,8 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000281DCL, "check_diag_mode_active",
             "[DECODED] DECODED (item 92): reads byte[FFFF96A8], compares == 1. No scaling, no float. Supersedes \"sensor_scale_helper\". "
             +             "Flag reader: returns 1 if FFFF96A8 set (diagnostic mode active). 15 callers.");
-        count += labelComment(0x000299BCL, "diag_check_P0137",
-            "[DECODED] DECODED (item 92): reads byte[FFFF971C], returns 2 if non-zero else 0. It is a READ, not a store, and there is no float. Supersedes \"float_store_to_ram\". "
-            +             "DTC flag reader: returns 2 if FFFF971C nonzero (P0137 rear O2 low). 14 callers.");
         count += labelComment(0x00021D9AL, "check_sensor_valid",
             "[DECODED] Sensor validity check: reads FFFF6552. Called from CL/OL transition. 12 callers.");
-        count += labelComment(0x000297A0L, "diag_flag_reader_cluster_start",
-            "[DECODED] DECODED 2026-08-19 (item 92): reads byte[FFFF9704], returns 2 if non-zero else 0. Six instructions, no float and no descriptor. Supersedes \"float_load_from_desc\". "
-            +             "Start of 45 sequential DTC flag readers (16B each). FFFF9704-FFFF9742. "
-            + "Each returns 2 if DTC flag nonzero, 0 if clear.");
         count += labelComment(0x0002D718L, "fuel_correction_eeprom_loader",
             "[TRACED] Per-cylinder/per-bank fuel correction loader from EEPROM. "
             + "Writes 12 uint16 values to FFFF7204+. A/F learning initialization.");
@@ -6524,18 +6468,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Tiny return stub: always returns 0.");
 
         // --- DTC flag readers (returns 2/0) ---
-        count += labelComment(0x00029838L, "diag_check_P0107",
-            "[TRACED] DTC flag reader: returns 2 if P0107 (0xFFFF970C) is set.");
-        count += labelComment(0x00029878L, "diag_check_P0113",
-            "[TRACED] DTC flag reader: returns 2 if P0113 (0xFFFF9710) is set.");
 
         // --- T5 ---
         count += labelComment(0x00029898L, "return_0_stub_9898",
             "[TRACED] Tiny return stub: always returns 0.");
 
         // --- DTC flag readers (returns 2/0) ---
-        count += labelComment(0x0002989CL, "diag_check_P0118",
-            "[TRACED] DTC flag reader: returns 2 if P0118 (0xFFFF9712) is set.");
 
         // --- T5 ---
         count += labelComment(0x000298ACL, "return_0_stub_98AC",
@@ -6544,8 +6482,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Tiny return stub: always returns 0.");
 
         // --- DTC flag readers (returns 2/0) ---
-        count += labelComment(0x000299CCL, "diag_check_P0171",
-            "[TRACED] DTC flag reader: returns 2 if P0171 (0xFFFF971E) is set.");
 
         // --- T5 ---
         count += labelComment(0x000299ECL, "return_0_stub_99EC",
@@ -7135,8 +7071,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] GBR workspace base (1 use). Region: learning/adaptation.");
         count += labelComment(0xFFFF96F0L, "gbr_learn_96F0",
             "[UNVERIFIED] GBR workspace base (1 use). Region: learning/adaptation.");
-        count += labelComment(0xFFFF9704L, "gbr_learn_9704",
-            "[TRACED] GBR workspace base (1 use). Region: learning/adaptation.");
         count += labelComment(0xFFFF972AL, "gbr_learn_972A",
             "[UNVERIFIED] GBR workspace base (1 use). Region: learning/adaptation.");
         count += labelComment(0xFFFF972BL, "gbr_learn_972B",
@@ -7617,6 +7551,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += decodedLabels4();
         count += decodedLabels5();
         count += decodedLabels6();
+        count += decodedLabels7();
         // <<< END decoded labels <<<
         printf("ImportAE5L600L: Applied %d labels/comments.\n", count);
         printf("Done! ROM is labeled for AE5L600L analysis.\n");
@@ -9825,15 +9760,114 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x028210. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
+        count += labelComment(0x000297A0L, "get2_dtcflag_vss_9704",
+            "[DECODED] r0 = 2 if byte [9704] != 0 else 0. [9704] is the vehicle-speed-sensor DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000297B0L, "get2_dtcflag_ect_9705",
+            "[DECODED] r0 = 2 if byte [9705] != 0 else 0. [9705] is the coolant-temperature-sensor DTC flag "
+            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000297C0L, "get2_dtcflag_iat_9706",
+            "[DECODED] r0 = 2 if byte [9706] != 0 else 0. [9706] is the intake-air-temperature-sensor DTC "
+            + "flag of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000297D0L, "get2_dtcflag_map_9707",
+            "[DECODED] r0 = 2 if byte [9707] != 0 else 0. [9707] is the manifold-pressure-sensor DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000297E0L, "get2_dtcflag_front_o2_5_9708",
+            "[DECODED] r0 = 2 if byte [9708] != 0 else 0. [9708] is the front-O2 (5 records) DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000297F4L, "get2_dtcflag_front_o2_a_9709",
+            "[DECODED] r0 = 2 if byte [9709] != 0 else 0. [9709] is the front-O2 (13 records, array A) DTC "
+            + "flag of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029808L, "get2_dtcflag_front_o2_b_970A",
+            "[DECODED] r0 = 2 if byte [970A] != 0 else 0. [970A] is the front-O2 (13 records, array B) DTC "
+            + "flag of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029828L, "get2_dtcflag_rich_970B",
+            "[DECODED] r0 = 2 if byte [970B] != 0 else 0. [970B] is the system-too-rich DTC flag of 0x028210 "
+            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029838L, "get2_dtcflag_lean_970C",
+            "[DECODED] r0 = 2 if byte [970C] != 0 else 0. [970C] is the system-too-lean DTC flag of 0x028210 "
+            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029848L, "get2_dtcflag_idle_970D",
+            "[DECODED] r0 = 2 if byte [970D] != 0 else 0. [970D] is the idle-control DTC flag of 0x028210 "
+            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029858L, "get2_dtcflag_knock_sensor_970E",
+            "[DECODED] r0 = 2 if byte [970E] != 0 else 0. [970E] is the knock-sensor DTC flag of 0x028210 "
+            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029868L, "get2_dtcflag_crank_sensor_970F",
+            "[DECODED] r0 = 2 if byte [970F] != 0 else 0. [970F] is the crankshaft-position-sensor DTC flag "
+            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029878L, "get2_dtcflag_passcode_39_40_9710",
+            "[DECODED] r0 = 2 if byte [9710] != 0 else 0. [9710] is the records 39 / 40 (code 0000) DTC flag "
+            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029888L, "get2_dtcflag_rear_o2_a_9711",
+            "[DECODED] r0 = 2 if byte [9711] != 0 else 0. [9711] is the rear-O2 (array A) DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x0002989CL, "get2_dtcflag_rear_o2_b_9712",
+            "[DECODED] r0 = 2 if byte [9712] != 0 else 0. [9712] is the rear-O2 (array B) DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x000298B0L, "ret0_0298B0",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x000298B4L, "get2_dtcflag_sai_5_9713",
+            "[DECODED] r0 = 2 if byte [9713] != 0 else 0. [9713] is the secondary-air (5 records) DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000298C8L, "get2_dtcflag_maf_9714",
+            "[DECODED] r0 = 2 if byte [9714] != 0 else 0. [9714] is the mass-airflow-sensor DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000298D8L, "get2_dtcflag_tgv_circuit_9715",
+            "[DECODED] r0 = 2 if byte [9715] != 0 else 0. [9715] is the tumble-valve circuit DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000298E8L, "get2_dtcflag_tgv_stuck_closed_9716",
+            "[DECODED] r0 = 2 if byte [9716] != 0 else 0. [9716] is the tumble-valve stuck-closed DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x0002995CL, "get2_dtcflag_tgv_stuck_open_9717",
+            "[DECODED] r0 = 2 if byte [9717] != 0 else 0. [9717] is the tumble-valve stuck-open DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x0002996CL, "get2_dtcflag_tgv_pos_sensor_9719",
+            "[DECODED] r0 = 2 if byte [9719] != 0 else 0. [9719] is the tumble-valve position-sensor DTC flag "
+            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x0002997CL, "get2_dtcflag_tgv_gated_9718",
+            "[DECODED] r0 = 2 if byte [9718] != 0 else 0. [9718] is the derived tumble-valve DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x0002998CL, "get2_dtcflag_wastegate_971A",
+            "[DECODED] r0 = 2 if byte [971A] != 0 else 0. [971A] is the wastegate-solenoid DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x0002999CL, "get2_dtcflag_cam_avcs_971B",
+            "[DECODED] r0 = 2 if byte [971B] != 0 else 0. [971B] is the camshaft-position / AVCS DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000299ACL, "get2_dtcflag_neutral_sw_971D",
+            "[DECODED] r0 = 2 if byte [971D] != 0 else 0. [971D] is the neutral-switch DTC flag of 0x028210 "
+            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000299BCL, "get2_dtcflag_can_971C",
+            "[DECODED] r0 = 2 if byte [971C] != 0 else 0. [971C] is the network (U-code) DTC flag of 0x028210 "
+            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000299CCL, "get2_dtcflag_starter_971E",
+            "[DECODED] r0 = 2 if byte [971E] != 0 else 0. [971E] is the starter (P0617) DTC flag of 0x028210 "
+            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000299DCL, "get2_dtcflag_cam_sensor_971F",
+            "[DECODED] r0 = 2 if byte [971F] != 0 else 0. [971F] is the camshaft-position-sensor DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000299F0L, "get2_dtcflag_sai_17_9720",
+            "[DECODED] r0 = 2 if byte [9720] != 0 else 0. [9720] is the secondary-air (17 records) DTC flag "
+            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029A00L, "get2_dtcflag_sai_5b_9721",
+            "[DECODED] r0 = 2 if byte [9721] != 0 else 0. [9721] is the secondary-air (the 5 of [9713]) DTC "
+            + "flag of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029A14L, "ret0_029A14",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x00029A18L, "get2_dtcflag_neutral_sw_low_9722",
+            "[DECODED] r0 = 2 if byte [9722] != 0 else 0. [9722] is the neutral-switch-low (P0851) DTC flag "
+            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029A2CL, "ret0_029A2C",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x00029A30L, "get2_dtcflag_evap_pressure_9723",
+            "[DECODED] r0 = 2 if byte [9723] != 0 else 0. [9723] is the EVAP-pressure-sensor DTC flag of "
+            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029A40L, "get2_dtcflag_evap_4_9724",
+            "[DECODED] r0 = 2 if byte [9724] != 0 else 0. [9724] is the EVAP (4 records) DTC flag of 0x028210 "
+            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029A54L, "ret0_029A54",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -9878,6 +9912,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFFA181 M=0x01 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
+        return count;
+    }
+
+    private int decodedLabels2() {
+        int count = 0;
         count += labelComment(0x0002B28CL, "test_A176_m01",
             "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFFA176 M=0x01 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
@@ -10008,11 +10047,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 49: r = F() & 0xFF; if r == K (K = 1): tail-call G (r0 = 1 at G); else "
             + "return r. Member parameters: F=0x22f92 K=1 G=0x2fa94. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_b_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels2() {
-        int count = 0;
         count += labelComment(0x0002FB1CL, "get_f32_72EC",
             "[DECODED] fr0 = f32 [0xFFFF72EC]; r4 is never read. Trace: fns_03D856_02EB02_trace.txt "
             + "(corrections item 114).");
@@ -11131,6 +11165,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFF83AC M=0x20 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
+        return count;
+    }
+
+    private int decodedLabels3() {
+        int count = 0;
         count += labelComment(0x0004E852L, "test_83AC_m10",
             "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFF83AC M=0x10 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
@@ -11266,11 +11305,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000530B8L, "call_0530C2_then_0530E4",
             "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0530C2 B=0x0530E4. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels3() {
-        int count = 0;
         count += labelComment(0x000530C2L, "sum5_to_8A4C",
             "[DECODED] [8A4C] = [8A54] + [8A5C] + [8A68] + [8A8C] + [8AC4] (listing only). Trace: "
             + "throttle_plate_trace.txt (corrections item 125).");
@@ -12214,6 +12248,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFF8F23 M=0x10 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
+        return count;
+    }
+
+    private int decodedLabels4() {
+        int count = 0;
         count += labelComment(0x0005EB7AL, "test_8F23_m08",
             "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFF8F23 M=0x08 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
@@ -12345,11 +12384,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000662C4L, "set_61E0_0",
             "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF61E0 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels4() {
-        int count = 0;
         count += labelComment(0x000664CAL, "call_0582AC_tail_066626_if0",
             "[DECODED] Shape class 42: r = F(); if (r & 0xFF) == 0: tail-call G (r0 = r at G); else return r "
             + "unchanged. Member parameters: F=0x582ac G=0x66626. Shape-matched and emulated per member. Trace: "
@@ -13329,6 +13363,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Same three-condition gate as 0x09ED90; by [36F4]: 0 -> 0x0A58D6(record) then tail "
             + "0x0A5ABC(record); 0xFF -> 0x0A5AF0; 0xA5 -> 0x0A5D40. CLEAR side of a record. Trace: "
             + "fn_077FA0_trace.txt (corrections item 125).");
+        return count;
+    }
+
+    private int decodedLabels5() {
+        int count = 0;
         count += labelComment(0x0009EE48L, "dtc_record_clear_ADAC_bit",
             "[DECODED] Clears the record's mask in byte [0xFFFFADAC + status index] inside an SR bracket; "
             + "nothing else (bytes only, not emulated). Trace: fn_077FA0_trace.txt (corrections item 125).");
@@ -13463,11 +13502,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000BDD0CL, "u16_saturating_sub",
             "[DECODED] r0 = max(u16(r4) - u16(r5), 0). Leaf. No reference anywhere in the ROM. Trace: "
             + "helpers_desc_read_trace.txt (corrections item 107).");
-        return count;
-    }
-
-    private int decodedLabels5() {
-        int count = 0;
         count += labelComment(0x000BDD1CL, "u16_weighted_mean",
             "[DECODED] a=u16(r4), b=u16(r5), k=u16(r6): k==0 -> b; else a +/- ((|b-a| * (0x10000-k)) >> 16) "
             + "toward b. MACL saved/restored. Trace: helpers_desc_read_trace.txt (corrections item 107).");
@@ -14377,6 +14411,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF77B8L, "afc_bound_prev_event",
             "[TRACED] Byte: the previous call's CUR (byte [98F4]); written last by 0x032B5E. Trace: "
             + "cl_target_to_fuel_trace.txt (corrections item 111).");
+        return count;
+    }
+
+    private int decodedLabels6() {
+        int count = 0;
         count += labelComment(0xFFFF77BCL, "cl_lambda_target",
             "[TRACED] Closed-loop target in lambda units, written by 0x033460: clamp(clamp(1 + CL Fueling "
             + "Target Compensation terms (AFR points/14.7) + [7904] + ..., 0.85, [7BDC]), 0.75, 1.25); [7BDC] "
@@ -14489,11 +14528,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 output of 0x0382C2: clamp(A_ACC+B_ACC[*RAMP], LO, HI) when EN==1, else dead "
             + "band/decay; +0.0 on FORCE0. Read by 0x02FFE0 at 0x03004A. Physical meaning not established. "
             + "Trace: fn_0382C2_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels6() {
-        int count = 0;
         count += labelComment(0xFFFF7AF8L, "fn382C2_ofs",
             "[TRACED] f32 subtrahend of DIFF. Only writer found: 0x03817C at 0x03828E ([895C] - K364, only "
             + "when EN==1). Trace: fn_0382C2_trace.txt (corrections item 108).");
@@ -15230,6 +15264,180 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 intake cam advance target, channel 0 (= [9248] = [924C]). Written by 0x062C42 "
             + "(062E0E, 062D52), 0x06291E (062944, 062960), zeroed by 0x062B10 (062B2A). Trace: "
             + "avcs_target_trace.txt (corrections item 125).");
+        count += labelComment(0xFFFF9704L, "dtcflag_vss_9704",
+            "[TRACED] byte; vehicle-speed-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status "
+            + "bit of one of these DTC records is set (array B: 5 P0500, 194 code 0000), only while byte [AD44] "
+            + "== 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + "
+            + "2*slot. Also the GBR base of 0x028210 (flags are gbr+0..+32). Trace: dtc_flag_bytes_trace.txt "
+            + "(corrections item 138).");
+        count += labelComment(0xFFFF9705L, "dtcflag_ect_9705",
+            "[TRACED] byte; coolant-temperature-sensor DTC flag, rewritten by 0x028210 every call: 1 while a "
+            + "status bit of one of these DTC records is set (array B: 10 P0117, 11 P0118, 12 P0125, 176 "
+            + "P0116), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 "
+            + "+ slot, B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9706L, "dtcflag_iat_9706",
+            "[TRACED] byte; intake-air-temperature-sensor DTC flag, rewritten by 0x028210 every call: 1 while "
+            + "a status bit of one of these DTC records is set (array B: 45 P0112, 46 P0113, 47 P0111), only "
+            + "while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = "
+            + "0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9707L, "dtcflag_map_9707",
+            "[TRACED] byte; manifold-pressure-sensor DTC flag, rewritten by 0x028210 every call: 1 while a "
+            + "status bit of one of these DTC records is set (array B: 52 P0107, 53 P0108, 59 P0068), only "
+            + "while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = "
+            + "0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9708L, "dtcflag_front_o2_5_9708",
+            "[TRACED] byte; front-O2 (5 records) DTC flag, rewritten by 0x028210 every call: 1 while a status "
+            + "bit of one of these DTC records is set (array A: 42 P0131, 43 P0132, 49 P0032, 51 P0031, 61 "
+            + "P0134), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
+            + "dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9709L, "dtcflag_front_o2_a_9709",
+            "[TRACED] byte; front-O2 (13 records, array A) DTC flag, rewritten by 0x028210 every call: 1 "
+            + "while a status bit of one of these DTC records is set (array A: 42 P0131, 43 P0132, 49 P0032, 51 "
+            + "P0031, 61 P0134, 62 P0030, 149 P015B, 150 P015A, 151 P014D, 152 P014C, 173 P2195, 174 P2196, 194 "
+            + "code 0000), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
+            + "dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF970AL, "dtcflag_front_o2_b_970A",
+            "[TRACED] byte; front-O2 (13 records, array B) DTC flag, rewritten by 0x028210 every call: 1 "
+            + "while a status bit of one of these DTC records is set (array B: 42 P0131, 43 P0132, 49 P0032, 51 "
+            + "P0031, 61 P0134, 62 P0030, 149 P015B, 150 P015A, 151 P014D, 152 P014C, 173 P2195, 174 P2196, 194 "
+            + "code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = "
+            + "0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item "
+            + "138).");
+        count += labelComment(0xFFFF970BL, "dtcflag_rich_970B",
+            "[TRACED] byte; system-too-rich DTC flag, rewritten by 0x028210 every call: 1 while a status bit "
+            + "of one of these DTC records is set (array B: 28 P0175, 32 P0172), only while byte [AD44] == 1 or "
+            + "byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
+            + "dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF970CL, "dtcflag_lean_970C",
+            "[TRACED] byte; system-too-lean DTC flag, rewritten by 0x028210 every call: 1 while a status bit "
+            + "of one of these DTC records is set (array B: 27 P0174, 31 P0171), only while byte [AD44] == 1 or "
+            + "byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
+            + "dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF970DL, "dtcflag_idle_970D",
+            "[TRACED] byte; idle-control DTC flag, rewritten by 0x028210 every call: 1 while a status bit of "
+            + "one of these DTC records is set (array B: 18 P0506, 19 P0507), only while byte [AD44] == 1 or "
+            + "byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
+            + "dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF970EL, "dtcflag_knock_sensor_970E",
+            "[TRACED] byte; knock-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of "
+            + "one of these DTC records is set (array B: 6 P0327, 7 P0328, 194 code 0000), only while byte "
+            + "[AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + "
+            + "2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF970FL, "dtcflag_crank_sensor_970F",
+            "[TRACED] byte; crankshaft-position-sensor DTC flag, rewritten by 0x028210 every call: 1 while a "
+            + "status bit of one of these DTC records is set (array B: 0 P0335, 1 P0336, 194 code 0000), only "
+            + "while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = "
+            + "0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9710L, "dtcflag_passcode_39_40_9710",
+            "[TRACED] byte; records 39 / 40 (code 0000) DTC flag, rewritten by 0x028210 every call: 1 while a "
+            + "status bit of one of these DTC records is set (array B: 39 code 0000, 40 code 0000), only while "
+            + "byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = "
+            + "0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9711L, "dtcflag_rear_o2_a_9711",
+            "[TRACED] byte; rear-O2 (array A) DTC flag, rewritten by 0x028210 every call: 1 while a status "
+            + "bit of one of these DTC records is set (array A: 26 P0141, 41 P0137, 44 P0138, 48 P0038, 50 "
+            + "P0037, 114 P0140, 162 P013F, 163 P013E, 164 P013B, 165 P013A), only while byte [AD44] == 1 or "
+            + "byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
+            + "dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9712L, "dtcflag_rear_o2_b_9712",
+            "[TRACED] byte; rear-O2 (array B) DTC flag, rewritten by 0x028210 every call: 1 while a status "
+            + "bit of one of these DTC records is set (array B: 26 P0141, 41 P0137, 44 P0138, 48 P0038, 50 "
+            + "P0037, 114 P0140, 162 P013F, 163 P013E, 164 P013B, 165 P013A), only while byte [AD44] == 1 or "
+            + "byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
+            + "dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9713L, "dtcflag_sai_5_9713",
+            "[TRACED] byte; secondary-air (5 records) DTC flag, rewritten by 0x028210 every call: 1 while a "
+            + "status bit of one of these DTC records is set (array A: 110 P2431, 111 P2433, 112 P2432; array "
+            + "B: 107 P2444, 191 P2257), only while byte [AD44] == 1; else 0. Array A = 0xFFFFAD52 + slot, B = "
+            + "0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9714L, "dtcflag_maf_9714",
+            "[TRACED] byte; mass-airflow-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status "
+            + "bit of one of these DTC records is set (array B: 3 P0102, 4 P0103, 60 P0101), only while byte "
+            + "[AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + "
+            + "2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9715L, "dtcflag_tgv_circuit_9715",
+            "[TRACED] byte; tumble-valve circuit DTC flag, rewritten by 0x028210 every call: 1 while a status "
+            + "bit of one of these DTC records is set (array A: 103 P2009, 104 P2012, 105 P2008, 106 P2011), "
+            + "only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, "
+            + "B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9716L, "dtcflag_tgv_stuck_closed_9716",
+            "[TRACED] byte; tumble-valve stuck-closed DTC flag, rewritten by 0x028210 every call: 1 while a "
+            + "status bit of one of these DTC records is set (array A: 95 P2006, 97 P2007), only while byte "
+            + "[AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + "
+            + "2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9717L, "dtcflag_tgv_stuck_open_9717",
+            "[TRACED] byte; tumble-valve stuck-open DTC flag, rewritten by 0x028210 every call: 1 while a "
+            + "status bit of one of these DTC records is set (array A: 94 P2004, 96 P2005), only while byte "
+            + "[AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + "
+            + "2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9718L, "dtcflag_tgv_gated_9718",
+            "[TRACED] byte; 1 when [9715], [9716] or [9719] is 1 in this call of 0x028210 and (byte [647E] == "
+            + "1 or byte [6480] == 1), else 0 (029006-029046). Trace: dtc_flag_bytes_trace.txt (corrections "
+            + "item 138).");
+        count += labelComment(0xFFFF9719L, "dtcflag_tgv_pos_sensor_9719",
+            "[TRACED] byte; tumble-valve position-sensor DTC flag, rewritten by 0x028210 every call: 1 while "
+            + "a status bit of one of these DTC records is set (array B: 99 P2016, 100 P2017, 101 P2021, 102 "
+            + "P2022), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 "
+            + "+ slot, B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF971AL, "dtcflag_wastegate_971A",
+            "[TRACED] byte; wastegate-solenoid DTC flag, rewritten by 0x028210 every call: 1 while a status "
+            + "bit of one of these DTC records is set (array B: 55 P0245, 56 P0246, 57 P0244), only while byte "
+            + "[AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + "
+            + "2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF971BL, "dtcflag_cam_avcs_971B",
+            "[TRACED] byte; camshaft-position / AVCS DTC flag, rewritten by 0x028210 every call: 1 while a "
+            + "status bit of one of these DTC records is set (array A: 20 P0011, 21 P0021, 80 P0345, 81 P0340, "
+            + "87 P2093, 88 P2092, 89 P2089, 90 P2088, 116 P0018, 117 P0016, 186 P0346, 187 P0341, 194 code "
+            + "0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + "
+            + "slot, B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF971CL, "dtcflag_can_971C",
+            "[TRACED] byte; network (U-code) DTC flag, rewritten by 0x028210 every call: 1 while a status bit "
+            + "of one of these DTC records is set (array B: 134 U0422, 135 U0140, 136 U0402, 137 U0101, 138 "
+            + "U0416, 139 U0122, 140 U0073, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF "
+            + "/ 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
+            + "dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF971DL, "dtcflag_neutral_sw_971D",
+            "[TRACED] byte; neutral-switch DTC flag, rewritten by 0x028210 every call: 1 while a status bit "
+            + "of one of these DTC records is set (array B: 16 P0851, 17 P0852), only while byte [AD44] == 1 or "
+            + "byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
+            + "dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF971EL, "dtcflag_starter_971E",
+            "[TRACED] byte; starter (P0617) DTC flag, rewritten by 0x028210 every call: 1 while a status bit "
+            + "of one of these DTC records is set (array B: 172 P0617), only while byte [AD44] == 1 or byte "
+            + "[36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
+            + "dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF971FL, "dtcflag_cam_sensor_971F",
+            "[TRACED] byte; camshaft-position-sensor DTC flag, rewritten by 0x028210 every call: 1 while a "
+            + "status bit of one of these DTC records is set (array B: 80 P0345, 81 P0340, 186 P0346, 187 "
+            + "P0341, 194 code 0000), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. "
+            + "Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9720L, "dtcflag_sai_17_9720",
+            "[TRACED] byte; secondary-air (17 records) DTC flag, rewritten by 0x028210 every call: 1 while a "
+            + "status bit of one of these DTC records is set (array A: 108 P0411, 109 P0410, 110 P2431, 111 "
+            + "P2433, 112 P2432, 113 P0413, 115 P0414, 118 P1410, 119 P2443, 120 P2442, 121 P2441, 122 P2440, "
+            + "123 P0417, 124 P0416, 192 P2258; array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; "
+            + "else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt "
+            + "(corrections item 138).");
+        count += labelComment(0xFFFF9721L, "dtcflag_sai_5b_9721",
+            "[TRACED] byte; secondary-air (the 5 of [9713]) DTC flag, rewritten by 0x028210 every call: 1 "
+            + "while a status bit of one of these DTC records is set (array A: 110 P2431, 111 P2433, 112 P2432; "
+            + "array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; else 0. Array A = 0xFFFFAD52 + "
+            + "slot, B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9722L, "dtcflag_neutral_sw_low_9722",
+            "[TRACED] byte; neutral-switch-low (P0851) DTC flag, rewritten by 0x028210 every call: 1 while a "
+            + "status bit of one of these DTC records is set (array B: 16 P0851), only while byte [AD44] == 1 "
+            + "or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. "
+            + "Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0xFFFF9723L, "dtcflag_evap_pressure_9723",
+            "[TRACED] byte; EVAP-pressure-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status "
+            + "bit of one of these DTC records is set (array B: 147 P0453, 148 P0452, 156 P0451), no gate; else "
+            + "0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt "
+            + "(corrections item 138).");
+        count += labelComment(0xFFFF9724L, "dtcflag_evap_4_9724",
+            "[TRACED] byte; EVAP (4 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit "
+            + "of one of these DTC records is set (array A: 145 P2419, 153 P1451, 154 P1449, 160 P2404), no "
+            + "gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
+            + "dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0xFFFF972CL, "f1_plate_substitute_flag",
             "[TRACED] byte; non-zero -> 0x01F4AE sets [62DC]=7.0 and 0x01DAAE forces [6254]=0; written by "
             + "0x06FC8A as ([9743]==1 or [30B0]==1). Physical identity not established Trace: "
@@ -15246,6 +15454,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF98F6L, "misfire_mon_chain_ran",
             "[TRACED] byte; 1 when the caller ran the chain this call, else 0; read by 0x04AED4 / 0x04AF12. "
             + "Trace: fn_077FA0_trace.txt (corrections item 125).");
+        return count;
+    }
+
+    private int decodedLabels7() {
+        int count = 0;
         count += labelComment(0xFFFF99A4L, "misfire_mon_ref_float_idx0",
             "[TRACED] float; reference stored by 0x078DEC when it arms index 0 ([9998] idx 1, [99A0] idx 2, "
             + "[999C] idx 3); read and written by 0x078DEC only. Trace: fn_077FA0_trace.txt (corrections item "

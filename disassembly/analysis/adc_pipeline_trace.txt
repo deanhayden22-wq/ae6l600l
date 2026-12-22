@@ -86,7 +86,7 @@ Bulk reader: 0x040DE | GBR base: 0xFFFF4024 | 32 channels
           +--------------------+--------------------+
           v                    v                    v
   +--------------+   +--------------+   +---------------+
-  | IIR Filter   |   | Direct Float |   | Threshold     |
+  | Lag Filter   |   | Direct Float |   | Threshold     |
   | (0xBEA6C)    |   | Conversion   |   | Comparison    |
   |              |   |              |   |               |
   | ECT, IAT,    |   | MAP (ADDR22) |   | ADDR27: switch|
@@ -150,17 +150,60 @@ Bulk reader: 0x040DE | GBR base: 0xFFFF4024 | 32 channels
     Raw: 0x001E0000 0x000D8FAC 0x000D9024 0x000F0000 0x000D909C
 
 ====================================================================================================
-  IIR FILTER COEFFICIENTS (0xBEA6C)
-  Formula: filtered = old + (new - old) * coeff/65536
+  LAG FILTER COEFFICIENTS (0xBEA6C)          [CORRECTED 2026-12-19, corrections.md item 139]
+  Formula: state = new + trunc((1 - coeff/256) * (old - new))     weight on the NEW sample = coeff/256
+  The constant at 0x0BEA94 is 0x3B800000 = 2^-8, not 2^-16 (helpers_wrap_trace.txt, contract 24 and A9).
+  Until 2026-12-19 this table used coeff/65536: every ratio and settle count in it was wrong by 256, and
+  three of its channel names disagreed with the corrected header of this file.
+  Each site below was decoded from bytes and run: scripts/trace/emu_lag_filter_sites.py (single reader).
+    period = ticks between calls (startup_order_trace.txt; a tick is 1.000 ms if Pphi = 20 MHz)
+    63 % / 99 % / exact = ticks until the error left from a 1.000 V step (13107 counts) is 36.8 % / 1 % / 0
 ====================================================================================================
-  0x0AF92C: 0x0001 (    1)  ratio=0.000015  ~65536 samples to settle  [Fast response]  ADDR28 Front O2/AF
-  0x0AF92E: 0x0040 (   64)  ratio=0.000977  ~1024 samples to settle  [Moderate]  ADDR29 Coolant Temp
-  0x0AF930: 0x0040 (   64)  ratio=0.000977  ~1024 samples to settle  [Moderate]  ADDR30 Intake Air Temp
-  0x0AF932: 0x0040 (   64)  ratio=0.000977  ~1024 samples to settle  [Moderate]  ADDR26 Fuel Temp
-  0x0C009C: 0x0100 (  256)  ratio=0.003906  ~256 samples to settle  [Moderate]  ADDR4  Atm. Pressure
-  0x0C00B8: 0x0100 (  256)  ratio=0.003906  ~256 samples to settle  [Moderate]  ADDR14 MAP/Baro
-  0x0C00BA: 0x0100 (  256)  ratio=0.003906  ~256 samples to settle  [Moderate]  ADDR5  TPS/Throttle A
-  0x0C0104: 0x0010 (   16)  ratio=0.000244  ~4096 samples to settle  [Very slow]  ADDR7  Battery Voltage
+  coeff addr  value         weight  function  raw -> state              period    63 %    99 %   exact  channel
+  0x0AF92C: 0x0001 (    1)  1/256   0x005798  0xFFFF405C -> 0xFFFF4114      32    8064   32800   36992  ADDR28
+  0x0AF92E: 0x0040 (   64)  1/4     0x00658C  0xFFFF405E -> 0xFFFF4148     128     512    2048    3968  ADDR29
+  0x0AF930: 0x0040 (   64)  1/4     0x005980  0xFFFF4060 -> 0xFFFF412C     128     512    2048    3968  ADDR30
+  0x0AF932: 0x0040 (   64)  1/4     0x0081C8  0xFFFF4058 -> 0xFFFF41EC     128     512    2048    3968  ADDR26
+  0x0C009C: 0x0100 (  256)  1       0x005A20  0xFFFF402C -> 0xFFFF4134       4       4       4       4  ADDR4
+  0x0C00B8: 0x0100 (  256)  1       0x00A59C  0xFFFF4040 -> 0xFFFF4300       1       1       1       1  ADDR14
+  0x0C00BA: 0x0100 (  256)  1       0x0056F4  0xFFFF402E -> 0xFFFF410C       4       4       4       4  ADDR5
+  0x0C0104: 0x0010 (   16)  1/16    0x00812C  0xFFFF4032 -> 0xFFFF41E4      64    1024    4544    7296  ADDR7
+  0x0D8A68: 0x0040 (   64)  1/4     0x00D4FC  0xFFFF403A -> 0xFFFF44B0      64     256    1024    1984  ADDR11
+                                              0xFFFF4046 -> 0xFFFF44B2                                    ADDR17
+  0x0C3058: 0x0001 (    1)  1/256   0x022292  0xFFFF402E -> 0xFFFF2218      32    8064   32800   36992  ADDR5, kept
+                                    0x0224DA  (the same word and state)
+
+  What the numbers mean:
+  * coeff 256 is NO filter: the "filtered" word is the new sample on every call (ADDR4, ADDR5, ADDR14).
+  * coeff 64 leaves 3/4 of the error per call (time constant 3.5 calls), coeff 16 leaves 15/16 (15.5 calls),
+    coeff 1 leaves 255/256 (255.5 calls) and then closes the last 256 counts at exactly one count per call.
+  * The remaining error is truncated toward zero, so the state always reaches the sample exactly; there is
+    no dead band.
+  * At a 1 ms tick: coolant, intake and fuel temperature have a 0.45 s time constant and need 4.0 s for the
+    last count of a 1 V step; ADDR7 1.0 s / 7.3 s; ADDR28 and the kept copy of ADDR5 8.1 s / 37 s.
+  * Every state word is seeded with the raw word by a 4-instruction entry in front of each function
+    (0x0056EC, 0x005790, 0x005978, 0x005A18, 0x006584, 0x008124, 0x0081C0, 0x00A594; 8 instructions at
+    0x00D4EC), called once by the init task 0x00DF14, which then falls into the function.
+
+  What each output is (the float each function stores from its state word; V = state * 5 / 65536):
+    ADDR4   [0xFFFF4130] = state / 65536 * 20.0          battery voltage (corrections items 10, 45)
+    ADDR5   [0xFFFF4108] = 300.0 + 165.0 * V             NOT named by any definition.  0x022292 / 0x0224DA lag
+                                                         the same word into kept RAM [0xFFFF2218] with default
+                                                         760.0 and limits 400.0 .. 800.0 (0x0C31DC / 0x0C31E0):
+                                                         the numbers fit a barometric pressure in mmHg, and
+                                                         do not fit "TPS / Throttle Position A" above.
+    ADDR7   [0xFFFF41E0] = -62.5 + 25.0 * V              unidentified (item 45)
+    ADDR14  [0xFFFF42FC] = -414.0 + 514.2 * V            the two floats are the definition "Manifold Pressure
+                                                         Sensor Scaling_" (0x0D8AD8 multiplier, 0x0D8ADC offset):
+                                                         manifold absolute pressure in mmHg, unfiltered.
+    ADDR26  [0xFFFF41E8] = record 0x0AF48C(V)            definition "Fuel Temp Sensor Scaling" (data 0x0D9024)
+    ADDR28  [0xFFFF4110] = -150.0 + 250.0 * V            NOT named by any definition; "Front O2 / A-F Sensor"
+                                                         above is unverified
+    ADDR29  [0xFFFF4144] = record 0x0AF474(V)            definition "Coolant Temp Sensor Scaling" (data 0x0D8E4C)
+    ADDR30  [0xFFFF4128] = record 0x0AF480(V)            definition "Intake Temp Sensor Scaling" (data 0x0D8F34)
+    ADDR11 / ADDR17  [0xFFFF44A8 + 4i] = max(0, [0xFFFF8DD8 + 4i] + V * [0xFFFF8DD0 + 4i])   gain and offset
+                                                         are RAM floats; unidentified here
+  The ADDRn numbers are this file's own (raw word = 0xFFFF4024 + 2n) and were not re-derived.
 
 ====================================================================================================
   KNOCK ADC SNAPSHOT (0x0437C)

@@ -207,3 +207,22 @@ data". Definitions point at data, never at a header.
 These changes were detected via byte-diff of the 20.9 → 20.10 ROMs but
 weren't documented in working notes. If they need re-derivation,
 extract both versions and diff cell-by-cell.
+
+## The wastegate duty monitor: what switches it on (added 2026-12-19, single reader)
+
+Corrections item 126 found that the duty feeds a monitor whose codes (P0245 / P0246) switch the duty off. Its
+inputs are now read (items 146–148, `monitor_inhibit_list_trace.txt`, `monitor_gate_bytes_trace.txt`,
+`driver_status_bytes_trace.txt`). Not audited.
+
+- It runs whenever the key is on, the ECU is not in scan-tool test mode, 2 s have passed since a code clear, the
+  battery is at 10.9 V or more (byte `0xFFFFAE09`, item 147) and 125 passes of the 8-tick task have gone by since
+  cranking ended. Its "enable list" (list 70) is empty: no stored code holds it off (item 146).
+- It counts only while byte `0xFFFF97F9` is 1, 2 or 3. That byte is a status delivered from outside the code —
+  the second output-driver device, channel 4, fetched every 8 ticks (item 148). 0 is healthy; 0xFF is "nothing
+  new" and neither counts nor clears.
+- So no boost table and no duty value sets P0245 / P0246 by itself; the duty only qualifies a reported status
+  (under 75 for "low", 25 or more for "high"). What the three status values mean electrically, and how often the
+  status is delivered, is not established.
+- The boost-limit fuel cut's own report (record 57) needs byte `0xFFFFAE08` (the same gate without the battery
+  test) and no stored P0245 / P0246 (list 71).
+

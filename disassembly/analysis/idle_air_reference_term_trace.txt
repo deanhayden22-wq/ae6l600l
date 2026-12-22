@@ -1,0 +1,469 @@
+================================================================================
+THE IDLE-AIR TERM [8B30] OF 0x054260: A SLOW AND A QUICK CORRECTION TOWARDS A KEPT REFERENCE
+(batch 7, cluster 4: "the idle-air sum terms -- bound the non-feedback air demand while driving", last of four)
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO second reader and NO audit.
+         The listing is fn_dump.py output with notes after "|" (or ";").
+         scripts/trace/emu_idle_air_reference_term.py (25,423 checks, exit 0, about 40 s; --quick 19 s): a Python
+         transcription against the ROM from random and targeted RAM, every byte written compared, plus
+         scenarios.  All 327 instructions executed.
+         Code and the twenty constants are identical in stock, 20.19c and 20.19e.  No definition names any of
+         them.
+         Cited, not re-derived: where the term is used -- air demand [87B0] = clamp(SUM, floor, ceiling) + [8B30]
+         (throttle_plate_trace.txt:35, :1549), so it is added AFTER the clamp of the sum.
+
+ANSWER
+  1. WHAT IT IS.  Task 9 (0x04907C, every 8 ticks) calls 0x054260.  The term is the sum of two parts, both
+     driven by one error:
+         error [8B38] = kept reference - [8B28]
+         term  [8B30] = slow part [8B2C] + quick part [8B34]
+     The reference is the kept float [344C] with the load byte [5BE3] on (valid when kept byte [3448] == 1) and
+     [3454] with it off (valid when [3446] == 1).  What [8B28] measures is NOT established: this function only
+     reads it.
+  2. WHEN IT ACTS.  Only with byte [8B1C] == 1, a valid reference for the present load state, and six state
+     bytes -- [5BE3], [65BF], [65C6], [65C7], [65C8], [65C9] -- unchanged for 125 passes (1.0 s; the pass that
+     sees a change counts 0).  On every other pass nothing is recomputed: the term keeps its value.
+  3. THE SLOW PART, per acting pass:
+         error >= 0.3 and the term under 0.7        + 0.0008        (0.1 a second)
+         error <= -0.5 and the term above -1.25     - 0.0008
+         otherwise                                  0.0002 towards 0
+     then clamped to -1.8 .. 1.8 (0.0 .. 1.8 while kept byte [3444] == 1).  Because the steps look at the TERM,
+     the term stops at 0.7 on the way up and at -1.25 on the way down (run on the ROM), well inside the clamp.
+  4. THE QUICK PART is set ONCE: on the first acting pass with the error outside -0.5 .. 0.5 it becomes
+     (error - 0.5) * 1.0 (or (error + 0.5) * 1.0), clamped to 0.0 .. 0.5 -- so a negative one is 0 -- and byte
+     [8B1D] goes to 1.  From then on this function leaves it alone; what clears [8B1D] is elsewhere.  With the
+     error inside the band and [8B1D] still 0 it moves 0.0002 a pass towards 0.
+  5. THE BOUND (the plan's question).  By the clamps -1.8 .. +2.3 air units.  By the stepping rules the slow
+     part stops when the term reaches 0.7, or -1.25, at 0.1 a second; a quick part set after that can add up
+     to 0.5.  So -1.25 .. +1.2 is the most the rules allow (0 .. +1.2 while [3444] == 1).  It is the one term
+     that the sum's ceiling does not hold back.  The function reads neither vehicle speed nor pedal: whether it acts
+     while driving rests on byte [8B1C] and on the six bytes holding still.
+
+RAM        [8B30] f32 the term      [8B2C] slow part      [8B34] quick part      [8B38] error      [8B28] measured (read)
+           [8B3C] / [8B40] lower bounds of the two parts      word [8B4A] passes with the six bytes unchanged
+           [8B44] .. [8B49] the six bytes of the pass before      byte [8B1C] enable (read)      byte [8B1D] quick part set
+KEPT       byte [3444] narrow bounds      byte [3446] / f32 [3454] reference valid / reference, load off
+           byte [3448] / f32 [344C] the same with the load on                         (all read only here)
+CONSTANTS  f32 0x0D62AC .. 0x0D62F4, in the order of ANSWER 3 and 4: -0.5 0.3 -1.25 0.7 0.0008 0.0002 0.0008 0.0002
+           1.8 0.0 -1.8 | -0.5 0.5 1.0 0.0002 0.0002 0.0 0.0 0.5          word 0x0D61BE 125
+
+==== 0x054260 (327 instructions; caller 0x04907C) ====
+CONTRACT   [8B4A] = [8B4A] + 1 (saturating) if the six bytes equal [8B44..8B49], else 0
+           [8B3C] = 0.0 if kept byte [3444] == 1 else -1.8;      [8B40] = 0.0 (both arms)
+           act = byte [8B1C] == 1 and [8B4A] >= 125 and ( load == 1 and byte [3448] == 1
+                                                          or load == 0 and byte [3446] == 1 )
+           (with [8B1C] == 1 and the count reached, the error is refreshed whenever the reference is valid:
+            [8B38] = [344C] - [8B28] with the load on, [3454] - [8B28] otherwise)
+           if act:
+               I = [8B2C] at entry;  e = [8B38];  t = [8B30]
+               not (0.3 > e) and 0.7 > t:        I += 0.0008
+               else not (e > -0.5) and t > -1.25:  I -= 0.0008
+               else 0 > [8B2C]:  I = min(I + 0.0002, 0)        else:  I = max(I - 0.0002, 0)
+               [8B2C] = clamp(I, [8B3C], 1.8)
+               if byte [8B1D] == 0:
+                   not (0.5 > e):   P = max((e - 0.5) * 1.0, [8B34] at entry);   [8B1D] = 1
+                   else not (e > -0.5):  P = min((e + 0.5) * 1.0, [8B34] at entry);   [8B1D] = 1
+                   else 0 > [8B34]:  P = min([8B34] + 0.0002, 0)       else:  P = max([8B34] - 0.0002, 0)
+                   [8B34] = clamp(P, [8B40], 0.5)
+               [8B30] = [8B2C] + [8B34]
+           [8B44..8B49] = the six bytes
+EVIDENCE   emulated: pass B (8,000 random states; 144 targeted states over the load byte, the two "valid" bytes,
+           the enable, [8B1D] and the count), pass C (six scenarios: the 125-pass wait, both parts on an error of
+           1.0, the slow part alone at 0.4, the run down to -1.25, the narrow bounds, a change of a state byte).
+LISTING
+; function 0x054260..0x05456E  327 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8B1C
+054260: 2F86  mov.l r8,@-r15
+054262: 2F96  mov.l r9,@-r15
+054264: 2FA6  mov.l r10,@-r15
+054266: 2FB6  mov.l r11,@-r15
+054268: 2FC6  mov.l r12,@-r15
+05426A: 2FD6  mov.l r13,@-r15
+05426C: 2FE6  mov.l r14,@-r15
+05426E: 4F22  sts.l pr,@-r15
+054270: FFEB  fmov.s fr14,@-r15
+054272: FFFB  fmov.s fr15,@-r15
+054274: 4F13  stc.l gbr,@-r15
+054276: D072  mov.l @(0x054440),r0          ; = 0xFFFF8B1C RAM
+054278: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8B1C
+05427A: 7FD8  add #-40,r15
+05427C: D669  mov.l @(0x054424),r6          ; = 0xFFFF5BE3 RAM
+05427E: 6D60  mov.b @r6,r13                 ; r13 = byte [5BE3]: the load byte
+054280: D669  mov.l @(0x054428),r6          ; = 0xFFFF65BF RAM
+054282: 6C60  mov.b @r6,r12                 ; r12 = byte [65BF]
+054284: D669  mov.l @(0x05442C),r6          ; = 0xFFFF65C6 RAM
+054286: 6B60  mov.b @r6,r11                 ; r11 = byte [65C6]
+054288: D669  mov.l @(0x054430),r6          ; = 0xFFFF65C7 RAM
+05428A: 6A60  mov.b @r6,r10                 ; r10 = byte [65C7]
+05428C: D669  mov.l @(0x054434),r6          ; = 0xFFFF65C8 RAM
+05428E: 6960  mov.b @r6,r9                  ; r9 = byte [65C8]
+054290: D669  mov.l @(0x054438),r6          ; = 0xFFFF65C9 RAM
+054292: 6860  mov.b @r6,r8                  ; r8 = byte [65C9]
+054294: D16B  mov.l @(0x054444),r1          ; = 0xFFFF8B48 RAM
+054296: E0E4  mov #-28,r0
+054298: FE16  fmov.s @(r0,r1),fr14          ; fr14 = f32 [8B2C]: the slow part
+05429A: E0EC  mov #-20,r0
+05429C: FF16  fmov.s @(r0,r1),fr15          ; fr15 = f32 [8B34]: the quick part
+05429E: C428  mov.b @(40,gbr),r0            ; gbr+40 = 0xFFFF8B44
+0542A0: 660C  extu.b r0,r6
+0542A2: 6EDC  extu.b r13,r14
+0542A4: 3E60  cmp/eq r6,r14
+0542A6: 8B25  bf 0x0542F4                   ; T=0 (load byte != its value of the pass before, [8B44]) -> count 0
+0542A8: C429  mov.b @(41,gbr),r0            ; gbr+41 = 0xFFFF8B45
+0542AA: 660C  extu.b r0,r6
+0542AC: 62CC  extu.b r12,r2
+0542AE: 3260  cmp/eq r6,r2
+0542B0: 8F20  bf/s 0x0542F4                 ; T=0 ([65BF] changed) -> count 0
+0542B2: 2F02  mov.l r0,@r15
+0542B4: C42A  mov.b @(42,gbr),r0            ; gbr+42 = 0xFFFF8B46
+0542B6: 660C  extu.b r0,r6
+0542B8: 62BC  extu.b r11,r2
+0542BA: 3260  cmp/eq r6,r2
+0542BC: 8F1A  bf/s 0x0542F4                 ; T=0 ([65C6] changed) -> count 0
+0542BE: 1F01  mov.l r0,@(4,r15)
+0542C0: C42B  mov.b @(43,gbr),r0            ; gbr+43 = 0xFFFF8B47
+0542C2: 660C  extu.b r0,r6
+0542C4: 62AC  extu.b r10,r2
+0542C6: 3260  cmp/eq r6,r2
+0542C8: 8F14  bf/s 0x0542F4                 ; T=0 ([65C7] changed) -> count 0
+0542CA: 1F02  mov.l r0,@(8,r15)
+0542CC: C42C  mov.b @(44,gbr),r0            ; gbr+44 = 0xFFFF8B48
+0542CE: 660C  extu.b r0,r6
+0542D0: 629C  extu.b r9,r2
+0542D2: 3260  cmp/eq r6,r2
+0542D4: 8F0E  bf/s 0x0542F4                 ; T=0 ([65C8] changed) -> count 0
+0542D6: 1F03  mov.l r0,@(12,r15)
+0542D8: C42D  mov.b @(45,gbr),r0            ; gbr+45 = 0xFFFF8B49
+0542DA: 660C  extu.b r0,r6
+0542DC: 628C  extu.b r8,r2
+0542DE: 3260  cmp/eq r6,r2
+0542E0: 8F08  bf/s 0x0542F4                 ; T=0 ([65C9] changed) -> count 0
+0542E2: 1F04  mov.l r0,@(16,r15)
+0542E4: D258  mov.l @(0x054448),r2          ; = 0x000BE554 ROM
+0542E6: E501  mov #1,r5
+0542E8: C517  mov.w @(46,gbr),r0            ; gbr+46 = 0xFFFF8B4A
+0542EA: 1F05  mov.l r0,@(20,r15)
+0542EC: 420B  jsr @r2                       ; -> 0x0BE554 | r0 = count + 1, saturating
+0542EE: 640D  extu.w r0,r4
+0542F0: A001  bra 0x0542F6
+0542F2: 0009  nop
+0542F4: E000  mov #0,r0
+0542F6: C117  mov.w r0,@(46,gbr)            ; gbr+46 = 0xFFFF8B4A | word [8B4A] = the count of passes with all six unchanged
+0542F8: D441  mov.l @(0x054400),r4          ; = 0xFFFF3444 RAM
+0542FA: 6040  mov.b @r4,r0
+0542FC: 8801  cmp/eq #1,r0
+0542FE: 8B07  bf 0x054310                   ; T=0 (kept byte [3444] != 1) -> the wide bounds
+054300: D252  mov.l @(0x05444C),r2          ; = 0x000D62D0 CAL
+054302: F828  fmov.s @r2,fr8
+054304: D14F  mov.l @(0x054444),r1          ; = 0xFFFF8B48 RAM
+054306: E0F4  mov #-12,r0
+054308: F187  fmov.s fr8,@(r0,r1)           ; [8B3C] = [0D62D0] = 0.0: lower bound of the slow part
+05430A: D251  mov.l @(0x054450),r2          ; = 0x000D62EC CAL
+05430C: A007  bra 0x05431E
+05430E: F828  fmov.s @r2,fr8                ; [slot] fr8 = [0D62EC] = 0.0
+054310: D250  mov.l @(0x054454),r2          ; = 0x000D62D4 CAL
+054312: F828  fmov.s @r2,fr8
+054314: D14B  mov.l @(0x054444),r1          ; = 0xFFFF8B48 RAM
+054316: E0F4  mov #-12,r0
+054318: F187  fmov.s fr8,@(r0,r1)           ; [8B3C] = [0D62D4] = -1.8
+05431A: D24F  mov.l @(0x054458),r2          ; = 0x000D62F0 CAL
+05431C: F828  fmov.s @r2,fr8                ; fr8 = [0D62F0] = 0.0
+05431E: E0F8  mov #-8,r0
+054320: F187  fmov.s fr8,@(r0,r1)           ; [8B40] = fr8: lower bound of the quick part
+054322: C400  mov.b @(0,gbr),r0             ; gbr+0 = 0xFFFF8B1C
+054324: 1F06  mov.l r0,@(24,r15)
+054326: 600C  extu.b r0,r0
+054328: 8801  cmp/eq #1,r0
+05432A: 8901  bt 0x054330                   ; T=0 (byte [8B1C] != 1) -> nothing more this pass
+05432C: A106  bra 0x05453C
+05432E: 0009  nop
+054330: C517  mov.w @(46,gbr),r0            ; gbr+46 = 0xFFFF8B4A
+054332: 2008  tst r0,r0
+054334: 8F02  bf/s 0x05433C                 ; T=1 (count 0) -> nothing more
+054336: 1F07  mov.l r0,@(28,r15)
+054338: A100  bra 0x05453C
+05433A: 0009  nop
+05433C: C517  mov.w @(46,gbr),r0            ; gbr+46 = 0xFFFF8B4A
+05433E: 1F08  mov.l r0,@(32,r15)
+054340: 660D  extu.w r0,r6
+054342: D546  mov.l @(0x05445C),r5          ; = 0x000D61BE CAL
+054344: 6251  mov.w @r5,r2
+054346: 652D  extu.w r2,r5
+054348: 3653  cmp/ge r5,r6
+05434A: 8901  bt 0x054350                   ; T=0 (count < word [0D61BE] = 125) -> nothing more
+05434C: A0F6  bra 0x05453C
+05434E: 0009  nop
+054350: 60E3  mov r14,r0
+054352: 8801  cmp/eq #1,r0
+054354: D42A  mov.l @(0x054400),r4          ; = 0xFFFF3444 RAM
+054356: 8B0B  bf 0x054370                   ; T=0 (load byte != 1) -> the no-load reference
+054358: 8444  mov.b @(4,r4),r0
+05435A: 8801  cmp/eq #1,r0
+05435C: 8B13  bf 0x054386                   ; T=0 (kept byte [3448] != 1: no reference for this state) -> no new error
+05435E: E008  mov #8,r0
+054360: F846  fmov.s @(r0,r4),fr8           ; fr8 = kept f32 [344C]: the reference with the load on
+054362: D138  mov.l @(0x054444),r1          ; = 0xFFFF8B48 RAM
+054364: E0E0  mov #-32,r0
+054366: F916  fmov.s @(r0,r1),fr9
+054368: F891  fsub fr9,fr8
+05436A: E0F0  mov #-16,r0
+05436C: A00B  bra 0x054386
+05436E: F187  fmov.s fr8,@(r0,r1)           ; [slot] error [8B38] = reference - [8B28]
+054370: 8442  mov.b @(2,r4),r0
+054372: 8801  cmp/eq #1,r0
+054374: 8B07  bf 0x054386                   ; T=0 (kept byte [3446] != 1) -> no new error
+054376: E010  mov #16,r0
+054378: F846  fmov.s @(r0,r4),fr8           ; fr8 = kept f32 [3454]: the reference with the load off
+05437A: D132  mov.l @(0x054444),r1          ; = 0xFFFF8B48 RAM
+05437C: E0E0  mov #-32,r0
+05437E: F916  fmov.s @(r0,r1),fr9
+054380: F891  fsub fr9,fr8
+054382: E0F0  mov #-16,r0
+054384: F187  fmov.s fr8,@(r0,r1)           ; error [8B38] = reference - [8B28]
+054386: 60E3  mov r14,r0
+054388: 8801  cmp/eq #1,r0
+05438A: 8B02  bf 0x054392
+05438C: 8444  mov.b @(4,r4),r0
+05438E: 8801  cmp/eq #1,r0
+054390: 8908  bt 0x0543A4                   ; T=1 (load on and its reference valid) -> act
+054392: 2EE8  tst r14,r14
+054394: 8901  bt 0x05439A                   ; T=0 (load byte neither 0 nor a valid 1) -> nothing more
+054396: A0D1  bra 0x05453C
+054398: 0009  nop
+05439A: 8442  mov.b @(2,r4),r0
+05439C: 8801  cmp/eq #1,r0
+05439E: 8901  bt 0x0543A4                   ; T=0 (load off and no reference) -> nothing more
+0543A0: A0CC  bra 0x05453C
+0543A2: 0009  nop
+0543A4: D127  mov.l @(0x054444),r1          ; = 0xFFFF8B48 RAM
+0543A6: E0F0  mov #-16,r0
+0543A8: F916  fmov.s @(r0,r1),fr9
+0543AA: D22D  mov.l @(0x054460),r2          ; = 0x000D62B0 CAL
+0543AC: F828  fmov.s @r2,fr8
+0543AE: F895  fcmp/gt fr9,fr8               ; T = ([0D62B0] = 0.3 > error)
+0543B0: 8909  bt 0x0543C6
+0543B2: D22C  mov.l @(0x054464),r2          ; = 0x000D62B8 CAL
+0543B4: F928  fmov.s @r2,fr9
+0543B6: E0E8  mov #-24,r0
+0543B8: F816  fmov.s @(r0,r1),fr8
+0543BA: F985  fcmp/gt fr8,fr9               ; T = ([0D62B8] = 0.7 > the term [8B30])
+0543BC: 8B03  bf 0x0543C6
+0543BE: D22A  mov.l @(0x054468),r2          ; = 0x000D62BC CAL
+0543C0: F828  fmov.s @r2,fr8
+0543C2: A064  bra 0x05448E
+0543C4: FE80  fadd fr8,fr14                 ; [slot] error 0.3 or more and the term under 0.7: slow part += [0D62BC] = 0.0008
+0543C6: E0F0  mov #-16,r0
+0543C8: F916  fmov.s @(r0,r1),fr9
+0543CA: D228  mov.l @(0x05446C),r2          ; = 0x000D62AC CAL
+0543CC: F828  fmov.s @r2,fr8
+0543CE: F985  fcmp/gt fr8,fr9               ; T = (error > [0D62AC] = -0.5)
+0543D0: 8909  bt 0x0543E6
+0543D2: E0E8  mov #-24,r0
+0543D4: F916  fmov.s @(r0,r1),fr9
+0543D6: D226  mov.l @(0x054470),r2          ; = 0x000D62B4 CAL
+0543D8: F828  fmov.s @r2,fr8
+0543DA: F985  fcmp/gt fr8,fr9               ; T = (the term > [0D62B4] = -1.25)
+0543DC: 8B03  bf 0x0543E6
+0543DE: D225  mov.l @(0x054474),r2          ; = 0x000D62C4 CAL
+0543E0: F828  fmov.s @r2,fr8
+0543E2: A054  bra 0x05448E
+0543E4: FE81  fsub fr8,fr14                 ; [slot] error -0.5 or less and the term above -1.25: slow part -= [0D62C4] = 0.0008
+0543E6: E0E4  mov #-28,r0
+0543E8: F816  fmov.s @(r0,r1),fr8
+0543EA: F58D  fldi0 fr5
+0543EC: F585  fcmp/gt fr8,fr5               ; T = (0 > [8B2C])
+0543EE: 8947  bt 0x054480
+0543F0: D221  mov.l @(0x054478),r2          ; = 0x000D62C8 CAL
+0543F2: F828  fmov.s @r2,fr8
+0543F4: FE81  fsub fr8,fr14                 ; otherwise, slow part not negative: -= [0D62C8] = 0.0002 ...
+0543F6: D221  mov.l @(0x05447C),r2          ; = 0x000BE960 ROM
+0543F8: 420B  jsr @r2                       ; -> 0x0BE960 | ... but not below 0
+0543FA: F4EC  fmov fr14,fr4
+0543FC: A047  bra 0x05448E
+0543FE: FE0C  fmov fr0,fr14
+;   pool 0x054400: .long 0xFFFF3444  RAM
+;   pool 0x054404: .long 0x000BDBCC  ROM
+;   pool 0x054408: .long 0x000BE9A0  ROM
+;   pool 0x05440C: .long 0xFFFF344C  RAM
+;   pool 0x054410: .long 0x000BDCB6  ROM
+;   pool 0x054414: .long 0xFFFF3454  RAM
+;   pool 0x054418: .long 0xFFFF3448  RAM
+;   pool 0x05441C: .long 0x000BE980  ROM
+;   pool 0x054420: .long 0xFFFF3446  RAM
+;   pool 0x054424: .long 0xFFFF5BE3  RAM
+;   pool 0x054428: .long 0xFFFF65BF  RAM
+;   pool 0x05442C: .long 0xFFFF65C6  RAM
+;   pool 0x054430: .long 0xFFFF65C7  RAM
+;   pool 0x054434: .long 0xFFFF65C8  RAM
+;   pool 0x054438: .long 0xFFFF65C9  RAM
+;   pool 0x05443C: .long 0xFFFF8B44  RAM
+;   pool 0x054440: .long 0xFFFF8B1C  RAM
+;   pool 0x054444: .long 0xFFFF8B48  RAM
+;   pool 0x054448: .long 0x000BE554  ROM
+;   pool 0x05444C: .long 0x000D62D0  CAL
+;   pool 0x054450: .long 0x000D62EC  CAL
+;   pool 0x054454: .long 0x000D62D4  CAL
+;   pool 0x054458: .long 0x000D62F0  CAL
+;   pool 0x05445C: .long 0x000D61BE  CAL
+;   pool 0x054460: .long 0x000D62B0  CAL
+;   pool 0x054464: .long 0x000D62B8  CAL
+;   pool 0x054468: .long 0x000D62BC  CAL
+;   pool 0x05446C: .long 0x000D62AC  CAL
+;   pool 0x054470: .long 0x000D62B4  CAL
+;   pool 0x054474: .long 0x000D62C4  CAL
+;   pool 0x054478: .long 0x000D62C8  CAL
+;   pool 0x05447C: .long 0x000BE960  ROM
+054480: D259  mov.l @(0x0545E8),r2          ; = 0x000D62C0 CAL
+054482: F828  fmov.s @r2,fr8
+054484: FE80  fadd fr8,fr14                 ; slow part negative: += [0D62C0] = 0.0002 ...
+054486: D259  mov.l @(0x0545EC),r2          ; = 0x000BE970 ROM
+054488: 420B  jsr @r2                       ; -> 0x0BE970 | ... but not above 0
+05448A: F4EC  fmov fr14,fr4
+05448C: FE0C  fmov fr0,fr14
+05448E: D658  mov.l @(0x0545F0),r6          ; = 0x000BE56C ROM
+054490: F4EC  fmov fr14,fr4
+054492: D158  mov.l @(0x0545F4),r1          ; = 0xFFFF8B48 RAM
+054494: E0F4  mov #-12,r0
+054496: F516  fmov.s @(r0,r1),fr5
+054498: D257  mov.l @(0x0545F8),r2          ; = 0x000D62CC CAL
+05449A: 460B  jsr @r6                       ; -> 0x0BE56C | fr0 = clamp(slow part, [8B3C], [0D62CC] = 1.8)
+05449C: F628  fmov.s @r2,fr6
+05449E: D155  mov.l @(0x0545F4),r1          ; = 0xFFFF8B48 RAM
+0544A0: E0E4  mov #-28,r0
+0544A2: F107  fmov.s fr0,@(r0,r1)           ; [8B2C] = fr0
+0544A4: C401  mov.b @(1,gbr),r0             ; gbr+1 = 0xFFFF8B1D
+0544A6: 2008  tst r0,r0
+0544A8: 8F40  bf/s 0x05452C                 ; T=0 (byte [8B1D] != 0: the quick part was set already) -> the sum
+0544AA: 1F09  mov.l r0,@(36,r15)
+0544AC: E0F0  mov #-16,r0
+0544AE: F916  fmov.s @(r0,r1),fr9
+0544B0: D252  mov.l @(0x0545FC),r2          ; = 0x000D62DC CAL
+0544B2: F828  fmov.s @r2,fr8
+0544B4: F895  fcmp/gt fr9,fr8               ; T = ([0D62DC] = 0.5 > error)
+0544B6: 890A  bt 0x0544CE
+0544B8: F416  fmov.s @(r0,r1),fr4
+0544BA: F828  fmov.s @r2,fr8
+0544BC: F481  fsub fr8,fr4
+0544BE: D250  mov.l @(0x054600),r2          ; = 0x000D62E0 CAL
+0544C0: F828  fmov.s @r2,fr8
+0544C2: F482  fmul fr8,fr4                  ; fr4 = (error - 0.5) * [0D62E0] = 1.0
+0544C4: D24F  mov.l @(0x054604),r2          ; = 0x000BE960 ROM
+0544C6: 420B  jsr @r2                       ; -> 0x0BE960 | fr0 = max(fr4, the quick part)
+0544C8: F5FC  fmov fr15,fr5
+0544CA: A00F  bra 0x0544EC
+0544CC: 0009  nop
+0544CE: F916  fmov.s @(r0,r1),fr9
+0544D0: D24D  mov.l @(0x054608),r2          ; = 0x000D62D8 CAL
+0544D2: F828  fmov.s @r2,fr8
+0544D4: F985  fcmp/gt fr8,fr9               ; T = (error > [0D62D8] = -0.5)
+0544D6: 890C  bt 0x0544F2
+0544D8: E0F0  mov #-16,r0
+0544DA: F416  fmov.s @(r0,r1),fr4
+0544DC: F828  fmov.s @r2,fr8
+0544DE: F481  fsub fr8,fr4
+0544E0: D247  mov.l @(0x054600),r2          ; = 0x000D62E0 CAL
+0544E2: F828  fmov.s @r2,fr8
+0544E4: F482  fmul fr8,fr4                  ; fr4 = (error + 0.5) * 1.0
+0544E6: D241  mov.l @(0x0545EC),r2          ; = 0x000BE970 ROM
+0544E8: 420B  jsr @r2                       ; -> 0x0BE970 | fr0 = min(fr4, the quick part)
+0544EA: F5FC  fmov fr15,fr5
+0544EC: E001  mov #1,r0
+0544EE: A012  bra 0x054516
+0544F0: C001  mov.b r0,@(1,gbr)             ; gbr+1 = 0xFFFF8B1D | [slot] byte [8B1D] = 1: set once
+0544F2: E0EC  mov #-20,r0
+0544F4: F816  fmov.s @(r0,r1),fr8
+0544F6: F58D  fldi0 fr5
+0544F8: F585  fcmp/gt fr8,fr5               ; T = (0 > [8B34])
+0544FA: 8D07  bt/s 0x05450C
+0544FC: F416  fmov.s @(r0,r1),fr4
+0544FE: D243  mov.l @(0x05460C),r2          ; = 0x000D62E8 CAL
+054500: F828  fmov.s @r2,fr8
+054502: D240  mov.l @(0x054604),r2          ; = 0x000BE960 ROM
+054504: 420B  jsr @r2                       ; -> 0x0BE960 | inside the band, quick part not negative: fr0 = max([8B34] - [0D62E8] = 0.0002, 0)
+054506: F481  fsub fr8,fr4
+054508: A005  bra 0x054516
+05450A: 0009  nop
+05450C: D240  mov.l @(0x054610),r2          ; = 0x000D62E4 CAL
+05450E: F828  fmov.s @r2,fr8
+054510: D236  mov.l @(0x0545EC),r2          ; = 0x000BE970 ROM
+054512: 420B  jsr @r2                       ; -> 0x0BE970 | negative: fr0 = min([8B34] + [0D62E4] = 0.0002, 0)
+054514: F480  fadd fr8,fr4
+054516: F40C  fmov fr0,fr4
+054518: D136  mov.l @(0x0545F4),r1          ; = 0xFFFF8B48 RAM
+05451A: E0F8  mov #-8,r0
+05451C: F516  fmov.s @(r0,r1),fr5
+05451E: D634  mov.l @(0x0545F0),r6          ; = 0x000BE56C ROM
+054520: D23C  mov.l @(0x054614),r2          ; = 0x000D62F4 CAL
+054522: 460B  jsr @r6                       ; -> 0x0BE56C | fr0 = clamp(fr0, [8B40], [0D62F4] = 0.5)
+054524: F628  fmov.s @r2,fr6
+054526: D133  mov.l @(0x0545F4),r1          ; = 0xFFFF8B48 RAM
+054528: E0EC  mov #-20,r0
+05452A: F107  fmov.s fr0,@(r0,r1)           ; [8B34] = fr0
+05452C: D131  mov.l @(0x0545F4),r1          ; = 0xFFFF8B48 RAM
+05452E: E0E4  mov #-28,r0
+054530: F816  fmov.s @(r0,r1),fr8
+054532: E0EC  mov #-20,r0
+054534: F916  fmov.s @(r0,r1),fr9
+054536: F890  fadd fr9,fr8
+054538: E0E8  mov #-24,r0
+05453A: F187  fmov.s fr8,@(r0,r1)           ; the term [8B30] = [8B2C] + [8B34]
+05453C: 60D3  mov r13,r0
+05453E: C028  mov.b r0,@(40,gbr)            ; gbr+40 = 0xFFFF8B44 | the six bytes are kept for the next pass: [8B44] ..
+054540: 60C3  mov r12,r0
+054542: C029  mov.b r0,@(41,gbr)            ; gbr+41 = 0xFFFF8B45
+054544: 60B3  mov r11,r0
+054546: C02A  mov.b r0,@(42,gbr)            ; gbr+42 = 0xFFFF8B46
+054548: 60A3  mov r10,r0
+05454A: C02B  mov.b r0,@(43,gbr)            ; gbr+43 = 0xFFFF8B47
+05454C: 6093  mov r9,r0
+05454E: C02C  mov.b r0,@(44,gbr)            ; gbr+44 = 0xFFFF8B48
+054550: 6083  mov r8,r0
+054552: C02D  mov.b r0,@(45,gbr)            ; gbr+45 = 0xFFFF8B49 | .. [8B49]
+054554: 7F28  add #40,r15
+054556: 4F17  ldc.l @r15+,gbr
+054558: FFF9  fmov.s @r15+,fr15
+05455A: FEF9  fmov.s @r15+,fr14
+05455C: 4F26  lds.l @r15+,pr
+05455E: 6EF6  mov.l @r15+,r14
+054560: 6DF6  mov.l @r15+,r13
+054562: 6CF6  mov.l @r15+,r12
+054564: 6BF6  mov.l @r15+,r11
+054566: 6AF6  mov.l @r15+,r10
+054568: 69F6  mov.l @r15+,r9
+05456A: 000B  rts
+05456C: 68F6  mov.l @r15+,r8
+;   pool 0x0545E8: .long 0x000D62C0  CAL
+;   pool 0x0545EC: .long 0x000BE970  ROM
+;   pool 0x0545F0: .long 0x000BE56C  ROM
+;   pool 0x0545F4: .long 0xFFFF8B48  RAM
+;   pool 0x0545F8: .long 0x000D62CC  CAL
+;   pool 0x0545FC: .long 0x000D62DC  CAL
+;   pool 0x054600: .long 0x000D62E0  CAL
+;   pool 0x054604: .long 0x000BE960  ROM
+;   pool 0x054608: .long 0x000D62D8  CAL
+;   pool 0x05460C: .long 0x000D62E8  CAL
+;   pool 0x054610: .long 0x000D62E4  CAL
+;   pool 0x054614: .long 0x000D62F4  CAL
+
+COMPARISON WITH EXISTING CLAIMS (made after the decode)
+  C1  throttle_plate_trace.txt:244 "[8B30] 0x054260: added AFTER the clamp; reads the surviving word [3444]; not
+      decoded"; :1730 "a large [8B30] (not decoded)".  CONFIRMED, and bounded: at most 2.3 by its clamps.
+  C2  Label 0x054260 etb_altitude_temp_comp (called unsupported there).  CONTRADICTED as far as this function
+      goes: it reads no pressure and no temperature.  What [8B28] is could still make the name half right; that
+      is not known.
+
+NOT ESTABLISHED
+  1. What [8B28] measures, who sets byte [8B1C] and who clears byte [8B1D], and who writes the kept references
+     [344C] / [3454] and their valid bytes.  Two neighbours of this function load the same bases and are not
+     decoded: 0x05456E (61 instructions) and 0x054640 (166), both called from task 9; 0x054194 (kept-block
+     reinit) and 0x0541CE (caller 0x04F194) load the kept struct.
+  2. The six state bytes: [5BE3] and [65BF] appear in idle_speed_trace.txt as load bytes; [65C6] .. [65C9]
+     are not identified.
+  3. The second reader of [8B30], 0x01D540 (the first is the air demand, 0x04FE00).
+  4. Whether it acts while driving (ANSWER 5).  LOG f32 0xFFFF8B30, 0xFFFF8B28 and bytes 0xFFFF8B1C, 0xFFFF8B1D.
+
+PROPOSED NAMES (NOT APPLIED)
+  0x054260 idle_air_reference_correction (retire etb_altitude_temp_comp)      0xFFFF8B30 idle_air_reference_term
+  0xFFFF8B2C / 8B34 its slow / quick part      0xFFFF8B38 its error      0xFFFF8B4A state_bytes_still_count

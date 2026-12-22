@@ -1,0 +1,998 @@
+================================================================================
+THE MONITOR INHIBIT LIST 0x0582D2 -> 0x0A6728 -> 0x0A6742, AND TWO MORE ENTRIES OF THE CAM-MONITOR BLOCK: 0x090942, 0x090962
+(batch 7: what cluster 2 left open, and the routine cluster 3 shares with it -- "0x0582D2 lists 70 / 71")
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO second reader and NO audit.
+         Listings are fn_dump.py output with notes after "|" (or ";").
+         scripts/trace/emu_monitor_inhibit_list.py (52,530 checks, exit 0, about two minutes; --quick 15 s): a
+         Python transcription against the ROM, the answer, every byte written and every outgoing call compared;
+         every one of the 111 lists exercised record by record; scenarios.  381 of the 383 instructions executed
+         on the reference bin (0x0582AC included), the other two on a copy with calibration byte 0x0C474A set.
+         Code, the pointer table, the lists and the DTC record table are byte-identical in stock, 20.19c and
+         20.19e.  No definition names any of it.
+         One excerpt is not a whole function: the first loop of 0x09EB62 (34 of 112 instructions).
+         Cited, not re-derived: array B and the record layout (dtc_flag_bytes_trace.txt); that 0x09ED90 sets and
+         0x09EDEC clears a record's bit in array B, that both clear it in array C, and that both do nothing
+         unless the record's enable byte 0x09A770 + k is 1 (afl_other_readers_trace.txt:111-116, :1999-2003).
+
+ANSWER
+  1. WHAT 0x0582D2(n) ANSWERS.  1 = no stored fault stands in the way of monitor n; 0 = a DTC record of monitor
+     n's list has its status bit set.  0x0582D2 passes n to 0x0A6728, which calls 0x0A6742 (or answers 1 for
+     everything when calibration byte 0x0C474A is not 0 -- it is 0 in all three bins).  0x0A6742 walks the list
+     at *(0x0AA3E4 + 8 n): DTC record numbers, ended by 0xC3 (195, the number of records).  For each record k it
+     takes slot and mask from the 20-byte record 0x09A834 + 20 k and tests byte [3836 + 2 * slot] of the kept
+     array B.  The first set bit answers 0; the end of the list answers 1.
+  2. SO IT IS A FAULT INHIBIT, NOT A SWITCH.  A record's bit in array B is set by its "fail" report and cleared
+     by its "pass" (cited).  With no bit set every one of the 111 monitors gets 1 (run on the ROM); each listed
+     record alone gives 0; every bit outside the list, all set together, still gives 1.
+  3. THE THREE CAM MONITORS (items 143, 144, 145 left this open).
+       74  cam-solenoid circuit monitors   list EMPTY: always 1
+       76  cam correlation monitor         list EMPTY: always 1
+       75  P0011 / P0021 following monitor ten records: the cam sensors (81 P0340, 80 P0345, 187 P0341,
+           186 P0346), the four solenoid-circuit codes (90 P2088, 89 P2089, 88 P2092, 87 P2093), and 185 P0366,
+           184 P0391 (those two have enable byte 0 in all three bins).
+     So the list never holds off the circuit or the correlation monitor, and holds off P0011 / P0021 only while
+     a cam-sensor or solenoid-circuit code is flagged.  Their other conditions (byte [AE09] first) are as the
+     three traces state them.
+  4. BOOST (the plan's cluster 3, "lists 70 / 71").  70 is empty: always 1.  71 = records 55 P0245 and 56 P0246
+     (wastegate solenoid low / high), as boost_control_trace.txt found by emulation.
+  5. THE CODES THE TUNE SWITCHES OFF.  20.19c and 20.19e clear the enable byte of 34 records stock has on
+     (evaporative, rear O2, catalyst, post-catalyst, secondary air).  Nine of them are in lists: 24 P0458 and
+     25 P0459 (ten lists each), 48 P0038 and 50 P0037 (seven), 41 P0137, 44 P0138 and 114 P0140 (six), 70 P2096
+     and 77 P2097 (one).  By the cited contract their monitors can no longer set the bit, so in the tune they no
+     longer hold off the monitors of lists 0..9, 11, 12, 18, 20 and 42.  A bit already set in kept RAM before a
+     record was switched off is not followed here (NOT ESTABLISHED 6).
+  6. WHO ASKS.  110 call sites of 0x0582D2 in 100 functions, each with the number as a constant in the delay
+     slot of the call; 67 different numbers, all inside the table.  0x0A7B32 (575 instructions, not decoded) asks
+     0x0A6728 directly for 20 monitors.  36 of the 111 lists are asked for by neither (calls found: a lower
+     bound).  THE LISTS below gives every list and its callers.
+  7. THE SECOND ENTRY 0x090942 IS BOOKKEEPING.  Task 12 (0x04A6FA, every 1024 ticks, startup_order_trace.txt)
+     calls it once a second (the census's one caller; avcs_follow_monitor_trace.txt named 0x0729DC, wrongly).  Per cam it keeps how often the P0011 / P0021 monitor came to a verdict against how
+     often the conditions for one arose:
+       numerator   kept word [30DC] / [310C]: +1, once, on the first pass at which the record's bit in the
+                   volatile array C is clear and byte [A5A3] == 0.  The start-up routine 0x09EB62 sets that
+                   bit for every record whose enable byte is 1 (records 20 and 21 are), and a "fail" or a
+                   "pass" report clears it (cited): so, once the monitor has reported in this run
+       denominator kept word [30E0] / [3110]: +1, once, on the first pass at which byte [A59D] == 1 and cam
+                   feedback (byte [91F9] == 1) has been active on more than 10 passes in all, or on two
+                   separate runs of two passes
+       ratio       word [AC1A] / [AC36] = numerator / denominator in units of 1 / 8192 (0xFFFF when the
+                   denominator is 0)
+     Both counts need the list answer for monitor 75 to be 1, and nothing is done while byte [36F4] is 0xFF or
+     0xA5.  "Once" is a byte per count ([AC1C] [AC1D] / [AC38] [AC39]) that this code only sets; their pointer
+     records are loaded nowhere else, and they lie in RAM a reset zeroes (item 117): once per run.  It feeds
+     no control and no verdict found here.
+     THE THIRD ENTRY 0x090962 (caller 0x072DD4, not decoded) halves a cam's numerator and denominator together
+     when either has reached 0xFFFF.
+     By its arithmetic -- completions over qualifying runs, a run qualifying on 10 s or two occasions of use,
+     both counts halved when one is full -- this is an in-use performance ratio of the cam monitor.  That is
+     an inference from the shape; no reader of the counts was decoded.
+
+THE LISTS  (n, number of records, the functions that ask through 0x0582D2, "+0x0A7B32" when that function asks
+            0x0A6728 directly; then the records as number:code, in list order)
+    0   60  0x073A74 0x074568 0x074850 +0x0A7B32
+            173:P2195 174:P2196 42:P0131 43:P0132 149:P015B 150:P015A 151:P014D 152:P014C 61:P0134
+            51:P0031 49:P0032 62:P0030 114:P0140 41:P0137 44:P0138 162:P013F 163:P013E 164:P013B
+            165:P013A 50:P0037 48:P0038 52:P0107 53:P0108 59:P0068 45:P0112 46:P0113 47:P0111 10:P0117
+            11:P0118 12:P0125 13:P0462 14:P0463 15:P0461 5:P0500 3:P0102 4:P0103 60:P0101 70:P2096
+            77:P2097 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223
+            76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F
+            179:P060B 180:P060A
+    1   87  0x077774
+            31:P0171 32:P0172 173:P2195 174:P2196 42:P0131 43:P0132 149:P015B 150:P015A 151:P014D
+            152:P014C 61:P0134 51:P0031 49:P0032 62:P0030 24:P0458 25:P0459 52:P0107 53:P0108 59:P0068
+            45:P0112 46:P0113 47:P0111 10:P0117 11:P0118 12:P0125 0:P0335 1:P0336 13:P0462 14:P0463
+            15:P0461 171:P0616 16:P0851 17:P0852 3:P0102 4:P0103 60:P0101 103:P2009 105:P2008 104:P2012
+            106:P2011 94:P2004 95:P2006 96:P2005 97:P2007 99:P2016 100:P2017 101:P2021 102:P2022
+            81:P0340 80:P0345 187:P0341 186:P0346 90:P2088 89:P2089 88:P2092 87:P2093 20:P0011 21:P0021
+            79:P0365 78:P0390 185:P0366 184:P0391 86:P2090 85:P2091 84:P2094 83:P2095 182:P2119 69:P2101
+            67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123
+            72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+    2   44   +0x0A7B32
+            42:P0131 43:P0132 61:P0134 22:P1400 23:P1420 24:P0458 25:P0459 189:P04AC 190:P04AD 183:P145A
+            52:P0107 53:P0108 59:P0068 45:P0112 46:P0113 47:P0111 10:P0117 11:P0118 13:P0462 14:P0463
+            15:P0461 5:P0500 58:P0230 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123
+            64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604
+            82:P0605 178:P062F 179:P060B 180:P060A
+    3   44  (no call found)
+            42:P0131 43:P0132 61:P0134 22:P1400 23:P1420 24:P0458 25:P0459 189:P04AC 190:P04AD 183:P145A
+            52:P0107 53:P0108 59:P0068 45:P0112 46:P0113 47:P0111 10:P0117 11:P0118 13:P0462 14:P0463
+            15:P0461 5:P0500 58:P0230 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123
+            64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604
+            82:P0605 178:P062F 179:P060B 180:P060A
+    4   61  0x071B58   = 0x071B58 (afl_other_readers_trace.txt)
+            40:P0000 39:P0000 173:P2195 174:P2196 149:P015B 150:P015A 151:P014D 152:P014C 62:P0030
+            24:P0458 25:P0459 52:P0107 53:P0108 59:P0068 45:P0112 46:P0113 47:P0111 10:P0117 11:P0118
+            13:P0462 14:P0463 15:P0461 3:P0102 4:P0103 103:P2009 105:P2008 104:P2012 106:P2011 94:P2004
+            95:P2006 96:P2005 97:P2007 99:P2016 100:P2017 101:P2021 102:P2022 90:P2088 89:P2089 88:P2092
+            87:P2093 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223
+            76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F
+            179:P060B 180:P060A
+    5   61  (no call found)
+            40:P0000 39:P0000 173:P2195 174:P2196 149:P015B 150:P015A 151:P014D 152:P014C 62:P0030
+            24:P0458 25:P0459 52:P0107 53:P0108 59:P0068 45:P0112 46:P0113 47:P0111 10:P0117 11:P0118
+            13:P0462 14:P0463 15:P0461 3:P0102 4:P0103 103:P2009 105:P2008 104:P2012 106:P2011 94:P2004
+            95:P2006 96:P2005 97:P2007 99:P2016 100:P2017 101:P2021 102:P2022 90:P2088 89:P2089 88:P2092
+            87:P2093 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223
+            76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F
+            179:P060B 180:P060A
+    6   31  0x08C442
+            31:P0171 32:P0172 114:P0140 41:P0137 44:P0138 162:P013F 163:P013E 164:P013B 165:P013A
+            50:P0037 48:P0038 182:P2119 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223
+            76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F
+            179:P060B 180:P060A
+    7   31  (no call found)
+            31:P0171 32:P0172 114:P0140 41:P0137 44:P0138 162:P013F 163:P013E 164:P013B 165:P013A
+            50:P0037 48:P0038 182:P2119 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223
+            76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F
+            179:P060B 180:P060A
+    8   56  0x06665E 0x066D20 0x066DEC +0x0A7B32   = 0x06665E (hole9_afl_trace.txt) and others
+            40:P0000 39:P0000 31:P0171 32:P0172 149:P015B 150:P015A 151:P014D 152:P014C 62:P0030
+            114:P0140 41:P0137 44:P0138 162:P013F 163:P013E 164:P013B 165:P013A 50:P0037 48:P0038
+            24:P0458 25:P0459 52:P0107 53:P0108 59:P0068 45:P0112 46:P0113 47:P0111 10:P0117 11:P0118
+            13:P0462 14:P0463 15:P0461 5:P0500 3:P0102 4:P0103 60:P0101 182:P2119 69:P2101 67:P2102
+            66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127
+            73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+    9   54  0x067D18 0x0693EC 0x06AFD4 +0x0A7B32
+            40:P0000 39:P0000 31:P0171 32:P0172 173:P2195 174:P2196 62:P0030 114:P0140 41:P0137 44:P0138
+            162:P013F 163:P013E 164:P013B 165:P013A 50:P0037 48:P0038 24:P0458 25:P0459 52:P0107
+            53:P0108 59:P0068 45:P0112 46:P0113 47:P0111 10:P0117 11:P0118 13:P0462 14:P0463 15:P0461
+            5:P0500 3:P0102 4:P0103 60:P0101 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122
+            9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606
+            2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   10    0  0x06C00A 0x06C2A8 +0x0A7B32
+   11   42   +0x0A7B32
+            40:P0000 39:P0000 31:P0171 32:P0172 24:P0458 25:P0459 52:P0107 53:P0108 59:P0068 45:P0112
+            46:P0113 47:P0111 10:P0117 11:P0118 13:P0462 14:P0463 15:P0461 5:P0500 3:P0102 4:P0103
+            60:P0101 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223
+            76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F
+            179:P060B 180:P060A
+   12   42  0x0693EC 0x06AFD4 +0x0A7B32
+            40:P0000 39:P0000 31:P0171 32:P0172 24:P0458 25:P0459 52:P0107 53:P0108 59:P0068 45:P0112
+            46:P0113 47:P0111 10:P0117 11:P0118 13:P0462 14:P0463 15:P0461 5:P0500 3:P0102 4:P0103
+            60:P0101 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223
+            76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F
+            179:P060B 180:P060A
+   13    0   +0x0A7B32
+   14    0  0x06B872 +0x0A7B32
+   15   23  0x06B4CE +0x0A7B32
+            40:P0000 39:P0000 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222
+            65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605
+            178:P062F 179:P060B 180:P060A
+   16    0  0x06B872 +0x0A7B32
+   17   23   +0x0A7B32
+            40:P0000 39:P0000 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222
+            65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605
+            178:P062F 179:P060B 180:P060A
+   18   47  0x080C7C 0x080E92 0x081038 0x081240 0x08138A +0x0A7B32
+            40:P0000 39:P0000 173:P2195 174:P2196 149:P015B 150:P015A 151:P014D 152:P014C 62:P0030
+            162:P013F 163:P013E 164:P013B 165:P013A 50:P0037 48:P0038 52:P0107 53:P0108 59:P0068
+            45:P0112 46:P0113 47:P0111 10:P0117 11:P0118 3:P0102 4:P0103 60:P0101 182:P2119 69:P2101
+            67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123
+            72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   19    0  0x08054A +0x0A7B32
+   20   33  0x081C84 0x082CF4 0x083ADC 0x08447A 0x084AC2 +0x0A7B32
+            173:P2195 174:P2196 149:P015B 150:P015A 151:P014D 152:P014C 62:P0030 114:P0140 41:P0137
+            44:P0138 50:P0037 48:P0038 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123
+            64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604
+            82:P0605 178:P062F 179:P060B 180:P060A
+   21   34   +0x0A7B32
+            40:P0000 39:P0000 52:P0107 53:P0108 59:P0068 45:P0112 46:P0113 47:P0111 10:P0117 11:P0118
+            3:P0102 4:P0103 60:P0101 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123
+            64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604
+            82:P0605 178:P062F 179:P060B 180:P060A
+   22    0   +0x0A7B32
+   23   21   +0x0A7B32
+            182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135
+            74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B
+            180:P060A
+   24    0  0x0822DE
+   25   47  0x07F106
+            40:P0000 39:P0000 173:P2195 174:P2196 42:P0131 43:P0132 149:P015B 150:P015A 151:P014D
+            152:P014C 61:P0134 51:P0031 49:P0032 62:P0030 52:P0107 53:P0108 59:P0068 10:P0117 11:P0118
+            12:P0125 13:P0462 14:P0463 15:P0461 5:P0500 16:P0851 17:P0852 182:P2119 69:P2101 67:P2102
+            66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127
+            73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   26    0  0x084E80 0x085068
+   27    0  0x06E5F2
+   28    0  0x06E486 0x06E50E
+   29    0  (no call found)
+   30   21  (no call found)
+            182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135
+            74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B
+            180:P060A
+   31    0  0x085F96 0x085FFC
+   32   28  0x085D9A
+            52:P0107 53:P0108 45:P0112 46:P0113 47:P0111 10:P0117 11:P0118 182:P2119 69:P2101 67:P2102
+            66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127
+            73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   33    0  0x08D912 0x08D982
+   34   27  0x08D5EE 0x08D720
+            45:P0112 46:P0113 10:P0117 11:P0118 12:P0125 5:P0500 182:P2119 69:P2101 67:P2102 66:P1160
+            63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128
+            71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   35    0  0x08FC1A 0x08FC8A
+   36   26  0x08FAEC
+            40:P0000 39:P0000 10:P0117 11:P0118 5:P0500 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109
+            8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138
+            181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   37    6  (no call found)
+            45:P0112 46:P0113 10:P0117 11:P0118 13:P0462 14:P0463
+   38    2  0x06EFE4 0x09F0BC
+            171:P0616 172:P0617
+   39   22  0x06F0CE 0x09F0BC
+            0:P0335 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223
+            76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F
+            179:P060B 180:P060A
+   40    0  (no call found)
+   41   23  (no call found)
+            0:P0335 1:P0336 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222
+            65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605
+            178:P062F 179:P060B 180:P060A
+   42   15  (no call found)
+            173:P2195 174:P2196 42:P0131 43:P0132 149:P015B 150:P015A 151:P014D 152:P014C 61:P0134
+            51:P0031 49:P0032 62:P0030 24:P0458 25:P0459 5:P0500
+   43   24  (no call found)
+            13:P0462 14:P0463 15:P0461 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123
+            64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604
+            82:P0605 178:P062F 179:P060B 180:P060A
+   44    0  (no call found)
+   45   30  (no call found)
+            52:P0107 53:P0108 59:P0068 45:P0112 46:P0113 47:P0111 13:P0462 14:P0463 5:P0500 182:P2119
+            69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122
+            75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   46   25  (no call found)
+            13:P0462 14:P0463 15:P0461 5:P0500 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122
+            9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606
+            2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   47    3  0x0710D2 0x071152
+            140:U0073 135:U0140 134:U0422
+   48   33  0x07132C 0x071564
+            52:P0107 53:P0108 59:P0068 45:P0112 46:P0113 47:P0111 13:P0462 14:P0463 5:P0500 140:U0073
+            135:U0140 134:U0422 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222
+            65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605
+            178:P062F 179:P060B 180:P060A
+   49   28  (no call found)
+            13:P0462 14:P0463 15:P0461 5:P0500 140:U0073 135:U0140 134:U0422 182:P2119 69:P2101 67:P2102
+            66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127
+            73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   50    0  (no call found)
+   51   36  (no call found)
+            52:P0107 53:P0108 59:P0068 45:P0112 46:P0113 47:P0111 10:P0117 11:P0118 12:P0125 13:P0462
+            14:P0463 15:P0461 3:P0102 4:P0103 60:P0101 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109
+            8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138
+            181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   52   23  (no call found)
+            171:P0616 172:P0617 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222
+            65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605
+            178:P062F 179:P060B 180:P060A
+   53    3  0x091246 0x09F0BC
+            140:U0073 139:U0122 138:U0416
+   54    0  (no call found)
+   55   25  (no call found)
+            52:P0107 53:P0108 59:P0068 5:P0500 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122
+            9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606
+            2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   56    0  0x07F58E 0x07F5EE
+   57    0  (no call found)
+   58    1  0x08D09E 0x08D1DE
+            5:P0500
+   59    5  0x080054
+            171:P0616 172:P0617 140:U0073 137:U0101 136:U0402
+   60    1  0x080054
+            5:P0500
+   61    0  0x06CD00
+   62    0  (no call found)
+   63   40   +0x0A7B32
+            18:P0506 19:P0507 52:P0107 53:P0108 59:P0068 10:P0117 11:P0118 12:P0125 0:P0335 1:P0336
+            5:P0500 16:P0851 17:P0852 81:P0340 80:P0345 187:P0341 186:P0346 185:P0366 184:P0391
+            182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135
+            74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B
+            180:P060A
+   64   53  0x08EA56 0x08EB70 0x08EDAA
+            40:P0000 39:P0000 45:P0112 46:P0113 47:P0111 10:P0117 11:P0118 12:P0125 0:P0335 1:P0336
+            5:P0500 3:P0102 4:P0103 60:P0101 103:P2009 105:P2008 104:P2012 106:P2011 94:P2004 95:P2006
+            96:P2005 97:P2007 99:P2016 100:P2017 101:P2021 102:P2022 81:P0340 80:P0345 187:P0341
+            186:P0346 185:P0366 184:P0391 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123
+            64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604
+            82:P0605 178:P062F 179:P060B 180:P060A
+   65    0  0x06BAE2 0x06BB52
+   66   39  0x06BC1A 0x06BDFE
+            18:P0506 19:P0507 52:P0107 53:P0108 59:P0068 10:P0117 11:P0118 12:P0125 0:P0335 1:P0336
+            3:P0102 4:P0103 81:P0340 80:P0345 187:P0341 186:P0346 185:P0366 184:P0391 182:P2119 69:P2101
+            67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123
+            72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   67    0  0x08DC3E
+   68   29  0x08DE94 0x08E020
+            103:P2009 105:P2008 104:P2012 106:P2011 99:P2016 100:P2017 101:P2021 102:P2022 182:P2119
+            69:P2101 67:P2102 66:P1160 63:P2109 8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122
+            75:P2123 72:P2127 73:P2128 71:P2138 181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   69    0  0x08E2AE
+   70    0  0x08DA52   = boost control (boost_control_trace.txt)
+   71    2  0x08DBC0   = boost control (boost_control_trace.txt)
+            55:P0245 56:P0246
+   72    0  0x0900D2 0x09021A
+   73    0  0x090408
+   74    0  0x07267E 0x0727F0   = cam-solenoid circuit monitors 0x072674 (item 144)
+   75   10  0x090966 0x090E8A   = cam target-following monitor 0x090930 (item 143) and the counters below
+            81:P0340 80:P0345 187:P0341 186:P0346 90:P2088 89:P2089 88:P2092 87:P2093 185:P0366
+            184:P0391
+   76    0  0x06EA58   = cam correlation monitor 0x06E7D8 (item 145)
+   77    0  (no call found)
+   78    0  (no call found)
+   79    0  (no call found)
+   80    6  (no call found)
+            79:P0365 78:P0390 86:P2090 85:P2091 84:P2094 83:P2095
+   81    0  (no call found)
+   82    0  (no call found)
+   83    0  0x0718C8
+   84    0  0x06CC48
+   85    0  (no call found)
+   86   26  (no call found)
+            45:P0112 46:P0113 10:P0117 11:P0118 12:P0125 182:P2119 69:P2101 67:P2102 66:P1160 63:P2109
+            8:P0122 9:P0123 64:P0222 65:P0223 76:P2135 74:P2122 75:P2123 72:P2127 73:P2128 71:P2138
+            181:P0606 2:P0604 82:P0605 178:P062F 179:P060B 180:P060A
+   87    0  (no call found)
+   88    0  (no call found)
+   89   10  (no call found)
+            45:P0112 46:P0113 10:P0117 11:P0118 12:P0125 0:P0335 1:P0336 81:P0340 187:P0341 185:P0366
+   90   10  (no call found)
+            45:P0112 46:P0113 10:P0117 11:P0118 12:P0125 0:P0335 1:P0336 80:P0345 186:P0346 184:P0391
+   91    0  0x09F0BC
+   92    6  0x06D27A
+            139:U0122 138:U0416 137:U0101 136:U0402 135:U0140 134:U0422
+   93    6  0x06D2DE
+            140:U0073 138:U0416 137:U0101 136:U0402 135:U0140 134:U0422
+   94    6  0x06D2DE
+            140:U0073 139:U0122 137:U0101 136:U0402 135:U0140 134:U0422
+   95    6  0x06D3A8
+            140:U0073 139:U0122 138:U0416 136:U0402 135:U0140 134:U0422
+   96    6  0x06D3A8
+            140:U0073 139:U0122 138:U0416 137:U0101 135:U0140 134:U0422
+   97    6  0x06D4C0
+            140:U0073 139:U0122 138:U0416 137:U0101 136:U0402 134:U0422
+   98    6  0x06D4C0
+            140:U0073 139:U0122 138:U0416 137:U0101 136:U0402 135:U0140
+   99    5  (no call found)
+            140:U0073 139:U0122 138:U0416 137:U0101 136:U0402
+  100    5  (no call found)
+            140:U0073 139:U0122 138:U0416 137:U0101 136:U0402
+  101    3  (no call found)
+            140:U0073 137:U0101 136:U0402
+  102    0  0x06CAFE 0x06CB98
+  103    0  0x06F29E 0x06F356
+  104    0  0x08827A 0x088350
+  105    0  0x0860B2
+  106    0  0x089286 0x08BDB8 +0x0A7B32
+  107    0  0x06D95C
+  108    0  0x02B334 0x07D1D0   = 0x02B334 (timing_sum_trace.txt) and 0x07D1D0
+  109    0  0x08CD78 0x08CE14
+  110    0  0x08CFBA
+
+RAM        array B  bytes [3836 + 2 * slot], kept      array C  bytes [ADAC + slot], volatile
+           [AC02] byte: passes with [91F9] == 1        [AC03] byte: length of the present run of them
+           [AC04] byte: runs that reached two passes
+           [30DC] / [310C] kept pairs: numerators      [30E0] / [3110] kept pairs: denominators
+           [AC1A] / [AC36] words: ratio * 8192         [AC1C] [AC1D] / [AC38] [AC39] bytes: counted already
+ROM        0x0AA3E4 pointer table (111 * 8 bytes, +4 = n + 1)      0x0A9D78 .. 0x0AA3E3 the lists
+           0x09A834 DTC records (195 * 20 bytes)       0x0C474A calibration byte, 0
+           0x0982F4 / 0x098354 the cam records of 0x090930 (+12 ratio word, +32 numerator, +36 denominator)
+           0x09833C / 0x09839C pointers to the two once-bytes of each cam       0x0910C0 f32 1 / 8192
+
+==== THE LIST: 0x0582D2 (7 instructions), 0x0A6728 (13), 0x0A6742 (61) ====
+CONTRACT   0x0582D2(n) = signed byte of 0x0A6728(n).
+           0x0A6728(n) = 1 if byte [0C474A] != 0, else 0x0A6742(n).
+           0x0A6742(n): L = long *(0x0AA3E4 + 8 n);  for i = 0, 1, ..: k = byte L[i];  k >= 195: return 1;
+                        slot = byte *(0x09A836 + 20 k), mask = byte *(0x09A837 + 20 k);
+                        (signed byte [3836 + 2 * slot]) & mask > 0: return 0
+EVIDENCE   emulated: pass B -- for each of the 111 monitors: all clear; each listed record alone; every other
+           bit set; the calibration byte set (on a copy of the bin); then 3,000 random states through the three
+           entries.  Pass A: every list ends with 0xC3, no two overlap, no two records share a status bit.
+LISTING
+; function 0x0582D2..0x0582E0  7 instructions  rom AE5L600L 20g rev 20.19c.bin
+0582D2: 4F22  sts.l pr,@-r15
+0582D4: D29C  mov.l @(0x058548),r2          ; = 0x000A6728 ROM
+0582D6: 420B  jsr @r2                       ; -> 0x0A6728 | r4 = the monitor number, passed on untouched
+0582D8: 0009  nop
+0582DA: 4F26  lds.l @r15+,pr
+0582DC: 000B  rts
+0582DE: 600E  exts.b r0,r0                  ; [slot] r0 = the answer as a signed byte
+;   pool 0x058548: .long 0x000A6728  ROM
+; function 0x0A6728..0x0A6742  13 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A6728: 4F22  sts.l pr,@-r15
+0A672A: D624  mov.l @(0x0A67BC),r6          ; = 0x000C474A CAL
+0A672C: 6260  mov.b @r6,r2                  ; r2 = calibration byte [0C474A] (0 in stock, 20.19c, 20.19e)
+0A672E: 2228  tst r2,r2
+0A6730: 8901  bt 0x0A6736                   ; T=1 (byte == 0) -> consult the list
+0A6732: A003  bra 0x0A673C
+0A6734: E201  mov #1,r2                     ; [slot] byte != 0: answer 1 for every monitor.  Not executed as shipped
+0A6736: B004  bsr 0x0A6742                  ; r0 = 0x0A6742(monitor)
+0A6738: 0009  nop
+0A673A: 620E  exts.b r0,r2
+0A673C: 4F26  lds.l @r15+,pr
+0A673E: 000B  rts
+0A6740: 6023  mov r2,r0                     ; [slot] return it
+;   pool 0x0A67BC: .long 0x000C474A  CAL
+; function 0x0A6742..0x0A67BC  61 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A6742: 2FB6  mov.l r11,@-r15
+0A6744: 2FC6  mov.l r12,@-r15
+0A6746: 2FD6  mov.l r13,@-r15
+0A6748: 2FE6  mov.l r14,@-r15
+0A674A: DD1D  mov.l @(0x0A67C0),r13         ; = 0x000AA3E4 ROM | r13 = the pointer table: 8 bytes a monitor, +0 its list
+0A674C: E701  mov #1,r7                     ; r7 = 1: the answer unless a record of the list is flagged
+0A674E: E100  mov #0,r1                     ; r1 = 0: position in the list
+0A6750: 4408  shll2 r4
+0A6752: 4400  shll r4                       ; r4 = 8 * monitor
+0A6754: 6C43  mov r4,r12
+0A6756: EBC3  mov #-61,r11                  ; r11 = 195 after the extu.b in the slot: the record count, and the list terminator
+0A6758: A023  bra 0x0A67A2
+0A675A: 6BBC  extu.b r11,r11
+0A675C: DE19  mov.l @(0x0A67C4),r14         ; = 0xFFFF3836 RAM | r14 = array B, the kept DTC status bytes
+0A675E: D41A  mov.l @(0x0A67C8),r4          ; = 0x0009A834 ROM | r4 = the DTC record table, 20 bytes a record
+0A6760: 60C3  mov r12,r0
+0A6762: 02DE  mov.l @(r0,r13),r2            ; r2 = the list of this monitor
+0A6764: 6013  mov r1,r0
+0A6766: 062C  mov.b @(r0,r2),r6             ; r6 = record number k = list[r1]
+0A6768: 666C  extu.b r6,r6
+0A676A: 6063  mov r6,r0
+0A676C: 4008  shll2 r0
+0A676E: 306C  add r6,r0
+0A6770: 4008  shll2 r0                      ; r0 = 20 * k
+0A6772: 6543  mov r4,r5
+0A6774: 7502  add #2,r5
+0A6776: 065C  mov.b @(r0,r5),r6             ; r6 = byte (table + 2 + 20 k): the slot of record k
+0A6778: 606C  extu.b r6,r0
+0A677A: 4000  shll r0
+0A677C: 05EC  mov.b @(r0,r14),r5            ; r5 = byte [3836 + 2 * slot], sign-extended
+0A677E: 60C3  mov r12,r0
+0A6780: 02DE  mov.l @(r0,r13),r2
+0A6782: 6013  mov r1,r0
+0A6784: 062C  mov.b @(r0,r2),r6
+0A6786: 666C  extu.b r6,r6
+0A6788: 6063  mov r6,r0
+0A678A: 4008  shll2 r0
+0A678C: 306C  add r6,r0
+0A678E: 4008  shll2 r0
+0A6790: 7403  add #3,r4
+0A6792: 064C  mov.b @(r0,r4),r6             ; r6 = byte (table + 3 + 20 k): the mask of record k
+0A6794: 666C  extu.b r6,r6
+0A6796: 2569  and r6,r5                     ; r5 = status byte & mask (0 .. 255: the mask is zero-extended)
+0A6798: 4515  cmp/pl r5                     ; T = the bit is set
+0A679A: 8B01  bf 0x0A67A0                   ; T=0 -> next record
+0A679C: A008  bra 0x0A67B0
+0A679E: E700  mov #0,r7                     ; [slot] flagged: answer 0, leave the loop
+0A67A0: 7101  add #1,r1
+0A67A2: 60C3  mov r12,r0
+0A67A4: 02DE  mov.l @(r0,r13),r2
+0A67A6: 6013  mov r1,r0
+0A67A8: 062C  mov.b @(r0,r2),r6             ; r6 = list[r1]
+0A67AA: 666C  extu.b r6,r6
+0A67AC: 36B3  cmp/ge r11,r6                 ; T = (list[r1] >= 195): the end of the list
+0A67AE: 8BD5  bf 0x0A675C                   ; T=0 -> test this record
+0A67B0: 6073  mov r7,r0                     ; r0 = the answer
+0A67B2: 6EF6  mov.l @r15+,r14
+0A67B4: 6DF6  mov.l @r15+,r13
+0A67B6: 6CF6  mov.l @r15+,r12
+0A67B8: 000B  rts
+0A67BA: 6BF6  mov.l @r15+,r11
+;   pool 0x0A67C0: .long 0x000AA3E4  ROM
+;   pool 0x0A67C4: .long 0xFFFF3836  RAM
+;   pool 0x0A67C8: .long 0x0009A834  ROM
+
+==== THE SECOND ENTRY: 0x090942 (16 instructions) ====
+CONTRACT   0x0582AC() != 0 (byte [36F4] is 0xFF or 0xA5; listed in revlim_freeze_gate_trace.txt): return.
+           else 0x0910D4(); 0x090E8A(); tail 0x090F92.
+EVIDENCE   emulated: pass C (2,500 random states), pass D (the scenario).
+LISTING
+; function 0x090942..0x090962  16 instructions  rom AE5L600L 20g rev 20.19c.bin
+090942: 4F22  sts.l pr,@-r15
+090944: D258  mov.l @(0x090AA8),r2          ; = 0x000582AC ROM
+090946: 420B  jsr @r2                       ; -> 0x0582AC | r0 = 0 normally, 1 when byte [36F4] is 0xFF, 2 when it is 0xA5
+090948: 0009  nop
+09094A: 620C  extu.b r0,r2
+09094C: 2228  tst r2,r2
+09094E: 8B05  bf 0x09095C                   ; T=0 (one of the two modes) -> return, nothing counted
+090950: B3C0  bsr 0x0910D4                  ; the feedback-active counters [AC02..AC04]
+090952: 0009  nop
+090954: B299  bsr 0x090E8A                  ; numerators and denominators, both cams
+090956: 0009  nop
+090958: A31B  bra 0x090F92                  ; tail: the two ratio words
+09095A: 4F26  lds.l @r15+,pr
+09095C: 4F26  lds.l @r15+,pr
+09095E: 000B  rts
+090960: 0009  nop
+;   pool 0x090AA8: .long 0x000582AC  ROM
+
+==== THE FEEDBACK-ACTIVE COUNTERS: 0x0910D4 (35 instructions) ====
+CONTRACT   if byte [AC03] == 2:  [AC04] += 1 (saturating at 255)
+           if byte [91F9] == 1:  [AC02] += 1;  [AC03] += 1 (both saturating)      else:  [AC03] = 0
+           So [AC04] counts a run on the pass after it reached two, whether or not it goes on.
+EVIDENCE   emulated: pass C; pass D (10 passes give 10 / 10 / 1; the runs 1 1 0 1 1 0 give [AC04] = 2 on the
+           sixth pass).
+LISTING
+; function 0x0910D4..0x09111A  35 instructions  rom AE5L600L 20g rev 20.19c.bin
+0910D4: 2FD6  mov.l r13,@-r15
+0910D6: 2FE6  mov.l r14,@-r15
+0910D8: 4F22  sts.l pr,@-r15
+0910DA: D64C  mov.l @(0x09120C),r6          ; = 0xFFFF91F9 RAM
+0910DC: 6E60  mov.b @r6,r14                 ; r14 = byte [91F9]: cam feedback active (avcs_follow_monitor_trace.txt)
+0910DE: DD4C  mov.l @(0x091210),r13         ; = 0xFFFFAC02 RAM
+0910E0: 84D1  mov.b @(1,r13),r0             ; r0 = byte [AC03]: the length of the present run of active passes
+0910E2: 8802  cmp/eq #2,r0
+0910E4: 8B05  bf 0x0910F2                   ; T=0 (not exactly 2) -> skip
+0910E6: D24B  mov.l @(0x091214),r2          ; = 0x000BE53C ROM
+0910E8: 84D2  mov.b @(2,r13),r0
+0910EA: 640C  extu.b r0,r4
+0910EC: 420B  jsr @r2                       ; -> 0x0BE53C
+0910EE: E501  mov #1,r5
+0910F0: 80D2  mov.b r0,@(2,r13)             ; [AC04] += 1 (saturating): a run that reached two, counted a pass later
+0910F2: 60EC  extu.b r14,r0
+0910F4: 8801  cmp/eq #1,r0
+0910F6: 8F0B  bf/s 0x091110                 ; T=0 ([91F9] != 1) -> [AC03] = 0 (r0 from the slot)
+0910F8: E000  mov #0,r0
+0910FA: D646  mov.l @(0x091214),r6          ; = 0x000BE53C ROM
+0910FC: E501  mov #1,r5
+0910FE: 62D0  mov.b @r13,r2
+091100: 460B  jsr @r6                       ; -> 0x0BE53C
+091102: 642C  extu.b r2,r4
+091104: 2D00  mov.b r0,@r13                 ; [AC02] += 1, saturating: all active passes
+091106: 84D1  mov.b @(1,r13),r0
+091108: 640C  extu.b r0,r4
+09110A: D642  mov.l @(0x091214),r6          ; = 0x000BE53C ROM
+09110C: 460B  jsr @r6                       ; -> 0x0BE53C | r0 = [AC03] + 1, saturating
+09110E: E501  mov #1,r5
+091110: 80D1  mov.b r0,@(1,r13)             ; [AC03] = r0
+091112: 4F26  lds.l @r15+,pr
+091114: 6EF6  mov.l @r15+,r14
+091116: 000B  rts
+091118: 6DF6  mov.l @r15+,r13
+;   pool 0x09120C: .long 0xFFFF91F9  RAM
+;   pool 0x091210: .long 0xFFFFAC02  RAM
+;   pool 0x091214: .long 0x000BE53C  ROM
+
+==== NUMERATOR AND DENOMINATOR: 0x090E8A (52 instructions), 0x090EF2 (80) ====
+CONTRACT   0x090E8A: en = 0x0582D2(75);  per cam b, DTC record 20 + b:
+               awaited = ((signed byte [ADAC + slot]) & mask > 0)     slot 12, mask 0x04 / 0x08
+               0x090EF2(cam record, en, awaited, once-byte pointers)     (cam 1 by falling into it)
+           0x090EF2(rec, en, awaited, once):  num = word *(rec + 32);  den = word *(rec + 36)
+               if en == 1:
+                   if awaited == 0 and byte [A5A3] == 0 and byte *once[0] == 0:  num += 1 (sat.);  *once[0] = 1
+                   if byte [A59D] == 1 and ([AC02] > 10 or [AC04] >= 2) and byte *once[1] == 0:
+                                                                                 den += 1 (sat.);  *once[1] = 1
+               *(rec + 32) = num : ~num;   *(rec + 36) = den : ~den       (always rewritten)
+           The two comparisons are unsigned on sign-extended bytes, so a count of 128 and above also passes.
+           0x0910D4 runs before this in the same pass: the denominator counts on the eleventh active pass.
+EVIDENCE   emulated: pass C (random states; 0x090EF2 alone with every argument value; 216 targeted states over
+           both limits), pass D.
+LISTING
+; function 0x090E8A..0x090EF2  52 instructions  rom AE5L600L 20g rev 20.19c.bin
+; has no terminator on its last path: execution FALLS INTO 0x090EF2 (next census entry)
+090E8A: 2FD6  mov.l r13,@-r15
+090E8C: 2FE6  mov.l r14,@-r15
+090E8E: 4F22  sts.l pr,@-r15
+090E90: 7FFC  add #-4,r15
+090E92: D27D  mov.l @(0x091088),r2          ; = 0x000582D2 ROM
+090E94: 420B  jsr @r2                       ; -> 0x0582D2 | r0 = the list answer for monitor 75 (the monitor of 0x090930)
+090E96: E44B  mov #75,r4
+090E98: 610E  exts.b r0,r1
+090E9A: 2F10  mov.b r1,@r15                 ; kept on the stack for the second cam
+090E9C: DD7B  mov.l @(0x09108C),r13         ; = 0xFFFFADAC RAM | r13 = array C, volatile bytes [ADAC + slot]: either report of a record clears its bit
+090E9E: DE7C  mov.l @(0x091090),r14         ; = 0x0009A834 ROM
+090EA0: 92AA  mov.w @(0x090FF8),r2          ; = 0x0192 (402) | r2 = 402 = 20 * 20 + 2: the slot field of DTC record 20 (P0011)
+090EA2: 6023  mov r2,r0
+090EA4: 06EC  mov.b @(r0,r14),r6
+090EA6: 606C  extu.b r6,r0
+090EA8: 05DC  mov.b @(r0,r13),r5            ; r5 = byte [ADAC + slot of record 20]
+090EAA: 7201  add #1,r2
+090EAC: 6023  mov r2,r0
+090EAE: 06EC  mov.b @(r0,r14),r6
+090EB0: 666C  extu.b r6,r6
+090EB2: 2569  and r6,r5                     ; r5 &= the mask of record 20
+090EB4: 4515  cmp/pl r5
+090EB6: 8F01  bf/s 0x090EBC                 ; r6 (below) = 1 while the bit is still set: no verdict reported yet
+090EB8: E200  mov #0,r2
+090EBA: E201  mov #1,r2
+090EBC: D775  mov.l @(0x091094),r7          ; = 0x0009833C ROM
+090EBE: 6623  mov r2,r6
+090EC0: D475  mov.l @(0x091098),r4          ; = 0x000982F4 ROM
+090EC2: B016  bsr 0x090EF2                  ; 0x090EF2(cam 0 record 0x0982F4, list answer, awaited, once-bytes 0x09833C)
+090EC4: 6513  mov r1,r5
+090EC6: 9598  mov.w @(0x090FFA),r5          ; = 0x01A6 (422) | r5 = 422 = 21 * 20 + 2: DTC record 21 (P0021)
+090EC8: 6053  mov r5,r0
+090ECA: 02EC  mov.b @(r0,r14),r2
+090ECC: 602C  extu.b r2,r0
+090ECE: 06DC  mov.b @(r0,r13),r6
+090ED0: 7501  add #1,r5
+090ED2: 6053  mov r5,r0
+090ED4: 02EC  mov.b @(r0,r14),r2
+090ED6: 622C  extu.b r2,r2
+090ED8: 2629  and r2,r6
+090EDA: 4615  cmp/pl r6
+090EDC: 8F01  bf/s 0x090EE2
+090EDE: E200  mov #0,r2
+090EE0: E201  mov #1,r2
+090EE2: D76E  mov.l @(0x09109C),r7          ; = 0x0009839C ROM
+090EE4: 6623  mov r2,r6
+090EE6: D46E  mov.l @(0x0910A0),r4          ; = 0x00098354 ROM
+090EE8: 65F0  mov.b @r15,r5                 ; r5 = the list answer; falls into 0x090EF2 for cam 1 (0x098354, 0x09839C)
+090EEA: 7F04  add #4,r15
+090EEC: 4F26  lds.l @r15+,pr
+090EEE: 6EF6  mov.l @r15+,r14
+090EF0: 6DF6  mov.l @r15+,r13
+;   pool 0x090FF8: .long 0x019201A6  const
+;   pool 0x091088: .long 0x000582D2  ROM
+;   pool 0x09108C: .long 0xFFFFADAC  RAM
+;   pool 0x091090: .long 0x0009A834  ROM
+;   pool 0x091094: .long 0x0009833C  ROM
+;   pool 0x091098: .long 0x000982F4  ROM
+;   pool 0x09109C: .long 0x0009839C  ROM
+;   pool 0x0910A0: .long 0x00098354  ROM
+; function 0x090EF2..0x090F92  80 instructions  rom AE5L600L 20g rev 20.19c.bin
+; also entered by FALL-THROUGH from 0x090EF0 (the function above has no terminator); register values below assume a call
+090EF2: 2FC6  mov.l r12,@-r15
+090EF4: 2FD6  mov.l r13,@-r15
+090EF6: 2FE6  mov.l r14,@-r15
+090EF8: 4F22  sts.l pr,@-r15
+090EFA: 7FF8  add #-8,r15
+090EFC: 6C73  mov r7,r12
+090EFE: 6E43  mov r4,r14
+090F00: 646C  extu.b r6,r4
+090F02: D668  mov.l @(0x0910A4),r6          ; = 0xFFFFA59D RAM
+090F04: 6D60  mov.b @r6,r13                 ; r13 = byte [A59D]
+090F06: D668  mov.l @(0x0910A8),r6          ; = 0xFFFFA5A3 RAM
+090F08: 6760  mov.b @r6,r7                  ; r7 = byte [A5A3]
+090F0A: 52E8  mov.l @(32,r14),r2
+090F0C: 6121  mov.w @r2,r1                  ; r1 = numerator word, *(rec + 32) -> [30DC] / [310C]
+090F0E: 2F11  mov.w r1,@r15
+090F10: 52E9  mov.l @(36,r14),r2
+090F12: 6021  mov.w @r2,r0                  ; r0 = denominator word, *(rec + 36) -> [30E0] / [3110]
+090F14: 81F2  mov.w r0,@(4,r15)
+090F16: 605E  exts.b r5,r0
+090F18: 8801  cmp/eq #1,r0
+090F1A: 8B28  bf 0x090F6E                   ; T=0 (list answer != 1) -> store both unchanged
+090F1C: 2448  tst r4,r4
+090F1E: 8B0D  bf 0x090F3C                   ; T=0 (a verdict is still awaited) -> no numerator count
+090F20: 2778  tst r7,r7
+090F22: 8B0B  bf 0x090F3C                   ; T=0 ([A5A3] != 0) -> no numerator count
+090F24: 62C2  mov.l @r12,r2
+090F26: 6520  mov.b @r2,r5
+090F28: 2558  tst r5,r5
+090F2A: 8B07  bf 0x090F3C                   ; T=0 (already counted: once-byte *(r12) != 0) -> skip
+090F2C: D247  mov.l @(0x09104C),r2          ; = 0x000BE554 ROM
+090F2E: 641D  extu.w r1,r4
+090F30: 420B  jsr @r2                       ; -> 0x0BE554
+090F32: E501  mov #1,r5
+090F34: 2F01  mov.w r0,@r15                 ; numerator += 1, saturating at 0xFFFF
+090F36: 62C2  mov.l @r12,r2
+090F38: E501  mov #1,r5
+090F3A: 2250  mov.b r5,@r2                  ; once-byte [AC1C] / [AC38] = 1
+090F3C: 60DC  extu.b r13,r0
+090F3E: 8801  cmp/eq #1,r0
+090F40: 8B15  bf 0x090F6E                   ; T=0 ([A59D] != 1) -> no denominator count
+090F42: D45A  mov.l @(0x0910AC),r4          ; = 0xFFFFAC02 RAM
+090F44: 6240  mov.b @r4,r2
+090F46: E50A  mov #10,r5
+090F48: 3256  cmp/hi r5,r2                  ; T = ([AC02] > 10), unsigned on the sign-extended byte
+090F4A: 8903  bt 0x090F54
+090F4C: 8442  mov.b @(2,r4),r0
+090F4E: E502  mov #2,r5
+090F50: 3052  cmp/hs r5,r0                  ; T = ([AC04] >= 2), likewise
+090F52: 8B0C  bf 0x090F6E                   ; T=0 (neither) -> no denominator count
+090F54: 55C1  mov.l @(4,r12),r5
+090F56: 6250  mov.b @r5,r2
+090F58: 2228  tst r2,r2
+090F5A: 8B08  bf 0x090F6E                   ; T=0 (already counted: once-byte *(r12 + 4) != 0) -> skip
+090F5C: D23B  mov.l @(0x09104C),r2          ; = 0x000BE554 ROM
+090F5E: 85F2  mov.w @(4,r15),r0
+090F60: 640D  extu.w r0,r4
+090F62: 420B  jsr @r2                       ; -> 0x0BE554
+090F64: E501  mov #1,r5
+090F66: 81F2  mov.w r0,@(4,r15)             ; denominator += 1, saturating
+090F68: 52C1  mov.l @(4,r12),r2
+090F6A: E501  mov #1,r5
+090F6C: 2250  mov.b r5,@r2                  ; once-byte [AC1D] / [AC39] = 1
+090F6E: D750  mov.l @(0x0910B0),r7          ; = 0x000BE9B0 ROM
+090F70: 61F1  mov.w @r15,r1
+090F72: 470B  jsr @r7                       ; -> 0x0BE9B0
+090F74: 641D  extu.w r1,r4
+090F76: 52E8  mov.l @(32,r14),r2
+090F78: 2202  mov.l r0,@r2                  ; numerator stored as a value:~value long
+090F7A: 85F2  mov.w @(4,r15),r0
+090F7C: D74C  mov.l @(0x0910B0),r7          ; = 0x000BE9B0 ROM
+090F7E: 470B  jsr @r7                       ; -> 0x0BE9B0
+090F80: 640D  extu.w r0,r4
+090F82: 52E9  mov.l @(36,r14),r2
+090F84: 2202  mov.l r0,@r2                  ; denominator likewise
+090F86: 7F08  add #8,r15
+090F88: 4F26  lds.l @r15+,pr
+090F8A: 6EF6  mov.l @r15+,r14
+090F8C: 6DF6  mov.l @r15+,r13
+090F8E: 000B  rts
+090F90: 6CF6  mov.l @r15+,r12
+;   pool 0x09104C: .long 0x000BE554  ROM
+;   pool 0x0910A4: .long 0xFFFFA59D  RAM
+;   pool 0x0910A8: .long 0xFFFFA5A3  RAM
+;   pool 0x0910AC: .long 0xFFFFAC02  RAM
+;   pool 0x0910B0: .long 0x000BE9B0  ROM
+
+==== THE RATIO WORD: 0x090F92 (6 instructions), 0x090F9E (45) ====
+CONTRACT   0x090F92: 0x090F9E(0x0982F4), then falls into 0x090F9E(0x098354).
+           0x090F9E(rec): den == 0: word *(rec + 12) = 0xFFFF
+                          else: word *(rec + 12) = 0x0BE5D8(float(num) / float(den), scale 1 / 8192, offset 0)
+                                = the quotient * 8192, rounded, clamped to 0 .. 65535  (1.0 -> 8192, 2 / 3 -> 5461)
+EVIDENCE   emulated: pass C (random numerators and denominators), pass D.
+LISTING
+; function 0x090F92..0x090F9E  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+; has no terminator on its last path: execution FALLS INTO 0x090F9E (next census entry)
+090F92: 4F22  sts.l pr,@-r15
+090F94: D440  mov.l @(0x091098),r4          ; = 0x000982F4 ROM
+090F96: B002  bsr 0x090F9E                  ; cam 0, record 0x0982F4
+090F98: 0009  nop
+090F9A: D441  mov.l @(0x0910A0),r4          ; = 0x00098354 ROM | cam 1, record 0x098354: falls into 0x090F9E
+090F9C: 4F26  lds.l @r15+,pr
+;   pool 0x091098: .long 0x000982F4  ROM
+;   pool 0x0910A0: .long 0x00098354  ROM
+; function 0x090F9E..0x090FF8  45 instructions  rom AE5L600L 20g rev 20.19c.bin
+; also entered by FALL-THROUGH from 0x090F9C (the function above has no terminator); register values below assume a call
+090F9E: 2FE6  mov.l r14,@-r15
+090FA0: 4F22  sts.l pr,@-r15
+090FA2: FFEB  fmov.s fr14,@-r15
+090FA4: 7FFC  add #-4,r15
+090FA6: 6E43  mov r4,r14
+090FA8: 5248  mov.l @(32,r4),r2
+090FAA: 6421  mov.w @r2,r4                  ; r4 = numerator word
+090FAC: 56E9  mov.l @(36,r14),r6
+090FAE: 6261  mov.w @r6,r2                  ; r2 = denominator word
+090FB0: 2228  tst r2,r2
+090FB2: 8F04  bf/s 0x090FBE                 ; T=0 (denominator != 0) -> compute
+090FB4: 2F21  mov.w r2,@r15
+090FB6: 52E3  mov.l @(12,r14),r2
+090FB8: E6FF  mov #-1,r6
+090FBA: A018  bra 0x090FEE
+090FBC: 2261  mov.w r6,@r2                  ; [slot] denominator 0: ratio word *(rec + 12) = 0xFFFF
+090FBE: D63D  mov.l @(0x0910B4),r6          ; = 0x000BE598 ROM
+090FC0: 644D  extu.w r4,r4
+090FC2: F58D  fldi0 fr5
+090FC4: 460B  jsr @r6                       ; -> 0x0BE598
+090FC6: F49D  fldi1 fr4
+090FC8: FE0C  fmov fr0,fr14                 ; fr14 = numerator as a float (scale 1.0, offset 0.0)
+090FCA: 62F1  mov.w @r15,r2
+090FCC: 642D  extu.w r2,r4
+090FCE: D639  mov.l @(0x0910B4),r6          ; = 0x000BE598 ROM
+090FD0: F58D  fldi0 fr5
+090FD2: 460B  jsr @r6                       ; -> 0x0BE598
+090FD4: F49D  fldi1 fr4
+090FD6: F50C  fmov fr0,fr5                  ; fr5 = denominator as a float
+090FD8: D237  mov.l @(0x0910B8),r2          ; = 0x000BE628 ROM
+090FDA: 420B  jsr @r2                       ; -> 0x0BE628 | fr0 = numerator / denominator (0x0BE628)
+090FDC: F4EC  fmov fr14,fr4
+090FDE: F40C  fmov fr0,fr4
+090FE0: D236  mov.l @(0x0910BC),r2          ; = 0x000BE5D8 ROM
+090FE2: F68D  fldi0 fr6
+090FE4: C736  mova @(0x0910C0),r0           ; -> 0x0910C0: long 0x39000000 f32 0.0001220703
+090FE6: 420B  jsr @r2                       ; -> 0x0BE5D8 | r0 = quotient * 8192, rounded, clamped to 0 .. 65535
+090FE8: F508  fmov.s @r0,fr5
+090FEA: 52E3  mov.l @(12,r14),r2
+090FEC: 2201  mov.w r0,@r2                  ; ratio word [AC1A] / [AC36] = r0
+090FEE: 7F04  add #4,r15
+090FF0: FEF9  fmov.s @r15+,fr14
+090FF2: 4F26  lds.l @r15+,pr
+090FF4: 000B  rts
+090FF6: 6EF6  mov.l @r15+,r14
+;   pool 0x0910B4: .long 0x000BE598  ROM
+;   pool 0x0910B8: .long 0x000BE628  ROM
+;   pool 0x0910BC: .long 0x000BE5D8  ROM
+
+==== THE THIRD ENTRY: 0x090962 (2 instructions), 0x090FFC (6), 0x091008 (41) ====
+CONTRACT   0x090962: branch to 0x090FFC.     0x090FFC: 0x091008(0x0982F4), then falls into 0x091008(0x098354).
+           0x091008(rec): num = word *(rec + 32);  den = word *(rec + 36)
+                          if den == 0xFFFF or num == 0xFFFF:  den >>= 1;  num >>= 1
+                          *(rec + 36) = den : ~den;   *(rec + 32) = num : ~num      (always rewritten)
+EVIDENCE   emulated: pass C (random states through 0x090962; 72 targeted pairs through 0x091008).
+LISTING
+; function 0x090962..0x090966  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+090962: A34B  bra 0x090FFC                  ; the third entry: straight to 0x090FFC
+090964: 0009  nop
+; function 0x090FFC..0x091008  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+; has no terminator on its last path: execution FALLS INTO 0x091008 (next census entry)
+090FFC: 4F22  sts.l pr,@-r15
+090FFE: D426  mov.l @(0x091098),r4          ; = 0x000982F4 ROM
+091000: B002  bsr 0x091008                  ; cam 0, record 0x0982F4
+091002: 0009  nop
+091004: D426  mov.l @(0x0910A0),r4          ; = 0x00098354 ROM | cam 1, record 0x098354: falls into 0x091008
+091006: 4F26  lds.l @r15+,pr
+;   pool 0x091098: .long 0x000982F4  ROM
+;   pool 0x0910A0: .long 0x00098354  ROM
+; function 0x091008..0x0910D4  41 instructions  rom AE5L600L 20g rev 20.19c.bin
+; also entered by FALL-THROUGH from 0x091006 (the function above has no terminator); register values below assume a call
+091008: 2FE6  mov.l r14,@-r15
+09100A: 4F22  sts.l pr,@-r15
+09100C: 7FFC  add #-4,r15
+09100E: 6E43  mov r4,r14
+091010: 5249  mov.l @(36,r4),r2
+091012: 6421  mov.w @r2,r4                  ; r4 = denominator word
+091014: 52E8  mov.l @(32,r14),r2
+091016: 6221  mov.w @r2,r2                  ; r2 = numerator word
+091018: 664D  extu.w r4,r6
+09101A: E5FF  mov #-1,r5
+09101C: 655D  extu.w r5,r5
+09101E: 3650  cmp/eq r5,r6
+091020: 8D05  bt/s 0x09102E                 ; T=1 (denominator == 0xFFFF) -> halve both
+091022: 2F21  mov.w r2,@r15
+091024: 662D  extu.w r2,r6
+091026: E5FF  mov #-1,r5
+091028: 655D  extu.w r5,r5
+09102A: 3650  cmp/eq r5,r6
+09102C: 8B04  bf 0x091038                   ; T=0 (numerator != 0xFFFF either) -> store both as they are
+09102E: 644D  extu.w r4,r4
+091030: 4401  shlr r4                       ; denominator >> 1
+091032: 622D  extu.w r2,r2
+091034: 4201  shlr r2                       ; numerator >> 1
+091036: 2F21  mov.w r2,@r15
+091038: D11D  mov.l @(0x0910B0),r1          ; = 0x000BE9B0 ROM
+09103A: 410B  jsr @r1                       ; -> 0x0BE9B0
+09103C: 644D  extu.w r4,r4
+09103E: 56E9  mov.l @(36,r14),r6
+091040: 2602  mov.l r0,@r6                  ; denominator stored as a value:~value long
+091042: 62F1  mov.w @r15,r2
+091044: D11A  mov.l @(0x0910B0),r1          ; = 0x000BE9B0 ROM
+091046: A03D  bra 0x0910C4
+091048: 642D  extu.w r2,r4
+;   pool 0x09104A: .word 0x0000
+;   pool 0x09104C: .long 0x000BE554  ROM
+;   pool 0x09104E: .word 0xE554
+;   pool 0x091050: .long 0x0009ED90  ROM
+;   pool 0x091052: .word 0xED90
+;   pool 0x091054: .long 0x0009EDEC  ROM
+;   pool 0x091056: .word 0xEDEC
+;   pool 0x091058: .long 0x000582AC  ROM
+;   pool 0x09105A: .word 0x82AC
+;   pool 0x09105C: .long 0x000C49C2  CAL
+;   pool 0x09105E: .word 0x49C2
+;   pool 0x091060: .long 0xFFFFAC00  RAM
+;   pool 0x091062: .word 0xAC00
+;   pool 0x091064: .long 0x000C54D8  CAL
+;   pool 0x091066: .word 0x54D8
+;   pool 0x091068: .long 0x000C54DC  CAL
+;   pool 0x09106A: .word 0x54DC
+;   pool 0x09106C: .long 0x000C54E0  CAL
+;   pool 0x09106E: .word 0x54E0
+;   pool 0x091070: .long 0x000C54E4  CAL
+;   pool 0x091072: .word 0x54E4
+;   pool 0x091074: .long 0x000C49C4  CAL
+;   pool 0x091076: .word 0x49C4
+;   pool 0x091078: .long 0x000C54E8  CAL
+;   pool 0x09107A: .word 0x54E8
+;   pool 0x09107C: .long 0x000C54EC  CAL
+;   pool 0x09107E: .word 0x54EC
+;   pool 0x091080: .long 0x000C54F0  CAL
+;   pool 0x091082: .word 0x54F0
+;   pool 0x091084: .long 0x000C54F4  CAL
+;   pool 0x091086: .word 0x54F4
+;   pool 0x091088: .long 0x000582D2  ROM
+;   pool 0x09108A: .word 0x82D2
+;   pool 0x09108C: .long 0xFFFFADAC  RAM
+;   pool 0x09108E: .word 0xADAC
+;   pool 0x091090: .long 0x0009A834  ROM
+;   pool 0x091092: .word 0xA834
+;   pool 0x091094: .long 0x0009833C  ROM
+;   pool 0x091096: .word 0x833C
+;   pool 0x091098: .long 0x000982F4  ROM
+;   pool 0x09109A: .word 0x82F4
+;   pool 0x09109C: .long 0x0009839C  ROM
+;   pool 0x09109E: .word 0x839C
+;   pool 0x0910A0: .long 0x00098354  ROM
+;   pool 0x0910A2: .word 0x8354
+;   pool 0x0910A4: .long 0xFFFFA59D  RAM
+;   pool 0x0910A6: .word 0xA59D
+;   pool 0x0910A8: .long 0xFFFFA5A3  RAM
+;   pool 0x0910AA: .word 0xA5A3
+;   pool 0x0910AC: .long 0xFFFFAC02  RAM
+;   pool 0x0910AE: .word 0xAC02
+;   pool 0x0910B0: .long 0x000BE9B0  ROM
+;   pool 0x0910B2: .word 0xE9B0
+;   pool 0x0910B4: .long 0x000BE598  ROM
+;   pool 0x0910B6: .word 0xE598
+;   pool 0x0910B8: .long 0x000BE628  ROM
+;   pool 0x0910BA: .word 0xE628
+;   pool 0x0910BC: .long 0x000BE5D8  ROM
+;   pool 0x0910BE: .word 0xE5D8
+;   pool 0x0910C0: .long 0x39000000  const f32 0.0001220703
+;   pool 0x0910C2: .word 0x0000
+0910C4: 410B  jsr @r1                       ; -> 0x0BE9B0
+0910C6: 0009  nop
+0910C8: 52E8  mov.l @(32,r14),r2
+0910CA: 2202  mov.l r0,@r2                  ; numerator likewise
+0910CC: 7F04  add #4,r15
+0910CE: 4F26  lds.l @r15+,pr
+0910D0: 000B  rts
+0910D2: 6EF6  mov.l @r15+,r14
+
+==== WHO SETS ARRAY C: THE FIRST LOOP OF 0x09EB62 (34 of its 112 instructions; caller 0x047C40, start-up) ====
+CONTRACT   for k = 0 .. 194:  if byte *(0x09A770 + k) == 1:  byte [ADAC + slot(k)] |= mask(k)
+           The rest of the function (0x09EBA6 on: 0x09F2A8, the [36F4] modes, a row of calls) is NOT decoded.
+EVIDENCE   emulated: pass F -- the function run as far as 0x09EBA6 on stock and 20.19c, from a clear and from
+           random arrays; only array C is written.
+LISTING (an excerpt: the function goes on at 0x09EBA6)
+; function 0x09EB62..0x09EBA6  34 instructions  rom AE5L600L 20g rev 20.19c.bin
+09EB62: 2FD6  mov.l r13,@-r15
+09EB64: 2FE6  mov.l r14,@-r15
+09EB66: 4F22  sts.l pr,@-r15
+09EB68: E100  mov #0,r1                     ; r1 = record number k, from 0
+09EB6A: EDC3  mov #-61,r13                  ; r13 = 195 after the extu.b in the slot
+09EB6C: A019  bra 0x09EBA2
+09EB6E: 6DDC  extu.b r13,r13
+09EB70: D634  mov.l @(0x09EC44),r6          ; = 0x0009A770 ROM
+09EB72: 6013  mov r1,r0
+09EB74: 006C  mov.b @(r0,r6),r0             ; r0 = the enable byte of record k (0x09A770 + k)
+09EB76: 8801  cmp/eq #1,r0
+09EB78: 8B12  bf 0x09EBA0                   ; T=0 (not 1) -> next record
+09EB7A: 6713  mov r1,r7
+09EB7C: 4708  shll2 r7
+09EB7E: 371C  add r1,r7
+09EB80: 4708  shll2 r7                      ; r7 = 20 * k
+09EB82: D431  mov.l @(0x09EC48),r4          ; = 0x0009A834 ROM
+09EB84: 6243  mov r4,r2
+09EB86: 7203  add #3,r2
+09EB88: 6073  mov r7,r0
+09EB8A: 062C  mov.b @(r0,r2),r6             ; r6 = the mask of record k
+09EB8C: DE2F  mov.l @(0x09EC4C),r14         ; = 0xFFFFADAC RAM
+09EB8E: 7402  add #2,r4
+09EB90: 024C  mov.b @(r0,r4),r2             ; r2 = the slot of record k
+09EB92: 602C  extu.b r2,r0
+09EB94: 05EC  mov.b @(r0,r14),r5            ; r5 = byte [ADAC + slot]
+09EB96: 256B  or r6,r5                      ; r5 |= mask
+09EB98: 6073  mov r7,r0
+09EB9A: 024C  mov.b @(r0,r4),r2
+09EB9C: 602C  extu.b r2,r0
+09EB9E: 0E54  mov.b r5,@(r0,r14)            ; byte [ADAC + slot] = r5: the record now awaits a verdict
+09EBA0: 7101  add #1,r1
+09EBA2: 31D3  cmp/ge r13,r1
+09EBA4: 8BE4  bf 0x09EB70                   ; T=0 (k < 195) -> next record
+;   pool 0x09EC44: .long 0x0009A770  ROM
+;   pool 0x09EC48: .long 0x0009A834  ROM
+;   pool 0x09EC4C: .long 0xFFFFADAC  RAM
+
+COMPARISON WITH EXISTING CLAIMS (made after the decode)
+  C1  Labels 0x0582D2 check_engine_running_diag and 0x0A6728 engine_running_state_eval (both [TRACED]);
+      dtc_diagnostics_analysis.txt:427 "check_engine_running helper"; the label comment "Returns R0=1 if engine
+      runn.." quoted in docs/exploration/blind_audit/sample1/report.md:290.  CONTRADICTED: nothing about a running
+      engine is read; the routine reads DTC status bits.  (Item 143 already called the names unsupported.)
+  C2  boost_control_trace.txt:2338: "0x0582D2(71) is 1 unless a status bit of a record of list 71 (= records 55,
+      56) is set (emu K; 0x0582D2 / 0x0A6728 themselves are not listed here)".  CONFIRMED, and now for all 111.
+  C3  avcs_follow_monitor_trace.txt, ocv_circuit_monitor_trace.txt, cam_correlation_monitor_trace.txt: "the
+      enable list, not decoded".  SETTLED as far as the list goes (ANSWER 3); those three files now point here.
+  C5  avcs_follow_monitor_trace.txt, NOT ESTABLISHED 4 (this reader, item 143): "The second entry 0x090942 (caller
+      0x0729DC; runs 0x0910D4, 0x090E8A / 0x090EF2, 0x090F92 / 0x090F9E, 0x090FFC / 0x091008 ...)".  WRONG twice:
+      the caller is 0x04A6FA (0x0729DC calls 0x0906B2), and 0x090FFC / 0x091008 belong to the third entry
+      0x090962.  Its reading of 0x0910D4 holds.  Corrected there.
+  C4  afl_other_readers_trace.txt N9 (0x0582D2(4)), hole9_afl_trace.txt (0x0582D2(8)), timing_sum_trace.txt
+      (0x02B334, which asks for 108): the lists are in the table -- 4 has 61 records, 8 has 56, 108 is empty.
+
+NOT ESTABLISHED
+  1. Bytes [A59D] and [A5A3].  Some fifteen functions of other monitors load the same two addresses; no writer
+     was looked for.  By their use: "the general conditions of this run are met" and "hold the numerators".
+  2. Whether anything sets bits of array C again within a run (0x09E96C, called from 0x0A96D4, loads its
+     address too; some fifty functions do).  Only the start-up loop was read.
+  3. Whether anything but a reset clears [AC02] .. [AC04] and the once-bytes: find_writers.py shows no other
+     write to [AC02] / [AC03] and none at all to the once-bytes (it cannot see a write through a pointer
+     record, so that is a lower bound).
+  4. The readers: 0x0878E2 loads the addresses of [AC1A], [30DC] and [30E0]; 0x090574 and 0x0905A6 load those of
+     the counters.  Not read.  The rest of the block's entries are not decoded either: 0x090574 with 0x091156
+     (caller 0x048732, the kept-block reinit), 0x0905A6 (0x02A7CC), 0x0906EE (0x072AE0), 0x09083C (0x072CE0),
+     0x0908B6 (0x072D5A) -- 442 instructions.  Read, not emulated: 0x09068A (init, 0x047C40) copies the two
+     targets to [AC48] / [AC58] and ends in 0x090F92; 0x0906B2 (0x0729DC) zeroes the monitor's own counts
+     ([AC1E..AC21], [AC3A..AC3D], [AC4C] [AC4E] [AC5C] [AC5E]) and ends in 0x091156.  Neither touches
+     [AC02..AC04] or the once-bytes.
+  5. 0x0A7B32, the second user of the lists.
+  6. A status bit set before its record was switched off, and what clears array B besides a "pass" report.
+  7. What each monitor number is, beyond the callers named in the table.
+
+PROPOSED NAMES (NOT APPLIED)
+  0x0582D2 monitor_not_inhibited (retire check_engine_running_diag)      0x0A6742 monitor_inhibit_list_scan
+  0x0A6728 monitor_inhibit_or_cal (retire engine_running_state_eval)     0x090942 cam_monitor_ratio_1s
+  0x0910D4 cam_feedback_active_counts      0x090EF2 monitor_ratio_count      0x090F9E monitor_ratio_word
+  0x090962 cam_monitor_ratio_halve         0x091008 monitor_ratio_halve_if_full
+  0xFFFFAC02 cam_feedback_active_passes    0xFFFF30DC / 310C cam_monitor_numerator    0xFFFF30E0 / 3110 .._denominator
