@@ -7880,6 +7880,10 @@ Tracer, adversarial review, then settled by a third decode.
   by 0.08 and by 0.78125 with offset −100, and the RomRaider logger definition (`logger_STD_EN_v370.xml`) names those
   addresses "Throttle Motor Voltage" (x*8/100 V) and "Throttle Motor Duty" ((x−128)*100/128 %).
 * **Labels:** 19 records in `disassembly/maps/decoded_labels.json`, applied to the repo scripts with
-  `sync_decoded_labels.py`; NOT yet applied in Ghidra.
+  `sync_decoded_labels.py`. Applied in Ghidra 2026-12-22 to `AE5L600L 20g rev 20.19d 2.bin` only (367 of 540 removed,
+  5481 applied); the project's other three programs were left alone.
+* **`RetireStaleLabels.java` was deleting functions.** Deleting a function's own symbol removes the function (160 lost
+  on a trial copy of that program). `drop()` now clears a function's name instead: 4,507 functions before and after.
+  Earlier runs of the old script probably lost some; not checked.
 
 Not established: that nothing sets `[8EDC]` after start-up; what sets the override bytes `[8CA2]`..`[8CA5]`; the 1 ms tick.

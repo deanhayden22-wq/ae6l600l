@@ -39,7 +39,11 @@ public class RetireStaleLabels extends GhidraScript {
             Address a = toAddr(addr);
             for (Symbol s : getSymbols(name, null)) {
                 if (s.getAddress().equals(a)) {
-                    s.delete();
+                    // Deleting a function's own symbol deletes the FUNCTION too: clear the name instead.
+                    if (s.getSymbolType() == ghidra.program.model.symbol.SymbolType.FUNCTION)
+                        getFunctionAt(a).setName(null, ghidra.program.model.symbol.SourceType.DEFAULT);
+                    else
+                        s.delete();
                     println("  removed " + name + " at " + a);
                     return 1;
                 }
