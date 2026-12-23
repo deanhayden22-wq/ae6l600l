@@ -373,7 +373,7 @@ the journal on another model. About 3 hours.
 
 | # | cluster | entries | why |
 |---|---|---|---|
-| 1 | **Throttle servo** | `0x057018` and callees | whether the plate follows its target; the logged-percent formula is target-side only (item 130) |
+| 1 | ✓ **Throttle servo** — done 2026-12-22 | `0x057018` and callees | closed loop on the plate; logged Throttle % is measured position (item 139); real tracking needs a log |
 | 2 | **AVCS monitors** | `0x090930` (and `0x06E7D8`, `0x072674`) | the thresholds a cam-map edit must stay inside (item 127) |
 | 3 | **Boost-disable inputs** | writers of `[97F9]`, `[AE08]`; `0x0582D2` lists 70/71 | whether the duty monitor and the cut → duty link are enabled on the car (item 126) |
 | 4 | **Idle-air sum terms** | `0x052BCE`, `0x053ED8`, `0x054260`, `0x054852` | bound the non-feedback air demand while driving (item 130) |

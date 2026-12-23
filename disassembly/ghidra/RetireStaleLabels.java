@@ -240,6 +240,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00016708L, "gpio_fault_status_eval");
         n += drop(0x00019D28L, "lookup1d_store");
         n += drop(0x0001A168L, "chain4_01A1B8_01A31C");
+        n += drop(0x0001D742L, "sensor_adc_scaling_compute");
         n += drop(0x00022CEAL, "check_accel_pedal_idle");
         n += drop(0x00022CF4L, "check_engine_running");
         n += drop(0x00022F92L, "check_cl_active");
@@ -355,6 +356,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00048732L, "ol_fuel_correction_calc");
         n += drop(0x0004AED4L, "ol_ignition_timing_A");
         n += drop(0x0004AF12L, "ol_ignition_timing_B");
+        n += drop(0x0004AFC4L, "ol_sensor_processing");
         n += drop(0x000500E8L, "etb_sensor_init");
         n += drop(0x00050720L, "etb_cold_start_throttle");
         n += drop(0x00050A5AL, "etb_safety_interlock");
@@ -437,9 +439,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF6118L, "gbr_adc_6118");
         n += drop(0xFFFF612CL, "gbr_adc_612C");
         n += drop(0xFFFF61ACL, "adc_processed_alt");
+        n += drop(0xFFFF6228L, "maf_voltage");
         n += drop(0xFFFF62AAL, "gbr_adc_62AA");
+        n += drop(0xFFFF62D4L, "plate_minus_rec_20F4");
         n += drop(0xFFFF62E4L, "throttle_angle_change");
         n += drop(0xFFFF63B0L, "adc_processed_temperature_B");
+        n += drop(0xFFFF63B0L, "ffff4130_lag_filtered");
         n += drop(0xFFFF63B8L, "maf_sample_prev");
         n += drop(0xFFFF63BCL, "maf_sample_curr");
         n += drop(0xFFFF63C0L, "maf_uncompensated_gps");
@@ -452,6 +457,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF653CL, "o2_sensor_voltage");
         n += drop(0xFFFF653CL, "ram_sensor_val");
         n += drop(0xFFFF6540L, "o2_sensor_conditioned");
+        n += drop(0xFFFF6598L, "adc_processed_temp");
         n += drop(0xFFFF65A9L, "engine_state_extended");
         n += drop(0xFFFF65C5L, "engine_running_flag");
         n += drop(0xFFFF65F6L, "byte_65F6_copy_of_415C");
@@ -565,7 +571,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8C98L, "dtc_counter_struct_8C98");
         n += drop(0xFFFF8C9AL, "gbr_tim_8C9A");
         n += drop(0xFFFF8CE0L, "knock_timing_retard_base");
+        n += drop(0xFFFF8D14L, "ignition_ext_workspace_A");
+        n += drop(0xFFFF8D22L, "gbr_tim_8D22");
+        n += drop(0xFFFF8D2AL, "gbr_tim_8D2A");
         n += drop(0xFFFF8D2CL, "ign_ext_workspace_B");
+        n += drop(0xFFFF8D3AL, "gbr_tim_8D3A");
+        n += drop(0xFFFF8D3CL, "gbr_tim_8D3C");
         n += drop(0xFFFF8E65L, "gbr_sched_8E65");
         n += drop(0xFFFF8E98L, "cl_inhibit_sensor_flag");
         n += drop(0xFFFF8E98L, "cl_state_struct");
@@ -578,6 +589,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF9704L, "gbr_learn_9704");
         n += drop(0xFFFF970EL, "learning_flag_table_base");
         n += drop(0xFFFF971BL, "learning_flag_slot15");
+        n += drop(0xFFFF972BL, "gbr_learn_972B");
         n += drop(0xFFFF972CL, "gbr_learn_972C");
         n += drop(0xFFFF9758L, "gbr_learn_9758");
         n += drop(0xFFFF9FA4L, "egr_timer");
@@ -588,7 +600,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFA198L, "rpm_snapshot_A198");
         n += drop(0xFFFFADACL, "diag_request_state");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 528 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 540 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

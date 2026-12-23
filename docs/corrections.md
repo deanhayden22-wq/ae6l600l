@@ -7580,19 +7580,22 @@ protocol rule from item 120 stands: a writer search is a lower bound.
 * **Plate target** (`0x0BC1E0` → `0x0BBF98`): `[842C]` = clamp(pedal-table target + idle-air plate `[8798]`, 0, 86)
   — an ADD (`0BC20C: F860 fadd fr6,fr8`, checked at integration), not a max. The 51-step delay line at `[8478]` is
   filled every pass but its output is used only on a path the selector bytes `0x0F8A84`/`0x0F8A86` close (0 in
-  stock, 20.19c, 20.19e). Units: editor cell = 1.19 × internal, logged Throttle = 1.25 × internal.
-* **Motor target** (`0x0BD914`): `[8CE0]` = clamp(`[842C]` + `[20F4]`, 0, `[2138]`). `[8CE0]` was labelled
+  stock, 20.19c, 20.19e). Units: editor cell = 1.19 × internal, logged Throttle = 1.25 × the
+  MEASURED plate `[62D4]` (item 139), so 1.25 × this target only when the plate is on it.
+* **Motor target** (`0x0BD914`): `[8CE0]` = clamp(`[842C]` + `[20F4]`, 0, `[2138]`) unless an override byte
+  `[8CA2]`..`[8CA5]` is 1. `[8CE0]` was labelled
   `knock_timing_retard_base`; nothing here is knock. The servo between the count word `[8D5E]` and the duty word
-  `[8D40]` is not decoded.
+  `[8D40]` is decoded in item 139.
 * **Idle-air plate** (`0x0BD7C0`): air demand `[87B0]` → record `0x0AF1CC` (air → plate, undefined) → ×
   pressure factor → inverse lookup at map speed `[679C]` → clamp(·, 0.1, 26.8). **Off idle the demand is set by its
-  floor, "Idle Airflow Min Target Decel Adder (RPM x ECT)" (`0x0D7E40`, 20.19c differs from stock)**: about
-  5.8 / 8.2 / 10.2 logged throttle points at 2000 / 3000 / 4000 rpm warm in 20.19c (stock 4.8 / 6.9 / 9.3).
+  floor, "Idle Airflow Min Target Decel Adder (RPM x ECT)" (`0x0D7E40`, 20.19c differs from stock)**: worth about
+  5.8 / 8.2 / 10.2 logged throttle points at 2000 / 3000 / 4000 rpm warm in 20.19c (stock 4.8 / 6.9 / 9.3)
+  (target side, plate on target).
   **To change the extra throttle seen at light pedal while driving, edit that table — raising the pedal table does
   not remove it.**
 * The idle-speed feedback term is exactly 0 while moving at ≥ 1000 rpm (capped last by record `0x0AEFA8`).
   At idle the plate is base idle air by coolant (24 undefined records) + feedback + learned air (0..6).
-* Not established: the servo, the other terms of the air sum, and whether the base-idle-air seed is a real coolant
+* Not established: the other terms of the air sum, and whether the base-idle-air seed is a real coolant
   reading at task 10's call 22.
 
 ---
@@ -7856,3 +7859,27 @@ The other twelve `diag_check_*` getters (`0x029AA0`..`0x029B60`): their bytes ar
 **To apply in Ghidra** (CLAUDE.md, "Ghidra labels are ADDITIVE"): copy both scripts to `~/ghidra_scripts`, touch
 them, Refresh, run `RetireStaleLabels` (total printed: 528), then `ImportAE5L600L` (Applied 5474), on each of the
 four programs.
+
+---
+
+## 139. The throttle servo closes the loop on the plate, and logged Throttle % is the measured plate, not the target — **CORRECTS the reading of item 130's formula, `etb_dbw_analysis.txt` and the labels listed in `throttle_servo_trace.txt`, 2026-12-22**
+
+`throttle_servo_trace.txt` (2,257 instruction lines, verifier 0 mismatches) and `scripts/trace/emu_throttle_servo.py`.
+Tracer, adversarial review, then settled by a third decode.
+
+* **Servo** `0x057018`, every 2 ticks: PI on the lead-filtered position, output × 14 / supply, clamp ±2048, duty 0
+  below 20 and 100 % above 1828. Target count `[8D5E]` from `[8CE0]` every 8 ticks; feedback `[624A]` = main sensor,
+  or the second when `[9739]` == 1.
+* **Logged Throttle** (id `0x015`) = 1.25 × `[62D4]`, `[62D4]` = max(`[44B4]` − `[20F4]`, 0), `[44B4]` = main sensor
+  from converter word `[4024]`. No target cell is read. Item 130's target-side sum predicts it only with the plate on
+  target.
+* **How closely the real plate follows is not in the ROM.** Log f32 `0xFFFF8CE0` (target), `0xFFFF6228` (measured),
+  `0xFFFF8D4C` (signed duty %).
+* All servo calibration is stock in 20.19c / e and has no definition.
+* `[6598]` is the throttle motor voltage and `[8D4C]` its duty: the getters at SSM indexes `0xFB` and `0xFA` scale them
+  by 0.08 and by 0.78125 with offset −100, and the RomRaider logger definition (`logger_STD_EN_v370.xml`) names those
+  addresses "Throttle Motor Voltage" (x*8/100 V) and "Throttle Motor Duty" ((x−128)*100/128 %).
+* **Labels:** 19 records in `disassembly/maps/decoded_labels.json`, applied to the repo scripts with
+  `sync_decoded_labels.py`; NOT yet applied in Ghidra.
+
+Not established: that nothing sets `[8EDC]` after start-up; what sets the override bytes `[8CA2]`..`[8CA5]`; the 1 ms tick.

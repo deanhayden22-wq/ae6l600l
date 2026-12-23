@@ -10065,7 +10065,7 @@
    "address": "0x05D3E2",
    "kind": "function",
    "name": "f2u8_62D4",
-   "comment": "Getter (table 0x06423C index 0x15): r0 = clamp(trunc([62D4] * 255/80 + 0.5), 0, 255).",
+   "comment": "Getter (table 0x06423C index 0x15): r0 = clamp(trunc([62D4] * 255/80 + 0.5), 0, 255). Logged Throttle %: the measured plate, not the target (item 139).",
    "trace": "disassembly/analysis/throttle_plate_trace.txt",
    "item": 125,
    "cluster": "throttle_plate",
@@ -16687,12 +16687,12 @@
   {
    "address": "0xFFFF62D4",
    "kind": "ram",
-   "name": "plate_minus_rec_20F4",
-   "comment": "Float: max([44B4] - [20F4], 0.0), written by 0x01F478 at 01F490.",
-   "trace": "disassembly/analysis/tipin_gate_trace.txt",
-   "item": 125,
-   "cluster": "tipin_gate",
-   "decoded_name": "plate_minus_rec_20F4"
+   "name": "throttle_plate_measured_P13",
+   "comment": "Float: measured plate above the learned stop = max([44B4] - [20F4], 0), written by 0x01F478 at 01F490. Logged Throttle % (SSM 0x015) = 1.25 x this.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_plate_measured_P13"
   },
   {
    "address": "0xFFFF62E4",
@@ -16717,12 +16717,12 @@
   {
    "address": "0xFFFF63B0",
    "kind": "ram",
-   "name": "ffff4130_lag_filtered",
-   "comment": "Written only (find_writers lower bound) by 0x01FDF2 (bit copy of f32[0xFFFF4130]) and 0x01FDD4 (0x0BEA40 lag toward f32[0xFFFF4130], k = 0.5, eps = 10*2^-15). Same quantity and units as 0xFFFF4130; the label adc_processed_temperature_B is unsupported.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "ffff4130_lag_filtered"
+   "name": "battery_voltage_lag",
+   "comment": "Float volts: lagged copy of battery voltage [4130] (0x01FDF2 copies it, 0x01FDD4 lags halfway toward it).",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "battery_voltage_lag"
   },
   {
    "address": "0xFFFF63B8",
@@ -21413,6 +21413,176 @@
    "item": 138,
    "cluster": "dtc_flag_bytes",
    "decoded_name": "get2_dtcflag_evap_4_9724"
+  },
+  {
+   "address": "0x04AFC4",
+   "kind": "function",
+   "name": "throttle_servo_task_body",
+   "comment": "Task body of event 27, every 2nd tick. Returns at once if byte [8EDC] != 0; else 0x02262C (motor voltage), 0x01D2FC (throttle position), 0x057018 (servo), tail 0x04B1C4.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_servo_task_body"
+  },
+  {
+   "address": "0x01D742",
+   "kind": "function",
+   "name": "throttle_position_counts",
+   "comment": "Throttle position in servo counts from the converter words: writes [6242], [6244], [6248].",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_position_counts"
+  },
+  {
+   "address": "0x057018",
+   "kind": "function",
+   "name": "throttle_servo_step",
+   "comment": "Throttle position servo, one pass: PI on the lead-filtered position, from target count [8D5E] and measured count [624A] to signed duty [8D3A].",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_servo_step"
+  },
+  {
+   "address": "0xFFFF6228",
+   "kind": "ram",
+   "name": "throttle_pos_main_unit",
+   "comment": "Float: main throttle sensor position = [6246] / 32.768, same unit as the target [8CE0].",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_pos_main_unit"
+  },
+  {
+   "address": "0xFFFF622C",
+   "kind": "ram",
+   "name": "throttle_pos_second_unit",
+   "comment": "Float: second throttle sensor position, same unit as [6228]. The servo feedback when byte [9739] == 1.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_pos_second_unit"
+  },
+  {
+   "address": "0xFFFF624A",
+   "kind": "ram",
+   "name": "throttle_pos_feedback_count",
+   "comment": "u16 measured plate position the servo uses: [6246] (main), or [6248] (second) when byte [9739] == 1. 32.768 counts per unit.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_pos_feedback_count"
+  },
+  {
+   "address": "0xFFFF6598",
+   "kind": "ram",
+   "name": "supply_volts_4034",
+   "comment": "Float volts = lagged converter word [4034] * 20 / 65536. SSM getter index 0xFB reads it / 0.08, which the RomRaider logger definition names Throttle Motor Voltage. The servo scales its output by 14 / this.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "supply_volts_4034"
+  },
+  {
+   "address": "0xFFFF8D14",
+   "kind": "ram",
+   "name": "servo_raw_error",
+   "comment": "s16 throttle servo raw error = target count minus measured count (positive: plate below target).",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_raw_error"
+  },
+  {
+   "address": "0xFFFF8D22",
+   "kind": "ram",
+   "name": "servo_p_gain_hold",
+   "comment": "Throttle servo: held P gain after a large error.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_p_gain_hold"
+  },
+  {
+   "address": "0xFFFF8D2A",
+   "kind": "ram",
+   "name": "servo_integrator_error_input",
+   "comment": "Throttle servo: error fed to the integrator; 0 while the output is at its clamp and the error pushes further the same way.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_integrator_error_input"
+  },
+  {
+   "address": "0xFFFF8D3A",
+   "kind": "ram",
+   "name": "servo_output",
+   "comment": "s16 throttle servo output, clamp +/-2048 = 100 % duty; sign is direction.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_output"
+  },
+  {
+   "address": "0xFFFF8D3C",
+   "kind": "ram",
+   "name": "servo_command_count",
+   "comment": "Throttle servo command count: the target [8D5E], rounded to a multiple of 4 in coarse mode.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_command_count"
+  },
+  {
+   "address": "0xFFFF8D4C",
+   "kind": "ram",
+   "name": "servo_duty_percent",
+   "comment": "Float signed throttle motor duty, % = 100 * [8D3A] / 2048. SSM getter index 0xFA; the RomRaider logger definition names it Throttle Motor Duty.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_duty_percent"
+  },
+  {
+   "address": "0xFFFF8D54",
+   "kind": "ram",
+   "name": "servo_enabled",
+   "comment": "Byte: 1 = throttle servo enabled. 0 when [8CA9] != 1 or [973A] != 0; then duty and integrator are 0.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_enabled"
+  },
+  {
+   "address": "0xFFFF8CA9",
+   "kind": "ram",
+   "name": "servo_drive_permission",
+   "comment": "Byte: 1 = throttle motor drive permitted. Needs [8CA8] == 1, battery [63B0] and motor voltage [6598] above 6.2 (off below 6.0), and an allowed window of [8C9C].",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_drive_permission"
+  },
+  {
+   "address": "0xFFFF9739",
+   "kind": "ram",
+   "name": "servo_uses_second_sensor",
+   "comment": "Byte: 1 = the throttle servo feedback is the second position sensor.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_uses_second_sensor"
+  },
+  {
+   "address": "0xFFFF972B",
+   "kind": "ram",
+   "name": "throttle_sensor_state",
+   "comment": "Byte: throttle sensor state, decoded by 0x06FF7C into [9738], [9739], [973A]: 1 coarse signal, 2 also second sensor, 3 or more disables the servo.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_sensor_state"
   }
  ]
 }
