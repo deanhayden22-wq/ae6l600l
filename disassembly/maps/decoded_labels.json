@@ -10065,7 +10065,7 @@
    "address": "0x05D3E2",
    "kind": "function",
    "name": "f2u8_62D4",
-   "comment": "Getter (table 0x06423C index 0x15): r0 = clamp(trunc([62D4] * 255/80 + 0.5), 0, 255).",
+   "comment": "Getter (table 0x06423C index 0x15): r0 = clamp(trunc([62D4] * 255/80 + 0.5), 0, 255). Logged Throttle %: the measured plate, not the target (item 139).",
    "trace": "disassembly/analysis/throttle_plate_trace.txt",
    "item": 125,
    "cluster": "throttle_plate",
@@ -12717,16 +12717,6 @@
    "decoded_name": "lambda_error_sum_97B0"
   },
   {
-   "address": "0x072674",
-   "kind": "function",
-   "name": "call_07267E_then_0727F0",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x07267E B=0x0727F0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_07267E_then_0727F0"
-  },
-  {
    "address": "0x072F54",
    "kind": "function",
    "name": "call_072F5E_then_073006",
@@ -14225,16 +14215,6 @@
    "item": 108,
    "cluster": "stub_members_a",
    "decoded_name": "thunk_to_090408"
-  },
-  {
-   "address": "0x090930",
-   "kind": "function",
-   "name": "chain4_09111A_090AFC",
-   "comment": "Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x09111A B=0x090A2C C=0x090966 D=0x090AFC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain4_09111A_090AFC"
   },
   {
    "address": "0x090962",
@@ -16687,12 +16667,12 @@
   {
    "address": "0xFFFF62D4",
    "kind": "ram",
-   "name": "plate_minus_rec_20F4",
-   "comment": "Float: max([44B4] - [20F4], 0.0), written by 0x01F478 at 01F490.",
-   "trace": "disassembly/analysis/tipin_gate_trace.txt",
-   "item": 125,
-   "cluster": "tipin_gate",
-   "decoded_name": "plate_minus_rec_20F4"
+   "name": "throttle_plate_measured_P13",
+   "comment": "Float: measured plate above the learned stop = max([44B4] - [20F4], 0), written by 0x01F478 at 01F490. Logged Throttle % (SSM 0x015) = 1.25 x this.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_plate_measured_P13"
   },
   {
    "address": "0xFFFF62E4",
@@ -16717,12 +16697,12 @@
   {
    "address": "0xFFFF63B0",
    "kind": "ram",
-   "name": "ffff4130_lag_filtered",
-   "comment": "Written only (find_writers lower bound) by 0x01FDF2 (bit copy of f32[0xFFFF4130]) and 0x01FDD4 (0x0BEA40 lag toward f32[0xFFFF4130], k = 0.5, eps = 10*2^-15). Same quantity and units as 0xFFFF4130; the label adc_processed_temperature_B is unsupported.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "ffff4130_lag_filtered"
+   "name": "battery_voltage_lag",
+   "comment": "Float volts: lagged copy of battery voltage [4130] (0x01FDF2 copies it, 0x01FDD4 lags halfway toward it).",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "battery_voltage_lag"
   },
   {
    "address": "0xFFFF63B8",
@@ -20753,6 +20733,1666 @@
    "item": 114,
    "cluster": "poweron_state",
    "decoded_name": "boot_marker_BFFC"
+  },
+  {
+   "address": "0xFFFF9704",
+   "kind": "ram",
+   "name": "dtcflag_vss_9704",
+   "comment": "byte; vehicle-speed-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 5 P0500, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Also the GBR base of 0x028210 (flags are gbr+0..+32).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_vss_9704"
+  },
+  {
+   "address": "0x0297A0",
+   "kind": "function",
+   "name": "get2_dtcflag_vss_9704",
+   "comment": "r0 = 2 if byte [9704] != 0 else 0. [9704] is the vehicle-speed-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_vss_9704"
+  },
+  {
+   "address": "0xFFFF9705",
+   "kind": "ram",
+   "name": "dtcflag_ect_9705",
+   "comment": "byte; coolant-temperature-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 10 P0117, 11 P0118, 12 P0125, 176 P0116), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_ect_9705"
+  },
+  {
+   "address": "0x0297B0",
+   "kind": "function",
+   "name": "get2_dtcflag_ect_9705",
+   "comment": "r0 = 2 if byte [9705] != 0 else 0. [9705] is the coolant-temperature-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_ect_9705"
+  },
+  {
+   "address": "0xFFFF9706",
+   "kind": "ram",
+   "name": "dtcflag_iat_9706",
+   "comment": "byte; intake-air-temperature-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 45 P0112, 46 P0113, 47 P0111), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_iat_9706"
+  },
+  {
+   "address": "0x0297C0",
+   "kind": "function",
+   "name": "get2_dtcflag_iat_9706",
+   "comment": "r0 = 2 if byte [9706] != 0 else 0. [9706] is the intake-air-temperature-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_iat_9706"
+  },
+  {
+   "address": "0xFFFF9707",
+   "kind": "ram",
+   "name": "dtcflag_map_9707",
+   "comment": "byte; manifold-pressure-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 52 P0107, 53 P0108, 59 P0068), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_map_9707"
+  },
+  {
+   "address": "0x0297D0",
+   "kind": "function",
+   "name": "get2_dtcflag_map_9707",
+   "comment": "r0 = 2 if byte [9707] != 0 else 0. [9707] is the manifold-pressure-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_map_9707"
+  },
+  {
+   "address": "0xFFFF9708",
+   "kind": "ram",
+   "name": "dtcflag_front_o2_5_9708",
+   "comment": "byte; front-O2 (5 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 42 P0131, 43 P0132, 49 P0032, 51 P0031, 61 P0134), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_front_o2_5_9708"
+  },
+  {
+   "address": "0x0297E0",
+   "kind": "function",
+   "name": "get2_dtcflag_front_o2_5_9708",
+   "comment": "r0 = 2 if byte [9708] != 0 else 0. [9708] is the front-O2 (5 records) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_front_o2_5_9708"
+  },
+  {
+   "address": "0xFFFF9709",
+   "kind": "ram",
+   "name": "dtcflag_front_o2_a_9709",
+   "comment": "byte; front-O2 (13 records, array A) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 42 P0131, 43 P0132, 49 P0032, 51 P0031, 61 P0134, 62 P0030, 149 P015B, 150 P015A, 151 P014D, 152 P014C, 173 P2195, 174 P2196, 194 code 0000), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_front_o2_a_9709"
+  },
+  {
+   "address": "0x0297F4",
+   "kind": "function",
+   "name": "get2_dtcflag_front_o2_a_9709",
+   "comment": "r0 = 2 if byte [9709] != 0 else 0. [9709] is the front-O2 (13 records, array A) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_front_o2_a_9709"
+  },
+  {
+   "address": "0xFFFF970A",
+   "kind": "ram",
+   "name": "dtcflag_front_o2_b_970A",
+   "comment": "byte; front-O2 (13 records, array B) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 42 P0131, 43 P0132, 49 P0032, 51 P0031, 61 P0134, 62 P0030, 149 P015B, 150 P015A, 151 P014D, 152 P014C, 173 P2195, 174 P2196, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_front_o2_b_970A"
+  },
+  {
+   "address": "0x029808",
+   "kind": "function",
+   "name": "get2_dtcflag_front_o2_b_970A",
+   "comment": "r0 = 2 if byte [970A] != 0 else 0. [970A] is the front-O2 (13 records, array B) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_front_o2_b_970A"
+  },
+  {
+   "address": "0xFFFF970B",
+   "kind": "ram",
+   "name": "dtcflag_rich_970B",
+   "comment": "byte; system-too-rich DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 28 P0175, 32 P0172), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_rich_970B"
+  },
+  {
+   "address": "0x029828",
+   "kind": "function",
+   "name": "get2_dtcflag_rich_970B",
+   "comment": "r0 = 2 if byte [970B] != 0 else 0. [970B] is the system-too-rich DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_rich_970B"
+  },
+  {
+   "address": "0xFFFF970C",
+   "kind": "ram",
+   "name": "dtcflag_lean_970C",
+   "comment": "byte; system-too-lean DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 27 P0174, 31 P0171), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_lean_970C"
+  },
+  {
+   "address": "0x029838",
+   "kind": "function",
+   "name": "get2_dtcflag_lean_970C",
+   "comment": "r0 = 2 if byte [970C] != 0 else 0. [970C] is the system-too-lean DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_lean_970C"
+  },
+  {
+   "address": "0xFFFF970D",
+   "kind": "ram",
+   "name": "dtcflag_idle_970D",
+   "comment": "byte; idle-control DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 18 P0506, 19 P0507), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_idle_970D"
+  },
+  {
+   "address": "0x029848",
+   "kind": "function",
+   "name": "get2_dtcflag_idle_970D",
+   "comment": "r0 = 2 if byte [970D] != 0 else 0. [970D] is the idle-control DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_idle_970D"
+  },
+  {
+   "address": "0xFFFF970E",
+   "kind": "ram",
+   "name": "dtcflag_knock_sensor_970E",
+   "comment": "byte; knock-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 6 P0327, 7 P0328, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_knock_sensor_970E"
+  },
+  {
+   "address": "0x029858",
+   "kind": "function",
+   "name": "get2_dtcflag_knock_sensor_970E",
+   "comment": "r0 = 2 if byte [970E] != 0 else 0. [970E] is the knock-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_knock_sensor_970E"
+  },
+  {
+   "address": "0xFFFF970F",
+   "kind": "ram",
+   "name": "dtcflag_crank_sensor_970F",
+   "comment": "byte; crankshaft-position-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 0 P0335, 1 P0336, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_crank_sensor_970F"
+  },
+  {
+   "address": "0x029868",
+   "kind": "function",
+   "name": "get2_dtcflag_crank_sensor_970F",
+   "comment": "r0 = 2 if byte [970F] != 0 else 0. [970F] is the crankshaft-position-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_crank_sensor_970F"
+  },
+  {
+   "address": "0xFFFF9710",
+   "kind": "ram",
+   "name": "dtcflag_passcode_39_40_9710",
+   "comment": "byte; records 39 / 40 (code 0000) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 39 code 0000, 40 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_passcode_39_40_9710"
+  },
+  {
+   "address": "0x029878",
+   "kind": "function",
+   "name": "get2_dtcflag_passcode_39_40_9710",
+   "comment": "r0 = 2 if byte [9710] != 0 else 0. [9710] is the records 39 / 40 (code 0000) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_passcode_39_40_9710"
+  },
+  {
+   "address": "0xFFFF9711",
+   "kind": "ram",
+   "name": "dtcflag_rear_o2_a_9711",
+   "comment": "byte; rear-O2 (array A) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 26 P0141, 41 P0137, 44 P0138, 48 P0038, 50 P0037, 114 P0140, 162 P013F, 163 P013E, 164 P013B, 165 P013A), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_rear_o2_a_9711"
+  },
+  {
+   "address": "0x029888",
+   "kind": "function",
+   "name": "get2_dtcflag_rear_o2_a_9711",
+   "comment": "r0 = 2 if byte [9711] != 0 else 0. [9711] is the rear-O2 (array A) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_rear_o2_a_9711"
+  },
+  {
+   "address": "0xFFFF9712",
+   "kind": "ram",
+   "name": "dtcflag_rear_o2_b_9712",
+   "comment": "byte; rear-O2 (array B) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 26 P0141, 41 P0137, 44 P0138, 48 P0038, 50 P0037, 114 P0140, 162 P013F, 163 P013E, 164 P013B, 165 P013A), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_rear_o2_b_9712"
+  },
+  {
+   "address": "0x02989C",
+   "kind": "function",
+   "name": "get2_dtcflag_rear_o2_b_9712",
+   "comment": "r0 = 2 if byte [9712] != 0 else 0. [9712] is the rear-O2 (array B) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_rear_o2_b_9712"
+  },
+  {
+   "address": "0xFFFF9713",
+   "kind": "ram",
+   "name": "dtcflag_sai_5_9713",
+   "comment": "byte; secondary-air (5 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 110 P2431, 111 P2433, 112 P2432; array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_sai_5_9713"
+  },
+  {
+   "address": "0x0298B4",
+   "kind": "function",
+   "name": "get2_dtcflag_sai_5_9713",
+   "comment": "r0 = 2 if byte [9713] != 0 else 0. [9713] is the secondary-air (5 records) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_sai_5_9713"
+  },
+  {
+   "address": "0xFFFF9714",
+   "kind": "ram",
+   "name": "dtcflag_maf_9714",
+   "comment": "byte; mass-airflow-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 3 P0102, 4 P0103, 60 P0101), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_maf_9714"
+  },
+  {
+   "address": "0x0298C8",
+   "kind": "function",
+   "name": "get2_dtcflag_maf_9714",
+   "comment": "r0 = 2 if byte [9714] != 0 else 0. [9714] is the mass-airflow-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_maf_9714"
+  },
+  {
+   "address": "0xFFFF9715",
+   "kind": "ram",
+   "name": "dtcflag_tgv_circuit_9715",
+   "comment": "byte; tumble-valve circuit DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 103 P2009, 104 P2012, 105 P2008, 106 P2011), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_tgv_circuit_9715"
+  },
+  {
+   "address": "0x0298D8",
+   "kind": "function",
+   "name": "get2_dtcflag_tgv_circuit_9715",
+   "comment": "r0 = 2 if byte [9715] != 0 else 0. [9715] is the tumble-valve circuit DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_tgv_circuit_9715"
+  },
+  {
+   "address": "0xFFFF9716",
+   "kind": "ram",
+   "name": "dtcflag_tgv_stuck_closed_9716",
+   "comment": "byte; tumble-valve stuck-closed DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 95 P2006, 97 P2007), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_tgv_stuck_closed_9716"
+  },
+  {
+   "address": "0x0298E8",
+   "kind": "function",
+   "name": "get2_dtcflag_tgv_stuck_closed_9716",
+   "comment": "r0 = 2 if byte [9716] != 0 else 0. [9716] is the tumble-valve stuck-closed DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_tgv_stuck_closed_9716"
+  },
+  {
+   "address": "0xFFFF9717",
+   "kind": "ram",
+   "name": "dtcflag_tgv_stuck_open_9717",
+   "comment": "byte; tumble-valve stuck-open DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 94 P2004, 96 P2005), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_tgv_stuck_open_9717"
+  },
+  {
+   "address": "0x02995C",
+   "kind": "function",
+   "name": "get2_dtcflag_tgv_stuck_open_9717",
+   "comment": "r0 = 2 if byte [9717] != 0 else 0. [9717] is the tumble-valve stuck-open DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_tgv_stuck_open_9717"
+  },
+  {
+   "address": "0xFFFF9718",
+   "kind": "ram",
+   "name": "dtcflag_tgv_gated_9718",
+   "comment": "byte; 1 when [9715], [9716] or [9719] is 1 in this call of 0x028210 and (byte [647E] == 1 or byte [6480] == 1), else 0 (029006-029046).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_tgv_gated_9718"
+  },
+  {
+   "address": "0x02997C",
+   "kind": "function",
+   "name": "get2_dtcflag_tgv_gated_9718",
+   "comment": "r0 = 2 if byte [9718] != 0 else 0. [9718] is the derived tumble-valve DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_tgv_gated_9718"
+  },
+  {
+   "address": "0xFFFF9719",
+   "kind": "ram",
+   "name": "dtcflag_tgv_pos_sensor_9719",
+   "comment": "byte; tumble-valve position-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 99 P2016, 100 P2017, 101 P2021, 102 P2022), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_tgv_pos_sensor_9719"
+  },
+  {
+   "address": "0x02996C",
+   "kind": "function",
+   "name": "get2_dtcflag_tgv_pos_sensor_9719",
+   "comment": "r0 = 2 if byte [9719] != 0 else 0. [9719] is the tumble-valve position-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_tgv_pos_sensor_9719"
+  },
+  {
+   "address": "0xFFFF971A",
+   "kind": "ram",
+   "name": "dtcflag_wastegate_971A",
+   "comment": "byte; wastegate-solenoid DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 55 P0245, 56 P0246, 57 P0244), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_wastegate_971A"
+  },
+  {
+   "address": "0x02998C",
+   "kind": "function",
+   "name": "get2_dtcflag_wastegate_971A",
+   "comment": "r0 = 2 if byte [971A] != 0 else 0. [971A] is the wastegate-solenoid DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_wastegate_971A"
+  },
+  {
+   "address": "0xFFFF971B",
+   "kind": "ram",
+   "name": "dtcflag_cam_avcs_971B",
+   "comment": "byte; camshaft-position / AVCS DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 20 P0011, 21 P0021, 80 P0345, 81 P0340, 87 P2093, 88 P2092, 89 P2089, 90 P2088, 116 P0018, 117 P0016, 186 P0346, 187 P0341, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_cam_avcs_971B"
+  },
+  {
+   "address": "0x02999C",
+   "kind": "function",
+   "name": "get2_dtcflag_cam_avcs_971B",
+   "comment": "r0 = 2 if byte [971B] != 0 else 0. [971B] is the camshaft-position / AVCS DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_cam_avcs_971B"
+  },
+  {
+   "address": "0xFFFF971C",
+   "kind": "ram",
+   "name": "dtcflag_can_971C",
+   "comment": "byte; network (U-code) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 134 U0422, 135 U0140, 136 U0402, 137 U0101, 138 U0416, 139 U0122, 140 U0073, 194 code 0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_can_971C"
+  },
+  {
+   "address": "0x0299BC",
+   "kind": "function",
+   "name": "get2_dtcflag_can_971C",
+   "comment": "r0 = 2 if byte [971C] != 0 else 0. [971C] is the network (U-code) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_can_971C"
+  },
+  {
+   "address": "0xFFFF971D",
+   "kind": "ram",
+   "name": "dtcflag_neutral_sw_971D",
+   "comment": "byte; neutral-switch DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 16 P0851, 17 P0852), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_neutral_sw_971D"
+  },
+  {
+   "address": "0x0299AC",
+   "kind": "function",
+   "name": "get2_dtcflag_neutral_sw_971D",
+   "comment": "r0 = 2 if byte [971D] != 0 else 0. [971D] is the neutral-switch DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_neutral_sw_971D"
+  },
+  {
+   "address": "0xFFFF971E",
+   "kind": "ram",
+   "name": "dtcflag_starter_971E",
+   "comment": "byte; starter (P0617) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 172 P0617), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_starter_971E"
+  },
+  {
+   "address": "0x0299CC",
+   "kind": "function",
+   "name": "get2_dtcflag_starter_971E",
+   "comment": "r0 = 2 if byte [971E] != 0 else 0. [971E] is the starter (P0617) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_starter_971E"
+  },
+  {
+   "address": "0xFFFF971F",
+   "kind": "ram",
+   "name": "dtcflag_cam_sensor_971F",
+   "comment": "byte; camshaft-position-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 80 P0345, 81 P0340, 186 P0346, 187 P0341, 194 code 0000), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_cam_sensor_971F"
+  },
+  {
+   "address": "0x0299DC",
+   "kind": "function",
+   "name": "get2_dtcflag_cam_sensor_971F",
+   "comment": "r0 = 2 if byte [971F] != 0 else 0. [971F] is the camshaft-position-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_cam_sensor_971F"
+  },
+  {
+   "address": "0xFFFF9720",
+   "kind": "ram",
+   "name": "dtcflag_sai_17_9720",
+   "comment": "byte; secondary-air (17 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 108 P0411, 109 P0410, 110 P2431, 111 P2433, 112 P2432, 113 P0413, 115 P0414, 118 P1410, 119 P2443, 120 P2442, 121 P2441, 122 P2440, 123 P0417, 124 P0416, 192 P2258; array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_sai_17_9720"
+  },
+  {
+   "address": "0x0299F0",
+   "kind": "function",
+   "name": "get2_dtcflag_sai_17_9720",
+   "comment": "r0 = 2 if byte [9720] != 0 else 0. [9720] is the secondary-air (17 records) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_sai_17_9720"
+  },
+  {
+   "address": "0xFFFF9721",
+   "kind": "ram",
+   "name": "dtcflag_sai_5b_9721",
+   "comment": "byte; secondary-air (the 5 of [9713]) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 110 P2431, 111 P2433, 112 P2432; array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_sai_5b_9721"
+  },
+  {
+   "address": "0x029A00",
+   "kind": "function",
+   "name": "get2_dtcflag_sai_5b_9721",
+   "comment": "r0 = 2 if byte [9721] != 0 else 0. [9721] is the secondary-air (the 5 of [9713]) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_sai_5b_9721"
+  },
+  {
+   "address": "0xFFFF9722",
+   "kind": "ram",
+   "name": "dtcflag_neutral_sw_low_9722",
+   "comment": "byte; neutral-switch-low (P0851) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 16 P0851), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_neutral_sw_low_9722"
+  },
+  {
+   "address": "0x029A18",
+   "kind": "function",
+   "name": "get2_dtcflag_neutral_sw_low_9722",
+   "comment": "r0 = 2 if byte [9722] != 0 else 0. [9722] is the neutral-switch-low (P0851) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_neutral_sw_low_9722"
+  },
+  {
+   "address": "0xFFFF9723",
+   "kind": "ram",
+   "name": "dtcflag_evap_pressure_9723",
+   "comment": "byte; EVAP-pressure-sensor DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array B: 147 P0453, 148 P0452, 156 P0451), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_evap_pressure_9723"
+  },
+  {
+   "address": "0x029A30",
+   "kind": "function",
+   "name": "get2_dtcflag_evap_pressure_9723",
+   "comment": "r0 = 2 if byte [9723] != 0 else 0. [9723] is the EVAP-pressure-sensor DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_evap_pressure_9723"
+  },
+  {
+   "address": "0xFFFF9724",
+   "kind": "ram",
+   "name": "dtcflag_evap_4_9724",
+   "comment": "byte; EVAP (4 records) DTC flag, rewritten by 0x028210 every call: 1 while a status bit of one of these DTC records is set (array A: 145 P2419, 153 P1451, 154 P1449, 160 P2404), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot.",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "dtcflag_evap_4_9724"
+  },
+  {
+   "address": "0x029A40",
+   "kind": "function",
+   "name": "get2_dtcflag_evap_4_9724",
+   "comment": "r0 = 2 if byte [9724] != 0 else 0. [9724] is the EVAP (4 records) DTC flag of 0x028210 (emulated per getter).",
+   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
+   "item": 138,
+   "cluster": "dtc_flag_bytes",
+   "decoded_name": "get2_dtcflag_evap_4_9724"
+  },
+  {
+   "address": "0x04AFC4",
+   "kind": "function",
+   "name": "throttle_servo_task_body",
+   "comment": "Task body of event 27, every 2nd tick. Returns at once if byte [8EDC] != 0; else 0x02262C (motor voltage), 0x01D2FC (throttle position), 0x057018 (servo), tail 0x04B1C4.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_servo_task_body"
+  },
+  {
+   "address": "0x01D742",
+   "kind": "function",
+   "name": "throttle_position_counts",
+   "comment": "Throttle position in servo counts from the converter words: writes [6242], [6244], [6248].",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_position_counts"
+  },
+  {
+   "address": "0x057018",
+   "kind": "function",
+   "name": "throttle_servo_step",
+   "comment": "Throttle position servo, one pass: PI on the lead-filtered position, from target count [8D5E] and measured count [624A] to signed duty [8D3A].",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_servo_step"
+  },
+  {
+   "address": "0xFFFF6228",
+   "kind": "ram",
+   "name": "throttle_pos_main_unit",
+   "comment": "Float: main throttle sensor position = [6246] / 32.768, same unit as the target [8CE0].",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_pos_main_unit"
+  },
+  {
+   "address": "0xFFFF622C",
+   "kind": "ram",
+   "name": "throttle_pos_second_unit",
+   "comment": "Float: second throttle sensor position, same unit as [6228]. The servo feedback when byte [9739] == 1.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_pos_second_unit"
+  },
+  {
+   "address": "0xFFFF624A",
+   "kind": "ram",
+   "name": "throttle_pos_feedback_count",
+   "comment": "u16 measured plate position the servo uses: [6246] (main), or [6248] (second) when byte [9739] == 1. 32.768 counts per unit.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_pos_feedback_count"
+  },
+  {
+   "address": "0xFFFF6598",
+   "kind": "ram",
+   "name": "supply_volts_4034",
+   "comment": "Float volts = lagged converter word [4034] * 20 / 65536. SSM getter index 0xFB reads it / 0.08, which the RomRaider logger definition names Throttle Motor Voltage. The servo scales its output by 14 / this.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "supply_volts_4034"
+  },
+  {
+   "address": "0xFFFF8D14",
+   "kind": "ram",
+   "name": "servo_raw_error",
+   "comment": "s16 throttle servo raw error = target count minus measured count (positive: plate below target).",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_raw_error"
+  },
+  {
+   "address": "0xFFFF8D22",
+   "kind": "ram",
+   "name": "servo_p_gain_hold",
+   "comment": "Throttle servo: held P gain after a large error.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_p_gain_hold"
+  },
+  {
+   "address": "0xFFFF8D2A",
+   "kind": "ram",
+   "name": "servo_integrator_error_input",
+   "comment": "Throttle servo: error fed to the integrator; 0 while the output is at its clamp and the error pushes further the same way.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_integrator_error_input"
+  },
+  {
+   "address": "0xFFFF8D3A",
+   "kind": "ram",
+   "name": "servo_output",
+   "comment": "s16 throttle servo output, clamp +/-2048 = 100 % duty; sign is direction.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_output"
+  },
+  {
+   "address": "0xFFFF8D3C",
+   "kind": "ram",
+   "name": "servo_command_count",
+   "comment": "Throttle servo command count: the target [8D5E], rounded to a multiple of 4 in coarse mode.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_command_count"
+  },
+  {
+   "address": "0xFFFF8D4C",
+   "kind": "ram",
+   "name": "servo_duty_percent",
+   "comment": "Float signed throttle motor duty, % = 100 * [8D3A] / 2048. SSM getter index 0xFA; the RomRaider logger definition names it Throttle Motor Duty.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_duty_percent"
+  },
+  {
+   "address": "0xFFFF8D54",
+   "kind": "ram",
+   "name": "servo_enabled",
+   "comment": "Byte: 1 = throttle servo enabled. 0 when [8CA9] != 1 or [973A] != 0; then duty and integrator are 0.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_enabled"
+  },
+  {
+   "address": "0xFFFF8CA9",
+   "kind": "ram",
+   "name": "servo_drive_permission",
+   "comment": "Byte: 1 = throttle motor drive permitted. Needs [8CA8] == 1, battery [63B0] and motor voltage [6598] above 6.2 (off below 6.0), and an allowed window of [8C9C].",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_drive_permission"
+  },
+  {
+   "address": "0xFFFF9739",
+   "kind": "ram",
+   "name": "servo_uses_second_sensor",
+   "comment": "Byte: 1 = the throttle servo feedback is the second position sensor.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "servo_uses_second_sensor"
+  },
+  {
+   "address": "0xFFFF972B",
+   "kind": "ram",
+   "name": "throttle_sensor_state",
+   "comment": "Byte: throttle sensor state, decoded by 0x06FF7C into [9738], [9739], [973A]: 1 coarse signal, 2 also second sensor, 3 or more disables the servo.",
+   "trace": "disassembly/analysis/throttle_servo_trace.txt",
+   "item": 139,
+   "cluster": "throttle_servo",
+   "decoded_name": "throttle_sensor_state"
+  },
+  {
+   "address": "0x09111A",
+   "kind": "function",
+   "name": "cam_mon_target_change_both",
+   "comment": "Calls 0x091128 for channel 0 (0x0982F4), then channel 1 (0x098354).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_mon_target_change_both"
+  },
+  {
+   "address": "0x091128",
+   "kind": "function",
+   "name": "cam_mon_target_change",
+   "comment": "r4 = pointer table, r5 = channel. rpm >= 500: *(r4+44) = target - *(r4+40). Always *(r4+40) = target.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_mon_target_change"
+  },
+  {
+   "address": "0x090930",
+   "kind": "function",
+   "name": "cam_track_monitor",
+   "comment": "Cam target-against-position monitor, called every 64 ticks from 0x04A03E. Calls 0x09111A, 0x090A2C, 0x090966, tail 0x090AFC. Records 20 / 21 (P0011 / P0021): sum of positive errors > 5300 or of negative < -5300 deg over 313 counted passes, i.e. mean 16.93 deg, behind OR ahead.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_monitor"
+  },
+  {
+   "address": "0x090A2C",
+   "kind": "function",
+   "name": "cam_track_mon_arm",
+   "comment": "[AC07] = 1 once both target sums reach 8000 deg*passes while [91F9] == 1; sums and [AC07] zeroed while the engine is stopped.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_arm"
+  },
+  {
+   "address": "0x090966",
+   "kind": "function",
+   "name": "cam_track_mon_enable_steady",
+   "comment": "[AC05] = coolant > 60, rpm >= 1300, [AE09] == 1, inhibit list 75 clear, [91F9] == 1, [AC07] == 1. [AC06] = 1 from the 48th pass in a row with both target changes below 1.07 deg.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_enable_steady"
+  },
+  {
+   "address": "0x090AFC",
+   "kind": "function",
+   "name": "cam_track_mon_both_channels",
+   "comment": "Limits 0x090E2A, then per channel 0x090B38, 0x090BE0, 0x090DC8 with DTC record 20 (ch 0) / 21 (ch 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_both_channels"
+  },
+  {
+   "address": "0x090B38",
+   "kind": "function",
+   "name": "cam_track_mon_single_error_test",
+   "comment": "Error outside +-100 deg with position >= 27 on 314 passes in a row sets the fault flag; 17 good passes set the good flag.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_single_error_test"
+  },
+  {
+   "address": "0x090BE0",
+   "kind": "function",
+   "name": "cam_track_mon_mean_error_test",
+   "comment": "Only with [AC06] == 1. Sums positive and negative errors apart over 313 passes with |target| > 0, then compares with +-5300; stores twice the sums and limits in kept RAM.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_mean_error_test"
+  },
+  {
+   "address": "0x090DC8",
+   "kind": "function",
+   "name": "cam_track_mon_verdict",
+   "comment": "Either fault flag -> 0x09ED90(r5); both good flags -> 0x09EDEC(r5); then clears the four flags.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_verdict"
+  },
+  {
+   "address": "0x090E2A",
+   "kind": "function",
+   "name": "cam_track_mon_limits",
+   "comment": "313 passes and +-5300; 469 passes and +-3000 when [36F4] == 0xA5.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_limits"
+  },
+  {
+   "address": "0x06E7D8",
+   "kind": "function",
+   "name": "cam_rest_position_monitor",
+   "comment": "Cam rest-position monitor, every 8 ticks from 0x04907C, active only in the idle base-learning mode [9124] == 1. Records 117 (P0016, ch 0) / 116 (P0018, ch 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_position_monitor"
+  },
+  {
+   "address": "0x06E864",
+   "kind": "function",
+   "name": "cam_rest_angle_both",
+   "comment": "Calls 0x06E876 for channels 0 and 1.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_both"
+  },
+  {
+   "address": "0x06E876",
+   "kind": "function",
+   "name": "cam_rest_angle_corrected",
+   "comment": "*(r4+0) = raw cam angle + coolant table + rpm table; *(r4+4) = its 0.5-weight lag.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_corrected"
+  },
+  {
+   "address": "0x06E8E0",
+   "kind": "function",
+   "name": "cam_rest_mon_enable",
+   "comment": "[967A] = 1: [AE09] == 1, [65BD] == 1, [9124] == 1, 600 <= rpm < 1000, [67EE] >= 59, [65BF] and [65C0] unchanged for 375 passes.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_enable"
+  },
+  {
+   "address": "0x06EA58",
+   "kind": "function",
+   "name": "cam_rest_mon_cam_still",
+   "comment": "Targets < 0.01 and movement < 1.0 deg for 375 passes: [967D] at coolant >= 60, [967B] at >= 70, [967C] when also a reference is stored ([24F0] == 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_cam_still"
+  },
+  {
+   "address": "0x06EBAE",
+   "kind": "function",
+   "name": "cam_rest_mon_vs_learned_both",
+   "comment": "Calls 0x06EBBE for channels 0 and 1.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_vs_learned_both"
+  },
+  {
+   "address": "0x06EBBE",
+   "kind": "function",
+   "name": "cam_rest_mon_vs_learned",
+   "comment": "With [967C]: more than 8.5 deg from the learned rest angle on more than 2500 passes -> fault flag.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_vs_learned"
+  },
+  {
+   "address": "0x06EC4E",
+   "kind": "function",
+   "name": "cam_rest_mon_window_both",
+   "comment": "Calls 0x06EC64 for channels 0 and 1.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_window_both"
+  },
+  {
+   "address": "0x06EC64",
+   "kind": "function",
+   "name": "cam_rest_mon_window",
+   "comment": "With [967D]: lagged cam angle < 17 or > 55 deg on more than 2500 passes -> fault flag; inside on more than 125 -> good.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_window"
+  },
+  {
+   "address": "0x06ED56",
+   "kind": "function",
+   "name": "cam_rest_mon_verdict_both",
+   "comment": "Calls 0x06ED64 with record 117 (ch 0), then 116 (ch 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_verdict_both"
+  },
+  {
+   "address": "0x06ED64",
+   "kind": "function",
+   "name": "cam_rest_mon_verdict",
+   "comment": "Either fault flag -> 0x09ED90(record); both good flags -> 0x09EDEC(record); clears the flags.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_verdict"
+  },
+  {
+   "address": "0x06EDC6",
+   "kind": "function",
+   "name": "cam_rest_angle_learn",
+   "comment": "625 passes of [967B] with angle spread < 2.0 deg and rpm spread < 100: stores the middle in [24E8] / [24EC], [24F0] = 1. Byte [8F15] == 90 forgets it.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_learn"
+  },
+  {
+   "address": "0x072674",
+   "kind": "function",
+   "name": "cam_valve_circuit_monitor",
+   "comment": "Cam oil-valve circuit monitor, every 16 ticks from 0x049BA4: 0x07267E, then 0x0727F0. Reads duty and measurement only, no cam angle.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_valve_circuit_monitor"
+  },
+  {
+   "address": "0x07267E",
+   "kind": "function",
+   "name": "cam_valve_mon_full_duty",
+   "comment": "Duty >= 99.61 % with measurement < 0.306, 126 passes in a row -> records 90 (P2088, ch 0) / 88 (P2092, ch 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_valve_mon_full_duty"
+  },
+  {
+   "address": "0x0727F0",
+   "kind": "function",
+   "name": "cam_valve_mon_zero_duty",
+   "comment": "Duty < 0.39 % with measurement >= 0.306, 126 passes in a row -> records 89 (P2089, ch 0) / 87 (P2093, ch 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_valve_mon_zero_duty"
+  },
+  {
+   "address": "0x0582D2",
+   "kind": "function",
+   "name": "dtc_inhibit_list_clear",
+   "comment": "r0 = 0x0A6728(r4): 1 when no stored DTC bit of inhibit list r4 is set. Reads no engine-running cell.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_inhibit_list_clear"
+  },
+  {
+   "address": "0x0A6728",
+   "kind": "function",
+   "name": "dtc_inhibit_list_test",
+   "comment": "1 if byte 0C474A != 0, else 0x0A6742(r4). Reads no engine-running cell.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_inhibit_list_test"
+  },
+  {
+   "address": "0x0A6742",
+   "kind": "function",
+   "name": "dtc_inhibit_list_walk",
+   "comment": "Walks the record list at *(0x0AA3E4 + 8*r4), end mark 0xC3: 0 at the first record whose bit is set in the kept DTC array, else 1.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_inhibit_list_walk"
+  },
+  {
+   "address": "0x058318",
+   "kind": "function",
+   "name": "store_guarded_pair_and_flag",
+   "comment": "Interrupts masked: *r5 = r6 with complement, *r7 = stack argument with complement, word *r4 = 0x00FF. No message is built.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "store_guarded_pair_and_flag"
+  },
+  {
+   "address": "0x0619E0",
+   "kind": "function",
+   "name": "cam_error_from_target",
+   "comment": "One channel: writes the unlagged error [91A4] / [91A8] = target - position, and the control error of the cam loop.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_error_from_target"
+  },
+  {
+   "address": "0x061652",
+   "kind": "function",
+   "name": "cam_duty_window_latch",
+   "comment": "With [9294] == 1, both hold duties non-zero and [91D6] == 0: duty [91C4] or [91C8] > 56 or < 18 % on 438 passes in a row (7.0 s) sets latch [9128], which drops the cam target for 1.5 s. No DTC.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_duty_window_latch"
+  },
+  {
+   "address": "0x09DEAC",
+   "kind": "function",
+   "name": "dtc_gate_AD44_update",
+   "comment": "[AD44] = 1 when any of the eight kept counters is below 3; all >= 3: 0, or unchanged while bit 0 of [A179] is 1. Other arms for [36F4] = FF / A5.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_gate_AD44_update"
+  },
+  {
+   "address": "0x09DE3C",
+   "kind": "function",
+   "name": "dtc_eight_counters_ge_3",
+   "comment": "r0 = 1 when the eight kept bytes [3706] .. [3714] (step 2) are all >= 3, else 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_eight_counters_ge_3"
+  },
+  {
+   "address": "0x09E134",
+   "kind": "function",
+   "name": "dtc_any_status_bit",
+   "comment": "r0 = 1 when any of the 90 bytes from [AD52] is non-zero.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_any_status_bit"
+  },
+  {
+   "address": "0x0906B2",
+   "kind": "function",
+   "name": "cam_track_mon_clear",
+   "comment": "Called from 0x0729DC (code clear). Zeroes the eight verdict flags and four single-test counters, copies the targets, tail 0x091156. Leaves the running sums and counts.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_clear"
+  },
+  {
+   "address": "0x091156",
+   "kind": "function",
+   "name": "cam_track_mon_kept_blank",
+   "comment": "Sixteen kept value words := 0, their eight blank bytes := 1.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_kept_blank"
+  },
+  {
+   "address": "0x090574",
+   "kind": "function",
+   "name": "kept_reset_and_cam_mon_blank",
+   "comment": "From 0x048732. With [A59C] == 0 four longs [30DC] [30E0] [310C] [3110] := 0; then, for any [A59C], tail 0x091156.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "kept_reset_and_cam_mon_blank"
+  },
+  {
+   "address": "0x045E96",
+   "kind": "function",
+   "name": "iam_reset_on_cam_fault_clear",
+   "comment": "When the cam DTC flag answer goes 2 -> 0, or is 2 with [65BD] == 0: IAM [3234] := [0D2EE0], [323C] := [0D2EE4]. Always [8286] := present answer.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "iam_reset_on_cam_fault_clear"
+  },
+  {
+   "address": "0x0467F4",
+   "kind": "function",
+   "name": "flkc_reset_on_cam_fault_clear",
+   "comment": "When the cam DTC flag answer goes 2 -> 0, or is 2 with [65BD] == 0: the 35 FLKC records from [3248] := 0. Always [82AB] := present answer.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "flkc_reset_on_cam_fault_clear"
+  },
+  {
+   "address": "0x09083C",
+   "kind": "function",
+   "name": "cam_track_mon_kept_from_twin",
+   "comment": "Copies the twins of the kept monitor results back to the values (eight longs, four words). Callers not traced.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_kept_from_twin"
+  },
+  {
+   "address": "0x0908B6",
+   "kind": "function",
+   "name": "cam_track_mon_kept_to_twin",
+   "comment": "Copies the kept monitor results to their twins 4 bytes on (blank bytes: 2 on). Callers not traced.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_kept_to_twin"
+  },
+  {
+   "address": "0xFFFF9248",
+   "kind": "ram",
+   "name": "cam_target_ch1_f32",
+   "comment": "f32 intake cam advance target, deg, channel 1 (same value as [9244]).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_target_ch1_f32"
+  },
+  {
+   "address": "0xFFFF9164",
+   "kind": "ram",
+   "name": "cam_position_ch0_f32",
+   "comment": "f32 deg above the learned base angle, never negative. Writer 0x061968.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_position_ch0_f32"
+  },
+  {
+   "address": "0xFFFF9168",
+   "kind": "ram",
+   "name": "cam_position_ch1_f32",
+   "comment": "f32 deg above the learned base angle, never negative. Writer 0x061968.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_position_ch1_f32"
+  },
+  {
+   "address": "0xFFFF91A4",
+   "kind": "ram",
+   "name": "cam_error_ch0_f32",
+   "comment": "f32 deg = [9244] - [9164], unlagged; positive = cam behind target. Writer 0x0619E0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_error_ch0_f32"
+  },
+  {
+   "address": "0xFFFF91A8",
+   "kind": "ram",
+   "name": "cam_error_ch1_f32",
+   "comment": "f32 deg = [9248] - [9168], unlagged; positive = cam behind target. Writer 0x0619E0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_error_ch1_f32"
+  },
+  {
+   "address": "0xFFFF91AC",
+   "kind": "ram",
+   "name": "cam_angle_raw_ch0_f32",
+   "comment": "f32 deg, raw cam angle. Writer 0x0618A8.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_angle_raw_ch0_f32"
+  },
+  {
+   "address": "0xFFFF91B0",
+   "kind": "ram",
+   "name": "cam_angle_raw_ch1_f32",
+   "comment": "f32 deg, raw cam angle. Writer 0x0618A8.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_angle_raw_ch1_f32"
+  },
+  {
+   "address": "0xFFFF9154",
+   "kind": "ram",
+   "name": "cam_angle_lagged_ch0_f32",
+   "comment": "f32 deg, lagged cam angle. Writer 0x0618A8.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_angle_lagged_ch0_f32"
+  },
+  {
+   "address": "0xFFFF9158",
+   "kind": "ram",
+   "name": "cam_angle_lagged_ch1_f32",
+   "comment": "f32 deg, lagged cam angle. Writer 0x0618A8.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_angle_lagged_ch1_f32"
+  },
+  {
+   "address": "0xFFFF91C4",
+   "kind": "ram",
+   "name": "cam_duty_ch0_f32",
+   "comment": "f32 % = hold + error term + kick, before the current gain. Writer 0x061FEA. Latch window 18 .. 56 (0x061652).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_duty_ch0_f32"
+  },
+  {
+   "address": "0xFFFF91C8",
+   "kind": "ram",
+   "name": "cam_duty_ch1_f32",
+   "comment": "f32 % = hold + error term + kick, before the current gain. Writer 0x061FEA. Latch window 18 .. 56 (0x061652).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_duty_ch1_f32"
+  },
+  {
+   "address": "0xFFFF91D6",
+   "kind": "ram",
+   "name": "cam_latch_block",
+   "comment": "u8: 1 from the end of the pulse sequence until the pedal is released; stops the count of 0x061652.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_latch_block"
+  },
+  {
+   "address": "0xFFFF9128",
+   "kind": "ram",
+   "name": "cam_duty_window_latched",
+   "comment": "u8: 1 = duty outside 18 .. 56 % for 438 passes; target 0 and valve pulses for 92 passes, then cleared by 0x0616E4. No DTC.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_duty_window_latched"
+  },
+  {
+   "address": "0xFFFF9132",
+   "kind": "ram",
+   "name": "cam_duty_window_count",
+   "comment": "u16: passes in a row with a duty outside 18 .. 56 %, trips at 438. Writer 0x061652.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_duty_window_count"
+  },
+  {
+   "address": "0xFFFF9288",
+   "kind": "ram",
+   "name": "cam_hold_duty_ch0_f32",
+   "comment": "f32 %, learned hold duty, clamped 24.4 .. 52.8. Writer 0x062F08.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_hold_duty_ch0_f32"
+  },
+  {
+   "address": "0xFFFF928C",
+   "kind": "ram",
+   "name": "cam_hold_duty_ch1_f32",
+   "comment": "f32 %, learned hold duty, clamped 24.4 .. 52.8. Writer 0x062F08.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_hold_duty_ch1_f32"
+  },
+  {
+   "address": "0xFFFFAC05",
+   "kind": "ram",
+   "name": "cam_track_mon_enabled",
+   "comment": "u8, writer 0x090966.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_enabled"
+  },
+  {
+   "address": "0xFFFFAC06",
+   "kind": "ram",
+   "name": "cam_track_mon_counting",
+   "comment": "u8: 1 = 48 or more steady passes, errors are being summed. Writer 0x090966.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_counting"
+  },
+  {
+   "address": "0xFFFFAC07",
+   "kind": "ram",
+   "name": "cam_track_mon_armed",
+   "comment": "u8: 1 once the target sum reached 8000 deg*passes in this run. Writer 0x090A2C.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_armed"
+  },
+  {
+   "address": "0xFFFFAC60",
+   "kind": "ram",
+   "name": "cam_track_mon_steady_count",
+   "comment": "u16: steady passes. Writer 0x090966.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_steady_count"
+  },
+  {
+   "address": "0xFFFFAC18",
+   "kind": "ram",
+   "name": "cam_track_mon_count_ch0",
+   "comment": "u16: counted passes of the present window, 0 .. 313. Writer 0x090BE0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_count_ch0"
+  },
+  {
+   "address": "0xFFFFAC34",
+   "kind": "ram",
+   "name": "cam_track_mon_count_ch1",
+   "comment": "u16: counted passes of the present window, 0 .. 313. Writer 0x090BE0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_count_ch1"
+  },
+  {
+   "address": "0xFFFFAC40",
+   "kind": "ram",
+   "name": "cam_track_mon_sum_behind_ch0",
+   "comment": "f32 deg*passes, sum of positive errors; P0011 above 5300. Mean = [AC40] / [AC18], limit 16.93.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_sum_behind_ch0"
+  },
+  {
+   "address": "0xFFFFAC44",
+   "kind": "ram",
+   "name": "cam_track_mon_sum_ahead_ch0",
+   "comment": "f32 deg*passes, sum of negative errors; P0011 below -5300.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_sum_ahead_ch0"
+  },
+  {
+   "address": "0xFFFFAC50",
+   "kind": "ram",
+   "name": "cam_track_mon_sum_behind_ch1",
+   "comment": "f32 deg*passes, sum of positive errors; P0021 above 5300.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_sum_behind_ch1"
+  },
+  {
+   "address": "0xFFFFAC54",
+   "kind": "ram",
+   "name": "cam_track_mon_sum_ahead_ch1",
+   "comment": "f32 deg*passes, sum of negative errors; P0021 below -5300.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_sum_ahead_ch1"
+  },
+  {
+   "address": "0xFFFFAC1E",
+   "kind": "ram",
+   "name": "cam_track_mon_single_fault_ch0",
+   "comment": "u8 fault flag of the single-pass test 0x090B38, channel 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_single_fault_ch0"
+  },
+  {
+   "address": "0xFFFF30E4",
+   "kind": "ram",
+   "name": "cam_track_kept_behind_ch0",
+   "comment": "s16 with complement: twice the positive error sum of the last finished window. / 626 = mean deg behind. Valid when byte [3104] == 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_kept_behind_ch0"
+  },
+  {
+   "address": "0xFFFF30EC",
+   "kind": "ram",
+   "name": "cam_track_kept_ahead_ch0",
+   "comment": "s16 with complement: twice the negative error sum of the last finished window. Valid when byte [3104] == 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_kept_ahead_ch0"
+  },
+  {
+   "address": "0xFFFF3114",
+   "kind": "ram",
+   "name": "cam_track_kept_behind_ch1",
+   "comment": "s16 with complement: twice the positive error sum of the last finished window. Valid when byte [3134] == 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_kept_behind_ch1"
+  },
+  {
+   "address": "0xFFFF311C",
+   "kind": "ram",
+   "name": "cam_track_kept_ahead_ch1",
+   "comment": "s16 with complement: twice the negative error sum of the last finished window. Valid when byte [3134] == 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_kept_ahead_ch1"
+  },
+  {
+   "address": "0xFFFF24E8",
+   "kind": "ram",
+   "name": "cam_rest_angle_learned_ch0",
+   "comment": "u16 with complement, * 0.00274658 deg. Writer 0x06EDC6.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_learned_ch0"
+  },
+  {
+   "address": "0xFFFF24EC",
+   "kind": "ram",
+   "name": "cam_rest_angle_learned_ch1",
+   "comment": "u16 with complement, * 0.00274658 deg. Writer 0x06EDC6.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_learned_ch1"
+  },
+  {
+   "address": "0xFFFF24F0",
+   "kind": "ram",
+   "name": "cam_rest_angle_is_learned",
+   "comment": "u8 with complement: 1 = references stored. Writer 0x06EDC6.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_is_learned"
+  },
+  {
+   "address": "0xFFFF967A",
+   "kind": "ram",
+   "name": "cam_rest_mon_enabled",
+   "comment": "u8, writer 0x06E8E0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_enabled"
+  },
+  {
+   "address": "0xFFFF967B",
+   "kind": "ram",
+   "name": "cam_rest_learning_on",
+   "comment": "u8, writer 0x06EA58.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_learning_on"
+  },
+  {
+   "address": "0xFFFF967C",
+   "kind": "ram",
+   "name": "cam_rest_test_learned_on",
+   "comment": "u8: test against the learned angle runs. Writer 0x06EA58.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_test_learned_on"
+  },
+  {
+   "address": "0xFFFF967D",
+   "kind": "ram",
+   "name": "cam_rest_test_window_on",
+   "comment": "u8: test against 17 .. 55 deg runs. Writer 0x06EA58.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_test_window_on"
+  },
+  {
+   "address": "0xFFFFAD44",
+   "kind": "ram",
+   "name": "dtc_gate_AD44",
+   "comment": "u8, writer 0x09DEAC: 1 when any of eight kept counters is below 3; gates 24 of the flag bytes [9704 ..], [971B] among them. Its meaning beyond that rule is not established.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_gate_AD44"
+  },
+  {
+   "address": "0xFFFFAD52",
+   "kind": "ram",
+   "name": "dtc_status_bits_base",
+   "comment": "First of 90 DTC status bytes, set by 0x09ED90 with the kept array [3836]. Not a session state.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_status_bits_base"
+  },
+  {
+   "address": "0xFFFF8286",
+   "kind": "ram",
+   "name": "cam_dtc_flag_last_iam",
+   "comment": "u8: last answer of 0x02999C (cam DTC flag), for the edge test of 0x045E96.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_dtc_flag_last_iam"
+  },
+  {
+   "address": "0xFFFF82AB",
+   "kind": "ram",
+   "name": "cam_dtc_flag_last_flkc",
+   "comment": "u8: last answer of 0x02999C (cam DTC flag), for the edge test of 0x0467F4.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_dtc_flag_last_flkc"
   }
  ]
 }

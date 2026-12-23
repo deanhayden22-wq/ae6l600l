@@ -30,7 +30,7 @@ SECTION 1: DTC DEFINITION TABLE
 
   Enabled:  81 / 93
   Disabled: 12 (P0174, P0175, P0305, P0306, P0365, P0390,
-                P2088-P2091, P2094, P2095, P2098, P2099)
+                P2090, P2091, P2094, P2095, P2098, P2099)
 
   The disabled DTCs are: Bank 2 lean/rich (this is a single-turbo 4-cyl, no B2),
   cylinders 5-6 misfire (4-cyl engine), CMP sensor B (single cam sensor per bank
@@ -158,11 +158,12 @@ SECTION 3: DIAGNOSTIC HELPER FUNCTIONS
     2 = diagnostics active, DTC state = 0xA5 (scan-tool cleared)
   Used by all monitor tasks to gate their execution.
 
-  0x582D2  check_engine_running(void) -> R0
+  0x582D2  dtc_inhibit_list_clear(R4 = list number) -> R0   (corrected by item 140)
   -----------------------------------------------------------------------
-  Calls 0xA6728. Returns engine running state:
-    0 = engine not running
-    1 = engine running, diagnostics can execute
+  Calls 0xA6728. Walks list R4 of DTC records (pointers at 0x0AA3E4 + 8 * R4, end mark 0xC3):
+    0 = a record of the list has its bit set in the kept DTC array
+    1 = none has, the monitor may run
+  No engine-running cell is read.
   Called by task53, task58 and many other diag monitors as a precondition.
 
   0x584BE  check_diag_preconditions(R4) -> R0
@@ -246,7 +247,7 @@ SECTION 4: MONITOR TASKS
   MAF sensor diagnostic monitor. Two-part structure:
 
   Part 1 (sub at 0x6F0CE):
-    Calls 0x582D2 (check_engine_running, R4=39)
+    Calls 0x582D2 (dtc_inhibit_list_clear, R4=39)
     Calls 0x584BE (check_diag_preconditions)
     Reads FFFF4130 (IAT value) and FFFF6624 (rpm_current)
     Checks IAT against threshold at 0xD8B14
@@ -336,8 +337,8 @@ SECTION 6: DTC FLOW SUMMARY
   The complete diagnostic flow for a sensor fault (e.g., MAF):
 
   1. PRECONDITION CHECK
-     task58_maf_diag calls check_engine_running (0x582D2)
-     Returns 1 if engine is running.
+     task58_maf_diag calls dtc_inhibit_list_clear (0x582D2)
+     Returns 1 if no stored code of its inhibit list is set.
 
   2. CONDITION EVALUATION
      task58 reads sensor values (IAT at FFFF4130, load at FFFF6624)
@@ -424,7 +425,7 @@ SECTION 8: KEY ROM ADDRESSES
   0x0A5ABC      code    DTC clear-confirmed handler
   0x0A5AF0      code    DTC force-clear handler (state 0xFF → 0x00)
   0x0582AC      code    check_diag_state helper
-  0x0582D2      code    check_engine_running helper
+  0x0582D2      code    dtc_inhibit_list_clear helper
   0x0584BE      code    check_diag_preconditions
   0x0584C8      code    check_monitor_enable
   0x0A6728      code    engine running state evaluator
@@ -532,9 +533,9 @@ SECTION 9: DTC TABLE REFERENCE (COMPLETE)
    84  P2094   N   0x02   0x2F   Y    TGV System B2 (Performance)
    85  P2091   N   0x02   0x2F   Y    TGV Actuator B2 (Closed Pos)
    86  P2090   N   0x02   0x2F   Y    TGV Actuator B2 (Open Pos)
-   87  P2093   Y   0x02   0x2F   Y    TGV Actuator B2 Circuit
-   88  P2092   Y   0x02   0x2F   Y    TGV Actuator B1 Circuit
-   89  P2089   Y   0x02   0x2F   Y    TGV Actuator B1 (Closed Pos)
-   90  P2088   Y   0x02   0x2F   Y    TGV Actuator B1 (Open Pos)
+   87  P2093   Y   0x02   0x2F   Y    Intake cam oil valve, channel 1, circuit short (item 140)
+   88  P2092   Y   0x02   0x2F   Y    Intake cam oil valve, channel 1, circuit open
+   89  P2089   Y   0x02   0x2F   Y    Intake cam oil valve, channel 0, circuit short
+   90  P2088   Y   0x02   0x2F   Y    Intake cam oil valve, channel 0, circuit open
    91  P2099   N   0x402  0x30   Y    Post Cat Fuel Trim Too Rich B2
    92  P2098   N   0x402  0x30   Y    Post Cat Fuel Trim Too Lean B2

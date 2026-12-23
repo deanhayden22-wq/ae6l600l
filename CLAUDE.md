@@ -138,7 +138,7 @@ gate, AFL learning, the MAF/load cap, power-on RAM, the census fix of item 119,
 tip-in enrichment, requested torque, idle speed, base timing, OL enrichment,
 start-up order, the learned-state clear, boost control, the AVCS target, the timing sum, the
 tip-in gate, throttle plate and idle air, the misfire monitor, a torque-flooring hold controller,
-the map speed `[679C]`); batch 7 is listed there: the throttle servo first, then the AVCS monitors.
+the map speed `[679C]`); batch 7 is listed there: the throttle servo and the AVCS monitors are done (items 139, 140).
 
 **[`docs/open-holes.md`](docs/open-holes.md)** is the live worklist. Items 1-6
 all closed (2026-08-18/19). **Item 7 is the successor programme: 947 of 1,094
@@ -276,6 +276,9 @@ its status. Two worth carrying in your head:
   twin together (item 127).
 - **AVCS intake target** = blended Cruise/Non-Cruise cam map, no rate limit, parked at 9.36 % duty until coolant ≥ 60,
   the base angle learned and target > 3° or rpm ≥ 3000 (item 127).
+- **A cam-map edit is limited by how well the cam follows, not by the cell value** (item 140): about 8 s or more at 2.6 to 4.6°
+  short of target (rpm-dependent) drops the cam for 1.5 s with no code; a 16.93° average error over 20 s sets P0011 / P0021,
+  behind or ahead. Log hold duty `0xFFFF9288` (ceiling 52.8) and duty `0xFFFF91C4` (trips above 56).
 - **Final throttle target = pedal table + idle-air plate, no delay** (item 130). Off idle the adder's floor is "Idle
   Airflow Min Target Decel Adder (RPM x ECT)" (not stock in 20.19c) — the lever for extra throttle at light pedal.
 - **The maps read engine speed `[679C]`, not logged RPM** (item 133): equal at WOT/above 4500 rpm, trails in part-load

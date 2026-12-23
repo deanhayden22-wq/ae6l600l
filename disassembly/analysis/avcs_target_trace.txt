@@ -65,7 +65,9 @@ ANSWER
          word [67EC] >= 125 (passes of the 8-tick task since cranking ended, CLAUDE.md item 114).
    c. NO RAMP ON THE TARGET AS SHIPPED.  The lag stage 0x062BB8 runs [9230] = lag([9244] * 1.0 + 0.0) with
       weight [0D9EE0] = 1.0, which returns the new value unchanged; the same for channel 1.  The second pair
-      [9238] / [923C] (weight 0.96875) is used only by the hold-duty learning as a "target is steady" test.
+      [9238] / [923C] (weight 0.96875 on the NEW value) is used only by the hold-duty learning as a "target is
+      steady" test: it fails only when the target jumps about 2 deg within one pass, so a sweeping target passes
+      (item 140, avcs_monitors_trace.txt P22).
       So the target cell has no rate limit of its own: it moves exactly as the map output moves with load and
       rpm, and steps to 0 with the pedal flag.  Whether a slow rise seen in a LOG is the actuator loop (3)
       or the map output itself moving is not something the bytes decide (N12).
@@ -223,7 +225,8 @@ ANSWER
    Everything else is monitoring: 0x06E7D8 family (0x06E876, 0x06E8E0, 0x06EA58, 0x06EC64), 0x072674 family
    (0x07267E, 0x0727F0: output duty [91CC] / [91D0] against the measurement), 0x090930 family (0x090966,
    0x090A2C, 0x090B38, 0x090BE0, 0x0910D4, 0x091128, 0x09068A, 0x0906B2: target, unlagged error [91A4] /
-   [91A8], position).  Read, not emulated, and not decoded beyond "loads only".
+   [91A8], position).  Decoded and emulated in avcs_monitors_trace.txt (item 140), except 0x0910D4 and
+   0x09068A, which were read only.
 
 ================================================================================================================
 RAM MAP  (each line: address, type, meaning, WRITER -- all resolved from literal pools or pointer tables)
@@ -6379,11 +6382,11 @@ CONTRACT   None of these writes a cell of the block: in each, every instruction 
 MECHANISM  The three families (0x06E7D8, 0x072674, 0x090930) only count, sum and set flag bytes through pointers in
            ROM records (for instance 0x097990: nineteen RAM pointers, 0xFFFF9650 .. 0xFFFF968E and 0xFFFF24E8 ..
            0xFFFF24F0, then a calibration pointer) or in the block 0xFFFFAC00 .. 0xFFFFAC5F.  Their thresholds,
-           and which diagnostic each belongs to, are NOT decoded here.  What matters for the target maps:
+           and which diagnostic each belongs to, are in avcs_monitors_trace.txt.  What matters for the target maps:
            these monitors read the UNLAGGED target [9244] / [9248] and the unlagged error [91A4] / [91A8]
            (cell 13), so a map edit changes what they see at once.  As read (not emulated), 0x090B38 counts
            only while that error is outside -100 .. +100 degrees ([0C54CC] / [0C54D0]) with the position at
-           27 or more ([0C54C8]).
+           27 or more ([0C54C8]).  Thresholds, DTC records and effects: avcs_monitors_trace.txt (item 140).
 EVIDENCE   the loads: 06EA7A..06EA88, 090694 / 090698, 0906B8 / 0906BC, 090A32 / 090A36 / 090A48, 090B44..090B54,
            090BF2..090C02, 091132 / 091138, 072694..0726AE.  Constants read with struct from the three bins
            (identical).  check_ext_readers (a static pass, not an emulation): 20 functions, 59 loads through a
@@ -6516,12 +6519,10 @@ NOT ESTABLISHED  (and what would settle it)
      0xFFFF9288, 0xFFFF92AC, 0xFFFF92E0.
  N9  NARROWED by the audit.  The readers outside the block that act on control are now followed: 0x03FFD6
      (E27), 0x0243B6 (E29), 0x04FB0A and 0x02F2D8 (E30), 0x0448F4 and 0x051400 (E31, decoded in other verified
-     files).  Still not decoded: the three monitor families (0x06E7D8: 0x06E876, 0x06E8E0, 0x06EA58,
-     0x06EC64;  0x072674: 0x07267E, 0x0727F0;  0x090930 / 0x090942 / 0x0729DC: 0x090966, 0x090A2C, 0x090B38,
-     0x090BE0, 0x0910D4, 0x091128, 0x09068A, 0x0906B2) -- which diagnostic each serves, their thresholds
-     and what their flags do; who reads the packed snapshot block [683C] .. [688E]; what [8580] and [7278]
+     files).  The three monitor families (0x06E7D8, 0x072674, 0x090930) are decoded in
+     avcs_monitors_trace.txt (item 140).  Still not decoded: who reads the packed snapshot block [683C] .. [688E]; what [8580] and [7278]
      (the results of 0x04FB0A and 0x02F2D8) feed; and the identity of byte [65F6], whose event sets [7F3C]
-     to 1.0.  Settle: decode 0x090930 with its ROM records, and find the user of 0xFFFF683C by tracing the
+     to 1.0.  Settle: find the user of 0xFFFF683C by tracing the
      callers of the block-copy / transmit routines rather than by a literal scan (none exists).
  N10 The stock maps look unusual when read with the stock axes (for instance 40 deg at 800 rpm, load 0.8); the
      reading is what the ROM lookup returns for the stock bytes (emulated), but nobody has compared it with a

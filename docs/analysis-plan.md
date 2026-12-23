@@ -373,8 +373,8 @@ the journal on another model. About 3 hours.
 
 | # | cluster | entries | why |
 |---|---|---|---|
-| 1 | **Throttle servo** | `0x057018` and callees | whether the plate follows its target; the logged-percent formula is target-side only (item 130) |
-| 2 | **AVCS monitors** | `0x090930` (and `0x06E7D8`, `0x072674`) | the thresholds a cam-map edit must stay inside (item 127) |
+| 1 | ✓ **Throttle servo** — done 2026-12-22 | `0x057018` and callees | closed loop on the plate; logged Throttle % is measured position (item 139); real tracking needs a log |
+| 2 | ✓ **AVCS monitors** — done 2026-12-23 | `0x090930`, `0x06E7D8`, `0x072674` and callees | no limit on the map itself: a lasting shortfall of 2.6 to 4.6° drops the cam for 1.5 s without a code, a 16.93° average error sets P0011 / P0021 (item 140); the real cam's shortfall needs a log |
 | 3 | **Boost-disable inputs** | writers of `[97F9]`, `[AE08]`; `0x0582D2` lists 70/71 | whether the duty monitor and the cut → duty link are enabled on the car (item 126) |
 | 4 | **Idle-air sum terms** | `0x052BCE`, `0x053ED8`, `0x054260`, `0x054852` | bound the non-feedback air demand while driving (item 130) |
 | 5 | **Misfire signal writer** | `0x0764EE` (1,671) and the five readers of `[9FA8]` | what the monitor's counts do outside it (item 131) |
