@@ -12717,16 +12717,6 @@
    "decoded_name": "lambda_error_sum_97B0"
   },
   {
-   "address": "0x072674",
-   "kind": "function",
-   "name": "call_07267E_then_0727F0",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x07267E B=0x0727F0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_07267E_then_0727F0"
-  },
-  {
    "address": "0x072F54",
    "kind": "function",
    "name": "call_072F5E_then_073006",
@@ -14225,16 +14215,6 @@
    "item": 108,
    "cluster": "stub_members_a",
    "decoded_name": "thunk_to_090408"
-  },
-  {
-   "address": "0x090930",
-   "kind": "function",
-   "name": "chain4_09111A_090AFC",
-   "comment": "Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x09111A B=0x090A2C C=0x090966 D=0x090AFC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain4_09111A_090AFC"
   },
   {
    "address": "0x090962",
@@ -21583,6 +21563,836 @@
    "item": 139,
    "cluster": "throttle_servo",
    "decoded_name": "throttle_sensor_state"
+  },
+  {
+   "address": "0x09111A",
+   "kind": "function",
+   "name": "cam_mon_target_change_both",
+   "comment": "Calls 0x091128 for channel 0 (0x0982F4), then channel 1 (0x098354).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_mon_target_change_both"
+  },
+  {
+   "address": "0x091128",
+   "kind": "function",
+   "name": "cam_mon_target_change",
+   "comment": "r4 = pointer table, r5 = channel. rpm >= 500: *(r4+44) = target - *(r4+40). Always *(r4+40) = target.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_mon_target_change"
+  },
+  {
+   "address": "0x090930",
+   "kind": "function",
+   "name": "cam_track_monitor",
+   "comment": "Cam target-against-position monitor, called every 64 ticks from 0x04A03E. Calls 0x09111A, 0x090A2C, 0x090966, tail 0x090AFC. Records 20 / 21 (P0011 / P0021): sum of positive errors > 5300 or of negative < -5300 deg over 313 counted passes, i.e. mean 16.93 deg, behind OR ahead.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_monitor"
+  },
+  {
+   "address": "0x090A2C",
+   "kind": "function",
+   "name": "cam_track_mon_arm",
+   "comment": "[AC07] = 1 once both target sums reach 8000 deg*passes while [91F9] == 1; sums and [AC07] zeroed while the engine is stopped.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_arm"
+  },
+  {
+   "address": "0x090966",
+   "kind": "function",
+   "name": "cam_track_mon_enable_steady",
+   "comment": "[AC05] = coolant > 60, rpm >= 1300, [AE09] == 1, inhibit list 75 clear, [91F9] == 1, [AC07] == 1. [AC06] = 1 from the 48th pass in a row with both target changes below 1.07 deg.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_enable_steady"
+  },
+  {
+   "address": "0x090AFC",
+   "kind": "function",
+   "name": "cam_track_mon_both_channels",
+   "comment": "Limits 0x090E2A, then per channel 0x090B38, 0x090BE0, 0x090DC8 with DTC record 20 (ch 0) / 21 (ch 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_both_channels"
+  },
+  {
+   "address": "0x090B38",
+   "kind": "function",
+   "name": "cam_track_mon_single_error_test",
+   "comment": "Error outside +-100 deg with position >= 27 on 314 passes in a row sets the fault flag; 17 good passes set the good flag.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_single_error_test"
+  },
+  {
+   "address": "0x090BE0",
+   "kind": "function",
+   "name": "cam_track_mon_mean_error_test",
+   "comment": "Only with [AC06] == 1. Sums positive and negative errors apart over 313 passes with |target| > 0, then compares with +-5300; stores twice the sums and limits in kept RAM.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_mean_error_test"
+  },
+  {
+   "address": "0x090DC8",
+   "kind": "function",
+   "name": "cam_track_mon_verdict",
+   "comment": "Either fault flag -> 0x09ED90(r5); both good flags -> 0x09EDEC(r5); then clears the four flags.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_verdict"
+  },
+  {
+   "address": "0x090E2A",
+   "kind": "function",
+   "name": "cam_track_mon_limits",
+   "comment": "313 passes and +-5300; 469 passes and +-3000 when [36F4] == 0xA5.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_limits"
+  },
+  {
+   "address": "0x06E7D8",
+   "kind": "function",
+   "name": "cam_rest_position_monitor",
+   "comment": "Cam rest-position monitor, every 8 ticks from 0x04907C, active only in the idle base-learning mode [9124] == 1. Records 117 (P0016, ch 0) / 116 (P0018, ch 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_position_monitor"
+  },
+  {
+   "address": "0x06E864",
+   "kind": "function",
+   "name": "cam_rest_angle_both",
+   "comment": "Calls 0x06E876 for channels 0 and 1.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_both"
+  },
+  {
+   "address": "0x06E876",
+   "kind": "function",
+   "name": "cam_rest_angle_corrected",
+   "comment": "*(r4+0) = raw cam angle + coolant table + rpm table; *(r4+4) = its 0.5-weight lag.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_corrected"
+  },
+  {
+   "address": "0x06E8E0",
+   "kind": "function",
+   "name": "cam_rest_mon_enable",
+   "comment": "[967A] = 1: [AE09] == 1, [65BD] == 1, [9124] == 1, 600 <= rpm < 1000, [67EE] >= 59, [65BF] and [65C0] unchanged for 375 passes.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_enable"
+  },
+  {
+   "address": "0x06EA58",
+   "kind": "function",
+   "name": "cam_rest_mon_cam_still",
+   "comment": "Targets < 0.01 and movement < 1.0 deg for 375 passes: [967D] at coolant >= 60, [967B] at >= 70, [967C] when also a reference is stored ([24F0] == 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_cam_still"
+  },
+  {
+   "address": "0x06EBAE",
+   "kind": "function",
+   "name": "cam_rest_mon_vs_learned_both",
+   "comment": "Calls 0x06EBBE for channels 0 and 1.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_vs_learned_both"
+  },
+  {
+   "address": "0x06EBBE",
+   "kind": "function",
+   "name": "cam_rest_mon_vs_learned",
+   "comment": "With [967C]: more than 8.5 deg from the learned rest angle on more than 2500 passes -> fault flag.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_vs_learned"
+  },
+  {
+   "address": "0x06EC4E",
+   "kind": "function",
+   "name": "cam_rest_mon_window_both",
+   "comment": "Calls 0x06EC64 for channels 0 and 1.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_window_both"
+  },
+  {
+   "address": "0x06EC64",
+   "kind": "function",
+   "name": "cam_rest_mon_window",
+   "comment": "With [967D]: lagged cam angle < 17 or > 55 deg on more than 2500 passes -> fault flag; inside on more than 125 -> good.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_window"
+  },
+  {
+   "address": "0x06ED56",
+   "kind": "function",
+   "name": "cam_rest_mon_verdict_both",
+   "comment": "Calls 0x06ED64 with record 117 (ch 0), then 116 (ch 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_verdict_both"
+  },
+  {
+   "address": "0x06ED64",
+   "kind": "function",
+   "name": "cam_rest_mon_verdict",
+   "comment": "Either fault flag -> 0x09ED90(record); both good flags -> 0x09EDEC(record); clears the flags.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_verdict"
+  },
+  {
+   "address": "0x06EDC6",
+   "kind": "function",
+   "name": "cam_rest_angle_learn",
+   "comment": "625 passes of [967B] with angle spread < 2.0 deg and rpm spread < 100: stores the middle in [24E8] / [24EC], [24F0] = 1. Byte [8F15] == 90 forgets it.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_learn"
+  },
+  {
+   "address": "0x072674",
+   "kind": "function",
+   "name": "cam_valve_circuit_monitor",
+   "comment": "Cam oil-valve circuit monitor, every 16 ticks from 0x049BA4: 0x07267E, then 0x0727F0. Reads duty and measurement only, no cam angle.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_valve_circuit_monitor"
+  },
+  {
+   "address": "0x07267E",
+   "kind": "function",
+   "name": "cam_valve_mon_full_duty",
+   "comment": "Duty >= 99.61 % with measurement < 0.306, 126 passes in a row -> records 90 (P2088, ch 0) / 88 (P2092, ch 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_valve_mon_full_duty"
+  },
+  {
+   "address": "0x0727F0",
+   "kind": "function",
+   "name": "cam_valve_mon_zero_duty",
+   "comment": "Duty < 0.39 % with measurement >= 0.306, 126 passes in a row -> records 89 (P2089, ch 0) / 87 (P2093, ch 1).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_valve_mon_zero_duty"
+  },
+  {
+   "address": "0x0582D2",
+   "kind": "function",
+   "name": "dtc_inhibit_list_clear",
+   "comment": "r0 = 0x0A6728(r4): 1 when no stored DTC bit of inhibit list r4 is set. Reads no engine-running cell.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_inhibit_list_clear"
+  },
+  {
+   "address": "0x0A6728",
+   "kind": "function",
+   "name": "dtc_inhibit_list_test",
+   "comment": "1 if byte 0C474A != 0, else 0x0A6742(r4). Reads no engine-running cell.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_inhibit_list_test"
+  },
+  {
+   "address": "0x0A6742",
+   "kind": "function",
+   "name": "dtc_inhibit_list_walk",
+   "comment": "Walks the record list at *(0x0AA3E4 + 8*r4), end mark 0xC3: 0 at the first record whose bit is set in the kept DTC array, else 1.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_inhibit_list_walk"
+  },
+  {
+   "address": "0x058318",
+   "kind": "function",
+   "name": "store_guarded_pair_and_flag",
+   "comment": "Interrupts masked: *r5 = r6 with complement, *r7 = stack argument with complement, word *r4 = 0x00FF. No message is built.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "store_guarded_pair_and_flag"
+  },
+  {
+   "address": "0x0619E0",
+   "kind": "function",
+   "name": "cam_error_from_target",
+   "comment": "One channel: writes the unlagged error [91A4] / [91A8] = target - position, and the control error of the cam loop.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_error_from_target"
+  },
+  {
+   "address": "0x061652",
+   "kind": "function",
+   "name": "cam_duty_window_latch",
+   "comment": "With [9294] == 1, both hold duties non-zero and [91D6] == 0: duty [91C4] or [91C8] > 56 or < 18 % on 438 passes in a row (7.0 s) sets latch [9128], which drops the cam target for 1.5 s. No DTC.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_duty_window_latch"
+  },
+  {
+   "address": "0x09DEAC",
+   "kind": "function",
+   "name": "dtc_gate_AD44_update",
+   "comment": "[AD44] = 1 when any of the eight kept counters is below 3; all >= 3: 0, or unchanged while bit 0 of [A179] is 1. Other arms for [36F4] = FF / A5.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_gate_AD44_update"
+  },
+  {
+   "address": "0x09DE3C",
+   "kind": "function",
+   "name": "dtc_eight_counters_ge_3",
+   "comment": "r0 = 1 when the eight kept bytes [3706] .. [3714] (step 2) are all >= 3, else 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_eight_counters_ge_3"
+  },
+  {
+   "address": "0x09E134",
+   "kind": "function",
+   "name": "dtc_any_status_bit",
+   "comment": "r0 = 1 when any of the 90 bytes from [AD52] is non-zero.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_any_status_bit"
+  },
+  {
+   "address": "0x0906B2",
+   "kind": "function",
+   "name": "cam_track_mon_clear",
+   "comment": "Called from 0x0729DC (code clear). Zeroes the eight verdict flags and four single-test counters, copies the targets, tail 0x091156. Leaves the running sums and counts.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_clear"
+  },
+  {
+   "address": "0x091156",
+   "kind": "function",
+   "name": "cam_track_mon_kept_blank",
+   "comment": "Sixteen kept value words := 0, their eight blank bytes := 1.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_kept_blank"
+  },
+  {
+   "address": "0x090574",
+   "kind": "function",
+   "name": "kept_reset_and_cam_mon_blank",
+   "comment": "From 0x048732. With [A59C] == 0 four longs [30DC] [30E0] [310C] [3110] := 0; then, for any [A59C], tail 0x091156.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "kept_reset_and_cam_mon_blank"
+  },
+  {
+   "address": "0x045E96",
+   "kind": "function",
+   "name": "iam_reset_on_cam_fault_clear",
+   "comment": "When the cam DTC flag answer goes 2 -> 0, or is 2 with [65BD] == 0: IAM [3234] := [0D2EE0], [323C] := [0D2EE4]. Always [8286] := present answer.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "iam_reset_on_cam_fault_clear"
+  },
+  {
+   "address": "0x0467F4",
+   "kind": "function",
+   "name": "flkc_reset_on_cam_fault_clear",
+   "comment": "When the cam DTC flag answer goes 2 -> 0, or is 2 with [65BD] == 0: the 35 FLKC records from [3248] := 0. Always [82AB] := present answer.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "flkc_reset_on_cam_fault_clear"
+  },
+  {
+   "address": "0x09083C",
+   "kind": "function",
+   "name": "cam_track_mon_kept_from_twin",
+   "comment": "Copies the twins of the kept monitor results back to the values (eight longs, four words). Callers not traced.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_kept_from_twin"
+  },
+  {
+   "address": "0x0908B6",
+   "kind": "function",
+   "name": "cam_track_mon_kept_to_twin",
+   "comment": "Copies the kept monitor results to their twins 4 bytes on (blank bytes: 2 on). Callers not traced.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_kept_to_twin"
+  },
+  {
+   "address": "0xFFFF9248",
+   "kind": "ram",
+   "name": "cam_target_ch1_f32",
+   "comment": "f32 intake cam advance target, deg, channel 1 (same value as [9244]).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_target_ch1_f32"
+  },
+  {
+   "address": "0xFFFF9164",
+   "kind": "ram",
+   "name": "cam_position_ch0_f32",
+   "comment": "f32 deg above the learned base angle, never negative. Writer 0x061968.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_position_ch0_f32"
+  },
+  {
+   "address": "0xFFFF9168",
+   "kind": "ram",
+   "name": "cam_position_ch1_f32",
+   "comment": "f32 deg above the learned base angle, never negative. Writer 0x061968.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_position_ch1_f32"
+  },
+  {
+   "address": "0xFFFF91A4",
+   "kind": "ram",
+   "name": "cam_error_ch0_f32",
+   "comment": "f32 deg = [9244] - [9164], unlagged; positive = cam behind target. Writer 0x0619E0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_error_ch0_f32"
+  },
+  {
+   "address": "0xFFFF91A8",
+   "kind": "ram",
+   "name": "cam_error_ch1_f32",
+   "comment": "f32 deg = [9248] - [9168], unlagged; positive = cam behind target. Writer 0x0619E0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_error_ch1_f32"
+  },
+  {
+   "address": "0xFFFF91AC",
+   "kind": "ram",
+   "name": "cam_angle_raw_ch0_f32",
+   "comment": "f32 deg, raw cam angle. Writer 0x0618A8.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_angle_raw_ch0_f32"
+  },
+  {
+   "address": "0xFFFF91B0",
+   "kind": "ram",
+   "name": "cam_angle_raw_ch1_f32",
+   "comment": "f32 deg, raw cam angle. Writer 0x0618A8.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_angle_raw_ch1_f32"
+  },
+  {
+   "address": "0xFFFF9154",
+   "kind": "ram",
+   "name": "cam_angle_lagged_ch0_f32",
+   "comment": "f32 deg, lagged cam angle. Writer 0x0618A8.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_angle_lagged_ch0_f32"
+  },
+  {
+   "address": "0xFFFF9158",
+   "kind": "ram",
+   "name": "cam_angle_lagged_ch1_f32",
+   "comment": "f32 deg, lagged cam angle. Writer 0x0618A8.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_angle_lagged_ch1_f32"
+  },
+  {
+   "address": "0xFFFF91C4",
+   "kind": "ram",
+   "name": "cam_duty_ch0_f32",
+   "comment": "f32 % = hold + error term + kick, before the current gain. Writer 0x061FEA. Latch window 18 .. 56 (0x061652).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_duty_ch0_f32"
+  },
+  {
+   "address": "0xFFFF91C8",
+   "kind": "ram",
+   "name": "cam_duty_ch1_f32",
+   "comment": "f32 % = hold + error term + kick, before the current gain. Writer 0x061FEA. Latch window 18 .. 56 (0x061652).",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_duty_ch1_f32"
+  },
+  {
+   "address": "0xFFFF91D6",
+   "kind": "ram",
+   "name": "cam_latch_block",
+   "comment": "u8: 1 from the end of the pulse sequence until the pedal is released; stops the count of 0x061652.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_latch_block"
+  },
+  {
+   "address": "0xFFFF9128",
+   "kind": "ram",
+   "name": "cam_duty_window_latched",
+   "comment": "u8: 1 = duty outside 18 .. 56 % for 438 passes; target 0 and valve pulses for 92 passes, then cleared by 0x0616E4. No DTC.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_duty_window_latched"
+  },
+  {
+   "address": "0xFFFF9132",
+   "kind": "ram",
+   "name": "cam_duty_window_count",
+   "comment": "u16: passes in a row with a duty outside 18 .. 56 %, trips at 438. Writer 0x061652.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_duty_window_count"
+  },
+  {
+   "address": "0xFFFF9288",
+   "kind": "ram",
+   "name": "cam_hold_duty_ch0_f32",
+   "comment": "f32 %, learned hold duty, clamped 24.4 .. 52.8. Writer 0x062F08.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_hold_duty_ch0_f32"
+  },
+  {
+   "address": "0xFFFF928C",
+   "kind": "ram",
+   "name": "cam_hold_duty_ch1_f32",
+   "comment": "f32 %, learned hold duty, clamped 24.4 .. 52.8. Writer 0x062F08.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_hold_duty_ch1_f32"
+  },
+  {
+   "address": "0xFFFFAC05",
+   "kind": "ram",
+   "name": "cam_track_mon_enabled",
+   "comment": "u8, writer 0x090966.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_enabled"
+  },
+  {
+   "address": "0xFFFFAC06",
+   "kind": "ram",
+   "name": "cam_track_mon_counting",
+   "comment": "u8: 1 = 48 or more steady passes, errors are being summed. Writer 0x090966.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_counting"
+  },
+  {
+   "address": "0xFFFFAC07",
+   "kind": "ram",
+   "name": "cam_track_mon_armed",
+   "comment": "u8: 1 once the target sum reached 8000 deg*passes in this run. Writer 0x090A2C.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_armed"
+  },
+  {
+   "address": "0xFFFFAC60",
+   "kind": "ram",
+   "name": "cam_track_mon_steady_count",
+   "comment": "u16: steady passes. Writer 0x090966.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_steady_count"
+  },
+  {
+   "address": "0xFFFFAC18",
+   "kind": "ram",
+   "name": "cam_track_mon_count_ch0",
+   "comment": "u16: counted passes of the present window, 0 .. 313. Writer 0x090BE0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_count_ch0"
+  },
+  {
+   "address": "0xFFFFAC34",
+   "kind": "ram",
+   "name": "cam_track_mon_count_ch1",
+   "comment": "u16: counted passes of the present window, 0 .. 313. Writer 0x090BE0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_count_ch1"
+  },
+  {
+   "address": "0xFFFFAC40",
+   "kind": "ram",
+   "name": "cam_track_mon_sum_behind_ch0",
+   "comment": "f32 deg*passes, sum of positive errors; P0011 above 5300. Mean = [AC40] / [AC18], limit 16.93.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_sum_behind_ch0"
+  },
+  {
+   "address": "0xFFFFAC44",
+   "kind": "ram",
+   "name": "cam_track_mon_sum_ahead_ch0",
+   "comment": "f32 deg*passes, sum of negative errors; P0011 below -5300.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_sum_ahead_ch0"
+  },
+  {
+   "address": "0xFFFFAC50",
+   "kind": "ram",
+   "name": "cam_track_mon_sum_behind_ch1",
+   "comment": "f32 deg*passes, sum of positive errors; P0021 above 5300.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_sum_behind_ch1"
+  },
+  {
+   "address": "0xFFFFAC54",
+   "kind": "ram",
+   "name": "cam_track_mon_sum_ahead_ch1",
+   "comment": "f32 deg*passes, sum of negative errors; P0021 below -5300.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_sum_ahead_ch1"
+  },
+  {
+   "address": "0xFFFFAC1E",
+   "kind": "ram",
+   "name": "cam_track_mon_single_fault_ch0",
+   "comment": "u8 fault flag of the single-pass test 0x090B38, channel 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_mon_single_fault_ch0"
+  },
+  {
+   "address": "0xFFFF30E4",
+   "kind": "ram",
+   "name": "cam_track_kept_behind_ch0",
+   "comment": "s16 with complement: twice the positive error sum of the last finished window. / 626 = mean deg behind. Valid when byte [3104] == 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_kept_behind_ch0"
+  },
+  {
+   "address": "0xFFFF30EC",
+   "kind": "ram",
+   "name": "cam_track_kept_ahead_ch0",
+   "comment": "s16 with complement: twice the negative error sum of the last finished window. Valid when byte [3104] == 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_kept_ahead_ch0"
+  },
+  {
+   "address": "0xFFFF3114",
+   "kind": "ram",
+   "name": "cam_track_kept_behind_ch1",
+   "comment": "s16 with complement: twice the positive error sum of the last finished window. Valid when byte [3134] == 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_kept_behind_ch1"
+  },
+  {
+   "address": "0xFFFF311C",
+   "kind": "ram",
+   "name": "cam_track_kept_ahead_ch1",
+   "comment": "s16 with complement: twice the negative error sum of the last finished window. Valid when byte [3134] == 0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_track_kept_ahead_ch1"
+  },
+  {
+   "address": "0xFFFF24E8",
+   "kind": "ram",
+   "name": "cam_rest_angle_learned_ch0",
+   "comment": "u16 with complement, * 0.00274658 deg. Writer 0x06EDC6.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_learned_ch0"
+  },
+  {
+   "address": "0xFFFF24EC",
+   "kind": "ram",
+   "name": "cam_rest_angle_learned_ch1",
+   "comment": "u16 with complement, * 0.00274658 deg. Writer 0x06EDC6.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_learned_ch1"
+  },
+  {
+   "address": "0xFFFF24F0",
+   "kind": "ram",
+   "name": "cam_rest_angle_is_learned",
+   "comment": "u8 with complement: 1 = references stored. Writer 0x06EDC6.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_angle_is_learned"
+  },
+  {
+   "address": "0xFFFF967A",
+   "kind": "ram",
+   "name": "cam_rest_mon_enabled",
+   "comment": "u8, writer 0x06E8E0.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_mon_enabled"
+  },
+  {
+   "address": "0xFFFF967B",
+   "kind": "ram",
+   "name": "cam_rest_learning_on",
+   "comment": "u8, writer 0x06EA58.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_learning_on"
+  },
+  {
+   "address": "0xFFFF967C",
+   "kind": "ram",
+   "name": "cam_rest_test_learned_on",
+   "comment": "u8: test against the learned angle runs. Writer 0x06EA58.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_test_learned_on"
+  },
+  {
+   "address": "0xFFFF967D",
+   "kind": "ram",
+   "name": "cam_rest_test_window_on",
+   "comment": "u8: test against 17 .. 55 deg runs. Writer 0x06EA58.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_rest_test_window_on"
+  },
+  {
+   "address": "0xFFFFAD44",
+   "kind": "ram",
+   "name": "dtc_gate_AD44",
+   "comment": "u8, writer 0x09DEAC: 1 when any of eight kept counters is below 3; gates 24 of the flag bytes [9704 ..], [971B] among them. Its meaning beyond that rule is not established.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_gate_AD44"
+  },
+  {
+   "address": "0xFFFFAD52",
+   "kind": "ram",
+   "name": "dtc_status_bits_base",
+   "comment": "First of 90 DTC status bytes, set by 0x09ED90 with the kept array [3836]. Not a session state.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "dtc_status_bits_base"
+  },
+  {
+   "address": "0xFFFF8286",
+   "kind": "ram",
+   "name": "cam_dtc_flag_last_iam",
+   "comment": "u8: last answer of 0x02999C (cam DTC flag), for the edge test of 0x045E96.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_dtc_flag_last_iam"
+  },
+  {
+   "address": "0xFFFF82AB",
+   "kind": "ram",
+   "name": "cam_dtc_flag_last_flkc",
+   "comment": "u8: last answer of 0x02999C (cam DTC flag), for the edge test of 0x0467F4.",
+   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
+   "item": 140,
+   "cluster": "avcs_monitors",
+   "decoded_name": "cam_dtc_flag_last_flkc"
   }
  ]
 }

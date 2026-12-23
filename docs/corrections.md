@@ -7520,8 +7520,8 @@ protocol rule from item 120 stands: a writer search is a lower bound.
   position is beside it at `0xFFFF6889`.
 * `0x00C33E` (was `map_sensor_calibration`) writes the PWM period word `0x0C00D2` to four peripheral and four RAM
   words; `0xFFFF683C` is a packed snapshot of 58 live quantities (`0x0243B6`), not ADC data.
-* Not established: what the three cam-monitor families do with the cells, their thresholds, and whether more duty
-  means more advance.
+* The three cam-monitor families and their thresholds: item 140. Not established: whether more duty means more
+  advance.
 
 ---
 
@@ -7853,8 +7853,8 @@ a tuning proposal.
 ### Not settled
 
 The other twelve `diag_check_*` getters (`0x029AA0`..`0x029B60`): their bytes are written by `0x06FC8A`, `0x06FE28`,
-`0x06FF7C`, `0x06FFDC`, `0x070242`, `0x0703E4`, and no status bit of either array moves them. What `[AD44]`,
-`[647E]` and `[6480]` are. What arrays A and B mean to a scan tool. The body of `0x028210` beyond four excerpts.
+`0x06FF7C`, `0x06FFDC`, `0x070242`, `0x0703E4`, and no status bit of either array moves them. What
+`[647E]` and `[6480]` are (`[AD44]`: its rule is in item 140). What arrays A and B mean to a scan tool. The body of `0x028210` beyond four excerpts.
 
 **To apply in Ghidra** (CLAUDE.md, "Ghidra labels are ADDITIVE"): copy both scripts to `~/ghidra_scripts`, touch
 them, Refresh, run `RetireStaleLabels` (total printed: 528), then `ImportAE5L600L` (Applied 5474), on each of the
@@ -7887,3 +7887,38 @@ Tracer, adversarial review, then settled by a third decode.
   Earlier runs of the old script probably lost some; not checked.
 
 Not established: that nothing sets `[8EDC]` after start-up; what sets the override bytes `[8CA2]`..`[8CA5]`; the 1 ms tick.
+
+---
+
+## 140. Two limits bound a cam-map edit, and both are about how well the cam follows: a lasting shortfall of 2.6 to 4.6° drops the cam for 1.5 s without a code, and 16.93° average error sets P0011 / P0021 — **ANSWERS item 127's open point; CORRECTS the labels at `0x0582D2`, `0x0A6728`, `0x058318`, `0x045E96`, `0x0467F4` and `dtc_diagnostics_analysis.txt`, 2026-12-23**
+
+`avcs_monitors_trace.txt` (2,809 instruction lines, verifier 0 mismatches) and `scripts/trace/emu_avcs_monitors.py`.
+Tracer, adversarial review, then settled by a third decode.
+
+* **There is no limit on the target, on a cell, or on the step between cells.** The ROM looks only at target − position.
+* **Met first, no code: the duty-window latch `0x061652`.** While the cam stays short of its target the control raises
+  its duty; above 56 % for 438 passes (7.0 s) it drops the target to 0 for 1.0 s, pulses the valves for 0.5 s, then
+  resumes. Smallest lasting shortfall that trips it: 4.64° at 1300 rpm, 3.85° at 2000, 3.37° at 2500, 2.79° at 3000,
+  2.56° from 3600. Ahead of target (duty below 18 %): 7.18° at 1300, 4.90° from 2000. The target may move meanwhile,
+  so long pulls count. In all it takes 8 to 13 s with the pedal down; it can happen once per pedal press.
+* **Later, with a code: P0011 / P0021 (`0x090930`)**, every 64 ms, coolant > 60 °C, rpm ≥ 1300. The positive and the
+  negative errors are summed apart over 313 counted passes (20 s); either sum beyond 5,300 (mean 16.93°) sets the code.
+  So it is also set by a cam that is BEHIND, and by one that swings ±34°. A cell of 16.93° or less cannot trip the
+  "behind" side.
+* **The tune asks more of the cam on boost than stock does.** At load 2.0 / 2500 rpm 29.5° against 12.5 / 15.0; at load
+  2.5 / 3000 rpm 30 against 10. Stock's 40° cells sit at load 0.5 to 0.8. The 20.19e cam maps differ from 20.19c in 34
+  cells each (−0.9 to +4.0°, load 0.9 to 1.3).
+* **The other two monitors cannot be tripped by a map edit:** `0x06E7D8` (P0016 / P0018) runs only in idle base learning
+  with target 0; `0x072674` (P2088, P2089, P2092, P2093) compares valve duty with the measured valve quantity.
+* **After a cam code** both cams are parked at 9.36 % duty, once `[AD44]` is 1. When that flag `[971B]` clears with the
+  engine turning, `0x045E96` puts IAM back to "Advance Multiplier (Initial)" (1.0 in the tune, 0.5 in stock) and
+  `0x0467F4` zeroes the 35 FLKC records. This is separate from the code-clear reset of item 124.
+* All limits, counts and code are the same in stock, 20.19c and 20.19e, and none has a definition.
+* **Log:** hold duty f32 `0xFFFF9288` (52.8 = at its ceiling), duty `0xFFFF91C4` (margin = 56 − duty), latch u8
+  `0xFFFF9128`; for P0011 f32 `0xFFFFAC40` / `AC44` over u16 `0xFFFFAC18`; error `0xFFFF91A4`.
+* **Labels:** 83 records in `disassembly/maps/decoded_labels.json`, applied to the repo scripts with
+  `sync_decoded_labels.py`. **NOT yet applied in Ghidra** (planned for 2026-12-24 on the laptop).
+
+Not established: what position this car's cam reaches, and whether the latch has ever tripped on it (needs the log);
+whether the first or second P0011 detection parks the cams; which engine side channel 0 is; what `[AE09]`, `[65BD]`,
+`[65BF]`, `[65C0]`, `[67EE]` and `[8E98]` are; what sets `[36F4]` = 0xA5 (tighter 6.40° limit); the 1 ms tick behind all times.

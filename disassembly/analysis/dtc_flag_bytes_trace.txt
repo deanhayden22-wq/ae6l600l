@@ -206,9 +206,10 @@ NOT ESTABLISHED
       changes; conditions on anything other than the two arrays, [AD44], [36F4], [647E] and [6480] were not
       searched for.  (The function's reads in an all-clear run: bytes [24F6] [36F4] [AD44] [647E] [6480] and the
       status bytes.  [24F6] is copied to the frame at 028400 and not followed.)
-  N2  What arrays A and B mean to a scan tool (current, pending or stored).  B is the array 0x09ED90 sets.  Who
-      writes A was not looked for.
-  N3  What [AD44], [647E] and [6480] are.
+  N2  What arrays A and B mean to a scan tool (current, pending or stored).  B is the array 0x09ED90 sets.  Both
+      are set in the same call of 0x09ED90 (item 140).
+  N3  What [647E] and [6480] are.  [AD44]: its rule is in avcs_monitors_trace.txt P21 (item 140): 1 while any of eight
+      kept counters is below 3.
   N4  The twelve getters of ANSWER 6.
   N5  Whether every caller of a getter tests "== 2" or "!= 0"; only the callers named above were read by others.
 
