@@ -32,7 +32,7 @@ Two sides: Claude edits the repo scripts; Dean runs them in Ghidra. A change is 
 ## Dean's side (hand this over as a short checklist)
 
 1. Script Manager > **Refresh**.
-2. Open the right program. The project holds **four**, and labels are per program. Ask which one if it is not clear.
+2. Open `AE5L600L 20g rev 20.19d 2.bin` in the project `AE5l600l rev 20.2`. It is the only program there since 2026-12-22; the old ones are in `~/ghidra_backups`.
 3. Run **RetireStaleLabels first**, then **ImportAE5L600L**.
 4. Paste back both summary lines: "removed N of T" and "Applied C". "Finished!" proves nothing.
 
