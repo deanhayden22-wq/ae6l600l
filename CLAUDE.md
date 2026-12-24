@@ -275,6 +275,8 @@ its status. Two worth carrying in your head:
   records hold the same data on different RPM axes, so `[90A8]` moves timing by up to 0.79°** although the base maps
   are equal. Per-gear timing is dead (multiplier 0.0). Edit Primary base timing and its "Reference (AVCS related)"
   twin together (item 127).
+  The timing-vs-reference monitor's 157-call latch `[6BEC]` only sets DTC **P050B** (record 141, enabled in all bins;
+  item 144) — no timing, fuel or throttle reader — and it runs only standing still with `[7FBC]` ≥ 6.0.
 - **AVCS intake target** = blended Cruise/Non-Cruise cam map, no rate limit, parked at 9.36 % duty until coolant ≥ 60,
   the base angle learned and target > 3° or rpm ≥ 3000 (item 127).
 - **A cam-map edit is limited by how well the cam follows, not by the cell value** (item 140): about 8 s or more at 2.6 to 4.6°

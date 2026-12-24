@@ -23043,6 +23043,196 @@
    "item": 143,
    "cluster": "misfire_signal_writer",
    "decoded_name": "misfire_corr_cyl_ch1"
+  },
+  {
+   "address": "0x02BDDC",
+   "kind": "function",
+   "name": "cold_start_monitor_group",
+   "comment": "Runs the cold-start monitor group (P050A/P050B/P050E): 0x02B2D0, 0x02B334, 0x02B68E, 0x02B7C0, 0x02B940, 0x02BB10, 0x02BC6E, 0x02BCD0, 0x02BD32.",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "cold_start_monitor_group"
+  },
+  {
+   "address": "0x02B2D0",
+   "kind": "function",
+   "name": "cold_start_condition_6BE4",
+   "comment": "[6BE4] = 0 <= ECT < 40 and |ECT - IAT| <= 5 and [8EAC] >= 0, while [67EC] < 1875, then frozen.",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "cold_start_condition_6BE4"
+  },
+  {
+   "address": "0x02B334",
+   "kind": "function",
+   "name": "cold_start_monitor_enables",
+   "comment": "Enables [6BE5] P050B (needs [7FBC] >= 6.0), [6BE6] P050A, [6BE7] P050E; common chain incl. speed <= 2 km/h.",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "cold_start_monitor_enables"
+  },
+  {
+   "address": "0x02B68E",
+   "kind": "function",
+   "name": "p050e_input_filters",
+   "comment": "P050E inputs: filters [6BC0]/[6BC4], [6BBC] (not decoded further).",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "p050e_input_filters"
+  },
+  {
+   "address": "0x02B7C0",
+   "kind": "function",
+   "name": "p050e_counter",
+   "comment": "P050E counter: completion [6BE8], fail [6BE9] (count logic not decoded).",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "p050e_counter"
+  },
+  {
+   "address": "0x02B940",
+   "kind": "function",
+   "name": "p050a_counter",
+   "comment": "P050A counter from [6624] vs idle target [895C]: completion [6BEA], fail [6BEB].",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "p050a_counter"
+  },
+  {
+   "address": "0x02BC6E",
+   "kind": "function",
+   "name": "p050b_judge",
+   "comment": "State [6BF0] from [6BEC] (fail) / [6BED] (complete): 2 -> P050B failing, 1 -> passing (via 0x07D0E4).",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "p050b_judge"
+  },
+  {
+   "address": "0x02BCD0",
+   "kind": "function",
+   "name": "p050e_judge",
+   "comment": "State [6BF3] from [6BE9] / [6BE8] -> 0x07D102 (record 127 P050E).",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "p050e_judge"
+  },
+  {
+   "address": "0x02BD32",
+   "kind": "function",
+   "name": "p050a_judge",
+   "comment": "State [6BF6] from [6BEB] / [6BEA] -> 0x07D11C (record 142 P050A).",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "p050a_judge"
+  },
+  {
+   "address": "0x07D0E4",
+   "kind": "function",
+   "name": "report_p050b",
+   "comment": "state 1: 0x09EDEC(141) passing; 2: 0x09ED90(141) failing.",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "report_p050b"
+  },
+  {
+   "address": "0x07D102",
+   "kind": "function",
+   "name": "report_p050e",
+   "comment": "state 1: 0x09EDEC(127) passing; 2: 0x09ED90(127) failing.",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "report_p050e"
+  },
+  {
+   "address": "0x07D11C",
+   "kind": "function",
+   "name": "report_p050a",
+   "comment": "state 1: 0x09EDEC(142) passing; 2: 0x09ED90(142) failing.",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "report_p050a"
+  },
+  {
+   "address": "0x07D1D0",
+   "kind": "function",
+   "name": "cold_start_group_iumpr",
+   "comment": "Per-drive numerator [2E00] (all three complete) / denominator [2E04] of the cold-start group.",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "cold_start_group_iumpr"
+  },
+  {
+   "address": "0xFFFF6BE4",
+   "kind": "ram",
+   "name": "cold_start_condition",
+   "comment": "Byte: cold-start condition for the P050E enable (0x02B2D0).",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "cold_start_condition"
+  },
+  {
+   "address": "0xFFFF6BE6",
+   "kind": "ram",
+   "name": "p050a_enable",
+   "comment": "Byte: P050A enable (0x02B334).",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "p050a_enable"
+  },
+  {
+   "address": "0xFFFF6BE7",
+   "kind": "ram",
+   "name": "p050e_enable",
+   "comment": "Byte: P050E enable (0x02B334).",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "p050e_enable"
+  },
+  {
+   "address": "0xFFFF6BF0",
+   "kind": "ram",
+   "name": "p050b_state",
+   "comment": "Byte: P050B state 0/1 pass/2 fail (0x02BC6E).",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "p050b_state"
+  },
+  {
+   "address": "0xFFFF2E00",
+   "kind": "ram",
+   "name": "cold_start_iumpr_num",
+   "comment": "Kept u32: per-drive numerator (value << 16 | ~value), 0x07D1D0.",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "cold_start_iumpr_num"
+  },
+  {
+   "address": "0xFFFF2E04",
+   "kind": "ram",
+   "name": "cold_start_iumpr_den",
+   "comment": "Kept u32: per-drive denominator (value << 16 | ~value), 0x07D1D0.",
+   "trace": "disassembly/analysis/timing_monitor_group_trace.txt",
+   "item": 144,
+   "cluster": "timing_monitor_group",
+   "decoded_name": "cold_start_iumpr_den"
   }
  ]
 }

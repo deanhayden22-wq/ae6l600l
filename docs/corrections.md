@@ -8017,3 +8017,29 @@ bins, 497,145 emulated calls). Single reader, no adversarial review. Code and co
 Not established: the writer of `[25CC]` (pool words at `0x02C724`.. and `0x074DA4`, `0x075464`); who consumes
 `[984C]`, `[A3AE]`, `[A3FA]`/`[A3FB]` inside their own monitors; the writer of the cell byte `[A01B]`.
 
+## 144. Item 128's timing monitor latch `[6BEC]` sets DTC P050B and nothing else; `0x02BDDC` is the cold-start monitor group (P050A / P050B / P050E) — **ANSWERS item 128's N15; 2026-12-24; SINGLE READER**
+
+`timing_monitor_group_trace.txt` (1,202 instruction lines, verifier 0 mismatches) and
+`scripts/trace/emu_timing_monitor_group.py` (11 sections, 23 checks PASS, three bins, 15,179 emulated calls). Code,
+constants and the three DTC records are byte-identical in stock, 20.19c and 20.19e.
+
+* **`[6BEC]` has one reader besides its own latch: `0x02BC6E`.** It turns (`[6BEC]` fail, `[6BED]` complete) into a
+  state (2 failed, 1 passed, else kept; 0 while `[B71C]` != 0) and `0x07D0E4` reports **DTC record 141 = P050B**
+  (cold start ignition timing performance) failing or passing. Emulated whole: timing 7.375° above its reference in
+  one slot sets P050B on pass 157 of the group. The record is enabled in stock, 20.19c and 20.19e. No ROM word or GBR
+  base reaches `[6BEC]` from timing, fuel or throttle code (a lower bound).
+* **`[6BED]` is also read by `0x07D1D0`**, a per-drive counter pair in kept RAM (`[2E00]` +1 once per drive when all
+  three cold-start monitors completed; `[2E04]` +1 once per drive on its own conditions) — the in-use ratio shape.
+* **`0x02B334` enables**: P050B `[6BE5]` needs `[7FBC]` ≥ 6.00128, `[69E7]` != 0, `[7F82]` != 4, `[8F16]` 0 or ≥ 0xF0
+  and a common chain (speed ≤ 2.0 km/h, `[62F8]` < 0.37 for a pass, `[726C]` != 1, `[65C0]` steady > 94 passes,
+  `[67FC]` == 0, inhibit list 108 clear). P050A `[6BE6]` and P050E `[6BE7]` share the chain; P050E also needs the
+  cold-start condition `[6BE4]` (`0x02B2D0`: 0 ≤ coolant < 40 °C and |coolant − intake air| ≤ 5 at start).
+* **So the timing monitor only judges at a standstill with the timing integrator at 6° or more.** With item 111's
+  one-way latch holding `[7FBC]` at 0 it would never run, never set P050B, and the per-drive numerator would never
+  step (inferred; log it).
+* **Log**: float `0xFFFF7FBC` at a cold-start idle; state bytes `0xFFFF6BF0` (P050B), `0xFFFF6BF6` (P050A),
+  `0xFFFF6BF3` (P050E); u16 `0xFFFF2E00` / `0xFFFF2E04`.
+
+Not established: the count logic of `0x02B7C0` (P050E) and `0x02B940` (P050A) and the filters of `0x02B68E` (listed,
+not emulated); `0x07D2C4`; what `[7F82]`, `[8F16]`, `[8910]`, `[A5A3]`, `[A59D]` are.
+

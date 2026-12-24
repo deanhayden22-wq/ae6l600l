@@ -3085,7 +3085,8 @@ CONTRACT   in   f32 [7E90..7E9C], [7EA0..7EAC], [6350]; byte [6BE5] (enable), by
            So the monitor counts only while the integrator [7FBC] (subtracted from BOTH the final and the reference
            cells, so it cancels in the difference) holds 6.0 or more.  With the one-way latch that pins [7FBC] at 0
            (corrections item 111) the monitor never counts; whether [7FBC] reaches 6.0 on the car is N5.
-           What reads [6BEC] / [6BED], and what fault they stand for, is NOT followed here (N15).
+           What reads [6BEC] / [6BED], and what fault they stand for, is NOT followed here (N15; settled by item
+           144: 0x02BC6E reports DTC P050B from them, and 0x07D1D0 counts completed drives).
            The modes 0xF0 .. 0xF5 add record 0x0AB69C + 0..5 to the sum (ANSWER 3g) and leave the enable on: they
            drive final - reference above this very threshold.  Modes 1 / 2 / 3 switch the enable off.
 EVIDENCE   02BB66 / 02BB70 / 02BB7A / 02BB8E fcmp/gt fr0,FRn: T = (difference > record), FRn the difference.
@@ -3551,7 +3552,7 @@ NOT ESTABLISHED  (and what would settle it)
      filter).  Their writers are not decoded, so WHEN [80B8] learns upward is open; only where it settles is known.
  N14 The exact condition under which [5BE3] takes a value other than 0 or 1, and for how long (it decides how
      much of the 10-call chain-2 window is spent before the chain can pass).  Writer 0x01200A, not decoded (N7).
- N15 (AUDIT) What reads the monitor latches [6BEC] / [6BED] (and so which diagnostic code, if any, they set), what
+ N15 (AUDIT; SETTLED by item 144, timing_monitor_group_trace.txt: P050B) What reads the monitor latches [6BEC] / [6BED] (and so which diagnostic code, if any, they set), what
      bytes [7F82], [69E7], [B71C] and the two status calls 0x0584D2 / 0x0582D2 of 0x02B334 are, and the call rate
      of 0x02BDDC (callers 0x047C40, 0x049CF0, 0x0729DC; census).  Decoding the readers of 0xFFFF6BEC / 0xFFFF6BED
      would settle what a latch does; logging byte 0xFF6BE5 with f32 0xFF7FBC on a cold start would show whether
