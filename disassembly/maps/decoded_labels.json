@@ -23233,6 +23233,136 @@
    "item": 144,
    "cluster": "timing_monitor_group",
    "decoded_name": "cold_start_iumpr_den"
+  },
+  {
+   "address": "0x01A7A4",
+   "kind": "function",
+   "name": "hold_floor_permit",
+   "comment": "Permit byte [6165] of the torque-floor hold (cruise-like): main byte [5FCA], no cancel bytes, [5FC0] 2..6, rpm < 6600, 32 <= S < 255, monitors clear.",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_floor_permit"
+  },
+  {
+   "address": "0x01A96E",
+   "kind": "function",
+   "name": "hold_set_request",
+   "comment": "[6156] = rising edge of [5FCB] with [6155]==0, [6134] <= S < [6138], permit on; else reject byte [615D].",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_set_request"
+  },
+  {
+   "address": "0x01AA7E",
+   "kind": "function",
+   "name": "hold_resume_request",
+   "comment": "[6157] = rising edge of [5FCC] with [6155]==0, S >= 32, set-point [20CC] non-zero, permit on; else reject [615E].",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_resume_request"
+  },
+  {
+   "address": "0x019D7A",
+   "kind": "function",
+   "name": "hold_power_rate_limit",
+   "comment": "Record [6088] -> [609C] while [6155]==1: +1.0 / +0.6 up, -4.0 / -0.8 down per pass; 0 while off.",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_power_rate_limit"
+  },
+  {
+   "address": "0x0188A8",
+   "kind": "function",
+   "name": "hold_main_byte_toggle",
+   "comment": "Toggles main byte [5FCA] on rising edges of [5FC9]; forced off by [5FD2]==0, [8E98], [61C4], [6167]/[6168]/[61C0]/[24E4]/[24A4].",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_main_byte_toggle"
+  },
+  {
+   "address": "0xFFFF6156",
+   "kind": "ram",
+   "name": "hold_set_request",
+   "comment": "Byte: one-pass set request (0x01A96E).",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_set_request"
+  },
+  {
+   "address": "0xFFFF6157",
+   "kind": "ram",
+   "name": "hold_resume_request",
+   "comment": "Byte: one-pass resume request (0x01AA7E).",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_resume_request"
+  },
+  {
+   "address": "0xFFFF615D",
+   "kind": "ram",
+   "name": "hold_set_reject",
+   "comment": "Byte: set request rejected (0x01A96E).",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_set_reject"
+  },
+  {
+   "address": "0xFFFF615E",
+   "kind": "ram",
+   "name": "hold_resume_reject",
+   "comment": "Byte: resume request rejected (0x01AA7E).",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_resume_reject"
+  },
+  {
+   "address": "0xFFFF5FCA",
+   "kind": "ram",
+   "name": "hold_main_byte",
+   "comment": "Byte: main on/off byte of the hold controller, toggled by 0x0188A8 (cruise main switch, inferred).",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_main_byte"
+  },
+  {
+   "address": "0xFFFF5FCB",
+   "kind": "ram",
+   "name": "hold_set_switch",
+   "comment": "Byte: its rising edge makes the set request (cruise SET, inferred).",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_set_switch"
+  },
+  {
+   "address": "0xFFFF5FCC",
+   "kind": "ram",
+   "name": "hold_resume_switch",
+   "comment": "Byte: its rising edge makes the resume request (cruise RESUME, inferred).",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_resume_switch"
+  },
+  {
+   "address": "0xFFFF6088",
+   "kind": "ram",
+   "name": "hold_power_demand",
+   "comment": "REC8 float: rate-limited power demand of the hold; floor [60AC] = clamp([6088] x 7018.759 / [6064], 0, 350).",
+   "trace": "disassembly/analysis/hold_controller_permit_trace.txt",
+   "item": 145,
+   "cluster": "hold_controller_permit",
+   "decoded_name": "hold_power_demand"
   }
  ]
 }

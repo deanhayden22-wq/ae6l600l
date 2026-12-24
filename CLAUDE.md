@@ -290,7 +290,10 @@ its status. Two worth carrying in your head:
   mode-1 acceleration. "Timing Blend Minimum Ratio" is a speed limit; "Timing Blend RPM Limit" is never loaded.
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
   were swapped (item 131). `0x018DC0`..`0x01BA34` is a torque-flooring hold controller, not ADC code (item 132).
-  Its 400-pass count `[9FA8]` does nothing outside it: all five readers test only `< 65535` (item 143); the signals
+  The hold controller's torque floor engages only on a set / resume edge (`[5FCB]` / `[5FCC]`) while the permit
+  `[6165]` holds (main byte `[5FCA]`, 32 ≤ S < 255, `[5FC0]` 2..6, rpm < 6600, no cancel byte) and ramps up from 0;
+  cruise-control shaped (item 145). Log `0xFFFF6155` while pressing the cruise buttons.
+  The misfire monitor's 400-pass count `[9FA8]` does nothing outside it: all five readers test only `< 65535` (item 143); the signals
   `0x0764EE` writes are differences of successive crank-window values (±3999 = off if those are rpm; log `[4330]`).
   The tip-in override ends by itself early in each run (item 129) — open-holes #15 is now only a log.
 - **`0xFFFF7A44` HAS a writer** (`0x0371E6`, through a pointer argument; item 120) — item 114 said

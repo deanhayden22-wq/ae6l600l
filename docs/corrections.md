@@ -8043,3 +8043,28 @@ constants and the three DTC records are byte-identical in stock, 20.19c and 20.1
 Not established: the count logic of `0x02B7C0` (P050E) and `0x02B940` (P050A) and the filters of `0x02B68E` (listed,
 not emulated); `0x07D2C4`; what `[7F82]`, `[8F16]`, `[8910]`, `[A5A3]`, `[A59D]` are.
 
+## 145. Item 132's torque floor engages only on a set or resume edge while a 23-condition permit holds, and ramps up from 0 — **ANSWERS item 132's "when"; 2026-12-24; SINGLE READER**
+
+`hold_controller_permit_trace.txt` (552 instruction lines, verifier 0 mismatches) and
+`scripts/trace/emu_hold_controller_permit.py` (7 sections, 15 checks PASS, three bins, 27,915 emulated calls). Code
+and constants are byte-identical in stock, 20.19c and 20.19e.
+
+* **The latch `[6155]` (0x0BB52C, cited) is set only by a request byte**, and both requests are one-pass edges:
+  set `[6156]` = rising edge of byte `[5FCB]` with 37 ≤ S < 144 (`[6134]`/`[6138]`); resume `[6157]` = rising edge
+  of byte `[5FCC]` with S ≥ 32 and a non-zero stored set-point `[20CC]`. Both need `[6155]` == 0 and the permit.
+* **The permit `[6165]` (`0x01A7A4`)** needs every one of: main byte `[5FCA]` == 1; `[8E98]`, `[5FCD]`, `[5FCF]`,
+  `[5FD1]`, `[5FD4]`, `[5FB5]`, `[5F97..5F99]` all 0 and `[5FCE]` == 0 (unless `[616C]` == 1); byte `[5FC0]` in 2..6;
+  engine speed < 6600; `[6634]` < 200 unless `[65C5]` != 1; 32 ≤ S < 255; `[5F00]` or `[5F40]` 0; not (`[6155]` and
+  `[615F]` with S < 37); the four monitor bytes `[616A]` `[616D]` `[616F]` `[6170]` 0. Each was flipped singly in the
+  emulator. Losing any one drops the floor on that pass.
+* **The demand `[6088]` the floor is built from is 0 while off and is rate-limited toward `[609C]`** (`0x019D7A`):
+  +1.0 / +0.6 per pass up, −4.0 / −0.8 down, so the floor ramps in from 0 at each engagement.
+* By shape (main byte toggled by a switch edge in `0x0188A8`, set / resume edges, cancel bytes, a 32..255 window on S,
+  `[5FC0]` 2..6) this is **a cruise control** with S the vehicle speed and `[5FC0]` a gear — inferred, not
+  established; the switch decoding `0x0186C4`..`0x018DBC` is not decoded.
+* **Log**: byte `0xFFFF6155` with bytes `0xFFFF5FCA`, `0xFFFF5FCB`, `0xFFFF5FCC`, `0xFFFF6165` and float
+  `0xFFFF5FFC` while pressing the cruise buttons; if `[6155]` never goes to 1, the floor never touches the tune.
+
+Not established: where the switch bytes come from (`0x01871E`..`0x018CB6`), what `[5FC0]`, `[8E98]`, `[5F00]`,
+`[5F40]`, `[5FB5]`, `[5F97..5F99]` are.
+
