@@ -268,7 +268,8 @@ its status. Two worth carrying in your head:
   capped by "Max Wastegate Duty Limit Post-Compensation" (**80 in 20.19c/e — Max Wastegate Duty cells above 80 act
   as 80**). Turbo Dynamics is off below a 12-psi target-minus-atmosphere, with a hold band to 13. **The boost-limit
   fuel cut also zeroes duty, P and I** (through DTC record 57 and `[971A]`). "Boost disable during fuel cut" is dead
-  (12,800 rpm).
+  (12,800 rpm). Both fault disables are live on a running car; the duty monitor (P0245 / P0246) acts on `[97F9]`, a
+  fault code from an external driver chip read over a serial link every 128 ticks (item 141).
 - **Logged timing = base + coolant + IAT term + "Knock Correction Advance Max" × IAM (+ FBKC, FLKC)** (item 128):
   in 20.19c the knock-advance term adds 5.27° from load 1.2 (7.38° in the top columns). **Its Cruise and Non-Cruise
   records hold the same data on different RPM axes, so `[90A8]` moves timing by up to 0.79°** although the base maps

@@ -142,6 +142,20 @@ IAM reaches the second value. The reading code sits by the literal pool at
 `0x013AB0`–`0x013AC4`, which also holds `0xFFFF3234` (IAM, corrections item 81)
 at `0x013AC0`. Not traced.
 
+## Fault disables of the duty (items 126, 141)
+
+Two DTC paths switch the wastegate duty, P and I off through `[971A]`, and both are live on a running car:
+
+* **P0245 / P0246 (records 55 / 56), monitor `0x08DA2C`, every 128 ticks from ~1 s after start.** It acts on byte
+  `[97F9]`, a fault code from an external output-driver chip read over a serial link: 2 or 3 with duty under 75 % five
+  times → P0245; 1 with duty 25 % or more five times → P0246. The code, and the duty held at 0, clear on the second good
+  reading in a row. A duty of 75 % or more stops the P0245 count, and the 80 % cap (item 126) allows that.
+* **P0244 (record 57), the boost-limit fuel cut** (`0x08DBC0`), unless P0245 / P0246 is already set or byte `[36F4]` is
+  0xFF / 0xA5 (0 on a normal car).
+
+Both are held off for 2 s after a scan-tool code clear, in SSM test mode and with the battery under 10.9 V (the cut
+link only by the first two). Log `0xFFFF97F9` beside `0xFFFF5C98` to see whether the chip ever reports a fault.
+
 ## What `0x054852` does (decoded 2026-10-11, rev 20.19c)
 
 This replaces the old "Enable hysteresis" section and ramp table, which had the

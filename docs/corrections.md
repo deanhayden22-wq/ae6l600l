@@ -7488,7 +7488,7 @@ protocol rule from item 120 stands: a writer search is a lower bound.
   through `0x08DBC0` → DTC record 57 → `[971A]` (checked from bytes at integration). The duty restarts from I = 0.
 * **A duty monitor can switch the duty off** (`0x08DA2C`, audit): five calls with duty < 75 or ≥ 25 under
   status `[97F9]` set DTC records 55/56, which also raise `[971A]`. Whether those enables are on in the tune is
-  not established.
+  not established. (**On, on any running car: item 141**; the monitor runs every 128 ticks, not every 8.)
 * **Dead levers on all three images:** "Boost disable during fuel cut" (its rpm threshold is 12,800), the 1st-gear
   target compensation (1.0), the cap ramp, and the alternate branch behind byte `0x0C0BAC` (0).
 * `0x013D58` was `ssm_fuel_state_evaluator`, `0xFFFF5C98` `peripheral_control_GBR`, `0xFFFF4138`
@@ -7922,3 +7922,34 @@ Tracer, adversarial review, then settled by a third decode.
 Not established: what position this car's cam reaches, and whether the latch has ever tripped on it (needs the log);
 whether the first or second P0011 detection parks the cams; which engine side channel 0 is; what `[AE09]`, `[65BD]`,
 `[65BF]`, `[65C0]`, `[67EE]` and `[8E98]` are; what sets `[36F4]` = 0xA5 (tighter 6.40° limit); the 1 ms tick behind all times.
+
+---
+
+## 141. Both boost disables of item 126 are live on a running car; `[97F9]` is a fault code from an external driver chip, read over a serial link — **ANSWERS item 126's open points (N13) and item 140's on `[AE09]` and `[36F4]` = 0xA5; CORRECTS "8-tick" for the duty monitor and the labels at `0x00CBAC`, `0x00CA72`, `0xFFFF447A`, 2026-12-23; SINGLE READER**
+
+`boost_disable_inputs_trace.txt` (991 instruction lines, verifier 0 mismatches) and
+`scripts/trace/emu_boost_disable_inputs.py` (20 sections PASS, three bins). Single reader, no adversarial review.
+
+* **The duty monitor `0x08DA2C` (P0245 / P0246) is on from about 1 s after every start.** Its enable `[A880]` needs
+  `[AE09]` == 1, inhibit list 70 (EMPTY in all three bins, so always passes) and `[67EC]` ≥ 125. `[AE09]` is written
+  every 32 ticks by `0x0A6070`: not in the key-off sequence (`[8E98]` == 0), not in SSM test mode (`[8F24]` != 1), 2.0 s
+  past a scan-tool code clear (`[AE10]`, loaded with 63 by the service-0x04 handler), and battery ≥ 10.9 V.
+* **`[97F9]` is bits 1..0 of chip 1's register 0x4C**, polled every 4th task-9 pass over the serial port at
+  `0xFFFFF010` (`0x00CBAC` → `0x00CA72` → `0x00CC1C` / `0x00CC80`), unpacked by `0x00CEE6` into the mailbox
+  `[4452..4479]` and fetched by `0x00C9E8(1, 4)` from slot `[446A]`, which it then sets to 0xFF. A fault value (1..3)
+  always overwrites the slot; 0 only fills an empty one. **So each monitor call sees the last fault among the four
+  polls since the previous call**, 0 only if every answer was 0, 0xFF if the chip did not answer (counts then hold).
+* **The monitor runs every 16th task-9 pass (128 ticks), not every pass**: `0x04907C` reaches `0x072F54` and
+  `0x08DA2C` only when (`[8320]` & 15) == 0. A report needs 5 bad calls = 640 ticks; the clear needs 2 good calls in a row.
+* **The cut → duty link `0x08DBC0` (record 57) is live** with `[AE08]` == 1, no P0245 / P0246 set (list 71 = records
+  55, 56) and `[36F4]` not 0xFF / 0xA5. `[36F4]` (kept, with complement) is 0xA5 only while SSM setting 0x0E8 holds 0xA5
+  (item 134), 0xFF only if byte `[65AD]` == 1 when the engine first runs (rpm ≥ 400, battery ≥ 8 V), else 0.
+* **While P0245 or P0246 is set, record 57 is frozen** (neither set nor cleared by the cut).
+* Inferred, not proven: chip channel 24 drives the wastegate solenoid; status 1 = fault with the output on, 2 / 3 = with it off.
+* **Log** (all bytes): `0xFFFF97F9` beside duty `0xFFFF5C98`; `0xFFFFAE08`, `0xFFFFAE09`, `0xFFFFA880`, `0xFFFF36F4`,
+  `0xFFFF65AD`; counts u16 `0xFFFFA87C` / `0xFFFFA87E`.
+* An unmerged branch (`open-holes-2026-12-18`, its items 146–148) reached the same gate law; it gave the fetch as every 8
+  ticks and did not find the mailbox writer. Its item numbers collide with this file's.
+
+Not established: the chip and its code meanings; what `[65AD]` (a debounced switch input, SSM switch byte 0x061) and
+`[447B]` are; the 1 ms tick.

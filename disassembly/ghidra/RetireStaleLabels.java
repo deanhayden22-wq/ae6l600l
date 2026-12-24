@@ -227,6 +227,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00007034L, "task10_avcs_solenoid_output");
         n += drop(0x0000AE50L, "task10_init_irq_scratch");
         n += drop(0x0000C33EL, "map_sensor_calibration");
+        n += drop(0x0000CA72L, "timer_reload");
+        n += drop(0x0000CBACL, "maf_timer_prescaler");
         n += drop(0x0000DF14L, "rtos_task10_sensors");
         n += drop(0x0000E4BAL, "rtos_task6_fuel_subB");
         n += drop(0x0000E508L, "jmp_to_048732");
@@ -438,10 +440,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF366CL, "io_inj_driver_ctrl");
         n += drop(0xFFFF366CL, "timer_counter_A");
         n += drop(0xFFFF36BEL, "inj_ign_port_status");
+        n += drop(0xFFFF36F4L, "dtc_enable_flag");
         n += drop(0xFFFF3836L, "dtc_monitor_state");
         n += drop(0xFFFF3836L, "io_ign_driver_ctrl");
         n += drop(0xFFFF4138L, "baro_correction_factor");
         n += drop(0xFFFF4144L, "ect_output_fmac");
+        n += drop(0xFFFF447AL, "maf_prescale_counter");
         n += drop(0xFFFF5C98L, "peripheral_control_GBR");
         n += drop(0xFFFF5D14L, "ssm_output_workspace");
         n += drop(0xFFFF5D27L, "gbr_io_5D27");
@@ -618,8 +622,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAC1EL, "gbr_diag_AC1E");
         n += drop(0xFFFFAD52L, "diag_session_state");
         n += drop(0xFFFFADACL, "diag_request_state");
+        n += drop(0xFFFFAE08L, "diag_enable_A");
+        n += drop(0xFFFFAE08L, "diag_precondition_flag");
+        n += drop(0xFFFFAE09L, "diag_enable_B");
+        n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 555 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 563 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

@@ -317,7 +317,8 @@ CELLS
 ;  97E8..97EF          u8    passes          A bad, A good (bank 0, bank 1), B bad, B good (bank 0, bank 1)
 ;  6350 f32 deg C, 6624 f32 rpm              axis names of the definitions (CLAUDE.md)
 ;  A179 u8 bit 0        misfire-monitor export (item 131)
-;  not identified: bytes [AE09] [65BD] [65BF] [65C0], word [67EE] (cells are read as shown; names are not established)
+;  not identified: bytes [65BD] [65BF] [65C0], word [67EE] (cells are read as shown; names are not established);
+;  [AE09] is settled by item 141: not powering down, not SSM test mode, 2 s after a code clear, battery >= 10.9 V
 
 COMPARISON WITH EXISTING CLAIMS (opened after the contracts were written)
 ====================================================================================================================
@@ -362,7 +363,7 @@ NOT ESTABLISHED
   N1  What position the real cam reaches at each target, and how fast.  The ROM has no such number; it is a log question.
   N2  When one of the eight counters of P21 drops below 3 after a first report: one or two detections, one or two drives.
   N3  Which engine side is bank 0.  By its codes it is OBD bank 1: the definitions call "(P2088) OCV SOLENOID A1", BANK 1,
-      and that is record 90 = index 0.  What [AE09], [65BD], [65BF], [65C0], [67EE] and [8E98] are.  [65BD] is 0 while bit 1
+      and that is record 90 = index 0.  What [AE09] (settled: item 141), [65BD], [65BF], [65C0], [67EE] and [8E98] are.  [65BD] is 0 while bit 1
       of byte [4483] is 0 (0x022CB6); if that is the key signal (not shown), P25 also acts at every key-off with the cam
       flag set.
   N4  What sets [36F4] to 0xA5 (the 6.40 deg limits) on a car, if anything does.

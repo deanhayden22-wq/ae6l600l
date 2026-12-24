@@ -180,13 +180,13 @@ ANSWER
   10. THE PWM ROUNDS SMALL AND LARGE DUTIES.  An on-count below 126 is driven as 0 % and one within 126 counts of the
       period as 100 % (0x00EE5C): with the 10000 period, under 1.26 % and over 98.74 %.  (emu E)
   11. THE DUTY FEEDS THE MONITOR THAT CAN SWITCH IT OFF (found by the AUDIT; section "THE DUTY'S DIAGNOSTIC
-      CONSUMERS").  The 8-tick task 0x04907C calls 0x08DA2C, which counts passes with [5C98] < 75.0 (and byte
+      CONSUMERS").  The 8-tick task 0x04907C calls 0x08DA2C (every 16th pass = 128 ticks, item 141), which counts passes with [5C98] < 75.0 (and byte
       [97F9] 2 or 3) and passes with [5C98] >= 25.0 (and [97F9] == 1); at a count of 5 it sets the status bit of
       DTC record 55 / 56 through 0x09ED90.  Those are two of the three records from which 0x028210 sets byte
       [971A], a DISABLE of this block.  Emulated whole (U2): duty 70 with [97F9] = 2 -> [971A] = 1 from the 5th
       call.  The bit -- and so the disable, the duty held at 0 -- stays until two consecutive calls see [97F9] ==
-      0 (U3).  The 75 / 25 are code literals, the same in the three images; what [97F9] is (the monitor's other
-      input) is NOT ESTABLISHED (N13).  A duty of 75 or more cannot start the record
+      0 (U3).  The 75 / 25 are code literals, the same in the three images; [97F9] (the monitor's other input) is
+      the 2-bit fault status of an external driver chip read over a serial link -- SETTLED by item 141 (N13).  A duty of 75 or more cannot start the record
       55 count -- a tune that lets the duty sit at 75..80 changes when that monitor counts.  The third record
       behind [971A], 57, is reported by 0x08DBC0 from the boost-limit cut byte [7CE8] (BOOST-LIMIT FUEL CUT
       below): a cut zeroes the duty in the same 64-tick pass.  (emu K, which asserted all of this before the
@@ -230,8 +230,8 @@ ANSWER
 
   NOT ESTABLISHED (details at the end): the count rate of the PWM timer (so the frequency in Hz -- the base
   definition's scaling 250000 / x would give 15.27 Hz stock and 25.0 Hz for 10000, a claim no byte read here
-  supports or refutes); which pin level energises the solenoid; what byte [97F9] is and who writes bytes [AE08] /
-  [AE09] (the monitor and report enables, N13); who stores bytes [5D00] / [5D03] and float
+  supports or refutes); which pin level energises the solenoid; (what byte [97F9] is and who writes bytes [AE08] /
+  [AE09]: settled by item 141, boost_disable_inputs_trace.txt); who stores bytes [5D00] / [5D03] and float
   [5C9C] (the test modes); whether any store reaches [5C98] through a pointer argument (the seven stores listed
   are the ones FOUND); what bytes [65F6], [726E], [AD44], [6810] and floats [3234], [6458], [645C] physically
   are; how far the corner of item 4 extends.
@@ -2314,7 +2314,8 @@ CONTRACT
   in   f32 [5C98] (the duty of the last runner pass);  byte [97F9];  u16 [67EC] [A87C] [A87E];  bytes [A880] [A882];
        cal words 0x0D8AB4 / 0x0D8AB6 (5 / 5 in all three images);  literal floats 75.0 (0x08DBA0) and 25.0 (0x08DBB8)
   out  bytes [A880] [A881] [A882], words [A87C] [A87E];  reports 0x09ED90 / 0x09EDEC with r4 = 55 and r4 = 56
-  Once per call of the 8-tick task 0x04907C (the path condition at 04973C is not decoded):
+  Once per call from the 8-tick task 0x04907C, which reaches 04973C only when ([8320] & 15) == 0, i.e. every 16th
+  pass = 128 ticks (path decoded by item 141, boost_disable_inputs_trace.txt):
     [A881] = [97F9];  [A880] = (byte [AE09] == 1 (0x0584C8) and 0x0582D2(70) == 1 and [67EC] >= 125)
     LOW   [A87C] := 0 if [A880] == 0 or [5C98] >= 75.0;  else +1 (saturating) if [A881] is 2 or 3;
                     else kept if [A882] != 0;  else 0 if [A881] == 0;  else kept
@@ -3003,7 +3004,9 @@ NOT ESTABLISHED (and what would settle it)
       bits, record 57, and the MAP records are still open.
   N13 (AUDIT) What byte [97F9] is and who writes it (no store found, a lower bound); who writes bytes [AE08] and
       [AE09] (the enables of 0x08DBC0 and 0x08DA52); whether the call at 04973C in 0x04907C is reached on every
-      pass.  Settle: decode those writers and the path condition in 0x04907C.
+      pass.  SETTLED 2026-12-23 by item 141 (boost_disable_inputs_trace.txt): [97F9] = 0x00C9E8(1, 4), a driver-chip
+      status slot filled over the serial link; [AE08] / [AE09] written by 0x0A603A / 0x0A6070; 04973C is reached on
+      every 16th pass.
   N6  That getter-table index = logger id (consistent for 0x30 / 0x0D with the logged values' scalings; the writer
       of the index word is not decoded).
   N7  Whether fmac is fused on the chip (the duty sum at 014060); no statement here depends on it.
