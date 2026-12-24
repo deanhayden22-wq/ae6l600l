@@ -222,7 +222,9 @@ ANSWER
                                         one step (+0.07 / -0.04, or a first copy of [3464]) per 0 -> non-0 step of
                                         byte [8E98] when word [346C] > 100; reset to 0.0 by the stub 0x054FD6
                                         (kept-block reinit 0x048732 at 0489CC).  Emulated.
-       [8A14]  0x052BCE                 reads the surviving records [3428] [3430] [3438] and [8998]; not decoded
+       [8A14]  0x052BCE                 learned idle air: kept cells [3428] + [3430] / [3438] by load byte, +/-0.08
+                                        per 250 passes of [8998] beyond +/-0.1 at a warm stopped idle; a constant
+                                        off idle, -1.6 .. 1.6 once [3470] == 1.  Item 142 (idle_air_sum_terms_trace)
        [8A40]  0x052F80                 1.5 on a 0 -> 1 step of byte [65BF] under idle conditions, then -0.012 per
                                         pass.  CONTEXT C3 (read, not emulated)
        [8A50]  0x0530E4                 max([8A50] - cal 0x0D6638, [8A54] + [8A5C] + [8A68] + [8A8C] + [8AC4]);
@@ -230,8 +232,10 @@ ANSWER
                                         writers are not decoded.  Emulated (the store only).
        [8AE4]  0x053C2C                 max([8AE8], [8AEC]); [8AE8] = record 0x0AED20(coolant) while cranking, then
                                         * record 0x0AED34(coolant) (0.96 / 0.99) every 4th pass.  CONTEXT C4
-       [8AFC]  0x053ED8                 four 2-D records and one coolant x [6354] record; not decoded
-       [8B5C]  0x054852 / 0x054A5A      crank-synchronous (caller 0x04AA58); not decoded
+       [8AFC]  0x053ED8                 table([7FBC] + [8000], [895C]) x coolant factor, lagged down; 0 while those
+                                        are 0, <= 1.90 warm; NOT idle-gated.  Item 142
+       [8B5C]  0x054852 / 0x054A5A      crank-synchronous pull-away term: builds at <= 4 km/h with [64F5] == 0 from an
+                                        engine-speed sag, 0 .. 10, -0.01 per step when faster.  Item 142
        [8B60]  0x054F36                 [8BBC], or [8BBC] * cal 0x0D6758 (0.0) when [8B9C] - [8B90] >= 100 and
                                         [8BBC] <= 2.0; [8BBC] by 0x054CA2, not decoded.  Emulated (the store only).
        [8BF4]  0x0553C4                 carry-over: when [8910] falls 1 -> 0 it takes the last [8998] (clamped
@@ -241,7 +245,8 @@ ANSWER
                                         shows [8C41] = 0 on every pass with flag = 1.  Emulated.
        [8B14]  0x05408C                 record 0x0AEF04 = 0.0 at both points and its decay step is 0: 0.0 as
                                         shipped.  CONTEXT C5 (read, not emulated)
-       [8B30]  0x054260                 added AFTER the clamp; reads the surviving word [3444]; not decoded
+       [8B30]  0x054260                 added AFTER the clamp; drift of measured from commanded air against a kept
+                                        reference at a closed-throttle idle; -1.25 .. 1.20, held off idle.  Item 142
    [87CC] of 0x04FEF2 (the same terms with [88EC] as an ADDEND) is used only by the arms cal byte 0x0D617D == 0
    of 0x04FE00 and of 0x052084.  Its own limiter needs ALL of: vehicle speed >= 255, coolant >= 119, [6364] >=
    119, byte [64F6] == 0, byte [87E2] == 1 (set at engine speed >= 11000, cleared below 10000) and byte [87E0]
@@ -1727,7 +1732,7 @@ MECHANISM  A   = 0x0AF1CC([87B0])                     1-D float record, 24 point
            26.8: at [6898] = 696 a demand of 43.25 gives 24.0 and 43.5 gives 26.8.  Smallest demand (step 0.25)
            that reaches the ceiling at [679C] = 800: 43.5 / 40.0 / 35.75 / 32.0 at [6898] = 696 / 632 / 568 / 504.
            The demand is [87A0] + [8B30] with [87A0] <= [87C8] = 18 warm .. 35 at -30 C and below, so the edge
-           needs a cold engine at the lowest [6898] or a large [8B30] (not decoded).  Never at K = 1.
+           needs a cold engine at the lowest [6898] or a large [8B30] (at most 1.20, item 142).  Never at K = 1.
            Modes 1 / 2 read [8C14] live, but max(30, [8C14]) clamped to 20 is 20.0 either way (emulated: check_N).
 EVIDENCE   0BD816, 0BD820, 0BD82E-0BD836, 0BD840, 0BD84C, 0BD85A, 0BD864-0BD88E.  emulated: check_C -- 1,368 grid
            cases (19 demands x 12 engine speeds x 6 values of [6898]), 4,002 more at K = 1, the K > 1 edge, 120

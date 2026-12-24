@@ -13,7 +13,9 @@ differs. Identities come from the definition XMLs. Corrections items 98 and 99.
 > decoded from bytes in `disassembly/analysis/boost_control_trace.txt`: the runner is `0x01383C` (64-tick
 > task `0x04A03E`), the duty law `0x013D58`, Turbo Dynamics `0x013B98`, and the duty is f32 `0xFFFF5C98`.
 > **"Task 51 @ `0x054852`" below is not boost control**: its output `0xFFFF8B5C` is an addend of the idle
-> air demand (item 130). Read item 126 before using anything on this page; the table values re-read on
+> air demand (item 130), decoded in item 142 (`idle_air_sum_terms_trace.txt`): a pull-away term that adds air
+> for an engine-speed sag at ≤ 4 km/h with the pedal off its closed position, 0 .. 10, gone within seconds of
+> moving off. Read item 126 before using anything on this page; the table values re-read on
 > 2026-10-11 are still right as values.
 
 ## Architecture

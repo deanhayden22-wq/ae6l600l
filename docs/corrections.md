@@ -7595,8 +7595,8 @@ protocol rule from item 120 stands: a writer search is a lower bound.
   not remove it.**
 * The idle-speed feedback term is exactly 0 while moving at ≥ 1000 rpm (capped last by record `0x0AEFA8`).
   At idle the plate is base idle air by coolant (24 undefined records) + feedback + learned air (0..6).
-* Not established: the other terms of the air sum, and whether the base-idle-air seed is a real coolant
-  reading at task 10's call 22.
+* Not established: the other terms of the air sum (four of them since decoded: item 142), and whether the
+  base-idle-air seed is a real coolant reading at task 10's call 22.
 
 ---
 
@@ -7953,3 +7953,38 @@ whether the first or second P0011 detection parks the cams; which engine side ch
 
 Not established: the chip and its code meanings; what `[65AD]` (a debounced switch input, SSM switch byte 0x061) and
 `[447B]` are; the 1 ms tick.
+
+---
+
+## 142. The four idle-air SUM terms item 130 left open are decoded: off idle three are constants or gone in seconds, and only `[8AFC]` can move — **ANSWERS item 130's "the other terms"; `0x054852` is not boost code**
+
+`idle_air_sum_terms_trace.txt` (1,803 instruction lines, verifier 0 mismatches) and
+`scripts/trace/emu_idle_air_sum_terms.py` (16 sections PASS, three bins, 137,447 emulated calls). Single reader, no
+adversarial review. Code, tables and constants are byte-identical in stock, 20.19c and 20.19e.
+
+* **`[8A14]` is learned idle air** (`0x052BCE`, permit `0x052644`): the sum of a base cell `[3428]` and, when byte
+  `[5BE3]` == 1, one of `[3430]` / `[3438]` (by `[65C3]`) — kept records — plus a volatile cold cell `[8A1C]`. A cell steps
+  ±0.08 per 250 passes of idle feedback `[8998]` beyond ±0.1, only while the permit `[8A20]` is 1: a warm (≥ 70 °C),
+  stopped (≤ 1 km/h), accelerator-released idle with the six load bytes steady and engine speed within 35.2 rpm of
+  target for 125 passes. **Off idle it is a constant: −1.6 .. +1.6 once `[3470]` == 1 (item 125's first learn), up to
+  +12 before.** A request bit (`[61F4]` & 0x10) or the 0 → 1 step of `[3470]` zeroes every cell.
+* **`[8AFC]` = 2-D table(`[7FBC]` + `[8000]`, idle target) × coolant factor** (`0x053ED8`), rising at once, falling
+  through a lag. 0 while those two timing terms (items 108, 111) are 0; ≤ 1.90 warm, ≈ 7.2 at −40 °C. **The only one of
+  the four that is not idle-gated** — log it.
+* **`[8B5C]` is a pull-away term** (`0x054852`, crank-synchronous): it builds only at ≤ 4 km/h with the pedal off its
+  closed position (`[64F5]` == 0) from a sag of the last-revolution speed `[6640]` below a falling reference (0 .. 10),
+  and decays 0.01 per crank step above 5 km/h (gone in ~1,000 steps). The labels `task51_boost_wg_calc` (`0x054852`)
+  and `boost_wg_duty_final` (`[8B5C]`) are **retired**: nothing here touches boost (boost-control.md's "Task 51" section).
+* **`[8B30]` corrects a drift of measured air from commanded air** (`0x054640` / `0x05456E` / `0x054260`): at a
+  closed-throttle idle (`[8B1C]`), `[8B28]` = lag(MAF) − lag(`[87A0]`); while the permit is on, a kept reference
+  (`[344C]` / `[3454]`) follows it and the correction decays to 0; with the permit off, error = reference − `[8B28]`
+  integrates ±0.0008 per pass plus a one-shot step ≤ 0.5. **Range −1.25 .. +1.20, held off idle**, and it is added
+  after the clamp (`[87B0]` = `[87A0]` + `[8B30]`).
+* So, while driving, these four add a constant −2.85 .. +2.80 (with `[3470]` == 1), plus `[8AFC]`, plus a `[8B5C]`
+  tail of seconds. Six more names retired (`etb_*` at `0x052644`, `0x052BCE`, `0x053ED8`, `0x054260`, `0x05456E`,
+  `0x054640`): those functions are the idle-air learners, not throttle-servo code.
+* **Log**: `0xFFFF8AFC` with `0xFFFF7FBC` and `0xFFFF8000` while driving; `0xFFFF8A14`, byte `0xFFFF3470`; `0xFFFF8B30`,
+  bytes `0xFFFF8B1C`, `0xFFFF8A20`; `0xFFFF8B5C` with byte `0xFFFF64F5` at a pull-away.
+
+Not established: what bytes `[5BE3]` (labelled `clutch_state`, unverified), `[65C3]`, `[65BF]`, `[65C6..65C9]`, and
+`[73D8]`, `[8964]`, `[8924]`, `[9741]`, `[6644]` are; the bounds do not depend on them. The air unit of the SUM.

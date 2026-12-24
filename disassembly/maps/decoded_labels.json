@@ -22673,6 +22673,196 @@
    "item": 141,
    "cluster": "boost_disable_inputs",
    "decoded_name": "switch_input_65AD"
+  },
+  {
+   "address": "0x052644",
+   "kind": "function",
+   "name": "idle_air_learn_permit",
+   "comment": "Sets [8A20]=1 after 125 armed sample passes ([8912]==8): accel released, coolant>=70, [8910]==1, speed<=1 km/h, plate target<0.001, six load bytes steady 125 passes, rpm-[895C] within +/-35.2, [87A0]>0, [8A24]==0 and others. Clears the cells [3428][3430][3438][8A1C] on [61F4]&0x10 or a 0->1 step of [3470].",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_learn_permit"
+  },
+  {
+   "address": "0x052BCE",
+   "kind": "function",
+   "name": "idle_air_learn_cells",
+   "comment": "[8A14]=[8A18]=clamp([8A1C]+[3428]+([5BE3]==1?([65C3]==0?[3430]:[3438]):0),+/-150). While [8A20]==1 the selected cell steps +/-0.08 per 250 passes of idle feedback [8998] beyond +/-0.1; cells clamped +/-0.6 / +/-1 with [3470]==1, up to 6 otherwise.",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_learn_cells"
+  },
+  {
+   "address": "0x053ED8",
+   "kind": "function",
+   "name": "idle_air_timing_term",
+   "comment": "[8AFC]: [8B00]=2-D table([7FBC]+[8000], [895C]) x coolant factor 0x0AF0E4 x 1.0; [8AFC] rises to it at once, falls by lag 0.5 (0.0625 if [67FC]==1). 0 while [7FBC]+[8000]==0; <=1.90 warm.",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_timing_term"
+  },
+  {
+   "address": "0x054640",
+   "kind": "function",
+   "name": "idle_air_drift_sample",
+   "comment": "[8B1C]=1 after 60 passes of: [67EC]>=937, [6254]==1, no MAF fault, MAF 1.8..10, coolant>=-30, rpm<=3000, [8434]<0.001, |[87A4]|<0.1, [9741]==0, [5BE3] steady. Then [8B28]=lag(MAF)-max(lag([87A0]-[8A1C]),0).",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_drift_sample"
+  },
+  {
+   "address": "0x05456E",
+   "kind": "function",
+   "name": "idle_air_drift_reference",
+   "comment": "While [8B1C]==1 and [8A20]==1: kept [344C] ([5BE3]==1) or [3454] = [8B28], valid flag [3448]/[3446]=1, [8B1D]=0, kept flag [3444]=([8998]>=0.1).",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_drift_reference"
+  },
+  {
+   "address": "0x054260",
+   "kind": "function",
+   "name": "idle_air_drift_correction",
+   "comment": "[8B30]=[8B2C]+[8B34] from error=reference-[8B28] while [8B1C]==1 and load bytes steady 125 passes: [8B2C] +/-0.0008 per pass (stops at [8B30] 0.7 / -1.25), decays 0.0002; [8B34] one step per reference, 0..0.5. Held otherwise.",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_drift_correction"
+  },
+  {
+   "address": "0x054852",
+   "kind": "function",
+   "name": "idle_air_speed_sag_term",
+   "comment": "Crank-synchronous. [8B5C]=max([8B5C]-0.005, T3(sag of [6640] below a falling reference)) at <=4 km/h after 8 steps; else -0.01 per step (-1.0 with [65C0] or [64F5]); 0..10.",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_speed_sag_term"
+  },
+  {
+   "address": "0x054A5A",
+   "kind": "function",
+   "name": "idle_air_sag_reset",
+   "comment": "While [65F6]==1 (engine stopped): zero [8B50] [8B5C] [8B80] [8B84] [8B88] [8BA4] [8BA8] [8BC0] [8BC4].",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_sag_reset"
+  },
+  {
+   "address": "0xFFFF8A14",
+   "kind": "ram",
+   "name": "idle_air_learned_sum",
+   "comment": "f32 [8A14] SUM term: the learned idle-air cells for this load state (0x052BCE). Constant off idle; -1.6..1.6 with [3470]==1.",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_learned_sum"
+  },
+  {
+   "address": "0xFFFF8A20",
+   "kind": "ram",
+   "name": "idle_air_learn_permit_8A20",
+   "comment": "u8 1 = idle-air learning allowed (0x052644 052B72).",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_learn_permit_8A20"
+  },
+  {
+   "address": "0xFFFF8AFC",
+   "kind": "ram",
+   "name": "idle_air_timing_term_8AFC",
+   "comment": "f32 SUM term from [7FBC]+[8000] (0x053ED8). The only one of item 142's four that can be non-zero while driving.",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_timing_term_8AFC"
+  },
+  {
+   "address": "0xFFFF8B1C",
+   "kind": "ram",
+   "name": "idle_air_drift_gate",
+   "comment": "u8 1 = closed-throttle idle sample valid (0x054640).",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_drift_gate"
+  },
+  {
+   "address": "0xFFFF8B28",
+   "kind": "ram",
+   "name": "idle_air_measured_minus_commanded",
+   "comment": "f32 lag(MAF [63C4]) - max(lag([87A0]-[8A1C]),0) at idle (0x054640 054764).",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_measured_minus_commanded"
+  },
+  {
+   "address": "0xFFFF8B30",
+   "kind": "ram",
+   "name": "idle_air_drift_correction_8B30",
+   "comment": "f32 added to the clamped idle air demand ([87B0]=[87A0]+[8B30]); -1.25..1.20, held off idle (0x054260 05453A).",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_drift_correction_8B30"
+  },
+  {
+   "address": "0xFFFF8B5C",
+   "kind": "ram",
+   "name": "idle_air_speed_sag_term_8B5C",
+   "comment": "f32 SUM term 0..10 from an engine-speed sag at <=4 km/h (0x054852); decays when faster.",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_speed_sag_term_8B5C"
+  },
+  {
+   "address": "0xFFFF8BC4",
+   "kind": "ram",
+   "name": "sag_block_8BC4",
+   "comment": "f32 in the block 0x054A5A zeroes while the engine is stopped; no boost use found here.",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "sag_block_8BC4"
+  },
+  {
+   "address": "0xFFFF3428",
+   "kind": "ram",
+   "name": "idle_air_cell_base",
+   "comment": "Kept REC8 float: learned idle-air cell 2 (0x052BCE), used in every load state.",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_cell_base"
+  },
+  {
+   "address": "0xFFFF3430",
+   "kind": "ram",
+   "name": "idle_air_cell_5BE3_a",
+   "comment": "Kept REC8 float: learned idle-air cell 3 ([5BE3]==1, [65C3]==0).",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_cell_5BE3_a"
+  },
+  {
+   "address": "0xFFFF3438",
+   "kind": "ram",
+   "name": "idle_air_cell_5BE3_b",
+   "comment": "Kept REC8 float: learned idle-air cell 4 ([5BE3]==1, [65C3]!=0).",
+   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
+   "item": 142,
+   "cluster": "idle_air_sum_terms",
+   "decoded_name": "idle_air_cell_5BE3_b"
   }
  ]
 }

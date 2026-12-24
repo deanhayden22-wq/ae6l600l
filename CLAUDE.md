@@ -282,6 +282,8 @@ its status. Two worth carrying in your head:
   behind or ahead. Log hold duty `0xFFFF9288` (ceiling 52.8) and duty `0xFFFF91C4` (trips above 56).
 - **Final throttle target = pedal table + idle-air plate, no delay** (item 130). Off idle the adder's floor is "Idle
   Airflow Min Target Decel Adder (RPM x ECT)" (not stock in 20.19c) — the lever for extra throttle at light pedal.
+  Of the idle-air SUM terms, `[8A14]` (learned, ±1.6) and `[8B30]` (±1.25) are constants off idle and `[8B5C]` is a
+  pull-away term; only `[8AFC]` (≤ 1.90 warm, from `[7FBC]` + `[8000]`) can move while driving (item 142).
 - **The maps read engine speed `[679C]`, not logged RPM** (item 133): equal at WOT/above 4500 rpm, trails in part-load
   mode-1 acceleration. "Timing Blend Minimum Ratio" is a speed limit; "Timing Blend RPM Limit" is never loaded.
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
