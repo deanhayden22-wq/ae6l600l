@@ -23363,6 +23363,146 @@
    "item": 145,
    "cluster": "hold_controller_permit",
    "decoded_name": "hold_power_demand"
+  },
+  {
+   "address": "0x01469A",
+   "kind": "function",
+   "name": "can_tx_0x411_pack",
+   "comment": "Packs CAN frame 0x411 (record 0x063690, slot 1): flag bytes incl. hold/cruise bytes [5FCA] [6155] [5FCD] [6154], u16 [5D20], [5D68]/0.392, [5D76], [5D6C]; every 10th call of 0x01430A.",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "can_tx_0x411_pack"
+  },
+  {
+   "address": "0x01497C",
+   "kind": "function",
+   "name": "can_tx_0x412_pack",
+   "comment": "Packs CAN frame 0x412 (record 0x0636E0, slot 6): [5D77], u16 [5D60]/0.1, u16 [5D5C]/0.1, [62E0]/0.392, [20BC], [20BE].",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "can_tx_0x412_pack"
+  },
+  {
+   "address": "0x014BEE",
+   "kind": "function",
+   "name": "can_tx_0x601_pack",
+   "comment": "Packs CAN frame 0x601 (record 0x0636F0, slot 7): flag [5D85], (atm [6898]-100)/3, (MAP [620C]-100)/3, [5DD5], IAM [3234] x 100.",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "can_tx_0x601_pack"
+  },
+  {
+   "address": "0x014A18",
+   "kind": "function",
+   "name": "can_tx_0x600_pack",
+   "comment": "Packs CAN frame 0x600 (record 0x063700, slot 8), every 50th call: 3-bit field, u16 fuel-flow term [7D94] x 9.025 x rpm x 2e-6/60 /0.001, coolant+40 (0xFF on sensor DTC), rolling count, 42, flags.",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "can_tx_0x600_pack"
+  },
+  {
+   "address": "0x015AD2",
+   "kind": "function",
+   "name": "can_0x600_bit1_indicator",
+   "comment": "Sets [5D84] (bit 1 of frame 0x600 byte 6) from a count [5D24] and speed / rpm / load windows (records 0x0AAA0C, 0x0AAA20, 0x0AAAD4); meaning not established.",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "can_0x600_bit1_indicator"
+  },
+  {
+   "address": "0x0161A4",
+   "kind": "function",
+   "name": "zero_5D87_5D88_5D89",
+   "comment": "Writes 0 to bytes [5D87] [5D88] [5D89].",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "zero_5D87_5D88_5D89"
+  },
+  {
+   "address": "0x0161B0",
+   "kind": "function",
+   "name": "can_pack_atm_pressure",
+   "comment": "[5DD2] = cv8(f32 [6898], 3, 100).",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "can_pack_atm_pressure"
+  },
+  {
+   "address": "0x0161D2",
+   "kind": "function",
+   "name": "can_pack_manifold_pressure",
+   "comment": "[5DD4] = cv8(f32 [620C], 3, 100).",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "can_pack_manifold_pressure"
+  },
+  {
+   "address": "0x015AA4",
+   "kind": "function",
+   "name": "can_pack_coolant",
+   "comment": "[5D25] = cv8([6350], 1, -40), or 0xFF while 0x0297B0 (coolant sensor DTC flag) != 0.",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "can_pack_coolant"
+  },
+  {
+   "address": "0x015A06",
+   "kind": "function",
+   "name": "can_pack_const_42",
+   "comment": "[5D23] = byte 0x0C1494 if [65C5] == 1 else 0x0C1493 (both 42).",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "can_pack_const_42"
+  },
+  {
+   "address": "0x016390",
+   "kind": "function",
+   "name": "is_5DBE_pair_bad",
+   "comment": "r0 = 1 when the complement pair at [5DBE] fails 0x0BE980, else 0.",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "is_5DBE_pair_bad"
+  },
+  {
+   "address": "0x011282",
+   "kind": "function",
+   "name": "hcan_mailbox_setup_slot",
+   "comment": "Sets one CAN mailbox: slot r4 (0..31 at 0xFFFFD100, 32..63 at 0xFFFFD900), direction r5 -> 0 or 3; calls 0x0110E0.",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "hcan_mailbox_setup_slot"
+  },
+  {
+   "address": "0x0110E0",
+   "kind": "function",
+   "name": "hcan_mailbox_write_config",
+   "comment": "Writes the slot bit, word +0 = identifier << 4, word +4 = 0x2000 | dir << 8 | length, zeroes the 8 data bytes (seen through 0x005C84).",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "hcan_mailbox_write_config"
+  },
+  {
+   "address": "0x005C84",
+   "kind": "function",
+   "name": "hcan_setup_from_table",
+   "comment": "Sets up every mailbox from the 16-byte record table r5 (0x063690, 19 records).",
+   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
+   "item": 146,
+   "cluster": "can_transmit_set",
+   "decoded_name": "hcan_setup_from_table"
   }
  ]
 }

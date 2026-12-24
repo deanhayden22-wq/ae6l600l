@@ -288,6 +288,9 @@ its status. Two worth carrying in your head:
   pull-away term; only `[8AFC]` (≤ 1.90 warm, from `[7FBC]` + `[8000]`) can move while driving (item 142).
 - **The maps read engine speed `[679C]`, not logged RPM** (item 133): equal at WOT/above 4500 rpm, trails in part-load
   mode-1 acceleration. "Timing Blend Minimum Ratio" is a speed limit; "Timing Blend RPM Limit" is never loaded.
+  The ECU broadcasts five CAN frames (item 146): 0x410/0x411/0x412/0x601 every 10th task-7 call, 0x600 every 50th.
+  0x411 carries the hold/cruise bytes `[5FCA]` `[6155]` `[5FCD]`; 0x601 atmospheric and manifold pressure and IAM;
+  0x600 a fuel-flow term (injector time × rpm), coolant + 40 and a counter. Whether anything reads the buffers back was not searched.
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
   were swapped (item 131). `0x018DC0`..`0x01BA34` is a torque-flooring hold controller, not ADC code (item 132).
   The hold controller's torque floor engages only on a set / resume edge (`[5FCB]` / `[5FCC]`) while the permit

@@ -8068,3 +8068,29 @@ and constants are byte-identical in stock, 20.19c and 20.19e.
 Not established: where the switch bytes come from (`0x01871E`..`0x018CB6`), what `[5FC0]`, `[8E98]`, `[5F00]`,
 `[5F40]`, `[5FB5]`, `[5F97..5F99]` are.
 
+## 146. What the ECU broadcasts: five CAN frames, every byte decoded — **ANSWERS item 133's "what else is sent"; 2026-12-24; SINGLE READER**
+
+`can_transmit_set_trace.txt` (1,105 instruction lines, verifier 0 mismatches) and
+`scripts/trace/emu_can_transmit_set.py` (7 sections, 20 checks PASS, three bins, 10,215 emulated calls). Code, the
+message table `0x063690` and the constants are byte-identical in stock, 20.19c and 20.19e.
+
+* **Schedule** (`0x01430A`, emulated over 1,000 calls): 0x410, 0x411 (slot 1), 0x412 (slot 6), 0x601 (slot 7) on
+  every 10th call, 0x600 (slot 8) on every 50th. None goes out while byte `[8E98]`, `[5E4C]` or `[B01B]` is 1.
+* **Set-up** (`0x005C84` → `0x011282` → `0x0110E0`): every one of the 19 records gets mailbox word +0 =
+  identifier << 4 and word +4 = 0x2000 | length, plus 0x0300 for the 12 records with byte +4 = 1 — the frames this
+  ECU listens to (item 133's reading of byte +4 holds through the code that consumes it).
+* **0x411**: three flag bytes — one of them is the hold controller's main byte `[5FCA]`, latch `[6155]`, cancel
+  byte `[5FCD]` and override flag `[6154]` (items 132, 145) — plus u16 `[5D20]`, `[5D68]`/0.392, byte `[5D76]`,
+  `[5D6C]`.
+* **0x412**: byte `[5D77]`, `[5D60]` and `[5D5C]` ×10 as u16, `[62E0]`/0.392, bytes `[20BC]` `[20BE]`.
+* **0x601**: (atmospheric pressure `[6898]` − 100)/3, (manifold pressure `[620C]` − 100)/3, IAM `[3234]` ×100, a
+  flag bit `[5D85]`, byte `[5DD5]`; three bits are always 0 (`0x0161A4` zeroes their source bytes first).
+* **0x600**: injector channel 0's open time `[7D94]` (item 114) × 9.025 × engine speed × 2e-6 / 60 in 0.001 units
+  (a fuel-flow signal, inferred), coolant + 40 (0xFF while the coolant-sensor DTC flag `[9705]` is set), a rolling
+  count, the constant 42 and a flag byte; bit 1 comes from `0x015AD2`, a count with speed / rpm / load windows
+  whose meaning is not established.
+* Whether any other code reads these buffers back was not searched; the packers only write them.
+* **Log** to identify the staging values: f32 `0xFFFF5D68`, `0xFFFF5D6C`, `0xFFFF5D60`, `0xFFFF5D5C`, `0xFFFF62E0`.
+
+Not established: the writers of the staging bytes and floats; the receive side of the 12 listened-to frames.
+
