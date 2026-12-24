@@ -7988,3 +7988,32 @@ adversarial review. Code, tables and constants are byte-identical in stock, 20.1
 
 Not established: what bytes `[5BE3]` (labelled `clutch_state`, unverified), `[65C3]`, `[65BF]`, `[65C6..65C9]`, and
 `[73D8]`, `[8964]`, `[8924]`, `[9741]`, `[6644]` are; the bounds do not depend on them. The air unit of the SUM.
+
+## 143. The misfire monitor's 400-pass count does nothing outside it, and its signal writer `0x0764EE` is decoded — **ANSWERS item 131's open points on `[9FA8]` and the threshold magnitudes; CORRECTS the labels at `0xFFFF25CC` (`system_tick_counter`) and `0xFFFF984C`, 2026-12-24; SINGLE READER**
+
+`misfire_signal_writer_trace.txt` and `scripts/trace/emu_misfire_signal_writer.py` (15 sections, 37 checks PASS, three
+bins, 497,145 emulated calls). Single reader, no adversarial review. Code and constants are byte-identical in stock,
+20.19c and 20.19e.
+
+* **`[9FA8]` is used outside the monitor only as "count < 65535"**, by all five readers, in all three bins (limits
+  `0x0C486C` and `0x0C4944`, both 65535). Emulated: every RAM write of every reader is the same for counts 0..65534.
+  The readers are enables for other monitors: `0x073A74` / `0x074568` → byte `[984C]`, catalyst (record 29 P0420,
+  with 70 P2096 / 77 P2097); `0x08054A` → bit 7 of `[A3AE]`, rear O2 (44 P0138, 41 P0137); `0x080E92` / `0x081240` →
+  `[A3FA]` / `[A3FB]`, record 114 P0140. All six of those codes are enabled in stock and disabled in 20.19c / 20.19e.
+* **The count is zeroed every 400 passes** (`0x079D00` at `[9FA4]` == 400) and only ever +1 saturating, so 65535
+  needs tens of thousands of counted events in one window — not seen in normal driving (inferred; log it).
+* **`0x0764EE`** turns the six newest crank-window values x0..x5 (copied from `[4330..4344]`) into D = (x1 − x0) −
+  (x5 − x1)/4, E = (D_prev − c_prev) − (D − c_cyl), S1 = (x1 − x0) + (x2 − x3), S2 = (x1 − x0) + (x4 − x5) (the "+" terms
+  dropped while `[9FA0]` ≤ 50 and `[9944]` / `[9948]` are high), max(S, 0), min(S2, 0) and their previous values, per
+  channel (`0x097D84` / `0x097DC0`). c is a learned per-cylinder correction read (never written here) from the kept
+  table `[25CC]` (u16 × 1/65.536 − 500, 78 cells per index, interpolated over the rpm axis `0x0C6F1C`). Load ≥ 5.0
+  (`0x0AB97C`) zeroes it — dead in practice. `0xFFFF25CC` is that table, **not a tick counter**.
+* So the threshold surfaces of item 131 compare speed changes between crank windows. If the window value is rpm
+  (window length × 6666666 / elapsed count; true for a 40 MHz count and a length in degrees — inferred), ±3999.02
+  is a change no engine makes: those cells are off.
+* **Log**: float `0xFFFF4330` against `0xFFFF6624` at a steady speed (the unit); u16 `0xFFFF9FA8` with u16
+  `0xFFFF9FA4` and byte `0xFFFFA176` (it should drop to 0 at every 400).
+
+Not established: the writer of `[25CC]` (pool words at `0x02C724`.. and `0x074DA4`, `0x075464`); who consumes
+`[984C]`, `[A3AE]`, `[A3FA]`/`[A3FB]` inside their own monitors; the writer of the cell byte `[A01B]`.
+

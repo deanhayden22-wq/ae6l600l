@@ -22863,6 +22863,186 @@
    "item": 142,
    "cluster": "idle_air_sum_terms",
    "decoded_name": "idle_air_cell_5BE3_b"
+  },
+  {
+   "address": "0x0764EE",
+   "kind": "function",
+   "name": "misfire_signal_writer",
+   "comment": "Misfire monitor signal writer (ch 1 / ch 2 by r5, pointer table r4 = 0x097D84 / 0x097DC0): differences of the six crank-window values into D, E, S1, S2 and the learned per-cylinder correction from kept [25CC].",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "misfire_signal_writer"
+  },
+  {
+   "address": "0x073A74",
+   "kind": "function",
+   "name": "cat_monitor_enable_984C",
+   "comment": "Sets byte [984C] = 1 when the catalyst-monitor (record 29 P0420) preconditions hold, incl. u16 [9FA8] < 65535; from 0x0734E6.",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "cat_monitor_enable_984C"
+  },
+  {
+   "address": "0x074568",
+   "kind": "function",
+   "name": "cat_monitor_enable_984C_A5",
+   "comment": "The [36F4] == 0xA5 variant of 0x073A74: [984C] from P0420 bit, speed 72..104 km/h, [9FA8] < 65535.",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "cat_monitor_enable_984C_A5"
+  },
+  {
+   "address": "0x08054A",
+   "kind": "function",
+   "name": "rear_o2_enable_A3AE",
+   "comment": "Bit 7 of [A3AE] = 156-pass count of rear-O2 (record 44 P0138 family) preconditions, incl. u16 [9FA8] < 65535; bit 3 with [A3BE].",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "rear_o2_enable_A3AE"
+  },
+  {
+   "address": "0x080E92",
+   "kind": "function",
+   "name": "p0140_enable_A3FA",
+   "comment": "Byte [A3FA] = 1 after 3125 passes of the record-114 (P0140) preconditions, incl. u16 [9FA8] < 65535.",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "p0140_enable_A3FA"
+  },
+  {
+   "address": "0x081240",
+   "kind": "function",
+   "name": "p0140_enable_A3FB",
+   "comment": "Twin of 0x080E92: byte [A3FB], count [A3EE].",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "p0140_enable_A3FB"
+  },
+  {
+   "address": "0xFFFF25CC",
+   "kind": "ram",
+   "name": "misfire_cyl_corr_table",
+   "comment": "Kept table: learned per-cylinder correction cells (u16 x 0.0152587890625 - 500), 312 bytes per index [9FC6]; read by 0x0764EE. Not a tick counter.",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "misfire_cyl_corr_table"
+  },
+  {
+   "address": "0xFFFF984C",
+   "kind": "ram",
+   "name": "cat_monitor_enable",
+   "comment": "Byte: catalyst-monitor enable, written by 0x073A74 / 0x074568.",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "cat_monitor_enable"
+  },
+  {
+   "address": "0xFFFFA3AE",
+   "kind": "ram",
+   "name": "rear_o2_enable_bits",
+   "comment": "Byte: bit 7 / bit 3 rear-O2 monitor enables, written by 0x08054A.",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "rear_o2_enable_bits"
+  },
+  {
+   "address": "0xFFFFA3FA",
+   "kind": "ram",
+   "name": "p0140_enable_a",
+   "comment": "Byte: written by 0x080E92 (P0140 family enable).",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "p0140_enable_a"
+  },
+  {
+   "address": "0xFFFFA3FB",
+   "kind": "ram",
+   "name": "p0140_enable_b",
+   "comment": "Byte: written by 0x081240 (P0140 family enable).",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "p0140_enable_b"
+  },
+  {
+   "address": "0xFFFF990C",
+   "kind": "ram",
+   "name": "misfire_sig_D_ch1",
+   "comment": "Float D = (x1 - x0) - (x5 - x1)/4, channel 1 (0x0764EE).",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "misfire_sig_D_ch1"
+  },
+  {
+   "address": "0xFFFF98F8",
+   "kind": "ram",
+   "name": "misfire_sig_E_ch1",
+   "comment": "Float E = (D_prev - c_prev) - (D - c_cyl), channel 1 (0x0764EE).",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "misfire_sig_E_ch1"
+  },
+  {
+   "address": "0xFFFF994C",
+   "kind": "ram",
+   "name": "misfire_sig_S1_ch1",
+   "comment": "Float S1 = (x1 - x0) + (x2 - x3) or x1 - x0, channel 1 (0x0764EE).",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "misfire_sig_S1_ch1"
+  },
+  {
+   "address": "0xFFFF996C",
+   "kind": "ram",
+   "name": "misfire_sig_S2_ch1",
+   "comment": "Float S2 = (x1 - x0) + (x4 - x5) or x1 - x0, channel 1 (0x0764EE).",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "misfire_sig_S2_ch1"
+  },
+  {
+   "address": "0xFFFF998C",
+   "kind": "ram",
+   "name": "misfire_sig_S2neg_ch1",
+   "comment": "Float min(S2, 0), channel 1; shifted to [9990], [9994] (0x0764EE).",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "misfire_sig_S2neg_ch1"
+  },
+  {
+   "address": "0xFFFF993C",
+   "kind": "ram",
+   "name": "misfire_corr_cur_ch1",
+   "comment": "Float current learned correction c, channel 1 (0x0764EE).",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "misfire_corr_cur_ch1"
+  },
+  {
+   "address": "0xFFFF991C",
+   "kind": "ram",
+   "name": "misfire_corr_cyl_ch1",
+   "comment": "Floats: learned correction per cylinder index, channel 1 (0x0764EE).",
+   "trace": "disassembly/analysis/misfire_signal_writer_trace.txt",
+   "item": 143,
+   "cluster": "misfire_signal_writer",
+   "decoded_name": "misfire_corr_cyl_ch1"
   }
  ]
 }
