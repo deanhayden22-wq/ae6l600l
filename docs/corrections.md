@@ -8067,6 +8067,8 @@ and constants are byte-identical in stock, 20.19c and 20.19e.
 
 Not established: where the switch bytes come from (`0x01871E`..`0x018CB6`), what `[5FC0]`, `[8E98]`, `[5F00]`,
 `[5F40]`, `[5FB5]`, `[5F97..5F99]` are.
+(**Item 153** answers the first two: `[5FC0]` is the gear, and the switch bytes are debounced bits of u16 `[4484]`, u16
+`[447C]` and byte `[4482]`.)
 
 ## 146. What the ECU broadcasts: five CAN frames, every byte decoded — **ANSWERS item 133's "what else is sent"; 2026-12-24; SINGLE READER**
 
@@ -8268,3 +8270,34 @@ the constants and the records `0x0ACE54` / `0x0ACE60` are identical in stock, 20
 Not established: a writer of byte `[7912]` (in pointer table `0x063AF4`, user not found), of `[7464]` and of `[A4DD]` —
 if `[7912]` is never 1 the step never fires. Log `0xFFFF77D8`, `0xFFFF7824`, byte `0xFFFF786B`, byte `0xFFFF6554` and
 `0xFFFF43FC` across an overrun cut and resume.
+
+## 153. `[5FC0]` is the gear, 1..5 (6 = none), from the same km/h-per-1000-rpm thresholds as `[6810]`; the hold controller's main / set / resume / cancel bytes are debounced bits of three raw input words — **ANSWERS Batch 7 row 15 and item 145's open points; 2026-12-27; SINGLE READER**
+
+`gear_byte_cruise_switches_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_gear_byte_cruise_switches.py` (7
+checks PASS, about 2,300 emulated calls, three bins). Code `0x0186C4`..`0x018DBF` and the constants `0x0C21C2`..`0x0C21D9`
+are identical in stock, 20.19c and 20.19e.
+
+* **The gear:** `0x018CB6` sets `[5FC0]` := 1..5 for the first threshold `[6814]`..`[6824]` that `[680C]` does not exceed,
+  6 above all five, kept while the fault byte `[9704]` is set. `0x023EB8` (the writer of `[6810]`, item 120) writes
+  `[680C]` := vehicle speed / (rpm / 1000) and the thresholds := "Gear Determination Thresholds A" (B and C are equal):
+  stock 12.78 / 19.65 / 27.15 / 35.95 / 200, 20.19c and 20.19e 13.416 / 18.048 / 23.545 / 32.543 / 200. At 3000 rpm,
+  30 / 50 / 65 / 90 / 110 km/h give gears 1 / 2 / 3 / 4 / 5 in both. `[5FC0]` differs from `[6810]` only above the
+  fifth threshold, where `[6810]` stays at 5. The `[5E93]` branch needs byte `[65C5]` != 1, never true here (item 120).
+  So item 145's permit "`[5FC0]` in 2..6" is "2nd gear and up".
+* **The switch bytes:** `0x01871E` takes bits 1 / 3 / 0 / 2 / 4 of u16 `[4484]` into `[5FC2]` (set), `[5FC3]` (resume),
+  `[5FD6]`, `[5FD5]`, `[5FD3]`; `0x0186C4` takes bits 2 / 1 / 3 of u16 `[447C]` CLEAR into `[5FC1]` (main), `[5FC4]`,
+  `[5FC6]` (only while byte `[65B1]` = 1) and bit 0 of byte `[4482]` into `[5FC5]`. `[4484]` is written by `0x00CF58` /
+  `0x00CFB0` from `0x00D0C0`, a port read not decoded here.
+* **Debounce:** set `[5FCB]` and resume `[5FCC]` = input held 3 passes, and only while `[5FD0]` (all buttons released
+  for 3 passes, `0x018BD2`); cancel inputs `[5FCD]` `[5FCE]` `[5FD1]` = held 2, `[5FD7]` = `[5FD5]` held 3, `[5FD4]` =
+  byte `[65C0]` held 6; all only while `[5FF5]` and `[5FF6]`, which `0x0187F0` sets 38 passes after the latch `[6155]` /
+  the resume request `[6157]` last ended. Main: `[5FC9]` = `[5FC1]` held 6 (`0x0187B0`), and `0x0188A8` toggles `[5FCA]`
+  on each rising edge.
+* Retired: "sensor_io_state_secondary" (`[5FC0]`), "io_peripheral_workspace" (`[5FC2]`), "gbr_io_5FC9" (`[5FC9]`),
+  "atu_timer_period" (`[447C]`).
+
+Inferred, not proved: that the bits are the cruise stalk (main / set / resume) and brake / clutch (cancel). The pass
+rate of `0x018672` / `0x018660` (from `0x049BA4` / `0x048E16`) is not established, so no count is given in seconds.
+Not followed: `[5FCF]` (`0x018BC6`), `[5FF9]` (`0x018C5E`), and the writers of `[6167]` `[6168]` `[61C0]` `[24E4]`
+`[24A4]` `[61C4]`, which force main off. Log u16 `0xFFFF4484`, u16 `0xFFFF447C`, byte `0xFFFF4482` and bytes
+`0xFFFF5FCA` / `5FCB` / `5FCC` while pressing each cruise button, the brake and the clutch.

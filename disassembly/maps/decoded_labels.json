@@ -24233,6 +24233,226 @@
    "item": 152,
    "cluster": "closed_loop_gate_bytes",
    "decoded_name": "post_lean_step_on_782B"
+  },
+  {
+   "address": "0x018CB6",
+   "kind": "function",
+   "name": "gear_byte_from_ratio",
+   "comment": "[5FC0] := 1..5 when ratio [680C] <= [6814]..[6824], else 6 (byte [65C5] = 1); kept while fault byte [9704] set; else byte [5E93].",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "gear_byte_from_ratio"
+  },
+  {
+   "address": "0x01871E",
+   "kind": "function",
+   "name": "cruise_switch_bits_4484",
+   "comment": "Bytes [5FC2] [5FC3] [5FD6] [5FD5] [5FD3] := bits 1, 3, 0, 2, 4 of u16 [4484]; [5FD2] := [5FD3] held 3 passes.",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_switch_bits_4484"
+  },
+  {
+   "address": "0x0186C4",
+   "kind": "function",
+   "name": "cruise_switch_bits_447C",
+   "comment": "Bytes [5FC1] [5FC4] [5FC6] := bits 2, 1, 3 of u16 [447C] clear ([5FC6] only while [65B1] = 1); [5FC5] := bit 0 of byte [4482].",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_switch_bits_447C"
+  },
+  {
+   "address": "0x0187B0",
+   "kind": "function",
+   "name": "cruise_main_debounce",
+   "comment": "[5FC9] := [5FC1] held 6 passes (0x0C21C4); counter u16 [5FDA].",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_main_debounce"
+  },
+  {
+   "address": "0x0187F0",
+   "kind": "function",
+   "name": "cruise_rearm_delays",
+   "comment": "[5FF5] / [5FF6] := 38 passes (0x0C21C6 / C8) since latch [6155] / resume request [6157] last ended.",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_rearm_delays"
+  },
+  {
+   "address": "0x01895A",
+   "kind": "function",
+   "name": "cruise_button_debounce",
+   "comment": "Set [5FCB], resume [5FCC], cancel inputs [5FCD] [5FCE] [5FD1] [5FD7] [5FD4] := their inputs held 2..6 passes while [5FF5] and [5FF6] (and [5FD0]).",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_button_debounce"
+  },
+  {
+   "address": "0x018BD2",
+   "kind": "function",
+   "name": "cruise_buttons_released",
+   "comment": "[5FD0] := 1 after [5FD3] = 1 with [5FD6] [5FC2] [5FD5] [5FC3] all 0 for 3 passes; 0 while [5FCF] [5FCB] [5FD7] [5FCC].",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_buttons_released"
+  },
+  {
+   "address": "0xFFFF5FC0",
+   "kind": "ram",
+   "name": "gear_5FC0",
+   "comment": "Gear 1..5 from km/h per 1000 rpm [680C]; 6 above the fifth threshold (0x018CB6).",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "gear_5FC0"
+  },
+  {
+   "address": "0xFFFF680C",
+   "kind": "ram",
+   "name": "speed_per_krpm_680C",
+   "comment": "f32 vehicle speed / (rpm / 1000), written by 0x023EB8 while rpm > 0.195.",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "speed_per_krpm_680C"
+  },
+  {
+   "address": "0xFFFF6814",
+   "kind": "ram",
+   "name": "gear_threshold_1",
+   "comment": "f32 copy of \"Gear Determination Thresholds\" cell 1 (set A/B/C by [5F03]/[5FB8]); [6818] [681C] [6820] [6824] cells 2..5.",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "gear_threshold_1"
+  },
+  {
+   "address": "0xFFFF4484",
+   "kind": "ram",
+   "name": "switch_word_4484",
+   "comment": "u16 raw input word from 0x00D0C0 (0x00CF58 / 0x00CFB0); bits 0..4 feed the hold controller buttons. Wiring not established.",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "switch_word_4484"
+  },
+  {
+   "address": "0xFFFF447C",
+   "kind": "ram",
+   "name": "switch_word_447C",
+   "comment": "u16 raw input word, active low: bit 2 main, bit 1 and bit 3 cancel inputs of the hold controller (inferred roles).",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "switch_word_447C"
+  },
+  {
+   "address": "0xFFFF5FC1",
+   "kind": "ram",
+   "name": "cruise_main_raw",
+   "comment": "Main switch input, bit 2 of u16 [447C] clear.",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_main_raw"
+  },
+  {
+   "address": "0xFFFF5FC2",
+   "kind": "ram",
+   "name": "cruise_set_raw",
+   "comment": "Set button input, bit 1 of u16 [4484].",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_set_raw"
+  },
+  {
+   "address": "0xFFFF5FC3",
+   "kind": "ram",
+   "name": "cruise_resume_raw",
+   "comment": "Resume button input, bit 3 of u16 [4484].",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_resume_raw"
+  },
+  {
+   "address": "0xFFFF5FC9",
+   "kind": "ram",
+   "name": "cruise_main_debounced",
+   "comment": "[5FC1] held 6 passes; its rising edge toggles [5FCA] (0x0188A8).",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_main_debounced"
+  },
+  {
+   "address": "0xFFFF5FD0",
+   "kind": "ram",
+   "name": "cruise_buttons_released",
+   "comment": "1 once every button input has been released 3 passes with [5FD3] = 1 (0x018BD2); gates set / resume.",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_buttons_released"
+  },
+  {
+   "address": "0xFFFF5FCD",
+   "kind": "ram",
+   "name": "cruise_cancel_5FCD",
+   "comment": "Cancel byte: [5FC4] (u16 [447C] bit 1 clear) held 2 passes.",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_cancel_5FCD"
+  },
+  {
+   "address": "0xFFFF5FCE",
+   "kind": "ram",
+   "name": "cruise_cancel_5FCE",
+   "comment": "Cancel byte: byte [4482] bit 0 held 2 passes.",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_cancel_5FCE"
+  },
+  {
+   "address": "0xFFFF5FD1",
+   "kind": "ram",
+   "name": "cruise_cancel_5FD1",
+   "comment": "Cancel byte: [5FC6] (u16 [447C] bit 3 clear, with [65B1] = 1) held 2 passes.",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_cancel_5FD1"
+  },
+  {
+   "address": "0xFFFF5FF5",
+   "kind": "ram",
+   "name": "cruise_rearm_latch",
+   "comment": "1 once 38 passes have passed since the hold latch [6155] was last set (0x0187F0).",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_rearm_latch"
+  },
+  {
+   "address": "0xFFFF5FF6",
+   "kind": "ram",
+   "name": "cruise_rearm_resume",
+   "comment": "1 once 38 passes have passed since the resume request [6157] was last set (0x0187F0).",
+   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
+   "item": 153,
+   "cluster": "gear_byte_cruise_switches",
+   "decoded_name": "cruise_rearm_resume"
   }
  ]
 }

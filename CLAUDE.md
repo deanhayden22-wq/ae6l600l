@@ -307,6 +307,9 @@ its status. Two worth carrying in your head:
 - **`[77D8]` HAS a writer** (item 152, correcting item 83): `0x033A22` sets −0.06 into the closed-loop target after a lean
   episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s, ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
   It fires only if byte `[7912]` is ever 1 (no writer found) — log `0xFFFF77D8` around a fuel cut.
+- **`[5FC0]` is the gear** (item 153): 1..5 (6 = none) from km/h per 1000 rpm `[680C]` against "Gear Determination
+  Thresholds", the same as `[6810]`. The hold controller's main / set / resume / cancel bytes are debounced bits of u16 `[4484]`,
+  u16 `[447C]` and byte `[4482]`; which physical switch drives each bit needs a log of those three.
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
   were swapped (item 131). `0x018DC0`..`0x01BA34` is a torque-flooring hold controller, not ADC code (item 132).
   The hold controller's torque floor engages only on a set / resume edge (`[5FCB]` / `[5FCC]`) while the permit
