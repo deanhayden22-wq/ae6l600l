@@ -508,6 +508,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF6A84L, "gbr_adc_6A84");
         n += drop(0xFFFF6C48L, "diag_status_code_6C48");
         n += drop(0xFFFF726CL, "transient_state_flag");
+        n += drop(0xFFFF7278L, "gbr_fuel_7278");
         n += drop(0xFFFF72DCL, "coolant_decay_charge_value");
         n += drop(0xFFFF7348L, "fuel_base_factor");
         n += drop(0xFFFF7354L, "gbr_fuel_7354");
@@ -654,7 +655,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 590 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 591 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

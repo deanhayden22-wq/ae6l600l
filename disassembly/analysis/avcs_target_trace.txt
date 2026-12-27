@@ -6522,7 +6522,8 @@ NOT ESTABLISHED  (and what would settle it)
      files).  The three monitor families (0x06E7D8, 0x072674, 0x090930) are decoded in
      avcs_monitors_trace.txt (item 140).  Still not decoded: who reads the packed snapshot block [683C] .. [688E]; what [8580] and [7278]
      (the results of 0x04FB0A and 0x02F2D8) feed; and the identity of byte [65F6], whose event sets [7F3C]
-     to 1.0.  Settle: find the user of 0xFFFF683C by tracing the
+     to 1.0.  [7278] is ANSWERED by cam_position_fuel_branch_trace.txt (corrections item 150, 2026-12-26): a
+     constant 180 added into the injector-channel angle [7280], not a fuel quantity.  Settle: find the user of 0xFFFF683C by tracing the
      callers of the block-copy / transmit routines rather than by a literal scan (none exists).
  N10 The stock maps look unusual when read with the stock axes (for instance 40 deg at 800 rpm, load 0.8); the
      reading is what the ROM lookup returns for the stock bytes (emulated), but nobody has compared it with a

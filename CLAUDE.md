@@ -299,6 +299,8 @@ its status. Two worth carrying in your head:
 - **No warm fuel term moves with intake air temperature in `0x02E000`–`0x03C000`** (item 149): flat tables and thresholds
   (AFL learns only below 70 °C); the IAT / coolant soak term `0x037ABA` → `[7AB8]` has weights 0 and a zero table. The one
   IAT-proportional value found is `[68F4]` (`0x02528A`, −0.19 %/°C, reader unknown).
+- **`[7278]` (0x02F2D8) is a constant 180 in the injector-channel angle `[7280]`, not fuel** (item 150): two equal tables
+  `0x0AD508` / `0x0AD4EC` blended by `[90A8]`; cam maps and the cruise weight cannot move it.
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
   were swapped (item 131). `0x018DC0`..`0x01BA34` is a torque-flooring hold controller, not ADC code (item 132).
   The hold controller's torque floor engages only on a set / resume edge (`[5FCB]` / `[5FCC]`) while the permit

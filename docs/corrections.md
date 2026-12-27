@@ -8184,3 +8184,26 @@ and 20.19e.
 
 Not established: any reader of `[68F4]`; the writers of `[7AE2]` beyond `0x037A8E`; the 38 readers of `[6364]` outside the
 range (timing, boost, idle air, AVCS, diagnostics).
+
+## 150. The "cam-position fuel branch" `[7278]` is a constant 180 added into the injector-channel angle `[7280]`, not a fuel quantity; no cam-map or cruise-weight change moves it — **ANSWERS Batch 7 row 12 and avcs_target_trace.txt's open "what `[7278]` feeds"; 2026-12-26; SINGLE READER**
+
+`cam_position_fuel_branch_trace.txt` (234 instruction lines, verifier 0 mismatches) and
+`scripts/trace/emu_cam_position_fuel_branch.py` (9 checks PASS, about 8,000 emulated calls, three bins). Code
+`0x02F22A`..`0x02F493` and `0x02F85E`, constants `0x0CBDBC`..`0x0CBDDB` and the five tables are identical in stock,
+20.19c and 20.19e. None of the tables has a definition.
+
+* **`0x02F2D8`:** `[7278]` = max(`[90A8]` × T(`0x0AD508`, load, rpm) + (1 − `[90A8]`) × T(`0x0AD4EC`, load, rpm),
+  `0x0AC324`(coolant)) when gate byte `[72C9]` (pedal ≥ 0) or `[72CA]` (`[62F8]` ≥ 0) is set, or both cam-position
+  bytes `[72CB]` / `[72CC]` (≥ 1000, cannot pass); `[727C]` when byte `[72A3]` = 90 (no writer of either found); else 0.
+  Both tables are 180 in every cell and the floor is 0, so `[7278]` = 180 on every pass at every cruise weight, rpm and
+  load.
+* **What it feeds:** `0x02F22A` (knock task through `0x02EF4C`, and init) sums `[7280]` = T(`0x0AD4D0`, MAP, rpm) +
+  `[72AC]` + `[7278]` = 0 + 0 + 180, and `[7284]` = `[7280]` − 170 (no reader found). `[7280]`'s one known reader is
+  the injector-channel scheduler `0x03D50E` (`fns_03D856_02EB02_trace.txt`): after start each channel is armed at
+  180 + `[7280]` = 360 crank degrees. So it places the injector pulse in the cycle (inferred: injection timing); it is
+  not in FFB, the pulse width or AFC.
+* **Cam maps and cruise weight:** the branch reads the cam positions only as dead gates and never the cam maps; the
+  cruise weight blends two equal tables. Only editing `0x0AD508` / `0x0AD4EC` moves the angle (emulated P1).
+  "gbr_fuel_7278" is retired.
+
+Not established: writers of `[72A3]` and `[727C]`; a reader of `[7284]`; what the channels drive on the chip.

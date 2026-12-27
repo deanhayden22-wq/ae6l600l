@@ -23883,6 +23883,96 @@
    "item": 149,
    "cluster": "iat_in_fuelling",
    "decoded_name": "soak_reseed_7AE2"
+  },
+  {
+   "address": "0x02F22A",
+   "kind": "function",
+   "name": "injection_angle_sum_7280",
+   "comment": "Knock task / init: [72B0]=0x0AD4D0(MAP,rpm)=0; calls 0x02F2D8; [7280]=[72B0]+[72AC]+[7278] (=180 shipped), [7284]=[7280]-170; cranking angles [72B4..72C0]=(24-byte [72D6..])x30.",
+   "trace": "disassembly/analysis/cam_position_fuel_branch_trace.txt",
+   "item": 150,
+   "cluster": "cam_position_fuel_branch",
+   "decoded_name": "injection_angle_sum_7280"
+  },
+  {
+   "address": "0x02F2D8",
+   "kind": "function",
+   "name": "injection_angle_term_7278",
+   "comment": "Gate bytes [72C9] pedal>=0, [72CA] [62F8]>=0, [72CB]/[72CC] cam positions>=1000; [7278]=[727C] if [72A3]==90, else max([90A8]xT(0x0AD508)+(1-[90A8])xT(0x0AD4EC), 0x0AC324(ECT)) = 180 shipped, else 0.",
+   "trace": "disassembly/analysis/cam_position_fuel_branch_trace.txt",
+   "item": 150,
+   "cluster": "cam_position_fuel_branch",
+   "decoded_name": "injection_angle_term_7278"
+  },
+  {
+   "address": "0xFFFF7278",
+   "kind": "ram",
+   "name": "injection_angle_term_7278",
+   "comment": "f32 blended angle term (180 as shipped; both tables 180) added into [7280] by 0x02F22A.",
+   "trace": "disassembly/analysis/cam_position_fuel_branch_trace.txt",
+   "item": 150,
+   "cluster": "cam_position_fuel_branch",
+   "decoded_name": "injection_angle_term_7278"
+  },
+  {
+   "address": "0xFFFF7280",
+   "kind": "ram",
+   "name": "injection_angle_7280",
+   "comment": "f32 = [72B0]+[72AC]+[7278] = 180 shipped; 0x03D50E arms each injector channel at 180+[7280] crank degrees after start.",
+   "trace": "disassembly/analysis/cam_position_fuel_branch_trace.txt",
+   "item": 150,
+   "cluster": "cam_position_fuel_branch",
+   "decoded_name": "injection_angle_7280"
+  },
+  {
+   "address": "0xFFFF7284",
+   "kind": "ram",
+   "name": "injection_angle_minus170_7284",
+   "comment": "f32 [7280]-170 (=10 shipped); no reader found.",
+   "trace": "disassembly/analysis/cam_position_fuel_branch_trace.txt",
+   "item": 150,
+   "cluster": "cam_position_fuel_branch",
+   "decoded_name": "injection_angle_minus170_7284"
+  },
+  {
+   "address": "0xFFFF72AC",
+   "kind": "ram",
+   "name": "injection_angle_ect_term_72AC",
+   "comment": "f32 0x0AC2BC(coolant) = 0.0, by 0x02F2C2 and 0x02F85E.",
+   "trace": "disassembly/analysis/cam_position_fuel_branch_trace.txt",
+   "item": 150,
+   "cluster": "cam_position_fuel_branch",
+   "decoded_name": "injection_angle_ect_term_72AC"
+  },
+  {
+   "address": "0xFFFF72B0",
+   "kind": "ram",
+   "name": "injection_angle_map_term_72B0",
+   "comment": "f32 0x0AD4D0(manifold pressure, rpm) = 0.0, by 0x02F22A.",
+   "trace": "disassembly/analysis/cam_position_fuel_branch_trace.txt",
+   "item": 150,
+   "cluster": "cam_position_fuel_branch",
+   "decoded_name": "injection_angle_map_term_72B0"
+  },
+  {
+   "address": "0xFFFF72C9",
+   "kind": "ram",
+   "name": "inj_angle_gate_pedal_72C9",
+   "comment": "Byte: 1 when pedal >= 0x0CBDC0 (0.0), 0 when below 0x0CBDBC (0.0); enables the [7278] table branch.",
+   "trace": "disassembly/analysis/cam_position_fuel_branch_trace.txt",
+   "item": 150,
+   "cluster": "cam_position_fuel_branch",
+   "decoded_name": "inj_angle_gate_pedal_72C9"
+  },
+  {
+   "address": "0xFFFF72CA",
+   "kind": "ram",
+   "name": "inj_angle_gate_62F8_72CA",
+   "comment": "Byte: 1 when [62F8] >= 0x0CBDC8 (0.0), 0 below 0x0CBDC4 (0.0).",
+   "trace": "disassembly/analysis/cam_position_fuel_branch_trace.txt",
+   "item": 150,
+   "cluster": "cam_position_fuel_branch",
+   "decoded_name": "inj_angle_gate_62F8_72CA"
   }
  ]
 }
