@@ -28,6 +28,10 @@ Two periodic scheduler tasks plus a reset:
   correction.
 - **Task 52 — feedback / trim** (`task52_boost_feedback @ 0x0549FA`):
   IIR (exponential moving average) loop on boost error and RPM error.
+  > **Not boost — corrections item 154 (2026-12-27).** `0x0549FA` is a crank-synchronous rpm-change filter
+  > (`[8B84]` / `[8B88]`) feeding the idle-air anti-stall term `[8B60]`; nothing in it or in `0x0549D4` touches
+  > boost. Names retired: `task52_boost_feedback`, `boost_ign_switch_filter`, `boost_rpm_error_filtered`,
+  > `boost_error_filtered`, `boost_rpm_filtered_prev` and the `gbr_boost_8B60`..`8BA1` workspace names.
 - **Reset** (`boost_feedback_reset @ 0x054A5A`): zeros all feedback
   workspace on engine-state change.
 
@@ -108,7 +112,7 @@ and `0xC0D74` (0.0) as the P, I and D **gains**. They are the three axes above;
 those numbers were each axis's first breakpoint in raw units. It also called
 `0xC0D74` Task 52's IIR filter coefficient with a value of 0.5; it reads 0.0
 in every rev.
-Whether Task 52 has a filter coefficient elsewhere was **not checked**.
+Whether Task 52 has a filter coefficient elsewhere was **not checked**. (Moot: item 154 shows `0x0549FA` is not boost code; its lag constant is `0x0D6748` = 0.5.)
 
 ### Activation and range constants
 

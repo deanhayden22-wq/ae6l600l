@@ -386,7 +386,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0005456EL, "etb_clutch_intervention");
         n += drop(0x00054640L, "etb_env_compensation");
         n += drop(0x00054852L, "task51_boost_wg_calc");
+        n += drop(0x000549D4L, "boost_ign_switch_filter");
+        n += drop(0x000549FAL, "task52_boost_feedback");
         n += drop(0x00054A5AL, "boost_feedback_reset");
+        n += drop(0x00054F36L, "air_term_8B60");
         n += drop(0x000582ACL, "check_diag_state");
         n += drop(0x000582D2L, "check_engine_running_diag");
         n += drop(0x00058318L, "comms_pack_response");
@@ -618,6 +621,14 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8998L, "sensor_struct_8998");
         n += drop(0xFFFF8B1CL, "gbr_boost_8B1C");
         n += drop(0xFFFF8B5CL, "boost_wg_duty_final");
+        n += drop(0xFFFF8B60L, "gbr_boost_8B60");
+        n += drop(0xFFFF8B7CL, "boost_rpm_filtered_prev");
+        n += drop(0xFFFF8B84L, "boost_rpm_error_filtered");
+        n += drop(0xFFFF8B88L, "boost_error_filtered");
+        n += drop(0xFFFF8B8CL, "gbr_boost_8B8C");
+        n += drop(0xFFFF8B90L, "gbr_boost_8B90");
+        n += drop(0xFFFF8B9CL, "boost_ign_switch_filter_ws");
+        n += drop(0xFFFF8BA1L, "gbr_boost_8BA1");
         n += drop(0xFFFF8BC4L, "boost_feedback_trim");
         n += drop(0xFFFF8C98L, "dtc_counter_struct_8C98");
         n += drop(0xFFFF8C9AL, "gbr_tim_8C9A");
@@ -666,7 +677,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 602 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 613 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

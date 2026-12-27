@@ -237,7 +237,7 @@ ANSWER
        [8B5C]  0x054852 / 0x054A5A      crank-synchronous pull-away term: builds at <= 4 km/h with [64F5] == 0 from an
                                         engine-speed sag, 0 .. 10, -0.01 per step when faster.  Item 142
        [8B60]  0x054F36                 [8BBC], or [8BBC] * cal 0x0D6758 (0.0) when [8B9C] - [8B90] >= 100 and
-                                        [8BBC] <= 2.0; [8BBC] by 0x054CA2, not decoded.  Emulated (the store only).
+                                        [8BBC] <= 2.0; [8BBC] by 0x054CA2 (item 154: 0 .. 3.0, standstill only).  Emulated (the store only).
        [8BF4]  0x0553C4                 carry-over: when [8910] falls 1 -> 0 it takes the last [8998] (clamped
                                         -1 .. 5) and then decays by records of [6634] within bounds scaled by
                                         records of the plate opening [62F8].  CONTEXT C2 (read, not emulated)

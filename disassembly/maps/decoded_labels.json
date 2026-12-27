@@ -9143,12 +9143,12 @@
   {
    "address": "0x054F36",
    "kind": "function",
-   "name": "air_term_8B60",
-   "comment": "[8B60] = [8BBC], or [8BBC] * cal 0x0D6758 when [8B9C]-[8B90] >= cal and [8BBC] <= cal.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "air_term_8B60"
+   "name": "anti_stall_air_store",
+   "comment": "[8B60] := [8BBC] (the x 0.0 branch needs a 100 V battery step). Item 154.",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "anti_stall_air_store"
   },
   {
    "address": "0x054FD6",
@@ -24453,6 +24453,186 @@
    "item": 153,
    "cluster": "gear_byte_cruise_switches",
    "decoded_name": "cruise_rearm_resume"
+  },
+  {
+   "address": "0x054CA2",
+   "kind": "function",
+   "name": "anti_stall_air_calc",
+   "comment": "[8BBC] = max(table(rpm deficit to [8B8C]), its peak-held lag, table(rpm fall rate)), 0..3.0, only at a standstill with the pedal released 2 s and rpm 100 below target; else decays 1.0 / 0.4 per pass.",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "anti_stall_air_calc"
+  },
+  {
+   "address": "0x054BF2",
+   "kind": "function",
+   "name": "idle_target_ramp_8B8C",
+   "comment": "[8B8C] := idle target [895C], falls at once, rises +1 rpm per pass after 126 passes; the target itself while cranking.",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "idle_target_ramp_8B8C"
+  },
+  {
+   "address": "0x054B18",
+   "kind": "function",
+   "name": "anti_stall_enable_8BA1",
+   "comment": "[8BA1] := speed <= 4 km/h (off > 5), ECT >= 60 (off < 55), [65D0] = 1, [65C5] = 1, bit 7 of [61F4] clear, 0x0D6186 = 1.",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "anti_stall_enable_8BA1"
+  },
+  {
+   "address": "0x054BB8",
+   "kind": "function",
+   "name": "rpm_lag_8B7C",
+   "comment": "[8B7C] := lag 0.25 of rpm [6624]; 0 while the engine is stopped.",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "rpm_lag_8B7C"
+  },
+  {
+   "address": "0x0549FA",
+   "kind": "function",
+   "name": "rpm_step_change_8B88",
+   "comment": "Crank-synchronous: [8B80] 0.5 lag of rpm, [8B88] smoothed change of it per step ([8BC0] previous), [8B84] the same for [8B7C].",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "rpm_step_change_8B88"
+  },
+  {
+   "address": "0x0549D4",
+   "kind": "function",
+   "name": "battery_max2_8B9C",
+   "comment": "[8B9C] := max of the last two battery readings [4130] ([8B94] / [8B98]).",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "battery_max2_8B9C"
+  },
+  {
+   "address": "0x054F18",
+   "kind": "function",
+   "name": "battery_lag_8B90",
+   "comment": "[8B90] := 0.5 lag of battery voltage [4130].",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "battery_lag_8B90"
+  },
+  {
+   "address": "0xFFFF8B60",
+   "kind": "ram",
+   "name": "anti_stall_air_8B60",
+   "comment": "Idle-air SUM term: anti-stall bump 0..3.0 (SUM units), 0 while moving above 5 km/h (item 154).",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "anti_stall_air_8B60"
+  },
+  {
+   "address": "0xFFFF8BBC",
+   "kind": "ram",
+   "name": "anti_stall_air_raw",
+   "comment": "Unstored [8B60] (0x054CA2).",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "anti_stall_air_raw"
+  },
+  {
+   "address": "0xFFFF8B8C",
+   "kind": "ram",
+   "name": "idle_target_ramped",
+   "comment": "Rate-limited idle target (0x054BF2).",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "idle_target_ramped"
+  },
+  {
+   "address": "0xFFFF8BA1",
+   "kind": "ram",
+   "name": "anti_stall_enable",
+   "comment": "Enable of the anti-stall term (0x054B18): standstill, warm, [65D0] [65C5].",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "anti_stall_enable"
+  },
+  {
+   "address": "0xFFFF8BD3",
+   "kind": "ram",
+   "name": "rpm_sag_latch",
+   "comment": "1 when rpm <= [8B8C] - 100, 0 when rpm > [8B8C] + 100.",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "rpm_sag_latch"
+  },
+  {
+   "address": "0xFFFF8B7C",
+   "kind": "ram",
+   "name": "rpm_lag_8B7C",
+   "comment": "0.25 lag of rpm (0x054BB8).",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "rpm_lag_8B7C"
+  },
+  {
+   "address": "0xFFFF8B88",
+   "kind": "ram",
+   "name": "rpm_fall_rate_8B88",
+   "comment": "Smoothed rpm change per crank step (negative = falling), 0x0549FA.",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "rpm_fall_rate_8B88"
+  },
+  {
+   "address": "0xFFFF8B84",
+   "kind": "ram",
+   "name": "rpm_lag_rate_8B84",
+   "comment": "Smoothed change of [8B7C] per crank step; > 0 picks the rising-rpm table.",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "rpm_lag_rate_8B84"
+  },
+  {
+   "address": "0xFFFF8B90",
+   "kind": "ram",
+   "name": "battery_lag_8B90",
+   "comment": "0.5 lag of battery voltage.",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "battery_lag_8B90"
+  },
+  {
+   "address": "0xFFFF8B9C",
+   "kind": "ram",
+   "name": "battery_max2_8B9C",
+   "comment": "Max of the last two battery readings.",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "battery_max2_8B9C"
+  },
+  {
+   "address": "0xFFFF8BCE",
+   "kind": "ram",
+   "name": "accel_released_count",
+   "comment": "u16 passes with the accelerator-released byte [85D7] = 1 (0x054CA2).",
+   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
+   "item": 154,
+   "cluster": "idle_air_term_8b60",
+   "decoded_name": "accel_released_count"
   }
  ]
 }

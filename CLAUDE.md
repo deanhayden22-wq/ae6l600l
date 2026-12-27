@@ -310,6 +310,8 @@ its status. Two worth carrying in your head:
 - **`[5FC0]` is the gear** (item 153): 1..5 (6 = none) from km/h per 1000 rpm `[680C]` against "Gear Determination
   Thresholds", the same as `[6810]`. The hold controller's main / set / resume / cancel bytes are debounced bits of u16 `[4484]`,
   u16 `[447C]` and byte `[4482]`; which physical switch drives each bit needs a log of those three.
+- **The idle-air SUM term `[8B60]` is an anti-stall bump** (item 154): 0 .. 3.0, only at ≤ 4 km/h with the pedal released and
+  rpm 100 below the idle target; 0 within 8 passes once the car moves. `0x0549FA` / `0x0549D4` are not boost code.
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
   were swapped (item 131). `0x018DC0`..`0x01BA34` is a torque-flooring hold controller, not ADC code (item 132).
   The hold controller's torque floor engages only on a set / resume edge (`[5FCB]` / `[5FCC]`) while the permit

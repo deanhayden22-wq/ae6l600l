@@ -8301,3 +8301,29 @@ rate of `0x018672` / `0x018660` (from `0x049BA4` / `0x048E16`) is not establishe
 Not followed: `[5FCF]` (`0x018BC6`), `[5FF9]` (`0x018C5E`), and the writers of `[6167]` `[6168]` `[61C0]` `[24E4]`
 `[24A4]` `[61C4]`, which force main off. Log u16 `0xFFFF4484`, u16 `0xFFFF447C`, byte `0xFFFF4482` and bytes
 `0xFFFF5FCA` / `5FCB` / `5FCC` while pressing each cruise button, the brake and the clutch.
+
+## 154. The last idle-air SUM term `[8B60]` is an anti-stall bump, 0 .. 3.0, that acts only at a standstill with the pedal released and is 0 within 8 passes once the car moves; `0x0549FA` / `0x0549D4` are not boost code — **ANSWERS Batch 7 row 16 (items 130 / 142's open term); CORRECTS the "Task 52" boost labels; 2026-12-27; SINGLE READER**
+
+`idle_air_term_8b60_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_idle_air_term_8b60.py` (8 checks PASS,
+about 35,000 emulated calls, three bins). Code `0x0549D4`..`0x054FC3`, its constants and the records `0x0AEE1C`..
+`0x0AEE6C` are identical in stock, 20.19c and 20.19e; none is defined.
+
+* **The store** `0x054F36`: `[8B60]` = `[8BBC]`. Its × 0.0 branch needs the max of the last two battery readings
+  (`[8B9C]`, `0x0549D4`) to exceed the battery lag (`[8B90]`, `0x054F18`) by 100 V, so it never fires.
+* **When it can rise** (`0x054CA2`): enable `[8BA1]` (`0x054B18`: speed ≤ 4 km/h, off above 5; coolant ≥ 60 °C, off below
+  55; bytes `[65D0]` = 1 and `[65C5]` = 1; bit 7 of `[61F4]` clear), rpm ≤ the ramped idle target `[8B8C]` − 100
+  (latched to + 100), byte `[65C0]` = 0, u16 `[67EC]` ≥ 625, the accelerator released (`[85D7]`) for ≥ 250 passes, and the
+  hold-controller cancel byte `[5FCE]` = 0. `[8B8C]` (`0x054BF2`) is the idle target `[895C]`, falling at once and
+  rising +1 rpm per pass after 126 passes.
+* **How much:** max of table(deficit) — `0x0AEE1C` (to 1.75) while rpm is rising, `0x0AEE30` (3.0 from 100 rpm short)
+  otherwise — a peak-held slow lag of it, and table(rpm fall rate `[8B88]`) `0x0AEE58` / `0x0AEE6C` (3.0 at 15+ rpm per
+  crank step). Otherwise it falls by 1.0 per pass (0.4 with `[8BA1]` = 0) to 0. **So 0 ≤ `[8B60]` ≤ 3.0, and above 5 km/h
+  it is 0 within 8 passes.** With items 142 and 130 every SUM term is now bounded.
+* `0x0549FA` (crank-synchronous) is a pair of rpm-change filters, not "task52_boost_feedback"; `0x0549D4` is the battery
+  max, not "boost_ign_switch_filter". Retired with them: `boost_rpm_filtered_prev` (`[8B7C]`), `boost_rpm_error_filtered`
+  (`[8B84]`), `boost_error_filtered` (`[8B88]`), `boost_ign_switch_filter_ws` (`[8B9C]`), `gbr_boost_8B60` / `8B8C` /
+  `8B90` / `8BA1`, and the item-125 name `air_term_8B60`. `docs/boost-control.md`'s "Task 52" is corrected.
+
+Inferred, not proved: that it catches a sag such as a clutch let out at idle or an electrical load switched on. The SUM's
+air unit is still not established (item 142). Log `0xFFFF8B60` with `0xFFFF8B8C`, `0xFFFF6624` and byte `0xFFFF8BD3` at
+idle when switching on the A/C or headlights and near a stall.
