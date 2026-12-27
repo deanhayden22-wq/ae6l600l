@@ -8157,3 +8157,30 @@ constants `0x0D2D4C`..`0x0D2D94` and the 16 tables read are byte-identical in st
 
 Not established: `0x00A914` and the timer side; the writers of `[81D0+c]` and `[81B6+c]` after reset; `0x04438C`'s
 write to `[81F4]`.
+
+## 149. No warm fuel term in `0x02E000`–`0x03C000` moves with intake air temperature; the IAT / coolant soak term `0x037ABA` / `0x037C52` is switched off twice — **ANSWERS Batch 7 row 11; bears on `docs/open-issues.md` item 5; 2026-12-26; SINGLE READER**
+
+`iat_in_fuelling_trace.txt` (170 instruction lines, verifier 0 mismatches) and `scripts/trace/emu_iat_in_fuelling.py`
+(9 checks PASS, three bins). Code, constants `0x0CC2F4`..`0x0CC31F` and the five tables are identical in stock, 20.19c
+and 20.19e.
+
+* **Ten functions read `[6364]` in the range** (writer scan, a lower bound). Eight have verified traces and are
+  cited; above 40 °C none gives a value that changes with IAT: `0x0AC374` is 1.0 everywhere (`0x02F974`); the CL-target
+  cap floor `0x0AD348` is 0.95 from 20 °C (`0x039D1C`); the `[7BE0]` window edge `0x0AD26C` is 19.80 from 40 °C
+  (`0x0399FE`); the `0x039B1E` records are flat; the rest are thresholds — AFL learns only below 70 °C (`0x0CC020`,
+  `0x03452A`), two gates need IAT ≥ 0 (`0x036BF4`, `0x037604`), and G2 (`0x032D52`, IAT ≥ 119) is dead as shipped.
+* **The two unread readers** keep kept-RAM records `[31A4]` (IAT) and `[31AC]` (coolant) through the guarded writer
+  `0x0BDBCC` with filter share 0 (`0x0CC304`, `0x0CC310`), so they hold the value captured when byte `[7AE2]` = 1 at
+  start-up. The blend `0x037F00` gives `[7AB8]` = 0 × IAT + 0 × coolant over 0 = 0.0, and its consumer `0x037D74` reads
+  table `0x0AD71C`, 0.0 in every cell, so the injector multiplier `[7AB4]` stays 1.0. On a copy with the constants filled
+  in, the same code follows the sensors (emulated P1). Inferred: a heat-soak correction this calibration never uses.
+  The labels "iat_filtered_31A4" / "ect_filtered_31AC" (item 97) are retired: share 0 is not a filter.
+* **Outside the row:** `0x02528A` writes `[68F4]` = `0x0AAEE0`(IAT), a straight line 1.114 at −40 °C to 0.829 at 110 °C
+  (−0.19 % per °C), beside a battery-voltage factor `[68F0]`. No reader of `[68F4]` was found (a lower bound) and the
+  block around it (`0x0252D4`..`0x025FEC`) is unread. It is the only IAT-proportional value found; decode it next
+  before blaming fuel tables for item 5.
+* **Log** `0xFFFF68F4` beside IAT; `0xFFFF7AB8` / `0xFFFF7AB4` once (expect 0.0 / 1.0); and compare the open-loop
+  error above and below 70 °C (158 °F), where AFL stops learning.
+
+Not established: any reader of `[68F4]`; the writers of `[7AE2]` beyond `0x037A8E`; the 38 readers of `[6364]` outside the
+range (timing, boost, idle air, AVCS, diagnostics).

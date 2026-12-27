@@ -23783,6 +23783,106 @@
    "item": 148,
    "cluster": "knock_baseline_tracking",
    "decoded_name": "knock_window_b"
+  },
+  {
+   "address": "0x037ABA",
+   "kind": "function",
+   "name": "iat_ect_soak_filter_start",
+   "comment": "Start-up list: kept records [31A4] (IAT) / [31AC] (coolant) via 0x0BDBCC, filter share 0 (never follow) unless re-seeded by byte [7AE2]==1; then 0x037F00 and [7AB4]=1.0.",
+   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
+   "item": 149,
+   "cluster": "iat_in_fuelling",
+   "decoded_name": "iat_ect_soak_filter_start"
+  },
+  {
+   "address": "0x037C52",
+   "kind": "function",
+   "name": "iat_ect_soak_filter_task",
+   "comment": "Task (via 0x037B6C): same soak filter with share 0 and no re-seed; tail to 0x037F00.",
+   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
+   "item": 149,
+   "cluster": "iat_in_fuelling",
+   "decoded_name": "iat_ect_soak_filter_task"
+  },
+  {
+   "address": "0x037F00",
+   "kind": "function",
+   "name": "iat_ect_soak_blend_7AB8",
+   "comment": "[7AB8] = ([31AC] x 0x0CC2FC + [31A4] x 0x0CC2F4) / 0x0CC300 via 0x0BE628; all three 0 -> 0.0.",
+   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
+   "item": 149,
+   "cluster": "iat_in_fuelling",
+   "decoded_name": "iat_ect_soak_blend_7AB8"
+  },
+  {
+   "address": "0x02528A",
+   "kind": "function",
+   "name": "battery_iat_factors_68F0",
+   "comment": "[68F0]=0x0AAECC(battery), [68F4]=0x0AAEE0(IAT, 1.114..0.829, -0.19%/C), [68F8]=0x0AAEF4(kept [2200]); consumers not established.",
+   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
+   "item": 149,
+   "cluster": "iat_in_fuelling",
+   "decoded_name": "battery_iat_factors_68F0"
+  },
+  {
+   "address": "0xFFFF31A4",
+   "kind": "ram",
+   "name": "iat_soak_31A4",
+   "comment": "f32 kept-RAM IAT captured at a re-seed ([7AE2]==1); filter share 0 so it never follows IAT. Only reader 0x037F00 (weight 0).",
+   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
+   "item": 149,
+   "cluster": "iat_in_fuelling",
+   "decoded_name": "iat_soak_31A4"
+  },
+  {
+   "address": "0xFFFF31AC",
+   "kind": "ram",
+   "name": "ect_soak_31AC",
+   "comment": "f32 kept-RAM coolant captured at a re-seed; filter share 0. Only reader 0x037F00 (weight 0).",
+   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
+   "item": 149,
+   "cluster": "iat_in_fuelling",
+   "decoded_name": "ect_soak_31AC"
+  },
+  {
+   "address": "0xFFFF7AB8",
+   "kind": "ram",
+   "name": "soak_blend_7AB8",
+   "comment": "f32 IAT/coolant soak blend; 0.0 as shipped (weights 0); axis of 0x0AD71C in 0x037D74 (table 0.0).",
+   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
+   "item": 149,
+   "cluster": "iat_in_fuelling",
+   "decoded_name": "soak_blend_7AB8"
+  },
+  {
+   "address": "0xFFFF68F4",
+   "kind": "ram",
+   "name": "iat_factor_68F4",
+   "comment": "f32 0x0AAEE0(IAT): 1.114 at -40 C .. 0.829 at 110 C; no reader found (lower bound).",
+   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
+   "item": 149,
+   "cluster": "iat_in_fuelling",
+   "decoded_name": "iat_factor_68F4"
+  },
+  {
+   "address": "0xFFFF68F0",
+   "kind": "ram",
+   "name": "battery_factor_68F0",
+   "comment": "f32 0x0AAECC(battery [4130]): 0.37 at 8.5 V .. 1.0 at 13.5 V .. 1.38 at 16.5 V.",
+   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
+   "item": 149,
+   "cluster": "iat_in_fuelling",
+   "decoded_name": "battery_factor_68F0"
+  },
+  {
+   "address": "0xFFFF7AE2",
+   "kind": "ram",
+   "name": "soak_reseed_7AE2",
+   "comment": "Byte: ==1 makes 0x037ABA copy current IAT/coolant into [31A4]/[31AC] and clears it; written at 0x037A8E.",
+   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
+   "item": 149,
+   "cluster": "iat_in_fuelling",
+   "decoded_name": "soak_reseed_7AE2"
   }
  ]
 }

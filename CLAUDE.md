@@ -296,6 +296,9 @@ its status. Two worth carrying in your head:
 - **The knock baseline follows the signal at 2 % per firing in steady rpm, 6 % with rpm changing** (item 148); the spread
   moves 0.05 count per firing (32 counts = a doubling of raw signal), floored 8..13 by rpm, so threshold A sits 1.8x..3.5x
   above a cylinder's tracked level. The offset step has a FLOOR of 1 count (`knock_threshold_trace.txt` read min).
+- **No warm fuel term moves with intake air temperature in `0x02E000`–`0x03C000`** (item 149): flat tables and thresholds
+  (AFL learns only below 70 °C); the IAT / coolant soak term `0x037ABA` → `[7AB8]` has weights 0 and a zero table. The one
+  IAT-proportional value found is `[68F4]` (`0x02528A`, −0.19 %/°C, reader unknown).
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
   were swapped (item 131). `0x018DC0`..`0x01BA34` is a torque-flooring hold controller, not ADC code (item 132).
   The hold controller's torque floor engages only on a set / resume edge (`[5FCB]` / `[5FCC]`) while the permit
