@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-26 23:20",
+ "generated": "2026-12-26 23:34",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 165
+  "disassembly_corpus_files": 166
  },
  "taxonomy": [
   {
@@ -9128,7 +9128,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "43 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "44 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "78 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afc_coefficients_trace.txt ..."
+     "detail": "79 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afc_coefficients_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -31180,7 +31180,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "38 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_raw.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "39 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_raw.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32164,7 +32164,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt ..."
+     "detail": "10 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_baseline_tracking_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -59822,7 +59822,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/knock_threshold_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/knock_baseline_tracking_trace.txt, disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59839,7 +59839,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/knock_threshold_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/knock_baseline_tracking_trace.txt, disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59856,7 +59856,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt"
+     "detail": "3 file(s): disassembly/analysis/knock_baseline_tracking_trace.txt, disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59873,7 +59873,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt"
+     "detail": "3 file(s): disassembly/analysis/knock_baseline_tracking_trace.txt, disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59904,6 +59904,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/knock_baseline_tracking_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59917,6 +59921,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/knock_baseline_tracking_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -77177,7 +77185,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/knock_flkc_analysis.txt"
+     "detail": "2 file(s): disassembly/analysis/knock_baseline_tracking_trace.txt, disassembly/analysis/knock_flkc_analysis.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -77194,7 +77202,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/analysis/knock_threshold_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/knock_baseline_tracking_trace.txt, disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77211,7 +77219,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
+     "detail": "15 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/ignition_timing_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77228,7 +77236,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
+     "detail": "10 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_baseline_tracking_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77266,7 +77274,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt, disassembly/maps/axis_names.txt ..."
+     "detail": "5 file(s): disassembly/analysis/knock_baseline_tracking_trace.txt, disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/knock_flkc_report.txt ..."
     }
    ],
    "flag": "UNMAPPED"

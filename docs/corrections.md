@@ -8123,3 +8123,37 @@ constants and the records `0x0AE120` / `0x0AE648` are byte-identical in stock, 2
 
 Not established: `0x044E04` beyond its final store; `0x04530A`; the writers of `[8226]`, `[8238]`, `[821C]`,
 `[8218]`, `[8254]`. Readers are a lower bound.
+
+## 148. The knock baseline follows the signal at 2 % per firing in steady rpm (6 % with rpm changing), and the spread at 0.05 count per firing; the offset step has a floor of 1 count, not a ceiling — **ANSWERS Batch 7 row 10; CORRECTS `knock_threshold_trace.txt` BLOCK C ("min(1.0, …)") and the name of `[813C]`; 2026-12-26; SINGLE READER**
+
+`knock_baseline_tracking_trace.txt` (810 instruction lines, verifier 0 mismatches) and
+`scripts/trace/emu_knock_baseline_tracking.py` (12 checks PASS, about 22,000 emulated calls, three bins). Code,
+constants `0x0D2D4C`..`0x0D2D94` and the 16 tables read are byte-identical in stock, 20.19c and 20.19e.
+
+* **Signal scale.** `0x0AE284` turns the raw knock signal into 32 × log2(raw / 0.0048828) to within one count
+  (emulated T1), minus 32 × byte `[81D0+c]` (7 after reset) plus byte `[81B6+c]`. A margin of k counts is a ratio
+  of 2^(k/32) in raw signal.
+* **The gains** (`0x043D68`, knock task): with |rpm change| `[8108]` < 80 over one 64-tick sample and `[810C]` < 100
+  over five (`0x043F78`), `[8104]` = 0.02 and `[80FC]` = 0.0625; otherwise 0.0625 and 0.25. `[8100]` = 0.05
+  (`0x0AE0F8`, flat; `0x0AE00C`, `0x0AE020` are 1 everywhere), or 0.05..0.125 from `0x0AE10C`(rpm) × `[810C]` / 150
+  once `[810C]` ≥ 100.
+* **The baseline** of cylinder c = max(0, `[813C]` + `[819C+c]`). `[813C]` is a common filtered level that closes
+  `[8104]` of its gap to the signal on every firing — about 50 firings (0.5 s at 3000 rpm, inferred) in steady rpm.
+  It is not a "baseline step" as `knock_threshold_trace.txt` called it. The offset moves by
+  inc = max(1, min(|S − baseline| × `[80FC]`, |`[8140]`|)): **`0x0438A6`..`0x0438AC` set inc := 1.0 when 1.0 > inc,
+  so 1 count is a floor** (the old trace read min; emulation D2 fails with min and passes with max).
+* **The spread** of cylinder c grows by `[8100]` × inc outside [baseline − spread, baseline] and shrinks by twice that
+  inside, clamped to [`0x0AE290`(rpm), 24]; the threshold uses it folded at 16 (`[8150]` = spread, or 32 − spread),
+  so 8..16. Floor `0x0AE290` = 8 / 10 / 12 / 13 / 10 counts by rpm. At 0.05 count per firing, 10 → 16 takes at least
+  120 firings of that cylinder (about 5 s at 3000 rpm, inferred).
+* **What it means (inferred):** threshold A = baseline + K × `[8150]` (K 3.45..3.60, item 59) is 28..58 counts above
+  the cylinder's tracked level, i.e. knock at 1.8x..3.5x its normal signal, most sensitive (2.2x) where the floor is
+  10. None of these tables or constants is in the definition XML.
+* Reset (`0x043FE0`, while `[65F6]` = 1): gains and levels 0, spreads 10, thresholds 50. `0x043D68` also sends
+  `[8124]` = 20 and `[8128]` = 35..50 by rpm (`0x0AE26C`, `0x0AE278`) through `0x00A638` to `[4318]` / `[4314]`, which
+  `0x00A914` turns into on-chip timer settings: inferred the knock sampling window, not traced.
+* **Log** f32 `0xFFFF8138` (signal), `0xFFFF8148` (baseline), `0xFFFF8150` (spread used), `0xFFFF8154` (threshold A)
+  and byte `0xFFFF81AC` (cylinder) with rpm to see how close the signal runs to the threshold on the car.
+
+Not established: `0x00A914` and the timer side; the writers of `[81D0+c]` and `[81B6+c]` after reset; `0x04438C`'s
+write to `[81F4]`.

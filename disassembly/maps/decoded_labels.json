@@ -23653,6 +23653,136 @@
    "item": 147,
    "cluster": "knock_response_inputs",
    "decoded_name": "knock_probe_count_822B"
+  },
+  {
+   "address": "0x043D68",
+   "kind": "function",
+   "name": "knock_gain_set",
+   "comment": "Knock task: [80FC]/[8104] = 0.0625/0.02 when |drpm| [8108]<80 and [810C]<100, else 0.25/0.0625; spread gain [8100] = 0.05 (0x0AE0F8) or 0x0AE10C(rpm)x[810C]/150 capped 0.125; also [8124]/[8128] -> 0x00A638 and per-cyl knock-edge counts.",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_gain_set"
+  },
+  {
+   "address": "0x043F78",
+   "kind": "function",
+   "name": "knock_rpm_change_sample",
+   "comment": "Every 64 ticks: [8108]=|rpm-[8110]|, [810C]=|rpm-[8120]| (5 samples back), shifts history [8110..8120].",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_rpm_change_sample"
+  },
+  {
+   "address": "0x043FE0",
+   "kind": "function",
+   "name": "knock_estimator_reset",
+   "comment": "While byte [65F6]==1 (engine stopped): gains 0, levels/baselines 0, spreads 10, thresholds 50, [81D0+c]=7, [8124]=20, [8128]=35.",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_estimator_reset"
+  },
+  {
+   "address": "0x00A638",
+   "kind": "function",
+   "name": "knock_window_handover",
+   "comment": "Interrupts masked: [4318]:=fr4, [4314]:=fr5 (from [8124]/[8128]); read by 0x00A914 (timer side, not traced).",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_window_handover"
+  },
+  {
+   "address": "0xFFFF80FC",
+   "kind": "ram",
+   "name": "knock_offset_gain",
+   "comment": "f32 gain from |S-baseline| to the per-cylinder offset step (0.0625 steady rpm, 0.25 changing); written by 0x043D68.",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_offset_gain"
+  },
+  {
+   "address": "0xFFFF8100",
+   "kind": "ram",
+   "name": "knock_spread_gain",
+   "comment": "f32 spread step per event x inc (0.05; up to 0.125 with rpm changing); written by 0x043D68.",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_spread_gain"
+  },
+  {
+   "address": "0xFFFF8104",
+   "kind": "ram",
+   "name": "knock_level_lag_k",
+   "comment": "f32 share of the gap the common knock level [813C] closes per event (0.02 steady, 0.0625 changing).",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_level_lag_k"
+  },
+  {
+   "address": "0xFFFF8108",
+   "kind": "ram",
+   "name": "knock_rpm_delta_1",
+   "comment": "f32 |rpm change over one 64-tick sample| (0x043F78).",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_rpm_delta_1"
+  },
+  {
+   "address": "0xFFFF810C",
+   "kind": "ram",
+   "name": "knock_rpm_delta_5",
+   "comment": "f32 |rpm change over five 64-tick samples| (0x043F78).",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_rpm_delta_5"
+  },
+  {
+   "address": "0xFFFF813C",
+   "kind": "ram",
+   "name": "knock_common_level",
+   "comment": "f32 common filtered knock signal level, lag(S,[813C],[8104]) on every event; baseline = max(0, this + offset [819C+c]).",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_common_level"
+  },
+  {
+   "address": "0xFFFF8144",
+   "kind": "ram",
+   "name": "knock_offset_step",
+   "comment": "f32 inc = max(1, min(|S-baseline| x [80FC], |[8140]|)); 1 count is a floor.",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_offset_step"
+  },
+  {
+   "address": "0xFFFF8124",
+   "kind": "ram",
+   "name": "knock_window_a",
+   "comment": "f32 0x0AE26C(rpm)=20, copied to [4318] (inferred: knock sampling window edge).",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_window_a"
+  },
+  {
+   "address": "0xFFFF8128",
+   "kind": "ram",
+   "name": "knock_window_b",
+   "comment": "f32 0x0AE278(rpm)=35..50, copied to [4314] (inferred: knock sampling window edge).",
+   "trace": "disassembly/analysis/knock_baseline_tracking_trace.txt",
+   "item": 148,
+   "cluster": "knock_baseline_tracking",
+   "decoded_name": "knock_window_b"
   }
  ]
 }

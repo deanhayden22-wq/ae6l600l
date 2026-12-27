@@ -350,6 +350,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00043368L, "task46_inj_mps_timing");
         n += drop(0x0004359CL, "task48_final_timing");
         n += drop(0x0004359CL, "task48_ign_timing_final");
+        n += drop(0x00043D68L, "task12_knock_post");
         n += drop(0x00044188L, "task00_timing_percyl");
         n += drop(0x00044296L, "task29_timing_percyl");
         n += drop(0x0004438CL, "task11_knock_flag_read");
@@ -579,6 +580,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8080L, "knock_flkc_workspace");
         n += drop(0xFFFF80E4L, "mps_timing_output");
         n += drop(0xFFFF80E4L, "timing_comp_mps");
+        n += drop(0xFFFF80FCL, "knock_det_GBR_base");
+        n += drop(0xFFFF8144L, "knock_dev_increment");
         n += drop(0xFFFF81ECL, "fbkc_timing_term");
         n += drop(0xFFFF81F8L, "knock_thresh_config");
         n += drop(0xFFFF8258L, "flkc_fg_limit_FR15");
@@ -646,7 +649,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 582 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 585 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

@@ -293,6 +293,9 @@ its status. Two worth carrying in your head:
   0x600 a fuel-flow term (injector time × rpm), coolant + 40 and a counter. Whether anything reads the buffers back was not searched.
 - **The knock task's `[8214]` / `[8204]` / `[8208]` / `[8200]` are a switched-off knock-advance probe** (item 147): byte
   `0x0D299B` = 0, every step 0.0, both tables empty — 0.0 on every pass. Filling `0xAE664` alone does nothing (corrects item 137).
+- **The knock baseline follows the signal at 2 % per firing in steady rpm, 6 % with rpm changing** (item 148); the spread
+  moves 0.05 count per firing (32 counts = a doubling of raw signal), floored 8..13 by rpm, so threshold A sits 1.8x..3.5x
+  above a cylinder's tracked level. The offset step has a FLOOR of 1 count (`knock_threshold_trace.txt` read min).
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
   were swapped (item 131). `0x018DC0`..`0x01BA34` is a torque-flooring hold controller, not ADC code (item 132).
   The hold controller's torque floor engages only on a set / resume edge (`[5FCB]` / `[5FCC]`) while the permit
