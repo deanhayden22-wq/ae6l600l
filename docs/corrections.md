@@ -8239,3 +8239,32 @@ the calibration `0x0D9AC4`..`0x0D9B53` and the tables `0x0AF630`..`0x0AF6A8` are
 
 Not established: `[85E4]`'s unit; what bytes `[65C0]`, `[65C5]`, `[5E96]` and the fault bytes are (their writers are
 in code the region map calls data); a writer of `[90A0]`. Log `[85E4]`, `[90BE]`, `[90A8]` on a highway run.
+
+## 152. `[7830]` is a coolant copy and `[7868]` is "engine stopped"; the task they gate WRITES `[77D8]` — −0.06 into the closed-loop target after a lean episode — **CORRECTS ITEM 83 ("no writer"); ANSWERS Batch 7 row 14; 2026-12-27; SINGLE READER**
+
+`closed_loop_gate_bytes_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_closed_loop_gate_bytes.py` (7 checks
+PASS, about 3,600 emulated calls, three bins). Code `0x033380`..`0x033CBF`, the pointer tables `0x063A2C`..`0x063A6B`,
+the constants and the records `0x0ACE54` / `0x0ACE60` are identical in stock, 20.19c and 20.19e; none is defined.
+
+* **`[7830]` / `[7868]`:** `0x033380` (task `0x04A03E`, 64 ms; GBR = `0xFFFF7830`) stores `[7830]` := ECT and
+  `[7868]` := (`[65F6]` == 1), the engine-stopped byte of item 124. They are not gate bytes of their own.
+* **The lean episode:** `0x021C68` sets byte `[6554]` while the lagged front-O2 lambda `[6540]` is above 1.18 (off
+  below 1.10) and counts its length in u16 `[6550]` (an overrun fuel cut is the obvious case, inferred).
+* **The counter** `[7824]` (`0x033AD4`): on the 1 → 0 edge of `[6554]` it gains `0x0ACE54` = 234 (capped 654), or
+  `0x0ACE60` = 2188 after 65+ passes of lean when byte `[A4DD]` = 1; −1 per pass; cleared when ECT < 70, the engine
+  is stopped, byte `[786B]` (latched from byte `[7912]`) is 0, or `[43FC]` ≥ 0.25.
+* **The writer item 83 missed:** `0x033A22` is handed `0x063A2C` in r5 and stores through slot 2 = `0xFFFF77D8`:
+  −0.06 while the counter runs, the engine runs, byte `[7464]` = 0 and `[43FC]` < 0.25; otherwise +0.015 per pass back
+  to 0. Item 83 enumerated the helpers given that table and saw only slots 1 and 3. Its "constant per power cycle" and
+  its +3 % cap figures hold only while `[77D8]` = 0.
+* **Effect:** `[77D8]` is an addend (through min(`[77D8]`, `[781C]` = 0)) of the closed-loop target sum of
+  `0x033460`, where positive is leaner (item 108), so −0.06 asks for a richer mixture for up to 15 s (140 s on the
+  `[A4DD]` side) after a lean episode, until `[43FC]` reaches 0.25. It also raises the `[7BAC]` trim toward its 3 %
+  cap. `[7868]` and `[7830]` < 70 hold it off; they bound nothing else.
+* `[43FC]` behaves like a rear narrow-band O2 voltage (0..5 V input regulated toward 0.7 by the `[7904]` controller,
+  low after a lean episode) — inferred, not proved.
+* Retired: "fuel_corr_param_B" (`[77D8]`), "gbr_afc_7830" (`[7830]`).
+
+Not established: a writer of byte `[7912]` (in pointer table `0x063AF4`, user not found), of `[7464]` and of `[A4DD]` —
+if `[7912]` is never 1 the step never fires. Log `0xFFFF77D8`, `0xFFFF7824`, byte `0xFFFF786B`, byte `0xFFFF6554` and
+`0xFFFF43FC` across an overrun cut and resume.

@@ -24123,6 +24123,116 @@
    "item": 151,
    "cluster": "cruise_map_switch_gates",
    "decoded_name": "cruise_maf_ok_9117"
+  },
+  {
+   "address": "0x033380",
+   "kind": "function",
+   "name": "post_lean_task_wrapper",
+   "comment": "Task 0x04A03E (64 ms), GBR 0xFFFF7830: [7830]:=ECT, [7834]:=[43FC], [7868]:=engine stopped, [7867]:=byte [6554] (prev in [7866]), [7854]:=u16 [6550]; calls 0x033DBE, 0x033AD4, tail 0x033A22.",
+   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
+   "item": 152,
+   "cluster": "closed_loop_gate_bytes",
+   "decoded_name": "post_lean_task_wrapper"
+  },
+  {
+   "address": "0x033AD4",
+   "kind": "function",
+   "name": "post_lean_counter_7824",
+   "comment": "u16 [7824] += T16(0x0ACE60/0x0ACE54, 64x[6550]) capped 2188/654 on a 1->0 edge of [6554]; 0 when ECT<70, [786B]!=1, engine stopped or [43FC]>=0.25; -1 per pass otherwise.",
+   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
+   "item": 152,
+   "cluster": "closed_loop_gate_bytes",
+   "decoded_name": "post_lean_counter_7824"
+  },
+  {
+   "address": "0x033A22",
+   "kind": "function",
+   "name": "post_lean_step_77D8",
+   "comment": "WRITES [77D8] (slot 2 of 0x063A2C): -0.06 while [7824]>0, engine running, [7464]==0 and [43FC]<0.25 (byte [782B]:=1); else min([77D8]+0.015,0). Item 83 missed it.",
+   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
+   "item": 152,
+   "cluster": "closed_loop_gate_bytes",
+   "decoded_name": "post_lean_step_77D8"
+  },
+  {
+   "address": "0x021C68",
+   "kind": "function",
+   "name": "front_lean_episode_6554",
+   "comment": "Byte [6554] = 1 while lag front lambda [6540] > 1.18 (off < 1.10), [6552]==1 and engine running; u16 [6550] counts its passes from each rising edge.",
+   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
+   "item": 152,
+   "cluster": "closed_loop_gate_bytes",
+   "decoded_name": "front_lean_episode_6554"
+  },
+  {
+   "address": "0xFFFF7830",
+   "kind": "ram",
+   "name": "ect_copy_7830",
+   "comment": "f32 copy of ECT [6350] (0x033380); also the GBR base of the block.",
+   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
+   "item": 152,
+   "cluster": "closed_loop_gate_bytes",
+   "decoded_name": "ect_copy_7830"
+  },
+  {
+   "address": "0xFFFF7868",
+   "kind": "ram",
+   "name": "engine_stopped_7868",
+   "comment": "Byte ([65F6]==1), copied by 0x033380; holds the post-lean step off.",
+   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
+   "item": 152,
+   "cluster": "closed_loop_gate_bytes",
+   "decoded_name": "engine_stopped_7868"
+  },
+  {
+   "address": "0xFFFF77D8",
+   "kind": "ram",
+   "name": "post_lean_target_step_77D8",
+   "comment": "f32 -0.06 after a lean episode while [43FC]<0.25, else decays to 0 (0x033A22); addend of the CL target sum and of the [7BAC] trim.",
+   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
+   "item": 152,
+   "cluster": "closed_loop_gate_bytes",
+   "decoded_name": "post_lean_target_step_77D8"
+  },
+  {
+   "address": "0xFFFF7824",
+   "kind": "ram",
+   "name": "post_lean_counter_7824",
+   "comment": "u16 passes left of the post-lean step (0x033AD4).",
+   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
+   "item": 152,
+   "cluster": "closed_loop_gate_bytes",
+   "decoded_name": "post_lean_counter_7824"
+  },
+  {
+   "address": "0xFFFF6554",
+   "kind": "ram",
+   "name": "front_lean_episode_6554",
+   "comment": "Byte: 1 while lag front lambda [6540] > 1.18 (0x021C68).",
+   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
+   "item": 152,
+   "cluster": "closed_loop_gate_bytes",
+   "decoded_name": "front_lean_episode_6554"
+  },
+  {
+   "address": "0xFFFF6550",
+   "kind": "ram",
+   "name": "front_lean_length_6550",
+   "comment": "u16 passes of the current [6554] episode.",
+   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
+   "item": 152,
+   "cluster": "closed_loop_gate_bytes",
+   "decoded_name": "front_lean_length_6550"
+  },
+  {
+   "address": "0xFFFF782B",
+   "kind": "ram",
+   "name": "post_lean_step_on_782B",
+   "comment": "Byte 1 while 0x033A22 holds [77D8] at -0.06.",
+   "trace": "disassembly/analysis/closed_loop_gate_bytes_trace.txt",
+   "item": 152,
+   "cluster": "closed_loop_gate_bytes",
+   "decoded_name": "post_lean_step_on_782B"
   }
  ]
 }

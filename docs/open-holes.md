@@ -83,6 +83,10 @@ undefined calibrations that would do it — and warns why it is not a casual edi
 
 ## 3. ~~What is `0xFFFF77D8`?~~ — **CLOSED 2026-08-19**
 
+> **CORRECTED 2026-12-27 (item 152): it HAS a writer, `0x033A22`** (pointer slot 2 of `0x063A2C`, which item 83
+> missed): −0.06 after a lean episode while `[43FC]` < 0.25, decaying to 0 otherwise. Whether it ever fires depends on
+> byte `[7912]` (no writer found) — log `0xFFFF77D8`. The text below is the 2026-08-19 reading.
+
 **It has NO WRITER. It is the inert first term of a two-term fuel trim.**
 Settled statically — the drive in option 1 was not needed.
 

@@ -1,6 +1,9 @@
 ================================================================================
 0xFFFF77D8 -- identity, writer search, and the branch it feeds
 Traced 2026-08-19. CLOSES docs/open-holes.md item 3, statically (no drive).
+CORRECTED 2026-12-27 by corrections item 152: the writer search below is wrong. 0x033A22 receives the pointer table
+0x063A2C in r5 (033380 / 0333D8) and stores through slot 2 = 0xFFFF77D8 (033A7C / 033AA0 / 033AAC): -0.06 after a lean
+episode while [43FC] < 0.25, otherwise a decay to 0.  See closed_loop_gate_bytes_trace.txt.
 ROM: rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
 Method: exhaustive literal enumeration + PC-relative resolution + a wide
         store-base back-trace + GBR-base enumeration. All four disagree with
