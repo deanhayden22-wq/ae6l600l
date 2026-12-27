@@ -90,6 +90,8 @@ the shift-knock filter does not explain it. The ECU then **learned FLKC
 −0.25…−1.00 into 2900–4300 × load 1.4–2.8** and reads it back on every later
 traversal (291 samples). This is a new band, lower than the old 3400–3800 one.
 **This is the most actionable open item that does not need new hardware.**
+*(2026-12-26, corrections item 147: the knock task's probe inputs `[8214]` / `[8200]` are 0.0 on every pass and
+cannot have caused it; the step came through the live knock byte. Log `0xFFFF81BA`, `0xFFFF8234`, `0xFFFF81F0`.)*
 
 **3. A(IAT) rollback hot-side cost — two confirmed instances, both trivial so far.**
 The 20.19 global +1.41 rollback shows up as low-rpm light-load knock when hot:

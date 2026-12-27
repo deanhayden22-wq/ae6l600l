@@ -291,6 +291,8 @@ its status. Two worth carrying in your head:
   The ECU broadcasts five CAN frames (item 146): 0x410/0x411/0x412/0x601 every 10th task-7 call, 0x600 every 50th.
   0x411 carries the hold/cruise bytes `[5FCA]` `[6155]` `[5FCD]`; 0x601 atmospheric and manifold pressure and IAM;
   0x600 a fuel-flow term (injector time × rpm), coolant + 40 and a counter. Whether anything reads the buffers back was not searched.
+- **The knock task's `[8214]` / `[8204]` / `[8208]` / `[8200]` are a switched-off knock-advance probe** (item 147): byte
+  `0x0D299B` = 0, every step 0.0, both tables empty — 0.0 on every pass. Filling `0xAE664` alone does nothing (corrects item 137).
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
   were swapped (item 131). `0x018DC0`..`0x01BA34` is a torque-flooring hold controller, not ADC code (item 132).
   The hold controller's torque floor engages only on a set / resume edge (`[5FCB]` / `[5FCC]`) while the permit

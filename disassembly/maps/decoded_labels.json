@@ -23503,6 +23503,156 @@
    "item": 146,
    "cluster": "can_transmit_set",
    "decoded_name": "hcan_setup_from_table"
+  },
+  {
+   "address": "0x0455E6",
+   "kind": "function",
+   "name": "knock_probe_holdoff_8236",
+   "comment": "Writes [824F] (rpm >=1050 / <1000 hyst), [8250] (>=7200 / <7000) and hold-off byte [8236]=0 iff [85D7]!=1, [824F]==1, [8250]!=1, -0.1<=[81F8]<1.0, [822C]>=13. Inert as shipped (0x0D299B=0).",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_holdoff_8236"
+  },
+  {
+   "address": "0x045354",
+   "kind": "function",
+   "name": "knock_probe_ramp_8208",
+   "comment": "[8204]=lookup(0x0AE648, IAT, atm) (all 0); ramp [8208] up in mode [822D]==98, else down by 0x0D2E80 (=0.0); [8200]=[8208]*[8204]*[821C]=0.0 as shipped.",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_ramp_8208"
+  },
+  {
+   "address": "0x0450AE",
+   "kind": "function",
+   "name": "knock_probe_ramp_8214",
+   "comment": "0..1 ramp [8214]: up by 0x0D2E6C after 255 knock-free passes in mode [822D]==10, down on knock or in any other mode; all steps 0.0 and [822D]=0, so [8214]=0.0 always as shipped.",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_ramp_8214"
+  },
+  {
+   "address": "0x044834",
+   "kind": "function",
+   "name": "knock_probe_window_count",
+   "comment": "[823C]:=FBKC [81F0] every call; counts [822A]/[822B] inside the 0x0D2DEC..0x0D2E04 window, which is all 0.0 (empty) as shipped.",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_window_count"
+  },
+  {
+   "address": "0x045BBC",
+   "kind": "function",
+   "name": "knock_probe_iam_trigger",
+   "comment": "Only reader of [822A] found; acts only when byte 0x0D29A5==0xAA (0 in all bins): sets [827E] or [827D] from IAM [3234] vs 0x0D2EE0.",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_iam_trigger"
+  },
+  {
+   "address": "0xFFFF8214",
+   "kind": "ram",
+   "name": "knock_probe_weight",
+   "comment": "f32 0..1 ramp written only by 0x0450AE; 0.0 on every pass as shipped (0x0D299B=0, steps 0.0). Read by G17 of 0x0448F4 and 0x045970 (0x0D299B!=0 only).",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_weight"
+  },
+  {
+   "address": "0xFFFF8204",
+   "kind": "ram",
+   "name": "knock_probe_table_8204",
+   "comment": "f32 lookup(0x0AE648, IAT [6364], atm [6898]) by 0x045354; table all 0, so 0.0.",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_table_8204"
+  },
+  {
+   "address": "0xFFFF8208",
+   "kind": "ram",
+   "name": "knock_probe_ramp_8208",
+   "comment": "f32 0..1 ramp of 0x045354 (mode [822D]==98 up, else down); 0.0 as shipped.",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_ramp_8208"
+  },
+  {
+   "address": "0xFFFF8200",
+   "kind": "ram",
+   "name": "knock_probe_product_8200",
+   "comment": "f32 [8208]*[8204]*[821C] by 0x045354; 0.0 every call as shipped. Read by 0x03606C PATH B and 0x0459F6, both only when 0x0D299B!=0.",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_product_8200"
+  },
+  {
+   "address": "0xFFFF8236",
+   "kind": "ram",
+   "name": "knock_probe_holdoff",
+   "comment": "byte, 0x0455E6: 0 lets the 0x0450AE / 0x045354 ramps move; read only by those two.",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_holdoff"
+  },
+  {
+   "address": "0xFFFF824F",
+   "kind": "ram",
+   "name": "rpm_above_1050_hyst",
+   "comment": "byte, 0x0455E6: 1 at rpm >= 1050, 0 below 1000, kept between.",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "rpm_above_1050_hyst"
+  },
+  {
+   "address": "0xFFFF8250",
+   "kind": "ram",
+   "name": "rpm_above_7200_hyst",
+   "comment": "byte, 0x0455E6: 1 at rpm >= 7200, 0 below 7000, kept between.",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "rpm_above_7200_hyst"
+  },
+  {
+   "address": "0xFFFF823C",
+   "kind": "ram",
+   "name": "fbkc_prev_pass",
+   "comment": "f32, 0x044834: FBKC [81F0] copied every call; read next call as out([823C],0,0.3515625).",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "fbkc_prev_pass"
+  },
+  {
+   "address": "0xFFFF822A",
+   "kind": "ram",
+   "name": "knock_probe_count_822A",
+   "comment": "byte counter of 0x044834 (window empty as shipped, so 0); read by 0x045BBC (gated off).",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_count_822A"
+  },
+  {
+   "address": "0xFFFF822B",
+   "kind": "ram",
+   "name": "knock_probe_count_822B",
+   "comment": "byte counter of 0x044834 (window empty as shipped, so 0); no other reader found.",
+   "trace": "disassembly/analysis/knock_response_inputs_trace.txt",
+   "item": 147,
+   "cluster": "knock_response_inputs",
+   "decoded_name": "knock_probe_count_822B"
   }
  ]
 }

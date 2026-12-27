@@ -284,8 +284,10 @@ monitor, 8 already-identified knock tables, 3 CL-fuelling siblings, 1 artefact.
    `0x0CBBF2` = 90 switches off; filling it alone does nothing. `0xAE664` is
    read every pass into `[826C]`: a gain on a knock-advance-max adder (off while
    cal byte `0x0D299B` = 0) **and** an input of FBKC enable gates G15 / G17 of
-   `0x0448F4` — one count in a cell would turn G17 on, so it is not inert.
-   Still open: what `[8214]` is (writer `0x0450AE`).
+   `0x0448F4`. Item 137 said one count in a cell would turn G17 on; **item 147
+   corrects that**: G17 also needs |`[8214]`| > 2⁻⁷, and `[8214]` (writer
+   `0x0450AE`, a ramp of a switched-off knock-advance probe with zero steps) is
+   0.0 on every pass, so filling `0xAE664` alone changes nothing.
 4. **Remaining slices** of the 786: 157 with an ECT/IAT axis, 116 RPM × unknown,
    29 load-only, 23 index-ramp (no units), 279 with no axis classified.
 

@@ -8094,3 +8094,32 @@ message table `0x063690` and the constants are byte-identical in stock, 20.19c a
 
 Not established: the writers of the staging bytes and floats; the receive side of the 12 listened-to frames.
 
+
+## 147. The unread part of the knock task is a switched-off knock-advance probe with every step zero: `[8214]`, `[8204]`, `[8208]`, `[8200]` are 0.0 on every pass — **ANSWERS Batch 7 row 9 and item 137's "what `[8214]` is"; CORRECTS item 137's "one count in `0xAE664` would turn G17 on"; 2026-12-26; SINGLE READER**
+
+`knock_response_inputs_trace.txt` (645 instruction lines, verifier 0 mismatches) and
+`scripts/trace/emu_knock_response_inputs.py` (11 checks PASS, about 55,000 emulated calls, three bins). Code,
+constants and the records `0x0AE120` / `0x0AE648` are byte-identical in stock, 20.19c and 20.19e.
+
+* **Held off three times.** The master byte `0x0D299B` = 0 keeps the mode byte `[822D]` at 0 (cited, item 137's
+  sources); every ramp step and window is +0.0 (`0x0D2E6C`..`0x0D2E74`, `0x0D2E80`..`0x0D2E90`,
+  `0x0D2DEC`..`0x0D2E04`); both tables are empty. A 1,000-pass chain with random sensors, and 500 more with
+  `[822D]` forced to 10 and 98, leaves all four cells at 0.0. On copies with the steps, windows and tables filled in,
+  the same code raises `[8214]` and `[8208]` to 1.0: the zeros, not the code, hold them.
+* **`[8214]`** (`0x0450AE`, three stores): a 0..1 ramp, up after 255 knock-free passes with FBKC near 0 in mode
+  `[822D]` = 10, down on knock or in any other mode. **`0x045354`** adds `[8204]` = `0x0AE648`(IAT, atmospheric
+  pressure), a second ramp `[8208]` (mode 98) and `[8200]` = `[8208]` × `[8204]` × `[821C]`. **`0x0455E6`** writes the
+  hold-off byte `[8236]` (read only by those two) and the rpm hysteresis bytes `[824F]` (1050 / 1000) and `[8250]`
+  (7200 / 7000). **`0x044834`** copies FBKC into `[823C]` every call and counts `[822A]` / `[822B]` inside a window
+  that is empty as shipped; the one reader of `[822A]`, `0x045BBC`, needs byte `0x0D29A5` = 0xAA (it is 0).
+* Every reader found of `[8200]` (`0x03606C` PATH B, `0x0459F6`) and of `[8204]` (`0x045970`) runs only with
+  `0x0D299B` ≠ 0. Switched on, `0x0459F6` would add `0x0AE6B8`(load, speed) × `[8200]` to the knock-advance term
+  `[8260]`: a learned extra advance (inferred).
+* **Item 137 corrected:** G17 of `0x0448F4` needs |`[8214]`| > 2⁻⁷ as well as one count of `0x0AE664`, and `[8214]`
+  is 0.0 forever as shipped. Populating `0x0AE664` alone changes nothing, through G17 or through `0x045970`.
+* **The −4.20 FBKC event** (`docs/open-issues.md` item 2) is not explained by this row: nothing here moves FBKC, its
+  step enable `[8234]` or timing. **Log** `0xFFFF81BA` (knock byte), `0xFFFF8234` and `0xFFFF81F0` (FBKC) on the
+  same roll-on to see why the detector fired.
+
+Not established: `0x044E04` beyond its final store; `0x04530A`; the writers of `[8226]`, `[8238]`, `[821C]`,
+`[8218]`, `[8254]`. Readers are a lower bound.
