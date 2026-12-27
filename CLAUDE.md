@@ -301,6 +301,9 @@ its status. Two worth carrying in your head:
   IAT-proportional value found is `[68F4]` (`0x02528A`, −0.19 %/°C, reader unknown).
 - **`[7278]` (0x02F2D8) is a constant 180 in the injector-channel angle `[7280]`, not fuel** (item 150): two equal tables
   `0x0AD508` / `0x0AD4EC` blended by `[90A8]`; cam maps and the cruise weight cannot move it.
+- **The Cruise maps are chosen by one condition, `0x060ECC`, held 2.0 s** (item 151): torque `[85E4]` below SET(rpm) (0 from
+  3200 rpm) and above CLEAR(rpm) exits (0 from 3600), MAF 45/50 g/s, 3.0 s re-entry lockout, 1.0 s ramp of `[90A8]` (0 = Cruise).
+  The maps start on Cruise at every power-on. Log `[85E4]`/`[90BE]` before crediting a Cruise-map edit on the highway.
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
   were swapped (item 131). `0x018DC0`..`0x01BA34` is a torque-flooring hold controller, not ADC code (item 132).
   The hold controller's torque floor engages only on a set / resume edge (`[5FCB]` / `[5FCC]`) while the permit

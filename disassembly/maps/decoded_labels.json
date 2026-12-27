@@ -23973,6 +23973,156 @@
    "item": 150,
    "cluster": "cam_position_fuel_branch",
    "decoded_name": "inj_angle_gate_62F8_72CA"
+  },
+  {
+   "address": "0x060568",
+   "kind": "function",
+   "name": "cruise_decision_pass",
+   "comment": "Task 9 call 6 (every 8 ms): workspace [90E0..90F0] = ECT/IAT/rpm/speed/MAF, fault bytes [910A..910E], [9112..9114]/[9121]; then edge timer 0x060E50, condition 0x060ECC, arm 0x0610E6, lockout 0x061120, ratio 0x06114E, plus the [9094] machine.",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_decision_pass"
+  },
+  {
+   "address": "0x06081C",
+   "kind": "function",
+   "name": "cruise_decision_init",
+   "comment": "Power-on (startup list 0x047C40): dwell [90B2] = lockout [90B4] = 0xFFFF, arm [90C4] = [90C3] = 1. With the DMA-zeroed ratio the maps start on Cruise.",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_decision_init"
+  },
+  {
+   "address": "0x060E50",
+   "kind": "function",
+   "name": "cruise_edge_timer_90B0",
+   "comment": "u16 [90B0]: 0 while armed; with byte [65C5]==1, 375 on a 0->1 and 250 on a 1->0 edge of byte [65C0]; else -1 to 0.",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_edge_timer_90B0"
+  },
+  {
+   "address": "0x060ECC",
+   "kind": "function",
+   "name": "cruise_condition_dwell",
+   "comment": "[9116] torque [85E4] < SET(rpm 0x0AF630) / >= CLEAR (0x0AF644); [9117] MAF < 45 / >= 50; dwell u16 [90B2] +1 per pass while ECT>=-40, both set, [5E96]==0, no fault hold, else 0.",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_condition_dwell"
+  },
+  {
+   "address": "0x0610E6",
+   "kind": "function",
+   "name": "cruise_arm_90C4",
+   "comment": "[90C4] = dwell [90B2] >= 250 and (speed < 4.0 or [90B0]==0) and lockout [90B4] >= 375.",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_arm_90C4"
+  },
+  {
+   "address": "0x061120",
+   "kind": "function",
+   "name": "cruise_lockout_90B4",
+   "comment": "u16 [90B4] +1 per pass (saturating), 0 on each falling edge of [90C4].",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_lockout_90B4"
+  },
+  {
+   "address": "0x0611EC",
+   "kind": "function",
+   "name": "cruise_permit_90C3",
+   "comment": "[90C3] = ([90A0] < 6.25) (no [90A0] writer found: 1); [36C8] += 1 on threshold crossings of [90AE]/[90AC].",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_permit_90C3"
+  },
+  {
+   "address": "0xFFFF90A8",
+   "kind": "ram",
+   "name": "cruise_blend_weight_90A8",
+   "comment": "f32 0 = Cruise, 1 = Non-Cruise; -/+0.008 per 8 ms pass by 0x06114E (sole writer), 0 at reset.",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_blend_weight_90A8"
+  },
+  {
+   "address": "0xFFFF90BE",
+   "kind": "ram",
+   "name": "cruise_request_90BE",
+   "comment": "Byte: 1 = Cruise request (= [90C4] as shipped, 0 on fault bytes [972E]/[9705]); hard-selects Cruise tables in its readers.",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_request_90BE"
+  },
+  {
+   "address": "0xFFFF90C4",
+   "kind": "ram",
+   "name": "cruise_arm_flag_90C4",
+   "comment": "Byte written by 0x0610E6 (and 1 by the init 0x06081C).",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_arm_flag_90C4"
+  },
+  {
+   "address": "0xFFFF90B2",
+   "kind": "ram",
+   "name": "cruise_dwell_90B2",
+   "comment": "u16 passes the cruise condition has held; arm at 250 (2.0 s).",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_dwell_90B2"
+  },
+  {
+   "address": "0xFFFF90B4",
+   "kind": "ram",
+   "name": "cruise_lockout_90B4",
+   "comment": "u16 passes since cruise was last left; re-entry at 375 (3.0 s).",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_lockout_90B4"
+  },
+  {
+   "address": "0xFFFF90B0",
+   "kind": "ram",
+   "name": "cruise_edge_timer_90B0",
+   "comment": "u16 timer started by an edge of byte [65C0] while [65C5]==1 (375 / 250 passes).",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_edge_timer_90B0"
+  },
+  {
+   "address": "0xFFFF9116",
+   "kind": "ram",
+   "name": "cruise_torque_ok_9116",
+   "comment": "Byte hysteresis: [85E4] < SET(rpm) sets, >= CLEAR(rpm) clears.",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_torque_ok_9116"
+  },
+  {
+   "address": "0xFFFF9117",
+   "kind": "ram",
+   "name": "cruise_maf_ok_9117",
+   "comment": "Byte hysteresis: MAF < 45 g/s sets, >= 50 clears.",
+   "trace": "disassembly/analysis/cruise_map_switch_gates_trace.txt",
+   "item": 151,
+   "cluster": "cruise_map_switch_gates",
+   "decoded_name": "cruise_maf_ok_9117"
   }
  ]
 }

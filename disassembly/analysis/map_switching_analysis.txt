@@ -42,7 +42,9 @@ throttle response.
   0605F2: B5AC  bsr 0x06114E
 
   0x060ECC  evaluates the cruise CONDITION; maintains counter 0xFFFF90B2,
-            resetting it to 0 the instant any gate fails
+            resetting it to 0 the instant any gate fails (item 151: the
+            gates are torque [85E4] vs SET/CLEAR(rpm), MAF 45/50 g/s, ECT
+            >= -40, byte [5E96] == 0 and a fault hold -- nothing else)
   0x0610E6  ARMS cruise: writes flag 0xFFFF90C4 once both dwell counters
             have reached their ROM thresholds
   0x061120  maintains counter 0xFFFF90B4 — the re-entry lockout, reset only
@@ -70,8 +72,10 @@ throttle response.
   So 0xFFFF90BE == 1 means "cruise requested" and drives the ratio DOWN
   toward 0.0 (Cruise). 0xFFFF90BE == 0 drives it UP toward 1.0 (Non-Cruise).
   Rate is +/-0.008 per invocation, symmetric — 125 invocations for a full
-  swing. The scheduler rate of the 0x60562 parent is NOT established, so
-  this cannot be converted to seconds. Do not state one.
+  swing. ANSWERED by item 151 (cruise_map_switch_gates_trace.txt): the
+  parent 0x060568 is call 6 of task 9, every 8 ms, so the swing is 1.0 s
+  (126 passes -- rounding toward zero makes the last step short), the
+  dwell 250 = 2.0 s and the lockout 375 = 3.0 s.
 
 1.3  Cruise-request flag (0xFFFF90BE), written at 0x0611BC
 ──────────────────────────────────────────────────────────

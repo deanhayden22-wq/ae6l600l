@@ -8207,3 +8207,35 @@ range (timing, boost, idle air, AVCS, diagnostics).
   "gbr_fuel_7278" is retired.
 
 Not established: writers of `[72A3]` and `[727C]`; a reader of `[7284]`; what the channels drive on the chip.
+
+## 151. Exactly when the Cruise maps are used: one condition (`0x060ECC`) held 2.0 s, a 3.0 s re-entry lockout, and the maps start on Cruise at every power-on — **ANSWERS Batch 7 row 13 and item 38's "rate not established"; 2026-12-27; SINGLE READER**
+
+`cruise_map_switch_gates_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_cruise_map_switch_gates.py`
+(12 checks PASS, about 16,700 emulated calls, three bins). The parent `0x060568`, the chain `0x060E50`..`0x061243`,
+the calibration `0x0D9AC4`..`0x0D9B53` and the tables `0x0AF630`..`0x0AF6A8` are identical in stock, 20.19c and
+20.19e; none has a definition.
+
+* **Rate:** `0x060568` is call 6 of task 9, every 8 ms (startup_order_trace.txt). Item 38's "cannot be stated in
+  seconds" is answered: dwell 250 = 2.0 s, lockout 375 = 3.0 s, ratio swing 126 passes = 1.0 s.
+* **The decision:** Cruise is requested (`[90BE]` = `[90C4]` = 1, `[90A8]` falls to 0) when for 2.0 s the torque
+  value `[85E4]` stayed below CLEAR(rpm) after once being below SET(rpm), MAF stayed below 50 g/s after once being
+  below 45, ECT ≥ −40, byte `[5E96]` = 0 and no fault hold (`[910D]`/`[910E]` = 2 via `[9704]`); at least 3.0 s since
+  cruise was last left; and the car is below 4 km/h or byte `[65C0]` has not changed for 250/375 passes while byte
+  `[65C5]` = 1. Fault bytes `[972E]`/`[9705]` force Non-Cruise. Any failing pass resets the dwell at once. Item 38's
+  "any transient resets the dwell" is too broad: only these conditions do.
+* **Gate values** (all three bins): SET 340/130/130/130/130/110/90/55/0 and CLEAR 350/180/180/180/180/160/140/105/70/0
+  at 300/400/800/1200/1600/2000/2400/2800/3200/3600+ rpm. The IAT gate (`0x0AF6A8` = −40) cannot set; the three
+  SI-DRIVE table pairs are equal and the selector is only ever 0.
+* **On the highway the torque curve drops cruise:** no entry above 3200 rpm, forced exit above 3600, and at 3000 rpm
+  entry needs `[85E4]` < 27.5 and exit comes at 87.5. MAF ≥ 50 g/s also exits. `[85E4]`'s unit is still unverified,
+  so whether a given cruise passes needs a log.
+* **Power-on:** RAM reset leaves `[90A8]` = 0 (Cruise) and the init `0x06081C` sets dwell = lockout = 0xFFFF and the
+  arm to 1, so the maps run on Cruise from start until the first failing pass. Idle at low torque can stay there.
+* **Not part of the decision:** `0x060AC4`, `0x060C04`, `0x061294`, `0x0613C0` read `[90BE]` but write none of the
+  decision cells; they run a second machine writing `[9094]` (read by `0x0606A6`) and `[90C1]` (read by fuel code
+  `0x02F046`..`0x030864`). Listed, not analysed: a lead. The scan's second writer of `[90A8]` at `0x05D5A8` is a
+  literal-pool word; `0x06114E` remains the sole writer.
+* Retired: "timing_dispatch_state" (`[90A8]`), "ect_warmup_mode_flag_A" (`[90BE]`), "gbr_sched_90B0/B2/B4".
+
+Not established: `[85E4]`'s unit; what bytes `[65C0]`, `[65C5]`, `[5E96]` and the fault bytes are (their writers are
+in code the region map calls data); a writer of `[90A0]`. Log `[85E4]`, `[90BE]`, `[90A8]` on a highway run.
