@@ -127,5 +127,5 @@ def load_logcfg(path: Path = LOGCFG) -> List[Channel]:
 
 # ---- derived columns (scripts/combine_logs.py formulas) --------------------
 
-DERIVED_UNITS = {"correction": "%", "load": "g/rev", "mrp": "psi", "IDC": "%",
+DERIVED_UNITS = {"correction": "%", "load": "g/rev", "load_ecu": "g/rev", "mrp": "psi", "IDC": "%",
                  "MAP_rel": "psi rel. sea level"}

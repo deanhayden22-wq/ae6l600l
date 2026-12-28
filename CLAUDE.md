@@ -1,5 +1,26 @@
 # AE5L600L ROM Analysis
 
+## Trace before you guess (Dean, 2026-12-28)
+
+Applies to **any** parameter: fuel, timing, throttle, AVCS, boost, knock, a sensor. When a logged value does not match its
+table, the ROM says why. "I'm not sure why" is not an answer, and neither is a list of things to try.
+
+1. **Look it up.** [`docs/channel-index.md`](docs/channel-index.md): what makes the channel, its trace, its known limits.
+   Findings newer than main are on unmerged branches; the index says how to read them.
+2. **Trace what is not covered.** Decode the writer, every term, clamp and gate (tracing-rom-code skill).
+3. **Replay it on logs that exist.** `scripts/analysis/explain_channel.py` first. Run the formula, or the ROM routine in
+   the emulator, on logged inputs and give the hit rate. "Needs a log" often means "nobody replayed one".
+4. **Answer.** Name the term that closes the gap, how much of it, and what share of rows it explains.
+5. **Only then ask Dean for anything.** If it is still open, give one block, not a list of tests:
+   - **Not settled:** the exact part, and how big it is.
+   - **Why:** what steps 1-3 showed and where they stopped.
+   - **Missing:** the one input needed (channel and address, log, bin, branch), and how to get it.
+   - **What it will tell us:** what each possible reading would mean.
+
+   Add that input to the index so it is ready next time.
+
+A test drive is for confirming a traced answer or supplying a named missing input. It is never the first step.
+
 ## CPU architecture — read this before touching ROM code
 
 **Renesas SH7058 = SH-2E core, big-endian.** SH-2E is the classic SH-2 integer

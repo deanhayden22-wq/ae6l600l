@@ -39,7 +39,7 @@ Then:
 - What the next log should show if it worked, and what would show it did not.
 - Cells under 1% residency marked "shape only, not testable".
 
-Offer more than one angle when the cause is not settled, and name the cheapest test first.
+Settle the cause before proposing: follow "Trace before you guess" in `CLAUDE.md`. If the trace and a replay of existing logs leave it open, say which one input is missing and why. Do not hand Dean a list of things to try. More than one angle is for a known cause with more than one lever.
 
 ## Common mistakes
 

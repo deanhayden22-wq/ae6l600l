@@ -7,6 +7,8 @@ Per SOP scripts/analysis/log_review_checklist.md. Schemas in trends/README.md.
 Usage:
     python log_review_ingest.py --log <path> --date YYYY-MM-DD --rom <rom_rev>
     python log_review_ingest.py --map logs/rom_rev_map.csv --all
+    python log_review_ingest.py --map logs/rom_rev_map.csv --all --knock-only
+        (redo only knock_by_cell.csv, for the logs on this machine; touches no other file)
 
 Idempotent on (log_date, rom_rev, log_path) key.
 """
@@ -22,6 +24,9 @@ import pandas as pd
 import wot_shortlist
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+import ecu_load  # noqa: E402
+
 TRENDS_DIR = REPO_ROOT / "scripts" / "analysis" / "trends"
 LOGS_DIR = REPO_ROOT / "logs"
 
@@ -169,14 +174,14 @@ def load_log(path: Path) -> pd.DataFrame:
             df[col] = np.nan
     # Parse non-numeric time first
     if "time" in df.columns:
-        if df["time"].dtype == object:
+        if not pd.api.types.is_numeric_dtype(df["time"]):     # text: object in pandas 2, str in pandas 3
             df["time"] = df["time"].apply(_parse_time_str)
     numeric_cols = [
         "wbo2", "AFR", "FFB", "EGT", "AFC", "AFL", "correction", "RPM",
         "load", "MPH", "Timing", "IAT", "MAF", "MAF(V)", "Accelerator",
         "Throttle", "RQTQ", "ATM(psi)", "MAP", "mrp", "Trgt_Boost", "IAM",
         "CL/OL", "FLKC", "FBKC", "avcs", "wgdc", "tdi", "Tdp", "IPW", "IDC",
-        "KNOCK_FLAG",
+        "KNOCK_FLAG", "ECU_load", "seam",
     ]
     for c in numeric_cols:
         if c in df.columns:
@@ -217,11 +222,14 @@ def load_log(path: Path) -> pd.DataFrame:
     return df
 
 
-def compute_knock_by_cell(df, log_date, rom_rev, log_path):
+def compute_knock_by_cell(df, log_date, rom_rev, log_path, samples_per_sec=25):
+    """load_bin is picked with the ECU's load.  `load_used` says which load it was (scripts/ecu_load.py);
+    rows written before 2026-12-28 have it blank and were binned with the log's load column."""
     fbkc = df["FBKC"].to_numpy()
     flkc = df["FLKC"].to_numpy()
     rpm = df["RPM"].to_numpy()
-    load = df["load"].to_numpy()
+    load, load_used, note = ecu_load.cell_load(df, rom_rev, rate_hz=samples_per_sec)
+    print(f"  knock cells: load used = {load_used} ({note})")
     fbkc_neg = fbkc < 0
     flkc_decr = np.zeros_like(fbkc, dtype=bool)
     flkc_decr[1:] = flkc[1:] < flkc[:-1]
@@ -252,6 +260,7 @@ def compute_knock_by_cell(df, log_date, rom_rev, log_path):
         mean_fbkc=("fbkc", lambda s: float(s[s < 0].mean()) if (s < 0).any() else np.nan),
         min_fbkc=("fbkc", "min"),
     ).reset_index()
+    out["load_used"] = load_used
     out.insert(0, "log_path", log_path)
     out.insert(0, "rom_rev", rom_rev)
     out.insert(0, "log_date", log_date)
@@ -581,6 +590,19 @@ def append_idempotent(target, new_rows, key_cols):
     return len(new_rows)
 
 
+def refresh_knock(log_path, log_date, rom_rev):
+    """Replace one log's rows in knock_by_cell.csv; no other file is touched.  Returns (old, new) row counts."""
+    target = TRENDS_DIR / "knock_by_cell.csv"
+    df = load_log(log_path)
+    rel_path = str(log_path.resolve().relative_to(REPO_ROOT)).replace("\\", "/")
+    sps = detect_sample_rate(df["time"].to_numpy()) if "time" in df.columns else DEFAULT_SAMPLES_PER_SEC
+    new = compute_knock_by_cell(df, str(log_date), str(rom_rev), rel_path, samples_per_sec=sps)
+    old = pd.read_csv(target, dtype={"rom_rev": str, "log_path": str, "log_date": str})
+    mine = (old["log_date"] == str(log_date)) & (old["rom_rev"] == str(rom_rev)) & (old["log_path"] == rel_path)
+    pd.concat([old[~mine], new], ignore_index=True).to_csv(target, index=False)
+    return int(mine.sum()), len(new)
+
+
 def ingest_one(log_path, log_date, rom_rev):
     log_path = log_path.resolve() if log_path.is_absolute() else (REPO_ROOT / log_path).resolve()
     df = load_log(log_path)
@@ -589,7 +611,7 @@ def ingest_one(log_path, log_date, rom_rev):
     counts = {"_samples_per_sec": sps}
     counts["knock_by_cell"] = append_idempotent(
         TRENDS_DIR / "knock_by_cell.csv",
-        compute_knock_by_cell(df, log_date, rom_rev, rel_path),
+        compute_knock_by_cell(df, log_date, rom_rev, rel_path, samples_per_sec=sps),
         ["log_date", "rom_rev", "log_path"])
     counts["wot_pulls"] = append_idempotent(
         TRENDS_DIR / "wot_pulls.csv",
@@ -631,18 +653,26 @@ def main():
     ap.add_argument("--rom", type=str)
     ap.add_argument("--map", type=str)
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--knock-only", action="store_true",
+                    help="with --map --all: redo knock_by_cell.csv only")
     args = ap.parse_args()
     if args.all:
         if not args.map:
             print("--all requires --map", file=sys.stderr); sys.exit(2)
-        m = pd.read_csv(args.map)
+        m = pd.read_csv(args.map, dtype={"rom_rev": str})
         for _, row in m.iterrows():
             log = LOGS_DIR / row["log_path"]
             if not log.exists():
                 print(f"SKIP missing: {log}"); continue
+            if args.knock_only:
+                print(row["log_path"])
+                print("  rows old -> new:", *refresh_knock(log, row["log_date"], row["rom_rev"]))
+                continue
             print(f"Ingesting {row['log_path']} (date={row['log_date']} rom={row['rom_rev']})")
             counts = ingest_one(log, row["log_date"], row["rom_rev"])
             print(f"  -> {counts}")
+        if args.knock_only:
+            return
         # After --all, append a per-rev rollup to REVIEW_LOG.md
         try:
             from rev_comparison import compare, format_report

@@ -926,6 +926,9 @@ Verified diff, **243 bytes / 53 runs**:
   FLKC identical to 8-22 (cell 29 = -0.75, all else 0). **Runs rich in cold air**: cruise trim -0.8..-3.9% with
   AFL -3.12; steady OL 0.45 AFR richer than commanded (vs +0.42 lean at IAT 99 on 8-2). **Highway is 42% open
   loop above 70 mph**, entered by load where the OL B map crosses 13.82 — not by the 3400 rpm per-gear limit.
+  *(2026-12-28: the loads here are the log's `load` column. At 3300-4000 rpm the load the ECU uses is about 5 % higher
+  (`docs/channel-index.md`). On 7-18 and 7-19 the half-open-loop point is 0.72-0.73 logged but 0.77-0.78 in ECU load.
+  Compare table columns with the ECU figure. Not re-measured on 19c / 19e: those logs are on the laptop.)*
 
 ### 20.19c → 20.19d — BUILT, NOT FLASHED, NOT DRIVEN
 
@@ -971,6 +974,8 @@ Verified diff 19c -> 19e: **457 bytes / 65 runs**, checksum valid, every changed
   output channel. All four cut at cell + ext2 from undefined words `0x0CBCF2`..; editing a cell shifts every
   tier by the same count. The "x 8 ms" is corroborated by these logs but is not in the ROM bytes.)*
 - OL entry at 3300-4000 rpm moved from load ~0.76-0.80 toward ~0.85 (thin, n = 20-58 per cell; highway not driven).
+  *(2026-12-28: logged load. In the ECU's load that is roughly 0.80-0.84 toward ~0.89, inferred from the 5 % found on the
+  July logs; see the note under 11-20.)*
 - AVCS delivers 13-15 deg in the edited zone, no knock in 40 s.
 - One shift-class FBKC -1.4. IAM 1.0. FLKC and AFL reset by the flash.
 - **Untested: 18 psi target, WGDC, 6400 limit removal, FLKC axis.**

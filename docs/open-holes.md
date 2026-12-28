@@ -606,6 +606,25 @@ can supply the excess.** Separately, real tip-in enrichment (item 121) is extra 
 in the injector driver, outside FFB — it lengthens the pulse without showing in logged FFB.
 **To close: log `0xFFFF73B4` beside FFB through tip-ins.**
 
+### Update 2026-12-28 — `[73B4]` supplies it, shown by replaying existing logs (no new drive)
+
+`scripts/analysis/replay_commanded_afr.py` runs `0x030C38` on logged MAP / RPM / coolant. Two causes, not one:
+
+* **Load.** The log's `load` leaves out "Engine Load Compensation (MP)" (`fn_01FE46_trace.txt`), so the map was being read
+  at the wrong cell. That was the steady gap of about 0.2 AFR.
+* **`[73B4]`** is the transient part.
+
+| Log, 10 random windows | Within 0.25 AFR, map at logged load | Map at ECU load + ramp + `[73B4]` | Average miss left |
+|---|---|---|---|
+| 7-18 20.18a (1,592 rows) | 74.9 % | 93.0 % | 0.10 AFR |
+| 7-19 20.19 (2,553 rows) | 62.8 % | 96.4 % | 0.05 AFR |
+| 7-26 20.19b (590 rows) | 67.1 % | 81.5 % | 0.24 AFR |
+
+The routine runs twice per rev (`rpm_679C_trace.txt`). In 20.19b the entry ramp alone makes the fit worse (54.2 %) until
+`[73B4]` is added. Not modelled: `[7B8C]` (at most +0.047). The rows still outside are not broken
+down; the 20.19b 95th-percentile miss is 1.28 AFR. A log of `[6854]` (`logs/logcfg_trace_channels.txt`) would confirm it
+directly. Not a byte-exact closure, so the hole stays open for that check only.
+
 ---
 
 ## 13. ~~What lowers timing during an overrun fuel cut?~~ — **CLOSED 2026-11-29 (corrections item 122)**

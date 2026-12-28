@@ -68,7 +68,9 @@ Options: `--speed 2` (replay faster), `--start <seconds>`, `--loop`,
    names match every analysis script. `wbo2` is the OpenPort's analog input,
    which isn't readable over CAN, so it's listed as not supported.
 2. **Derived**: `load`, `mrp`, `IDC`, `correction` with the formulas from
-   `scripts/combine_logs.py`, plus `MAP_rel` (MAP − 14.696, the unit some
+   `scripts/combine_logs.py`, plus `load_ecu` (the load the ECU looks tables up
+   with, `scripts/ecu_load.py`; load-axis tables follow this one, and a replay
+   uses the bin `logs/rom_rev_map.csv` names) and `MAP_rel` (MAP − 14.696, the unit some
    table axes use). Live `correction` is only the closed-loop part
    (AFC + AFL when CL/OL = 8), because wbo2 isn't available.
 3. **RomRaider's logger definition**
