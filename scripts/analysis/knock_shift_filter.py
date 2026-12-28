@@ -23,9 +23,13 @@ Outputs:
 """
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import ecu_load  # noqa: E402
 
 # ROM grid (same as log_review_ingest)
 RPM_BP = np.array([800,1200,1600,1900,2200,2600,3000,3300,3700,4000,4400,4800,5200,5500,6000,6300,6600,7000], dtype=float)
@@ -193,7 +197,9 @@ def main():
 
     # per-cell breakdown - LOAD class only
     d["rpm_bin"] = d["RPM"].apply(lambda x: _nearest(x, RPM_BP))
-    d["load_bin"] = d["load"].apply(lambda x: _nearest(x, LOAD_BP))
+    d["load_ecu"], used, note = ecu_load.cell_load(d, ecu_load.rev_for_log(LOG), rate_hz=hz)
+    print(f"load used to pick cells: {used} ({note})")
+    d["load_bin"] = d["load_ecu"].apply(lambda x: _nearest(x, LOAD_BP))
 
     print("\n## Knock cells AFTER excluding shift-class events")
     real = d[(d["FBKC"] < 0) & (d["shift_class"].isin(["load", "maybe-shift"]))]
@@ -245,6 +251,7 @@ def main():
     save = d.loc[d["FBKC"] < 0, ["t_rel_s","RPM","MPH","Throttle","load","FBKC","FLKC","avcs","Timing","rpm_bin","load_bin","CL/OL","sig_gear","gear_change_pct","time_since_shift_s","sig_lift_sustained","sig_rpm_step","sig_now_lifted","shift_class"]].copy()
     save["log"] = "5-23 20.14/log0003.csv"
     save["rom"] = "20.14"
+    save["load_used"] = used
     out.parent.mkdir(exist_ok=True, parents=True)
     save.to_csv(out, index=False)
     print(f"\nwrote per-event classification: {out}")

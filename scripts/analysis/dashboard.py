@@ -118,7 +118,23 @@ def build_knock_map(rev: str) -> dict:
         "cells": cells,
         "max_events": int(max_events),
         "n_logs_for_rev": int(active["log_path"].nunique()) if len(active) else 0,
+        "load_used": _load_label(active, res),
     }
+
+
+def _load_label(active: pd.DataFrame, res: pd.DataFrame) -> str:
+    """Which load picked the cells: the ECU's (scripts/ecu_load.py) or the plain log column.
+    Stores written before 2026-12-28 carry no label and used the log column."""
+    n = active["log_path"].nunique()
+    n_ecu = (active.loc[active["load_used"].isin(["ecu_calc", "ecu_logged"]), "log_path"].nunique()
+             if "load_used" in active.columns else 0)
+    knock = "ECU load" if n and n_ecu == n else "log load" if not n_ecu else f"MIXED, ECU load on {n_ecu} of {n} logs"
+    if "n_logs_log_load" not in res.columns or not len(res):
+        resid = "log load"
+    else:
+        k, t = int(res["n_logs_log_load"].iloc[0]), int(res["n_logs"].iloc[0])
+        resid = "ECU load" if not k else "log load" if k == t else f"MIXED, ECU load on {t - k} of {t} logs"
+    return f"knock cells by {knock}; residency by {resid}"
 
 
 def build_maf_residual(rev: str) -> dict:
@@ -338,7 +354,7 @@ def main():
         t = data["active_transition"]
         print(f"  ROM diff {t['before_rev']} -> {t['after_rev']}: {t['n_diff_bytes']} bytes in {t['n_runs']} runs")
     km = data["knock_map"]
-    print(f"  knock map: {len(km['rpm'])}x{len(km['load'])} grid, max {km['max_events']} events, {km['n_logs_for_rev']} logs")
+    print(f"  knock map: {len(km['rpm'])}x{len(km['load'])} grid, max {km['max_events']} events, {km['n_logs_for_rev']} logs; {km['load_used']}")
     mr = data["maf_residual"]
     print(f"  MAF residual: {mr['n_cells']} cells, +/-{mr['abs_max']}%, {mr['n_logs_for_rev']} logs")
 

@@ -16,9 +16,15 @@ more robust picture than any single rev (and avoids small-sample artifacts
 like the 20.11-only sample claiming (2500, 0.20) at 5.4% strict cruise vs.
 the cross-rev value of 2.8%).
 
+Cells are picked with the load the ECU uses, not the log's `load` column
+(scripts/ecu_load.py, docs/channel-index.md). A log whose ECU load cannot be
+worked out (no bin for its rev) falls back to the log column and is counted in
+n_logs_log_load. `--load log` reproduces the old behaviour.
+
 Output columns:
     rpm_bp, load_bp,
     n_logs,
+    n_logs_log_load,         logs binned with the plain log load column
     total_samples,           total samples across all logs in any state
     strict_n, strict_pct,    strict-cruise filter (per SOP)
     active_n, active_pct,    broader filter (MPH>5)
@@ -26,6 +32,7 @@ Output columns:
 Usage:
     python3 scripts/analysis/cell_residency.py
     python3 scripts/analysis/cell_residency.py --revs 20.9 20.10 20.11
+    python3 scripts/analysis/cell_residency.py --log "7-19 20.19/7-19 20.19.csv" --out one_log.csv
 """
 from __future__ import annotations
 
@@ -65,8 +72,9 @@ def _nearest_idx(values: np.ndarray, breakpoints: list) -> np.ndarray:
     return out
 
 
-def compute_log_residency(df: pd.DataFrame, sample_rate: int = 25) -> dict:
-    """Return per-cell sample counts under strict-cruise and active filters."""
+def compute_log_residency(df: pd.DataFrame, sample_rate: int = 25, load=None) -> dict:
+    """Return per-cell sample counts under strict-cruise and active filters.
+    load: the load to pick cells with (default: the log column)."""
     win = max(int(sample_rate), 5)
     rpm_std = df["RPM"].rolling(win, min_periods=win, center=True).std()
     app_std = df["Accelerator"].rolling(win, min_periods=win, center=True).std()
@@ -82,11 +90,16 @@ def compute_log_residency(df: pd.DataFrame, sample_rate: int = 25) -> dict:
     active = df["MPH"] > 5
 
     rpm_idx = _nearest_idx(df["RPM"].to_numpy(), RPM_BPS)
-    load_idx = _nearest_idx(df["load"].to_numpy(), LOAD_BPS)
+    log_idx = _nearest_idx(df["load"].to_numpy(), LOAD_BPS)
+    load_idx = log_idx if load is None else _nearest_idx(load, LOAD_BPS)
 
     out = {"strict": {}, "active": {}, "total_samples": int(len(df)),
            "strict_total": int(strict.sum()), "active_total": int(active.sum())}
     valid = (rpm_idx >= 0) & (load_idx >= 0)
+    moved = valid & (log_idx != load_idx)
+    out["valid"] = int(valid.sum())
+    out["moved"] = int(moved.sum())
+    out["strict_moved"] = int((strict & moved).sum())
     for ri in range(len(RPM_BPS)):
         for li in range(len(LOAD_BPS)):
             mask_cell = valid & (rpm_idx == ri) & (load_idx == li)
@@ -99,6 +112,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--revs", nargs="+",
                     help="Only aggregate these revs (default: all in rom_rev_map.csv)")
+    ap.add_argument("--log", nargs="+", metavar="LOG_PATH",
+                    help="Only these logs, as written in rom_rev_map.csv")
+    ap.add_argument("--load", choices=["ecu", "log"], default="ecu",
+                    help="Which load picks the cell (default: ecu)")
     ap.add_argument("--out", default=str(TRENDS_DIR / "cell_residency.csv"))
     args = ap.parse_args()
 
@@ -106,10 +123,13 @@ def main():
     # the same column-normalization the trends store uses
     sys.path.insert(0, str(REPO_ROOT / "scripts" / "analysis"))
     import log_review_ingest as ing  # noqa: E402
+    import ecu_load  # noqa: E402  (path set by log_review_ingest)
 
     rev_map = pd.read_csv(LOGS_DIR / "rom_rev_map.csv", dtype={"rom_rev": str})
     if args.revs:
         rev_map = rev_map[rev_map["rom_rev"].isin(args.revs)]
+    if args.log:
+        rev_map = rev_map[rev_map["log_path"].isin(args.log)]
     if not len(rev_map):
         sys.exit("no logs to process")
 
@@ -119,7 +139,7 @@ def main():
     strict_denom = 0
     active_denom = 0
     sample_total = 0
-    n_logs = 0
+    n_logs = n_log_load = moved = strict_moved = n_valid = 0
     revs_used = set()
 
     for _, row in rev_map.iterrows():
@@ -137,7 +157,11 @@ def main():
             df = ing.load_log(p)
             # detect actual sample rate for this log (old logs are 10 Hz)
             sps = ing.detect_sample_rate(df["time"].to_numpy()) if "time" in df.columns else 25
-            res = compute_log_residency(df, sample_rate=sps)
+            if args.load == "log":
+                load, used, note = df["load"].to_numpy(), ecu_load.LOG, "asked for"
+            else:
+                load, used, note = ecu_load.cell_load(df, row["rom_rev"], rate_hz=sps)
+            res = compute_log_residency(df, sample_rate=sps, load=load)
         except Exception as e:
             print(f"  warn: failed on {raw_path}: {e}", file=sys.stderr)
             continue
@@ -150,10 +174,16 @@ def main():
         active_denom += res["active_total"]
         sample_total += res["total_samples"]
         n_logs += 1
+        n_log_load += used == ecu_load.LOG
+        n_valid += res["valid"]
+        moved += res["moved"]
+        strict_moved += res["strict_moved"]
         revs_used.add(row["rom_rev"])
         print(f"  {row['rom_rev']:>12}  {raw_path:<40}  "
               f"{res['total_samples']:>7,} samples  "
-              f"strict {res['strict_total']:>6,}  active {res['active_total']:>7,}")
+              f"strict {res['strict_total']:>6,}  active {res['active_total']:>7,}  "
+              f"load {used} ({note}); cell differs from the log load's on {res['moved']:,} rows "
+              f"({100 * res['moved'] / max(res['valid'], 1):.1f}%)")
 
     # Emit CSV
     rows = []
@@ -165,6 +195,7 @@ def main():
                 "rpm_bp": r,
                 "load_bp": l,
                 "n_logs": n_logs,
+                "n_logs_log_load": n_log_load,
                 "total_samples": sample_total,
                 "strict_n": sn,
                 "strict_pct": round(100 * sn / max(strict_denom, 1), 4),
@@ -178,6 +209,11 @@ def main():
     print(f"\nWrote {args.out}")
     print(f"  Aggregated {n_logs} logs across revs: {sorted(revs_used)}")
     print(f"  Total samples: {sample_total:,}  strict cruise: {strict_denom:,}  active: {active_denom:,}")
+
+    print(f"  Load used to pick cells: ECU load on {n_logs - n_log_load} logs, log column on {n_log_load}")
+    print(f"  Rows in a different cell than the log load gives: {moved:,} of {n_valid:,} "
+          f"({100 * moved / max(n_valid, 1):.1f}%); strict cruise {strict_moved:,} of {strict_denom:,} "
+          f"({100 * strict_moved / max(strict_denom, 1):.1f}%)")
 
     # Compact summary: which cells of interest are above/below 1% strict
     print("\nResidency rule summary (cells edited in proposed 20.12):")

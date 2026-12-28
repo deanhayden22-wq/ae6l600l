@@ -22,6 +22,7 @@ import argparse, csv, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import desc_types as DT
+import ecu_load
 
 MMHG_PER_PSI = 1 / 0.01933677
 NEED = ["RPM", "load", "MPH", "Timing", "IAT", "Accelerator", "Throttle", "RQTQ", "ATM(psi)", "MAP",
@@ -36,7 +37,8 @@ def read_log(path):
         miss = [c for c in NEED if c not in head]
         if miss:
             sys.exit("log has no column(s): " + ", ".join(miss))
-        ix = [head.index(c) for c in NEED]
+        extra = "ECU_load" in head
+        ix = [head.index(c) for c in NEED + ["ECU_load"] * extra]
         rows = []
         for row in r:
             try:
@@ -44,7 +46,9 @@ def read_log(path):
             except (ValueError, IndexError):
                 rows.append([np.nan] * len(ix))
     a = np.array(rows).T
-    return dict(zip(NEED, a))
+    L = dict(zip(NEED + ["ECU_load"] * extra, a))
+    L.setdefault("ECU_load", np.full(a.shape[1], np.nan))      # only in logs that carry the channel
+    return L
 
 
 class Rom:
@@ -69,18 +73,10 @@ class Rom:
 
 
 def rom_load(L, R):
-    """[63F8] from logged MAF load, MAP and RPM.  The task runs once per 180 deg of crank,
-    so 2 calls per rev (rpm_679C_trace.txt, startup_order_trace.txt); the lift latch [641C] and the idle factor [6414] are not modelled."""
-    raw = L["load"] * R.t(0x0AB004, L["MAP"] * MMHG_PER_PSI, L["RPM"])
-    k = 1 - 0.91 ** (np.nan_to_num(L["RPM"]) / 60 * 2 * 0.04)
-    out, y = np.empty_like(raw), np.nan
-    for i, (v, kk) in enumerate(zip(raw.tolist(), k.tolist())):
-        if v != v:
-            y = v
-        else:
-            y = v if y != y else y + kk * (v - y)
-        out[i] = y
-    return out
+    """[63F8], the load the ECU looks tables up with.  The calculation lives in scripts/ecu_load.py."""
+    if np.isfinite(L["ECU_load"]).mean() >= 0.95:
+        return L["ECU_load"]
+    return ecu_load.calculate(L["load"], L["MAP"], L["RPM"], R.b)
 
 
 def build(L, R):

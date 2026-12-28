@@ -13,6 +13,8 @@ Two matching strategies, both reported:
   A. Match on (RPM bin, load bin)  — same operating fill, see how throttle/MRP shifted
   B. Match on (RPM bin, throttle bin, IAT bin) — same pedal, see how MAF g/s shifted
 
+"load" is the load the ECU uses (scripts/ecu_load.py), not the log's load column.
+
 Usage:
   python scripts/analysis/cross_rev_diff.py --before 20.9 --after 20.10
   python scripts/analysis/cross_rev_diff.py --before stock --after 20.8 \
@@ -30,6 +32,11 @@ import struct
 import sys
 from collections import defaultdict
 from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import ecu_load  # noqa: E402
 
 # bin layout
 LOAD_ADDR = 0xDA8E4
@@ -121,16 +128,25 @@ def load_log_rows(log_path: str, want: list[str]) -> list[dict]:
     return rows
 
 
-def collect_samples(log_paths: list[str]) -> list[dict]:
-    want = ["RPM", "load", "MAF", "Throttle", "CL/OL", "IAT", "ATM(psi)", "mrp", "avcs"]
+def collect_samples(log_paths: list[str], rev: str, rate_hz: float = 25.0) -> tuple[list[dict], list[str]]:
+    """(rows, notes).  Each row's "load" is replaced by the ECU load; notes say which load each log got."""
+    want = ["RPM", "load", "MAF", "Throttle", "CL/OL", "IAT", "ATM(psi)", "mrp", "avcs", "MAP",
+            "ECU_load", "seam"]
+    notes = []
     out = []
     for p in log_paths:
         try:
             rows = load_log_rows(p, want)
+            if rows and "load" in rows[0]:
+                cols = {k: np.array([r[k] for r in rows]) for k in rows[0]}
+                load, used, note = ecu_load.cell_load(cols, rev, rate_hz=rate_hz)
+                for r, v in zip(rows, load.tolist()):
+                    r["load"] = v
+                notes.append(f"{os.path.relpath(p, REPO_ROOT)}: {used} ({note})")
             out.extend(rows)
         except (OSError, UnicodeDecodeError) as e:
             print(f"  skip {p}: {e}", file=sys.stderr)
-    return out
+    return out, notes
 
 
 def in_cell(d: dict, rpm_lo: float, rpm_hi: float, load_lo: float, load_hi: float, cl_only: bool = True) -> bool:
@@ -241,8 +257,10 @@ def main():
         sections.append(f"  {os.path.relpath(p, REPO_ROOT)}")
     sections.append("")
 
-    samples_a = collect_samples(logs_a)
-    samples_b = collect_samples(logs_b)
+    samples_a, notes_a = collect_samples(logs_a, args.before)
+    samples_b, notes_b = collect_samples(logs_b, args.after)
+    sections.append("Load used to pick cells:")
+    sections += [f"  {n}" for n in notes_a + notes_b]
     sections.append(f"Samples loaded: before={len(samples_a)}, after={len(samples_b)}")
     sections.append("")
 

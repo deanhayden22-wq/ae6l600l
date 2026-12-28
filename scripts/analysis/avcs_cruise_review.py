@@ -39,6 +39,11 @@ import struct
 import sys
 from pathlib import Path
 
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import ecu_load  # noqa: E402
+
 # ---------- Bin layout (per reference_cruise_tuning_tables.md) ----------
 # verified by raw byte read of 20.9 and 20.10 in earlier sessions
 LOAD_ADDR = 0xDA8E4   # 18 floats, g/rev
@@ -134,14 +139,24 @@ def find_col(header: list[str], *candidates: str) -> int | None:
 def build_residency(log_paths: list[str], rpm_axis: list[float], load_axis: list[float],
                     samples_per_sec: float = 25.0, mph_min: float = 20.0,
                     require_steady: bool = False
-                    ) -> tuple[list[list[int]], list[list[int]], int]:
-    """Return (cruise_count, all_count, total_samples_seen).
+                    ) -> tuple[list[list[int]], list[list[int]], int, list[str]]:
+    """Return (cruise_count, all_count, total_samples_seen, load_notes).
+
+    Cells are picked with the ECU's load (scripts/ecu_load.py), using the bin
+    logs/rom_rev_map.csv gives each log. load_notes says which load each log used.
 
     Cruise filter: CL/OL == 8 (closed loop). MPH>20 if column present.
     """
     cruise = [[0] * N_LOAD for _ in range(N_RPM)]
     allst  = [[0] * N_LOAD for _ in range(N_RPM)]
     total = 0
+    notes = []
+
+    def num(row, i):
+        try:
+            return float(row[i])
+        except (ValueError, IndexError):
+            return float("nan")
 
     def bin_idx(arr, v):
         if v < arr[0] or v > arr[-1]:
@@ -164,13 +179,17 @@ def build_residency(log_paths: list[str], rpm_axis: list[float], load_axis: list
                 mph_col   = find_col(header, "MPH", "Vehicle Speed (mph)")
                 if rpm_col is None or load_col is None:
                     continue
-                for row in reader:
+                rows = list(reader)
+                cols = {"RPM": rpm_col, "load": load_col,
+                        "MAP": find_col(header, "MAP"),
+                        "mrp": find_col(header, "mrp", "Manifold Relative Pressure (Corrected) (psi)"),
+                        "ATM(psi)": find_col(header, "ATM(psi)", "Atmospheric Pressure (psi)"),
+                        "ECU_load": find_col(header, "ECU_load"), "seam": find_col(header, "seam")}
+                cols = {k: np.array([num(r, i) for r in rows]) for k, i in cols.items() if i is not None}
+                loads, used, note = ecu_load.cell_load(cols, ecu_load.rev_for_log(fp), rate_hz=samples_per_sec)
+                notes.append(f"{os.path.relpath(fp, REPO_ROOT)}: {used} ({note})")
+                for row, rpm, ld in zip(rows, cols["RPM"].tolist(), loads.tolist()):
                     total += 1
-                    try:
-                        rpm = float(row[rpm_col])
-                        ld  = float(row[load_col])
-                    except (ValueError, IndexError):
-                        continue
                     if math.isnan(rpm) or math.isnan(ld):
                         continue
                     yi = bin_idx(rpm_axis, rpm)
@@ -193,7 +212,7 @@ def build_residency(log_paths: list[str], rpm_axis: list[float], load_axis: list
                         cruise[yi][xi] += 1
         except (OSError, UnicodeDecodeError) as e:
             print(f"  skip {fp}: {e}", file=sys.stderr)
-    return cruise, allst, total
+    return cruise, allst, total, notes
 
 
 def fmt_residency(cruise: list[list[int]], rpm: list[float], load: list[float],
@@ -278,6 +297,7 @@ def load_knock_by_cell(rom_rev_label: str | None) -> list[dict]:
                 row["rpm_bin"] = float(row["rpm_bin"])
                 row["load_bin"] = float(row["load_bin"])
                 row["event_count_fbkc"] = int(row.get("event_count_fbkc") or 0)
+                row["load_used"] = row.get("load_used") or ecu_load.LOG
             except (ValueError, KeyError):
                 continue
             out.append(row)
@@ -369,8 +389,10 @@ def main():
         sections.append(f"  {os.path.relpath(p, REPO_ROOT)}")
     sections.append("")
 
-    cruise_res, all_res, total = build_residency(log_paths, rpm, load, args.samples_per_sec)
+    cruise_res, all_res, total, load_notes = build_residency(log_paths, rpm, load, args.samples_per_sec)
     sections.append(f"  total samples seen: {total}")
+    sections.append("  load used to pick cells:")
+    sections += [f"    {n}" for n in load_notes]
     sections.append("")
     sections.append(fmt_residency(cruise_res, rpm, load, args.samples_per_sec,
                                    "Cruise residency (CL=8, MPH>20 if avail) seconds"))
@@ -408,7 +430,8 @@ def main():
     # 7) Knock join
     knock = load_knock_by_cell(label)
     if knock:
-        sections.append(f"=== Knock-cell overlay (rom_rev='{label}', from trends/knock_by_cell.csv) ===")
+        sections.append(f"=== Knock-cell overlay (rom_rev='{label}', from trends/knock_by_cell.csv; "
+                        f"load used: {', '.join(sorted({r['load_used'] for r in knock}))}) ===")
         sections.append(f"{'RPM':>5} {'Load':>5}  {'AVCS':>6}  {'Dwell':>7}  {'fbkc evts':>10}  {'min_fbkc':>9}")
         for row in sorted(knock, key=lambda r: -r["event_count_fbkc"]):
             r = row["rpm_bin"]; l = row["load_bin"]

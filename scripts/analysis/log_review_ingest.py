@@ -22,6 +22,9 @@ import pandas as pd
 import wot_shortlist
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+import ecu_load  # noqa: E402
+
 TRENDS_DIR = REPO_ROOT / "scripts" / "analysis" / "trends"
 LOGS_DIR = REPO_ROOT / "logs"
 
@@ -176,7 +179,7 @@ def load_log(path: Path) -> pd.DataFrame:
         "load", "MPH", "Timing", "IAT", "MAF", "MAF(V)", "Accelerator",
         "Throttle", "RQTQ", "ATM(psi)", "MAP", "mrp", "Trgt_Boost", "IAM",
         "CL/OL", "FLKC", "FBKC", "avcs", "wgdc", "tdi", "Tdp", "IPW", "IDC",
-        "KNOCK_FLAG",
+        "KNOCK_FLAG", "ECU_load", "seam",
     ]
     for c in numeric_cols:
         if c in df.columns:
@@ -217,11 +220,14 @@ def load_log(path: Path) -> pd.DataFrame:
     return df
 
 
-def compute_knock_by_cell(df, log_date, rom_rev, log_path):
+def compute_knock_by_cell(df, log_date, rom_rev, log_path, samples_per_sec=25):
+    """load_bin is picked with the ECU's load.  `load_used` says which load it was (scripts/ecu_load.py);
+    rows written before 2026-12-28 have it blank and were binned with the log's load column."""
     fbkc = df["FBKC"].to_numpy()
     flkc = df["FLKC"].to_numpy()
     rpm = df["RPM"].to_numpy()
-    load = df["load"].to_numpy()
+    load, load_used, note = ecu_load.cell_load(df, rom_rev, rate_hz=samples_per_sec)
+    print(f"  knock cells: load used = {load_used} ({note})")
     fbkc_neg = fbkc < 0
     flkc_decr = np.zeros_like(fbkc, dtype=bool)
     flkc_decr[1:] = flkc[1:] < flkc[:-1]
@@ -252,6 +258,7 @@ def compute_knock_by_cell(df, log_date, rom_rev, log_path):
         mean_fbkc=("fbkc", lambda s: float(s[s < 0].mean()) if (s < 0).any() else np.nan),
         min_fbkc=("fbkc", "min"),
     ).reset_index()
+    out["load_used"] = load_used
     out.insert(0, "log_path", log_path)
     out.insert(0, "rom_rev", rom_rev)
     out.insert(0, "log_date", log_date)
@@ -589,7 +596,7 @@ def ingest_one(log_path, log_date, rom_rev):
     counts = {"_samples_per_sec": sps}
     counts["knock_by_cell"] = append_idempotent(
         TRENDS_DIR / "knock_by_cell.csv",
-        compute_knock_by_cell(df, log_date, rom_rev, rel_path),
+        compute_knock_by_cell(df, log_date, rom_rev, rel_path, samples_per_sec=sps),
         ["log_date", "rom_rev", "log_path"])
     counts["wot_pulls"] = append_idempotent(
         TRENDS_DIR / "wot_pulls.csv",

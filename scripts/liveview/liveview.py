@@ -42,6 +42,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 import catalog                    # noqa: E402
 import channels as chmod          # noqa: E402
+import ecu_load                   # noqa: E402
 import kline                      # noqa: E402
 
 BRIDGE = HERE / "j2534_bridge.exe"
@@ -55,7 +56,7 @@ SELECTION_FILE = HERE / "selection.json"
 # g/s, %.
 AXIS_CHANNEL = {
     "Engine Speed": "RPM",
-    "Engine Load": "load",
+    "Engine Load": "load_ecu",        # the ECU's load, not MAF*60/RPM; see scripts/ecu_load.py
     "Coolant Temperature": "ECT",
     "Coolant Temp": "ECT",
     "Intake Temperature": "IAT",
@@ -362,7 +363,7 @@ class LiveSource(threading.Thread):
                 time.sleep(2.0)
 
 
-def replay_catalog(path: Path, logcfg: List[chmod.Channel]) -> Dict[str, catalog.Entry]:
+def replay_catalog(path: Path, logcfg: List[chmod.Channel], ecu: bool = False) -> Dict[str, catalog.Entry]:
     with open(path, newline="") as f:
         header = next(csv.reader(f))
     units = {c.name: (c.units if len(c.units) <= 16 else "") for c in logcfg}
@@ -381,14 +382,35 @@ def replay_catalog(path: Path, logcfg: List[chmod.Channel]) -> Dict[str, catalog
         out["csv:MAP_rel"] = catalog.Entry(id="csv:MAP_rel", name="MAP_rel", category="Your logcfg",
                                            units=chmod.DERIVED_UNITS["MAP_rel"], source="derived",
                                            desc="MAP - 14.696")
+    if ecu:
+        out["csv:load_ecu"] = catalog.Entry(id="csv:load_ecu", name="load_ecu", category="Your logcfg",
+                                            units=chmod.DERIVED_UNITS["load_ecu"], source="derived",
+                                            desc="load the ECU looks tables up with (scripts/ecu_load.py)")
     return out
+
+
+def replay_tracker(path: Path, rom_arg: Optional[str]):
+    """(tracker or None, message) for load_ecu in a replay.  Uses the bin the log map names, or --rom."""
+    with open(path, newline="") as f:
+        cols = next(csv.reader(f))
+    if not {"load", "RPM", "MAP"} <= set(cols):
+        return None, "this log has no load, RPM or MAP column"
+    rev = ecu_load.rev_for_log(path)
+    try:
+        rom = ecu_load.bin_for_rev(rev) if rev else Path(rom_arg) if rom_arg else None
+    except ecu_load.NoEcuLoad as e:
+        return None, str(e)
+    if rom is None:
+        return None, "log is not in logs/rom_rev_map.csv; pass --rom"
+    return ecu_load.Tracker(rom.read_bytes()), "calculated with %s" % rom.name
 
 
 class ReplaySource(threading.Thread):
     daemon = True
 
-    def __init__(self, hub: Hub, path: Path, speed: float, start: float, loop: bool):
+    def __init__(self, hub: Hub, path: Path, speed: float, start: float, loop: bool, tracker=None):
         super().__init__()
+        self.tracker = tracker
         self.hub, self.path, self.speed, self.start_s, self.loop = hub, path, speed, start, loop
         self.paused = False
 
@@ -425,6 +447,10 @@ class ReplaySource(threading.Thread):
                             vals[k] = float("nan")
                     if "MAP" in vals and "MAP_rel" not in vals:
                         vals["MAP_rel"] = vals["MAP"] - 14.696
+                    if self.tracker:
+                        ecu = vals.get("ECU_load", float("nan"))
+                        calc = self.tracker.step(vals["load"], vals["MAP"], vals["RPM"], t)
+                        vals["load_ecu"] = ecu if math.isfinite(ecu) else calc
                     self.hub.publish(t, vals)
             if not self.loop:
                 self.hub.set_status(state="finished")
@@ -649,10 +675,16 @@ def main():
         p = Path(a.replay)
         if not p.is_absolute():
             p = (Path.cwd() / p) if (Path.cwd() / p).exists() else REPO / p
-        entries = replay_catalog(p, logcfg)
+        tracker, why = replay_tracker(p, a.rom)
+        if tracker is None:
+            AXIS_CHANNEL["Engine Load"] = "load"
+            print("WARNING: load tables follow the log's plain load column: %s" % why)
+        else:
+            print("ECU load: %s" % why)
+        entries = replay_catalog(p, logcfg, ecu=tracker is not None)
         sel = Selection(entries, list(entries), persist=False)
         hub = Hub(sel)
-        src = ReplaySource(hub, p, a.speed, a.start, a.loop)
+        src = ReplaySource(hub, p, a.speed, a.start, a.loop, tracker)
         mode = "replay"
     src.start()
 

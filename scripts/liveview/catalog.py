@@ -24,12 +24,14 @@ from __future__ import annotations
 import math
 import re
 import struct
+import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
 import channels as chmod
+import ecu_load                      # scripts/ is put on sys.path by liveview.py
 
 RR_LOGGER_DEF = Path(r"C:/Users/Dean/Documents/Definitions/RomRaider/logger_STD_EN_v370.xml")
 INFO_BLOCK = (0x0D97ED, 104)          # bytes the 0xAA reply is built from (see docstring)
@@ -150,9 +152,13 @@ def build(rom: bytes, logcfg: List[chmod.Channel], rr_def: Path = RR_LOGGER_DEF)
         names_taken.add(c.name)
 
     # 2. derived (combine_logs formulas) ----------------------------------
+    tracker = ecu_load.Tracker(rom)
     def cfg(n): return "cfg:" + n
     derived = {
         "load": ([cfg("MAF"), cfg("RPM")], lambda v: v[cfg("MAF")] * 60 / v[cfg("RPM")] if v[cfg("RPM")] else math.nan),
+        "load_ecu": ([cfg("MAF"), cfg("RPM"), cfg("MAP")],
+                     lambda v: tracker.step(v[cfg("MAF")] * 60 / v[cfg("RPM")] if v[cfg("RPM")] else math.nan,
+                                            v[cfg("MAP")], v[cfg("RPM")], time.monotonic())),
         "mrp": ([cfg("MAP"), cfg("ATM(psi)")], lambda v: v[cfg("MAP")] - v[cfg("ATM(psi)")]),
         "IDC": ([cfg("IPW"), cfg("RPM")], lambda v: v[cfg("IPW")] * v[cfg("RPM")] / 1200),
         "MAP_rel": ([cfg("MAP")], lambda v: v[cfg("MAP")] - 14.696),
@@ -165,6 +171,8 @@ def build(rom: bytes, logcfg: List[chmod.Channel], rr_def: Path = RR_LOGGER_DEF)
             continue
         e = Entry(id="drv:" + n, name=n, category="Your logcfg", units=chmod.DERIVED_UNITS.get(n, ""),
                   source="derived", desc="derived as in scripts/combine_logs.py", deps=deps, calc=fn)
+        if n == "load_ecu":
+            e.desc = "load the ECU looks tables up with, from the loaded ROM's load compensation (scripts/ecu_load.py)"
         if n == "correction":
             e.desc += " (closed-loop part only live: AFC + AFL when CL/OL = 8)"
         entries[e.id] = e

@@ -17,5 +17,9 @@ without also updating that file.
 | `stutter_events.csv` | (log, rom_rev, event) | 5.6 |
 | `ve_proxy.csv` | (log, rom_rev, rpm_bin, mrp_bin) | 6.1 |
 
+`knock_by_cell.csv` picks `load_bin` with the ECU's load since 2026-12-28; `load_used` says so
+(`ecu_calc` / `ecu_logged` / `log`). Blank = an older row, picked with the log's `load` column:
+do not compare cells across the two. Re-ingesting a log converts it.
+
 Ghost-knock criterion: a (rpm_bin, load_bin) cell with `event_count_fbkc>0`
 across 3+ distinct rom_rev values in `knock_by_cell.csv` = ghost zone.

@@ -16,11 +16,15 @@ on 2026-12-28). Read them without switching branch: `git show <branch>:<path>`. 
 ## Read this before using any load cell
 
 **The log's `load` column is not the load the ECU looks tables up with.** The log computes MAF x 60 / RPM. The ECU then
-multiplies by "Engine Load Compensation (MP)" (record `0x0AB004`, 0.984 to 1.074 in 20.19b/c/e, to 1.066 in 20.18a and 20.19) and lags the result
+multiplies by "Engine Load Compensation (MP)" (record `0x0AB004`, 0.984 to 1.074 in 20.19b/c/d/e, to 1.066 in 20.18 to 20.19a, **up to 1.137 in 20.9 to 20.17a**, 1.121 in 20.8) and lags the result
 (`fn_01FE46_trace.txt`). The biggest difference is at 3300-3900 rpm from about 8 to 1 psi of vacuum: typically +5 %, up to 7 %.
 Near atmospheric at 2000-3300 rpm it is 2-4 %. Checked by a second method: the best-fit load factor follows the map, not a flat 5 %.
 Every timing, open-loop fuel and cam cell picked with the logged column there is slightly off.
-`explain_channel.py` (function `rom_load`) applies the correction. Existing residency and heat-map scripts do not.
+`scripts/ecu_load.py` applies the correction; use it for any cell lookup. These tools do, and print which load they used:
+`explain_channel.py`, `replay_commanded_afr.py`, `cell_residency.py`, `flkc_cell_trace.py`, `log_review_ingest.py` (knock cells),
+`dashboard.py`, `avcs_cruise_review.py`, `cross_rev_diff.py`, `knock_shift_filter.py`, the live view, and `combine_logs.py` (column `load_ecu`).
+Still on the logged column: `ghost_zone_fires.py` (its zones were drawn on it), the dated one-off scripts, and rows in
+`trends/knock_by_cell.csv` with `load_used` blank.
 
 ## Tools
 
