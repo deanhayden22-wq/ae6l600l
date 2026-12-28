@@ -205,6 +205,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00071D14L, "sensor_float_clamp_b");
         n += drop(0xFFFF31A4L, "afl_interp_secondary");
         n += drop(0xFFFF31ACL, "afl_interp_primary");
+        // item 135 (hand-added, outside the generated block)
+        n += drop(0x0003F374L, "ect_warmup_consumer");
         // >>> BEGIN retired by sync_decoded_labels.py -- do not hand-edit >>>
         // Names removed from ImportAE5L600L.java because a decoded trace replaced
         // them (disassembly/maps/decoded_labels.json; corrections item 107 onward).
@@ -242,6 +244,42 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00022CF4L, "check_engine_running");
         n += drop(0x00022F92L, "check_cl_active");
         n += drop(0x000278D2L, "check_maf_valid");
+        n += drop(0x000297A0L, "diag_check_P0031");
+        n += drop(0x000297A0L, "diag_flag_reader_cluster_start");
+        n += drop(0x000297B0L, "diag_check_P0032");
+        n += drop(0x000297B0L, "float_load_from_desc_B");
+        n += drop(0x000297C0L, "diag_check_P0037");
+        n += drop(0x000297D0L, "diag_check_P0038");
+        n += drop(0x000297E0L, "diag_check_P0068");
+        n += drop(0x000297F4L, "diag_check_P0101");
+        n += drop(0x00029808L, "diag_check_P0102");
+        n += drop(0x00029828L, "diag_check_P0103");
+        n += drop(0x00029838L, "diag_check_P0107");
+        n += drop(0x00029848L, "diag_check_P0107");
+        n += drop(0x00029858L, "diag_check_P0108");
+        n += drop(0x00029858L, "flkc_state_flag_reader_table");
+        n += drop(0x00029868L, "diag_check_P0111");
+        n += drop(0x00029878L, "diag_check_P0113");
+        n += drop(0x00029888L, "diag_check_P0116");
+        n += drop(0x0002989CL, "diag_check_P0118");
+        n += drop(0x000298B4L, "diag_check_P0122");
+        n += drop(0x000298C8L, "diag_check_P0123");
+        n += drop(0x000298D8L, "diag_check_P0125");
+        n += drop(0x000298E8L, "diag_check_P0126");
+        n += drop(0x0002995CL, "diag_check_P0128");
+        n += drop(0x0002996CL, "diag_check_P0132");
+        n += drop(0x0002997CL, "diag_check_P0131");
+        n += drop(0x0002998CL, "diag_check_P0133");
+        n += drop(0x0002999CL, "flkc_state_flag_slot15");
+        n += drop(0x000299ACL, "diag_check_P0138");
+        n += drop(0x000299BCL, "diag_check_P0137");
+        n += drop(0x000299CCL, "diag_check_P0171");
+        n += drop(0x000299DCL, "diag_check_P0141");
+        n += drop(0x000299F0L, "diag_check_P0171");
+        n += drop(0x00029A00L, "diag_check_P0172");
+        n += drop(0x00029A18L, "diag_check_P0222");
+        n += drop(0x00029A30L, "diag_check_P0223");
+        n += drop(0x00029A40L, "diag_check_P0230");
         n += drop(0x0002B220L, "diag_ws_check_A179");
         n += drop(0x0002E7D8L, "check_fuel_7234");
         n += drop(0x0002E7E2L, "check_fuel_7235");
@@ -537,6 +575,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8F24L, "cl_global_enable");
         n += drop(0xFFFF8F24L, "cl_readiness_B_input");
         n += drop(0xFFFF8F24L, "status90_debounced_flag");
+        n += drop(0xFFFF9704L, "gbr_learn_9704");
+        n += drop(0xFFFF970EL, "learning_flag_table_base");
+        n += drop(0xFFFF971BL, "learning_flag_slot15");
         n += drop(0xFFFF972CL, "gbr_learn_972C");
         n += drop(0xFFFF9758L, "gbr_learn_9758");
         n += drop(0xFFFF9FA4L, "egr_timer");
@@ -547,9 +588,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFA198L, "rpm_snapshot_A198");
         n += drop(0xFFFFADACL, "diag_request_state");
         // <<< END retired by sync_decoded_labels.py <<<
-        // item 135 (hand-added, outside the generated block)
-        n += drop(0x0003F374L, "ect_warmup_consumer");
-        println("RetireStaleLabels: removed " + n + " of 489 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 528 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

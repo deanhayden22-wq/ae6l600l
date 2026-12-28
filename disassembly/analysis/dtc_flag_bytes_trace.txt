@@ -1,0 +1,531 @@
+THE FAULT-FLAG BYTES [9704..9724] OF 0x028210 AND THEIR 33 GETTERS: WHICH DTC RECORDS SET EACH
+OPEN-HOLES #8 (LABEL CONFLICTS): THE "diag_check_Pxxxx" NUMBERS ARE POSITIONAL -- 32 OF 32 ARE NOT A CODE OF THEIR BYTE
+SINGLE READER: EMULATED DEPENDENCE MAP + THREE BLOCKS READ FROM BYTES; NO SECOND READER AND NO AUDIT
+==================================================================================================================
+
+Date           2026-12-18
+Recorded as    docs/corrections.md item 138; docs/open-holes.md #8
+Reference bin  rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+               Stock rom/ae5l600l.bin and rom/AE5L600L 20g rev 20.19e.bin as it is on main today (md5
+               8218227088515ae8565b136be6377e73) are byte-identical to it in 0x028210..0x029750, in the DTC record
+               table 0x09A834..0x09B770 and in the getters (emu pass A).
+Method         0x028210 has 2,541 instructions and is NOT listed or decoded here.  The ROM itself is asked, in
+               scripts/sh2e_emu.py: one DTC status bit set at a time, in each of the two arrays the function reads,
+               and the 33 flag bytes compared with the all-clear result; then every bit set EXCEPT the ones found
+               for a flag, to see that nothing else moves it.  Three blocks ([9704], [9705], [970E]) and the block
+               of [9718] were also read from the bytes and agree (EXCERPTS).
+Emulation      scripts/trace/emu_dtc_flag_bytes.py: 550 checks, exit 0, about 20 s (passes A .. F).
+EVIDENCE CLASS emulated: the map (pass B), the gate (C), [9718] (D), the getters (E).
+               bytes: the excerpts; the record table (slot, mask, code); the old label names (pass F).
+               cited from verified files, not re-derived: that 0x09ED90 sets and 0x09EDEC clears a record's bit in
+               the kept array 0xFFFF3836 (afl_other_readers_trace.txt; fn_077FA0_trace.txt); what the readers
+               named under "ALREADY IN VERIFIED FILES" do with a flag.
+               definition names: the name scripts/defs.py gives the enable byte 0x09A770 + record.
+Notation       [xxxx] is RAM 0xFFFFxxxx.  A DTC record is 20 bytes at 0x09A834 + 20 * k: +2 slot, +3 mask, +4..+5 code.
+               Array A = bytes at 0xFFFFAD52 + slot (cleared at reset).  Array B = bytes at 0xFFFF3836 + 2 * slot
+               (in the RAM a reset keeps; the high byte of a value:~value word).  A code field is printed the
+               OBD way: 0x0117 = P0117, 0xC101 = U0101.
+
+ANSWER
+======
+1. EACH OF THE 33 BYTES IS "SOME DTC OF THIS GROUP IS SET".  0x028210 rewrites all 33 on every call, each to 1 or
+   0.  (Census caller: 0x04A03E.  The 2-instruction thunk 0x02820C, called from 0x047C40, also jumps to it.)
+   A byte is 1 when the mask bit of ANY of its records is set in the array shown, and the gate of ANSWER 2 is
+   open.  Nothing else in the two arrays moves a flag: with all of a flag's records clear and every other bit of
+   both arrays set, the flag stays 0 (pass B).
+
+  [9704]  getter 0x0297A0 (18 callers)   vehicle speed sensor      old name: diag_check_P0031
+          B: 5 P0500 VEHICLE SPEED SENSOR A,  194 code 0000
+  [9705]  getter 0x0297B0 (16 callers)   coolant temperature sensor      old name: diag_check_P0032
+          B: 10 P0117 COOLANT TEMP SENSOR LOW INPUT,  11 P0118 COOLANT TEMP SENSOR HIGH INPUT
+             12 P0125 INSUFFICIENT COOLANT TEMP (FUELING),  176 P0116
+  [9706]  getter 0x0297C0 (7 callers)   intake air temperature sensor      old name: diag_check_P0037
+          B: 45 P0112 IAT SENSOR LOW INPUT,  46 P0113 IAT SENSOR HIGH INPUT,  47 P0111 IAT SENSOR RANGE/PERF
+  [9707]  getter 0x0297D0 (9 callers)   manifold pressure sensor      old name: diag_check_P0038
+          B: 52 P0107 MAP SENSOR LOW INPUT,  53 P0108 MAP SENSOR HIGH INPUT,  59 P0068 MAP SENSOR RANGE/PERF
+  [9708]  getter 0x0297E0 (2 callers)   front O2 sensor (5 records, array A)      old name: diag_check_P0068
+          A: 42 P0131 FRONT O2 SENSOR LOW INPUT,  43 P0132 FRONT O2 SENSOR HIGH INPUT
+             49 P0032 FRONT O2 SENSOR HIGH INPUT,  51 P0031 FRONT O2 SENSOR LOW INPUT
+             61 P0134 FRONT O2 SENSOR NO ACTIVITY
+  [9709]  getter 0x0297F4 (2 callers)   front O2 sensor (13 records, array A)      old name: diag_check_P0101
+          A: 42 P0131 FRONT O2 SENSOR LOW INPUT,  43 P0132 FRONT O2 SENSOR HIGH INPUT
+             49 P0032 FRONT O2 SENSOR HIGH INPUT,  51 P0031 FRONT O2 SENSOR LOW INPUT
+             61 P0134 FRONT O2 SENSOR NO ACTIVITY,  62 P0030 FRONT O2 SENSOR RANGE/PERF
+             149 P015B O2 SENSOR DELAYED RESPONSE LEAN TO RICH B1 S1
+             150 P015A O2 SENSOR DELAYED RESPONSE RICH TO LEAN B1 S1
+             151 P014D O2 SENSOR SLOW RESPONSE LEAN TO RICH B1 S1
+             152 P014C O2 SENSOR SLOW RESPONSE RICH TO LEAN B1 S1,  173 P2195,  174 P2196,  194 code 0000
+  [970A]  getter 0x029808 (3 callers)   front O2 sensor (the same 13, array B)      old name: diag_check_P0102
+          B: 42 P0131 FRONT O2 SENSOR LOW INPUT,  43 P0132 FRONT O2 SENSOR HIGH INPUT
+             49 P0032 FRONT O2 SENSOR HIGH INPUT,  51 P0031 FRONT O2 SENSOR LOW INPUT
+             61 P0134 FRONT O2 SENSOR NO ACTIVITY,  62 P0030 FRONT O2 SENSOR RANGE/PERF
+             149 P015B O2 SENSOR DELAYED RESPONSE LEAN TO RICH B1 S1
+             150 P015A O2 SENSOR DELAYED RESPONSE RICH TO LEAN B1 S1
+             151 P014D O2 SENSOR SLOW RESPONSE LEAN TO RICH B1 S1
+             152 P014C O2 SENSOR SLOW RESPONSE RICH TO LEAN B1 S1,  173 P2195,  174 P2196,  194 code 0000
+  [970B]  getter 0x029828 (3 callers)   system too rich      old name: diag_check_P0103
+          B: 28 P0175,  32 P0172 SYSTEM TOO RICH
+  [970C]  getter 0x029838 (0 callers)   system too lean      old name: diag_check_P0107
+          B: 27 P0174,  31 P0171 SYSTEM TOO LEAN
+  [970D]  getter 0x029848 (2 callers)   idle control      old name: diag_check_P0107
+          B: 18 P0506 IDLE CONTROL RPM LOWER THAN EXPECTED,  19 P0507 IDLE CONTROL RPM HIGH THAN EXPECTED
+  [970E]  getter 0x029858 (5 callers)   knock sensor      old name: diag_check_P0108
+          B: 6 P0327 KNOCK SENSOR 1 LOW INPUT,  7 P0328 KNOCK SENSOR 1 HIGH INPUT,  194 code 0000
+  [970F]  getter 0x029868 (1 caller)   crankshaft position sensor      old name: diag_check_P0111
+          B: 0 P0335 CRANKSHAFT POS. SENSOR A MALFUNCTION,  1 P0336 CRANKSHAFT POS. SENSOR A RANGE/PERF
+             194 code 0000
+  [9710]  getter 0x029878 (0 callers)   records 39 and 40, which carry no code      old name: diag_check_P0113
+          B: 39 code 0000 PASS CODE (NO DTC DETECTED),  40 code 0000 PASS CODE (NO DTC DETECTED)_
+  [9711]  getter 0x029888 (2 callers)   rear O2 sensor (array A)      old name: diag_check_P0116
+          A: 26 P0141 REAR O2 SENSOR MALFUNCTION,  41 P0137 REAR O2 SENSOR LOW VOLTAGE
+             44 P0138 REAR O2 SENSOR HIGH VOLTAGE,  48 P0038 REAR O2 SENSOR HIGH INPUT
+             50 P0037 REAR O2 SENSOR LOW INPUT,  114 P0140 REAR O2 SENSOR NO ACTIVITY
+             162 P013F O2 SENSOR DELAYED RESPONSE LEAN TO RICH B1 S2
+             163 P013E O2 SENSOR DELAYED RESPONSE RICH TO LEAN B1 S2
+             164 P013B O2 SENSOR SLOW RESPONSE LEAN TO RICH B1 S2
+             165 P013A O2 SENSOR SLOW RESPONSE RICH TO LEAN B1 S2
+  [9712]  getter 0x02989C (0 callers)   rear O2 sensor (the same 10, array B)      old name: diag_check_P0118
+          B: 26 P0141 REAR O2 SENSOR MALFUNCTION,  41 P0137 REAR O2 SENSOR LOW VOLTAGE
+             44 P0138 REAR O2 SENSOR HIGH VOLTAGE,  48 P0038 REAR O2 SENSOR HIGH INPUT
+             50 P0037 REAR O2 SENSOR LOW INPUT,  114 P0140 REAR O2 SENSOR NO ACTIVITY
+             162 P013F O2 SENSOR DELAYED RESPONSE LEAN TO RICH B1 S2
+             163 P013E O2 SENSOR DELAYED RESPONSE RICH TO LEAN B1 S2
+             164 P013B O2 SENSOR SLOW RESPONSE LEAN TO RICH B1 S2
+             165 P013A O2 SENSOR SLOW RESPONSE RICH TO LEAN B1 S2
+  [9713]  getter 0x0298B4 (2 callers)   secondary air, 5 records      old name: diag_check_P0122
+          A: 110 P2431 SECONDARY AIR PUMP CIRCUIT RANGE/PERF,  111 P2433 SECONDARY AIR PUMP CIRCUIT HIGH
+             112 P2432 SECONDARY AIR PUMP CIRCUIT LOW
+          B: 107 P2444 SECONDARY AIR PUMP 1 STUCK ON B1,  191 P2257
+  [9714]  getter 0x0298C8 (7 callers)   mass airflow sensor      old name: diag_check_P0123
+          B: 3 P0102 MAF SENSOR LOW INPUT,  4 P0103 MAF SENSOR HIGH INPUT,  60 P0101 MAF SENSOR RANGE/PERF
+  [9715]  getter 0x0298D8 (2 callers)   tumble valve, 4 records      old name: diag_check_P0125
+          A: 103 P2009 TGV - INTAKE MANIFOLD RUNNER 1 CIRCUIT LOW
+             104 P2012 TGV - INTAKE MANIFOLD RUNNER 2 CIRCUIT LOW
+             105 P2008 TGV - INTAKE MANIFOLD RUNNER 1 CIRCUIT OPEN
+             106 P2011 TGV - INTAKE MANIFOLD RUNNER 2 CIRCUIT OPEN
+  [9716]  getter 0x0298E8 (3 callers)   tumble valve, 2 records      old name: diag_check_P0126
+          A: 95 P2006 TGV - INTAKE MANIFOLD RUNNER 1 STUCK CLOSED
+             97 P2007 TGV - INTAKE MANIFOLD RUNNER 2 STUCK CLOSED
+  [9717]  getter 0x02995C (3 callers)   tumble valve, 2 records      old name: diag_check_P0128
+          A: 94 P2004 TGV - INTAKE MANIFOLD RUNNER 1 STUCK OPEN,  96 P2005 TGV - INTAKE MANIFOLD RUNNER 2 STUCK OPEN
+  [9718]  getter 0x02997C (3 callers)   derived: ANSWER 3      old name: diag_check_P0131
+  [9719]  getter 0x02996C (1 caller)   tumble valve position sensor, 4 records      old name: diag_check_P0132
+          B: 99 P2016 TGV - INTAKE MANIFOLD RUNNER 1 POS. SENSOR LOW
+             100 P2017 TGV - INTAKE MANIFOLD RUNNER 1 POS. SENSOR HIGH
+             101 P2021 TGV - INTAKE MANIFOLD RUNNER 2 POS. SENSOR LOW
+             102 P2022 TGV - INTAKE MANIFOLD RUNNER 2 POS. SENSOR HIGH
+  [971A]  getter 0x02998C (1 caller)   wastegate / boost      old name: diag_check_P0133
+          B: 55 P0245 WASTEGATE SOLENOID A LOW,  56 P0246 WASTEGATE SOLENOID A HIGH
+             57 P0244 WASTEGATE SOLENOID A RANGE/PERF
+  [971B]  getter 0x02999C (10 callers)   camshaft position and AVCS
+          A: 20 P0011 CAMSHAFT POS. - TIMING OVER-ADVANCED 1,  21 P0021 CAMSHAFT POS. - TIMING OVER-ADVANCED 2
+             80 P0345 CAMSHAFT POS. SENSOR A BANK 2,  81 P0340 CAMSHAFT POS. SENSOR A MALFUNCTION
+             87 P2093 OCV SOLENOID A2 CIRCUIT SHORT,  88 P2092 OCV SOLENOID A2 CIRCUIT OPEN
+             89 P2089 OCV SOLENOID A1 CIRCUIT SHORT,  90 P2088 OCV SOLENOID A1 CIRCUIT OPEN
+             116 P0018 CRANKSHAFT/CAMSHAFT CORRELATION 2A,  117 P0016 CRANKSHAFT/CAMSHAFT CORRELATION 1A,  186 P0346
+             187 P0341 CAMSHAFT POS. SENSOR A RANGE/PERF,  194 code 0000
+  [971C]  getter 0x0299BC (14 callers)   network (U) codes      old name: diag_check_P0137
+          B: 134 U0422 CAN INVALID DATA RECEIVED FROM BIU,  135 U0140 CAN LOST COMMUNICATION WITH BIU
+             136 U0402 CAN INVALID DATA RECEIVED FROM TCM,  137 U0101 CAN LOST COMMUNICATION WITH TCM
+             138 U0416 CAN INVALID DATA RECEIVED FROM VDC,  139 U0122 CAN LOST COMMUNICATION WITH VDC
+             140 U0073 CAN COMMUNICATION BUS A OFF,  194 code 0000
+  [971D]  getter 0x0299AC (5 callers)   neutral switch      old name: diag_check_P0138
+          B: 16 P0851 NEUTRAL SWITCH INPUT LOW,  17 P0852 NEUTRAL SWITCH INPUT HIGH
+  [971E]  getter 0x0299CC (0 callers)   starter      old name: diag_check_P0171
+          B: 172 P0617
+  [971F]  getter 0x0299DC (1 caller)   camshaft position sensor      old name: diag_check_P0141
+          B: 80 P0345 CAMSHAFT POS. SENSOR A BANK 2,  81 P0340 CAMSHAFT POS. SENSOR A MALFUNCTION,  186 P0346
+             187 P0341 CAMSHAFT POS. SENSOR A RANGE/PERF,  194 code 0000
+  [9720]  getter 0x0299F0 (6 callers)   secondary air, 17 records      old name: diag_check_P0171
+          A: 108 P0411 SECONDARY AIR PUMP INCORRECT FLOW,  109 P0410 SECONDARY AIR PUMP SYSTEM
+             110 P2431 SECONDARY AIR PUMP CIRCUIT RANGE/PERF,  111 P2433 SECONDARY AIR PUMP CIRCUIT HIGH
+             112 P2432 SECONDARY AIR PUMP CIRCUIT LOW,  113 P0413 SECONDARY AIR PUMP A OPEN
+             115 P0414 SECONDARY AIR PUMP A SHORTED,  118 P1410 SECONDARY AIR PUMP VALVE STUCK OPEN
+             119 P2443 SECONDARY AIR PUMP 2 STUCK CLOSED,  120 P2442 SECONDARY AIR PUMP VALVE 2 STUCK OPEN
+             121 P2441 SECONDARY AIR PUMP VALVE 1 STUCK CLOSED,  122 P2440 SECONDARY AIR PUMP VALVE 1 STUCK OPEN
+             123 P0417 SECONDARY AIR PUMP B SHORTED,  124 P0416 SECONDARY AIR PUMP B OPEN,  192 P2258
+          B: 107 P2444 SECONDARY AIR PUMP 1 STUCK ON B1,  191 P2257
+  [9721]  getter 0x029A00 (2 callers)   secondary air, the 5 of [9713]      old name: diag_check_P0172
+          A: 110 P2431 SECONDARY AIR PUMP CIRCUIT RANGE/PERF,  111 P2433 SECONDARY AIR PUMP CIRCUIT HIGH
+             112 P2432 SECONDARY AIR PUMP CIRCUIT LOW
+          B: 107 P2444 SECONDARY AIR PUMP 1 STUCK ON B1,  191 P2257
+  [9722]  getter 0x029A18 (1 caller)   neutral switch low      old name: diag_check_P0222
+          B: 16 P0851 NEUTRAL SWITCH INPUT LOW
+  [9723]  getter 0x029A30 (4 callers)   EVAP pressure sensor      old name: diag_check_P0223
+          B: 147 P0453 EVAP PRESSURE SENSOR HIGH INPUT,  148 P0452 EVAP PRESSURE SENSOR LOW INPUT
+             156 P0451 EVAP PRESSURE SENSOR RANGE/PERF
+  [9724]  getter 0x029A40 (1 caller)   EVAP, 4 records      old name: diag_check_P0230
+          A: 145 P2419 EVAP SWITCHING VALVE LOW,  153 P1451 EVAPORATIVE EMISSION CONT. SYS.
+             154 P1449 EVAPORATIVE EMISSION CONT. SYS. AIR FILTER CLOG
+             160 P2404 EVAP LEAK DETECTION PUMP SENSE CIRCUIT RANGE/PERF
+
+   110 records appear.  Record 194 carries code 0000 and its enable byte is 0.  Records 39 and 40 are the
+   definitions' "PASS CODE (NO DTC DETECTED)" entries.
+   No definition names the enable byte of: 27 (P0174), 28 (P0175), 172 (P0617), 173 (P2195), 174 (P2196), 176
+   (P0116), 186 (P0346), 191 (P2257), 192 (P2258), 194 (code 0000).
+
+2. THE GATE.  For 24 of the 33 bytes the tests run only when byte [AD44] == 1 (0x058524) or byte [36F4] is 0xFF or
+   0xA5 (0x0582AC); otherwise the byte is written 0.  [9713], [9720] and [9721] need [AD44] == 1.  [9708], [9709],
+   [971F], [9723] and [9724] have no gate.  [9718] is ANSWER 3.  (Pass C.  What [AD44] is has not been decoded;
+   its four stores are in 0x09DEAC.)
+
+3. [9718] IS NOT A STATUS TEST:  [9718] = 1 when one of [9715], [9716], [9719] is 1 in this call AND (byte [647E] == 1
+   or byte [6480] == 1), else 0 (pass D; excerpt).  The two bytes are not identified.
+
+4. THE GETTERS.  Each byte has one getter, r0 = 2 when the byte is non-zero and 0 otherwise (pass E).  They sit in
+   0x0297A0..0x029A4F in byte order except for two swaps ([9718] / [9719] and [971C] / [971D]).
+
+5. THE LABELS.  On main the getters carry "diag_check_Pxxxx" names, a sorted list of P-codes laid over the stubs in
+   address order (P0031, P0032, P0037, P0038, P0068, P0101 ...).  NONE of the 32 numbers is a code of the byte its
+   getter reads (pass F): 0x0297B0 "diag_check_P0032" reads the coolant-sensor byte, 0x029858 "diag_check_P0108"
+   the knock-sensor byte, 0x0297A0 "diag_check_P0031" the vehicle-speed byte.  The other names at these addresses
+   are no better: "float_load_from_desc_B" (0x0297B0), "flkc_state_flag_reader_table" (0x029858),
+   "flkc_state_flag_slot15" (0x02999C, the camshaft / AVCS byte), and the RAM labels "learning_flag_table_base"
+   ([970E]) and "learning_flag_slot15" ([971B]) with their comment "FLKC learning convergence state flag array".
+   This is the isr_handler_N failure of corrections item 91 again: names assigned by position.
+
+6. THE OTHER TWELVE "diag_check" GETTERS (0x029AA0 .. 0x029B60: bytes [972C..972F], [9735..9737], [973B..973E],
+   [9741], [9742]) ARE NOT SETTLED.  Their bytes are written by other functions (0x06FC8A, 0x06FE28, 0x06FF7C,
+   0x06FFDC, 0x070242, 0x0703E4: static index), and no status bit of either array moves them (the same single-bit
+   test, run on each writer).  Their P-numbers come from the same positional list and are unsupported.
+
+ALREADY IN VERIFIED FILES (what a flag is used for; quoted, not re-derived)
+  [9705]  idle_speed_trace.txt:2854     [6354] = 70.0 instead of f32 [4144] while the getter 0x0297B0 is non-zero
+  [970E]  fn_0448F4_trace.txt:85        the FBKC routine sets [81F0] = -5.0 (cal 0x0D2DC4)
+  [9718]  fn_0448F4_trace.txt:86        the same with cal 0x0D2DD4;  boost_control_trace.txt:87 a disable of 0x013D58
+  [9714] / [970D]  fn_0448F4_trace.txt:43   gates G1 / G2 of 0x0448F4 (it listed both bytes as not decoded)
+  [971A]  boost_control_trace.txt:2329  a disable of 0x013D58 (duty, P and I := 0); that file found records 55, 56
+                                        and 57 behind the byte, which pass B reproduces
+  [9707] / [9721]  boost_control_trace.txt:88   two more disables of 0x013D58
+  With this file those read: coolant-sensor DTC -> 70 degree substitute; knock-sensor DTC -> -5.0 FBKC; mass-airflow
+  DTC and idle-control DTC -> gates G1 / G2; manifold-pressure DTC, wastegate DTC, a secondary-air DTC and the
+  tumble-valve flag -> boost control off.  The joins are on DTC records; none is re-traced here.
+
+NOT ESTABLISHED
+  N1  The code of 0x028210 beyond the excerpts.  The map is what the ROM does to its outputs when one input bit
+      changes; conditions on anything other than the two arrays, [AD44], [36F4], [647E] and [6480] were not
+      searched for.  (The function's reads in an all-clear run: bytes [24F6] [36F4] [AD44] [647E] [6480] and the
+      status bytes.  [24F6] is copied to the frame at 028400 and not followed.)
+  N2  What arrays A and B mean to a scan tool (current, pending or stored).  B is the array 0x09ED90 sets.  Who
+      writes A was not looked for.
+  N3  What [AD44], [647E] and [6480] are.
+  N4  The twelve getters of ANSWER 6.
+  N5  Whether every caller of a getter tests "== 2" or "!= 0"; only the callers named above were read by others.
+
+EXCERPTS (generator output, scripts/mapping/fn_dump.py; notes after "|" or the second ";")
+=========================================================================================
+
+---- 0x028210: entry, the record table and the two status arrays ----
+028210: 2FD6  mov.l r13,@-r15
+028212: 2FE6  mov.l r14,@-r15
+028214: 4F22  sts.l pr,@-r15
+028216: 4F13  stc.l gbr,@-r15
+028218: D0BB  mov.l @(0x028508),r0          ; = 0xFFFF9704 RAM
+02821A: 401E  ldc r0,gbr                    ; GBR = 0xFFFF9704 | the 33 flags are gbr +0 .. +32
+02821C: 7F9C  add #-100,r15
+02821E: D2BB  mov.l @(0x02850C),r2          ; = 0x00058524 ROM
+028220: 420B  jsr @r2                       ; -> 0x058524 | r0 = byte [AD44] (0x058524, below)
+028222: 0009  nop
+028224: 2F00  mov.b r0,@r15                   ; (after the call) stack +0 = that byte
+028226: D7BA  mov.l @(0x028510),r7          ; = 0xFFFFAD52 RAM | r7 = array A
+028228: DEBA  mov.l @(0x028514),r14         ; = 0x0009A834 ROM | r14 = the DTC record table
+02822A: 95EE  mov.w @(0x02840A),r5          ; = 0x034A (842) | 842 = 20 * 42 + 2: the slot byte of record 42
+02822C: 6053  mov r5,r0
+02822E: 02EC  mov.b @(r0,r14),r2              ; r2 = slot
+028230: 602C  extu.b r2,r0
+028232: 067C  mov.b @(r0,r7),r6               ; r6 = byte [AD52 + slot]: array A is indexed by the slot itself
+028234: 7501  add #1,r5
+028236: 6053  mov r5,r0
+028238: 02EC  mov.b @(r0,r14),r2              ; r2 = the record's mask byte (+3)
+02823A: 622C  extu.b r2,r2
+02823C: 2629  and r2,r6                       ; r6 = status & mask
+02823E: 4615  cmp/pl r6
+028240: 0029  movt r0                         ; r0 = 1 when a masked bit is set
+028242: 80F4  mov.b r0,@(4,r15)               ; kept in the frame for later blocks
+0282B2: DD99  mov.l @(0x028518),r13         ; = 0xFFFF3836 RAM | r13 = array B
+
+---- 0x028210: [9704] ----
+02841C: 420B  jsr @r2                       ; -> 0x0582AC | r0 = 0 / 1 / 2 for byte [36F4] = 0 / 0xFF / 0xA5 (0x0582AC, below)
+02841E: 0009  nop
+028420: 610C  extu.b r0,r1                    ; r1 = that result
+028422: E048  mov #72,r0
+028424: 2118  tst r1,r1                       ; T-bit = (r1 == 0)
+028426: 8F03  bf/s 0x028430                   ; r1 != 0 -> 0x028430: the tests run
+028428: 0F14  mov.b r1,@(r0,r15)
+02842A: 60F0  mov.b @r15,r0                   ; r0 = stack +0 = byte [AD44]
+02842C: 8801  cmp/eq #1,r0                    ; T-bit = ([AD44] == 1)
+02842E: 8B24  bf 0x02847A                     ; neither -> 0x02847A: flag 0
+028430: 9665  mov.w @(0x0284FE),r6          ; = 0x0F2A (3882) | 3882 = 20 * 194 + 2: record 194
+028432: 6063  mov r6,r0
+028434: 02EC  mov.b @(r0,r14),r2
+028436: 602C  extu.b r2,r0
+028438: 4000  shll r0                         ; r0 = 2 * slot
+02843A: 05DC  mov.b @(r0,r13),r5              ; r5 = byte [3836 + 2 * slot]: array B is indexed by twice the slot
+02843C: 7601  add #1,r6
+02843E: 6063  mov r6,r0
+028440: 02EC  mov.b @(r0,r14),r2
+028442: 622C  extu.b r2,r2
+028444: 2529  and r2,r5                       ; r5 = status & mask
+028446: 4515  cmp/pl r5
+028448: 8919  bt 0x02847E                     ; set -> 0x02847E: flag 1
+02844A: 9558  mov.w @(0x0284FE),r5          ; = 0x0F2A (3882) | record 194 again (the same test)
+02844C: 6053  mov r5,r0
+02844E: 02EC  mov.b @(r0,r14),r2
+028450: 602C  extu.b r2,r0
+028452: 4000  shll r0
+028454: 06DC  mov.b @(r0,r13),r6
+028456: 7501  add #1,r5
+028458: 6053  mov r5,r0
+02845A: 02EC  mov.b @(r0,r14),r2
+02845C: 622C  extu.b r2,r2
+02845E: 2629  and r2,r6
+028460: 4615  cmp/pl r6
+028462: 890C  bt 0x02847E                     ; set -> flag 1
+028464: E066  mov #102,r0                     ; 102 = 20 * 5 + 2: record 5
+028466: 02EC  mov.b @(r0,r14),r2
+028468: 602C  extu.b r2,r0
+02846A: 4000  shll r0
+02846C: 06DC  mov.b @(r0,r13),r6
+02846E: E067  mov #103,r0                     ; 103: its mask byte
+028470: 02EC  mov.b @(r0,r14),r2
+028472: 622C  extu.b r2,r2
+028474: 2629  and r2,r6
+028476: 4615  cmp/pl r6
+028478: 8901  bt 0x02847E                     ; set -> flag 1
+02847A: A001  bra 0x028480
+02847C: E000  mov #0,r0                       ; (delay slot) r0 = 0
+02847E: E001  mov #1,r0                       ; r0 = 1
+028480: 2118  tst r1,r1
+028482: 8F03  bf/s 0x02848C
+028484: C000  mov.b r0,@(0,gbr)             ; gbr+0 = 0xFFFF9704 | (delay slot of 028482) byte [9704] = r0
+
+---- 0x028210: [9705] ----
+028486: 60F0  mov.b @r15,r0
+028488: 8801  cmp/eq #1,r0
+02848A: 8B36  bf 0x0284FA                     ; gate closed -> 0x0284FA: flag 0
+02848C: E6CA  mov #-54,r6
+02848E: 666C  extu.b r6,r6                    ; r6 = 202 = 20 * 10 + 2: record 10
+028490: 6063  mov r6,r0
+028492: 02EC  mov.b @(r0,r14),r2
+028494: 602C  extu.b r2,r0
+028496: 4000  shll r0
+028498: 05DC  mov.b @(r0,r13),r5
+02849A: 7601  add #1,r6
+02849C: 6063  mov r6,r0
+02849E: 02EC  mov.b @(r0,r14),r2
+0284A0: 622C  extu.b r2,r2
+0284A2: 2529  and r2,r5
+0284A4: 4515  cmp/pl r5
+0284A6: 893D  bt 0x028524                     ; set -> 0x028524: flag 1
+0284A8: E5DE  mov #-34,r5
+0284AA: 655C  extu.b r5,r5                    ; r5 = 222 = 20 * 11 + 2: record 11
+0284AC: 6053  mov r5,r0
+0284AE: 02EC  mov.b @(r0,r14),r2
+0284B0: 602C  extu.b r2,r0
+0284B2: 4000  shll r0
+0284B4: 06DC  mov.b @(r0,r13),r6
+0284B6: 7501  add #1,r5
+0284B8: 6053  mov r5,r0
+0284BA: 02EC  mov.b @(r0,r14),r2
+0284BC: 622C  extu.b r2,r2
+0284BE: 2629  and r2,r6
+0284C0: 4615  cmp/pl r6
+0284C2: 892F  bt 0x028524                     ; set -> flag 1
+0284C4: E5F2  mov #-14,r5
+0284C6: 655C  extu.b r5,r5                    ; r5 = 242 = 20 * 12 + 2: record 12
+0284C8: 6053  mov r5,r0
+0284CA: 02EC  mov.b @(r0,r14),r2
+0284CC: 602C  extu.b r2,r0
+0284CE: 4000  shll r0
+0284D0: 06DC  mov.b @(r0,r13),r6
+0284D2: 7501  add #1,r5
+0284D4: 6053  mov r5,r0
+0284D6: 02EC  mov.b @(r0,r14),r2
+0284D8: 622C  extu.b r2,r2
+0284DA: 2629  and r2,r6
+0284DC: 4615  cmp/pl r6
+0284DE: 8921  bt 0x028524                     ; set -> flag 1
+0284E0: 960E  mov.w @(0x028500),r6          ; = 0x0DC2 (3522) | 3522 = 20 * 176 + 2: record 176
+0284E2: 6063  mov r6,r0
+0284E4: 02EC  mov.b @(r0,r14),r2
+0284E6: 602C  extu.b r2,r0
+0284E8: 4000  shll r0
+0284EA: 05DC  mov.b @(r0,r13),r5
+0284EC: 7601  add #1,r6
+0284EE: 6063  mov r6,r0
+0284F0: 02EC  mov.b @(r0,r14),r2
+0284F2: 622C  extu.b r2,r2
+0284F4: 2529  and r2,r5
+0284F6: 4515  cmp/pl r5
+0284F8: 8914  bt 0x028524                     ; set -> flag 1
+0284FA: A014  bra 0x028526
+0284FC: E000  mov #0,r0                       ; (delay slot) r0 = 0
+028524: E001  mov #1,r0                       ; r0 = 1
+028526: 2118  tst r1,r1
+028528: 8F03  bf/s 0x028532
+02852A: C001  mov.b r0,@(1,gbr)             ; gbr+1 = 0xFFFF9705 | (delay slot of 028528) byte [9705] = r0
+
+---- 0x028210: [970E] ----
+028A02: D731  mov.l @(0x028AC8),r7          ; = 0xFFFF3836 RAM | r7 = array B
+028A04: D431  mov.l @(0x028ACC),r4          ; = 0x0009A834 ROM
+028A06: E07A  mov #122,r0                     ; 122 = 20 * 6 + 2: record 6
+028A08: 024C  mov.b @(r0,r4),r2
+028A0A: 602C  extu.b r2,r0
+028A0C: 4000  shll r0
+028A0E: 067C  mov.b @(r0,r7),r6
+028A10: E07B  mov #123,r0
+028A12: 024C  mov.b @(r0,r4),r2
+028A14: 622C  extu.b r2,r2
+028A16: 2629  and r2,r6
+028A18: 4615  cmp/pl r6
+028A1A: 8929  bt 0x028A70                     ; set -> 0x028A70: flag 1
+028A1C: E68E  mov #-114,r6
+028A1E: 666C  extu.b r6,r6                    ; r6 = 142 = 20 * 7 + 2: record 7
+028A20: 6063  mov r6,r0
+028A22: 024C  mov.b @(r0,r4),r2
+028A24: 602C  extu.b r2,r0
+028A26: 4000  shll r0
+028A28: 057C  mov.b @(r0,r7),r5
+028A2A: 7601  add #1,r6
+028A2C: 6063  mov r6,r0
+028A2E: 024C  mov.b @(r0,r4),r2
+028A30: 622C  extu.b r2,r2
+028A32: 2529  and r2,r5
+028A34: 4515  cmp/pl r5
+028A36: 891B  bt 0x028A70                     ; set -> flag 1
+028A38: 9545  mov.w @(0x028AC6),r5          ; = 0x0F2A (3882) | 3882: record 194
+028A3A: 6053  mov r5,r0
+028A3C: 024C  mov.b @(r0,r4),r2
+028A3E: 602C  extu.b r2,r0
+028A40: 4000  shll r0
+028A42: 067C  mov.b @(r0,r7),r6
+028A44: 7501  add #1,r5
+028A46: 6053  mov r5,r0
+028A48: 024C  mov.b @(r0,r4),r2
+028A4A: 622C  extu.b r2,r2
+028A4C: 2629  and r2,r6
+028A4E: 4615  cmp/pl r6
+028A50: 890E  bt 0x028A70                     ; set -> flag 1
+028A52: 9538  mov.w @(0x028AC6),r5          ; = 0x0F2A (3882)
+028A54: 6053  mov r5,r0
+028A56: 024C  mov.b @(r0,r4),r2
+028A58: 602C  extu.b r2,r0
+028A5A: 4000  shll r0
+028A5C: 067C  mov.b @(r0,r7),r6
+028A5E: 7501  add #1,r5
+028A60: 6053  mov r5,r0
+028A62: 024C  mov.b @(r0,r4),r2
+028A64: 622C  extu.b r2,r2
+028A66: 2629  and r2,r6
+028A68: 4615  cmp/pl r6
+028A6A: 8901  bt 0x028A70                     ; set -> flag 1
+028A6C: A001  bra 0x028A72
+028A6E: E000  mov #0,r0                       ; (delay slot) r0 = 0
+028A70: E001  mov #1,r0                       ; r0 = 1
+028A72: 2118  tst r1,r1
+028A74: 8F03  bf/s 0x028A7E
+028A76: C00A  mov.b r0,@(10,gbr)            ; gbr+10 = 0xFFFF970E | (delay slot of 028A74) byte [970E] = r0
+
+---- 0x028210: [9719] and [9718] ----
+r0 at 028FF4 is the OR of the four array-B tests before it (records 99 .. 102).
+028FF4: D210  mov.l @(0x029038),r2          ; = 0x00020FF6 ROM
+028FF6: 420B  jsr @r2                       ; -> 0x020FF6 | r0 = 0 when byte [647E] == 1, else 2
+028FF8: C015  mov.b r0,@(21,gbr)            ; gbr+21 = 0xFFFF9719 | (delay slot, runs before the call) byte [9719] = r0
+028FFA: D210  mov.l @(0x02903C),r2          ; = 0x00021006 ROM
+028FFC: 420B  jsr @r2                       ; -> 0x021006 | r0 = 0 when byte [6480] == 1, else 2
+028FFE: 6E0C  extu.b r0,r14                   ; (delay slot, runs before the call) r14 = the 0x020FF6 result
+029000: 620C  extu.b r0,r2                    ; r2 = the 0x021006 result
+029002: C415  mov.b @(21,gbr),r0            ; gbr+21 = 0xFFFF9719
+029004: 6503  mov r0,r5
+029006: C411  mov.b @(17,gbr),r0            ; gbr+17 = 0xFFFF9715
+029008: 8801  cmp/eq #1,r0                    ; T-bit = ([9715] == 1)
+02900A: 8905  bt 0x029018
+02900C: C412  mov.b @(18,gbr),r0            ; gbr+18 = 0xFFFF9716
+02900E: 8801  cmp/eq #1,r0                    ; T-bit = ([9716] == 1)
+029010: 8902  bt 0x029018
+029012: 605C  extu.b r5,r0
+029014: 8801  cmp/eq #1,r0                    ; T-bit = ([9719] == 1)
+029016: 8B03  bf 0x029020                     ; none of the three -> 0x029020: flag 0
+029018: 2EE8  tst r14,r14                     ; T-bit = (r14 == 0), i.e. byte [647E] == 1
+02901A: 8911  bt 0x029040                     ; -> 0x029040: flag 1
+02901C: 2228  tst r2,r2                       ; T-bit = (r2 == 0), i.e. byte [6480] == 1
+02901E: 890F  bt 0x029040                     ; -> flag 1
+029020: A00F  bra 0x029042
+029022: E000  mov #0,r0                       ; (delay slot) r0 = 0
+029040: E001  mov #1,r0                       ; r0 = 1
+029042: 2DD8  tst r13,r13
+029044: 8F03  bf/s 0x02904E
+029046: C014  mov.b r0,@(20,gbr)            ; gbr+20 = 0xFFFF9718 | (delay slot of 029044) byte [9718] = r0
+
+---- 0x0297B0: a getter (all 33 have this shape) ----
+0297B0: D659  mov.l @(0x029918),r6          ; = 0xFFFF9705 RAM
+0297B2: 6260  mov.b @r6,r2                    ; r2 = the flag byte
+0297B4: 2228  tst r2,r2                       ; T-bit = (byte == 0)
+0297B6: 8F01  bf/s 0x0297BC                   ; non-zero -> return with the slot value
+0297B8: E002  mov #2,r0                       ; (delay slot) r0 = 2
+0297BA: E000  mov #0,r0                       ; r0 = 0
+0297BC: 000B  rts
+0297BE: 0009  nop
+
+---- 0x0582AC: the first gate input ----
+0582AC: D2A5  mov.l @(0x058544),r2          ; = 0xFFFF36F0 RAM
+0582AE: 8424  mov.b @(4,r2),r0                ; r0 = byte [36F0 + 4] = [36F4]
+0582B0: 620C  extu.b r0,r2
+0582B2: 2228  tst r2,r2
+0582B4: 8909  bt 0x0582CA                     ; 0 -> return 0
+0582B6: E6FF  mov #-1,r6
+0582B8: 666C  extu.b r6,r6
+0582BA: 3260  cmp/eq r6,r2
+0582BC: 8907  bt 0x0582CE                     ; 0xFF -> return 1
+0582BE: E6A5  mov #-91,r6
+0582C0: 666C  extu.b r6,r6
+0582C2: 3260  cmp/eq r6,r2
+0582C4: 8B01  bf 0x0582CA                     ; not 0xA5 -> return 0
+0582C6: 000B  rts
+0582C8: E002  mov #2,r0                       ; (delay slot) r0 = 2 for 0xA5
+0582CA: 000B  rts
+0582CC: E000  mov #0,r0
+0582CE: 000B  rts
+0582D0: E001  mov #1,r0
+
+---- 0x058524: the second gate input ----
+058524: D217  mov.l @(0x058584),r2          ; = 0xFFFFAD44 RAM
+058526: 000B  rts
+058528: 6020  mov.b @r2,r0                    ; (delay slot) r0 = byte [AD44]
+
+---- 0x020FF6: the helper behind [9718] ----
+020FF6: D624  mov.l @(0x021088),r6          ; = 0xFFFF647E RAM
+020FF8: 6060  mov.b @r6,r0
+020FFA: 8801  cmp/eq #1,r0                    ; T-bit = (byte [647E] == 1)
+020FFC: 8F01  bf/s 0x021002                   ; not 1 -> return 2
+020FFE: E002  mov #2,r0
+021000: E000  mov #0,r0                       ; 1 -> r0 = 0
+021002: 000B  rts
+021004: 0009  nop
+
+COMPARISON WITH EXISTING CLAIMS
+===============================
+K1  docs/corrections.md item 92 (2026-08-19): "The auto-generated flag-reader labels were RIGHT".  HALF RIGHT.  They
+    are flag readers, as that item showed from the bytes.  The P-number in each name was never tested there and is
+    wrong for all 32 (pass F).
+K2  docs/open-holes.md #8, the list of "genuinely contradictory" pairs: 0x0297A0 "diag_check_P0031 /
+    diag_flag_reader_cluster_start" -- the second is true, the first is not.  0x0297B0 "float_load_from_desc_B /
+    diag_check_P0032" and 0x029858 "flkc_state_flag_reader_table / diag_check_P0108" -- both names of each pair are
+    wrong.
+K3  ImportAE5L600L.java:626 "learning_flag_table_base ... FLKC learning convergence state flag array (41 bytes,
+    FFFF970E-FFFF9737) ... non-zero = cell has converged learning data" and :631 "learning_flag_slot15".
+    CONTRADICTED: [970E] is the knock-sensor DTC byte and [971B] the camshaft / AVCS DTC byte; 0x028210 rewrites
+    both from DTC status on every call.  That a set [971B] stops knock learning (the comment's "gate IAM/FLKC update")
+    is a use, and is not checked here.
+K4  ImportAE5L600L.java:6479 comment on 0x0299BC "returns 2 if FFFF971C nonzero (P0137 rear O2 low)".  The read is
+    right, the code is not: [971C] is set by the U-code records 134 .. 140.
+K5  fn_0448F4_trace.txt:188-189 and :130 list [9714], [970D], [970E], [9718] as not decoded.  Now decoded (ANSWER 1).
+K6  boost_control_trace.txt (verified) decoded the stores of [9719], [9718] and [971A] and the helper 0x020FF6.
+    CONFIRMED by passes B and D, which were written without it.
+
+REVIEW STATUS
+=============
+Single reader.  The map rests on emulation of the shipped code, not on a reading of it, so the usual operand-level
+errors cannot enter; what can be wrong is the experiment's reach (N1).  A second reader should: (1) pick three
+flags not excerpted here and read their blocks; (2) look for a condition in 0x028210 that depends on RAM other than
+the cells named in N1; (3) check the family words in the table against the definition names -- they are summaries.
