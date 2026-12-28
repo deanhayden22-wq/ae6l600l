@@ -181,6 +181,7 @@ def stat(vals):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")      # the report has characters a Windows console cannot encode
     ap = argparse.ArgumentParser()
     ap.add_argument("--before", required=True, help="rev label, e.g. 20.9 or stock")
     ap.add_argument("--after",  required=True, help="rev label, e.g. 20.10")
@@ -223,7 +224,7 @@ def main():
         # Don't proceed with cell-by-cell behavioral diff in this case;
         # would need bilinear remapping. Future work.
         out_path = Path(args.out) if args.out else TRENDS_DIR / f"cross_rev_{args.before}_{args.after}.txt"
-        out_path.write_text("\n".join(sections))
+        out_path.write_text("\n".join(sections), encoding="utf-8")
         print("\n".join(sections))
         print(f"\n[written] {out_path}", file=sys.stderr)
         return
@@ -239,7 +240,7 @@ def main():
     if not changed:
         sections.append("  (no cells changed)")
         out_path = Path(args.out) if args.out else TRENDS_DIR / f"cross_rev_{args.before}_{args.after}.txt"
-        out_path.write_text("\n".join(sections))
+        out_path.write_text("\n".join(sections), encoding="utf-8")
         print("\n".join(sections))
         print(f"\n[written] {out_path}", file=sys.stderr)
         return
@@ -379,7 +380,7 @@ def main():
 
     text = "\n".join(sections)
     out_path = Path(args.out) if args.out else TRENDS_DIR / f"cross_rev_{args.before}_{args.after}.txt"
-    out_path.write_text(text)
+    out_path.write_text(text, encoding="utf-8")
     print(text)
     print(f"\n[written] {out_path}", file=sys.stderr)
 

@@ -306,6 +306,7 @@ def load_knock_by_cell(rom_rev_label: str | None) -> list[dict]:
 
 # ---------- Main ----------
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")      # the report has characters a Windows console cannot encode
     ap = argparse.ArgumentParser()
     ap.add_argument("--rom", required=True, help="path to ROM .bin to review")
     ap.add_argument("--prior", default=None, help="optional prior ROM .bin for diff")
@@ -451,7 +452,7 @@ def main():
     sections.append("")
 
     text = "\n".join(sections)
-    out_path.write_text(text)
+    out_path.write_text(text, encoding="utf-8")
     print(text)
     print(f"\n[written] {out_path}", file=sys.stderr)
 
