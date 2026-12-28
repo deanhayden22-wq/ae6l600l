@@ -2370,7 +2370,7 @@ COMPARISON (claims opened after the trace)
     other terms".  Settled here.  Its line 129 (off-idle floor + max([8A14], 0) x k) is consistent: [8A14] is a constant there.
   - Label 0x052BCE "etb_torque_map" [TRACED]: wrong -- it is the idle-air learner.  Label 0xFFFF8BC4 "boost_feedback_trim"
     [TRACED]: no boost code here; 0x054A5A zeroes it with the sag block.  Both replaced (decoded_labels.json, item 142).
-  - Unmerged branch open-holes-2026-12-18 (single reader) gave [8AFC] <= 1.90 warm, [8B5C] 0..10, [8A14] within +/-1.6 with
-    [3470] = 1, [8B30] -1.25..+1.2.  All four agree with this trace; that branch left the [8B30] enable and [8B28] open.
+  - Second read, branch open-holes-2026-12-18 (single reader; merged 2026-12-28, items 210-213) gave [8AFC] <= 1.90 warm, [8B5C] 0..10, [8A14] within +/-1.6 with
+    [3470] = 1, [8B30] -1.25..+1.2.  All four agree with this trace; that read left the [8B30] enable and [8B28] open.
 
 ==== emulation: scripts/trace/emu_idle_air_sum_terms.py, all 16 sections PASS (I1-I3 A1 A2 B1-B3 C1 D1 E1 F1 G1 H1 H2 N1) ====

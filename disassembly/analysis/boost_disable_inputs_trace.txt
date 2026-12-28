@@ -77,10 +77,9 @@ CORRECTIONS TO EARLIER STATEMENTS (bytes)
      ([8320] & 15) == 0 (0496F0 .. 049710), i.e. every 16th pass = 128 ticks.  "Five calls" is 640 ticks, not 40.
    * Label 0x00CBAC "maf_timer_prescaler", 0x00CA72 "timer_reload" and [447A] "maf_prescale_counter": the code is the
      driver-chip poll, one exchange, and the poll's 1-in-4 pass counter.  Nothing in them touches MAF or a timer.
-   * Not part of this repo's history but worth recording: an unmerged branch (open-holes-2026-12-18, items 146-148 there,
+   * Worth recording: a second read (branch open-holes-2026-12-18, merged 2026-12-28, now items 207-209,
      "single reader, no audit") reached the same gate formula and the same 0x00C9E8(1, 4) fetch, but gave 0x072F54 as
-     called every 8 ticks and left the mailbox writer unfound.  Both are settled here from bytes; that branch's item
-     numbers collide with this one's.
+     called every 8 ticks and left the mailbox writer unfound.  Both are settled here from bytes (item 215).
 
 COMPARISON (claims opened after the trace)
    * item 126 / boost_control_trace.txt: the counter law, the 75 / 25 literals and the hold -- agree (re-emulated, G2..G6).

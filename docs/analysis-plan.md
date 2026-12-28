@@ -38,6 +38,10 @@ functions partly listed     198
 functions never touched   3,493      (3,754 after batch 5; 4,797 before batch 1, old census)
 ```
 
+Re-measured 2026-12-19 after the single-reader items 136-138, 200-214 (no batch): 85,631 listed (29.9%), 81,076
+analysed (28.3%); 1,503 functions >= 90% listed, 1,371 >= 90% analysed, 196 partly, 3,396 never touched.
+45 entries are run into by the function above (`fallen_into_from` / `falls_into` in the census rows, item 202).
+
 **"Listed" is not "decoded".** Until item 108 every figure here, and the `[DECODED]`
 tag, counted the `*_raw.txt` files: byte-correct listing dumps with no contracts (and
 their headers still say "SH-2" and carry old guessed names). The census now reports
@@ -373,11 +377,11 @@ the journal on another model. About 3 hours.
 
 | # | cluster | entries | why |
 |---|---|---|---|
-| 1 | ✓ **Throttle servo** — done 2026-12-22 | `0x057018` and callees | closed loop on the plate; logged Throttle % is measured position (item 139); real tracking needs a log |
-| 2 | ✓ **AVCS monitors** — done 2026-12-23 | `0x090930`, `0x06E7D8`, `0x072674` and callees | no limit on the map itself: a lasting shortfall of 2.6 to 4.6° drops the cam for 1.5 s without a code, a 16.93° average error sets P0011 / P0021 (item 140); the real cam's shortfall needs a log |
-| 3 | ✓ **Boost-disable inputs** — done 2026-12-23 | writers of `[97F9]`, `[AE08]`; `0x0582D2` lists 70/71 | both are on from ~1 s after start (list 70 is empty; `[AE08]`/`[AE09]` drop only at key-off, in SSM test mode, 2 s after a code clear, under 10.9 V); `[97F9]` is a driver-chip fault code read over a serial link every 128 ticks (item 141); whether the chip ever reports a fault needs a log |
-| 4 | ✓ **Idle-air sum terms** — done 2026-12-24 | `0x052BCE`, `0x053ED8`, `0x054260`, `0x054852` | off idle `[8A14]` (−1.6..1.6) and `[8B30]` (−1.25..1.20) are learned constants, `[8B5C]` is a pull-away term gone in seconds; only `[8AFC]` (0..1.90 warm, from the timing terms `[7FBC]`+`[8000]`) can move while driving (item 142) |
-| 5 | ✓ **Misfire signal writer** — done 2026-12-24 | `0x0764EE` (1,671) and the five readers of `[9FA8]` | the count does nothing outside the monitor: all five readers (catalyst, rear-O2 P0138, P0140 enables, codes off in the tunes) test only `[9FA8] < 65535`; `0x0764EE` writes differences of successive crank-window values, minus a learned per-cylinder correction from kept `[25CC]` (item 143) |
+| 1 | ✓ **Throttle servo** — done 2026-12-22 | `0x057018` and callees | closed loop on the plate; logged Throttle % is measured position (item 139); real tracking needs a log. Second read: item 203 |
+| 2 | ✓ **AVCS monitors** — done 2026-12-23 | `0x090930`, `0x06E7D8`, `0x072674` and callees | no limit on the map itself: a lasting shortfall of 2.6 to 4.6° drops the cam for 1.5 s without a code, a 16.93° average error sets P0011 / P0021 (item 140); the real cam's shortfall needs a log. Second read: items 204–206, and 207 for the in-use ratio `0x090942` / `0x090962` |
+| 3 | ✓ **Boost-disable inputs** — done 2026-12-23 | writers of `[97F9]`, `[AE08]`; `0x0582D2` lists 70/71 | both are on from ~1 s after start (list 70 is empty; `[AE08]`/`[AE09]` drop only at key-off, in SSM test mode, 2 s after a code clear, under 10.9 V); `[97F9]` is a driver-chip fault code read over a serial link every 128 ticks (item 141); whether the chip ever reports a fault needs a log. Second read: items 207–209 (207 has all 111 inhibit lists) |
+| 4 | ✓ **Idle-air sum terms** — done 2026-12-24 | `0x052BCE`, `0x053ED8`, `0x054260`, `0x054852` | off idle `[8A14]` (−1.6..1.6) and `[8B30]` (−1.25..1.20) are learned constants, `[8B5C]` is a pull-away term gone in seconds; only `[8AFC]` (0..1.90 warm, from the timing terms `[7FBC]`+`[8000]`) can move while driving (item 142). Second read: items 210–213 |
+| 5 | ✓ **Misfire signal writer** — done 2026-12-24 | `0x0764EE` (1,671) and the five readers of `[9FA8]` | the count does nothing outside the monitor: all five readers (catalyst, rear-O2 P0138, P0140 enables, codes off in the tunes) test only `[9FA8] < 65535`; `0x0764EE` writes differences of successive crank-window values, minus a learned per-cylinder correction from kept `[25CC]` (item 143). Second read of the readers: item 214 |
 | 6 | ✓ **Timing monitor group** — done 2026-12-24 | `0x02BDDC`, `0x02B334`, readers of `[6BEC]` | it reports DTC P050B (cold-start timing, enabled in stock and both tunes) and feeds a per-drive counter, nothing else; the monitor runs only at ≤ 2 km/h with `[7FBC]` ≥ 6.0, so it may never run if `[7FBC]` stays 0 (item 144) |
 | 7 | ✓ **Hold-controller permit** — done 2026-12-24 | `0x01A7A4`, `0x019D7A` | only on a rising edge of a set byte `[5FCB]` (37 ≤ S < 144) or resume byte `[5FCC]` (S ≥ 32, stored set-point) while the 23-condition permit `[6165]` holds (main byte `[5FCA]`, `[5FC0]` 2..6, rpm < 6600, 32 ≤ S < 255, no cancel byte); the demand then ramps up from 0 at ≤ 1.0 per pass — a cruise control by shape (item 145) |
 | 8 | ✓ **CAN transmit set** — done 2026-12-24 | `0x011282`, `0x01469A`, `0x01497C`, `0x014BEE`, `0x014A18` | five 8-byte frames: 0x410 (item 133), 0x411 (flags incl. the hold/cruise bytes `[5FCA]` `[6155]` `[5FCD]`), 0x412, 0x601 (atm and manifold pressure, IAM ×100) every 10th call, 0x600 (injector-time × rpm fuel term, coolant + 40, counter) every 50th; 12 of the 19 mailboxes are set up to listen (item 146) |
@@ -401,6 +405,7 @@ the journal on another model. About 3 hours.
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
 is wrong or already settled, say so and tick it.
+Rows 1 to 5 were decoded twice, on two branches merged 2026-12-28; item 215 says where the two reads differed.
 
 **Logs that settle more than a trace** (each from key-on): `0xFFFF6252`, `0xFFFF6254`, `0xFFFF2170`,
 `0xFFFF844E` through the first pedal press (#15); `0xFFFF6790`, `0xFFFF679C` beside RPM on a roll-on and a lift
@@ -408,7 +413,8 @@ is wrong or already settled, say so and tick it.
 `0xFFFF6BE5` on a cold start (items 111, 128); `0xFFFF73B4` beside FFB through tip-ins (#12); a cold start
 with `0xFFFF8E7E`, `0xFFFF8E66`, `0xFFFF8E65`, `0xFFFF8E68` (#9).
 
-Run it as a FRESH workflow with these targets.
+Run it as a FRESH workflow with these targets. (Cluster 1 was done by one reader in the session of 2026-12-19;
+it has had no second reader and no audit. `0xFFFF8D4C`, the motor command in percent, joins the log list.)
 
 ## Rules this part adds
 

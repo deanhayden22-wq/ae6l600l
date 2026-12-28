@@ -512,7 +512,8 @@ traced.
 
 `docs/analysis-plan.md` Part 1 is the plan; `disassembly/maps/function_census.json`
 the denominator (5,095 functions since item 119; after batch 6, 26.0% of code analysed and 27.7%
-listed — raw dumps are not analysis, item 108 — and 3,493 functions untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
+listed — raw dumps are not analysis, item 108 — and 3,493 functions untouched; re-measured 2026-12-19 after
+items 136-138, 200-214: 28.3% analysed, 29.9% listed, 3,396 untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
 core, the diagnostic tables, hole #9 and `0x042506`; batch 2 (item 108) the
 launch-patch closure, hole #9's identity, five tuned-region functions and the
 1,278 classified small functions; batch 3 (items 111-113) logged AFC's controller, the
@@ -522,23 +523,36 @@ the FFB sum, the MAF/load cap, the overrun timing terms, power-on RAM, the FBKC 
 and the angle scheduler; batch 5 (items 119-124) the census fix, tip-in enrichment, requested
 torque, idle speed, base timing, OL enrichment, start-up order and the learned-state clear. Batch 6
 (items 125-133) boost control, the AVCS target, the timing sum, the tip-in gate, throttle and idle
-air, the misfire monitor, a torque-flooring hold controller and the map speed `[679C]`.
+air, the misfire monitor, a torque-flooring hold controller and the map speed `[679C]`. Batch 7 cluster 1
+(item 203, single reader, 2026-12-19): the throttle servo; cluster 2 (items 204, 205, 206): the cam
+target-following monitor, the cam-solenoid circuit monitors and the cam reference / correlation monitor; item
+207: the monitor inhibit list `0x0582D2` (all 111 lists) and the cam monitor's in-use ratio counters; item 208:
+the monitor gate bytes `[AE08]`..`[AE0E]`; item 209: the output-driver status bytes `[97F1]`..`[9801]` (cluster 3
+closed); items 210-213: cluster 4, the four idle-air terms `[8AFC]`, `[8B5C]`, `[8A14]` (learned) and `[8B30]`; item 214: the reader side of cluster 5 (the misfire count does nothing outside its monitor below 65,535).
 Threads worth a trace of their own, in order:
 
 1. ~~Readers of `0xFFFF77BC`~~ — done in batches 2-4 (items 108, 111, 115): it is the CL lambda
    target, it drives logged AFC, and AFC multiplies the injector pulse. **Batch 6's list is in
    `docs/analysis-plan.md`.**
-2. The settle times that used the integer lag filter `0x0BEA6C` at 1/65536 — they
-   are off by 256× (`maf_scaling_analysis.txt`, `adc_pipeline_trace.txt`).
-3. `0xFFFF4144` vs `0xFFFF6350`: the logged ECT is the first; the project's ECT
-   identity is the second. Are they one quantity?
+2. ~~The settle times that used the integer lag filter `0x0BEA6C` at 1/65536~~ — **done 2026-12-19
+   (corrections item 200, single reader):** all 11 call sites decoded and run. Manifold pressure, battery
+   voltage and `[4108]` pass k = 256, which is no filter at all; the temperatures have a 0.45 s time
+   constant; the three files are corrected.
+3. ~~`0xFFFF4144` vs `0xFFFF6350`: are they one quantity?~~ — **answered 2026-12-19 (corrections item 201,
+   single reader):** yes — `0x01F6E0` copies the first into the second in the same 128-tick pass — except that
+   `[6350]` reads 70.0 on a coolant-sensor fault and, once the engine has been at 70 °C in a run, whenever the
+   sensor reads lower. `[6354]` / `[6358]` / `[635C]` are copies latched at a 0 → 1 step of `[65C2]`.
+   **Left: a log** of float `0xFFFF6350` beside logged coolant and byte `0xFFFF6361`.
 4. ~~**The FPU rounding mode after init.**~~ — **settled 2026-11-27 (corrections item
    110):** the SH7058 hardware manual's FPU feature list says it supports round to zero
    only ("subset of IEEE standard"), so FPSCR = 0 at `05873E` cannot select
    round-to-nearest; the emulator's round-toward-zero holds for all running code. Not
    read: the manual's FPSCR bit table (what the RM field does when written 00).
-5. The 30 census entries that are fall-through targets (function splits), and the
-   dead function `0x002D10` the orphan pass does not seed.
+5. ~~The 30 census entries that are fall-through targets, and the dead function `0x002D10`~~ — **done
+   2026-12-19 (corrections item 202, single reader):** 45 entries are run into by the function above (19
+   prefixes, 19 call-then-fall "twice" pairs, 7 shared tails / long-jump targets); the census rows now say so
+   (`fallen_into_from` / `falls_into`). `0x002D10` and `0x002DE4` are reported in the census summary but
+   **not seeded — owner's call** (it moves the denominator and one audited script asserts their absence).
 
 ---
 
@@ -643,6 +657,13 @@ open-loop enrichment ramp step — nothing AFL reads it; and "CL to OL Enrichmen
 "Primary Open Loop Fueling (KCA Additive B Low / High)" and "(Failsafe)" are never read on this
 calibration, the tip-in **A** tables and "Compensation B (ECT)" are never read (item 121), and
 "Minimum Tip-in Enrichment Activation" displays four times its real value.
+
+**Written up 2026-12-19: [`definition-renames.md`](definition-renames.md)** — every pending definition change in
+one list (7 renames / deletions, 2 scaling fixes, 5 never-read notes, 3 stale descriptions), each re-checked
+against the XMLs and three bins. Two things it adds: "CL to OL Enrichment Threshold (MAF)" is a wrong-shaped
+**duplicate** of the correct base entry "Minimum Primary Open Loop Enrichment (Throttle)" at the same address
+(delete, do not rename); and 20.19e edited the two never-read "KCA Additive B" maps along with the live one.
+The XMLs are untouched; the decision is still the owner's.
 
 ---
 
