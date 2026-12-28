@@ -26,6 +26,9 @@ before making a decision.
   triage slices, the triage-before-decode sequence, and the standing rules.
   **Read before starting a new line of analysis.**
 - [open-holes.md](open-holes.md) — the live worklist.
+- [channel-index.md](channel-index.md) — every logged channel: what makes it,
+  its trace, how well it rebuilds, what is missing. **Start here when a logged
+  value does not match its table.**
 - [workflow.md](workflow.md) — the drive→log→ingest→diff→propose→flash
   iteration loop. Read this before running any analysis script.
 
