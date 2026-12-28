@@ -7859,12 +7859,13 @@ four programs.
 
 ---
 
-> **Renumbered 2026-12-28.** Items 155–169 below were written on 2026-12-19 as items 139–153. A separate
-> line of work (the branches from 2026-12-22 on) also used 139–154, so this branch moved its own items up by 16;
-> every reference on this branch was moved with them. Commit subjects from 2026-12-18/19 still carry the old
-> numbers: add 16 (old 139 = new 155).
+> **Renumbered 2026-12-28, twice.** Items 200–214 below were written on 2026-12-19 as items 139–153. A separate
+> line of work (the branches from 2026-12-22 on) also used 139–154, so this branch first moved its items to 155–169;
+> that line then reached 155–158 the same day, so they moved again, to 200–214. Every reference on this branch was
+> moved with them. Commit subjects still carry the old numbers: 2026-12-18/19 add 61 (old 139 = 200), and the first
+> renumbering commit (`22cf459`) add 45 (155 = 200).
 
-## 155. The integer lag `0x0BEA6C` at its 11 call sites: three channels are not filtered at all, and the settle times in three files were wrong by 256 — **CORRECTS `adc_pipeline_trace.txt`, `maf_scaling_analysis.txt`, `maf_scaling_raw.txt` (and a note in `task10_analysis.txt`); closes open-holes #11 thread 2; SINGLE READER, 2026-12-19**
+## 200. The integer lag `0x0BEA6C` at its 11 call sites: three channels are not filtered at all, and the settle times in three files were wrong by 256 — **CORRECTS `adc_pipeline_trace.txt`, `maf_scaling_analysis.txt`, `maf_scaling_raw.txt` (and a note in `task10_analysis.txt`); closes open-holes #11 thread 2; SINGLE READER, 2026-12-19**
 
 `scripts/trace/emu_lag_filter_sites.py` (35,169 checks, exit 0; `--table` prints the per-site table). The helper
 itself was settled by item 107 (`helpers_wrap_trace.txt`, contract 24 and audit note A9): the constant at
@@ -7921,14 +7922,14 @@ and the constants table), `maf_scaling_raw.txt` (sections 7 and 8, comments only
 
 ---
 
-## 156. `0xFFFF4144` and `0xFFFF6350` are one coolant value, but `[6350]` reads 70.0 on a sensor fault and — once the engine has been at 70 °C in a run — whenever the sensor reads lower; `[6354]`, `[6358]`, `[635C]` are latched copies — **answers open-holes #11 thread 3; extends `idle_speed_trace.txt` on `0x01F6E0`; SINGLE READER, 2026-12-19**
+## 201. `0xFFFF4144` and `0xFFFF6350` are one coolant value, but `[6350]` reads 70.0 on a sensor fault and — once the engine has been at 70 °C in a run — whenever the sensor reads lower; `[6354]`, `[6358]`, `[635C]` are latched copies — **answers open-holes #11 thread 3; extends `idle_speed_trace.txt` on `0x01F6E0`; SINGLE READER, 2026-12-19**
 
 `coolant_cells_trace.txt` (166 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_coolant_cells.py` (88,840 checks, exit 0). The code is byte-identical in stock, 20.19c and 20.19e.
 
 **Status: one reader plus emulation; no second reader. No label, definition or generated map was changed.**
 
-* **One quantity.** `0x00658C` writes `[4144]` (the coolant record of the lagged ADC word, item 155) and, in the same
+* **One quantity.** `0x00658C` writes `[4144]` (the coolant record of the lagged ADC word, item 200) and, in the same
   event-9 pass, `0x04A420` calls `0x01F6E0` first, which stores it in `[6350]`. Every 128 ticks; no extra filter and
   no delay between the two (order emulated).
 * **Two substitutes, both 70.0, both only in `[6350]`:**
@@ -7954,7 +7955,7 @@ logged coolant value and byte `0xFFFF6361`.**
 
 ---
 
-## 157. The census's fall-through entries: 45, not 30, and 41 of them are real second entries; `0x002D10` / `0x002DE4` stay outside the census by decision — **CORRECTS the "30 fall-through targets" of item 107 and open-holes #11 thread 5; census tool and map changed (fields added, partition unchanged); SINGLE READER, 2026-12-19**
+## 202. The census's fall-through entries: 45, not 30, and 41 of them are real second entries; `0x002D10` / `0x002DE4` stay outside the census by decision — **CORRECTS the "30 fall-through targets" of item 107 and open-holes #11 thread 5; census tool and map changed (fields added, partition unchanged); SINGLE READER, 2026-12-19**
 
 `census_fallthrough_note.txt` (the pair table) and `scripts/mapping/census_fallthrough.py` (10,219 checks, exit 0; it
 re-derives every pair from bytes and tests the census fields against that; `--note` prints the boundary instructions).
@@ -7966,7 +7967,7 @@ re-derives every pair from bytes and tests the census fields against that; `--no
   (`0x082ABE`, `0x083A34`, `0x0A98D8`, `0x0A9AC0`, all `tailbra`: shared tails another function branches into).
 * **Counting every entry the function above runs into, there are 45**, and none is a wrong entry:
   19 *prefix* pairs (the upper entry is also called from elsewhere; the lower function ends by running it — nine are
-  the start-up seeds of the sensor channels of item 155), 19 *twice* pairs (the lower function calls the upper entry
+  the start-up seeds of the sensor channels of item 200), 19 *twice* pairs (the lower function calls the upper entry
   and then falls into it with a second argument set), and 7 *tail* pairs (the 4 above plus 3 long-jump targets inside
   the giants `0x091AA4` and `0x092F1A`).
 * **What the partition hides, now recorded:** each census row carries `fallen_into_from`, the row above `falls_into`,
@@ -7980,7 +7981,7 @@ re-derives every pair from bytes and tests the census fields against that; `--no
   `emu_rtos_core.py` asserts they are outside the code map, and adding them moves the denominator to 5,097 functions /
   286,375 instructions. Owner's call.
 * **The census map was regenerated** (`disassembly/maps/function_census.json`): same 5,095 entries, extents, evidence
-  and callers; the new fields; and the analysis added by items 136–138, 155–156 (analysed 74,503 → 76,328 instructions,
+  and callers; the new fields; and the analysis added by items 136–138, 200–201 (analysed 74,503 → 76,328 instructions,
   26.0 % → 26.7 %; functions ≥ 90 % analysed 1,270 → 1,289; never touched 3,493 → 3,473).
 * **Found stale on the way, not fixed:** `scripts/trace/emu_helpers_interp.py` stops at its "E9 continuations"
   assertion (it expects `0x020000` to be a census entry; item 119 removed it). Same class as the stale scripts
@@ -7988,7 +7989,7 @@ re-derives every pair from bytes and tests the census fields against that; `--no
 
 ---
 
-## 158. Function programme batch 7, cluster 1: the throttle servo `0x057018` is a PI position loop on a lead-filtered count, and it leaves no standing error — **NEW; CORRECTS the label `ol_sensor_processing` at `0x04AFC4`; closes N1 of `throttle_plate_trace.txt` (item 130); SINGLE READER, 2026-12-19**
+## 203. Function programme batch 7, cluster 1: the throttle servo `0x057018` is a PI position loop on a lead-filtered count, and it leaves no standing error — **NEW; CORRECTS the label `ol_sensor_processing` at `0x04AFC4`; closes N1 of `throttle_plate_trace.txt` (item 130); SINGLE READER, 2026-12-19**
 
 `throttle_servo_trace.txt` (1,206 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_throttle_servo.py` (157,027 checks, exit 0, about five minutes; `--quick` 30 s).
@@ -8030,7 +8031,7 @@ touched.
 
 ---
 
-## 159. Function programme batch 7, cluster 2 (first family): `0x090930` is the cam target-following monitor that reports P0011 / P0021; it checks the error, never the map — **NEW; narrows N9 of `avcs_target_trace.txt` (item 127); SINGLE READER, 2026-12-19**
+## 204. Function programme batch 7, cluster 2 (first family): `0x090930` is the cam target-following monitor that reports P0011 / P0021; it checks the error, never the map — **NEW; narrows N9 of `avcs_target_trace.txt` (item 127); SINGLE READER, 2026-12-19**
 
 `avcs_follow_monitor_trace.txt` (599 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_avcs_follow_monitor.py` (104,681 checks, exit 0, about 95 s; `--quick` 40 s).
@@ -8062,7 +8063,7 @@ result recorder `0x058318`, the second entry `0x090942`, and the other two famil
 
 ---
 
-## 160. Function programme batch 7, cluster 2 (second family): `0x072674` is the cam-solenoid circuit monitor (P2088 / P2089 / P2092 / P2093) — electrical, nothing to do with the cam map — **NEW; SINGLE READER, 2026-12-19**
+## 205. Function programme batch 7, cluster 2 (second family): `0x072674` is the cam-solenoid circuit monitor (P2088 / P2089 / P2092 / P2093) — electrical, nothing to do with the cam map — **NEW; SINGLE READER, 2026-12-19**
 
 `ocv_circuit_monitor_trace.txt` (369 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_ocv_circuit_monitor.py` (50,267 checks, exit 0, 23 s).
@@ -8080,7 +8081,7 @@ result recorder `0x058318`, the second entry `0x090942`, and the other two famil
 
 Left in cluster 2: the `0x06E7D8` family and the second entry `0x090942`.
 
-## 161. Function programme batch 7, cluster 2 (third family): `0x06E7D8` learns a cam rest reference at a standing idle and reports P0016 / P0018 against it; it never sees a cam-map value — **NEW; confirms `ssm_writable_settings_trace_2026-12-11.txt` part 11 and settles its inferred P0016 / P0018; NARROWS row 0x2A3 of `docs/ssm-writable-settings.md`; SINGLE READER, 2026-12-19**
+## 206. Function programme batch 7, cluster 2 (third family): `0x06E7D8` learns a cam rest reference at a standing idle and reports P0016 / P0018 against it; it never sees a cam-map value — **NEW; confirms `ssm_writable_settings_trace_2026-12-11.txt` part 11 and settles its inferred P0016 / P0018; NARROWS row 0x2A3 of `docs/ssm-writable-settings.md`; SINGLE READER, 2026-12-19**
 
 `cam_correlation_monitor_trace.txt` (825 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_cam_correlation_monitor.py` (130,748 checks, exit 0, about five minutes; `--quick` about three
@@ -8107,8 +8108,8 @@ and a half).
   accelerator released, and in that state the target is 0 by two routes whatever the maps hold
   (`avcs_target_trace.txt` ANSWER 2a, 2b, 2d, audited). A deduction from two decodes, not a joint run.
 * **Cluster 2's question — which thresholds a cam-map edit must stay inside — has the same answer in all three
-  families: none on the map.** P0011 / P0021 judge standing error at a steady non-zero target (item 159), the four
-  circuit codes are electrical (item 160), P0016 / P0018 look only at the resting cam.
+  families: none on the map.** P0011 / P0021 judge standing error at a steady non-zero target (item 204), the four
+  circuit codes are electrical (item 205), P0016 / P0018 look only at the resting cam.
 * **SSM setting 0x2A3** (byte `[8F15]` == 90): the earlier trace's control flow is confirmed, and its inferred codes
   now rest on the record numbers this family reports. Narrowed on the ROM: the setting zeroes the learned STATE on
   every pass, not the reference words; the reference half then neither passes nor fails; **the edge-angle half
@@ -8127,7 +8128,7 @@ and a half).
 
 The plan's cluster 2 list is complete with this. Found beside it and not in the plan: the second entry `0x090942`.
 
-## 162. The "enable list" `0x0582D2` is a fault inhibit — a per-monitor list of DTC records whose stored bit holds the monitor off; it is empty for the cam circuit and correlation monitors. `0x090942` / `0x090962` keep an in-use ratio for the cam monitor — **CORRECTS the labels `check_engine_running_diag` (`0x0582D2`) and `engine_running_state_eval` (`0x0A6728`), and a caller note in `avcs_follow_monitor_trace.txt` (item 159); settles "is it enabled on the car?" of items 159–161 as far as the list goes; first part of batch 7 cluster 3 ("lists 70 / 71"); SINGLE READER, 2026-12-19**
+## 207. The "enable list" `0x0582D2` is a fault inhibit — a per-monitor list of DTC records whose stored bit holds the monitor off; it is empty for the cam circuit and correlation monitors. `0x090942` / `0x090962` keep an in-use ratio for the cam monitor — **CORRECTS the labels `check_engine_running_diag` (`0x0582D2`) and `engine_running_state_eval` (`0x0A6728`), and a caller note in `avcs_follow_monitor_trace.txt` (item 204); settles "is it enabled on the car?" of items 204–206 as far as the list goes; first part of batch 7 cluster 3 ("lists 70 / 71"); SINGLE READER, 2026-12-19**
 
 `monitor_inhibit_list_trace.txt` (398 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_monitor_inhibit_list.py` (52,530 checks, exit 0, about two minutes; `--quick` 15 s).
@@ -8142,8 +8143,8 @@ No label was changed.**
   `0xFFFF3836 + 2·slot`, else 1**. 111 lists; 50 are empty. Table, lists and code identical in stock, 20.19c, 20.19e.
 * So it is not a switch. The bit is set by the record's "fail" report and cleared by its "pass" (cited from
   `afl_other_readers_trace.txt`). With nothing stored every monitor gets 1.
-* **The cam monitors.** Lists 74 (solenoid circuit, item 160) and 76 (correlation, item 161) are empty: always 1.
-  List 75 (P0011 / P0021, item 159) holds the cam-sensor codes P0340, P0345, P0341, P0346, the four circuit codes
+* **The cam monitors.** Lists 74 (solenoid circuit, item 205) and 76 (correlation, item 206) are empty: always 1.
+  List 75 (P0011 / P0021, item 204) holds the cam-sensor codes P0340, P0345, P0341, P0346, the four circuit codes
   P2088, P2089, P2092, P2093, and P0366, P0391 (the last two switched off in every bin).
 * **Boost.** List 70 is empty; list 71 is P0245 / P0246 — as `boost_control_trace.txt` found by emulation (item 126).
 * **The codes the tune switches off.** 20.19c / 20.19e clear the enable byte of 34 records stock has on. Nine of
@@ -8162,7 +8163,7 @@ No label was changed.**
   verdict found.
 * **Labels.** `check_engine_running_diag` and `engine_running_state_eval` are contradicted: nothing about a running
   engine is read. Proposed names are at the end of the trace; not applied.
-* **Own error corrected.** Item 159's trace gave `0x090942`'s caller as `0x0729DC` and listed `0x090FFC` / `0x091008`
+* **Own error corrected.** Item 204's trace gave `0x090942`'s caller as `0x0729DC` and listed `0x090FFC` / `0x091008`
   under it. The caller is `0x04A6FA`; those two belong to `0x090962`.
 
 ### Not established
@@ -8175,7 +8176,7 @@ No label was changed.**
 4. A status bit that was set before its record was switched off; what clears the kept array besides a "pass".
 5. What each monitor number is, beyond the callers named in the trace's table.
 
-## 163. The monitor gate bytes `0xFFFFAE08`–`0xFFFFAE0E` are a chain of plain conditions rewritten every 32 ticks; `[AE09]` — which the cam monitors and the boost duty monitor need — is "key on, no test mode, 2 s after a code clear, battery ≥ 10.9 V" — **NEW; settles "who writes `[AE08]` / `[AE09]`" of `boost_control_trace.txt` (item 126) and of items 159–161; second part of batch 7 cluster 3; SINGLE READER, 2026-12-19**
+## 208. The monitor gate bytes `0xFFFFAE08`–`0xFFFFAE0E` are a chain of plain conditions rewritten every 32 ticks; `[AE09]` — which the cam monitors and the boost duty monitor need — is "key on, no test mode, 2 s after a code clear, battery ≥ 10.9 V" — **NEW; settles "who writes `[AE08]` / `[AE09]`" of `boost_control_trace.txt` (item 126) and of items 204–206; second part of batch 7 cluster 3; SINGLE READER, 2026-12-19**
 
 `monitor_gate_bytes_trace.txt` (170 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_monitor_gate_bytes.py` (50,076 checks, exit 0, about 10 s; all 170 instructions executed).
@@ -8200,7 +8201,7 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
   and zeroes the gates; `0x0A603A` steps it down once a pass. Every monitor behind these bytes stands still for 63
   passes (2.0 s) after a "clear codes" and resumes on the 64th; after a reset there is no hold (both run on the ROM).
 * **So the cam monitors' and the boost duty monitor's `[AE09]` == 1 is nothing a tune touches**, and on a running
-  car with a healthy battery it is 1. With item 162 every enabling condition of the three cam monitors is now read.
+  car with a healthy battery it is 1. With item 207 every enabling condition of the three cam monitors is now read.
 * Readers: seven getters at `0x0584BE + 10·i` (43, 59, 6, 2, 0, 0, 9 callers) and one direct reader of `[AE08]`,
   `0x0A8D14`. `[AE0C]` and `[AE0D]` have no reader found.
 * Thresholds, delay and code are the same in stock, 20.19c and 20.19e; no definition names them.
@@ -8214,7 +8215,7 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
    `[97F9]` = `0x00C9E8(1, 4)`. `find_writers.py` missed that store. About 280 instructions with the routines that
    read the bytes back (`0x073006` / `0x07307E`); that is what is left of cluster 3.
 
-## 164. Byte `0xFFFF97F9`, the boost duty monitor's fault input, is a status fetched from a mailbox every 8 ticks — one of seventeen output-driver status bytes `[97F1]`..`[9801]` written by `0x072F5E` — **NEW; settles "what byte `[97F9]` is (no writer found)" of `boost_control_trace.txt` (item 126) as far as the code goes; closes batch 7 cluster 3; SINGLE READER, 2026-12-19**
+## 209. Byte `0xFFFF97F9`, the boost duty monitor's fault input, is a status fetched from a mailbox every 8 ticks — one of seventeen output-driver status bytes `[97F1]`..`[9801]` written by `0x072F5E` — **NEW; settles "what byte `[97F9]` is (no writer found)" of `boost_control_trace.txt` (item 126) as far as the code goes; closes batch 7 cluster 3; SINGLE READER, 2026-12-19**
 
 `driver_status_bytes_trace.txt` (278 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_driver_status_bytes.py` (35,113 checks, exit 0, about two minutes; `--quick` 16 s; all 278 instructions executed).
@@ -8230,7 +8231,7 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
 * `0x073006` / `0x07307E` then walk a table of the same seventeen bytes (`0x097BB0`, 28 pairs of pointer and chip)
   and set `[97F0]` = 1 when chip 0 or chip 1 gave no status 0..3 on this pass.
 * **Cluster 3's question — is the duty monitor, and its link to the duty, enabled on the car — is answered:** it
-  runs on any running car (items 162, 163) and acts only when that reported status is 1, 2 or 3. Nothing in a tune
+  runs on any running car (items 207, 208) and acts only when that reported status is 1, 2 or 3. Nothing in a tune
   sets it off.
 
 ### Not established
@@ -8242,7 +8243,7 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
 2. The readers of the other sixteen bytes and of `[97F0]` (listed in the trace), and `0x08CF84`, the second caller
    of `0x00C9E8`.
 
-## 165. Function programme batch 7, cluster 4 (first term): `0x053ED8` writes the idle-air addend `0xFFFF8AFC` — air for ignition retard, 0 when there is none — **NEW; CORRECTS the label `etb_thermal_protection` at `0x053ED8` (already called unsupported by `throttle_plate_trace.txt`, item 130); SINGLE READER, 2026-12-19**
+## 210. Function programme batch 7, cluster 4 (first term): `0x053ED8` writes the idle-air addend `0xFFFF8AFC` — air for ignition retard, 0 when there is none — **NEW; CORRECTS the label `etb_thermal_protection` at `0x053ED8` (already called unsupported by `throttle_plate_trace.txt`, item 130); SINGLE READER, 2026-12-19**
 
 `idle_air_retard_term_trace.txt` (162 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_idle_air_retard_term.py` (8,812 checks, exit 0, about 50 s; all 162 instructions executed).
@@ -8259,7 +8260,7 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
 * **The bound the plan asked for:** warm, the term is at most 1.90 air units and 0 with no retard; cold, up to 3.8
   times that (20° at 20 °C gives 6.83, run on the ROM).
 * Code, records and constants identical in stock, 20.19c and 20.19e; no definition names any of them.
-* The 0.0625 step also shows the general form of the lag `0x0BEA40`: old + step · (new − old). Item 161's trace wrote
+* The 0.0625 step also shows the general form of the lag `0x0BEA40`: old + step · (new − old). Item 206's trace wrote
   it the other way round for a step of 0.5, where the two forms give the same number; its wording is corrected.
 
 ### Not established
@@ -8269,7 +8270,7 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
 3. The other three terms of cluster 4: `[8A14]` (`0x052BCE`, 256 instructions), `[8B30]` (`0x054260`, 327),
    `[8B5C]` (`0x054852`, 193).
 
-## 166. Function programme batch 7, cluster 4 (second term): `0x054852` writes the idle-air addend `0xFFFF8B5C` — air when engine speed sags while pulling away at walking pace, 0 to 10 — **NEW; CORRECTS the labels `task51_boost_wg_calc` (`0x054852`) and `boost_wg_duty_final` (`0xFFFF8B5C`), already doubted by `throttle_plate_trace.txt` (item 130); SINGLE READER, 2026-12-19**
+## 211. Function programme batch 7, cluster 4 (second term): `0x054852` writes the idle-air addend `0xFFFF8B5C` — air when engine speed sags while pulling away at walking pace, 0 to 10 — **NEW; CORRECTS the labels `task51_boost_wg_calc` (`0x054852`) and `boost_wg_duty_final` (`0xFFFF8B5C`), already doubted by `throttle_plate_trace.txt` (item 130); SINGLE READER, 2026-12-19**
 
 `idle_air_speed_drop_term_trace.txt` (193 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_idle_air_speed_drop_term.py` (13,005 checks, exit 0, about 17 s; all 193 instructions executed).
@@ -8293,7 +8294,7 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
    `rpm_mean_last_revolution` untested); bytes `[65C5]` and `[65C0]`.
 2. The other two terms of cluster 4: `[8A14]` (`0x052BCE`, 256 instructions), `[8B30]` (`0x054260`, 327).
 
-## 167. Function programme batch 7, cluster 4 (third term): `0x052BCE` writes the idle-air addend `0xFFFF8A14` — the learned air, three kept cells stepped from the idle feedback — **NEW; CORRECTS the label `etb_torque_map` at `0x052BCE` (already called unsupported by `throttle_plate_trace.txt`, item 130); SINGLE READER, 2026-12-19**
+## 212. Function programme batch 7, cluster 4 (third term): `0x052BCE` writes the idle-air addend `0xFFFF8A14` — the learned air, three kept cells stepped from the idle feedback — **NEW; CORRECTS the label `etb_torque_map` at `0x052BCE` (already called unsupported by `throttle_plate_trace.txt`, item 130); SINGLE READER, 2026-12-19**
 
 `idle_air_learned_term_trace.txt` (256 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_idle_air_learned_term.py` (19,845 checks, exit 0, about 27 s; all 256 instructions executed).
@@ -8324,7 +8325,7 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
    and byte `0xFFFF3470`.
 3. The last term of cluster 4: `[8B30]` (`0x054260`, 327 instructions).
 
-## 168. Function programme batch 7, cluster 4 (last term): `0x054260` writes the idle-air addend `0xFFFF8B30` — a slow and a quick correction towards a kept reference, added after the clamp of the sum — **NEW; CORRECTS the label `etb_altitude_temp_comp` at `0x054260` as far as the function goes; closes batch 7 cluster 4; SINGLE READER, 2026-12-19**
+## 213. Function programme batch 7, cluster 4 (last term): `0x054260` writes the idle-air addend `0xFFFF8B30` — a slow and a quick correction towards a kept reference, added after the clamp of the sum — **NEW; CORRECTS the label `etb_altitude_temp_comp` at `0x054260` as far as the function goes; closes batch 7 cluster 4; SINGLE READER, 2026-12-19**
 
 `idle_air_reference_term_trace.txt` (327 instruction lines, verifier 0 mismatches against stock and 20.19c) and
 `scripts/trace/emu_idle_air_reference_term.py` (25,423 checks, exit 0, about 40 s; all 327 instructions executed).
@@ -8342,7 +8343,7 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
   elsewhere.
 * **The bound the plan asked for:** −1.8..+2.3 by the clamps, −1.25..+1.2 by the stepping rules. It is added after
   the sum's clamp (item 130), so the ceiling does not limit it.
-* **Cluster 4 as a whole** (items 165–168), warm and without ignition retard: `[8AFC]` = 0; `[8B5C]` = 0 above 5 km/h;
+* **Cluster 4 as a whole** (items 210–213), warm and without ignition retard: `[8AFC]` = 0; `[8B5C]` = 0 above 5 km/h;
   `[8A14]` within ±1.6 once its kept flag is 1; `[8B30]` within −1.25..+1.2. Code and constants of all four are
   identical in stock, 20.19c and 20.19e, and no definition names any of them.
 
@@ -8354,7 +8355,7 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
    and bytes `0xFFFF8B1C`, `0xFFFF8B1D`.
 3. The six state bytes; the second reader of `[8B30]`, `0x01D540`.
 
-## 169. Function programme batch 7, cluster 5 (reader side): the misfire count word `0xFFFF9FA8` does nothing outside the misfire monitor below 65,535 — all five readers test it against a word that is 65535 — **NEW; answers point (c) "NOT TRACED" of `fn_077FA0_trace.txt` (item 131) for the count word; SINGLE READER, 2026-12-19**
+## 214. Function programme batch 7, cluster 5 (reader side): the misfire count word `0xFFFF9FA8` does nothing outside the misfire monitor below 65,535 — all five readers test it against a word that is 65535 — **NEW; answers point (c) "NOT TRACED" of `fn_077FA0_trace.txt` (item 131) for the count word; SINGLE READER, 2026-12-19**
 
 `misfire_count_readers_trace.txt` (excerpts only, 42 instruction lines, verifier 0 mismatches against stock and
 20.19c) and `scripts/trace/emu_misfire_count_readers.py` (16,105 checks, exit 0, about five minutes).

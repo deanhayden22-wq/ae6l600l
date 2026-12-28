@@ -27,7 +27,7 @@ ANSWER
   2. SO IT IS A FAULT INHIBIT, NOT A SWITCH.  A record's bit in array B is set by its "fail" report and cleared
      by its "pass" (cited).  With no bit set every one of the 111 monitors gets 1 (run on the ROM); each listed
      record alone gives 0; every bit outside the list, all set together, still gives 1.
-  3. THE THREE CAM MONITORS (items 159, 160, 161 left this open).
+  3. THE THREE CAM MONITORS (items 204, 205, 206 left this open).
        74  cam-solenoid circuit monitors   list EMPTY: always 1
        76  cam correlation monitor         list EMPTY: always 1
        75  P0011 / P0021 following monitor ten records: the cam sensors (81 P0340, 80 P0345, 187 P0341,
@@ -315,11 +315,11 @@ THE LISTS  (n, number of records, the functions that ask through 0x0582D2, "+0x0
             55:P0245 56:P0246
    72    0  0x0900D2 0x09021A
    73    0  0x090408
-   74    0  0x07267E 0x0727F0   = cam-solenoid circuit monitors 0x072674 (item 160)
-   75   10  0x090966 0x090E8A   = cam target-following monitor 0x090930 (item 159) and the counters below
+   74    0  0x07267E 0x0727F0   = cam-solenoid circuit monitors 0x072674 (item 205)
+   75   10  0x090966 0x090E8A   = cam target-following monitor 0x090930 (item 204) and the counters below
             81:P0340 80:P0345 187:P0341 186:P0346 90:P2088 89:P2089 88:P2092 87:P2093 185:P0366
             184:P0391
-   76    0  0x06EA58   = cam correlation monitor 0x06E7D8 (item 161)
+   76    0  0x06EA58   = cam correlation monitor 0x06E7D8 (item 206)
    77    0  (no call found)
    78    0  (no call found)
    79    0  (no call found)
@@ -959,12 +959,12 @@ COMPARISON WITH EXISTING CLAIMS (made after the decode)
   C1  Labels 0x0582D2 check_engine_running_diag and 0x0A6728 engine_running_state_eval (both [TRACED]);
       dtc_diagnostics_analysis.txt:427 "check_engine_running helper"; the label comment "Returns R0=1 if engine
       runn.." quoted in docs/exploration/blind_audit/sample1/report.md:290.  CONTRADICTED: nothing about a running
-      engine is read; the routine reads DTC status bits.  (Item 159 already called the names unsupported.)
+      engine is read; the routine reads DTC status bits.  (Item 204 already called the names unsupported.)
   C2  boost_control_trace.txt:2338: "0x0582D2(71) is 1 unless a status bit of a record of list 71 (= records 55,
       56) is set (emu K; 0x0582D2 / 0x0A6728 themselves are not listed here)".  CONFIRMED, and now for all 111.
   C3  avcs_follow_monitor_trace.txt, ocv_circuit_monitor_trace.txt, cam_correlation_monitor_trace.txt: "the
       enable list, not decoded".  SETTLED as far as the list goes (ANSWER 3); those three files now point here.
-  C5  avcs_follow_monitor_trace.txt, NOT ESTABLISHED 4 (this reader, item 159): "The second entry 0x090942 (caller
+  C5  avcs_follow_monitor_trace.txt, NOT ESTABLISHED 4 (this reader, item 204): "The second entry 0x090942 (caller
       0x0729DC; runs 0x0910D4, 0x090E8A / 0x090EF2, 0x090F92 / 0x090F9E, 0x090FFC / 0x091008 ...)".  WRONG twice:
       the caller is 0x04A6FA (0x0729DC calls 0x0906B2), and 0x090FFC / 0x091008 belong to the third entry
       0x090962.  Its reading of 0x0910D4 holds.  Corrected there.

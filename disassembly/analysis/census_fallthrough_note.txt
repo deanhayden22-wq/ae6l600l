@@ -28,7 +28,7 @@ WHAT WAS ASKED, AND WHAT THE BYTES SAY
      None of the 45 is a wrong entry.  Each is a real address execution is transferred to from outside the
      function above.  What the partition hides is the OTHER way in:
        * `callers` never lists the function above.  0x00658C shows one caller (0x00E576); the init task also
-         enters it, through 0x006584.  Nine of the 19 prefix pairs are the sensor channels of item 155.
+         enters it, through 0x006584.  Nine of the 19 prefix pairs are the sensor channels of item 200.
        * The lower function's instruction count stops at the boundary.  0x091AA4 is listed as 2,263
          instructions and 0x092F1A as 2,383; with the pieces they run into they are 2,382 and 2,492.
        * A listing or a constant propagation started at the upper entry knows nothing the lower function set

@@ -150,7 +150,7 @@ Bulk reader: 0x040DE | GBR base: 0xFFFF4024 | 32 channels
     Raw: 0x001E0000 0x000D8FAC 0x000D9024 0x000F0000 0x000D909C
 
 ====================================================================================================
-  LAG FILTER COEFFICIENTS (0xBEA6C)          [CORRECTED 2026-12-19, corrections.md item 155]
+  LAG FILTER COEFFICIENTS (0xBEA6C)          [CORRECTED 2026-12-19, corrections.md item 200]
   Formula: state = new + trunc((1 - coeff/256) * (old - new))     weight on the NEW sample = coeff/256
   The constant at 0x0BEA94 is 0x3B800000 = 2^-8, not 2^-16 (helpers_wrap_trace.txt, contract 24 and A9).
   Until 2026-12-19 this table used coeff/65536: every ratio and settle count in it was wrong by 256, and

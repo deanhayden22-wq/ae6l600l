@@ -289,7 +289,7 @@ SECTION 6: MAP/BARO PROCESSING @ 0x0A594
 ================================================================================
 
 Processes MAP sensor (ADDR14): lag routine, then pressure scaling.
-[CORRECTED 2026-12-19, corrections.md item 155] The coefficient is 256, which
+[CORRECTED 2026-12-19, corrections.md item 200] The coefficient is 256, which
 the routine at 0x0BEA6C treats as "take the new sample" (SECTION 8): there is
 no filtering on this channel. 0x00A594 is the 4-instruction seed entry the init
 task calls; the event-0 task body 0x00E2FC calls 0x00A59C once per tick.
@@ -392,7 +392,7 @@ Literal pool:
 SECTION 8: INTEGER LAG @ 0x0BEA6C
 ================================================================================
 
-[CORRECTED 2026-12-19, corrections.md item 155; decode of record:
+[CORRECTED 2026-12-19, corrections.md item 200; decode of record:
 helpers_wrap_trace.txt contract 24.]  The constant is 2^-8, so the scale is
 coeff/256, not coeff/65536 as this section said until 2026-12-19:
 

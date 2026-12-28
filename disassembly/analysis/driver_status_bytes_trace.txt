@@ -26,7 +26,7 @@ ANSWER
      count runs towards DTC record 55 (P0245), with [97F9] == 1 and the duty at 25 or more the "high" count
      towards record 56 (P0246); 0 clears.  So the boost duty monitor and the link from it to the duty are
      driven by a status reported from outside this code -- by its use, the wastegate solenoid's output stage --
-     and not by anything a tune sets.  With items 162 and 163 that answers cluster 3: the monitor is enabled
+     and not by anything a tune sets.  With items 207 and 208 that answers cluster 3: the monitor is enabled
      on a running car, and it acts only when that status is 1, 2 or 3.
      0xFF (nothing new) is none of 0 .. 3: by the contract quoted from item 126 it neither counts nor clears.
   4. THE SUMMARY BYTE [97F0].  0x073006 walks a table of 28 (byte pointer, chip) pairs at 0x097BB0 (seven
@@ -384,7 +384,7 @@ LISTING
 COMPARISON WITH EXISTING CLAIMS (made after the decode)
   C1  boost_control_trace.txt (item 126): "what byte [97F9] is (no writer found -- a lower bound ...)".  The
       writer is found (ANSWER 1, 3).  What the values 1 / 2 / 3 mean physically is still only their use there.
-  C2  monitor_gate_bytes_trace.txt (item 163), NOT ESTABLISHED 4, read this before emulating it: CONFIRMED.
+  C2  monitor_gate_bytes_trace.txt (item 208), NOT ESTABLISHED 4, read this before emulating it: CONFIRMED.
       An earlier draft of that note took the table at 0x097BB0 for the write side; it is the read side.
   C3  Label 0x072F54 call_072F5E_then_073006 (a shape name): fine.
 

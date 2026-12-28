@@ -43,7 +43,7 @@ LIMITS, STATED UP FRONT
 * Some census entries are fall-through targets of the code before them: the
   function above has no terminator and runs into the entry. Each row carries
   `fallen_into_from` (the pc of the instruction execution arrives from) and the
-  function above carries `falls_into`. 45 in this ROM (corrections item 157):
+  function above carries `falls_into`. 45 in this ROM (corrections item 202):
   41 are also called or jumped to, so they are real second entries -- most are a
   short start-up entry that seeds a state word and falls into the periodic
   function -- and 4 (`tailbra` only) are a split inside one routine. The "30"

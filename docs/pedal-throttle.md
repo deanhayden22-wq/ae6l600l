@@ -221,7 +221,7 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
 
 ## Past the target: the throttle motor loop (added 2026-12-19, single reader)
 
-`disassembly/analysis/throttle_servo_trace.txt`, corrections item 158. Not audited.
+`disassembly/analysis/throttle_servo_trace.txt`, corrections item 203. Not audited.
 
 - The plate target becomes a count (`0xFFFF8D5E` = 32.768 × internal angle, refreshed every 8 ticks) and a
   position loop at `0x057018` runs every second tick: proportional and integral action on the error between
@@ -241,26 +241,26 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
 
 The idle-air plate (item 130) is a sum; four of its addends were not decoded then. Not audited.
 
-- **`0xFFFF8AFC` — air for ignition retard** (`0x053ED8`, corrections item 165,
+- **`0xFFFF8AFC` — air for ignition retard** (`0x053ED8`, corrections item 210,
   `disassembly/analysis/idle_air_retard_term_trace.txt`). A table of the retard in degrees
   (`0xFFFF7FBC` + `0xFFFF8000`, the timing integrator plus the cold-running retard) times a coolant factor (3.8
   cold, 1.0 from 80 °C). 0 with no retard; at most 1.90 units warm (14° of retard and more); 6.8 at 20 °C with 20°
   of cold-running retard. It rises at once and falls by half the distance every 8 ticks. No definition names its
   tables.
-- **`0xFFFF8B5C` — air when engine speed sags at walking pace** (`0x054852`, item 166,
+- **`0xFFFF8B5C` — air when engine speed sags at walking pace** (`0x054852`, item 211,
   `disassembly/analysis/idle_air_speed_drop_term_trace.txt`). Runs once per 30° of crank. With the accelerator on,
   under 4 km/h (until above 5), it keeps a reference just under engine speed and adds 2 units per 100 rpm that the
   speed falls below it, up to 10. Above 5 km/h it only decays (0.01 per step); with the accelerator released,
   1.0 per step. So while driving it is 0 except for the tail of a pull-away. Its labels call it a wastegate duty;
   it is not.
-- **`0xFFFF8A14` — the learned air** (`0x052BCE`, item 167,
+- **`0xFFFF8A14` — the learned air** (`0x052BCE`, item 212,
   `disassembly/analysis/idle_air_learned_term_trace.txt`). The sum of a kept base cell `0xFFFF3428` and, with the
   load byte `0xFFFF5BE3` on, one of two kept load cells (`0xFFFF3430` / `0xFFFF3438`). A cell steps ±0.08 when the
   idle feedback has stayed beyond ±0.1 for 2 s — the standing part of the feedback moves into it. Bounds: base
   −0.6..6.0, load cells −1.0..6.0; once the kept flag `0xFFFF3470` is 1 they narrow to ±0.6 and ±1.0, so the term
   is then within ±1.6. Its positive part, halved, also raises the off-idle floor. Worth logging: the three cells
   and the flag.
-- **`0xFFFF8B30` — a correction towards a kept reference** (`0x054260`, item 168,
+- **`0xFFFF8B30` — a correction towards a kept reference** (`0x054260`, item 213,
   `disassembly/analysis/idle_air_reference_term_trace.txt`). Added after the clamp of the sum, so the ceiling does
   not hold it back. Error = a kept reference (`0xFFFF344C` with the load byte on, `0xFFFF3454` with it off) minus
   the cell `0xFFFF8B28`. It acts only after six state bytes have held still for 1 s. A slow part moves 0.1 per
