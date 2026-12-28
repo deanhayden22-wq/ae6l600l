@@ -110,6 +110,9 @@ The charge-temp hunch **failed on 8-14**: lean returned at IAT 88–91 having
 receded at IAT 93 on 8-8. Mechanism unknown.
 2026-12-26 (corrections item 149): no fuel term in `0x02E000`–`0x03C000` scales with IAT above 40 °C, so the
 fuel tables are not the cause. Next: decode `0x02528A`'s `[68F4]` (−0.19 %/°C, reader unknown) and log it.
+2026-12-28 (corrections item 155): `[68F4]` is the air-density factor of the secondary-air pump model, and reaches fuel only
+as the pump's air flow `[68D8]` while the secondary-air sequencer runs after a cold start; warm it is 0.0. **No warm fuel term
+scales with IAT**, so the lean tilt is not a temperature term in the code; what it is remains open.
 
 ### Downgraded from the 6-7 ACTIVE list
 

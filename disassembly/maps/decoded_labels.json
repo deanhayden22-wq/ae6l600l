@@ -9711,16 +9711,6 @@
    "decoded_name": "request_term_dispatcher"
   },
   {
-   "address": "0x059FB4",
-   "kind": "function",
-   "name": "request_byte_8E64",
-   "comment": "[8E64] := [8E78]==1 && [9720]==0 && ([8E7D]==1 || ([8E46]==1 && [8E76]>=10)); [8E78] 10.9/8.9 hysteresis on [4130].",
-   "trace": "disassembly/analysis/special_exit_gate_trace.txt",
-   "item": 111,
-   "cluster": "special_exit_gate",
-   "decoded_name": "request_byte_8E64"
-  },
-  {
    "address": "0x05A066",
    "kind": "function",
    "name": "request_byte_8E65",
@@ -23815,16 +23805,6 @@
    "decoded_name": "iat_ect_soak_blend_7AB8"
   },
   {
-   "address": "0x02528A",
-   "kind": "function",
-   "name": "battery_iat_factors_68F0",
-   "comment": "[68F0]=0x0AAECC(battery), [68F4]=0x0AAEE0(IAT, 1.114..0.829, -0.19%/C), [68F8]=0x0AAEF4(kept [2200]); consumers not established.",
-   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
-   "item": 149,
-   "cluster": "iat_in_fuelling",
-   "decoded_name": "battery_iat_factors_68F0"
-  },
-  {
    "address": "0xFFFF31A4",
    "kind": "ram",
    "name": "iat_soak_31A4",
@@ -23853,26 +23833,6 @@
    "item": 149,
    "cluster": "iat_in_fuelling",
    "decoded_name": "soak_blend_7AB8"
-  },
-  {
-   "address": "0xFFFF68F4",
-   "kind": "ram",
-   "name": "iat_factor_68F4",
-   "comment": "f32 0x0AAEE0(IAT): 1.114 at -40 C .. 0.829 at 110 C; no reader found (lower bound).",
-   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
-   "item": 149,
-   "cluster": "iat_in_fuelling",
-   "decoded_name": "iat_factor_68F4"
-  },
-  {
-   "address": "0xFFFF68F0",
-   "kind": "ram",
-   "name": "battery_factor_68F0",
-   "comment": "f32 0x0AAECC(battery [4130]): 0.37 at 8.5 V .. 1.0 at 13.5 V .. 1.38 at 16.5 V.",
-   "trace": "disassembly/analysis/iat_in_fuelling_trace.txt",
-   "item": 149,
-   "cluster": "iat_in_fuelling",
-   "decoded_name": "battery_factor_68F0"
   },
   {
    "address": "0xFFFF7AE2",
@@ -24633,6 +24593,266 @@
    "item": 154,
    "cluster": "idle_air_term_8b60",
    "decoded_name": "accel_released_count"
+  },
+  {
+   "address": "0x02527A",
+   "kind": "function",
+   "name": "sai_model_startup",
+   "comment": "Secondary-air pump model start-up values: [68E4] := 412.0, byte [68EE] := 1.",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_model_startup"
+  },
+  {
+   "address": "0x02528A",
+   "kind": "function",
+   "name": "sai_pump_factors",
+   "comment": "[68F0] = 0x0AAECC(battery), [68F4] = 0x0AAEE0(IAT), [68F8] = 0x0AAEF4([2200]) = [2200]/760; then 0x0252D4, 0x02538C, 0x025660, 0x025818. Secondary-air pump model, not a fuel term (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_pump_factors"
+  },
+  {
+   "address": "0x0252D4",
+   "kind": "function",
+   "name": "sai_cut_recent_flag",
+   "comment": "Countdown [6906] (32 on a fuel cut [7C68]); sticky byte [68EF] := 1 when [8E68] = 1 and a cut is on or ended within 32 passes (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_cut_recent_flag"
+  },
+  {
+   "address": "0x02538C",
+   "kind": "function",
+   "name": "sai_pressure_rise_learn",
+   "comment": "Learns kept [224C] = clamp(mean of 16 samples of ([6568] - [2200]) / ([68F0] [68F4] [68F8]), 0, 240) while [8E7E] = 0, [8E46] = 1, [8E68] = 1, after 62 / 15 settling passes; sets [225C] = 1 and [68EC] / [68ED] (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_pressure_rise_learn"
+  },
+  {
+   "address": "0x025660",
+   "kind": "function",
+   "name": "sai_flow_model",
+   "comment": "With the secondary-air sequencer on ([8E7E] = 1, no code): [68D0] = [224C] x factors - [6574], flow [68D4] = lag of 0x0AAF08([68D0]), mass flow [68D8] = [68D4] x density 0x0AB088([2200], IAT) / 60, total [2254]; else [68D0] = [68D4] = [68D8] = 0. [68E4] = expected rise or 412 (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_flow_model"
+  },
+  {
+   "address": "0x025818",
+   "kind": "function",
+   "name": "sai_learned_rise_check",
+   "comment": "Byte [68EE] := 0 when [225C] = 1 and the learned rise [224C] > 140 (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_learned_rise_check"
+  },
+  {
+   "address": "0x059FB4",
+   "kind": "function",
+   "name": "sai_request_8E64",
+   "comment": "[8E64] = battery >= 10.9 V (hyst. 8.9) and no secondary-air code and ([8E7D]: [68E4] <= 60 while [8E46] = 1, sticky; or [8E46] on >= 10 passes). Only reader of [68E4] (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_request_8E64"
+  },
+  {
+   "address": "0x021E96",
+   "kind": "function",
+   "name": "copy_pressure_4108",
+   "comment": "Copies [4108] (a pressure in mmHg; scan-tool id 0x108 sends it / 7.5006 as kPa) into [6578], [6570], [6568] and others (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "copy_pressure_4108"
+  },
+  {
+   "address": "0xFFFF68F0",
+   "kind": "ram",
+   "name": "sai_battery_factor_68F0",
+   "comment": "Secondary-air pump model: 0x0AAECC(battery), 1.0 at 13.5 V (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_battery_factor_68F0"
+  },
+  {
+   "address": "0xFFFF68F4",
+   "kind": "ram",
+   "name": "sai_iat_factor_68F4",
+   "comment": "Secondary-air pump model: 0x0AAEE0(IAT), 1.114 at -40 C .. 0.829 at 110 C. Read only by 0x02538C / 0x025660; reaches fuel only through [68D8] while the pump runs (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_iat_factor_68F4"
+  },
+  {
+   "address": "0xFFFF68F8",
+   "kind": "ram",
+   "name": "sai_pressure_factor_68F8",
+   "comment": "Secondary-air pump model: 0x0AAEF4([2200]) = [2200] / 760 (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_pressure_factor_68F8"
+  },
+  {
+   "address": "0xFFFF68C8",
+   "kind": "ram",
+   "name": "sai_rise_sample_68C8",
+   "comment": "One normalised sample ([6568] - [2200]) / ([68F0] [68F4] [68F8]) (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_rise_sample_68C8"
+  },
+  {
+   "address": "0xFFFF68CC",
+   "kind": "ram",
+   "name": "sai_rise_sum_68CC",
+   "comment": "Sum of the normalised samples of 0x02538C (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_rise_sum_68CC"
+  },
+  {
+   "address": "0xFFFF224C",
+   "kind": "ram",
+   "name": "sai_learned_rise_224C",
+   "comment": "Kept: learned secondary-air pressure rise at 13.5 V / 20 C / 760 mmHg, 0..240 (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_learned_rise_224C"
+  },
+  {
+   "address": "0xFFFF225C",
+   "kind": "ram",
+   "name": "sai_learn_state_225C",
+   "comment": "Kept byte-pair (value, complement): 0 = no learn yet, 1 = learned (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_learn_state_225C"
+  },
+  {
+   "address": "0xFFFF2254",
+   "kind": "ram",
+   "name": "sai_air_total_2254",
+   "comment": "Kept: running total of [68D8] in a secondary-air run, 0..76800, zeroed on a rising edge of [8E49] (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_air_total_2254"
+  },
+  {
+   "address": "0xFFFF68D0",
+   "kind": "ram",
+   "name": "sai_expected_rise_on_68D0",
+   "comment": "[224C] x [68F0] [68F4] [68F8] - [6574] while the sequencer is on, else 0.0 (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_expected_rise_on_68D0"
+  },
+  {
+   "address": "0xFFFF68D4",
+   "kind": "ram",
+   "name": "sai_flow_68D4",
+   "comment": "Half-step lag of 0x0AAF08([68D0]); 0.0 when the sequencer is off (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_flow_68D4"
+  },
+  {
+   "address": "0xFFFF68D8",
+   "kind": "ram",
+   "name": "sai_air_mass_flow_68D8",
+   "comment": "[68D4] x air density [68FC] / 60; added to MAF in the closed-loop target (0x033186, 0x033460); 0.0 when the sequencer is off. Scan-tool ids 0x182/0x183, steps of 0.01 (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_air_mass_flow_68D8"
+  },
+  {
+   "address": "0xFFFF68DC",
+   "kind": "ram",
+   "name": "sai_rise_ratio_68DC",
+   "comment": "[224C] / 188.16, written only while the sequencer is on; axis of 0x0ACEB4 / 0x0ACEDC in 0x0340A0 (item 155). Was \"ram_coolant_alt\".",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_rise_ratio_68DC"
+  },
+  {
+   "address": "0xFFFF68E4",
+   "kind": "ram",
+   "name": "sai_expected_rise_68E4",
+   "comment": "Expected rise [224C] x factors - [6574] when [225C] = 1 and no code, else 412; read by 0x059FB4 (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_expected_rise_68E4"
+  },
+  {
+   "address": "0xFFFF68FC",
+   "kind": "ram",
+   "name": "sai_air_density_68FC",
+   "comment": "0x0AB088([2200], IAT): air density, 1.2048 at 760 mmHg / 20 C (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_air_density_68FC"
+  },
+  {
+   "address": "0xFFFF68EF",
+   "kind": "ram",
+   "name": "sai_cut_seen_68EF",
+   "comment": "Sticky byte from 0x0252D4: a fuel cut seen with [8E68] = 1; blocks re-learn of [224C] (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "sai_cut_seen_68EF"
+  },
+  {
+   "address": "0xFFFF6568",
+   "kind": "ram",
+   "name": "pressure_copy_6568",
+   "comment": "Copy of [4108] (0x021E96), mmHg; minuend of the secondary-air pressure rise (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "pressure_copy_6568"
+  },
+  {
+   "address": "0xFFFF4108",
+   "kind": "ram",
+   "name": "pressure_mmhg_4108",
+   "comment": "Pressure in mmHg (scan-tool id 0x108 = [4108] / 7.5006, kPa); not throttle position (item 155; adc_pipeline_trace.txt line 20 is contradicted).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "pressure_mmhg_4108"
+  },
+  {
+   "address": "0xFFFF2200",
+   "kind": "ram",
+   "name": "pressure_ref_2200",
+   "comment": "Kept pressure in mmHg: axis of 0x0AAEF4 and of the air-density table 0x0AB088; subtracted from [620C] in 0x05A066. Inferred atmospheric reference of the secondary-air system (item 155).",
+   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
+   "item": 155,
+   "cluster": "iat_factor_68f4",
+   "decoded_name": "pressure_ref_2200"
   }
  ]
 }

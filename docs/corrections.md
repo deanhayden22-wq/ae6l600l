@@ -8327,3 +8327,38 @@ about 35,000 emulated calls, three bins). Code `0x0549D4`..`0x054FC3`, its const
 Inferred, not proved: that it catches a sag such as a clutch let out at idle or an electrical load switched on. The SUM's
 air unit is still not established (item 142). Log `0xFFFF8B60` with `0xFFFF8B8C`, `0xFFFF6624` and byte `0xFFFF8BD3` at
 idle when switching on the A/C or headlights and near a stall.
+
+## 155. The IAT factor `[68F4]` is the air-density correction of the secondary-air pump model; it reaches fuel only through the secondary-air flow `[68D8]`, which is 0.0 whenever the secondary-air sequencer is off — **ANSWERS Batch 7 row 17 and item 149's "decode it next"; CORRECTS the `[4108]` "TPS / Throttle Position A" reading of `adc_pipeline_trace.txt` and the labels at `0x02528A`, `0xFFFF68DC` (`ram_coolant_alt`), `0xFFFF68C8` / `0xFFFF68EF` (`gbr_adc_*`); 2026-12-28; SINGLE READER**
+
+`iat_factor_68f4_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_iat_factor_68f4.py` (19 checks PASS, 47,218
+emulated calls, three bins, negative control). Code `0x02527A`..`0x025837` and `0x059FB4`..`0x05A067`, its constants and
+the records `0x0AAECC` `0x0AAEE0` `0x0AAEF4` `0x0AAF08` `0x0AB088` are identical in stock, 20.19c and 20.19e; none is defined.
+
+* **The writer** `0x02528A` (task `0x049CF0`) computes three factors side by side: `[68F0]` = `0x0AAECC`(battery), 1.0 at
+  13.5 V; `[68F4]` = `0x0AAEE0`(IAT), 1.114 at −40 °C .. 1.000 at 20 °C .. 0.829 at 110 °C; `[68F8]` = `0x0AAEF4`(`[2200]`),
+  exactly `[2200]` / 760. `[2200]` is a kept pressure in mmHg (the pressure axis of the air-density table below,
+  subtracted from manifold pressure in `0x05A066`); no writer found.
+* **Readers: only its own group.** The factors are read at offsets below the bases `0xFFFF6904` / `0xFFFF6908`, which is why
+  item 149 found none; 28 other functions load a base near them and reach only their own cells (emulated S1). Nothing in
+  timing or boost reads them.
+* **It is the secondary-air pump model** (the region's sequencer `0x05A498` and its P0410..P2444 "SECONDARY AIR" records,
+  `special_exit_gate_trace.txt`). `0x02538C` learns kept `[224C]` = mean of 16 samples of (`[6568]` − `[2200]`) /
+  (`[68F0]` `[68F4]` `[68F8]`), 0..240, after 62 (first learn) or 15 settling passes, while `[8E7E]` = 0, `[8E46]` = 1,
+  `[8E68]` = 1: a pressure rise normalised to 13.5 V, 20 °C, 760 mmHg. `[6568]` is a copy of `[4108]` (`0x021E96`), which
+  scan-tool id 0x108 sends as `[4108]` / 7.5006 (mmHg → kPa), so `[4108]` is a pressure, **not** throttle position.
+  With the sequencer on (`[8E7E]` = 1, no code), `0x025660` re-applies the factors: `[68D0]` = `[224C]` × factors − `[6574]`,
+  a flow from `0x0AAF08`, half-step lagged into `[68D4]`, and `[68D8]` = `[68D4]` × `0x0AB088`(`[2200]`, IAT) / 60 —
+  that table is 1.2048 at 760 mmHg / 20 °C, the density of air in kg/m³. Otherwise `[68D0]` = `[68D4]` = `[68D8]` = 0.0.
+  `[68E4]` (expected rise, else 412) is read only by `0x059FB4`, a run gate of the sequencer (`[68E4]` ≤ 60, battery ≥ 10.9 V).
+* **Fuel:** the closed-loop target adds `[68D8]` to MAF (`0x033186`: (`[63C4]` + `[68D8]`) / `[63C4]`; `0x033460`) — the
+  pump's air in the exhaust. So the IAT factor moves fuel only while the secondary-air sequencer runs, after a cold start
+  (item 111). **Warm it is 0.0 and the ratio is 1: this is not the light-load lean tilt** (`docs/open-issues.md` item 5);
+  with item 149, no fuel term scales with IAT on a warm engine.
+* Renamed: `0x02528A` (was `battery_iat_factors_68F0`), `0x059FB4`, `[68F0]`, `[68F4]`; retired `ram_coolant_alt`
+  (`[68DC]` = `[224C]` / 188.16, the axis of `0x0340A0`'s SPECIAL-exit term, item 108), `gbr_adc_68C8`, `gbr_adc_68EF`.
+
+Inferred, not proved: that `[2200]` is an atmospheric reference and `[4108]` a secondary-air pressure sensor (both are
+pressures in mmHg by their use); that this car has a working pump. Not established: what `[6574]`, `[8E49]`, `[8E68]`,
+`[8E69]` are; the unit of `0x0AAF08`'s output; writers of `[2200]` and `[6574]`; the readers of `[68EC]` / `[68ED]` /
+`[68EE]` (`0x059DB4`, `0x05A26E`, `0x05A3F6`, `0x05D7B6`). Log byte `0xFFFF8E7E`, `0xFFFF68D8` (also scan-tool ids
+0x182 / 0x183), `0xFFFF6568` and `0xFFFF2200` from a cold key-on; warm, `[8E7E]` and `[68D8]` should stay 0.

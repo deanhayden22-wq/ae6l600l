@@ -320,6 +320,9 @@ its status. Two worth carrying in your head:
   The misfire monitor's 400-pass count `[9FA8]` does nothing outside it: all five readers test only `< 65535` (item 143); the signals
   `0x0764EE` writes are differences of successive crank-window values (±3999 = off if those are rpm; log `[4330]`).
   The tip-in override ends by itself early in each run (item 129) — open-holes #15 is now only a log.
+- **The IAT factor `[68F4]` is the secondary-air pump model's air-density term** (item 155), not a fuel term: it reaches fuel only as
+  pump air flow `[68D8]` added to MAF, 0.0 unless the secondary-air sequencer `[8E7E]` runs (cold start). No warm fuel term scales with
+  IAT (items 149, 155). `[4108]` is a pressure in mmHg (scan-tool id 0x108), not throttle position.
 - **`0xFFFF7A44` HAS a writer** (`0x0371E6`, through a pointer argument; item 120) — item 114 said
   it had none. **A writer search that finds nothing is a lower bound; never conclude a cell is
   constant from it.**
