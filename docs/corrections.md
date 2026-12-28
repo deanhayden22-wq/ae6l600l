@@ -8403,3 +8403,33 @@ slots 18/19 set it up. Not established: the step-edge angle from TDC, the chip's
 of `[414D]` does, and which cylinder each slot is. Log bytes `0xFFFF81D0`..`81D3`, `0xFFFF81B6`..`81B9` and
 `0xFFFF81AC`, f32 `0xFFFF4304` and `0xFFFF8138`, and `0xFFFF81BA`, through a repeat of the 3151 rpm × 1.49 roll-on. A
 flag on the first event after `[81D0+c]` or `[81B6+c]` changed points at the gain switch.
+
+## 157. The rest of the knock task is dead with this calibration: the probe mode `[822D]` is 0 on every call, and `[8226]` `[8238]` `[821C]` `[8218]` `[8254]` reach nothing but the switched-off probe — **ANSWERS Batch 9 row 19 and item 147's open points (`0x044E04` past its final store, `0x04530A`, the writers of `[8226]` / `[8238]` / `[821C]` / `[8218]` / `[8254]`); 2026-12-28; SINGLE READER**
+
+`knock_task_leftovers_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_knock_task_leftovers.py` (11 checks PASS,
+41,944 emulated calls, three bins, positive controls on mutated copies). The code `0x044E04`..`0x045097`,
+`0x04530A`..`0x045353`, `0x045572`..`0x0455E5`, `0x045670`..`0x0456DF`, the bytes `0x0D299B`..`A6` and the floats it
+compares with are identical in stock, 20.19c and 20.19e; none is defined.
+
+* **`0x044E04` (mode select).** It keeps `[824E]` (coolant below −40 °C, cleared from −39) and `[8251]`
+  (atmospheric pressure below 900, cleared from 902) and counts FLKC cells below 0 and, in a band of the grid, below −20.
+  It then stores the probe mode `[822D]` = 0 / 95 / 98 / 10. **With master byte `0x0D299B` = 0, `[822D]` = 0 on every
+  call.** Switched on, it would still give only 0 or 95, because `0x0D299D` = 0 makes the "count ≥ limit" test true for
+  every byte. Modes 10 and 98, the only ones FBKC (`0x04438C` at `0x0445E2`) and `0x0448F4` treat differently, are
+  unreachable in all three bins.
+* **`0x04530A`.** Pedal figure `[8584]` ≥ 85 sets u16 `[8226]` = 0xFFFF and `[820C]` = rpm. Below 85 the count restarts at
+  0 and climbs to 0xFFFE (`0x044326` sets 0xFFFE at a stop). Read only on the mode-10 paths of `0x0450AE` / `0x045354`.
+* **`0x045572` (task `0x04907C`).** `[8252]` = IAT ≥ 38 °C (cleared below 35), `[8238]` = `[8252]`, and `[8218]` ramps by
+  `0x0D2E98` = **0.0**, so it stays 0.0. `[8238]` does follow IAT, but its readers (`0x0445FE`, `0x0450AE`) run only in mode 10.
+* **`[821C]`.** `0x044326` sets 1.0 at an engine stop. `0x045670` adds `[8220]` (0.0 unless mode 10/98) while `[822C]` ≥
+  `[8232]`, so it stays 1.0. It is read only behind `0x0D299B` and in `[8200]`, whose other factors are 0.0 (item 147).
+* **`[8254]`.** Written at the end of `0x04438C` (0 or 1 by path), read only by `0x044834` inside its empty window. Dead.
+* Differential check: 8,640 runs of `0x04438C`, `0x0448F4`, `0x045970`, `0x0450AE`, `0x045354` and `0x044834` write
+  identical bytes whatever these nine cells hold, with `[822D]` 0 or 95. With `0x0D299B` = 1 and `[822D]` = 10 the
+  same test finds dependence. **None of these can move FBKC, `[8234]`, the knock-advance term or timing.**
+* Named 4 functions and 12 cells (cluster `knock_task_leftovers`). Retired five contradicted names: `0x044E04`
+  `task08_knock_window`, `0x04530A` `task05_knock_det`, `0x045670` `task03_knock_thresh`, `0xFFFF8218`
+  `knock_det_workspace_ext` and `0xFFFF821C` `knock_thresh_calc` (none is a window, a detector or a threshold).
+
+Not established: what `0x02F8FE` / `0x058524` report, what `[822E]`/`[822F]`/`[8230]` count, and what `[8584]` is
+beyond a pedal-derived value. None of it matters while `0x0D299B` = 0 and `0x0D299D` = 0.

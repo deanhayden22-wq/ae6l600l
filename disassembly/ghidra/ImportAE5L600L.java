@@ -225,16 +225,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "0xFFFF6364). Seven instructions, rts at 0x0450AA. No KNOCK_FLAG, MAF, GBR or calibration read. "
             + "One of the jsr targets in the task straight-line run (item 84). Was task02_knock_window; that "
             + "description belonged to the function starting 0x0450AE. corrections.md item 96.");
-        count += labelComment(0x00045670, "task03_knock_thresh",
-            "[TRACED] Task [3] Knock threshold config. Feedback Corr Min Load (0xD2DA4), sets GBR");
         // Knock Detection
-        count += labelComment(0x0004530A, "task05_knock_det",
-            "[TRACED] Task [5] Knock detection. KNOCK_FLAG+MAF+IAM, sets GBR");
-        count += labelComment(0x00044E04, "task08_knock_window",
-            "[TRACED] Task [8] Knock window setup. Gates on check_transient_knock_inhibit (0x2F8FE). "
-            + "Loads RPM/IAM/FFFF6898. Iterates 35 flkc_fg_var entries vs KnockWindow_FLKC_Cell_Threshold "
-            + "(0xD2E34) with uint8_add_sat. Iterates 6 knock history slots vs 0xD2E3C/40/44/48. "
-            + "GBR=FFFF8210. Cal 0xD2E1C/20/2C/34/3C/40/44/48, threshold 0xD299C.");
         // Tasks 11/12 already labeled above
         // Rough Correction
         count += labelComment(0x00045A3E, "task13_rough_corr",
@@ -6660,10 +6651,6 @@ public class ImportAE5L600L extends GhidraScript {
         // --- knock detection ---
 
         // --- FLKC state ---
-        count += labelComment(0xFFFF8218L, "knock_det_workspace_ext",
-            "[TRACED] Knock detection workspace extension.");
-        count += labelComment(0xFFFF821CL, "knock_thresh_calc",
-            "[TRACED] Task03 knock threshold calculation workspace.");
 
         // --- idle control ---
         count += labelComment(0xFFFF8330L, "gbr_idle_8330",
@@ -11145,18 +11132,34 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00044DB0L, "load_lag_and_delta",
             "[DECODED] [81F4] = lag([63F8], k=0.03125, snap 2^-14); [81F8] = [63F8] - [81F4]. Trace: "
             + "fn_0448F4_trace.txt (corrections item 114).");
+        count += labelComment(0x00044E04L, "knock_probe_mode_select",
+            "[TRACED] knock task: hysteresis bytes [824E] coolant / [8251] baro, FLKC cell counts, probe "
+            + "mode [822D]; 0 on every call while 0x0D299B = 0, never 10/98 while 0x0D299D = 0. (item 157) "
+            + "Trace: knock_task_leftovers_trace.txt (corrections item 157).");
         count += labelComment(0x000450AEL, "knock_probe_ramp_8214",
             "[TRACED] 0..1 ramp [8214]: up by 0x0D2E6C after 255 knock-free passes in mode [822D]==10, down "
             + "on knock or in any other mode; all steps 0.0 and [822D]=0, so [8214]=0.0 always as shipped. "
             + "Trace: knock_response_inputs_trace.txt (corrections item 147).");
+        count += labelComment(0x0004530AL, "knock_probe_pedal_counter",
+            "[TRACED] knock task: [8584] >= 85 -> u16 [8226] = 0xFFFF, [820C] = rpm; else [8226] restarts at "
+            + "0 and counts to 0xFFFE. Read only by mode-10 probe paths. (item 157) Trace: "
+            + "knock_task_leftovers_trace.txt (corrections item 157).");
         count += labelComment(0x00045354L, "knock_probe_ramp_8208",
             "[TRACED] [8204]=lookup(0x0AE648, IAT, atm) (all 0); ramp [8208] up in mode [822D]==98, else "
             + "down by 0x0D2E80 (=0.0); [8200]=[8208]*[8204]*[821C]=0.0 as shipped. Trace: "
             + "knock_response_inputs_trace.txt (corrections item 147).");
+        count += labelComment(0x00045572L, "knock_probe_iat_ramp",
+            "[TRACED] task 0x04907C: [8252] IAT >= 38 C (cleared below 35), [8238] = [8252], [8218] ramp by "
+            + "0x0D2E98 = 0.0 (stays 0). (item 157) Trace: knock_task_leftovers_trace.txt (corrections item "
+            + "157).");
         count += labelComment(0x000455E6L, "knock_probe_holdoff_8236",
             "[TRACED] Writes [824F] (rpm >=1050 / <1000 hyst), [8250] (>=7200 / <7000) and hold-off byte "
             + "[8236]=0 iff [85D7]!=1, [824F]==1, [8250]!=1, -0.1<=[81F8]<1.0, [822C]>=13. Inert as shipped "
             + "(0x0D299B=0). Trace: knock_response_inputs_trace.txt (corrections item 147).");
+        count += labelComment(0x00045670L, "knock_probe_ramp_821C",
+            "[TRACED] knock task: mode 10/98 load [8232]/[8220]; [821C] = min([821C] + [8220], 1) if [822C] "
+            + ">= [8232] else 0; stays 1.0 in mode 0. (item 157) Trace: knock_task_leftovers_trace.txt "
+            + "(corrections item 157).");
         count += labelComment(0x000457D2L, "rpm_hyst_824D",
             "[DECODED] byte [824D] := 1 if 1500.0 > fr4; := 0 if not (1600.0 > fr4), NaN included; otherwise "
             + "unchanged. The limits are 0x0D2F6C / 0x0D2F70. Trace: fn_0448F4_trace.txt (corrections item "
@@ -12044,6 +12047,11 @@ public class ImportAE5L600L extends GhidraScript {
             + "= f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff8d4c F=0xbe5a8 OFF=@05E0D4:-100 "
             + "(C2C80000) SC=@05E0D8:0.78125 (3F480000). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
+        return count;
+    }
+
+    private int decodedLabels4() {
+        int count = 0;
         count += labelComment(0x0005E01AL, "f2u8_6598",
             "[TRACED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF6598 C=0.07999999821186066 (0x3DA3D70A @ 0x05E0E0). Shape-matched and "
@@ -12059,11 +12067,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0005E18AL, "get_u8_rec_20CC",
             "[DECODED] r0 = clamp(trunc(f32[20CC] + 0.5), 0, 255); its address is the long at ROM 0x064664. "
             + "Trace: fns_01AF24_01991A_trace.txt (corrections item 125).");
-        return count;
-    }
-
-    private int decodedLabels4() {
-        int count = 0;
         count += labelComment(0x0005E1CAL, "f2u8_5EC0",
             "[TRACED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF5EC0 C=0.7999999523162842 (0x3F4CCCCC @ 0x05E3AC). Shape-matched and "
@@ -13133,6 +13136,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x07FFC6. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
+        return count;
+    }
+
+    private int decodedLabels5() {
+        int count = 0;
         count += labelComment(0x00080538L, "chain4_08054A_08070E",
             "[TRACED] Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x08054A "
             + "B=0x0806AC C=0x0806BC D=0x08070E. Shape-matched and emulated per member. Trace: "
@@ -13149,11 +13157,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0818B0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
-        return count;
-    }
-
-    private int decodedLabels5() {
-        int count = 0;
         count += labelComment(0x00080C58L, "thunk_to_080E44",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x080E44. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
@@ -14237,6 +14240,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Kept pair: 0x01FE by 0x05AAB2 and by arm 5 of 0x05AB44 (fall of [8CAD], state != 0); "
             + "0x00FF by arm 4 ([65A9]==1, arms 1..3 not taken). Gates 0x01EBE0. Trace: tipin_gate_trace.txt "
             + "(corrections item 125).");
+        return count;
+    }
+
+    private int decodedLabels6() {
+        int count = 0;
         count += labelComment(0xFFFF3694L, "cnt_3694",
             "[TRACED] High byte of word 3694/3695: counter incremented on qualifying warm starts, compared "
             + "with LIM 0xFFFF8EEE by 0x05CB1C. Trace: revlim_freeze_gate_trace.txt (corrections item 111).");
@@ -14252,11 +14260,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "word==0x4055 at its entry with [8EDC]==0. 0x05D070 writes 0x4055 (caller 0x098FE4), 0x05D032 "
             + "writes 0xAA55. 0x04793C accepts 0x4055 or 0xAA55. Trace: afl_learning_trace.txt (corrections "
             + "item 114).");
-        return count;
-    }
-
-    private int decodedLabels6() {
-        int count = 0;
         count += labelComment(0xFFFF36F4L, "dtc_mode_36F4",
             "[TRACED] Kept word v:~v: 0 normal; 0xA5 while SSM setting 0x0E8 is 0xA5; 0xFF if byte [65AD]==1 "
             + "when the engine first ran. 0xFF/0xA5 stop 0x08DBC0 and the DTC set/clear 0x09ED90/0x09EDEC. "
@@ -15218,6 +15221,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7AF8L, "fn382C2_ofs",
             "[TRACED] f32 subtrahend of DIFF. Only writer found: 0x03817C at 0x03828E ([895C] - K364, only "
             + "when EN==1). Trace: fn_0382C2_trace.txt (corrections item 108).");
+        return count;
+    }
+
+    private int decodedLabels7() {
+        int count = 0;
         count += labelComment(0xFFFF7AFCL, "fn382C2_lo",
             "[TRACED] f32 lower clamp bound = tbl_AC6AC(8*[67EC]) * tbl_AC6C0([6350]), written at 0x038762 "
             + "when EN==1 and not FORCE0 Trace: fn_0382C2_trace.txt (corrections item 108).");
@@ -15230,11 +15238,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7B14L, "fn382C2_acc_a",
             "[TRACED] f32 accumulator A: seeded min(X_OUT,0); negated-strict windup; zeroed when EN!=1 or by "
             + "the K370/[647D] gate Trace: fn_0382C2_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels7() {
-        int count = 0;
         count += labelComment(0xFFFF7B24L, "fn382C2_acc_b",
             "[TRACED] f32 accumulator B: seeded max(X_OUT,0); windup set = max(cand,0); zeroed when EN!=1 "
             + "Trace: fn_0382C2_trace.txt (corrections item 108).");
@@ -15738,10 +15741,26 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8208L, "knock_probe_ramp_8208",
             "[UNVERIFIED] f32 0..1 ramp of 0x045354 (mode [822D]==98 up, else down); 0.0 as shipped. Trace: "
             + "knock_response_inputs_trace.txt (corrections item 147).");
+        count += labelComment(0xFFFF820CL, "knock_probe_pedal_rpm",
+            "[UNVERIFIED] f32: rpm when [8584] last >= 85 (0x04530A). Probe input only. (item 157) Trace: "
+            + "knock_task_leftovers_trace.txt (corrections item 157).");
         count += labelComment(0xFFFF8214L, "knock_probe_weight",
             "[TRACED] f32 0..1 ramp written only by 0x0450AE; 0.0 on every pass as shipped (0x0D299B=0, steps "
             + "0.0). Read by G17 of 0x0448F4 and 0x045970 (0x0D299B!=0 only). Trace: "
             + "knock_response_inputs_trace.txt (corrections item 147).");
+        count += labelComment(0xFFFF8218L, "knock_probe_iat_ramp_val",
+            "[TRACED] f32: 0..1 ramp by 0x0D2E98 = 0.0, stays 0.0; read only by 0x045970 behind 0x0D299B. "
+            + "(item 157) Trace: knock_task_leftovers_trace.txt (corrections item 157).");
+        count += labelComment(0xFFFF821CL, "knock_probe_ramp_factor",
+            "[TRACED] f32: 1.0 from 0x044326 at a stop; 0x045670 ramp; factor of [8200] (= 0) and 0x045970 "
+            + "behind 0x0D299B. (item 157) Trace: knock_task_leftovers_trace.txt (corrections item 157).");
+        count += labelComment(0xFFFF8220L, "knock_probe_ramp_step",
+            "[UNVERIFIED] f32: ramp step of [821C], 0x0D2EB4/0x0D2EB8 = 0.0 in mode 10/98, else reset 0. (item "
+            + "157) Trace: knock_task_leftovers_trace.txt (corrections item 157).");
+        count += labelComment(0xFFFF8226L, "knock_probe_pedal_count",
+            "[TRACED] u16: 0xFFFF while [8584] >= 85, else passes since (to 0xFFFE); 0xFFFE at a stop. "
+            + "Mode-10 probe input only. (item 157) Trace: knock_task_leftovers_trace.txt (corrections item "
+            + "157).");
         count += labelComment(0xFFFF822AL, "knock_probe_count_822A",
             "[TRACED] byte counter of 0x044834 (window empty as shipped, so 0); read by 0x045BBC (gated off). "
             + "Trace: knock_response_inputs_trace.txt (corrections item 147).");
@@ -15751,6 +15770,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF822CL, "cnt_since_79C8",
             "[TRACED] 0x044CEA: 0 when [79C8] == 1, else +1 (saturating 255). 0x044300 sets it to 255 at "
             + "init. Trace: fn_0448F4_trace.txt (corrections item 114).");
+        count += labelComment(0xFFFF822DL, "knock_probe_mode",
+            "[TRACED] u8: probe mode 0/95/98/10 from 0x044E04; 0 on every call as shipped (0x0D299B = 0). "
+            + "FBKC 0x04438C and 0x0448F4 branch only on 10. (item 157) Trace: knock_task_leftovers_trace.txt "
+            + "(corrections item 157).");
+        count += labelComment(0xFFFF8232L, "knock_probe_ramp_gate",
+            "[TRACED] u8: [822C] threshold for the [821C] ramp, 0x0D29A3/0x0D29A4 = 255 in mode 10/98. (item "
+            + "157) Trace: knock_task_leftovers_trace.txt (corrections item 157).");
         count += labelComment(0xFFFF8234L, "fbkc_step_enable",
             "[TRACED] Written only by 0x0448F4 at 0x044CCA (0 or 1). 0x04438C needs it == 1 for blocks "
             + "A/B/C/main. 0x02487C packs it into bit 6 of [6893]. Trace: fn_0448F4_trace.txt (corrections item "
@@ -15761,6 +15787,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8236L, "knock_probe_holdoff",
             "[TRACED] byte, 0x0455E6: 0 lets the 0x0450AE / 0x045354 ramps move; read only by those two. "
             + "Trace: knock_response_inputs_trace.txt (corrections item 147).");
+        count += labelComment(0xFFFF8238L, "knock_probe_hot_iat_copy",
+            "[TRACED] u8: = [8252] while running (0x045572); read only on mode-10 paths (0x0445FE, 0x0450AE). "
+            + "(item 157) Trace: knock_task_leftovers_trace.txt (corrections item 157).");
         count += labelComment(0xFFFF823CL, "fbkc_prev_pass",
             "[UNVERIFIED] f32, 0x044834: FBKC [81F0] copied every call; read next call as "
             + "out([823C],0,0.3515625). Trace: knock_response_inputs_trace.txt (corrections item 147).");
@@ -15782,15 +15811,28 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF824DL, "rpm_below_fine_lo_hyst",
             "[TRACED] 0x0457D2: 1 when RPM < 1500, 0 when RPM >= 1600, held in between. Trace: "
             + "fn_0448F4_trace.txt (corrections item 114).");
+        count += labelComment(0xFFFF824EL, "knock_probe_cold_ect",
+            "[TRACED] u8: 1 while coolant [6350] < -40, 0 from -39 (0x044E04 only). (item 157) Trace: "
+            + "knock_task_leftovers_trace.txt (corrections item 157).");
         count += labelComment(0xFFFF824FL, "rpm_above_1050_hyst",
             "[TRACED] byte, 0x0455E6: 1 at rpm >= 1050, 0 below 1000, kept between. Trace: "
             + "knock_response_inputs_trace.txt (corrections item 147).");
         count += labelComment(0xFFFF8250L, "rpm_above_7200_hyst",
             "[TRACED] byte, 0x0455E6: 1 at rpm >= 7200, 0 below 7000, kept between. Trace: "
             + "knock_response_inputs_trace.txt (corrections item 147).");
+        count += labelComment(0xFFFF8251L, "knock_probe_low_baro",
+            "[TRACED] u8: 1 while atmospheric pressure [6898] < 900, 0 from 902 (0x044E04 only). (item 157) "
+            + "Trace: knock_task_leftovers_trace.txt (corrections item 157).");
+        count += labelComment(0xFFFF8252L, "knock_probe_hot_iat",
+            "[TRACED] u8: 1 from IAT 38 C, 0 below 35 (0x045572). (item 157) Trace: "
+            + "knock_task_leftovers_trace.txt (corrections item 157).");
         count += labelComment(0xFFFF8253L, "v79A8_ge_10000",
             "[TRACED] 0x0457F4: written every call as shipped. Only reader is the 0x0448F4 tail, which is "
             + "dead (0x0D299A = 0). Trace: fn_0448F4_trace.txt (corrections item 114).");
+        count += labelComment(0xFFFF8254L, "fbkc_path_flag",
+            "[TRACED] u8: written at the end of 0x04438C (0 on the 0x044422 path, 1 on 0x04452C/0x044736); "
+            + "read only by 0x044834 in its empty window. (item 157) Trace: knock_task_leftovers_trace.txt "
+            + "(corrections item 157).");
         count += labelComment(0xFFFF8258L, "kc_adv_max_blended_8258",
             "[TRACED] 0x045970: (1-[90A8]) T(KC Advance Max Cruise) + [90A8] T(Non-Cruise). Overwritten every "
             + "call. Trace: fn_0448F4_trace.txt (corrections item 114).");
@@ -16138,6 +16180,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9117L, "cruise_maf_ok_9117",
             "[TRACED] Byte hysteresis: MAF < 45 g/s sets, >= 50 clears. Trace: "
             + "cruise_map_switch_gates_trace.txt (corrections item 151).");
+        return count;
+    }
+
+    private int decodedLabels8() {
+        int count = 0;
         count += labelComment(0xFFFF9128L, "cam_duty_window_latched",
             "[TRACED] u8: 1 = duty outside 18 .. 56 % for 438 passes; target 0 and valve pulses for 92 "
             + "passes, then cleared by 0x0616E4. No DTC. Trace: avcs_monitors_trace.txt (corrections item 140).");
@@ -16188,11 +16235,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9248L, "cam_target_ch1_f32",
             "[TRACED] f32 intake cam advance target, deg, channel 1 (same value as [9244]). Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
-        return count;
-    }
-
-    private int decodedLabels8() {
-        int count = 0;
         count += labelComment(0xFFFF9288L, "cam_hold_duty_ch0_f32",
             "[TRACED] f32 %, learned hold duty, clamped 24.4 .. 52.8. Writer 0x062F08. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");

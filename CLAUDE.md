@@ -327,6 +327,9 @@ its status. Two worth carrying in your head:
   `0x043B7C` auto-ranges each cylinder's gain from its own threshold headroom (`[81D0+c]` g, `[81B6+c]` 55 in range 2), with
   no hysteresis, and the detector undoes it as 32 × g. No ROM path adds signal, so a false flag needs a chip gain-step
   error at a switch or real noise in the window. Log `0xFFFF81D0`..`81D3` and `0xFFFF81B6`..`81B9` with `0xFFFF81BA`.
+- **The rest of the knock task is dead as shipped** (item 157): the probe mode `[822D]` (`0x044E04`) is 0 on every call because
+  `0x0D299B` = 0, and only 0 or 95 even with it set (`0x0D299D` = 0). `[8226]` `[8238]` `[821C]` `[8218]` `[8254]` reach only
+  mode-10 or `0x0D299B` paths; none moves FBKC, `[8234]` or timing.
 - **`0xFFFF7A44` HAS a writer** (`0x0371E6`, through a pointer argument; item 120) — item 114 said
   it had none. **A writer search that finds nothing is a lower bound; never conclude a cell is
   constant from it.**

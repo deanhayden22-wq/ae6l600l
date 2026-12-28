@@ -363,9 +363,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00044834L, "task14_knock_thresh_lu");
         n += drop(0x000448F4L, "task10_knock_config");
         n += drop(0x00044DB0L, "load_lag_filter_and_delta");
+        n += drop(0x00044E04L, "task08_knock_window");
         n += drop(0x000450AEL, "task07_knock_det");
+        n += drop(0x0004530AL, "task05_knock_det");
         n += drop(0x00045354L, "task06_knock_det");
         n += drop(0x000455E6L, "task04_knock_thresh");
+        n += drop(0x00045670L, "task03_knock_thresh");
         n += drop(0x00045970L, "task01_knock_timing_fb");
         n += drop(0x00045BBCL, "task16_flkc_pre");
         n += drop(0x00045E96L, "task19_flkc_post");
@@ -609,6 +612,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8144L, "knock_dev_increment");
         n += drop(0xFFFF81ECL, "fbkc_timing_term");
         n += drop(0xFFFF81F8L, "knock_thresh_config");
+        n += drop(0xFFFF8218L, "knock_det_workspace_ext");
+        n += drop(0xFFFF821CL, "knock_thresh_calc");
         n += drop(0xFFFF8258L, "flkc_fg_limit_FR15");
         n += drop(0xFFFF8258L, "flkc_retard");
         n += drop(0xFFFF8258L, "knock_metric_accum");
@@ -687,7 +692,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 623 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 628 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

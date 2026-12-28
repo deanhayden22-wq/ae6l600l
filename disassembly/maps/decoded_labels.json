@@ -25163,6 +25163,166 @@
    "item": 156,
    "cluster": "knock_acquisition",
    "decoded_name": "knock_range_hi"
+  },
+  {
+   "address": "0x044E04",
+   "kind": "function",
+   "name": "knock_probe_mode_select",
+   "comment": "knock task: hysteresis bytes [824E] coolant / [8251] baro, FLKC cell counts, probe mode [822D]; 0 on every call while 0x0D299B = 0, never 10/98 while 0x0D299D = 0. (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_mode_select"
+  },
+  {
+   "address": "0x04530A",
+   "kind": "function",
+   "name": "knock_probe_pedal_counter",
+   "comment": "knock task: [8584] >= 85 -> u16 [8226] = 0xFFFF, [820C] = rpm; else [8226] restarts at 0 and counts to 0xFFFE. Read only by mode-10 probe paths. (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_pedal_counter"
+  },
+  {
+   "address": "0x045572",
+   "kind": "function",
+   "name": "knock_probe_iat_ramp",
+   "comment": "task 0x04907C: [8252] IAT >= 38 C (cleared below 35), [8238] = [8252], [8218] ramp by 0x0D2E98 = 0.0 (stays 0). (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_iat_ramp"
+  },
+  {
+   "address": "0x045670",
+   "kind": "function",
+   "name": "knock_probe_ramp_821C",
+   "comment": "knock task: mode 10/98 load [8232]/[8220]; [821C] = min([821C] + [8220], 1) if [822C] >= [8232] else 0; stays 1.0 in mode 0. (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_ramp_821C"
+  },
+  {
+   "address": "0xFFFF822D",
+   "kind": "ram",
+   "name": "knock_probe_mode",
+   "comment": "u8: probe mode 0/95/98/10 from 0x044E04; 0 on every call as shipped (0x0D299B = 0). FBKC 0x04438C and 0x0448F4 branch only on 10. (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_mode"
+  },
+  {
+   "address": "0xFFFF824E",
+   "kind": "ram",
+   "name": "knock_probe_cold_ect",
+   "comment": "u8: 1 while coolant [6350] < -40, 0 from -39 (0x044E04 only). (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_cold_ect"
+  },
+  {
+   "address": "0xFFFF8251",
+   "kind": "ram",
+   "name": "knock_probe_low_baro",
+   "comment": "u8: 1 while atmospheric pressure [6898] < 900, 0 from 902 (0x044E04 only). (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_low_baro"
+  },
+  {
+   "address": "0xFFFF8252",
+   "kind": "ram",
+   "name": "knock_probe_hot_iat",
+   "comment": "u8: 1 from IAT 38 C, 0 below 35 (0x045572). (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_hot_iat"
+  },
+  {
+   "address": "0xFFFF8226",
+   "kind": "ram",
+   "name": "knock_probe_pedal_count",
+   "comment": "u16: 0xFFFF while [8584] >= 85, else passes since (to 0xFFFE); 0xFFFE at a stop. Mode-10 probe input only. (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_pedal_count"
+  },
+  {
+   "address": "0xFFFF820C",
+   "kind": "ram",
+   "name": "knock_probe_pedal_rpm",
+   "comment": "f32: rpm when [8584] last >= 85 (0x04530A). Probe input only. (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_pedal_rpm"
+  },
+  {
+   "address": "0xFFFF8238",
+   "kind": "ram",
+   "name": "knock_probe_hot_iat_copy",
+   "comment": "u8: = [8252] while running (0x045572); read only on mode-10 paths (0x0445FE, 0x0450AE). (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_hot_iat_copy"
+  },
+  {
+   "address": "0xFFFF8218",
+   "kind": "ram",
+   "name": "knock_probe_iat_ramp_val",
+   "comment": "f32: 0..1 ramp by 0x0D2E98 = 0.0, stays 0.0; read only by 0x045970 behind 0x0D299B. (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_iat_ramp_val"
+  },
+  {
+   "address": "0xFFFF821C",
+   "kind": "ram",
+   "name": "knock_probe_ramp_factor",
+   "comment": "f32: 1.0 from 0x044326 at a stop; 0x045670 ramp; factor of [8200] (= 0) and 0x045970 behind 0x0D299B. (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_ramp_factor"
+  },
+  {
+   "address": "0xFFFF8220",
+   "kind": "ram",
+   "name": "knock_probe_ramp_step",
+   "comment": "f32: ramp step of [821C], 0x0D2EB4/0x0D2EB8 = 0.0 in mode 10/98, else reset 0. (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_ramp_step"
+  },
+  {
+   "address": "0xFFFF8232",
+   "kind": "ram",
+   "name": "knock_probe_ramp_gate",
+   "comment": "u8: [822C] threshold for the [821C] ramp, 0x0D29A3/0x0D29A4 = 255 in mode 10/98. (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "knock_probe_ramp_gate"
+  },
+  {
+   "address": "0xFFFF8254",
+   "kind": "ram",
+   "name": "fbkc_path_flag",
+   "comment": "u8: written at the end of 0x04438C (0 on the 0x044422 path, 1 on 0x04452C/0x044736); read only by 0x044834 in its empty window. (item 157)",
+   "trace": "disassembly/analysis/knock_task_leftovers_trace.txt",
+   "item": 157,
+   "cluster": "knock_task_leftovers",
+   "decoded_name": "fbkc_path_flag"
   }
  ]
 }

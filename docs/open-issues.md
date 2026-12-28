@@ -96,6 +96,8 @@ cannot have caused it; the step came through the live knock byte. Log `0xFFFF81B
 this rpm, and the gain is auto-ranged per cylinder without hysteresis. The ROM adds no signal of its own: either a chip gain
 step that is off at a range switch, or real noise in that window. Add `0xFFFF81D0`..`81D3` (gain index), `0xFFFF81B6`..`81B9`
 (range offset) and f32 `0xFFFF4304` (sample, V) to the log; a flag on the first event after a gain change points at the switch.)*
+*(2026-12-28, corrections item 157: the rest of the knock task (`0x044E04`, `0x04530A`, `0x045572`, `0x045670`) is dead as
+shipped -- the probe mode `[822D]` is 0 on every call -- so the knock byte, FBKC and FLKC are the only knock paths left to log.)*
 
 **3. A(IAT) rollback hot-side cost — two confirmed instances, both trivial so far.**
 The 20.19 global +1.41 rollback shows up as low-rpm light-load knock when hot:
