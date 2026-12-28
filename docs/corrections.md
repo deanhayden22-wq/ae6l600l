@@ -8362,3 +8362,44 @@ pressures in mmHg by their use); that this car has a working pump. Not establish
 `[8E69]` are; the unit of `0x0AAF08`'s output; writers of `[2200]` and `[6574]`; the readers of `[68EC]` / `[68ED]` /
 `[68EE]` (`0x059DB4`, `0x05A26E`, `0x05A3F6`, `0x05D7B6`). Log byte `0xFFFF8E7E`, `0xFFFF68D8` (also scan-tool ids
 0x182 / 0x183), `0xFFFF6568` and `0xFFFF2200` from a cold key-on; warm, `[8E7E]` and `[68D8]` should stay 0.
+
+## 156. One knock count is a factor 2^(1/32) of a single A/D read of the knock channel, gated over 35..50° that start 20° after the arm-step edge; the ECU auto-ranges each cylinder's gain from its own threshold headroom and undoes it in the log scale — **ANSWERS Batch 9 row 18 and item 148's open points (`0x00A914`, the writers of `[81D0+c]` / `[81B6+c]`); CORRECTS item 148's "second writer of `[81F4]` is `0x04438C`" and the label `charge_accumulator` at `0x00A878`; 2026-12-28; SINGLE READER**
+
+`knock_acquisition_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_knock_acquisition.py` (16 checks PASS, 6,934
+emulated calls, three bins, negative control; the timer / A/D registers are modelled in the script). The code
+`0x00A638`..`0x00ACF3`, `0x043750`..`0x043D67`, `0x058800`..`0x058A33`, `0x044326`..`0x04438B`, the calibration bytes it
+reads and the records `0x0AE26C` / `0x0AE278` / `0x0AE284` are identical in stock, 20.19c and 20.19e; none is defined.
+
+* **Schedule.** Task 5 (`0x00E486`) runs once per 30° crank step and calls `0x00A878`(step) before the detector
+  dispatch. Steps 0/6/12/18 arm the window of slot step/6 (`0x00A914`); steps 5/11/17/23 read it (`0x00AA4C`). The
+  detector for that slot runs at the next arm step.
+* **Window.** It starts at `[416C]` (the step edge) + `[4318]` × `[4158]`/180 and lasts `[4314]` × `[4158]`/180
+  counts of 4 MHz (`[4158]` = the last 180°, item 133). Both are programmed into the compare channel `0xFFFFF4C2` (1/16
+  rate), opened in mode 1 and closed in mode 2 by the interrupt `0x00A70E`. `[4318]` = 20° at every rpm and `[4314]` =
+  35° up to 4000 rpm, then 40/45/50° (`0x0AE26C` / `0x0AE278`, item 148), the same at every load.
+* **Sample.** At the window end, one A/D read (`0x004912`, data word `0xFFFFF840`): `[4304]` = 5 − 5 × A/D/65536 V,
+  so 0.0048828 V = one 10-bit code. The detector's `0x0AE284` makes it 32·log2(N), with N the codes below 5 V (0..320
+  counts), then S = that − 32 × `[81D0+c]` + `[81B6+c]`. **One count is ×2^(1/32) = +2.2 %, and 32 counts are a doubling.**
+* **Gain range.** `0x043B7C` runs right after the detector, from the slot's headroom `[818C+4c]` = threshold A + 2 ×
+  spread − `[81B6+c]` (written by the detector). It sets g = 0/2/4/5/6/7 at ≥ 224/160/128/96/64/below, and range 2
+  (offset 55, ×3.29) when headroom + offset ≥ 279, else range 1. It writes `[81D0+c]` = g and `[430D+c]` = g. **That is the
+  writer of `[81D0+c]` and `[81B6+c]` after reset** (`0x043FE0` sets 7 at engine stop; `0x00A660` sets 7/1 at start-up).
+  `0x00AB60` sends the gain code in bits 2-4 of `[414D]` (`0x011AAC`) and the range in bit 5 through `0x006BF0` slots 19
+  and 18, at the end of the previous slot's window. The assumed ratios are ×4, ×4, ×2, ×2, ×2 per chip code, and ×3.29 for
+  range 2. `0x0D2994` = 0xFF enables auto-ranging; the rpm route (`0x0D2D54`/`58` = 12799.8 rpm) is dead.
+* **False fires (inferred).** No ROM path adds signal. A start push, a forced end and A/D clipping each make S read
+  low. A flag without knock needs one of two things. One is a chip gain step far enough from the assumed ratio, 28..58
+  counts (×1.8..×3.5), when a slot switches gain. Neither threshold has hysteresis, so a slot that sits on one can
+  switch every window. The other is real mechanical noise inside the fixed 20°+35° window, which is the window at
+  3151 rpm (the item 147 event).
+* **`[81F4]`.** The second writer is `0x044326` (from `0x044300` and task `0x04907C`), not `0x04438C`. While the
+  engine is stopped (`[65F6]` = 1) it seeds the load lag `[81F4]` with the current load and zeroes its high-pass
+  `[81F8]`.
+* Renamed: `0x00A878` (was `charge_accumulator`), `0x00A694` (was `stubpool_target_50`), `0x00A660` (was
+  `init_byte_arrays_4309_430D`). Named 31 functions and cells (cluster `knock_acquisition`).
+
+Inferred, not proved: that the gated input is an external knock-interface chip's integrator, and that `0x006BF0`
+slots 18/19 set it up. Not established: the step-edge angle from TDC, the chip's real gain per code, what bit 0
+of `[414D]` does, and which cylinder each slot is. Log bytes `0xFFFF81D0`..`81D3`, `0xFFFF81B6`..`81B9` and
+`0xFFFF81AC`, f32 `0xFFFF4304` and `0xFFFF8138`, and `0xFFFF81BA`, through a repeat of the 3151 rpm × 1.49 roll-on. A
+flag on the first event after `[81D0+c]` or `[81B6+c]` changed points at the gain switch.

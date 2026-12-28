@@ -22,7 +22,7 @@ knock_wrapper (0x43750)        — cylinder gate + status guard
 knock_detector (0x43782)       — signal processing + threshold compare
       │
       ▼
-knock_wrapper_cont (0x43B7C)   — RPM gate + level code (0/2/4/5/6/7)
+knock_gain_range_select (0x43B7C) — gain range of the next window: g 0/2/4/5/6/7 (item 156; the rpm gate is dead)
       │
       ▼
 task12_knock_post (0x43D68)    — per-cycle retard amount table lookups
@@ -36,6 +36,11 @@ flkc_paths_FG (0x463BA)        — SLOW: sustained knock state machine
 
 A separate task (`task11_knock_flag_read @ 0x4438C`) reads the knock
 flag from a different path.
+
+**The sampled signal (item 156).** Each cylinder's sample is one A/D read of the knock channel, gated over
+35° (to 4000 rpm) .. 50° starting 20° after the edge of crank step 0 / 6 / 12 / 18. The detector's scale is
+32 × log2 of the codes below 5 V, so one count is ×2^(1/32). The gain is auto-ranged per cylinder by `0x043B7C` and
+undone as 32 × `[81D0+c]` − `[81B6+c]`; see `disassembly/analysis/knock_acquisition_trace.txt`.
 
 > **Disputed 2026-10-11 — not settled (corrections item 98).** The addresses
 > of `0x4438C`, `0x43D68`, `0x45BFE` and `0x463BA` are stored together in one

@@ -92,6 +92,10 @@ traversal (291 samples). This is a new band, lower than the old 3400–3800 one.
 **This is the most actionable open item that does not need new hardware.**
 *(2026-12-26, corrections item 147: the knock task's probe inputs `[8214]` / `[8200]` are 0.0 on every pass and
 cannot have caused it; the step came through the live knock byte. Log `0xFFFF81BA`, `0xFFFF8234`, `0xFFFF81F0`.)*
+*(2026-12-28, corrections item 156: the sample is one A/D read per cylinder over 35° from 20° after the arm-step edge at
+this rpm, and the gain is auto-ranged per cylinder without hysteresis. The ROM adds no signal of its own: either a chip gain
+step that is off at a range switch, or real noise in that window. Add `0xFFFF81D0`..`81D3` (gain index), `0xFFFF81B6`..`81B9`
+(range offset) and f32 `0xFFFF4304` (sample, V) to the log; a flag on the first event after a gain change points at the switch.)*
 
 **3. A(IAT) rollback hot-side cost — two confirmed instances, both trivial so far.**
 The 20.19 global +1.41 rollback shows up as low-rpm light-load knock when hot:

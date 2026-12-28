@@ -24853,6 +24853,316 @@
    "item": 155,
    "cluster": "iat_factor_68f4",
    "decoded_name": "pressure_ref_2200"
+  },
+  {
+   "address": "0x00A878",
+   "kind": "function",
+   "name": "knock_window_step",
+   "comment": "Task 5 (0x00E486), once per 30-degree crank step r4: steps 0/6/12/18 (0x011ABE) arm slot step/6 via 0x00A914; steps 5/11/17/23 (0x0C00EB) run 0x00AC8C then the read 0x00AA4C. Not a charge accumulator. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_window_step"
+  },
+  {
+   "address": "0x00A914",
+   "kind": "function",
+   "name": "knock_window_arm",
+   "comment": "State [4327] 0->1 only; 1 -> gain set-up 0x00AB60([4326]) first. Compare 0xFFFFF4C2 = max([416C] + trunc([4318] x [4158]/180), [431C] + 400)/16 (>= TCNT+3), end [4324] = (start + trunc([4314] x [4158]/180))/16; mode 1, interrupt on, state 4. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_window_arm"
+  },
+  {
+   "address": "0x00A70E",
+   "kind": "function",
+   "name": "knock_window_isr",
+   "comment": "Compare interrupt (stub 0x00ECB6). State 4: compare := [4324], mode 2, state 3. Else: interrupt off, one A/D read (0x004912), [4304] = 5 - 5 x A/D/65536, [4308] = [4326], state 2, [4320] = end time, 0x00AB60(next slot). (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_window_isr"
+  },
+  {
+   "address": "0x00AA4C",
+   "kind": "function",
+   "name": "knock_window_read_forced",
+   "comment": "At the read step: window still open (state 3/4) -> close now (compare TCNT+3, mode 2), A/D read, [4304]/[4308], state 2, next slot gain set-up. Else nothing. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_window_read_forced"
+  },
+  {
+   "address": "0x00AB60",
+   "kind": "function",
+   "name": "knock_gain_setup",
+   "comment": "r4 = slot c: [414D] = bit0 | 0x0C00E7[c] -> bits 6-7 | (range byte [4309+c] != 1) << 5 | 0x011AAC[2g] (g = [430D+c]) in bits 2-4; 0x006BF0(19, 0x011AAC[2g+1]), 0x006BF0(18, [414D]); [431C] := timer 0xFFFFF430. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_gain_setup"
+  },
+  {
+   "address": "0x00AC8C",
+   "kind": "function",
+   "name": "knock_gain_bit0_clear",
+   "comment": "Window closed (state 2) and > 2040 counts (510 us) after its end [4320]: bit 0 of [414D] := 0 and re-sent on 0x006BF0 slot 18. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_gain_bit0_clear"
+  },
+  {
+   "address": "0x00A660",
+   "kind": "function",
+   "name": "knock_acq_init",
+   "comment": "From 0x00DF14: 0x00A694, then gain index [430D+c] := 7 and range byte [4309+c] := 1 for the four slots, [4311] := 0. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_acq_init"
+  },
+  {
+   "address": "0x00A694",
+   "kind": "function",
+   "name": "knock_window_stop",
+   "comment": "Interrupt off, compare TCNT+3 in mode 2 (window closed), waits for the flag, state [4327] := 0, [4308] := 0xFF. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_window_stop"
+  },
+  {
+   "address": "0x004912",
+   "kind": "function",
+   "name": "adc2_read_once",
+   "comment": "One A/D conversion: 0xFFFFF858 := 0x18, start bit 5 of 0xFFFFF859, wait bit 7, return word 0xFFFFF840 (register roles from the SH7058 map, inferred). (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "adc2_read_once"
+  },
+  {
+   "address": "0x043750",
+   "kind": "function",
+   "name": "knock_wrapper",
+   "comment": "Steps 0/6/12/18: [81AC] := [4308]; slot < 4 -> detector 0x043782 then tail call 0x043B7C. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_wrapper"
+  },
+  {
+   "address": "0x043B7C",
+   "kind": "function",
+   "name": "knock_gain_range_select",
+   "comment": "After the detector, per slot c: g = 0/2/4/5/6/7 at headroom [818C+4c] >= 224/160/128/96/64/below; range byte 2 if [818C+4c]+[81B6+c] >= 279 else 1; [81B6+c] = 55 in range 2; g -> [81D0+c] [430D+c]. 0x0D2994 = 0xFF enables it. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_gain_range_select"
+  },
+  {
+   "address": "0x058800",
+   "kind": "function",
+   "name": "knock_cal_copy",
+   "comment": "Copies calibration into [8DA8..8DCF] and floats at [8DA0..8DDC]; knock range bytes [8DB0..8DB7] = 0x0D298C..0x0D2993 = 1,1,1,1,2,2,2,2. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_cal_copy"
+  },
+  {
+   "address": "0x044326",
+   "kind": "function",
+   "name": "knock_stop_reset_load_lag",
+   "comment": "While [65F6] = 1 (engine stopped): [81F4] := load [63F8], [81F0] [81F8] [81FC] [823C] := 0, [821C] := 1.0, [8235] := 1, [8226] := -2. The second writer of [81F4]. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_stop_reset_load_lag"
+  },
+  {
+   "address": "0xFFFF4304",
+   "kind": "ram",
+   "name": "knock_sample_v",
+   "comment": "f32: the gated knock sample, 5 - 5 x A/D/65536 V (0.0048828 V = one 10-bit code); written only by 0x00A70E / 0x00AA4C. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_sample_v"
+  },
+  {
+   "address": "0xFFFF4308",
+   "kind": "ram",
+   "name": "knock_sample_slot",
+   "comment": "u8: slot (0..3) of [4304]; 0xFF after 0x00A694. Copied to [81AC] by 0x043750. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_sample_slot"
+  },
+  {
+   "address": "0xFFFF4309",
+   "kind": "ram",
+   "name": "knock_range_byte_hw",
+   "comment": "u8[4]: range byte per slot (1 or 2) for 0x00AB60 bit 5; from 0x043B7C, 1 at start-up. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_range_byte_hw"
+  },
+  {
+   "address": "0xFFFF430D",
+   "kind": "ram",
+   "name": "knock_gain_code_hw",
+   "comment": "u8[4]: gain index per slot for 0x00AB60 (0x011AAC pairs); from 0x043B7C / 0x043FE0, 7 at start-up. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_gain_code_hw"
+  },
+  {
+   "address": "0xFFFF4314",
+   "kind": "ram",
+   "name": "knock_window_len_deg",
+   "comment": "f32: window length, degrees (= [8128], 35..50). (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_window_len_deg"
+  },
+  {
+   "address": "0xFFFF4318",
+   "kind": "ram",
+   "name": "knock_window_start_deg",
+   "comment": "f32: window start, degrees after the arm-step edge (= [8124], 20). (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_window_start_deg"
+  },
+  {
+   "address": "0xFFFF431C",
+   "kind": "ram",
+   "name": "knock_gain_write_time",
+   "comment": "u32: timer 0xFFFFF430 at the last gain set-up; a window may not start within 400 counts (100 us) of it. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_gain_write_time"
+  },
+  {
+   "address": "0xFFFF4320",
+   "kind": "ram",
+   "name": "knock_window_end_time",
+   "comment": "u32: timer 0xFFFFF430 at the last window end (0x00A70E). (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_window_end_time"
+  },
+  {
+   "address": "0xFFFF4324",
+   "kind": "ram",
+   "name": "knock_window_end_cmp",
+   "comment": "u16: window end in compare units (1/16 count), programmed by 0x00A70E. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_window_end_cmp"
+  },
+  {
+   "address": "0xFFFF4326",
+   "kind": "ram",
+   "name": "knock_window_slot",
+   "comment": "u8: slot whose window is armed / open. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_window_slot"
+  },
+  {
+   "address": "0xFFFF4327",
+   "kind": "ram",
+   "name": "knock_window_state",
+   "comment": "u8: 0 idle after stop, 1 first arm pending, 2 closed, 4 start armed, 3 open. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_window_state"
+  },
+  {
+   "address": "0xFFFF414D",
+   "kind": "ram",
+   "name": "knock_chip_cfg",
+   "comment": "u8: knock-interface byte sent on 0x006BF0 slot 18: bit 0, gain code bits 2-4, range bit 5, select bits 6-7. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_chip_cfg"
+  },
+  {
+   "address": "0xFFFF818C",
+   "kind": "ram",
+   "name": "knock_headroom_level",
+   "comment": "f32[4]: threshold A + 2 x spread - [81B6+c] (0x043782); input of the gain ladder 0x043B7C. (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_headroom_level"
+  },
+  {
+   "address": "0xFFFF81B2",
+   "kind": "ram",
+   "name": "knock_range_byte",
+   "comment": "u8[4]: range byte per slot, 1 or 2 (0x043B7C). (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_range_byte"
+  },
+  {
+   "address": "0xFFFF81B6",
+   "kind": "ram",
+   "name": "knock_range_offset",
+   "comment": "u8[4]: added to S by the detector: 55 in range 2, else 0 (0x043B7C). (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_range_offset"
+  },
+  {
+   "address": "0xFFFF81D0",
+   "kind": "ram",
+   "name": "knock_gain_index",
+   "comment": "u8[4]: gain index g per slot; the detector subtracts 32 x g. Written by 0x043B7C each event, 7 at engine stop (0x043FE0). (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_gain_index"
+  },
+  {
+   "address": "0xFFFF8DB0",
+   "kind": "ram",
+   "name": "knock_range_lo",
+   "comment": "u8[4]: range byte for level + offset < 279 (= 1, from 0x0D298C by 0x058800). (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_range_lo"
+  },
+  {
+   "address": "0xFFFF8DB4",
+   "kind": "ram",
+   "name": "knock_range_hi",
+   "comment": "u8[4]: range byte for level + offset >= 279 (= 2, from 0x0D2990 by 0x058800). (item 156)",
+   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
+   "item": 156,
+   "cluster": "knock_acquisition",
+   "decoded_name": "knock_range_hi"
   }
  ]
 }

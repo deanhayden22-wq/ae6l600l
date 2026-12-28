@@ -323,6 +323,10 @@ its status. Two worth carrying in your head:
 - **The IAT factor `[68F4]` is the secondary-air pump model's air-density term** (item 155), not a fuel term: it reaches fuel only as
   pump air flow `[68D8]` added to MAF, 0.0 unless the secondary-air sequencer `[8E7E]` runs (cold start). No warm fuel term scales with
   IAT (items 149, 155). `[4108]` is a pressure in mmHg (scan-tool id 0x108), not throttle position.
+- **One knock count is ×2^(1/32) of one A/D read per cylinder, gated 20° after the arm-step edge for 35..50°** (item 156).
+  `0x043B7C` auto-ranges each cylinder's gain from its own threshold headroom (`[81D0+c]` g, `[81B6+c]` 55 in range 2), with
+  no hysteresis, and the detector undoes it as 32 × g. No ROM path adds signal, so a false flag needs a chip gain-step
+  error at a switch or real noise in the window. Log `0xFFFF81D0`..`81D3` and `0xFFFF81B6`..`81B9` with `0xFFFF81BA`.
 - **`0xFFFF7A44` HAS a writer** (`0x0371E6`, through a pointer argument; item 120) — item 114 said
   it had none. **A writer search that finds nothing is a lower bound; never conclude a cell is
   constant from it.**
