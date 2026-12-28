@@ -8433,3 +8433,35 @@ compares with are identical in stock, 20.19c and 20.19e; none is defined.
 
 Not established: what `0x02F8FE` / `0x058524` report, what `[822E]`/`[822F]`/`[8230]` count, and what `[8584]` is
 beyond a pedal-derived value. None of it matters while `0x0D299B` = 0 and `0x0D299D` = 0.
+
+## 158. Byte `[7912]` is the rear-O2 trim enable, written every pass by `0x034F94` through the pointer table `0x063A88`; no gate on the path to item 152's −0.06 lean step is pinned off, so the step is live after the first warm closed-loop pass of a drive — **ANSWERS Batch 9 row 20 and item 152's open points (the writers of `[7912]`, `[7464]`, `[A4DD]`); CORRECTS find_writers' store at `0x0351BE` (a pool word) and the labels at `0x031A4C` / `0xFFFF7464`; 2026-12-28; SINGLE READER**
+
+`lean_step_7912_trace.txt` (verifier 0 mismatches) and `scripts/trace/emu_lean_step_7912.py` (11 checks PASS, 2,996
+emulated calls, three bins, negative controls). The code, the pointer tables `0x063A88` / `0x06394C`, the constants
+`0x0CC094`..`0x0CC0B3`, `0x0C30F8`, `0x0C302C` and the record `0x0AD944` are identical in stock, 20.19c and 20.19e;
+none is defined.
+
+* **The writer.** `0x034F94` loads r4 = `0x063A88` and r5 = 0, pops PR and falls into a shared body at `0x034FDA`. That
+  body stores `[7912]` through slot 108 (`0x063AF4`): := 1 at `0x035106`, := 0 at `0x0351DE`, on every pass. It is the
+  enable of the `[7904]` rear-O2 controller that `hole9_afl_trace.txt` decoded without naming the store. The "byte
+  store at `0x0351BE`" is the low half of the pool word `0x000CC094`.
+* **When it is 1.** rpm < 6000, load ≥ 0.15, coolant ≥ −40, 0.895 ≤ CL target − `[318C]` < 1.036, closed loop
+  (`[7448]` = 1, `[7453]` = 1), no rear-O2 DTC (`[9711]` = 0), `[7BE2]` = 0, `[94B1]` = 0 and `[63A4]` = 1. It also
+  needs the **air mass since start** `[63D4]` (smoothed MAF × 32 ms, summed) to reach `0x0AD944`(start coolant):
+  4,250 g at −40 °C, 1,000 g at 20, 570 g at 60, 400 g from 90 °C.
+* **`[63A4]`** (`0x01FC90`) latches 1 once per reset. That happens after 32 consecutive passes of the rear-O2 signal
+  `[43FC]` ≥ 0.45, or when `[8D80]` ≥ 3816.8.
+* **`[7448]`** (`0x031528`) = `[8E98]` == 0, not (`[8F24]` == 1 and `[8F08]` != 0), and `[7452]` == 1 with mode
+  `0x021D9A` ∈ {1, 2}.
+* **Pinned bytes, all pinned open.** `[94B1]` and `[A4DD]` have no store anywhere, so both are 0 (the 2,188-pass
+  branch is dead). `[7464]`'s only store is `0x031A4C`, := 0 at an engine stop, so the step's `[7464]` = 0 always holds.
+* **End to end** (three bins): gates held → `[7912]` = 1 → `[786B]` latches → a lean episode ends with `[7824]` = 234
+  → `[77D8]` = −0.06 while `[43FC]` < 0.25. With `[63A4]` = 0, or with the load floor raised, nothing moves. **So once a
+  drive has been warm in closed loop with the rear O2 active, every later overrun cut is followed by up to 234 passes
+  (≈ 15 s) of a 6 % richer closed-loop target.**
+* Named 7 functions and 10 cells (cluster `lean_step_7912`). Retired `fuel_trim_init_B` (`0x031A4C`) and
+  `cl_throttle_gate` (`0xFFFF7464`, only ever 0).
+
+Not established: the inputs of `[7452]` / `[7453]` in `0x03161E`, the mode of `0x021D9A`, what `[8E98]` / `[8F08]` /
+`[8F24]` / `[8D80]` are, and the car's values. Log byte `0xFFFF7912`, byte `0xFFFF786B`, f32 `0xFFFF77D8`, byte
+`0xFFFF63A4` and f32 `0xFFFF43FC` across a warm overrun cut and resume.

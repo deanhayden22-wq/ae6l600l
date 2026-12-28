@@ -25323,6 +25323,176 @@
    "item": 157,
    "cluster": "knock_task_leftovers",
    "decoded_name": "fbkc_path_flag"
+  },
+  {
+   "address": "0x031528",
+   "kind": "function",
+   "name": "clol_mode_flag_writer",
+   "comment": "task 0x049CF0: [744B..744E] := [8E98] [8F08] [8F24] mode(0x021D9A); [744A]/[7449] via 0x0315BA/0x031590; [7448] = [744B]==0 && !([744D]==1 && [744C]!=0) && ([7449] || [744A]). (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "clol_mode_flag_writer"
+  },
+  {
+   "address": "0x031590",
+   "kind": "function",
+   "name": "clol_cond_A_calc",
+   "comment": "slot 4 of the table in r4 ([7449]) := ([7452]==1 && slot-12 byte == 2) (r5 = 0). (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "clol_cond_A_calc"
+  },
+  {
+   "address": "0x0315BA",
+   "kind": "function",
+   "name": "clol_cond_B_calc",
+   "comment": "slot 8 of the table in r4 ([744A]) := ([7452]==1 && slot-12 byte == 1) (r5 = 0). (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "clol_cond_B_calc"
+  },
+  {
+   "address": "0x01FC90",
+   "kind": "function",
+   "name": "rear_o2_active_latch",
+   "comment": "task 0x049CF0: [63AD] counts passes with [43FC] >= 0.45; [63A4] := 1 at 32, or when [8D80] >= [63A8] (3816.8); never cleared. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "rear_o2_active_latch"
+  },
+  {
+   "address": "0x01FD3A",
+   "kind": "function",
+   "name": "rear_o2_high_count",
+   "comment": "r0 = (fr4 >= 0.45) ? min(r4 + 1, 255) : 0. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "rear_o2_high_count"
+  },
+  {
+   "address": "0x01FD58",
+   "kind": "function",
+   "name": "rear_o2_active_test",
+   "comment": "r0 = 1 if (fr4 >= 0.45 && r4 >= 32) || fr5 >= [63A8], else 0. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "rear_o2_active_test"
+  },
+  {
+   "address": "0x031A4C",
+   "kind": "function",
+   "name": "clear_7464_engine_stopped",
+   "comment": "[7464] := 0 while the engine is stopped -- the only store to [7464]. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "clear_7464_engine_stopped"
+  },
+  {
+   "address": "0xFFFF7912",
+   "kind": "ram",
+   "name": "rear_o2_trim_enable",
+   "comment": "u8: written every pass by 0x034FDA through 0x063A88+108 (0x035106 := 1, 0x0351DE := 0): the [7904] rear-O2 controller enable; latches [786B]. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "rear_o2_trim_enable"
+  },
+  {
+   "address": "0xFFFF7910",
+   "kind": "ram",
+   "name": "rear_o2_trim_enable_count",
+   "comment": "u16: consecutive passes with [7912] = 1 (saturating), 0 otherwise. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "rear_o2_trim_enable_count"
+  },
+  {
+   "address": "0xFFFF63A4",
+   "kind": "ram",
+   "name": "rear_o2_active",
+   "comment": "u8: latched 1 once per reset by 0x01FC90 ([43FC] >= 0.45 for 32 passes, or [8D80] >= 3816.8); a gate of [7912]. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "rear_o2_active"
+  },
+  {
+   "address": "0xFFFF63AD",
+   "kind": "ram",
+   "name": "rear_o2_high_count",
+   "comment": "u8: consecutive 0x049CF0 passes with [43FC] >= 0.45. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "rear_o2_high_count"
+  },
+  {
+   "address": "0xFFFF63A8",
+   "kind": "ram",
+   "name": "rear_o2_active_8D80_floor",
+   "comment": "f32: 0x0AADEC(ECT) = 3816.8 (flat), the [8D80] route to [63A4]. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "rear_o2_active_8D80_floor"
+  },
+  {
+   "address": "0xFFFF63D4",
+   "kind": "ram",
+   "name": "air_mass_since_start_g",
+   "comment": "f32: sum of smoothed MAF [63CC] x 32/1000 per 0x049CF0 pass, so grams since start; [7912] needs >= 0x0AD944(start ECT) = 400..4250. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "air_mass_since_start_g"
+  },
+  {
+   "address": "0xFFFF7464",
+   "kind": "ram",
+   "name": "cl_gate_7464_always_0",
+   "comment": "u8: only store is 0x031A4C (:= 0 at a stop), so 0 after every reset; read by 0x03161E, 0x033A22, 0x033AD4. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "cl_gate_7464_always_0"
+  },
+  {
+   "address": "0xFFFF94B1",
+   "kind": "ram",
+   "name": "cl_gate_94B1_always_0",
+   "comment": "u8: no store anywhere (lower bound) -> 0; read as \"== 0\" by the [7912] gate and AFL learning. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "cl_gate_94B1_always_0"
+  },
+  {
+   "address": "0xFFFFA4DD",
+   "kind": "ram",
+   "name": "lean_step_long_select_0",
+   "comment": "u8: no store anywhere (lower bound) -> 0; so the lean-step counter uses 234 passes, never 2188. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "lean_step_long_select_0"
+  },
+  {
+   "address": "0xFFFF786B",
+   "kind": "ram",
+   "name": "lean_step_enable_latch",
+   "comment": "u8: latched 1 by 0x033AD4 when [7912] = 1, cleared only by reset; the lean-step counter [7824] needs it. (item 158)",
+   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
+   "item": 158,
+   "cluster": "lean_step_7912",
+   "decoded_name": "lean_step_enable_latch"
   }
  ]
 }
