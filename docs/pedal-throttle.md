@@ -196,8 +196,9 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
   2026-11-27** (byte-level, not yet a verifier-checked trace file):
   1. Units. The code reads the target tables through descriptors `0x0AF22C`/`0x0AF248` with scale
      `0x3AFA0000` = 0.0019073 (max cell 86.0); the definition displays them at 0.0022707, i.e. **1.19x**
-     the ECU value. Logged `Throttle` (id `0x015`) is **1.25x** f32[`0xFFFF62D4`] (corrections, diagnostic
-     tables section: getter divides by 80/255, logger rpn assumes 100/255).
+     the ECU value. Logged `Throttle` (id `0x015`) is **1.25x** f32[`0xFFFF62D4`], the measured plate
+     above the learned stop, not the target (corrections item 139; diagnostic tables section: getter
+     divides by 80/255, logger rpn assumes 100/255).
   2. An adder. `0x0BC468` writes target = cruise/non-cruise blend (`0xFFFF90A8`) + f32[`0xFFFF8578`]
      (= table `0x0AF37C` x factor, all zero -> 0), clamped to the max table, into `0xFFFF8550`.
      `0x04F2E8` copies it to `0xFFFF8434`; `0x0BC1E0` adds f32[`0xFFFF8798`] and pushes the sum through a
@@ -209,8 +210,9 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
   Check (11-24 20.19e log, ECU units = logged/1.25 vs table x 0.0019073): the residual is flat across
   target opening at a given rpm (6.3-6.6 at 2500-3000 for targets 0-30) and equals the pedal-off plate
   at the same rpm (2000-2500 5.33 vs 5.33; 2500-3000 6.55 vs 6.59; 3000-3500 7.07 vs 7.22; 3500-4000
-  7.90 vs 7.84; 4000-5000 9.76 vs 9.41). Rule of thumb: logged Throttle ~= 1.05 x ECUFlash cell +
-  1.25 x idle-air plate (~7 logged points at 2000-2500, ~8 at 2800, ~10 at 3600, ~12-13 at 5000).
+  7.90 vs 7.84; 4000-5000 9.76 vs 9.41). Rule of thumb for steady driving, plate on target: logged
+  Throttle ~= 1.05 x ECUFlash cell + 1.25 x idle-air plate (~7 logged points at 2000-2500, ~8 at 2800,
+  ~10 at 3600, ~12-13 at 5000). A gap from this is a plate that is not on its target.
   Rev-to-rev comparisons were unaffected (same adder both sides). Not established: what writes
   `0xFFFF87B0` and which definition tables set it; whether idle-airflow tables differ from stock.
   **Settled 2026-11-29 (corrections item 130, `throttle_plate_trace.txt`):** the delay line is filled but its
@@ -221,21 +223,24 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
 
 ## Past the target: the throttle motor loop (added 2026-12-19, single reader)
 
-`disassembly/analysis/throttle_servo_trace.txt`, corrections item 203. Not audited.
+`disassembly/analysis/throttle_servo_trace.txt`, corrections item 139 (reviewed); second read
+`throttle_servo_second_read_trace.txt`, item 203. Where they differ: item 215.
 
 - The plate target becomes a count (`0xFFFF8D5E` = 32.768 × internal angle, refreshed every 8 ticks) and a
   position loop at `0x057018` runs every second tick: proportional and integral action on the error between
   that count and a lead-filtered copy of the measured count, gains scheduled on the size of the error, a
   breakaway kick when the target starts moving or reverses, battery-voltage compensation, ±100 % limit.
 - **It aims the plate at the target with no standing error** beyond its own arithmetic: the measured count
-  rests 0–9 counts above the target (at most 0.3 logged-percent points) plus a ±2-count rounding. So the rule of
+  rests a few counts above the target on average, within about −5..+14 counts (at most about half a logged
+  point; item 215). So the rule of
   thumb above (logged Throttle ≈ 1.05 × ECUFlash cell + 1.25 × idle-air plate) is not hiding a servo offset —
   as the flat residuals of the 11-24 log already suggested.
 - **Nothing in it is tunable from a defined table**, and nothing in it differs from stock in any rev. Its
   constants are at `0x0D6179`..`0x0D620C` and five small tables at `0x0AE850`..`0x0AE880`.
 - With the loop disabled (byte `0xFFFF8D54` = 0) the motor command is zero and the plate is on its springs.
-- Still open: how the measured count `0xFFFF624A` is built from the sensors (`0x01D2FC`), and what enables the
-  loop. To watch the loop on the car, log float `0xFFFF8D4C` (the motor command in percent, signed).
+- The measured count `0xFFFF624A` is the main throttle sensor (or the second, when byte `0xFFFF9739` is 1), and
+  the enable conditions are in item 139's trace. To watch the loop on the car, log floats `0xFFFF8CE0` (target),
+  `0xFFFF6228` (measured) and `0xFFFF8D4C` (the motor command in percent, signed).
 
 ## The idle-air sum's other terms (added 2026-12-19, single reader)
 

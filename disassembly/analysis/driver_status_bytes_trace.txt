@@ -14,7 +14,8 @@ STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO se
          device they address.
 
 ANSWER
-  1. THE WRITER find_writers.py COULD NOT SEE.  Task 9 (0x04907C, every 8 ticks) calls 0x072F54, which runs
+  1. THE WRITER find_writers.py COULD NOT SEE.  Task 9 (0x04907C, every 8 ticks) calls 0x072F54 on every 16th pass, so every 128
+     ticks [CORRECTED 2026-12-28, corrections item 215: only when ([8320] & 15) == 0, 0496F0 .. 049712].  It runs
      0x072F5E and then 0x073006.  0x072F5E calls 0x00C9E8(chip, channel) seventeen times and stores each answer
      in its own byte, [97F1] .. [9801].  The stores are mov.b r0,@(n,r11) with r11 = 0xFFFF97F2 held across the
      calls, which is why a writer search on any one of these bytes finds nothing.
@@ -389,6 +390,8 @@ COMPARISON WITH EXISTING CLAIMS (made after the decode)
   C3  Label 0x072F54 call_072F5E_then_073006 (a shape name): fine.
 
 NOT ESTABLISHED
+  (1 and 4 are ANSWERED by corrections item 141, boost_disable_inputs_trace.txt: 0x00CEE6 fills it from a serial
+  link polled every 32 ticks, so each read here, every 128 ticks, follows four polls.)
   1. Who fills the mailbox [4452 ..], and so what a "chip" and a "channel" are and what the codes 1, 2, 3 mean.
      0x00CB08 (caller 0x00DF14) and 0x00CEE6 (caller 0x00CA72) load the mailbox address.  0x00CB08, read and
      not emulated, is the start-up of an exchange on the on-chip peripheral at 0xFFFFF76C: it sets the 40

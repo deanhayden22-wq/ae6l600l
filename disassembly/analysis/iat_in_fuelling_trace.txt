@@ -1,0 +1,315 @@
+DOES ANY WARM FUEL TERM MOVE WITH INTAKE AIR TEMPERATURE?  EVERY READER OF [6364] IN 0x02E000..0x03C000, AND THE TWO
+UNREAD ONES 0x037ABA / 0x037C52 (AN IAT / COOLANT SOAK FILTER WHOSE BLEND IS SWITCHED OFF)
+====================================================================================================================
+Date           : 2026-12-26 (Batch 7 row 11 = batch 8 cluster 3, corrections item 149)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).  The code, pools, constants 0x0CC2F4..0x0CC31F and the five
+                 tables below are identical in the three bins (emulation I1).
+Method         : reader list from scripts/mapping/find_writers.py FFFF6364 --reads --code-only (48 direct reads; a
+                 lower bound -- reads through a computed base are not seen) joined to the function census; the
+                 readers with a verified trace are CITED, the two without one are decoded here from fn_dump.py
+                 listings and emulated (scripts/trace/emu_iat_in_fuelling.py, 9 checks, all PASS).  SINGLE READER.
+Notation       : [xxxx] = f32 RAM 0xFFFFxxxx unless "byte".  [6364] = intake air temperature in deg C (VERIFIED-BOTH,
+                 the "Intake Temperature" axis, ol_enrichment_trace.txt:229); [6350] = coolant temperature.
+                 lag(a, b, k, eps) = 0x0BEA40: b not finite -> a; r = a + (1 - k)(b - a) in one fused fmac; a if
+                 |a - r| < eps, else r (listing at the end of this header).
+
+ANSWER
+====================================================================================================================
+THE QUESTION (analysis-plan Batch 7 row 11): whether any warm fuel term moves with intake air temperature, and by how
+much -- for the light-load lean tilt and the ~7 % hot-to-cold open-loop error of docs/open-issues.md item 5.
+
+  1. NO.  Inside 0x02E000..0x03C000 intake air temperature reaches fuel through ten functions, and once the air is
+     warmer than 40 C none of them gives a value that changes with it.  Each use is a table that is flat when warm or
+     an on / off threshold:
+
+     reader      what IAT does there                                       warm (>= 40 C) effect      source
+     0x02F974    [72E8] = 0x0AC374(IAT), a factor                          1.0 at every IAT           fns_03D856_02EB02 (cited), W1
+     0x032D52    G2 of the CL target ramp needs IAT >= 119                 none: G2 is dead as shipped cl_target_to_fuel (cited)
+     0x03452A    AFL learns only while IAT < 70 (0x0CC020)                 on / off at 70 C            afl_learning (cited), W1
+     0x036BF4    [7A18] = 0.3 / 0.0 start term needs IAT >= 0              none above 0 C              ffb_residual (cited)
+     0x037604    the FFB-side counter gate needs IAT >= 0 (0x0CC240)       none above 0 C              ffb_cl_side (cited), W1
+     0x037ABA    soak filter of IAT and coolant, blend -> [7AB8]           none: 0 x IAT, see 2        this file, F1 B1
+     0x037C52    the same filter in the task                               none                        this file, G1
+     0x0399FE    [7BE0] window 0x0AD26C(IAT) <= [62F8]                     19.80 flat from 40 C        ol_enrichment (cited), W1
+     0x039B1E    [7BD4] = record(IAT) speed-change threshold               19.92 flat at every IAT     ol_enrichment (cited)
+     0x039D1C    CL-target cap floor 0x0AD348(IAT) while accelerating      0.95 flat from 20 C         hole9_identity (cited), W1
+
+     Cold steps (emulated W1): 0x0AD348 is 0.85 at 10 C and below, 0x0AD26C is 11.6 at -10 C and below, 15.7 at 0 C,
+     17.8 at 10..30 C.  So IAT changes fuelling only on cold air, and at the AFL cut-off of 70 C (158 F).
+  2. THE UNREAD PAIR IS A SWITCHED-OFF HOT-SOAK TERM.  0x037ABA (start-up list 0x047C40) and 0x037C52 (task, through
+     0x037B6C) keep two kept-RAM records [31A4] (IAT) and [31AC] (coolant), written through the guarded-record writer
+     0x0BDBCC, filtered with shares 0x0CC304 = 0x0CC310 = 0 -- so they never follow the sensors (to rounding) except
+     when re-seeded: byte [7AE2] == 1 at start-up copies the current IAT and coolant in.  0x037F00 then forms
+     [7AB8] = (0x0CC2F4 x [31A4] + 0x0CC2FC x [31AC]) / 0x0CC300 with all three constants 0, which 0x0BE628 returns
+     as 0.0 [emulated F1 G1 B1].  [7AB8]'s one reader known, 0x037D74, looks up 0x0AD71C([7320], [7AB8]) -- 0.0 in
+     every cell -- so the injector multiplier S4 = [7AB4] stays 1.0 (injector_path_trace.txt, re-run here as C1).
+     Twice off: weights 0, table 0.  On a copy with weights and shares filled in, the same code follows the sensors
+     and [7AB8] is non-zero [emulated P1], so the zeros, not the code, hold it.  Inferred meaning: a correction by
+     the air / coolant temperature captured at start (heat soak), never calibrated on this car.
+  3. SO THE HOT-TO-COLD OPEN-LOOP ERROR DOES NOT COME FROM A FUEL TERM IN THIS RANGE.  What is left (not decoded):
+     airflow and load upstream of 0x02E000 -- the MAF reading itself is a mass flow, and no IAT factor on it was found
+     here; and 0x02528A, outside the row, which writes [68F4] = 0x0AAEE0(IAT), a straight line from 1.114 at -40 C to
+     0.829 at 110 C (-0.19 % per C; 0.9996 at 20 C, 0.9426 at 50 C, 0.8856 at 80 C) [emulated W1, values only].
+     The writer scan finds no reader of [68F4] (a lower bound); the function writes kept-RAM records near
+     0xFFFF2200 and sits in an unread block 0x0252D4..0x025FEC with battery voltage [4130] -- what it controls is not
+     established.  It is the only IAT-proportional quantity found, and the next thing to decode.
+  4. WHAT ONLY A LOG CAN SETTLE: log f32 0xFFFF68F4 beside IAT to see whether it is live; log 0xFFFF7AB8 and
+     0xFFFF7AB4 once to confirm 0.0 and 1.0 on the car; and compare open-loop AFR error with IAT above and below 70 C
+     (158 F), where AFL stops learning.
+
+NOT DECODED HERE: 0x02528A's callees 0x0252D4 / 0x02538C / 0x025660 and any reader of [68F4]; the writers of
+[7AE2] (0x037A8E is one; 0x037A74 initialises the two records, flags_415C_36BE_trace.txt) and of [7320]; the 38
+readers of [6364] outside 0x02E000..0x03C000 (timing, boost, idle air, AVCS and diagnostics -- listed in the scan).
+==== 0x037ABA..0x037B4C (73): the soak filter at start-up ====
+CONTRACT
+  fr4 = IAT [6364], fr12 = coolant [6350]; bytes [7AD1] [7ADF] [7AE1] := 1.  fr5 = [31A4], fr14 = [31AC]; if byte
+  [7AE2] == 1: [7AE2] := 0, fr5 := IAT, fr14 := coolant (re-seed).  If IAT < 200 and coolant >= -200:
+  [31A4] := lag(IAT, fr5, 0x0CC304 = 0, 2^-8.68), [31AC] := lag(coolant, fr14, 0x0CC310 = 0, same eps); else the
+  raw sensors.  Both written through 0x0BDBCC.  Then 0x037F00 ([7AB8]) and [7AB4] := 1.0.  ANSWER 2.  [emulated F1]
+LISTING
+; function 0x037ABA..0x037B4C  73 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7AB4
+037ABA: 4F22  sts.l pr,@-r15
+037ABC: FFCB  fmov.s fr12,@-r15
+037ABE: FFEB  fmov.s fr14,@-r15
+037AC0: FFFB  fmov.s fr15,@-r15
+037AC2: 4F13  stc.l gbr,@-r15
+037AC4: D089  mov.l @(0x037CEC),r0          ; = 0xFFFF7AB4 RAM
+037AC6: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7AB4
+037AC8: D289  mov.l @(0x037CF0),r2          ; = 0xFFFF6364 RAM
+037ACA: F428  fmov.s @r2,fr4  ; fr4 = IAT
+037ACC: D289  mov.l @(0x037CF4),r2          ; = 0xFFFF6350 RAM
+037ACE: FC28  fmov.s @r2,fr12  ; fr12 = coolant
+037AD0: E001  mov #1,r0
+037AD2: C01D  mov.b r0,@(29,gbr)            ; gbr+29 = 0xFFFF7AD1
+037AD4: C02B  mov.b r0,@(43,gbr)            ; gbr+43 = 0xFFFF7ADF
+037AD6: C02D  mov.b r0,@(45,gbr)            ; gbr+45 = 0xFFFF7AE1
+037AD8: D281  mov.l @(0x037CE0),r2          ; = 0xFFFF31AC RAM
+037ADA: E0F8  mov #-8,r0
+037ADC: F526  fmov.s @(r0,r2),fr5  ; fr5 = [31A4] (31AC - 8)
+037ADE: FE28  fmov.s @r2,fr14  ; fr14 = [31AC]
+037AE0: C42E  mov.b @(46,gbr),r0            ; gbr+46 = 0xFFFF7AE2
+037AE2: 8801  cmp/eq #1,r0  ; byte [7AE2] == 1?
+037AE4: 8B03  bf 0x037AEE
+037AE6: E000  mov #0,r0
+037AE8: C02E  mov.b r0,@(46,gbr)            ; gbr+46 = 0xFFFF7AE2
+037AEA: F54C  fmov fr4,fr5  ; re-seed: fr5 := IAT
+037AEC: FECC  fmov fr12,fr14  ; re-seed: fr14 := coolant
+037AEE: D282  mov.l @(0x037CF8),r2          ; = 0x000CC308 CAL
+037AF0: F828  fmov.s @r2,fr8
+037AF2: F845  fcmp/gt fr4,fr8  ; T = (200 > IAT)
+037AF4: 8B14  bf 0x037B20
+037AF6: D281  mov.l @(0x037CFC),r2          ; = 0x000CC30C CAL
+037AF8: F828  fmov.s @r2,fr8
+037AFA: F8C5  fcmp/gt fr12,fr8  ; T = (-200 > coolant)
+037AFC: 8910  bt 0x037B20
+037AFE: D280  mov.l @(0x037D00),r2          ; = 0x000BEA40 ROM
+037B00: C780  mova @(0x037D04),r0           ; -> 0x037D04: long 0x3B200000 f32 0.002441406
+037B02: F708  fmov.s @r0,fr7
+037B04: D680  mov.l @(0x037D08),r6          ; = 0x000CC304 CAL
+037B06: 420B  jsr @r2                       ; -> 0x0BEA40
+037B08: F668  fmov.s @r6,fr6  ; k = 0x0CC304 = 0.0: never moves
+037B0A: FF0C  fmov fr0,fr15
+037B0C: F4CC  fmov fr12,fr4
+037B0E: F5EC  fmov fr14,fr5
+037B10: D27B  mov.l @(0x037D00),r2          ; = 0x000BEA40 ROM
+037B12: C77C  mova @(0x037D04),r0           ; -> 0x037D04: long 0x3B200000 f32 0.002441406
+037B14: F708  fmov.s @r0,fr7
+037B16: D67D  mov.l @(0x037D0C),r6          ; = 0x000CC310 CAL
+037B18: 420B  jsr @r2                       ; -> 0x0BEA40
+037B1A: F668  fmov.s @r6,fr6  ; k = 0x0CC310 = 0.0
+037B1C: A002  bra 0x037B24
+037B1E: FE0C  fmov fr0,fr14
+037B20: FF4C  fmov fr4,fr15  ; outside the window: raw IAT
+037B22: FECC  fmov fr12,fr14
+037B24: D46C  mov.l @(0x037CD8),r4          ; = 0xFFFF31A4 RAM
+037B26: D26D  mov.l @(0x037CDC),r2          ; = 0x000BDBCC ROM
+037B28: 420B  jsr @r2                       ; -> 0x0BDBCC  | guarded write [31A4]
+037B2A: F4FC  fmov fr15,fr4
+037B2C: D46C  mov.l @(0x037CE0),r4          ; = 0xFFFF31AC RAM
+037B2E: D26B  mov.l @(0x037CDC),r2          ; = 0x000BDBCC ROM
+037B30: 420B  jsr @r2                       ; -> 0x0BDBCC  | guarded write [31AC]
+037B32: F4EC  fmov fr14,fr4
+037B34: B1E4  bsr 0x037F00  ; [7AB8] = blend
+037B36: 0009  nop
+037B38: F89D  fldi1 fr8
+037B3A: D26C  mov.l @(0x037CEC),r2          ; = 0xFFFF7AB4 RAM
+037B3C: F28A  fmov.s fr8,@r2  ; [7AB4] := 1.0 (S4 starts at 1)
+037B3E: 4F17  ldc.l @r15+,gbr
+037B40: FFF9  fmov.s @r15+,fr15
+037B42: FEF9  fmov.s @r15+,fr14
+037B44: FCF9  fmov.s @r15+,fr12
+037B46: 4F26  lds.l @r15+,pr
+037B48: 000B  rts
+037B4A: 0009  nop
+;   pool 0x037CD8: .long 0xFFFF31A4  RAM
+;   pool 0x037CDC: .long 0x000BDBCC  ROM
+;   pool 0x037CE0: .long 0xFFFF31AC  RAM
+;   pool 0x037CEC: .long 0xFFFF7AB4  RAM
+;   pool 0x037CF0: .long 0xFFFF6364  RAM
+;   pool 0x037CF4: .long 0xFFFF6350  RAM
+;   pool 0x037CF8: .long 0x000CC308  CAL
+;   pool 0x037CFC: .long 0x000CC30C  CAL
+;   pool 0x037D00: .long 0x000BEA40  ROM
+;   pool 0x037D08: .long 0x000CC304  CAL
+;   pool 0x037D0C: .long 0x000CC310  CAL
+
+==== 0x037B6C..0x037B70 (2): task entry ====
+CONTRACT
+  bra 0x037C52.  Caller 0x04A420 (census).  ANSWER 2.
+LISTING
+; function 0x037B6C..0x037B70  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+037B6C: A071  bra 0x037C52
+037B6E: 0009  nop
+
+==== 0x037C52..0x037CA0 (39): the soak filter in the task ====
+CONTRACT
+  As 0x037ABA without the window and the re-seed: [31A4] := lag(IAT, [31A4], 0, eps), [31AC] := lag(coolant,
+  [31AC], 0, eps), then tail-branch to 0x037F00.  ANSWER 2.  [emulated G1]
+LISTING
+; function 0x037C52..0x037CA0  39 instructions  rom AE5L600L 20g rev 20.19c.bin
+037C52: 4F22  sts.l pr,@-r15
+037C54: FFCB  fmov.s fr12,@-r15
+037C56: FFEB  fmov.s fr14,@-r15
+037C58: FFFB  fmov.s fr15,@-r15
+037C5A: D225  mov.l @(0x037CF0),r2          ; = 0xFFFF6364 RAM
+037C5C: F428  fmov.s @r2,fr4
+037C5E: D225  mov.l @(0x037CF4),r2          ; = 0xFFFF6350 RAM
+037C60: FF28  fmov.s @r2,fr15
+037C62: D21F  mov.l @(0x037CE0),r2          ; = 0xFFFF31AC RAM
+037C64: E0F8  mov #-8,r0
+037C66: F526  fmov.s @(r0,r2),fr5
+037C68: FE28  fmov.s @r2,fr14
+037C6A: D625  mov.l @(0x037D00),r6          ; = 0x000BEA40 ROM
+037C6C: C725  mova @(0x037D04),r0           ; -> 0x037D04: long 0x3B200000 f32 0.002441406
+037C6E: FC08  fmov.s @r0,fr12
+037C70: F7CC  fmov fr12,fr7
+037C72: D225  mov.l @(0x037D08),r2          ; = 0x000CC304 CAL
+037C74: 460B  jsr @r6                       ; -> 0x0BEA40
+037C76: F628  fmov.s @r2,fr6  ; k = 0x0CC304 = 0.0
+037C78: D417  mov.l @(0x037CD8),r4          ; = 0xFFFF31A4 RAM
+037C7A: D218  mov.l @(0x037CDC),r2          ; = 0x000BDBCC ROM
+037C7C: 420B  jsr @r2                       ; -> 0x0BDBCC  | guarded write [31A4]
+037C7E: F40C  fmov fr0,fr4
+037C80: F4FC  fmov fr15,fr4
+037C82: F5EC  fmov fr14,fr5
+037C84: D61E  mov.l @(0x037D00),r6          ; = 0x000BEA40 ROM
+037C86: F7CC  fmov fr12,fr7
+037C88: D220  mov.l @(0x037D0C),r2          ; = 0x000CC310 CAL
+037C8A: 460B  jsr @r6                       ; -> 0x0BEA40
+037C8C: F628  fmov.s @r2,fr6  ; k = 0x0CC310 = 0.0
+037C8E: D414  mov.l @(0x037CE0),r4          ; = 0xFFFF31AC RAM
+037C90: D212  mov.l @(0x037CDC),r2          ; = 0x000BDBCC ROM
+037C92: 420B  jsr @r2                       ; -> 0x0BDBCC  | guarded write [31AC]
+037C94: F40C  fmov fr0,fr4
+037C96: FFF9  fmov.s @r15+,fr15
+037C98: FEF9  fmov.s @r15+,fr14
+037C9A: FCF9  fmov.s @r15+,fr12
+037C9C: A130  bra 0x037F00  ; tail: 0x037F00
+037C9E: 4F26  lds.l @r15+,pr
+;   pool 0x037CD8: .long 0xFFFF31A4  RAM
+;   pool 0x037CDC: .long 0x000BDBCC  ROM
+;   pool 0x037CE0: .long 0xFFFF31AC  RAM
+;   pool 0x037CF0: .long 0xFFFF6364  RAM
+;   pool 0x037CF4: .long 0xFFFF6350  RAM
+;   pool 0x037D00: .long 0x000BEA40  ROM
+;   pool 0x037D08: .long 0x000CC304  CAL
+;   pool 0x037D0C: .long 0x000CC310  CAL
+
+==== 0x037F00..0x037F26 (19): the blend [7AB8] ====
+CONTRACT
+  [7AB8] = 0x0BE628([31AC] x 0x0CC2FC + [31A4] x 0x0CC2F4, 0x0CC300) = 0 / 0 = 0.0 as shipped (0x0BE628 returns
+  0 when both are 0).  ANSWER 2.  [emulated B1]
+LISTING
+; function 0x037F00..0x037F26  19 instructions  rom AE5L600L 20g rev 20.19c.bin
+037F00: 4F22  sts.l pr,@-r15
+037F02: D21F  mov.l @(0x037F80),r2          ; = 0xFFFF31AC RAM
+037F04: E0F8  mov #-8,r0
+037F06: F026  fmov.s @(r0,r2),fr0
+037F08: F428  fmov.s @r2,fr4
+037F0A: D21E  mov.l @(0x037F84),r2          ; = 0x000CC2FC CAL
+037F0C: F828  fmov.s @r2,fr8
+037F0E: F482  fmul fr8,fr4  ; x 0x0CC2FC = 0.0 (coolant weight)
+037F10: D21D  mov.l @(0x037F88),r2          ; = 0x000CC2F4 CAL
+037F12: F828  fmov.s @r2,fr8
+037F14: F48E  fmac fr0,fr8,fr4  ; + [31A4] x 0x0CC2F4 = 0.0 (IAT weight)
+037F16: D21D  mov.l @(0x037F8C),r2          ; = 0x000BE628 ROM
+037F18: D61D  mov.l @(0x037F90),r6          ; = 0x000CC300 CAL
+037F1A: 420B  jsr @r2                       ; -> 0x0BE628  | safe divide by 0x0CC300 = 0.0
+037F1C: F568  fmov.s @r6,fr5
+037F1E: D204  mov.l @(0x037F30),r2          ; = 0xFFFF7AB8 RAM
+037F20: 4F26  lds.l @r15+,pr
+037F22: 000B  rts
+037F24: F20A  fmov.s fr0,@r2  ; [7AB8] := 0.0
+;   pool 0x037F30: .long 0xFFFF7AB8  RAM
+;   pool 0x037F80: .long 0xFFFF31AC  RAM
+;   pool 0x037F84: .long 0x000CC2FC  CAL
+;   pool 0x037F88: .long 0x000CC2F4  CAL
+;   pool 0x037F8C: .long 0x000BE628  ROM
+;   pool 0x037F90: .long 0x000CC300  CAL
+
+==== 0x02528A..0x0252D4 (37): outside the row -- the one IAT-proportional value found ====
+CONTRACT
+  [68F0] = 0x0AAECC(battery [4130]) (0.37 at 8.5 V .. 1.0 at 13.5 V .. 1.38 at 16.5 V), [68F4] = 0x0AAEE0(IAT)
+  (1.114 at -40 C, -0.19 % per C, 0.829 at 110 C), [68F8] = 0x0AAEF4(kept [2200]) (0.54 .. 1.0 on 410 .. 760);
+  then 0x0252D4, 0x02538C, 0x025660 and a tail to 0x025818 (not decoded).  ANSWER 3.  [values: emulated W1]
+LISTING
+; function 0x02528A..0x0252D4  37 instructions  rom AE5L600L 20g rev 20.19c.bin
+02528A: 2FD6  mov.l r13,@-r15
+02528C: 2FE6  mov.l r14,@-r15
+02528E: 4F22  sts.l pr,@-r15
+025290: FFEB  fmov.s fr14,@-r15
+025292: FFFB  fmov.s fr15,@-r15
+025294: D278  mov.l @(0x025478),r2          ; = 0xFFFF4130 RAM
+025296: F428  fmov.s @r2,fr4
+025298: D278  mov.l @(0x02547C),r2          ; = 0xFFFF6364 RAM
+02529A: FE28  fmov.s @r2,fr14
+02529C: D278  mov.l @(0x025480),r2          ; = 0xFFFF2200 RAM
+02529E: D479  mov.l @(0x025484),r4          ; = 0x000AAECC DESC
+0252A0: DE79  mov.l @(0x025488),r14         ; = 0x000BE830 ROM
+0252A2: 4E0B  jsr @r14                      ; -> 0x0BE830
+0252A4: FF28  fmov.s @r2,fr15
+0252A6: DD79  mov.l @(0x02548C),r13         ; = 0xFFFF68F8 RAM
+0252A8: E0F8  mov #-8,r0
+0252AA: FD07  fmov.s fr0,@(r0,r13)  ; [68F0] := battery factor
+0252AC: D478  mov.l @(0x025490),r4          ; = 0x000AAEE0 DESC
+0252AE: 4E0B  jsr @r14                      ; -> 0x0BE830
+0252B0: F4EC  fmov fr14,fr4
+0252B2: E0FC  mov #-4,r0
+0252B4: FD07  fmov.s fr0,@(r0,r13)  ; [68F4] := IAT factor 0x0AAEE0
+0252B6: D477  mov.l @(0x025494),r4          ; = 0x000AAEF4 DESC
+0252B8: 4E0B  jsr @r14                      ; -> 0x0BE830
+0252BA: F4FC  fmov fr15,fr4
+0252BC: B00A  bsr 0x0252D4
+0252BE: FD0A  fmov.s fr0,@r13  ; [68F8] := factor of kept [2200]
+0252C0: B064  bsr 0x02538C
+0252C2: 0009  nop
+0252C4: B1CC  bsr 0x025660
+0252C6: 0009  nop
+0252C8: FFF9  fmov.s @r15+,fr15
+0252CA: FEF9  fmov.s @r15+,fr14
+0252CC: 4F26  lds.l @r15+,pr
+0252CE: 6EF6  mov.l @r15+,r14
+0252D0: A2A2  bra 0x025818
+0252D2: 6DF6  mov.l @r15+,r13
+;   pool 0x025478: .long 0xFFFF4130  RAM
+;   pool 0x02547C: .long 0xFFFF6364  RAM
+;   pool 0x025480: .long 0xFFFF2200  RAM
+;   pool 0x025484: .long 0x000AAECC  DESC
+;   pool 0x025488: .long 0x000BE830  ROM
+;   pool 0x02548C: .long 0xFFFF68F8  RAM
+;   pool 0x025490: .long 0x000AAEE0  DESC
+;   pool 0x025494: .long 0x000AAEF4  DESC
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AAECC 1D uint16 x9 data 0.370758..1.37753
+;   DESC 0x0AAEE0 1D uint16 x16 data 0.828613..1.11359
+;   DESC 0x0AAEF4 1D uint16 x8 data 0.539459..1
+
+
+==== THE HELPER 0x0BEA40 (lag), cited from helpers_arith_trace.txt and re-read here ====
+  0BEA40..0BEA4A: b (fr5) with an all-ones exponent (inf / NaN) -> return a.  0BEA4E..0BEA54: r = a + (1 - k)(b - a),
+  one fmac.  0BEA56..0BEA5E: T = (eps > |a - r|); T -> return a, else r.  With k = 0 the result is b (to rounding:
+  b - a is truncated toward zero first, so r can sit one ulp of |b - a| nearer a), or a when b is already within eps.

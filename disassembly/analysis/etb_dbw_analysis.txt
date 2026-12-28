@@ -4,7 +4,8 @@ AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)
 ================================================================================
 
 Code range: 0x050000 - 0x054851 (~18.4 KB)
-NOTE: This is the low-level throttle plate motor driver. The torque
+NOTE: This is NOT the motor driver. The position servo is 0x057018
+(throttle_servo_trace.txt, corrections item 139). The torque
 request / APP-to-throttle translation is in torque_management_analysis.txt.
 Workspace at FFFF88E8-8BFF overlaps with boost control (FFFF8B50-8BD0).
 Called from: task10_call52 (0x47C40) Dispatch Table A -- 13 entries
@@ -81,10 +82,10 @@ throttle limiting to protect the turbo/engine.
 
 
 ================================================================================
-SECTION 3: DISPATCH TABLE B — TARGET & PID CONTROL (28 entries)
+SECTION 3: DISPATCH TABLE B — TARGET (28 entries)
 ================================================================================
 
-These functions compute the throttle target and drive the actuator.
+These functions compute the throttle target.
 
   Slot  Address    Size  Key Sensors    Workspace                 Desc  Cals
   ────  ─────────  ────  ────────────   ────────────────────────  ────  ────
@@ -238,7 +239,7 @@ The 0x050000-0x054851 range is the Electronic Throttle Body (ETB)
 drive-by-wire (DBW) control system comprising:
 
   - 13 fast-path functions (sensor conditioning, position tracking)
-  - 28 full-path functions (target computation, PID, safety limits)
+  - 28 full-path functions (target computation, safety limits)
   - 26 descriptor tables for throttle mapping
   - 117 calibration parameters
   - ~790 bytes of RAM workspace (FFFF88E8-8BFF)
@@ -248,5 +249,4 @@ This fills the last major code gap between the fueling pipeline
 
 The existing "Torque Management / DBW" analysis in
 torque_management_analysis.txt covers the high-level torque request
-path but not this low-level ETB actuator control code. This analysis
-documents the actual throttle plate positioning implementation.
+path but not this low-level ETB actuator control code.

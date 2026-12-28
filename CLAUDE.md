@@ -138,7 +138,7 @@ gate, AFL learning, the MAF/load cap, power-on RAM, the census fix of item 119,
 tip-in enrichment, requested torque, idle speed, base timing, OL enrichment,
 start-up order, the learned-state clear, boost control, the AVCS target, the timing sum, the
 tip-in gate, throttle plate and idle air, the misfire monitor, a torque-flooring hold controller,
-the map speed `[679C]`); batch 7 is listed there: the throttle servo first, then the AVCS monitors.
+the map speed `[679C]`); batch 7 is listed there: the throttle servo and the AVCS monitors are done (items 139, 140).
 
 **[`docs/open-holes.md`](docs/open-holes.md)** is the live worklist. Items 1-6
 all closed (2026-08-18/19). **Item 7 is the successor programme: 947 of 1,094
@@ -268,21 +268,70 @@ its status. Two worth carrying in your head:
   capped by "Max Wastegate Duty Limit Post-Compensation" (**80 in 20.19c/e — Max Wastegate Duty cells above 80 act
   as 80**). Turbo Dynamics is off below a 12-psi target-minus-atmosphere, with a hold band to 13. **The boost-limit
   fuel cut also zeroes duty, P and I** (through DTC record 57 and `[971A]`). "Boost disable during fuel cut" is dead
-  (12,800 rpm).
+  (12,800 rpm). Both fault disables are live on a running car; the duty monitor (P0245 / P0246) acts on `[97F9]`, a
+  fault code from an external driver chip read over a serial link every 128 ticks (item 141).
 - **Logged timing = base + coolant + IAT term + "Knock Correction Advance Max" × IAM (+ FBKC, FLKC)** (item 128):
   in 20.19c the knock-advance term adds 5.27° from load 1.2 (7.38° in the top columns). **Its Cruise and Non-Cruise
   records hold the same data on different RPM axes, so `[90A8]` moves timing by up to 0.79°** although the base maps
   are equal. Per-gear timing is dead (multiplier 0.0). Edit Primary base timing and its "Reference (AVCS related)"
   twin together (item 127).
+  The timing-vs-reference monitor's 157-call latch `[6BEC]` only sets DTC **P050B** (record 141, enabled in all bins;
+  item 144) — no timing, fuel or throttle reader — and it runs only standing still with `[7FBC]` ≥ 6.0.
 - **AVCS intake target** = blended Cruise/Non-Cruise cam map, no rate limit, parked at 9.36 % duty until coolant ≥ 60,
   the base angle learned and target > 3° or rpm ≥ 3000 (item 127).
+- **A cam-map edit is limited by how well the cam follows, not by the cell value** (item 140): about 8 s or more at 2.6 to 4.6°
+  short of target (rpm-dependent) drops the cam for 1.5 s with no code; a 16.93° average error over 20 s sets P0011 / P0021,
+  behind or ahead. Log hold duty `0xFFFF9288` (ceiling 52.8) and duty `0xFFFF91C4` (trips above 56).
 - **Final throttle target = pedal table + idle-air plate, no delay** (item 130). Off idle the adder's floor is "Idle
   Airflow Min Target Decel Adder (RPM x ECT)" (not stock in 20.19c) — the lever for extra throttle at light pedal.
+  Of the idle-air SUM terms, `[8A14]` (learned, ±1.6) and `[8B30]` (±1.25) are constants off idle and `[8B5C]` is a
+  pull-away term; only `[8AFC]` (≤ 1.90 warm, from `[7FBC]` + `[8000]`) can move while driving (item 142).
 - **The maps read engine speed `[679C]`, not logged RPM** (item 133): equal at WOT/above 4500 rpm, trails in part-load
   mode-1 acceleration. "Timing Blend Minimum Ratio" is a speed limit; "Timing Blend RPM Limit" is never loaded.
+  The ECU broadcasts five CAN frames (item 146): 0x410/0x411/0x412/0x601 every 10th task-7 call, 0x600 every 50th.
+  0x411 carries the hold/cruise bytes `[5FCA]` `[6155]` `[5FCD]`; 0x601 atmospheric and manifold pressure and IAM;
+  0x600 a fuel-flow term (injector time × rpm), coolant + 40 and a counter. Whether anything reads the buffers back was not searched.
+- **The knock task's `[8214]` / `[8204]` / `[8208]` / `[8200]` are a switched-off knock-advance probe** (item 147): byte
+  `0x0D299B` = 0, every step 0.0, both tables empty — 0.0 on every pass. Filling `0xAE664` alone does nothing (corrects item 137).
+- **The knock baseline follows the signal at 2 % per firing in steady rpm, 6 % with rpm changing** (item 148); the spread
+  moves 0.05 count per firing (32 counts = a doubling of raw signal), floored 8..13 by rpm, so threshold A sits 1.8x..3.5x
+  above a cylinder's tracked level. The offset step has a FLOOR of 1 count (`knock_threshold_trace.txt` read min).
+- **No warm fuel term moves with intake air temperature in `0x02E000`–`0x03C000`** (item 149): flat tables and thresholds
+  (AFL learns only below 70 °C); the IAT / coolant soak term `0x037ABA` → `[7AB8]` has weights 0 and a zero table. The one
+  IAT-proportional value found is `[68F4]` (`0x02528A`, −0.19 %/°C, reader unknown).
+- **`[7278]` (0x02F2D8) is a constant 180 in the injector-channel angle `[7280]`, not fuel** (item 150): two equal tables
+  `0x0AD508` / `0x0AD4EC` blended by `[90A8]`; cam maps and the cruise weight cannot move it.
+- **The Cruise maps are chosen by one condition, `0x060ECC`, held 2.0 s** (item 151): torque `[85E4]` below SET(rpm) (0 from
+  3200 rpm) and above CLEAR(rpm) exits (0 from 3600), MAF 45/50 g/s, 3.0 s re-entry lockout, 1.0 s ramp of `[90A8]` (0 = Cruise).
+  The maps start on Cruise at every power-on. Log `[85E4]`/`[90BE]` before crediting a Cruise-map edit on the highway.
+- **`[77D8]` HAS a writer** (item 152, correcting item 83): `0x033A22` sets −0.06 into the closed-loop target after a lean
+  episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s, ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
+  `[7912]` is written every pass by `0x034F94` through table `0x063A88` (item 158): the rear-O2 trim enable, 1 in warm closed loop
+  once `[63A4]` (rear O2 ≥ 0.45 for 32 passes) has latched and 400..4,250 g of air have passed since start. No gate is pinned off,
+  so the step is live for the rest of the drive after the first such pass — log `0xFFFF77D8` and `0xFFFF7912` around a fuel cut.
+- **`[5FC0]` is the gear** (item 153): 1..5 (6 = none) from km/h per 1000 rpm `[680C]` against "Gear Determination
+  Thresholds", the same as `[6810]`. The hold controller's main / set / resume / cancel bytes are debounced bits of u16 `[4484]`,
+  u16 `[447C]` and byte `[4482]`; which physical switch drives each bit needs a log of those three.
+- **The idle-air SUM term `[8B60]` is an anti-stall bump** (item 154): 0 .. 3.0, only at ≤ 4 km/h with the pedal released and
+  rpm 100 below the idle target; 0 within 8 passes once the car moves. `0x0549FA` / `0x0549D4` are not boost code.
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
   were swapped (item 131). `0x018DC0`..`0x01BA34` is a torque-flooring hold controller, not ADC code (item 132).
+  The hold controller's torque floor engages only on a set / resume edge (`[5FCB]` / `[5FCC]`) while the permit
+  `[6165]` holds (main byte `[5FCA]`, 32 ≤ S < 255, `[5FC0]` 2..6, rpm < 6600, no cancel byte) and ramps up from 0;
+  cruise-control shaped (item 145). Log `0xFFFF6155` while pressing the cruise buttons.
+  The misfire monitor's 400-pass count `[9FA8]` does nothing outside it: all five readers test only `< 65535` (item 143); the signals
+  `0x0764EE` writes are differences of successive crank-window values (±3999 = off if those are rpm; log `[4330]`).
   The tip-in override ends by itself early in each run (item 129) — open-holes #15 is now only a log.
+- **The IAT factor `[68F4]` is the secondary-air pump model's air-density term** (item 155), not a fuel term: it reaches fuel only as
+  pump air flow `[68D8]` added to MAF, 0.0 unless the secondary-air sequencer `[8E7E]` runs (cold start). No warm fuel term scales with
+  IAT (items 149, 155). `[4108]` is a pressure in mmHg (scan-tool id 0x108), not throttle position.
+- **One knock count is ×2^(1/32) of one A/D read per cylinder, gated 20° after the arm-step edge for 35..50°** (item 156).
+  `0x043B7C` auto-ranges each cylinder's gain from its own threshold headroom (`[81D0+c]` g, `[81B6+c]` 55 in range 2), with
+  no hysteresis, and the detector undoes it as 32 × g. No ROM path adds signal, so a false flag needs a chip gain-step
+  error at a switch or real noise in the window. Log `0xFFFF81D0`..`81D3` and `0xFFFF81B6`..`81B9` with `0xFFFF81BA`.
+- **The rest of the knock task is dead as shipped** (item 157): the probe mode `[822D]` (`0x044E04`) is 0 on every call because
+  `0x0D299B` = 0, and only 0 or 95 even with it set (`0x0D299D` = 0). `[8226]` `[8238]` `[821C]` `[8218]` `[8254]` reach only
+  mode-10 or `0x0D299B` paths; none moves FBKC, `[8234]` or timing.
 - **`0xFFFF7A44` HAS a writer** (`0x0371E6`, through a pointer argument; item 120) — item 114 said
   it had none. **A writer search that finds nothing is a lower bound; never conclude a cell is
   constant from it.**

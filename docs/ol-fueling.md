@@ -26,6 +26,9 @@ storage layout, see [cruise-tables.md](cruise-tables.md).
 >   — item 95 enumerated every consumer of its 930.0 trip flag and they are a DTC
 >   maturation counter and two SSM-visible values. A modelled temperature with an
 >   over-temperature monitor; no fuel-path consumer exists. Not named.
+> * **CORRECTED 2026-12-27 (item 152): `0xFFFF77D8` HAS a writer** — `0x033A22` sets it to −0.06 after a lean
+>   episode (front lambda > 1.18) while `[43FC]` < 0.25, then lets it decay to 0; the claim below holds only while it
+>   is 0 (`closed_loop_gate_bytes_trace.txt`). Old text:
 > * **`0xFFFF77D8` has no writer anywhere in the ROM** —
 >   `disassembly/analysis/ffff77d8_trace.txt`, item 83. It and `0xFFFF77DC` feed
 >   `[0xFFFF7BAC] = clamp(1/(1+A+B) − 1, 0, 0.03)`. With `77D8` stuck at 0 the

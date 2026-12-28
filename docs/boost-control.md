@@ -13,7 +13,9 @@ differs. Identities come from the definition XMLs. Corrections items 98 and 99.
 > decoded from bytes in `disassembly/analysis/boost_control_trace.txt`: the runner is `0x01383C` (64-tick
 > task `0x04A03E`), the duty law `0x013D58`, Turbo Dynamics `0x013B98`, and the duty is f32 `0xFFFF5C98`.
 > **"Task 51 @ `0x054852`" below is not boost control**: its output `0xFFFF8B5C` is an addend of the idle
-> air demand (item 130). Read item 126 before using anything on this page; the table values re-read on
+> air demand (item 130), decoded in item 142 (`idle_air_sum_terms_trace.txt`): a pull-away term that adds air
+> for an engine-speed sag at ≤ 4 km/h with the pedal off its closed position, 0 .. 10, gone within seconds of
+> moving off. Read item 126 before using anything on this page; the table values re-read on
 > 2026-10-11 are still right as values.
 
 ## Architecture
@@ -26,6 +28,10 @@ Two periodic scheduler tasks plus a reset:
   correction.
 - **Task 52 — feedback / trim** (`task52_boost_feedback @ 0x0549FA`):
   IIR (exponential moving average) loop on boost error and RPM error.
+  > **Not boost — corrections item 154 (2026-12-27).** `0x0549FA` is a crank-synchronous rpm-change filter
+  > (`[8B84]` / `[8B88]`) feeding the idle-air anti-stall term `[8B60]`; nothing in it or in `0x0549D4` touches
+  > boost. Names retired: `task52_boost_feedback`, `boost_ign_switch_filter`, `boost_rpm_error_filtered`,
+  > `boost_error_filtered`, `boost_rpm_filtered_prev` and the `gbr_boost_8B60`..`8BA1` workspace names.
 - **Reset** (`boost_feedback_reset @ 0x054A5A`): zeros all feedback
   workspace on engine-state change.
 
@@ -106,7 +112,7 @@ and `0xC0D74` (0.0) as the P, I and D **gains**. They are the three axes above;
 those numbers were each axis's first breakpoint in raw units. It also called
 `0xC0D74` Task 52's IIR filter coefficient with a value of 0.5; it reads 0.0
 in every rev.
-Whether Task 52 has a filter coefficient elsewhere was **not checked**.
+Whether Task 52 has a filter coefficient elsewhere was **not checked**. (Moot: item 154 shows `0x0549FA` is not boost code; its lag constant is `0x0D6748` = 0.5.)
 
 ### Activation and range constants
 
@@ -141,6 +147,20 @@ correction has been below `0xC0BF8` for the `0xC0BAD` delay; it re-enables when
 IAM reaches the second value. The reading code sits by the literal pool at
 `0x013AB0`–`0x013AC4`, which also holds `0xFFFF3234` (IAM, corrections item 81)
 at `0x013AC0`. Not traced.
+
+## Fault disables of the duty (items 126, 141)
+
+Two DTC paths switch the wastegate duty, P and I off through `[971A]`, and both are live on a running car:
+
+* **P0245 / P0246 (records 55 / 56), monitor `0x08DA2C`, every 128 ticks from ~1 s after start.** It acts on byte
+  `[97F9]`, a fault code from an external output-driver chip read over a serial link: 2 or 3 with duty under 75 % five
+  times → P0245; 1 with duty 25 % or more five times → P0246. The code, and the duty held at 0, clear on the second good
+  reading in a row. A duty of 75 % or more stops the P0245 count, and the 80 % cap (item 126) allows that.
+* **P0244 (record 57), the boost-limit fuel cut** (`0x08DBC0`), unless P0245 / P0246 is already set or byte `[36F4]` is
+  0xFF / 0xA5 (0 on a normal car).
+
+Both are held off for 2 s after a scan-tool code clear, in SSM test mode and with the battery under 10.9 V (the cut
+link only by the first two). Log `0xFFFF97F9` beside `0xFFFF5C98` to see whether the chip ever reports a fault.
 
 ## What `0x054852` does (decoded 2026-10-11, rev 20.19c)
 
@@ -218,11 +238,11 @@ inputs are now read (items 207–209, `monitor_inhibit_list_trace.txt`, `monitor
   battery is at 10.9 V or more (byte `0xFFFFAE09`, item 208) and 125 passes of the 8-tick task have gone by since
   cranking ended. Its "enable list" (list 70) is empty: no stored code holds it off (item 207).
 - It counts only while byte `0xFFFF97F9` is 1, 2 or 3. That byte is a status delivered from outside the code —
-  the second output-driver device, channel 4, fetched every 8 ticks (item 209). 0 is healthy; 0xFF is "nothing
+  the second output-driver device, channel 4, fetched every 128 ticks (items 141, 215). 0 is healthy; 0xFF is "nothing
   new" and neither counts nor clears.
 - So no boost table and no duty value sets P0245 / P0246 by itself; the duty only qualifies a reported status
-  (under 75 for "low", 25 or more for "high"). What the three status values mean electrically, and how often the
-  status is delivered, is not established.
+  (under 75 for "low", 25 or more for "high"). The chip is polled every 32 ticks (item 141); what
+  the three status values mean electrically is not established.
 - The boost-limit fuel cut's own report (record 57) needs byte `0xFFFFAE08` (the same gate without the battery
   test) and no stored P0245 / P0246 (list 71).
 

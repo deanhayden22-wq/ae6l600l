@@ -186,6 +186,11 @@ BLOCK C -- the deviation ESTIMATOR (what 0x043888 actually does)
     [r9-20] = min( 1.0,
                    min( abs([r9-32] - baseline[cyl]) * [r9-92], abs([r9-24]) ) )
 
+    CORRECTED 2026-12-26 (corrections item 148): the outer operation is max, not
+    min. fcmp/gt fr9,fr8 sets T = (1.0 > x) and fmov fr8,fr9 then sets x := 1.0,
+    so 1.0 is the FLOOR of the increment. Emulated: knock_baseline_tracking_trace.txt
+    D2. [r9-28] = FFFF813C below is the common filtered signal level, not a "step".
+
 fr12 is 0.0 throughout (fldi0 at 0x0437AC), so both fcmp/fneg pairs are abs().
 
 BLOCK D -- baseline tracking, +/- the deviation increment

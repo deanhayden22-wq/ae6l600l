@@ -90,6 +90,14 @@ the shift-knock filter does not explain it. The ECU then **learned FLKC
 −0.25…−1.00 into 2900–4300 × load 1.4–2.8** and reads it back on every later
 traversal (291 samples). This is a new band, lower than the old 3400–3800 one.
 **This is the most actionable open item that does not need new hardware.**
+*(2026-12-26, corrections item 147: the knock task's probe inputs `[8214]` / `[8200]` are 0.0 on every pass and
+cannot have caused it; the step came through the live knock byte. Log `0xFFFF81BA`, `0xFFFF8234`, `0xFFFF81F0`.)*
+*(2026-12-28, corrections item 156: the sample is one A/D read per cylinder over 35° from 20° after the arm-step edge at
+this rpm, and the gain is auto-ranged per cylinder without hysteresis. The ROM adds no signal of its own: either a chip gain
+step that is off at a range switch, or real noise in that window. Add `0xFFFF81D0`..`81D3` (gain index), `0xFFFF81B6`..`81B9`
+(range offset) and f32 `0xFFFF4304` (sample, V) to the log; a flag on the first event after a gain change points at the switch.)*
+*(2026-12-28, corrections item 157: the rest of the knock task (`0x044E04`, `0x04530A`, `0x045572`, `0x045670`) is dead as
+shipped -- the probe mode `[822D]` is 0 on every call -- so the knock byte, FBKC and FLKC are the only knock paths left to log.)*
 
 **3. A(IAT) rollback hot-side cost — two confirmed instances, both trivial so far.**
 The 20.19 global +1.41 rollback shows up as low-rpm light-load knock when hot:
@@ -106,6 +114,11 @@ still missing.
 1.5–1.7 V cells run lean (+3 to +5.5%) while 2.1–2.4 V run rich (−1.5 to −3%).
 The charge-temp hunch **failed on 8-14**: lean returned at IAT 88–91 having
 receded at IAT 93 on 8-8. Mechanism unknown.
+2026-12-26 (corrections item 149): no fuel term in `0x02E000`–`0x03C000` scales with IAT above 40 °C, so the
+fuel tables are not the cause. Next: decode `0x02528A`'s `[68F4]` (−0.19 %/°C, reader unknown) and log it.
+2026-12-28 (corrections item 155): `[68F4]` is the air-density factor of the secondary-air pump model, and reaches fuel only
+as the pump's air flow `[68D8]` while the secondary-air sequencer runs after a cold start; warm it is 0.0. **No warm fuel term
+scales with IAT**, so the lean tilt is not a temperature term in the code; what it is remains open.
 
 ### Downgraded from the 6-7 ACTIVE list
 
