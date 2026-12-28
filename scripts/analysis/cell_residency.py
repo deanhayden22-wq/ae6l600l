@@ -147,8 +147,10 @@ def main():
         # Resolve actual file location (some logs live under logs/Older/)
         p = LOGS_DIR / raw_path
         if not p.exists():
-            hits = list(LOGS_DIR.rglob(Path(raw_path).name))
-            if hits:
+            # Folder and file name must both match: many logs are called log0001.csv
+            want = Path(raw_path).parts
+            hits = [h for h in LOGS_DIR.rglob(Path(raw_path).name) if h.parts[-len(want):] == want]
+            if len(hits) == 1:
                 p = hits[0]
         if not p.exists():
             print(f"  warn: missing {raw_path}", file=sys.stderr)

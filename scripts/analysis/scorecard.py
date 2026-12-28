@@ -107,20 +107,15 @@ def _resolve_log_path(rel_path: str) -> Path | None:
     # Try as-is relative to repo root
     if (REPO_ROOT / p).exists():
         return REPO_ROOT / p
-    # Try with logs/ prefix
-    if not str(p).startswith("logs/"):
-        if (LOGS_DIR / p).exists():
-            return LOGS_DIR / p
-        # Bare name — search logs/**/ for the filename
-        matches = list(LOGS_DIR.rglob(p.name))
-        if matches:
-            return matches[0]
-    # logs/-prefixed but file isn't there — try stripping prefix and globbing
-    bare = p.name
-    matches = list(LOGS_DIR.rglob(bare))
-    if matches:
-        return matches[0]
-    return None
+    # Try inside logs/, then anywhere under it (logs/Older/ and so on). Folder and
+    # file name must both match: many logs are called log0001.csv
+    want = p.parts[1:] if p.parts[:1] == ("logs",) else p.parts
+    if not want:
+        return None
+    if LOGS_DIR.joinpath(*want).exists():
+        return LOGS_DIR.joinpath(*want)
+    hits = [h for h in LOGS_DIR.rglob(want[-1]) if h.parts[-len(want):] == want]
+    return hits[0] if len(hits) == 1 else None
 
 
 def log_duration_minutes(rel_path: str) -> tuple[float, int, int]:
