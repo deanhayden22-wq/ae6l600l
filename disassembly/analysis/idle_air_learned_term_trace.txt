@@ -1,0 +1,394 @@
+================================================================================
+THE IDLE-AIR TERM [8A14] OF 0x052BCE: THE LEARNED AIR, THREE KEPT CELLS
+(batch 7, cluster 4: "the idle-air sum terms -- bound the non-feedback air demand while driving", third of four)
+AE5L600L, Renesas SH7058 (SH-2E).  Reference bin: rom/AE5L600L 20g rev 20.19c.bin
+================================================================================
+
+STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO second reader and NO audit.
+         The listing is fn_dump.py output with notes after "|" (or ";").
+         scripts/trace/emu_idle_air_learned_term.py (19,845 checks, exit 0, about 27 s; --quick 14 s): a Python
+         transcription against the ROM from random and targeted RAM, every byte written compared (the guarded
+         record write 0x0BDBCC run from the ROM on both sides), plus scenarios.  All 256 instructions executed.
+         Code and the 21 constants are identical in stock, 20.19c and 20.19e.  No definition names any of them.
+         Cited, not re-derived: [8998] as the idle-speed feedback term and word [8912] as its one-pass-in-eight
+         sample count (idle_speed_trace.txt:106, throttle_plate_trace.txt ANSWER 8); byte [3470] as the kept flag
+         that the learned-air routine 0x055062 sets to 1 at its first step (throttle_plate_trace.txt:4840); the two
+         places [8A14] is used (ibid. :117, :129).
+
+ANSWER
+  1. WHAT IT IS.  Task 9 (0x04907C, every 8 ticks) calls 0x052BCE.  The term is a sum of learned cells:
+         [8A14] = clamp( [8A1C] + [3428] + load cell , -150, 150 )
+         load cell = 0 when byte [5BE3] != 1;  [3430] when it is 1 and byte [65C3] == 0;  [3438] when [65C3] != 0
+     [3428], [3430], [3438] are guarded records in the RAM a reset keeps.  [8A1C] is a fourth, volatile cell for
+     a "condition 1" that needs a latched coolant below -40 C: as shipped it stays 0.
+  2. HOW A CELL LEARNS.  The feedback term [8998] is watched on every pass while byte [8A20] == 1:
+         [8998] >= 0.1  -> count [8A28] + 1, the other count 0
+         [8998] < -0.1  -> count [8A2A] + 1, the other count 0          inside the band: both 0
+     On a SAMPLE pass (word [8912] == 8, one pass in eight) the cell of the present condition -- [3428] with the
+     load byte off, [3430] / [3438] with it on -- is stepped +0.08 when [8A28] has reached 250, or -0.08 when
+     [8A2A] has, the count goes back to 0, and the cell is clamped and written back.  250 passes are 2.0 s, and
+     the next sample pass can be 7 passes later: on the ROM the base cell steps every 256 passes (2.05 s) under
+     a steady feedback of 0.5.
+     So the standing part of the idle feedback is moved, slowly, into the cell of the condition it arose in.
+  3. THE BOUNDS, AND WHAT NARROWS THEM.
+                                 byte [3470] != 1        byte [3470] == 1
+         [3428] (load off)       -0.6 .. 6.0             -0.6 .. 0.6
+         [3430] / [3438]         -1.0 .. 6.0             -1.0 .. 1.0
+         [8A1C]                  -1.0 .. 1.0             -1.0 .. 1.0
+     The clamp is applied on every sample pass, stepped or not, also with learning not allowed.  So once [3470]
+     is 1 a base cell that had grown to, say, 3.0 is cut to 0.6 on the next sample pass.
+  4. THE BOUND (the plan's question).  The term is -1.6 .. +1.6 air units once [3470] is 1, and -1.6 .. +12
+     before.  It is in the sum on every pass, idle or not, and its positive part is also in the off-idle FLOOR
+     target of throttle_plate_trace.txt (ANSWER 5): max([8A14], 0) * k with k = 0.5 once [3470] is 1.  So while
+     driving the learned air raises the floor by at most 0.8 (0.3 with the load byte off) in that state.
+     Learning itself does not stop while driving unless byte [8A20] does: this routine reads no speed and no
+     pedal.  What [8A20] is, is NOT established.
+
+RAM        [8A14] f32 the term        [8A18] the sum before its second clamp        [8A1C] the volatile cell
+           [3428] [3430] [3438] kept guarded records: the learned cells          byte [3470] kept flag (read)
+           [8A28] / [8A2A] words: passes with the feedback high / low            byte [8A22]: the cell is on a bound
+           byte [8A20]: learning allowed (read only here)
+INPUTS     f32 [8998] [6354];  bytes [5BE3] [65C3] [3470] [8A20];  word [8912]
+CONSTANTS  f32 0x0D65C0 -40.0 condition 1      0x0D65C8 0.1 / 0x0D65CC -0.1 the band      0x0D65D0 / 0x0D65D4 0.08 steps
+           0x0D65D8 .. 0x0D661C the bounds of ANSWER 3      words 0x0D6218 8 (sample pass), 0x0D6248 250 (count)
+           literals 150.0 / -150.0
+
+==== 0x052BCE (256 instructions; caller 0x04907C) ====
+CONTRACT   allowed = (byte [8A20] == 1);   high = allowed and not (0.1 > [8998]);   low = allowed and not high
+                                                                                     and (-0.1 > [8998])
+           [8A28] = [8A28] + 1 (saturating) if high else 0;      [8A2A] = [8A2A] + 1 (saturating) if low else 0
+           condition = 1 if -40.0 > [6354] and byte [3470] == 1;  else 3 / 4 if byte [5BE3] == 1 ([65C3] == 0 / != 0);
+                       else 2
+           if word [8912] == 8:
+               v = [8A1C] (condition 1) or the kept cell [3428] / [3430] / [3438] (conditions 2 / 3 / 4)
+               high and [8A28] >= 250 (unsigned):  v += 0.08;  [8A28] = 0
+               else low and [8A2A] >= 250:         v -= 0.08;  [8A2A] = 0
+               v > lower:  upper > v ? ([8A22] = 0) : (v = upper, [8A22] = 1);      else v = lower, [8A22] = 1
+               condition 1:  [8A1C] = v            else:  [8A1C] = 0.0;  0x0BDBCC(the kept cell, v)
+           s = [8A1C] + [3428];   byte [5BE3] == 1:  s += [3430] if [65C3] == 0 else [3438]
+           [8A18] = clamp(s, -150, 150);   [8A14] = clamp([8A18], -150, 150)
+EVIDENCE   emulated: pass B (5,000 random states; 192 targeted states over the load, the level, the kept flag, the
+           allow byte, the feedback, the count and the latched coolant), pass C (the scenarios of ANSWER 2 to 4).
+LISTING
+; function 0x052BCE..0x052E62  256 instructions  rom AE5L600L 20g rev 20.19c.bin
+052BCE: 2FB6  mov.l r11,@-r15
+052BD0: 2FC6  mov.l r12,@-r15
+052BD2: 2FD6  mov.l r13,@-r15
+052BD4: 2FE6  mov.l r14,@-r15
+052BD6: 4F22  sts.l pr,@-r15
+052BD8: FFEB  fmov.s fr14,@-r15
+052BDA: FFFB  fmov.s fr15,@-r15
+052BDC: D254  mov.l @(0x052D30),r2          ; = 0xFFFF6354 RAM
+052BDE: FE28  fmov.s @r2,fr14               ; fr14 = f32 [6354]: the latched coolant
+052BE0: D254  mov.l @(0x052D34),r2          ; = 0xFFFF8998 RAM
+052BE2: FF28  fmov.s @r2,fr15               ; fr15 = f32 [8998]: the idle-speed feedback term
+052BE4: DB54  mov.l @(0x052D38),r11         ; = 0xFFFF8A20 RAM
+052BE6: E0F4  mov #-12,r0
+052BE8: F9B6  fmov.s @(r0,r11),fr9
+052BEA: D654  mov.l @(0x052D3C),r6          ; = 0xFFFF5BE3 RAM
+052BEC: 6660  mov.b @r6,r6                  ; r6 = byte [5BE3]: the load byte
+052BEE: D554  mov.l @(0x052D40),r5          ; = 0xFFFF3470 RAM
+052BF0: 6E50  mov.b @r5,r14                 ; r14 = byte [3470] (kept)
+052BF2: D554  mov.l @(0x052D44),r5          ; = 0xFFFF65C3 RAM
+052BF4: 6D50  mov.b @r5,r13                 ; r13 = byte [65C3]: the load level
+052BF6: 60B0  mov.b @r11,r0
+052BF8: 8801  cmp/eq #1,r0
+052BFA: 8F18  bf/s 0x052C2E                 ; T=0 (byte [8A20] != 1: learning not allowed) -> both counts 0
+052BFC: 6C6C  extu.b r6,r12
+052BFE: D252  mov.l @(0x052D48),r2          ; = 0x000D65C8 CAL
+052C00: F828  fmov.s @r2,fr8
+052C02: F8F5  fcmp/gt fr15,fr8              ; T = ([0D65C8] = 0.1 > feedback)
+052C04: 8906  bt 0x052C14                   ; T=1 -> the low test
+052C06: D251  mov.l @(0x052D4C),r2          ; = 0x000BE554 ROM
+052C08: 85B4  mov.w @(8,r11),r0
+052C0A: 640D  extu.w r0,r4
+052C0C: 420B  jsr @r2                       ; -> 0x0BE554 | r0 = [8A28] + 1, saturating: passes with the feedback at 0.1 or more
+052C0E: E501  mov #1,r5
+052C10: A00E  bra 0x052C30
+052C12: 0009  nop
+052C14: D24E  mov.l @(0x052D50),r2          ; = 0x000D65CC CAL
+052C16: F828  fmov.s @r2,fr8
+052C18: F8F5  fcmp/gt fr15,fr8              ; T = ([0D65CC] = -0.1 > feedback)
+052C1A: 8B08  bf 0x052C2E                   ; T=0 (inside the band) -> both counts 0
+052C1C: E000  mov #0,r0
+052C1E: 81B4  mov.w r0,@(8,r11)             ; [8A28] = 0
+052C20: D24A  mov.l @(0x052D4C),r2          ; = 0x000BE554 ROM
+052C22: E501  mov #1,r5
+052C24: 85B5  mov.w @(10,r11),r0
+052C26: 420B  jsr @r2                       ; -> 0x0BE554 | r0 = [8A2A] + 1, saturating: passes with the feedback under -0.1
+052C28: 640D  extu.w r0,r4
+052C2A: A003  bra 0x052C34
+052C2C: 0009  nop
+052C2E: E000  mov #0,r0
+052C30: 81B4  mov.w r0,@(8,r11)             ; [8A28] = r0
+052C32: E000  mov #0,r0
+052C34: 81B5  mov.w r0,@(10,r11)            ; [8A2A] = r0
+052C36: D247  mov.l @(0x052D54),r2          ; = 0x000D65C0 CAL
+052C38: F828  fmov.s @r2,fr8
+052C3A: F8E5  fcmp/gt fr14,fr8              ; T = ([0D65C0] = -40.0 > latched coolant)
+052C3C: 8B04  bf 0x052C48
+052C3E: 60EC  extu.b r14,r0
+052C40: 8801  cmp/eq #1,r0
+052C42: 8B01  bf 0x052C48                   ; T=0 ([3470] != 1) -> not condition 1
+052C44: A009  bra 0x052C5A
+052C46: E501  mov #1,r5                     ; [slot] condition 1
+052C48: 60C3  mov r12,r0
+052C4A: 8801  cmp/eq #1,r0
+052C4C: 8B04  bf 0x052C58                   ; T=0 (load byte != 1) -> condition 2
+052C4E: 2DD8  tst r13,r13
+052C50: 8F03  bf/s 0x052C5A                 ; T=0 ([65C3] != 0) -> condition 4 (r5 from the slot)
+052C52: E504  mov #4,r5
+052C54: A001  bra 0x052C5A
+052C56: E503  mov #3,r5                     ; [slot] condition 3
+052C58: E502  mov #2,r5                     ; condition 2
+052C5A: D63F  mov.l @(0x052D58),r6          ; = 0xFFFF8912 RAM
+052C5C: 6661  mov.w @r6,r6
+052C5E: D43F  mov.l @(0x052D5C),r4          ; = 0x000D6218 CAL
+052C60: 6241  mov.w @r4,r2
+052C62: 3620  cmp/eq r2,r6                  ; T = (word [8912] == word [0D6218] = 8): the sample pass
+052C64: 8901  bt 0x052C6A
+052C66: A0D2  bra 0x052E0E                  ; not a sample pass -> the sum
+052C68: 0009  nop
+052C6A: 6053  mov r5,r0
+052C6C: 8801  cmp/eq #1,r0
+052C6E: 8F07  bf/s 0x052C80
+052C70: 6453  mov r5,r4
+052C72: E0FC  mov #-4,r0
+052C74: F4B6  fmov.s @(r0,r11),fr4          ; condition 1: the value is [8A1C]
+052C76: D23A  mov.l @(0x052D60),r2          ; = 0x000D6600 CAL
+052C78: F828  fmov.s @r2,fr8
+052C7A: D23A  mov.l @(0x052D64),r2          ; = 0x000D660C CAL
+052C7C: A034  bra 0x052CE8
+052C7E: F928  fmov.s @r2,fr9                ; [slot] bounds [0D6600] .. [0D660C] = -1.0 .. 1.0
+052C80: 6043  mov r4,r0
+052C82: 8802  cmp/eq #2,r0
+052C84: 8F10  bf/s 0x052CA8
+052C86: 62EC  extu.b r14,r2
+052C88: D623  mov.l @(0x052D18),r6          ; = 0xFFFF3438 RAM
+052C8A: E0F0  mov #-16,r0
+052C8C: F466  fmov.s @(r0,r6),fr4           ; condition 2: the value is the kept cell [3428]
+052C8E: 6023  mov r2,r0
+052C90: 8801  cmp/eq #1,r0
+052C92: 8B04  bf 0x052C9E
+052C94: D234  mov.l @(0x052D68),r2          ; = 0x000D65D8 CAL
+052C96: F828  fmov.s @r2,fr8
+052C98: D234  mov.l @(0x052D6C),r2          ; = 0x000D65DC CAL
+052C9A: A025  bra 0x052CE8
+052C9C: F928  fmov.s @r2,fr9                ; [slot] [3470] == 1: bounds -0.6 .. 0.6
+052C9E: D234  mov.l @(0x052D70),r2          ; = 0x000D65E8 CAL
+052CA0: F828  fmov.s @r2,fr8
+052CA2: D234  mov.l @(0x052D74),r2          ; = 0x000D65EC CAL
+052CA4: A020  bra 0x052CE8
+052CA6: F928  fmov.s @r2,fr9                ; [slot] else: bounds -0.6 .. 6.0
+052CA8: 6043  mov r4,r0
+052CAA: 8803  cmp/eq #3,r0
+052CAC: D61A  mov.l @(0x052D18),r6          ; = 0xFFFF3438 RAM
+052CAE: 8B0E  bf 0x052CCE
+052CB0: E0F8  mov #-8,r0
+052CB2: F466  fmov.s @(r0,r6),fr4           ; condition 3: the value is the kept cell [3430]
+052CB4: 6023  mov r2,r0
+052CB6: 8801  cmp/eq #1,r0
+052CB8: 8B04  bf 0x052CC4
+052CBA: D22F  mov.l @(0x052D78),r2          ; = 0x000D65F8 CAL
+052CBC: F828  fmov.s @r2,fr8
+052CBE: D22F  mov.l @(0x052D7C),r2          ; = 0x000D6604 CAL
+052CC0: A012  bra 0x052CE8
+052CC2: F928  fmov.s @r2,fr9                ; [slot] [3470] == 1: bounds -1.0 .. 1.0
+052CC4: D22E  mov.l @(0x052D80),r2          ; = 0x000D6610 CAL
+052CC6: F828  fmov.s @r2,fr8
+052CC8: D22E  mov.l @(0x052D84),r2          ; = 0x000D6618 CAL
+052CCA: A00D  bra 0x052CE8
+052CCC: F928  fmov.s @r2,fr9                ; [slot] else: bounds -1.0 .. 6.0
+052CCE: 6023  mov r2,r0
+052CD0: 8801  cmp/eq #1,r0
+052CD2: 8F05  bf/s 0x052CE0
+052CD4: F468  fmov.s @r6,fr4                ; [slot] condition 4: the value is the kept cell [3438]
+052CD6: D22C  mov.l @(0x052D88),r2          ; = 0x000D65FC CAL
+052CD8: F828  fmov.s @r2,fr8
+052CDA: D22C  mov.l @(0x052D8C),r2          ; = 0x000D6608 CAL
+052CDC: A004  bra 0x052CE8
+052CDE: F928  fmov.s @r2,fr9                ; [slot] [3470] == 1: bounds -1.0 .. 1.0
+052CE0: D22B  mov.l @(0x052D90),r2          ; = 0x000D6614 CAL
+052CE2: F828  fmov.s @r2,fr8
+052CE4: D22B  mov.l @(0x052D94),r2          ; = 0x000D661C CAL
+052CE6: F928  fmov.s @r2,fr9                ; else: bounds -1.0 .. 6.0
+052CE8: 60B0  mov.b @r11,r0
+052CEA: 8801  cmp/eq #1,r0
+052CEC: 8B66  bf 0x052DBC                   ; T=0 (learning not allowed) -> clamp only
+052CEE: D216  mov.l @(0x052D48),r2          ; = 0x000D65C8 CAL
+052CF0: F628  fmov.s @r2,fr6
+052CF2: F6F5  fcmp/gt fr15,fr6
+052CF4: 8954  bt 0x052DA0                   ; T=1 (feedback under 0.1) -> the low side
+052CF6: 85B4  mov.w @(8,r11),r0
+052CF8: D527  mov.l @(0x052D98),r5          ; = 0x000D6248 CAL
+052CFA: 6251  mov.w @r5,r2
+052CFC: 3022  cmp/hs r2,r0                  ; T = (count [8A28] >= word [0D6248] = 250), unsigned
+052CFE: 8B5D  bf 0x052DBC
+052D00: D226  mov.l @(0x052D9C),r2          ; = 0x000D65D0 CAL
+052D02: F628  fmov.s @r2,fr6
+052D04: F460  fadd fr6,fr4                  ; value += [0D65D0] = 0.08
+052D06: E000  mov #0,r0
+052D08: A058  bra 0x052DBC
+052D0A: 81B4  mov.w r0,@(8,r11)             ; [slot] [8A28] = 0
+;   pool 0x052D0C: .long 0xFFFF3428  RAM
+;   pool 0x052D10: .long 0x000BDBCC  ROM
+;   pool 0x052D14: .long 0xFFFF3430  RAM
+;   pool 0x052D18: .long 0xFFFF3438  RAM
+;   pool 0x052D1C: .long 0xFFFF8A1C  RAM
+;   pool 0x052D20: .long 0x000D6246  CAL
+;   pool 0x052D24: .long 0x000BE9A0  ROM
+;   pool 0x052D28: .long 0x000D623E  CAL
+;   pool 0x052D2C: .long 0xFFFF3440  RAM
+;   pool 0x052D30: .long 0xFFFF6354  RAM
+;   pool 0x052D34: .long 0xFFFF8998  RAM
+;   pool 0x052D38: .long 0xFFFF8A20  RAM
+;   pool 0x052D3C: .long 0xFFFF5BE3  RAM
+;   pool 0x052D40: .long 0xFFFF3470  RAM
+;   pool 0x052D44: .long 0xFFFF65C3  RAM
+;   pool 0x052D48: .long 0x000D65C8  CAL
+;   pool 0x052D4C: .long 0x000BE554  ROM
+;   pool 0x052D50: .long 0x000D65CC  CAL
+;   pool 0x052D54: .long 0x000D65C0  CAL
+;   pool 0x052D58: .long 0xFFFF8912  RAM
+;   pool 0x052D5C: .long 0x000D6218  CAL
+;   pool 0x052D60: .long 0x000D6600  CAL
+;   pool 0x052D64: .long 0x000D660C  CAL
+;   pool 0x052D68: .long 0x000D65D8  CAL
+;   pool 0x052D6C: .long 0x000D65DC  CAL
+;   pool 0x052D70: .long 0x000D65E8  CAL
+;   pool 0x052D74: .long 0x000D65EC  CAL
+;   pool 0x052D78: .long 0x000D65F8  CAL
+;   pool 0x052D7C: .long 0x000D6604  CAL
+;   pool 0x052D80: .long 0x000D6610  CAL
+;   pool 0x052D84: .long 0x000D6618  CAL
+;   pool 0x052D88: .long 0x000D65FC  CAL
+;   pool 0x052D8C: .long 0x000D6608  CAL
+;   pool 0x052D90: .long 0x000D6614  CAL
+;   pool 0x052D94: .long 0x000D661C  CAL
+;   pool 0x052D98: .long 0x000D6248  CAL
+;   pool 0x052D9C: .long 0x000D65D0  CAL
+052DA0: D261  mov.l @(0x052F28),r2          ; = 0x000D65CC CAL
+052DA2: F628  fmov.s @r2,fr6
+052DA4: F6F5  fcmp/gt fr15,fr6
+052DA6: 8B09  bf 0x052DBC                   ; T=0 (feedback not under -0.1) -> clamp only
+052DA8: 85B5  mov.w @(10,r11),r0
+052DAA: D560  mov.l @(0x052F2C),r5          ; = 0x000D6248 CAL
+052DAC: 6251  mov.w @r5,r2
+052DAE: 3022  cmp/hs r2,r0                  ; T = (count [8A2A] >= 250), unsigned
+052DB0: 8B04  bf 0x052DBC
+052DB2: D25F  mov.l @(0x052F30),r2          ; = 0x000D65D4 CAL
+052DB4: F628  fmov.s @r2,fr6
+052DB6: F461  fsub fr6,fr4                  ; value -= [0D65D4] = 0.08
+052DB8: E000  mov #0,r0
+052DBA: 81B5  mov.w r0,@(10,r11)            ; [8A2A] = 0
+052DBC: F485  fcmp/gt fr8,fr4               ; T = (value > lower bound)
+052DBE: 8901  bt 0x052DC4
+052DC0: A003  bra 0x052DCA
+052DC2: F48C  fmov fr8,fr4                  ; [slot] not above it: value = lower bound, r0 = 1 below
+052DC4: F945  fcmp/gt fr4,fr9               ; T = (upper bound > value)
+052DC6: 8902  bt 0x052DCE
+052DC8: F49C  fmov fr9,fr4                  ; not under it: value = upper bound
+052DCA: A001  bra 0x052DD0
+052DCC: E001  mov #1,r0
+052DCE: E000  mov #0,r0
+052DD0: 80B2  mov.b r0,@(2,r11)             ; byte [8A22] = 1 when the value was put on a bound, else 0
+052DD2: 6043  mov r4,r0
+052DD4: 8801  cmp/eq #1,r0
+052DD6: 8B02  bf 0x052DDE
+052DD8: E0FC  mov #-4,r0
+052DDA: A018  bra 0x052E0E
+052DDC: FB47  fmov.s fr4,@(r0,r11)          ; [slot] condition 1: [8A1C] = value
+052DDE: F88D  fldi0 fr8
+052DE0: E0FC  mov #-4,r0
+052DE2: FB87  fmov.s fr8,@(r0,r11)          ; other conditions: [8A1C] = 0.0
+052DE4: 6043  mov r4,r0
+052DE6: 8802  cmp/eq #2,r0
+052DE8: 8B05  bf 0x052DF6
+052DEA: D452  mov.l @(0x052F34),r4          ; = 0xFFFF3428 RAM
+052DEC: D252  mov.l @(0x052F38),r2          ; = 0x000BDBCC ROM
+052DEE: 420B  jsr @r2                       ; -> 0x0BDBCC | condition 2: guarded write of the value to [3428]
+052DF0: 0009  nop
+052DF2: A00C  bra 0x052E0E
+052DF4: 0009  nop
+052DF6: 8803  cmp/eq #3,r0
+052DF8: 8B05  bf 0x052E06
+052DFA: D450  mov.l @(0x052F3C),r4          ; = 0xFFFF3430 RAM
+052DFC: D24E  mov.l @(0x052F38),r2          ; = 0x000BDBCC ROM
+052DFE: 420B  jsr @r2                       ; -> 0x0BDBCC | condition 3: to [3430]
+052E00: 0009  nop
+052E02: A004  bra 0x052E0E
+052E04: 0009  nop
+052E06: D44E  mov.l @(0x052F40),r4          ; = 0xFFFF3438 RAM
+052E08: D24B  mov.l @(0x052F38),r2          ; = 0x000BDBCC ROM
+052E0A: 420B  jsr @r2                       ; -> 0x0BDBCC | condition 4: to [3438]
+052E0C: 0009  nop
+052E0E: E0FC  mov #-4,r0
+052E10: F4B6  fmov.s @(r0,r11),fr4
+052E12: D64B  mov.l @(0x052F40),r6          ; = 0xFFFF3438 RAM
+052E14: E0F0  mov #-16,r0
+052E16: F866  fmov.s @(r0,r6),fr8
+052E18: 60C3  mov r12,r0
+052E1A: 8801  cmp/eq #1,r0
+052E1C: 8F08  bf/s 0x052E30                 ; T=0 (load byte != 1) -> clamp
+052E1E: F480  fadd fr8,fr4                  ; [slot] sum = [8A1C] + [3428]
+052E20: 2DD8  tst r13,r13
+052E22: 8B03  bf 0x052E2C                   ; T=0 ([65C3] != 0) -> add [3438]
+052E24: E0F8  mov #-8,r0
+052E26: F866  fmov.s @(r0,r6),fr8
+052E28: A002  bra 0x052E30
+052E2A: F480  fadd fr8,fr4                  ; [slot] sum += [3430]
+052E2C: F868  fmov.s @r6,fr8
+052E2E: F480  fadd fr8,fr4                  ; sum += [3438]
+052E30: D244  mov.l @(0x052F44),r2          ; = 0x000BE56C ROM
+052E32: C745  mova @(0x052F48),r0           ; -> 0x052F48: long 0x43160000 f32 150
+052E34: FF08  fmov.s @r0,fr15
+052E36: F6FC  fmov fr15,fr6
+052E38: C744  mova @(0x052F4C),r0           ; -> 0x052F4C: long 0xC3160000 f32 -150
+052E3A: FE08  fmov.s @r0,fr14
+052E3C: 420B  jsr @r2                       ; -> 0x0BE56C | fr0 = clamp(sum, -150, 150)
+052E3E: F5EC  fmov fr14,fr5
+052E40: F40C  fmov fr0,fr4
+052E42: E0F8  mov #-8,r0
+052E44: FB07  fmov.s fr0,@(r0,r11)          ; [8A18] = fr0
+052E46: D23F  mov.l @(0x052F44),r2          ; = 0x000BE56C ROM
+052E48: F6FC  fmov fr15,fr6
+052E4A: 420B  jsr @r2                       ; -> 0x0BE56C | the same clamp again
+052E4C: F5EC  fmov fr14,fr5
+052E4E: E0F4  mov #-12,r0
+052E50: FB07  fmov.s fr0,@(r0,r11)          ; [slot] the term [8A14] = fr0
+052E52: FFF9  fmov.s @r15+,fr15
+052E54: FEF9  fmov.s @r15+,fr14
+052E56: 4F26  lds.l @r15+,pr
+052E58: 6EF6  mov.l @r15+,r14
+052E5A: 6DF6  mov.l @r15+,r13
+052E5C: 6CF6  mov.l @r15+,r12
+052E5E: 000B  rts
+052E60: 6BF6  mov.l @r15+,r11
+;   pool 0x052F28: .long 0x000D65CC  CAL
+;   pool 0x052F2C: .long 0x000D6248  CAL
+;   pool 0x052F30: .long 0x000D65D4  CAL
+;   pool 0x052F34: .long 0xFFFF3428  RAM
+;   pool 0x052F38: .long 0x000BDBCC  ROM
+;   pool 0x052F3C: .long 0xFFFF3430  RAM
+;   pool 0x052F40: .long 0xFFFF3438  RAM
+;   pool 0x052F44: .long 0x000BE56C  ROM
+
+COMPARISON WITH EXISTING CLAIMS (made after the decode)
+  C1  throttle_plate_trace.txt:225 "[8A14] 0x052BCE: reads the surviving records [3428] [3430] [3438] and [8998];
+      not decoded".  CONFIRMED; it also WRITES the three records.
+  C2  Label 0x052BCE etb_torque_map (called unsupported there).  CONTRADICTED: no map is read; it is a learner.
+  C3  throttle_plate_trace.txt:129 "k = 1.0, or 0.5 if byte [3470] == 1" in the floor target: the same byte
+      narrows the bounds here, so the two halvings act together.
+
+NOT ESTABLISHED
+  1. Byte [8A20], which allows learning; bytes [5BE3] and [65C3] (idle_speed_trace.txt has them as a load
+     byte and its level, without saying which load).
+  2. When byte [3470] becomes 1 on the car: throttle_plate_trace.txt ties it to the first step of the other
+     learned cell [345C] (a key-off event with word [346C] above 100).  Not re-derived.
+  3. What clears the three kept cells besides the kept-block reinit, and their values on the car.  LOG the
+     floats 0xFFFF3428, 0xFFFF3430, 0xFFFF3438 and byte 0xFFFF3470.
+  4. The last term of cluster 4: [8B30] (0x054260).
+
+PROPOSED NAMES (NOT APPLIED)
+  0x052BCE idle_air_learned_cells (retire etb_torque_map)      0xFFFF8A14 idle_air_learned_term
+  0xFFFF3428 idle_air_learned_base      0xFFFF3430 / 3438 idle_air_learned_load_0 / _1      0xFFFF8A20 idle_air_learn_allowed
