@@ -150,7 +150,7 @@ Sessions queued, not yet built:
 
 ## The cam monitor that sets P0011 / P0021 (added 2026-12-19, single reader)
 
-`disassembly/analysis/avcs_follow_monitor_trace.txt`, corrections item 143. Not audited.
+`disassembly/analysis/avcs_follow_monitor_trace.txt`, corrections item 159. Not audited.
 
 - **No cam-map cell is checked against a limit.** The monitor (`0x090930`, every 64 ticks) judges the error =
   target − measured position, not the target.
@@ -164,16 +164,16 @@ Sessions queued, not yet built:
   ramp is not counted, and a 0° target never accumulates. A cell the cam cannot reach or hold, held steady for 20 s,
   is what would.
 - It is held off while a cam-sensor code (P0340, P0345, P0341, P0346) or a solenoid-circuit code (P2088, P2089,
-  P2092, P2093) is stored: that is all the "enable list" `0x0582D2(75)` is (item 146,
+  P2092, P2093) is stored: that is all the "enable list" `0x0582D2(75)` is (item 162,
   `monitor_inhibit_list_trace.txt`). Its other condition, byte `0xFFFFAE09`, is no more than: key on, not in scan-tool test mode, more than 2 s after
-  a code clear, battery at 10.9 V or more (item 147, `monitor_gate_bytes_trace.txt`). To see the
+  a code clear, battery at 10.9 V or more (item 163, `monitor_gate_bytes_trace.txt`). To see the
   margin, log floats `0xFFFF91A4` / `0xFFFF91A8` (error) beside the targets `0xFFFF9244` / `0xFFFF9248`.
-- The four solenoid circuit codes (P2088 / P2089 / P2092 / P2093, `0x072674`, item 144) are electrical only: full
+- The four solenoid circuit codes (P2088 / P2089 / P2092 / P2093, `0x072674`, item 160) are electrical only: full
   duty with no current, or no duty with current, for 2 s. They read no target, position or map.
 
 ## The cam monitor that sets P0016 / P0018 (added 2026-12-19, single reader)
 
-`disassembly/analysis/cam_correlation_monitor_trace.txt`, corrections item 145. Not audited.
+`disassembly/analysis/cam_correlation_monitor_trace.txt`, corrections item 161. Not audited.
 
 - **No cam-map cell is involved here either.** The monitor (`0x06E7D8`, every 8 ticks) runs only with the car
   standing at a warm idle with the accelerator released — the control's own base-angle-learning state, in which the
@@ -190,6 +190,6 @@ Sessions queued, not yet built:
 - SSM setting 0x2A3 = 90 marks the reference as not learned and blocks learning while held; the 17..55° half still
   judges (`ssm-writable-settings.md`).
 - No stored code holds it off: its list in `0x0582D2` (monitor 76) is empty, as is the circuit monitors' (74)
-  (item 146). Byte `0xFFFFAE09`, which all three cam monitors need, is the general gate described above (item 147).
+  (item 162). Byte `0xFFFFAE09`, which all three cam monitors need, is the general gate described above (item 163).
 - Beside the monitors the ECU keeps an in-use ratio for the P0011 / P0021 monitor (verdicts reached over qualifying
-  runs, kept words `0xFFFF30DC` / `0xFFFF30E0` and `0xFFFF310C` / `0xFFFF3110`). Bookkeeping only (item 146).
+  runs, kept words `0xFFFF30DC` / `0xFFFF30E0` and `0xFFFF310C` / `0xFFFF3110`). Bookkeeping only (item 162).

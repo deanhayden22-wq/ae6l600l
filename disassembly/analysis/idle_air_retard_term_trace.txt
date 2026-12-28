@@ -13,7 +13,7 @@ STATUS   SINGLE READER, 2026-12-19.  One decode from bytes plus emulation; NO se
          definition names any of them.
          Cited, not re-derived: [7FBC] and [8000] as two ignition retards (timing_sum_trace.txt:49-50, :110-112);
          [895C] the idle speed target and [8970] the idle state (idle_speed_trace.txt); [6354] the latched
-         coolant (item 140); the place of [8AFC] in the air sum (throttle_plate_trace.txt:117).
+         coolant (item 156); the place of [8AFC] in the air sum (throttle_plate_trace.txt:117).
 
 ANSWER
   1. WHAT IT IS.  Task 9 (0x04907C, every 8 ticks) calls 0x053ED8.  It writes one addend of the idle-air sum:
@@ -266,7 +266,7 @@ COMPARISON WITH EXISTING CLAIMS (made after the decode)
   C1  throttle_plate_trace.txt:233 "[8AFC] 0x053ED8: four 2-D records and one coolant x [6354] record; not decoded".
       CONFIRMED as to the records; the contract is new.
   C2  Label 0x053ED8 etb_thermal_protection.  CONTRADICTED (ANSWER 4).
-  C3  cam_correlation_monitor_trace.txt (this reader, item 145) wrote the lag 0x0BEA40 as "V + 0.5 * (old - V)".
+  C3  cam_correlation_monitor_trace.txt (this reader, item 161) wrote the lag 0x0BEA40 as "V + 0.5 * (old - V)".
       With a step of 0.5 that is the same number as "old + 0.5 * (V - old)"; the run with the 0.0625 step here
       shows the second form is the general one (2.0 -> 1.875 -> 1.758 towards 0).  No value there changes.
 

@@ -36,8 +36,8 @@ ANSWER
      five are "may this monitor run now" routines, and the misfire count was meant as one more reason to say
      no.  A calibration that wanted that would lower the two words.
   4. ONE CONSEQUENCE FOR THE TUNE.  20.19c / 20.19e switch record 29 (P0420) off.  Its "awaited" bit is then
-     not set by the start-up loop (item 146), and that bit is the first condition of 0x074568: unless another
-     routine sets it later -- item 146 leaves that open -- byte [984C] is 0 on every pass.  Read, not emulated
+     not set by the start-up loop (item 162), and that bit is the first condition of 0x074568: unless another
+     routine sets it later -- item 162 leaves that open -- byte [984C] is 0 on every pass.  Read, not emulated
      as a whole.
 
 THE FIVE COMPARES (excerpts: the load of the count and the test; each function goes on before and after)

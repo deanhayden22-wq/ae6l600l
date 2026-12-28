@@ -4,7 +4,7 @@
     python3 scripts/mapping/census_fallthrough.py            # checks, exit 0
     python3 scripts/mapping/census_fallthrough.py --note     # the boundary listing of every pair
 
-Open-holes #11 thread 5, corrections item 141.  Reads disassembly/maps/function_census.json (fields
+Open-holes #11 thread 5, corrections item 157.  Reads disassembly/maps/function_census.json (fields
 `fallen_into_from` / `falls_into`, summary `unreferenced_not_seeded`) and re-derives every pair from ROM bytes
 with the canonical decoder, so the JSON is tested, not trusted.
 

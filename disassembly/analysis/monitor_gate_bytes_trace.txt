@@ -34,10 +34,10 @@ ANSWER
      and the six gates zeroed -- only by the service-0x04 handler 0x098FE4.  So: after a "clear codes" every
      monitor that reads these bytes stands still for 63 passes (2.0 s) and resumes on the 64th; after a reset
      the count is 0 and the gates open on the first pass (both run on the ROM).
-  3. FOR THE CAM MONITORS (items 143, 144, 145) AND BOOST (item 126).  Their condition "byte [AE09] == 1" is:
+  3. FOR THE CAM MONITORS (items 159, 160, 161) AND BOOST (item 126).  Their condition "byte [AE09] == 1" is:
      key on, not in test mode, not within 2 s of a code clear, battery at 10.9 V or more.  Nothing in it is
      tuned or tunable short of the 10.9 literal.  The boost-cut report 0x08DBC0 reads [AE08], the same without
-     the voltage test.  With item 146 (the lists) the cam monitors' enabling conditions are now all read; what
+     the voltage test.  With item 162 (the lists) the cam monitors' enabling conditions are now all read; what
      is left of cluster 3 is byte [97F9] (NOT ESTABLISHED 4).
   4. WHO READS THEM.  Seven getters of one shape at 0x0584BE + 10 i ("byte == 1"): 43 callers for [AE08], 59
      for [AE09], 6 for [AE0A], 2 for [AE0B], none for [AE0C] and [AE0D], 9 for [AE0E] (census).  One more

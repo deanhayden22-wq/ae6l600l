@@ -175,7 +175,7 @@ Immediately following the MAF channel loop, MAP sensor processing runs:
 
   1. Copy raw MAP (ADDR14, 0xFFFF4040) -> 0xFFFF4300
   2. Call the lag routine 0xBEA6C with the coefficient word at 0x0C00B8 = 256.
-     [CORRECTED 2026-12-19, corrections.md item 139]  The routine computes
+     [CORRECTED 2026-12-19, corrections.md item 155]  The routine computes
          state = new + trunc((1 - coeff/256) * (old - new))
      (its constant 0x3B800000 is 2^-8, not 2^-16), so coeff = 256 is NO filter:
      word 0xFFFF4300 is the raw sample on every call, once per tick. The old

@@ -507,7 +507,7 @@ traced.
 `docs/analysis-plan.md` Part 1 is the plan; `disassembly/maps/function_census.json`
 the denominator (5,095 functions since item 119; after batch 6, 26.0% of code analysed and 27.7%
 listed — raw dumps are not analysis, item 108 — and 3,493 functions untouched; re-measured 2026-12-19 after
-items 136-153: 28.3% analysed, 29.9% listed, 3,396 untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
+items 136-138, 155-169: 28.3% analysed, 29.9% listed, 3,396 untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
 core, the diagnostic tables, hole #9 and `0x042506`; batch 2 (item 108) the
 launch-patch closure, hole #9's identity, five tuned-region functions and the
 1,278 classified small functions; batch 3 (items 111-113) logged AFC's controller, the
@@ -518,21 +518,21 @@ and the angle scheduler; batch 5 (items 119-124) the census fix, tip-in enrichme
 torque, idle speed, base timing, OL enrichment, start-up order and the learned-state clear. Batch 6
 (items 125-133) boost control, the AVCS target, the timing sum, the tip-in gate, throttle and idle
 air, the misfire monitor, a torque-flooring hold controller and the map speed `[679C]`. Batch 7 cluster 1
-(item 142, single reader, 2026-12-19): the throttle servo; cluster 2 (items 143, 144, 145): the cam
+(item 158, single reader, 2026-12-19): the throttle servo; cluster 2 (items 159, 160, 161): the cam
 target-following monitor, the cam-solenoid circuit monitors and the cam reference / correlation monitor; item
-146: the monitor inhibit list `0x0582D2` (all 111 lists) and the cam monitor's in-use ratio counters; item 147:
-the monitor gate bytes `[AE08]`..`[AE0E]`; item 148: the output-driver status bytes `[97F1]`..`[9801]` (cluster 3
-closed); items 149-152: cluster 4, the four idle-air terms `[8AFC]`, `[8B5C]`, `[8A14]` (learned) and `[8B30]`; item 153: the reader side of cluster 5 (the misfire count does nothing outside its monitor below 65,535).
+162: the monitor inhibit list `0x0582D2` (all 111 lists) and the cam monitor's in-use ratio counters; item 163:
+the monitor gate bytes `[AE08]`..`[AE0E]`; item 164: the output-driver status bytes `[97F1]`..`[9801]` (cluster 3
+closed); items 165-168: cluster 4, the four idle-air terms `[8AFC]`, `[8B5C]`, `[8A14]` (learned) and `[8B30]`; item 169: the reader side of cluster 5 (the misfire count does nothing outside its monitor below 65,535).
 Threads worth a trace of their own, in order:
 
 1. ~~Readers of `0xFFFF77BC`~~ — done in batches 2-4 (items 108, 111, 115): it is the CL lambda
    target, it drives logged AFC, and AFC multiplies the injector pulse. **Batch 6's list is in
    `docs/analysis-plan.md`.**
 2. ~~The settle times that used the integer lag filter `0x0BEA6C` at 1/65536~~ — **done 2026-12-19
-   (corrections item 139, single reader):** all 11 call sites decoded and run. Manifold pressure, battery
+   (corrections item 155, single reader):** all 11 call sites decoded and run. Manifold pressure, battery
    voltage and `[4108]` pass k = 256, which is no filter at all; the temperatures have a 0.45 s time
    constant; the three files are corrected.
-3. ~~`0xFFFF4144` vs `0xFFFF6350`: are they one quantity?~~ — **answered 2026-12-19 (corrections item 140,
+3. ~~`0xFFFF4144` vs `0xFFFF6350`: are they one quantity?~~ — **answered 2026-12-19 (corrections item 156,
    single reader):** yes — `0x01F6E0` copies the first into the second in the same 128-tick pass — except that
    `[6350]` reads 70.0 on a coolant-sensor fault and, once the engine has been at 70 °C in a run, whenever the
    sensor reads lower. `[6354]` / `[6358]` / `[635C]` are copies latched at a 0 → 1 step of `[65C2]`.
@@ -543,7 +543,7 @@ Threads worth a trace of their own, in order:
    round-to-nearest; the emulator's round-toward-zero holds for all running code. Not
    read: the manual's FPSCR bit table (what the RM field does when written 00).
 5. ~~The 30 census entries that are fall-through targets, and the dead function `0x002D10`~~ — **done
-   2026-12-19 (corrections item 141, single reader):** 45 entries are run into by the function above (19
+   2026-12-19 (corrections item 157, single reader):** 45 entries are run into by the function above (19
    prefixes, 19 call-then-fall "twice" pairs, 7 shared tails / long-jump targets); the census rows now say so
    (`fallen_into_from` / `falls_into`). `0x002D10` and `0x002DE4` are reported in the census summary but
    **not seeded — owner's call** (it moves the denominator and one audited script asserts their absence).

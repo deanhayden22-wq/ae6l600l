@@ -94,7 +94,7 @@ have had no consumer decoded; they are not proposals here because nothing is est
 ## F. Checked and found right
 
 "Manifold Pressure Sensor Scaling_" (`0x0D8AD8` multiplier, `0x0D8ADC` offset): the code computes
-`[42FC]` = offset + multiplier × volts exactly as the description says (item 139). The **label** side is what
+`[42FC]` = offset + multiplier × volts exactly as the description says (item 155). The **label** side is what
 disagrees (`cal_baro_scale`, `baro_pressure`) — a Ghidra-label matter for open-holes #8, not a definition change.
 
 ## What to decide
