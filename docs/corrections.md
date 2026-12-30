@@ -9385,3 +9385,19 @@ output timer). Same in stock, 20.19c and 20.19e.
 
 Named 23 functions and 5 cells (cluster `spark_output`). "cyl_timing_normalizer", "percyl_pulse_emit" and "percyl_timing_array" were loose names for
 the coil requests. Not established: what sets the test gate `[82B4]`.
+
+---
+
+## 234. Tank vapour is burned only in closed loop with the throttle open; byte `[67FC]` marks a stumble after the start — **ANSWERS plan row 39; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/purge_permission_trace.txt`; `scripts/trace/emu_purge_permission.py` (9 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **Bit 7 of `[6A29]`** = the vapour valve may open. It needs closed loop, `[6254]` = 0 (so not at idle or coasting), over 20 mmHg of vacuum, the
+  warm-up latch `[69E8]` (540 g of air since the start at 90 C, 7200 g at 0 C), the rear-sensor trim to have run (`[7912]`), no trouble code and no cut.
+* **The valve also waits** for the countdown `[787E]` (runs while the front sensor reads near its target), unless intake air is 55 C or more. That is
+  not a gate of fuel learning (item 116), so whether vapour is kept away from learning is not proven.
+* **For logs:** in light-load closed loop, AFC can move because the valve opened. Byte `0xFFFF6A29` of 128 or more shows it.
+* **`[67FC]`** = 1 when rpm rose 100 over the idle target and then fell over 400 under it, 0.5 to 10 s after cranking, at 0 C or warmer, standing in
+  neutral. It holds until the engine stops and switches idle timing and after-start fuel to other tables. A guard against poor fuel (inferred).
+
+Named 14 functions and 5 cells (cluster `purge_permission`). Not established: `[682C]` (a fuel level is likely).

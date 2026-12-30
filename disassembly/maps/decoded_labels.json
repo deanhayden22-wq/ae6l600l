@@ -17205,12 +17205,12 @@
   {
    "address": "0xFFFF6A29",
    "kind": "ram",
-   "name": "state_bits_6A29",
-   "comment": "bit 7 = enable from 0x0268AE; bit 6 cleared every pass by 0x026E06, never set in these bins",
-   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
-   "item": 120,
-   "cluster": "afl_other_readers",
-   "decoded_name": "state_bits_6A29"
+   "name": "purge_permission_bits",
+   "comment": "byte: bit 7 vapour valve may open, bit 5 the same in open-loop enrichment, bit 6 never set. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_permission_bits"
   },
   {
    "address": "0xFFFF6A84",
@@ -27757,6 +27757,186 @@
    "item": 233,
    "cluster": "spark_output",
    "decoded_name": "spark_pair_mask_cell"
+  },
+  {
+   "address": "0x0268AE",
+   "kind": "function",
+   "name": "purge_permission_bit7",
+   "comment": "Bit 7 of [6A29] := vapour valve may open: closed loop, plate off its stop, over 20 mmHg vacuum, warmed up, countdown [787E] at 0, no codes. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_permission_bit7"
+  },
+  {
+   "address": "0x026CF4",
+   "kind": "function",
+   "name": "purge_permission_open_loop",
+   "comment": "Bit 5 of [6A29] := the same during open-loop enrichment, 20 to 440 mmHg vacuum. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_permission_open_loop"
+  },
+  {
+   "address": "0x026842",
+   "kind": "function",
+   "name": "purge_vacuum_flags",
+   "comment": "[6A4D] := vacuum over 20 mmHg (off under 10); [6A4E] := vacuum up to 440; [6A51] latches [7912]. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_vacuum_flags"
+  },
+  {
+   "address": "0x02760C",
+   "kind": "function",
+   "name": "purge_closed_loop_bit",
+   "comment": "Bit 7 of [6A52] := closed loop active, or lost for at most 7 passes with the valve permitted. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_closed_loop_bit"
+  },
+  {
+   "address": "0x02767E",
+   "kind": "function",
+   "name": "passes_since_leak_test",
+   "comment": "[6A40], [6A42] := passes with [A56A] / [ACE6] = 0. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "passes_since_leak_test"
+  },
+  {
+   "address": "0x0275E4",
+   "kind": "function",
+   "name": "purge_plate_closed_count",
+   "comment": "[6A46] := passes with [6254] not 0. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_plate_closed_count"
+  },
+  {
+   "address": "0x0266E0",
+   "kind": "function",
+   "name": "purge_warmup_latch",
+   "comment": "[69E8] := 1 once air since start [63D4] is over table 0x0AAF70 (coolant). (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_warmup_latch"
+  },
+  {
+   "address": "0x026E4C",
+   "kind": "function",
+   "name": "purge_step_period",
+   "comment": "[6A26] := passes per valve step: 24, 12 or 2. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_step_period"
+  },
+  {
+   "address": "0x0267D8",
+   "kind": "function",
+   "name": "purge_control_32ms",
+   "comment": "Runs the vapour valve group. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_control_32ms"
+  },
+  {
+   "address": "0x0276C0",
+   "kind": "function",
+   "name": "purge_open_count",
+   "comment": "[6A22] + 1 with permission and flow. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_open_count"
+  },
+  {
+   "address": "0x023BA4",
+   "kind": "function",
+   "name": "start_stumble_detect",
+   "comment": "[67FD] := 1 when rpm falls over 400 under the idle target 0.5 to 10 s after cranking, after a flare of 100 over it. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "start_stumble_detect"
+  },
+  {
+   "address": "0x023D60",
+   "kind": "function",
+   "name": "start_rpm_sum_detect_off",
+   "comment": "[67FE]; limit tables are 0, never sets. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "start_rpm_sum_detect_off"
+  },
+  {
+   "address": "0x023E26",
+   "kind": "function",
+   "name": "start_stumble_reset",
+   "comment": "Clears [67F0]..[67FE] with the engine stopped. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "start_stumble_reset"
+  },
+  {
+   "address": "0x026780",
+   "kind": "function",
+   "name": "kept_count_2334",
+   "comment": "Kept [2334] + 1 per task-9 pass while byte [8E98] is 0. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "kept_count_2334"
+  },
+  {
+   "address": "0xFFFF69E8",
+   "kind": "ram",
+   "name": "purge_warmup_done",
+   "comment": "byte: enough air since the start. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_warmup_done"
+  },
+  {
+   "address": "0xFFFF6A26",
+   "kind": "ram",
+   "name": "purge_step_period_cell",
+   "comment": "byte: passes of 32 ms per valve step. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "purge_step_period_cell"
+  },
+  {
+   "address": "0xFFFF67FC",
+   "kind": "ram",
+   "name": "start_stumbled",
+   "comment": "byte: 1 after a stumble in the first 10 s; holds until the engine stops. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "start_stumbled"
+  },
+  {
+   "address": "0xFFFF67FD",
+   "kind": "ram",
+   "name": "start_stumble_latch",
+   "comment": "byte: result of 0x023BA4. (item 234)",
+   "trace": "disassembly/analysis/purge_permission_trace.txt",
+   "item": 234,
+   "cluster": "purge_permission",
+   "decoded_name": "start_stumble_latch"
   }
  ]
 }
