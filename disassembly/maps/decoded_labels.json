@@ -55727,6 +55727,76 @@
    "item": 394,
    "cluster": "idle_and_vapour_with_codes",
    "decoded_name": "throttle_fault_level_flag"
+  },
+  {
+   "address": "0x02FE7E",
+   "kind": "function",
+   "name": "pump_step_count_3164",
+   "comment": "Counts step-ups of the fuel pump in [3164], only with the test-mode connector in; 0 otherwise. (item 395)",
+   "trace": "disassembly/analysis/small_results_trace.txt",
+   "item": 395,
+   "cluster": "small_results",
+   "decoded_name": "pump_step_count_3164"
+  },
+  {
+   "address": "0x0BCB2A",
+   "kind": "function",
+   "name": "request_with_cruise_and_cap",
+   "comment": "r4 = 0: [8574] := min(max(request, cruise request [60AC] when [6155] = 1), cap [85C0]). r4 = 1, 2: self-test, results [8604], [8608]. (item 395)",
+   "trace": "disassembly/analysis/small_results_trace.txt",
+   "item": 395,
+   "cluster": "small_results",
+   "decoded_name": "request_with_cruise_and_cap"
+  },
+  {
+   "address": "0x0BCD46",
+   "kind": "function",
+   "name": "request_follower_85DC",
+   "comment": "r4 = 0: request [85DC] moves to its target [85B8] by at most the step. r4 = 1, 2: self-test, results [862C], [8630]. (item 395)",
+   "trace": "disassembly/analysis/small_results_trace.txt",
+   "item": 395,
+   "cluster": "small_results",
+   "decoded_name": "request_follower_85DC"
+  },
+  {
+   "address": "0x0BCBBA",
+   "kind": "function",
+   "name": "request_cap_85C0",
+   "comment": "r4 = 0: cap [85C0]: 500 with a manual gearbox. r4 = 1, 2: self-test, results [8648], [864C]. (item 395)",
+   "trace": "disassembly/analysis/small_results_trace.txt",
+   "item": 395,
+   "cluster": "small_results",
+   "decoded_name": "request_cap_85C0"
+  },
+  {
+   "address": "0xFFFF8604",
+   "kind": "ram",
+   "name": "selftest_request_with_cruise",
+   "comment": "Self-test result of 0x0BCB2A (item 395). (item 395)",
+   "trace": "disassembly/analysis/small_results_trace.txt",
+   "item": 395,
+   "cluster": "small_results",
+   "decoded_name": "selftest_request_with_cruise"
+  },
+  {
+   "address": "0xFFFF862C",
+   "kind": "ram",
+   "name": "selftest_request_follower",
+   "comment": "Self-test result of 0x0BCD46 (item 395). (item 395)",
+   "trace": "disassembly/analysis/small_results_trace.txt",
+   "item": 395,
+   "cluster": "small_results",
+   "decoded_name": "selftest_request_follower"
+  },
+  {
+   "address": "0xFFFF8648",
+   "kind": "ram",
+   "name": "selftest_request_cap",
+   "comment": "Self-test result of 0x0BCBBA (item 395). (item 395)",
+   "trace": "disassembly/analysis/small_results_trace.txt",
+   "item": 395,
+   "cluster": "small_results",
+   "decoded_name": "selftest_request_cap"
   }
  ]
 }

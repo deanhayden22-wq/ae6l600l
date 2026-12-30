@@ -10346,7 +10346,7 @@ Trace: `disassembly/analysis/torque_self_tests_trace.txt`. Emulation: `scripts/t
 * **Correction of item 299:** the regions summed while driving (`0x0F8900`..`0x0FBFFF`) do hold tables: requested torque, throttle target, torque limits, throttle speed limits. A changed byte there without a new checksum gives P0605 after 0.6 s.
   Practical rule unchanged: fix the checksums before flashing.
 
-Named 37 functions and 8 cells (cluster `torque_self_tests`). Nothing here needs a log. Not established: the meaning of nine of the test results one by one.
+Named 37 functions and 8 cells (cluster `torque_self_tests`). Nothing here needs a log. The nine test results one by one: item 395.
 
 ---
 
@@ -10520,7 +10520,7 @@ Named 48 functions and 6 cells (cluster `kept_test_counters`). No log needed now
 
 Trace: `disassembly/analysis/air_pump_kept_results_trace.txt`. Emulation: `scripts/trace/emu_air_pump_kept_results.py` (6 checks, all PASS). Same code in stock, 20.19c and 20.19e.
 
-* **Kept values:** nine pairs with a second copy, checked at key-on. They do not steer the engine. Not established: which code writes a new result into them.
+* **Kept values:** nine pairs with a second copy, checked at key-on. They do not steer the engine. Written by the P1410 and P2444 tests and shown to a scan tool: item 395.
 * **`0x06E486` / `0x06E50E`:** P04AC and P04AD, 21 passes of 128 ms (2.7 s), from 1 s after cranking. One output line against the driver chip's status `[97F2]`.
 * **`0x06E5CC`:** P0458 (valve under 75 % open) and P0459 (25 % or more), 20 passes. Both are switched off in 20.19c/e, on in stock.
 * **CORRECTS the times in items 288 and 313:** P2257 and P2258 are also in the 128 ms branch, so their 21 passes are 2.7 s, not 0.17 s.
@@ -10662,7 +10662,7 @@ Trace: `disassembly/analysis/fuel_pump_control_trace.txt`. Emulation: `scripts/t
 * Off at key-off or after 1 s without crank pulses. The pump unit's fault line (byte `[65D2]`, the pin P0230 checks; inferred) makes the ECU stop the pump for 48 ms, up to five times.
 * The hot-idle-with-A/C rule needs a start coolant of 200 °C: dead.
 
-Named 8 functions and 9 cells (cluster `fuel_pump_control`). To watch it: f32 `0xFFFF8354` (duty) and f32 `0xFFFF8360` (l/h). Not established: what else uses the count of step-ups `[3164]`.
+Named 8 functions and 9 cells (cluster `fuel_pump_control`). To watch it: f32 `0xFFFF8354` (duty) and f32 `0xFFFF8360` (l/h). What else uses the count of step-ups `[3164]`: item 395.
 
 ---
 
@@ -11614,3 +11614,17 @@ Trace: `disassembly/analysis/idle_and_vapour_with_codes_trace.txt`. Emulation: `
 * **`[A56A]` and `[ACE6]`** were already answered: items 357 (never runs in the tune) and 354 (started from a scan tool).
 
 Named 4 functions and 1 cell (cluster `idle_and_vapour_with_codes`). No lever. Not compared with a log: codes are not logged.
+
+---
+
+## 395. An OBD app still shows a leaking air valve or a stuck air pump, although the tune has those codes off; three other groups of small results do nothing — **ANSWERS plan row 204; COMPLETES items 301, 314, 322 and 324; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/small_results_trace.txt`. Emulation: `scripts/trace/emu_small_results.py` (4 checks, all PASS). Code the same in stock, 20.19c and 20.19e.
+
+* **Where to look:** "Mode 06", group 71. Tests 9F and A1 = air valve does not close (over 5000 or 50 is bad). Test 9E = pump does not stop. Three zeros mean "no result yet".
+* The two tests keep running and store their result with P1410 and P2444 switched off (both are off in 20.19c/e, item 275).
+* **Fuel pump count `[3164]`** runs only with the test-mode connector in, and feeds a pulse of size 0.0.
+* **Nine self-test results `[8604]`..`[8674]`:** second runs of nine torque request functions, named in the trace. Compared with fixed answers only.
+* **Snapshot `[AF71]`..`[AFB5]`:** the live scan-tool values listed in item 371.
+
+Named 4 functions and 3 cells (cluster `small_results`). Nothing here needs a log. Not known: what an app shows on the car.
