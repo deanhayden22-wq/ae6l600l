@@ -230,8 +230,8 @@ its status. Two worth carrying in your head:
   was `FFFF69F0` is **RETRACTED** — `FFFF69F0` reaches zero named axes.
   Several "sensors" are diagnostic plumbing read only as bytes: `FFFF67EC` is a
   uint16 count of task-9 passes since cranking ended (item 114: `0x023A94` zeroes it while
-  the crank/stall flag `[726C]` is 1; item 15's "DTC counter" was wrong), `FFFF65C0` a
-  precondition flag. Real throttle is
+  the crank/stall flag `[726C]` is 1; item 15's "DTC counter" was wrong), `FFFF65C0` the
+  neutral switch (item 216). Real throttle is
   `FFFF62DC` (plate) and `FFFF64D8` (**pedal**, not throttle_raw).
 - **The FFB transient term `0xFFFF7B8C` tops out at +0.047, not its +0.09998 clamp** (item
   109). The 2026-08-19 "FFB 10.2 = this term pinned at its clamp" answer is retracted; the
@@ -332,7 +332,11 @@ its status. Two worth carrying in your head:
   so the step is live for the rest of the drive after the first such pass — log `0xFFFF77D8` and `0xFFFF7912` around a fuel cut.
 - **`[5FC0]` is the gear** (item 153): 1..5 (6 = none) from km/h per 1000 rpm `[680C]` against "Gear Determination
   Thresholds", the same as `[6810]`. The hold controller's main / set / resume / cancel bytes are debounced bits of u16 `[4484]`,
-  u16 `[447C]` and byte `[4482]`; which physical switch drives each bit needs a log of those three.
+  u16 `[447C]` and byte `[4482]`.
+- **`0xFFFF65A8`..`65E5` are the car's switches** (item 216, one writer `0x022760`): `[65C0]` = 1 in **neutral**, `[65D0]` = 1 with the
+  **clutch** pressed (clears after 7 passes), `[65BE]` stop light, `[5FC4]` brake, `[65C1]` test-mode connector, `[65C6]`..`[65C9]`
+  lights / blower / defogger / wiper from received frames `0x514` / `0x620`, `[65C5]` = 1 = manual. Neutral has a second source (the
+  Neutral idle-timing records); the other names come from a public scan-tool table — log `0xFFFF65C0` and `0xFFFF65D0` once to confirm.
 - **The idle-air SUM term `[8B60]` is an anti-stall bump** (item 154): 0 .. 3.0, only at ≤ 4 km/h with the pedal released and
   rpm 100 below the idle target; 0 within 8 passes once the car moves. `0x0549FA` / `0x0549D4` are not boost code.
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`

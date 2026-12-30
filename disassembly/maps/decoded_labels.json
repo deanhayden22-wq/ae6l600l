@@ -16897,30 +16897,32 @@
   {
    "address": "0xFFFF65A9",
    "kind": "ram",
-   "name": "device_reg17_bit1_gated",
-   "comment": "Byte 0/1: bit 1 of external-device register 17 (via byte [4483]); set to 1 only while byte [8E98] == 0 (0x022CB6). Ignition identity NOT established.",
-   "trace": "disassembly/analysis/tipin_gate_trace.txt",
-   "item": 125,
-   "cluster": "tipin_gate",
-   "decoded_name": "device_reg17_bit1_gated"
+   "name": "ignition_switch_gated_copy",
+   "comment": "Bit 1 of byte [4483]; set only while [8E98] == 0 (0x022CB6). Same as [65BD].",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "ignition_switch_gated_copy"
   },
   {
    "address": "0xFFFF65BC",
    "kind": "ram",
-   "name": "device_reg17_bit1_raw",
-   "comment": "Byte: raw bit 1 of byte [4483], written every call of 0x022CB6 (022CCC).",
-   "trace": "disassembly/analysis/tipin_gate_trace.txt",
-   "item": 125,
-   "cluster": "tipin_gate",
-   "decoded_name": "device_reg17_bit1_raw"
+   "name": "ignition_switch_raw",
+   "comment": "Bit 1 of byte [4483], written by 0x022CB6.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "ignition_switch_raw"
   },
   {
    "address": "0xFFFF65C5",
    "kind": "ram",
-   "name": "opt_C303F_not_AA",
-   "comment": "u8 = (ROM byte 0x0C303F == 0xAA) ? 0 : 1, a calibration option; 0x55 in all 20 bins, so always 1. Not an engine-running state. Read by 0x022CF4 (== 1).",
-   "trace": "disassembly/analysis/fn_042506_trace.txt",
-   "item": 107
+   "name": "manual_gearbox_65C5",
+   "comment": "(ROM byte 0x0C303F == 0xAA) ? 0 : 1; 0x55 in all 20 bins, so always 1. SSM 0x61 bit 6 is its inverse, AT vehicle. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "manual_gearbox_65C5"
   },
   {
    "address": "0xFFFF65F6",
@@ -22657,12 +22659,12 @@
   {
    "address": "0xFFFF65AD",
    "kind": "ram",
-   "name": "switch_input_65AD",
-   "comment": "Byte, a debounced discrete input written by 0x022760 (GBR store at 0228A6); SSM switch byte 0x061 bits 5 and 1. 1 when the engine first runs makes [36F4]=0xFF (0x0A61C4). Which pin is not established.",
-   "trace": "disassembly/analysis/boost_disable_inputs_trace.txt",
-   "item": 141,
-   "cluster": "boost_disable_inputs",
-   "decoded_name": "switch_input_65AD"
+   "name": "test_mode_connector_raw",
+   "comment": "Same value as [65C1]. 1 when the engine first runs makes [36F4] = 0xFF (0x0A61C4).",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "test_mode_connector_raw"
   },
   {
    "address": "0x052644",
@@ -24308,10 +24310,10 @@
    "address": "0xFFFF447C",
    "kind": "ram",
    "name": "switch_word_447C",
-   "comment": "u16 raw input word, active low: bit 2 main, bit 1 and bit 3 cancel inputs of the hold controller (inferred roles).",
-   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
-   "item": 153,
-   "cluster": "gear_byte_cruise_switches",
+   "comment": "u16 debounced port word: bit 0 starter, 1 brake, 2 cruise main, 3 clutch (0 = pressed), 4 neutral (0 = neutral).",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
    "decoded_name": "switch_word_447C"
   },
   {
@@ -25493,6 +25495,376 @@
    "item": 158,
    "cluster": "lean_step_7912",
    "decoded_name": "lean_step_enable_latch"
+  },
+  {
+   "address": "0x022746",
+   "kind": "function",
+   "name": "switch_block_init",
+   "comment": "Start-up: [65DA] = 0xFFFF; byte [3670] == 1 -> [65DC] = 0xFFFF, else [65E5] = 1.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "switch_block_init"
+  },
+  {
+   "address": "0x022760",
+   "kind": "function",
+   "name": "switch_block_update",
+   "comment": "Writes the switch bytes 0xFFFF65AA..65D6 every pass of 0x048E16 from the debounced words [447C] [447E] [4480] [4482] and received-frame bits [5EE4..5EE7] [5EF9].",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "switch_block_update"
+  },
+  {
+   "address": "0x022B9E",
+   "kind": "function",
+   "name": "handle_strap_count_init",
+   "comment": "[65D8] = guarded 128, the start value of the count in 0x022BB0.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "handle_strap_count_init"
+  },
+  {
+   "address": "0x022BB0",
+   "kind": "function",
+   "name": "handle_strap_latch",
+   "comment": "Guarded count [65D8] walks toward 123 / 133 by [65B3]; at either end [65CA] = 0 / 1 and then never changes until reset.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "handle_strap_latch"
+  },
+  {
+   "address": "0x022C84",
+   "kind": "function",
+   "name": "wiper_hold_65D7",
+   "comment": "[65D7] = 1 while [65C9] == 1 and for 2500 more passes (count [65DE], 0x0C30B8).",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "wiper_hold_65D7"
+  },
+  {
+   "address": "0x0178A2",
+   "kind": "function",
+   "name": "rx514_byte3_unpack",
+   "comment": "r4 = byte 3 of received frame 0x514: bits 6, 2, 1, 0 -> [5EE4] [5EE5] [5EE6] [5EE7].",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "rx514_byte3_unpack"
+  },
+  {
+   "address": "0x017A46",
+   "kind": "function",
+   "name": "rx620_blower_select",
+   "comment": "0x0C1499 == 0: [5EF9] = [5EFA] (blower on), [5EF6] = min([5EF7], 7) (level); else the pair [5EFB] / [5EF8].",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "rx620_blower_select"
+  },
+  {
+   "address": "0xFFFF65C0",
+   "kind": "ram",
+   "name": "neutral_switch",
+   "comment": "1 = neutral position switch closed (u16 [447C] bit 4 = 0), no delay; SSM 0x62 bit 7. Also picks the Neutral idle-timing records in 0x040314. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "neutral_switch"
+  },
+  {
+   "address": "0xFFFF65AC",
+   "kind": "ram",
+   "name": "neutral_switch_raw",
+   "comment": "Neutral position switch, bit 4 of u16 [447C] clear; copied to [65C0].",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "neutral_switch_raw"
+  },
+  {
+   "address": "0xFFFF65D0",
+   "kind": "ram",
+   "name": "clutch_switch",
+   "comment": "1 = clutch pressed ([65B4]); sets on the first pass, clears after 7 passes released (0x0C3040); manual only. SSM 0x121 bit 7. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "clutch_switch"
+  },
+  {
+   "address": "0xFFFF65B4",
+   "kind": "ram",
+   "name": "clutch_switch_raw",
+   "comment": "Clutch switch, bit 3 of u16 [447C] clear.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "clutch_switch_raw"
+  },
+  {
+   "address": "0xFFFF65E1",
+   "kind": "ram",
+   "name": "clutch_release_count",
+   "comment": "u8 passes since [65B4] dropped; [65D0] clears at 7.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "clutch_release_count"
+  },
+  {
+   "address": "0xFFFF65BE",
+   "kind": "ram",
+   "name": "stop_light_switch",
+   "comment": "Bit 0 of byte [4482]; SSM 0x121 bit 6. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "stop_light_switch"
+  },
+  {
+   "address": "0xFFFF65AA",
+   "kind": "ram",
+   "name": "stop_light_switch_raw",
+   "comment": "Same value as [65BE].",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "stop_light_switch_raw"
+  },
+  {
+   "address": "0xFFFF5FC4",
+   "kind": "ram",
+   "name": "brake_switch_raw",
+   "comment": "Bit 1 of u16 [447C]; a cancel input of the hold controller (item 153). SSM 0x121 bit 3. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "brake_switch_raw"
+  },
+  {
+   "address": "0xFFFF65C1",
+   "kind": "ram",
+   "name": "test_mode_connector",
+   "comment": "Bit 5 of u16 [447E] clear; SSM 0x61 bits 1 and 5. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "test_mode_connector"
+  },
+  {
+   "address": "0xFFFF65C2",
+   "kind": "ram",
+   "name": "crank_request_not_running",
+   "comment": "1 while [65AE] == 1 with [6620], [2220], [8E46] all 0; cleared 25 passes after [65AE] drops or when any of them sets.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "crank_request_not_running"
+  },
+  {
+   "address": "0xFFFF65AE",
+   "kind": "ram",
+   "name": "crank_request",
+   "comment": "[69A9] == 0: starter switch and [69AA]; else [65D6].",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "crank_request"
+  },
+  {
+   "address": "0xFFFF65C3",
+   "kind": "ram",
+   "name": "ac_mid_pressure_switch",
+   "comment": "Bit 3 of byte [4482] clear, held 750 passes each way. SSM 0x64 bit 0. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "ac_mid_pressure_switch"
+  },
+  {
+   "address": "0xFFFF65C4",
+   "kind": "ram",
+   "name": "ac_switch",
+   "comment": "Bit 4 of byte [4482]. SSM 0x62 bit 1. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "ac_switch"
+  },
+  {
+   "address": "0xFFFF65C6",
+   "kind": "ram",
+   "name": "lights_on_rx",
+   "comment": "Lamp bits [5EE5] or [5EE6] of received frame 0x514 byte 3. SSM 0x64 bit 3. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "lights_on_rx"
+  },
+  {
+   "address": "0xFFFF65C7",
+   "kind": "ram",
+   "name": "blower_on_rx",
+   "comment": "Blower level not 0, received frame 0x620 byte 0. SSM 0x64 bit 4. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "blower_on_rx"
+  },
+  {
+   "address": "0xFFFF65C8",
+   "kind": "ram",
+   "name": "rear_defogger_rx",
+   "comment": "Received frame 0x514 byte 3 bit 0. SSM 0x64 bit 5. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "rear_defogger_rx"
+  },
+  {
+   "address": "0xFFFF65C9",
+   "kind": "ram",
+   "name": "wiper_rx",
+   "comment": "Received frame 0x514 byte 3 bit 6. SSM 0x64 bit 2. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "wiper_rx"
+  },
+  {
+   "address": "0xFFFF65CA",
+   "kind": "ram",
+   "name": "handle_strap_latched",
+   "comment": "Left / right-hand-drive strap, latched once per run by 0x022BB0. SSM 0x63 bit 7. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "handle_strap_latched"
+  },
+  {
+   "address": "0xFFFF65B3",
+   "kind": "ram",
+   "name": "handle_strap_raw",
+   "comment": "Bit 10 of u16 [447E] clear.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "handle_strap_raw"
+  },
+  {
+   "address": "0xFFFF65CF",
+   "kind": "ram",
+   "name": "starter_switch",
+   "comment": "Bit 0 of u16 [447C]. SSM 0x63 bit 6. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "starter_switch"
+  },
+  {
+   "address": "0xFFFF65AB",
+   "kind": "ram",
+   "name": "power_steering_switch",
+   "comment": "Bit 0 of u16 [447E] clear. SSM 0x62 bit 2. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "power_steering_switch"
+  },
+  {
+   "address": "0xFFFF65BF",
+   "kind": "ram",
+   "name": "power_steering_switch_running",
+   "comment": "[65AB] and u16 [67EC] > 250 (0x0C303E).",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "power_steering_switch_running"
+  },
+  {
+   "address": "0xFFFF65BD",
+   "kind": "ram",
+   "name": "ignition_switch",
+   "comment": "Bit 1 of byte [4483]; set only while [8E98] == 0 (0x022CB6). SSM 0x62 bit 3. Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "ignition_switch"
+  },
+  {
+   "address": "0xFFFF447E",
+   "kind": "ram",
+   "name": "switch_word_447E",
+   "comment": "u16 debounced port word: 0 = active for bit 0 power steering, 5 test mode, 8 unknown, 9 blow-by leak, 10 handle strap.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "switch_word_447E"
+  },
+  {
+   "address": "0xFFFF4482",
+   "kind": "ram",
+   "name": "switch_byte_4482",
+   "comment": "Debounced external-device byte: bit 0 stop light, 3 A/C mid pressure (0 = active), 4 A/C.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "switch_byte_4482"
+  },
+  {
+   "address": "0xFFFF5EE4",
+   "kind": "ram",
+   "name": "rx514_b6_wiper",
+   "comment": "Bit 6 of byte 3 of received frame 0x514.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "rx514_b6_wiper"
+  },
+  {
+   "address": "0xFFFF5EE5",
+   "kind": "ram",
+   "name": "rx514_b2_lights",
+   "comment": "Bit 2 of byte 3 of received frame 0x514.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "rx514_b2_lights"
+  },
+  {
+   "address": "0xFFFF5EE6",
+   "kind": "ram",
+   "name": "rx514_b1_lights",
+   "comment": "Bit 1 of byte 3 of received frame 0x514.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "rx514_b1_lights"
+  },
+  {
+   "address": "0xFFFF5EE7",
+   "kind": "ram",
+   "name": "rx514_b0_defogger",
+   "comment": "Bit 0 of byte 3 of received frame 0x514.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "rx514_b0_defogger"
+  },
+  {
+   "address": "0xFFFF5EF9",
+   "kind": "ram",
+   "name": "rx620_blower_on",
+   "comment": "1 = blower level not 0, received frame 0x620.",
+   "trace": "disassembly/analysis/switch_status_block_trace.txt",
+   "item": 216,
+   "cluster": "switch_status_block",
+   "decoded_name": "rx620_blower_on"
   }
  ]
 }

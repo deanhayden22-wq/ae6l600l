@@ -181,7 +181,7 @@ the open question in the Architecture note above.
 | Condition (checked in this order) | Address | Effect |
 |---|---|---|
 | `0x22CF4` returns 0 (labelled `check_engine_running`) | `0x0548B8`–`0x0548C6` | `[0xFFFF8B50]` and output set to 0.0 at once |
-| `byte[0xFFFF65C0]` == 1 (diag precondition, item 16) or `byte[0xFFFF64F5]` == 1 (debounced closed pedal, item 76) | `0x0548C8`–`0x0548D2` → `0x054978` | output = max(output − `[0xD6714]` (1.0), 0) |
+| `byte[0xFFFF65C0]` == 1 (neutral switch, item 216) or `byte[0xFFFF64F5]` == 1 (debounced closed pedal, item 76) | `0x0548C8`–`0x0548D2` → `0x054978` | output = max(output − `[0xD6714]` (1.0), 0) |
 | flag == 0 | `0x0548D4`–`0x0548D8` → `0x05495E` | output = max(output − `[0xD6710]` (0.01), 0) |
 | counter `byte[gbr+124]` < `byte[0xD6185]` (8) | `0x0548DC`–`0x0548EA` → `0x05495E` | same 0.01 decay |
 | otherwise (active) | `0x0548EC`–`0x05495C` | RPM (`0xFFFF6624`) lookups of `0xAEFE4`, `0xAEFF0`; output = max(output − `[0xD670C]` (0.005), computed floor) — rises at once, falls at most 0.005 per call |
@@ -189,8 +189,8 @@ the open question in the Architecture note above.
 The counter (`0x054990`–`0x0549B4`) increments (saturating, `0xBE53C`) while
 both bytes above are 0 and the flag is set; otherwise it is zeroed.
 
-Corrections to the old table: `0xFFFF65C0` is a diag precondition byte, not
-throttle (corrections item 16); `0xFFFF64F5` is a debounced closed-pedal flag
+Corrections to the old table: `0xFFFF65C0` is the neutral switch, not
+throttle (corrections items 16, 216); `0xFFFF64F5` is a debounced closed-pedal flag
 (item 76), not a boost flag; the 0.005
 rate is the active path's descent limit, **not** a "counter < 8" ramp — that
 case decays at 0.01. `0x22CF4`'s "engine running" meaning is its label, not

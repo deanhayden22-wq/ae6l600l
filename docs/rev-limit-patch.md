@@ -102,7 +102,7 @@ Embedded constants:
 | Address | Value |
 |---|---|
 | `0x0F1038` | `0xFFFF65FC` — **vehicle speed (km/h)**, not load; see corrections.md item 8 |
-| `0x0F103C` | `0xFFFF65D0` — state flag (byte) |
+| `0x0F103C` | `0xFFFF65D0` — clutch switch, 1 = pressed (byte, item 216) |
 | `0x0F1040` | `0x0003B6B2` — return address |
 | `0x0F1044` | `0x000CC500` — cut-RPM table |
 | `0x0F1048` | `0.0` |
@@ -190,19 +190,14 @@ Everything above holds. The audit added:
 - Results at exactly `4000 − 2⁻¹²` and `3980 − 2⁻¹²` round down (the SH7058 FPU
   rounds toward zero only — corrections item 110), as the emulator models.
 
-## Open question — `0xFFFF65D0`
+## `0xFFFF65D0` is the clutch switch (corrections item 216)
 
-Not in `disassembly/maps/ram_reference.txt`. Established facts only:
-
-- A **byte**, read at 10 sites spanning idle control, ETB/boost (`0x050A90`,
-  `0x0540B2`, `0x054B38`), CL/OL (`0x03AE88`), ignition (`0x03EEDC`), DTC
-  (`0x0A95D0`) and the math/util region (`0x0BC74A`, `0x0BC8C6`).
-- Compared against `1` at `0x014B92` and `0x03AE94`.
-- Read at `0x0248A2` as part of a batch of adjacent state-flag bytes.
-- No writer found among those sites.
-
-A gear/neutral/clutch-state input fits the usage and would fit a launch-control
-patch, **but this has not been verified** — do not treat it as identified.
+- Written by `0x022760` (`0x022B52`, `0x022B6A`) from bit 3 of the port word `[447C]`, active low: 1 on the first pass with the
+  clutch pressed, 0 after 7 passes released (`0x0C3040`), only on a manual (`0x0C303F` ≠ 0xAA).
+- The name comes from the ROM's scan-tool switch byte `0x121` bit 7 through a public name table, so it is inferred; which
+  way it reads on this car needs one log of `0xFFFF65D0` while pressing the clutch.
+- **The patch tests it, but below 5 mph both branches add 2700.** The two differ only at exactly 5 mph. So launch control
+  works today with the clutch in or out; the byte is there for a version that needs the clutch.
 
 ## Why this file matters beyond the limiter
 

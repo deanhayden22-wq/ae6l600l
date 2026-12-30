@@ -9019,3 +9019,33 @@ count). Where a finding below disagrees with an older one, this item is the one 
 
 Not re-checked: every other number in the paired items was compared as text only, and no further contradiction was found.
 Items 200–214 keep their "single reader" status; agreement on the main results is not an audit of every line.
+
+---
+
+## 216. The block `0xFFFF65A8`..`65E5` is the car's switches: `[65C0]` is the neutral switch, `[65D0]` the clutch switch — **ANSWERS plan row 21; CORRECTS item 16's "diagnostic precondition" and the labels at `[65BF]`, `[65BD]`, `[65AB]`; 2026-12-29; SINGLE READER**
+
+`disassembly/analysis/switch_status_block_trace.txt`; `scripts/trace/emu_switch_status_block.py` (12 checks, all PASS, 21,274
+calls, stock / 20.19c / 20.19e identical).
+
+* **One writer.** `0x022760` (498 instructions) fills the block on every pass of `0x048E16` from debounced port words `[447C]`,
+  `[447E]`, `[4480]`, byte `[4482]`, and two received frames (`0x514` byte 3, `0x620` byte 0). OBSERVED.
+* **How each byte got its name.** Each raw input was run alone through `0x022760` and the ROM's own scan-tool getters, to see
+  which answer bit moves (OBSERVED). What that bit is called comes from the public FreeSSM table (INFERRED).
+* **Neutral** `[65C0]` = bit 4 of `[447C]` clear, no delay. Second source: `0x040314` uses the "(Neutral)" idle-timing records
+  when it is 1. It "gated a DTC monitor" in item 16 only because monitors also ask whether the car is in neutral.
+* **Clutch** `[65D0]` = bit 3 of `[447C]` clear: set on the first pass, cleared after 7 passes released.
+* **Others:** `[65BE]` stop light, `[5FC4]` brake, `[65C1]`/`[65AD]` test-mode connector, `[65C4]` A/C, `[65C3]` A/C mid pressure
+  (750 passes each way), `[65BF]` power steering (after `[67EC]` > 250), `[65BD]` ignition, `[65CF]` starter, `[65C6]` lights, `[65C7]`
+  blower, `[65C8]` rear defogger, `[65C9]` wiper, `[65CA]` left/right-hand strap (latched once per run), `[65C5]` = 1 = manual.
+  `[65C2]` = cranking requested and not running yet, by logic.
+* **Open points this closes** in items 140, 141, 142, 151, 153, 154, 201, 204 and 206: the bytes above that they left unnamed.
+  In plain words: the overrun cut takes its shortest delays in neutral, and a held clutch is its second way to the full cut
+  (item 113); the anti-stall bump (item 154) needs the clutch pressed and the lever out of neutral.
+* **Launch control:** the patch at `0x0F1000` tests the clutch byte, but adds 2700 rpm on both branches, so it works with the
+  clutch in or out (`docs/rev-limit-patch.md`).
+
+Named 7 functions and 35 RAM cells (cluster `switch_status_block`).
+
+Not established: which ECU pins, and that each switch is wired and reads this way on the car — log `0xFFFF447C`, `0xFFFF447E`,
+`0xFFFF4482`, `0xFFFF65C0`, `0xFFFF65D0`, `0xFFFF65BE` while working clutch, brake and lever; what `[65B9]`/`[65D2]`, `[69A9]`, `[69AA]`,
+`[2220]` and `[6620]` are; the pass period of `0x048E16` (row 23).
