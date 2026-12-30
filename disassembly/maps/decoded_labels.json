@@ -26235,6 +26235,166 @@
    "item": 220,
    "cluster": "closed_loop_permission",
    "decoded_name": "post_cut_fuel_term"
+  },
+  {
+   "address": "0x017F1C",
+   "kind": "function",
+   "name": "rx_501_512_513_decode",
+   "comment": "Unpacks received frames 0x501 (two torques x 1.6, three request bits, counter), 0x512 and 0x513 into [5F5C]..[5F74], [5F92]..[5F94]. (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "rx_501_512_513_decode"
+  },
+  {
+   "address": "0x0183BA",
+   "kind": "function",
+   "name": "rx_501_request_bits",
+   "comment": "[5F92] [5F93] [5F94] := bits 2, 1, 0 of r4 (byte 4 of frame 0x501). (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "rx_501_request_bits"
+  },
+  {
+   "address": "0x018348",
+   "kind": "function",
+   "name": "rx_501_defaults",
+   "comment": "Frame lost: [5F5C] = 0, [5F60] = 408, request bits 0. (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "rx_501_defaults"
+  },
+  {
+   "address": "0x018448",
+   "kind": "function",
+   "name": "torque_cap_switch_5FB5",
+   "comment": "[5FB5] := ([5F94] == 1 && [5DDF] != 1). (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "torque_cap_switch_5FB5"
+  },
+  {
+   "address": "0x055A02",
+   "kind": "function",
+   "name": "torque_cap_value_8C58",
+   "comment": "[8C58] := max(([5F60] - [5D90]) + table 0x0AE83C(error) + integral, 0). (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "torque_cap_value_8C58"
+  },
+  {
+   "address": "0x055A74",
+   "kind": "function",
+   "name": "torque_cap_feedback",
+   "comment": "[8C60] := table 0x0AE83C([8C6C]); [8C64] := integral +-0.6 a pass within +-150; both 0 on the first pass of a request. (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "torque_cap_feedback"
+  },
+  {
+   "address": "0x055A3C",
+   "kind": "function",
+   "name": "torque_cap_base",
+   "comment": "[8C5C] := [5F60] - [5D90]. (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "torque_cap_base"
+  },
+  {
+   "address": "0x055B08",
+   "kind": "function",
+   "name": "torque_cap_error",
+   "comment": "[8C6C] := max([5F60] - [5D98], -204.8). (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "torque_cap_error"
+  },
+  {
+   "address": "0x03C3F4",
+   "kind": "function",
+   "name": "torque_cut_ratio_7D04",
+   "comment": "[7D04] := min(100 * [5F60] / [5D98], 100). (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "torque_cut_ratio_7D04"
+  },
+  {
+   "address": "0x03C440",
+   "kind": "function",
+   "name": "torque_cut_index_7D10",
+   "comment": "[7D10] := 8 (no cut) unless the 0x501 request bit is on and [7D04] <= 0: then 2 of 8 firings keep fuel. (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "torque_cut_index_7D10"
+  },
+  {
+   "address": "0x03C516",
+   "kind": "function",
+   "name": "torque_cut_pattern_flags",
+   "comment": "Per crank step: [7D10] -> cut flags [7D14]..[7D17] through 0x0AD440. (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "torque_cut_pattern_flags"
+  },
+  {
+   "address": "0xFFFF5FB5",
+   "kind": "ram",
+   "name": "torque_cap_active",
+   "comment": "u8: 1 = frame 0x501 asks for less torque and the ECU accepts; turns on the cap [8C58]. (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "torque_cap_active"
+  },
+  {
+   "address": "0xFFFF5F60",
+   "kind": "ram",
+   "name": "rx_torque_target",
+   "comment": "f32: torque target from frame 0x501 byte 3 x 1.6; 408 when the frame is lost. (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "rx_torque_target"
+  },
+  {
+   "address": "0xFFFF5F94",
+   "kind": "ram",
+   "name": "rx_torque_down_bit",
+   "comment": "u8: bit 0 of byte 4 of frame 0x501. (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "rx_torque_down_bit"
+  },
+  {
+   "address": "0xFFFF8C58",
+   "kind": "ram",
+   "name": "torque_cap_value",
+   "comment": "f32: cap on the torque request while [8C54] = 1. (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "torque_cap_value"
+  },
+  {
+   "address": "0xFFFF7D10",
+   "kind": "ram",
+   "name": "torque_cut_index",
+   "comment": "u8: firings of eight that keep fuel under a torque-down request; 8 = no cut. (item 221)",
+   "trace": "disassembly/analysis/torque_request_cap_trace.txt",
+   "item": 221,
+   "cluster": "torque_request_cap",
+   "decoded_name": "torque_cut_index"
   }
  ]
 }

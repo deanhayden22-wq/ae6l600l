@@ -326,6 +326,9 @@ its status. Two worth carrying in your head:
   3200 rpm) and above CLEAR(rpm) exits (0 from 3600), MAF 45/50 g/s, 3.0 s re-entry lockout, 1.0 s ramp of `[90A8]` (0 = Cruise).
   The maps start on Cruise at every power-on. `[85E4]` is logged RQTQ (item 219): at 3000 rpm cruise ends at 10.9 % pedal, and in
   the logs the Cruise maps run 10-15 % of the time at 70-80 mph and never above 80. The big table pairs are identical in 20.19c/e.
+- **Another control unit can cap the torque request** (item 221): received frame 0x501 bit 0 with a target in byte 3 × 1.6 caps logged
+  RQTQ below the pedal map (`[5FB5]`, `[8C58]`); a target of 0 also cuts six firings of eight (`[7D10]`). Log `0xFFFF5FB5` before
+  blaming a map for an RQTQ drop at steady pedal.
 - **After every fuel cut the ECU holds closed loop off and adds 15 % fuel** (item 220): counter `[7464]`, up to 144 firings (about 0.95 s
   with the throttle open), term `[7BCC]` = 0.15 (`0x0CC410`..`0x0CC41C`) until the rear sensor goes rich. A logged FFB of 12.67 just
   after a cut is this, not a lean-out or tip-in. The full closed-loop condition list is in that item.

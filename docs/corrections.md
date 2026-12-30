@@ -9151,3 +9151,23 @@ Named 4 functions and 3 cells (cluster `closed_loop_permission`); retired `cl_ga
 
 Not established: what `[7D10]` / `[7D11]` and bit 3 of `[61F4]` are; who sets `[7829]`; the owners of `[A56B]` / `[ACF0]`. Log byte
 `0xFFFF7464`, byte `0xFFFF7452`, f32 `0xFFFF7BCC` and f32 `0xFFFF43FC` across an overrun cut.
+
+---
+
+## 221. What can hold the torque request under the pedal map: a torque target in received frame 0x501, which also cuts cylinders at a target of 0 — **ANSWERS plan row 26, item 120's "what `[5FB5]` and `[8C58]` are" and item 220's `[7D10]` / `[7D11]`; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/torque_request_cap_trace.txt`; `scripts/trace/emu_torque_request_cap.py` (8 checks PASS, three bins).
+
+* **Switch:** `[8C54]` = `[5FB5]` = (`[5F94]` = 1 and `[5DDF]` ≠ 1). `[5F94]` is bit 0 of byte 4 of received frame 0x501.
+* **Value:** `[8C58]` = max(target − friction + correction, 0). Target `[5F60]` = byte 3 × 1.6; friction `[5D90]` is 28 to 54 by rpm; the
+  correction is table `0x0AE83C` on target − own torque `[5D98]`, plus an integral of ±0.6 a pass. Emulated: the pedal asks 316, the
+  frame asks 160, logged `[8558]` = 122. A lost frame means target 408 and no request.
+* **Cylinder cut:** `0x03C440` cuts when 100 × target / own torque is ≤ 0. Its three thresholds are all 0.0, so only a target of exactly 0
+  cuts, and then two firings of eight keep fuel. This is the cut source `[7D11]` that also holds closed loop off (item 220).
+* **On the car:** nothing in the ECU itself holds the request down here. A drop of RQTQ under the pedal map at steady pedal means this
+  path. The sender is by its content the stability / traction control unit (inferred; the ROM only knows the number).
+
+Named 11 functions and 5 cells (cluster `torque_request_cap`).
+
+Not established: whether this car's unit ever sets the bit; the conditions of `[5DDF]` / `[5DE0]`; how `[5D98]` is built. Log byte
+`0xFFFF5FB5`, f32 `0xFFFF5F60`, byte `0xFFFF7D10`.
