@@ -10541,3 +10541,16 @@ Trace: `disassembly/analysis/crank_and_valve_line_tests_trace.txt`. Emulation: `
 * No tune table can trip any of these.
 
 Named 30 functions and 8 cells (cluster `crank_and_valve_line_tests`). No log needed.
+
+---
+
+## 316. No scan-tool test byte is set in normal driving; test mode ends about 3.6 s after the last unlock, but the fixed-timing byte `[8F16]` stays until key-off — **ANSWERS plan row 121; ADDS timing to item 134; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/scan_tool_forced_outputs_trace.txt`. Emulation: `scripts/trace/emu_scan_tool_forced_outputs.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x05E994` runs every 512 ms. One unlock gives 7 passes of test mode; without it `[8F08]`, `[8F09]`, `[8F14]`, `[8F22]`, `[8F23]` are wiped.
+* `[8F15]`, `[8F16]` and `[8F1D]`..`[8F21]` are not wiped. `[8F16]` (setting `0x2B5`, fixed timing) stays until key-off: never leave it set and drive.
+* The setters are reached only from the scan-tool write tables. Reading with a logger changes none of them.
+* `[8F17]`: status bits for the tool.
+
+Listed 51 functions (cluster `scan_tool_forced_outputs`). No lever, no log needed.

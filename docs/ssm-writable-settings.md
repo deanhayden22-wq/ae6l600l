@@ -138,7 +138,8 @@ Three flags decide when the switches below act. All OBSERVED from bytes
 
 - **0xFFFF8F24 = test mode unlocked.** Set to 1 when setting 0x18B (byte
   8F12) is 90 (0x5A) (0x05E9B0); 8F12 is cleared every pass, so the key must
-  be re-sent; test mode drops after 6 passes without it. Outside test mode
+  be re-sent; test mode drops after 6 passes without it (passes are 512 ms apart, so
+  about 3.6 s after one unlock; item 316). Outside test mode
   the same task zeroes 8F08, 8F09, 8F14, 8F22 and 8F23 every pass (0x05EA08).
 - **0xFFFF85D7 = accelerator released** (CORRECTS the earlier "engine not
   running" hunch). Written at 0x04FC4A (`mov.b r0,@(83,gbr)`, GBR = 0xFFFF8584).

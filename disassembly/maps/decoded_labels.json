@@ -37607,6 +37607,126 @@
    "item": 315,
    "cluster": "crank_and_valve_line_tests",
    "decoded_name": "air_valve_2_low_passes"
+  },
+  {
+   "address": "0x05D078",
+   "kind": "function",
+   "name": "put_8F12_locked",
+   "comment": "[8F12] := r4 with interrupts held. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "put_8F12_locked"
+  },
+  {
+   "address": "0x05D09C",
+   "kind": "function",
+   "name": "put_8F08_locked",
+   "comment": "[8F08] := r4 with interrupts held. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "put_8F08_locked"
+  },
+  {
+   "address": "0x05D0C0",
+   "kind": "function",
+   "name": "put_8F09_locked",
+   "comment": "[8F09] := r4 with interrupts held. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "put_8F09_locked"
+  },
+  {
+   "address": "0x05D0E4",
+   "kind": "function",
+   "name": "put_8F13_locked",
+   "comment": "[8F13] := r4 with interrupts held. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "put_8F13_locked"
+  },
+  {
+   "address": "0x05D108",
+   "kind": "function",
+   "name": "put_8F14_locked",
+   "comment": "[8F14] := r4 with interrupts held. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "put_8F14_locked"
+  },
+  {
+   "address": "0x05D12C",
+   "kind": "function",
+   "name": "status_bit_crank_pulses",
+   "comment": "[8F17] bit 7: crank pulses seen; drops after 6 passes of 32 ms without. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "status_bit_crank_pulses"
+  },
+  {
+   "address": "0x05D16E",
+   "kind": "function",
+   "name": "status_bit_two_inputs",
+   "comment": "[8F17] bit 6: [8DEC] and [8DED] seen; drops after 6 passes. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "status_bit_two_inputs"
+  },
+  {
+   "address": "0x05E7A8",
+   "kind": "function",
+   "name": "diag_monitor_write_8F11",
+   "comment": "Setter or bit test of a scan-tool byte. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "diag_monitor_write_8F11"
+  },
+  {
+   "address": "0x05E7AE",
+   "kind": "function",
+   "name": "diag_monitor_write_8F1D",
+   "comment": "Setter or bit test of a scan-tool byte. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "diag_monitor_write_8F1D"
+  },
+  {
+   "address": "0x05E96C",
+   "kind": "function",
+   "name": "test_switch_start_values",
+   "comment": "[8F1D]..[8F23] := FE FF 00 00 B9 00 00. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "test_switch_start_values"
+  },
+  {
+   "address": "0x05E9F0",
+   "kind": "function",
+   "name": "test_bytes_wipe",
+   "comment": "Without test mode: [8F08], [8F09], [8F14], [8F22], [8F23] := 0, [8F13] := idle target / 25. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "test_bytes_wipe"
+  },
+  {
+   "address": "0xFFFF8F17",
+   "kind": "ram",
+   "name": "scan_tool_status_bits",
+   "comment": "Bit 7 crank pulses seen, bit 6 inputs [8DEC], [8DED] seen. (item 316)",
+   "trace": "disassembly/analysis/scan_tool_forced_outputs_trace.txt",
+   "item": 316,
+   "cluster": "scan_tool_forced_outputs",
+   "decoded_name": "scan_tool_status_bits"
   }
  ]
 }
