@@ -51047,6 +51047,376 @@
    "item": 368,
    "cluster": "scan_tool_codes",
    "decoded_name": "code_save_finished_marker"
+  },
+  {
+   "address": "0x0A68D6",
+   "kind": "function",
+   "name": "scan_minutes_1024ms",
+   "comment": "Minutes with the lamp on and minutes since codes were cleared; 1.024 s counts as 1 s. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_minutes_1024ms"
+  },
+  {
+   "address": "0x0A68E4",
+   "kind": "function",
+   "name": "scan_value_refresh_on_request",
+   "comment": "Before a reply: id 01 runs 0x0A6FD2, id 0x41 runs 0x07F95E. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_value_refresh_on_request"
+  },
+  {
+   "address": "0x0A6AB8",
+   "kind": "function",
+   "name": "scan_kept_values_check",
+   "comment": "The kept distances, times and counts against their complements, 1 = damaged. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_kept_values_check"
+  },
+  {
+   "address": "0x0A6DE0",
+   "kind": "function",
+   "name": "scan_kept_copies_check",
+   "comment": "The same for the key-off copies. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_kept_copies_check"
+  },
+  {
+   "address": "0x0A6EAC",
+   "kind": "function",
+   "name": "scan_kept_values_restore",
+   "comment": "Copies to originals. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_kept_values_restore"
+  },
+  {
+   "address": "0x0A6F3C",
+   "kind": "function",
+   "name": "scan_kept_values_save",
+   "comment": "Originals to copies. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_kept_values_save"
+  },
+  {
+   "address": "0x0A6FD2",
+   "kind": "function",
+   "name": "scan_lamp_and_code_count",
+   "comment": "[AF70], [AF91]: bit 7 lamp, bits 0-6 number of stored codes (in test mode those of this drive). (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_lamp_and_code_count"
+  },
+  {
+   "address": "0x0A8482",
+   "kind": "function",
+   "name": "cold_or_high_seen_fbe",
+   "comment": "[AFBE] = 1 when outside pressure >= 563 mmHg and [ACC0] >= 4.4 C. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "cold_or_high_seen_fbe"
+  },
+  {
+   "address": "0x0A84A4",
+   "kind": "function",
+   "name": "cold_or_high_drives_3CA0",
+   "comment": "[3CA0]: drives in a row without that; 0x0A718C counts a group as finished at 3. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "cold_or_high_drives_3CA0"
+  },
+  {
+   "address": "0x0A84F6",
+   "kind": "function",
+   "name": "cold_or_high_seen_fc0",
+   "comment": "The same with the coldest temperature [682C], sets [AFC0]. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "cold_or_high_seen_fc0"
+  },
+  {
+   "address": "0x0A8518",
+   "kind": "function",
+   "name": "cold_or_high_drives_3CA4",
+   "comment": "[3CA4]: the same count for the second flag. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "cold_or_high_drives_3CA4"
+  },
+  {
+   "address": "0x0A8598",
+   "kind": "function",
+   "name": "cold_or_high_reset_3CA4",
+   "comment": "[3CA4] = 0 once [AFC0] is set. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "cold_or_high_reset_3CA4"
+  },
+  {
+   "address": "0x0A85B2",
+   "kind": "function",
+   "name": "scan_fuel_system_state",
+   "comment": "Id 03: 1 open loop cold, 2 closed, 4 open by demand, 8 open by fault. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_fuel_system_state"
+  },
+  {
+   "address": "0x0A8898",
+   "kind": "function",
+   "name": "scan_throttle_pedal_volts",
+   "comment": "Ids 11, 47, 49, 4A: sensor volts as percent of 5 V; 4C commanded plate / 86. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_throttle_pedal_volts"
+  },
+  {
+   "address": "0x0A88F6",
+   "kind": "function",
+   "name": "scan_air_pump_state",
+   "comment": "Id 12: 1 pump on, 4 off. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_air_pump_state"
+  },
+  {
+   "address": "0x0A8916",
+   "kind": "function",
+   "name": "scan_rear_o2_volts",
+   "comment": "Id 15 byte 1. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_rear_o2_volts"
+  },
+  {
+   "address": "0x0A892E",
+   "kind": "function",
+   "name": "scan_rear_trim",
+   "comment": "Id 15 byte 2: [7904]. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_rear_trim"
+  },
+  {
+   "address": "0x0A894E",
+   "kind": "function",
+   "name": "scan_run_time",
+   "comment": "Id 1F: seconds since start. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_run_time"
+  },
+  {
+   "address": "0x0A8972",
+   "kind": "function",
+   "name": "scan_distance_with_lamp",
+   "comment": "Id 21: km driven with the lamp on. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_distance_with_lamp"
+  },
+  {
+   "address": "0x0A8A42",
+   "kind": "function",
+   "name": "scan_front_o2_volts",
+   "comment": "Id 24 bytes 3-4: 1.38 x pump current + 2.2. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_front_o2_volts"
+  },
+  {
+   "address": "0x0A8A6A",
+   "kind": "function",
+   "name": "scan_purge",
+   "comment": "Id 2E: [69F0]. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_purge"
+  },
+  {
+   "address": "0x0A8A88",
+   "kind": "function",
+   "name": "scan_fuel_level",
+   "comment": "Id 2F: litres / 64, held through key-off. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_fuel_level"
+  },
+  {
+   "address": "0x0A8C34",
+   "kind": "function",
+   "name": "scan_distance_since_clear",
+   "comment": "Id 31. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_distance_since_clear"
+  },
+  {
+   "address": "0x0A8CAC",
+   "kind": "function",
+   "name": "scan_outside_pressure",
+   "comment": "Id 33 in kPa. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_outside_pressure"
+  },
+  {
+   "address": "0x0A8CE0",
+   "kind": "function",
+   "name": "scan_front_o2_current",
+   "comment": "Id 34 bytes 3-4. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_front_o2_current"
+  },
+  {
+   "address": "0x0A8CFA",
+   "kind": "function",
+   "name": "scan_catalyst_temp",
+   "comment": "Id 3C: the estimate [6B30]. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_catalyst_temp"
+  },
+  {
+   "address": "0x0A930E",
+   "kind": "function",
+   "name": "scan_relative_throttle",
+   "comment": "Id 45: plate from its learned rest. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_relative_throttle"
+  },
+  {
+   "address": "0x0A9364",
+   "kind": "function",
+   "name": "scan_outside_air",
+   "comment": "Id 46: [682C], the coldest reading since start. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_outside_air"
+  },
+  {
+   "address": "0x0A937C",
+   "kind": "function",
+   "name": "scan_minutes_with_lamp",
+   "comment": "Id 4D. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_minutes_with_lamp"
+  },
+  {
+   "address": "0x0A94B0",
+   "kind": "function",
+   "name": "scan_minutes_since_clear",
+   "comment": "Id 4E. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_minutes_since_clear"
+  },
+  {
+   "address": "0x0A94FE",
+   "kind": "function",
+   "name": "scan_vapour_pressure",
+   "comment": "Id 53: [7E68]. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_vapour_pressure"
+  },
+  {
+   "address": "0x0A951C",
+   "kind": "function",
+   "name": "scan_rear_trim_kept",
+   "comment": "Id 56: [318C]. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_rear_trim_kept"
+  },
+  {
+   "address": "0x0A953C",
+   "kind": "function",
+   "name": "scan_relative_pedal",
+   "comment": "Id 5A. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_relative_pedal"
+  },
+  {
+   "address": "0x0A95BA",
+   "kind": "function",
+   "name": "scan_gear_switches",
+   "comment": "Id 65: neutral and clutch. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "scan_gear_switches"
+  },
+  {
+   "address": "0xFFFFAFBE",
+   "kind": "ram",
+   "name": "cold_or_high_seen_AFBE",
+   "comment": "u8: 1 when this drive was warm and low enough for the leak tests. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "cold_or_high_seen_AFBE"
+  },
+  {
+   "address": "0xFFFF3CA0",
+   "kind": "ram",
+   "name": "cold_or_high_drives_3CA0",
+   "comment": "KEPT u8 pair: drives in a row that never were. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "cold_or_high_drives_3CA0"
+  },
+  {
+   "address": "0xFFFF3CA4",
+   "kind": "ram",
+   "name": "cold_or_high_drives_3CA4",
+   "comment": "KEPT u8 pair: the same with [682C]. (item 371)",
+   "trace": "disassembly/analysis/code_snapshot_values_trace.txt",
+   "item": 371,
+   "cluster": "code_snapshot_values",
+   "decoded_name": "cold_or_high_drives_3CA4"
   }
  ]
 }

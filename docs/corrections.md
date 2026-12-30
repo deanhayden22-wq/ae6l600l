@@ -11285,3 +11285,18 @@ List: **`docs/undefined-tables.md`**. Trace: `disassembly/analysis/undefined_tab
 * No boost target, boost correction or cam target table is missing a definition in this list, apart from the cam control tables `0x0AF7F4` to `0x0AF884`.
 
 Named no new function (cluster `undefined_tables_rest`). Nothing here needs a log.
+
+---
+
+## 371. A stored code freezes 37 values from the same cells the logger reads; an ordinary OBD app can also show commanded lambda, but no pressure above 36.98 psi absolute — **ANSWERS plan row 180; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/code_snapshot_values_trace.txt`. Emulation: `scripts/trace/emu_code_snapshot_values.py` (7 checks, all PASS), value check on stock, 20.19c and 20.19e.
+
+* **Same cells, coarser steps.** rpm, coolant, AFC, AFL, timing, MAF, manifold pressure and battery come from the cells the logger reads. They are renewed every 64 ms.
+* **Frozen with a code:** all of those, plus throttle, pedal, load, fuel system state and commanded lambda. **Not frozen:** the measured front lambda. So a frozen P0171 shows what was asked for, not what was measured.
+* **Manifold pressure stops at 255 kPa = 36.98 psi absolute**, in the live value and in the snapshot. Above about 22 psi of boost use the SSM value.
+* **Commanded lambda (id 44)** is the closed loop target, or in open loop the full enrichment sum (`[73A4]`, `[798C]`, `[7A20]`).
+* **Absolute load (id 43)** is worked out for 2.457 litres (`0x0D890C`). It is not the g/rev load of the maps.
+* Three drives in a row that stay below 4.4 °C or above about 2,500 m make an inspection group count as finished without its test.
+
+Named 35 functions and 3 cells (cluster `code_snapshot_values`). No lever. Nothing here needs a log.
