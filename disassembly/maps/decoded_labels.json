@@ -31207,6 +31207,176 @@
    "item": 274,
    "cluster": "fuel_swing_control",
    "decoded_name": "o2test_rpm_copy"
+  },
+  {
+   "address": "0x06D7CE",
+   "kind": "function",
+   "name": "air_pump_checks_32ms",
+   "comment": "Runs the pump and valve checks; key-on or key-off version by 0x0582AC. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pump_checks_32ms"
+  },
+  {
+   "address": "0x06D92C",
+   "kind": "function",
+   "name": "air_pump_off_time",
+   "comment": "[9620]: passes with pump [8E46] and valves [8E7E] off. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pump_off_time"
+  },
+  {
+   "address": "0x06D95C",
+   "kind": "function",
+   "name": "air_valve_test_allowed",
+   "comment": "[960B] := 1 with pump and valves off, air flow 2..400 g/s, rpm >= 500, no fuel cut, each held. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_valve_test_allowed"
+  },
+  {
+   "address": "0x06DA60",
+   "kind": "function",
+   "name": "air_valve_window_count",
+   "comment": "[9608]: passes in the present window. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_valve_window_count"
+  },
+  {
+   "address": "0x06DA84",
+   "kind": "function",
+   "name": "air_pressure_volts",
+   "comment": "[9610] := u16 [402E] x 5/65536 V. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pressure_volts"
+  },
+  {
+   "address": "0x06DA9E",
+   "kind": "function",
+   "name": "air_pressure_change",
+   "comment": "[95EC] := |change of the voltage|. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pressure_change"
+  },
+  {
+   "address": "0x06DB50",
+   "kind": "function",
+   "name": "air_pressure_change_sum",
+   "comment": "[95F0] += [95EC], at most 1275. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pressure_change_sum"
+  },
+  {
+   "address": "0x06DB80",
+   "kind": "function",
+   "name": "air_pressure_low_high",
+   "comment": "Highest [95F4] and lowest [95F8] voltage of the window. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pressure_low_high"
+  },
+  {
+   "address": "0x06DBC6",
+   "kind": "function",
+   "name": "air_pressure_moved_200",
+   "comment": "[960C] := 1 when air pressure [6898] moved by 200 mmHg in a window. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pressure_moved_200"
+  },
+  {
+   "address": "0x06DC40",
+   "kind": "function",
+   "name": "air_valve_window_judge",
+   "comment": "After 63 passes: span > 0.05 V and sum > 5 V = one bad window; both under = pass. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_valve_window_judge"
+  },
+  {
+   "address": "0x06DD20",
+   "kind": "function",
+   "name": "air_valve_p1410_result",
+   "comment": "20 bad windows set code index 118 (P1410); a pass clears it. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_valve_p1410_result"
+  },
+  {
+   "address": "0x06DE44",
+   "kind": "function",
+   "name": "air_pump_test_allowed",
+   "comment": "[960E] := 1 with the key on, battery >= 7 V and the engine running. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pump_test_allowed"
+  },
+  {
+   "address": "0x06DE82",
+   "kind": "function",
+   "name": "air_pump_start_pressure",
+   "comment": "[95FC] := line pressure [6570] when the pump starts. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pump_start_pressure"
+  },
+  {
+   "address": "0x06DEB2",
+   "kind": "function",
+   "name": "air_pump_p2444_running",
+   "comment": "3 to 8 s after the pump stops: pressure over [95FC] + 50 mmHg at 8 s sets code index 107 (P2444). (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pump_p2444_running"
+  },
+  {
+   "address": "0x06E0D4",
+   "kind": "function",
+   "name": "air_pump_p2444_key_off",
+   "comment": "Key-off: pressure over 850 mmHg for 156 passes with the pump off sets code index 107. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pump_p2444_key_off"
+  },
+  {
+   "address": "0xFFFF95FC",
+   "kind": "ram",
+   "name": "air_pump_pressure_at_start",
+   "comment": "f32 mmHg: line pressure when the pump started. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pump_pressure_at_start"
+  },
+  {
+   "address": "0xFFFF6570",
+   "kind": "ram",
+   "name": "air_pump_line_pressure",
+   "comment": "f32 mmHg: copy of the secondary-air pressure [4108]. (item 275)",
+   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
+   "item": 275,
+   "cluster": "air_pump_checks",
+   "decoded_name": "air_pump_line_pressure"
   }
  ]
 }

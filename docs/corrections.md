@@ -9956,3 +9956,17 @@ Named 17 functions and 2 cells (cluster `front_sensor_sharpness`). Optional park
 * `0x069D38` shifts the swing's centre when average lambda is more than 0.025 off target. `[94C8]`, `[94CC]` are copies of air flow and rpm.
 
 Named 8 functions and 3 cells (cluster `fuel_swing_control`). Nothing here needs a log.
+
+---
+
+## 275. Air pump codes P2444 and P1410: what sets them, and that the tune has them off, so a leaking air valve gives no warning — **ANSWERS plan row 80; adds to items 238 and 245; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/air_pump_checks_trace.txt`; `scripts/trace/emu_air_pump_checks.py` (all PASS). Code and limits same in stock, 20.19c and 20.19e.
+
+* **P2444, pump stuck on** (`0x06DEB2`): 8 s after the pump stops, line pressure `[6570]` is still over its starting value + 50 mmHg. Key off: over 850 mmHg for 5 s.
+* **P1410, valve stuck open** (`0x06DC40`; the meaning is inferred): with pump and valves off, 20 windows of 2 s in which the pressure sensor's voltage spans over
+  0.05 V and moves over 5 V in total.
+* **Both are on in stock and off in 20.19c and 20.19e.** A leaking valve would send hot exhaust to the sensor that also gives the ECU its air pressure (item 245).
+* No effect on fuel, timing or boost. Air flow is only a condition.
+
+Named 15 functions and 2 cells (cluster `air_pump_checks`). Optional log, warm and driving: u16 `0xFFFF402E`; jumps over about 650 counts mean a leaking valve.
