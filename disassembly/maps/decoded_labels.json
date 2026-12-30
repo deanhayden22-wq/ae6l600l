@@ -41967,6 +41967,206 @@
    "item": 332,
    "cluster": "cruise_gain",
    "decoded_name": "cruise_pedal_percent_unused"
+  },
+  {
+   "address": "0x01A8F4",
+   "kind": "function",
+   "name": "cruise_forget_set_speed_test",
+   "comment": "[6166] := main switch off, a torque cap or a message bit from another unit; then the stored set speed is wiped. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_forget_set_speed_test"
+  },
+  {
+   "address": "0x01AB1A",
+   "kind": "function",
+   "name": "cruise_hold_buttons",
+   "comment": "[6158] resume held (speed up), [6169] resume from above, [616B] release takes the current speed. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_hold_buttons"
+  },
+  {
+   "address": "0x01AC90",
+   "kind": "function",
+   "name": "cruise_first_release_seen",
+   "comment": "[6159] := a button was let go once since cruise came on; only then do taps and holds count. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_first_release_seen"
+  },
+  {
+   "address": "0x01ACCE",
+   "kind": "function",
+   "name": "cruise_tap_down",
+   "comment": "[615A] := set button tapped (under 38 passes, 0.3 s) within 6.8 km/h of the set speed; further away [615B] := take the current speed. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_tap_down"
+  },
+  {
+   "address": "0x01AD2C",
+   "kind": "function",
+   "name": "cruise_tap_up",
+   "comment": "[615C] := resume button tapped within 6.8 km/h of the set speed. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_tap_up"
+  },
+  {
+   "address": "0x01AD7E",
+   "kind": "function",
+   "name": "cruise_hold_down",
+   "comment": "[615F] := set button held 0.3 s or longer; on release [6160] or [616E]. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_hold_down"
+  },
+  {
+   "address": "0x01ADDC",
+   "kind": "function",
+   "name": "cruise_hold_up",
+   "comment": "[6161] := resume button held 0.3 s or longer; on release [6162], [6163] or [6164]. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_hold_up"
+  },
+  {
+   "address": "0x01B6EC",
+   "kind": "function",
+   "name": "cruise_button_time",
+   "comment": "[614C] / [614E]: passes the set / resume button has been down, 0 when released. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_button_time"
+  },
+  {
+   "address": "0x01B74C",
+   "kind": "function",
+   "name": "cruise_far_from_set_speed",
+   "comment": "r0 := speed further than fr5 from the set speed, or from the working target after a resume. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_far_from_set_speed"
+  },
+  {
+   "address": "0x01B9FC",
+   "kind": "function",
+   "name": "cruise_target_ramp_up",
+   "comment": "[61B0] := lower of (target + step) and the wanted value. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_target_ramp_up"
+  },
+  {
+   "address": "0x01BA18",
+   "kind": "function",
+   "name": "cruise_target_ramp_down",
+   "comment": "[61B0] := higher of (target - step) and the wanted value. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_target_ramp_down"
+  },
+  {
+   "address": "0x01BAB0",
+   "kind": "function",
+   "name": "cruise_lamps",
+   "comment": "[61B8] SET lamp, [61B9] CRUISE lamp for frame 0x411; the CRUISE lamp blinks 1 s on, 1 s off while the main switch is refused ([5FC7]). (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_lamps"
+  },
+  {
+   "address": "0x01C090",
+   "kind": "function",
+   "name": "cruise_kept_reasons_damaged",
+   "comment": "r0 := 1 when any of the eleven kept bytes [20D4]..[20E8] fails its copy check. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_kept_reasons_damaged"
+  },
+  {
+   "address": "0xFFFF61B8",
+   "kind": "ram",
+   "name": "cruise_set_lamp",
+   "comment": "1 while cruise control is active; sent in frame 0x411. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_set_lamp"
+  },
+  {
+   "address": "0xFFFF61B9",
+   "kind": "ram",
+   "name": "cruise_main_lamp",
+   "comment": "Main lamp; blinks while refused; sent in frame 0x411. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_main_lamp"
+  },
+  {
+   "address": "0xFFFF615A",
+   "kind": "ram",
+   "name": "cruise_tap_down_event",
+   "comment": "1 for one pass. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_tap_down_event"
+  },
+  {
+   "address": "0xFFFF615C",
+   "kind": "ram",
+   "name": "cruise_tap_up_event",
+   "comment": "1 for one pass. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_tap_up_event"
+  },
+  {
+   "address": "0xFFFF6161",
+   "kind": "ram",
+   "name": "cruise_hold_up_active",
+   "comment": "Resume button held. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_hold_up_active"
+  },
+  {
+   "address": "0xFFFF615F",
+   "kind": "ram",
+   "name": "cruise_hold_down_active",
+   "comment": "Set button held. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_hold_down_active"
+  },
+  {
+   "address": "0xFFFF6159",
+   "kind": "ram",
+   "name": "cruise_buttons_armed",
+   "comment": "A button was released once since cruise came on. (item 333)",
+   "trace": "disassembly/analysis/cruise_set_speed_trace.txt",
+   "item": 333,
+   "cluster": "cruise_set_speed",
+   "decoded_name": "cruise_buttons_armed"
   }
  ]
 }

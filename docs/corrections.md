@@ -10771,3 +10771,17 @@ Trace: `disassembly/analysis/cruise_gain_trace.txt`. Emulation: `scripts/trace/e
 * **Limits:** speed was held fixed in the test. A drive log of byte `0xFFFF6155` and float `0xFFFF60AC` shows how often it happens on the road.
 
 Named 5 functions and 4 cells (cluster `cruise_gain`). No lever proposed.
+
+---
+
+## 333. Cruise buttons: a tap is 1 mph, a hold takes the speed at release, and a blinking CRUISE lamp means the ECU refused the main switch — **ANSWERS plan row 139; COMPLETES items 132 and 287; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/cruise_set_speed_trace.txt`. Emulation: `scripts/trace/emu_cruise_set_speed.py` (9 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Set** works from 37 to 144 km/h. **Tap** (under 0.3 s): 1.6 km/h, only within 6.8 km/h of the set speed.
+* **Hold:** the set speed becomes the car's speed at release.
+* **Resume** starts about 11 km/h above the present speed and climbs 2.3 km/h per second, so it does not ask for everything at once.
+* **Lamp:** the CRUISE lamp blinks once every 2 s while the main switch is refused. Then read byte `0xFFFF20DA` for the reason (item 287).
+* **Limits:** km/h and the button names are inferred; the speed was scripted.
+
+Named 13 functions and 7 cells (cluster `cruise_set_speed`). No lever.
