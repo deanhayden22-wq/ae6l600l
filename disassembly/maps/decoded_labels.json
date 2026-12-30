@@ -49607,6 +49607,136 @@
    "item": 362,
    "cluster": "misfire_count_parts",
    "decoded_name": "misfire_learn_wait_left"
+  },
+  {
+   "address": "0x08C3F4",
+   "kind": "function",
+   "name": "p2096_p2097_task",
+   "comment": "256 ms: copies [8E98], the trim centre [318C] and [7950], then the steps in order. (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "p2096_p2097_task"
+  },
+  {
+   "address": "0x08C442",
+   "kind": "function",
+   "name": "rear_trim_code_allowed",
+   "comment": "[A822] = 1 after 4 passes with list 6 clear and [7950] = 1. (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "rear_trim_code_allowed"
+  },
+  {
+   "address": "0x08C4B2",
+   "kind": "function",
+   "name": "p2097_failed_before",
+   "comment": "[A824] = 1 when P2097 failed last drive or is stored. (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "p2097_failed_before"
+  },
+  {
+   "address": "0x08C578",
+   "kind": "function",
+   "name": "p2097_count",
+   "comment": "Counts passes at or above +0.028 (stored: +0.043). (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "p2097_count"
+  },
+  {
+   "address": "0x08C634",
+   "kind": "function",
+   "name": "p2097_set",
+   "comment": "Sets P2097. (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "p2097_set"
+  },
+  {
+   "address": "0x08C64E",
+   "kind": "function",
+   "name": "p2097_clear",
+   "comment": "Good verdict for P2097. (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "p2097_clear"
+  },
+  {
+   "address": "0x08C7A4",
+   "kind": "function",
+   "name": "p2096_failed_before",
+   "comment": "[A825] = 1 when P2096 failed last drive or is stored. (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "p2096_failed_before"
+  },
+  {
+   "address": "0x08C84C",
+   "kind": "function",
+   "name": "p2096_count",
+   "comment": "Counts passes at or below -0.024 (stored: -0.030). (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "p2096_count"
+  },
+  {
+   "address": "0x08C908",
+   "kind": "function",
+   "name": "p2096_set",
+   "comment": "Sets P2096. (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "p2096_set"
+  },
+  {
+   "address": "0x08C922",
+   "kind": "function",
+   "name": "p2096_clear",
+   "comment": "Good verdict for P2096. (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "p2096_clear"
+  },
+  {
+   "address": "0x08CAB4",
+   "kind": "function",
+   "name": "rear_trim_code_snapshot_save",
+   "comment": "Keeps rpm, load byte [AF73] and coolant when one of the codes first fails. (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "rear_trim_code_snapshot_save"
+  },
+  {
+   "address": "0x08CBDA",
+   "kind": "function",
+   "name": "rear_trim_code_snapshot_match",
+   "comment": "Compares the present running state with that snapshot. (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "rear_trim_code_snapshot_match"
+  },
+  {
+   "address": "0xFFFFA822",
+   "kind": "ram",
+   "name": "rear_trim_code_ready",
+   "comment": "byte: 1 = P2096 / P2097 may be judged. (item 363)",
+   "trace": "disassembly/analysis/rear_trim_codes_trace.txt",
+   "item": 363,
+   "cluster": "rear_trim_codes",
+   "decoded_name": "rear_trim_code_ready"
   }
  ]
 }

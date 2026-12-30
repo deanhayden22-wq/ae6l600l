@@ -11182,3 +11182,15 @@ Trace: `disassembly/analysis/misfire_count_parts_trace.txt`. Emulation: `scripts
 * **After start** the crank pattern learning waits 62 turns.
 
 Named 11 functions and 2 cells (cluster `misfire_count_parts`). No lever.
+
+---
+
+## 363. P2096 / P2097 watch the slow trim centre `[318C]`: +0.028 / -0.024 lambda, 2.3 s; both off in the tune — **ANSWERS plan row 170; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/rear_trim_codes_trace.txt`. Emulation: `scripts/trace/emu_rear_trim_codes.py` (5 checks, all PASS), 20.19c.
+
+* **P2097** when `0xFFFF318C` is +0.028 or more, **P2096** at -0.024 or less, 2.3 s after the controller is ready. On in stock, **off in 20.19c/e: no tune change can set them.**
+* A code that failed before uses wider limits (+0.043, -0.030; read, not run). The first failure keeps rpm, load and coolant at `0xFFFF3060`, `3068`, `3070`.
+* **Inferred:** `[318C]` is the rear sensor's trim. The code numbers mean that, which supports the definition name "AF 3 Correction Limits".
+
+Named 12 functions and 1 cell (cluster `rear_trim_codes`). No lever.
