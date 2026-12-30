@@ -11146,3 +11146,16 @@ Trace: `disassembly/analysis/inspection_drive_counts_trace.txt`. Emulation: `scr
 * Nothing here changes fuel, timing or boost.
 
 Named 15 functions and 5 cells (cluster `inspection_drive_counts`). No lever. The three pair-choice functions were read, not run.
+
+---
+
+## 360. The air pump test still shuts the two air valves in turn at a cold start, from 3.5 to 12.5 s; it does not make the cold-start phase longer — **ANSWERS plan row 167; BUILDS ON items 238 and 111; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/air_pump_tests_trace.txt`. Emulation: `scripts/trace/emu_air_pump_tests.py` (6 checks, all PASS), 20.19c; no constant of the block differs from stock.
+
+* **At a cold start (20 C):** one valve shut at 3.5 s, both at 4.5 s, the other at 8.5 s, both open again at 12.5 s. Once a drive.
+* **The phase itself is the same:** valves shut at 20.0 s, pump off at 22.6 s, with or without the test.
+* **Closed loop:** for the 4 s with both valves shut the pinned target of item 111 is off. Another reason to leave the first 25 s after a cold start out of fuel reviews.
+* **The tune turns off the codes, not the test.** With no pump fitted P0410 is reported and dropped.
+
+Named 22 functions and 6 cells (cluster `air_pump_tests`). No lever. Not established: whether the pump is fitted on this car; the second part of the tests (`0x089830` on) only makes codes.

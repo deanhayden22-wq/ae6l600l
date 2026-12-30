@@ -48977,6 +48977,286 @@
    "item": 359,
    "cluster": "inspection_drive_counts",
    "decoded_name": "drive_count_allowed"
+  },
+  {
+   "address": "0x088520",
+   "kind": "function",
+   "name": "air_pump_tests_start",
+   "comment": "Start-up of the whole test block: step 1, everything else 0. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_tests_start"
+  },
+  {
+   "address": "0x088584",
+   "kind": "function",
+   "name": "air_pump_tests_clear",
+   "comment": "After clear codes: the same start values. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_tests_clear"
+  },
+  {
+   "address": "0x0885D6",
+   "kind": "function",
+   "name": "air_pump_tests_4ms",
+   "comment": "4 ms: three averaging functions, not in service test mode. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_tests_4ms"
+  },
+  {
+   "address": "0x088600",
+   "kind": "function",
+   "name": "air_pump_tests_8ms",
+   "comment": "8 ms: four filter functions. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_tests_8ms"
+  },
+  {
+   "address": "0x08862C",
+   "kind": "function",
+   "name": "air_pump_tests_32ms",
+   "comment": "32 ms: all tests in order; the service test set when [36F4] says so. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_tests_32ms"
+  },
+  {
+   "address": "0x088818",
+   "kind": "function",
+   "name": "air_pump_tests_kept_defaults",
+   "comment": "Memory-lost defaults of the kept values. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_tests_kept_defaults"
+  },
+  {
+   "address": "0x088888",
+   "kind": "function",
+   "name": "air_pump_tests_kept_check",
+   "comment": "Key-on check of the kept values, 1 = damaged. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_tests_kept_check"
+  },
+  {
+   "address": "0x089090",
+   "kind": "function",
+   "name": "air_pump_valve_state",
+   "comment": "[A72A] = 0 pump off, 1 both valves open, 2 and 3 one open, 4 both shut. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_valve_state"
+  },
+  {
+   "address": "0x0890CC",
+   "kind": "function",
+   "name": "air_pump_valve_requests",
+   "comment": "[A733] / [A734] = 1 ask to shut a valve: from step [A72B]. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_valve_requests"
+  },
+  {
+   "address": "0x089124",
+   "kind": "function",
+   "name": "air_pump_time_counters",
+   "comment": "Kept counters: pump time, time over 25 g/s, over 40 g/s and over 15 V. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_time_counters"
+  },
+  {
+   "address": "0x0891F2",
+   "kind": "function",
+   "name": "air_pump_off_time",
+   "comment": "[2F80] counts passes with the pump off. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_off_time"
+  },
+  {
+   "address": "0x089286",
+   "kind": "function",
+   "name": "air_pump_test_allowed",
+   "comment": "[A735] = 1: no stored code of list 106, over 4.4 C, battery, air pressure and engine running. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_test_allowed"
+  },
+  {
+   "address": "0x089340",
+   "kind": "function",
+   "name": "air_pump_pressure_rise",
+   "comment": "[A5F8] = line pressure over its value just before the pump came on. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_pressure_rise"
+  },
+  {
+   "address": "0x08942E",
+   "kind": "function",
+   "name": "p0410_pressure_rise",
+   "comment": "P0410 when the pressure rise stays under 7 for 88 passes. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "p0410_pressure_rise"
+  },
+  {
+   "address": "0x089678",
+   "kind": "function",
+   "name": "air_pump_condition_a",
+   "comment": "[A73A] = 1: steady low airflow within the first part of the pump time. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_condition_a"
+  },
+  {
+   "address": "0x089770",
+   "kind": "function",
+   "name": "air_pump_condition_b",
+   "comment": "[A73B]: a table of zeros keeps it at 0. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_condition_b"
+  },
+  {
+   "address": "0x089948",
+   "kind": "function",
+   "name": "air_pump_test_steps",
+   "comment": "Step [A72B]: 1 both open, 2, 3, 4, back to 1; once a drive. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_test_steps"
+  },
+  {
+   "address": "0x08B2CC",
+   "kind": "function",
+   "name": "air_pump_tests_all_done",
+   "comment": "[A75D] = 1 when all five results are good. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_tests_all_done"
+  },
+  {
+   "address": "0x08B2FC",
+   "kind": "function",
+   "name": "air_pump_results_clear",
+   "comment": "Clears the results. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_results_clear"
+  },
+  {
+   "address": "0x08B366",
+   "kind": "function",
+   "name": "air_pump_state_times",
+   "comment": "Times each valve state. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_state_times"
+  },
+  {
+   "address": "0x08B400",
+   "kind": "function",
+   "name": "air_pump_service_allowed",
+   "comment": "Service test mode only. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_service_allowed"
+  },
+  {
+   "address": "0x08B4CC",
+   "kind": "function",
+   "name": "air_pump_service_requests",
+   "comment": "Service test mode only: pump and valve requests [A75F]..[A761]. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_service_requests"
+  },
+  {
+   "address": "0xFFFFA72A",
+   "kind": "ram",
+   "name": "air_pump_valve_state_now",
+   "comment": "byte: 0 pump off, 1 both valves open, 2 / 3 one open, 4 both shut. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_valve_state_now"
+  },
+  {
+   "address": "0xFFFFA72B",
+   "kind": "ram",
+   "name": "air_pump_test_step",
+   "comment": "byte: 1..4, the valve state the test asks for. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_test_step"
+  },
+  {
+   "address": "0xFFFFA733",
+   "kind": "ram",
+   "name": "air_pump_shut_valve_a",
+   "comment": "byte: 1 = the test asks to shut the first valve. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_shut_valve_a"
+  },
+  {
+   "address": "0xFFFFA735",
+   "kind": "ram",
+   "name": "air_pump_test_allowed_flag",
+   "comment": "byte: 1 = conditions for the pump tests are good. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_test_allowed_flag"
+  },
+  {
+   "address": "0xFFFFA5F8",
+   "kind": "ram",
+   "name": "air_pump_pressure_rise_now",
+   "comment": "f32: line pressure over its value before the pump came on. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_pressure_rise_now"
+  },
+  {
+   "address": "0xFFFF2F80",
+   "kind": "ram",
+   "name": "air_pump_off_passes",
+   "comment": "u16 pair: 32 ms passes with the pump off. (item 360)",
+   "trace": "disassembly/analysis/air_pump_tests_trace.txt",
+   "item": 360,
+   "cluster": "air_pump_tests",
+   "decoded_name": "air_pump_off_passes"
   }
  ]
 }
