@@ -11245,3 +11245,16 @@ Trace: `disassembly/analysis/air_pump_codes_trace.txt`. Emulation: `scripts/trac
 * Leaving the first 25 s after a cold start out of fuel reviews still holds: the phase itself lasts that long.
 
 Named 38 functions and 3 cells (cluster `air_pump_codes`). No lever. Not established: which exhaust pipe each valve feeds.
+
+---
+
+## 368. A scan tool sees stored codes (service 03) and pending ones (07), never those the tune switched off; a restart without a proper key-off loses the codes of that drive — **ANSWERS plan row 177; BUILDS ON items 244, 321 and 349; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/scan_tool_codes_trace.txt`. Emulation: `scripts/trace/emu_scan_tool_codes.py` (7 checks, all PASS), 20.19c.
+
+* **Service 03** lists stored codes. **Service 07** lists what failed this drive or the last one that tested: a two-drive code shows there one drive before the lamp.
+* **Switched-off codes are in neither list**, even while the test fails. A clean scan of the tune says nothing about those 34 (item 344).
+* **Reading codes changes nothing.**
+* **Lost codes:** the code memory is copied at key-off. If the ECU restarts without finishing a key-off (power cut, watchdog), the copy comes back and codes set since the last key-off are gone. Read codes before disconnecting anything.
+
+Named 20 functions and 2 cells (cluster `scan_tool_codes`). No lever. Nothing here needs a log.

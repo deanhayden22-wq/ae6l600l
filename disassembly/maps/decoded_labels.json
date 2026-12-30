@@ -50847,6 +50847,206 @@
    "item": 367,
    "cluster": "air_pump_codes",
    "decoded_name": "air_pressure_rise_smoothed"
+  },
+  {
+   "address": "0x0983B4",
+   "kind": "function",
+   "name": "code_memory_key_on_check",
+   "comment": "1 when 0x09E218 or 0x09DDDC finds damage; part of 0x04793C. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "code_memory_key_on_check"
+  },
+  {
+   "address": "0x09E218",
+   "kind": "function",
+   "name": "code_memory_check",
+   "comment": "Every kept byte of the code memory against its complement, 1 = damaged. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "code_memory_check"
+  },
+  {
+   "address": "0x09F2A8",
+   "kind": "function",
+   "name": "code_mode_at_key_on",
+   "comment": "[36F4]: normal, 0xFF or 0xA5 test mode. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "code_mode_at_key_on"
+  },
+  {
+   "address": "0x09F2E4",
+   "kind": "function",
+   "name": "code_memory_restore_if_no_key_off",
+   "comment": "Puts the copies back when the last key-off did not finish. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "code_memory_restore_if_no_key_off"
+  },
+  {
+   "address": "0x09F3B8",
+   "kind": "function",
+   "name": "code_memory_copies_check",
+   "comment": "Checks the copies. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "code_memory_copies_check"
+  },
+  {
+   "address": "0x09F880",
+   "kind": "function",
+   "name": "code_memory_restore",
+   "comment": "Copies to originals. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "code_memory_restore"
+  },
+  {
+   "address": "0x09F90A",
+   "kind": "function",
+   "name": "code_memory_save",
+   "comment": "Key-off: marker, originals to copies, marker. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "code_memory_save"
+  },
+  {
+   "address": "0x09F952",
+   "kind": "function",
+   "name": "code_memory_save_copy",
+   "comment": "Originals to copies. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "code_memory_save_copy"
+  },
+  {
+   "address": "0x098E68",
+   "kind": "function",
+   "name": "service_03_stored_codes",
+   "comment": "Answers service 03. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "service_03_stored_codes"
+  },
+  {
+   "address": "0x098F28",
+   "kind": "function",
+   "name": "stored_codes_list",
+   "comment": "Stored codes; in test mode those of this drive. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "stored_codes_list"
+  },
+  {
+   "address": "0x0994D8",
+   "kind": "function",
+   "name": "service_07_pending_codes",
+   "comment": "Answers service 07. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "service_07_pending_codes"
+  },
+  {
+   "address": "0x099590",
+   "kind": "function",
+   "name": "pending_codes_list",
+   "comment": "Codes failed this drive or in the last one that tested. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "pending_codes_list"
+  },
+  {
+   "address": "0x0A1474",
+   "kind": "function",
+   "name": "misfire_pending_by_cylinder",
+   "comment": "Sets the failed-last-drive bits of the cylinders in [36F0] and [36F2]. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "misfire_pending_by_cylinder"
+  },
+  {
+   "address": "0x0A1630",
+   "kind": "function",
+   "name": "misfire_stored_by_cylinder_1000",
+   "comment": "Stored bits of the cylinders in [AD50]. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "misfire_stored_by_cylinder_1000"
+  },
+  {
+   "address": "0x0A18C2",
+   "kind": "function",
+   "name": "misfire_stored_by_cylinder_200",
+   "comment": "The same for [AD51]. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "misfire_stored_by_cylinder_200"
+  },
+  {
+   "address": "0x0A17E6",
+   "kind": "function",
+   "name": "misfire_count_1000_clear",
+   "comment": "[3702] to 0 when its code failed or is stored. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "misfire_count_1000_clear"
+  },
+  {
+   "address": "0x0A1A5E",
+   "kind": "function",
+   "name": "misfire_count_200_clear",
+   "comment": "[3704] to 0, the same. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "misfire_count_200_clear"
+  },
+  {
+   "address": "0x0A1838",
+   "kind": "function",
+   "name": "misfire_heal_count_clear",
+   "comment": "[3712] to 0, the same. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "misfire_heal_count_clear"
+  },
+  {
+   "address": "0xFFFF3C70",
+   "kind": "ram",
+   "name": "code_save_running_marker",
+   "comment": "long: 0xA5A5A5A5 while the copies are being written. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "code_save_running_marker"
+  },
+  {
+   "address": "0xFFFF3C78",
+   "kind": "ram",
+   "name": "code_save_finished_marker",
+   "comment": "long: 0xA5A5A5A5 after a finished key-off, 0 while driving. (item 368)",
+   "trace": "disassembly/analysis/scan_tool_codes_trace.txt",
+   "item": 368,
+   "cluster": "scan_tool_codes",
+   "decoded_name": "code_save_finished_marker"
   }
  ]
 }

@@ -553,7 +553,7 @@ the journal on another model. About 3 hours.
 | 174 | ✓ **Second P0441 path: the measuring part** — already done in item 357 (found 2026-12-30, batch 28) | `0x0853B6`..`0x085D14` | item 357: in the tune it never moves a valve nor holds A/F learning |
 | 175 | ✓ **Tank pressure sensor, crank sensor and kept values in `0x096`** — done 2026-12-30 (batch 28) | `0x09619C`..`0x0973B0` | item 366: P0452 / P0453 at 0.973 / 4.095 V, off in the tune; the kept block belongs to P2610 |
 | 176 | ✓ **Secondary air pump tests, second part** — done 2026-12-30 (batch 28) | `0x089830`..`0x08C0F8` | item 367: codes only, all off in the tune; valves shut 3.5 to 6.5 s, not 12.5 s (item 360 corrected) |
-| 177 | **What a scan tool is told about codes** (batch 28) | `0x09E218`, `0x09F2A8`, `0x09F2E4`, `0x09F3B8`, `0x09F880`, `0x09F90A`, `0x09F952` | are codes that the tune switched off, or only pending, ever shown; what does reading codes reset? |
+| 177 | ✓ **What a scan tool is told about codes** — done 2026-12-30 (batch 28) | `0x09B778`, `0x098E68`..`0x099590`, `0x09E218`..`0x09F952` | item 368: 03 stored, 07 pending, switched-off codes never; a restart without key-off loses that drive's codes |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
