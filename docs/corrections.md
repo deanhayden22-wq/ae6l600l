@@ -9970,3 +9970,18 @@ Named 8 functions and 3 cells (cluster `fuel_swing_control`). Nothing here needs
 * No effect on fuel, timing or boost. Air flow is only a condition.
 
 Named 15 functions and 2 cells (cluster `air_pump_checks`). Optional log, warm and driving: u16 `0xFFFF402E`; jumps over about 650 counts mean a leaking valve.
+
+---
+
+## 276. The last part-read functions in the tuned code hold no new lever; the stock Cruise warm-up table has a dip at −10 °C — **ANSWERS plan row 81; adds to items 223, 225; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/unread_tuned_branches_trace.txt`; `scripts/trace/emu_unread_tuned_branches.py` (6 checks PASS).
+
+* **Dip:** "Min Primary Base Enrichment 1 Cruise" gives 11 % at −10 °C (14 °F), 27 % at −20 °C and 30 % at 0 °C (load 0.6; the same dip in every load column). The
+  Non-Cruise table is smooth: 34, 29, 26 %. Same in stock, 20.19c and 20.19e. Other cold terms add to it. The coldest coolant in the logs is 2 °C, so no log covers it.
+* **Fine knock learning window** (`0x045F9A`, "Rough Correction Range"): 1800 to 6550 rpm and load 1.0 to 3.95 in the tune, 1600 to 5500 and 1.0 to 2.95 in stock.
+  Outside it FLKC cannot move.
+* `0x03817C` is dead: it never allows the idle correction `0x0382C2` (window 0/0). `0x03CBB4` is the scan tool's one-injector cut, pedal closed only.
+* `0x042DB8`, `0x038CA6` clear the idle trims of item 225; `0x03C238`..`0x03C314` belong to the throttle-fault cut of item 223.
+
+Named 11 functions and 1 cell (cluster `unread_tuned_branches`). Optional log, only on a start below 25 °F: f32 `0xFFFF73A4` beside coolant and AFR.

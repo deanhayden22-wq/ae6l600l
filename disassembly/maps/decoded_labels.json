@@ -31377,6 +31377,126 @@
    "item": 275,
    "cluster": "air_pump_checks",
    "decoded_name": "air_pump_line_pressure"
+  },
+  {
+   "address": "0x030ACC",
+   "kind": "function",
+   "name": "min_warmup_enrichment",
+   "comment": "[73A8] := Min Primary Base Enrichment 1, Cruise x (1-[90A8]) + Non-Cruise x [90A8]; [73A4] := that + [73AC] (0). (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "min_warmup_enrichment"
+  },
+  {
+   "address": "0x03817C",
+   "kind": "function",
+   "name": "idle_correction_permission_dead",
+   "comment": "Permission [7B38] for 0x0382C2; time window 0x0CBC7A/7C is 0/0, so never 1. (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "idle_correction_permission_dead"
+  },
+  {
+   "address": "0x038CA6",
+   "kind": "function",
+   "name": "idle_fuel_trims_clear",
+   "comment": "Writes 0 to the four records at [31BC]. (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "idle_fuel_trims_clear"
+  },
+  {
+   "address": "0x03C238",
+   "kind": "function",
+   "name": "fault_cut_zone_pick_1",
+   "comment": "Next pedal/rpm zone when both cross a line at once (throttle-fault cut 0x03BFA6). (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "fault_cut_zone_pick_1"
+  },
+  {
+   "address": "0x03C26E",
+   "kind": "function",
+   "name": "fault_cut_zone_pick_3",
+   "comment": "Next pedal/rpm zone when both cross a line at once (throttle-fault cut 0x03BFA6). (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "fault_cut_zone_pick_3"
+  },
+  {
+   "address": "0x03C2A4",
+   "kind": "function",
+   "name": "fault_cut_zone_pick_4",
+   "comment": "Next pedal/rpm zone when both cross a line at once (throttle-fault cut 0x03BFA6). (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "fault_cut_zone_pick_4"
+  },
+  {
+   "address": "0x03C2DE",
+   "kind": "function",
+   "name": "fault_cut_zone_pick_6",
+   "comment": "Next pedal/rpm zone when both cross a line at once (throttle-fault cut 0x03BFA6). (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "fault_cut_zone_pick_6"
+  },
+  {
+   "address": "0x03C314",
+   "kind": "function",
+   "name": "fault_cut_zone_pick_7",
+   "comment": "Next pedal/rpm zone when both cross a line at once (throttle-fault cut 0x03BFA6). (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "fault_cut_zone_pick_7"
+  },
+  {
+   "address": "0x03CBB4",
+   "kind": "function",
+   "name": "scan_tool_one_injector_cut",
+   "comment": "[7D4C..7D50]: one injector cut on scan-tool order [8F24]/[8F23], pedal closed only. (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "scan_tool_one_injector_cut"
+  },
+  {
+   "address": "0x042DB8",
+   "kind": "function",
+   "name": "idle_timing_trims_clear",
+   "comment": "Writes 0 to the four records at [320C]. (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "idle_timing_trims_clear"
+  },
+  {
+   "address": "0x045F9A",
+   "kind": "function",
+   "name": "flkc_rpm_load_window",
+   "comment": "[8287..828A]: rpm and load inside \"Rough Correction Range\", with hysteresis. (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "flkc_rpm_load_window"
+  },
+  {
+   "address": "0xFFFF73A4",
+   "kind": "ram",
+   "name": "min_warmup_enrichment_total",
+   "comment": "f32: minimum warm-up enrichment, 0.11 = 11 %. (item 276)",
+   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
+   "item": 276,
+   "cluster": "unread_tuned_branches",
+   "decoded_name": "min_warmup_enrichment_total"
   }
  ]
 }
