@@ -54647,6 +54647,186 @@
    "item": 388,
    "cluster": "lost_network",
    "decoded_name": "can_restarted_after_keyoff"
+  },
+  {
+   "address": "0x0729DC",
+   "kind": "function",
+   "name": "test_results_clear_all",
+   "comment": "\"Clear codes\": 43 calls, one per test, each wipes its results. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "test_results_clear_all"
+  },
+  {
+   "address": "0x072AE0",
+   "kind": "function",
+   "name": "test_result_copies_bad",
+   "comment": "Checks the copies of 20 tests.  ANSWER 0 = all good. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "test_result_copies_bad"
+  },
+  {
+   "address": "0x072CE0",
+   "kind": "function",
+   "name": "test_results_restore",
+   "comment": "Copies back to originals, 20 tests. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "test_results_restore"
+  },
+  {
+   "address": "0x072D5A",
+   "kind": "function",
+   "name": "test_results_save",
+   "comment": "Originals to copies, 20 tests. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "test_results_save"
+  },
+  {
+   "address": "0x072DD4",
+   "kind": "function",
+   "name": "test_counts_at_key_off",
+   "comment": "Key-off, normal mode only: 14 tests bring their drive counts up to date. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "test_counts_at_key_off"
+  },
+  {
+   "address": "0x088BD2",
+   "kind": "function",
+   "name": "air_pump_result_copies_bad",
+   "comment": "22 words and 11 bytes.  ANSWER 0 = all good. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "air_pump_result_copies_bad"
+  },
+  {
+   "address": "0x088E54",
+   "kind": "function",
+   "name": "air_pump_results_restore",
+   "comment": "Copies back, same 33 values. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "air_pump_results_restore"
+  },
+  {
+   "address": "0x088F72",
+   "kind": "function",
+   "name": "air_pump_results_save",
+   "comment": "Originals to copies, same 33 values. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "air_pump_results_save"
+  },
+  {
+   "address": "0x0881B4",
+   "kind": "function",
+   "name": "air_pump_count_copies_bad",
+   "comment": "2 words and 2 bytes. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "air_pump_count_copies_bad"
+  },
+  {
+   "address": "0x088200",
+   "kind": "function",
+   "name": "air_pump_counts_restore",
+   "comment": "Copies back, same four values. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "air_pump_counts_restore"
+  },
+  {
+   "address": "0x088238",
+   "kind": "function",
+   "name": "air_pump_counts_save",
+   "comment": "Originals to copies, same four values. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "air_pump_counts_save"
+  },
+  {
+   "address": "0x0719E8",
+   "kind": "function",
+   "name": "lean_rich_code_results_clear",
+   "comment": "Wipes the mixture test's counts and the kept rpm, load and coolant of its code. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "lean_rich_code_results_clear"
+  },
+  {
+   "address": "0x080AEC",
+   "kind": "function",
+   "name": "p0140_counts_clear",
+   "comment": "Wipes four counts, then 0x081986. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "p0140_counts_clear"
+  },
+  {
+   "address": "0x08C326",
+   "kind": "function",
+   "name": "kept_3060_code_values_clear",
+   "comment": "Wipes a test's counts and its kept rpm, load and coolant (0xFFFF3060, 3068, 3070). (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "kept_3060_code_values_clear"
+  },
+  {
+   "address": "0x07D400",
+   "kind": "function",
+   "name": "kept_2E08_test_counts_clear",
+   "comment": "Wipes the counts at 0xFFFFA26C. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "kept_2E08_test_counts_clear"
+  },
+  {
+   "address": "0x07CAFE",
+   "kind": "function",
+   "name": "coil_code_counts_clear",
+   "comment": "Wipes the eight bytes from 0xFFFFA229. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "coil_code_counts_clear"
+  },
+  {
+   "address": "0xFFFF2F84",
+   "kind": "ram",
+   "name": "air_pump_results",
+   "comment": "22 words and 11 bytes to 0xFFFF305F, each beside its copy. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "air_pump_results"
+  },
+  {
+   "address": "0xFFFF2F4C",
+   "kind": "ram",
+   "name": "air_pump_counts",
+   "comment": "Two words and two bytes beside their copies. (item 389)",
+   "trace": "disassembly/analysis/kept_test_results_trace.txt",
+   "item": 389,
+   "cluster": "kept_test_results",
+   "decoded_name": "air_pump_counts"
   }
  ]
 }

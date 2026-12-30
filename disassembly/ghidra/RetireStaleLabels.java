@@ -616,6 +616,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000843ACL, "percyl_state_capture");
         n += drop(0x00084A28L, "percyl_engine_status_gate");
         n += drop(0x00084D82L, "set2_A527_0");
+        n += drop(0x00088BD2L, "diag_sensor_threshold_multi");
+        n += drop(0x00088E54L, "diag_desc_unpack_18field");
         n += drop(0x0008C0F8L, "diag_desc_unpack_30field");
         n += drop(0x0008E13CL, "call_08E148_twice_08E13C");
         n += drop(0x0008FDA4L, "chain5_08FDBA_090038");
@@ -684,6 +686,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF25CCL, "system_tick_counter");
         n += drop(0xFFFF2BFAL, "egr_channel_selector");
         n += drop(0xFFFF2BFCL, "egr_timeout_counter");
+        n += drop(0xFFFF2F84L, "desc_table_mirror");
         n += drop(0xFFFF30E4L, "desc_partial_copy_30E4");
         n += drop(0xFFFF3158L, "afl_diagnostic_flag");
         n += drop(0xFFFF318CL, "evap_pressure_baseline");
@@ -1043,7 +1046,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB024L, "gbr_stk_B024");
         n += drop(0xFFFFB6C8L, "stack_workspace_var");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 979 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 982 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

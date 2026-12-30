@@ -11533,3 +11533,17 @@ Trace: `disassembly/analysis/lost_network_trace.txt`. Emulation: `scripts/trace/
 * Which wiring fault sets the hardware's status bits was not checked.
 
 Named 34 functions and 2 cells (cluster `lost_network`).
+
+---
+
+## 389. Without a finished key-off the results of 20 tests go back to the last key-off, with the codes; learned fuel, IAM and knock values never do — **ANSWERS plan row 198; EXTENDS item 368; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/kept_test_results_trace.txt`. Emulation: `scripts/trace/emu_kept_test_results.py` (6 checks, all PASS), 20.19c.
+
+* **Key-off** copies codes, scan-tool counters and 20 tests' results (1435 bytes). A normal start puts nothing back.
+* **After a power cut with the key on** all of it returns to the last key-off. One damaged copy is enough to stop this; then the newer values stay.
+* **"Clear codes"** wipes the results of 43 tests at once, copies included.
+* **Learned fuel cells, IAM and the knock grid** are in neither. "Clear codes" resets them at the next start (item 124).
+* **In practice:** switch the key off and let the ECU finish before you disconnect the battery.
+
+Named 16 functions and 2 cells (cluster `kept_test_results`).
