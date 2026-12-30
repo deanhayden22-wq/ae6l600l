@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 10:15",
+ "generated": "2026-12-30 10:25",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 274
+  "disassembly_corpus_files": 275
  },
  "taxonomy": [
   {
@@ -29672,7 +29672,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "15 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
+     "detail": "16 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33780,7 +33780,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "17 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_diagnostics_analysis.txt ..."
+     "detail": "18 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -53974,7 +53974,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/sensor_check_leftovers_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/sensor_check_leftovers_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56397,6 +56397,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x2, int8 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/code_effects_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56436,6 +56440,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x3, int8 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/code_effects_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56449,6 +56457,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x2, int8 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/code_effects_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -67842,7 +67854,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -67859,7 +67871,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/tumble_valve_position_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89476,7 +89488,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "13 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/fn_042506_trace.txt ..."
+     "detail": "14 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89493,7 +89505,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/coolant_cells_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/map_switching_analysis.txt ..."
+     "detail": "8 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/coolant_cells_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89510,7 +89522,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/special_exit_gate_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/special_exit_gate_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89527,7 +89539,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/special_exit_gate_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/timing_bound_040AF6_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/special_exit_gate_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89544,7 +89556,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89561,7 +89573,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89578,7 +89590,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89595,7 +89607,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89612,7 +89624,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89629,7 +89641,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89646,7 +89658,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
+     "detail": "7 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/fn_0448F4_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89663,7 +89675,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89680,7 +89692,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89697,7 +89709,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89714,7 +89726,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89731,7 +89743,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89748,7 +89760,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
+     "detail": "6 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/fn_0448F4_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89765,7 +89777,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89782,7 +89794,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89799,7 +89811,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89816,7 +89828,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/fn_0448F4_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89833,7 +89845,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89850,7 +89862,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89867,7 +89879,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
+     "detail": "6 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/code_effects_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89884,7 +89896,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/requested_torque_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89901,7 +89913,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89918,7 +89930,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89935,7 +89947,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/special_exit_gate_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/special_exit_gate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89952,7 +89964,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/special_exit_gate_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89969,7 +89981,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89986,7 +89998,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90003,7 +90015,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90020,7 +90032,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

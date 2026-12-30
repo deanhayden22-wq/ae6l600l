@@ -10317,3 +10317,19 @@ Labelled in cluster `last_tuned_code`; existing labels kept. Nothing here needs 
 Named 21 functions and 6 cells (cluster `second_chip_answers`). Nothing here needs a log. Not established: whether a table edit can upset one of the 26 comparisons behind pair 5 (`0x07E31C`).
 
 ---
+
+## 300. What a stored trouble code changes: knock sensor code = fixed −5.0° feedback correction; MAP, wastegate, P2257 or tumble valve code = wastegate duty 0; MAP code also switches the boost-limit cut off — **ANSWERS plan row 105; BUILDS ON item 138; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/code_effects_trace.txt` (full table); `scripts/trace/emu_code_effects.py` (18 checks PASS, stock, 20.19c and 20.19e). Item 138 has which code sets which byte; this adds the effect.
+
+* **Duty 0:** P0244..P0246, P0107, P0108, P0068, P2257, and P2006..P2012 (tumble valves) while a valve reads under 20 %.
+* **Feedback knock correction fixed at −5.0°:** P0327, P0328, and the same tumble valve case. A steady −5.0 is a fault mode, not knock.
+* **Substitutes:** coolant 70 °C, intake air 20 °C, speed 10 km/h (P0500 or a network code), atmosphere 760 mmHg, load from manifold pressure after a MAF code.
+* **After a MAP sensor code the boost-limit fuel cut is off**; duty is 0 at the same time.
+* **Cam code:** cams parked at 9.36 %; IAM goes back to its start value only with the ignition off.
+* **Speed code:** the launch limiter (below 8.05 km/h) stops working and the 6700 rpm limit applies.
+* Most of these need byte `[AD44]` = 1 (item 140).
+
+Named 3 functions (cluster `code_effects`). No lever. Not compared with a log: codes are not logged. Not established: the vapour valve and idle air readers named in the trace.
+
+---

@@ -34107,6 +34107,36 @@
    "item": 299,
    "cluster": "second_chip_answers",
    "decoded_name": "p0605_region"
+  },
+  {
+   "address": "0x029750",
+   "kind": "function",
+   "name": "fault_bytes_9713_9723_from_kept",
+   "comment": "[9713] := any of kept [35D8] [35D4] [35C8] = 1; [9723] := [35D8] or [35D4] = 1. (item 300)",
+   "trace": "disassembly/analysis/code_effects_trace.txt",
+   "item": 300,
+   "cluster": "code_effects",
+   "decoded_name": "fault_bytes_9713_9723_from_kept"
+  },
+  {
+   "address": "0x020FF6",
+   "kind": "function",
+   "name": "tumble_valve_1_not_shut",
+   "comment": "r0 := 0 when [647E] = 1 (valve 1 under 20 %), else 2. (item 300)",
+   "trace": "disassembly/analysis/code_effects_trace.txt",
+   "item": 300,
+   "cluster": "code_effects",
+   "decoded_name": "tumble_valve_1_not_shut"
+  },
+  {
+   "address": "0x021006",
+   "kind": "function",
+   "name": "tumble_valve_2_not_shut",
+   "comment": "r0 := 0 when [6480] = 1 (valve 2 under 20 %), else 2. (item 300)",
+   "trace": "disassembly/analysis/code_effects_trace.txt",
+   "item": 300,
+   "cluster": "code_effects",
+   "decoded_name": "tumble_valve_2_not_shut"
   }
  ]
 }
