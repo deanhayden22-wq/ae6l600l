@@ -46807,6 +46807,246 @@
    "item": 350,
    "cluster": "code_healing",
    "decoded_name": "lean_good_drive_count"
+  },
+  {
+   "address": "0x0A4214",
+   "kind": "function",
+   "name": "dtc_snapshot_step",
+   "comment": "Decides whether a stored code takes the snapshot: mixture, misfire and P219A codes replace an ordinary one; an ordinary one only when it is empty. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "dtc_snapshot_step"
+  },
+  {
+   "address": "0x0A4576",
+   "kind": "function",
+   "name": "dtc_snapshot_take",
+   "comment": "Copies the live values [AF71]..[AFB5] into the kept snapshot [3718]..[3774] and its code number into [3758]. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "dtc_snapshot_take"
+  },
+  {
+   "address": "0x0A47A8",
+   "kind": "function",
+   "name": "dtc_snapshot_take_misfire",
+   "comment": "The same from the misfire values [9FE6].. . (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "dtc_snapshot_take_misfire"
+  },
+  {
+   "address": "0x0A4ADA",
+   "kind": "function",
+   "name": "dtc_snapshot_take_p0420",
+   "comment": "The same from the catalyst test values [9855].. (record 29). (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "dtc_snapshot_take_p0420"
+  },
+  {
+   "address": "0x0A3EDC",
+   "kind": "function",
+   "name": "dtc_snapshot_key_off_codes",
+   "comment": "Tank leak, P1400, P1420 and P0606 codes: uses the values kept in [3820].. when [3834] = 1. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "dtc_snapshot_key_off_codes"
+  },
+  {
+   "address": "0x0A40C0",
+   "kind": "function",
+   "name": "dtc_snapshot_take_key_off",
+   "comment": "Fills the snapshot from [3820].. ; rpm, speed, MAF, timing := 0. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "dtc_snapshot_take_key_off"
+  },
+  {
+   "address": "0x0A3BEC",
+   "kind": "function",
+   "name": "key_off_test_snapshot",
+   "comment": "When one of 13 kept engine-off test failures first rises: stores coolant, pressures, air temperature and voltage in [3820].. . (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "key_off_test_snapshot"
+  },
+  {
+   "address": "0x0A67E2",
+   "kind": "function",
+   "name": "scan_values_step",
+   "comment": "Every 64 ms: builds the scan-tool values [AF71].. . (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "scan_values_step"
+  },
+  {
+   "address": "0x0A8604",
+   "kind": "function",
+   "name": "scan_load_percent",
+   "comment": "[AF73]: calculated load. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "scan_load_percent"
+  },
+  {
+   "address": "0x0A86DC",
+   "kind": "function",
+   "name": "scan_short_trim",
+   "comment": "[AF75] from logged AFC. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "scan_short_trim"
+  },
+  {
+   "address": "0x0A86FE",
+   "kind": "function",
+   "name": "scan_long_trim",
+   "comment": "[AF76] from logged AFL. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "scan_long_trim"
+  },
+  {
+   "address": "0x0A871E",
+   "kind": "function",
+   "name": "scan_manifold_kpa",
+   "comment": "[AF77] from [42FC], mmHg to kPa. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "scan_manifold_kpa"
+  },
+  {
+   "address": "0x0A8752",
+   "kind": "function",
+   "name": "scan_speed",
+   "comment": "[AF7A] from [6600], km/h. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "scan_speed"
+  },
+  {
+   "address": "0x0A8768",
+   "kind": "function",
+   "name": "scan_timing",
+   "comment": "[AF7B] from final timing. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "scan_timing"
+  },
+  {
+   "address": "0x0A8782",
+   "kind": "function",
+   "name": "scan_intake_air",
+   "comment": "[AF7C] from [4128]. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "scan_intake_air"
+  },
+  {
+   "address": "0x0A923C",
+   "kind": "function",
+   "name": "scan_absolute_load",
+   "comment": "[AF9A]: airflow per revolution against a full cylinder. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "scan_absolute_load"
+  },
+  {
+   "address": "0x0A92B8",
+   "kind": "function",
+   "name": "scan_commanded_ratio",
+   "comment": "[AF9C]: commanded mixture ratio. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "scan_commanded_ratio"
+  },
+  {
+   "address": "0xFFFF3758",
+   "kind": "ram",
+   "name": "snapshot_code_number",
+   "comment": "KEPT u16 pair: code number the snapshot belongs to, 0 = empty. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "snapshot_code_number"
+  },
+  {
+   "address": "0xFFFF375C",
+   "kind": "ram",
+   "name": "snapshot_rpm_x4",
+   "comment": "KEPT u16 pair: rpm x 4. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "snapshot_rpm_x4"
+  },
+  {
+   "address": "0xFFFF371E",
+   "kind": "ram",
+   "name": "snapshot_coolant_p40",
+   "comment": "KEPT u8 pair: coolant + 40. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "snapshot_coolant_p40"
+  },
+  {
+   "address": "0xFFFF3728",
+   "kind": "ram",
+   "name": "snapshot_manifold_kpa",
+   "comment": "KEPT u8 pair: manifold pressure, kPa absolute. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "snapshot_manifold_kpa"
+  },
+  {
+   "address": "0xFFFF3760",
+   "kind": "ram",
+   "name": "snapshot_maf_x100",
+   "comment": "KEPT u16 pair: MAF g/s x 100. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "snapshot_maf_x100"
+  },
+  {
+   "address": "0xFFFF372C",
+   "kind": "ram",
+   "name": "snapshot_timing",
+   "comment": "KEPT u8 pair: (timing + 64) x 2. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "snapshot_timing"
+  },
+  {
+   "address": "0xFFFF3834",
+   "kind": "ram",
+   "name": "key_off_snapshot_ready",
+   "comment": "KEPT u8 pair: 1 = [3820].. holds values of a failed engine-off test. (item 351)",
+   "trace": "disassembly/analysis/code_snapshots_trace.txt",
+   "item": 351,
+   "cluster": "code_snapshots",
+   "decoded_name": "key_off_snapshot_ready"
   }
  ]
 }

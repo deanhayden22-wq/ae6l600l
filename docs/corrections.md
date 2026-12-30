@@ -11024,3 +11024,17 @@ Trace: `disassembly/analysis/code_healing_trace.txt`. Emulation: `scripts/trace/
 * All ordinary codes share one counter: a second stored code that keeps failing holds the lamp for all.
 
 Named 18 functions and 4 cells (cluster `code_healing`). No lever.
+
+---
+
+## 351. One snapshot of engine values is kept, taken when a code is stored; a mixture or misfire code replaces an ordinary one — **ANSWERS plan row 157; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/code_snapshots_trace.txt`. Emulation: `scripts/trace/emu_code_snapshots.py` (6 checks, all PASS, on 20.19c).
+
+* **One snapshot for all codes**, at `0xFFFF3718`..`3774`; its code number is u16 `0xFFFF3758`. Read it with the scan tool's freeze-frame function before clearing codes.
+* **Moment:** when the code is stored. A two-drive code gives the values of the second failing drive.
+* **Priority:** the first ordinary code stays. P0171 / P0172, misfire and P219A codes replace an ordinary one and then stay.
+* It holds rpm, load, coolant, intake air, manifold pressure, speed, timing, MAF, AFC, AFL, battery and commanded mixture. Knock values are not in it.
+* Codes found with the engine off (tank leak tests) show 0 for rpm, speed, MAF and timing.
+
+Named 17 functions and 7 cells (cluster `code_snapshots`). No lever. Not established: the scan-tool reply itself.
