@@ -8818,7 +8818,7 @@ three cam-monitor traces and (marked as added, outside its audit) in `boost_cont
 
 ### Not established
 
-1. What `[637C]` and `[682C]` are (a fuel level and a temperature would fit their axis spans), and byte `[7D18]`.
+1. What `[637C]` and `[682C]` are (a fuel level and a temperature would fit their axis spans), and byte `[7D18]`. `[682C]` is settled in item 237.
 2. What `0x0A8D14` gates on `[AE08]`; byte `[AE0F]` and its writer `0x09DEAC`.
 3. **Byte `[97F9]`**, the last open input of the boost duty monitor. Read, not emulated in this item: `0x072F5E`
    (task 9, through `0x072F54`) stores seventeen results of `0x00C9E8(chip, channel)` into `[97F1]`..`[9801]`, and
@@ -9400,7 +9400,7 @@ the coil requests. Not established: what sets the test gate `[82B4]`.
 * **`[67FC]`** = 1 when rpm rose 100 over the idle target and then fell over 400 under it, 0.5 to 10 s after cranking, at 0 C or warmer, standing in
   neutral. It holds until the engine stops and switches idle timing and after-start fuel to other tables. A guard against poor fuel (inferred).
 
-Named 14 functions and 5 cells (cluster `purge_permission`). Not established: `[682C]` (a fuel level is likely).
+Named 14 functions and 5 cells (cluster `purge_permission`). `[682C]` is not a fuel level (item 237).
 
 ---
 
@@ -9430,3 +9430,16 @@ Named 11 functions and 3 cells (cluster `idle_load_air`). Not established: `[8E4
 * A coolant swing between 91 and 102 C in a log is the fan rule, not a fault.
 
 Named 12 functions and 4 cells (cluster `ac_and_fans`). Not established: that the output bits are the fan relays (strong inference); `[2270]`.
+
+---
+
+## 237. `[682C]` is the coldest temperature seen since the start, not a fuel level; `[2270]` is the ECU's outside-air estimate — **ANSWERS plan row 42; CORRECTS the fuel-level guess in items 211 and 234; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/outside_air_estimate_trace.txt`; `scripts/trace/emu_outside_air_estimate.py` (7 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **`[682C]`** (C) = the lowest of coolant and intake air since the start; it only falls. A warm restart begins at the kept value + 2 at most.
+  It blocks some monitors in the cold (under -7 C, item 211), and under 40 C, so nearly always, the vapour valve takes its fast steps.
+* **`[2270]`** (C, kept) = outside air: intake air less the heat `[2260]` it picks up at a standstill. Limit 35 for the calm-cruise fan rule (item 236).
+* Old label "adc_processed_misc" of `[682C]` was wrong.
+
+Named 7 functions and 3 cells (cluster `outside_air_estimate`). Not established: `[637C]`, an average of `[6374]` with the key on.

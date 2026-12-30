@@ -28237,6 +28237,106 @@
    "item": 236,
    "cluster": "ac_and_fans",
    "decoded_name": "fan_calm_cruise_flag"
+  },
+  {
+   "address": "0x024150",
+   "kind": "function",
+   "name": "coldest_temp_since_start",
+   "comment": "[682C], [6830] := lowest of coolant and intake air since the start; at a warm restart at most the kept value + 2. (item 237)",
+   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
+   "item": 237,
+   "cluster": "outside_air_estimate",
+   "decoded_name": "coldest_temp_since_start"
+  },
+  {
+   "address": "0x02423E",
+   "kind": "function",
+   "name": "coldest_temp_keep",
+   "comment": "Keeps [682C] in [2234] at engine stop after 60 s over 50 km/h. (item 237)",
+   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
+   "item": 237,
+   "cluster": "outside_air_estimate",
+   "decoded_name": "coldest_temp_keep"
+  },
+  {
+   "address": "0x0258DE",
+   "kind": "function",
+   "name": "outside_air_driving_gate",
+   "comment": "[691C] counts standing time, down while driving; [691E] := 1 when it is 0 and 60 s have passed. (item 237)",
+   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
+   "item": 237,
+   "cluster": "outside_air_estimate",
+   "decoded_name": "outside_air_driving_gate"
+  },
+  {
+   "address": "0x025978",
+   "kind": "function",
+   "name": "intake_heat_at_start",
+   "comment": "[2260] := kept heat plus the intake air rise since key-off, or 0 if the engine cooled. (item 237)",
+   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
+   "item": 237,
+   "cluster": "outside_air_estimate",
+   "decoded_name": "intake_heat_at_start"
+  },
+  {
+   "address": "0x0259E0",
+   "kind": "function",
+   "name": "intake_heat_soak",
+   "comment": "Kept [2260] := intake-air heat picked up from the engine bay, 0..20 C. (item 237)",
+   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
+   "item": 237,
+   "cluster": "outside_air_estimate",
+   "decoded_name": "intake_heat_soak"
+  },
+  {
+   "address": "0x025B28",
+   "kind": "function",
+   "name": "outside_air_estimate",
+   "comment": "Kept [2270] := min([2270] + rise, intake air - [2260], coolant), not under [682C]; 50 with a sensor code. (item 237)",
+   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
+   "item": 237,
+   "cluster": "outside_air_estimate",
+   "decoded_name": "outside_air_estimate"
+  },
+  {
+   "address": "0x025BA8",
+   "kind": "function",
+   "name": "intake_air_keep",
+   "comment": "Keeps intake air in [2268] at key-off. (item 237)",
+   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
+   "item": 237,
+   "cluster": "outside_air_estimate",
+   "decoded_name": "intake_air_keep"
+  },
+  {
+   "address": "0xFFFF682C",
+   "kind": "ram",
+   "name": "coldest_temp_since_start_cell",
+   "comment": "f32 C: coldest of coolant and intake air since the start. Not a fuel level. (item 237)",
+   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
+   "item": 237,
+   "cluster": "outside_air_estimate",
+   "decoded_name": "coldest_temp_since_start_cell"
+  },
+  {
+   "address": "0xFFFF2270",
+   "kind": "ram",
+   "name": "outside_air_estimate_cell",
+   "comment": "guarded float C (kept): outside-air estimate; radiator fan limit 35. (item 237)",
+   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
+   "item": 237,
+   "cluster": "outside_air_estimate",
+   "decoded_name": "outside_air_estimate_cell"
+  },
+  {
+   "address": "0xFFFF2260",
+   "kind": "ram",
+   "name": "intake_heat_soak_cell",
+   "comment": "guarded float C (kept): 0..20, heat picked up by the intake air. (item 237)",
+   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
+   "item": 237,
+   "cluster": "outside_air_estimate",
+   "decoded_name": "intake_heat_soak_cell"
   }
  ]
 }

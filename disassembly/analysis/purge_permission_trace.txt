@@ -39,7 +39,7 @@ THE QUESTION (row 39): what do bit 7 of [6A29] and the bytes [67F0]..[6808] mean
      The second detector [67FE] is off: its limit tables are 0 [S3].
 
 NOT ESTABLISHED
-  * [682C] (compared with 40) and [5BE3]; a fuel level is likely, not shown.
+  * [5BE3] was open here; it is the A/C compressor (item 236).  [682C] is the coldest temperature since the start (item 237).
   * The kept count [2334] (0x026780, passes since byte [8E98] was last set) is read by 0x01CA48 only.
   A log can show: byte 0xFFFF6A29 (128 or more = vapour on) beside AFC; byte 0xFFFF67FC after a rough start.
 
