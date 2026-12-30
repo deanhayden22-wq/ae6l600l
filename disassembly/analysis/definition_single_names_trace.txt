@@ -1,0 +1,28 @@
+====================================================================================================================
+SINGLE NUMBERS OF THE DEFINITION FILE: MAP SWITCHING AND TIMING BLEND
+====================================================================================================================
+Date           : 2026-12-30 (Batch 37 row 242, corrections item 432)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_definition_single_names.py (all PASS); fn_dump listings.
+Builds on      : items 38, 126, 127, 128, 133, 226, 411, 426, 430.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 242): which of the single-number names seen in ECUFlash say what the code does with the number?
+
+  The groups "Map Switching" (41) and "Timing Blend" (14): none switches between the Cruise and Non-Cruise maps.  What they are:
+    0x0D2A08..0x0D2A38  conditions and value of a 4 degree timing right after an idle load change, and of the ECU test mode
+    0x0D2A40..0x0D2AA0  a timing cap after a pedal press that never starts on this car (it needs coolant of 200 C)
+    0x0D2AA4..0x0D2ABC  the timing pull on a clutch lift
+    0x0D2AE8..0x0D2B04  coasting and idle timing, and an extra after a start
+    0x0D2B08..0x0D2B1C  smoothing of base timing and the weight of the Reference timing map
+  21 of the 55 can change something on this car as tuned; no tune has changed any.
+  Outside these groups the idle, boost and rev limit names fit; "CL to OL Enrichment Threshold (MAF)" does not.
+  Full list: docs/definition-names-checked.md.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

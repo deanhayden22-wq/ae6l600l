@@ -88,8 +88,8 @@ Not renames. Worth a note in each table's description so an edit is not made the
 
 All 48 "Map Switching - *" names are project-invented (no hit in `32BITBASE.xml`), and none of them gates the
 Cruise / Non-Cruise blend (item 38: the blend ratio is `0xFFFF90A8`, decided by `0x060ECC`..`0x06114E`,
-calibrated at `0x0D9AC4`..`0x0D9E26`). A7 and C5 are two of the 48 that a trace has since settled. The other 46
-have had no consumer decoded; they are not proposals here because nothing is established about them.
+calibrated at `0x0D9AC4`..`0x0D9E26`). All of them have now been compared with the
+code: `docs/definition-names-checked.md` (item 432) says what each number does. 21 of the 55 have some effect on this car.
 
 ## F. Checked and found right
 

@@ -12100,3 +12100,15 @@ Trace: `disassembly/analysis/code_names_trace.txt`. Emulation and byte rules: `s
 * **Task times in the old names were wrong**: task 8 runs every 4 ms and task 9 every 8 ms (item 403), not 20 ms.
 * **Limit:** the function contracts are one reader's summary of short code; 15 of them were run in the emulator, 12 empty ones and jumps were checked by rule, the others come from the listing or from an earlier trace. Older prose may still use the old names.
 * In Ghidra: run `RetireStaleLabels.java` first, then the import script.
+
+---
+
+## 432. The 55 single numbers named "Map Switching" and "Timing Blend" do not switch maps; what each one does is now listed — **ANSWERS plan row 242; 2026-12-30; SINGLE READER; COMPARED WITH THE CODE, THREE ROUTINES EMULATED**
+
+Trace: `disassembly/analysis/definition_single_names_trace.txt`. Emulation: `scripts/trace/emu_definition_single_names.py`. List: `docs/definition-names-checked.md`.
+
+* **No number of these two groups in ECUFlash chooses between the Cruise and Non-Cruise maps.** They belong to five small timing functions: a 4 degree timing after an idle load change, a timing cap that never starts, the pull on a clutch lift, coasting and after-start timing, and the smoothing of base timing.
+* **21 of the 55 can change something on this car**, 34 cannot. None was changed by any of the ROMs in `rom/`.
+* **Examples:** "MAF/Load Threshold" is 2 km/h; "Ratio Minimum Bound" is a coolant temperature; "Timing Blend IAT Threshold A" is an upper limit in degrees of timing; "SI-Drive Mode Threshold" is a timing of 4 degrees.
+* **Other single numbers:** the idle, boost and rev limit names fit the code. "CL to OL Enrichment Threshold (MAF)" (`0x0CCDA0`) is only the first cell of a table that is defined properly elsewhere.
+* **Nothing to do for the tune.** Renaming waits for the owner (`docs/definition-renames.md`, section E).

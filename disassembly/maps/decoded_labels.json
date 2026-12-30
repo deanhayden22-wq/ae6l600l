@@ -69857,6 +69857,56 @@
    "item": 431,
    "cluster": "code_names",
    "decoded_name": "literal_pool_04AD40"
+  },
+  {
+   "address": "0xFFFF7ED8",
+   "kind": "ram",
+   "name": "press_cap_rpm_limit",
+   "comment": "f32 rpm limit of the pressure timing cap, by gear; 4000. The cap never starts. (item 432)",
+   "trace": "disassembly/analysis/definition_single_names_trace.txt",
+   "item": 432,
+   "cluster": "definition_single_names",
+   "decoded_name": "press_cap_rpm_limit"
+  },
+  {
+   "address": "0xFFFF7F34",
+   "kind": "ram",
+   "name": "coast_idle_timing_upper_limit",
+   "comment": "f32 upper limit of coasting and idle timing, 69.65 = none. (item 432)",
+   "trace": "disassembly/analysis/definition_single_names_trace.txt",
+   "item": 432,
+   "cluster": "definition_single_names",
+   "decoded_name": "coast_idle_timing_upper_limit"
+  },
+  {
+   "address": "0xFFFF7F38",
+   "kind": "ram",
+   "name": "after_start_timing_extra",
+   "comment": "f32 degrees added after a start, fading by 0.35 per pass. (item 432)",
+   "trace": "disassembly/analysis/definition_single_names_trace.txt",
+   "item": 432,
+   "cluster": "definition_single_names",
+   "decoded_name": "after_start_timing_extra"
+  },
+  {
+   "address": "0xFFFF7F58",
+   "kind": "ram",
+   "name": "base_timing_new",
+   "comment": "f32 base timing of this pass before the filter. (item 432)",
+   "trace": "disassembly/analysis/definition_single_names_trace.txt",
+   "item": 432,
+   "cluster": "definition_single_names",
+   "decoded_name": "base_timing_new"
+  },
+  {
+   "address": "0xFFFF7F5C",
+   "kind": "ram",
+   "name": "base_timing_last",
+   "comment": "f32 base timing of the last pass. (item 432)",
+   "trace": "disassembly/analysis/definition_single_names_trace.txt",
+   "item": 432,
+   "cluster": "definition_single_names",
+   "decoded_name": "base_timing_last"
   }
  ]
 }

@@ -108,6 +108,7 @@ The 48 `Map Switching *` tables in the project XML (`0xD29AC`, `0xD2A08`–
 of them gates cruise**. Known wrong: "Vehicle Speed Low/High Threshold"
 (`0xD2A14`/`0xD2A18`) are RPM bounds; "IAT Threshold" (`0xD2A1C`) is compared
 against ECT; "MAF/Load Threshold" (`0xD2A10`) is compared against vehicle speed.
+What each number really does: `definition-names-checked.md` (item 432).
 
 The project XML overrides base XML axis sizes for several of these.
 Values below are from the project XML, with scalings inherited from
