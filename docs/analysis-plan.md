@@ -537,7 +537,7 @@ the journal on another model. About 3 hours.
 | 158 | ✓ **Thermostat and warm-up codes P0128, P0125, P0111** — done 2026-12-30 (batch 26) | `0x08E4F4`..`0x08ED54`, `0x08FA3A`..`0x08FB58`, `0x08D39C`..`0x08D6F4` | item 352: P0128 comes when coolant stays 11 °C under the ECU estimate; cruising below about 75 °C sets it |
 | 159 | ✓ **Cam timing codes P0011 / P0021 and P0016 / P0018** — already done (batch 26) | `0x090930`, `0x06E7D8` | items 140, 204, 206: P0011 / P0021 = 16.9° average error over 20 s above 1300 rpm; P0016 / P0018 = rest position 8.5° off for 20 s at idle; a duty limit drops the cam earlier without a code |
 | 160 | ✓ **Speed sensor and kept electrical checks** — done 2026-12-30 (batch 26) | `0x09123C`..`0x091292`, `0x0905A6`, `0x0906EE` | item 353: P0500 needs a wheel speed of 300 km/h or more from the brake unit for 2.8 s; a speed stuck at 0 is not seen |
-| 161 | **Tank leak codes that are still on: P1451, P2401, P2402, P2404** (batch 26) | `0x092F1A` (read only the code part), `0x094C52`, `0x094D44`, `0x095E6C`, `0x095FD0` | the leak codes are off in the tune but these are on: can they still come, and what must stay fitted? |
+| 161 | ✓ **Tank leak codes that are still on: P1451, P2401, P2402, P2404** — done 2026-12-30 (batch 26) | `0x095216`, `0x091AA4`, `0x092F1A`, `0x094C52`, `0x094D44`, `0x095E6C`, `0x095FD0` | item 354: the parked leak test still runs; a missing or dead leak pump sets P2404 or P2401, a blocked hose P1451; a leaking tank gives no code in the tune |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

@@ -11064,3 +11064,18 @@ Trace: `disassembly/analysis/speed_sensor_codes_trace.txt`. Emulation: `scripts/
 * Plan row 159 (P0011 / P0021, P0016 / P0018) was already answered by items 140, 204 and 206.
 
 Named 7 functions and 4 cells (cluster `speed_sensor_codes`). No lever.
+
+---
+
+## 354. The parked tank leak test still runs in the tune; a missing or dead leak pump sets P2404 or P2401, a leaking tank sets nothing — **ANSWERS plan row 161; reads the monitor item 253 left; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/tank_leak_codes_trace.txt`. Emulation: `scripts/trace/emu_tank_leak_codes.py` (7 checks, all PASS; nine model cars). Same code and settings in stock, 20.19c and 20.19e.
+
+* Hours after key-off the ECU wakes and tests the tank with a small pump for 10 to 23 minutes. It needs battery 10.9 V, coolant 4.4 to 45 °C and enough vapour flow in the last drive.
+* **P2404** (on): the pump does not pull right against its own hole, or its valve does not move. **P1451** (on): the tank side reaches deep vacuum in under 30 s, so a hose is blocked. Both need two failing tests.
+* **P2401 / P2402** (on): the pump's line has the wrong electrical state for 2.7 s. One drive is enough.
+* Small and large leak (P0456, P0455) are still found but not stored: **the tune gives no warning for a leaking tank, cap or hose.**
+* So the leak pump and its plug must stay fitted, or these codes come (inferred for an unplugged pump).
+* Which part is which is inferred from the order of the outputs; no pin was traced.
+
+Named 58 functions and 9 cells (cluster `tank_leak_codes`). No lever.
