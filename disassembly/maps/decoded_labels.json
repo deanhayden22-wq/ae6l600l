@@ -29337,6 +29337,76 @@
    "item": 249,
    "cluster": "catalyst_heat_estimate",
    "decoded_name": "manifold_pressure_mean"
+  },
+  {
+   "address": "0x025D4A",
+   "kind": "function",
+   "name": "hard_stop_record",
+   "comment": "Every 512 ms: running list of rpm, pedal, brake, plate, speed, gear; 4 samples after [2330] = 1 it is copied to [227C]..[232F]. (item 250)",
+   "trace": "disassembly/analysis/hard_stop_recorder_trace.txt",
+   "item": 250,
+   "cluster": "hard_stop_recorder",
+   "decoded_name": "hard_stop_record"
+  },
+  {
+   "address": "0x025FEC",
+   "kind": "function",
+   "name": "hard_stop_trigger",
+   "comment": "Every 256 ms: [2330] := 1 if a wheel speed fell 10 km/h or more to under 20 km/h; := 0 at 40 km/h. (item 250)",
+   "trace": "disassembly/analysis/hard_stop_recorder_trace.txt",
+   "item": 250,
+   "cluster": "hard_stop_recorder",
+   "decoded_name": "hard_stop_trigger"
+  },
+  {
+   "address": "0x025C2C",
+   "kind": "function",
+   "name": "hard_stop_record_clear",
+   "comment": "Empties [2278]..[2330]. (item 250)",
+   "trace": "disassembly/analysis/hard_stop_recorder_trace.txt",
+   "item": 250,
+   "cluster": "hard_stop_recorder",
+   "decoded_name": "hard_stop_record_clear"
+  },
+  {
+   "address": "0x025CB4",
+   "kind": "function",
+   "name": "hard_stop_record_damaged",
+   "comment": "r0 = 1 if any kept value of the record fails its check. (item 250)",
+   "trace": "disassembly/analysis/hard_stop_recorder_trace.txt",
+   "item": 250,
+   "cluster": "hard_stop_recorder",
+   "decoded_name": "hard_stop_record_damaged"
+  },
+  {
+   "address": "0xFFFF2330",
+   "kind": "ram",
+   "name": "hard_stop_flag",
+   "comment": "Byte (kept): 1 = hard stop seen, until 40 km/h. (item 250)",
+   "trace": "disassembly/analysis/hard_stop_recorder_trace.txt",
+   "item": 250,
+   "cluster": "hard_stop_recorder",
+   "decoded_name": "hard_stop_flag"
+  },
+  {
+   "address": "0xFFFF227C",
+   "kind": "ram",
+   "name": "hard_stop_record_rpm",
+   "comment": "15 kept bytes (value, complement), newest first: rpm / 27.34. (item 250)",
+   "trace": "disassembly/analysis/hard_stop_recorder_trace.txt",
+   "item": 250,
+   "cluster": "hard_stop_recorder",
+   "decoded_name": "hard_stop_record_rpm"
+  },
+  {
+   "address": "0xFFFF22F4",
+   "kind": "ram",
+   "name": "hard_stop_record_speed",
+   "comment": "15 kept bytes (value, complement), newest first: km/h. (item 250)",
+   "trace": "disassembly/analysis/hard_stop_recorder_trace.txt",
+   "item": 250,
+   "cluster": "hard_stop_recorder",
+   "decoded_name": "hard_stop_record_speed"
   }
  ]
 }

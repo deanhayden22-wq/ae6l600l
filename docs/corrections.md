@@ -9621,3 +9621,18 @@ Named 3 functions and 3 cells (cluster `logged_afr_1470`). Nothing here needs a 
 * **So it is not an exhaust-temperature protection.** `[61FC]` is manifold pressure (mean of crank samples), not a spare A/D input.
 
 Named 4 functions and 2 cells (cluster `catalyst_heat_estimate`). Nothing here needs a log.
+
+---
+
+## 250. `[2278]`..`[2330]` is a record of the last very hard stop: 7 seconds of rpm, pedal, brake, plate, speed and gear — **ANSWERS plan row 55; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/hard_stop_recorder_trace.txt`; `scripts/trace/emu_hard_stop_recorder.py` (7 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x025D4A` keeps the last 15 half-second samples and copies them to kept memory two seconds after byte `[2330]` turns 1.
+* Trigger `0x025FEC`: any of four CAN values taken for the wheel speeds (**inferred**) falls 10 km/h or more in 256 ms, to under 20 km/h.
+* A new event overwrites the old one. No engine code reads it.
+* It adds 92 kept values to the start-up check of item 244, where one damaged value clears everything learned.
+* It can be read parked with the extended logger: 15 values each from `0xFFFF227C` (rpm / 27.34), `0xFFFF229A`, `0xFFFF22B8`, `0xFFFF22D6`,
+  `0xFFFF22F4` (km/h) and `0xFFFF2312`, every second byte, newest first.
+
+Named 4 functions and 3 cells (cluster `hard_stop_recorder`). Not established: what the word `[2278]` (copy of `[3140]`) counts.
