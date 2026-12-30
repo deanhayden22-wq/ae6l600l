@@ -11834,3 +11834,17 @@ Trace: `disassembly/analysis/names_fuel_cut_trace.txt`. Emulation: `scripts/trac
 * **Not run to its end:** `[7BB0]` (rear sensor rich for long). My inputs did not set it.
 
 Named 22 functions and 33 cells (cluster `names_fuel_cut`). No lever.
+
+---
+
+## 411. Which knock and timing cells to log; one cylinder runs up to 1.05° more timing than the log shows; 48 names settled — **ANSWERS plan row 221, ADDS to items 128, 148 and 156; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/names_knock_timing_trace.txt`. Emulation: `scripts/trace/emu_names_knock_timing.py` (4 checks, all PASS). The results in checks 1 and 2 are the same in stock, 20.19c and 20.19e; checks 0 and 3 were run on 20.19c.
+
+* **To see real knock, log** f32 `0xFFFF8138` (signal), f32 `0xFFFF8154` (threshold), byte `0xFFFF81AC` (firing slot) and byte `0xFFFF81BA` (knock). They change at every firing, so a log catches only some of them.
+* **To see the result, log** f32 `0xFFFF81F0` (feedback correction), byte `0xFFFF8298` (cell of the learned table, 0 to 34) and byte `0xFFFF829E` (learning allowed).
+* **One firing slot has its own timing trim.** The fourth slot gets up to +1.05° from table `0x0AE62C` (record address): 1.05° at 1600 rpm and load 1.0 and at 4000 rpm and load 1.8, 0.70° at 6000 rpm and load 1.8 to 2.3. The logged timing is the first slot, which gets none. Factory setting, also in stock.
+* **Wrong old names:** `[7E94]` `[7E98]` `[7E9C]` were "warm-up corrections" and are the final timing of the other three slots. `[81BB]` was a "bank" flag and is a second knock level that cannot be reached (1000 against a signal of 304 at most).
+* **Not established:** which cylinder number the fourth slot is.
+
+Named 14 functions and 49 cells (cluster `names_knock_timing`). No lever.

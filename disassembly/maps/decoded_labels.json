@@ -24951,12 +24951,12 @@
   {
    "address": "0x043750",
    "kind": "function",
-   "name": "knock_wrapper",
-   "comment": "Steps 0/6/12/18: [81AC] := [4308]; slot < 4 -> detector 0x043782 then tail call 0x043B7C. (item 156)",
-   "trace": "disassembly/analysis/knock_acquisition_trace.txt",
-   "item": 156,
-   "cluster": "knock_acquisition",
-   "decoded_name": "knock_wrapper"
+   "name": "knock_step_by_crank",
+   "comment": "Every 180 degrees: cylinder slot [81AC] from [4308], then the detector and the gain range. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_step_by_crank"
   },
   {
    "address": "0x043B7C",
@@ -61157,6 +61157,626 @@
    "item": 410,
    "cluster": "names_fuel_cut",
    "decoded_name": "afl_ratio_lag_fast"
+  },
+  {
+   "address": "0x043782",
+   "kind": "function",
+   "name": "knock_detector",
+   "comment": "Signal [8138], baseline [8148], spread [8150], thresholds [8154] [8158]; [81BA] = knock, [81BB] = above the second threshold (never here). (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_detector"
+  },
+  {
+   "address": "0x0463BA",
+   "kind": "function",
+   "name": "flkc_step_up_or_down",
+   "comment": "Steps the learned cell [8298]: down on knock, up after a wait without knock; [8290] = the step taken. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_step_up_or_down"
+  },
+  {
+   "address": "0x045BFE",
+   "kind": "function",
+   "name": "iam_step",
+   "comment": "Moves IAM [3234] in its learning state; in the other state adds [8290] x record 0x0AE2CC, which is 0. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "iam_step"
+  },
+  {
+   "address": "0x0461D2",
+   "kind": "function",
+   "name": "flkc_cell_pick",
+   "comment": "[82A8] rpm band, [82A9] load band, [8298] cell 0 to 34; fr4 = rpm, fr5 = load. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_cell_pick"
+  },
+  {
+   "address": "0x046158",
+   "kind": "function",
+   "name": "flkc_cell_step",
+   "comment": "Window bytes, then the cell; [82AA] = the cell before. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_cell_step"
+  },
+  {
+   "address": "0x04618C",
+   "kind": "function",
+   "name": "flkc_cell_start_stopped",
+   "comment": "Engine stopped: [828C] = 0, window bytes, cell, [82AA] = cell. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_cell_start_stopped"
+  },
+  {
+   "address": "0x0467AE",
+   "kind": "function",
+   "name": "flkc_window_829E",
+   "comment": "[829E] = all four window bytes are 1. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_window_829E"
+  },
+  {
+   "address": "0x046856",
+   "kind": "function",
+   "name": "flkc_wait_counter",
+   "comment": "Counts [8294] while there is no knock. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_wait_counter"
+  },
+  {
+   "address": "0x046978",
+   "kind": "function",
+   "name": "flkc_down_counter_8296",
+   "comment": "Counts [8296] on a new learned step while [82A1] = 1. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_down_counter_8296"
+  },
+  {
+   "address": "0x043022",
+   "kind": "function",
+   "name": "low_target_calls_80C0",
+   "comment": "u8 calls with [7BE2] = 1. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "low_target_calls_80C0"
+  },
+  {
+   "address": "0x04346E",
+   "kind": "function",
+   "name": "low_pulse_timing_count_80EC",
+   "comment": "Count [80EC] from record 0x0AE000 (all 0), or down by 1. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "low_pulse_timing_count_80EC"
+  },
+  {
+   "address": "0x042506",
+   "kind": "function",
+   "name": "tip_in_pull_run",
+   "comment": "Tip-in timing pull (tipin_timing_pull_trace). (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "tip_in_pull_run"
+  },
+  {
+   "address": "0x042D20",
+   "kind": "function",
+   "name": "idle_balance_timing_start_8098",
+   "comment": "Start of the idle balance timing cells. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "idle_balance_timing_start_8098"
+  },
+  {
+   "address": "0xFFFF7E8C",
+   "kind": "ram",
+   "name": "coils_off_after_key_off",
+   "comment": "1 = coils held off after the key is turned off. No overrun. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "coils_off_after_key_off"
+  },
+  {
+   "address": "0xFFFF7E8E",
+   "kind": "ram",
+   "name": "coils_off_count",
+   "comment": "u16 count for [7E8C]. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "coils_off_count"
+  },
+  {
+   "address": "0xFFFF7E94",
+   "kind": "ram",
+   "name": "timing_final_slot1",
+   "comment": "f32 final timing of the second firing slot, degrees. No warm-up term. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "timing_final_slot1"
+  },
+  {
+   "address": "0xFFFF7E98",
+   "kind": "ram",
+   "name": "timing_final_slot2",
+   "comment": "f32 final timing of the third firing slot. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "timing_final_slot2"
+  },
+  {
+   "address": "0xFFFF7E9C",
+   "kind": "ram",
+   "name": "timing_final_slot3",
+   "comment": "f32 final timing of the fourth firing slot; up to 1.05 above the logged slot 0. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "timing_final_slot3"
+  },
+  {
+   "address": "0xFFFF7ED4",
+   "kind": "ram",
+   "name": "press_cap_word_7ED4",
+   "comment": "Cell of the pressure timing cap 0x03EBD8. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "press_cap_word_7ED4"
+  },
+  {
+   "address": "0xFFFF7F08",
+   "kind": "ram",
+   "name": "press_cap_word_7F08",
+   "comment": "Cell of the pressure timing cap 0x03EBD8, reset by 0x03FACE. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "press_cap_word_7F08"
+  },
+  {
+   "address": "0xFFFF7F48",
+   "kind": "ram",
+   "name": "base_timing_filtered",
+   "comment": "f32 base timing after its filter. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "base_timing_filtered"
+  },
+  {
+   "address": "0xFFFF7F64",
+   "kind": "ram",
+   "name": "closed_throttle_timing_7F64",
+   "comment": "f32 closed-throttle base timing. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "closed_throttle_timing_7F64"
+  },
+  {
+   "address": "0xFFFF8024",
+   "kind": "ram",
+   "name": "cut_exit_timing_limit_8024",
+   "comment": "f32 upper partner of [8020] in the cut-exit term; 0 in practice. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "cut_exit_timing_limit_8024"
+  },
+  {
+   "address": "0xFFFF8032",
+   "kind": "ram",
+   "name": "cut_exit_count_a",
+   "comment": "u8 counter of the cut-exit retard. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "cut_exit_count_a"
+  },
+  {
+   "address": "0xFFFF8033",
+   "kind": "ram",
+   "name": "cut_exit_count_b",
+   "comment": "u8 counter of the cut-exit retard. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "cut_exit_count_b"
+  },
+  {
+   "address": "0xFFFF8036",
+   "kind": "ram",
+   "name": "cut_exit_condition_prev",
+   "comment": "Last condition of the cut-exit retard. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "cut_exit_condition_prev"
+  },
+  {
+   "address": "0xFFFF8068",
+   "kind": "ram",
+   "name": "tip_in_factor_8068",
+   "comment": "f32, always 1.0. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "tip_in_factor_8068"
+  },
+  {
+   "address": "0xFFFF8098",
+   "kind": "ram",
+   "name": "idle_balance_timing_8098",
+   "comment": "Cell of the idle balance timing. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "idle_balance_timing_8098"
+  },
+  {
+   "address": "0xFFFF80AE",
+   "kind": "ram",
+   "name": "idle_balance_count_80AE",
+   "comment": "Counter of the idle balance timing. No dwell. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "idle_balance_count_80AE"
+  },
+  {
+   "address": "0xFFFF80C0",
+   "kind": "ram",
+   "name": "low_target_calls",
+   "comment": "u8 calls with the lower target limit [7BE2]. No IAM. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "low_target_calls"
+  },
+  {
+   "address": "0xFFFF80C8",
+   "kind": "ram",
+   "name": "calls_since_80C9_rise",
+   "comment": "u8 calls since [80C9] went to 1. No timing. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "calls_since_80C9_rise"
+  },
+  {
+   "address": "0xFFFF80EC",
+   "kind": "ram",
+   "name": "low_pulse_timing_count",
+   "comment": "u8 count of the low-pulse timing term; stays 0. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "low_pulse_timing_count"
+  },
+  {
+   "address": "0xFFFF812C",
+   "kind": "ram",
+   "name": "knock_k",
+   "comment": "f32 number of spreads above the baseline, 3.45 to 3.60. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_k"
+  },
+  {
+   "address": "0xFFFF8130",
+   "kind": "ram",
+   "name": "knock_k_second",
+   "comment": "f32 multiplier of the second threshold, 1000. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_k_second"
+  },
+  {
+   "address": "0xFFFF8134",
+   "kind": "ram",
+   "name": "knock_volts",
+   "comment": "f32 knock channel, volts, not below 0. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_volts"
+  },
+  {
+   "address": "0xFFFF8138",
+   "kind": "ram",
+   "name": "knock_signal",
+   "comment": "f32 knock signal in counts (32 per doubling), 304 at most. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_signal"
+  },
+  {
+   "address": "0xFFFF8140",
+   "kind": "ram",
+   "name": "knock_signal_trend",
+   "comment": "f32 lag 1/16 of signal minus its slow mean. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_signal_trend"
+  },
+  {
+   "address": "0xFFFF8148",
+   "kind": "ram",
+   "name": "knock_baseline_now",
+   "comment": "f32 baseline of the cylinder just handled. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_baseline_now"
+  },
+  {
+   "address": "0xFFFF8150",
+   "kind": "ram",
+   "name": "knock_spread_now",
+   "comment": "f32 spread used for the threshold. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_spread_now"
+  },
+  {
+   "address": "0xFFFF8154",
+   "kind": "ram",
+   "name": "knock_threshold",
+   "comment": "f32 threshold: signal at or above it = knock. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_threshold"
+  },
+  {
+   "address": "0xFFFF8158",
+   "kind": "ram",
+   "name": "knock_threshold_second",
+   "comment": "f32 second threshold, always 1000, out of reach. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_threshold_second"
+  },
+  {
+   "address": "0xFFFF81AC",
+   "kind": "ram",
+   "name": "knock_slot",
+   "comment": "u8 firing slot of the knock sample. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_slot"
+  },
+  {
+   "address": "0xFFFF81BA",
+   "kind": "ram",
+   "name": "knock_flag",
+   "comment": "1 = the last sample was knock. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_flag"
+  },
+  {
+   "address": "0xFFFF81BB",
+   "kind": "ram",
+   "name": "knock_strong_flag",
+   "comment": "1 = above the second threshold. Never here. No engine bank. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_strong_flag"
+  },
+  {
+   "address": "0xFFFF81D9",
+   "kind": "ram",
+   "name": "knock_gain_byte_81D9",
+   "comment": "u8 counter of the gain setter 0x043D68. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "knock_gain_byte_81D9"
+  },
+  {
+   "address": "0xFFFF81E8",
+   "kind": "ram",
+   "name": "timing_trim_slot3",
+   "comment": "f32 trim of the fourth firing slot, record 0x0AE62C, 0 to 1.05 degrees. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "timing_trim_slot3"
+  },
+  {
+   "address": "0xFFFF81F0",
+   "kind": "ram",
+   "name": "fbkc",
+   "comment": "f32 feedback knock correction, degrees. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "fbkc"
+  },
+  {
+   "address": "0xFFFF8290",
+   "kind": "ram",
+   "name": "flkc_last_step",
+   "comment": "f32 last learned step, goes to 0x045BFE. No base address. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_last_step"
+  },
+  {
+   "address": "0xFFFF8294",
+   "kind": "ram",
+   "name": "flkc_wait",
+   "comment": "u16 calls without knock since the last step. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_wait"
+  },
+  {
+   "address": "0xFFFF8298",
+   "kind": "ram",
+   "name": "flkc_cell",
+   "comment": "u8 learned cell 0 to 34, 5 per rpm band. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_cell"
+  },
+  {
+   "address": "0xFFFF829C",
+   "kind": "ram",
+   "name": "flkc_no_knock_yet",
+   "comment": "1 = waiting without knock in the same cell. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_no_knock_yet"
+  },
+  {
+   "address": "0xFFFF829D",
+   "kind": "ram",
+   "name": "flkc_stepped",
+   "comment": "1 = the learned cell was changed on this call. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_stepped"
+  },
+  {
+   "address": "0xFFFF82A0",
+   "kind": "ram",
+   "name": "flkc_new_step",
+   "comment": "1 = [8290] is new. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_new_step"
+  },
+  {
+   "address": "0xFFFF82A1",
+   "kind": "ram",
+   "name": "flkc_alternate_step",
+   "comment": "1 = the other step size is in use. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_alternate_step"
+  },
+  {
+   "address": "0xFFFF82A8",
+   "kind": "ram",
+   "name": "flkc_rpm_band",
+   "comment": "u8 rpm band 0 to 6. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_rpm_band"
+  },
+  {
+   "address": "0xFFFF82A9",
+   "kind": "ram",
+   "name": "flkc_load_band",
+   "comment": "u8 load band 0 to 4. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_load_band"
+  },
+  {
+   "address": "0xFFFF82AA",
+   "kind": "ram",
+   "name": "flkc_cell_before",
+   "comment": "u8 cell of the call before. No cylinder. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_cell_before"
+  },
+  {
+   "address": "0xFFFF82AD",
+   "kind": "ram",
+   "name": "flkc_window_rpm_low",
+   "comment": "1 = rpm above the lower limit. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_window_rpm_low"
+  },
+  {
+   "address": "0xFFFF82AE",
+   "kind": "ram",
+   "name": "flkc_window_rpm_high",
+   "comment": "1 = rpm below the upper limit. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_window_rpm_high"
+  },
+  {
+   "address": "0xFFFF82AF",
+   "kind": "ram",
+   "name": "flkc_window_load_low",
+   "comment": "1 = load above the lower limit. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_window_load_low"
+  },
+  {
+   "address": "0xFFFF82B0",
+   "kind": "ram",
+   "name": "flkc_window_load_high",
+   "comment": "1 = load below the upper limit. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "flkc_window_load_high"
+  },
+  {
+   "address": "0xFFFF82B8",
+   "kind": "ram",
+   "name": "coil_off_mask",
+   "comment": "u16 coils held off by the fuel cuts. (item 411)",
+   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
+   "item": 411,
+   "cluster": "names_knock_timing",
+   "decoded_name": "coil_off_mask"
   }
  ]
 }
