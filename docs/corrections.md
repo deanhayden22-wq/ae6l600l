@@ -12152,3 +12152,16 @@ Trace: `disassembly/analysis/definition_other_tables_trace.txt`. Emulation: `scr
 * **Idle speed target:** A just after the start, C when driven and warm, D when driven and still cold. All four hold the same values in 20.19c/e.
 
 Optional log: byte `0xFFFF7CB8` (1 = rev cut active) with manifold pressure. Rows 243 to 245 together: 242 tables checked, 13 with a wrong name or axis.
+
+---
+
+## 436. 25 of the tune's 123 table edits do nothing; from 4th gear up the 350 torque limit keeps the last boost column out of use — **ANSWERS plan row 246; ADDS to items 120, 126 and 417; 2026-12-30; SINGLE READER; EMULATED ON THREE ROMS; ONE PART SEEN IN A LOG**
+
+Trace: `disassembly/analysis/tune_edits_trace.txt`. Emulation: `scripts/trace/emu_tune_edits.py`. List: `docs/tune-edits.md`.
+
+* **Method:** each changed table was put back to stock on its own; the code that reads it ran on both versions with the same inputs.
+* **Boost by gear:** "Requested Torque Limit A" is 350 in gears 4 to 6 (stock 500) and the last boost column is 360. In 20.19c at full pedal the target is 20.0 psi in 4th and up against 22.0 in 1st to 3rd at 4000 to 4800 rpm; the log of 2026-08-08 shows the same step (22.4 to 20.4). In 20.19e the targets are equal from 3200 rpm, but the first duty is still 5 points lower from 4400 rpm.
+* **Also held back:** 75 of 195 "Max Wastegate Duty" cells are above the 80 % cap; the MAF limit is above the end of the MAF curve; the boost-limit fuel cut is blocked by P0108 (item 418).
+* **No effect:** 25 edits, among them the "KCA Additive B" fuel maps, "CL Fueling Target Compensation B", the 5th gear timing table, the delay tables whose delay is 0, and "Rev Limit Off (2)". Two are only rounding by the editor.
+
+Emulation shows that a result changes, not by how much on the road.

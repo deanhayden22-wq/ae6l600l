@@ -48,3 +48,6 @@ Changing 206 of the 291 tables tried changed something in the function that read
 them. That is not proof of an effect on the engine. The tables called "Map Switching ..."
 and most called "Timing Blend ..." have names that do not say what they do (item 38);
 leave them alone. A table missing from this page was not shown to be without effect.
+
+Added by item 436: "Rev Limit On (2)" and "Rev Limit Off (2)" (`0x0CC508`, `0x0CC50C`; the launch patch replaced their
+reader) and "MAF Compensation (IAT)" (`0x0C3BB0`; read, but every cell is 0 %). Edits of the tune itself: [tune-edits.md](tune-edits.md).

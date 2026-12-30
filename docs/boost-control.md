@@ -250,3 +250,10 @@ inputs are now read (items 207–209, `monitor_inhibit_list_trace.txt`, `monitor
 - The boost-limit fuel cut's own report (record 57) needs byte `0xFFFFAE08` (the same gate without the battery
   test) and no stored P0245 / P0246 (list 71).
 
+## 4th gear and up ask for less boost (item 436)
+
+"Requested Torque Limit A" is 350 in gears 4 to 6 (500 in stock), and the last column of the boost and wastegate
+tables is 360. At full pedal in 20.19c the target is therefore 20.0 psi in 4th and up against 22.0 in 1st to 3rd at
+4000 to 4800 rpm (seen in the 2026-08-08 log), with 7 to 11 points less first duty. In 20.19e the targets are equal
+from 3200 rpm; the first duty is still 5 points lower from 4400 rpm. A pull in 3rd does not test the 4th gear cells.
+See [tune-edits.md](tune-edits.md).
