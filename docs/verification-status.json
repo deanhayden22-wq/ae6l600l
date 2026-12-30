@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 10:50",
+ "generated": "2026-12-30 10:55",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 282
+  "disassembly_corpus_files": 283
  },
  "taxonomy": [
   {
@@ -30904,7 +30904,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "31 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
+     "detail": "32 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -52397,7 +52397,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/front_sensor_heater_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/front_sensor_heater_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/open_setters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -52414,7 +52414,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/front_sensor_heater_trace.txt, disassembly/analysis/logged_afr_1470_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/front_sensor_heater_trace.txt, disassembly/analysis/logged_afr_1470_trace.txt, disassembly/analysis/open_setters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58235,7 +58235,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/logged_afr_1470_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/logged_afr_1470_trace.txt, disassembly/analysis/open_setters_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61949,6 +61949,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/open_setters_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -69869,7 +69873,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/cam_correlation_monitor_trace.txt, disassembly/analysis/catalyst_heat_estimate_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/cam_correlation_monitor_trace.txt, disassembly/analysis/catalyst_heat_estimate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

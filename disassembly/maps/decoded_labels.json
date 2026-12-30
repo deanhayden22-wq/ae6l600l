@@ -35837,6 +35837,86 @@
    "item": 307,
    "cluster": "small_leftovers_020000",
    "decoded_name": "airflow_smoothed_63CC"
+  },
+  {
+   "address": "0x013040",
+   "kind": "function",
+   "name": "front_o2_full_heat_time",
+   "comment": "Counts passes in the last heater step [5C4A] = 1 into [5C42]. (item 308)",
+   "trace": "disassembly/analysis/open_setters_trace.txt",
+   "item": 308,
+   "cluster": "open_setters",
+   "decoded_name": "front_o2_full_heat_time"
+  },
+  {
+   "address": "0x013108",
+   "kind": "function",
+   "name": "front_o2_heater_pedal_stop",
+   "comment": "Stops the front heater once on a pedal stamp soon after [5C10] jumped. (item 308)",
+   "trace": "disassembly/analysis/open_setters_trace.txt",
+   "item": 308,
+   "cluster": "open_setters",
+   "decoded_name": "front_o2_heater_pedal_stop"
+  },
+  {
+   "address": "0x013236",
+   "kind": "function",
+   "name": "front_o2_full_heat_flag",
+   "comment": "[5C4B] := 1 when [5C4A] = 1 and duty [5C2C] is 100 %. Needed by P0030. (item 308)",
+   "trace": "disassembly/analysis/open_setters_trace.txt",
+   "item": 308,
+   "cluster": "open_setters",
+   "decoded_name": "front_o2_full_heat_flag"
+  },
+  {
+   "address": "0x013274",
+   "kind": "function",
+   "name": "front_o2_kept_defaults",
+   "comment": "Defaults of the kept values [20B0] and [20B8]. (item 308)",
+   "trace": "disassembly/analysis/open_setters_trace.txt",
+   "item": 308,
+   "cluster": "open_setters",
+   "decoded_name": "front_o2_kept_defaults"
+  },
+  {
+   "address": "0x004AB2",
+   "kind": "function",
+   "name": "pwm_channel_stop",
+   "comment": "Asks for output channel R4 to stop (inferred from its callers). (item 308)",
+   "trace": "disassembly/analysis/open_setters_trace.txt",
+   "item": 308,
+   "cluster": "open_setters",
+   "decoded_name": "pwm_channel_stop"
+  },
+  {
+   "address": "0xFFFF5C4B",
+   "kind": "ram",
+   "name": "front_o2_full_heat",
+   "comment": "1 only in the last heater step at 100 % duty. (item 308)",
+   "trace": "disassembly/analysis/open_setters_trace.txt",
+   "item": 308,
+   "cluster": "open_setters",
+   "decoded_name": "front_o2_full_heat"
+  },
+  {
+   "address": "0xFFFF5C46",
+   "kind": "ram",
+   "name": "front_o2_heater_stop_asked",
+   "comment": "Set by 0x013108. (item 308)",
+   "trace": "disassembly/analysis/open_setters_trace.txt",
+   "item": 308,
+   "cluster": "open_setters",
+   "decoded_name": "front_o2_heater_stop_asked"
+  },
+  {
+   "address": "0xFFFF5C47",
+   "kind": "ram",
+   "name": "front_o2_heater_stop_used",
+   "comment": "1 after the one stop per start. (item 308)",
+   "trace": "disassembly/analysis/open_setters_trace.txt",
+   "item": 308,
+   "cluster": "open_setters",
+   "decoded_name": "front_o2_heater_stop_used"
   }
  ]
 }

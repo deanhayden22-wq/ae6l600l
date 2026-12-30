@@ -10432,3 +10432,18 @@ Trace: `disassembly/analysis/small_leftovers_020000_trace.txt`. Emulation: `scri
 * **No tuning lever.** The ROM-sum and anti-theft part `0x0261B2`..`0x02639A` is left alone.
 
 Nothing here needs a log. Not established: what sets bit 5 of `[6A29]`, which selects step 5.
+
+---
+
+## 308. Tank vapour is also burned in open loop at light load; four other "who sets this" points closed — **ANSWERS plan row 113; NARROWS item 234; closes points of items 289, 305 and 307; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/open_setters_trace.txt`. Emulation: `scripts/trace/emu_open_setters.py` (5 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Bit 5 of `[6A29]`** (`0x026CF4`): in open loop with enrichment above 0, a warm engine and moderate vacuum, the vapour valve opens slowly to half, and its flow is counted as 0. Item 234's "only in closed loop" holds for bit 7, not for the valve.
+* **`[5C4B]`** (`0x013236`): 1 only at 100 % front heater duty, so P0030 is judged only at full heat.
+* **`[399E]`:** the bit P2610 looks at is its own.
+* **`[7829]`** (`0x033460`): 1 when a closed-loop target is set, 0 on the special exit.
+* `0x02A7CC` was already answered by item 277.
+* **New:** `0x013108` stops the front sensor heater once per start when the pedal is stamped on in the first 195 s, 1 to 18 s after `[5C10]` jumped. Heater only.
+
+Named 5 functions and 3 cells (cluster `open_setters`). No lever. Nothing here needs a log. Not established: what `[5C10]` is.
