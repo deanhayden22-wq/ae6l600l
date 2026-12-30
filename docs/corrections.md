@@ -11807,3 +11807,17 @@ Trace: `disassembly/analysis/names_closed_loop_trace.txt`. Emulation: `scripts/t
 * Neutral names were kept for five hysteresis flags that were read but not run one by one.
 
 Named 16 functions and 51 cells (cluster `names_closed_loop`). No lever.
+
+---
+
+## 409. The two "open-loop enrichment maps" `0x0AD960` / `0x0AD97C` are an exhaust temperature estimate; 41 more RAM names settled — **ANSWERS plan row 219, ADDS to items 89 and 123; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/names_open_loop_trace.txt`. Emulation: `scripts/trace/emu_names_open_loop.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **`0x036848` keeps an estimate of exhaust temperature** in f32 `[79A4]` (`0xFFFF79A4`), renewed every 128 ms from load, rpm, timing held back and "enrichment on or off". Celsius is inferred from the values and from the limit of 930. Steady values: 390 at idle, 634 at 2400 rpm cruise, 858 at 6000 rpm and load 2.3 with enrichment, 1100 without. 12 degrees less timing adds 40.
+* **It changes nothing in 20.19c/e.** At 930 it sets the open-loop delay to 0, and that delay is already 0.
+* **As a log channel it is only a table value.** It does not see the real mixture and must not be used as a safety limit.
+* **"AFL" names that are not the learned correction:** `[7AB4]`..`[7ADE]` belong to an injector factor that is 1.0 in every bin. The learned correction is `[7878]` and the four cells from `[316C]`.
+* **`[7A08]`** is extra fuel for leaving neutral; it is off on this car (byte `[65C5]` = 1).
+
+Named 22 functions, 42 cells and 7 table records (cluster `names_open_loop`). No lever.

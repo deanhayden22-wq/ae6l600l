@@ -58741,22 +58741,22 @@
   {
    "address": "0x0AC5F8",
    "kind": "rom",
-   "name": "desc_1D_IPW_u8_6_AC5F8",
-   "comment": "Record, data 0x0CCDE0; no definition name. The other name claimed a use. (item 406)",
-   "trace": "disassembly/analysis/two_names_trace.txt",
-   "item": 406,
-   "cluster": "two_names",
-   "decoded_name": "desc_1D_IPW_u8_6_AC5F8"
+   "name": "desc_exhaust_temp_timing_factor_enriched",
+   "comment": "Record: factor 1.0 to 1.047 by timing held back. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "desc_exhaust_temp_timing_factor_enriched"
   },
   {
    "address": "0x0AC60C",
    "kind": "rom",
-   "name": "desc_1D_IPW_u8_6_AC60C",
-   "comment": "Record, data 0x0CCE00; no definition name. The other name claimed a use. (item 406)",
-   "trace": "disassembly/analysis/two_names_trace.txt",
-   "item": 406,
-   "cluster": "two_names",
-   "decoded_name": "desc_1D_IPW_u8_6_AC60C"
+   "name": "desc_exhaust_temp_timing_factor",
+   "comment": "Record: factor 1.0 to 1.047 by timing held back. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "desc_exhaust_temp_timing_factor"
   },
   {
    "address": "0x0AC948",
@@ -58931,22 +58931,22 @@
   {
    "address": "0x0AD960",
    "kind": "rom",
-   "name": "desc_2D_LoadxRPM_u16_12x15_AD960",
-   "comment": "Record, data 0x0D1C38; no definition name. The other name claimed a use. (item 406)",
-   "trace": "disassembly/analysis/two_names_trace.txt",
-   "item": 406,
-   "cluster": "two_names",
-   "decoded_name": "desc_2D_LoadxRPM_u16_12x15_AD960"
+   "name": "desc_exhaust_temp_enriched",
+   "comment": "Record: estimated exhaust temperature by load and rpm, enrichment on. Not an enrichment map. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "desc_exhaust_temp_enriched"
   },
   {
    "address": "0x0AD97C",
    "kind": "rom",
-   "name": "desc_2D_LoadxRPM_u16_12x15_AD97C",
-   "comment": "Record, data 0x0D1E0C; no definition name. The other name claimed a use. (item 406)",
-   "trace": "disassembly/analysis/two_names_trace.txt",
-   "item": 406,
-   "cluster": "two_names",
-   "decoded_name": "desc_2D_LoadxRPM_u16_12x15_AD97C"
+   "name": "desc_exhaust_temp_not_enriched",
+   "comment": "Record: estimated exhaust temperature by load and rpm, enrichment off. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "desc_exhaust_temp_not_enriched"
   },
   {
    "address": "0x0ADE08",
@@ -59937,6 +59937,676 @@
    "item": 408,
    "cluster": "names_closed_loop",
    "decoded_name": "air_mass_sum_since_start"
+  },
+  {
+   "address": "0x036848",
+   "kind": "function",
+   "name": "exhaust_temp_estimate",
+   "comment": "Estimate from load, rpm, timing held back and enrichment on/off; two lags [79A4], [79A8]. 128 ms. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "exhaust_temp_estimate"
+  },
+  {
+   "address": "0x036AB2",
+   "kind": "function",
+   "name": "drive_off_enrich_trigger_7A0C",
+   "comment": "[7A0C] = 1 for leaving neutral at low rpm and speed; only when byte [65C5] is not 1, so 0 on this car. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "drive_off_enrich_trigger_7A0C"
+  },
+  {
+   "address": "0x036B48",
+   "kind": "function",
+   "name": "drive_off_enrich_7A08",
+   "comment": "[7A08] = record 0x0AC620 by coolant on the trigger, then worked off; 0 on this car. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "drive_off_enrich_7A08"
+  },
+  {
+   "address": "0x036BF4",
+   "kind": "function",
+   "name": "post_start_7A14_start_value",
+   "comment": "[7A18] and [7A14] start value by coolant and air temperature. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "post_start_7A14_start_value"
+  },
+  {
+   "address": "0x036C48",
+   "kind": "function",
+   "name": "post_start_7A14_count_and_limit",
+   "comment": "Counts [7A1C] after the start; copies [7A18] to [7A14], limited once [67EC] is long enough with the pedal pressed. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "post_start_7A14_count_and_limit"
+  },
+  {
+   "address": "0x036D14",
+   "kind": "function",
+   "name": "post_start_7A14_step_down",
+   "comment": "[7A18] less a step per call, not below its floor. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "post_start_7A14_step_down"
+  },
+  {
+   "address": "0x03602A",
+   "kind": "function",
+   "name": "ol_enrich_reset_engine_stopped",
+   "comment": "Resets open-loop enrichment cells while the engine is stopped (ol_enrichment_trace). (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ol_enrich_reset_engine_stopped"
+  },
+  {
+   "address": "0x037B74",
+   "kind": "function",
+   "name": "injector_factor_7AB4",
+   "comment": "[7AB4] = clamp(1 + product of four tables, 0.5, 1.5); 1.0 in every bin because one table is all 0. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "injector_factor_7AB4"
+  },
+  {
+   "address": "0x037E70",
+   "kind": "function",
+   "name": "injector_factor_part_7AC0",
+   "comment": "[7AC0] = 1.0 after a start or a cut, then stepped; a factor of a product that is 0. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "injector_factor_part_7AC0"
+  },
+  {
+   "address": "0x037156",
+   "kind": "function",
+   "name": "vapour_fuel_start",
+   "comment": "Start-up of the vapour fuel block. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "vapour_fuel_start"
+  },
+  {
+   "address": "0x03712C",
+   "kind": "function",
+   "name": "vapour_kept_record_check",
+   "comment": "Checks the kept record [3194]. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "vapour_kept_record_check"
+  },
+  {
+   "address": "0x0357D0",
+   "kind": "function",
+   "name": "ctl7904_start",
+   "comment": "Start of the rear sensor trim controller: [7986] = 0xFF, [794C] = 0x0200. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_start"
+  },
+  {
+   "address": "0x0357F0",
+   "kind": "function",
+   "name": "ctl7904_kept_value_clear",
+   "comment": "[318C] := 0. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_kept_value_clear"
+  },
+  {
+   "address": "0x0358A0",
+   "kind": "function",
+   "name": "ctl7904_learn_allowed_7950",
+   "comment": "[7950] = 1 while the rear trim may learn (contract in hole9_afl_trace). (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_learn_allowed_7950"
+  },
+  {
+   "address": "0x035DE4",
+   "kind": "function",
+   "name": "ctl7904_learn_step_318C",
+   "comment": "Learning step of the kept rear trim [318C] (contract in hole9_afl_trace). (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_learn_step_318C"
+  },
+  {
+   "address": "0x035E2C",
+   "kind": "function",
+   "name": "ctl7904_far_off_count_7948",
+   "comment": "Counts passes with [7944] at 10 or more. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_far_off_count_7948"
+  },
+  {
+   "address": "0x035E64",
+   "kind": "function",
+   "name": "ctl7904_far_off_flag_7951",
+   "comment": "[7951] and [7952] from the count [7948]. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_far_off_flag_7951"
+  },
+  {
+   "address": "0x035E88",
+   "kind": "function",
+   "name": "ctl7904_filter_start",
+   "comment": "Seeds [7944] from the kept [318C]. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_filter_start"
+  },
+  {
+   "address": "0x035F22",
+   "kind": "function",
+   "name": "ctl7904_write_7944",
+   "comment": "[7944] = fr4 when r4 is 0. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_write_7944"
+  },
+  {
+   "address": "0x035218",
+   "kind": "function",
+   "name": "ctl7904_rear_target_lag",
+   "comment": "Lagged target of the rear sensor controller, record 0x0AC530 (0.6787 V). (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_rear_target_lag"
+  },
+  {
+   "address": "0x03528A",
+   "kind": "function",
+   "name": "ctl7904_offset_by_speed",
+   "comment": "[78AC] = record 0x0AC544 by speed (all 0) or 0x0CC0DC (0). (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_offset_by_speed"
+  },
+  {
+   "address": "0x0351FA",
+   "kind": "function",
+   "name": "ctl7904_rear_volt_lag",
+   "comment": "[78B4] = lagged rear sensor voltage [43FC]. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_rear_volt_lag"
+  },
+  {
+   "address": "0xFFFF794C",
+   "kind": "ram",
+   "name": "ctl7904_word_794C",
+   "comment": "u16, 0x0200 at start. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_word_794C"
+  },
+  {
+   "address": "0xFFFF7950",
+   "kind": "ram",
+   "name": "ctl7904_learn_allowed",
+   "comment": "1 = the kept rear trim may learn. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_learn_allowed"
+  },
+  {
+   "address": "0xFFFF795C",
+   "kind": "ram",
+   "name": "ctl7904_copy_ratio_69F0",
+   "comment": "f32 copy of [69F0] taken by 0x03580C. No enrichment. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_copy_ratio_69F0"
+  },
+  {
+   "address": "0xFFFF7968",
+   "kind": "ram",
+   "name": "ctl7904_copy_speed",
+   "comment": "f32 copy of vehicle speed taken by 0x03580C. No enrichment. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_copy_speed"
+  },
+  {
+   "address": "0xFFFF7986",
+   "kind": "ram",
+   "name": "ctl7904_pass_divider",
+   "comment": "u8 pass counter of 0x03580C; the block runs when it reaches 0x0CBBEF. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_pass_divider"
+  },
+  {
+   "address": "0xFFFF7988",
+   "kind": "ram",
+   "name": "ctl7904_allowed_count",
+   "comment": "u16 passes with [7950] = 1. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ctl7904_allowed_count"
+  },
+  {
+   "address": "0xFFFF79A4",
+   "kind": "ram",
+   "name": "exhaust_temp_estimate",
+   "comment": "f32 estimated exhaust temperature, C (inferred), first lag. 930 or more ends the open-loop delay. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "exhaust_temp_estimate"
+  },
+  {
+   "address": "0xFFFF79A8",
+   "kind": "ram",
+   "name": "exhaust_temp_estimate_slow",
+   "comment": "f32 second, slower lag of [79A4]; its limits are 10000, so it does nothing. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "exhaust_temp_estimate_slow"
+  },
+  {
+   "address": "0xFFFF79AC",
+   "kind": "ram",
+   "name": "exhaust_temp_steady",
+   "comment": "f32 value [79A4] moves toward: table by load and rpm x factor. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "exhaust_temp_steady"
+  },
+  {
+   "address": "0xFFFF79B4",
+   "kind": "ram",
+   "name": "timing_held_back_for_temp",
+   "comment": "f32 degrees: [7F48] + [8258] - final timing. Input of the +4.7 % factor. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "timing_held_back_for_temp"
+  },
+  {
+   "address": "0xFFFF79C7",
+   "kind": "ram",
+   "name": "ol_delay_zero_by_throttle",
+   "comment": "1 = open-loop delay set to 0 because of the plate; read by the wastegate duty. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ol_delay_zero_by_throttle"
+  },
+  {
+   "address": "0xFFFF79CC",
+   "kind": "ram",
+   "name": "ol_plate_threshold",
+   "comment": "f32 plate threshold by rpm, record 0x0AC5BC. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ol_plate_threshold"
+  },
+  {
+   "address": "0xFFFF79E0",
+   "kind": "ram",
+   "name": "ol_enrich_step",
+   "comment": "f32 step of the enrichment ramp. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ol_enrich_step"
+  },
+  {
+   "address": "0xFFFF79F0",
+   "kind": "ram",
+   "name": "exhaust_temp_over_count",
+   "comment": "u16 calls with [79FC] = 1. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "exhaust_temp_over_count"
+  },
+  {
+   "address": "0xFFFF79F2",
+   "kind": "ram",
+   "name": "ol_enrich_active",
+   "comment": "1 = open-loop enrichment running. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ol_enrich_active"
+  },
+  {
+   "address": "0xFFFF79F8",
+   "kind": "ram",
+   "name": "exhaust_temp_lag_record",
+   "comment": "Address of the lag record in use, 0x0AD998 rising or 0x0AD9B4 falling. Data, not code. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "exhaust_temp_lag_record"
+  },
+  {
+   "address": "0xFFFF79FC",
+   "kind": "ram",
+   "name": "exhaust_temp_over_930",
+   "comment": "1 = [79A4] at 930 or more. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "exhaust_temp_over_930"
+  },
+  {
+   "address": "0xFFFF7A00",
+   "kind": "ram",
+   "name": "ol_delay_zero_rpm",
+   "comment": "Hysteresis: rpm above the limit. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ol_delay_zero_rpm"
+  },
+  {
+   "address": "0xFFFF7A01",
+   "kind": "ram",
+   "name": "ol_delay_zero_plate_a",
+   "comment": "Hysteresis: plate angle, first pair. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ol_delay_zero_plate_a"
+  },
+  {
+   "address": "0xFFFF7A02",
+   "kind": "ram",
+   "name": "ol_delay_zero_plate_b",
+   "comment": "Hysteresis: plate angle, second pair (thin air). (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ol_delay_zero_plate_b"
+  },
+  {
+   "address": "0xFFFF7A04",
+   "kind": "ram",
+   "name": "ol_delay_zero_speed",
+   "comment": "Hysteresis: vehicle speed. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ol_delay_zero_speed"
+  },
+  {
+   "address": "0xFFFF7A05",
+   "kind": "ram",
+   "name": "ol_thin_air_7A05",
+   "comment": "Hysteresis: atmospheric pressure [6898]. No rpm change. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "ol_thin_air_7A05"
+  },
+  {
+   "address": "0xFFFF7A08",
+   "kind": "ram",
+   "name": "drive_off_enrich",
+   "comment": "f32 fuel base part for leaving neutral; 0 on this car. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "drive_off_enrich"
+  },
+  {
+   "address": "0xFFFF7A0C",
+   "kind": "ram",
+   "name": "drive_off_enrich_trigger",
+   "comment": "1 = leaving neutral; 0 on this car. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "drive_off_enrich_trigger"
+  },
+  {
+   "address": "0xFFFF7A18",
+   "kind": "ram",
+   "name": "post_start_7A14_left",
+   "comment": "f32 what is left of the after-start fuel part [7A14]. No delay. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "post_start_7A14_left"
+  },
+  {
+   "address": "0xFFFF7A1C",
+   "kind": "ram",
+   "name": "post_start_calls",
+   "comment": "u16 calls since the start for [7A14]. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "post_start_calls"
+  },
+  {
+   "address": "0xFFFF7A24",
+   "kind": "ram",
+   "name": "hot_enrich_load_gate_block",
+   "comment": "Base address used by 0x036F76. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "hot_enrich_load_gate_block"
+  },
+  {
+   "address": "0xFFFF7A2C",
+   "kind": "ram",
+   "name": "hot_enrich_7A2C",
+   "comment": "f32 cell of the hot-coolant enrichment 0x036E86. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "hot_enrich_7A2C"
+  },
+  {
+   "address": "0xFFFF7A60",
+   "kind": "ram",
+   "name": "vapour_load_copy",
+   "comment": "f32 load copy of the vapour fuel block. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "vapour_load_copy"
+  },
+  {
+   "address": "0xFFFF7A74",
+   "kind": "ram",
+   "name": "vapour_flow_byte_7A74",
+   "comment": "State byte of the vapour flow sum 0x03740C. No air-fuel ratio. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "vapour_flow_byte_7A74"
+  },
+  {
+   "address": "0xFFFF7AB4",
+   "kind": "ram",
+   "name": "injector_factor_7AB4",
+   "comment": "f32 factor on injector time; 1.0 in every bin. Not the learned correction. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "injector_factor_7AB4"
+  },
+  {
+   "address": "0xFFFF7ABC",
+   "kind": "ram",
+   "name": "injector_factor_part_a",
+   "comment": "f32 table 0x0AD71C: 0 everywhere, so [7AB4] = 1. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "injector_factor_part_a"
+  },
+  {
+   "address": "0xFFFF7AC0",
+   "kind": "ram",
+   "name": "injector_factor_part_b",
+   "comment": "f32 part of the product in [7AB4]. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "injector_factor_part_b"
+  },
+  {
+   "address": "0xFFFF7AC4",
+   "kind": "ram",
+   "name": "injector_factor_part_c",
+   "comment": "f32 part of the product, record 0x0AC634. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "injector_factor_part_c"
+  },
+  {
+   "address": "0xFFFF7AC8",
+   "kind": "ram",
+   "name": "injector_factor_part_d",
+   "comment": "f32 part of the product, record 0x0AC648. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "injector_factor_part_d"
+  },
+  {
+   "address": "0xFFFF7AD0",
+   "kind": "ram",
+   "name": "copy_cranking_7AD0",
+   "comment": "Copy of [726C]. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "copy_cranking_7AD0"
+  },
+  {
+   "address": "0xFFFF7AD1",
+   "kind": "ram",
+   "name": "copy_cranking_prev_7AD1",
+   "comment": "Last value of [7AD0]. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "copy_cranking_prev_7AD1"
+  },
+  {
+   "address": "0xFFFF7AD2",
+   "kind": "ram",
+   "name": "copy_any_cut_7AD2",
+   "comment": "Copy of [7C68]. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "copy_any_cut_7AD2"
+  },
+  {
+   "address": "0xFFFF7AD3",
+   "kind": "ram",
+   "name": "copy_any_cut_prev_7AD3",
+   "comment": "Last value of [7AD2]. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "copy_any_cut_prev_7AD3"
+  },
+  {
+   "address": "0xFFFF7ADC",
+   "kind": "ram",
+   "name": "injector_factor_gate",
+   "comment": "1 = the factor may act (0x037DD2). (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "injector_factor_gate"
+  },
+  {
+   "address": "0xFFFF7ADD",
+   "kind": "ram",
+   "name": "calls_since_cranking",
+   "comment": "u8 (0x037CA0). (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "calls_since_cranking"
+  },
+  {
+   "address": "0xFFFF7ADE",
+   "kind": "ram",
+   "name": "calls_since_cut",
+   "comment": "u8 (0x037CA0). (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "calls_since_cut"
+  },
+  {
+   "address": "0x0AD998",
+   "kind": "rom",
+   "name": "desc_exhaust_temp_lag_rising",
+   "comment": "Record: lag share per 128 ms while the estimate rises. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "desc_exhaust_temp_lag_rising"
+  },
+  {
+   "address": "0x0AD9B4",
+   "kind": "rom",
+   "name": "desc_exhaust_temp_lag_falling",
+   "comment": "Record: lag share per 128 ms while the estimate falls. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "desc_exhaust_temp_lag_falling"
+  },
+  {
+   "address": "0x0AD9D0",
+   "kind": "rom",
+   "name": "desc_exhaust_temp_lag_slow",
+   "comment": "Record: lag share of the second stage, 0.01 everywhere. (item 409)",
+   "trace": "disassembly/analysis/names_open_loop_trace.txt",
+   "item": 409,
+   "cluster": "names_open_loop",
+   "decoded_name": "desc_exhaust_temp_lag_slow"
   }
  ]
 }
