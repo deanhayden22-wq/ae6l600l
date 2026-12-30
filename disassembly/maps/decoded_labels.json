@@ -39087,6 +39087,236 @@
    "item": 322,
    "cluster": "misfire_counting",
    "decoded_name": "misfire_severe"
+  },
+  {
+   "address": "0x077774",
+   "kind": "function",
+   "name": "misfire_conditions",
+   "comment": "Bit 0 of [A175] := 1 when all conditions for counting hold (cut, rpm 550..6700, pressure, fuel level, steady load, throttle and rpm, coolant, codes). (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_conditions"
+  },
+  {
+   "address": "0x077868",
+   "kind": "function",
+   "name": "misfire_delay_reload",
+   "comment": "While a condition fails: [9FC7] := 255 firings and [9FA2] := 16 passes; [9FC7] := 4 firings before the first run-up. Otherwise [9FC7] counts down. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_delay_reload"
+  },
+  {
+   "address": "0x0778BC",
+   "kind": "function",
+   "name": "misfire_delay_time_step",
+   "comment": "64 ms: [9FA2] counts down while the conditions hold. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_delay_time_step"
+  },
+  {
+   "address": "0x0778E4",
+   "kind": "function",
+   "name": "misfire_counting_allowed",
+   "comment": "Bit 0 of [A176] := 1 at 8.0 V or more when [9FC7] or [9FA2] is 0. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_counting_allowed"
+  },
+  {
+   "address": "0x07737E",
+   "kind": "function",
+   "name": "misfire_load_steady",
+   "comment": "Bit 0 of [A161]: pressure change [6200] small enough for more than the set number of passes (three limit sets: idle, first passes after start, driving). (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_load_steady"
+  },
+  {
+   "address": "0x07757C",
+   "kind": "function",
+   "name": "misfire_throttle_jump_note",
+   "comment": "8 ms: notes in [A169] that the throttle moved 14 or more. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_throttle_jump_note"
+  },
+  {
+   "address": "0x077538",
+   "kind": "function",
+   "name": "misfire_rpm_step",
+   "comment": "32 ms: [9A50] := change of rpm since the last pass. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_rpm_step"
+  },
+  {
+   "address": "0x07760E",
+   "kind": "function",
+   "name": "misfire_least_pressure",
+   "comment": "[9A54] := least manifold pressure for counting, from rpm, air pressure and the real timing of this cylinder. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_least_pressure"
+  },
+  {
+   "address": "0x07A210",
+   "kind": "function",
+   "name": "misfire_learn_cell_pick",
+   "comment": "[A01B] := learning cell, 13 rpm columns x 6 load rows. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_learn_cell_pick"
+  },
+  {
+   "address": "0x07AB36",
+   "kind": "function",
+   "name": "misfire_learn_allowed",
+   "comment": "Bit 0 of [A168] := 1 when learning may run (warm, steady, no cut, no switching loads, vapour flow small). (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_learn_allowed"
+  },
+  {
+   "address": "0x07B05A",
+   "kind": "function",
+   "name": "misfire_learn_store",
+   "comment": "End of a learning run: cells with 30 or more samples go to kept table [25CC]; first value as is, later ones 1/8 of the way. A spoiled run is cleared. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_learn_store"
+  },
+  {
+   "address": "0x07A7E8",
+   "kind": "function",
+   "name": "misfire_learn_spoiled",
+   "comment": "Bit 0 of [A16A] := 1 when the running learning run cannot be trusted (codes, lambda sum outside 0.837..1.164, a misfire or a rough pass). (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_learn_spoiled"
+  },
+  {
+   "address": "0x07C4D4",
+   "kind": "function",
+   "name": "misfire_cell_learned_test",
+   "comment": "Bit 0 of [A222] := cell already learned (state [2AB4], bit 0). (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_cell_learned_test"
+  },
+  {
+   "address": "0xFFFFA175",
+   "kind": "ram",
+   "name": "misfire_conditions_ok",
+   "comment": "Bit 0: all conditions for counting hold. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_conditions_ok"
+  },
+  {
+   "address": "0xFFFFA176",
+   "kind": "ram",
+   "name": "misfire_counting_on",
+   "comment": "Bit 0: misfires are being counted. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_counting_on"
+  },
+  {
+   "address": "0xFFFFA161",
+   "kind": "ram",
+   "name": "misfire_load_is_steady",
+   "comment": "Bit 0: manifold pressure steady. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_load_is_steady"
+  },
+  {
+   "address": "0xFFFFA162",
+   "kind": "ram",
+   "name": "misfire_throttle_is_steady",
+   "comment": "Bit 0: throttle steady. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_throttle_is_steady"
+  },
+  {
+   "address": "0xFFFF9FC7",
+   "kind": "ram",
+   "name": "misfire_delay_firings",
+   "comment": "Firings left before counting starts again. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_delay_firings"
+  },
+  {
+   "address": "0xFFFF9A50",
+   "kind": "ram",
+   "name": "misfire_rpm_change",
+   "comment": "f32: rpm change in one 32 ms pass. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_rpm_change"
+  },
+  {
+   "address": "0xFFFF9A54",
+   "kind": "ram",
+   "name": "misfire_pressure_least",
+   "comment": "f32 mmHg: least manifold pressure for counting. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_pressure_least"
+  },
+  {
+   "address": "0xFFFFA01B",
+   "kind": "ram",
+   "name": "misfire_learn_cell",
+   "comment": "Learning cell 0..77. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_learn_cell"
+  },
+  {
+   "address": "0xFFFFA168",
+   "kind": "ram",
+   "name": "misfire_learning_on",
+   "comment": "Bit 0: learning allowed. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_learning_on"
+  },
+  {
+   "address": "0xFFFFA16A",
+   "kind": "ram",
+   "name": "misfire_learning_spoiled",
+   "comment": "Bit 0: this learning run is thrown away. (item 323)",
+   "trace": "disassembly/analysis/misfire_learning_trace.txt",
+   "item": 323,
+   "cluster": "misfire_learning",
+   "decoded_name": "misfire_learning_spoiled"
   }
  ]
 }

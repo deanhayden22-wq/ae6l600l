@@ -10633,3 +10633,18 @@ Trace: `disassembly/analysis/misfire_counting_trace.txt`. Emulation: `scripts/tr
 * To watch it live: bytes `0xFFFF9FD1` to `0xFFFF9FD4` are the misfires of cylinders 1 to 4 in the present 200 turns.
 
 Named 12 functions and 10 cells (cluster `misfire_counting`). No lever. Not run: the paths where a misfire code is already stored; not traced: what the snapshot bytes `[AF71]`..`[AFB5]` hold.
+
+---
+
+## 323. Misfires are not counted during any fuel cut, and the monitor learns each cylinder's own crank pattern — **ANSWERS plan row 128; EXTENDS items 131, 294 and 322; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/misfire_learning_trace.txt`. Emulation: `scripts/trace/emu_misfire_learning.py` (9 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Cuts do not look like misfires.** Any fuel cut stops the counting, and it stays off for about 1 s or 255 firings after it, whichever comes first.
+* Counting runs from 550 to 6700 rpm, above a least manifold pressure (about 190 mmHg at 3000 rpm, 380 at 6500) that is worked out from the real timing, so retard is allowed for.
+* Not counted either: fuel below 9.6 l, battery below 8.0 V, fast load, throttle or rpm changes, tank leak test, cold start below −6.67 °C until 21.11 °C.
+* **Cams and injectors:** 78 cells (rpm × load) per cylinder learn the normal crank speed difference; 30 samples per cell and run, then 1/8 steps. A steady change is learned away (inferred).
+* A run with one misfire or one rough pass is thrown away, so a real misfire is not learned as normal.
+* After "clear codes" the tables start again (item 294); until then the check is less exact (inferred).
+
+Named 14 functions and 10 cells (cluster `misfire_learning`). No lever. Not read in detail: `0x07A324`, `0x07B2D2`, `0x07C280`, `0x07BF3C`.
