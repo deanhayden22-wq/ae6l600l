@@ -28417,6 +28417,96 @@
    "item": 238,
    "cluster": "secondary_air_pump",
    "decoded_name": "sai_coolant_at_start"
+  },
+  {
+   "address": "0x005376",
+   "kind": "function",
+   "name": "front_afr_current",
+   "comment": "Sensor volts to current [40E0] every 1 ms: at most 0.00488 V per ms, less the kept zero [2050], then the lag [40E4]. (item 239)",
+   "trace": "disassembly/analysis/front_afr_path_trace.txt",
+   "item": 239,
+   "cluster": "front_afr_path",
+   "decoded_name": "front_afr_current"
+  },
+  {
+   "address": "0x00515C",
+   "kind": "function",
+   "name": "front_afr_zero_learn",
+   "comment": "Kept [2050] := mean of 20 zero readings inside 2.174..2.226 V, lag 0.1. (item 239)",
+   "trace": "disassembly/analysis/front_afr_path_trace.txt",
+   "item": 239,
+   "cluster": "front_afr_path",
+   "decoded_name": "front_afr_zero_learn"
+  },
+  {
+   "address": "0x058944",
+   "kind": "function",
+   "name": "front_afr_lag_share",
+   "comment": "[40E4] := table 0x0AF4C4 by airflow and load: 0.9, down to 0.05 at low airflow and high load. (item 239)",
+   "trace": "disassembly/analysis/front_afr_path_trace.txt",
+   "item": 239,
+   "cluster": "front_afr_path",
+   "decoded_name": "front_afr_lag_share"
+  },
+  {
+   "address": "0x021FE0",
+   "kind": "function",
+   "name": "sai_pressure_rest",
+   "comment": "Kept [2200], [2208] := secondary-air pressure at rest, lagged, pump off. (item 239)",
+   "trace": "disassembly/analysis/front_afr_path_trace.txt",
+   "item": 239,
+   "cluster": "front_afr_path",
+   "decoded_name": "sai_pressure_rest"
+  },
+  {
+   "address": "0x022292",
+   "kind": "function",
+   "name": "sai_pressure_offsets",
+   "comment": "Kept [2210], [2218] := pressure and voltage offsets of the secondary-air pressure sensor. (item 239)",
+   "trace": "disassembly/analysis/front_afr_path_trace.txt",
+   "item": 239,
+   "cluster": "front_afr_path",
+   "decoded_name": "sai_pressure_offsets"
+  },
+  {
+   "address": "0x0224DA",
+   "kind": "function",
+   "name": "sai_pressure_offsets_stopped",
+   "comment": "The same offsets with the engine stopped. (item 239)",
+   "trace": "disassembly/analysis/front_afr_path_trace.txt",
+   "item": 239,
+   "cluster": "front_afr_path",
+   "decoded_name": "sai_pressure_offsets_stopped"
+  },
+  {
+   "address": "0xFFFF40D4",
+   "kind": "ram",
+   "name": "front_afr_volts_limited",
+   "comment": "f32 V: front-sensor voltage after the step limit. (item 239)",
+   "trace": "disassembly/analysis/front_afr_path_trace.txt",
+   "item": 239,
+   "cluster": "front_afr_path",
+   "decoded_name": "front_afr_volts_limited"
+  },
+  {
+   "address": "0xFFFF40E4",
+   "kind": "ram",
+   "name": "front_afr_lag_share_cell",
+   "comment": "f32: share of the new current taken each ms. (item 239)",
+   "trace": "disassembly/analysis/front_afr_path_trace.txt",
+   "item": 239,
+   "cluster": "front_afr_path",
+   "decoded_name": "front_afr_lag_share_cell"
+  },
+  {
+   "address": "0xFFFF2050",
+   "kind": "ram",
+   "name": "front_afr_zero",
+   "comment": "guarded float V (kept): front-sensor zero, 2.174..2.226. (item 239)",
+   "trace": "disassembly/analysis/front_afr_path_trace.txt",
+   "item": 239,
+   "cluster": "front_afr_path",
+   "decoded_name": "front_afr_zero"
   }
  ]
 }

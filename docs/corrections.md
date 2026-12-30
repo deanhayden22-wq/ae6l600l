@@ -9457,3 +9457,18 @@ Named 7 functions and 3 cells (cluster `outside_air_estimate`). Not established:
 * Old labels "fuel_mode_flags" (`[8E46]`) and "knock_level_accum" (`[8E38]`, coolant at the start) were wrong.
 
 Named 9 functions and 2 cells (cluster `secondary_air_pump`). Not established: whether the pump is fitted on this car.
+
+---
+
+## 239. The logged front AFR cannot read richer than 11.15 and cannot change faster than about 11 AFR per second; both limits show in the car's logs — **ANSWERS plan row 44, which named the wrong functions; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/front_afr_path_trace.txt`; `scripts/trace/emu_front_afr_path.py` (7 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **Floor:** the sensor table ends at 11.15 AFR. In 170 log files (some are copies), 22,042 of 25,778 rows at load over 2 (86 %) sit at exactly 11.14. Under boost the log
+  says "11.15 or richer" and nothing more; only a separate wideband can say how rich.
+* **Speed limit:** the driver `0x005376` lets the sensor voltage move 0.00488 V per ms. Between 11.2 and 14.2 that is about 11 AFR per second:
+  14.7 to 11.2 takes 0.32 s to show. The logs' fastest changes sit flat at 10.6. **A short lean spike under boost is shown smaller, or not at all.**
+* Steps to or from exactly 14.70 are a substitute value, not the mixture.
+* `0x021FE0`, `0x022292`, `0x0224DA` and `[6584]`..`[6594]` belong to the secondary-air pressure sensor `[4108]`.
+
+Named 6 functions and 3 cells (cluster `front_afr_path`). Not established: what clears byte `[5C44]` while driving.
