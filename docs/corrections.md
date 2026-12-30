@@ -11341,3 +11341,17 @@ Trace: `disassembly/analysis/passed_test_report_trace.txt`. Emulation: `scripts/
 * `0x0A50A0` and `0x0A5D40` are the same for SSM setting 0x0E8 = 0xA5.
 
 Named 15 functions and 2 cells (cluster `passed_test_report`). Not established: what makes the lamp blink slowly instead of staying on.
+
+---
+
+## 375. An ordinary OBD app gets 42 live values, six per request, at most 15 fresh ones a second; no knock, boost target, wastegate or cam values — **ANSWERS plan row 184; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/scan_tool_live_data_trace.txt`. Emulation: `scripts/trace/emu_scan_tool_live_data.py` (6 checks, all PASS), id list on stock, 20.19c and 20.19e.
+
+* **42 values are announced and answered.** Two more (ids 53 and 56) sit in the table but are never answered. The tune changed nothing here.
+* **Six ids per request at most.** Seven get no answer at all, and no error message. An app that "sees nothing" may just ask for too many.
+* **Fresh values every 64 ms**, in coarse steps. For tuning keep using the SSM logger: it reads the cells themselves.
+* **Not in OBD:** FBKC, FLKC, IAM, boost target, wastegate duty, cam angles. Manifold pressure stops at 36.98 psi absolute (item 371).
+* **Freeze frame (service 02)** answers only while a code is stored. "Clear codes" empties it.
+
+Named 17 functions and 3 cells (cluster `scan_tool_live_data`). No lever. Nothing here needs a log.

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 15:31",
+ "generated": "2026-12-30 15:33",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 349
+  "disassembly_corpus_files": 350
  },
  "taxonomy": [
   {
@@ -57458,7 +57458,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "18 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/code_healing_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt ..."
+     "detail": "19 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/code_healing_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -102937,6 +102937,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_live_data_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103155,6 +103159,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_live_data_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103171,7 +103179,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/maps/gbr_registry.txt"
+     "detail": "3 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/scan_tool_live_data_trace.txt, disassembly/maps/gbr_registry.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103188,7 +103196,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/flags_415C_36BE_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/scan_tool_live_data_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103205,7 +103213,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/flags_415C_36BE_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/scan_tool_live_data_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103253,6 +103261,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_live_data_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103300,6 +103312,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_live_data_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103313,6 +103329,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x5"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_live_data_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

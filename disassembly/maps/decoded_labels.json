@@ -51967,6 +51967,206 @@
    "item": 374,
    "cluster": "passed_test_report",
    "decoded_name": "engine_lamp_pattern_now"
+  },
+  {
+   "address": "0x0989A4",
+   "kind": "function",
+   "name": "obd_service_01",
+   "comment": "Live values: checks the request, then a list reply (0x09852A) or a value reply (0x098A32); no reply when refused. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_service_01"
+  },
+  {
+   "address": "0x098BC4",
+   "kind": "function",
+   "name": "obd_service_02",
+   "comment": "Frozen values of the stored code; each id is followed by a frame number, which must be 0. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_service_02"
+  },
+  {
+   "address": "0x098728",
+   "kind": "function",
+   "name": "obd_request_check",
+   "comment": "Reads up to r7 bytes of ids. Refuses: no id, too many, \"list\" ids mixed with value ids, more than one id for services 06, 08, 09, an odd count for 02. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_request_check"
+  },
+  {
+   "address": "0x0988B0",
+   "kind": "function",
+   "name": "obd_request_same_kind",
+   "comment": "1 = refused: ids are not all of the first one's kind, or a frame number is not 0. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_request_same_kind"
+  },
+  {
+   "address": "0x098498",
+   "kind": "function",
+   "name": "obd_id_supported",
+   "comment": "Looks the id up in the list of announced ids; 0 = announced. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_id_supported"
+  },
+  {
+   "address": "0x09886C",
+   "kind": "function",
+   "name": "obd_mask_bit_test",
+   "comment": "0 when the bit of id r4 is set in mask byte r5. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_mask_bit_test"
+  },
+  {
+   "address": "0x09852A",
+   "kind": "function",
+   "name": "obd_list_reply",
+   "comment": "Ids 00, 20, 40, 60: four mask bytes each. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_list_reply"
+  },
+  {
+   "address": "0x098A32",
+   "kind": "function",
+   "name": "obd_live_value_reply",
+   "comment": "For each id: announced, then found in table 0x09B99C, then up to four bytes. Unknown ids are left out. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_live_value_reply"
+  },
+  {
+   "address": "0x098B34",
+   "kind": "function",
+   "name": "obd_live_byte_add",
+   "comment": "Adds one byte unless the pointer is the unused one. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_live_byte_add"
+  },
+  {
+   "address": "0x098B4E",
+   "kind": "function",
+   "name": "obd_service_01_finish",
+   "comment": "Hands the reply over, or marks \"no reply\". (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_service_01_finish"
+  },
+  {
+   "address": "0x098C54",
+   "kind": "function",
+   "name": "obd_frozen_value_reply",
+   "comment": "The same from 0x09BD88; without a stored snapshot only id 02 is answered. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_frozen_value_reply"
+  },
+  {
+   "address": "0x098D8E",
+   "kind": "function",
+   "name": "obd_frozen_byte_add",
+   "comment": "The same as 0x098B34. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_frozen_byte_add"
+  },
+  {
+   "address": "0x098DA8",
+   "kind": "function",
+   "name": "obd_service_02_finish",
+   "comment": "The same as 0x098B4E. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_service_02_finish"
+  },
+  {
+   "address": "0x098E24",
+   "kind": "function",
+   "name": "obd_frozen_words_copy",
+   "comment": "Eight u16 values of the snapshot to [AFEC]..[AFFA]. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_frozen_words_copy"
+  },
+  {
+   "address": "0x098828",
+   "kind": "function",
+   "name": "obd_request_time_mark",
+   "comment": "[B024] := free timer 0xFFFFF430. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_request_time_mark"
+  },
+  {
+   "address": "0x0987B6",
+   "kind": "function",
+   "name": "obd_reply_step_1ms",
+   "comment": "1 ms: sends the waiting reply once 4000 timer counts have passed since the request. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_reply_step_1ms"
+  },
+  {
+   "address": "0x09895A",
+   "kind": "function",
+   "name": "obd_request_posted",
+   "comment": "Keeps the message data and posts event 2. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_request_posted"
+  },
+  {
+   "address": "0xFFFFB024",
+   "kind": "ram",
+   "name": "obd_request_time",
+   "comment": "u32: timer value when the request came in. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_request_time"
+  },
+  {
+   "address": "0xFFFFB054",
+   "kind": "ram",
+   "name": "obd_service_01_reply",
+   "comment": "Reply length u16, then the ids asked for. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_service_01_reply"
+  },
+  {
+   "address": "0xFFFFB064",
+   "kind": "ram",
+   "name": "obd_service_02_reply",
+   "comment": "The same for service 02. (item 375)",
+   "trace": "disassembly/analysis/scan_tool_live_data_trace.txt",
+   "item": 375,
+   "cluster": "scan_tool_live_data",
+   "decoded_name": "obd_service_02_reply"
   }
  ]
 }

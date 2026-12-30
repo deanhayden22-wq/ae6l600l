@@ -1034,8 +1034,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         n += drop(0xFFFFAF3EL, "gbr_diag_AF3E");
+        n += drop(0xFFFFB024L, "gbr_stk_B024");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 971 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 972 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
