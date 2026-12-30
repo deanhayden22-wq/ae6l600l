@@ -317,10 +317,14 @@ search and has nothing to do with fuel.
 
 ## 6. Adjacent, not part of the rescale
 
-- **Fuel Pump Duty High (Running)** @ `0x4BBAC` = **66.7%** (Low/Idle `0x4BBB0`
-  = 33.3%, Prime/Cranking `0x4BBA0` = 100%). Not injector-scaled, but bigger
-  injectors at high IDC raise rail demand. Worth a look if the new setup targets
-  meaningfully more fuel flow than the current ~100% IDC ceiling at ~17 psi.
+- **Fuel pump flow estimate** @ `0x0D6028` = **9.42 cc/s (565 cc/min)**, f32, no
+  definition (corrections item 324). The ECU picks the pump step (33.3 / 66.7 /
+  100 %) from injector time × rpm × this number, so it does **not** follow
+  "Injector Flow Scaling". Left alone with 1000 cc/min injectors, the steps come
+  at about 1.8 times the real fuel flow. From about 7.6 psi of boost the pump is
+  at 100 % at any flow, so full load is not affected; `new_cc / 60` cc/s would
+  keep the steps where they are now (arithmetic, not tried on the car).
+  Whether 66.7 % is short below 7.6 psi, the ROM cannot say.
 - **Per-injector trim data** — see the open question in §3.
 - **Nothing in the MAF, AFR, boost or timing layers changes.** If the rescale is
   right, logged AFR before and after should be indistinguishable. That is the

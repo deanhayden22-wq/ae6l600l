@@ -10648,3 +10648,18 @@ Trace: `disassembly/analysis/misfire_learning_trace.txt`. Emulation: `scripts/tr
 * After "clear codes" the tables start again (item 294); until then the check is less exact (inferred).
 
 Named 14 functions and 10 cells (cluster `misfire_learning`). No lever. Not read in detail: `0x07A324`, `0x07B2D2`, `0x07C280`, `0x07BF3C`.
+
+---
+
+## 324. The fuel pump is at 100 % from about 7.6 psi of boost at any flow; its flow estimate has its own injector size — **ANSWERS plan row 129; ADDS to docs/injector-rescale.md; CORRECTS fuel_pump_analysis.txt; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/fuel_pump_control_trace.txt`. Emulation: `scripts/trace/emu_fuel_pump.py` (10 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **100 % for 30 s after the start**, and whenever the battery is at 8.0 V or less.
+* **Then by fuel flow and manifold pressure.** 100 % starts at 24 l/h at 300 mmHg below atmosphere, 14 l/h at atmosphere, and at any flow from about 394 mmHg (7.6 psi) of boost. 33 % is only idle and light cruise.
+* **The tune never leaves the pump on a low step under boost.** The definition name "High (Running)" for 66.7 % is the middle step.
+* **For the injector swap:** the flow estimate uses its own constant, f32 `0x0D6028` = 9.42 cc/s (565 cc/min), which no definition and no list named. Left alone with 1000 cc/min injectors, the steps come at 1.8 times the real flow below 7.6 psi; above it nothing changes. Whether that matters, the ROM cannot say.
+* Off at key-off or after 1 s without crank pulses. The pump unit's fault line (byte `[65D2]`, the pin P0230 checks; inferred) makes the ECU stop the pump for 48 ms, up to five times.
+* The hot-idle-with-A/C rule needs a start coolant of 200 °C: dead.
+
+Named 8 functions and 9 cells (cluster `fuel_pump_control`). To watch it: f32 `0xFFFF8354` (duty) and f32 `0xFFFF8360` (l/h). Not established: what else uses the count of step-ups `[3164]`.

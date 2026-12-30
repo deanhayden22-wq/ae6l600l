@@ -1,3 +1,7 @@
+CORRECTED 2026-12-30: superseded by fuel_pump_control_trace.txt (corrections item 324).  Wrong below:
+[4130] is battery voltage (not the ignition switch), [6210] is manifold pressure over atmosphere, 0x0AE774 is a
+2-D float table, 66.7 % is the MIDDLE step, and the step is chosen from fuel flow and pressure in 0x04BDAA.
+
 ================================================================================
 FUEL PUMP CONTROL — ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

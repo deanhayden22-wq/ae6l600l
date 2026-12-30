@@ -39317,6 +39317,176 @@
    "item": 323,
    "cluster": "misfire_learning",
    "decoded_name": "misfire_learning_spoiled"
+  },
+  {
+   "address": "0x04B970",
+   "kind": "function",
+   "name": "fuel_pump_start_value",
+   "comment": "At start-up: duty output 100 %, counters [8364] and [836E] full, first table value to [8360]. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_start_value"
+  },
+  {
+   "address": "0x04B9A2",
+   "kind": "function",
+   "name": "fuel_pump_duty_out",
+   "comment": "16 ms: step bytes [8368],[8369] -> duty 33.3 / 66.7 / 100 / 0 % in [8354] and to the output 0xFFFFF594; 0 while [836A] = 1. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_duty_out"
+  },
+  {
+   "address": "0x04BA1A",
+   "kind": "function",
+   "name": "fuel_pump_step_select",
+   "comment": "32 ms: off at key-off or 1 s without crank pulses; 100 % at 8.0 V or less, for 30 s after start or on [836C]; otherwise by flow (0x04BDAA). Also the scan-tool pump tests. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_step_select"
+  },
+  {
+   "address": "0x04BC20",
+   "kind": "function",
+   "name": "fuel_pump_crank_seen",
+   "comment": "Crank task: clears [8373] (time without crank pulses). (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_crank_seen"
+  },
+  {
+   "address": "0x04BC28",
+   "kind": "function",
+   "name": "fuel_pump_unit_retry",
+   "comment": "16 ms: while input [65D2] = 1 with the engine running, stops the pump for 3 passes, every 11 passes, 5 times at most. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_unit_retry"
+  },
+  {
+   "address": "0x04BCEC",
+   "kind": "function",
+   "name": "fuel_pump_hot_idle_full",
+   "comment": "[836C] := 1 for hot idle with A/C after 3 minutes standing. Never true: needs start coolant >= 200 C. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_hot_idle_full"
+  },
+  {
+   "address": "0x04BD7A",
+   "kind": "function",
+   "name": "fuel_pump_standing_time",
+   "comment": "1024 ms: [8370] counts the seconds standing after a drive. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_standing_time"
+  },
+  {
+   "address": "0x04BDAA",
+   "kind": "function",
+   "name": "fuel_pump_step_by_flow",
+   "comment": "Fuel flow in l/h from injector time, rpm and a fixed 9.42 cc/s; two tables over manifold pressure give the flow for 67 and 100 %. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_step_by_flow"
+  },
+  {
+   "address": "0xFFFF8354",
+   "kind": "ram",
+   "name": "fuel_pump_duty_pct",
+   "comment": "f32: fuel pump duty in %. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_duty_pct"
+  },
+  {
+   "address": "0xFFFF8360",
+   "kind": "ram",
+   "name": "fuel_pump_flow_lph",
+   "comment": "f32 l/h: smoothed fuel flow estimate. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_flow_lph"
+  },
+  {
+   "address": "0xFFFF8368",
+   "kind": "ram",
+   "name": "fuel_pump_step_a",
+   "comment": "Step byte a: (a,b) = 1,0 33 %; 0,1 67 %; 1,1 100 %; 0,0 off. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_step_a"
+  },
+  {
+   "address": "0xFFFF8369",
+   "kind": "ram",
+   "name": "fuel_pump_step_b",
+   "comment": "Step byte b. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_step_b"
+  },
+  {
+   "address": "0xFFFF836A",
+   "kind": "ram",
+   "name": "fuel_pump_short_stop",
+   "comment": "1 = pump off for a short restart try. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_short_stop"
+  },
+  {
+   "address": "0xFFFF836C",
+   "kind": "ram",
+   "name": "fuel_pump_hot_idle",
+   "comment": "1 = 100 % for hot idle with A/C (never). (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_hot_idle"
+  },
+  {
+   "address": "0xFFFF8373",
+   "kind": "ram",
+   "name": "fuel_pump_no_crank_time",
+   "comment": "32 ms passes without a crank pulse. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_no_crank_time"
+  },
+  {
+   "address": "0xFFFF8367",
+   "kind": "ram",
+   "name": "fuel_pump_retry_count",
+   "comment": "Restart tries, 5 at most. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_retry_count"
+  },
+  {
+   "address": "0xFFFF65D2",
+   "kind": "ram",
+   "name": "fuel_pump_unit_fault_in",
+   "comment": "1 = port F bit 8 low, the pin P0230 checks. (item 324)",
+   "trace": "disassembly/analysis/fuel_pump_control_trace.txt",
+   "item": 324,
+   "cluster": "fuel_pump_control",
+   "decoded_name": "fuel_pump_unit_fault_in"
   }
  ]
 }

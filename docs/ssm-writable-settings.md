@@ -165,7 +165,7 @@ The switches split into two families:
 
 | Setting # | Byte, bit | What it does | Evidence |
 |---|---|---|---|
-| 0x089 | 8F1D b7 | Fuel pump duty self-test: 0 → 33 → 100 % in 47-tick steps (0x04BACA, counter 0xFFFF836E; duty map 0x04B9A2; output to peripheral 0xFFFFF594 at 0x0080EA). Default on. | OBSERVED (duty path); "fuel pump" INFERRED |
+| 0x089 | 8F1D b7 | Fuel pump duty self-test: 0 → 33 → 100 % in 47-tick steps (0x04BACA, counter 0xFFFF8372; duty map 0x04B9A2; output to peripheral 0xFFFFF594 at 0x0080EA). Default on. | OBSERVED (duty path); "fuel pump" INFERRED |
 | 0x089 | 8F1D b6 | Toggles a 0/1 duty output (0xFFFF69F0 → timer duty 0xFFFF4420) every 46 ticks (0x027426). Default on. | OBSERVED; actuator UNKNOWN |
 | 0x089 | 8F1D b5 | Steps a 3-level output 0xFFFF8E06 (0/1/2) every 46 ticks (0x058B8C). Default on. | OBSERVED; radiator fan INFERRED (pin not traced) |
 | 0x089 | 8F1D b4 | Toggles port 0xFFFFF75E bit 6 every 31 ticks (0x011F74 → port helper 0x00E6E4). Normally on with the A/C request (0xFFFF5BE3) above 725 rpm. Default on. | OBSERVED; A/C compressor relay INFERRED |
