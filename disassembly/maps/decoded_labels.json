@@ -32127,6 +32127,46 @@
    "item": 287,
    "cluster": "cruise_off_reasons",
    "decoded_name": "cruise_main_refused_reasons"
+  },
+  {
+   "address": "0x06C2A8",
+   "kind": "function",
+   "name": "dtc_P0134_front_o2_cold",
+   "comment": "Front sensor over 500 ohm with heater duty at 70 or more, about 41 s. (item 288)",
+   "trace": "disassembly/analysis/sensor_check_leftovers_trace.txt",
+   "item": 288,
+   "cluster": "sensor_check_leftovers",
+   "decoded_name": "dtc_P0134_front_o2_cold"
+  },
+  {
+   "address": "0x06CAFE",
+   "kind": "function",
+   "name": "dtc_P2257_check",
+   "comment": "[97F5] = 2 or 3 with port 0xFFFFF754 bit 4 clear for 21 passes of 8 ms. (item 288)",
+   "trace": "disassembly/analysis/sensor_check_leftovers_trace.txt",
+   "item": 288,
+   "cluster": "sensor_check_leftovers",
+   "decoded_name": "dtc_P2257_check"
+  },
+  {
+   "address": "0x06F6E2",
+   "kind": "function",
+   "name": "dtc_P1449_tank_pressure_jump",
+   "comment": "Tank pressure jump over a speed table (5.9..11.6) for 2 passes of 512 ms. (item 288)",
+   "trace": "disassembly/analysis/sensor_check_leftovers_trace.txt",
+   "item": 288,
+   "cluster": "sensor_check_leftovers",
+   "decoded_name": "dtc_P1449_tank_pressure_jump"
+  },
+  {
+   "address": "0x06FA10",
+   "kind": "function",
+   "name": "dtc_P0451_compare",
+   "comment": "Tank pressure 49 or more from the reference [96F0] = bad; code off in the tune. (item 288)",
+   "trace": "disassembly/analysis/sensor_check_leftovers_trace.txt",
+   "item": 288,
+   "cluster": "sensor_check_leftovers",
+   "decoded_name": "dtc_P0451_compare"
   }
  ]
 }

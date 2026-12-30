@@ -10134,3 +10134,16 @@ Named 6 functions (cluster `small_flags`). Nothing here needs a log.
 
 Named 7 functions and 3 cells (cluster `cruise_off_reasons`). Only if cruise control misbehaves: read bytes `0xFFFF61CC`..`0xFFFF61D0` and `0xFFFF20DA` before switching off.
 Not established: what sets `[6167]` and `[6168]`.
+
+---
+
+## 288. Four more checks named: P0134, P2257, P1449 and P0451; none sets fuel, timing or throttle itself — **ANSWERS plan row 93; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/sensor_check_leftovers_trace.txt`; `scripts/trace/emu_sensor_check_leftovers.py` (6 checks PASS). Code and limits same in stock, 20.19c and 20.19e.
+
+* **P0134** (`0x06C2A8`): front oxygen sensor still above 500 ohm after about 41 s with the heater at 70 or more.
+* **P2257** (`0x06CAFE`): air-pump control state wrong for 0.17 s.
+* **P1449** (`0x06F6E2`): tank pressure jumps by 5.9 to 11.6 mmHg, by speed.
+* **P0451** (`0x06FA10`): tank pressure 49 mmHg from its reference. **Switched off in 20.19c and 20.19e** (byte `0x09A80C`), on in stock.
+
+Named 4 functions (cluster `sensor_check_leftovers`). Nothing here needs a log. Not established: what writes `[97F5]`; what the ECU does after each code.
