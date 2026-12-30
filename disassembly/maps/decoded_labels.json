@@ -61262,10 +61262,10 @@
    "address": "0x04346E",
    "kind": "function",
    "name": "low_pulse_timing_count_80EC",
-   "comment": "Count [80EC] from record 0x0AE000 (all 0), or down by 1. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
+   "comment": "Count [80EC] from table 0x0D39A8; never read: needs speed < 0x0D2D24 = 0 and rpm in an empty window. (item 417)",
+   "trace": "disassembly/analysis/tables_without_effect_trace.txt",
+   "item": 417,
+   "cluster": "tables_without_effect",
    "decoded_name": "low_pulse_timing_count_80EC"
   },
   {
@@ -63007,6 +63007,16 @@
    "item": 416,
    "cluster": "injector_swap_sweep",
    "decoded_name": "rear_test_flow_axis"
+  },
+  {
+   "address": "0x0D64CC",
+   "kind": "rom",
+   "name": "idle_target_b_coolant_min",
+   "comment": "f32 119.0: coolant from which a start uses Idle Speed Target B. (item 417)",
+   "trace": "disassembly/analysis/tables_without_effect_trace.txt",
+   "item": 417,
+   "cluster": "tables_without_effect",
+   "decoded_name": "idle_target_b_coolant_min"
   }
  ]
 }

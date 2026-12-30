@@ -11915,3 +11915,15 @@ Trace: `disassembly/analysis/injector_swap_sweep_trace.txt` (a table of every re
 * **Not established:** anything about the new injectors themselves (dead time, shortest pulse, small-pulse behaviour); nothing was tried on the car.
 
 Named 3 functions and 3 cells (cluster `injector_swap_sweep`).
+
+---
+
+## 417. 42 of the tables ECUFlash shows do nothing in the current tune; `docs/tables-without-effect.md` lists them — **ANSWERS plan row 227; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/tables_without_effect_trace.txt`. Emulation: `scripts/trace/emu_tables_without_effect.py` (16 checks, all PASS): each reader as the car has it, then with the switch flipped.
+
+* **New in the list:** the seven "CL Delay ..." limits and the five "CL to OL Transition ..." numbers. "CL to OL Delay" is 0 in the tune, and these only shorten that delay or count towards it. They matter again if the delay is raised.
+* **New:** "Idle Speed Target B" is only used when the coolant is 119 C or more at the start. "Speed Limiting (Throttle) SI-DRIVE Intelligent" is never read.
+* **Edits in 20.19c that do nothing:** 5th gear in "Timing Compensation Per Gear", its two activation tables, and the changed "CL Delay" limits.
+* **Known before, now in one place:** tip-in A set, three open loop maps, closed loop target B, cranking D to F, idle stability A, the two unused SI-DRIVE torque maps and Limit B.
+* **Not established:** that every other table has an effect on the engine. A table missing from the list was only not shown to be without effect.
