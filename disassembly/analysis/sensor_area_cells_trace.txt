@@ -1,0 +1,145 @@
+====================================================================================================================
+54 SENSOR AREA CELLS NAMED; "ect_input_float" AND "ratio_0to1_69F0" ARE THE FUEL TANK VAPOUR VALVE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 35 row 231, corrections item 421)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_sensor_area_cells.py (all PASS); fn_dump listings.
+Builds on      : items 120, 121, 137, 249, 260, 265 and 332.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 231): what do the cells 0xFFFF6130 to 0xFFFF6BDC hold?
+
+  Wrong names that could mislead:
+     [69FC] "ect_input_float"          = wanted fuel tank vapour flow, share of the airflow
+     [69F0] "ratio_0to1_69F0"          = vapour valve opening
+     [65F1] "transient_enable_gate"    = 30-degree step inside the half turn, 0 to 5 [S5]
+     [65A2] "engine_state_var_A"       = a pin of the second chip
+     [61F4] "engine_mode_bits"         = option byte from ROM, 0 in this tune [S6]
+     [6134] [6138] [613C] "adc_conditioning_ws" = cruise set speed limits and steps [S1, S2]
+     [6155] "adc_channel_status"       = cruise control asks for torque
+     [6490] "sensor_dispatch_workspace" = smoothed pedal sensors
+  The main cells (pressure, rpm, load, speed, pedal, plate, coolant, air) were named right; they now carry a checked record.
+
+  NOT NAMED: [69AC].  It belongs to the anti-theft sum and is left alone on purpose.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x01A694 ====
+CONTRACT   [6134] = 37, [6138] = 144 km/h: lowest and highest cruise set speed.
+LISTING
+; function 0x01A694..0x01A6B8  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+01A694: D234  mov.l @(0x01A768),r2          ; = 0xFFFF5F00 RAM
+01A696: 6020  mov.b @r2,r0
+01A698: 8801  cmp/eq #1,r0
+01A69A: 8B04  bf 0x01A6A6
+01A69C: D237  mov.l @(0x01A77C),r2          ; = 0x000C2354 CAL
+01A69E: F928  fmov.s @r2,fr9
+01A6A0: D237  mov.l @(0x01A780),r2          ; = 0x000C235C CAL
+01A6A2: A004  bra 0x01A6AE
+01A6A4: F628  fmov.s @r2,fr6
+01A6A6: D237  mov.l @(0x01A784),r2          ; = 0x000C2350 CAL
+01A6A8: F928  fmov.s @r2,fr9
+01A6AA: D237  mov.l @(0x01A788),r2          ; = 0x000C2358 CAL
+01A6AC: F628  fmov.s @r2,fr6
+01A6AE: D237  mov.l @(0x01A78C),r2          ; = 0xFFFF6138 RAM
+01A6B0: E0FC  mov #-4,r0
+01A6B2: F297  fmov.s fr9,@(r0,r2)
+01A6B4: 000B  rts
+01A6B6: F26A  fmov.s fr6,@r2
+;   pool 0x01A768: .long 0xFFFF5F00  RAM
+;   pool 0x01A77C: .long 0x000C2354  CAL
+;   pool 0x01A780: .long 0x000C235C  CAL
+;   pool 0x01A784: .long 0x000C2350  CAL
+;   pool 0x01A788: .long 0x000C2358  CAL
+;   pool 0x01A78C: .long 0xFFFF6138  RAM
+
+==== 0x01A946 ====
+CONTRACT   [613C] = 6.8, [6140] = [6144] = 1.6 km/h: set speed steps.
+LISTING
+; function 0x01A946..0x01A96E  20 instructions  rom AE5L600L 20g rev 20.19c.bin
+01A946: D229  mov.l @(0x01A9EC),r2          ; = 0xFFFF5F00 RAM
+01A948: 6020  mov.b @r2,r0
+01A94A: 8801  cmp/eq #1,r0
+01A94C: 8B02  bf 0x01A954
+01A94E: D234  mov.l @(0x01AA20),r2          ; = 0x000C237C CAL
+01A950: A002  bra 0x01A958
+01A952: F628  fmov.s @r2,fr6
+01A954: D233  mov.l @(0x01AA24),r2          ; = 0x000C2378 CAL
+01A956: F628  fmov.s @r2,fr6
+01A958: D233  mov.l @(0x01AA28),r2          ; = 0x000C2380 CAL
+01A95A: F928  fmov.s @r2,fr9
+01A95C: D233  mov.l @(0x01AA2C),r2          ; = 0x000C2384 CAL
+01A95E: F828  fmov.s @r2,fr8
+01A960: D233  mov.l @(0x01AA30),r2          ; = 0xFFFF6144 RAM
+01A962: E0F8  mov #-8,r0
+01A964: F267  fmov.s fr6,@(r0,r2)
+01A966: E0FC  mov #-4,r0
+01A968: F297  fmov.s fr9,@(r0,r2)
+01A96A: 000B  rts
+01A96C: F28A  fmov.s fr8,@r2
+;   pool 0x01A9EC: .long 0xFFFF5F00  RAM
+;   pool 0x01AA20: .long 0x000C237C  CAL
+;   pool 0x01AA24: .long 0x000C2378  CAL
+;   pool 0x01AA28: .long 0x000C2380  CAL
+;   pool 0x01AA2C: .long 0x000C2384  CAL
+;   pool 0x01AA30: .long 0xFFFF6144  RAM
+
+==== 0x021EF6 ====
+CONTRACT   Slow value [655C] of the air pump pressure, its highest [658C] and lowest [6590].
+LISTING
+; function 0x021EF6..0x021F34  31 instructions  rom AE5L600L 20g rev 20.19c.bin
+021EF6: 2FE6  mov.l r14,@-r15
+021EF8: 4F22  sts.l pr,@-r15
+021EFA: D260  mov.l @(0x02207C),r2          ; = 0xFFFF4108 RAM
+021EFC: F428  fmov.s @r2,fr4
+021EFE: D26B  mov.l @(0x0220AC),r2          ; = 0x000BEA40 ROM
+021F00: C763  mova @(0x022090),r0           ; -> 0x022090: long 0x3C4E4000 f32 0.0125885
+021F02: F708  fmov.s @r0,fr7
+021F04: D66A  mov.l @(0x0220B0),r6          ; = 0x000C31B8 CAL
+021F06: F668  fmov.s @r6,fr6
+021F08: DE6A  mov.l @(0x0220B4),r14         ; = 0xFFFF6590 RAM
+021F0A: E0CC  mov #-52,r0
+021F0C: 420B  jsr @r2                       ; -> 0x0BEA40
+021F0E: F5E6  fmov.s @(r0,r14),fr5
+021F10: E0CC  mov #-52,r0
+021F12: FE07  fmov.s fr0,@(r0,r14)
+021F14: D268  mov.l @(0x0220B8),r2          ; = 0x000BE960 ROM
+021F16: F5E6  fmov.s @(r0,r14),fr5
+021F18: E0FC  mov #-4,r0
+021F1A: 420B  jsr @r2                       ; -> 0x0BE960
+021F1C: F4E6  fmov.s @(r0,r14),fr4
+021F1E: E0FC  mov #-4,r0
+021F20: FE07  fmov.s fr0,@(r0,r14)
+021F22: D266  mov.l @(0x0220BC),r2          ; = 0x000BE970 ROM
+021F24: E0CC  mov #-52,r0
+021F26: F5E6  fmov.s @(r0,r14),fr5
+021F28: 420B  jsr @r2                       ; -> 0x0BE970
+021F2A: F4E8  fmov.s @r14,fr4
+021F2C: FE0A  fmov.s fr0,@r14
+021F2E: 4F26  lds.l @r15+,pr
+021F30: 000B  rts
+021F32: 6EF6  mov.l @r15+,r14
+;   pool 0x02207C: .long 0xFFFF4108  RAM
+;   pool 0x0220AC: .long 0x000BEA40  ROM
+;   pool 0x0220B0: .long 0x000C31B8  CAL
+;   pool 0x0220B4: .long 0xFFFF6590  RAM
+;   pool 0x0220B8: .long 0x000BE960  ROM
+;   pool 0x0220BC: .long 0x000BE970  ROM
+
+==== 0x01CF0C ====
+CONTRACT   [61F4] = ROM byte 0x0C303A = 0 in all bins read: every option bit is off.
+LISTING
+; function 0x01CF0C..0x01CF16  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+01CF0C: D61A  mov.l @(0x01CF78),r6          ; = 0x000C303A CAL
+01CF0E: D51B  mov.l @(0x01CF7C),r5          ; = 0xFFFF61F4 RAM
+01CF10: 6260  mov.b @r6,r2
+01CF12: 000B  rts
+01CF14: 2520  mov.b r2,@r5
+;   pool 0x01CF78: .long 0x000C303A  CAL
+;   pool 0x01CF7C: .long 0xFFFF61F4  RAM

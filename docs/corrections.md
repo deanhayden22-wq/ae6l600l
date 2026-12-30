@@ -11965,3 +11965,14 @@ Trace: `disassembly/analysis/network_input_cells_trace.txt`. Emulation: `scripts
 * **Brake-press count for the A/C** is switched off by a speed limit of 0 km/h.
 * **No tuning use:** the cells here that touch throttle or fuel stay 0 on this car. Nothing here needs a log.
 * **Inferred, not proven:** that `[5F5C]` (frame 0x501) is a torque number; only its use by the idle air floor points to that. Which unit sends each frame is not in this ROM.
+
+---
+
+## 421. 54 sensor area cells named; "ect_input_float" is the fuel tank vapour flow and "transient_enable_gate" is a crank step number — **ANSWERS plan row 231; BUILDS ON items 137, 260 and 332; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/sensor_area_cells_trace.txt`. Emulation: `scripts/trace/emu_sensor_area_cells.py` (6 checks, all PASS). Most names come from earlier items; the six checks cover the cells that had no trace of their own.
+
+* **Wrong names, now fixed:** `[69FC]` and `[69F0]` (vapour valve, not temperatures), `[65F1]` (30-degree step 0 to 5, not a transient gate), `[65A2]` (a pin of the second chip), `[61F4]` (option byte `0x0C303A`, 0), `[6134]`..`[613C]` (cruise set speed 37 to 144 km/h and its steps), `[6155]` (cruise asks for torque), `[6490]` (pedal sensors).
+* **Right all along:** pressure, rpm, load, speed, pedal, plate, coolant and intake air. They now have a checked record.
+* **Older notes** that read `[69FC]` or `[69F0]` as coolant or intake air temperature are wrong; `CLAUDE.md` already withdrew `[69F0]`.
+* **Not named on purpose:** `[69AC]`, part of the anti-theft sum.

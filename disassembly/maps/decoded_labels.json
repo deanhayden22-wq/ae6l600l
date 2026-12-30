@@ -4199,22 +4199,22 @@
   {
    "address": "0x01A694",
    "kind": "function",
-   "name": "hold_ctl_setpoint_bounds_load",
-   "comment": "[6134] = 37.0, [6138] = 144.0 every pass (byte [5F00] == 1 selects a second pair of cells holding the same numbers).",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_setpoint_bounds_load"
+   "name": "cruise_speed_limits_load",
+   "comment": "[6134] = 37, [6138] = 144 km/h: lowest and highest cruise set speed. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "cruise_speed_limits_load"
   },
   {
    "address": "0x01A946",
    "kind": "function",
-   "name": "hold_ctl_setpoint_steps_load",
-   "comment": "[613C] = 6.8, [6140] = 1.6, [6144] = 1.6 every pass.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_setpoint_steps_load"
+   "name": "cruise_speed_steps_load",
+   "comment": "[613C] = 6.8, [6140] = [6144] = 1.6 km/h: set speed steps. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "cruise_speed_steps_load"
   },
   {
    "address": "0x01AF24",
@@ -31722,10 +31722,10 @@
    "address": "0x01CF0C",
    "kind": "function",
    "name": "option_byte_61F4_load",
-   "comment": "[61F4] = ROM byte 0x0C303A (0 in the known bins). (item 282)",
-   "trace": "disassembly/analysis/start_and_sensor_leftovers_trace.txt",
-   "item": 282,
-   "cluster": "start_and_sensor_leftovers",
+   "comment": "[61F4] = ROM byte 0x0C303A = 0 in all bins read: every option bit is off. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
    "decoded_name": "option_byte_61F4_load"
   },
   {
@@ -35452,10 +35452,10 @@
    "address": "0x021EF6",
    "kind": "function",
    "name": "sai_pressure_low_high",
-   "comment": "Smooths [4108] and keeps its highest [658C] and lowest [6590]. (item 307)",
-   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
-   "item": 307,
-   "cluster": "small_leftovers_020000",
+   "comment": "Slow value [655C] of the air pump pressure, its highest [658C] and lowest [6590]. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
    "decoded_name": "sai_pressure_low_high"
   },
   {
@@ -63687,6 +63687,586 @@
    "item": 420,
    "cluster": "network_input_cells",
    "decoded_name": "cruise_speed"
+  },
+  {
+   "address": "0xFFFF6130",
+   "kind": "ram",
+   "name": "cruise_set_minus_speed",
+   "comment": "f32 set speed minus speed, km/h. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "cruise_set_minus_speed"
+  },
+  {
+   "address": "0xFFFF6134",
+   "kind": "ram",
+   "name": "cruise_set_speed_lowest",
+   "comment": "f32 37 km/h. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "cruise_set_speed_lowest"
+  },
+  {
+   "address": "0xFFFF6138",
+   "kind": "ram",
+   "name": "cruise_set_speed_highest",
+   "comment": "f32 144 km/h. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "cruise_set_speed_highest"
+  },
+  {
+   "address": "0xFFFF613C",
+   "kind": "ram",
+   "name": "cruise_set_speed_step",
+   "comment": "f32 6.8 km/h; [6140] and [6144] 1.6 km/h. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "cruise_set_speed_step"
+  },
+  {
+   "address": "0xFFFF6150",
+   "kind": "ram",
+   "name": "cruise_stuck_button_passes",
+   "comment": "u16 passes a cruise button has been held. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "cruise_stuck_button_passes"
+  },
+  {
+   "address": "0xFFFF6155",
+   "kind": "ram",
+   "name": "cruise_torque_request_on",
+   "comment": "u8 1 = cruise control asks for torque ([60AC]). (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "cruise_torque_request_on"
+  },
+  {
+   "address": "0xFFFF6158",
+   "kind": "ram",
+   "name": "cruise_button_down_held",
+   "comment": "u8 1 = a cruise button is held to change the set speed. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "cruise_button_down_held"
+  },
+  {
+   "address": "0xFFFF61F4",
+   "kind": "ram",
+   "name": "option_byte_61F4",
+   "comment": "u8 copy of ROM byte 0x0C303A, 0 here. Not an engine mode. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "option_byte_61F4"
+  },
+  {
+   "address": "0xFFFF620C",
+   "kind": "ram",
+   "name": "manifold_pressure",
+   "comment": "f32 manifold pressure over one engine turn, mmHg absolute. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "manifold_pressure"
+  },
+  {
+   "address": "0xFFFF6210",
+   "kind": "ram",
+   "name": "manifold_pressure_minus_outside",
+   "comment": "f32 manifold pressure minus outside air, mmHg; the axis of the injector dead time table. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "manifold_pressure_minus_outside"
+  },
+  {
+   "address": "0xFFFF6254",
+   "kind": "ram",
+   "name": "throttle_closed_override",
+   "comment": "u8 not 0: tip-in enrichment off (items 121, 129). (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "throttle_closed_override"
+  },
+  {
+   "address": "0xFFFF6270",
+   "kind": "ram",
+   "name": "plate_stop_mean",
+   "comment": "f32 mean of plate sensor 1 on its stop; [6274] sensor 2. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "plate_stop_mean"
+  },
+  {
+   "address": "0xFFFF6298",
+   "kind": "ram",
+   "name": "plate_key_on_mean",
+   "comment": "f32 mean of plate sensor 1 at key-on; [629C] sensor 2. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "plate_key_on_mean"
+  },
+  {
+   "address": "0xFFFF62A0",
+   "kind": "ram",
+   "name": "plate_key_off_mean",
+   "comment": "f32 mean of plate sensor 1 after key-off; [62A4] sensor 2. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "plate_key_off_mean"
+  },
+  {
+   "address": "0xFFFF62DC",
+   "kind": "ram",
+   "name": "throttle_plate_angle",
+   "comment": "f32 throttle plate, degrees from closed. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "throttle_plate_angle"
+  },
+  {
+   "address": "0xFFFF6350",
+   "kind": "ram",
+   "name": "coolant_temp",
+   "comment": "f32 coolant, C, with fallback value. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "coolant_temp"
+  },
+  {
+   "address": "0xFFFF6354",
+   "kind": "ram",
+   "name": "coolant_temp_70_on_fault",
+   "comment": "f32 coolant, C; 70 with a coolant sensor code. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "coolant_temp_70_on_fault"
+  },
+  {
+   "address": "0xFFFF6364",
+   "kind": "ram",
+   "name": "intake_air_temp",
+   "comment": "f32 intake air, C. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "intake_air_temp"
+  },
+  {
+   "address": "0xFFFF63B4",
+   "kind": "ram",
+   "name": "airflow_last_sample",
+   "comment": "f32 last airflow sample, g/s, before the cap. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "airflow_last_sample"
+  },
+  {
+   "address": "0xFFFF63F8",
+   "kind": "ram",
+   "name": "engine_load",
+   "comment": "f32 g/rev after the cap. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "engine_load"
+  },
+  {
+   "address": "0xFFFF643C",
+   "kind": "ram",
+   "name": "avcs_valve_1_current",
+   "comment": "f32 current of cam valve 1, A; [6448] valve 2. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "avcs_valve_1_current"
+  },
+  {
+   "address": "0xFFFF6490",
+   "kind": "ram",
+   "name": "pedal_sensor_1_smooth",
+   "comment": "f32 smoothed pedal sensor 1; [6494] sensor 2. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "pedal_sensor_1_smooth"
+  },
+  {
+   "address": "0xFFFF64A0",
+   "kind": "ram",
+   "name": "pedal_travel_after_zero",
+   "comment": "f32 pedal travel after the learned zero. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "pedal_travel_after_zero"
+  },
+  {
+   "address": "0xFFFF64D8",
+   "kind": "ram",
+   "name": "accel_pedal",
+   "comment": "f32 pedal, percent, as used. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "accel_pedal"
+  },
+  {
+   "address": "0xFFFF64F0",
+   "kind": "ram",
+   "name": "pedal_released_passes",
+   "comment": "u16 passes the pedal has been released. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "pedal_released_passes"
+  },
+  {
+   "address": "0xFFFF64F5",
+   "kind": "ram",
+   "name": "pedal_released_debounced",
+   "comment": "u8 1 = released for 3 passes. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "pedal_released_debounced"
+  },
+  {
+   "address": "0xFFFF64F6",
+   "kind": "ram",
+   "name": "pedal_released_for_idle_air",
+   "comment": "u8 copy of the released flag for the idle air limits. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "pedal_released_for_idle_air"
+  },
+  {
+   "address": "0xFFFF653B",
+   "kind": "ram",
+   "name": "pedal_released_raw",
+   "comment": "u8 1 = pedal under its released limit, no waiting time. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "pedal_released_raw"
+  },
+  {
+   "address": "0xFFFF655C",
+   "kind": "ram",
+   "name": "sai_pressure_slow",
+   "comment": "f32 slow value of the air pump pressure. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "sai_pressure_slow"
+  },
+  {
+   "address": "0xFFFF6578",
+   "kind": "ram",
+   "name": "sai_pressure_keyed_mean",
+   "comment": "f32 halving mean of the air pump pressure, start value from [4108]. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "sai_pressure_keyed_mean"
+  },
+  {
+   "address": "0xFFFF65A2",
+   "kind": "ram",
+   "name": "second_chip_pin",
+   "comment": "u8 pin 0xFFFFF754 bit 0 after two equal passes. Not an engine state. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "second_chip_pin"
+  },
+  {
+   "address": "0xFFFF65A8",
+   "kind": "ram",
+   "name": "ignition_bit_raw",
+   "comment": "u8 key bit without the key-off lock; [65BC] is the same. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "ignition_bit_raw"
+  },
+  {
+   "address": "0xFFFF65F1",
+   "kind": "ram",
+   "name": "crank_step_in_half_turn",
+   "comment": "u8 0 to 5: 30-degree step inside the half turn. Not a transient gate. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "crank_step_in_half_turn"
+  },
+  {
+   "address": "0xFFFF65FC",
+   "kind": "ram",
+   "name": "vehicle_speed_kmh",
+   "comment": "f32 vehicle speed, km/h. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "vehicle_speed_kmh"
+  },
+  {
+   "address": "0xFFFF6624",
+   "kind": "ram",
+   "name": "rpm",
+   "comment": "f32 engine speed. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "rpm"
+  },
+  {
+   "address": "0xFFFF6634",
+   "kind": "ram",
+   "name": "rpm_change",
+   "comment": "f32 rpm change per half turn, halving mean. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "rpm_change"
+  },
+  {
+   "address": "0xFFFF67F0",
+   "kind": "ram",
+   "name": "start_stumble_passes",
+   "comment": "u16 passes with a stumble after the start. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "start_stumble_passes"
+  },
+  {
+   "address": "0xFFFF6811",
+   "kind": "ram",
+   "name": "gear_estimate_raw",
+   "comment": "u8 gear from rpm over speed before its steady test. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "gear_estimate_raw"
+  },
+  {
+   "address": "0xFFFF68A4",
+   "kind": "ram",
+   "name": "plate_pressure_drop",
+   "comment": "f32 pressure drop over the plate from rpm and plate, for the outside air estimate. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "plate_pressure_drop"
+  },
+  {
+   "address": "0xFFFF6948",
+   "kind": "ram",
+   "name": "hard_stop_samples",
+   "comment": "u8 list of 15 samples of six values, one every 512 ms. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "hard_stop_samples"
+  },
+  {
+   "address": "0xFFFF69F0",
+   "kind": "ram",
+   "name": "vapour_valve_share",
+   "comment": "f32 0 to 1: fuel tank vapour valve opening. Not a temperature. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "vapour_valve_share"
+  },
+  {
+   "address": "0xFFFF69F8",
+   "kind": "ram",
+   "name": "airflow_for_vapour",
+   "comment": "f32 lagged airflow for the vapour valve. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "airflow_for_vapour"
+  },
+  {
+   "address": "0xFFFF69FC",
+   "kind": "ram",
+   "name": "vapour_flow_share",
+   "comment": "f32 wanted vapour flow as a share of the airflow. Not a temperature. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "vapour_flow_share"
+  },
+  {
+   "address": "0xFFFF6A18",
+   "kind": "ram",
+   "name": "intake_vacuum",
+   "comment": "f32 outside air minus manifold pressure, mmHg. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "intake_vacuum"
+  },
+  {
+   "address": "0xFFFF6A64",
+   "kind": "ram",
+   "name": "adc_reference_last",
+   "comment": "f32 last reading in the analogue input test. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "adc_reference_last"
+  },
+  {
+   "address": "0xFFFF6A74",
+   "kind": "ram",
+   "name": "adc_reference_mean",
+   "comment": "f32 running mean in the analogue input test. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "adc_reference_mean"
+  },
+  {
+   "address": "0xFFFF6AC0",
+   "kind": "ram",
+   "name": "plate_at_cutoff_test",
+   "comment": "f32 plate at the start of the throttle cut-off test. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "plate_at_cutoff_test"
+  },
+  {
+   "address": "0xFFFF6AC4",
+   "kind": "ram",
+   "name": "second_chip_counter_still",
+   "comment": "u16 passes the second chip's counter stood still; [6AC6] passes it moved. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "second_chip_counter_still"
+  },
+  {
+   "address": "0xFFFF6AC8",
+   "kind": "ram",
+   "name": "second_chip_step_passes",
+   "comment": "u16 passes in one step of the ten-step test. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "second_chip_step_passes"
+  },
+  {
+   "address": "0xFFFF6ACD",
+   "kind": "ram",
+   "name": "second_chip_counter_ok",
+   "comment": "u8 1 = second chip's counter seen running. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "second_chip_counter_ok"
+  },
+  {
+   "address": "0xFFFF6AD1",
+   "kind": "ram",
+   "name": "second_chip_answers_done",
+   "comment": "u8 1 = all 19 answers of the second chip seen. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "second_chip_answers_done"
+  },
+  {
+   "address": "0xFFFF6AD8",
+   "kind": "ram",
+   "name": "plate_last_pass",
+   "comment": "f32 plate in the last pass, for the cut-off test. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "plate_last_pass"
+  },
+  {
+   "address": "0xFFFF6B20",
+   "kind": "ram",
+   "name": "catalyst_heat_cells",
+   "comment": "f32 slow catalyst heat estimate (item 249). (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "catalyst_heat_cells"
+  },
+  {
+   "address": "0xFFFF6BB8",
+   "kind": "ram",
+   "name": "idle_after_start_wait",
+   "comment": "f32 waiting time of the cold start checks, from coolant. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "idle_after_start_wait"
+  },
+  {
+   "address": "0xFFFF6BBC",
+   "kind": "ram",
+   "name": "p050e_filters",
+   "comment": "f32 filters of the cold start exhaust check. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "p050e_filters"
+  },
+  {
+   "address": "0xFFFF6BD0",
+   "kind": "ram",
+   "name": "p050a_low_rpm_sum",
+   "comment": "f32 sum of rpm under the idle target in the cold start idle check. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "p050a_low_rpm_sum"
+  },
+  {
+   "address": "0xFFFF6BDC",
+   "kind": "ram",
+   "name": "timing_under_reference_time",
+   "comment": "f32 32 x its pass count (item 128's timing check). (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "timing_under_reference_time"
+  },
+  {
+   "address": "0x0C303A",
+   "kind": "rom",
+   "name": "option_byte_61F4_rom",
+   "comment": "u8 0: option bits copied to [61F4], all off. (item 421)",
+   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
+   "item": 421,
+   "cluster": "sensor_area_cells",
+   "decoded_name": "option_byte_61F4_rom"
   }
  ]
 }
