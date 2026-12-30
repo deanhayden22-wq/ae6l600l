@@ -43,7 +43,7 @@ All of them cut FUEL only, by bytes that 0x03D2FC merges into the injector word 
   ON THE ROAD, with no fault stored, none of the five can cut fuel at 6 km/h or more.  So a stumble while driving is not from here.
 
 NOT ESTABLISHED
-  * What sets the throttle-system fault bytes ([972C]..[9741], written by 0x06FC8A and its neighbours).
+  * What sets the throttle-system fault bytes: ANSWERED by item 228, throttle_fault_bytes_trace.txt.
   * Byte [61F4] bit 7, which also blocks the parked limit; its writer 0x01CEF6 has no caller in the census.
 
 ====================================================================================================================

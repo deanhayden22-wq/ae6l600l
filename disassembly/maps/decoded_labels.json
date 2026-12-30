@@ -21551,12 +21551,12 @@
   {
    "address": "0xFFFF972B",
    "kind": "ram",
-   "name": "throttle_sensor_state",
-   "comment": "Byte: throttle sensor state, decoded by 0x06FF7C into [9738], [9739], [973A]: 1 coarse signal, 2 also second sensor, 3 or more disables the servo.",
-   "trace": "disassembly/analysis/throttle_servo_trace.txt",
-   "item": 139,
-   "cluster": "throttle_servo",
-   "decoded_name": "throttle_sensor_state"
+   "name": "throttle_fault_level",
+   "comment": "u8: 0 none, 3 motor off, 4 motor off and limp cuts. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "throttle_fault_level"
   },
   {
    "address": "0x09111A",
@@ -26947,6 +26947,156 @@
    "item": 227,
    "cluster": "cold_restart_no_spark",
    "decoded_name": "spark_mode"
+  },
+  {
+   "address": "0x06FC8A",
+   "kind": "function",
+   "name": "throttle_sensor_fault_groups",
+   "comment": "[972C] main sensor bad, [972D] second, [972E] either, [972F] disagree; [9730]..[9733] the same on unlatched bytes. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "throttle_sensor_fault_groups"
+  },
+  {
+   "address": "0x06FE28",
+   "kind": "function",
+   "name": "pedal_sensor_fault_groups",
+   "comment": "[9735] pedal sensor 1 bad, [9736] sensor 2, [9737] either. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "pedal_sensor_fault_groups"
+  },
+  {
+   "address": "0x06FF1A",
+   "kind": "function",
+   "name": "throttle_fault_level_972B",
+   "comment": "[972B] = highest level of the active rows of 0x0979F0 (0, 3 or 4); sets kept [2504]. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "throttle_fault_level_972B"
+  },
+  {
+   "address": "0x06FF7C",
+   "kind": "function",
+   "name": "throttle_fault_actions",
+   "comment": "[972B] >= 3: motor off [973A]; 4: also limp cuts [973B] [973C]. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "throttle_fault_actions"
+  },
+  {
+   "address": "0x06FFC8",
+   "kind": "function",
+   "name": "pedal_fault_level_972A",
+   "comment": "[972A] = 3 when [972B] >= 4, else level [9754]. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "pedal_fault_level_972A"
+  },
+  {
+   "address": "0x06FFDC",
+   "kind": "function",
+   "name": "pedal_fault_actions",
+   "comment": "[973E] = 1 at level 1, [973D] = 1 from 2. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "pedal_fault_actions"
+  },
+  {
+   "address": "0x070188",
+   "kind": "function",
+   "name": "throttle_motor_supply_low_9740",
+   "comment": "[9740] := 1 after 625 calls with [6598] under 6.0 V, ignition and relay on. No code of its own. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "throttle_motor_supply_low_9740"
+  },
+  {
+   "address": "0x070242",
+   "kind": "function",
+   "name": "fault_cut_3000_flag_9741",
+   "comment": "[9741] := [9756] != 0; fuel cut from 3000 rpm. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "fault_cut_3000_flag_9741"
+  },
+  {
+   "address": "0x07034A",
+   "kind": "function",
+   "name": "fault_table_walk",
+   "comment": "Walks the 22 rows of 0x0979F0: test, two levels, masks; writes [9751]..[9755]. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "fault_table_walk"
+  },
+  {
+   "address": "0x0707A8",
+   "kind": "function",
+   "name": "throttle_system_code_report",
+   "comment": "Reports the trouble code of each of 29 kept fault bytes ([30B4] P0123 ... [307C] P0606). (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "throttle_system_code_report"
+  },
+  {
+   "address": "0x08F0E2",
+   "kind": "function",
+   "name": "throttle_sensor_disagree_P2135",
+   "comment": "[AB78] after 6 calls of 4 ms (motor off, no code), kept [30B0] after 53 (P2135). (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "throttle_sensor_disagree_P2135"
+  },
+  {
+   "address": "0x08F328",
+   "kind": "function",
+   "name": "throttle_sensor_main_high_P0123",
+   "comment": "[AB8A] and kept [30B4] after 6 calls. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "throttle_sensor_main_high_P0123"
+  },
+  {
+   "address": "0xFFFF972E",
+   "kind": "ram",
+   "name": "throttle_sensor_fault_any",
+   "comment": "u8: 1 = a throttle-sensor code is stored. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "throttle_sensor_fault_any"
+  },
+  {
+   "address": "0xFFFF973A",
+   "kind": "ram",
+   "name": "throttle_motor_off_by_fault",
+   "comment": "u8: 1 = the throttle motor is not driven. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "throttle_motor_off_by_fault"
+  },
+  {
+   "address": "0xFFFF2504",
+   "kind": "ram",
+   "name": "throttle_fault_seen",
+   "comment": "u16 pair, value byte: 1 = a throttle-system fault was seen, even one too short for a code. (item 228)",
+   "trace": "disassembly/analysis/throttle_fault_bytes_trace.txt",
+   "item": 228,
+   "cluster": "throttle_fault_bytes",
+   "decoded_name": "throttle_fault_seen"
   }
  ]
 }

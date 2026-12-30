@@ -9292,3 +9292,20 @@ and 20.19e.
 * Two old names were wrong: "afl_diagnostic_flag" (`[3158]`) and "fuel_overrun_cutoff" (`0x03EB8C`).
 
 Named 7 functions and 4 cells (cluster `cold_restart_no_spark`). Not established: how much crank turn one count is; `0x046B54`.
+
+---
+
+## 228. The throttle fault bytes all come with a trouble code, except a short disagreement between the two throttle sensors, which switches the throttle motor off silently — **ANSWERS plan row 33 and the open point of item 223; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/throttle_fault_bytes_trace.txt`; `scripts/trace/emu_throttle_fault_bytes.py` (8 checks PASS). Same in stock, 20.19c
+and 20.19e.
+
+* **`[972C]`..`[9737]`** are ORs of kept fault bytes for the two throttle and two pedal sensors. `0x0707A8` reports a code for each of 29 kept bytes.
+* **Levels** come from a 22-row table at `0x0979F0`. One bad throttle sensor is enough to switch the motor off (`[973A]`) and start the limp fuel
+  cuts; one bad pedal sensor is not.
+* **Silent case:** throttle sensors that differ by more than 5 to 12 (by opening) for 24 ms switch the motor off and cut fuel from 3000 rpm.
+  P2135 is stored only at 212 ms. A shorter one leaves only kept byte `[2504]` = 1.
+* **On this car:** 1.9 million steady-pedal log rows hold one throttle sag, and there requested torque dropped first (item 221), so no sign of it.
+* **`[9740]`** (motor supply under 6.0 V for 5 s) has no code of its own.
+
+Named 12 functions and 4 cells (cluster `throttle_fault_bytes`). Not established: what `[2504]` changes afterwards (reader `0x0231C2`).
