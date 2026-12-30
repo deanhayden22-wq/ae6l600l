@@ -27477,6 +27477,286 @@
    "item": 232,
    "cluster": "neutral_fuel_terms",
    "decoded_name": "trip_count"
+  },
+  {
+   "address": "0x0471E8",
+   "kind": "function",
+   "name": "spark_driver_step",
+   "comment": "Runs each 30 deg: per coil group works out the angle left and hands coils to 0x0082DE / 0x0082B6. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_driver_step"
+  },
+  {
+   "address": "0x046CEA",
+   "kind": "function",
+   "name": "spark_angle_from_timing",
+   "comment": "(timing - 10) * 65536 per coil; in cranking type 0 the fixed 10 deg BTDC. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_angle_from_timing"
+  },
+  {
+   "address": "0x047018",
+   "kind": "function",
+   "name": "spark_driver_init",
+   "comment": "Sets up two coil groups at 0 and 180 deg. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_driver_init"
+  },
+  {
+   "address": "0x047138",
+   "kind": "function",
+   "name": "spark_driver_refresh",
+   "comment": "Repeats the constant part of the set-up. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_driver_refresh"
+  },
+  {
+   "address": "0x047468",
+   "kind": "function",
+   "name": "spark_driver_rearm",
+   "comment": "Re-arms both groups after a jump of the step count. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_driver_rearm"
+  },
+  {
+   "address": "0x04767C",
+   "kind": "function",
+   "name": "spark_mode_change",
+   "comment": "Moves the groups between cranking and running mode. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_mode_change"
+  },
+  {
+   "address": "0x047754",
+   "kind": "function",
+   "name": "spark_cut_mask_change",
+   "comment": "Applies a changed cut mask [831A] to coils already waiting. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_cut_mask_change"
+  },
+  {
+   "address": "0x046E60",
+   "kind": "function",
+   "name": "spark_request_cranking",
+   "comment": "Hands the angle to 0x0082B6. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_request_cranking"
+  },
+  {
+   "address": "0x046EE4",
+   "kind": "function",
+   "name": "spark_request_running",
+   "comment": "Hands the angle to 0x0082DE. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_request_running"
+  },
+  {
+   "address": "0x04763C",
+   "kind": "function",
+   "name": "spark_angle_left",
+   "comment": "r5 - r4, + 720 deg if -30 or below (1/65536 deg). (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_angle_left"
+  },
+  {
+   "address": "0x04760A",
+   "kind": "function",
+   "name": "spark_crank_angle",
+   "comment": "Current step * 30 - r4 - 10 deg, wrapped to 0..720. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_crank_angle"
+  },
+  {
+   "address": "0x046C68",
+   "kind": "function",
+   "name": "spark_pair_mask",
+   "comment": "[82BC] := 0x0FC0 (no exhaust-stroke sparks), 0 when [65F8] = 1. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_pair_mask"
+  },
+  {
+   "address": "0x0475B0",
+   "kind": "function",
+   "name": "spark_cancel_all",
+   "comment": "Cancels all waiting coils. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_cancel_all"
+  },
+  {
+   "address": "0x046B54",
+   "kind": "function",
+   "name": "spark_test_gate",
+   "comment": "[82B4] := 1 (all sparks off) from bytes [69A8..69AA], [33F4], [83AD]; then 0x046BCC. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_test_gate"
+  },
+  {
+   "address": "0x0082B6",
+   "kind": "function",
+   "name": "coil_request_cranking",
+   "comment": "[41F0 + 8c] := angle - 30, state 1. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "coil_request_cranking"
+  },
+  {
+   "address": "0x0082DE",
+   "kind": "function",
+   "name": "coil_request_running",
+   "comment": "[41F0 + 8c] := angle, state 2; then 0x008696. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "coil_request_running"
+  },
+  {
+   "address": "0x008318",
+   "kind": "function",
+   "name": "coil_request_cancel",
+   "comment": "Clears the state of coil r4 unless its one-shot is loaded. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "coil_request_cancel"
+  },
+  {
+   "address": "0x008344",
+   "kind": "function",
+   "name": "coil_state",
+   "comment": "0 idle, 1 waiting, 2 loaded. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "coil_state"
+  },
+  {
+   "address": "0x008528",
+   "kind": "function",
+   "name": "coil_step_all",
+   "comment": "Each 30 deg: position [4228], step period [422C], then every coil again. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "coil_step_all"
+  },
+  {
+   "address": "0x0085B0",
+   "kind": "function",
+   "name": "coil_step_cranking",
+   "comment": "Coil on at one step, off at the next. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "coil_step_cranking"
+  },
+  {
+   "address": "0x008696",
+   "kind": "function",
+   "name": "coil_step_running",
+   "comment": "Angle left * step period / 480 = time to spark in 4 us; on time = that minus dwell. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "coil_step_running"
+  },
+  {
+   "address": "0x0088F8",
+   "kind": "function",
+   "name": "coil_one_shot_load",
+   "comment": "Loads the one-shot of coil r4 with the guard time r5. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "coil_one_shot_load"
+  },
+  {
+   "address": "0x008948",
+   "kind": "function",
+   "name": "dwell_lookup",
+   "comment": "[4220] := \"Ignition Dwell\"(rpm, battery volts), 4 us steps. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "dwell_lookup"
+  },
+  {
+   "address": "0xFFFF4220",
+   "kind": "ram",
+   "name": "dwell_time",
+   "comment": "u16, 4 us steps: \"Ignition Dwell\" result. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "dwell_time"
+  },
+  {
+   "address": "0xFFFF41F0",
+   "kind": "ram",
+   "name": "coil_requests",
+   "comment": "4 x 8 bytes: f32 crank angle, state byte, loaded byte, coil-on byte. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "coil_requests"
+  },
+  {
+   "address": "0xFFFF422C",
+   "kind": "ram",
+   "name": "step_period_avg",
+   "comment": "long, 0.25 us: time of 30 deg, mean of the last six steps. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "step_period_avg"
+  },
+  {
+   "address": "0xFFFF65F8",
+   "kind": "ram",
+   "name": "cam_fault_paired_spark",
+   "comment": "byte: 1 with a camshaft position trouble code; coils then fire in pairs. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "cam_fault_paired_spark"
+  },
+  {
+   "address": "0xFFFF82BC",
+   "kind": "ram",
+   "name": "spark_pair_mask_cell",
+   "comment": "u16: 0x0FC0 or 0. (item 233)",
+   "trace": "disassembly/analysis/spark_output_trace.txt",
+   "item": 233,
+   "cluster": "spark_output",
+   "decoded_name": "spark_pair_mask_cell"
   }
  ]
 }

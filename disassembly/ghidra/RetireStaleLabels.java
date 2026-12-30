@@ -228,6 +228,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00006BC4L, "io_write_word_atomic");
         n += drop(0x00006BF0L, "io_write_2word_atomic");
         n += drop(0x00007034L, "task10_avcs_solenoid_output");
+        n += drop(0x000082B6L, "cyl_timing_normalizer");
+        n += drop(0x000082DEL, "percyl_pulse_emit");
+        n += drop(0x00008528L, "stubpool_target_14");
         n += drop(0x0000A660L, "init_byte_arrays_4309_430D");
         n += drop(0x0000A694L, "stubpool_target_50");
         n += drop(0x0000A878L, "charge_accumulator");
@@ -400,6 +403,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000467F4L, "task23_knock_cyl_track");
         n += drop(0x00046BCCL, "fuel_cut_gating");
         n += drop(0x00046BCCL, "fuel_cut_output_tail");
+        n += drop(0x00046EE4L, "cyl_pulse_emit");
+        n += drop(0x0004760AL, "timing_int_to_timer_count");
         n += drop(0x00047C40L, "task10_clol_gate_update");
         n += drop(0x00048732L, "isr22_injection_pw_apply");
         n += drop(0x00048732L, "isr_rcan1");
@@ -504,6 +509,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF3836L, "io_ign_driver_ctrl");
         n += drop(0xFFFF4138L, "baro_correction_factor");
         n += drop(0xFFFF4144L, "ect_output_fmac");
+        n += drop(0xFFFF41F0L, "percyl_timing_array");
         n += drop(0xFFFF447AL, "maf_prescale_counter");
         n += drop(0xFFFF447CL, "atu_timer_period");
         n += drop(0xFFFF4483L, "device_reg17_debounced");
@@ -750,7 +756,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 686 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 692 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

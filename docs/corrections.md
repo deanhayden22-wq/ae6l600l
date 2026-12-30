@@ -9367,3 +9367,21 @@ Named 4 functions and 2 cells (cluster `cl_target_helpers`); "cl_afr_bound" and 
 * **Off as well:** `[7C1C]` (load over 5.0 at over 301 km/h, amount 0), `[7C04]` / `[7C05]` / `[7BEC]`, the event counts `[7C10 + 2i]`, the gate `[7ADC]`.
 
 Named 8 functions and 3 cells (cluster `neutral_fuel_terms`); "fuel_enrichment_C" on `[7AE4]` was wrong.
+
+---
+
+## 233. The logged ignition timing is the timing the coil fires at, within 0.3 degree — **ANSWERS plan row 38; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/spark_output_trace.txt`; `scripts/trace/emu_spark_output.py` (8 checks PASS; ROM code run tooth by tooth against a modelled
+output timer). Same in stock, 20.19c and 20.19e.
+
+* **Nothing lies between `[7E90 + 4i]` and the coil.** 144 sparks at 800 to 7000 rpm: fired minus asked is 0.00 to +0.28 deg (early), timer
+  rounding. Gaining 3000 rpm per second: within 0.1 deg. The ROM cannot show the coil's and the sensor's own delay; a timing light can.
+* **The log shows cell 0 only.** The coils fire in the order 0, 2, 1, 3, so cell 0..3 = cylinder 1..4 (inferred from the firing order 1-3-2-4).
+  That also names the cylinders in the idle balance cells of item 225 (`[320C + 8j]`, `[31BC + 8j]`), if they use the same index.
+* **Dwell** is "Ignition Dwell" (rpm x battery volts) to one 4 us step.
+* **Cranking:** the spark is at 10 deg BTDC whatever the maps say. The timing maps start to count when `[7E88]` turns 2 (500 rpm).
+* **Camshaft sensor trouble code:** byte `[65F8]` = 1 and the coils fire in pairs.
+
+Named 23 functions and 5 cells (cluster `spark_output`). "cyl_timing_normalizer", "percyl_pulse_emit" and "percyl_timing_array" were loose names for
+the coil requests. Not established: what sets the test gate `[82B4]`.
