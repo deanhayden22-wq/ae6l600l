@@ -61151,12 +61151,12 @@
   {
    "address": "0xFFFF7D5C",
    "kind": "ram",
-   "name": "afl_ratio_lag_fast",
-   "comment": "f32 lag 0.125 of [7D58]. (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
-   "decoded_name": "afl_ratio_lag_fast"
+   "name": "fuel_ratio_lag_fast",
+   "comment": "f32 [7D58] smoothed by 1/8. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "fuel_ratio_lag_fast"
   },
   {
    "address": "0x043782",
@@ -66057,6 +66057,126 @@
    "item": 424,
    "cluster": "undefined_numbers_fuel",
    "decoded_name": "afl_airflow_to"
+  },
+  {
+   "address": "0x03CFDA",
+   "kind": "function",
+   "name": "vapour_fuel_share_step",
+   "comment": "[7D6C], the vapour share of the fuel: copies [7D68], or steps it 0.000244 down / 0.000488 up in the leak test case. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "vapour_fuel_share_step"
+  },
+  {
+   "address": "0x03D0B8",
+   "kind": "function",
+   "name": "fuel_ratio_lags",
+   "comment": "Fuel ratio [7D58] and its three lags [7D5C] (1/8), [7D60] and [7D64] (1/64). (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "fuel_ratio_lags"
+  },
+  {
+   "address": "0x03D21A",
+   "kind": "function",
+   "name": "fuel_ratio_up_step",
+   "comment": "[7D70] = 0.000244 once [6A22] has reached 88 passes, else unchanged. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "fuel_ratio_up_step"
+  },
+  {
+   "address": "0x03D640",
+   "kind": "function",
+   "name": "init_42F4_from_const",
+   "comment": "Reads the long 0x0CBDB4 = 30800 and passes it through 0x009E44. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "init_42F4_from_const"
+  },
+  {
+   "address": "0x03EA62",
+   "kind": "function",
+   "name": "spark_state_engine_stopped",
+   "comment": "Engine stopped: spark mode [7E88] = 0, [7E76] = 1, and [7E75] = 1 only under 119 C with 0x0D8A6C at 250 or more. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "spark_state_engine_stopped"
+  },
+  {
+   "address": "0xFFFF7D60",
+   "kind": "ram",
+   "name": "fuel_ratio_lag_60",
+   "comment": "f32 [7D58] smoothed by 1/64. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "fuel_ratio_lag_60"
+  },
+  {
+   "address": "0xFFFF7D64",
+   "kind": "ram",
+   "name": "fuel_ratio_lag_64",
+   "comment": "f32 [7D58] smoothed by 1/64. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "fuel_ratio_lag_64"
+  },
+  {
+   "address": "0xFFFF7D6C",
+   "kind": "ram",
+   "name": "vapour_fuel_share",
+   "comment": "f32 vapour share of the fuel, 0 to 0.25. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "vapour_fuel_share"
+  },
+  {
+   "address": "0xFFFF7D70",
+   "kind": "ram",
+   "name": "vapour_share_up_step",
+   "comment": "f32 step up per pass for [7D68]. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "vapour_share_up_step"
+  },
+  {
+   "address": "0x0CC534",
+   "kind": "rom",
+   "name": "boost_cut_release_gap",
+   "comment": "f32 168 mmHg, the boost-limit cut lets go this far under its limit. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "boost_cut_release_gap"
+  },
+  {
+   "address": "0x0CC410",
+   "kind": "rom",
+   "name": "post_cut_fuel_a",
+   "comment": "f32 0.15, extra fuel after an overrun cut. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "post_cut_fuel_a"
+  },
+  {
+   "address": "0x0CC210",
+   "kind": "rom",
+   "name": "exhaust_temp_no_ol_wait",
+   "comment": "f32 930, exhaust temperature estimate above which the wait before open loop is dropped. (item 425)",
+   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
+   "item": 425,
+   "cluster": "undefined_numbers_open_loop",
+   "decoded_name": "exhaust_temp_no_ol_wait"
   }
  ]
 }

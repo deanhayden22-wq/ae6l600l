@@ -12014,3 +12014,15 @@ Trace: `disassembly/analysis/undefined_numbers_fuel_trace.txt`. List: `docs/cons
 * **Correction limits:** closed loop 0.75 to 1.25, learned fuel -25 % to +25 %.
 * **Switched off by value:** limits of 10000 to 13000 rpm and of 119 °C.
 * **Limits of the list:** it says what is compared with what, not whether that path is ever taken. "?" marks a value the tool could not follow (about 25 rows).
+
+---
+
+## 425. A list of the 378 single numbers of open loop, idle fuel and the fuel cuts that no definition names; the tune changed none of them — **ANSWERS plan row 235; 2026-12-30; SINGLE READER; READ FROM BYTES, COMPARISONS CHECKED IN THE EMULATOR**
+
+Trace: `disassembly/analysis/undefined_numbers_open_loop_trace.txt`. List: `docs/constants/open-loop-and-cuts.md`. Check: `scripts/trace/emu_constants.py`: 297 plain comparisons in this area, 241 reached and right, 0 wrong, 56 not reached.
+
+* **After an overrun cut** 0.15 is added to the fuel sum, the same in all four cases (`0x0CC410`..`0x0CC41C`).
+* **Overrun resume speed** has four adders outside the definition: 300, 1100, 1000 and 600 rpm, each with its own condition.
+* **Boost-limit cut** lets go 168 mmHg (3.2 psi) under its limit. See item 418 first: the cut cannot act in 20.19c/e.
+* **Not in use, all zero:** `0x0CC2F4`..`0x0CC348` and `0x0CC350`..`0x0CC3A0`.
+* **Limits of the list:** as item 424.
