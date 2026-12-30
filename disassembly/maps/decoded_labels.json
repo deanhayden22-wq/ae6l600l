@@ -46437,6 +46437,156 @@
    "item": 348,
    "cluster": "intake_flap_codes",
    "decoded_name": "tumble_motor_fault_count_b"
+  },
+  {
+   "address": "0x0A240C",
+   "kind": "function",
+   "name": "dtc_failed_state_step",
+   "comment": "State [AE12+i]: 32 = handled; sends event (code, 32, misfire mask) to 0x0A24DA; two-drive codes stay at 48 until [AF3B] = 1. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_failed_state_step"
+  },
+  {
+   "address": "0x0A24DA",
+   "kind": "function",
+   "name": "dtc_failed_event",
+   "comment": "Event 32: stores the code by record type (+0), then permanent list, snapshots and lamp-off counters. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_failed_event"
+  },
+  {
+   "address": "0x0A259E",
+   "kind": "function",
+   "name": "dtc_store_plain",
+   "comment": "Type 0. Record +7 = 1: stored bit at once. Else only when it failed in this drive and the kept last-drive bit is set. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_store_plain"
+  },
+  {
+   "address": "0x0A2C68",
+   "kind": "function",
+   "name": "dtc_store_misfire_200",
+   "comment": "Type 1 (record 40): two failing drives, same-conditions rule. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_store_misfire_200"
+  },
+  {
+   "address": "0x0A2DFC",
+   "kind": "function",
+   "name": "dtc_store_misfire_1000",
+   "comment": "Type 2 (record 39): two failing drives, same-conditions rule. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_store_misfire_1000"
+  },
+  {
+   "address": "0x0A4FE4",
+   "kind": "function",
+   "name": "dtc_failed_mode_FF",
+   "comment": "Service mode 0xFF: only the this-drive bit, for records with +8 = 0. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_failed_mode_FF"
+  },
+  {
+   "address": "0x0A50A0",
+   "kind": "function",
+   "name": "dtc_failed_mode_A5",
+   "comment": "Service mode 0xA5: only the this-drive bit, for records with +9 = 0. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_failed_mode_A5"
+  },
+  {
+   "address": "0x0A1AB0",
+   "kind": "function",
+   "name": "dtc_this_drive_clear_marked",
+   "comment": "Clears this-drive bits of records with +16 = 1. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_this_drive_clear_marked"
+  },
+  {
+   "address": "0x0A1B46",
+   "kind": "function",
+   "name": "dtc_this_drive_start_FF",
+   "comment": "Start-up in service mode 0xFF: clears or sets the this-drive bits by record +8. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_this_drive_start_FF"
+  },
+  {
+   "address": "0x0A1BF8",
+   "kind": "function",
+   "name": "dtc_this_drive_start_A5",
+   "comment": "Start-up in service mode 0xA5: the same by record +9. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_this_drive_start_A5"
+  },
+  {
+   "address": "0x09FAC8",
+   "kind": "function",
+   "name": "dtc_failed_to_last_drive",
+   "comment": "Key-off: every code that failed in this drive is kept as failed-last-drive [399E]. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_failed_to_last_drive"
+  },
+  {
+   "address": "0x09EB62",
+   "kind": "function",
+   "name": "dtc_key_on",
+   "comment": "Key-on: marks every enabled code as still to be tested. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_key_on"
+  },
+  {
+   "address": "0x09FA72",
+   "kind": "function",
+   "name": "dtc_key_off_list",
+   "comment": "Key-off list: last-drive bits, good drive and warm-up counters, erasing. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_key_off_list"
+  },
+  {
+   "address": "0x09ED4C",
+   "kind": "function",
+   "name": "dtc_key_off",
+   "comment": "Key-off, normal mode: 0x09FA72, kept counters, event 6. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_key_off"
+  },
+  {
+   "address": "0xFFFFAE12",
+   "kind": "ram",
+   "name": "dtc_failed_state",
+   "comment": "u8 per code: 0 new, 32 handled, 48 failed before the drive counted. (item 349)",
+   "trace": "disassembly/analysis/code_storing_trace.txt",
+   "item": 349,
+   "cluster": "code_storing",
+   "decoded_name": "dtc_failed_state"
   }
  ]
 }

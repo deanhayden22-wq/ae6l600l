@@ -2218,11 +2218,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0009ED44L, "set_cl_entry_flag",
             "[TRACED] Tiny leaf: sets FFFFAF3D = 1 (CL entry notification flag). 4 instructions.");
 
-        count += labelComment(0x0009ED4CL, "cl_entry_full_init",
-            "[TRACED] Full CL entry initialization. IRQ-protected (priority 16). "
-            + "Checks FFFF36F4 diagnostic mode, calls 0x72DD4 (DTC handler), "
-            + "walks 6 descriptor table entries via desc_table_walk, "
-            + "sets FFFFAF60 = 90 (countdown). Called from cl_monitor_state_machine.");
 
 
 
@@ -3918,10 +3913,6 @@ public class ImportAE5L600L extends GhidraScript {
         // =====================================================================
         // From dtc_diagnostics_analysis.txt — state machine handlers & monitors
 
-        count += labelComment(0x000A240C, "dtc_confirm_set_handler",
-            "[TRACED] DTC confirm set handler. Pending -> confirmed (0xFF).");
-        count += labelComment(0x000A4FE4, "dtc_already_confirmed_handler",
-            "[TRACED] DTC handler when state already 0xFF.");
         count += labelComment(0x000A5ABC, "dtc_clear_confirmed_handler",
             "[TRACED] DTC clear confirmed fault handler.");
         count += labelComment(0x000A5AF0, "dtc_force_clear_handler",
@@ -5558,7 +5549,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAD28L, "diag_active_fault_F",
             "[UNVERIFIED] Active fault status byte F. diag_state_E array offset +0x14.");
         count += labelComment(0xFFFFAD50L, "diag_session_state_B",
-            "[UNVERIFIED] Diagnostic session state variable B");
+            "[TRACED] Diagnostic session state variable B");
         count += labelComment(0xFFFFAF73L, "diag_fault_history_byte",
             "[TRACED] Diagnostic fault history byte. Part of diag_state_A (0xFFFFAF70-0xFFFFAFAB).");
 
@@ -17574,6 +17565,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0009EB58L, "monitor_gate_holdoff_load",
             "[DECODED] [AE10] := byte 0x0D88A0 (63): with 0x0A6136, holds every gated monitor off for 63 gate "
             + "passes (2.0 s) after a code clear. Trace: boost_disable_inputs_trace.txt (corrections item 141).");
+        count += labelComment(0x0009EB62L, "dtc_key_on",
+            "[TRACED] Key-on: marks every enabled code as still to be tested. (item 349) Trace: "
+            + "code_storing_trace.txt (corrections item 349).");
+        count += labelComment(0x0009ED4CL, "dtc_key_off",
+            "[TRACED] Key-off, normal mode: 0x09FA72, kept counters, event 6. (item 349) Trace: "
+            + "code_storing_trace.txt (corrections item 349).");
         count += labelComment(0x0009ED90L, "dtc_record_report_set",
             "[DECODED] r4 = DTC record. Returns without a call when byte [B71C] != 0, or enable byte "
             + "[0x09A770 + record] != 1, or byte [36F4] is none of 0, 0xFF, 0xA5. Else by [36F4]: 0 -> "
@@ -17596,6 +17593,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0009F28CL, "kept_code_list_slot_clear",
             "[DECODED] [3800 + 4 x r4] := 0 with its inverse. (item 293) Trace: permanent_codes_trace.txt "
             + "(corrections item 293).");
+        count += labelComment(0x0009FA72L, "dtc_key_off_list",
+            "[TRACED] Key-off list: last-drive bits, good drive and warm-up counters, erasing. (item 349) "
+            + "Trace: code_storing_trace.txt (corrections item 349).");
+        count += labelComment(0x0009FAC8L, "dtc_failed_to_last_drive",
+            "[TRACED] Key-off: every code that failed in this drive is kept as failed-last-drive [399E]. "
+            + "(item 349) Trace: code_storing_trace.txt (corrections item 349).");
         count += labelComment(0x000A0DF0L, "misfire200_drive_count",
             "[DECODED] [3702] := drives without a failure, up to 80; 0 again after similar conditions. (item "
             + "342) Trace: misfire_clearing_trace.txt (corrections item 342).");
@@ -17611,15 +17614,46 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A12C0L, "permanent_code_remove_if_3_good",
             "[DECODED] Empties a place when 0x09DE3C says all eight counters are at 3 or more. (item 293) "
             + "Trace: permanent_codes_trace.txt (corrections item 293).");
+        count += labelComment(0x000A1AB0L, "dtc_this_drive_clear_marked",
+            "[TRACED] Clears this-drive bits of records with +16 = 1. (item 349) Trace: "
+            + "code_storing_trace.txt (corrections item 349).");
+        count += labelComment(0x000A1B46L, "dtc_this_drive_start_FF",
+            "[TRACED] Start-up in service mode 0xFF: clears or sets the this-drive bits by record +8. (item "
+            + "349) Trace: code_storing_trace.txt (corrections item 349).");
+        count += labelComment(0x000A1BF8L, "dtc_this_drive_start_A5",
+            "[TRACED] Start-up in service mode 0xA5: the same by record +9. (item 349) Trace: "
+            + "code_storing_trace.txt (corrections item 349).");
         count += labelComment(0x000A1CC0L, "dtc_status_set_state0",
             "[TRACED] r4 = record: clears the record's mask in byte array 0xFFFFADAC, then ORs it into the "
             + "value byte of the value:~value word array 0xFFFF3836 (0xFFFFAD52 gets the same bits). Record 40: "
             + "ORs in the masks of records 33..38 / 188 for set bits 0..5 / 6 of byte [9FE2] (clears nothing). "
             + "Record 39: makes the status bits of records 33..38 / 188 equal to bits 0..5 / 6 of byte [9FE4]. "
             + "Only these parts decoded. Trace: fn_077FA0_trace.txt (corrections item 125).");
+        count += labelComment(0x000A240CL, "dtc_failed_state_step",
+            "[TRACED] State [AE12+i]: 32 = handled; sends event (code, 32, misfire mask) to 0x0A24DA; "
+            + "two-drive codes stay at 48 until [AF3B] = 1. (item 349) Trace: code_storing_trace.txt "
+            + "(corrections item 349).");
+        count += labelComment(0x000A24DAL, "dtc_failed_event",
+            "[TRACED] Event 32: stores the code by record type (+0), then permanent list, snapshots and "
+            + "lamp-off counters. (item 349) Trace: code_storing_trace.txt (corrections item 349).");
+        count += labelComment(0x000A259EL, "dtc_store_plain",
+            "[TRACED] Type 0. Record +7 = 1: stored bit at once. Else only when it failed in this drive and "
+            + "the kept last-drive bit is set. (item 349) Trace: code_storing_trace.txt (corrections item 349).");
+        count += labelComment(0x000A2C68L, "dtc_store_misfire_200",
+            "[TRACED] Type 1 (record 40): two failing drives, same-conditions rule. (item 349) Trace: "
+            + "code_storing_trace.txt (corrections item 349).");
+        count += labelComment(0x000A2DFCL, "dtc_store_misfire_1000",
+            "[TRACED] Type 2 (record 39): two failing drives, same-conditions rule. (item 349) Trace: "
+            + "code_storing_trace.txt (corrections item 349).");
         count += labelComment(0x000A3AC8L, "kept_code_list_add",
             "[DECODED] Puts the code of record r4 in the first free place of [3800]; never twice, four at "
             + "most. (item 293) Trace: permanent_codes_trace.txt (corrections item 293).");
+        count += labelComment(0x000A4FE4L, "dtc_failed_mode_FF",
+            "[TRACED] Service mode 0xFF: only the this-drive bit, for records with +8 = 0. (item 349) Trace: "
+            + "code_storing_trace.txt (corrections item 349).");
+        count += labelComment(0x000A50A0L, "dtc_failed_mode_A5",
+            "[TRACED] Service mode 0xA5: only the this-drive bit, for records with +9 = 0. (item 349) Trace: "
+            + "code_storing_trace.txt (corrections item 349).");
         count += labelComment(0x000A58D6L, "dtc_status_clear_state0",
             "[DECODED] r4 = record: clears the record's mask in byte [0xFFFFADAC + index] and in the value "
             + "byte of word [0xFFFF3836 + 2*index]; for record 39 also clears, in 0xFFFF3836 only, the masks of "
@@ -17982,6 +18016,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Same as 0x0BEACC with UNSIGNED 8-bit cells (mov.b + extu.b), raw counts in fr2, writes "
             + "fpul. Called via slot 0x0BE864 (typecode 0x04), bsr from 0x0BE874 and twice from 0x0BEC4C. "
             + "Trace: helpers_interp_trace.txt (corrections item 107).");
+        return count;
+    }
+
+    private int decodedLabels11() {
+        int count = 0;
         count += labelComment(0x000BEB40L, "interp_1d_uint8_int",
             "[DECODED] r0 = index, r1 = data (uint8 cells), r2 = unsigned 0.32 fraction -> r0 = d0 when r2 == "
             + "0, else d0 + floor((d1-d0)*r2/2^32) if d1 > d0, else d0 - floor((d0-d1)*r2/2^32); truncates "
@@ -18045,11 +18084,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF0000L, "boot_wdt_limit",
             "[TRACED] long; trunc(300/1.6384+0.5)=183 written by 0x010878; compared by 0x010AD8 (0x010AE8) "
             + "Trace: poweron_state_trace.txt (corrections item 114).");
-        return count;
-    }
-
-    private int decodedLabels11() {
-        int count = 0;
         count += labelComment(0xFFFF0004L, "boot_wdt_iti_count",
             "[TRACED] long; 0 at 0x010878, +1 per WDT ITI taken (0x010AE4); 0..182 at the kernel start, value "
             + "timing-dependent Trace: poweron_state_trace.txt (corrections item 114).");
@@ -18935,6 +18969,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5DDFL, "torque_cap_not_able",
             "[TRACED] byte: 1 = a torque request may not close the throttle now; sent to the other units. "
             + "(item 270) Trace: torque_not_able_trace.txt (corrections item 270).");
+        return count;
+    }
+
+    private int decodedLabels12() {
+        int count = 0;
         count += labelComment(0xFFFF5DE0L, "cylinder_cut_not_able",
             "[TRACED] byte: 1 = a torque request may not cut cylinders; always 1 in every bin. (item 270) "
             + "Trace: torque_not_able_trace.txt (corrections item 270).");
@@ -18977,11 +19016,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5EE6L, "rx514_b1_lights",
             "[TRACED] Bit 1 of byte 3 of received frame 0x514. Trace: switch_status_block_trace.txt "
             + "(corrections item 216).");
-        return count;
-    }
-
-    private int decodedLabels12() {
-        int count = 0;
         count += labelComment(0xFFFF5EE7L, "rx514_b0_defogger",
             "[TRACED] Bit 0 of byte 3 of received frame 0x514. Trace: switch_status_block_trace.txt "
             + "(corrections item 216).");
@@ -19893,6 +19927,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7700L, "afc_model_branch_flag",
             "[TRACED] Byte hysteresis flag on [40C8]: 1 at <= 500, 0 above 550, written by 0x031DB4. 0 "
             + "selects the constant W branch. Trace: afc_coefficients_trace.txt (corrections item 111).");
+        return count;
+    }
+
+    private int decodedLabels13() {
+        int count = 0;
         count += labelComment(0xFFFF7701L, "r14_prev_sel_032204",
             "[TRACED] R14 byte: = byte [0xFFFF94B3] at the end of every call (0x03284C) and in 0x031C9C "
             + "(0x031D0E); compared at 0x032502 to latch R9. Trace: fn_032204_trace.txt (corrections item 108).");
@@ -19937,11 +19976,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF77B8L, "afc_bound_prev_event",
             "[TRACED] Byte: the previous call's CUR (byte [98F4]); written last by 0x032B5E. Trace: "
             + "cl_target_to_fuel_trace.txt (corrections item 111).");
-        return count;
-    }
-
-    private int decodedLabels13() {
-        int count = 0;
         count += labelComment(0xFFFF77BCL, "cl_lambda_target",
             "[TRACED] Closed-loop target in lambda units, written by 0x033460: clamp(clamp(1 + CL Fueling "
             + "Target Compensation terms (AFR points/14.7) + [7904] + ..., 0.85, [7BDC]), 0.75, 1.25); [7BDC] "
@@ -20857,6 +20891,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF85D0L, "request_as_pedal_mode_map",
             "[TRACED] Torque request as pedal %, for message 0x601. (item 319) Trace: "
             + "last_leftovers_047000_trace.txt (corrections item 319).");
+        return count;
+    }
+
+    private int decodedLabels14() {
+        int count = 0;
         count += labelComment(0xFFFF85D4L, "accel_released_count_85D4",
             "[TRACED] u16 consecutive-pass count of [8731]==1, sat16; init 3 by 0x04F574 Trace: "
             + "base_timing_trace.txt (corrections item 120).");
@@ -20903,11 +20942,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF87E8L, "base_idle_air",
             "[TRACED] f32 follows [87EC] (+100 / -0.01 per pass) (0x050222); first term of the idle air SUM. "
             + "Trace: throttle_plate_trace.txt (corrections item 125).");
-        return count;
-    }
-
-    private int decodedLabels14() {
-        int count = 0;
         count += labelComment(0xFFFF87ECL, "base_idle_air_target",
             "[TRACED] f32 the coolant cell selected by state byte [8970], [90BE], [69E4] (0x050222); also the "
             + "GBR base of 0x050222. Trace: throttle_plate_trace.txt (corrections item 125).");
@@ -21854,6 +21888,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9FC7L, "misfire_delay_firings",
             "[TRACED] Firings left before counting starts again. (item 323) Trace: misfire_learning_trace.txt "
             + "(corrections item 323).");
+        return count;
+    }
+
+    private int decodedLabels15() {
+        int count = 0;
         count += labelComment(0xFFFF9FC8L, "misfire_passes_since_throttle_jump",
             "[TRACED] Passes since the last throttle jump. (item 331) Trace: misfire_detection_trace.txt "
             + "(corrections item 331).");
@@ -21894,11 +21933,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9FE1L, "misfire_failed_windows",
             "[TRACED] Failed 200-turn windows. (item 322) Trace: misfire_counting_trace.txt (corrections item "
             + "322).");
-        return count;
-    }
-
-    private int decodedLabels15() {
-        int count = 0;
         count += labelComment(0xFFFF9FE2L, "misfire_mon_mask_record40",
             "[TRACED] byte; written by 0x079D00 (share floats above 0.9, or 0x40); 0x0A1CC0(40) ORs the masks "
             + "of records 33..38 / 188 for its bits 0..5 / 6. Trace: fn_077FA0_trace.txt (corrections item "
@@ -22294,6 +22328,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAE11L, "dtc_mode_36F4_next",
             "[TRACED] Byte: the value 0x0A61C4 writes into [36F4] (0, 0xFF or 0xA5). Trace: "
             + "boost_disable_inputs_trace.txt (corrections item 141).");
+        count += labelComment(0xFFFFAE12L, "dtc_failed_state",
+            "[TRACED] u8 per code: 0 new, 32 handled, 48 failed before the drive counted. (item 349) Trace: "
+            + "code_storing_trace.txt (corrections item 349).");
         count += labelComment(0xFFFFBFA8L, "boot_window_flag_BFA8",
             "[TRACED] byte; (BFEC == 0x55), written only when the boot window runs Trace: "
             + "poweron_state_trace.txt (corrections item 114).");

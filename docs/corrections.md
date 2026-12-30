@@ -10996,3 +10996,17 @@ Trace: `disassembly/analysis/intake_flap_codes_trace.txt`. Emulation: `scripts/t
 * Row 154 named `0x0860B2` and `0x08611A`; they serve P2431. Row 159 lists `0x08DC80`..`0x08E1A4` for cam codes; they belong here.
 
 Named 33 functions and 6 cells (cluster `intake_flap_codes`). No lever. Not established: the motor pins.
+
+---
+
+## 349. Most trouble codes light the lamp in the same drive; 40 codes and the misfire codes need two failing drives, and until then only show as pending — **ANSWERS plan row 155; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/code_storing_trace.txt`. Emulation: `scripts/trace/emu_code_storing.py` (9 checks, all PASS). Same record table in stock, 20.19c and 20.19e.
+
+* **87 enabled codes** are stored with the lamp at the first failure.
+* **40 enabled codes** (P0101, P0128, P0011, P0021, P0068, P0230, P0506, P0507, P2195, P2196 and others, listed in the trace) and P0300-P0304 need a failure in two drives. After the first one there is no lamp, only the kept "failed last drive" bit at `0xFFFF399E`.
+* A good drive between starts over. A drive in which the test did not run does not.
+* **For log reviews:** no lamp does not mean no fault. A scan tool's pending-code list shows these early; that link to the scan-tool service was not traced here.
+* A code switched off in the enable table leaves nothing, not even a pending bit.
+
+Named 14 functions and 1 cell (cluster `code_storing`). No lever.

@@ -612,10 +612,13 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00098686L, "dtc_status_check");
         n += drop(0x0009CFEEL, "dtc_scan_loop");
         n += drop(0x0009D052L, "dtc_counter_update");
+        n += drop(0x0009ED4CL, "cl_entry_full_init");
         n += drop(0x0009ED90L, "cl_variant_init_dispatch");
         n += drop(0x0009ED90L, "dtc_clear_code");
         n += drop(0x0009EDECL, "dtc_set_code");
         n += drop(0x000A1CC0L, "dtc_pending_set_handler");
+        n += drop(0x000A240CL, "dtc_confirm_set_handler");
+        n += drop(0x000A4FE4L, "dtc_already_confirmed_handler");
         n += drop(0x000A58D6L, "dtc_clear_pending_handler");
         n += drop(0x000A6728L, "engine_running_state_eval");
         n += drop(0x000AD8B8L, "desc_cl_target_A_MT_flag0");
@@ -1008,7 +1011,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 944 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 947 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
