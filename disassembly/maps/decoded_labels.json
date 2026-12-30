@@ -15625,12 +15625,12 @@
   {
    "address": "0x0BF66E",
    "kind": "function",
-   "name": "fill_buffer_5D27_from_rom_and_hand_record",
-   "comment": "Fills buffer [5D27..5D2E] from fixed ROM bytes (0x0FFAF8.., 0x000FF9, 0x000FFB, 0x000FFC) and tail-jumps to 0x005FD8 with record 0x0636C0.",
-   "trace": "disassembly/analysis/rpm_679C_trace.txt",
-   "item": 125,
-   "cluster": "rpm_679C",
-   "decoded_name": "fill_buffer_5D27_from_rom_and_hand_record"
+   "name": "factory_frame_send",
+   "comment": "Frame 0x410 with fixed ROM bytes instead of torque data. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "factory_frame_send"
   },
   {
    "address": "0x0F1000",
@@ -22462,10 +22462,10 @@
    "address": "0x072F5E",
    "kind": "function",
    "name": "output_line_status_copy",
-   "comment": "Copies 17 line status bytes to [97F1]..[9801]. (item 347)",
-   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
-   "item": 347,
-   "cluster": "driver_chip_codes",
+   "comment": "Status of 17 output lines of the two driver chips to 0xFFFF97F1..9801, every 8 ms. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
    "decoded_name": "output_line_status_copy"
   },
   {
@@ -55037,6 +55037,136 @@
    "item": 390,
    "cluster": "drive_counts_p0111_p0128",
    "decoded_name": "p0128_extra_start_time_steps"
+  },
+  {
+   "address": "0x0BF604",
+   "kind": "function",
+   "name": "factory_frame_conditions",
+   "comment": "[5DFD] bit 0 := five conditions together: coolant -30 to -20 C, intake air 100 to 120 C, MAF at most 3.07 V, starter switch on, test mode connector in. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "factory_frame_conditions"
+  },
+  {
+   "address": "0x0272E2",
+   "kind": "function",
+   "name": "vapour_valve_mode_pick",
+   "comment": "Picks one of eleven valve modes, first match wins, then sets the valve. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "vapour_valve_mode_pick"
+  },
+  {
+   "address": "0x0273E8",
+   "kind": "function",
+   "name": "vapour_valve_off_for_code",
+   "comment": "Mode 9: closed while a code of the vapour system is stored. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "vapour_valve_off_for_code"
+  },
+  {
+   "address": "0x0275D2",
+   "kind": "function",
+   "name": "vapour_valve_closed_no_permit",
+   "comment": "Mode 7: closed, nothing permits it. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "vapour_valve_closed_no_permit"
+  },
+  {
+   "address": "0x027538",
+   "kind": "function",
+   "name": "vapour_valve_closed_loop",
+   "comment": "Mode 4: duty from wanted flow and vacuum. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "vapour_valve_closed_loop"
+  },
+  {
+   "address": "0x0276FC",
+   "kind": "function",
+   "name": "vapour_open_passes_with_7952",
+   "comment": "[6A24] +1 per pass in closed loop with the valve open and byte [7952] = 1. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "vapour_open_passes_with_7952"
+  },
+  {
+   "address": "0x027750",
+   "kind": "function",
+   "name": "vapour_open_passes_verdict",
+   "comment": "[6A28] := [6A24] long enough and [7D68] small. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "vapour_open_passes_verdict"
+  },
+  {
+   "address": "0x01A138",
+   "kind": "function",
+   "name": "cruise_two_calls_0BB52C",
+   "comment": "Calls 0x0BB52C with 1 and 2. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "cruise_two_calls_0BB52C"
+  },
+  {
+   "address": "0x01A18E",
+   "kind": "function",
+   "name": "cruise_kept_values_bad",
+   "comment": "Key-on check of [20C4] and [20CC]. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "cruise_kept_values_bad"
+  },
+  {
+   "address": "0x01A090",
+   "kind": "function",
+   "name": "cruise_start_values",
+   "comment": "Start-up: takes the present state of the buttons as \"previous\". (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "cruise_start_values"
+  },
+  {
+   "address": "0xFFFF5DFD",
+   "kind": "ram",
+   "name": "factory_frame_flag",
+   "comment": "Bit 0 = frame 0x410 carries fixed ROM bytes.  Other bits kept. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "factory_frame_flag"
+  },
+  {
+   "address": "0xFFFF97F5",
+   "kind": "ram",
+   "name": "output_status_chip1_line10",
+   "comment": "Status of the line P2257 / P2258 judge. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "output_status_chip1_line10"
+  },
+  {
+   "address": "0xFFFF6A45",
+   "kind": "ram",
+   "name": "vapour_valve_mode",
+   "comment": "0 key off, 4 closed loop, 5 open loop, 7 closed, 9 stored code; others are tests. (item 391)",
+   "trace": "disassembly/analysis/factory_frame_and_open_points_trace.txt",
+   "item": 391,
+   "cluster": "factory_frame_and_open_points",
+   "decoded_name": "vapour_valve_mode"
   }
  ]
 }

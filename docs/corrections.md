@@ -11560,3 +11560,16 @@ Trace: `disassembly/analysis/drive_counts_p0111_p0128_trace.txt`. Emulation: `sc
 * No effect on the engine, no lever, no log needed. No reader of the two ratios was found.
 
 Named 14 functions and 7 cells (cluster `drive_counts_p0111_p0128`).
+
+---
+
+## 391. Six small open points closed: `[5DFD]` is a factory test that cannot happen in the car — **ANSWERS plan row 200; CLOSES points of items 305, 307, 308 and 314; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/factory_frame_and_open_points_trace.txt`. Emulation: `scripts/trace/emu_factory_frame_and_open_points.py` (4 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **`[5DFD]` bit 0:** five sensor and switch states that never occur together (coolant -30 to -20 °C with intake air 100 to 120 °C, MAF at most 3.07 V, starter on, test mode connector in). Then network frame 0x410 carries fixed ROM bytes.
+* **`[97F5]`:** status of one output line (chip 1, line 10), used by P2257 / P2258. `0x072F5E` copies 17 such bytes every 8 ms.
+* **`[6167]`, `[6168]`:** answered in item 292. **`[5C4B]`, bit 5 of `[6A29]`:** answered in item 308.
+* **Vapour valve `[6A45]`:** a stored code of the vapour system or key-off closes it before any other rule.
+
+Named 12 functions and 3 cells (cluster `factory_frame_and_open_points`). No lever, no log needed.
