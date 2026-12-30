@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 11:17",
+ "generated": "2026-12-30 11:19",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 292
+  "disassembly_corpus_files": 293
  },
  "taxonomy": [
   {
@@ -29526,7 +29526,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "18 file(s): disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/double_kept_values_trace.txt ..."
+     "detail": "19 file(s): disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/double_kept_values_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29548,7 +29548,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/ol_bypass_state_machine.txt ..."
+     "detail": "8 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/engine_off_time_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31018,7 +31018,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "22 file(s): disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
+     "detail": "23 file(s): disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32886,7 +32886,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "51 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
+     "detail": "52 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32930,7 +32930,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32974,7 +32974,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33820,7 +33820,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/tau_alpha_analysis.txt, disassembly/analysis/tau_alpha_raw.txt ..."
+     "detail": "11 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/tau_alpha_analysis.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -56515,7 +56515,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56549,7 +56549,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56566,7 +56566,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "3 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/maps/gbr_structures.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56583,7 +56583,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "3 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/maps/gbr_structures.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56753,7 +56753,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/start_hold_6620_trace.txt, disassembly/analysis/starter_control_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/start_hold_6620_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56787,7 +56787,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56804,7 +56804,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56855,7 +56855,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/clol_gap_closure.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/clol_gap_closure.txt, disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57008,7 +57008,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57042,7 +57042,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -57059,7 +57059,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/idle_speed_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/engine_off_time_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57076,7 +57076,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57093,7 +57093,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -68942,7 +68942,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/switch_status_block_trace.txt, disassembly/analysis/tipin_gate_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/switch_status_block_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -83786,7 +83786,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/scheduler_time_base_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/scheduler_time_base_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -83990,7 +83990,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/tipin_gate_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/tipin_gate_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85228,7 +85228,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/ol_bypass_state_machine.txt"
+     "detail": "2 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/ol_bypass_state_machine.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85245,7 +85245,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/tipin_gate_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/tipin_gate_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85330,7 +85330,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85466,7 +85466,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85568,7 +85568,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85619,7 +85619,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -102269,6 +102269,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/engine_off_time_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

@@ -492,6 +492,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00059C3AL, "output_8E46");
         n += drop(0x00059FB4L, "request_byte_8E64");
         n += drop(0x0005AB44L, "cl_monitor_state_machine");
+        n += drop(0x0005AE18L, "check_convergence_count");
+        n += drop(0x0005AE60L, "post_convergence_handler");
+        n += drop(0x0005CA32L, "cl_reentry_handler");
+        n += drop(0x0005CA42L, "cl_entry_init_B");
         n += drop(0x0005CC9AL, "sensor_diag_helper");
         n += drop(0x0005D1CAL, "diag_monitor_status_read_B");
         n += drop(0x0005D1D0L, "diag_monitor_status_read");
@@ -848,6 +852,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8E65L, "gbr_sched_8E65");
         n += drop(0xFFFF8E98L, "cl_inhibit_sensor_flag");
         n += drop(0xFFFF8E98L, "cl_state_struct");
+        n += drop(0xFFFF8EB0L, "gbr_sched_8EB0");
         n += drop(0xFFFF8ECCL, "gbr_sched_8ECC");
         n += drop(0xFFFF8EDCL, "ol_dispatch_gate");
         n += drop(0xFFFF8EDCL, "sched_disable_flag");
@@ -896,7 +901,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 832 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 837 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

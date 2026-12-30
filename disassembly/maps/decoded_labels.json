@@ -37957,6 +37957,276 @@
    "item": 317,
    "cluster": "starter_key_on_leftovers",
    "decoded_name": "starter_tries_left"
+  },
+  {
+   "address": "0x05AA9A",
+   "kind": "function",
+   "name": "keyoff_inputs_snapshot",
+   "comment": "[8EA4..8EA6] := [8CA0], [8CAD], raw ignition switch. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "keyoff_inputs_snapshot"
+  },
+  {
+   "address": "0x05AAD6",
+   "kind": "function",
+   "name": "keyoff_pairs_bad",
+   "comment": "r0 = 1 if pair [366C], [366E] or [3670] is damaged. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "keyoff_pairs_bad"
+  },
+  {
+   "address": "0x05AE18",
+   "kind": "function",
+   "name": "keyoff_count_ge_6",
+   "comment": "T/r0 = ([8E9E] >= 6). (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "keyoff_count_ge_6"
+  },
+  {
+   "address": "0x05AE60",
+   "kind": "function",
+   "name": "keyoff_finish_calls",
+   "comment": "Calls 0x024DE4 then 0x02259C. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "keyoff_finish_calls"
+  },
+  {
+   "address": "0x05AE78",
+   "kind": "function",
+   "name": "wake_saved_check",
+   "comment": "r0 = 1 if 0x05B470 reports damage. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "wake_saved_check"
+  },
+  {
+   "address": "0x05AE9E",
+   "kind": "function",
+   "name": "wake_values_check",
+   "comment": "r0 = 1 if 0x05B2E4 reports damage. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "wake_values_check"
+  },
+  {
+   "address": "0x05B1F6",
+   "kind": "function",
+   "name": "wake_state_start_values",
+   "comment": "[8EC7] := 0, [8EEA] := 0, [8EEB] := 1, copies [AF3B], [8E98]. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "wake_state_start_values"
+  },
+  {
+   "address": "0x05C9B4",
+   "kind": "function",
+   "name": "engine_off_seconds",
+   "comment": "[8EAC] := [8EBC], or 0 if any of seven fault bytes is 1 or [3692] = 0. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "engine_off_seconds"
+  },
+  {
+   "address": "0x05CA32",
+   "kind": "function",
+   "name": "setpair_3692_1",
+   "comment": "[3692] := 1 (pair), at the end of the key-off sequence. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "setpair_3692_1"
+  },
+  {
+   "address": "0x05CA42",
+   "kind": "function",
+   "name": "wake_timer_recheck_at_keyoff",
+   "comment": "Resets the wake timer if its count disagrees with its setting by more than 2 counts. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "wake_timer_recheck_at_keyoff"
+  },
+  {
+   "address": "0x05CAD8",
+   "kind": "function",
+   "name": "wake_timer_resend_event",
+   "comment": "While [8ECC] = 1 sends event 1 twice. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "wake_timer_resend_event"
+  },
+  {
+   "address": "0x05CAFE",
+   "kind": "function",
+   "name": "comms_first_ok_edge",
+   "comment": "[8EF3] := 1 on the first pass with [AF3B] = 1. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "comms_first_ok_edge"
+  },
+  {
+   "address": "0x05CC48",
+   "kind": "function",
+   "name": "wake_chip_seconds",
+   "comment": "fr0 = chip count x 60 s or x 0.002 s. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "wake_chip_seconds"
+  },
+  {
+   "address": "0x05CD4A",
+   "kind": "function",
+   "name": "wake_event_send_ptr",
+   "comment": "Loads r4 from memory, then 0x00C966. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "wake_event_send_ptr"
+  },
+  {
+   "address": "0x05CD4C",
+   "kind": "function",
+   "name": "wake_event_send",
+   "comment": "0x00C966 with r4 as a byte. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "wake_event_send"
+  },
+  {
+   "address": "0x05CE10",
+   "kind": "function",
+   "name": "keyoff_kept_check",
+   "comment": "r0 = 1 if 0x05AAD6 or 0x05CE50 reports damage. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "keyoff_kept_check"
+  },
+  {
+   "address": "0x05CE50",
+   "kind": "function",
+   "name": "pair_36B4_bad",
+   "comment": "r0 = 1 if pair [36B4] is damaged. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "pair_36B4_bad"
+  },
+  {
+   "address": "0x05CE6C",
+   "kind": "function",
+   "name": "ignition_seen_key_on",
+   "comment": "[8EFC] := 1; [36B4] := 1 if it was 0. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "ignition_seen_key_on"
+  },
+  {
+   "address": "0x05CE9C",
+   "kind": "function",
+   "name": "ignition_off_flag_32ms",
+   "comment": "[36B4] := 0 after 6 passes of ignition off; edge events 5 and 6. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "ignition_off_flag_32ms"
+  },
+  {
+   "address": "0x05CF5C",
+   "kind": "function",
+   "name": "idle_offset_kept_check",
+   "comment": "r0 = 1 if 0x05CFF4 reports damage. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "idle_offset_kept_check"
+  },
+  {
+   "address": "0x05CF7C",
+   "kind": "function",
+   "name": "rom_stamp_copy_BF90",
+   "comment": "[BF90..BF9F] := 16 identification bytes of the ROM. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "rom_stamp_copy_BF90"
+  },
+  {
+   "address": "0x05CFF4",
+   "kind": "function",
+   "name": "idle_offset_pairs_bad",
+   "comment": "r0 = 1 if pair [36B8], [36BA] or [36BC] is damaged. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "idle_offset_pairs_bad"
+  },
+  {
+   "address": "0xFFFF8EAC",
+   "kind": "ram",
+   "name": "engine_off_seconds_keyon",
+   "comment": "Seconds the engine was off, fixed at key-on; 0 if unknown. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "engine_off_seconds_keyon"
+  },
+  {
+   "address": "0xFFFF8EB0",
+   "kind": "ram",
+   "name": "wake_chip_seconds_keyon",
+   "comment": "Wake-timer chip count in seconds. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "wake_chip_seconds_keyon"
+  },
+  {
+   "address": "0xFFFF8EBC",
+   "kind": "ram",
+   "name": "engine_off_seconds_sum",
+   "comment": "Chip time plus earlier wake-ups of this stop. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "engine_off_seconds_sum"
+  },
+  {
+   "address": "0xFFFF3692",
+   "kind": "ram",
+   "name": "keyoff_finished_pair",
+   "comment": "1 = key-off sequence ran to the end. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "keyoff_finished_pair"
+  },
+  {
+   "address": "0xFFFF36B4",
+   "kind": "ram",
+   "name": "ignition_was_on_pair",
+   "comment": "1 = ignition on, 0 after 0.19 s off. (item 318)",
+   "trace": "disassembly/analysis/engine_off_time_trace.txt",
+   "item": 318,
+   "cluster": "engine_off_time",
+   "decoded_name": "ignition_was_on_pair"
   }
  ]
 }

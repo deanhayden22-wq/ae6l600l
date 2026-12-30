@@ -10566,3 +10566,16 @@ Trace: `disassembly/analysis/starter_key_on_leftovers_trace.txt`. Emulation: `sc
 * **Starter:** after a power dip while cranking the ECU goes on cranking by itself, at most 3 times. It lets go after 2.0 s without a crank or cam pulse.
 
 Named 16 functions and 8 cells (cluster `starter_key_on_leftovers`). Optional log: f32 `0xFFFF90A0`. Not established: switches `[65D6]`, `[65D1]` on the car.
+
+---
+
+## 318. The engine-off time `[8EAC]` is counted by the wake-timer chip in minutes and reads 0 after a dead battery — **ANSWERS plan row 123; ADDS to item 306; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/engine_off_time_trace.txt`. Emulation: `scripts/trace/emu_engine_off_time.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **How:** chip count × 60 s = `[8EB0]`; plus earlier wake-ups = `[8EBC]`; `0x05C9B4` copies it to `[8EAC]` once at key-on.
+* **0 seconds** when the last key-off was not finished, when any of seven timer fault bytes is set, and after the memory was lost.
+* **Used by** the vapour-line sum (720 s) and fault tests. The cold-start permission compares it with 0, so it makes no difference there. No fuel, timing, boost or throttle reader was found.
+* `[36B4]`: "ignition was on", cleared 0.19 s after switching off.
+
+Named 24 functions and 5 cells (cluster `engine_off_time`). Nothing here needs a log. `0x05CD7C`, `0x05CDC6` belong to the access lock and were left unread on purpose.
