@@ -51797,6 +51797,176 @@
    "item": 373,
    "cluster": "failed_test_report",
    "decoded_name": "aft_o2_lean_other_good_count"
+  },
+  {
+   "address": "0x0A5180",
+   "kind": "function",
+   "name": "dtc_failed_bits_misfire_service",
+   "comment": "Service modes: cylinder bits of a failed misfire record (40: from [9FE2], 39: from [9FE4]) and the copies [AD50] / [AD51]. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "dtc_failed_bits_misfire_service"
+  },
+  {
+   "address": "0x0A5AF0",
+   "kind": "function",
+   "name": "dtc_passed_mode_FF",
+   "comment": "Test connector mode: \"still to test\" and \"failed at last test\" off; this-drive bit off only for records with +8 other than 0. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "dtc_passed_mode_FF"
+  },
+  {
+   "address": "0x0A5D40",
+   "kind": "function",
+   "name": "dtc_passed_mode_A5",
+   "comment": "Setting 0x0E8 = 0xA5: the same with record byte +9. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "dtc_passed_mode_A5"
+  },
+  {
+   "address": "0x0A5ABC",
+   "kind": "function",
+   "name": "dtc_passed_state_16",
+   "comment": "State [AE12 + i] := 16 (passed). (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "dtc_passed_state_16"
+  },
+  {
+   "address": "0x0A600E",
+   "kind": "function",
+   "name": "dtc_mode_FF_entered",
+   "comment": "On a change to mode 0xFF: 0x0A1B46. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "dtc_mode_FF_entered"
+  },
+  {
+   "address": "0x0A6024",
+   "kind": "function",
+   "name": "dtc_mode_A5_entered",
+   "comment": "On a change to mode 0xA5: 0x0A1BF8. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "dtc_mode_A5_entered"
+  },
+  {
+   "address": "0x09EE90",
+   "kind": "function",
+   "name": "dtc_mode_step_256ms",
+   "comment": "Decides the code mode, runs what a change needs, then the service lamp inputs. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "dtc_mode_step_256ms"
+  },
+  {
+   "address": "0x0A625C",
+   "kind": "function",
+   "name": "service_lamp_fast_rpm_count",
+   "comment": "[AE06]: 256 ms passes at 2000 rpm or more in a service mode; 0xFFFF when nothing failed. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "service_lamp_fast_rpm_count"
+  },
+  {
+   "address": "0x0A62E0",
+   "kind": "function",
+   "name": "service_lamp_blink_flag",
+   "comment": "[AE0F]: 1 lets the lamp blink slowly in mode 0xFF. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "service_lamp_blink_flag"
+  },
+  {
+   "address": "0x0A6376",
+   "kind": "function",
+   "name": "dtc_any_this_drive",
+   "comment": "1 when any this-drive bit is set. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "dtc_any_this_drive"
+  },
+  {
+   "address": "0x09DE16",
+   "kind": "function",
+   "name": "engine_lamp_step_64ms",
+   "comment": "Lamp pattern: choose, run, count down. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "engine_lamp_step_64ms"
+  },
+  {
+   "address": "0x09DF94",
+   "kind": "function",
+   "name": "engine_lamp_pattern",
+   "comment": "Pattern [AD4B]: 0 off, 1 on, 2 fast blink (misfire), 3 flicker, 4 slow blink. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "engine_lamp_pattern"
+  },
+  {
+   "address": "0x09E078",
+   "kind": "function",
+   "name": "engine_lamp_slow_blink",
+   "comment": "15 passes on, 15 off (about 1 s each). (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "engine_lamp_slow_blink"
+  },
+  {
+   "address": "0x09E098",
+   "kind": "function",
+   "name": "engine_lamp_misfire_blink",
+   "comment": "7 passes on, 7 off (about 0.45 s each). (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "engine_lamp_misfire_blink"
+  },
+  {
+   "address": "0x09E0B8",
+   "kind": "function",
+   "name": "engine_lamp_flicker",
+   "comment": "3 passes on, 2 off (0.19 / 0.13 s), words 0x0D88EA / 0x0D88EC. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "engine_lamp_flicker"
+  },
+  {
+   "address": "0xFFFFAE0F",
+   "kind": "ram",
+   "name": "service_lamp_blink",
+   "comment": "u8: 1 = slow blink instead of steady (mode 0xFF, something failed). (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "service_lamp_blink"
+  },
+  {
+   "address": "0xFFFFAD4B",
+   "kind": "ram",
+   "name": "engine_lamp_pattern_now",
+   "comment": "u8: 0 off, 1 on, 2 misfire blink, 3 flicker, 4 slow blink. (item 374)",
+   "trace": "disassembly/analysis/passed_test_report_trace.txt",
+   "item": 374,
+   "cluster": "passed_test_report",
+   "decoded_name": "engine_lamp_pattern_now"
   }
  ]
 }

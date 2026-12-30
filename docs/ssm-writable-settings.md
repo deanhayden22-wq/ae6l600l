@@ -150,8 +150,9 @@ Three flags decide when the switches below act. All OBSERVED from bytes
   with the foot on the pedal.
 - **0xFFFF96A8 = engine stopped, self-test allowed.** Set at 0x06F220 only
   when byte 65A9 = 1, RPM (0xFFFF6624) is within ±0.2 of 0, and byte
-  0xFFFF36F4 = 0xFF. What 36F4 holds is UNKNOWN; cheapest test: read
-  0xFFFF36F4 on the car.
+  0xFFFF36F4 = 0xFF. 36F4 is the trouble-code mode: 0 normal, 0xFF with the
+  test-mode connector plugged in (byte 65AD = 1), 0xA5 while setting 0x0E8 is
+  0xA5 (corrections item 374).
 
 The switches split into two families:
 

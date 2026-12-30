@@ -11327,3 +11327,17 @@ Trace: `disassembly/analysis/failed_test_report_trace.txt`. Emulation: `scripts/
 * **Complete drive** (`0xFFFFAF3E`): 600 s running, 300 s above 40 km/h, and one idle of 30 s. Permanent codes of two record kinds can only be removed in such a drive.
 
 Named 17 functions and 3 cells (cluster `failed_test_report`). Not established: whether kept memory survives a flash on this car.
+
+---
+
+## 374. One drive with a passed test wipes a pending ordinary code; with the test-mode connector plugged in a scan tool shows only this run's failures, plus four codes that are marked before any test — **ANSWERS plan row 183 and the open point of item 124; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/passed_test_report_trace.txt`. Emulation: `scripts/trace/emu_passed_test_report.py` (6 checks on 20.19c, all PASS).
+
+* **Pending code:** a pass clears it at the next key-off. If the test never runs again, it stays pending without limit. Mixture, misfire and P219A codes keep theirs longer (item 350).
+* **Test-mode connector plugged in** (`0xFFFF36F4` = 0xFF): nothing gets stored, and service 03 answers with what failed in this run. **Codes stored earlier are not shown there**, but they are kept and come back at the next normal key-on. Read codes with the connector unplugged.
+* **In that mode P0851, P0852, P2195 and P2196 show from key-on** until their tests pass. They are not faults.
+* **Lamp in that mode, engine running:** quick flicker = nothing failed; steady or slow blink = something failed in this run.
+* `0x0A50A0` and `0x0A5D40` are the same for SSM setting 0x0E8 = 0xA5.
+
+Named 15 functions and 2 cells (cluster `passed_test_report`). Not established: what makes the lamp blink slowly instead of staying on.

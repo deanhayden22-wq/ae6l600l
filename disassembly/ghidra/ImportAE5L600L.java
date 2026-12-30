@@ -3880,10 +3880,6 @@ public class ImportAE5L600L extends GhidraScript {
         // =====================================================================
         // From dtc_diagnostics_analysis.txt — state machine handlers & monitors
 
-        count += labelComment(0x000A5ABC, "dtc_clear_confirmed_handler",
-            "[TRACED] DTC clear confirmed fault handler.");
-        count += labelComment(0x000A5AF0, "dtc_force_clear_handler",
-            "[TRACED] DTC force clear handler. State 0xFF -> 0x00.");
         count += labelComment(0x00015400, "dtc_readout_loop",
             "[TRACED] DTC processing loop. Builds OBD-II mode $03 response.");
 
@@ -6243,7 +6239,7 @@ public class ImportAE5L600L extends GhidraScript {
 
         // --- diag history ---
         count += labelComment(0xFFFFAE06L, "gbr_diag_AE06",
-            "[UNVERIFIED] GBR workspace base (1 use). Region: diag history.");
+            "[TRACED] GBR workspace base (1 use). Region: diag history.");
         count += labelComment(0xFFFFAF3DL, "gbr_diag_AF3D",
             "[TRACED] GBR workspace base (1 use). Region: diag history.");
         count += labelComment(0xFFFFAF80L, "gbr_diag_AF80",
@@ -18455,6 +18451,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF36EC I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0009DE16L, "engine_lamp_step_64ms",
+            "[TRACED] Lamp pattern: choose, run, count down. (item 374) Trace: passed_test_report_trace.txt "
+            + "(corrections item 374).");
         count += labelComment(0x0009DE3CL, "dtc_eight_counters_ge_3",
             "[DECODED] r0 = 1 when the eight kept bytes [3706] .. [3714] (step 2) are all >= 3, else 0. "
             + "Trace: avcs_monitors_trace.txt (corrections item 140).");
@@ -18462,12 +18461,24 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [AD44] = 1 when any of the eight kept counters is below 3; all >= 3: 0, or unchanged "
             + "while bit 0 of [A179] is 1. Other arms for [36F4] = FF / A5. Trace: avcs_monitors_trace.txt "
             + "(corrections item 140).");
+        count += labelComment(0x0009DF94L, "engine_lamp_pattern",
+            "[TRACED] Pattern [AD4B]: 0 off, 1 on, 2 fast blink (misfire), 3 flicker, 4 slow blink. (item "
+            + "374) Trace: passed_test_report_trace.txt (corrections item 374).");
         count += labelComment(0x0009E034L, "empty_fn_09E034",
             "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009E038L, "empty_fn_09E038",
             "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0009E078L, "engine_lamp_slow_blink",
+            "[TRACED] 15 passes on, 15 off (about 1 s each). (item 374) Trace: passed_test_report_trace.txt "
+            + "(corrections item 374).");
+        count += labelComment(0x0009E098L, "engine_lamp_misfire_blink",
+            "[TRACED] 7 passes on, 7 off (about 0.45 s each). (item 374) Trace: passed_test_report_trace.txt "
+            + "(corrections item 374).");
+        count += labelComment(0x0009E0B8L, "engine_lamp_flicker",
+            "[TRACED] 3 passes on, 2 off (0.19 / 0.13 s), words 0x0D88EA / 0x0D88EC. (item 374) Trace: "
+            + "passed_test_report_trace.txt (corrections item 374).");
         count += labelComment(0x0009E134L, "dtc_any_status_bit",
             "[DECODED] r0 = 1 when any of the 90 bytes from [AD52] is non-zero. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
@@ -18501,6 +18512,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0009EE48L, "dtc_record_clear_ADAC_bit",
             "[DECODED] Clears the record's mask in byte [0xFFFFADAC + status index] inside an SR bracket; "
             + "nothing else (bytes only, not emulated). Trace: fn_077FA0_trace.txt (corrections item 125).");
+        count += labelComment(0x0009EE90L, "dtc_mode_step_256ms",
+            "[TRACED] Decides the code mode, runs what a change needs, then the service lamp inputs. (item "
+            + "374) Trace: passed_test_report_trace.txt (corrections item 374).");
         count += labelComment(0x0009EED8L, "monitor_gates_update",
             "[DECODED] Every 32 ticks (0x049CF0): under the mask 0x0A603A, 0x0A6070, 0x0A6096, 0x0A60BA, "
             + "0x0A60DE, 0x0A6102 -> the gate bytes [AE08]..[AE0D]. Trace: boost_disable_inputs_trace.txt "
@@ -18729,13 +18743,33 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A50A0L, "dtc_failed_mode_A5",
             "[DECODED] Service mode 0xA5: only the this-drive bit, for records with +9 = 0. (item 349) Trace: "
             + "code_storing_trace.txt (corrections item 349).");
+        count += labelComment(0x000A5180L, "dtc_failed_bits_misfire_service",
+            "[TRACED] Service modes: cylinder bits of a failed misfire record (40: from [9FE2], 39: from "
+            + "[9FE4]) and the copies [AD50] / [AD51]. (item 374) Trace: passed_test_report_trace.txt "
+            + "(corrections item 374).");
         count += labelComment(0x000A58D6L, "dtc_status_clear_state0",
             "[DECODED] r4 = record: clears the record's mask in byte [0xFFFFADAC + index] and in the value "
             + "byte of word [0xFFFF3836 + 2*index]; for record 39 also clears, in 0xFFFF3836 only, the masks of "
             + "records 33..38 and 188. Trace: fn_077FA0_trace.txt (corrections item 125).");
+        count += labelComment(0x000A5ABCL, "dtc_passed_state_16",
+            "[TRACED] State [AE12 + i] := 16 (passed). (item 374) Trace: passed_test_report_trace.txt "
+            + "(corrections item 374).");
+        count += labelComment(0x000A5AF0L, "dtc_passed_mode_FF",
+            "[TRACED] Test connector mode: \"still to test\" and \"failed at last test\" off; this-drive bit off "
+            + "only for records with +8 other than 0. (item 374) Trace: passed_test_report_trace.txt "
+            + "(corrections item 374).");
+        count += labelComment(0x000A5D40L, "dtc_passed_mode_A5",
+            "[TRACED] Setting 0x0E8 = 0xA5: the same with record byte +9. (item 374) Trace: "
+            + "passed_test_report_trace.txt (corrections item 374).");
         count += labelComment(0x000A5FAEL, "dtc_after_service_mode",
             "[TRACED] When the service mode ends: this-drive bits and old counters tidied up. (item 373) "
             + "Trace: failed_test_report_trace.txt (corrections item 373).");
+        count += labelComment(0x000A600EL, "dtc_mode_FF_entered",
+            "[DECODED] On a change to mode 0xFF: 0x0A1B46. (item 374) Trace: passed_test_report_trace.txt "
+            + "(corrections item 374).");
+        count += labelComment(0x000A6024L, "dtc_mode_A5_entered",
+            "[TRACED] On a change to mode 0xA5: 0x0A1BF8. (item 374) Trace: passed_test_report_trace.txt "
+            + "(corrections item 374).");
         count += labelComment(0x000A603AL, "gate_AE08_update",
             "[DECODED] [AF55]=[AE08]=([8E98]==0 and [AE10]==0 and [8F24]!=1); then [AE10]-=1 if non-zero. "
             + "Trace: boost_disable_inputs_trace.txt (corrections item 141).");
@@ -18757,11 +18791,25 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A6136L, "monitor_gates_clear",
             "[DECODED] [AE08]..[AE0D] := 0. Only caller: the service-0x04 (clear codes) handler 0x098FE4. "
             + "Trace: boost_disable_inputs_trace.txt (corrections item 141).");
+        return count;
+    }
+
+    private int decodedLabels12() {
+        int count = 0;
         count += labelComment(0x000A61C4L, "dtc_mode_36F4_update",
             "[DECODED] Word [36F4]=v:~v. v=0xA5 while kept byte [36B8] (SSM setting 0x0E8) is 0xA5; else "
             + "decided once per run (rpm>=400, battery>=8, [67EC]>62): 0xFF if byte [65AD]==1, else 0. Latch "
             + "[AF5C] cleared while the engine is stopped. Trace: boost_disable_inputs_trace.txt (corrections "
             + "item 141).");
+        count += labelComment(0x000A625CL, "service_lamp_fast_rpm_count",
+            "[TRACED] [AE06]: 256 ms passes at 2000 rpm or more in a service mode; 0xFFFF when nothing "
+            + "failed. (item 374) Trace: passed_test_report_trace.txt (corrections item 374).");
+        count += labelComment(0x000A62E0L, "service_lamp_blink_flag",
+            "[TRACED] [AE0F]: 1 lets the lamp blink slowly in mode 0xFF. (item 374) Trace: "
+            + "passed_test_report_trace.txt (corrections item 374).");
+        count += labelComment(0x000A6376L, "dtc_any_this_drive",
+            "[TRACED] 1 when any this-drive bit is set. (item 374) Trace: passed_test_report_trace.txt "
+            + "(corrections item 374).");
         count += labelComment(0x000A6396L, "lean_rich_conditions_forget",
             "[DECODED] Clears the kept failure conditions after 80 other good drives, or once healed with "
             + "nothing pending. (item 350) Trace: code_healing_trace.txt (corrections item 350).");
@@ -18797,11 +18845,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A6AB8L, "scan_kept_values_check",
             "[TRACED] The kept distances, times and counts against their complements, 1 = damaged. (item "
             + "371) Trace: code_snapshot_values_trace.txt (corrections item 371).");
-        return count;
-    }
-
-    private int decodedLabels12() {
-        int count = 0;
         count += labelComment(0x000A6B90L, "scan_values_key_on",
             "[DECODED] Key-on: loads the readiness byte and gives every PID value its start value. (item 355) "
             + "Trace: inspection_readiness_trace.txt (corrections item 355).");
@@ -19744,6 +19787,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF31F0L, "quiet_pressure_kept",
             "[TRACED] f32 mmHg (kept): last quiet test pressure. No reader outside its block found. (item "
             + "253) Trace: tank_pressure_pair_trace.txt (corrections item 253).");
+        return count;
+    }
+
+    private int decodedLabels13() {
+        int count = 0;
         count += labelComment(0xFFFF3200L, "crank_count_since_good_start",
             "[TRACED] u16 pair, value byte: crank counts; zeroed at power-up only after a start that worked. "
             + "(item 227) Trace: cold_restart_no_spark_trace.txt (corrections item 227).");
@@ -19789,11 +19837,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF34E6L, "leak_result_p0455",
             "[TRACED] u8 pair: 1 = report P0455. (item 354) Trace: tank_leak_codes_trace.txt (corrections "
             + "item 354).");
-        return count;
-    }
-
-    private int decodedLabels13() {
-        int count = 0;
         count += labelComment(0xFFFF34E8L, "leak_result_pass",
             "[TRACED] u8 pair: 1 = test passed. (item 354) Trace: tank_leak_codes_trace.txt (corrections item "
             + "354).");
@@ -20670,6 +20713,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Float: measured plate above the learned stop = max([44B4] - [20F4], 0), written by "
             + "0x01F478 at 01F490. Logged Throttle % (SSM 0x015) = 1.25 x this. Trace: throttle_servo_trace.txt "
             + "(corrections item 139).");
+        return count;
+    }
+
+    private int decodedLabels14() {
+        int count = 0;
         count += labelComment(0xFFFF62E4L, "plate_change_2calls",
             "[TRACED] 0x01F588: [62DC] minus [62DC] from two calls earlier Trace: fn_01FE46_trace.txt "
             + "(corrections item 114).");
@@ -20715,11 +20763,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF63CCL, "airflow_smoothed_63CC",
             "[TRACED] Airflow, half way each 32 ms. (item 307) Trace: small_leftovers_020000_trace.txt "
             + "(corrections item 307).");
-        return count;
-    }
-
-    private int decodedLabels14() {
-        int count = 0;
         count += labelComment(0xFFFF63D0L, "air_mass_since_start",
             "[TRACED] f32 g: air mass used since the start. (item 252) Trace: front_sensor_heater_trace.txt "
             + "(corrections item 252).");
@@ -21645,6 +21688,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7C90L, "ladder_ext2_7C90",
             "[TRACED] u16 ext2 of 0x03AF88; feeds outputs 3 and 4 Trace: fns_03AF88_03AB94_trace.txt "
             + "(corrections item 108).");
+        return count;
+    }
+
+    private int decodedLabels15() {
+        int count = 0;
         count += labelComment(0xFFFF7C92L, "overrun_dwell_threshold_1",
             "[TRACED] u16 output 1 = sat16(M + [7C84]) written 03B374; compared with [7CAA] by 0x03AE6C "
             + "(03AF32) and by 0x03AF88 section 2 (03B304) on the next call; initialised 0xFFFF by 0x03AB60 "
@@ -21693,11 +21741,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7CB5L, "hist_65C0_7CB5",
             "[TRACED] u8 previous-call copy of [65C0] (03AC58; initialised by 0x03AB60) Trace: "
             + "fns_03AF88_03AB94_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels15() {
-        int count = 0;
         count += labelComment(0xFFFF7CB6L, "hist_65BF_7CB6",
             "[TRACED] u8 previous-call copy of [65BF] (03AC7A; initialised by 0x03AB60) Trace: "
             + "fns_03AF88_03AB94_trace.txt (corrections item 108).");
@@ -22595,6 +22638,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8E38L, "sai_coolant_at_start",
             "[TRACED] f32 C: coolant at the start; 70 with a coolant-sensor code. Not a knock value. (item "
             + "238) Trace: secondary_air_pump_trace.txt (corrections item 238).");
+        return count;
+    }
+
+    private int decodedLabels16() {
+        int count = 0;
         count += labelComment(0xFFFF8E46L, "sai_pump_on",
             "[TRACED] byte: 1 = secondary-air pump on, up to 23 s after a cold start (strong inference). Not "
             + "fuel mode flags. (item 238) Trace: secondary_air_pump_trace.txt (corrections item 238).");
@@ -22641,11 +22689,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8ECCL, "V_word_8ECC",
             "[TRACED] V in {0,1} as a value:~value word, written only by 0x05B690; shadow at 0xFFFF8EF6. "
             + "Trace: revlim_freeze_gate_trace.txt (corrections item 111).");
-        return count;
-    }
-
-    private int decodedLabels16() {
-        int count = 0;
         count += labelComment(0xFFFF8EDCL, "gate_8EDC",
             "[TRACED] High byte of word 8EDC/8EDD (value:~value). 0x05CB1C writes 00/A5/FF at most once per "
             + "reset (warm start only); otherwise the byte holds post-reset content as repaired by scrub "
@@ -23581,6 +23624,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA508L, "rear_cut_pass_count",
             "[TRACED] u16: 32 ms passes in this fuel cut. (item 329) Trace: rear_sensor_response_trace.txt "
             + "(corrections item 329).");
+        return count;
+    }
+
+    private int decodedLabels17() {
+        int count = 0;
         count += labelComment(0xFFFFA511L, "rear_stuck_rich_fail_flag",
             "[TRACED] u8 1 = P013E failed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
             + "329).");
@@ -23626,11 +23674,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA588L, "p2431_allowed_flag",
             "[TRACED] byte: 1 = air pump pressure sensor check may run. (item 358) Trace: "
             + "sensor_range_codes_trace.txt (corrections item 358).");
-        return count;
-    }
-
-    private int decodedLabels17() {
-        int count = 0;
         count += labelComment(0xFFFFA591L, "double_values_test_passed",
             "[TRACED] 1 after 63 good rounds of the double-kept values. (item 302) Trace: "
             + "double_kept_values_trace.txt (corrections item 302).");
@@ -23797,6 +23840,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8, writer 0x09DEAC: 1 when any of eight kept counters is below 3; gates 24 of the flag "
             + "bytes [9704 ..], [971B] among them. Its meaning beyond that rule is not established. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
+        count += labelComment(0xFFFFAD4BL, "engine_lamp_pattern_now",
+            "[TRACED] u8: 0 off, 1 on, 2 misfire blink, 3 flicker, 4 slow blink. (item 374) Trace: "
+            + "passed_test_report_trace.txt (corrections item 374).");
         count += labelComment(0xFFFFAD52L, "dtc_status_bits_base",
             "[TRACED] First of 90 DTC status bytes, set by 0x09ED90 with the kept array [3836]. Not a session "
             + "state. Trace: avcs_monitors_trace.txt (corrections item 140).");
@@ -23810,6 +23856,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAE09L, "monitor_gate_AE09",
             "[TRACED] Byte: [AE08] and battery >= 10.9 V. Enable of the wastegate-duty monitor and the cam "
             + "monitors. Trace: boost_disable_inputs_trace.txt (corrections item 141).");
+        count += labelComment(0xFFFFAE0FL, "service_lamp_blink",
+            "[TRACED] u8: 1 = slow blink instead of steady (mode 0xFF, something failed). (item 374) Trace: "
+            + "passed_test_report_trace.txt (corrections item 374).");
         count += labelComment(0xFFFFAE10L, "monitor_gate_holdoff",
             "[TRACED] Byte countdown: 63 after a code clear (0x09EB58), -1 per gate pass; [AE08]=0 while "
             + "non-zero. Trace: boost_disable_inputs_trace.txt (corrections item 141).");
