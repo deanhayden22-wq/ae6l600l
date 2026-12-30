@@ -9103,32 +9103,32 @@
   {
    "address": "0x053C2C",
    "kind": "function",
-   "name": "maxf_8AE8_8AEC_to_8AE4",
-   "comment": "[8AE4] = max([8AE8], [8AEC]).",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "maxf_8AE8_8AEC_to_8AE4"
+   "name": "after_start_air_max",
+   "comment": "[8AE4] = larger of [8AE8] and [8AEC]. (item 284)",
+   "trace": "disassembly/analysis/after_start_idle_air_trace.txt",
+   "item": 284,
+   "cluster": "after_start_idle_air",
+   "decoded_name": "after_start_air_max"
   },
   {
    "address": "0x053C44",
    "kind": "function",
-   "name": "air_term_8AE8_start",
-   "comment": "[8AE8] = 0 or record 0x0AED20(coolant) while cranking. Read from the listing, not emulated.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "air_term_8AE8_start"
+   "name": "after_start_air_warm_load",
+   "comment": "While cranking: [8AE8] from record 0x0AED20 by coolant, 0 for start kind 1. (item 284)",
+   "trace": "disassembly/analysis/after_start_idle_air_trace.txt",
+   "item": 284,
+   "cluster": "after_start_idle_air",
+   "decoded_name": "after_start_air_warm_load"
   },
   {
    "address": "0x053C7E",
    "kind": "function",
-   "name": "air_term_8AE8_decay",
-   "comment": "Every 4th pass when not cranking: [8AE8] = max([8AE8] * record 0x0AED34(coolant), 0). Read from the listing, not emulated.",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "air_term_8AE8_decay"
+   "name": "after_start_air_warm_fade",
+   "comment": "Every 4 passes: [8AE8] times record 0x0AED34. (item 284)",
+   "trace": "disassembly/analysis/after_start_idle_air_trace.txt",
+   "item": 284,
+   "cluster": "after_start_idle_air",
+   "decoded_name": "after_start_air_warm_fade"
   },
   {
    "address": "0x05408C",
@@ -31827,6 +31827,46 @@
    "item": 283,
    "cluster": "kline_frames",
    "decoded_name": "kline_reply_start"
+  },
+  {
+   "address": "0x053CEA",
+   "kind": "function",
+   "name": "after_start_air_load",
+   "comment": "While cranking: [8AEC] from the coolant records 0x0AED5C / 0x0AED84 or their twins. (item 284)",
+   "trace": "disassembly/analysis/after_start_idle_air_trace.txt",
+   "item": 284,
+   "cluster": "after_start_idle_air",
+   "decoded_name": "after_start_air_load"
+  },
+  {
+   "address": "0x053D78",
+   "kind": "function",
+   "name": "after_start_air_fade",
+   "comment": "[8AEC] fades by 1 to 2 % every 4 passes once rpm has reached the idle target. (item 284)",
+   "trace": "disassembly/analysis/after_start_idle_air_trace.txt",
+   "item": 284,
+   "cluster": "after_start_idle_air",
+   "decoded_name": "after_start_air_fade"
+  },
+  {
+   "address": "0x055716",
+   "kind": "function",
+   "name": "idle_air_subtract_limit",
+   "comment": "Limit [8C3C] of the subtracted idle air; unused while [8C41] = 0. (item 284)",
+   "trace": "disassembly/analysis/after_start_idle_air_trace.txt",
+   "item": 284,
+   "cluster": "after_start_idle_air",
+   "decoded_name": "idle_air_subtract_limit"
+  },
+  {
+   "address": "0x0558AC",
+   "kind": "function",
+   "name": "idle_air_subtract_parts",
+   "comment": "Parts of the subtracted idle air; all 0 while [8C41] = 0. (item 284)",
+   "trace": "disassembly/analysis/after_start_idle_air_trace.txt",
+   "item": 284,
+   "cluster": "after_start_idle_air",
+   "decoded_name": "idle_air_subtract_parts"
   }
  ]
 }

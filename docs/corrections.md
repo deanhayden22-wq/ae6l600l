@@ -10081,3 +10081,16 @@ Named 6 functions (cluster `start_and_sensor_leftovers`). Nothing here needs a l
   (item 258).
 
 Named 5 functions (cluster `kline_frames`). Not established: how fast it is against CAN. Nothing here needs a log.
+
+---
+
+## 284. Extra idle air after a start fades within 7 to 13 seconds, but only once the engine has reached its idle target — **ANSWERS plan row 89; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/after_start_idle_air_trace.txt`; `scripts/trace/emu_after_start_idle_air.py` (5 checks PASS). Code and tables same in stock, 20.19c and 20.19e.
+
+* `[8AE4]`, one term of the idle-air sum of item 130, starts at 2.5 to 11 by coolant temperature and halves in 1 to 3 s.
+* An engine that stays below its idle target keeps the full extra air.
+* `0x055716` and `0x0558AC` serve the subtracted term `[8C20]`, which stays 0 because byte `[8C41]` is 0 (item 120).
+* None of these functions changes the idle speed target `[895C]`.
+
+Named 7 functions (cluster `after_start_idle_air`). Nothing here needs a log.
