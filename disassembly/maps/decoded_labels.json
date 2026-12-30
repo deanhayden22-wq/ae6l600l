@@ -29147,6 +29147,86 @@
    "item": 246,
    "cluster": "throttle_zero",
    "decoded_name": "throttle_zero_trim_idle"
+  },
+  {
+   "address": "0x0209DC",
+   "kind": "function",
+   "name": "tumble_valve_positions",
+   "comment": "Every 64 ms: valve positions [6458], [645C] in % from learned end readings [21AC]..[21C4]; closed / open flags [647C], [647D]. (item 247)",
+   "trace": "disassembly/analysis/tumble_valve_position_trace.txt",
+   "item": 247,
+   "cluster": "tumble_valve_position",
+   "decoded_name": "tumble_valve_positions"
+  },
+  {
+   "address": "0x020E6A",
+   "kind": "function",
+   "name": "tumble_valve_ends_relax",
+   "comment": "Key-on: moves learned closed ends up 1.7 and open ends down 9.2 so they are learned again. (item 247)",
+   "trace": "disassembly/analysis/tumble_valve_position_trace.txt",
+   "item": 247,
+   "cluster": "tumble_valve_position",
+   "decoded_name": "tumble_valve_ends_relax"
+  },
+  {
+   "address": "0x020F32",
+   "kind": "function",
+   "name": "tumble_valve_ends_default",
+   "comment": "Learned ends := 39.9 (closed), 88.6 (open). (item 247)",
+   "trace": "disassembly/analysis/tumble_valve_position_trace.txt",
+   "item": 247,
+   "cluster": "tumble_valve_position",
+   "decoded_name": "tumble_valve_ends_default"
+  },
+  {
+   "address": "0x021016",
+   "kind": "function",
+   "name": "tumble_valves_closed_code",
+   "comment": "r0 = 0 if byte [647C] == 1 (both valves under 20 %), else 2. Picks the Tau table planes. (item 247)",
+   "trace": "disassembly/analysis/tumble_valve_position_trace.txt",
+   "item": 247,
+   "cluster": "tumble_valve_position",
+   "decoded_name": "tumble_valves_closed_code"
+  },
+  {
+   "address": "0xFFFF647C",
+   "kind": "ram",
+   "name": "tumble_valves_closed",
+   "comment": "Byte: 1 = both tumble valves under 20 %. (item 247)",
+   "trace": "disassembly/analysis/tumble_valve_position_trace.txt",
+   "item": 247,
+   "cluster": "tumble_valve_position",
+   "decoded_name": "tumble_valves_closed"
+  },
+  {
+   "address": "0xFFFF647D",
+   "kind": "ram",
+   "name": "tumble_valves_open",
+   "comment": "Byte: 1 = both tumble valves at or over 80 %. (item 247)",
+   "trace": "disassembly/analysis/tumble_valve_position_trace.txt",
+   "item": 247,
+   "cluster": "tumble_valve_position",
+   "decoded_name": "tumble_valves_open"
+  },
+  {
+   "address": "0xFFFF21AC",
+   "kind": "ram",
+   "name": "tumble_valve_closed_end_1",
+   "comment": "f32 kept: sensor reading of valve 1 when closed. (item 247)",
+   "trace": "disassembly/analysis/tumble_valve_position_trace.txt",
+   "item": 247,
+   "cluster": "tumble_valve_position",
+   "decoded_name": "tumble_valve_closed_end_1"
+  },
+  {
+   "address": "0xFFFF21BC",
+   "kind": "ram",
+   "name": "tumble_valve_open_end_1",
+   "comment": "f32 kept: sensor reading of valve 1 when open. (item 247)",
+   "trace": "disassembly/analysis/tumble_valve_position_trace.txt",
+   "item": 247,
+   "cluster": "tumble_valve_position",
+   "decoded_name": "tumble_valve_open_end_1"
   }
  ]
 }

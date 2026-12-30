@@ -9575,3 +9575,19 @@ the open reading in `tipin_gate_trace.txt` that `[20F4]` is a learned zero.
 
 Named 8 functions and 5 cells (cluster `throttle_zero`). **One parked read:** f32 `0xFFFF20F4`, `0xFFFF211C`, `0xFFFF2104`, `0xFFFF2140`,
 byte `0xFFFF627E`.
+
+---
+
+## 247. The tumble-valve position picks which transient-fuel ("Tau Input A") tables are used; the learned end positions cannot switch the Cruise maps — **ANSWERS plan row 52; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/tumble_valve_position_trace.txt`; `scripts/trace/emu_tumble_valve_position.py` (6 checks PASS). Same in stock, 20.19c and
+20.19e. Gives `[647C]`, which items 109 and 122 left undecoded, its meaning.
+
+* `[21AC]`..`[21C4]` are the valve sensors' readings when closed and open; `[6458]`, `[645C]` are the positions made from them, 0 to 100.
+* The Cruise maps follow the command `[90BE]`, not the position. A bad learned value cannot switch them.
+* **Byte `[647C]` = 1 (both valves under 20 %) picks tables:** "Tau Input A Rising Load Activation" third plane when closed, first two when open;
+  "Falling ... A" and "C" when closed, the unlettered one and "B" when open. After-start fuel has two sets as well.
+* **Before editing the Tau tables, check which plane the car uses.** With the valves removed it depends on the sensor wires: a reading near 0 means
+  always closed, a high or middle one means open.
+
+Named 4 functions and 4 cells (cluster `tumble_valve_position`). **Two parked reads:** bytes `0xFFFF647C` and `0xFFFF647D`, at idle and at full throttle.
