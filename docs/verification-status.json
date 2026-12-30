@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 16:09",
+ "generated": "2026-12-30 16:12",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 361
+  "disassembly_corpus_files": 362
  },
  "taxonomy": [
   {
@@ -32952,7 +32952,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "40 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
+     "detail": "41 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33864,7 +33864,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "3 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33886,7 +33886,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "3 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33908,7 +33908,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "3 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
     }
    ],
    "flag": "DISASM-ONLY"
@@ -103697,7 +103697,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/rpm_679C_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/rpm_679C_trace.txt, disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103714,7 +103714,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103731,7 +103731,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103748,7 +103748,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/rpm_679C_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/rpm_679C_trace.txt, disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103765,7 +103765,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103782,7 +103782,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103799,7 +103799,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103816,7 +103816,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103833,7 +103833,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103847,6 +103847,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103860,6 +103864,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x7"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103873,6 +103881,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103886,6 +103898,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103899,6 +103915,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103912,6 +103932,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103925,6 +103949,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103938,6 +103966,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103954,7 +103986,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/stub_tables_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/analysis/stub_tables_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103968,6 +104000,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103981,6 +104017,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x6"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103994,6 +104034,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x5"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -104007,6 +104051,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -104020,6 +104068,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x6"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -104036,7 +104088,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_b_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -104050,6 +104102,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int32 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/scan_tool_message_layer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

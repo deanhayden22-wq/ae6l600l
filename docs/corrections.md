@@ -11505,3 +11505,17 @@ Trace: `disassembly/analysis/log_request_limit_trace.txt`. Emulation: `scripts/t
 * **Rule:** keep single-byte items. A rebuilt patch needs a limit. What the stray byte does to the engine was not traced.
 
 Named 1 function (cluster `log_request_limit`).
+
+---
+
+## 387. The ECU needs about 24 ms per log row for the present 46 bytes, 40 ms for the maximum of 84 — **ANSWERS plan row 196; EXTENDS item 386; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/scan_tool_message_layer_trace.txt`. Emulation: `scripts/trace/emu_scan_tool_message_layer.py` (8 checks, all PASS; model bus).
+
+* **Time per row:** 10 bytes 10 ms, 28 bytes 18 ms, 46 bytes 24 ms, 60 bytes 30 ms, 84 bytes 40 ms, with a tool that never waits. The ECU sends one frame of 7 bytes every 2 ms at best.
+* **Your logs** have a new row every 40 ms, so the present set fits. Inferred: about 70 bytes should still give 25 rows per second. A float channel costs about 1.6 ms.
+* **Faster logs** need a shorter list, if the logger can use the time.
+* **Broken requests** end by themselves after 75 or 150 ms, and the next one works.
+* The 1 ms timer unit is inferred from the standard's usual times. The logger's own delay was not measured.
+
+Named 57 functions and 7 cells (cluster `scan_tool_message_layer`).
