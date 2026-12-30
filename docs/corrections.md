@@ -11132,3 +11132,17 @@ Trace: `disassembly/analysis/sensor_range_codes_trace.txt`. Emulation: `scripts/
 * **P0107** under 0.82 V. **P0118** at 4.70 V or more, **P0117** under 0.46 V, all after 0.58 s.
 
 Not seen on the car: codes are not logged. A sudden drop of duty to 0 while boost stands above 22 psi would be the sign. Named 16 functions and 6 cells (cluster `sensor_range_codes`).
+
+---
+
+## 359. The once-a-second block at `0x0870F4` only counts drives for inspection numbers — **ANSWERS plan row 166; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/inspection_drive_counts_trace.txt`. Emulation: `scripts/trace/emu_inspection_drive_counts.py` (6 checks, all PASS), 20.19c.
+
+* **Purpose:** the "in-use" numbers of a scan tool: how many drives met the standard conditions (`0xFFFF2F24`) and how many starts there were (`0xFFFF2F20`).
+* **A drive counts** with 600 s of running, 300 s at 40 km/h or more and 30 s of idle in a row, coldest temperature over -6.7 C, outside pressure over 563 mmHg.
+* **Counting stops** while one of 19 sensor codes fails or failed in the last drive.
+* **Byte `[A59C]`:** 1 = these two counters survive when memory goes back to defaults.
+* Nothing here changes fuel, timing or boost.
+
+Named 15 functions and 5 cells (cluster `inspection_drive_counts`). No lever. The three pair-choice functions were read, not run.

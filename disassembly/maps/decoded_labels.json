@@ -48787,6 +48787,196 @@
    "item": 358,
    "cluster": "sensor_range_codes",
    "decoded_name": "p2431_pressure_at_key_on"
+  },
+  {
+   "address": "0x087094",
+   "kind": "function",
+   "name": "drive_counts_kept_defaults",
+   "comment": "Memory-lost defaults; keeps the start and drive counters when [A59C] = 1. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "drive_counts_kept_defaults"
+  },
+  {
+   "address": "0x0870F4",
+   "kind": "function",
+   "name": "drive_counts_task",
+   "comment": "1024 ms: no counting while any of 19 sensor codes fails or failed last time; then the four steps below. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "drive_counts_task"
+  },
+  {
+   "address": "0x0875E4",
+   "kind": "function",
+   "name": "ratio_choice_task",
+   "comment": "1024 ms: picks which sensor of a pair is reported. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "ratio_choice_task"
+  },
+  {
+   "address": "0x087608",
+   "kind": "function",
+   "name": "drive_counts_kept_check",
+   "comment": "Key-on check of the kept counters: 1 = damaged. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "drive_counts_kept_check"
+  },
+  {
+   "address": "0x0876DC",
+   "kind": "function",
+   "name": "drive_conditions_step",
+   "comment": "Times 600 s of running, 300 s over 40 km/h and 30 s of idle at over -6.67 C and over 563 mmHg. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "drive_conditions_step"
+  },
+  {
+   "address": "0x0877CE",
+   "kind": "function",
+   "name": "drive_counted_step",
+   "comment": "[A59D] = 1 once all three times are reached; [A59E] = 1 when it was also a cold start. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "drive_counted_step"
+  },
+  {
+   "address": "0x08785A",
+   "kind": "function",
+   "name": "start_count_step",
+   "comment": "Counts engine starts in [2F20], once per drive. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "start_count_step"
+  },
+  {
+   "address": "0x087898",
+   "kind": "function",
+   "name": "drive_count_step",
+   "comment": "Counts drives in [2F24], once per drive. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "drive_count_step"
+  },
+  {
+   "address": "0x0878E2",
+   "kind": "function",
+   "name": "ratio_choice_a",
+   "comment": "Picks the lower in-use ratio of a pair for the scan tool. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "ratio_choice_a"
+  },
+  {
+   "address": "0x087A02",
+   "kind": "function",
+   "name": "ratio_choice_b",
+   "comment": "The same for another group. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "ratio_choice_b"
+  },
+  {
+   "address": "0x087AD0",
+   "kind": "function",
+   "name": "ratio_choice_c",
+   "comment": "The same for the rear or tank group. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "ratio_choice_c"
+  },
+  {
+   "address": "0x087B2E",
+   "kind": "function",
+   "name": "drive_counts_wrap",
+   "comment": "Sets a full start or drive counter back to 0. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "drive_counts_wrap"
+  },
+  {
+   "address": "0x087BBC",
+   "kind": "function",
+   "name": "kept_2f44_defaults",
+   "comment": "Memory-lost default of [2F44]. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "kept_2f44_defaults"
+  },
+  {
+   "address": "0x087BDE",
+   "kind": "function",
+   "name": "kept_2f44_check",
+   "comment": "Key-on check of [2F44]. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "kept_2f44_check"
+  },
+  {
+   "address": "0xFFFF2F20",
+   "kind": "ram",
+   "name": "engine_starts_counted",
+   "comment": "u16 pair: engine starts, for the in-use numbers. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "engine_starts_counted"
+  },
+  {
+   "address": "0xFFFF2F24",
+   "kind": "ram",
+   "name": "drives_counted",
+   "comment": "u16 pair: drives that met the standard conditions. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "drives_counted"
+  },
+  {
+   "address": "0xFFFFA59D",
+   "kind": "ram",
+   "name": "drive_conditions_met",
+   "comment": "byte: 1 = this drive counts. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "drive_conditions_met"
+  },
+  {
+   "address": "0xFFFFA59E",
+   "kind": "ram",
+   "name": "drive_conditions_met_cold",
+   "comment": "byte: 1 = this drive counts and was a cold start. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "drive_conditions_met_cold"
+  },
+  {
+   "address": "0xFFFFA5AF",
+   "kind": "ram",
+   "name": "drive_count_allowed",
+   "comment": "byte: 1 = none of the 19 sensor codes fails. (item 359)",
+   "trace": "disassembly/analysis/inspection_drive_counts_trace.txt",
+   "item": 359,
+   "cluster": "inspection_drive_counts",
+   "decoded_name": "drive_count_allowed"
   }
  ]
 }
