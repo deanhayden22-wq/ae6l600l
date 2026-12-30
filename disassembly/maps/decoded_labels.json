@@ -32142,7 +32142,7 @@
    "address": "0x06CAFE",
    "kind": "function",
    "name": "dtc_P2257_check",
-   "comment": "[97F5] = 2 or 3 with port 0xFFFFF754 bit 4 clear for 21 passes of 8 ms. (item 288)",
+   "comment": "[97F5] = 2 or 3 with port 0xFFFFF754 bit 4 clear for 21 passes of 128 ms. (item 288)",
    "trace": "disassembly/analysis/sensor_check_leftovers_trace.txt",
    "item": 288,
    "cluster": "sensor_check_leftovers",
@@ -37077,6 +37077,206 @@
    "item": 313,
    "cluster": "kept_test_counters",
    "decoded_name": "maf_low_passes"
+  },
+  {
+   "address": "0x06D5EE",
+   "kind": "function",
+   "name": "air_test_kept_bad",
+   "comment": "1 when one of nine kept pairs is damaged. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "air_test_kept_bad"
+  },
+  {
+   "address": "0x06D680",
+   "kind": "function",
+   "name": "air_test_copy_bad",
+   "comment": "1 when a copy is damaged. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "air_test_copy_bad"
+  },
+  {
+   "address": "0x06D712",
+   "kind": "function",
+   "name": "air_test_kept_restore",
+   "comment": "Copies to kept values. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "air_test_kept_restore"
+  },
+  {
+   "address": "0x06D770",
+   "kind": "function",
+   "name": "air_test_kept_save",
+   "comment": "Kept values to copies. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "air_test_kept_save"
+  },
+  {
+   "address": "0x06D8A2",
+   "kind": "function",
+   "name": "air_test_kept_defaults",
+   "comment": "Six zeros and three ones. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "air_test_kept_defaults"
+  },
+  {
+   "address": "0x06E486",
+   "kind": "function",
+   "name": "valve_line_p04ac",
+   "comment": "P04AC: line low with status 2 or 3, 21 passes. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "valve_line_p04ac"
+  },
+  {
+   "address": "0x06E50E",
+   "kind": "function",
+   "name": "valve_line_p04ad",
+   "comment": "P04AD: line high with status 1, 21 passes. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "valve_line_p04ad"
+  },
+  {
+   "address": "0x06E5CC",
+   "kind": "function",
+   "name": "purge_line_task",
+   "comment": "P0458 / P0459 every 128 ms. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "purge_line_task"
+  },
+  {
+   "address": "0x06E5F2",
+   "kind": "function",
+   "name": "purge_line_allowed",
+   "comment": "[964C] := 1 from 125 passes after cranking. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "purge_line_allowed"
+  },
+  {
+   "address": "0x06E632",
+   "kind": "function",
+   "name": "purge_line_low_count",
+   "comment": "[9648]: status 2 or 3 with [69F0] under 0.75. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "purge_line_low_count"
+  },
+  {
+   "address": "0x06E67E",
+   "kind": "function",
+   "name": "purge_line_p0458",
+   "comment": "P0458 after 20 passes. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "purge_line_p0458"
+  },
+  {
+   "address": "0x06E6AC",
+   "kind": "function",
+   "name": "purge_line_high_count",
+   "comment": "[964A]: status 1 with [69F0] 0.25 or more. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "purge_line_high_count"
+  },
+  {
+   "address": "0x06E6EE",
+   "kind": "function",
+   "name": "purge_line_p0459",
+   "comment": "P0459 after 20 passes. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "purge_line_p0459"
+  },
+  {
+   "address": "0x06E760",
+   "kind": "function",
+   "name": "cam_rest_angle_defaults",
+   "comment": "[24E8], [24EC], [24F0] := 0, not learned. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "cam_rest_angle_defaults"
+  },
+  {
+   "address": "0x06E784",
+   "kind": "function",
+   "name": "cam_rest_angle_bad_call",
+   "comment": "1 when 0x06E7F6 finds damage. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "cam_rest_angle_bad_call"
+  },
+  {
+   "address": "0x06E79C",
+   "kind": "function",
+   "name": "switch_history_start",
+   "comment": "Start values around [969C] and the two switch copies. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "switch_history_start"
+  },
+  {
+   "address": "0x06E7C2",
+   "kind": "function",
+   "name": "cam_test_bytes_clear",
+   "comment": "Clears eight bytes from [967E]. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "cam_test_bytes_clear"
+  },
+  {
+   "address": "0x06E7F6",
+   "kind": "function",
+   "name": "cam_rest_angle_bad",
+   "comment": "1 when one of three kept pairs is damaged. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "cam_rest_angle_bad"
+  },
+  {
+   "address": "0xFFFF97F2",
+   "kind": "ram",
+   "name": "valve_line_status",
+   "comment": "Driver chip status of the line on port 0xFFFFF75E bit 3. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "valve_line_status"
+  },
+  {
+   "address": "0xFFFF97F8",
+   "kind": "ram",
+   "name": "purge_line_status",
+   "comment": "Driver chip status of the vapour valve line. (item 314)",
+   "trace": "disassembly/analysis/air_pump_kept_results_trace.txt",
+   "item": 314,
+   "cluster": "air_pump_kept_results",
+   "decoded_name": "purge_line_status"
   }
  ]
 }

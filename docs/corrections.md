@@ -10151,7 +10151,7 @@ Not established: what sets `[6167]` and `[6168]`.
 `disassembly/analysis/sensor_check_leftovers_trace.txt`; `scripts/trace/emu_sensor_check_leftovers.py` (6 checks PASS). Code and limits same in stock, 20.19c and 20.19e.
 
 * **P0134** (`0x06C2A8`): front oxygen sensor still above 500 ohm after about 41 s with the heater at 70 or more.
-* **P2257** (`0x06CAFE`): air-pump control state wrong for 0.17 s.
+* **P2257** (`0x06CAFE`): air-pump control state wrong for 2.7 s (21 passes of 128 ms; this line said 0.17 s until item 314).
 * **P1449** (`0x06F6E2`): tank pressure jumps by 5.9 to 11.6 mmHg, by speed.
 * **P0451** (`0x06FA10`): tank pressure 49 mmHg from its reference. **Switched off in 20.19c and 20.19e** (byte `0x09A80C`), on in stock.
 
@@ -10513,3 +10513,17 @@ Trace: `disassembly/analysis/kept_test_counters_trace.txt`. Emulation: `scripts/
 * **Others:** P2257, P2258, P04DB, P0560.
 
 Named 48 functions and 6 cells (cluster `kept_test_counters`). No log needed now.
+
+---
+
+## 314. The kept values `[24A8]`..`[24E2]` are stored air-pump test results; P04AC / P04AD and P0458 / P0459 are plain wiring checks — **ANSWERS plan row 119; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/air_pump_kept_results_trace.txt`. Emulation: `scripts/trace/emu_air_pump_kept_results.py` (6 checks, all PASS). Same code in stock, 20.19c and 20.19e.
+
+* **Kept values:** nine pairs with a second copy, checked at key-on. They do not steer the engine. Not established: which code writes a new result into them.
+* **`0x06E486` / `0x06E50E`:** P04AC and P04AD, 21 passes of 128 ms (2.7 s), from 1 s after cranking. One output line against the driver chip's status `[97F2]`.
+* **`0x06E5CC`:** P0458 (valve under 75 % open) and P0459 (25 % or more), 20 passes. Both are switched off in 20.19c/e, on in stock.
+* **CORRECTS the times in items 288 and 313:** P2257 and P2258 are also in the 128 ms branch, so their 21 passes are 2.7 s, not 0.17 s.
+* **Cam rest angles `[24E8]`..`[24F0]`:** damaged pairs go back to "not learned".
+
+Named 22 functions and 2 cells (cluster `air_pump_kept_results`). No tune effect, no log needed.

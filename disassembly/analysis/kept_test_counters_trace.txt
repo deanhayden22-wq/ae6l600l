@@ -22,7 +22,7 @@ THE QUESTION (row 118): which codes, how many bad results do they need, and what
        first signal   high: kept flag [249C] after 4 passes (32 ms);  low: [249E] after 13 (104 ms)
        second signal  high: [24A0] after 13;  low: [24A2] after 13
      The flag is stored in kept RAM and stays for the rest of the drive.  At key-on it is cleared only when the last key-off was completed [D2].  Item 310 says what the throttle then does.
-  4. OTHERS [C1]: P2257 / P2258 air pump control state, 21 passes of 8 ms; P04DB [65B5] = 0, 40 passes of 64 ms (2.6 s) at 10.9 V or more; P0560 bit 2 of register 17 of the outside chip, 40 passes.
+  4. OTHERS [C1]: P2257 / P2258 air pump control state, 21 passes of 128 ms (2.7 s; corrected by item 314); P04DB [65B5] = 0, 40 passes of 64 ms (2.6 s) at 10.9 V or more; P0560 bit 2 of register 17 of the outside chip, 40 passes.
   5. THE REST keeps the last heater test values ([2474], [2480]..[2494]) with a second copy, checks them at key-on and sets defaults when damaged [E1].
 
 OBSERVED: all of the above by running the ROM code; the logs by reading the files.

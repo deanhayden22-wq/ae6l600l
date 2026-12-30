@@ -14,7 +14,7 @@ ANSWER
 THE QUESTION (row 93): which codes, and does any of them act without one?
 
   1. 0x06C2A8, P0134: the front oxygen sensor stays above 500 ohm (cold) although its heater has been at 70 or more; code after 320 passes of 128 ms = 41 s [A1].  Enabled.
-  2. 0x06CAFE, P2257 (air-pump control circuit, name from the public code list): state [97F5] = 2 or 3 with bit 4 of port 0xFFFFF754 clear, 21 passes of 8 ms = 0.17 s [B1].
+  2. 0x06CAFE, P2257 (air-pump control circuit, name from the public code list): state [97F5] = 2 or 3 with bit 4 of port 0xFFFFF754 clear, 21 passes of 128 ms = 2.7 s (corrected by item 314) [B1].
      Enabled.
   3. 0x06F6E2, P1449 (fuel tank side): tank pressure jumps by more than 5.9 (standing) to 11.6 mmHg (300 km/h) against an older sample, two passes of 512 ms [C1].  Enabled.
   4. 0x06FA10, P0451 (tank pressure sensor): pressure 49 mmHg or more from a stored reference gives "bad", less gives "good" [D1].  Enabled in stock, SWITCHED OFF in 20.19c and
