@@ -34137,6 +34137,446 @@
    "item": 300,
    "cluster": "code_effects",
    "decoded_name": "tumble_valve_2_not_shut"
+  },
+  {
+   "address": "0x07E2D8",
+   "kind": "function",
+   "name": "torque_self_test_task",
+   "comment": "Every 32 ms: repairs the kept fault byte [2E24] from its copy [A340], then runs 0x07E31C. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "torque_self_test_task"
+  },
+  {
+   "address": "0x07E31C",
+   "kind": "function",
+   "name": "torque_self_test_26",
+   "comment": "Runs the 26 comparisons, stores the results at [A30C]..[A325] and the two sums for pair 5. 16 bad rounds in a row with the motor drive on: [2E24] := 1 (P0606). 63 good rounds: [A2A6] := 1. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "torque_self_test_26"
+  },
+  {
+   "address": "0x07E26C",
+   "kind": "function",
+   "name": "torque_self_test_key_on",
+   "comment": "Key-on: clears [2E24] when the last key-off was completed ([366C] = 1); copies it to [A340]. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "torque_self_test_key_on"
+  },
+  {
+   "address": "0x07EE2C",
+   "kind": "function",
+   "name": "self_test_compare_two",
+   "comment": "r0 = 1 when fr4 + fr5 (scaled to counts) is not the fixed answer fr6; adds both to the two sums. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_compare_two"
+  },
+  {
+   "address": "0x07EE7E",
+   "kind": "function",
+   "name": "self_test_compare_three",
+   "comment": "As 0x07EE2C with three inputs. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_compare_three"
+  },
+  {
+   "address": "0x07E664",
+   "kind": "function",
+   "name": "self_test_7E664",
+   "comment": "Comparison: raw pedal input against the smoothed value [64C0]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E664"
+  },
+  {
+   "address": "0x07E6D2",
+   "kind": "function",
+   "name": "self_test_7E6D2",
+   "comment": "Comparison: pedal percent [64F8]+[64FC]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E6D2"
+  },
+  {
+   "address": "0x07E714",
+   "kind": "function",
+   "name": "self_test_7E714",
+   "comment": "Comparison: final pedal percent [6500]+[6504]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E714"
+  },
+  {
+   "address": "0x07E7D0",
+   "kind": "function",
+   "name": "self_test_7E7D0",
+   "comment": "Comparison: pedal speed limit factor [6508]+[650C]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E7D0"
+  },
+  {
+   "address": "0x07E82A",
+   "kind": "function",
+   "name": "self_test_7E82A",
+   "comment": "Comparison: [8604]+[8608]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E82A"
+  },
+  {
+   "address": "0x07E864",
+   "kind": "function",
+   "name": "self_test_7E864",
+   "comment": "Comparison: [862C]+[8630]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E864"
+  },
+  {
+   "address": "0x07E890",
+   "kind": "function",
+   "name": "self_test_7E890",
+   "comment": "Comparison: requested torque [860C]+[8614]+[861C]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E890"
+  },
+  {
+   "address": "0x07E8C0",
+   "kind": "function",
+   "name": "self_test_7E8C0",
+   "comment": "Comparison: requested torque, second result [8610]+[8618]+[8620]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E8C0"
+  },
+  {
+   "address": "0x07E8F2",
+   "kind": "function",
+   "name": "self_test_7E8F2",
+   "comment": "Comparison: plate target from the throttle target maps [8624]+[8628]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E8F2"
+  },
+  {
+   "address": "0x07E91E",
+   "kind": "function",
+   "name": "self_test_7E91E",
+   "comment": "Comparison: start plate adder [845C]+[8460]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E91E"
+  },
+  {
+   "address": "0x07E94A",
+   "kind": "function",
+   "name": "self_test_7E94A",
+   "comment": "Comparison: idle air plate [87BC]+[87C0]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E94A"
+  },
+  {
+   "address": "0x07E976",
+   "kind": "function",
+   "name": "self_test_7E976",
+   "comment": "Comparison: final plate target [8450]+[8454]+[8458]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E976"
+  },
+  {
+   "address": "0x07E9B4",
+   "kind": "function",
+   "name": "self_test_7E9B4",
+   "comment": "Comparison: motor position target [8CE8]+[8CEC]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7E9B4"
+  },
+  {
+   "address": "0x07EADC",
+   "kind": "function",
+   "name": "self_test_7EADC",
+   "comment": "Comparison: [8634]+[8638]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7EADC"
+  },
+  {
+   "address": "0x07EB08",
+   "kind": "function",
+   "name": "self_test_7EB08",
+   "comment": "Comparison: requested torque fall [863C]+[8640]+[8644]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7EB08"
+  },
+  {
+   "address": "0x07EB38",
+   "kind": "function",
+   "name": "self_test_7EB38",
+   "comment": "Comparison: [8648]+[864C]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7EB38"
+  },
+  {
+   "address": "0x07EB7A",
+   "kind": "function",
+   "name": "self_test_7EB7A",
+   "comment": "Comparison: [8650]+[8654]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7EB7A"
+  },
+  {
+   "address": "0x07EBA6",
+   "kind": "function",
+   "name": "self_test_7EBA6",
+   "comment": "Comparison: [8658]+[865C]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7EBA6"
+  },
+  {
+   "address": "0x07EBD2",
+   "kind": "function",
+   "name": "self_test_7EBD2",
+   "comment": "Comparison: [8660]+[8664]+[8668]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7EBD2"
+  },
+  {
+   "address": "0x07EC02",
+   "kind": "function",
+   "name": "self_test_7EC02",
+   "comment": "Comparison: gearbox request flag [5DF0]+[5DF1]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7EC02"
+  },
+  {
+   "address": "0x07EC42",
+   "kind": "function",
+   "name": "self_test_7EC42",
+   "comment": "Comparison: [866C]+[8670]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7EC42"
+  },
+  {
+   "address": "0x07EC6E",
+   "kind": "function",
+   "name": "self_test_7EC6E",
+   "comment": "Comparison: cruise switch bits [6171]+[6172]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7EC6E"
+  },
+  {
+   "address": "0x07ECAE",
+   "kind": "function",
+   "name": "self_test_7ECAE",
+   "comment": "Comparison: throttle test permission [6AA6]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7ECAE"
+  },
+  {
+   "address": "0x07ECD0",
+   "kind": "function",
+   "name": "self_test_7ECD0",
+   "comment": "Comparison: plate above stop [6A9C]+[6AA0]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7ECD0"
+  },
+  {
+   "address": "0x07ECFC",
+   "kind": "function",
+   "name": "self_test_7ECFC",
+   "comment": "Comparison: throttle following test [6AA4]+[6AA5]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7ECFC"
+  },
+  {
+   "address": "0x07EE00",
+   "kind": "function",
+   "name": "self_test_7EE00",
+   "comment": "Comparison: [8674]+[8678]. r0 = 1 when it is not the fixed answer. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "self_test_7EE00"
+  },
+  {
+   "address": "0x0BB400",
+   "kind": "function",
+   "name": "gearbox_request_ignored_flag",
+   "comment": "Mode r4 = 0 live, 1 and 2 fixed test inputs. [5D86] := 1 when the gearbox request is to be ignored or allowed only below max([7C78], 8000 rpm); see the trace. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "gearbox_request_ignored_flag"
+  },
+  {
+   "address": "0x0BBBF4",
+   "kind": "function",
+   "name": "throttle_follow_test_allowed",
+   "comment": "[9768] := 1 when the motor drive is on ([8CAB]), no key-off test runs and the ADC self-test is good. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "throttle_follow_test_allowed"
+  },
+  {
+   "address": "0x0BBCF8",
+   "kind": "function",
+   "name": "throttle_follow_test_P2119",
+   "comment": "Every 8 ms: target [8CE0] against measured plate [44B4]. Too far apart for 31 to 125 calls (625 with the engine stopped): kept [2508] := 1 (P2119). (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "throttle_follow_test_P2119"
+  },
+  {
+   "address": "0x0705BC",
+   "kind": "function",
+   "name": "throttle_follow_test_task",
+   "comment": "Repairs [2508] from its copy and runs the three parts of the P2119 test. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "throttle_follow_test_task"
+  },
+  {
+   "address": "0x07052C",
+   "kind": "function",
+   "name": "throttle_follow_test_start",
+   "comment": "Start: clears [9768] and writes the inverted copies. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "throttle_follow_test_start"
+  },
+  {
+   "address": "0xFFFF2E24",
+   "kind": "ram",
+   "name": "p0606_torque_self_test",
+   "comment": "Kept: 16 bad rounds of the 26 comparisons, P0606. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "p0606_torque_self_test"
+  },
+  {
+   "address": "0xFFFFA340",
+   "kind": "ram",
+   "name": "p0606_torque_self_test_copy",
+   "comment": "Copy of [2E24]. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "p0606_torque_self_test_copy"
+  },
+  {
+   "address": "0xFFFFA2A0",
+   "kind": "ram",
+   "name": "torque_self_test_good_count",
+   "comment": "Good rounds in a row. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "torque_self_test_good_count"
+  },
+  {
+   "address": "0xFFFFA2A2",
+   "kind": "ram",
+   "name": "torque_self_test_bad_count",
+   "comment": "Bad rounds in a row; 16 = P0606. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "torque_self_test_bad_count"
+  },
+  {
+   "address": "0xFFFFA2A6",
+   "kind": "ram",
+   "name": "torque_self_test_passed",
+   "comment": "1 after 63 good rounds. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "torque_self_test_passed"
+  },
+  {
+   "address": "0xFFFF2508",
+   "kind": "ram",
+   "name": "p2119_fault",
+   "comment": "Kept: throttle plate does not follow the motor target, P2119. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "p2119_fault"
+  },
+  {
+   "address": "0xFFFF9768",
+   "kind": "ram",
+   "name": "p2119_test_allowed",
+   "comment": "1 = the P2119 test may count. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "p2119_test_allowed"
+  },
+  {
+   "address": "0xFFFF9769",
+   "kind": "ram",
+   "name": "p2119_test_passed",
+   "comment": "1 after 250 calls within the allowed error. (item 301)",
+   "trace": "disassembly/analysis/torque_self_tests_trace.txt",
+   "item": 301,
+   "cluster": "torque_self_tests",
+   "decoded_name": "p2119_test_passed"
   }
  ]
 }

@@ -30,8 +30,11 @@ THE QUESTION (row 104): what are these five functions, and can one of them switc
      then checks that the motor is cut, input [65A2]].
   4. THE CHECKSUM.  At key-on 0x087C9E checks the sum over the whole ROM, two tries.  Bad: kept byte [2F44] = 1 and 255 goes into pair 2 [B1].  [2F44] is P0605, and item 228 has
      that code switching the throttle motor off with limp fuel cuts.
-     While running, 0x087D28 checks ten small fixed regions (0x0BB400..0x0BF5FF and 0x0F8900..0x0FBFFF), one per 16 ms; 32 bad calls store [2F46], also P0605.
-     THE TABLES ARE ONLY IN THE WHOLE-ROM SUM, so a table edited without a new checksum shows at the next key-on, not while driving.
+     While running, 0x087D28 checks ten more regions of 2,816 bytes, one per 16 ms, each with its own sum; 32 bad calls store [2F46], also P0605.
+       0x0BB400..0x0BF5FF   code of the pedal, torque and throttle calculation
+       0x0F8900..0x0FBFFF   its tables: requested torque maps, throttle target maps, torque limits, speed limits
+     CORRECTED IN ITEM 301: this file first said no tables are in those regions.
+     The other tables are only in the whole-ROM sum, so an edit there without a new checksum shows at the next key-on, not while driving.
      Stock, 20.19c and 20.19e all pass.
   5. THE RESTART COMMAND (0x056CB4, 0x056CDE).  Register 32 := 0x5A.  Sent at key-on, and in the key-off tests; never while driving [C1].  At key-on it is not sent when P0606 is stored
      and the last key-off was not completed.

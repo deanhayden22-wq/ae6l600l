@@ -10310,8 +10310,9 @@ Labelled in cluster `last_tuned_code`; existing labels kept. Nothing here needs 
 
 * `0x04B50C` sends five pairs in turn: a start mark, the ROM checksum result, two sums over double-kept values, and a call count. A pair that stays wrong when read back is P060A (item 265).
 * **None of the five functions switches the throttle motor off.** The chip can (inferred from the key-off test, which sends wrong pairs on purpose).
-* **Checksum:** `0x087C9E` checks the whole ROM once at key-on, two tries. Bad = kept `[2F44]`, P0605, throttle motor off (item 228). The running check covers ten small fixed regions, no tables.
-  So a table edit without a new checksum shows at the next key-on. All three bins pass. `scripts/rom_checksum.py` tests the same rule.
+* **Checksum:** `0x087C9E` checks the whole ROM once at key-on, two tries. Bad = kept `[2F44]`, P0605, throttle motor off (item 228). The running check covers ten more regions of 2,816 bytes, each with its own sum.
+  **Corrected in item 301:** this item first said those regions hold no tables. They do: `0x0F8900`..`0x0FBFFF` holds the requested torque maps, the throttle target
+  maps and the torque limits. The other tables are only in the whole-ROM sum, so an edit there without a new checksum shows at the next key-on. All three bins pass. `scripts/rom_checksum.py` tests the same rule.
 * `[8CFC]` is "restart command sent to the second chip". It has nothing to do with knock.
 
 Named 21 functions and 6 cells (cluster `second_chip_answers`). Nothing here needs a log. Not established: whether a table edit can upset one of the 26 comparisons behind pair 5 (`0x07E31C`).
@@ -10333,3 +10334,16 @@ Named 21 functions and 6 cells (cluster `second_chip_answers`). Nothing here nee
 Named 3 functions (cluster `code_effects`). No lever. Not compared with a log: codes are not logged. Not established: the vapour valve and idle air readers named in the trace.
 
 ---
+
+## 301. The processor's torque self-test (P0606) cannot be upset by a normal table edit; how P2119 is timed — **ANSWERS plan row 106; CORRECTS one sentence of item 299; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/torque_self_tests_trace.txt`. Emulation: `scripts/trace/emu_torque_self_tests.py` (10 checks, all PASS).
+
+* **`0x07E31C`** checks 26 results every 32 ms. The real pedal, torque and throttle code is run a second time with made-up inputs and small test tables, and must give fixed answers. It tests the processor, not the tune.
+* **One cell can upset it:** the last cell (full request, 6800 rpm) of the Cruise or Non-Cruise throttle target map, when it is under 4.0 % plate. 20.19c holds 86.0 %. All other cells and both axes can hold anything.
+* **A failure** for 16 rounds (0.5 s) stores kept `[2E24]` = P0606, and the throttle motor goes off (item 228).
+* **P2119 (throttle not following):** plate `[44B4]` too far from the motor target `[8CE0]`. Too far open: 0.25 to 1 s. Too far shut: 1 s. Engine stopped: 5 s. It follows the target, so throttle tables do not trip it.
+* **Correction of item 299:** the regions summed while driving (`0x0F8900`..`0x0FBFFF`) do hold tables: requested torque, throttle target, torque limits, throttle speed limits. A changed byte there without a new checksum gives P0605 after 0.6 s.
+  Practical rule unchanged: fix the checksums before flashing.
+
+Named 37 functions and 8 cells (cluster `torque_self_tests`). Nothing here needs a log. Not established: the meaning of nine of the test results one by one.

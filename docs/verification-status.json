@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 10:25",
+ "generated": "2026-12-30 10:31",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 275
+  "disassembly_corpus_files": 276
  },
  "taxonomy": [
   {
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "132 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "133 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -18095,7 +18095,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/torque_management_analysis.txt, disassembly/maps/cal_crossref.txt ..."
+     "detail": "6 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/torque_management_analysis.txt, disassembly/analysis/torque_self_tests_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -18139,7 +18139,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/torque_management_analysis.txt, disassembly/maps/cal_crossref.txt ..."
+     "detail": "6 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/torque_management_analysis.txt, disassembly/analysis/torque_self_tests_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -29058,7 +29058,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/region_080000_descriptor_tables.txt, disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
+     "detail": "12 file(s): disassembly/analysis/region_080000_descriptor_tables.txt, disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29080,7 +29080,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/ecu_self_tests_trace.txt, disassembly/analysis/injection_timing_analysis.txt ..."
+     "detail": "11 file(s): disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/ecu_self_tests_trace.txt, disassembly/analysis/injection_timing_analysis.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29526,7 +29526,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "13 file(s): disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/helpers_arith_trace.txt ..."
+     "detail": "14 file(s): disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/helpers_arith_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29832,7 +29832,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "25 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
+     "detail": "26 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30548,7 +30548,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "16 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/cruise_off_reasons_trace.txt ..."
+     "detail": "17 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/cruise_off_reasons_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32728,7 +32728,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/region_080000_descriptor_tables.txt, disassembly/analysis/start_hold_6620_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/region_080000_descriptor_tables.txt, disassembly/analysis/start_hold_6620_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -52635,7 +52635,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_zero_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_zero_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -53804,7 +53804,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/pedal_and_brake_checks_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/pedal_and_brake_checks_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -53821,7 +53821,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/pedal_and_brake_checks_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/pedal_and_brake_checks_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -54042,7 +54042,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_zero_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_zero_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -54724,7 +54724,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61045,7 +61045,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/start_hold_6620_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/start_hold_6620_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -62550,7 +62550,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/overrun_ladder_trace.txt, disassembly/maps/gbr_registry.txt"
+     "detail": "4 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/overrun_ladder_trace.txt, disassembly/analysis/torque_self_tests_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -63168,6 +63168,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -63181,6 +63185,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -63194,6 +63202,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -63373,6 +63385,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -63560,7 +63576,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/overrun_ladder_trace.txt, disassembly/analysis/throttle_plate_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/overrun_ladder_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -63713,7 +63729,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/cruise_map_switch_gates_trace.txt, disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/map_switching_analysis.txt ..."
+     "detail": "7 file(s): disassembly/analysis/cruise_map_switch_gates_trace.txt, disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/map_switching_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -65201,7 +65217,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/cruise_off_reasons_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/hold_controller_permit_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/cruise_off_reasons_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/hold_controller_permit_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -66034,7 +66050,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "3 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/gbr_structures.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -66051,7 +66067,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "3 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/gbr_structures.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -67990,7 +68006,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/pedal_and_brake_checks_trace.txt, disassembly/analysis/region_080000_descriptor_tables.txt"
+     "detail": "3 file(s): disassembly/analysis/pedal_and_brake_checks_trace.txt, disassembly/analysis/region_080000_descriptor_tables.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -68140,6 +68156,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -68153,6 +68173,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -68166,6 +68190,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -68179,6 +68207,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -68192,6 +68224,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -68208,7 +68244,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/pedal_zero_and_speed_cut_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/pedal_zero_and_speed_cut_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -71029,7 +71065,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -71046,7 +71082,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -71063,7 +71099,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -71080,7 +71116,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -71097,7 +71133,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -71114,7 +71150,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -71165,7 +71201,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76127,7 +76163,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/overrun_cut_delay_and_retard_trace.txt, disassembly/analysis/overrun_ladder_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/overrun_cut_delay_and_retard_trace.txt, disassembly/analysis/overrun_ladder_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79586,7 +79622,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/ecu_self_tests_trace.txt, disassembly/analysis/second_chip_answers_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/ecu_self_tests_trace.txt, disassembly/analysis/second_chip_answers_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -80368,7 +80404,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -80416,6 +80452,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -80429,6 +80469,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -80442,6 +80486,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -80455,6 +80503,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -80468,6 +80520,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -80943,7 +80999,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -80960,7 +81016,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -80977,7 +81033,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -80994,7 +81050,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81011,7 +81067,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/requested_torque_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81028,7 +81084,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81045,7 +81101,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81062,7 +81118,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81079,7 +81135,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81096,7 +81152,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81113,7 +81169,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81130,7 +81186,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/requested_torque_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/requested_torque_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -81147,7 +81203,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_85E4_cruise_gate_trace.txt, disassembly/maps/gbr_registry.txt"
+     "detail": "4 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_85E4_cruise_gate_trace.txt, disassembly/analysis/torque_self_tests_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -81164,7 +81220,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81181,7 +81237,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81198,7 +81254,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81215,7 +81271,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81232,7 +81288,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81249,7 +81305,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81266,7 +81322,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81283,7 +81339,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81300,7 +81356,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81317,7 +81373,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81331,6 +81387,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81344,6 +81404,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81357,6 +81421,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81373,7 +81441,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81390,7 +81458,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81407,7 +81475,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81424,7 +81492,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/requested_torque_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81863,6 +81931,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -81876,6 +81948,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -83681,7 +83757,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/start_hold_6620_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/start_hold_6620_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -83698,7 +83774,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_trace.txt, disassembly/analysis/throttle_zero_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_trace.txt, disassembly/analysis/throttle_zero_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -83715,7 +83791,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_trace.txt, disassembly/analysis/throttle_zero_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_trace.txt, disassembly/analysis/throttle_zero_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -83800,7 +83876,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/second_chip_answers_trace.txt, disassembly/analysis/sensor_leftovers_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/second_chip_answers_trace.txt, disassembly/analysis/sensor_leftovers_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -83953,7 +84029,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -83970,7 +84046,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -89488,7 +89564,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
+     "detail": "15 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -89896,7 +89972,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
+     "detail": "6 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/mystery_subs_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -90185,7 +90261,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -90202,7 +90278,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -90253,7 +90329,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -90627,7 +90703,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/region_080000_descriptor_tables.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/maps/gbr_registry.txt"
+     "detail": "4 file(s): disassembly/analysis/region_080000_descriptor_tables.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/torque_self_tests_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -90644,7 +90720,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/region_080000_descriptor_tables.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/region_080000_descriptor_tables.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/torque_self_tests_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -90658,6 +90734,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90674,7 +90754,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/throttle_fault_bytes_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -90691,7 +90771,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94439,7 +94519,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/second_chip_answers_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/second_chip_answers_trace.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94456,7 +94536,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/second_chip_answers_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/second_chip_answers_trace.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94473,7 +94553,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94490,7 +94570,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/second_chip_answers_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/second_chip_answers_trace.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94504,6 +94584,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int32 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94517,6 +94601,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int32 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94530,6 +94618,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int32 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/torque_self_tests_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94546,7 +94638,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/dtc_diagnostics_analysis.txt, disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/dtc_diagnostics_analysis.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -94563,7 +94655,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/second_chip_answers_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/second_chip_answers_trace.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94580,7 +94672,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94597,7 +94689,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_b_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/torque_self_tests_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"

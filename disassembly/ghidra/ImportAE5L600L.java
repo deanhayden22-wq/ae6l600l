@@ -4164,8 +4164,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Monitor readiness region start. 115 bytes, 132 refs.");
         count += labelComment(0xFFFFAB76L, "diag_state_F_start",
             "[TRACED] Healing counters region start. 79 bytes, 66 refs.");
-        count += labelComment(0xFFFFA2A0L, "diag_state_D_start",
-            "[TRACED] Trip tracking region start. 104 bytes, 32 refs.");
         count += labelComment(0xFFFF96A4L, "maf_diag_state",
             "[TRACED] MAF diag state: flag, enable, counter, init (4 bytes).");
         count += labelComment(0xFFFF96A8L, "maf_diag_extended",
@@ -6515,7 +6513,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA248L, "gbr_diag_A248",
             "[TRACED] GBR workspace base (1 use). Region: diag trip/fault.");
         count += labelComment(0xFFFFA2F0L, "gbr_diag_A2F0",
-            "[UNVERIFIED] GBR workspace base (1 use). Region: diag trip/fault.");
+            "[TRACED] GBR workspace base (1 use). Region: diag trip/fault.");
         count += labelComment(0xFFFFA350L, "gbr_diag_A350",
             "[UNVERIFIED] GBR workspace base (1 use). Region: diag trip/fault.");
         count += labelComment(0xFFFFA3B8L, "gbr_diag_A3B8",
@@ -14332,6 +14330,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000704ACL, "get_s8_9733",
             "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9733. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0007052CL, "throttle_follow_test_start",
+            "[TRACED] Start: clears [9768] and writes the inverted copies. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x000705BCL, "throttle_follow_test_task",
+            "[TRACED] Repairs [2508] from its copy and runs the three parts of the P2119 test. (item 301) "
+            + "Trace: torque_self_tests_trace.txt (corrections item 301).");
         count += labelComment(0x00070768L, "thunk_to_0707A8",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0707A8. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
@@ -14569,17 +14573,17 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0007C86CL, "misfire_cell_mark_state",
             "[DECODED] Marks the state of cell r5, table r4 for saving in [2C9C]. (item 294) Trace: "
             + "misfire_table_load_trace.txt (corrections item 294).");
+        return count;
+    }
+
+    private int decodedLabels7() {
+        int count = 0;
         count += labelComment(0x0007C8BEL, "misfire_cell_unmark_value",
             "[DECODED] Clears the mark of cell r5, table r4 in [2C00]. (item 294) Trace: "
             + "misfire_table_load_trace.txt (corrections item 294).");
         count += labelComment(0x0007C994L, "misfire_cells_mark_all",
             "[DECODED] Sets bits 0..5 of every mark byte [2C00], [2C9C], so all are saved again. (item 294) "
             + "Trace: misfire_table_load_trace.txt (corrections item 294).");
-        return count;
-    }
-
-    private int decodedLabels7() {
-        int count = 0;
         count += labelComment(0x0007C9E8L, "call_07C9F2_then_07CA4C",
             "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x07C9F2 B=0x07CA4C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -14643,13 +14647,107 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0007E268L, "empty_fn_07E268",
             "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0007E26CL, "torque_self_test_key_on",
+            "[TRACED] Key-on: clears [2E24] when the last key-off was completed ([366C] = 1); copies it to "
+            + "[A340]. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
         count += labelComment(0x0007E294L, "init_2E24_A340",
             "[TRACED] Shape class 48: r0 = F(r4 = V) with F = 0x0BE9A0, V = 0 -> 0x00FF; u16[A] = r0; u8[B] "
             + "= V2 (= 0); return r0 (0x00FF). Member parameters: F=0xbe9a0 V=0 A=0xffff2e24 V2=0 B=0xffffa340. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x0007E2D8L, "torque_self_test_task",
+            "[TRACED] Every 32 ms: repairs the kept fault byte [2E24] from its copy [A340], then runs "
+            + "0x07E31C. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
         count += labelComment(0x0007E304L, "double_values_answer_taken",
             "[DECODED] Clears the sums and [A2A7] once pair 5 was sent. (item 299) Trace: "
             + "second_chip_answers_trace.txt (corrections item 299).");
+        count += labelComment(0x0007E31CL, "torque_self_test_26",
+            "[TRACED] Runs the 26 comparisons, stores the results at [A30C]..[A325] and the two sums for "
+            + "pair 5. 16 bad rounds in a row with the motor drive on: [2E24] := 1 (P0606). 63 good rounds: "
+            + "[A2A6] := 1. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E664L, "self_test_7E664",
+            "[TRACED] Comparison: raw pedal input against the smoothed value [64C0]. r0 = 1 when it is not "
+            + "the fixed answer. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E6D2L, "self_test_7E6D2",
+            "[TRACED] Comparison: pedal percent [64F8]+[64FC]. r0 = 1 when it is not the fixed answer. (item "
+            + "301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E714L, "self_test_7E714",
+            "[TRACED] Comparison: final pedal percent [6500]+[6504]. r0 = 1 when it is not the fixed answer. "
+            + "(item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E7D0L, "self_test_7E7D0",
+            "[TRACED] Comparison: pedal speed limit factor [6508]+[650C]. r0 = 1 when it is not the fixed "
+            + "answer. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E82AL, "self_test_7E82A",
+            "[TRACED] Comparison: [8604]+[8608]. r0 = 1 when it is not the fixed answer. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E864L, "self_test_7E864",
+            "[TRACED] Comparison: [862C]+[8630]. r0 = 1 when it is not the fixed answer. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E890L, "self_test_7E890",
+            "[TRACED] Comparison: requested torque [860C]+[8614]+[861C]. r0 = 1 when it is not the fixed "
+            + "answer. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E8C0L, "self_test_7E8C0",
+            "[TRACED] Comparison: requested torque, second result [8610]+[8618]+[8620]. r0 = 1 when it is "
+            + "not the fixed answer. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E8F2L, "self_test_7E8F2",
+            "[TRACED] Comparison: plate target from the throttle target maps [8624]+[8628]. r0 = 1 when it "
+            + "is not the fixed answer. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E91EL, "self_test_7E91E",
+            "[TRACED] Comparison: start plate adder [845C]+[8460]. r0 = 1 when it is not the fixed answer. "
+            + "(item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E94AL, "self_test_7E94A",
+            "[TRACED] Comparison: idle air plate [87BC]+[87C0]. r0 = 1 when it is not the fixed answer. "
+            + "(item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E976L, "self_test_7E976",
+            "[TRACED] Comparison: final plate target [8450]+[8454]+[8458]. r0 = 1 when it is not the fixed "
+            + "answer. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007E9B4L, "self_test_7E9B4",
+            "[TRACED] Comparison: motor position target [8CE8]+[8CEC]. r0 = 1 when it is not the fixed "
+            + "answer. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EADCL, "self_test_7EADC",
+            "[TRACED] Comparison: [8634]+[8638]. r0 = 1 when it is not the fixed answer. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EB08L, "self_test_7EB08",
+            "[TRACED] Comparison: requested torque fall [863C]+[8640]+[8644]. r0 = 1 when it is not the "
+            + "fixed answer. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EB38L, "self_test_7EB38",
+            "[TRACED] Comparison: [8648]+[864C]. r0 = 1 when it is not the fixed answer. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EB7AL, "self_test_7EB7A",
+            "[TRACED] Comparison: [8650]+[8654]. r0 = 1 when it is not the fixed answer. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EBA6L, "self_test_7EBA6",
+            "[TRACED] Comparison: [8658]+[865C]. r0 = 1 when it is not the fixed answer. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EBD2L, "self_test_7EBD2",
+            "[TRACED] Comparison: [8660]+[8664]+[8668]. r0 = 1 when it is not the fixed answer. (item 301) "
+            + "Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EC02L, "self_test_7EC02",
+            "[TRACED] Comparison: gearbox request flag [5DF0]+[5DF1]. r0 = 1 when it is not the fixed "
+            + "answer. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EC42L, "self_test_7EC42",
+            "[TRACED] Comparison: [866C]+[8670]. r0 = 1 when it is not the fixed answer. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EC6EL, "self_test_7EC6E",
+            "[TRACED] Comparison: cruise switch bits [6171]+[6172]. r0 = 1 when it is not the fixed answer. "
+            + "(item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007ECAEL, "self_test_7ECAE",
+            "[TRACED] Comparison: throttle test permission [6AA6]. r0 = 1 when it is not the fixed answer. "
+            + "(item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007ECD0L, "self_test_7ECD0",
+            "[TRACED] Comparison: plate above stop [6A9C]+[6AA0]. r0 = 1 when it is not the fixed answer. "
+            + "(item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007ECFCL, "self_test_7ECFC",
+            "[TRACED] Comparison: throttle following test [6AA4]+[6AA5]. r0 = 1 when it is not the fixed "
+            + "answer. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EE00L, "self_test_7EE00",
+            "[TRACED] Comparison: [8674]+[8678]. r0 = 1 when it is not the fixed answer. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EE2CL, "self_test_compare_two",
+            "[TRACED] r0 = 1 when fr4 + fr5 (scaled to counts) is not the fixed answer fr6; adds both to the "
+            + "two sums. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x0007EE7EL, "self_test_compare_three",
+            "[TRACED] As 0x07EE2C with three inputs. (item 301) Trace: torque_self_tests_trace.txt "
+            + "(corrections item 301).");
         count += labelComment(0x0007F584L, "call_07F58E_then_07F5EE",
             "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x07F58E B=0x07F5EE. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -15448,6 +15546,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A9A02L, "obd_vehicle_info_02_vin",
             "[DECODED] Answer: 1 + 17 characters from [203A]; r0 = 18. (item 258) Trace: "
             + "memory_chip_id_trace.txt (corrections item 258).");
+        count += labelComment(0x000BB400L, "gearbox_request_ignored_flag",
+            "[TRACED] Mode r4 = 0 live, 1 and 2 fixed test inputs. [5D86] := 1 when the gearbox request is "
+            + "to be ignored or allowed only below max([7C78], 8000 rpm); see the trace. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
         count += labelComment(0x000BB5C8L, "pedal_percent_calc",
             "[DECODED] [64A8] := pedal percent from sensor - zero - dead travel. (item 240) Trace: "
             + "pedal_zero_and_speed_cut_trace.txt (corrections item 240).");
@@ -15457,10 +15559,17 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000BB9EAL, "pedal_speed_limit_factor",
             "[DECODED] [64DC] := 1.0, or 0.20 from 230 km/h at 5082 rpm and over. (item 240) Trace: "
             + "pedal_zero_and_speed_cut_trace.txt (corrections item 240).");
+        count += labelComment(0x000BBBF4L, "throttle_follow_test_allowed",
+            "[TRACED] [9768] := 1 when the motor drive is on ([8CAB]), no key-off test runs and the ADC "
+            + "self-test is good. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
         count += labelComment(0x000BBC5EL, "plate_above_stop_cells_9758_975C",
             "[DECODED] Mode 0: u8 [9739] == 0: [9758] = [44B4]-[20F4], [975C] = [8CE0]-[20F4]; any other "
             + "[9739]: [44B8]-[20FC], [8CE0]-[20FC]; complements to [6AA8]/[6AAC]. Mode 1: [6A9C] = 3.0; other "
             + "modes: [6AA0] = 6.0. Trace: throttle_plate_trace.txt (corrections item 125).");
+        count += labelComment(0x000BBCF8L, "throttle_follow_test_P2119",
+            "[TRACED] Every 8 ms: target [8CE0] against measured plate [44B4]. Too far apart for 31 to 125 "
+            + "calls (625 with the engine stopped): kept [2508] := 1 (P2119). (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
         count += labelComment(0x000BBF98L, "final_plate_target_842C",
             "[DECODED] Mode 0: [842C] = clamp(max([8444], [8440] + [8798]), 0, 86) unless selector byte "
             + "[844C] is 1, 2 or 3 (then [8430] / [8430]+[8798] / [8444]+[843C], clamped); complements and "
@@ -15529,6 +15638,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Same as 0x0BDC6A but V is moved through fr8 (0BDCC8 fmov.s @r13,fr8). No NaN test. fr8 "
             + "holds the record float on return only if no context switch happens in 0x003190/0x003664; no "
             + "caller reads fr8 afterwards. Trace: helpers_desc_read_trace.txt (corrections item 107).");
+        return count;
+    }
+
+    private int decodedLabels8() {
+        int count = 0;
         count += labelComment(0x000BDD0CL, "u16_saturating_sub",
             "[DECODED] r0 = max(u16(r4) - u16(r5), 0). Leaf. No reference anywhere in the ROM. Trace: "
             + "helpers_desc_read_trace.txt (corrections item 107).");
@@ -15658,11 +15772,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000BE9C0L, "int32_fixmul",
             "[DECODED] r0 = sat32(floor((s64)r4*(s64)r5 / 65536)); MACH/MACL preserved. Trace: "
             + "helpers_wrap_trace.txt (corrections item 107).");
-        return count;
-    }
-
-    private int decodedLabels8() {
-        int count = 0;
         count += labelComment(0x000BEA3CL, "empty_fn_0BEA3C",
             "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -15908,6 +16017,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2504L, "throttle_fault_seen",
             "[TRACED] u16 pair, value byte: 1 = a throttle-system fault was seen, even one too short for a "
             + "code. (item 228) Trace: throttle_fault_bytes_trace.txt (corrections item 228).");
+        count += labelComment(0xFFFF2508L, "p2119_fault",
+            "[TRACED] Kept: throttle plate does not follow the motor target, P2119. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
         count += labelComment(0xFFFF2560L, "p2101_kept",
             "[TRACED] Kept: 1 = throttle motor circuit fault, code P2101 (record 69). (item 297) Trace: "
             + "sensor_leftovers_trace.txt (corrections item 297).");
@@ -15924,6 +16036,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2E04L, "cold_start_iumpr_den",
             "[TRACED] Kept u32: per-drive denominator (value << 16 | ~value), 0x07D1D0. Trace: "
             + "timing_monitor_group_trace.txt (corrections item 144).");
+        count += labelComment(0xFFFF2E24L, "p0606_torque_self_test",
+            "[TRACED] Kept: 16 bad rounds of the 26 comparisons, P0606. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
         count += labelComment(0xFFFF2F44L, "p0605_whole_rom",
             "[TRACED] Kept: whole-ROM checksum bad at key-on, P0605. (item 299) Trace: "
             + "second_chip_answers_trace.txt (corrections item 299).");
@@ -16511,6 +16626,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6228L, "throttle_pos_main_unit",
             "[TRACED] Float: main throttle sensor position = [6246] / 32.768, same unit as the target [8CE0]. "
             + "Trace: throttle_servo_trace.txt (corrections item 139).");
+        return count;
+    }
+
+    private int decodedLabels9() {
+        int count = 0;
         count += labelComment(0xFFFF622CL, "throttle_pos_second_unit",
             "[TRACED] Float: second throttle sensor position, same unit as [6228]. The servo feedback when "
             + "byte [9739] == 1. Trace: throttle_servo_trace.txt (corrections item 139).");
@@ -16631,11 +16751,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6430L, "factor_AAE3C",
             "[TRACED] 0x0AAE3C([6898]), 1.0 flat; also the literal base used in 0x01FE46 Trace: "
             + "fn_01FE46_trace.txt (corrections item 114).");
-        return count;
-    }
-
-    private int decodedLabels9() {
-        int count = 0;
         count += labelComment(0xFFFF6458L, "u0_ratio_6458",
             "[TRACED] float written by 0x0209DC: 020D7E = max(([0xFFFF44A8]-fr15)/(fr13-fr15)*100, 0) or the "
             + "old value; 020CFC = U1 on the r11 == 2 branch. Read by 0x039316. Identity not established. "
@@ -17492,6 +17607,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7C90L, "ladder_ext2_7C90",
             "[TRACED] u16 ext2 of 0x03AF88; feeds outputs 3 and 4 Trace: fns_03AF88_03AB94_trace.txt "
             + "(corrections item 108).");
+        return count;
+    }
+
+    private int decodedLabels10() {
+        int count = 0;
         count += labelComment(0xFFFF7C92L, "overrun_dwell_threshold_1",
             "[TRACED] u16 output 1 = sat16(M + [7C84]) written 03B374; compared with [7CAA] by 0x03AE6C "
             + "(03AF32) and by 0x03AF88 section 2 (03B304) on the next call; initialised 0xFFFF by 0x03AB60 "
@@ -17615,11 +17735,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7E48L, "sched_event_count_u16",
             "[TRACED] S+0: saturating +1 each time a record is counted (0x03DA9E / 0x03D930). Zeroed by "
             + "0x03D708, the init path and 0x03DBFC. Trace: fns_03D856_02EB02_trace.txt (corrections item 114).");
-        return count;
-    }
-
-    private int decodedLabels10() {
-        int count = 0;
         count += labelComment(0xFFFF7E4CL, "sched_mode0_fire_count_s32",
             "[TRACED] S+4: saturating +1 per 0x03E168 call that reached 0x009A72 (0x03DD32). Zeroed by "
             + "0x03D708, the init path and 0x03DBFC. Read by 0x02F974, where it has no effect, and by 0x02EF56 "
@@ -18448,6 +18563,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF90C4L, "cruise_arm_flag_90C4",
             "[TRACED] Byte written by 0x0610E6 (and 1 by the init 0x06081C). Trace: "
             + "cruise_map_switch_gates_trace.txt (corrections item 151).");
+        return count;
+    }
+
+    private int decodedLabels11() {
+        int count = 0;
         count += labelComment(0xFFFF9116L, "cruise_torque_ok_9116",
             "[TRACED] Byte hysteresis: [85E4] < SET(rpm) sets, >= CLEAR(rpm) clears. Trace: "
             + "cruise_map_switch_gates_trace.txt (corrections item 151).");
@@ -18567,11 +18687,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "status bit of one of these DTC records is set (array B: 10 P0117, 11 P0118, 12 P0125, 176 "
             + "P0116), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 "
             + "+ slot, B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        return count;
-    }
-
-    private int decodedLabels11() {
-        int count = 0;
         count += labelComment(0xFFFF9706L, "dtcflag_iat_9706",
             "[TRACED] byte; intake-air-temperature-sensor DTC flag, rewritten by 0x028210 every call: 1 while "
             + "a status bit of one of these DTC records is set (array B: 45 P0112, 46 P0113, 47 P0111), only "
@@ -18757,6 +18872,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9758L, "plate_measured_above_stop",
             "[TRACED] f32 [44B4]-[20F4] ([44B8]-[20FC] when [9739] != 0) (0x0BBC5E 0BBCC4); 0xFFFF975C = "
             + "[8CE0] minus the same stop. Trace: throttle_plate_trace.txt (corrections item 125).");
+        count += labelComment(0xFFFF9768L, "p2119_test_allowed",
+            "[TRACED] 1 = the P2119 test may count. (item 301) Trace: torque_self_tests_trace.txt "
+            + "(corrections item 301).");
+        count += labelComment(0xFFFF9769L, "p2119_test_passed",
+            "[TRACED] 1 after 250 calls within the allowed error. (item 301) Trace: "
+            + "torque_self_tests_trace.txt (corrections item 301).");
         count += labelComment(0xFFFF97B0L, "max0_653C_m_77C8_p_76D4_p_afl",
             "[TRACED] 0x071AFA: max([653C]-[77C8]+[76D4]+[7878], 0), or 1.0 when [65F6]==1 or [7449]==0. "
             + "[97B4] is its k=0.125 lag. Trace: afl_learning_trace.txt (corrections item 114).");
@@ -18866,6 +18987,17 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA206L, "misfire_mon_mode_byte",
             "[TRACED] byte; written by the callers (0 / 2 home mode or the record's byte +61); value 1 gives "
             + "the 66-call chain. [A207] = previous value. Trace: fn_077FA0_trace.txt (corrections item 125).");
+        count += labelComment(0xFFFFA2A0L, "torque_self_test_good_count",
+            "[TRACED] Good rounds in a row. (item 301) Trace: torque_self_tests_trace.txt (corrections item "
+            + "301).");
+        count += labelComment(0xFFFFA2A2L, "torque_self_test_bad_count",
+            "[TRACED] Bad rounds in a row; 16 = P0606. (item 301) Trace: torque_self_tests_trace.txt "
+            + "(corrections item 301).");
+        count += labelComment(0xFFFFA2A6L, "torque_self_test_passed",
+            "[TRACED] 1 after 63 good rounds. (item 301) Trace: torque_self_tests_trace.txt (corrections item "
+            + "301).");
+        count += labelComment(0xFFFFA340L, "p0606_torque_self_test_copy",
+            "[TRACED] Copy of [2E24]. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
         count += labelComment(0xFFFFA3AEL, "rear_o2_enable_bits",
             "[TRACED] Byte: bit 7 / bit 3 rear-O2 monitor enables, written by 0x08054A. Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
