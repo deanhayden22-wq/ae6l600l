@@ -10884,3 +10884,17 @@ Trace: `disassembly/analysis/sensor_filters_trace.txt`. Emulation: `scripts/trac
 * **Unused:** inputs behind `[4110]` and `[41E0]` are read and smoothed, but no direct reader was found.
 
 Named 20 functions and 7 cells (cluster `sensor_filters`). No lever.
+
+---
+
+## 341. After "clear codes" the first misfire test counts nothing until the crank pattern is learned again at that speed and load — **ANSWERS plan row 147; EXTENDS items 323 and 331; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/misfire_learned_cells_trace.txt`. Emulation: `scripts/trace/emu_misfire_learned_cells.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **First test off without learning:** the cylinder-against-previous test (`0x078446`) needs the learned cell for the present speed and load and its neighbour towards the present rpm. No sign that the other two tests need it (reader search only).
+* **Learning needs steady speed:** samples count only within 100 rpm of 700, 1000, 1500 ... 6500 rpm, and not for 16 passes after a fuel cut or 8 after the purge valve moves.
+* **Low speed:** one learned value at 700, 1000 and 1500 rpm serves the lowest three load rows.
+* **Lean mixture** (front lambda above 1.25) neither counts nor hides a misfire; it spoils a learning run.
+* **Practical (inferred):** after clearing codes, a quiet misfire monitor means less until the car has cruised steadily for a while.
+
+Named 5 functions and 9 cells (cluster `misfire_learned_cells`). No lever.

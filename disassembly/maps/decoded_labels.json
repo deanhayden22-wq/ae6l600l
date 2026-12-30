@@ -44137,6 +44137,146 @@
    "item": 340,
    "cluster": "sensor_filters",
    "decoded_name": "pedal_window_low"
+  },
+  {
+   "address": "0x07A324",
+   "kind": "function",
+   "name": "misfire_test1_allowed",
+   "comment": "[A164] bit 0 := the learned value for this speed and load is ready; [A165] := the bit one firing ago.  Free above load 5. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_test1_allowed"
+  },
+  {
+   "address": "0x07AF32",
+   "kind": "function",
+   "name": "misfire_learn_sample",
+   "comment": "Adds one crank speed difference to the running average of the present cell. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_learn_sample"
+  },
+  {
+   "address": "0x07B2D2",
+   "kind": "function",
+   "name": "misfire_learn_share_rows",
+   "comment": "Copies the light load cells for 700, 1000 and 1500 rpm into the next two load rows (mask 0x0C4770 = 7). (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_learn_share_rows"
+  },
+  {
+   "address": "0x07ADD8",
+   "kind": "function",
+   "name": "misfire_learn_waits",
+   "comment": "Passes since starter [A1F6], since a fuel cut [A1F7], since the purge valve opened or closed [A1F8]. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_learn_waits"
+  },
+  {
+   "address": "0x07A724",
+   "kind": "function",
+   "name": "misfire_lean_flag",
+   "comment": "[A16B] bit 0 := front lambda above 1.25 for more than one pass, no fuel cut. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_lean_flag"
+  },
+  {
+   "address": "0xFFFFA164",
+   "kind": "ram",
+   "name": "misfire_test1_ok",
+   "comment": "bit 0: the learned value is ready, first misfire test may count. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_test1_ok"
+  },
+  {
+   "address": "0xFFFFA165",
+   "kind": "ram",
+   "name": "misfire_test1_ok_before",
+   "comment": "bit 0: the same one firing ago. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_test1_ok_before"
+  },
+  {
+   "address": "0xFFFFA16B",
+   "kind": "ram",
+   "name": "misfire_lean",
+   "comment": "bit 0: lambda above 1.25 outside a fuel cut. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_lean"
+  },
+  {
+   "address": "0xFFFFA1F6",
+   "kind": "ram",
+   "name": "misfire_wait_starter",
+   "comment": "u8: passes since the starter. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_wait_starter"
+  },
+  {
+   "address": "0xFFFFA1F7",
+   "kind": "ram",
+   "name": "misfire_wait_cut",
+   "comment": "u8: passes since a fuel cut. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_wait_cut"
+  },
+  {
+   "address": "0xFFFFA1F8",
+   "kind": "ram",
+   "name": "misfire_wait_purge",
+   "comment": "u8: passes since the purge valve opened or closed. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_wait_purge"
+  },
+  {
+   "address": "0xFFFFA01C",
+   "kind": "ram",
+   "name": "misfire_learn_cell_2",
+   "comment": "u8: second cell to check, 255 = none. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_learn_cell_2"
+  },
+  {
+   "address": "0xFFFFA01D",
+   "kind": "ram",
+   "name": "misfire_learn_wait",
+   "comment": "u8: good passes still to wait before a sample. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_learn_wait"
+  },
+  {
+   "address": "0xFFFF9A8C",
+   "kind": "ram",
+   "name": "misfire_cell_rpm",
+   "comment": "f32: speed of the present cell. (item 341)",
+   "trace": "disassembly/analysis/misfire_learned_cells_trace.txt",
+   "item": 341,
+   "cluster": "misfire_learned_cells",
+   "decoded_name": "misfire_cell_rpm"
   }
  ]
 }
