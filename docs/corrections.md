@@ -11667,3 +11667,17 @@ Trace: `disassembly/analysis/lost_passes_trace.txt`. Emulation: `scripts/trace/e
 * **Message queues** hold 10, 10, 30 and 230 messages. A full queue refuses the new one; nothing counts that.
 
 Named 30 functions and 1 cell (cluster `lost_passes`). No lever. Not checked: whether each sender of a message looks at the answer.
+
+---
+
+## 399. After a program error the ECU stops, and its fault log holds the code address where it happened — **ANSWERS plan row 209; ADDS to item 372; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/program_errors_trace.txt`. Emulation: `scripts/trace/emu_program_errors.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Useful after a new patch:** read byte `0xFFFF2060` (number of entries) with the engine off. For each entry `i`: code u16 at `0xFFFF2064 + 12 i`, value u32 at `+4`, count u8 at `+8`. For codes `0x1000` to `0x1700` (illegal instruction, bad address, float unit and so on) the value is the program address at or just after the bad instruction. `0x0F1000`..`0x0F1057` = launch control, `0x09A3C2`..`0x09A473` = the logging patch.
+* **The first address is kept.** The same code again only raises the count. Five different codes fit; a sixth is not stored.
+* **Then the ECU loops forever,** and the outside watchdog should restart it (inferred).
+* **Leaves no trace:** an error in the first 4 KB, and the NMI pin held low.
+* **Shutdown:** switching the key back on while the ECU waits for its power to go makes it restart.
+
+Named 32 functions and 1 cell (cluster `program_errors`). No lever. Not established: whether this car's log is empty.

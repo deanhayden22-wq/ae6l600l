@@ -2150,12 +2150,12 @@
   {
    "address": "0x00E576",
    "kind": "function",
-   "name": "event9_handler",
-   "comment": "Event-9 handler: jsr 0x00658C, jsr 0x005980, jsr 0x0081C8, tail jmp 0x04A420 (in that order).",
-   "trace": "disassembly/analysis/startup_order_trace.txt",
-   "item": 120,
-   "cluster": "startup_order",
-   "decoded_name": "event9_handler"
+   "name": "message_9_128ms",
+   "comment": "Coolant, intake air and fuel temperature inputs, then the 128 ms list. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "message_9_128ms"
   },
   {
    "address": "0x00E590",
@@ -56897,6 +56897,326 @@
    "item": 398,
    "cluster": "lost_passes",
    "decoded_name": "lost_passes_by_task"
+  },
+  {
+   "address": "0x000BAC",
+   "kind": "function",
+   "name": "boot_nmi",
+   "comment": "First 4 KB: NMI pin still low after a short wait = power stage off and endless loop; else goes on. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "boot_nmi"
+  },
+  {
+   "address": "0x000D8C",
+   "kind": "function",
+   "name": "boot_watchdog_count",
+   "comment": "Writes 0x3C00 + r4 to the pulse counter FFF70A. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "boot_watchdog_count"
+  },
+  {
+   "address": "0x000DA8",
+   "kind": "function",
+   "name": "boot_can_config_mode_on",
+   "comment": "Sets a network controller to set-up mode, waits for the answer. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "boot_can_config_mode_on"
+  },
+  {
+   "address": "0x000DCC",
+   "kind": "function",
+   "name": "boot_can_config_mode_off",
+   "comment": "Waits until set-up mode has ended. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "boot_can_config_mode_off"
+  },
+  {
+   "address": "0x000DE4",
+   "kind": "function",
+   "name": "boot_can_mailbox_setup",
+   "comment": "Sets one mailbox of the network controller: number, address, length. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "boot_can_mailbox_setup"
+  },
+  {
+   "address": "0x000E84",
+   "kind": "function",
+   "name": "boot_can_read_bytes",
+   "comment": "Copies received bytes. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "boot_can_read_bytes"
+  },
+  {
+   "address": "0x000EAC",
+   "kind": "function",
+   "name": "boot_can_write_bytes",
+   "comment": "Writes bytes to send and checks each one. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "boot_can_write_bytes"
+  },
+  {
+   "address": "0x000F4C",
+   "kind": "function",
+   "name": "boot_wait_by_chip",
+   "comment": "Short wait, twice as long on one chip type. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "boot_wait_by_chip"
+  },
+  {
+   "address": "0x006642",
+   "kind": "function",
+   "name": "edge_timer_read_unused",
+   "comment": "Pin and edge mark of one of six timers. Nothing calls it. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "edge_timer_read_unused"
+  },
+  {
+   "address": "0x008408",
+   "kind": "function",
+   "name": "coil_timers_setup",
+   "comment": "Start-up of the ignition timer channels. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "coil_timers_setup"
+  },
+  {
+   "address": "0x00ACFC",
+   "kind": "function",
+   "name": "tank_pressure_filter",
+   "comment": "Tank pressure voltage: a value outside [0C4A74]..[0C4A76] is used only after several in a row; to [4328]. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "tank_pressure_filter"
+  },
+  {
+   "address": "0x00C664",
+   "kind": "function",
+   "name": "pwm_ch0_off",
+   "comment": "Output of 0x00C70C (rear O2 heater, inferred): off. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "pwm_ch0_off"
+  },
+  {
+   "address": "0x00C694",
+   "kind": "function",
+   "name": "pwm_ch0_setup",
+   "comment": "Same output: period word [0C00C4] = 262, on-time from [4400]. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "pwm_ch0_setup"
+  },
+  {
+   "address": "0x00CA22",
+   "kind": "function",
+   "name": "driver_chip_bits_unused",
+   "comment": "Changes bits of a driver chip word. Nothing calls it. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "driver_chip_bits_unused"
+  },
+  {
+   "address": "0x00CAAA",
+   "kind": "function",
+   "name": "driver_chip_send_unused",
+   "comment": "Sends one of those words. Nothing calls it. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "driver_chip_send_unused"
+  },
+  {
+   "address": "0x00CB88",
+   "kind": "function",
+   "name": "driver_chip_restart",
+   "comment": "Four words to the driver chip. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "driver_chip_restart"
+  },
+  {
+   "address": "0x00E534",
+   "kind": "function",
+   "name": "message_6_16ms",
+   "comment": "Knock line voltage, then the 16 ms list. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "message_6_16ms"
+  },
+  {
+   "address": "0x00E5A2",
+   "kind": "function",
+   "name": "engine_stopped_outputs",
+   "comment": "Clears cam angle, injector and rev output values. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "engine_stopped_outputs"
+  },
+  {
+   "address": "0x00E5BC",
+   "kind": "function",
+   "name": "crank_window_message",
+   "comment": "Stops knock and crank windows; checks the crank pulse. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "crank_window_message"
+  },
+  {
+   "address": "0x00E756",
+   "kind": "function",
+   "name": "watchdog_pulse_count",
+   "comment": "Writes 0x3C00 + r4 to FFF70A. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "watchdog_pulse_count"
+  },
+  {
+   "address": "0x00E7BC",
+   "kind": "function",
+   "name": "nmi_handler",
+   "comment": "NMI pin: short pulse = log 0x8000 and go on; still low = stop without a log entry. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "nmi_handler"
+  },
+  {
+   "address": "0x00F390",
+   "kind": "function",
+   "name": "can_error_interrupt",
+   "comment": "Clears its marks; an unexpected one is logged with number 0xB4 and stops the ECU. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "can_error_interrupt"
+  },
+  {
+   "address": "0x00F3F2",
+   "kind": "function",
+   "name": "unused_interrupt_184",
+   "comment": "Logs 0x4000 with 0xB8, stops. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "unused_interrupt_184"
+  },
+  {
+   "address": "0x00F460",
+   "kind": "function",
+   "name": "unused_interrupt_186",
+   "comment": "Logs 0x4000 with 0xBA, stops. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "unused_interrupt_186"
+  },
+  {
+   "address": "0x00FACA",
+   "kind": "function",
+   "name": "shutdown_wait_for_power_off",
+   "comment": "Interrupts off, watchdog on, message 19; waits for the power to go, counts the wait in [205C]; key back on = endless loop, so a restart. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "shutdown_wait_for_power_off"
+  },
+  {
+   "address": "0x00FBD8",
+   "kind": "function",
+   "name": "kept_205C_bad",
+   "comment": "1 when [205C] is damaged. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "kept_205C_bad"
+  },
+  {
+   "address": "0x00FC88",
+   "kind": "function",
+   "name": "power_hold_on",
+   "comment": "Sets bit 3 of register 20 of the companion chip. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "power_hold_on"
+  },
+  {
+   "address": "0x007338",
+   "kind": "function",
+   "name": "crank_timer_arm",
+   "comment": "First crank edge: arms the missing-tooth timer once. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "crank_timer_arm"
+  },
+  {
+   "address": "0x004826",
+   "kind": "function",
+   "name": "serial_speed_setup_unused",
+   "comment": "Sets two serial speeds. Nothing calls it. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "serial_speed_setup_unused"
+  },
+  {
+   "address": "0x004B92",
+   "kind": "function",
+   "name": "chip_input_bit_unused",
+   "comment": "Bit 0 of register 2 of the companion chip. Nothing calls it. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "chip_input_bit_unused"
+  },
+  {
+   "address": "0x004BCA",
+   "kind": "function",
+   "name": "front_o2_zero_default",
+   "comment": "Front O2 zero value to its start value [0C0064]. (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "front_o2_zero_default"
+  },
+  {
+   "address": "0xFFFF205C",
+   "kind": "ram",
+   "name": "shutdown_wait_count_kept",
+   "comment": "Kept count of how long the last shutdown waited for the power to go (item 399). (item 399)",
+   "trace": "disassembly/analysis/program_errors_trace.txt",
+   "item": 399,
+   "cluster": "program_errors",
+   "decoded_name": "shutdown_wait_count_kept"
   }
  ]
 }
