@@ -27307,6 +27307,66 @@
    "item": 230,
    "cluster": "cranking_fuel",
    "decoded_name": "cranking_rpm_factor"
+  },
+  {
+   "address": "0x03388C",
+   "kind": "function",
+   "name": "cl_target_steady_counters",
+   "comment": "[7858], [785A] := passes of 8 ms since [6254] / [65C0] last changed. (item 231)",
+   "trace": "disassembly/analysis/cl_target_helpers_trace.txt",
+   "item": 231,
+   "cluster": "cl_target_helpers",
+   "decoded_name": "cl_target_steady_counters"
+  },
+  {
+   "address": "0x0338E2",
+   "kind": "function",
+   "name": "cl_target_copy_counters_dead",
+   "comment": "[785C], [785E]; count only with [6574], [7BE4], [68D0] below 0, so never. (item 231)",
+   "trace": "disassembly/analysis/cl_target_helpers_trace.txt",
+   "item": 231,
+   "cluster": "cl_target_helpers",
+   "decoded_name": "cl_target_copy_counters_dead"
+  },
+  {
+   "address": "0x033D1C",
+   "kind": "function",
+   "name": "cl_target_vapour_term_77E4",
+   "comment": "[77E4] := lagged 0.025 x [7A44] once [7A44] > 0.05, at most 0.015; subtracted from the closed-loop target. (item 231)",
+   "trace": "disassembly/analysis/cl_target_helpers_trace.txt",
+   "item": 231,
+   "cluster": "cl_target_helpers",
+   "decoded_name": "cl_target_vapour_term_77E4"
+  },
+  {
+   "address": "0x033FCE",
+   "kind": "function",
+   "name": "cl_target_warmup_limit_7800",
+   "comment": "[7800] := up to 0.031 for 60 s after a start at 40 to 70 C coolant; the target may not be leaner than 1 - [7800]. (item 231)",
+   "trace": "disassembly/analysis/cl_target_helpers_trace.txt",
+   "item": 231,
+   "cluster": "cl_target_helpers",
+   "decoded_name": "cl_target_warmup_limit_7800"
+  },
+  {
+   "address": "0xFFFF7800",
+   "kind": "ram",
+   "name": "cl_target_warmup_limit",
+   "comment": "f32: 0 or up to 0.031; min(table, -[7800]) in the closed-loop target. (item 231)",
+   "trace": "disassembly/analysis/cl_target_helpers_trace.txt",
+   "item": 231,
+   "cluster": "cl_target_helpers",
+   "decoded_name": "cl_target_warmup_limit"
+  },
+  {
+   "address": "0xFFFF77E4",
+   "kind": "ram",
+   "name": "cl_target_vapour_term",
+   "comment": "f32: 0 to 0.015, subtracted from the closed-loop target while tank vapour is drawn in. (item 231)",
+   "trace": "disassembly/analysis/cl_target_helpers_trace.txt",
+   "item": 231,
+   "cluster": "cl_target_helpers",
+   "decoded_name": "cl_target_vapour_term"
   }
  ]
 }

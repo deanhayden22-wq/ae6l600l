@@ -312,7 +312,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00032958L, "correction_filter_reset_to_1");
         n += drop(0x00032AA8L, "fuel_correction_array");
         n += drop(0x00033460L, "fuel_aggregator_tail");
+        n += drop(0x00033D1CL, "cl_fuel_target_B");
         n += drop(0x00033DBEL, "afc_cl_decision");
+        n += drop(0x00033FCEL, "afc_target_calc");
+        n += drop(0x00033FCEL, "afc_target_computation");
         n += drop(0x000340A0L, "afc_pi_output");
         n += drop(0x000343CEL, "pedal_hysteresis_flag_343CE");
         n += drop(0x00034488L, "afl_sub_dispatcher");
@@ -585,6 +588,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF77BCL, "fuel_pipeline_base");
         n += drop(0xFFFF77C8L, "afc_output");
         n += drop(0xFFFF77D8L, "fuel_corr_param_B");
+        n += drop(0xFFFF77E4L, "fuel_corr_param_D");
+        n += drop(0xFFFF7800L, "cl_afr_bound");
         n += drop(0xFFFF7804L, "afc_p_total");
         n += drop(0xFFFF7808L, "afc_i_total");
         n += drop(0xFFFF7810L, "afc_pi_blend_out");
@@ -744,7 +749,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 680 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 685 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

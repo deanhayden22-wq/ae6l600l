@@ -9341,3 +9341,16 @@ Named 8 functions and 2 cells (cluster `vapour_fuel_hot_enrichment`). Not establ
 * **Always off:** the addend `[7300]` belongs to the test-mode connector and its amounts are 0.
 
 Named 8 functions and 4 cells (cluster `cranking_fuel`); "transient_correction_fr9" on `[72F4]` was wrong.
+
+---
+
+## 231. The closed-loop target at warm cruise is 14.4 to 14.5 AFR; only the load/rpm table and a small vapour term move it — **ANSWERS plan row 36; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/cl_target_helpers_trace.txt`; `scripts/trace/emu_cl_target_helpers.py` (7 checks PASS). Helpers same in stock, 20.19c, 20.19e.
+
+* **Target in 20.19c, emulated:** 14.51 at 2400 rpm / 0.5 load, 14.48 at 3200 / 0.8, 14.26 at idle, 13.23 at 5000 / 1.2.
+* **Vapour term `[77E4]`:** 0.025 x the fuel left out for tank vapour (item 229), at most 0.009 (0.13 AFR) in steady running.
+* **Warm-up limit `[7800]`:** for 60 s after a start at 40 to 70 C coolant the target is held at 0.969 (14.24) or richer, off idle and below load 1.4.
+* `[7858]` / `[785A]` count passes since the throttle-closed and neutral bytes changed; `[785C]` / `[785E]` never count.
+
+Named 4 functions and 2 cells (cluster `cl_target_helpers`); "cl_afr_bound" and "fuel_corr_param_D" are replaced.
