@@ -9049,3 +9049,29 @@ Named 7 functions and 35 RAM cells (cluster `switch_status_block`).
 Not established: which ECU pins, and that each switch is wired and reads this way on the car — log `0xFFFF447C`, `0xFFFF447E`,
 `0xFFFF4482`, `0xFFFF65C0`, `0xFFFF65D0`, `0xFFFF65BE` while working clutch, brake and lever; what `[65B9]`/`[65D2]`, `[69A9]`, `[69AA]`,
 `[2220]` and `[6620]` are; the pass period of `0x048E16` (row 23).
+
+---
+
+## 217. The switch words come from the ECU's own inputs: brake, clutch, neutral and cruise main are port D pins, the stop light is a register of an external chip, the stalk buttons are one analog wire — **ANSWERS plan row 22 and the wiring question of item 153; 2026-12-29; SINGLE READER**
+
+`disassembly/analysis/raw_switch_inputs_trace.txt`; `scripts/trace/emu_raw_switch_inputs.py` (8 checks, all PASS, 20,910 calls,
+three bins identical).
+
+* **Nothing here comes from a received frame.** `0x00CFB0` (task 8, every 4 ticks) and the start-up twin `0x00CF58` read port D
+  into `[447C]`, port F into `[447E]`, port H into `[4480]`, external device registers 25 and 17 into `[4482]` and `[4483]`, and
+  the stalk code into `[4484]`. OBSERVED.
+* **Port D pins 0 to 4** are starter, brake, cruise main, clutch and neutral (names from item 216). The brake switch and the
+  stop light switch therefore arrive by two separate routes: a chip pin and the external device.
+* **The stalk is a resistor ladder on A/D channel 27** (`[405A]`, register `0xFFFFF846`). `0x00D0C0`: 10 to 30 % of full scale = set,
+  30 to 50 % = cancel, 50 to 70 % = resume, below 10 % = its own input `[5FD6]`, 70 to 90 % = no button, 90 % and up = the
+  connected flag `[5FD3]` drops, which blocks the main switch.
+* **Filter:** a bit changes after two equal reads, so 4 to 8 ticks for a switch; the stalk is sampled every 16 ticks and takes
+  up to 34.
+* **`0x006BC4` / `0x006BF0` read and write registers of an external chip on an 8-bit parallel bus** on port H (pins 0-7 data, 8 to
+  11 strobes). Item 156's knock settings, registers 18 and 19, use the same bus. Which chip it is, is not in the ROM.
+* `adc_pipeline_trace.txt` called channel 27 "Switch Input (A/C or PS)"; that guess was wrong and is fixed.
+
+Named 15 functions and 5 RAM cells (cluster `raw_switch_inputs`).
+
+Not established: the connector pins and the stalk voltages on this car — log `0xFFFF447C`, `0xFFFF4482`, `0xFFFF4484` and `0xFFFF405A`
+while pressing each button and pedal; port F pin 8; which button is the "below 10 %" one.

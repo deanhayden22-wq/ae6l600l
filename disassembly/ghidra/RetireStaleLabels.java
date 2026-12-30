@@ -223,12 +223,16 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0000317CL, "irq_level_set");
         n += drop(0x00003190L, "irq_level_restore");
         n += drop(0x000035FCL, "inj_channel_timer_setup");
+        n += drop(0x00004218L, "adc_prescaler_counters");
         n += drop(0x0000658CL, "stubpool_target_38");
+        n += drop(0x00006BC4L, "io_write_word_atomic");
+        n += drop(0x00006BF0L, "io_write_2word_atomic");
         n += drop(0x00007034L, "task10_avcs_solenoid_output");
         n += drop(0x0000A660L, "init_byte_arrays_4309_430D");
         n += drop(0x0000A694L, "stubpool_target_50");
         n += drop(0x0000A878L, "charge_accumulator");
         n += drop(0x0000AE50L, "task10_init_irq_scratch");
+        n += drop(0x0000B9E0L, "ram_word_update");
         n += drop(0x0000C33EL, "map_sensor_calibration");
         n += drop(0x0000CA72L, "timer_reload");
         n += drop(0x0000CBACL, "maf_timer_prescaler");
@@ -479,6 +483,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF4144L, "ect_output_fmac");
         n += drop(0xFFFF447AL, "maf_prescale_counter");
         n += drop(0xFFFF447CL, "atu_timer_period");
+        n += drop(0xFFFF4483L, "device_reg17_debounced");
+        n += drop(0xFFFF4484L, "switch_word_4484");
         n += drop(0xFFFF5C98L, "peripheral_control_GBR");
         n += drop(0xFFFF5D14L, "ssm_output_workspace");
         n += drop(0xFFFF5D27L, "gbr_io_5D27");
@@ -703,7 +709,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 639 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 645 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

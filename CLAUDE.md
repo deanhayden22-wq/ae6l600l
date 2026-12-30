@@ -332,7 +332,8 @@ its status. Two worth carrying in your head:
   so the step is live for the rest of the drive after the first such pass — log `0xFFFF77D8` and `0xFFFF7912` around a fuel cut.
 - **`[5FC0]` is the gear** (item 153): 1..5 (6 = none) from km/h per 1000 rpm `[680C]` against "Gear Determination
   Thresholds", the same as `[6810]`. The hold controller's main / set / resume / cancel bytes are debounced bits of u16 `[4484]`,
-  u16 `[447C]` and byte `[4482]`.
+  u16 `[447C]` and byte `[4482]`: brake, main, clutch, neutral are port D pins, the stop light an external chip's register 25, and
+  the stalk buttons one resistor ladder on A/D channel 27 `[405A]` (item 217). None comes from CAN.
 - **`0xFFFF65A8`..`65E5` are the car's switches** (item 216, one writer `0x022760`): `[65C0]` = 1 in **neutral**, `[65D0]` = 1 with the
   **clutch** pressed (clears after 7 passes), `[65BE]` stop light, `[5FC4]` brake, `[65C1]` test-mode connector, `[65C6]`..`[65C9]`
   lights / blower / defogger / wiper from received frames `0x514` / `0x620`, `[65C5]` = 1 = manual. Neutral has a second source (the

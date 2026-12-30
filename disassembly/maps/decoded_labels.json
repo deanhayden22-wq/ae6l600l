@@ -16037,12 +16037,12 @@
   {
    "address": "0xFFFF4483",
    "kind": "ram",
-   "name": "device_reg17_debounced",
-   "comment": "Byte: external-device register 17 read by 0x006BC4(17); 0x00CF58 copies at start, 0x00CFB0 updates a bit after two equal reads.",
-   "trace": "disassembly/analysis/tipin_gate_trace.txt",
-   "item": 125,
-   "cluster": "tipin_gate",
-   "decoded_name": "device_reg17_debounced"
+   "name": "switch_byte_4483",
+   "comment": "Debounced external device register 17; bit 1 = ignition. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "switch_byte_4483"
   },
   {
    "address": "0xFFFF5B6C",
@@ -24299,12 +24299,12 @@
   {
    "address": "0xFFFF4484",
    "kind": "ram",
-   "name": "switch_word_4484",
-   "comment": "u16 raw input word from 0x00D0C0 (0x00CF58 / 0x00CFB0); bits 0..4 feed the hold controller buttons. Wiring not established.",
-   "trace": "disassembly/analysis/gear_byte_cruise_switches_trace.txt",
-   "item": 153,
-   "cluster": "gear_byte_cruise_switches",
-   "decoded_name": "switch_word_4484"
+   "name": "cruise_stalk_code",
+   "comment": "u16 debounced stalk code from 0x00D0C0: 2 = set, 8 = resume, 4 = cancel, 1 = below 10 %, 16 = level below 90 %. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "cruise_stalk_code"
   },
   {
    "address": "0xFFFF447C",
@@ -25865,6 +25865,186 @@
    "item": 216,
    "cluster": "switch_status_block",
    "decoded_name": "rx620_blower_on"
+  },
+  {
+   "address": "0x00CF58",
+   "kind": "function",
+   "name": "switch_words_start_copy",
+   "comment": "Start-up: [447C] [447E] [4480] := ports D / F / H, [4482] / [4483] := device registers 25 / 17, [4484] := 0x00D0C0(); previous copies the same. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "switch_words_start_copy"
+  },
+  {
+   "address": "0x00CFB0",
+   "kind": "function",
+   "name": "switch_words_filter",
+   "comment": "Task 8, every 4 ticks: a bit of [447C] [447E] [4480] [4482] [4483] changes after two equal reads; [4484] only when [40A8] moves. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "switch_words_filter"
+  },
+  {
+   "address": "0x00D0C0",
+   "kind": "function",
+   "name": "cruise_stalk_ladder",
+   "comment": "A/D word [405A] -> 1 / 2 / 4 / 8 / 0 below 10 / 30 / 50 / 70 % of full scale, + 16 below 90 %. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "cruise_stalk_ladder"
+  },
+  {
+   "address": "0x006BC4",
+   "kind": "function",
+   "name": "ext_device_reg_read",
+   "comment": "r0 = register r4 of the external chip on the 8-bit bus of port H, interrupts masked. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "ext_device_reg_read"
+  },
+  {
+   "address": "0x006BF0",
+   "kind": "function",
+   "name": "ext_device_reg_write",
+   "comment": "Register r4 := r5 on the external chip on the 8-bit bus of port H, interrupts masked. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "ext_device_reg_write"
+  },
+  {
+   "address": "0x006CFC",
+   "kind": "function",
+   "name": "ext_bus_address_phase",
+   "comment": "Puts r4 on port H pins 0-7 with pin 8 low and pulses the write strobe. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "ext_bus_address_phase"
+  },
+  {
+   "address": "0x006D5A",
+   "kind": "function",
+   "name": "ext_bus_data_write",
+   "comment": "Puts r4 on port H pins 0-7 with pin 8 high, pulses the write strobe, returns the pins to input. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "ext_bus_data_write"
+  },
+  {
+   "address": "0x006DB8",
+   "kind": "function",
+   "name": "ext_bus_data_read",
+   "comment": "Port H pins 0-7 to input, read strobe low, r0 = port byte. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "ext_bus_data_read"
+  },
+  {
+   "address": "0x006FA4",
+   "kind": "function",
+   "name": "delay_36_nop",
+   "comment": "36 nop, rts. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "delay_36_nop"
+  },
+  {
+   "address": "0x00B4E2",
+   "kind": "function",
+   "name": "port_setup_directions",
+   "comment": "Start-up port set-up: directions D 0x0100, F 0xF800, H 0x0F00 and the others, plus function words. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "port_setup_directions"
+  },
+  {
+   "address": "0x00B588",
+   "kind": "function",
+   "name": "port_setup_functions",
+   "comment": "Second half of the port function words. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "port_setup_functions"
+  },
+  {
+   "address": "0x00B650",
+   "kind": "function",
+   "name": "port_setup_recheck",
+   "comment": "Background: compares every port set-up word with its constant and rewrites it through 0x00B9E0. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "port_setup_recheck"
+  },
+  {
+   "address": "0x00B9E0",
+   "kind": "function",
+   "name": "port_word_restore",
+   "comment": "If word [r4] != r5: 0x010800(0x5000, r4), then [r4] := r5. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "port_word_restore"
+  },
+  {
+   "address": "0x004218",
+   "kind": "function",
+   "name": "adc_tick_sequencer",
+   "comment": "Every tick: stores finished A/D groups, starts the next; channels 24-31 every 16th tick. Counts [40A6] [40A7] [40A8]. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "adc_tick_sequencer"
+  },
+  {
+   "address": "0x00447A",
+   "kind": "function",
+   "name": "adc_group2_store",
+   "comment": "A/D registers 0xFFFFF840.. -> [4094].., as many as byte [40AF] says. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "adc_group2_store"
+  },
+  {
+   "address": "0xFFFF4480",
+   "kind": "ram",
+   "name": "switch_word_4480",
+   "comment": "u16 debounced port H word; pin 13 feeds [65D5]. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "switch_word_4480"
+  },
+  {
+   "address": "0xFFFF405A",
+   "kind": "ram",
+   "name": "adc_ch27_cruise_stalk",
+   "comment": "u16 A/D channel 27: the cruise stalk resistor ladder. Read only by 0x00D0C0. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "adc_ch27_cruise_stalk"
+  },
+  {
+   "address": "0xFFFF40A8",
+   "kind": "ram",
+   "name": "adc_16tick_count",
+   "comment": "u8, + 1 each time the every-16th-tick A/D group is done. (item 217)",
+   "trace": "disassembly/analysis/raw_switch_inputs_trace.txt",
+   "item": 217,
+   "cluster": "raw_switch_inputs",
+   "decoded_name": "adc_16tick_count"
   }
  ]
 }

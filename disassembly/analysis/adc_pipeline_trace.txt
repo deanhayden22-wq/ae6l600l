@@ -51,7 +51,7 @@ Bulk reader: 0x040DE | GBR base: 0xFFFF4024 | 32 channels
   ADDR24  raw=0xFFFF4054  filt=    ---       out=    ---       [LOW]        Group 2 Ch 24 (unused)
   ADDR25  raw=0xFFFF4056  filt=    ---       out=    ---       [LOW]        Group 2 Ch 25 (unused)
   ADDR26  raw=0xFFFF4058  filt=0xFFFF41EC  out=0xFFFF41E8  [HIGH]       Fuel Temperature
-  ADDR27  raw=0xFFFF405A  filt=    ---       out=    ---       [MED]        Switch Input (A/C or PS)
+  ADDR27  raw=0xFFFF405A  filt=    ---       out=    ---       [HIGH]       Cruise stalk ladder (item 217; was "A/C or PS")
   ADDR28  raw=0xFFFF405C  filt=0xFFFF4114  out=0xFFFF4110  [MED]        Front O2 / A-F Sensor
   ADDR29  raw=0xFFFF405E  filt=0xFFFF4148  out=0xFFFF4144  [CONFIRMED]  Coolant Temperature (ECT)
   ADDR30  raw=0xFFFF4060  filt=0xFFFF412C  out=0xFFFF4128  [HIGH]       Intake Air Temperature (IAT)

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-29 23:18",
+ "generated": "2026-12-29 23:27",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 191
+  "disassembly_corpus_files": 192
  },
  "taxonomy": [
   {
@@ -29832,7 +29832,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "16 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
+     "detail": "17 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29876,7 +29876,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/knock_acquisition_trace.txt, disassembly/maps/disassembly.txt, disassembly/maps/ram_map_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/knock_acquisition_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/disassembly.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30134,7 +30134,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/switch_status_block_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -57607,7 +57607,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57692,7 +57692,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/maps/disassembly.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/disassembly.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57723,6 +57723,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/raw_switch_inputs_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -57756,7 +57760,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/tipin_gate_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/tipin_gate_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -57807,7 +57811,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60405,7 +60409,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/switch_status_block_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/switch_status_block_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60422,7 +60426,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/switch_status_block_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/switch_status_block_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60439,7 +60443,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/switch_status_block_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/switch_status_block_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60456,7 +60460,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/switch_status_block_trace.txt, disassembly/analysis/tipin_gate_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/switch_status_block_trace.txt, disassembly/analysis/tipin_gate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60473,7 +60477,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60490,7 +60494,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60507,7 +60511,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60524,7 +60528,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60541,7 +60545,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60555,6 +60559,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/raw_switch_inputs_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60571,7 +60579,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/tipin_gate_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/tipin_gate_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60585,6 +60593,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/raw_switch_inputs_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
