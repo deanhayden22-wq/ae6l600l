@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 11:49",
+ "generated": "2026-12-30 11:51",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 301
+  "disassembly_corpus_files": 302
  },
  "taxonomy": [
   {
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "142 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "143 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -31180,7 +31180,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "70 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "71 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -57907,7 +57907,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/knock_coil_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59586,7 +59586,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/spark_output_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/knock_coil_codes_trace.txt, disassembly/analysis/spark_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60274,7 +60274,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/knock_acquisition_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/knock_acquisition_trace.txt, disassembly/analysis/knock_coil_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -79397,7 +79397,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/cold_restart_no_spark_trace.txt, disassembly/analysis/torque_management_analysis.txt, disassembly/analysis/torque_management_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/cold_restart_no_spark_trace.txt, disassembly/analysis/knock_coil_codes_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -91722,6 +91722,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/knock_coil_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -91735,6 +91739,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/knock_coil_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -91748,6 +91756,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/knock_coil_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -91761,6 +91773,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/knock_coil_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94803,6 +94819,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/knock_coil_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94819,7 +94839,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/knock_coil_codes_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -94836,7 +94856,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/knock_coil_codes_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95271,6 +95291,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/knock_coil_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95284,6 +95308,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/knock_coil_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

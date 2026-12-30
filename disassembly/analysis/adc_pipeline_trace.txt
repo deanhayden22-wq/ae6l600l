@@ -55,7 +55,7 @@ Bulk reader: 0x040DE | GBR base: 0xFFFF4024 | 32 channels
   ADDR28  raw=0xFFFF405C  filt=0xFFFF4114  out=0xFFFF4110  [MED]        Front O2 / A-F Sensor
   ADDR29  raw=0xFFFF405E  filt=0xFFFF4148  out=0xFFFF4144  [CONFIRMED]  Coolant Temperature (ECT)
   ADDR30  raw=0xFFFF4060  filt=0xFFFF412C  out=0xFFFF4128  [HIGH]       Intake Air Temperature (IAT)
-  ADDR31  raw=0xFFFF4062  filt=    ---       out=0xFFFF4311  [MED]        MAP/Pressure Threshold
+  ADDR31  raw=0xFFFF4062  filt=    ---       out=0xFFFF4311  [item 327]   knock sensor line voltage check
 
 ====================================================================================================
   ADC DATA FLOW PIPELINE

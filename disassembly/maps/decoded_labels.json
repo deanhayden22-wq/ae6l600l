@@ -39827,6 +39827,176 @@
    "item": 326,
    "cluster": "idle_speed_codes",
    "decoded_name": "idle_code_no_anti_stall_count"
+  },
+  {
+   "address": "0x00A844",
+   "kind": "function",
+   "name": "knock_line_voltage_state",
+   "comment": "Every 16 ms: [4311] := 1 when the raw reading [4062] is over 61722 (4.71 V of 5), 2 when under 3185 (0.24 V), else 0. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "knock_line_voltage_state"
+  },
+  {
+   "address": "0x07F58E",
+   "kind": "function",
+   "name": "knock_line_high_code",
+   "comment": "P0328: [4311] = 1 for 125 calls (8 ms each, 1 s) without a break. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "knock_line_high_code"
+  },
+  {
+   "address": "0x07F5EE",
+   "kind": "function",
+   "name": "knock_line_low_code",
+   "comment": "P0327: [4311] = 2 for 125 calls (1 s) without a break. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "knock_line_low_code"
+  },
+  {
+   "address": "0x07D070",
+   "kind": "function",
+   "name": "coil_status_latch",
+   "comment": "[A239 + j] := first non-zero driver status [97FE + j] since the last judging (128 ms). (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "coil_status_latch"
+  },
+  {
+   "address": "0x07CE48",
+   "kind": "function",
+   "name": "coil_status_latch_reset",
+   "comment": "Start-up: [A239]..[A23C] := 0xFF (no reading yet). (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "coil_status_latch_reset"
+  },
+  {
+   "address": "0x07CE56",
+   "kind": "function",
+   "name": "coil_code_counters_reset",
+   "comment": "After clear codes: coil counters 0, latches 0xFF. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "coil_code_counters_reset"
+  },
+  {
+   "address": "0x07CE80",
+   "kind": "function",
+   "name": "coil_code_conditions",
+   "comment": "[A234] := 1 after 2 passes with rpm > 500, over 1 s since cranking, dwell over 2.0 ms and no coil stopped on purpose. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "coil_code_conditions"
+  },
+  {
+   "address": "0x07CEF4",
+   "kind": "function",
+   "name": "coil_code_count",
+   "comment": "[A235 + j] + 1 when the latched status is 1, 2 or 3, else 0; clears the latches. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "coil_code_count"
+  },
+  {
+   "address": "0x07CF94",
+   "kind": "function",
+   "name": "coil_code_report",
+   "comment": "P0351..P0354: set at 10 counts (256 ms each), cleared at 0. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "coil_code_report"
+  },
+  {
+   "address": "0xFFFF4062",
+   "kind": "ram",
+   "name": "knock_line_voltage_raw",
+   "comment": "u16 raw A/D reading of the knock sensor line. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "knock_line_voltage_raw"
+  },
+  {
+   "address": "0xFFFF4311",
+   "kind": "ram",
+   "name": "knock_line_state",
+   "comment": "u8 0 = good, 1 = too high, 2 = too low. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "knock_line_state"
+  },
+  {
+   "address": "0xFFFFA364",
+   "kind": "ram",
+   "name": "knock_line_high_count",
+   "comment": "u8 calls with the line too high. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "knock_line_high_count"
+  },
+  {
+   "address": "0xFFFFA365",
+   "kind": "ram",
+   "name": "knock_line_low_count",
+   "comment": "u8 calls with the line too low. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "knock_line_low_count"
+  },
+  {
+   "address": "0xFFFFA234",
+   "kind": "ram",
+   "name": "coil_code_judge_now",
+   "comment": "u8 1 = coil status may be judged. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "coil_code_judge_now"
+  },
+  {
+   "address": "0xFFFFA235",
+   "kind": "ram",
+   "name": "coil_1_bad_count",
+   "comment": "u8, first of four: judgings with a bad coil status. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "coil_1_bad_count"
+  },
+  {
+   "address": "0xFFFFA239",
+   "kind": "ram",
+   "name": "coil_1_status_latched",
+   "comment": "u8, first of four: latched coil driver status (0xFF = none). (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "coil_1_status_latched"
+  },
+  {
+   "address": "0xFFFF97FE",
+   "kind": "ram",
+   "name": "coil_1_driver_status",
+   "comment": "u8, first of four: coil driver status from the chip. (item 327)",
+   "trace": "disassembly/analysis/knock_coil_codes_trace.txt",
+   "item": 327,
+   "cluster": "knock_coil_codes",
+   "decoded_name": "coil_1_driver_status"
   }
  ]
 }

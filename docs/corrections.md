@@ -10690,3 +10690,16 @@ Trace: `disassembly/analysis/idle_speed_codes_trace.txt`. Emulation: `scripts/tr
 * Not settled: how often the car reaches the two limits. Bytes `0xFFFF89EB` and `0xFFFF89ED` in a warm idle log would show it; only useful if idle misbehaves.
 
 Named 12 functions and 11 cells (cluster `idle_speed_codes`). No lever.
+
+---
+
+## 327. Knock sensor codes are a plain wiring check; coil codes need about 2.6 s of bad driver status — **ANSWERS plan row 132; CORRECTS the name of `[4311]` in `adc_pipeline_trace.txt`; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/knock_coil_codes_trace.txt`. Emulation: `scripts/trace/emu_knock_coil_codes.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **P0328 / P0327:** the resting voltage of the knock sensor line over 4.71 V / under 0.24 V for 1 s without a break (5 V scale assumed). One good sample restarts the count, so knock or engine noise cannot set them; a wiring fault can. Either costs 5° of timing (item 300).
+* **P0351-P0354:** ten bad driver-chip judgings in a row, about 2.6 s, for that cylinder. Not judged under 500 rpm, in the first second, with dwell under 2.0 ms, or while a coil is stopped on purpose, so a spark cut cannot set one.
+* The coil test sees wiring and driver faults, not a weak spark. A weak coil shows as misfires (item 322).
+* `[4311]` was called "MAP/Pressure Threshold"; it is the knock sensor line check.
+
+Named 9 functions and 8 cells (cluster `knock_coil_codes`). No lever. Nothing here needs a log.
