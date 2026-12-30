@@ -32027,6 +32027,106 @@
    "item": 286,
    "cluster": "small_flags",
    "decoded_name": "front_o2_conditions_pack"
+  },
+  {
+   "address": "0x01BD34",
+   "kind": "function",
+   "name": "cruise_off_reason_record",
+   "comment": "Records why cruise control dropped or was refused: [61CC]..[61D0] and kept [20DA]. (item 287)",
+   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
+   "item": 287,
+   "cluster": "cruise_off_reasons",
+   "decoded_name": "cruise_off_reason_record"
+  },
+  {
+   "address": "0x01C036",
+   "kind": "function",
+   "name": "cruise_off_reason_clear",
+   "comment": "First-start set-up: clears the kept reason cells [20D4]..[20E8]. (item 287)",
+   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
+   "item": 287,
+   "cluster": "cruise_off_reasons",
+   "decoded_name": "cruise_off_reason_clear"
+  },
+  {
+   "address": "0x01C13E",
+   "kind": "function",
+   "name": "cruise_reason_main_refused",
+   "comment": "Main switch refused: bit in [61CF] and kept cell [20DE]..[20E8]. (item 287)",
+   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
+   "item": 287,
+   "cluster": "cruise_off_reasons",
+   "decoded_name": "cruise_reason_main_refused"
+  },
+  {
+   "address": "0x01C2A0",
+   "kind": "function",
+   "name": "cruise_reason_switched_off",
+   "comment": "Reason bits when the main switch or a message ends cruise control. (item 287)",
+   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
+   "item": 287,
+   "cluster": "cruise_off_reasons",
+   "decoded_name": "cruise_reason_switched_off"
+  },
+  {
+   "address": "0x01C32C",
+   "kind": "function",
+   "name": "cruise_reason_set_refused",
+   "comment": "Reason bit when a set request is refused. (item 287)",
+   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
+   "item": 287,
+   "cluster": "cruise_off_reasons",
+   "decoded_name": "cruise_reason_set_refused"
+  },
+  {
+   "address": "0x01C578",
+   "kind": "function",
+   "name": "cruise_reason_resume_refused",
+   "comment": "Reason bit when a resume request is refused. (item 287)",
+   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
+   "item": 287,
+   "cluster": "cruise_off_reasons",
+   "decoded_name": "cruise_reason_resume_refused"
+  },
+  {
+   "address": "0x01C7DE",
+   "kind": "function",
+   "name": "cruise_reason_dropped",
+   "comment": "Reason bit when an active cruise control drops out. (item 287)",
+   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
+   "item": 287,
+   "cluster": "cruise_off_reasons",
+   "decoded_name": "cruise_reason_dropped"
+  },
+  {
+   "address": "0xFFFF61CC",
+   "kind": "ram",
+   "name": "cruise_off_reason_switches",
+   "comment": "u8: 0x40 brake, 0x20 / 0x08 cancel, 0x10 neutral, 0x01 monitor. (item 287) (item 287)",
+   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
+   "item": 287,
+   "cluster": "cruise_off_reasons",
+   "decoded_name": "cruise_off_reason_switches"
+  },
+  {
+   "address": "0xFFFF61CD",
+   "kind": "ram",
+   "name": "cruise_off_reason_driving",
+   "comment": "u8: 0x10 rpm or gear, 0x08 speed, 0x02 pedal 75 s, 0x01 speed away 75 s. (item 287) (item 287)",
+   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
+   "item": 287,
+   "cluster": "cruise_off_reasons",
+   "decoded_name": "cruise_off_reason_driving"
+  },
+  {
+   "address": "0xFFFF20DA",
+   "kind": "ram",
+   "name": "cruise_main_refused_reasons",
+   "comment": "kept u8: 0x80 brake contacts, 0x04 stuck button, 0x40 neutral switch code. (item 287) (item 287)",
+   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
+   "item": 287,
+   "cluster": "cruise_off_reasons",
+   "decoded_name": "cruise_main_refused_reasons"
   }
  ]
 }

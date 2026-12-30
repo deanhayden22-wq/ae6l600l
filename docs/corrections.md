@@ -10120,3 +10120,17 @@ Named 8 functions and 2 cells (cluster `rev_counter_output`). Not established: t
 * `0x022D2C` holds a flag for 52 ms at the starter request.
 
 Named 6 functions (cluster `small_flags`). Nothing here needs a log.
+
+---
+
+## 287. The ECU records why cruise control dropped out or refused: `[61CC]`..`[61D0]` and kept byte `[20DA]` — **ANSWERS plan row 92; ADDS a direct check to items 272 and 280; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/cruise_off_reasons_trace.txt`; `scripts/trace/emu_cruise_off_reasons.py` (4 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **Drop-out:** one bit per cause, kept until the next event. `[61CC]`: 0x40 brake, 0x10 neutral, 0x08 / 0x20 cancel. `[61CD]`: 0x10 rpm or gear, 0x08 speed under 32 km/h,
+  0x02 pedal pressed for 75 s, 0x01 speed away from the set speed for 75 s. `[61CE]`: 0x80 another unit asked for less torque.
+* **Main switch refused:** kept `[20DA]`: 0x80 brake contacts disagree (item 272), 0x04 stuck button (item 280), 0x40 neutral switch code. It outlives a key-off (code read).
+* It only records. No fuel, timing or throttle value is written.
+
+Named 7 functions and 3 cells (cluster `cruise_off_reasons`). Only if cruise control misbehaves: read bytes `0xFFFF61CC`..`0xFFFF61D0` and `0xFFFF20DA` before switching off.
+Not established: what sets `[6167]` and `[6168]`.
