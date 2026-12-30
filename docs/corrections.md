@@ -11586,4 +11586,18 @@ Trace: `disassembly/analysis/start_up_pieces_below_020000_trace.txt`. Emulation:
 * **`[61C0]`**: writer found. One of three fault bytes refuses cruise control.
 * **`[639C]`**: rear O2 value at the moment `[7C9D]` goes on, for the catalyst and rear sensor tests.
 
-Named 42 functions and 6 cells (cluster `start_up_pieces_below_020000`). No lever. Optional log: byte `0xFFFF5FB7`. Not established: which fault sets `[9741]` and `[AD44]`.
+Named 42 functions and 6 cells (cluster `start_up_pieces_below_020000`). No lever. Optional log: byte `0xFFFF5FB7`. `[9741]` and `[AD44]`: see item 393.
+
+---
+
+## 393. Byte `[AD44]` is the check-engine lamp; while it is on, cruise control is refused whatever the code is — **ANSWERS plan row 202 and the open points of items 140 and 392; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/engine_lamp_state_trace.txt`. Emulation: `scripts/trace/emu_engine_lamp_state.py` (4 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **`[AD44]`** is 1 from the moment a lamp code is stored until three good drives have passed (eight kept counts under 3). The same step switches the lamp on.
+* **Cruise control:** with the lamp on, `0x01BBF0` sets `[61C0]` and the cruise main switch goes off. A throttle fault with the 3000 rpm cut (`[9741]`) does the same.
+* **`[972C]`..`[9741]`** were already answered in item 228.
+* **Other readers:** fans, a gearbox message, the vapour block. The knock code reads it only for the switched-off probe (item 157).
+* **In use:** if cruise control does not come on, read the codes first.
+
+Named 4 functions and 2 cells (cluster `engine_lamp_state`). No lever, no log needed.

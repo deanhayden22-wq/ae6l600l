@@ -21871,12 +21871,12 @@
   {
    "address": "0x09DEAC",
    "kind": "function",
-   "name": "dtc_gate_AD44_update",
-   "comment": "[AD44] = 1 when any of the eight kept counters is below 3; all >= 3: 0, or unchanged while bit 0 of [A179] is 1. Other arms for [36F4] = FF / A5.",
-   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
-   "item": 140,
-   "cluster": "avcs_monitors",
-   "decoded_name": "dtc_gate_AD44_update"
+   "name": "engine_lamp_state_update",
+   "comment": "Every 64 ms: [AD44] := any of eight kept good-drive counts under 3 (key on, normal mode); lamp pattern [AD4B]; kept copy [36EC]. (item 393)",
+   "trace": "disassembly/analysis/engine_lamp_state_trace.txt",
+   "item": 393,
+   "cluster": "engine_lamp_state",
+   "decoded_name": "engine_lamp_state_update"
   },
   {
    "address": "0x09DE3C",
@@ -22351,12 +22351,12 @@
   {
    "address": "0xFFFFAD44",
    "kind": "ram",
-   "name": "dtc_gate_AD44",
-   "comment": "u8, writer 0x09DEAC: 1 when any of eight kept counters is below 3; gates 24 of the flag bytes [9704 ..], [971B] among them. Its meaning beyond that rule is not established.",
-   "trace": "disassembly/analysis/avcs_monitors_trace.txt",
-   "item": 140,
-   "cluster": "avcs_monitors",
-   "decoded_name": "dtc_gate_AD44"
+   "name": "engine_lamp_on",
+   "comment": "1 = check-engine lamp on: a lamp code is stored and fewer than three good drives have passed (item 393). (item 393)",
+   "trace": "disassembly/analysis/engine_lamp_state_trace.txt",
+   "item": 393,
+   "cluster": "engine_lamp_state",
+   "decoded_name": "engine_lamp_on"
   },
   {
    "address": "0xFFFFAD52",
@@ -32051,12 +32051,12 @@
   {
    "address": "0x01C13E",
    "kind": "function",
-   "name": "cruise_reason_main_refused",
-   "comment": "Main switch refused: bit in [61CF] and kept cell [20DE]..[20E8]. (item 287)",
-   "trace": "disassembly/analysis/cruise_off_reasons_trace.txt",
-   "item": 287,
-   "cluster": "cruise_off_reasons",
-   "decoded_name": "cruise_reason_main_refused"
+   "name": "cruise_reason_faults",
+   "comment": "Stores why cruise is refused: brake switch, lamp or throttle fault, speed jumps, stuck button, neutral switch. (item 393)",
+   "trace": "disassembly/analysis/engine_lamp_state_trace.txt",
+   "item": 393,
+   "cluster": "engine_lamp_state",
+   "decoded_name": "cruise_reason_faults"
   },
   {
    "address": "0x01C2A0",
@@ -55647,6 +55647,36 @@
    "item": 392,
    "cluster": "start_up_pieces_below_020000",
    "decoded_name": "battery_low_9V"
+  },
+  {
+   "address": "0x058524",
+   "kind": "function",
+   "name": "engine_lamp_on_get",
+   "comment": "Returns [AD44]: 1 = check-engine lamp on. (item 393)",
+   "trace": "disassembly/analysis/engine_lamp_state_trace.txt",
+   "item": 393,
+   "cluster": "engine_lamp_state",
+   "decoded_name": "engine_lamp_on_get"
+  },
+  {
+   "address": "0x029B40",
+   "kind": "function",
+   "name": "throttle_cut_fault_get2",
+   "comment": "Returns 2 when [9741] is not 0, else 0. (item 393)",
+   "trace": "disassembly/analysis/engine_lamp_state_trace.txt",
+   "item": 393,
+   "cluster": "engine_lamp_state",
+   "decoded_name": "throttle_cut_fault_get2"
+  },
+  {
+   "address": "0xFFFF9741",
+   "kind": "ram",
+   "name": "throttle_fault_cut_3000",
+   "comment": "1 = throttle fault that also cuts fuel from 3000 rpm; refuses cruise. (item 393)",
+   "trace": "disassembly/analysis/engine_lamp_state_trace.txt",
+   "item": 393,
+   "cluster": "engine_lamp_state",
+   "decoded_name": "throttle_fault_cut_3000"
   }
  ]
 }

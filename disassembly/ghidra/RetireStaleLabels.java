@@ -299,6 +299,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00016708L, "gpio_fault_status_eval");
         n += drop(0x00019D28L, "lookup1d_store");
         n += drop(0x0001A168L, "chain4_01A1B8_01A31C");
+        n += drop(0x0001C13EL, "cruise_reason_main_refused");
         n += drop(0x0001D742L, "sensor_adc_scaling_compute");
         n += drop(0x00020FF6L, "read_flag_sensor_config_B");
         n += drop(0x00021006L, "read_flag_sensor_config_C");
@@ -347,6 +348,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00029A30L, "diag_check_P0223");
         n += drop(0x00029A40L, "diag_check_P0230");
         n += drop(0x00029B20L, "diag_check_P0606");
+        n += drop(0x00029B40L, "diag_check_P0850");
         n += drop(0x0002B1DCL, "call_02ACD4_then_02B0D0");
         n += drop(0x0002B220L, "diag_ws_check_A179");
         n += drop(0x0002C078L, "eeprom_persistence_state_machine");
@@ -531,6 +533,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000582E0L, "diag_read_pack_2val");
         n += drop(0x00058318L, "comms_pack_response");
         n += drop(0x00058404L, "comms_pack_response_B");
+        n += drop(0x00058524L, "diag_read_state_E");
         n += drop(0x00059862L, "request_byte_8E44");
         n += drop(0x00059AE2L, "request_byte_8E45");
         n += drop(0x00059C3AL, "output_8E46");
@@ -631,6 +634,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0009D052L, "dtc_counter_update");
         n += drop(0x0009DCEAL, "dtc_history_update");
         n += drop(0x0009DD78L, "dtc_vector_table");
+        n += drop(0x0009DEACL, "dtc_gate_AD44_update");
         n += drop(0x0009ED4CL, "cl_entry_full_init");
         n += drop(0x0009ED90L, "cl_variant_init_dispatch");
         n += drop(0x0009ED90L, "dtc_clear_code");
@@ -1039,6 +1043,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFA8ACL, "gbr_dtc_A8AC");
         n += drop(0xFFFFAC06L, "gbr_diag_AC06");
         n += drop(0xFFFFAC1EL, "gbr_diag_AC1E");
+        n += drop(0xFFFFAD44L, "dtc_gate_AD44");
         n += drop(0xFFFFAD52L, "diag_session_state");
         n += drop(0xFFFFADACL, "diag_request_state");
         n += drop(0xFFFFAE08L, "diag_enable_A");
@@ -1049,7 +1054,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB024L, "gbr_stk_B024");
         n += drop(0xFFFFB6C8L, "stack_workspace_var");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 985 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 990 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
