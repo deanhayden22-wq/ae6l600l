@@ -8240,7 +8240,7 @@ the calibration `0x0D9AC4`..`0x0D9B53` and the tables `0x0AF630`..`0x0AF6A8` are
 * Retired: "timing_dispatch_state" (`[90A8]`), "ect_warmup_mode_flag_A" (`[90BE]`), "gbr_sched_90B0/B2/B4".
 
 Not established: `[85E4]`'s unit; what bytes `[65C0]`, `[65C5]`, `[5E96]` and the fault bytes are (their writers are
-in code the region map calls data); a writer of `[90A0]`. Log `[85E4]`, `[90BE]`, `[90A8]` on a highway run.
+in code the region map calls data). `[90A0]` is written by `0x060608` (item 317). Log `[85E4]`, `[90BE]`, `[90A8]` on a highway run.
 
 ## 152. `[7830]` is a coolant copy and `[7868]` is "engine stopped"; the task they gate WRITES `[77D8]` — −0.06 into the closed-loop target after a lean episode — **CORRECTS ITEM 83 ("no writer"); ANSWERS Batch 7 row 14; 2026-12-27; SINGLE READER**
 
@@ -10554,3 +10554,15 @@ Trace: `disassembly/analysis/scan_tool_forced_outputs_trace.txt`. Emulation: `sc
 * `[8F17]`: status bits for the tool.
 
 Listed 51 functions (cluster `scan_tool_forced_outputs`). No lever, no log needed.
+
+---
+
+## 317. The Cruise maps have one more gate: intake-valve moves per kilometre `[90A0]` must stay under 6.25 cycles — **CORRECTS item 151 ("no writer of `[90A0]`", "`[90C3]` is always 1"); ANSWERS plan row 122; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/starter_key_on_leftovers_trace.txt`. Emulation: `scripts/trace/emu_starter_key_on_leftovers.py` (8 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **`0x060608` (64 ms)** writes `[90A0]` = ((moves `[36C8]` + 2) / 2) / max(km `[36D0]`, 100). Both are kept from drive to drive and start again at 0 when the memory is lost.
+* **Effect:** at 6.25 or more, byte `[90C3]` = 0 and no new entry into the Cruise maps is allowed. That needs 1248 valve moves in the first 100 km, or 12.5 per km later. Ordinary driving is far below it, so item 151's timing stands.
+* **Starter:** after a power dip while cranking the ECU goes on cranking by itself, at most 3 times. It lets go after 2.0 s without a crank or cam pulse.
+
+Named 16 functions and 8 cells (cluster `starter_key_on_leftovers`). Optional log: f32 `0xFFFF90A0`. Not established: switches `[65D6]`, `[65D1]` on the car.

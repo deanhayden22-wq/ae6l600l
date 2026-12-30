@@ -37727,6 +37727,236 @@
    "item": 316,
    "cluster": "scan_tool_forced_outputs",
    "decoded_name": "scan_tool_status_bits"
+  },
+  {
+   "address": "0x05F810",
+   "kind": "function",
+   "name": "starter_kept_check",
+   "comment": "r0 = 1 if a kept starter pair is damaged. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "starter_kept_check"
+  },
+  {
+   "address": "0x05F830",
+   "kind": "function",
+   "name": "starter_kept_pairs_bad",
+   "comment": "r0 = 1 if [36C4] or [36C6] is not value + inverse. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "starter_kept_pairs_bad"
+  },
+  {
+   "address": "0x05F860",
+   "kind": "function",
+   "name": "starter_pass_8ms",
+   "comment": "Calls 0x05FFEE, 0x05FE7C, then 0x05F954. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "starter_pass_8ms"
+  },
+  {
+   "address": "0x05F87E",
+   "kind": "function",
+   "name": "starter_kept_defaults",
+   "comment": "[36C2] := 0, [36C4] := 0, [36C6] := 0 (pairs). (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "starter_kept_defaults"
+  },
+  {
+   "address": "0x05F89C",
+   "kind": "function",
+   "name": "starter_key_on",
+   "comment": "After a completed key-off: defaults, 3 tries. After a power dip: keep the start command, one try fewer. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "starter_key_on"
+  },
+  {
+   "address": "0x05FDAC",
+   "kind": "function",
+   "name": "starter_output_restore",
+   "comment": "With equipment bit [69A9]: starter output := ([36C4] == AA). (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "starter_output_restore"
+  },
+  {
+   "address": "0x05FE08",
+   "kind": "function",
+   "name": "starter_no_pulse_flag",
+   "comment": "[905D] := 1 after 63 passes of 32 ms of cranking without crank or cam pulse. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "starter_no_pulse_flag"
+  },
+  {
+   "address": "0x05FFEE",
+   "kind": "function",
+   "name": "starter_switch_held_flag",
+   "comment": "[905C] := 1 after [9071] has been 1 for 63 passes of 8 ms. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "starter_switch_held_flag"
+  },
+  {
+   "address": "0x0601C2",
+   "kind": "function",
+   "name": "switch_65D1_debounce",
+   "comment": "[9071] := [65D1] seen for 3 passes. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "switch_65D1_debounce"
+  },
+  {
+   "address": "0x0601F8",
+   "kind": "function",
+   "name": "init_9074_ffff",
+   "comment": "[9074] := FFFF. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "init_9074_ffff"
+  },
+  {
+   "address": "0x060254",
+   "kind": "function",
+   "name": "port_74E_bit13_output",
+   "comment": "Port F74E bit 13 := [907C]; 0 with this ROM equipment bits. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "port_74E_bit13_output"
+  },
+  {
+   "address": "0x0602FA",
+   "kind": "function",
+   "name": "init_9090_block",
+   "comment": "[9090] := FFFF, [9092] := neutral switch. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "init_9090_block"
+  },
+  {
+   "address": "0x060548",
+   "kind": "function",
+   "name": "tgv_kept_check",
+   "comment": "r0 = 1 if [36C8] or [36D0] is damaged. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "tgv_kept_check"
+  },
+  {
+   "address": "0x060608",
+   "kind": "function",
+   "name": "tgv_moves_per_km",
+   "comment": "[36D0] := km driven; [90A0] := ((moves [36C8] + 2) / 2) / max(km, 100), top 100. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "tgv_moves_per_km"
+  },
+  {
+   "address": "0x060872",
+   "kind": "function",
+   "name": "tgv_kept_records_bad",
+   "comment": "r0 = 1 if guarded floats [36C8] / [36D0] fail their check. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "tgv_kept_records_bad"
+  },
+  {
+   "address": "0xFFFF36C8",
+   "kind": "ram",
+   "name": "tgv_move_count_kept",
+   "comment": "Kept float: intake-valve moves since memory was lost. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "tgv_move_count_kept"
+  },
+  {
+   "address": "0xFFFF36D0",
+   "kind": "ram",
+   "name": "tgv_km_kept",
+   "comment": "Kept float: km driven since memory was lost. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "tgv_km_kept"
+  },
+  {
+   "address": "0xFFFF90A0",
+   "kind": "ram",
+   "name": "tgv_cycles_per_km",
+   "comment": "Valve cycles per km; under 6.25 allows entry into the Cruise maps. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "tgv_cycles_per_km"
+  },
+  {
+   "address": "0xFFFF9100",
+   "kind": "ram",
+   "name": "tgv_km_remainder",
+   "comment": "Speed sum not yet added to [36D0]. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "tgv_km_remainder"
+  },
+  {
+   "address": "0xFFFF905D",
+   "kind": "ram",
+   "name": "starter_no_pulse",
+   "comment": "1 = 2 s of cranking without pulses. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "starter_no_pulse"
+  },
+  {
+   "address": "0xFFFF907C",
+   "kind": "ram",
+   "name": "port_74E_bit13_state",
+   "comment": "Always 0 on this ROM. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "port_74E_bit13_state"
+  },
+  {
+   "address": "0xFFFF36C4",
+   "kind": "ram",
+   "name": "starter_command_kept",
+   "comment": "AA = start command, kept through a power dip. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "starter_command_kept"
+  },
+  {
+   "address": "0xFFFF36C6",
+   "kind": "ram",
+   "name": "starter_tries_left",
+   "comment": "Restarts left after a power dip, 3. (item 317)",
+   "trace": "disassembly/analysis/starter_key_on_leftovers_trace.txt",
+   "item": 317,
+   "cluster": "starter_key_on_leftovers",
+   "decoded_name": "starter_tries_left"
   }
  ]
 }
