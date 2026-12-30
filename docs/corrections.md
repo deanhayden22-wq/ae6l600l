@@ -11491,3 +11491,17 @@ Trace: `disassembly/analysis/torque_map_backwards_trace.txt`. Emulation: `script
 * Item 120 left the pass time open; it is 8 ms (item 295).
 
 Named 10 functions (cluster `torque_map_backwards`). Optional log: f32 `0xFFFF8558` beside the pedal, to see the run-down.
+
+---
+
+## 386. One log request may ask for 84 single bytes, or 22 four-byte values; more four-byte values can write into chip registers — **ANSWERS plan row 195; SETTLES the open part of open-holes 10; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/log_request_limit_trace.txt`. Emulation: `scripts/trace/emu_log_request_limit.py` (5 checks, all PASS).
+
+* **Today's logging is safe.** `logs/logcfg.txt` asks for 46 single bytes of 84 possible. Room for 38 more, or 9 float channels.
+* **Tags F2 and F4** (two and four bytes per item) are safe up to 44 and 22 items. The length check admits 84.
+* **From 24 four-byte items** the scan-tool services stop answering until the next key cycle.
+* **With 25** one stray byte goes to `0xFFFFB45A` + the top half of the logged value, for floats from 1 to 3000 a chip register. A logged 30.0 hits `0xFFFFF64A`, an injector pulse register.
+* **Rule:** keep single-byte items. A rebuilt patch needs a limit. What the stray byte does to the engine was not traced.
+
+Named 1 function (cluster `log_request_limit`).

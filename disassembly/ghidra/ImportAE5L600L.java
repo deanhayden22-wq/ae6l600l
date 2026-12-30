@@ -18524,6 +18524,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000983E4L, "no_unit_heard_B01A",
             "[DECODED] [B01A] = 1 when none of [5E9C], [5EF4], [5F9F], [5F48] was set in 250 passes with the "
             + "ignition on. (item 292) Trace: cruise_unit_messages_trace.txt (corrections item 292).");
+        count += labelComment(0x00098482L, "diag_mode_byte_clear_startup",
+            "[TRACED] [B450] := 0, called once from the start of the background loop. (item 386) Trace: "
+            + "log_request_limit_trace.txt (corrections item 386).");
         count += labelComment(0x00098498L, "obd_id_supported",
             "[DECODED] Looks the id up in the list of announced ids; 0 = announced. (item 375) Trace: "
             + "scan_tool_live_data_trace.txt (corrections item 375).");
@@ -18768,14 +18771,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0009DE16L, "engine_lamp_step_64ms",
             "[DECODED] Lamp pattern: choose, run, count down. (item 374) Trace: passed_test_report_trace.txt "
             + "(corrections item 374).");
-        count += labelComment(0x0009DE3CL, "dtc_eight_counters_ge_3",
-            "[DECODED] r0 = 1 when the eight kept bytes [3706] .. [3714] (step 2) are all >= 3, else 0. "
-            + "Trace: avcs_monitors_trace.txt (corrections item 140).");
         return count;
     }
 
     private int decodedLabels12() {
         int count = 0;
+        count += labelComment(0x0009DE3CL, "dtc_eight_counters_ge_3",
+            "[DECODED] r0 = 1 when the eight kept bytes [3706] .. [3714] (step 2) are all >= 3, else 0. "
+            + "Trace: avcs_monitors_trace.txt (corrections item 140).");
         count += labelComment(0x0009DEACL, "dtc_gate_AD44_update",
             "[DECODED] [AD44] = 1 when any of the eight kept counters is below 3; all >= 3: 0, or unchanged "
             + "while bit 0 of [A179] is 1. Other arms for [36F4] = FF / A5. Trace: avcs_monitors_trace.txt "
@@ -19771,14 +19774,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF204CL, "boot_handover_byte_204C",
             "[TRACED] byte; 0x77 at 0x00128A, 0x88 at 0x001324 (address from ROM long 0x002000) Trace: "
             + "poweron_state_trace.txt (corrections item 114).");
-        count += labelComment(0xFFFF2050L, "front_afr_zero",
-            "[TRACED] guarded float V (kept): front-sensor zero, 2.174..2.226. (item 239) Trace: "
-            + "front_afr_path_trace.txt (corrections item 239).");
         return count;
     }
 
     private int decodedLabels13() {
         int count = 0;
+        count += labelComment(0xFFFF2050L, "front_afr_zero",
+            "[TRACED] guarded float V (kept): front-sensor zero, 2.174..2.226. (item 239) Trace: "
+            + "front_afr_path_trace.txt (corrections item 239).");
         count += labelComment(0xFFFF2060L, "trap_log_count",
             "[TRACED] Count byte of the five-record trap log at 0xFFFF2064 (stride 12), filled by 0x010800 "
             + "from 0x00E774 with {code 0x4000, vector number}. Nothing drains it; item 84's 'scheduler event "
@@ -20704,14 +20707,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5CB8L, "wg_initial_duty_cell",
             "[TRACED] f32 'Initial Wastegate Duty_' lookup result (013E06). Trace: boost_control_trace.txt "
             + "(corrections item 125).");
-        count += labelComment(0xFFFF5CBCL, "wg_duty_cap",
-            "[UNVERIFIED] f32 cap (0x013D58 at 014122 / 014144 / 01416C / 01417C); 100.0 or [5CB4] on the shipped "
-            + "images. Trace: boost_control_trace.txt (corrections item 125).");
         return count;
     }
 
     private int decodedLabels14() {
         int count = 0;
+        count += labelComment(0xFFFF5CBCL, "wg_duty_cap",
+            "[UNVERIFIED] f32 cap (0x013D58 at 014122 / 014144 / 01416C / 01417C); 100.0 or [5CB4] on the shipped "
+            + "images. Trace: boost_control_trace.txt (corrections item 125).");
         count += labelComment(0xFFFF5CC4L, "wg_duty_limit",
             "[TRACED] f32 limit = clamp(max table * A*B*C, 0, [0x014004]) (0x013D58 at 013EA8); read by "
             + "0x013B98 as the previous pass's limit. Trace: boost_control_trace.txt (corrections item 125).");
@@ -21656,14 +21659,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF72F4L, "long_crank_fuel_factor",
             "[TRACED] f32: 1, falling to 0.3 on a long crank. (item 230) Trace: cranking_fuel_trace.txt "
             + "(corrections item 230).");
-        count += labelComment(0xFFFF72FCL, "cranking_pulse_base",
-            "[TRACED] f32: injector pulse from the coolant table, us. (item 230) Trace: "
-            + "cranking_fuel_trace.txt (corrections item 230).");
         return count;
     }
 
     private int decodedLabels15() {
         int count = 0;
+        count += labelComment(0xFFFF72FCL, "cranking_pulse_base",
+            "[TRACED] f32: injector pulse from the coolant table, us. (item 230) Trace: "
+            + "cranking_fuel_trace.txt (corrections item 230).");
         count += labelComment(0xFFFF733CL, "pulse_lower_clamp",
             "[TRACED] f32 lower clamp of all 0x0301E4 outputs: 0.0 if byte [641C]==1 else 300.0 ([0x0CBE08]); "
             + "sole writer 0x02FF8E (02FFA0), run just before 0x0301E4 Trace: injector_path_trace.txt "
@@ -22622,15 +22625,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8253L, "v79A8_ge_10000",
             "[TRACED] 0x0457F4: written every call as shipped. Only reader is the 0x0448F4 tail, which is "
             + "dead (0x0D299A = 0). Trace: fn_0448F4_trace.txt (corrections item 114).");
-        count += labelComment(0xFFFF8254L, "fbkc_path_flag",
-            "[TRACED] u8: written at the end of 0x04438C (0 on the 0x044422 path, 1 on 0x04452C/0x044736); "
-            + "read only by 0x044834 in its empty window. (item 157) Trace: knock_task_leftovers_trace.txt "
-            + "(corrections item 157).");
         return count;
     }
 
     private int decodedLabels16() {
         int count = 0;
+        count += labelComment(0xFFFF8254L, "fbkc_path_flag",
+            "[TRACED] u8: written at the end of 0x04438C (0 on the 0x044422 path, 1 on 0x04452C/0x044736); "
+            + "read only by 0x044834 in its empty window. (item 157) Trace: knock_task_leftovers_trace.txt "
+            + "(corrections item 157).");
         count += labelComment(0xFFFF8258L, "kc_adv_max_blended_8258",
             "[TRACED] 0x045970: (1-[90A8]) T(KC Advance Max Cruise) + [90A8] T(Non-Cruise). Overwritten every "
             + "call. Trace: fn_0448F4_trace.txt (corrections item 114).");
@@ -23614,14 +23617,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF984AL, "catalyst_no_recent_cut",
             "[TRACED] u8: 1 = no fuel cut lately. (item 345) Trace: catalyst_test_trace.txt (corrections item "
             + "345).");
-        count += labelComment(0xFFFF984BL, "catalyst_ratio_ready",
-            "[TRACED] u8: 1 = the swing ratio is measured. (item 345) Trace: catalyst_test_trace.txt "
-            + "(corrections item 345).");
         return count;
     }
 
     private int decodedLabels17() {
         int count = 0;
+        count += labelComment(0xFFFF984BL, "catalyst_ratio_ready",
+            "[TRACED] u8: 1 = the swing ratio is measured. (item 345) Trace: catalyst_test_trace.txt "
+            + "(corrections item 345).");
         count += labelComment(0xFFFF984CL, "cat_monitor_enable",
             "[TRACED] Byte: catalyst-monitor enable, written by 0x073A74 / 0x074568. Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");

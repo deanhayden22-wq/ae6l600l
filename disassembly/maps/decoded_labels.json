@@ -53637,6 +53637,16 @@
    "item": 385,
    "cluster": "torque_map_backwards",
    "decoded_name": "torque_request_task"
+  },
+  {
+   "address": "0x098482",
+   "kind": "function",
+   "name": "diag_mode_byte_clear_startup",
+   "comment": "[B450] := 0, called once from the start of the background loop. (item 386)",
+   "trace": "disassembly/analysis/log_request_limit_trace.txt",
+   "item": 386,
+   "cluster": "log_request_limit",
+   "decoded_name": "diag_mode_byte_clear_startup"
   }
  ]
 }

@@ -507,8 +507,12 @@ transport ring header at `0xFFFFB454`.** Stock could not pass `0xFFFFB447`.
 **Not a live problem:** `logs/logcfg.txt` requests FF items only (one byte each,
 84 at most). **It becomes one** if anyone logs through F2/F4 tags with more than
 22 four-byte or 44 two-byte items per request. If the patch is ever rebuilt
-(`scripts/patchbuild/`), add a bound; what happens after the overwrite was not
-traced.
+(`scripts/patchbuild/`), add a bound.
+
+**What happens after the overwrite (item 386, 2026-12-30):** from 24 four-byte or 47
+two-byte items the scan-tool services stop answering until the next key cycle; with 25
+four-byte items one stray byte goes to an address set by the logged value, which can be
+a chip register. Safe limits: 84 one-byte, 44 two-byte or 22 four-byte items.
 
 ---
 
