@@ -10068,3 +10068,16 @@ Named 3 functions (cluster `wake_timer_running`). Nothing here needs a log.
 * P0606 (`[307C]`) needs 7 calls of 8 ms with `[65A2]` = 1. The other functions check the ROM sum or serve the memory chip.
 
 Named 6 functions (cluster `start_and_sensor_leftovers`). Nothing here needs a log.
+
+---
+
+## 283. State machine `[8F34]`, `[903C]` is the old serial scan-tool connection; it reads RAM without the logging patch and can write RAM — **ANSWERS plan row 88; CONFIRMS the inferred block write in `docs/ssm-writable-settings.md`; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/kline_frames_trace.txt`; `scripts/trace/emu_kline_frames.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* It does nothing unless a tool on that line (K-line, inferred) sends a command. There is no speed or engine check.
+* Commands A8 and A0 return RAM bytes in the stock code. Only the CAN connection needs the logging patch.
+* Block write B0 stores bytes directly into `0xFFFF3FE4`..`0xFFFFBF9F`, with no other check. Learned values and fault memory below that are read-only, except one small block
+  (item 258).
+
+Named 5 functions (cluster `kline_frames`). Not established: how fast it is against CAN. Nothing here needs a log.

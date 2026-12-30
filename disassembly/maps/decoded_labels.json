@@ -31777,6 +31777,56 @@
    "item": 282,
    "cluster": "start_and_sensor_leftovers",
    "decoded_name": "memory_chip_read_all"
+  },
+  {
+   "address": "0x05EE9C",
+   "kind": "function",
+   "name": "kline_reply_send",
+   "comment": "Sends the reply bytes on serial channel 0, or starts the pending one. (item 283)",
+   "trace": "disassembly/analysis/kline_frames_trace.txt",
+   "item": 283,
+   "cluster": "kline_frames",
+   "decoded_name": "kline_reply_send"
+  },
+  {
+   "address": "0x05F08C",
+   "kind": "function",
+   "name": "kline_command_parse",
+   "comment": "Reads the command byte [8F41]: A0, A8, B0, B8, BF, 9F; sets the job flag in [9048]. (item 283)",
+   "trace": "disassembly/analysis/kline_frames_trace.txt",
+   "item": 283,
+   "cluster": "kline_frames",
+   "decoded_name": "kline_command_parse"
+  },
+  {
+   "address": "0x05F316",
+   "kind": "function",
+   "name": "kline_command_do",
+   "comment": "Does the pending job, four reply bytes at a time into [903C]. (item 283)",
+   "trace": "disassembly/analysis/kline_frames_trace.txt",
+   "item": 283,
+   "cluster": "kline_frames",
+   "decoded_name": "kline_command_do"
+  },
+  {
+   "address": "0x05F62A",
+   "kind": "function",
+   "name": "kline_address_range_check",
+   "comment": "Sets bit 4 (readable), bit 5 (writable), bit 7 of [9048] for address [9044]. (item 283)",
+   "trace": "disassembly/analysis/kline_frames_trace.txt",
+   "item": 283,
+   "cluster": "kline_frames",
+   "decoded_name": "kline_address_range_check"
+  },
+  {
+   "address": "0x05F022",
+   "kind": "function",
+   "name": "kline_reply_start",
+   "comment": "Reply header into [903C], transmitter on. (item 283)",
+   "trace": "disassembly/analysis/kline_frames_trace.txt",
+   "item": 283,
+   "cluster": "kline_frames",
+   "decoded_name": "kline_reply_start"
   }
  ]
 }

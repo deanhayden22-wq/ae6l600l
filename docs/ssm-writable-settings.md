@@ -106,8 +106,9 @@ commands: 0xA0, 0xA8, 0xB0, 0xB8, 0xBF, 0x9F.
   (via 0x05F75A, which indexes the routine table at 0x064F7C). OBSERVED.
 - **0xB0 write-block (0x05F1EC):** if the address high byte is 0xFx, it forms
   a 0xFF______ RAM address and stores it. No range check is visible in this
-  case. INFERRED: this is a write of any RAM bytes. Weakest link: I didn't
-  trace the final copy loop to its end.
+  parser, but 0x05F62A checks it later. OBSERVED (2026-12-30, corrections item
+  283): it writes RAM bytes in 0xFFFF3FE4..0xFFFFBF9F; most of
+  0xFFFF2000..0xFFFF3FE3 is read-only.
 - **K-line works on this car.** Dean confirmed (2026-12-11) that RomRaider's
   idle and timing adjustments worked on this car. CAN can't take those
   writes, so they went over K-line. The ROM-side path is traced in the
