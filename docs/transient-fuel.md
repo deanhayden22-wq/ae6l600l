@@ -14,7 +14,7 @@ the navigation layer + tuning-relevant summary.
 >   != 0 — the logs show that byte does clear in driving (item 226; `docs/open-holes.md` #15).
 > * **`0x37186` is not a "transient compensation dispatcher"** and `0x371E6` is not a "final
 >   enrichment": `0x0371E6` writes the fuel addend `[0xFFFF7A44]` = 100·`[7D68]`·`[7A48]`, a slow term
->   driven by AFC through `[7D68]` (it looks like evaporative-purge compensation; not proven), with no
+>   driven by AFC through `[7D68]` (evaporative-purge compensation, a strong inference; 0 under boost, item 229), with no
 >   pedal or throttle input. The call tree and section headings below that say otherwise are superseded.
 > * The transient term of the FFB sum is `[0xFFFF73B4]` (`0x030C38`, corrections item 111), whose gain
 >   includes "Tau Input A Rising Load Activation".

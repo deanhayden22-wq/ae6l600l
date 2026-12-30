@@ -334,6 +334,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00036008L, "clol_delay_manager_A");
         n += drop(0x0003606CL, "ol_enrichment_dispatch");
         n += drop(0x0003643AL, "ol_condition_checker");
+        n += drop(0x00036E86L, "ol_post_transition_main");
+        n += drop(0x00036F76L, "clol_post_transition_B");
+        n += drop(0x00036F76L, "ol_transition_completion_check");
+        n += drop(0x00037186L, "fuel_transient_comp");
         n += drop(0x00037ABAL, "iat_ect_filter_and_blend");
         n += drop(0x00037F00L, "iat_ect_weighted_blend");
         n += drop(0x00038158L, "main_ipw_calculator");
@@ -598,6 +602,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF79C0L, "gbr_afc_79C0");
         n += drop(0xFFFF79C4L, "ol_delay_counter_B");
         n += drop(0xFFFF79C6L, "ol_mode_state");
+        n += drop(0xFFFF7A20L, "o2_sensor2_output");
+        n += drop(0xFFFF7A44L, "fuel_addend_7A44");
         n += drop(0xFFFF7A78L, "gbr_afl_7A78");
         n += drop(0xFFFF7AA0L, "gbr_afl_7AA0");
         n += drop(0xFFFF7AB0L, "injector_trim_workspace");
@@ -737,7 +743,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 673 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 679 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

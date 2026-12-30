@@ -9309,3 +9309,19 @@ and 20.19e.
 * **`[9740]`** (motor supply under 6.0 V for 5 s) has no code of its own.
 
 Named 12 functions and 4 cells (cluster `throttle_fault_bytes`). Not established: what `[2504]` changes afterwards (reader `0x0231C2`).
+
+---
+
+## 229. The slow fuel term `[7A44]` is the fuel left out for tank vapour, and is 0 under boost; above 101 C coolant the ECU adds enrichment by itself — **ANSWERS plan row 34; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt`; `scripts/trace/emu_vapour_fuel_hot_enrichment.py` (6 checks PASS). Same in stock,
+20.19c and 20.19e.
+
+* **`[7A44]`** = 100 x vapour strength `[7D68]` x (valve flow / engine airflow). It is a fraction of the basic fuel. Steady limit by manifold
+  pressure: 0 up to 192 mmHg, 0.22 at 300, 0.35 from 400. The flow is 0 without a pressure drop, so it is 0 in boost.
+* It follows the valve in 0.3 to 1 s. That it is the canister purge is a strong inference; the output pin is not proven.
+* **`[7A20]` hot-coolant enrichment:** +0.10 from 101 C, +0.20 from 105 C, off under 100 C, with load over about 0.95 and the throttle open.
+  It is added to open-loop enrichment and keeps closed loop off. No definition covers it. The logs never pass 99 C (210 F).
+* The old names "fuel_transient_comp" (`0x037186`) and "o2_sensor2_output" (`[7A20]`) were wrong.
+
+Named 8 functions and 2 cells (cluster `vapour_fuel_hot_enrichment`). Not established: what the kept flow sum `[3194]` is for.

@@ -17975,12 +17975,12 @@
   {
    "address": "0xFFFF7A44",
    "kind": "ram",
-   "name": "fuel_addend_7A44",
-   "comment": "100*[7D68]*[7A48], written by 0x0371E6 via r4 from 0x037186; subtracted in FFB sum S; read by 0x033D1C",
-   "trace": "disassembly/analysis/afl_other_readers_trace.txt",
-   "item": 120,
-   "cluster": "afl_other_readers",
-   "decoded_name": "fuel_addend_7A44"
+   "name": "vapour_fuel_taken_out",
+   "comment": "f32: fraction of the basic fuel left out for tank vapour (purge, strong inference). 0 under boost, at most about 0.35 in steady running. (item 229)",
+   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
+   "item": 229,
+   "cluster": "vapour_fuel_hot_enrichment",
+   "decoded_name": "vapour_fuel_taken_out"
   },
   {
    "address": "0xFFFF7A78",
@@ -27097,6 +27097,96 @@
    "item": 228,
    "cluster": "throttle_fault_bytes",
    "decoded_name": "throttle_fault_seen"
+  },
+  {
+   "address": "0x036E86",
+   "kind": "function",
+   "name": "hot_coolant_enrichment_7A20",
+   "comment": "[7A20] := 0.1 from 101 C coolant, 0.2 from 105 C (back under 102 / 100), with load and throttle gates. Added to open-loop enrichment. (item 229)",
+   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
+   "item": 229,
+   "cluster": "vapour_fuel_hot_enrichment",
+   "decoded_name": "hot_coolant_enrichment_7A20"
+  },
+  {
+   "address": "0x036F76",
+   "kind": "function",
+   "name": "hot_enrichment_load_gate_7A28",
+   "comment": "[7A28] := 1 with load [6400] over record 0x0AD9EC(speed, rpm). (item 229)",
+   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
+   "item": 229,
+   "cluster": "vapour_fuel_hot_enrichment",
+   "decoded_name": "hot_enrichment_load_gate_7A28"
+  },
+  {
+   "address": "0x03700A",
+   "kind": "function",
+   "name": "hot_enrichment_gates",
+   "comment": "[7A3D] coolant 101 on / 100 off, [7A3C] throttle opening over record 0x0AD0F0(rpm), [7A3E] rpm. (item 229)",
+   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
+   "item": 229,
+   "cluster": "vapour_fuel_hot_enrichment",
+   "decoded_name": "hot_enrichment_gates"
+  },
+  {
+   "address": "0x037186",
+   "kind": "function",
+   "name": "vapour_fuel_chain",
+   "comment": "Every 32 ms: valve flow lag, share of the airflow, then [7A44] through 0x0371E6. (item 229)",
+   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
+   "item": 229,
+   "cluster": "vapour_fuel_hot_enrichment",
+   "decoded_name": "vapour_fuel_chain"
+  },
+  {
+   "address": "0x03726A",
+   "kind": "function",
+   "name": "vapour_flow_share_7A48",
+   "comment": "[7A48] = lagged valve flow / engine airflow, 0 to 0.125. (item 229)",
+   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
+   "item": 229,
+   "cluster": "vapour_fuel_hot_enrichment",
+   "decoded_name": "vapour_flow_share_7A48"
+  },
+  {
+   "address": "0x03735A",
+   "kind": "function",
+   "name": "vapour_flow_lag_7A54",
+   "comment": "[7A54] = lag of the valve flow [69F4], gain [7A58]. (item 229)",
+   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
+   "item": 229,
+   "cluster": "vapour_fuel_hot_enrichment",
+   "decoded_name": "vapour_flow_lag_7A54"
+  },
+  {
+   "address": "0x037492",
+   "kind": "function",
+   "name": "vapour_flow_lag_gain_7A58",
+   "comment": "[7A58] = 0.5 or 0.25. (item 229)",
+   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
+   "item": 229,
+   "cluster": "vapour_fuel_hot_enrichment",
+   "decoded_name": "vapour_flow_lag_gain_7A58"
+  },
+  {
+   "address": "0x03740C",
+   "kind": "function",
+   "name": "vapour_flow_sum_3194",
+   "comment": "Adds [7A54] into the kept record [3194]. (item 229)",
+   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
+   "item": 229,
+   "cluster": "vapour_fuel_hot_enrichment",
+   "decoded_name": "vapour_flow_sum_3194"
+  },
+  {
+   "address": "0xFFFF7A20",
+   "kind": "ram",
+   "name": "hot_coolant_enrichment",
+   "comment": "f32: 0, 0.1 or 0.2, added to open-loop enrichment above 101 / 105 C coolant. (item 229)",
+   "trace": "disassembly/analysis/vapour_fuel_hot_enrichment_trace.txt",
+   "item": 229,
+   "cluster": "vapour_fuel_hot_enrichment",
+   "decoded_name": "hot_coolant_enrichment"
   }
  ]
 }
