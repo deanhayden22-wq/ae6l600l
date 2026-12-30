@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 12:18",
+ "generated": "2026-12-30 12:27",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 306
+  "disassembly_corpus_files": 307
  },
  "taxonomy": [
   {
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "147 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "148 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -30434,7 +30434,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/cruise_off_reasons_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/cruise_off_reasons_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30482,7 +30482,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/cruise_off_reasons_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/cruise_off_reasons_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30548,7 +30548,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "18 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/cruise_off_reasons_trace.txt ..."
+     "detail": "19 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/cruise_gain_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30636,7 +30636,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "41 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
+     "detail": "42 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -34880,7 +34880,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -34905,7 +34905,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -63789,7 +63789,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/cruise_gain_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -63806,7 +63806,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fn_042506_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -64465,7 +64465,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/cruise_off_reasons_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/cruise_off_reasons_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -64499,7 +64499,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/unit_messages_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -64788,7 +64788,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/remaining_sensor_checks_trace.txt, disassembly/analysis/start_and_sensor_leftovers_trace.txt, disassembly/analysis/torque_request_cap_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/remaining_sensor_checks_trace.txt, disassembly/analysis/start_and_sensor_leftovers_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -64890,7 +64890,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64941,7 +64941,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/small_leftovers_020000_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/small_leftovers_020000_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64958,7 +64958,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/hard_stop_recorder_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/hard_stop_recorder_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64975,7 +64975,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/hard_stop_recorder_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/hard_stop_recorder_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65502,7 +65502,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/maps/axis_names.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/maps/axis_names.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65523,7 +65523,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/maps/axis_names.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/maps/axis_names.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65557,7 +65557,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cruise_off_reasons_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/cruise_off_reasons_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65574,7 +65574,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65591,7 +65591,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65639,6 +65639,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cruise_gain_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65672,7 +65676,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/analysis/pedal_zero_and_speed_cut_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/analysis/pedal_zero_and_speed_cut_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65689,7 +65693,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/analysis/requested_torque_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -65723,7 +65727,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fns_01AF24_01991A_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65791,7 +65795,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65906,7 +65910,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -66250,7 +66254,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/maps/axis_names.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/maps/axis_names.txt"
     }
    ],
    "flag": "UNMAPPED"

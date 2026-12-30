@@ -41877,6 +41877,96 @@
    "item": 331,
    "cluster": "misfire_detection",
    "decoded_name": "misfire_passes_since_throttle_jump"
+  },
+  {
+   "address": "0x018DC0",
+   "kind": "function",
+   "name": "cruise_speed_and_error",
+   "comment": "Every 2nd call: speed [5FFC] := lagged [5FA0] (x 1.06 with [5F00] = 1), error [6060] := speed - target [61B0], speed change [6050] / [6054] over 8 samples, lagged rpm [6064]; [6068] := two speed sources disagree by 10 km/h or more. (item 332)",
+   "trace": "disassembly/analysis/cruise_gain_trace.txt",
+   "item": 332,
+   "cluster": "cruise_gain",
+   "decoded_name": "cruise_speed_and_error"
+  },
+  {
+   "address": "0x019460",
+   "kind": "function",
+   "name": "cruise_gain_climb",
+   "comment": "Climbing factor [6070], lagged, from table 0x0AACD0 on (speed change, error): 1.0 to 5.5; back to 1.0 when the speed recovers. (item 332)",
+   "trace": "disassembly/analysis/cruise_gain_trace.txt",
+   "item": 332,
+   "cluster": "cruise_gain",
+   "decoded_name": "cruise_gain_climb"
+  },
+  {
+   "address": "0x0196E6",
+   "kind": "function",
+   "name": "cruise_road_load_power",
+   "comment": "[6094] := power needed to hold the target speed, by gear (manual table 0x0AAD08, automatic 0x0AAD24). (item 332)",
+   "trace": "disassembly/analysis/cruise_gain_trace.txt",
+   "item": 332,
+   "cluster": "cruise_gain",
+   "decoded_name": "cruise_road_load_power"
+  },
+  {
+   "address": "0x019720",
+   "kind": "function",
+   "name": "cruise_target_step_power",
+   "comment": "[6098] := one power step when the target jumps by more than 8 PS worth; its factor per gear 0x0C267C is 1.0 in all six. (item 332)",
+   "trace": "disassembly/analysis/cruise_gain_trace.txt",
+   "item": 332,
+   "cluster": "cruise_gain",
+   "decoded_name": "cruise_target_step_power"
+  },
+  {
+   "address": "0x019F12",
+   "kind": "function",
+   "name": "cruise_pedal_output_unused",
+   "comment": "Old pedal-percent output [60A8]; mode byte 0x0C21AE = 2, so it is always 0. (item 332)",
+   "trace": "disassembly/analysis/cruise_gain_trace.txt",
+   "item": 332,
+   "cluster": "cruise_gain",
+   "decoded_name": "cruise_pedal_output_unused"
+  },
+  {
+   "address": "0xFFFF6060",
+   "kind": "ram",
+   "name": "cruise_speed_error",
+   "comment": "Speed minus target speed, km/h. (item 332)",
+   "trace": "disassembly/analysis/cruise_gain_trace.txt",
+   "item": 332,
+   "cluster": "cruise_gain",
+   "decoded_name": "cruise_speed_error"
+  },
+  {
+   "address": "0xFFFF6094",
+   "kind": "ram",
+   "name": "cruise_road_load",
+   "comment": "Power to hold the target speed, PS, from the table per gear. (item 332)",
+   "trace": "disassembly/analysis/cruise_gain_trace.txt",
+   "item": 332,
+   "cluster": "cruise_gain",
+   "decoded_name": "cruise_road_load"
+  },
+  {
+   "address": "0xFFFF6070",
+   "kind": "ram",
+   "name": "cruise_climb_factor",
+   "comment": "1.0 to 5.5, guarded float. (item 332)",
+   "trace": "disassembly/analysis/cruise_gain_trace.txt",
+   "item": 332,
+   "cluster": "cruise_gain",
+   "decoded_name": "cruise_climb_factor"
+  },
+  {
+   "address": "0xFFFF6108",
+   "kind": "ram",
+   "name": "cruise_pedal_percent_unused",
+   "comment": "Not computed in mode 2. (item 332)",
+   "trace": "disassembly/analysis/cruise_gain_trace.txt",
+   "item": 332,
+   "cluster": "cruise_gain",
+   "decoded_name": "cruise_pedal_percent_unused"
   }
  ]
 }

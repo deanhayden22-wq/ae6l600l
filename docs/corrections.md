@@ -10756,3 +10756,18 @@ Trace: `disassembly/analysis/misfire_detection_trace.txt`. Emulation: `scripts/t
 * **Inferred:** the unit is rpm (from `[4330]`, item 143). Counting was forced on in the test. How close this engine runs to the limits needs a log: bytes `0xFFFF9FC9` (rough) and `0xFFFF9FD1`..`0xFFFF9FD4` (misfires).
 
 Named 13 functions and 7 cells (cluster `misfire_detection`). No lever.
+
+---
+
+## 332. Cruise control asks for power: 3 km/h too slow for 8 s means the full 350 torque request; the gear hardly matters — **ANSWERS plan row 138; COMPLETES item 132; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/cruise_gain_trace.txt`. Emulation: `scripts/trace/emu_cruise_gain.py` (9 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **The sum is in metric horsepower** (inferred from 716.2 and 9.8), then turned into torque with rpm and used as a floor under requested torque, up to 350.
+* **How hard, at 100 km/h and 2600 rpm:** held 1 km/h slow it asks for 22 after half a second and 68 after 8 s. Held 3 km/h slow: 224 after 3 s and the ceiling before 8 s. On a long hill cruise control can therefore ask for as much as a floored pedal.
+* **Gear:** the two factors per gear (`0x0C267C`, `0x0C26AC`) are 1.0 in all gears. Only the road-load table `0x0AAD08` differs by gear, about 3 PS. The gearbox swap does not upset it through these.
+* **Speed used:** the wheel speed message `[5FA0]`, not the logged `[65FC]`.
+* **Dead:** the old pedal-percent output `0x019F12` (mode byte `0x0C21AE` = 2).
+* **Limits:** speed was held fixed in the test. A drive log of byte `0xFFFF6155` and float `0xFFFF60AC` shows how often it happens on the road.
+
+Named 5 functions and 4 cells (cluster `cruise_gain`). No lever proposed.
