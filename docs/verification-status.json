@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 05:12",
+ "generated": "2026-12-30 05:15",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 260
+  "disassembly_corpus_files": 261
  },
  "taxonomy": [
   {
@@ -9024,7 +9024,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "110 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "111 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9102,7 +9102,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "36 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
+     "detail": "37 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9128,7 +9128,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "63 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
+     "detail": "64 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "126 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "127 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -31180,7 +31180,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "61 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "62 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31276,7 +31276,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "18 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "19 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31390,7 +31390,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "20 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
+     "detail": "21 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33190,7 +33190,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/front_sensor_sharpness_trace.txt, disassembly/analysis/fuel_swing_control_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/front_sensor_sharpness_trace.txt, disassembly/analysis/fuel_swing_control_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -68248,6 +68248,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/small_flags_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -68587,7 +68591,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/switch_status_block_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/small_flags_trace.txt, disassembly/analysis/switch_status_block_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -69060,6 +69064,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/small_flags_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -69611,7 +69619,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/ffb_cl_side_trace.txt, disassembly/analysis/overrun_ladder_trace.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/ffb_cl_side_trace.txt, disassembly/analysis/overrun_ladder_trace.txt, disassembly/analysis/small_flags_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -70372,7 +70380,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/avcs_monitors_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/small_flags_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -70491,7 +70499,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -73413,7 +73421,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_032204_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/small_flags_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -73430,7 +73438,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_032204_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/small_flags_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -87914,6 +87922,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/small_flags_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -88011,7 +88023,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/fn_032204_trace.txt, disassembly/maps/gbr_registry.txt"
+     "detail": "3 file(s): disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/small_flags_trace.txt, disassembly/maps/gbr_registry.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -88096,7 +88108,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/front_sensor_sharpness_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/front_sensor_sharpness_trace.txt, disassembly/analysis/small_flags_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -88113,7 +88125,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/front_sensor_sharpness_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/front_sensor_sharpness_trace.txt, disassembly/analysis/small_flags_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -88130,7 +88142,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/front_sensor_limits_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/front_sensor_limits_trace.txt, disassembly/analysis/small_flags_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -88144,6 +88156,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/small_flags_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

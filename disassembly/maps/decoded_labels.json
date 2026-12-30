@@ -31967,6 +31967,66 @@
    "item": 285,
    "cluster": "rev_counter_output",
    "decoded_name": "rev_output_smoothing"
+  },
+  {
+   "address": "0x022D2C",
+   "kind": "function",
+   "name": "starter_request_hold",
+   "comment": "[65E9] = 1 for 13 passes of 4 ms after the starter request below 200 rpm. (item 286)",
+   "trace": "disassembly/analysis/small_flags_trace.txt",
+   "item": 286,
+   "cluster": "small_flags",
+   "decoded_name": "starter_request_hold"
+  },
+  {
+   "address": "0x026512",
+   "kind": "function",
+   "name": "airflow_counter_unused",
+   "comment": "[69CC] up or down by airflow; both step tables are 0, so it stays 0. (item 286)",
+   "trace": "disassembly/analysis/small_flags_trace.txt",
+   "item": 286,
+   "cluster": "small_flags",
+   "decoded_name": "airflow_counter_unused"
+  },
+  {
+   "address": "0x027408",
+   "kind": "function",
+   "name": "purge_valve_test",
+   "comment": "Diagnostic mode only: [69F0] switches 0 / 1 every 46 passes (1.5 s). (item 286)",
+   "trace": "disassembly/analysis/small_flags_trace.txt",
+   "item": 286,
+   "cluster": "small_flags",
+   "decoded_name": "purge_valve_test"
+  },
+  {
+   "address": "0x067034",
+   "kind": "function",
+   "name": "front_o2_monitor_init",
+   "comment": "Start-up values of the front-sensor monitor memory. (item 286)",
+   "trace": "disassembly/analysis/small_flags_trace.txt",
+   "item": 286,
+   "cluster": "small_flags",
+   "decoded_name": "front_o2_monitor_init"
+  },
+  {
+   "address": "0x067A00",
+   "kind": "function",
+   "name": "front_o2_monitor_run_list",
+   "comment": "Every 8 ms: snapshot of inputs, then the front-sensor test functions. (item 286)",
+   "trace": "disassembly/analysis/small_flags_trace.txt",
+   "item": 286,
+   "cluster": "small_flags",
+   "decoded_name": "front_o2_monitor_run_list"
+  },
+  {
+   "address": "0x067B38",
+   "kind": "function",
+   "name": "front_o2_conditions_pack",
+   "comment": "Collects warm / rpm / delay flags and calls 0x067D18. (item 286)",
+   "trace": "disassembly/analysis/small_flags_trace.txt",
+   "item": 286,
+   "cluster": "small_flags",
+   "decoded_name": "front_o2_conditions_pack"
   }
  ]
 }

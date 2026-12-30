@@ -10107,3 +10107,16 @@ Named 7 functions (cluster `after_start_idle_air`). Nothing here needs a log.
 * No fuel, timing or air value is written.
 
 Named 8 functions and 2 cells (cluster `rev_counter_output`). Not established: the pin, and whether the gauge uses it or CAN. Nothing here needs a log.
+
+---
+
+## 286. Six small functions that read airflow and lambda do not change fuel in normal driving — **ANSWERS plan row 91; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/small_flags_trace.txt`; `scripts/trace/emu_small_flags.py` (5 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x067034`, `0x067A00`, `0x067B38` belong to the front oxygen sensor tests (items 254, 260).
+* `0x026512` keeps a counter `[69CC]` that never moves: its two step tables are zero.
+* `0x027408` switches the vapour valve on and off every 1.5 s, only in a diagnostic mode.
+* `0x022D2C` holds a flag for 52 ms at the starter request.
+
+Named 6 functions (cluster `small_flags`). Nothing here needs a log.
