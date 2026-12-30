@@ -31497,6 +31497,26 @@
    "item": 276,
    "cluster": "unread_tuned_branches",
    "decoded_name": "min_warmup_enrichment_total"
+  },
+  {
+   "address": "0x02A7CC",
+   "kind": "function",
+   "name": "monitor_memory_check",
+   "comment": "Key-on check of 875 kept monitor values in 67 groups; any damaged one returns 1 (cold start, all learned values lost). (item 277)",
+   "trace": "disassembly/analysis/monitor_memory_check_trace.txt",
+   "item": 277,
+   "cluster": "monitor_memory_check",
+   "decoded_name": "monitor_memory_check"
+  },
+  {
+   "address": "0x0753C8",
+   "kind": "function",
+   "name": "misfire_memory_check",
+   "comment": "Checks 508 kept values and 312 state bytes [2AB4..2BEB] (each must be 1 or 2) of the misfire monitor. (item 277)",
+   "trace": "disassembly/analysis/monitor_memory_check_trace.txt",
+   "item": 277,
+   "cluster": "monitor_memory_check",
+   "decoded_name": "misfire_memory_check"
   }
  ]
 }

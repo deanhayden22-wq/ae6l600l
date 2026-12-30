@@ -9985,3 +9985,17 @@ Named 15 functions and 2 cells (cluster `air_pump_checks`). Optional log, warm a
 * `0x042DB8`, `0x038CA6` clear the idle trims of item 225; `0x03C238`..`0x03C314` belong to the throttle-fault cut of item 223.
 
 Named 11 functions and 1 cell (cluster `unread_tuned_branches`). Optional log, only on a start below 25 °F: f32 `0xFFFF73A4` beside coolant and AFR.
+
+---
+
+## 277. The key-on check `0x02A7CC` covers 875 kept values of the fault monitors; one damaged one wipes the learned fuel and knock values too — **ANSWERS plan row 82; adds to item 244, closes an open point of item 265; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/monitor_memory_check_trace.txt`; `scripts/trace/emu_monitor_memory_check.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* 67 groups, `0xFFFF2338`..`0xFFFF3610`: 508 values are the misfire monitor's (plus 312 state bytes that must be 1 or 2), 64 the tank leak test's, 41 the air pump's
+  (both inferred), 36 the front oxygen sensor monitor's. None is a fuel, knock or idle-balance value.
+* The check compares a value with its copy, so no table setting can trigger it. Codes switched off in the tune do not remove their values from the check.
+* A full wipe (AFL, FLKC and IAM all at start values) says memory was lost somewhere, not that fuel or knock was the cause.
+* `0x02A7CC` has nothing to do with the second chip of item 265.
+
+Named 2 functions (cluster `monitor_memory_check`). Nothing here needs a log.
