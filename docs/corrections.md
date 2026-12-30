@@ -9917,3 +9917,16 @@ Named 8 functions and 3 cells (cluster `torque_not_able`). Nothing here needs a 
 * `0x06C00A` is the front sensor's pin check (P0131 / P0132): a wiring fault, not a mixture.
 
 Named 5 functions and 1 cell (cluster `maf_voltage_check`). Nothing here needs a log. Not established: how many seconds 79 calls are.
+
+---
+
+## 272. Cruise control can stay off without a code: eight stops with only one of the two brake contacts working — **ANSWERS plan row 77; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/pedal_and_brake_checks_trace.txt`; `scripts/trace/emu_pedal_and_brake_checks.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Brake contacts** (`0x06CE8A`): after 40 km/h, a stop with one of `[5FC4]` / `[5FC5]` on and the other off for 5 s is a bad stop. Eight of them set kept
+  byte `[24A4]`, which keeps cruise control's main switch off. No trouble code was found for it. That these two are the brake contacts is inferred.
+* **P2138** (`0x06C4A2`): the two pedal sensors, each less its rest value, differ by more than 1.47 (closed) to 3.12 (open) for 120 ms.
+* Neither touches fuel or timing.
+
+Named 9 functions and 2 cells (cluster `pedal_and_brake_checks`). Only if cruise control will not switch on: read byte `0xFFFF24A4` once.

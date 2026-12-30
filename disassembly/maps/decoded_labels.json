@@ -30797,6 +30797,116 @@
    "item": 271,
    "cluster": "maf_voltage_check",
    "decoded_name": "maf_check_allowed"
+  },
+  {
+   "address": "0x06C414",
+   "kind": "function",
+   "name": "pedal_compare_p2138",
+   "comment": "Every 8 ms: copies kept [2498], then 0x06C448, 0x06C488, 0x06C4A2. (item 272)",
+   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
+   "item": 272,
+   "cluster": "pedal_and_brake_checks",
+   "decoded_name": "pedal_compare_p2138"
+  },
+  {
+   "address": "0x06C448",
+   "kind": "function",
+   "name": "pedal_compare_allowed",
+   "comment": "[9584] := 1 with [8CAA] = 1 and none of P2122, P2123, P2127, P2128, P060B stored. (item 272)",
+   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
+   "item": 272,
+   "cluster": "pedal_and_brake_checks",
+   "decoded_name": "pedal_compare_allowed"
+  },
+  {
+   "address": "0x06C488",
+   "kind": "function",
+   "name": "pedal_opening_957C",
+   "comment": "[957C] := max(second pedal sensor - its rest value, 0). (item 272)",
+   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
+   "item": 272,
+   "cluster": "pedal_and_brake_checks",
+   "decoded_name": "pedal_opening_957C"
+  },
+  {
+   "address": "0x06C4A2",
+   "kind": "function",
+   "name": "pedal_compare_counters",
+   "comment": "Difference over the limit (1.47 .. 3.12 by opening; raw 6.8 before the rest values are learned) for 15 calls stores [2498]. (item 272)",
+   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
+   "item": 272,
+   "cluster": "pedal_and_brake_checks",
+   "decoded_name": "pedal_compare_counters"
+  },
+  {
+   "address": "0x06CDDC",
+   "kind": "function",
+   "name": "brake_contact_check_start",
+   "comment": "Start values; clears [24A4] when kept [366C] = 1. (item 272)",
+   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
+   "item": 272,
+   "cluster": "pedal_and_brake_checks",
+   "decoded_name": "brake_contact_check_start"
+  },
+  {
+   "address": "0x06CE2E",
+   "kind": "function",
+   "name": "brake_contact_check",
+   "comment": "Every 8 ms: 0x06CE5E, 0x06CE8A. (item 272)",
+   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
+   "item": 272,
+   "cluster": "pedal_and_brake_checks",
+   "decoded_name": "brake_contact_check"
+  },
+  {
+   "address": "0x06CE5E",
+   "kind": "function",
+   "name": "brake_contact_check_allowed",
+   "comment": "[95C5] := 1 with monitors on, [24A4] = 0 and setting 0x0C21BA = 1. (item 272)",
+   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
+   "item": 272,
+   "cluster": "pedal_and_brake_checks",
+   "decoded_name": "brake_contact_check_allowed"
+  },
+  {
+   "address": "0x06CE8A",
+   "kind": "function",
+   "name": "brake_contact_counters",
+   "comment": "Edges of [5FC4] and [5FC5]; 8 bad stops (or bad drives) store [24A4]. (item 272)",
+   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
+   "item": 272,
+   "cluster": "pedal_and_brake_checks",
+   "decoded_name": "brake_contact_counters"
+  },
+  {
+   "address": "0x06D07E",
+   "kind": "function",
+   "name": "brake_contact_compare",
+   "comment": "r5 = 1: both on at a stop; r5 = 0: both off at 40 km/h or more. One alone for 625 calls = one bad event. (item 272)",
+   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
+   "item": 272,
+   "cluster": "pedal_and_brake_checks",
+   "decoded_name": "brake_contact_compare"
+  },
+  {
+   "address": "0xFFFF24A4",
+   "kind": "ram",
+   "name": "kept_brake_contact_fault",
+   "comment": "kept byte: 1 = the two brake contacts disagree; cruise control stays off. (item 272)",
+   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
+   "item": 272,
+   "cluster": "pedal_and_brake_checks",
+   "decoded_name": "kept_brake_contact_fault"
+  },
+  {
+   "address": "0xFFFF2498",
+   "kind": "ram",
+   "name": "kept_pedal_compare_fault",
+   "comment": "kept byte: 1 = P2138, the two pedal sensors disagree. (item 272)",
+   "trace": "disassembly/analysis/pedal_and_brake_checks_trace.txt",
+   "item": 272,
+   "cluster": "pedal_and_brake_checks",
+   "decoded_name": "kept_pedal_compare_fault"
   }
  ]
 }
