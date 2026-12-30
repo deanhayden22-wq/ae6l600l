@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 12:53",
+ "generated": "2026-12-30 13:01",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 314
+  "disassembly_corpus_files": 315
  },
  "taxonomy": [
   {
@@ -29832,7 +29832,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "30 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
+     "detail": "31 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29976,7 +29976,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "52 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "53 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -57735,7 +57735,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/descriptor_width_cleanup_trace.txt, disassembly/analysis/hole9_identity_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/descriptor_width_cleanup_trace.txt, disassembly/analysis/hole9_identity_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57752,7 +57752,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/hole9_identity_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/hole9_identity_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57769,7 +57769,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/hole9_identity_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/hole9_identity_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57837,7 +57837,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/hole9_identity_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/hole9_identity_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57854,7 +57854,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/hole9_identity_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/hole9_identity_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57888,7 +57888,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/sensor_filters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57922,7 +57922,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/sensor_filters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58381,7 +58381,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/front_afr_path_trace.txt, disassembly/analysis/iat_factor_68f4_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/front_afr_path_trace.txt, disassembly/analysis/iat_factor_68f4_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58398,7 +58398,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fault_fallbacks_in_tune_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fault_fallbacks_in_tune_trace.txt, disassembly/analysis/sensor_filters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58415,7 +58415,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/adc_pipeline_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/sensor_filters_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58432,7 +58432,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/sensor_filters_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58449,7 +58449,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/injection_timing_analysis.txt, disassembly/analysis/pedal_zero_and_speed_cut_trace.txt, disassembly/maps/ram_reference.txt"
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/injection_timing_analysis.txt, disassembly/analysis/pedal_zero_and_speed_cut_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58466,7 +58466,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/injection_timing_analysis.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/injection_timing_analysis.txt, disassembly/analysis/sensor_filters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58483,7 +58483,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/sensor_filters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58500,7 +58500,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/sensor_filters_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58517,7 +58517,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/descriptor_width_cleanup_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/descriptor_width_cleanup_trace.txt, disassembly/analysis/sensor_filters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59499,7 +59499,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/sensor_filters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59516,7 +59516,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/descriptor_width_cleanup_trace.txt, disassembly/analysis/fuel_pump_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/descriptor_width_cleanup_trace.txt, disassembly/analysis/fuel_pump_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59533,7 +59533,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/sensor_filters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59550,7 +59550,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/adc_pipeline_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/sensor_filters_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59567,7 +59567,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/sensor_filters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60706,7 +60706,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_window_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_window_trace.txt, disassembly/analysis/sensor_filters_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60723,7 +60723,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fuel_pump_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/sensor_filters_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -67560,7 +67560,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/avcs_target_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/sensor_filters_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

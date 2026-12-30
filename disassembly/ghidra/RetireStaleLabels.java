@@ -224,6 +224,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00003190L, "irq_level_restore");
         n += drop(0x000035FCL, "inj_channel_timer_setup");
         n += drop(0x00004218L, "adc_prescaler_counters");
+        n += drop(0x00005798L, "fuel_tableB_precalc");
+        n += drop(0x00005840L, "isr2_crank_angle_interp_AB");
+        n += drop(0x00005980L, "stubpool_target_39");
         n += drop(0x0000658CL, "stubpool_target_38");
         n += drop(0x00006BC4L, "io_write_word_atomic");
         n += drop(0x00006BF0L, "io_write_2word_atomic");
@@ -231,6 +234,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00007086L, "avcs_solenoid_background");
         n += drop(0x00007D12L, "stubpool_target_52");
         n += drop(0x00007D26L, "Sensor_Scaling");
+        n += drop(0x0000812CL, "stubpool_target_35");
+        n += drop(0x000081C8L, "stubpool_target_40");
         n += drop(0x000082B6L, "cyl_timing_normalizer");
         n += drop(0x000082DEL, "percyl_pulse_emit");
         n += drop(0x00008528L, "stubpool_target_14");
@@ -658,9 +663,13 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF3836L, "io_ign_driver_ctrl");
         n += drop(0xFFFF40C8L, "ATU_compare_reg");
         n += drop(0xFFFF40C8L, "cam_angle_sensor");
+        n += drop(0xFFFF4118L, "atu_output_timing_chA");
+        n += drop(0xFFFF4120L, "atu_output_timing_chB");
+        n += drop(0xFFFF4124L, "atu_counter_threshold");
         n += drop(0xFFFF4138L, "baro_correction_factor");
         n += drop(0xFFFF4144L, "ect_output_fmac");
         n += drop(0xFFFF41D0L, "monitoring_state");
+        n += drop(0xFFFF41DCL, "maf_correction_factor");
         n += drop(0xFFFF41F0L, "percyl_timing_array");
         n += drop(0xFFFF4284L, "injdt_workspace");
         n += drop(0xFFFF42F4L, "injdt_companion");
@@ -905,6 +914,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8D3AL, "gbr_tim_8D3A");
         n += drop(0xFFFF8D3CL, "gbr_tim_8D3C");
         n += drop(0xFFFF8D7CL, "gbr_tim_8D7C");
+        n += drop(0xFFFF8DA8L, "atu_upper_threshold");
+        n += drop(0xFFFF8DACL, "atu_lower_threshold");
         n += drop(0xFFFF8E0EL, "gbr_sched_8E0E");
         n += drop(0xFFFF8E38L, "knock_level_accum");
         n += drop(0xFFFF8E46L, "fuel_mode_flags");
@@ -970,7 +981,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 906 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 917 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

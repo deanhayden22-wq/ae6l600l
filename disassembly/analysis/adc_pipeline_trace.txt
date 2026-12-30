@@ -25,8 +25,8 @@ Bulk reader: 0x040DE | GBR base: 0xFFFF4024 | 32 channels
           (zero at mid-scale). That is neither volts (0..20) nor baro. Identity NOT established;
           do not name it without tracing the axis it feeds.
   ADDR 8  raw=0xFFFF4034  filt=    ---       out=    ---       [LOW]        Knock/Sensor Ch 8
-  ADDR 9  raw=0xFFFF4036  filt=    ---       out=    ---       [LOW]        Knock/Sensor Ch 9
-  ADDR10  raw=0xFFFF4038  filt=    ---       out=    ---       [LOW]        Knock/Sensor Ch 10
+  ADDR 9  raw=0xFFFF4036  filt=    ---       out=0xFFFF4118  [item 340]   accelerator pedal sensor 1
+  ADDR10  raw=0xFFFF4038  filt=    ---       out=0xFFFF411C  [item 340]   accelerator pedal sensor 2
   ADDR11  raw=0xFFFF403A  filt=    ---       out=    ---       [LOW]        Knock/Sensor Ch 11
 
 ----------------------------------------------------------------------------------------------------

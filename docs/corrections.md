@@ -10869,3 +10869,18 @@ Trace: `disassembly/analysis/dash_messages_trace.txt`. Emulation: `scripts/trace
 * `docs/injector-rescale.md` §6 has the new constant.
 
 Named 31 functions and 6 cells (cluster `dash_messages`). **Lever for the swap:** f32 `0x0C14D0`.
+
+---
+
+## 340. Battery voltage and air pressure are used unsmoothed, intake air lags about 1.2 s, and the pedal ignores a bad reading for two passes — **ANSWERS plan row 146; EXTENDS item 200; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/sensor_filters_trace.txt`. Emulation: `scripts/trace/emu_sensor_filters.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **No smoothing at the first step:** battery `[4130]`, air pressure `[4108]` (4 ms), manifold pressure (item 200).
+* **Intake air:** quarter-step lag every 128 ms. 90 % of a sensor step is in `[6364]` after 1.15 s. Coolant uses the same lag. The sensor's own delay comes on top and is not in the ROM.
+* **Pedal:** `0x005840`, called an "injection interpolation" before, is the spike filter of the two pedal sensors. A reading outside 0.301 to 4.783 V is ignored twice and taken the third time (8 ms passes).
+* **Intake air fault window:** below 0.395 V or from 4.712 V. With a stored fault the maps read 20 °C.
+* **`0x007FDC`, `0x00804C`, `0x0080C6`** are the fuel pump output, not a "maf correction".
+* **Unused:** inputs behind `[4110]` and `[41E0]` are read and smoothed, but no direct reader was found.
+
+Named 20 functions and 7 cells (cluster `sensor_filters`). No lever.

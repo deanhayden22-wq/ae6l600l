@@ -43867,6 +43867,276 @@
    "item": 339,
    "cluster": "dash_messages",
    "decoded_name": "speed_change"
+  },
+  {
+   "address": "0x0056F4",
+   "kind": "function",
+   "name": "air_pressure_adc",
+   "comment": "[4108] := 300 + 165 x volts, no filter (weight 256/256).  Every 4 ms. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "air_pressure_adc"
+  },
+  {
+   "address": "0x005798",
+   "kind": "function",
+   "name": "adc28_lag_unused",
+   "comment": "[4110] := -150 + 250 x volts, lag 1/256.  No reader found. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "adc28_lag_unused"
+  },
+  {
+   "address": "0x005834",
+   "kind": "function",
+   "name": "pedal_adc_start",
+   "comment": "Start the two kept pedal words from the converter. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "pedal_adc_start"
+  },
+  {
+   "address": "0x005840",
+   "kind": "function",
+   "name": "pedal_adc_spike_filter",
+   "comment": "Every 8 ms, both pedal sensors: [4118], [411C] := scaled volts.  A word outside its window is ignored twice and taken on the 3rd pass in a row. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "pedal_adc_spike_filter"
+  },
+  {
+   "address": "0x005900",
+   "kind": "function",
+   "name": "pedal_adc_window",
+   "comment": "r0 := 1 word at or above the high limit, 2 below the low limit, 0 inside.  r4 = pedal sensor 0 or 1. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "pedal_adc_window"
+  },
+  {
+   "address": "0x005980",
+   "kind": "function",
+   "name": "intake_air_adc",
+   "comment": "[4128] := intake air C from the table 0x0AF480, lag 1/4 every 128 ms. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "intake_air_adc"
+  },
+  {
+   "address": "0x0057DA",
+   "kind": "function",
+   "name": "adc28_window_unused",
+   "comment": "Window for [4114]; no caller. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "adc28_window_unused"
+  },
+  {
+   "address": "0x0059C0",
+   "kind": "function",
+   "name": "intake_air_window",
+   "comment": "r0 := 1/2/0 for the intake air word against 4.71 V / 0.40 V. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "intake_air_window"
+  },
+  {
+   "address": "0x005A20",
+   "kind": "function",
+   "name": "battery_adc",
+   "comment": "[4130] := 20 x word / 65536 volts, no filter.  Every 4 ms. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "battery_adc"
+  },
+  {
+   "address": "0x007FDC",
+   "kind": "function",
+   "name": "fuel_pump_pwm_init",
+   "comment": "Set up the fuel pump output timer. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "fuel_pump_pwm_init"
+  },
+  {
+   "address": "0x00804C",
+   "kind": "function",
+   "name": "fuel_pump_pwm_start",
+   "comment": "Load period 3074 and the first duty. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "fuel_pump_pwm_start"
+  },
+  {
+   "address": "0x0080B6",
+   "kind": "function",
+   "name": "fuel_pump_pwm_reload",
+   "comment": "Background: write the period again. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "fuel_pump_pwm_reload"
+  },
+  {
+   "address": "0x0080C6",
+   "kind": "function",
+   "name": "fuel_pump_pwm_set",
+   "comment": "fr4 = duty 0..1: [41DC] and the timer word. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "fuel_pump_pwm_set"
+  },
+  {
+   "address": "0x00812C",
+   "kind": "function",
+   "name": "adc7_lag_unused",
+   "comment": "[41E0] := -62.5 + 25 x volts, lag 1/16 every 64 ms. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "adc7_lag_unused"
+  },
+  {
+   "address": "0x008170",
+   "kind": "function",
+   "name": "adc7_window_unused",
+   "comment": "Window for [41E0]; no caller. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "adc7_window_unused"
+  },
+  {
+   "address": "0x0081C8",
+   "kind": "function",
+   "name": "fuel_temp_adc",
+   "comment": "[41E8] := fuel temperature from 0x0AF48C, lag 1/4.  No direct reader found. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "fuel_temp_adc"
+  },
+  {
+   "address": "0x00820A",
+   "kind": "function",
+   "name": "fuel_temp_window_unused",
+   "comment": "Window for the fuel temperature word; no caller. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "fuel_temp_window_unused"
+  },
+  {
+   "address": "0x00C612",
+   "kind": "function",
+   "name": "rear_o2_adc_window",
+   "comment": "r0 := 1/2/0 for the rear O2 word against two limit pairs (r4 picks). (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "rear_o2_adc_window"
+  },
+  {
+   "address": "0x01F97C",
+   "kind": "function",
+   "name": "intake_air_cells",
+   "comment": "[6364] := [4128], or 20.0 C with a sensor fault; also a copy and lagged volts. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "intake_air_cells"
+  },
+  {
+   "address": "0x01FA16",
+   "kind": "function",
+   "name": "intake_air_cells_start",
+   "comment": "Start values of the same cells. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "intake_air_cells_start"
+  },
+  {
+   "address": "0xFFFF4118",
+   "kind": "ram",
+   "name": "pedal1_scaled",
+   "comment": "f32: pedal sensor 1, 6.6 per volt, after the spike filter. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "pedal1_scaled"
+  },
+  {
+   "address": "0xFFFF411C",
+   "kind": "ram",
+   "name": "pedal2_scaled",
+   "comment": "f32: pedal sensor 2, 6.6 per volt, after the spike filter. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "pedal2_scaled"
+  },
+  {
+   "address": "0xFFFF4120",
+   "kind": "ram",
+   "name": "pedal1_word_kept",
+   "comment": "u16: last accepted word of pedal sensor 1 (sensor 2 at [4122]). (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "pedal1_word_kept"
+  },
+  {
+   "address": "0xFFFF4124",
+   "kind": "ram",
+   "name": "pedal1_bad_count",
+   "comment": "u8: passes in a row outside the window (sensor 2 at [4125]). (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "pedal1_bad_count"
+  },
+  {
+   "address": "0xFFFF41DC",
+   "kind": "ram",
+   "name": "fuel_pump_duty_fraction",
+   "comment": "u32: fuel pump duty x 65536. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "fuel_pump_duty_fraction"
+  },
+  {
+   "address": "0xFFFF8DA8",
+   "kind": "ram",
+   "name": "pedal_window_high",
+   "comment": "u16 x 2: high limits of the pedal words. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "pedal_window_high"
+  },
+  {
+   "address": "0xFFFF8DAC",
+   "kind": "ram",
+   "name": "pedal_window_low",
+   "comment": "u16 x 2: low limits of the pedal words. (item 340)",
+   "trace": "disassembly/analysis/sensor_filters_trace.txt",
+   "item": 340,
+   "cluster": "sensor_filters",
+   "decoded_name": "pedal_window_low"
   }
  ]
 }
