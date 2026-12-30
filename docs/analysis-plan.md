@@ -465,6 +465,14 @@ the journal on another model. About 3 hours.
 | 86 | ✓ **Tank leak test, engine-side parts** — done 2026-12-29 (batch 17) | `0x05BE18` (287), `0x05C0C0` (501), `0x05C538` (215) | only the timer that wakes the ECU after key-off. While the engine runs they test that timer (code P2610, inferred); 6,000 random runs changed nothing outside the timer block, and never the rev limiter freeze byte |
 | 87 | ✓ **Start-up and sensor leftovers** — done 2026-12-29 (batch 17) | `0x026104` (70), `0x0261B2` (102), `0x0262BE` (95), `0x02303E` (64), `0x02BF54` (74), `0x02C116` (101), `0x02C37C` (68) | a lost speed signal is replaced by 10 km/h, so launch control cannot drop the rev limit to 4000 on the road because of it. `[61F4]` is a fixed option byte (0). The starter equipment bit `[69AA]` is set. The rest does not reach the engine |
 | 88 | ✓ **State machine `[8F34]`, `[903C]`** — done 2026-12-29 (batch 17) | `0x05F08C` (283), `0x05F316` (373), `0x05EE9C` (186) | the old serial (K-line) scan-tool connection. It acts only when a tool sends a command. It reads RAM without the logging patch, and its block write to RAM is now confirmed |
+| 89 | **Idle leftovers** (batch 18) | `0x053CEA` (71), `0x053D78` (109), `0x055716` (104), `0x0558AC` (86) | unread terms next to the idle speed target `[895C]` and idle air: do they move the idle target or air on this car? |
+| 90 | **Timing-check helper at `[7FBC]`** (batch 18) | `0x060392` (126), caller `0x0602DC` | reads the timing integrator, speed and the pedal flag: what does it decide, and is it a lever? |
+| 91 | **Small averages and flags** (batch 18) | `0x067A00` (130), `0x067B38` (125), `0x067034` (129), `0x026512` (57), `0x027408` (56), `0x022D2C` (49) | which values do they make from load, lambda target and airflow, and does fuel read them? |
+| 92 | **Why cruise control switches off** (batch 18) | `0x01BD34` (313), `0x01C13E` (111) | items 272 and 280 found two silent reasons: what is the full list? |
+| 93 | **Sensor and throttle check leftovers** (batch 18) | `0x06C2A8` (106), `0x06CAFE` (77), `0x06F6E2` (98), `0x06FA10` (135) | which faults do they set, and can a tuned car trip them? |
+| 94 | **Wake-up timer monitor limits** (batch 18) | `0x096B64` (622) | open point of item 281: how far may timer and count differ before P2610? |
+| 95 | **Torque and brake messages, part 1** (batch 18) | `0x0167F0` (433), `0x016580` (157) | what arrives from other units (`[5E40]`, `[5E58]`), and when is a message counted as lost? |
+| 96 | **Torque and brake messages, part 2** (batch 18) | `0x016FAA` (863) | first say what it is, then what `[5EBC]` feeds (`[5D50]`, item 270) |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
