@@ -48067,6 +48067,186 @@
    "item": 354,
    "cluster": "tank_leak_codes",
    "decoded_name": "leak_early_vacuum_count"
+  },
+  {
+   "address": "0x0A6908",
+   "kind": "function",
+   "name": "scan_values_memory_lost",
+   "comment": "Memory-lost defaults of the kept scan-tool values [3C80]..; readiness byte = 0xFF. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "scan_values_memory_lost"
+  },
+  {
+   "address": "0x0A6B90",
+   "kind": "function",
+   "name": "scan_values_key_on",
+   "comment": "Key-on: loads the readiness byte and gives every PID value its start value. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "scan_values_key_on"
+  },
+  {
+   "address": "0x0A6C68",
+   "kind": "function",
+   "name": "scan_values_clear",
+   "comment": "After clear codes: readiness byte = 0xFF (all unfinished), counters since clear = 0. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "scan_values_clear"
+  },
+  {
+   "address": "0x0A7118",
+   "kind": "function",
+   "name": "readiness_update",
+   "comment": "Picks the rule set by the mode byte [36F4] and keeps the readiness byte [3C98]. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_update"
+  },
+  {
+   "address": "0x0A718C",
+   "kind": "function",
+   "name": "readiness_since_clear",
+   "comment": "Normal mode: clears a group bit in [AFC2] once each of its enabled tests has passed since the last clear, or one of its codes is stored. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_since_clear"
+  },
+  {
+   "address": "0x0A78E0",
+   "kind": "function",
+   "name": "readiness_mode_ff",
+   "comment": "The same in service mode 0xFF. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_mode_ff"
+  },
+  {
+   "address": "0x0A7B32",
+   "kind": "function",
+   "name": "readiness_mode_a5",
+   "comment": "The same in service mode 0xA5. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_mode_a5"
+  },
+  {
+   "address": "0x0A8006",
+   "kind": "function",
+   "name": "readiness_o2_group_a",
+   "comment": "Part of the O2 sensor group: returns 1 when it is finished. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_o2_group_a"
+  },
+  {
+   "address": "0x0A8176",
+   "kind": "function",
+   "name": "readiness_o2_heater_group",
+   "comment": "Part of the group tests: returns 1 when it is finished. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_o2_heater_group"
+  },
+  {
+   "address": "0x0A8BFE",
+   "kind": "function",
+   "name": "warm_ups_since_clear",
+   "comment": "Counts one warm-up per drive in [3CAA]. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "warm_ups_since_clear"
+  },
+  {
+   "address": "0x0A8D14",
+   "kind": "function",
+   "name": "readiness_this_drive",
+   "comment": "PID 41: updates the three bytes for this drive. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_this_drive"
+  },
+  {
+   "address": "0x0A8D30",
+   "kind": "function",
+   "name": "readiness_this_drive_b",
+   "comment": "PID 41 byte B: continuous tests. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_this_drive_b"
+  },
+  {
+   "address": "0x0A8F22",
+   "kind": "function",
+   "name": "readiness_this_drive_c",
+   "comment": "PID 41 byte C: groups that can still be tested in this drive (temperature, air pressure, fuel level). (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_this_drive_c"
+  },
+  {
+   "address": "0x0A8FAA",
+   "kind": "function",
+   "name": "readiness_this_drive_d",
+   "comment": "PID 41 byte D: groups not finished in this drive. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_this_drive_d"
+  },
+  {
+   "address": "0xFFFF3C98",
+   "kind": "ram",
+   "name": "readiness_unfinished",
+   "comment": "u8 pair: PID 01 byte D, groups unfinished since the last clear; 0 = all finished. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_unfinished"
+  },
+  {
+   "address": "0xFFFFAFC2",
+   "kind": "ram",
+   "name": "readiness_work",
+   "comment": "byte: working copy of [3C98]. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_work"
+  },
+  {
+   "address": "0xFFFFAFC5",
+   "kind": "ram",
+   "name": "readiness_unfinished_this_drive",
+   "comment": "byte: PID 41 byte D, groups unfinished in this drive. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_unfinished_this_drive"
+  },
+  {
+   "address": "0xFFFFAFC4",
+   "kind": "ram",
+   "name": "readiness_possible_this_drive",
+   "comment": "byte: PID 41 byte C. (item 355)",
+   "trace": "disassembly/analysis/inspection_readiness_trace.txt",
+   "item": 355,
+   "cluster": "inspection_readiness",
+   "decoded_name": "readiness_possible_this_drive"
   }
  ]
 }

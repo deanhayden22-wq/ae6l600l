@@ -11079,3 +11079,17 @@ Trace: `disassembly/analysis/tank_leak_codes_trace.txt`. Emulation: `scripts/tra
 * Which part is which is inferred from the order of the outputs; no pin was traced.
 
 Named 58 functions and 9 cells (cluster `tank_leak_codes`). No lever.
+
+---
+
+## 355. After "clear codes" the tune shows catalyst, vapour system and air pump as finished at once; the O2 sensor group takes a real drive — **ANSWERS plan row 162; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/inspection_readiness_trace.txt`. Emulation: `scripts/trace/emu_inspection_readiness.py` (5 checks, all PASS), run for stock, 20.19c and 20.19e.
+
+* The readiness byte a scan tool reads (PID 01) is kept at `0xFFFF3C98`; 0 = all finished.
+* **Stock:** six groups are unfinished after a clear. **Tune:** three. The groups whose codes are switched off count as finished without being tested, and the unit still says they are fitted.
+* **EGR/VVT** waits for P0011 and P0021. **O2 heaters** for P0030, P0031 and P0032.
+* **O2 sensors** is the slow one: ten tests must each pass once. They need steady warm cruise in closed loop (items 254, 312) and a 5 s overrun fuel cut from over 1600 rpm with the rear sensor rich before it (item 329). That P014C to P015B are the cruise test of item 254 is inferred.
+* A failing test keeps its group unfinished until its code is stored.
+
+Named 14 functions and 4 cells (cluster `inspection_readiness`). No lever. Nothing here needs a log.
