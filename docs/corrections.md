@@ -11437,3 +11437,15 @@ Trace: `disassembly/analysis/calibration_check_number_trace.txt`. Emulation: `sc
 * **After a flash** no key-on check compares the ROM with the learned values. But the loader writes the tool's program over kept memory (item 379); eight wrong bytes fail one check, and one failed check resets everything (item 244): AFL, IAM, FLKC, idle air, codes and readiness. Inferred, since the tool's program was not seen.
 
 Named 12 functions and 9 cells (cluster `calibration_check_number`).
+
+---
+
+## 382. No table edit trips a processor or torque self-test, as long as the checksum is fixed — **ANSWERS plan row 191; EXTENDS item 301 to all 468 defined tables; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/table_edit_self_tests_trace.txt`. Emulation: `scripts/trace/emu_table_edit_self_tests.py` (6 checks, all PASS).
+
+* **The torque self-test reads two defined tables,** the Cruise and Non-Cruise throttle target maps. The only limit is the one of item 301: last cell (full request, 6800 rpm) not under 4.0 % plate. Axis edits do not matter, even odd ones.
+* **The other running tests and the key-on memory checks read none.**
+* **What remains is the checksum** (P0605). Twelve tables are summed again while driving: the requested torque maps, base and limits, the speed limiting maps and the throttle target maps.
+
+No new names. Not judged: tables that have no definition.
