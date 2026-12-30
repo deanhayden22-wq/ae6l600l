@@ -555,6 +555,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000724C8L, "sensor_data_acq_b");
         n += drop(0x00072674L, "call_07267E_then_0727F0");
         n += drop(0x000758DEL, "egr_main_setup");
+        n += drop(0x00078800L, "misfire_mon_reader_9A80");
+        n += drop(0x000789C0L, "misfire_mon_reader_9A5C");
+        n += drop(0x00078AC2L, "misfire_mon_reader_9A60_9A64");
+        n += drop(0x00078DECL, "misfire_mon_reader_9A68_to_9A88");
         n += drop(0x0007BF3CL, "egr_sub_a_maturation");
         n += drop(0x0007C242L, "egr_sub_b_completion");
         n += drop(0x0007C280L, "egr_output_handler");
@@ -920,6 +924,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF9FA4L, "egr_timer");
         n += drop(0xFFFF9FA8L, "sched_timer_B");
         n += drop(0xFFFF9FC6L, "sched_timer_base");
+        n += drop(0xFFFF9FDFL, "sched_timer_state");
+        n += drop(0xFFFF9FE0L, "sched_timer_extended_A");
         n += drop(0xFFFF9FE2L, "sched_timer_fractional");
         n += drop(0xFFFF9FE4L, "sched_timer_extended_B");
         n += drop(0xFFFFA158L, "gbr_diag_A158");
@@ -941,7 +947,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 877 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 883 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

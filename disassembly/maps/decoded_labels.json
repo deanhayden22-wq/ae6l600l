@@ -12909,42 +12909,42 @@
   {
    "address": "0x078800",
    "kind": "function",
-   "name": "misfire_mon_reader_9A80",
-   "comment": "With bit 0 of [A176]: bit 0 of [A221] = ([A189] == 1 and y > lim); with [A18A] == 1: r1 = y > [9A28], r13 = (bit of [A171]) and [9A80] > [998C]; then per index writes bits of [A170], [A172], [A171] (history bit). Writes only [A221], [A170], [A172], [A171]. Chain call 63 of 64 (65 of 66).",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "misfire_mon_reader_9A80"
+   "name": "misfire_candidate_C",
+   "comment": "Candidates C in [A170] / [A172] / [A171]: slowing against one crank turn earlier over [9A1C] / [9A20] or [9A28]; for a cylinder that fails every cycle. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_candidate_C"
   },
   {
    "address": "0x0789C0",
    "kind": "function",
-   "name": "misfire_mon_reader_9A5C",
-   "comment": "Per index byte [9FC6] and channel bit 0 of [A163]: if the candidate bit of [A16F] is set, it is cleared when x > ref * [9A5C] (strict), else tally [9FDE] +1 (saturating) and the bit of [A173] is set. Writes only [A16F], [A173], [9FDE].",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "misfire_mon_reader_9A5C"
+   "name": "misfire_confirm_A",
+   "comment": "Next window: confirms candidate A if the following cylinder is back to normal, ratio [9A5C]; tally [9FDE]. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_confirm_A"
   },
   {
    "address": "0x078AC2",
    "kind": "function",
-   "name": "misfire_mon_reader_9A60_9A64",
-   "comment": "float [A1B0] = 800.0 or 2000.0 by 0x022CEA; candidate bit of [A186]: DROP when a > ref*[9A60] or b > ref*[9A64] (strict; skipped once byte [9FCC] >= 10), further tests on [A1B0] > N, [65FC] > 0, B0, byte [5E94]; COUNT bumps tally [9FDF] and sets the bit of [A173]. Writes only [A1B0], [A173], [A186], [9FDF].",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "misfire_mon_reader_9A60_9A64"
+   "name": "misfire_confirm_B",
+   "comment": "Confirms candidate B if the neighbours slowed less than [9A60] / [9A64] times as much; tally [9FDF]. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_confirm_B"
   },
   {
    "address": "0x078DEC",
    "kind": "function",
-   "name": "misfire_mon_reader_9A68_to_9A88",
-   "comment": "Two-ratio tests against ref*[9A68]/[9A6C] (keep bit of [A170], tally [9FE0] +1), ref*[9A78]/[9A7C] (arm bit of [A171], store reference float [99A4]/[9998]/[99A0]/[999C]), qualifier [9994] > [9990]*[9A70] and [998C] > [9990]*[9A74] with byte [A18A] == 1, float [9A84] = reference - [9990], and [9A84] > [9A88] -> tally +1 and bit of [A170]. Writes only [A170], [A171], [9FE0], [9A84] and the reference float.",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "misfire_mon_reader_9A68_to_9A88"
+   "name": "misfire_confirm_C",
+   "comment": "Confirms candidates C with ratios [9A68] to [9A88]; tally [9FE0]. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_confirm_C"
   },
   {
    "address": "0x0792A2",
@@ -41717,6 +41717,166 @@
    "item": 330,
    "cluster": "switch_codes",
    "decoded_name": "clutch_interlock_fault"
+  },
+  {
+   "address": "0x076164",
+   "kind": "function",
+   "name": "misfire_mon_start",
+   "comment": "Start-up: clears the crank speed history, signals, candidate bits and [A189] / [A18A]; limits := 8000 (never reached) until the first pass. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_mon_start"
+  },
+  {
+   "address": "0x0763BE",
+   "kind": "function",
+   "name": "misfire_mon_window_differences",
+   "comment": "Per window: counts windows since the start [9FA0]; [9944] / [9948] := differences between the two halves of the newest windows, never below 0. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_mon_window_differences"
+  },
+  {
+   "address": "0x0772BE",
+   "kind": "function",
+   "name": "misfire_mon_pick_learn_signal",
+   "comment": "[9908] := [990C] below 8000 rpm, [9910] above; read by the learning code 0x07AF32. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_mon_pick_learn_signal"
+  },
+  {
+   "address": "0x0775C2",
+   "kind": "function",
+   "name": "misfire_throttle_steady_timer",
+   "comment": "Bit 0 of [A162] := more than 1 pass since the last throttle jump [A169]. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_throttle_steady_timer"
+  },
+  {
+   "address": "0x0782B4",
+   "kind": "function",
+   "name": "misfire_rough_pass_count",
+   "comment": "Counts a ROUGH window in [9FC9] and [9FCA]: slowing S1 between [9A34] (80 % of the misfire limit) and the misfire limit [9A04] / [9A08]. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_rough_pass_count"
+  },
+  {
+   "address": "0x078446",
+   "kind": "function",
+   "name": "misfire_candidate_A",
+   "comment": "Candidate A in [A16F]: slowing compared with the previous cylinder over [99CC] / [99D0] while the previous one was speeding up by [99EC] / [99F0] or more. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_candidate_A"
+  },
+  {
+   "address": "0x078692",
+   "kind": "function",
+   "name": "misfire_candidate_B",
+   "comment": "Candidate B in [A186] / [A187]: slowing S1 over [9A04] / [9A08].  The main test. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_candidate_B"
+  },
+  {
+   "address": "0x07879C",
+   "kind": "function",
+   "name": "misfire_same_pattern_count",
+   "comment": "Every 4 windows: counts in [9FCC] how often the same cylinders were candidates in a row. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_same_pattern_count"
+  },
+  {
+   "address": "0x076032",
+   "kind": "function",
+   "name": "misfire_mark_cylinder",
+   "comment": "[98F4 + cylinder] := 1 with interrupts held off. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_mark_cylinder"
+  },
+  {
+   "address": "0xFFFF9FDF",
+   "kind": "ram",
+   "name": "misfire_tally_B",
+   "comment": "Misfires confirmed by test B. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_tally_B"
+  },
+  {
+   "address": "0xFFFF9FE0",
+   "kind": "ram",
+   "name": "misfire_tally_C",
+   "comment": "Misfires confirmed by test C. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_tally_C"
+  },
+  {
+   "address": "0xFFFF9FCC",
+   "kind": "ram",
+   "name": "misfire_same_pattern_repeats",
+   "comment": "Same candidate cylinders again, counted every 4 windows. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_same_pattern_repeats"
+  },
+  {
+   "address": "0xFFFFA16F",
+   "kind": "ram",
+   "name": "misfire_candidates_A",
+   "comment": "Bits: candidates of test A. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_candidates_A"
+  },
+  {
+   "address": "0xFFFFA186",
+   "kind": "ram",
+   "name": "misfire_candidates_B",
+   "comment": "Bits: candidates of test B. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_candidates_B"
+  },
+  {
+   "address": "0xFFFFA170",
+   "kind": "ram",
+   "name": "misfire_candidates_C",
+   "comment": "Bits: candidates of test C. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_candidates_C"
+  },
+  {
+   "address": "0xFFFF9FC8",
+   "kind": "ram",
+   "name": "misfire_passes_since_throttle_jump",
+   "comment": "Passes since the last throttle jump. (item 331)",
+   "trace": "disassembly/analysis/misfire_detection_trace.txt",
+   "item": 331,
+   "cluster": "misfire_detection",
+   "decoded_name": "misfire_passes_since_throttle_jump"
   }
  ]
 }

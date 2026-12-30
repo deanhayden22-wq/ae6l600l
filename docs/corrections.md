@@ -10742,3 +10742,17 @@ Trace: `disassembly/analysis/switch_codes_trace.txt`. Emulation: `scripts/trace/
 * **P081A and P0512** cannot be set on this ROM, because equipment bit `[69A9]` is 0.
 
 Named 23 functions and 8 cells (cluster `switch_codes`). No lever. Optional parked check: byte `0xFFFF65C0`, 1 in neutral and 0 in gear.
+
+---
+
+## 331. The misfire detector: 12 to 60 rpm slower than the neighbours counts, "rough" is 80 to 100 % of that — **ANSWERS plan row 137; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/misfire_detection_trace.txt`. Emulation: `scripts/trace/emu_misfire_detection.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Three tests per firing:** against the previous cylinder (`0x078446`), against the neighbours (`0x078692`, the main one), against one crank turn earlier (`0x078800`). Each needs the next windows to look normal again (`0x0789C0`, `0x078AC2`, `0x078DEC`).
+* **Smallest dip counted** (one invented sudden dip, neutral learned values): 25 rpm at idle, 12.5 to 17.5 rpm at light load between 1500 and 3000 rpm, 60 rpm at 3000 rpm and load 1.5, 50 rpm at 4000 rpm and load 2.0, 35 rpm at 6500 rpm.
+* **Rough pass:** a dip between 80 and 100 % of the limit (`0x0782B4`, counter byte `0xFFFF9FC9`).
+* **Smooth speed changes** up to 15 rpm per window are not counted, and a cylinder failing every cycle is counted on one counter only.
+* **Inferred:** the unit is rpm (from `[4330]`, item 143). Counting was forced on in the test. How close this engine runs to the limits needs a log: bytes `0xFFFF9FC9` (rough) and `0xFFFF9FD1`..`0xFFFF9FD4` (misfires).
+
+Named 13 functions and 7 cells (cluster `misfire_detection`). No lever.
