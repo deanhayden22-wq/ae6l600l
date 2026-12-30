@@ -10275,3 +10275,18 @@ Named 13 functions and 2 cells (cluster `task_lists`). Nothing here needs a log.
 Limits: sensors and the memory chip read as zero in that run. Named 1 function and 1 cell (cluster `start_list`). Nothing here needs a log. No lever.
 
 ---
+
+## 297. Ten small sensor and self-test functions: a steadier gear byte, a cold-crank flag, the P2101 monitor and helpers of P060A — **ANSWERS plan row 102; CORRECTS the label `cylinder_index` at `0xFFFF6812`; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/sensor_leftovers_trace.txt`; `scripts/trace/emu_sensor_leftovers.py` (9 checks PASS). Code and constants the same in stock, 20.19c and 20.19e.
+
+* **`[6812]` is the gear, not a cylinder number:** the estimate `[6811]` after it has stood 0.5 s with the neutral switch off. It picks the per-gear timing table, which is dead
+  (multiplier 0.0, item 128).
+* **P2101 (throttle motor circuit):** input `[65A1]` = 1 for 0.5 s while the motor drive is on sets kept `[2560]`. Not a tune matter.
+* **P060A after key-on:** three of its causes start fresh; the two tests that run during key-off keep their last result until they pass at a later key-off.
+* **`[65F7]` / `[4171]`:** cranking with coolant under -10 °C; read only by the crank signal decoder `0x0073F2`.
+* After a learned-value reset the three kept air pressures start at the pressure measured at that moment.
+
+Named 16 functions and 4 cells (cluster `sensor_leftovers`). Nothing here needs a log. No lever. Not established: what the crank decoder does differently in the cold case.
+
+---

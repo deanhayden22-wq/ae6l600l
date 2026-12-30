@@ -33227,6 +33227,206 @@
    "item": 296,
    "cluster": "start_list",
    "decoded_name": "startup_list_running"
+  },
+  {
+   "address": "0x021E22",
+   "kind": "function",
+   "name": "kept_pressures_reset",
+   "comment": "Learned-value reset: [2200] (unless [8E30] is set), [2208], [2210] := pressure now [4108]; [2218], [6580] follow. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "kept_pressures_reset"
+  },
+  {
+   "address": "0x0210DA",
+   "kind": "function",
+   "name": "pedal_recalc_32ms",
+   "comment": "Runs 0x0BB5C8, 0x0BB90C, 0x0BB9EA for pedal sensors 1 and 2, each with interrupts masked. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "pedal_recalc_32ms"
+  },
+  {
+   "address": "0x0211A6",
+   "kind": "function",
+   "name": "pedal_zeros_damaged",
+   "comment": "r0 = 1 when one of the seven kept pedal zero cells [21D4]..[21FE] fails its check, else 0. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "pedal_zeros_damaged"
+  },
+  {
+   "address": "0x022EB4",
+   "kind": "function",
+   "name": "cold_crank_flag_update",
+   "comment": "[65F7] and [4171] := 1 on cranking under -10 C with position known; 0 after 63 passes at or above 1000 rpm. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "cold_crank_flag_update"
+  },
+  {
+   "address": "0x024024",
+   "kind": "function",
+   "name": "gear_steady_update",
+   "comment": "[6812] := [6811] after it stood 31 passes unchanged with the neutral switch off. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "gear_steady_update"
+  },
+  {
+   "address": "0x029BB4",
+   "kind": "function",
+   "name": "p2101_kept_start",
+   "comment": "Key-on: [2560] := 0 after a complete key-off; [6ABC] := [2560]. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "p2101_kept_start"
+  },
+  {
+   "address": "0x029C2A",
+   "kind": "function",
+   "name": "p2101_monitor",
+   "comment": "Every 16 ms: checks the kept byte, then 0x029C5A (may test?) and 0x029CBA (count). (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "p2101_monitor"
+  },
+  {
+   "address": "0x029C5A",
+   "kind": "function",
+   "name": "p2101_test_enable",
+   "comment": "[6AB4] := 1 while the motor drive [8CAB] and servo [8D54] are on for 3 passes, except key-off counts 425..445. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "p2101_test_enable"
+  },
+  {
+   "address": "0x029CBA",
+   "kind": "function",
+   "name": "p2101_count",
+   "comment": "Input [65A1] = 1 for 32 passes: [2560] := 1. 0 for 125 passes: [6AB5] := 1. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "p2101_count"
+  },
+  {
+   "address": "0x029D68",
+   "kind": "function",
+   "name": "p060a_causes_key_on",
+   "comment": "After a complete key-off clears [2564], [256A], [256E], and [2570] when [2566] and [2568] are 0; working copies [6B17]..[6B1D]. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "p060a_causes_key_on"
+  },
+  {
+   "address": "0x029DD6",
+   "kind": "function",
+   "name": "p060a_causes_restore",
+   "comment": "Writes the seven kept bytes [2564]..[2570] again from the working copies. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "p060a_causes_restore"
+  },
+  {
+   "address": "0x029E26",
+   "kind": "function",
+   "name": "p060a_causes_damaged_masked",
+   "comment": "0x029E50 with interrupts masked. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "p060a_causes_damaged_masked"
+  },
+  {
+   "address": "0x029E50",
+   "kind": "function",
+   "name": "p060a_causes_damaged",
+   "comment": "r0 = 1 when one of the kept bytes [2564]..[2570] fails its check. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "p060a_causes_damaged"
+  },
+  {
+   "address": "0x02A000",
+   "kind": "function",
+   "name": "throttle_cutoff_test_window",
+   "comment": "[6AD4] := 1 at key-off counts 427..445 with no throttle fault and [65A2] = 1. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "throttle_cutoff_test_window"
+  },
+  {
+   "address": "0x02A04A",
+   "kind": "function",
+   "name": "throttle_cutoff_test_start",
+   "comment": "[6AD5] := 1 when the plate moved less than 2 units per pass for 5 passes in the window; [6AC0] := plate. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "throttle_cutoff_test_start"
+  },
+  {
+   "address": "0x02A63A",
+   "kind": "function",
+   "name": "second_chip_wrong_answers_count",
+   "comment": "Questions r4..r5: counts in [6B0A] those with [6AE4+i] >= r7 and in [6B0B] those with [6AF7+i] >= r6. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "second_chip_wrong_answers_count"
+  },
+  {
+   "address": "0xFFFF6812",
+   "kind": "ram",
+   "name": "gear_steady",
+   "comment": "Gear estimate [6811] after it stood 0.5 s; picks the per-gear timing record (dead). (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "gear_steady"
+  },
+  {
+   "address": "0xFFFF65F7",
+   "kind": "ram",
+   "name": "cold_crank_flag",
+   "comment": "1 while cranking under -10 C, until 2 s above 1000 rpm. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "cold_crank_flag"
+  },
+  {
+   "address": "0xFFFF2560",
+   "kind": "ram",
+   "name": "p2101_kept",
+   "comment": "Kept: 1 = throttle motor circuit fault, code P2101 (record 69). (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "p2101_kept"
+  },
+  {
+   "address": "0xFFFF6AB5",
+   "kind": "ram",
+   "name": "p2101_good",
+   "comment": "1 after 125 good passes: P2101 is reported good. (item 297)",
+   "trace": "disassembly/analysis/sensor_leftovers_trace.txt",
+   "item": 297,
+   "cluster": "sensor_leftovers",
+   "decoded_name": "p2101_good"
   }
  ]
 }
