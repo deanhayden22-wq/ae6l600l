@@ -28451,12 +28451,12 @@
   {
    "address": "0x021FE0",
    "kind": "function",
-   "name": "sai_pressure_rest",
-   "comment": "Kept [2200], [2208] := secondary-air pressure at rest, lagged, pump off. (item 239)",
-   "trace": "disassembly/analysis/front_afr_path_trace.txt",
-   "item": 239,
-   "cluster": "front_afr_path",
-   "decoded_name": "sai_pressure_rest"
+   "name": "air_pump_pressure_rise",
+   "comment": "Air-pump pressure minus the resting pressure, averaged over two passes, into [6574]; the resting values [2200]/[2208] are learned while the pump is off. (item 402)",
+   "trace": "disassembly/analysis/small_cells_trace.txt",
+   "item": 402,
+   "cluster": "small_cells",
+   "decoded_name": "air_pump_pressure_rise"
   },
   {
    "address": "0x022292",
@@ -57867,6 +57867,106 @@
    "item": 401,
    "cluster": "messages",
    "decoded_name": "event27_call_count"
+  },
+  {
+   "address": "0x037450",
+   "kind": "function",
+   "name": "vapour_flow_keyoff_copy",
+   "comment": "At key-off copies [3194] to [319C]; no reader of the copy found. (item 402)",
+   "trace": "disassembly/analysis/small_cells_trace.txt",
+   "item": 402,
+   "cluster": "small_cells",
+   "decoded_name": "vapour_flow_keyoff_copy"
+  },
+  {
+   "address": "0xFFFF6574",
+   "kind": "ram",
+   "name": "air_pump_rise_mmhg",
+   "comment": "Measured pressure rise of the secondary-air pump, mmHg (item 402)",
+   "trace": "disassembly/analysis/small_cells_trace.txt",
+   "item": 402,
+   "cluster": "small_cells",
+   "decoded_name": "air_pump_rise_mmhg"
+  },
+  {
+   "address": "0xFFFF8E49",
+   "kind": "ram",
+   "name": "cooled_25c_since_stop_b",
+   "comment": "1 when the coolant fell 25 C or more since the last stop (threshold f32 0x0D93DC) (item 402)",
+   "trace": "disassembly/analysis/small_cells_trace.txt",
+   "item": 402,
+   "cluster": "small_cells",
+   "decoded_name": "cooled_25c_since_stop_b"
+  },
+  {
+   "address": "0xFFFF3194",
+   "kind": "ram",
+   "name": "vapour_drawn_since_long_stop",
+   "comment": "Sum of the vapour valve flow; starts again at 0 after 720 s with the engine off (item 402)",
+   "trace": "disassembly/analysis/small_cells_trace.txt",
+   "item": 402,
+   "cluster": "small_cells",
+   "decoded_name": "vapour_drawn_since_long_stop"
+  },
+  {
+   "address": "0xFFFF319C",
+   "kind": "ram",
+   "name": "vapour_drawn_keyoff_copy",
+   "comment": "Key-off copy of [3194]; no reader found (item 402)",
+   "trace": "disassembly/analysis/small_cells_trace.txt",
+   "item": 402,
+   "cluster": "small_cells",
+   "decoded_name": "vapour_drawn_keyoff_copy"
+  },
+  {
+   "address": "0xFFFF822E",
+   "kind": "ram",
+   "name": "knock_probe_up_count",
+   "comment": "Counter of the unused knock probe; stays 0 (item 402)",
+   "trace": "disassembly/analysis/small_cells_trace.txt",
+   "item": 402,
+   "cluster": "small_cells",
+   "decoded_name": "knock_probe_up_count"
+  },
+  {
+   "address": "0xFFFF822F",
+   "kind": "ram",
+   "name": "knock_probe_down_count",
+   "comment": "Counter of the unused knock probe; stays 0 (item 402)",
+   "trace": "disassembly/analysis/small_cells_trace.txt",
+   "item": 402,
+   "cluster": "small_cells",
+   "decoded_name": "knock_probe_down_count"
+  },
+  {
+   "address": "0xFFFF8230",
+   "kind": "ram",
+   "name": "knock_probe_reset_count",
+   "comment": "Counter of the unused knock probe; stays 0 (item 402)",
+   "trace": "disassembly/analysis/small_cells_trace.txt",
+   "item": 402,
+   "cluster": "small_cells",
+   "decoded_name": "knock_probe_reset_count"
+  },
+  {
+   "address": "0xFFFF72A3",
+   "kind": "ram",
+   "name": "injection_angle_bench_switch",
+   "comment": "90 would fix the injection angle at [727C]; no writer found (item 402)",
+   "trace": "disassembly/analysis/small_cells_trace.txt",
+   "item": 402,
+   "cluster": "small_cells",
+   "decoded_name": "injection_angle_bench_switch"
+  },
+  {
+   "address": "0xFFFF727C",
+   "kind": "ram",
+   "name": "injection_angle_bench_value",
+   "comment": "Fixed injection angle for the bench switch [72A3]; no writer found (item 402)",
+   "trace": "disassembly/analysis/small_cells_trace.txt",
+   "item": 402,
+   "cluster": "small_cells",
+   "decoded_name": "injection_angle_bench_value"
   }
  ]
 }

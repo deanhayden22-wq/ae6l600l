@@ -11708,3 +11708,18 @@ Trace: `disassembly/analysis/messages_trace.txt`. Emulation: `scripts/trace/emu_
 * **After key-off with a finished save** the power goes off after at least 6 passes (about 0.2 s) of the 32 ms task.
 
 Named 10 functions and 2 cells (cluster `messages`). No lever.
+
+---
+
+## 402. Eleven small open cells: none changes fuel or timing on a warm engine — **ANSWERS plan row 212; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/small_cells_trace.txt`. Emulation: `scripts/trace/emu_small_cells.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e. Closes open points of items 150, 155, 157, 158, 201 and 229.
+
+* **`[72A1]` kind of start:** 2 = restart after a stall (it had run, key not switched off), 1 = it had run and the key was off, 0 = neither. The value 3 is never written, so item 201's "unless 3" never applies.
+* **`[72A3]` and `[727C]`:** a fixed injection angle for the bench, used when `[72A3]` = 90. No writer found, so it is off (a writer search is a lower bound). `[7284]` has no reader.
+* **`[6574]`** is the measured pressure rise of the air pump. **`[8E49]`** says the coolant fell 25 C or more since the last stop. **`[8E68]`** blocks the air pump. All three are cold-start air only.
+* **`[3194]`** is the vapour drawn in since the last stop of 12 minutes or longer. Only the fuel-tank leak test reads it.
+* **`[822E]`, `[822F]`, `[8230]`** count for the knock probe that is switched off (item 157) and stay 0.
+* `[7453]` was already answered (strict closed-loop readiness, `closed_loop_permission_trace.txt`).
+
+Named 2 functions and 9 cells (cluster `small_cells`). No lever.

@@ -10367,9 +10367,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00021F66L, "call_022210_then_0224DA",
             "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x022210 B=0x0224DA. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00021FE0L, "sai_pressure_rest",
-            "[DECODED] Kept [2200], [2208] := secondary-air pressure at rest, lagged, pump off. (item 239) "
-            + "Trace: front_afr_path_trace.txt (corrections item 239).");
+        count += labelComment(0x00021FE0L, "air_pump_pressure_rise",
+            "[DECODED] Air-pump pressure minus the resting pressure, averaged over two passes, into [6574]; "
+            + "the resting values [2200]/[2208] are learned while the pump is off. (item 402) Trace: "
+            + "small_cells_trace.txt (corrections item 402).");
         count += labelComment(0x00022292L, "sai_pressure_offsets",
             "[DECODED] Kept [2210], [2218] := pressure and voltage offsets of the secondary-air pressure "
             + "sensor. (item 239) Trace: front_afr_path_trace.txt (corrections item 239).");
@@ -12053,6 +12054,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0003740CL, "vapour_flow_sum_3194",
             "[DECODED] Adds [7A54] into the kept record [3194]. (item 229) Trace: "
             + "vapour_fuel_hot_enrichment_trace.txt (corrections item 229).");
+        count += labelComment(0x00037450L, "vapour_flow_keyoff_copy",
+            "[DECODED] At key-off copies [3194] to [319C]; no reader of the copy found. (item 402) Trace: "
+            + "small_cells_trace.txt (corrections item 402).");
         count += labelComment(0x00037492L, "vapour_flow_lag_gain_7A58",
             "[DECODED] [7A58] = 0.5 or 0.25. (item 229) Trace: vapour_fuel_hot_enrichment_trace.txt "
             + "(corrections item 229).");
@@ -12669,14 +12673,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0003E8DCL, "spark_mode_7E88",
             "[DECODED] [7E88]: 2 running, 1 cranking with spark, 0 cranking without spark (cold restart). "
             + "Counts [3200]. (item 227) Trace: cold_restart_no_spark_trace.txt (corrections item 227).");
-        count += labelComment(0x0003E9C8L, "no_spark_count_limit_7E74",
-            "[DECODED] Counts without spark by coolant: 4 at -25..-15, 3 at -15..-3, else 0. (item 227) "
-            + "Trace: cold_restart_no_spark_trace.txt (corrections item 227).");
         return count;
     }
 
     private int decodedLabels6() {
         int count = 0;
+        count += labelComment(0x0003E9C8L, "no_spark_count_limit_7E74",
+            "[DECODED] Counts without spark by coolant: 4 at -25..-15, 3 at -15..-3, else 0. (item 227) "
+            + "Trace: cold_restart_no_spark_trace.txt (corrections item 227).");
         count += labelComment(0x0003EA0CL, "last_start_ok_3202",
             "[DECODED] [3202] := 0 while cranking, 1 above idle target - 300 rpm. (item 227) Trace: "
             + "cold_restart_no_spark_trace.txt (corrections item 227).");
@@ -13760,14 +13764,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Shape class 40: u8[B] = u8[A]; r2 = s8[A] (sign-extended copy left in r2). Member "
             + "parameters: A=0xffff5f94 B=0xffff8c79. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
-        count += labelComment(0x00055A02L, "torque_cap_value_8C58",
-            "[DECODED] [8C58] := max(([5F60] - [5D90]) + table 0x0AE83C(error) + integral, 0). (item 221) "
-            + "Trace: torque_request_cap_trace.txt (corrections item 221).");
         return count;
     }
 
     private int decodedLabels7() {
         int count = 0;
+        count += labelComment(0x00055A02L, "torque_cap_value_8C58",
+            "[DECODED] [8C58] := max(([5F60] - [5D90]) + table 0x0AE83C(error) + integral, 0). (item 221) "
+            + "Trace: torque_request_cap_trace.txt (corrections item 221).");
         count += labelComment(0x00055A3CL, "torque_cap_base",
             "[DECODED] [8C5C] := [5F60] - [5D90]. (item 221) Trace: torque_request_cap_trace.txt (corrections "
             + "item 221).");
@@ -14755,15 +14759,15 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
             + "C=0.03199999779462814 (0x3D03126E @ 0x05E3C8). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E26EL, "ret_const_05E26E",
-            "[TRACED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
-            + "clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E3CC:-50 (C2480000). "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         return count;
     }
 
     private int decodedLabels8() {
         int count = 0;
+        count += labelComment(0x0005E26EL, "ret_const_05E26E",
+            "[TRACED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
+            + "clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E3CC:-50 (C2480000). "
+            + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005E282L, "ret_const_05E282",
             "[TRACED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
             + "clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E3CC:-50 (C2480000). "
@@ -15752,14 +15756,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0006BBECL, "maf_check_p0101",
             "[DECODED] Runs 0x06BC1A and 0x06BC5C with the key on, 0x06BDFE and 0x06BE98 in key-off state 2, "
             + "then 0x06BF6E. (item 271) Trace: maf_voltage_check_trace.txt (corrections item 271).");
-        count += labelComment(0x0006BC1AL, "maf_check_allowed",
-            "[DECODED] [9554] := 1 with no blocking code and coolant >= 70 C. (item 271) Trace: "
-            + "maf_voltage_check_trace.txt (corrections item 271).");
         return count;
     }
 
     private int decodedLabels9() {
         int count = 0;
+        count += labelComment(0x0006BC1AL, "maf_check_allowed",
+            "[DECODED] [9554] := 1 with no blocking code and coolant >= 70 C. (item 271) Trace: "
+            + "maf_voltage_check_trace.txt (corrections item 271).");
         count += labelComment(0x0006BC5CL, "maf_check_counters",
             "[DECODED] Loaded: meter < 1.50 V for 79 calls sets [9555]. Idle: >= 1.95 V (1.70 V with a stored "
             + "lean or rich code) for 79 calls sets [9557]. (item 271) Trace: maf_voltage_check_trace.txt "
@@ -16695,15 +16699,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00076032L, "misfire_mark_cylinder",
             "[DECODED] [98F4 + cylinder] := 1 with interrupts held off. (item 331) Trace: "
             + "misfire_detection_trace.txt (corrections item 331).");
-        count += labelComment(0x00076164L, "misfire_mon_start",
-            "[DECODED] Start-up: clears the crank speed history, signals, candidate bits and [A189] / [A18A]; "
-            + "limits := 8000 (never reached) until the first pass. (item 331) Trace: "
-            + "misfire_detection_trace.txt (corrections item 331).");
         return count;
     }
 
     private int decodedLabels10() {
         int count = 0;
+        count += labelComment(0x00076164L, "misfire_mon_start",
+            "[DECODED] Start-up: clears the crank speed history, signals, candidate bits and [A189] / [A18A]; "
+            + "limits := 8000 (never reached) until the first pass. (item 331) Trace: "
+            + "misfire_detection_trace.txt (corrections item 331).");
         count += labelComment(0x00076374L, "misfire_mon_channel_bit_from_mode",
             "[DECODED] Bit 0 of [A163] = old bit 0 of [A160]; bit 0 of [A160] = 0 when mode byte [A206] == 0, "
             + "1 when it is 2, unchanged otherwise. Trace: fn_077FA0_trace.txt (corrections item 125).");
@@ -17665,14 +17669,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00082260L, "rear_heater_line_restore",
             "[DECODED] Puts the copies back. (item 361) Trace: heater_check_kept_trace.txt (corrections item "
             + "361).");
-        count += labelComment(0x00082298L, "rear_heater_line_save",
-            "[DECODED] Stores the copies. (item 361) Trace: heater_check_kept_trace.txt (corrections item "
-            + "361).");
         return count;
     }
 
     private int decodedLabels11() {
         int count = 0;
+        count += labelComment(0x00082298L, "rear_heater_line_save",
+            "[DECODED] Stores the copies. (item 361) Trace: heater_check_kept_trace.txt (corrections item "
+            + "361).");
         count += labelComment(0x000822D0L, "chain3_0822DE_0823C4",
             "[TRACED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x0822DE "
             + "B=0x08232E C=0x0823C4. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
@@ -18591,14 +18595,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0008D5EEL, "p0111_allowed",
             "[DECODED] All P0111 conditions. (item 352) Trace: warm_up_codes_trace.txt (corrections item "
             + "352).");
-        count += labelComment(0x0008D6BEL, "p0111_report",
-            "[DECODED] Highest minus lowest intake air reading under 0.02 C sets P0111. (item 352) Trace: "
-            + "warm_up_codes_trace.txt (corrections item 352).");
         return count;
     }
 
     private int decodedLabels12() {
         int count = 0;
+        count += labelComment(0x0008D6BEL, "p0111_report",
+            "[DECODED] Highest minus lowest intake air reading under 0.02 C sets P0111. (item 352) Trace: "
+            + "warm_up_codes_trace.txt (corrections item 352).");
         count += labelComment(0x0008D6F4L, "p0111_min_max",
             "[DECODED] Lowest / highest intake air reading. (item 352) Trace: warm_up_codes_trace.txt "
             + "(corrections item 352).");
@@ -19543,15 +19547,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0009CCC2L, "scan_buffer_state_reset",
             "[DECODED] Resets both positions. (item 387) Trace: scan_tool_message_layer_trace.txt "
             + "(corrections item 387).");
-        count += labelComment(0x0009CCF8L, "ring_append_bytes",
-            "[DECODED] Appends count bytes to record 0xFFFFB454+608n at the write index (u16 +0); drops a "
-            + "byte when write index == mark; stores at record+6+zero-extended write index with no range check "
-            + "before the store; wraps at 601. Trace: stub_tables_trace.txt (corrections item 107).");
         return count;
     }
 
     private int decodedLabels13() {
         int count = 0;
+        count += labelComment(0x0009CCF8L, "ring_append_bytes",
+            "[DECODED] Appends count bytes to record 0xFFFFB454+608n at the write index (u16 +0); drops a "
+            + "byte when write index == mark; stores at record+6+zero-extended write index with no range check "
+            + "before the store; wraps at 601. Trace: stub_tables_trace.txt (corrections item 107).");
         count += labelComment(0x0009CD50L, "ring_read_bytes",
             "[DECODED] r4 = channel, r5 = destination, r6 = count. Copies count bytes from record "
             + "0xFFFFB454+608n at its read index (u16 +2), wrapping at 601; writes 0 when nothing is unread "
@@ -20494,14 +20498,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000BD514L, "request_intelligent_limit",
             "[DECODED] Limit [85C4] of the Intelligent candidate; 500 in every cell. (item 385) Trace: "
             + "torque_map_backwards_trace.txt (corrections item 385).");
-        count += labelComment(0x000BD68CL, "request_as_pedal_sport_map",
-            "[DECODED] [8584] := the Sport pedal map read backwards at the request [8574]. (item 385) Trace: "
-            + "torque_map_backwards_trace.txt (corrections item 385).");
         return count;
     }
 
     private int decodedLabels14() {
         int count = 0;
+        count += labelComment(0x000BD68CL, "request_as_pedal_sport_map",
+            "[DECODED] [8584] := the Sport pedal map read backwards at the request [8574]. (item 385) Trace: "
+            + "torque_map_backwards_trace.txt (corrections item 385).");
         count += labelComment(0x000BD7C0L, "idle_air_plate_8798",
             "[DECODED] Mode 0: A = 0x0AF1CC([87B0]); K = 0x0AF194([6898]); V = 0x0AF398(A,[679C]) * K; INV = "
             + "inverse lookup 0x0BDD9C(0x0AF398, V, [679C]); [8798] = clamp(max(INV,[8C14]), 0.1, 26.8). Modes "
@@ -21215,6 +21219,12 @@ public class ImportAE5L600L extends GhidraScript {
             + "window; stepped by 0.0005 in 0x0359A4 and stored through the clamp ROM 0x036000 (lo) .. 0x035FFC "
             + "(hi), zeroed in every flashed rev. Nothing ties it to a pressure. Trace: hole9_afl_trace.txt "
             + "(corrections item 107).");
+        count += labelComment(0xFFFF3194L, "vapour_drawn_since_long_stop",
+            "[TRACED] Sum of the vapour valve flow; starts again at 0 after 720 s with the engine off (item "
+            + "402) Trace: small_cells_trace.txt (corrections item 402).");
+        count += labelComment(0xFFFF319CL, "vapour_drawn_keyoff_copy",
+            "[TRACED] Key-off copy of [3194]; no reader found (item 402) Trace: small_cells_trace.txt "
+            + "(corrections item 402).");
         count += labelComment(0xFFFF31A4L, "iat_soak_31A4",
             "[TRACED] f32 kept-RAM IAT captured at a re-seed ([7AE2]==1); filter share 0 so it never follows "
             + "IAT. Only reader 0x037F00 (weight 0). Trace: iat_in_fuelling_trace.txt (corrections item 149).");
@@ -21472,6 +21482,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF4138L, "wg_pwm_fraction_q16",
             "[TRACED] s32 trunc(duty fraction * 65536) (0x005C2E at 005C40). Trace: boost_control_trace.txt "
             + "(corrections item 125).");
+        return count;
+    }
+
+    private int decodedLabels15() {
+        int count = 0;
         count += labelComment(0xFFFF413CL, "can_slot_test_failed",
             "[UNVERIFIED] 1 = a network slot failed the start-up test.  No reader found. (item 388) Trace: "
             + "lost_network_trace.txt (corrections item 388).");
@@ -21482,11 +21497,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF414DL, "knock_chip_cfg",
             "[TRACED] u8: knock-interface byte sent on 0x006BF0 slot 18: bit 0, gain code bits 2-4, range bit "
             + "5, select bits 6-7. (item 156) Trace: knock_acquisition_trace.txt (corrections item 156).");
-        return count;
-    }
-
-    private int decodedLabels15() {
-        int count = 0;
         count += labelComment(0xFFFF415CL, "pos_irq_absent_flag",
             "[TRACED] 1 at reset and after 0xFFFFF6E8 bit 0 is latched; 0 on each vector-178 interrupt taken "
             + "with [4172]==0. 'Engine stopped' is an inference (N1). Trace: flags_415C_36BE_trace.txt "
@@ -22342,6 +22352,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6570L, "air_pump_line_pressure",
             "[TRACED] f32 mmHg: copy of the secondary-air pressure [4108]. (item 275) Trace: "
             + "air_pump_checks_trace.txt (corrections item 275).");
+        count += labelComment(0xFFFF6574L, "air_pump_rise_mmhg",
+            "[TRACED] Measured pressure rise of the secondary-air pump, mmHg (item 402) Trace: "
+            + "small_cells_trace.txt (corrections item 402).");
         count += labelComment(0xFFFF6598L, "supply_volts_4034",
             "[TRACED] Float volts = lagged converter word [4034] * 20 / 65536. SSM getter index 0xFB reads it "
             + "/ 0.08, which the RomRaider logger definition names Throttle Motor Voltage. The servo scales its "
@@ -22400,6 +22413,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Bit 3 of byte [4482] clear, held 750 passes each way. SSM 0x64 bit 0. Name of the "
             + "switch from the scan-tool answer bit (public FreeSSM table), not from ROM text. Trace: "
             + "switch_status_block_trace.txt (corrections item 216).");
+        return count;
+    }
+
+    private int decodedLabels16() {
+        int count = 0;
         count += labelComment(0xFFFF65C4L, "ac_switch",
             "[TRACED] Bit 4 of byte [4482]. SSM 0x62 bit 1. Name of the switch from the scan-tool answer bit "
             + "(public FreeSSM table), not from ROM text. Trace: switch_status_block_trace.txt (corrections "
@@ -22416,11 +22434,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Blower level not 0, received frame 0x620 byte 0. SSM 0x64 bit 4. Name of the switch "
             + "from the scan-tool answer bit (public FreeSSM table), not from ROM text. Trace: "
             + "switch_status_block_trace.txt (corrections item 216).");
-        return count;
-    }
-
-    private int decodedLabels16() {
-        int count = 0;
         count += labelComment(0xFFFF65C8L, "rear_defogger_rx",
             "[TRACED] Received frame 0x514 byte 3 bit 0. SSM 0x64 bit 5. Name of the switch from the "
             + "scan-tool answer bit (public FreeSSM table), not from ROM text. Trace: "
@@ -22721,6 +22734,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7278L, "injection_angle_term_7278",
             "[TRACED] f32 blended angle term (180 as shipped; both tables 180) added into [7280] by 0x02F22A. "
             + "Trace: cam_position_fuel_branch_trace.txt (corrections item 150).");
+        count += labelComment(0xFFFF727CL, "injection_angle_bench_value",
+            "[TRACED] Fixed injection angle for the bench switch [72A3]; no writer found (item 402) Trace: "
+            + "small_cells_trace.txt (corrections item 402).");
         count += labelComment(0xFFFF7280L, "injection_angle_7280",
             "[TRACED] f32 = [72B0]+[72AC]+[7278] = 180 shipped; 0x03D50E arms each injector channel at "
             + "180+[7280] crank degrees after start. Trace: cam_position_fuel_branch_trace.txt (corrections "
@@ -22734,6 +22750,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF72A1L, "start_kind",
             "[TRACED] u8: 0 first start, 1 key cycled after a run, 2 stalled and cranked again. Picks the "
             + "cranking fuel table. (item 230) Trace: cranking_fuel_trace.txt (corrections item 230).");
+        count += labelComment(0xFFFF72A3L, "injection_angle_bench_switch",
+            "[TRACED] 90 would fix the injection angle at [727C]; no writer found (item 402) Trace: "
+            + "small_cells_trace.txt (corrections item 402).");
         count += labelComment(0xFFFF72ACL, "injection_angle_ect_term_72AC",
             "[TRACED] f32 0x0AC2BC(coolant) = 0.0, by 0x02F2C2 and 0x02F85E. Trace: "
             + "cam_position_fuel_branch_trace.txt (corrections item 150).");
@@ -23369,6 +23388,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7F01L, "chain2_window_counter",
             "[TRACED] u8, 0x03F368: 0 while byte [5BE3]==1; 10 (byte 0x0D2974) on the first call with "
             + "[5BE3]!=1 after a 1; then counts down. Trace: timing_sum_trace.txt (corrections item 125).");
+        return count;
+    }
+
+    private int decodedLabels17() {
+        int count = 0;
         count += labelComment(0xFFFF7F03L, "prev_5BE3",
             "[TRACED] u8, 0x03F368 stores this call's byte [5BE3] for the next call (03F3F6). Trace: "
             + "timing_sum_trace.txt (corrections item 125).");
@@ -23390,11 +23414,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32, written by 0x04004A: [679C], or lagged [804C] under the [8075]/[7F60] gate; "
             + "+8-axis input of the base maps and of the knock-advance records. Trace: timing_sum_trace.txt "
             + "(corrections item 125).");
-        return count;
-    }
-
-    private int decodedLabels17() {
-        int count = 0;
         count += labelComment(0xFFFF7F60L, "calls_since_8075_bit1_rose",
             "[TRACED] u16, writer 0x04029A; compared with word 0x0D29D4 (88) in 0x04004A. NOT a cruise ratio. "
             + "Trace: timing_sum_trace.txt (corrections item 125).");
@@ -23670,6 +23689,15 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: probe mode 0/95/98/10 from 0x044E04; 0 on every call as shipped (0x0D299B = 0). "
             + "FBKC 0x04438C and 0x0448F4 branch only on 10. (item 157) Trace: knock_task_leftovers_trace.txt "
             + "(corrections item 157).");
+        count += labelComment(0xFFFF822EL, "knock_probe_up_count",
+            "[TRACED] Counter of the unused knock probe; stays 0 (item 402) Trace: small_cells_trace.txt "
+            + "(corrections item 402).");
+        count += labelComment(0xFFFF822FL, "knock_probe_down_count",
+            "[TRACED] Counter of the unused knock probe; stays 0 (item 402) Trace: small_cells_trace.txt "
+            + "(corrections item 402).");
+        count += labelComment(0xFFFF8230L, "knock_probe_reset_count",
+            "[TRACED] Counter of the unused knock probe; stays 0 (item 402) Trace: small_cells_trace.txt "
+            + "(corrections item 402).");
         count += labelComment(0xFFFF8232L, "knock_probe_ramp_gate",
             "[TRACED] u8: [822C] threshold for the [821C] ramp, 0x0D29A3/0x0D29A4 = 255 in mode 10/98. (item "
             + "157) Trace: knock_task_leftovers_trace.txt (corrections item 157).");
@@ -24166,6 +24194,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8E46L, "sai_pump_on",
             "[TRACED] byte: 1 = secondary-air pump on, up to 23 s after a cold start (strong inference). Not "
             + "fuel mode flags. (item 238) Trace: secondary_air_pump_trace.txt (corrections item 238).");
+        count += labelComment(0xFFFF8E49L, "cooled_25c_since_stop_b",
+            "[TRACED] 1 when the coolant fell 25 C or more since the last stop (threshold f32 0x0D93DC) (item "
+            + "402) Trace: small_cells_trace.txt (corrections item 402).");
         count += labelComment(0xFFFF8E65L, "request_inhibit_8E65",
             "[TRACED] Written only by 0x05A066 (0x05A17E); r5 of 0x05A498 needs it 0. Trace: "
             + "special_exit_gate_trace.txt (corrections item 111).");
@@ -24297,6 +24328,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9117L, "cruise_maf_ok_9117",
             "[TRACED] Byte hysteresis: MAF < 45 g/s sets, >= 50 clears. Trace: "
             + "cruise_map_switch_gates_trace.txt (corrections item 151).");
+        return count;
+    }
+
+    private int decodedLabels18() {
+        int count = 0;
         count += labelComment(0xFFFF9128L, "cam_duty_window_latched",
             "[TRACED] u8: 1 = duty outside 18 .. 56 % for 438 passes; target 0 and valve pulses for 92 "
             + "passes, then cleared by 0x0616E4. No DTC. Trace: avcs_monitors_trace.txt (corrections item 140).");
@@ -24327,11 +24363,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF91B0L, "cam_angle_raw_ch1_f32",
             "[TRACED] f32 deg, raw cam angle. Writer 0x0618A8. Trace: avcs_monitors_trace.txt (corrections "
             + "item 140).");
-        return count;
-    }
-
-    private int decodedLabels18() {
-        int count = 0;
         count += labelComment(0xFFFF91C4L, "cam_duty_ch0_f32",
             "[TRACED] f32 % = hold + error term + kick, before the current gain. Writer 0x061FEA. Latch "
             + "window 18 .. 56 (0x061652). Trace: avcs_monitors_trace.txt (corrections item 140).");
@@ -25278,6 +25309,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA822L, "rear_trim_code_ready",
             "[UNVERIFIED] byte: 1 = P2096 / P2097 may be judged. (item 363) Trace: rear_trim_codes_trace.txt "
             + "(corrections item 363).");
+        return count;
+    }
+
+    private int decodedLabels19() {
+        int count = 0;
         count += labelComment(0xFFFFA848L, "clutch_interlock_fault",
             "[TRACED] u8 1 = chip reports a fault on the interlock output. (item 330) Trace: "
             + "switch_codes_trace.txt (corrections item 330).");
@@ -25306,11 +25342,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA884L, "tumble_motor_codes_on",
             "[TRACED] u8: 1 = motor line codes allowed. (item 348) Trace: intake_flap_codes_trace.txt "
             + "(corrections item 348).");
-        return count;
-    }
-
-    private int decodedLabels19() {
-        int count = 0;
         count += labelComment(0xFFFFA888L, "tumble_position_codes_on",
             "[TRACED] u8: 1 = position codes allowed. (item 348) Trace: intake_flap_codes_trace.txt "
             + "(corrections item 348).");
