@@ -9718,3 +9718,17 @@ Named 2 functions and 2 cells (cluster `throttle_stop_moves`). Nothing here need
 * The tune has P0037 and P0038 switched off, so a broken heater wire stores no code. No effect on fuel, timing or boost.
 
 Named 3 functions and 2 cells (cluster `rear_sensor_heater`). Nothing here needs a log.
+
+---
+
+## 257. `[637C]` is the fuel level in litres; only monitors read it, and under 9.6 litres some fault checks stop — **ANSWERS plan row 62; settles the open points on `[637C]` in items 208 and 237; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/fuel_level_trace.txt`; `scripts/trace/emu_fuel_level.py` (4 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x01FA9C` turns a sender resistance `[5EC0]` into litres through table `0x0AF450` (0 ohm = 65, 50 ohm = 34, 95 ohm = 0.7). Fuel is a strong
+  inference. The resistance is received from another control unit.
+* `[637C]` is a 12.3 s average; `[219C]` keeps it at key-off.
+* Fourteen functions read it, all monitors. Under 9.6 litres the lean code P0171 is held back and `[AE0B]` is 0.
+* **A nearly empty tank changes no fuelling, and "no codes" from such a drive proves little.**
+
+Named 4 functions and 3 cells (cluster `fuel_level`). Optional log: f32 `0xFFFF637C`.

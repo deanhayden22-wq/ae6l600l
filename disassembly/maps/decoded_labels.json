@@ -29837,6 +29837,76 @@
    "item": 256,
    "cluster": "rear_sensor_heater",
    "decoded_name": "rear_o2_heater_load_ok"
+  },
+  {
+   "address": "0x01FA80",
+   "kind": "function",
+   "name": "fuel_level_kept_damaged",
+   "comment": "r0 = 1 when the kept fuel level [219C] fails its check. (item 257)",
+   "trace": "disassembly/analysis/fuel_level_trace.txt",
+   "item": 257,
+   "cluster": "fuel_level",
+   "decoded_name": "fuel_level_kept_damaged"
+  },
+  {
+   "address": "0x01FA9C",
+   "kind": "function",
+   "name": "fuel_level_litres",
+   "comment": "[6374] := fuel level in litres from resistance [5EC0] through table 0x0AF450. (item 257)",
+   "trace": "disassembly/analysis/fuel_level_trace.txt",
+   "item": 257,
+   "cluster": "fuel_level",
+   "decoded_name": "fuel_level_litres"
+  },
+  {
+   "address": "0x01FAFC",
+   "kind": "function",
+   "name": "fuel_level_average",
+   "comment": "[637C] := average of 64 samples 192 ms apart; [6380] := slow copy; at key-off kept in [219C]. (item 257)",
+   "trace": "disassembly/analysis/fuel_level_trace.txt",
+   "item": 257,
+   "cluster": "fuel_level",
+   "decoded_name": "fuel_level_average"
+  },
+  {
+   "address": "0x01FBFA",
+   "kind": "function",
+   "name": "fuel_level_average_reset",
+   "comment": "Averages := present level, counters := 0. (item 257)",
+   "trace": "disassembly/analysis/fuel_level_trace.txt",
+   "item": 257,
+   "cluster": "fuel_level",
+   "decoded_name": "fuel_level_average_reset"
+  },
+  {
+   "address": "0xFFFF6374",
+   "kind": "ram",
+   "name": "fuel_level_now",
+   "comment": "f32: fuel level in litres, lightly smoothed. (item 257)",
+   "trace": "disassembly/analysis/fuel_level_trace.txt",
+   "item": 257,
+   "cluster": "fuel_level",
+   "decoded_name": "fuel_level_now"
+  },
+  {
+   "address": "0xFFFF637C",
+   "kind": "ram",
+   "name": "fuel_level_avg",
+   "comment": "f32: fuel level in litres, 12 s average; read by monitors only. (item 257)",
+   "trace": "disassembly/analysis/fuel_level_trace.txt",
+   "item": 257,
+   "cluster": "fuel_level",
+   "decoded_name": "fuel_level_avg"
+  },
+  {
+   "address": "0xFFFF5EC0",
+   "kind": "ram",
+   "name": "fuel_sender_ohms",
+   "comment": "f32: fuel sender resistance, received from another control unit (inferred). (item 257)",
+   "trace": "disassembly/analysis/fuel_level_trace.txt",
+   "item": 257,
+   "cluster": "fuel_level",
+   "decoded_name": "fuel_sender_ohms"
   }
  ]
 }
