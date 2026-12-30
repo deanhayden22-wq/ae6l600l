@@ -5953,12 +5953,12 @@
   {
    "address": "0x02F550",
    "kind": "function",
-   "name": "set_7288",
-   "comment": "[7288] = AC338([6350]) (flat 1.0) and [726E]=1 if byte [65C1]==1; otherwise [7288] = 1.0 and [726E] = 0.",
-   "trace": "disassembly/analysis/ffb_cl_side_trace.txt",
-   "item": 114,
-   "cluster": "ffb_cl_side",
-   "decoded_name": "set_7288"
+   "name": "test_connector_fuel_flag",
+   "comment": "[726E] := 1 when the test connector [65C1] is joined. (item 244)",
+   "trace": "disassembly/analysis/kept_memory_checks_trace.txt",
+   "item": 244,
+   "cluster": "kept_memory",
+   "decoded_name": "test_connector_fuel_flag"
   },
   {
    "address": "0x02F974",
@@ -8463,12 +8463,12 @@
   {
    "address": "0x045F0A",
    "kind": "function",
-   "name": "zero_rec_3234",
-   "comment": "Shape class 31: tail-call F = 0x0BDBCC with r4 = A (a RAM address) and fr4 = 0.0. By the 0x0BDBCC contract Member parameters: A=0xffff3234 F=0xbdbcc. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "zero_rec_3234"
+   "name": "iam_set_zero",
+   "comment": "IAM := 0.0; called while [726E] = 1. (item 244)",
+   "trace": "disassembly/analysis/kept_memory_checks_trace.txt",
+   "item": 244,
+   "cluster": "kept_memory",
+   "decoded_name": "iam_set_zero"
   },
   {
    "address": "0x0469C6",
@@ -28877,6 +28877,66 @@
    "item": 243,
    "cluster": "knock_wipe",
    "decoded_name": "iam_learning_now"
+  },
+  {
+   "address": "0x04793C",
+   "kind": "function",
+   "name": "kept_memory_check_all",
+   "comment": "Key-on: 25 checks of the kept memory (about 1,570 records). Any mismatch: [5B8D] := 1 = cold start, all learned values lost. Not a CAN interrupt. (item 244)",
+   "trace": "disassembly/analysis/kept_memory_checks_trace.txt",
+   "item": 244,
+   "cluster": "kept_memory",
+   "decoded_name": "kept_memory_check_all"
+  },
+  {
+   "address": "0x02EDE4",
+   "kind": "function",
+   "name": "kept_check_fuel_group",
+   "comment": "r0 = 1 if any kept fuel record is damaged. (item 244)",
+   "trace": "disassembly/analysis/kept_memory_checks_trace.txt",
+   "item": 244,
+   "cluster": "kept_memory",
+   "decoded_name": "kept_check_fuel_group"
+  },
+  {
+   "address": "0x02EEAE",
+   "kind": "function",
+   "name": "kept_check_words_3158",
+   "comment": "r0 = 1 if a kept word from [3158] is damaged. (item 244)",
+   "trace": "disassembly/analysis/kept_memory_checks_trace.txt",
+   "item": 244,
+   "cluster": "kept_memory",
+   "decoded_name": "kept_check_words_3158"
+  },
+  {
+   "address": "0x03E868",
+   "kind": "function",
+   "name": "kept_check_ignition_group",
+   "comment": "r0 = 1 if any idle-balance, IAM or FLKC record is damaged. (item 244)",
+   "trace": "disassembly/analysis/kept_memory_checks_trace.txt",
+   "item": 244,
+   "cluster": "kept_memory",
+   "decoded_name": "kept_check_ignition_group"
+  },
+  {
+   "address": "0xFFFF726E",
+   "kind": "ram",
+   "name": "test_connector_joined_flag",
+   "comment": "byte: 1 = test-mode connector joined; holds IAM at 0 and boost duty at 0. (item 244)",
+   "trace": "disassembly/analysis/kept_memory_checks_trace.txt",
+   "item": 244,
+   "cluster": "kept_memory",
+   "decoded_name": "test_connector_joined_flag"
+  },
+  {
+   "address": "0xFFFF8233",
+   "kind": "ram",
+   "name": "fbkc_active_or_blocked",
+   "comment": "byte: 1 = FBKC acting or blocked; IAM learning waits. (item 244)",
+   "trace": "disassembly/analysis/kept_memory_checks_trace.txt",
+   "item": 244,
+   "cluster": "kept_memory",
+   "decoded_name": "fbkc_active_or_blocked"
   }
  ]
 }

@@ -9529,3 +9529,17 @@ Named 7 functions and 2 cells (cluster `gearbox_cut`). Nothing here needs a log.
 * `[8068]` is always 1.0; `0x0458A0` / `0x046104` only check the kept records at key-on; `0x046A4A` is the learned table's rpm / load window.
 
 Worth a log: byte `0xFFFF3244` and f32 `0xFFFF323C` beside FLKC and IAM. Named 10 functions and 2 cells (cluster `knock_wipe`).
+
+---
+
+## 244. One damaged kept value makes the ECU forget everything it has learned at key-on; the joined test connector holds IAM at 0 — **ANSWERS plan row 49, item 243's open road and N10 of item 116's trace; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/kept_memory_checks_trace.txt`; `scripts/trace/emu_kept_memory_checks.py` (5 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **Key-on check `0x04793C`:** 25 checks compare at least 1,571 kept values with their stored complements. One mismatch anywhere gives a cold start, and
+  fuel trims, IAM, FLKC, idle air and the pedal and throttle zeros all go back to their start values. Learned values that vanish together point to
+  lost memory (weak battery while cranking), not to a repaired fault.
+* **Test connector `[65C1]` joined:** `[726E]` = 1, and `0x04438C` holds IAM at 0.0 and arms the FLKC wipe of item 243. Do not drive with it joined.
+* **`[8233]`** = 1 while FBKC is acting or blocked; IAM learning waits for 0.
+
+Named 6 functions and 2 cells (cluster `kept_memory`). Nothing here needs a log.
