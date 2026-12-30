@@ -31557,6 +31557,96 @@
    "item": 278,
    "cluster": "fault_fallbacks_in_tune",
    "decoded_name": "sai_pressure_sensor_high_p2433"
+  },
+  {
+   "address": "0x067460",
+   "kind": "function",
+   "name": "front_o2_kept_clear",
+   "comment": "Clears the front sensor results; the three counters only when byte [A59C] = 0. (item 279)",
+   "trace": "disassembly/analysis/front_sensor_memory_trace.txt",
+   "item": 279,
+   "cluster": "front_sensor_memory",
+   "decoded_name": "front_o2_kept_clear"
+  },
+  {
+   "address": "0x067234",
+   "kind": "function",
+   "name": "front_o2_kept_check",
+   "comment": "1 when any of the 36 values differs from its copy. (item 279)",
+   "trace": "disassembly/analysis/front_sensor_memory_trace.txt",
+   "item": 279,
+   "cluster": "front_sensor_memory",
+   "decoded_name": "front_o2_kept_check"
+  },
+  {
+   "address": "0x067534",
+   "kind": "function",
+   "name": "front_o2_twins_check",
+   "comment": "1 when any of the 33 twins differs from its copy. (item 279)",
+   "trace": "disassembly/analysis/front_sensor_memory_trace.txt",
+   "item": 279,
+   "cluster": "front_sensor_memory",
+   "decoded_name": "front_o2_twins_check"
+  },
+  {
+   "address": "0x0677B8",
+   "kind": "function",
+   "name": "front_o2_restore_from_twins",
+   "comment": "Copies the 33 twins back to the values. (item 279)",
+   "trace": "disassembly/analysis/front_sensor_memory_trace.txt",
+   "item": 279,
+   "cluster": "front_sensor_memory",
+   "decoded_name": "front_o2_restore_from_twins"
+  },
+  {
+   "address": "0x0678D6",
+   "kind": "function",
+   "name": "front_o2_save_to_twins",
+   "comment": "Copies the 33 values to their twins. (item 279)",
+   "trace": "disassembly/analysis/front_sensor_memory_trace.txt",
+   "item": 279,
+   "cluster": "front_sensor_memory",
+   "decoded_name": "front_o2_save_to_twins"
+  },
+  {
+   "address": "0x06B258",
+   "kind": "function",
+   "name": "front_o2_results_reset",
+   "comment": "All 11 results to 0 and \"not done\". (item 279)",
+   "trace": "disassembly/analysis/front_sensor_memory_trace.txt",
+   "item": 279,
+   "cluster": "front_sensor_memory",
+   "decoded_name": "front_o2_results_reset"
+  },
+  {
+   "address": "0x06AFD4",
+   "kind": "function",
+   "name": "front_o2_test_counts",
+   "comment": "Counts finished tests [238C] and driving chances [2390] (inferred). (item 279)",
+   "trace": "disassembly/analysis/front_sensor_memory_trace.txt",
+   "item": 279,
+   "cluster": "front_sensor_memory",
+   "decoded_name": "front_o2_test_counts"
+  },
+  {
+   "address": "0x06B17A",
+   "kind": "function",
+   "name": "front_o2_test_ratio",
+   "comment": "[2394] = [238C] / [2390] (scaled), 0xFFFF when the second is 0. (item 279)",
+   "trace": "disassembly/analysis/front_sensor_memory_trace.txt",
+   "item": 279,
+   "cluster": "front_sensor_memory",
+   "decoded_name": "front_o2_test_ratio"
+  },
+  {
+   "address": "0x06B1D8",
+   "kind": "function",
+   "name": "front_o2_counts_halve",
+   "comment": "Halves both counts when either is 0xFFFF. (item 279)",
+   "trace": "disassembly/analysis/front_sensor_memory_trace.txt",
+   "item": 279,
+   "cluster": "front_sensor_memory",
+   "decoded_name": "front_o2_counts_halve"
   }
  ]
 }

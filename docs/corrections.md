@@ -10016,3 +10016,16 @@ Named 2 functions (cluster `monitor_memory_check`). Nothing here needs a log.
   boost while the fault is there.
 
 Named 4 functions (cluster `fault_fallbacks_in_tune`). Nothing here needs a new log.
+
+---
+
+## 279. The kept block `0xFFFF238C`..`2473` is the last front oxygen sensor test, value by value; a scan tool can probably read the sensor's delay in milliseconds — **ANSWERS plan row 84; adds to items 260 and 277; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/front_sensor_memory_trace.txt`; `scripts/trace/emu_front_sensor_memory.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* 11 results with their limits, written by `0x06A61C`, plus a "not done" mark for each. No running sums. Item 277's guess about the owner was right.
+* **"Clear codes" erases the results; the three counters `[238C]`, `[2390]`, `[2394]` (tests done, chances, ratio; inferred) stay.** A full memory loss clears all.
+* The ROM lists them under the standard monitor and test numbers of scan-tool service $06 (inferred; reply code not read, not tried on the car).
+  **Monitor 01, test DF = sensor delay in ms (the shorter of the two directions), limit 424.** The same number is u16 `0xFFFF2438`. A rising value over months = an ageing sensor.
+
+Named 9 functions (cluster `front_sensor_memory`). Optional parked read after a cruise: u16 `0xFFFF2438`, byte `0xFFFF2470` (0 = done).

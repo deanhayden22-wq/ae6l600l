@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 04:44",
+ "generated": "2026-12-30 04:48",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 253
+  "disassembly_corpus_files": 254
  },
  "taxonomy": [
   {
@@ -33520,7 +33520,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/monitor_inhibit_list_trace.txt, disassembly/analysis/timing_monitor_group_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/front_sensor_memory_trace.txt, disassembly/analysis/monitor_inhibit_list_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33798,7 +33798,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_helpers_raw.txt ..."
+     "detail": "10 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_helpers_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -53674,6 +53674,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1, int32 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/front_sensor_memory_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -53687,6 +53691,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/front_sensor_memory_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -53700,6 +53708,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/front_sensor_memory_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96189,7 +96201,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/front_sensor_memory_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96245,7 +96257,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/monitor_inhibit_list_trace.txt, disassembly/analysis/timing_monitor_group_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/front_sensor_memory_trace.txt, disassembly/analysis/monitor_inhibit_list_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
