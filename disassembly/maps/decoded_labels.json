@@ -27937,6 +27937,146 @@
    "item": 234,
    "cluster": "purge_permission",
    "decoded_name": "start_stumble_latch"
+  },
+  {
+   "address": "0x0550EE",
+   "kind": "function",
+   "name": "idle_air_average_learn",
+   "comment": "Every 2 s of permitted warm idle over 60 s after the start: kept [3464] moves 0.002 of the difference toward [8A14] + [8BD8]; count [346C] + 1. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "idle_air_average_learn"
+  },
+  {
+   "address": "0x0552CE",
+   "kind": "function",
+   "name": "speed_warmth_term",
+   "comment": "Every 2 s: [8BDC] (0..170) rises over 19 km/h, falls when slower; [8BD8] := -0.2..0.2 from it. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "speed_warmth_term"
+  },
+  {
+   "address": "0x053124",
+   "kind": "function",
+   "name": "idle_air_target_offset",
+   "comment": "[8A54] := -1..1 by idle target [8964] - [8924], plate closed. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "idle_air_target_offset"
+  },
+  {
+   "address": "0x0531C4",
+   "kind": "function",
+   "name": "idle_air_ac",
+   "comment": "[8A5C] := 1.1 while byte [5BE3] = 1, else 0. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "idle_air_ac"
+  },
+  {
+   "address": "0x053248",
+   "kind": "function",
+   "name": "steering_air_request",
+   "comment": "[8A74] := 1 with the power-steering switch on, coolant 40 or more, under 1500 rpm; 0 when it goes off. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "steering_air_request"
+  },
+  {
+   "address": "0x05336A",
+   "kind": "function",
+   "name": "idle_air_steering",
+   "comment": "[8A60] := 0.8 with [8A74] = 1, 1.8 after 6 passes under 500 rpm. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "idle_air_steering"
+  },
+  {
+   "address": "0x053546",
+   "kind": "function",
+   "name": "idle_air_steering_sum",
+   "comment": "[8A68] := max([8A60], [8A64]) + [8A6C]. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "idle_air_steering_sum"
+  },
+  {
+   "address": "0x0536BC",
+   "kind": "function",
+   "name": "idle_air_in_gear_at",
+   "comment": "[8A8C] := air for an automatic in gear; 0 with [65C5] = 1 (this car). (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "idle_air_in_gear_at"
+  },
+  {
+   "address": "0x0539C8",
+   "kind": "function",
+   "name": "idle_air_electric_load",
+   "comment": "[8AC4] := min(lights + blower + defogger + fans, 0.6) + [8ADC]. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "idle_air_electric_load"
+  },
+  {
+   "address": "0x053A76",
+   "kind": "function",
+   "name": "idle_air_8E46",
+   "comment": "[8ADC] := 0.5 at 0..40 C while byte [8E46] = 1. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "idle_air_8E46"
+  },
+  {
+   "address": "0x053AF8",
+   "kind": "function",
+   "name": "idle_air_fans",
+   "comment": "[8AC0] := 0.06 or 0.3 by [8E0A] and [8E0B] at 4 km/h or less, plate closed. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "idle_air_fans"
+  },
+  {
+   "address": "0xFFFF3464",
+   "kind": "ram",
+   "name": "idle_air_average",
+   "comment": "guarded float (kept RAM): slow average of the learned idle air; read at key-off by 0x055062. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "idle_air_average"
+  },
+  {
+   "address": "0xFFFF8A8C",
+   "kind": "ram",
+   "name": "idle_air_in_gear_at_cell",
+   "comment": "f32: 0 on this car (manual). (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "idle_air_in_gear_at_cell"
+  },
+  {
+   "address": "0xFFFF8A84",
+   "kind": "ram",
+   "name": "at_rpm_slip_cell",
+   "comment": "f32: 0 with [65C5] = 1. (item 235)",
+   "trace": "disassembly/analysis/idle_load_air_trace.txt",
+   "item": 235,
+   "cluster": "idle_load_air",
+   "decoded_name": "at_rpm_slip_cell"
   }
  ]
 }

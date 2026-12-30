@@ -9401,3 +9401,18 @@ the coil requests. Not established: what sets the test gate `[82B4]`.
   neutral. It holds until the engine stops and switches idle timing and after-start fuel to other tables. A guard against poor fuel (inferred).
 
 Named 14 functions and 5 cells (cluster `purge_permission`). Not established: `[682C]` (a fuel level is likely).
+
+---
+
+## 235. The idle air learns only at a standstill, never while driving; the load air (air conditioning, steering, lights) is decoded and also lifts the throttle floor while driving — **ANSWERS plan row 40; CLOSES item 212 point 1 on `[8A20]`; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/idle_load_air_trace.txt`; `scripts/trace/emu_idle_load_air.py` (10 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **Permit `[8A20]`:** speed within 1 km/h, accelerator released, coolant 70 C or more, loads steady for 1 s.
+* **Minimum idle air `[345C]`:** steps +0.07 or -0.04 at key-off, only after 202 s or more of warm steady idle (count `[346C]` over 100). The average
+  it judges is kept `[3464]`.
+* **Load air `[8A50]`:** air conditioning 1.1 (inferred from its pressure switch), power steering 0.8, lights 0.17, blower 0.18, rear defogger 0.25,
+  fans up to 0.3 (electric loads capped at 0.6). It is in the off-idle floor too, so these loads open the throttle slightly more at light pedal.
+* The in-gear air `[8A8C]` is for automatics and is 0 on this car.
+
+Named 11 functions and 3 cells (cluster `idle_load_air`). Not established: `[8E46]`, `[8E0A]` / `[8E0B]` (radiator fans likely).
