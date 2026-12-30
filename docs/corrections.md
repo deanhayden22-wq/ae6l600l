@@ -10527,3 +10527,17 @@ Trace: `disassembly/analysis/air_pump_kept_results_trace.txt`. Emulation: `scrip
 * **Cam rest angles `[24E8]`..`[24F0]`:** damaged pairs go back to "not learned".
 
 Named 22 functions and 2 cells (cluster `air_pump_kept_results`). No tune effect, no log needed.
+
+---
+
+## 315. P0335 needs 3 s of cranking without a crank pulse; P0336 counts 30 pulses per revolution and only below 3000 rpm — **ANSWERS plan row 120; RETIRES the "MAF diag" labels at `0x06F0B8`..`0x06F29E`; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/crank_and_valve_line_tests_trace.txt`. Emulation: `scripts/trace/emu_crank_and_valve_line_tests.py` (9 checks, all PASS). Same code in stock, 20.19c and 20.19e.
+
+* **P0335 (`0x06EFE4`):** starter asked for, 8 V or more, no pulse for 3 s. A flat battery does not store it.
+* **P0336 (`0x007D26`, `0x06F0B8`):** `[41D0]` = 1 for exactly 30 pulses in a revolution, 2 otherwise; wrong revolutions in a row store the code; one good one starts again. Not judged at 3000 rpm or more, so a crank signal that breaks up only at high rpm leaves no P0336.
+* **P0413, P0414, P0416, P0417, P0451:** off in 20.19c/e, on in stock.
+* **`0x0281DC`:** 0 in normal driving, 1 or 2 while a scan tool runs a test.
+* No tune table can trip any of these.
+
+Named 30 functions and 8 cells (cluster `crank_and_valve_line_tests`). No log needed.

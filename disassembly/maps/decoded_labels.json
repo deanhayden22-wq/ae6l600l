@@ -12299,52 +12299,52 @@
   {
    "address": "0x06F5B4",
    "kind": "function",
-   "name": "thunk_to_06F5C2",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x06F5C2. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_06F5C2"
+   "name": "tank_pressure_steady_jump",
+   "comment": "To 0x06F5C2. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "tank_pressure_steady_jump"
   },
   {
    "address": "0x06F5B8",
    "kind": "function",
-   "name": "call_06F6B4_then_06F6E2",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x06F6B4 B=0x06F6E2. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_06F6B4_then_06F6E2"
+   "name": "tank_pressure_jump_task",
+   "comment": "512 ms: 0x06F6B4 and 0x06F6E2. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "tank_pressure_jump_task"
   },
   {
    "address": "0x06F844",
    "kind": "function",
-   "name": "set4_96F5_0",
-   "comment": "Shape class 35: u8[A] = u8[A+D1] = u8[A+D2] = u8[A+D3] = V; r0 = V. V = 0 except 0x026634 (V = 1). Member parameters: V=0 A=0xffff96f5 D1=+1 D2=+11 D3=+12. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "set4_96F5_0"
+   "name": "p0451_results_clear",
+   "comment": "Clears the P0451 results. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "p0451_results_clear"
   },
   {
    "address": "0x06F8B2",
    "kind": "function",
-   "name": "thunk_to_06F968",
-   "comment": "Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: T=0x06F968. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "thunk_to_06F968"
+   "name": "key_on_pressure_jump",
+   "comment": "To 0x06F968. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "key_on_pressure_jump"
   },
   {
    "address": "0x06F8B6",
    "kind": "function",
-   "name": "chain3_06F8C4_06FBAA",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x06F8C4 B=0x06FA10 C=0x06FBAA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_06F8C4_06FBAA"
+   "name": "p0451_task",
+   "comment": "Gate, compare, result. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "p0451_task"
   },
   {
    "address": "0x06FC04",
@@ -37277,6 +37277,336 @@
    "item": 314,
    "cluster": "air_pump_kept_results",
    "decoded_name": "purge_line_status"
+  },
+  {
+   "address": "0x007CDC",
+   "kind": "function",
+   "name": "crank_pulse_seen_take",
+   "comment": "Returns [41D3] and clears it. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_pulse_seen_take"
+  },
+  {
+   "address": "0x007D02",
+   "kind": "function",
+   "name": "crank_pulse_check_reset",
+   "comment": "[41D0], [41D1], [41D3] := 0. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_pulse_check_reset"
+  },
+  {
+   "address": "0x007D12",
+   "kind": "function",
+   "name": "crank_pulse_check_stop",
+   "comment": "[41D0], [41D1] := 0 when called with 0. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_pulse_check_stop"
+  },
+  {
+   "address": "0x007D26",
+   "kind": "function",
+   "name": "crank_pulse_count_check",
+   "comment": "[41D0] := 1 for 30 pulses in a revolution, 2 for any other number. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_pulse_count_check"
+  },
+  {
+   "address": "0x06EFE4",
+   "kind": "function",
+   "name": "crank_no_signal_p0335",
+   "comment": "P0335 after 3 s of starter request without a pulse, 8 V or more. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_no_signal_p0335"
+  },
+  {
+   "address": "0x06F0B8",
+   "kind": "function",
+   "name": "crank_count_p0336_task",
+   "comment": "Conditions, then P0336. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_count_p0336_task"
+  },
+  {
+   "address": "0x06F0C2",
+   "kind": "function",
+   "name": "crank_count_step_flag",
+   "comment": "[96A5] := 1 when called with 1. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_count_step_flag"
+  },
+  {
+   "address": "0x06F0CE",
+   "kind": "function",
+   "name": "crank_count_allowed",
+   "comment": "[96A4]: 8 V or more and under 3000 rpm. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_count_allowed"
+  },
+  {
+   "address": "0x06F114",
+   "kind": "function",
+   "name": "crank_count_p0336",
+   "comment": "P0336 after wrong revolutions in a row. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_count_p0336"
+  },
+  {
+   "address": "0x06F1AC",
+   "kind": "function",
+   "name": "scan_test_state",
+   "comment": "[96A8] test mode engine off, [96A9] engine running. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "scan_test_state"
+  },
+  {
+   "address": "0x0281DC",
+   "kind": "function",
+   "name": "scan_test_state_get",
+   "comment": "Returns 1, 2 or 0 from [96A8] / [96A9]. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "scan_test_state_get"
+  },
+  {
+   "address": "0x06F260",
+   "kind": "function",
+   "name": "air_valve_lines_task",
+   "comment": "P0413 / P0416 then P0414 / P0417, 128 ms. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "air_valve_lines_task"
+  },
+  {
+   "address": "0x06F26A",
+   "kind": "function",
+   "name": "air_valve_lines_low",
+   "comment": "Loads both lines for the low check. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "air_valve_lines_low"
+  },
+  {
+   "address": "0x06F29E",
+   "kind": "function",
+   "name": "air_valve_line_low_judge",
+   "comment": "P0413 / P0416: line low with status 2 or 3, 21 passes. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "air_valve_line_low_judge"
+  },
+  {
+   "address": "0x06F322",
+   "kind": "function",
+   "name": "air_valve_lines_high",
+   "comment": "Loads both lines for the high check. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "air_valve_lines_high"
+  },
+  {
+   "address": "0x06F356",
+   "kind": "function",
+   "name": "air_valve_line_high_judge",
+   "comment": "P0414 / P0417: line high with status 1, 21 passes. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "air_valve_line_high_judge"
+  },
+  {
+   "address": "0x06F40C",
+   "kind": "function",
+   "name": "key_off_save_steps",
+   "comment": "Posts events 5 and 6 around the key-off saves. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "key_off_save_steps"
+  },
+  {
+   "address": "0x06F480",
+   "kind": "function",
+   "name": "chip_saves_result",
+   "comment": "[96B0] a save failed, [96B1] all worked. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "chip_saves_result"
+  },
+  {
+   "address": "0x06F532",
+   "kind": "function",
+   "name": "tank_pressure_jump_start",
+   "comment": "P1449 start values. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "tank_pressure_jump_start"
+  },
+  {
+   "address": "0x06F56A",
+   "kind": "function",
+   "name": "tank_pressure_jump_default",
+   "comment": "[24F4], [24F6] := 0. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "tank_pressure_jump_default"
+  },
+  {
+   "address": "0x06F584",
+   "kind": "function",
+   "name": "tank_pressure_jump_bad",
+   "comment": "1 when a kept pair is damaged. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "tank_pressure_jump_bad"
+  },
+  {
+   "address": "0x06F852",
+   "kind": "function",
+   "name": "key_on_pressure_default",
+   "comment": "[24F8], [2500], [2502] := 0. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "key_on_pressure_default"
+  },
+  {
+   "address": "0x06F874",
+   "kind": "function",
+   "name": "key_on_pressure_bad",
+   "comment": "1 when a kept value is damaged. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "key_on_pressure_bad"
+  },
+  {
+   "address": "0x06F8C4",
+   "kind": "function",
+   "name": "p0451_allowed",
+   "comment": "[96F4]: gate of the tank pressure compare. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "p0451_allowed"
+  },
+  {
+   "address": "0x06F968",
+   "kind": "function",
+   "name": "key_on_pressure_mean",
+   "comment": "[96F0] := mean of 20 readings of [42FC]. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "key_on_pressure_mean"
+  },
+  {
+   "address": "0xFFFF41D0",
+   "kind": "ram",
+   "name": "crank_pulse_count_state",
+   "comment": "1 = 30 pulses in the last revolution, 2 = another number, 0 = not known. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_pulse_count_state"
+  },
+  {
+   "address": "0xFFFF41D2",
+   "kind": "ram",
+   "name": "crank_pulse_count",
+   "comment": "Pulses in this revolution. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_pulse_count"
+  },
+  {
+   "address": "0xFFFF41D3",
+   "kind": "ram",
+   "name": "crank_pulse_seen",
+   "comment": "1 after a crank pulse. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_pulse_seen"
+  },
+  {
+   "address": "0xFFFF96A4",
+   "kind": "ram",
+   "name": "crank_count_test_on",
+   "comment": "P0336 may be judged. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "crank_count_test_on"
+  },
+  {
+   "address": "0xFFFF96A8",
+   "kind": "ram",
+   "name": "scan_test_engine_off",
+   "comment": "See 0x06F1AC. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "scan_test_engine_off"
+  },
+  {
+   "address": "0xFFFF96A9",
+   "kind": "ram",
+   "name": "scan_test_engine_on",
+   "comment": "See 0x06F1AC. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "scan_test_engine_on"
+  },
+  {
+   "address": "0xFFFF96AC",
+   "kind": "ram",
+   "name": "air_valve_1_low_passes",
+   "comment": "P0413 count. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "air_valve_1_low_passes"
+  },
+  {
+   "address": "0xFFFF96AE",
+   "kind": "ram",
+   "name": "air_valve_2_low_passes",
+   "comment": "P0416 count. (item 315)",
+   "trace": "disassembly/analysis/crank_and_valve_line_tests_trace.txt",
+   "item": 315,
+   "cluster": "crank_and_valve_line_tests",
+   "decoded_name": "air_valve_2_low_passes"
   }
  ]
 }

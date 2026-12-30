@@ -228,6 +228,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00006BC4L, "io_write_word_atomic");
         n += drop(0x00006BF0L, "io_write_2word_atomic");
         n += drop(0x00007034L, "task10_avcs_solenoid_output");
+        n += drop(0x00007D12L, "stubpool_target_52");
+        n += drop(0x00007D26L, "Sensor_Scaling");
         n += drop(0x000082B6L, "cyl_timing_normalizer");
         n += drop(0x000082DEL, "percyl_pulse_emit");
         n += drop(0x00008528L, "stubpool_target_14");
@@ -270,6 +272,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00024EE8L, "fn_24EE8_map_rationality_monitor");
         n += drop(0x0002528AL, "battery_iat_factors_68F0");
         n += drop(0x000278D2L, "check_maf_valid");
+        n += drop(0x000281DCL, "check_diag_mode_active");
         n += drop(0x000297A0L, "diag_check_P0031");
         n += drop(0x000297A0L, "diag_flag_reader_cluster_start");
         n += drop(0x000297B0L, "diag_check_P0032");
@@ -514,6 +517,18 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00066DECL, "task56_evap_sub_disabled_B");
         n += drop(0x00066EBCL, "task56_evap_sub_disabled_C");
         n += drop(0x0006E224L, "setpair_24E4_0");
+        n += drop(0x0006F0B8L, "task58_maf_diag");
+        n += drop(0x0006F0CEL, "maf_diag_precondition");
+        n += drop(0x0006F0CEL, "task58_maf_diag_part1");
+        n += drop(0x0006F114L, "maf_diag_maturation");
+        n += drop(0x0006F114L, "task58_maf_diag_part2");
+        n += drop(0x0006F1ACL, "maf_diag_extended");
+        n += drop(0x0006F260L, "task58_maf_diag_part3");
+        n += drop(0x0006F5B4L, "thunk_to_06F5C2");
+        n += drop(0x0006F5B8L, "call_06F6B4_then_06F6E2");
+        n += drop(0x0006F844L, "set4_96F5_0");
+        n += drop(0x0006F8B2L, "thunk_to_06F968");
+        n += drop(0x0006F8B6L, "chain3_06F8C4_06FBAA");
         n += drop(0x000717ECL, "eeprom_write_state_machine");
         n += drop(0x00071AFAL, "sensor_conditional_calc");
         n += drop(0x000724C8L, "sensor_data_acq_b");
@@ -588,6 +603,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF40C8L, "cam_angle_sensor");
         n += drop(0xFFFF4138L, "baro_correction_factor");
         n += drop(0xFFFF4144L, "ect_output_fmac");
+        n += drop(0xFFFF41D0L, "monitoring_state");
         n += drop(0xFFFF41F0L, "percyl_timing_array");
         n += drop(0xFFFF447AL, "maf_prescale_counter");
         n += drop(0xFFFF447CL, "atu_timer_period");
@@ -851,6 +867,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF94B3L, "gbr_evap_94B3");
         n += drop(0xFFFF95FCL, "gbr_learn_95FC");
         n += drop(0xFFFF967AL, "gbr_learn_967A");
+        n += drop(0xFFFF96A4L, "maf_diag_state");
+        n += drop(0xFFFF96A8L, "maf_diag_extended");
+        n += drop(0xFFFF96ACL, "maf_hw_fault_A");
+        n += drop(0xFFFF96AEL, "maf_hw_fault_B");
         n += drop(0xFFFF9704L, "gbr_learn_9704");
         n += drop(0xFFFF970EL, "learning_flag_table_base");
         n += drop(0xFFFF971BL, "learning_flag_slot15");
@@ -875,7 +895,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 811 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 831 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
