@@ -11628,3 +11628,17 @@ Trace: `disassembly/analysis/small_results_trace.txt`. Emulation: `scripts/trace
 * **Snapshot `[AF71]`..`[AFB5]`:** the live scan-tool values listed in item 371.
 
 Named 4 functions and 3 cells (cluster `small_results`). Nothing here needs a log. Not known: what an app shows on the car.
+
+---
+
+## 396. Throttle and checksum faults are forgotten at the next start only if the last key-off finished; one damaged kept value of any code test counts as lost memory — **ANSWERS plan rows 205 and 206; EXTENDS items 277 and 389; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/key_on_checks_trace.txt`. Emulation: `scripts/trace/emu_key_on_checks.py` (7 checks, all PASS).
+
+* **Ten fault bytes** (P2119, P2109, P2135, both throttle sensors, P060B, P0605 and the call count fault) go back to 0 at start-up when the last key-off ran to its end. After a power cut with the key on they stay, and the throttle fault mode with them.
+* **In practice:** a throttle fault mode that survives a restart is first tried with key off, wait until the ECU is off, key on. A real fault comes back.
+* **The 18 checks** only answer good or damaged. One damaged value makes the start-up reset everything learned (item 277).
+* **While running** five of the bytes are written again from a working copy when damaged.
+* **P0230** needs 2.5 s with the pump on, from 3 minutes after the start. **P0113 / P0112:** 0.58 s at 4.71 V or more / under 0.39 V.
+
+Named 64 functions (cluster `key_on_checks`). No lever. Nothing here needs a log. Inferred: that the pin read for P0230 is the pump relay line.

@@ -581,6 +581,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0006F844L, "set4_96F5_0");
         n += drop(0x0006F8B2L, "thunk_to_06F968");
         n += drop(0x0006F8B6L, "chain3_06F8C4_06FBAA");
+        n += drop(0x0007120CL, "call_0582AC_tail_071624_if0");
         n += drop(0x00071268L, "eeprom_adapt_validate");
         n += drop(0x000712CCL, "eeprom_cycle_trigger");
         n += drop(0x000717ECL, "eeprom_write_state_machine");
@@ -610,14 +611,17 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0007BF3CL, "egr_sub_a_maturation");
         n += drop(0x0007C242L, "egr_sub_b_completion");
         n += drop(0x0007C280L, "egr_output_handler");
+        n += drop(0x0007D144L, "call_0582AC_tail_07D2C4_if0");
         n += drop(0x0007D554L, "o2_diag_init");
         n += drop(0x0007D620L, "o2_catalyst_diag_coordinator");
         n += drop(0x0007E014L, "o2_eeprom_adapt_store");
         n += drop(0x00081E14L, "percyl_interp_pipeline");
         n += drop(0x00082A9CL, "percyl_pack_workspace_A");
         n += drop(0x00082B40L, "call_0833A4_then_08340C");
+        n += drop(0x0008396EL, "percyl_pack_sub_A");
         n += drop(0x000839F8L, "percyl_pack_workspace_B");
         n += drop(0x00083AB8L, "chain3_083B6C_083DF0");
+        n += drop(0x00084326L, "percyl_pack_sub_B");
         n += drop(0x000843ACL, "percyl_state_capture");
         n += drop(0x00084A28L, "percyl_engine_status_gate");
         n += drop(0x00084D82L, "set2_A527_0");
@@ -630,6 +634,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000900B4L, "task55_mps_diag");
         n += drop(0x00090156L, "mps_shift_register_update");
         n += drop(0x00090930L, "chain4_09111A_090AFC");
+        n += drop(0x00096534L, "call_0582AC_tail_096640_if0");
         n += drop(0x00098686L, "dtc_status_check");
         n += drop(0x0009CFEEL, "dtc_scan_loop");
         n += drop(0x0009D052L, "dtc_counter_update");
@@ -1055,7 +1060,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB024L, "gbr_stk_B024");
         n += drop(0xFFFFB6C8L, "stack_workspace_var");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 991 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 996 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

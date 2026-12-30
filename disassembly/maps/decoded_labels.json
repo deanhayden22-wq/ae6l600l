@@ -12609,12 +12609,12 @@
   {
    "address": "0x07120C",
    "kind": "function",
-   "name": "call_0582AC_tail_071624_if0",
-   "comment": "Shape class 42: r = F(); if (r & 0xFF) == 0: tail-call G (r0 = r at G); else return r unchanged. Member parameters: F=0x582ac G=0x71624. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_0582AC_tail_071624_if0"
+   "name": "p0461_ratio_start",
+   "comment": "Start-up: 0x071624 in normal mode only. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p0461_ratio_start"
   },
   {
    "address": "0x0712C2",
@@ -13069,12 +13069,12 @@
   {
    "address": "0x07D144",
    "kind": "function",
-   "name": "call_0582AC_tail_07D2C4_if0",
-   "comment": "Shape class 42: r = F(); if (r & 0xFF) == 0: tail-call G (r0 = r at G); else return r unchanged. Member parameters: F=0x582ac G=0x7d2c4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_0582AC_tail_07D2C4_if0"
+   "name": "cold_start_ratio_start",
+   "comment": "Start-up: 0x07D2C4 in normal mode only. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "cold_start_ratio_start"
   },
   {
    "address": "0x07D1CC",
@@ -14299,12 +14299,12 @@
   {
    "address": "0x096534",
    "kind": "function",
-   "name": "call_0582AC_tail_096640_if0",
-   "comment": "Shape class 42: r = F(); if (r & 0xFF) == 0: tail-call G (r0 = r at G); else return r unchanged. Member parameters: F=0x582ac G=0x96640. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_0582AC_tail_096640_if0"
+   "name": "leak_ratio_start",
+   "comment": "Start-up: 0x096640 in normal mode only. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "leak_ratio_start"
   },
   {
    "address": "0x0965BC",
@@ -55797,6 +55797,616 @@
    "item": 395,
    "cluster": "small_results",
    "decoded_name": "selftest_request_cap"
+  },
+  {
+   "address": "0x070558",
+   "kind": "function",
+   "name": "p2119_start_up",
+   "comment": "[2508] := 0 when the last key-off finished; [6AB1] := -1. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p2119_start_up"
+  },
+  {
+   "address": "0x070578",
+   "kind": "function",
+   "name": "p2119_lost_memory",
+   "comment": "[2508] := 0, [6AB1] := -1. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p2119_lost_memory"
+  },
+  {
+   "address": "0x07058E",
+   "kind": "function",
+   "name": "p2119_kept_bad",
+   "comment": "1 when [2508] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p2119_kept_bad"
+  },
+  {
+   "address": "0x071744",
+   "kind": "function",
+   "name": "call_count_fault_clear",
+   "comment": "[2540] := 0. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "call_count_fault_clear"
+  },
+  {
+   "address": "0x07175A",
+   "kind": "function",
+   "name": "call_count_fault_bad",
+   "comment": "1 when [2540] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "call_count_fault_bad"
+  },
+  {
+   "address": "0x071788",
+   "kind": "function",
+   "name": "call_count_fault_start_up",
+   "comment": "[2540] := 0 after a finished key-off; working copy [979C]. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "call_count_fault_start_up"
+  },
+  {
+   "address": "0x0718C8",
+   "kind": "function",
+   "name": "fuel_pump_relay_p0230",
+   "comment": "P0230: 79 bad passes of 32 ms with the pump on, battery >= 8 V, fuel level >= 10, 180 s after cranking. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "fuel_pump_relay_p0230"
+  },
+  {
+   "address": "0x075866",
+   "kind": "function",
+   "name": "misfire_calls_8ms",
+   "comment": "Six misfire monitor calls, 8 ms. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "misfire_calls_8ms"
+  },
+  {
+   "address": "0x07588A",
+   "kind": "function",
+   "name": "misfire_calls_32ms",
+   "comment": "Four misfire monitor calls, 32 ms. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "misfire_calls_32ms"
+  },
+  {
+   "address": "0x0758A4",
+   "kind": "function",
+   "name": "misfire_calls_64ms",
+   "comment": "Four misfire monitor calls, 64 ms. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "misfire_calls_64ms"
+  },
+  {
+   "address": "0x07C5D6",
+   "kind": "function",
+   "name": "interpolate_floor_0",
+   "comment": "Straight line between two points; not extended below the first; result at least 0 on the falling side. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "interpolate_floor_0"
+  },
+  {
+   "address": "0x07C912",
+   "kind": "function",
+   "name": "misfire_cell_clear_bit",
+   "comment": "Clears bit r4 of misfire cell r5 (below 78) at [2C9C]. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "misfire_cell_clear_bit"
+  },
+  {
+   "address": "0x07CDCE",
+   "kind": "function",
+   "name": "coil_code_counts_start",
+   "comment": "Fills [A22D]..[A230] from [97FA]..[97FD] where they are 0 or -1. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "coil_code_counts_start"
+  },
+  {
+   "address": "0x07D15C",
+   "kind": "function",
+   "name": "cold_start_ratio_defaults",
+   "comment": "[2E00], [2E04] defaults. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "cold_start_ratio_defaults"
+  },
+  {
+   "address": "0x07D180",
+   "kind": "function",
+   "name": "cold_start_ratio_bad",
+   "comment": "1 when [2E00] or [2E04] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "cold_start_ratio_bad"
+  },
+  {
+   "address": "0x07D2C4",
+   "kind": "function",
+   "name": "cold_start_ratio_A240",
+   "comment": "[A240] := tests / drives in 1/8192; 65535 when no drive yet. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "cold_start_ratio_A240"
+  },
+  {
+   "address": "0x07D312",
+   "kind": "function",
+   "name": "cold_start_ratio_halve",
+   "comment": "Halves both counts when one reaches 65535. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "cold_start_ratio_halve"
+  },
+  {
+   "address": "0x07D3B8",
+   "kind": "function",
+   "name": "p219a_kept_clear",
+   "comment": "After \"clear codes\": three kept values to 0, 0, -40. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p219a_kept_clear"
+  },
+  {
+   "address": "0x07D464",
+   "kind": "function",
+   "name": "p219a_kept_bad",
+   "comment": "1 when one of the P219A kept values is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p219a_kept_bad"
+  },
+  {
+   "address": "0x07EEEC",
+   "kind": "function",
+   "name": "cpu_test_defaults",
+   "comment": "[2E28] defaults. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "cpu_test_defaults"
+  },
+  {
+   "address": "0x07EF0C",
+   "kind": "function",
+   "name": "cpu_test_kept_bad",
+   "comment": "1 when [2E28] or [2E2A] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "cpu_test_kept_bad"
+  },
+  {
+   "address": "0x07EFC6",
+   "kind": "function",
+   "name": "cpu_test_kept_repair",
+   "comment": "Running: a damaged [2E28] is written again from [6C3C], otherwise copied to it. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "cpu_test_kept_repair"
+  },
+  {
+   "address": "0x07F680",
+   "kind": "function",
+   "name": "p2109_start_up",
+   "comment": "[2E2C] := 0 after a finished key-off. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p2109_start_up"
+  },
+  {
+   "address": "0x07F6AA",
+   "kind": "function",
+   "name": "p2109_kept_bad",
+   "comment": "1 when [2E2C] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p2109_kept_bad"
+  },
+  {
+   "address": "0x07F6D8",
+   "kind": "function",
+   "name": "p2109_task",
+   "comment": "8 ms: repairs [2E2C] from [A370], then the closed throttle check. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p2109_task"
+  },
+  {
+   "address": "0x07F8F8",
+   "kind": "function",
+   "name": "all_tests_flags_defaults",
+   "comment": "[2E30].. defaults. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "all_tests_flags_defaults"
+  },
+  {
+   "address": "0x07F91C",
+   "kind": "function",
+   "name": "all_tests_flags_bad",
+   "comment": "1 when one of [2E30]..[2E34] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "all_tests_flags_bad"
+  },
+  {
+   "address": "0x07FAE4",
+   "kind": "function",
+   "name": "p2119_duty_start_up",
+   "comment": "[2E38] := 0 after a finished key-off. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p2119_duty_start_up"
+  },
+  {
+   "address": "0x07FB0E",
+   "kind": "function",
+   "name": "p2119_duty_kept_bad",
+   "comment": "1 when [2E38] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p2119_duty_kept_bad"
+  },
+  {
+   "address": "0x07FCCA",
+   "kind": "function",
+   "name": "throttle_supply_kept_bad",
+   "comment": "1 when [2E3C] or [2E3E] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "throttle_supply_kept_bad"
+  },
+  {
+   "address": "0x082820",
+   "kind": "function",
+   "name": "open_spring_kept_bad",
+   "comment": "1 when [2EB8] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "open_spring_kept_bad"
+  },
+  {
+   "address": "0x08284E",
+   "kind": "function",
+   "name": "open_spring_task",
+   "comment": "8 ms: repairs [2EB8] from [A44C], then the opening spring test. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "open_spring_task"
+  },
+  {
+   "address": "0x08396E",
+   "kind": "function",
+   "name": "rear_falling_kept_defaults",
+   "comment": "[2EBC].. defaults. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "rear_falling_kept_defaults"
+  },
+  {
+   "address": "0x084326",
+   "kind": "function",
+   "name": "rear_rising_kept_defaults",
+   "comment": "[2EC8].. defaults. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "rear_rising_kept_defaults"
+  },
+  {
+   "address": "0x084DF0",
+   "kind": "function",
+   "name": "p1400_kept_defaults",
+   "comment": "[2EEC]..[2EF2] defaults. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p1400_kept_defaults"
+  },
+  {
+   "address": "0x084E20",
+   "kind": "function",
+   "name": "p1400_kept_bad",
+   "comment": "1 when one of [2EEC]..[2EF2] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p1400_kept_bad"
+  },
+  {
+   "address": "0x087C0E",
+   "kind": "function",
+   "name": "rom_sum_kept_repair",
+   "comment": "Running: repairs [2F44], [2F46] from [A5B6], [A5B7]. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "rom_sum_kept_repair"
+  },
+  {
+   "address": "0x087C76",
+   "kind": "function",
+   "name": "rom_sum_whole_start_up",
+   "comment": "[2F44] := 0 after a finished key-off. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "rom_sum_whole_start_up"
+  },
+  {
+   "address": "0x087D08",
+   "kind": "function",
+   "name": "rom_sum_region_start_up",
+   "comment": "[2F46] := 0 after a finished key-off. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "rom_sum_region_start_up"
+  },
+  {
+   "address": "0x087F1C",
+   "kind": "function",
+   "name": "return_spring_kept_bad",
+   "comment": "1 when [2F48] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "return_spring_kept_bad"
+  },
+  {
+   "address": "0x087F4A",
+   "kind": "function",
+   "name": "return_spring_task",
+   "comment": "8 ms: repairs [2F48] from [A5E0], then the return spring test. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "return_spring_task"
+  },
+  {
+   "address": "0x088168",
+   "kind": "function",
+   "name": "air_pump_counts_bad",
+   "comment": "1 when one of [2F4C]..[2F60] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "air_pump_counts_bad"
+  },
+  {
+   "address": "0x0884A4",
+   "kind": "function",
+   "name": "air_pump_counts_defaults",
+   "comment": "[2F4C].. defaults. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "air_pump_counts_defaults"
+  },
+  {
+   "address": "0x08C2C4",
+   "kind": "function",
+   "name": "kept_3060_bad",
+   "comment": "1 when one of [3060]..[307A] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "kept_3060_bad"
+  },
+  {
+   "address": "0x08C374",
+   "kind": "function",
+   "name": "kept_3060_defaults",
+   "comment": "[3060].. defaults. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "kept_3060_defaults"
+  },
+  {
+   "address": "0x08C3D0",
+   "kind": "function",
+   "name": "kept_3060_clear",
+   "comment": "[3060], [3068], [3070] after \"clear codes\". (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "kept_3060_clear"
+  },
+  {
+   "address": "0x08D912",
+   "kind": "function",
+   "name": "intake_air_high_p0113",
+   "comment": "P0113: 9 passes of 64 ms at 4.71 V or more. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "intake_air_high_p0113"
+  },
+  {
+   "address": "0x08D982",
+   "kind": "function",
+   "name": "intake_air_low_p0112",
+   "comment": "P0112: 9 passes of 64 ms under 0.39 V. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "intake_air_low_p0112"
+  },
+  {
+   "address": "0x08EFC8",
+   "kind": "function",
+   "name": "p2135_start_up",
+   "comment": "[30B0] := 0 after a finished key-off. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p2135_start_up"
+  },
+  {
+   "address": "0x08EFF2",
+   "kind": "function",
+   "name": "p2135_kept_bad",
+   "comment": "1 when [30B0] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p2135_kept_bad"
+  },
+  {
+   "address": "0x08F2AC",
+   "kind": "function",
+   "name": "throttle_main_kept_defaults",
+   "comment": "[30B4], [30B6] defaults. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "throttle_main_kept_defaults"
+  },
+  {
+   "address": "0x08F2C6",
+   "kind": "function",
+   "name": "throttle_main_kept_bad",
+   "comment": "1 when [30B4] or [30B6] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "throttle_main_kept_bad"
+  },
+  {
+   "address": "0x08F304",
+   "kind": "function",
+   "name": "throttle_main_start_up",
+   "comment": "[30B4], [30B6] := 0 after a finished key-off. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "throttle_main_start_up"
+  },
+  {
+   "address": "0x08F534",
+   "kind": "function",
+   "name": "throttle_sub_kept_defaults",
+   "comment": "[30B8], [30BA] defaults. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "throttle_sub_kept_defaults"
+  },
+  {
+   "address": "0x08F54E",
+   "kind": "function",
+   "name": "throttle_sub_kept_bad",
+   "comment": "1 when [30B8] or [30BA] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "throttle_sub_kept_bad"
+  },
+  {
+   "address": "0x08F58C",
+   "kind": "function",
+   "name": "throttle_sub_start_up",
+   "comment": "[30B8], [30BA] := 0 after a finished key-off. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "throttle_sub_start_up"
+  },
+  {
+   "address": "0x08F80C",
+   "kind": "function",
+   "name": "p060b_start_up",
+   "comment": "[30BC] := 0 after a finished key-off. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p060b_start_up"
+  },
+  {
+   "address": "0x08F836",
+   "kind": "function",
+   "name": "p060b_kept_bad",
+   "comment": "1 when [30BC] is damaged. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "p060b_kept_bad"
+  },
+  {
+   "address": "0x0900B8",
+   "kind": "function",
+   "name": "test_count_abf4_stop_clear",
+   "comment": "[ABF4] := 0 with the engine stopped. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "test_count_abf4_stop_clear"
+  },
+  {
+   "address": "0x0903EE",
+   "kind": "function",
+   "name": "test_count_abfe_stop_clear",
+   "comment": "[ABFE] := 0 with the engine stopped. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "test_count_abfe_stop_clear"
+  },
+  {
+   "address": "0x09845C",
+   "kind": "function",
+   "name": "scan_kept_bad",
+   "comment": "1 when 0x0A6AB8 or 0x0A98C4 finds damage. (item 396)",
+   "trace": "disassembly/analysis/key_on_checks_trace.txt",
+   "item": 396,
+   "cluster": "key_on_checks",
+   "decoded_name": "scan_kept_bad"
   }
  ]
 }
