@@ -489,6 +489,8 @@ worked.**
   ~13 RQTQ/% at 3200 RPM. Cols 5+ (31% APP onward) preserved from 20.8.
   WOT trigger pushed to 80% APP at RPM ≥ 2000 by Dean's x-axis edit
   (was 86.7% APP); 100% APP only at RPM < 2000.
+- **Not the Cruise / Non-Cruise switch (2026-12-29, item 219):** it does flip in this window (exit at 10.9 % APP at 3000 rpm), but
+  both throttle tables are identical in 20.19c and 20.19e.
 - **Confound:** under-response cluster at 9–12% APP / 2700–3300 RPM is
   **turbo-spool-limited, not pedal-map-limited** — see
   [turbo-character.md](turbo-character.md). v9 may shrink the

@@ -9101,3 +9101,26 @@ Named 10 functions and 1 RAM cell (cluster `scheduler_time_base`).
 
 Not established: the crystal's own error, and whether a task ever loses an activation at high rpm. Log u16 `0xFFFF67EC` against
 wall time: it must rise by 125 per second once cranking has ended.
+
+---
+
+## 219. `[85E4]`, the torque in the cruise decision, is the requested torque already logged as RQTQ; above 80 mph the Cruise maps are never used, and in the tune the flip changes almost nothing — **ANSWERS plan row 24 and item 151's "unit unverified"; 2026-12-29; SINGLE READER**
+
+`disassembly/analysis/torque_85E4_cruise_gate_trace.txt`; `scripts/trace/emu_torque_85E4.py` (3 checks PASS);
+`scripts/analysis/cruise_gate_replay.py` (the gate of item 151 run over a log).
+
+* **Source and unit:** `0x0BC87C` stores it as the pedal request after rise ramp and fall decay (item 120). Same unit as the
+  pedal map. It equals the logged `[8558]` bit for bit on 840 emulated passes; they part only while byte `[8C54]` = 1 or above 500.
+* **The gate in pedal terms** (20.19c, 20.19e, steady): enter / leave at 11.6 / 17.2 % at 2000 rpm, 7.6 / 12.5 % at 2800, 3.7 / 10.9 % at
+  3000; no entry from 3200 rpm; always out from 3600.
+* **On the road** (12-9, 8-2 and 8-14 logs, 11.5 h): Cruise maps are in use 25 to 37 % of the time at 60-70 mph, 10 to 15 % at 70-80
+  and 0 to 0.1 % at 80-95. Torque causes every exit. This is an upper bound: the fault bytes, `[5E96]` and the hold after a
+  neutral change are not logged.
+* **Effect in the tune:** throttle, base timing, knock-advance and cam pairs hold identical data in 20.19c and 20.19e (they
+  differ in stock). The knock-advance rpm axes still differ in 20.19c (item 128) and are **the same in the 20.19e bin in `rom/`**.
+  The CL coolant pair "CL Fueling Target Compensation Imm." still differs, as in stock.
+* **So the flip is not the cause of the cruise pedal hunting** in `docs/open-issues.md`: both throttle tables are the same (inferred).
+
+Named 1 function and 1 RAM cell (cluster `torque_85E4`); retired "fuel_knock_state_var".
+
+Not established: the unlogged gate inputs. Log byte `0xFFFF90BE` and f32 `0xFFFF90A8` on a highway run to confirm the replay.

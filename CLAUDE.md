@@ -324,7 +324,8 @@ its status. Two worth carrying in your head:
   `0x0AD508` / `0x0AD4EC` blended by `[90A8]`; cam maps and the cruise weight cannot move it.
 - **The Cruise maps are chosen by one condition, `0x060ECC`, held 2.0 s** (item 151): torque `[85E4]` below SET(rpm) (0 from
   3200 rpm) and above CLEAR(rpm) exits (0 from 3600), MAF 45/50 g/s, 3.0 s re-entry lockout, 1.0 s ramp of `[90A8]` (0 = Cruise).
-  The maps start on Cruise at every power-on. Log `[85E4]`/`[90BE]` before crediting a Cruise-map edit on the highway.
+  The maps start on Cruise at every power-on. `[85E4]` is logged RQTQ (item 219): at 3000 rpm cruise ends at 10.9 % pedal, and in
+  the logs the Cruise maps run 10-15 % of the time at 70-80 mph and never above 80. The big table pairs are identical in 20.19c/e.
 - **`[77D8]` HAS a writer** (item 152, correcting item 83): `0x033A22` sets −0.06 into the closed-loop target after a lean
   episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s, ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
   `[7912]` is written every pass by `0x034F94` through table `0x063A88` (item 158): the rear-O2 trim enable, 1 in warm closed loop

@@ -6077,8 +6077,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] Idle workspace variable (near idle GBR base)");
         count += labelComment(0xFFFF8570L, "knock_flkc_event_flag",
             "[TRACED] Knock/FLKC interrupt or event flag. Knock processing region.");
-        count += labelComment(0xFFFF85E4L, "fuel_knock_state_var",
-            "[TRACED] Fuel/knock state variable. Near fuel_system_state (0xFFFF85D7L).");
         count += labelComment(0xFFFF89E8L, "knock_sensor_state_B",
             "[TRACED] Knock sensor state variable B. Knock/FLKC cluster.");
         count += labelComment(0xFFFF8A74L, "knock_flkc_state",
@@ -13903,6 +13901,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "[854C], [65BD], [67EC] < 250, speed < 4, [65F6], [65C0]), else 0; the record is sixteen zeros so "
             + "0.0 always. Modes 1/2 replace only engine speed (10000 / 8000) and store 0.0 to [845C] / [8460]. "
             + "Trace: throttle_plate_trace.txt (corrections item 125).");
+        count += labelComment(0x000BC87CL, "requested_torque_fall_decay",
+            "[DECODED] Fall decay of the torque request: [8564] -> guarded record [85E4] (complement [86A4]). "
+            + "(item 219) Trace: torque_85E4_cruise_gate_trace.txt (corrections item 219).");
         count += labelComment(0x000BCEA4L, "requested_torque_from_pedal",
             "[DECODED] r4 low byte = mode; mode 0 computes candidates A = w*T1+(1-w)*T3, B = w*T2+(1-w)*T3, C "
             + "= w*T3+(1-w)*T1 (T1 = min(rec 0x0AF29C(rpm,gear), map 0x0AF2D4(pedal,rpm)), T2 = min([85C4], "
@@ -14179,14 +14180,14 @@ public class ImportAE5L600L extends GhidraScript {
             + "(otherwise); else [0x0F1054] / [0x0F1048], both 0.0 in 20.19c. fr8=[0x0CC500]; jmp 0x03B6B2. "
             + "Clobbers r0,r2,fr6,fr8,fr9,T; no memory write; pr untouched (0x03B6A8 on entry, not the caller's "
             + "return address). Trace: launch_closure_trace.txt (corrections item 108).");
-        count += labelComment(0xFFFF0000L, "boot_wdt_limit",
-            "[TRACED] long; trunc(300/1.6384+0.5)=183 written by 0x010878; compared by 0x010AD8 (0x010AE8) "
-            + "Trace: poweron_state_trace.txt (corrections item 114).");
         return count;
     }
 
     private int decodedLabels6() {
         int count = 0;
+        count += labelComment(0xFFFF0000L, "boot_wdt_limit",
+            "[TRACED] long; trunc(300/1.6384+0.5)=183 written by 0x010878; compared by 0x010AD8 (0x010AE8) "
+            + "Trace: poweron_state_trace.txt (corrections item 114).");
         count += labelComment(0xFFFF0004L, "boot_wdt_iti_count",
             "[TRACED] long; 0 at 0x010878, +1 per WDT ITI taken (0x010AE4); 0..182 at the kernel start, value "
             + "timing-dependent Trace: poweron_state_trace.txt (corrections item 114).");
@@ -15165,15 +15166,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7348L, "load_x_injector_scaling",
             "[TRACED] clamp([63F8]*'Injector Flow Scaling' raw,0,131072), written by 0x030378; multiplies C "
             + "in 0x0301E4. Trace: cl_target_to_fuel_trace.txt (corrections item 111).");
-        count += labelComment(0xFFFF7354L, "post_start_addend_a",
-            "[TRACED] f32 CL-side FFB addend = AD594*[7358]*[7364](*[7360]), written by 0x0304BE. Seeded "
-            + "while [726C]==1, decays afterwards. Range [0, 4.53125]. Trace: ffb_cl_side_trace.txt "
-            + "(corrections item 114).");
         return count;
     }
 
     private int decodedLabels7() {
         int count = 0;
+        count += labelComment(0xFFFF7354L, "post_start_addend_a",
+            "[TRACED] f32 CL-side FFB addend = AD594*[7358]*[7364](*[7360]), written by 0x0304BE. Seeded "
+            + "while [726C]==1, decays afterwards. Range [0, 4.53125]. Trace: ffb_cl_side_trace.txt "
+            + "(corrections item 114).");
         count += labelComment(0xFFFF7358L, "post_start_a_state",
             "[TRACED] f32 seed of [7354] (0x030454 while [726C]==1). Multiplied by 0.8984375 per N calls "
             + "while [67EC]>38; zero latch. Trace: ffb_cl_side_trace.txt (corrections item 114).");
@@ -16099,6 +16100,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] 8-byte guarded float record (value + two check words ~(hi16+lo16)), written through "
             + "0x0BDBCC. Not a byte. What the float means is not established. Trace: "
             + "helpers_desc_read_trace.txt (corrections item 107).");
+        count += labelComment(0xFFFF85E4L, "requested_torque_after_ramps",
+            "[TRACED] f32 requested torque after rise ramp and fall decay; equals logged [8558] unless [8C54] "
+            + "= 1. Input of the cruise gate 0x060ECC. (item 219) Trace: torque_85E4_cruise_gate_trace.txt "
+            + "(corrections item 219).");
         count += labelComment(0xFFFF8731L, "accel_released_latch_8731",
             "[TRACED] hysteresis latch of 0x04FBE0: 1 when [8584] < 0.001, 0 when >= 0.252, held between; the "
             + "[85D4] count runs while it is 1 Trace: base_timing_trace.txt (corrections item 120).");
@@ -16131,17 +16136,17 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF87ECL, "base_idle_air_target",
             "[TRACED] f32 the coolant cell selected by state byte [8970], [90BE], [69E4] (0x050222); also the "
             + "GBR base of 0x050222. Trace: throttle_plate_trace.txt (corrections item 125).");
+        return count;
+    }
+
+    private int decodedLabels8() {
+        int count = 0;
         count += labelComment(0xFFFF88ECL, "min_idle_air_floor",
             "[TRACED] f32 max([88F4],[88F0]) (0x0508AA 050A18): the FLOOR input of the idle air demand; GBR "
             + "base of 0x0508AA. Trace: throttle_plate_trace.txt (corrections item 125).");
         count += labelComment(0xFFFF88F4L, "min_idle_air_slewed",
             "[TRACED] f32 walks to [88F8] by +0.6 / -0.35 per sample pass (0x050720 05087A / 050892). Trace: "
             + "throttle_plate_trace.txt (corrections item 125).");
-        return count;
-    }
-
-    private int decodedLabels8() {
-        int count = 0;
         count += labelComment(0xFFFF88F8L, "min_idle_air_target",
             "[TRACED] f32 target of the minimum idle air (0x050720 05085E), from 'Idle Airflow Min Target "
             + "Decel Adder (RPM x ECT)' when moving with [65C0] == 0. Trace: throttle_plate_trace.txt "

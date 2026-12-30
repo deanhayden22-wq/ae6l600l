@@ -26155,6 +26155,26 @@
    "item": 218,
    "cluster": "scheduler_time_base",
    "decoded_name": "tick_check_tripped"
+  },
+  {
+   "address": "0x0BC87C",
+   "kind": "function",
+   "name": "requested_torque_fall_decay",
+   "comment": "Fall decay of the torque request: [8564] -> guarded record [85E4] (complement [86A4]). (item 219)",
+   "trace": "disassembly/analysis/torque_85E4_cruise_gate_trace.txt",
+   "item": 219,
+   "cluster": "torque_85E4",
+   "decoded_name": "requested_torque_fall_decay"
+  },
+  {
+   "address": "0xFFFF85E4",
+   "kind": "ram",
+   "name": "requested_torque_after_ramps",
+   "comment": "f32 requested torque after rise ramp and fall decay; equals logged [8558] unless [8C54] = 1. Input of the cruise gate 0x060ECC. (item 219)",
+   "trace": "disassembly/analysis/torque_85E4_cruise_gate_trace.txt",
+   "item": 219,
+   "cluster": "torque_85E4",
+   "decoded_name": "requested_torque_after_ramps"
   }
  ]
 }

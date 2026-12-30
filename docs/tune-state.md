@@ -988,7 +988,7 @@ Verified diff 19c -> 19e: **457 bytes / 65 runs**, checksum valid, every changed
   not a finding to fix.
 - **The Cruise / Non-Cruise knock-advance RPM axis mismatch (item 128) is fixed by the owner** in the next rev.
   Not yet in a bin in `rom/`: when that bin arrives, confirm the two "Knock Correction Advance Max" records
-  share one RPM axis.
+  share one RPM axis. *(2026-12-29, item 219: in the `rom/` copy of 20.19e the two axes read the same; in 20.19c they differ.)*
 
 ## Baseline log
 
