@@ -14149,12 +14149,12 @@
   {
    "address": "0x08FDA4",
    "kind": "function",
-   "name": "chain5_08FDBA_090038",
-   "comment": "Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x08FDBA B=0x08FDEE C=0x08FEB6 D=0x08FF28 E=0x090038. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain5_08FDBA_090038"
+   "name": "p0116_task",
+   "comment": "128 ms: the four steps of the coolant sensor check. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_task"
   },
   {
    "address": "0x0900A6",
@@ -45547,6 +45547,276 @@
    "item": 345,
    "cluster": "catalyst_test",
    "decoded_name": "desc_cl_target_comp_auto_cat_test"
+  },
+  {
+   "address": "0x08F864",
+   "kind": "function",
+   "name": "throttle_reading_pair_check",
+   "comment": "4 ms: normal and magnified throttle readings 98 counts apart for 6 passes sets [30BC] (P060B). (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "throttle_reading_pair_check"
+  },
+  {
+   "address": "0x08FDBA",
+   "kind": "function",
+   "name": "p0116_keyoff_coolant",
+   "comment": "Keeps the coolant temperature [30C0] when the key-off sequence starts. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_keyoff_coolant"
+  },
+  {
+   "address": "0x08FDEE",
+   "kind": "function",
+   "name": "p0116_keyon_average",
+   "comment": "Means of 10 coolant and air readings after key-on. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_keyon_average"
+  },
+  {
+   "address": "0x08FEB6",
+   "kind": "function",
+   "name": "p0116_allowed",
+   "comment": "[ABD1]: key-off coolant 57 C or more, engine off 6 h or more, key on under 60 s, mean ready. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_allowed"
+  },
+  {
+   "address": "0x08FF28",
+   "kind": "function",
+   "name": "p0116_judge",
+   "comment": "Coolant more than 15 C above air and above 45 C for 4 passes = bad. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_judge"
+  },
+  {
+   "address": "0x090038",
+   "kind": "function",
+   "name": "p0116_report",
+   "comment": "Reports or clears P0116. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_report"
+  },
+  {
+   "address": "0x08FD58",
+   "kind": "function",
+   "name": "p0116_copies_check",
+   "comment": "1 = a kept value of the check is damaged. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_copies_check"
+  },
+  {
+   "address": "0x0900B4",
+   "kind": "function",
+   "name": "cam_missing_running_task",
+   "comment": "Crank task: cam signal missing while running. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "cam_missing_running_task"
+  },
+  {
+   "address": "0x0900D2",
+   "kind": "function",
+   "name": "cam_missing_running_check",
+   "comment": "Conditions, then 0x090156 for each cam. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "cam_missing_running_check"
+  },
+  {
+   "address": "0x090156",
+   "kind": "function",
+   "name": "cam_missing_running_count",
+   "comment": "Counts crank tests without a cam pulse; 14 = missing. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "cam_missing_running_count"
+  },
+  {
+   "address": "0x09021A",
+   "kind": "function",
+   "name": "cam_missing_cranking_check",
+   "comment": "Conditions while cranking, then 0x090272 for each cam. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "cam_missing_cranking_check"
+  },
+  {
+   "address": "0x090272",
+   "kind": "function",
+   "name": "cam_missing_cranking_count",
+   "comment": "94 passes of 32 ms of cranking without a pulse = missing. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "cam_missing_cranking_count"
+  },
+  {
+   "address": "0x090334",
+   "kind": "function",
+   "name": "p0340_p0345_report",
+   "comment": "Reports or clears P0340 (cam 0) and P0345 (cam 1). (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0340_p0345_report"
+  },
+  {
+   "address": "0x090408",
+   "kind": "function",
+   "name": "cam_count_check",
+   "comment": "Cam pulse counts, every 8th crank task step. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "cam_count_check"
+  },
+  {
+   "address": "0x090484",
+   "kind": "function",
+   "name": "p0341_p0346_count",
+   "comment": "Wrong count +1, right count -1; 4 reports P0341 / P0346, 0 clears it. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0341_p0346_count"
+  },
+  {
+   "address": "0xFFFF30BC",
+   "kind": "ram",
+   "name": "p060b_fault",
+   "comment": "kept u8: normal and magnified throttle readings disagree. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p060b_fault"
+  },
+  {
+   "address": "0xFFFF30C0",
+   "kind": "ram",
+   "name": "coolant_at_keyoff",
+   "comment": "kept f32: C. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "coolant_at_keyoff"
+  },
+  {
+   "address": "0xFFFF30C8",
+   "kind": "ram",
+   "name": "p0116_air_sum",
+   "comment": "kept f32: sum of air readings. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_air_sum"
+  },
+  {
+   "address": "0xFFFF30D0",
+   "kind": "ram",
+   "name": "p0116_coolant_sum",
+   "comment": "kept f32: sum of coolant readings. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_coolant_sum"
+  },
+  {
+   "address": "0xFFFF30D8",
+   "kind": "ram",
+   "name": "p0116_readings",
+   "comment": "kept u8: readings so far, 10 at most. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_readings"
+  },
+  {
+   "address": "0xFFFFABD2",
+   "kind": "ram",
+   "name": "p0116_bad",
+   "comment": "u8: 1 = coolant too warm after a long stop. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_bad"
+  },
+  {
+   "address": "0xFFFFABD3",
+   "kind": "ram",
+   "name": "p0116_good",
+   "comment": "u8: 1 = coolant plausible. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0116_good"
+  },
+  {
+   "address": "0xFFFF44E8",
+   "kind": "ram",
+   "name": "cam0_pulse_count",
+   "comment": "u8: running count of cam 0 pulses. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "cam0_pulse_count"
+  },
+  {
+   "address": "0xFFFF44E9",
+   "kind": "ram",
+   "name": "cam1_pulse_count",
+   "comment": "u8: running count of cam 1 pulses. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "cam1_pulse_count"
+  },
+  {
+   "address": "0xFFFFABFC",
+   "kind": "ram",
+   "name": "p0341_count",
+   "comment": "u8: wrong minus right counts, cam 0. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0341_count"
+  },
+  {
+   "address": "0xFFFFABFD",
+   "kind": "ram",
+   "name": "p0346_count",
+   "comment": "u8: wrong minus right counts, cam 1. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "p0346_count"
+  },
+  {
+   "address": "0xFFFF2334",
+   "kind": "ram",
+   "name": "key_on_passes",
+   "comment": "kept u16: 8 ms passes since key-on; 0 during key-off. (item 346)",
+   "trace": "disassembly/analysis/coolant_cam_supply_checks_trace.txt",
+   "item": 346,
+   "cluster": "coolant_cam_supply_checks",
+   "decoded_name": "key_on_passes"
   }
  ]
 }

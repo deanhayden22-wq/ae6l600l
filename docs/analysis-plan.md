@@ -528,7 +528,7 @@ the journal on another model. About 3 hours.
 | 149 | ✓ **Unknown check at 0x07D554** — done 2026-12-30 (batch 25) | `0x07D554`, `0x07D620`, `0x07E014`, `0x07E13C` | item 343: entry gate of P219A (cylinder mixture); steady closed-loop cruising only |
 | 150 | ✓ **Fuel level checks** — done 2026-12-30 (batch 25) | `0x07FA08`, `0x07F962`, `0x07FB7A`, `0x07FC90`, `0x07FE5C`, `0x0710D2`, `0x071152`, `0x07132C` | item 344: fuel level, throttle motor supply and "all tests finished"; 34 codes are off in the tune |
 | 151 | ✓ **Catalyst check, first part** — done 2026-12-30 (batch 25) | `0x0734E6`, `0x0737F4`, `0x073BF0`, `0x0742C4`, `0x073FC4`, `0x074054`, `0x07411E`, `0x074208`, `0x0744B2`, `0x0745FE` | item 345: once per warm cruise; it alone selects target table "Compensation B", which the tune therefore never uses |
-| 152 | **Fast throttle and cam sensor checks** (batch 25) | `0x08F864` (178), `0x08FDEE` (100), `0x08FF28`, `0x0900D2`, `0x090334`, `0x090408`, `0x090484` | which codes, how fast do they act, and what does the engine do then? |
+| 152 | ✓ **Fast throttle and cam sensor checks** — done 2026-12-30 (batch 25) | `0x08F864`, `0x08FDEE`, `0x08FF28`, `0x0900D2`, `0x090334`, `0x090408`, `0x090484` | item 346: P060B in 24 ms, P0116 after a 6-hour stop, cam codes in 3 s of cranking |
 | 153 | **Spring test codes and P1400 / P1420** (batch 25) | `0x0825E8` (141), `0x082702` (97), `0x08232E`, `0x08245C`, `0x084E80` (131), `0x084F86`, `0x085068` (126), `0x085164` | what do these codes test, and what must be fitted for them to pass? |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

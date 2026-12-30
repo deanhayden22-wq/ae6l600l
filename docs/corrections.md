@@ -10957,3 +10957,15 @@ Trace: `disassembly/analysis/catalyst_test_trace.txt`. Emulation: `scripts/trace
 * **Changed exhaust:** a missing or weak catalyst makes the rear sensor follow the front one and raises the number; with the code off nothing is tested.
 
 Not established: the writer of `[93E0]`; whether "clear codes" with the engine running can start the test in the tune. Named 14 functions and 12 cells (cluster `catalyst_test`).
+
+---
+
+## 346. Coolant sensor check P0116 needs a 6-hour stop and can be fooled by a block heater; cam and throttle reading codes — **ANSWERS plan row 152; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/coolant_cam_supply_checks_trace.txt`. Emulation: `scripts/trace/emu_coolant_cam_supply_checks.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **P0116:** tested once at key-on after 6 h or more off (engine warm at the last key-off). Coolant more than 15 C above intake air and above 45 C = code. A block heater holding 50 C on a 0 C day sets it; 40 C does not.
+* **P0340 / P0345:** no cam pulses for 3 s of cranking, or for 18 crank tests while running. **P0341 / P0346:** wrong pulse count, 4 more wrong than right.
+* **P060B:** the two readings of the throttle sensor differ by about 10 % for 24 ms.
+
+Named 16 functions and 12 cells (cluster `coolant_cam_supply_checks`). No lever.
