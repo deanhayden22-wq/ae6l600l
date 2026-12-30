@@ -220,10 +220,14 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00000D78L, "isr_int_acknowledge");
         n += drop(0x00000EE4L, "isr_intevt_resolver");
         n += drop(0x00002B8CL, "ISR_CommonDispatcher");
+        n += drop(0x0000300EL, "call_3F2C_with_flag_bit15");
         n += drop(0x0000317CL, "interrupt_priority_set");
         n += drop(0x0000317CL, "irq_level_set");
         n += drop(0x00003190L, "irq_level_restore");
+        n += drop(0x000035A4L, "rtos_task_epilogue");
         n += drop(0x000035FCL, "inj_channel_timer_setup");
+        n += drop(0x00003B2AL, "unrolled_long_copy_entry");
+        n += drop(0x00003CB4L, "asr_variable");
         n += drop(0x00004218L, "adc_prescaler_counters");
         n += drop(0x00004A2CL, "frontO2_scaling_init");
         n += drop(0x00005798L, "fuel_tableB_precalc");
@@ -276,6 +280,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0000D4FCL, "stubpool_target_34");
         n += drop(0x0000D8D0L, "stubpool_target_45");
         n += drop(0x0000D940L, "injection_channel_calc");
+        n += drop(0x0000DD52L, "rtos_task1_dispatch_loop");
+        n += drop(0x0000DDACL, "rtos_task2_secondary_dispatch");
+        n += drop(0x0000DE38L, "rtos_task3_secondary_dispatch");
+        n += drop(0x0000DE92L, "rtos_task4_dispatch_loop");
         n += drop(0x0000DF14L, "rtos_task10_sensors");
         n += drop(0x0000E1B0L, "rtos_task0_slow_bg");
         n += drop(0x0000E2FCL, "rtos_task7_signal_timing");
@@ -285,8 +293,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0000E6E4L, "sched_event_post");
         n += drop(0x0000E774L, "sched_isr_common_entry");
         n += drop(0x0000E794L, "sched_timer_dispatch");
+        n += drop(0x0000F97CL, "rtos_secondary_dispatcher");
         n += drop(0x0000FBA4L, "watchdog_fault_reset");
         n += drop(0x0000FE22L, "charge_table_advance");
+        n += drop(0x0000FE5CL, "charge_channel_dispatch_7");
+        n += drop(0x0000FF82L, "event13_activate_task5");
+        n += drop(0x0000FFBEL, "event14_activate_task6");
         n += drop(0x00010124L, "stubpool_target_25");
         n += drop(0x000101BAL, "rom_integrity_check");
         n += drop(0x0001076AL, "charge_workspace_init");
@@ -1061,7 +1073,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB6C8L, "stack_workspace_var");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 997 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 1009 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

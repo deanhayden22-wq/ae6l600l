@@ -9100,7 +9100,7 @@ identical). Register meanings are from the SH7058 hardware manual (REJ09B0046 re
 
 Named 10 functions and 1 RAM cell (cluster `scheduler_time_base`).
 
-Not established: the crystal's own error, and whether a task ever loses an activation at high rpm. Log u16 `0xFFFF67EC` against
+Not established: the crystal's own error, and whether a task ever loses an activation at high rpm (the ECU counts that itself: item 398). Log u16 `0xFFFF67EC` against
 wall time: it must rise by 125 per second once cranking has ended.
 
 ---
@@ -11654,3 +11654,16 @@ Trace: `disassembly/analysis/code_memory_leftovers_trace.txt`. Emulation: `scrip
 * **`0x0BF6E4`** is a small command routine (TRNS, ESTR, EEND) that lays 16 KB pages over ROM tables, as a development tool does (inferred). Nothing calls it, and it needs memory at `0xFFFB0000` that is not known on this chip. Not a way to tune live.
 
 Named 22 functions and 1 cell (cluster `code_memory_leftovers`). No lever. Nothing here needs a log.
+
+---
+
+## 398. A task that is still busy loses the pass, and the ECU counts every lost pass at `0xFFFF5BAE` + task — **ANSWERS plan row 208 and the open point "does a task ever lose an activation" of the time base item; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/lost_passes_trace.txt`. Emulation: `scripts/trace/emu_lost_passes.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **One pass late is only delayed; a second one is lost.** Each task holds one running and one waiting request. The next is dropped and counted in a byte that stops at 255 and starts at 0 at key-on.
+* **Useful, one read after a hard drive and before key-off:** 13 bytes from `0xFFFF5BAE`. `0xFFFF5BB5` = 1 ms task, `0xFFFF5BB6` = 4 ms, `0xFFFF5BB7` and `0xFFFF5BBA` = 8 ms, `0xFFFF5BB3` and `0xFFFF5BB4` = crank tasks. All 0 means the ECU never ran out of time, also not under the logger's load (item 386). The values on the car are not known.
+* **A request that has not started after 101 ms** writes entry 0x2000 in the fault log at `0xFFFF2060` (item 372) and stops the ECU; the outside watchdog should restart it (inferred).
+* **Message queues** hold 10, 10, 30 and 230 messages. A full queue refuses the new one; nothing counts that.
+
+Named 30 functions and 1 cell (cluster `lost_passes`). No lever. Not checked: whether each sender of a message looks at the answer.

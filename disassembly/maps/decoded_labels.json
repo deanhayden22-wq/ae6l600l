@@ -1339,12 +1339,12 @@
   {
    "address": "0x003B2A",
    "kind": "function",
-   "name": "unrolled_long_copy_entry",
-   "comment": "Class 16 (15 members): entries into one unrolled copy. Member D copies D/4+1 longs [r2+o] -> [r1+o] for o = D..0, then pops r3 and returns at 0x003B6A. The 2-instruction census extent is an artefact of the dispatch table.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_a",
-   "decoded_name": "unrolled_long_copy_entry"
+   "name": "copy_longs_unrolled",
+   "comment": "Block copy in long words. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "copy_longs_unrolled"
   },
   {
    "address": "0x003B2E",
@@ -1489,12 +1489,12 @@
   {
    "address": "0x003CB4",
    "kind": "function",
-   "name": "asr_variable",
-   "comment": "r0 = arithmetic r0 >> r1 (r1 < 0: unchanged; r1 >= 32: sign fill); r2 preserved, r1 clobbered. Emulated whole, 387 runs.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_b",
-   "decoded_name": "asr_variable"
+   "name": "shift_right_signed",
+   "comment": "Signed shift right by r1. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "shift_right_signed"
   },
   {
    "address": "0x003E14",
@@ -3461,22 +3461,22 @@
   {
    "address": "0x00FF82",
    "kind": "function",
-   "name": "event13_activate_task5",
-   "comment": "Event 13: 0x002EDC(5); only if it returns 0: 0x0107F4(5) and the argument queued via 0x00FDEC(0,arg) (long [5B70+4*[5B78]], two-entry ring); else 0x0107B6(5), argument dropped.",
-   "trace": "disassembly/analysis/flags_415C_36BE_trace.txt",
-   "item": 120,
-   "cluster": "flags_415C_36BE",
-   "decoded_name": "event13_activate_task5"
+   "name": "request_task5",
+   "comment": "Task 5 (crank angle), with a word. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "request_task5"
   },
   {
    "address": "0x00FFBE",
    "kind": "function",
-   "name": "event14_activate_task6",
-   "comment": "Event-14 wrapper: in a 0xE0 section, 0x002EDC(6); on success counts and pushes the argument on FIFO 1, on refusal counts the refusal and drops the argument; tail 0x003190(old mask).",
-   "trace": "disassembly/analysis/startup_order_trace.txt",
-   "item": 120,
-   "cluster": "startup_order",
-   "decoded_name": "event14_activate_task6"
+   "name": "request_task6",
+   "comment": "Task 6 (crank 180 degrees), with a word. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "request_task6"
   },
   {
    "address": "0x0100E4",
@@ -56627,6 +56627,276 @@
    "item": 397,
    "cluster": "code_memory_leftovers",
    "decoded_name": "overlay_page_bit"
+  },
+  {
+   "address": "0x002FA8",
+   "kind": "function",
+   "name": "os_startup_hook",
+   "comment": "Calls the user hook at [3F30]; there is none in this ROM. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "os_startup_hook"
+  },
+  {
+   "address": "0x002FCA",
+   "kind": "function",
+   "name": "os_shutdown_hook",
+   "comment": "Calls the user hook at [3F34]; none in this ROM. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "os_shutdown_hook"
+  },
+  {
+   "address": "0x00300E",
+   "kind": "function",
+   "name": "os_task_switch_hook",
+   "comment": "Calls the user hook at [3F2C]; none in this ROM. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "os_task_switch_hook"
+  },
+  {
+   "address": "0x003030",
+   "kind": "function",
+   "name": "os_error_hook",
+   "comment": "Calls the user error hook at [3F24] with the kind of caller; none in this ROM. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "os_error_hook"
+  },
+  {
+   "address": "0x0030F4",
+   "kind": "function",
+   "name": "os_error_hook_masked",
+   "comment": "The same with interrupts already masked; none in this ROM. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "os_error_hook_masked"
+  },
+  {
+   "address": "0x0035A4",
+   "kind": "function",
+   "name": "os_task_end",
+   "comment": "Task ends: one request place is free again, next task starts. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "os_task_end"
+  },
+  {
+   "address": "0x00382C",
+   "kind": "function",
+   "name": "os_tasks_reset",
+   "comment": "Kernel start: every task idle, its request places full (record byte +12). (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "os_tasks_reset"
+  },
+  {
+   "address": "0x0038F4",
+   "kind": "function",
+   "name": "os_task_in_mode",
+   "comment": "3 when the task does not belong to the start mode. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "os_task_in_mode"
+  },
+  {
+   "address": "0x00394C",
+   "kind": "function",
+   "name": "divide_unsigned_r1_by_r0",
+   "comment": "Integer divide r1 / r0. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "divide_unsigned_r1_by_r0"
+  },
+  {
+   "address": "0x003A38",
+   "kind": "function",
+   "name": "remainder_unsigned",
+   "comment": "Integer remainder. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "remainder_unsigned"
+  },
+  {
+   "address": "0x003BF4",
+   "kind": "function",
+   "name": "shift_right_unsigned",
+   "comment": "r0 shifted right by r1, 0 from 32 on. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "shift_right_unsigned"
+  },
+  {
+   "address": "0x003DAC",
+   "kind": "function",
+   "name": "floor_float",
+   "comment": "Rounds a float down; notes an error for infinite or not-a-number. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "floor_float"
+  },
+  {
+   "address": "0x003EB4",
+   "kind": "function",
+   "name": "floor_float_core",
+   "comment": "Rounds down. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "floor_float_core"
+  },
+  {
+   "address": "0x00DD52",
+   "kind": "function",
+   "name": "task1_messages",
+   "comment": "Task 1: takes messages from queue 1 and calls their routine until it is empty. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "task1_messages"
+  },
+  {
+   "address": "0x00DDAC",
+   "kind": "function",
+   "name": "task2_messages",
+   "comment": "Task 2: the same, queue 2. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "task2_messages"
+  },
+  {
+   "address": "0x00DE38",
+   "kind": "function",
+   "name": "task3_messages",
+   "comment": "Task 3: the same, queue 3. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "task3_messages"
+  },
+  {
+   "address": "0x00DE92",
+   "kind": "function",
+   "name": "task4_messages",
+   "comment": "Task 4: the same, queue 4 (230 places). (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "task4_messages"
+  },
+  {
+   "address": "0x00F69A",
+   "kind": "function",
+   "name": "can_interrupt_a",
+   "comment": "Network controller A: answers its sent/received bits, then the common part. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "can_interrupt_a"
+  },
+  {
+   "address": "0x00F778",
+   "kind": "function",
+   "name": "can_interrupt_b",
+   "comment": "The same for controller B. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "can_interrupt_b"
+  },
+  {
+   "address": "0x00F870",
+   "kind": "function",
+   "name": "message_put",
+   "comment": "Puts a five-word message in a queue. 0 = done, 2 = full, the message is dropped. Starts the task when the queue was empty. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "message_put"
+  },
+  {
+   "address": "0x00F97C",
+   "kind": "function",
+   "name": "message_take",
+   "comment": "Takes the oldest message; 3 = empty. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "message_take"
+  },
+  {
+   "address": "0x00FE5C",
+   "kind": "function",
+   "name": "request_task7",
+   "comment": "Requests the 1 ms task; counts a lost pass when it is still busy. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "request_task7"
+  },
+  {
+   "address": "0x00FE8E",
+   "kind": "function",
+   "name": "request_task8",
+   "comment": "4 ms task. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "request_task8"
+  },
+  {
+   "address": "0x00FEEC",
+   "kind": "function",
+   "name": "request_task11",
+   "comment": "Task 11. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "request_task11"
+  },
+  {
+   "address": "0x00FF1E",
+   "kind": "function",
+   "name": "request_task9",
+   "comment": "8 ms task. (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "request_task9"
+  },
+  {
+   "address": "0x00FF50",
+   "kind": "function",
+   "name": "request_task12",
+   "comment": "Task 12 (second 8 ms list). (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "request_task12"
+  },
+  {
+   "address": "0xFFFF5BAE",
+   "kind": "ram",
+   "name": "lost_passes_by_task",
+   "comment": "13 bytes, one per task: passes lost because the task was still busy; stops at 255, 0 at key-on. +7 = 1 ms, +8 = 4 ms, +9 = 8 ms (item 398). (item 398)",
+   "trace": "disassembly/analysis/lost_passes_trace.txt",
+   "item": 398,
+   "cluster": "lost_passes",
+   "decoded_name": "lost_passes_by_task"
   }
  ]
 }

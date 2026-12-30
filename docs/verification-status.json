@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 16:38",
+ "generated": "2026-12-30 16:41",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 372
+  "disassembly_corpus_files": 373
  },
  "taxonomy": [
   {
@@ -52193,7 +52193,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/rtos_core_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/lost_passes_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/rtos_core_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -52210,7 +52210,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fueling_pipeline_analysis.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/rtos_core_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/fueling_pipeline_analysis.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/lost_passes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -104211,6 +104211,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int32 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/lost_passes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
