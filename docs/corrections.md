@@ -11314,3 +11314,16 @@ Trace: `disassembly/analysis/background_jobs_trace.txt`. Emulation: `scripts/tra
 * `0x010A78` measures how much stack was never used. It is not a ROM size check.
 
 Named 19 functions and 3 cells (cluster `background_jobs`). Not established: how long one background round takes; whether this car's log is empty.
+
+---
+
+## 373. One failed test sets three marks; storing also restarts the good-drive and warm-up counts. The trip count works only for ordinary codes, and switching a code off wipes it within a second but leaves the lamp on for three more good drives — **ANSWERS plan row 182; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/failed_test_report_trace.txt`. Emulation: `scripts/trace/emu_failed_test_report.py` (7 checks on 20.19c, all PASS).
+
+* **Trip count** (byte 7 of the code's record, table `0x09A834`): 1 stores at the first failure, 2 needs two drives. Changing it works for ordinary codes such as P0101 or P0103. **It does nothing for P0171, P0172, P219A and the misfire codes**: they always need two drives.
+* **A code switched off in the enable table** loses its marks about a second after the engine-running code starts. The lamp follows its own count of good drives, so it stays on for three more drives and is off in the fourth. "Clear codes" turns it off at once. This assumes the kept memory survives the flash, which was not checked.
+* **A drive counts after 1 second of running.** A warm-up starts at 49 °C or colder and reaches 71 °C.
+* **Complete drive** (`0xFFFFAF3E`): 600 s running, 300 s above 40 km/h, and one idle of 30 s. Permanent codes of two record kinds can only be removed in such a drive.
+
+Named 17 functions and 3 cells (cluster `failed_test_report`). Not established: whether kept memory survives a flash on this car.

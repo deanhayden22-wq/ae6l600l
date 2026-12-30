@@ -51607,6 +51607,196 @@
    "item": 372,
    "cluster": "background_jobs",
    "decoded_name": "task_wait_ms_5B9D"
+  },
+  {
+   "address": "0x0A08AE",
+   "kind": "function",
+   "name": "aft_o2_other_good_drives",
+   "comment": "Key-off: [36FA] / [36FC] +1 up to 80 when P2096 / P2097 (records 70, 77, 92, 91) were tested without failure; 0 in similar conditions. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "aft_o2_other_good_drives"
+  },
+  {
+   "address": "0x0A0ABA",
+   "kind": "function",
+   "name": "aft_o2_good_drives",
+   "comment": "Key-off: [370A] / [370C] +1 up to 3, only when passed in similar conditions. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "aft_o2_good_drives"
+  },
+  {
+   "address": "0x0A0BEE",
+   "kind": "function",
+   "name": "p219a_other_good_drives",
+   "comment": "Key-off: [36FE] / [3700] +1 up to 80 for records 159 and 158. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "p219a_other_good_drives"
+  },
+  {
+   "address": "0x0A12EE",
+   "kind": "function",
+   "name": "permanent_code_drive_ok",
+   "comment": "May a permanent code be counted as passed in this drive: tested and not failed; record kinds 2 and 3 also need [AF3E] = 1. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "permanent_code_drive_ok"
+  },
+  {
+   "address": "0x0A2AD4",
+   "kind": "function",
+   "name": "lean_rich_other_count_clear",
+   "comment": "[36F6] / [36F8] := 0 when the code failed in this drive. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "lean_rich_other_count_clear"
+  },
+  {
+   "address": "0x0A2B66",
+   "kind": "function",
+   "name": "lean_rich_good_count_clear",
+   "comment": "[3706] / [3708] := 0 when a stored code failed again. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "lean_rich_good_count_clear"
+  },
+  {
+   "address": "0x0A339C",
+   "kind": "function",
+   "name": "aft_o2_other_count_clear",
+   "comment": "[36FA] / [36FC], the same. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "aft_o2_other_count_clear"
+  },
+  {
+   "address": "0x0A342E",
+   "kind": "function",
+   "name": "aft_o2_good_count_clear",
+   "comment": "[370A] / [370C], the same. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "aft_o2_good_count_clear"
+  },
+  {
+   "address": "0x0A3756",
+   "kind": "function",
+   "name": "p219a_other_count_clear",
+   "comment": "[36FE] / [3700], the same. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "p219a_other_count_clear"
+  },
+  {
+   "address": "0x0A37B0",
+   "kind": "function",
+   "name": "p219a_good_count_clear",
+   "comment": "[370E] / [3710], the same. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "p219a_good_count_clear"
+  },
+  {
+   "address": "0x0A396C",
+   "kind": "function",
+   "name": "permanent_code_add",
+   "comment": "After a code is stored: its number goes to the permanent list; misfire records add each stored cylinder. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "permanent_code_add"
+  },
+  {
+   "address": "0x09EF14",
+   "kind": "function",
+   "name": "dtc_disabled_codes_wipe",
+   "comment": "Every 1.024 s: clears all bits of codes whose enable byte is not 1. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "dtc_disabled_codes_wipe"
+  },
+  {
+   "address": "0x09F074",
+   "kind": "function",
+   "name": "drive_counts_flag",
+   "comment": "[AF3B] := 1 after 125 passes of 8 ms with the engine running. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "drive_counts_flag"
+  },
+  {
+   "address": "0x09F092",
+   "kind": "function",
+   "name": "warm_up_flag",
+   "comment": "[AF3C] := 1 when the start coolant was 49 C or less and 71 C is reached. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "warm_up_flag"
+  },
+  {
+   "address": "0x09F0BC",
+   "kind": "function",
+   "name": "complete_drive_flag",
+   "comment": "[AF3E] := 1 after 600 s running, 300 s above 40 km/h and 30 s in one idle. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "complete_drive_flag"
+  },
+  {
+   "address": "0x0A5FAE",
+   "kind": "function",
+   "name": "dtc_after_service_mode",
+   "comment": "When the service mode ends: this-drive bits and old counters tidied up. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "dtc_after_service_mode"
+  },
+  {
+   "address": "0xFFFFAF3E",
+   "kind": "ram",
+   "name": "complete_drive",
+   "comment": "u8: 1 = 600 s running, 300 s above 40 km/h, one 30 s idle. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "complete_drive"
+  },
+  {
+   "address": "0xFFFF36FE",
+   "kind": "ram",
+   "name": "p219a_other_good_count",
+   "comment": "KEPT u8 pair: good drives without similar conditions, up to 80 (P219A). (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "p219a_other_good_count"
+  },
+  {
+   "address": "0xFFFF36FA",
+   "kind": "ram",
+   "name": "aft_o2_lean_other_good_count",
+   "comment": "KEPT u8 pair: the same for P2096 / P2098. (item 373)",
+   "trace": "disassembly/analysis/failed_test_report_trace.txt",
+   "item": 373,
+   "cluster": "failed_test_report",
+   "decoded_name": "aft_o2_lean_other_good_count"
   }
  ]
 }
