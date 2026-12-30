@@ -57871,12 +57871,12 @@
   {
    "address": "0x037450",
    "kind": "function",
-   "name": "vapour_flow_keyoff_copy",
-   "comment": "At key-off copies [3194] to [319C]; no reader of the copy found. (item 402)",
-   "trace": "disassembly/analysis/small_cells_trace.txt",
-   "item": 402,
-   "cluster": "small_cells",
-   "decoded_name": "vapour_flow_keyoff_copy"
+   "name": "vapour_drawn_keyoff_copy",
+   "comment": "Copies [3194] to [319C] when the engine stops or at key-off; nothing reads [319C]. (item 407)",
+   "trace": "disassembly/analysis/last_sensor_pieces_trace.txt",
+   "item": 407,
+   "cluster": "last_sensor_pieces",
+   "decoded_name": "vapour_drawn_keyoff_copy"
   },
   {
    "address": "0xFFFF6574",
@@ -59227,6 +59227,46 @@
    "item": 406,
    "cluster": "two_names",
    "decoded_name": "cal_Manifold_Pressure_Sensor_Scaling"
+  },
+  {
+   "address": "0x077B8E",
+   "kind": "function",
+   "name": "misfire_limit_factor_9A44",
+   "comment": "[9A44] = record 0x0ABEB4 (rpm, load) when byte [90C8] is 1, else 1.0. Every cell is 1.0. (item 407)",
+   "trace": "disassembly/analysis/last_sensor_pieces_trace.txt",
+   "item": 407,
+   "cluster": "last_sensor_pieces",
+   "decoded_name": "misfire_limit_factor_9A44"
+  },
+  {
+   "address": "0x0990B6",
+   "kind": "function",
+   "name": "clear_codes_answer_done",
+   "comment": "[B71C] = 0 (code judging allowed again), then the \"done\" answer through 0x098832. (item 407)",
+   "trace": "disassembly/analysis/last_sensor_pieces_trace.txt",
+   "item": 407,
+   "cluster": "last_sensor_pieces",
+   "decoded_name": "clear_codes_answer_done"
+  },
+  {
+   "address": "0x00C7D6",
+   "kind": "function",
+   "name": "power_chip_wake_alarm_set",
+   "comment": "Writes the wake-up count minus 1 (10 bits) and the timer control bits to the power chip and reads them back; r0 = 1 on a mismatch. (item 407)",
+   "trace": "disassembly/analysis/last_sensor_pieces_trace.txt",
+   "item": 407,
+   "cluster": "last_sensor_pieces",
+   "decoded_name": "power_chip_wake_alarm_set"
+  },
+  {
+   "address": "0x00C966",
+   "kind": "function",
+   "name": "power_chip_wake_timer_mode",
+   "comment": "Writes the timer control bits only, reads them back; r0 = 1 on a mismatch. (item 407)",
+   "trace": "disassembly/analysis/last_sensor_pieces_trace.txt",
+   "item": 407,
+   "cluster": "last_sensor_pieces",
+   "decoded_name": "power_chip_wake_timer_mode"
   }
  ]
 }

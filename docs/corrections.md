@@ -9292,7 +9292,7 @@ and 20.19e.
 * **`0x03EB8C`** masks all coils 0.5 s after the key goes off.
 * Two old names were wrong: "afl_diagnostic_flag" (`[3158]`) and "fuel_overrun_cutoff" (`0x03EB8C`).
 
-Named 7 functions and 4 cells (cluster `cold_restart_no_spark`). Not established: how much crank turn one count is; `0x046B54`.
+Named 7 functions and 4 cells (cluster `cold_restart_no_spark`). Not established: how much crank turn one count is. `0x046B54`: item 407.
 
 ---
 
@@ -11779,3 +11779,17 @@ Trace: `disassembly/analysis/two_names_trace.txt`. Emulation: `scripts/trace/emu
 * In Ghidra: run `RetireStaleLabels.java` first, then the import.
 
 One name at 90 addresses (cluster `two_names`). No lever.
+
+---
+
+## 407. The last sensor and misfire pieces: none reaches fuel, timing or throttle — **ANSWERS plan row 217 and the open `0x046B54` of the cold-restart item; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/last_sensor_pieces_trace.txt`. Emulation: `scripts/trace/emu_last_sensor_pieces.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **`0x077B8E`** makes a factor `[9A44]` for the misfire limits. Its table is 1.0 in every cell.
+* **`0x0990B6`** ends "clear codes": code judging is allowed again (`[B71C]` = 0) and the answer goes out.
+* **`0x00C7D6`, `0x00C966`** set the wake-up time in the power chip at key-off, in minutes, and read it back.
+* **`0x046B54`** is the anti-theft spark stop of item 241. It is the only one of the eight that can touch the engine; its inputs stay undescribed on purpose.
+* **`0x037450`** makes a copy nobody reads (item 402). **`0x004826`, `0x004B92`** have no caller (item 399).
+
+Named 5 functions (cluster `last_sensor_pieces`). No lever.
