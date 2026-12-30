@@ -35917,6 +35917,126 @@
    "item": 308,
    "cluster": "open_setters",
    "decoded_name": "front_o2_heater_stop_used"
+  },
+  {
+   "address": "0x051B06",
+   "kind": "function",
+   "name": "idle_pressure_and_speed_steady",
+   "comment": "[89A0] steadied manifold pressure, [89AC] steadied speed. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_pressure_and_speed_steady"
+  },
+  {
+   "address": "0x051BCE",
+   "kind": "function",
+   "name": "idle_speed_aim_path",
+   "comment": "[89B0]: speed aimed for next on the way to the target. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_speed_aim_path"
+  },
+  {
+   "address": "0x051C6A",
+   "kind": "function",
+   "name": "idle_steady_clock",
+   "comment": "[89E8] counts 8 ms passes inside a window that shrinks from 400 to 40 rpm. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_steady_clock"
+  },
+  {
+   "address": "0x051D70",
+   "kind": "function",
+   "name": "idle_wanted_manifold_pressure",
+   "comment": "[89B8] = [89A0] + Idle Speed Stability B(error, change), limited 0 to 760 mmHg. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_wanted_manifold_pressure"
+  },
+  {
+   "address": "0x051E34",
+   "kind": "function",
+   "name": "idle_air_terms_from_pressure",
+   "comment": "[89CC] filling term and [89D0] engine air term, each limited to 150. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_air_terms_from_pressure"
+  },
+  {
+   "address": "0xFFFF89A0",
+   "kind": "ram",
+   "name": "idle_map_steady",
+   "comment": "Steadied manifold pressure for idle control, mmHg. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_map_steady"
+  },
+  {
+   "address": "0xFFFF89B0",
+   "kind": "ram",
+   "name": "idle_speed_aim",
+   "comment": "Speed aimed for next, rpm. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_speed_aim"
+  },
+  {
+   "address": "0xFFFF89B8",
+   "kind": "ram",
+   "name": "idle_wanted_map",
+   "comment": "Wanted manifold pressure at idle, mmHg. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_wanted_map"
+  },
+  {
+   "address": "0xFFFF89C4",
+   "kind": "ram",
+   "name": "idle_map_correction",
+   "comment": "Output of Idle Speed Stability B, mmHg. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_map_correction"
+  },
+  {
+   "address": "0xFFFF89CC",
+   "kind": "ram",
+   "name": "idle_air_fill_term",
+   "comment": "Air term for filling the manifold. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_air_fill_term"
+  },
+  {
+   "address": "0xFFFF89D0",
+   "kind": "ram",
+   "name": "idle_air_engine_term",
+   "comment": "Air term for the engine. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_air_engine_term"
+  },
+  {
+   "address": "0xFFFF89E8",
+   "kind": "ram",
+   "name": "idle_steady_passes",
+   "comment": "8 ms passes steady at idle. (item 309)",
+   "trace": "disassembly/analysis/idle_pressure_regulator_trace.txt",
+   "item": 309,
+   "cluster": "idle_pressure_regulator",
+   "decoded_name": "idle_steady_passes"
   }
  ]
 }

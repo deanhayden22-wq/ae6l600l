@@ -461,6 +461,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00050A5AL, "etb_safety_interlock");
         n += drop(0x00050DE2L, "etb_target_compute_main");
         n += drop(0x000517A0L, "sensor_composite_calc");
+        n += drop(0x00051B06L, "etb_rpm_correction");
         n += drop(0x00052644L, "etb_pedal_interpret");
         n += drop(0x00052BCEL, "etb_torque_map");
         n += drop(0x00052F80L, "etb_ect_throttle_trim");
@@ -791,6 +792,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF895CL, "injector_data");
         n += drop(0xFFFF897EL, "gbr_sens_897E");
         n += drop(0xFFFF8998L, "sensor_struct_8998");
+        n += drop(0xFFFF89A0L, "gbr_sens_89A0");
+        n += drop(0xFFFF89E8L, "knock_sensor_state_B");
         n += drop(0xFFFF8A84L, "gbr_sens_8A84");
         n += drop(0xFFFF8B1CL, "gbr_boost_8B1C");
         n += drop(0xFFFF8B5CL, "boost_wg_duty_final");
@@ -863,7 +866,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 799 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 802 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

@@ -10447,3 +10447,17 @@ Trace: `disassembly/analysis/open_setters_trace.txt`. Emulation: `scripts/trace/
 * **New:** `0x013108` stops the front sensor heater once per start when the pedal is stamped on in the first 195 s, 1 to 18 s after `[5C10]` jumped. Heater only.
 
 Named 5 functions and 3 cells (cluster `open_setters`). No lever. Nothing here needs a log. Not established: what `[5C10]` is.
+
+---
+
+## 309. Idle speed control works on manifold pressure; its main table is "Idle Speed Stability B" — **ANSWERS plan row 114; COMPLETES items 120 and 130 for the feedback half; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/idle_pressure_regulator_trace.txt`. Emulation: `scripts/trace/emu_idle_pressure_regulator.py` (8 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **How it works:** every 8 ms the regulator adds a table value to the measured manifold pressure (`0x051D70`, result `[89B8]`), then turns the pressure difference into air (`0x051E34`).
+* **The table** is "Idle Speed Stability B" (`0xD8084`), in mmHg, by speed error and speed change. "A" (`0xD7EE8`) is never read: `[65C5]` is always 1. Both are stock in the tune.
+* **Catch against stalling:** 300 rpm over target and falling fast it already adds 35 mmHg. Steady at 150 under target it adds 9.5.
+* **A real lever** for an idle that hangs or dips, not yet tried. The definition's minimum of 0 is wrong for this table: about a third of its cells are negative, so an editor may clamp them.
+* **"Steady at idle" clock** `[89E8]`: the allowed error shrinks from 400 to 40 rpm in about 4 s.
+
+Named 5 functions and 7 cells (cluster `idle_pressure_regulator`). To judge a change, log f32 `0xFFFF89C8`, `0xFFFF6634`, `0xFFFF89B8` and `0xFFFF61FC` while coasting to a stop.
