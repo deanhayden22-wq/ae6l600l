@@ -10182,3 +10182,18 @@ Named 1 function (cluster `wake_timer_limits`). Nothing here needs a log. Not es
 * No fuel, timing or boost lever.
 
 Named 5 functions and 2 cells (cluster `can_bus_state`). Nothing here needs a log. Not established: when `0x016776` runs.
+
+---
+
+## 291. `0x016FAA` reads the body unit's two messages; its fault byte `[5EBC]` does not feed the torque value `[5D50]` — **ANSWERS plan row 96; ADDS to items 257, 264 and 270; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/unit_messages_trace.txt`; `scripts/trace/emu_unit_messages.py` (11 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **The sender is the body unit** (CAN frames 0x514 and 0x620): its two faults are the codes the definition file names U0140 and U0422 "BIU". They bring cruise switches,
+  lights, the fuel sender, a temperature for the fans and the blower level.
+* **`[5D50]` is the engine's own torque**, a load x rpm table (`0x014EF0`), 0 to 360. The same with `[5EBC]` at 0 or 1.
+* **Lost** after 0.5 s without a frame, or after 2 s with its counter standing still, or at once below 9.0 V. Then: all switches off, -40 C, 0 ohm = a full tank.
+* 1,500 random frames wrote no fuel, timing, boost or throttle cell. No lever.
+
+Named 19 functions and 4 cells (cluster `unit_messages`). Nothing here needs a log. Not established: the names of the switches; one start-up condition is of the family
+of item 264 and is not described.

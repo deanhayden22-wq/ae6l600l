@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 05:27",
+ "generated": "2026-12-30 09:41",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -9128,7 +9128,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "64 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
+     "detail": "65 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "128 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "129 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -10194,7 +10194,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "3 file(s): disassembly/analysis/fns_01AF24_01991A_trace.txt, disassembly/analysis/unit_messages_trace.txt, disassembly/maps/cal_crossref.txt"
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -20023,7 +20023,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "18 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt ..."
+     "detail": "19 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
@@ -33128,7 +33128,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "21 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/cam_position_fuel_branch_trace.txt, disassembly/analysis/cruise_map_switch_gates_trace.txt ..."
+     "detail": "22 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/cam_position_fuel_branch_trace.txt, disassembly/analysis/cruise_map_switch_gates_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -55998,7 +55998,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "29 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/can_transmit_set_trace.txt ..."
+     "detail": "30 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/can_transmit_set_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -62342,7 +62342,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/maps/axis_names.txt"
+     "detail": "4 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/unit_messages_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -63297,6 +63297,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -63965,7 +63969,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fuel_level_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/gbr_registry.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fuel_level_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/unit_messages_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -63982,7 +63986,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/ac_and_fans_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64016,7 +64020,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64033,7 +64037,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/gbr_registry.txt"
+     "detail": "2 file(s): disassembly/analysis/unit_messages_trace.txt, disassembly/maps/gbr_registry.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64081,6 +64085,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64196,6 +64204,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64209,6 +64221,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64222,6 +64238,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64303,6 +64323,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64805,7 +64829,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/hard_stop_recorder_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/hard_stop_recorder_trace.txt, disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -88762,6 +88786,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x5"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -88775,6 +88803,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x6"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

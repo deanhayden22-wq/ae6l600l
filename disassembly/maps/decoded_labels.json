@@ -32247,6 +32247,236 @@
    "item": 290,
    "cluster": "can_bus_state",
    "decoded_name": "can_messages_judged"
+  },
+  {
+   "address": "0x016FAA",
+   "kind": "function",
+   "name": "can514_620_read",
+   "comment": "Reads body unit frames 0x514 and 0x620 into [5EBC]..[5F18]; [5EBC] = 1 lost for 63 passes, [5EBE] = 1 counter stuck for 250. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "can514_620_read"
+  },
+  {
+   "address": "0x016F60",
+   "kind": "function",
+   "name": "can514_equipment_forget",
+   "comment": "Sets the kept equipment words [20C0], [20C2] back to 0 (not learned). (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "can514_equipment_forget"
+  },
+  {
+   "address": "0x016F7A",
+   "kind": "function",
+   "name": "can514_equipment_damaged",
+   "comment": "r0 = 1 when a kept equipment word [20C0] or [20C2] fails its check. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "can514_equipment_damaged"
+  },
+  {
+   "address": "0x017704",
+   "kind": "function",
+   "name": "body_start_window_count",
+   "comment": "[5EF5] counts down by 1 a pass while the battery is over 8 V. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "body_start_window_count"
+  },
+  {
+   "address": "0x017758",
+   "kind": "function",
+   "name": "can514_620_init",
+   "comment": "Start-up: clears [5EBC], [5EBE], sets [5EF5] = 60, then all outputs to their fixed values. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "can514_620_init"
+  },
+  {
+   "address": "0x01777E",
+   "kind": "function",
+   "name": "can514_620_faults_clear",
+   "comment": "Clears the fault words [5EBC], [5EBE] and their counters. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "can514_620_faults_clear"
+  },
+  {
+   "address": "0x017798",
+   "kind": "function",
+   "name": "can514_620_fixed_values",
+   "comment": "Fixed values for a lost body unit: bits 0, [5EC4] = -40, [5EC0] = 0. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "can514_620_fixed_values"
+  },
+  {
+   "address": "0x017848",
+   "kind": "function",
+   "name": "rx514_byte0_unpack",
+   "comment": "Bits 7, 3, 1 -> [5EDC], [5EDD], [5EDE]. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "rx514_byte0_unpack"
+  },
+  {
+   "address": "0x01786C",
+   "kind": "function",
+   "name": "rx514_byte1_unpack",
+   "comment": "Bits 6, 5, 3, 1, 0 -> [5EDF]..[5EE3]. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "rx514_byte1_unpack"
+  },
+  {
+   "address": "0x0178CE",
+   "kind": "function",
+   "name": "rx514_byte4_unpack",
+   "comment": "Bits 5, 3, 1, 0 -> [5EE8]..[5EEB]. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "rx514_byte4_unpack"
+  },
+  {
+   "address": "0x01790C",
+   "kind": "function",
+   "name": "rx514_byte6_unpack",
+   "comment": "Bits 7, 6, 5, 4 -> [5EEF]..[5EF2]. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "rx514_byte6_unpack"
+  },
+  {
+   "address": "0x017938",
+   "kind": "function",
+   "name": "rx514_byte7_unpack",
+   "comment": "Bit 5 -> [5EDB]. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "rx514_byte7_unpack"
+  },
+  {
+   "address": "0x01799C",
+   "kind": "function",
+   "name": "rx620_byte0_unpack",
+   "comment": "Bits 3, 2, 1 -> [5EEC]..[5EEE], bit 0 -> [5EF3]. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "rx620_byte0_unpack"
+  },
+  {
+   "address": "0x0179C8",
+   "kind": "function",
+   "name": "rx514_byte7_debounce",
+   "comment": "[5EDB] -> [5EFE] after 0x0C21B8 (1) equal passes. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "rx514_byte7_debounce"
+  },
+  {
+   "address": "0x017A72",
+   "kind": "function",
+   "name": "const_0A_to_5EDA",
+   "comment": "[5EDA] = ROM byte 0x0C21B9 (10). (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "const_0A_to_5EDA"
+  },
+  {
+   "address": "0x017A7C",
+   "kind": "function",
+   "name": "option_5F02_set",
+   "comment": "[5F02] = 1 when [5EDA] is 2 or 7; always 0 here ([5EDA] = 10). (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "option_5F02_set"
+  },
+  {
+   "address": "0x01846A",
+   "kind": "function",
+   "name": "speeds_scale_by_5F03",
+   "comment": "Five speeds [5F64].. -> [5FA0]..[5FB0], x 1.039 when [5F03] = 1, else x 1.0. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "speeds_scale_by_5F03"
+  },
+  {
+   "address": "0x06D4C0",
+   "kind": "function",
+   "name": "dtc_U0140_U0422_judge",
+   "comment": "[5EBC] / [5EBE] = 1 -> code record 0x87 (U0140) / 0x86 (U0422); 16 good passes report healthy. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "dtc_U0140_U0422_judge"
+  },
+  {
+   "address": "0x014EF0",
+   "kind": "function",
+   "name": "engine_own_torque_lookup",
+   "comment": "[5D50] = load x rpm table, blended by the Cruise weight; [5D54] the low-IAM pair; [5D58], [5D5C] blended by IAM. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "engine_own_torque_lookup"
+  },
+  {
+   "address": "0xFFFF5D50",
+   "kind": "ram",
+   "name": "engine_own_torque",
+   "comment": "f32: the engine's own torque from load and rpm, 0..360, before friction. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "engine_own_torque"
+  },
+  {
+   "address": "0xFFFF5EBC",
+   "kind": "ram",
+   "name": "body_unit_lost",
+   "comment": "guarded u8: 1 = no 0x514 or 0x620 frame for 0.5 s (U0140). (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "body_unit_lost"
+  },
+  {
+   "address": "0xFFFF5EBE",
+   "kind": "ram",
+   "name": "body_unit_counter_stuck",
+   "comment": "guarded u8: 1 = the counter in 0x514 stood still for 2 s (U0422). (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "body_unit_counter_stuck"
+  },
+  {
+   "address": "0xFFFF5EC4",
+   "kind": "ram",
+   "name": "rx514_temperature",
+   "comment": "f32: byte 2 of frame 0x514 x 0.5 - 40; -40 when lost. (item 291)",
+   "trace": "disassembly/analysis/unit_messages_trace.txt",
+   "item": 291,
+   "cluster": "unit_messages",
+   "decoded_name": "rx514_temperature"
   }
  ]
 }

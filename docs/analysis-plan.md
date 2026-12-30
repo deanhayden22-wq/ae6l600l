@@ -472,7 +472,7 @@ the journal on another model. About 3 hours.
 | 93 | ✓ **Sensor and throttle check leftovers** — done 2026-12-29 (batch 18) | `0x06C2A8` (106), `0x06CAFE` (77), `0x06F6E2` (98), `0x06FA10` (135) | P0134, P2257, P1449 and P0451 checks; they only write their own counters; P0451 is switched off in the tune |
 | 94 | ✓ **Wake-up timer monitor limits** — done 2026-12-29 (batch 18) | `0x096B64` (622) | P2610: the key-off timer may be 24 % out against the ECU's own count over 600 s to 17 h; a clock check, nothing to do with the tune |
 | 95 | ✓ **Torque and brake messages, part 1** — done 2026-12-29 (batch 18) | `0x0167F0` (433), `0x016580` (157) | `0x0167F0` (automatic gearbox messages, inferred) reads nothing on this ROM; `0x016580` sets the CAN fault byte `[5E40]` after 0.44 s of a hardware fault |
-| 96 | **Torque and brake messages, part 2** (batch 18) | `0x016FAA` (863) | first say what it is, then what `[5EBC]` feeds (`[5D50]`, item 270) |
+| 96 | ✓ **Torque and brake messages, part 2** — done 2026-12-30 (batch 18) | `0x016FAA` (863) | the body unit's two messages (lights, cruise switches, fuel sender, blower). `[5EBC]` = that unit is silent (code U0140); it does not feed the torque value `[5D50]`, which is a load x rpm table |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
