@@ -10331,7 +10331,7 @@ Named 21 functions and 6 cells (cluster `second_chip_answers`). Nothing here nee
 * **Speed code:** the launch limiter (below 8.05 km/h) stops working and the 6700 rpm limit applies.
 * Most of these need byte `[AD44]` = 1 (item 140).
 
-Named 3 functions (cluster `code_effects`). No lever. Not compared with a log: codes are not logged. Not established: the vapour valve and idle air readers named in the trace.
+Named 3 functions (cluster `code_effects`). No lever. Not compared with a log: codes are not logged. Vapour valve and idle air readers: item 394.
 
 ---
 
@@ -11601,3 +11601,16 @@ Trace: `disassembly/analysis/engine_lamp_state_trace.txt`. Emulation: `scripts/t
 * **In use:** if cruise control does not come on, read the codes first.
 
 Named 4 functions and 2 cells (cluster `engine_lamp_state`). No lever, no log needed.
+
+---
+
+## 394. A stored MAP or speed sensor code switches the idle speed feedback off; mixture, front O2 and MAF codes stop the closed-loop vapour purge — **ANSWERS plan row 203; COMPLETES item 300; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/idle_and_vapour_with_codes_trace.txt`. Emulation: `scripts/trace/emu_idle_and_vapour_with_codes.py` (3 checks, all PASS; idle part in stock, 20.19c and 20.19e).
+
+* **Idle speed feedback `[8910]`** is off with a MAP sensor code, a speed sensor code or a serious throttle fault. Idle air is then a fixed amount and the engine speed is not corrected. The P0108 of item 358 is one of these codes.
+* **Smallest idle air** is 1.0 g/s instead of 0 with a MAF or speed sensor code.
+* **Closed-loop vapour purge** is not allowed with P0171 / P0172, a front O2 code, a MAF code or a throttle fault with the 3000 rpm cut.
+* **`[A56A]` and `[ACE6]`** were already answered: items 357 (never runs in the tune) and 354 (started from a scan tool).
+
+Named 4 functions and 1 cell (cluster `idle_and_vapour_with_codes`). No lever. Not compared with a log: codes are not logged.

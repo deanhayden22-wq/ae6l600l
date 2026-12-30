@@ -55677,6 +55677,56 @@
    "item": 393,
    "cluster": "engine_lamp_state",
    "decoded_name": "throttle_fault_cut_3000"
+  },
+  {
+   "address": "0x029B60",
+   "kind": "function",
+   "name": "throttle_fault_level_get2",
+   "comment": "Returns 2 when [9742] is not 0, else 0. (item 394)",
+   "trace": "disassembly/analysis/idle_and_vapour_with_codes_trace.txt",
+   "item": 394,
+   "cluster": "idle_and_vapour_with_codes",
+   "decoded_name": "throttle_fault_level_get2"
+  },
+  {
+   "address": "0x0703E4",
+   "kind": "function",
+   "name": "throttle_fault_level_flag_9742",
+   "comment": "[9742] := fault level byte [972B] at least 3 or [972A] at least 2. (item 394)",
+   "trace": "disassembly/analysis/idle_and_vapour_with_codes_trace.txt",
+   "item": 394,
+   "cluster": "idle_and_vapour_with_codes",
+   "decoded_name": "throttle_fault_level_flag_9742"
+  },
+  {
+   "address": "0x0535CA",
+   "kind": "function",
+   "name": "at_rpm_slip_calc",
+   "comment": "Automatic gearbox only: engine minus gearbox speed; 0 on this ROM. (item 394)",
+   "trace": "disassembly/analysis/idle_and_vapour_with_codes_trace.txt",
+   "item": 394,
+   "cluster": "idle_and_vapour_with_codes",
+   "decoded_name": "at_rpm_slip_calc"
+  },
+  {
+   "address": "0x0555A0",
+   "kind": "function",
+   "name": "idle_air_subtract_conditions",
+   "comment": "Conditions of a small idle air subtraction, automatic gearbox only. (item 394)",
+   "trace": "disassembly/analysis/idle_and_vapour_with_codes_trace.txt",
+   "item": 394,
+   "cluster": "idle_and_vapour_with_codes",
+   "decoded_name": "idle_air_subtract_conditions"
+  },
+  {
+   "address": "0xFFFF9742",
+   "kind": "ram",
+   "name": "throttle_fault_level_flag",
+   "comment": "1 = serious throttle or pedal fault; idle speed feedback off (item 394). (item 394)",
+   "trace": "disassembly/analysis/idle_and_vapour_with_codes_trace.txt",
+   "item": 394,
+   "cluster": "idle_and_vapour_with_codes",
+   "decoded_name": "throttle_fault_level_flag"
   }
  ]
 }
