@@ -11,6 +11,7 @@ unread functions of the knock range (Batch 12 row 48, corrections item 243).
   E1  0x045DF8: which cell value sends the ECU back to IAM learning (bits of [3244] = 0x0A), over a grid
   E2  chain 0x045DF8 -> 0x045A84 -> 0x045B44: a cell at -4 inside the window wipes the whole table in the same pass
   E3  the other way back: 4 or more cells learned up while IAM is 0.31..0.69
+  E4  a cell at -11.4 arms it inside the window only (added after the owner's objection)
   R1  0x045A84: [8278] = 1 exactly when 4 conditions hold
   V1  0x0458A0 / 0x046104: a damaged kept record is reported
   B1  0x046A4A: rpm and load window for the learned table, with its hysteresis
@@ -83,6 +84,8 @@ for adv in (3.0, 3.8, 6.0, 8.0, 9.5, 12.0):
 off = [back(-6.0, 8.0, 1.0, learned=0).g(0x3244), back(-6.0, 8.0, 1.0, window=0).g(0x3244), back(-6.0, 8.0, 0.30).g(0x3244)]
 report('E1', lim[3.0] is None and all(abs(lim[a] + max(3.8, 0.4 * a)) < 0.06 for a in lim if a >= 3.8) and off == [5, 5, 5],
        f'knock advance -> first cell value that switches back {lim}; not just learned / outside window / IAM 0.30 -> {off}')
+arm = [back(x, 5.27, 1.0).g(0x3244) for x in (-3.75, -4.0, -11.4)]; no = [back(-11.4, 5.27, 1.0, window=0).g(0x3244), back(-11.4, 3.0, 1.0).g(0x3244), back(-11.4, 5.27, 0.30).g(0x3244)]
+report('E4', arm == [5, 10, 10] and no == [5, 5, 5] and fl(C, 0xD2F4C) == -15.0, f'inside the window -3.75, -4, -11.4 -> {arm}; -11.4 outside it / advance 3 / IAM 0.30 -> {no}; cell limit {fl(C, 0xD2F4C)}')
 m = back(-4.0, 8.0, 1.0); a = len(set(m.cells())); m.call(0x45A84); m.call(0x45B44)
 report('E2', a == 35 and set(m.cells()) == {0.0} and round(m.gf(0x3234), 2) == 1.0, f'35 cells before, all 0 after, IAM {round(m.gf(0x3234), 2)}')
 q = {i: back(0.0, 8.0, i, learned=0, full=1).g(0x3244) == 0x0A for i in (0.25, 0.3125, 0.5, 0.625, 0.6875, 0.75, 1.0)}

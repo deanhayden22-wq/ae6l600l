@@ -9517,16 +9517,19 @@ Named 7 functions and 2 cells (cluster `gearbox_cut`). Nothing here needs a log.
 
 ---
 
-## 243. One FLKC cell at −3.8° wipes the whole learned knock table and restarts IAM learning — **ANSWERS plan row 48; 2026-12-30; SINGLE READER**
+## 243. One FLKC cell at −3.8° wipes the whole learned knock table and restarts IAM learning, but only inside the IAM window — **ANSWERS plan row 48; 2026-12-30, corrected the same day; SINGLE READER**
 
-`disassembly/analysis/knock_learning_first_run_trace.txt`; `scripts/trace/emu_knock_learning_first_run.py` (11 checks PASS). Code same in stock, 20.19c and 20.19e.
+`disassembly/analysis/knock_learning_first_run_trace.txt`; `scripts/trace/emu_knock_learning_first_run.py` (12 checks PASS). Code same in stock, 20.19c and 20.19e.
 
 * **The wipe is `0x045B44`**: IAM `[3234]` := `0x0D2EE0` (1.0 in the tune, 0.5 stock), its step := 0.25, all 35 FLKC cells := 0. It runs once each time
   kept byte `[3244]` says "learn IAM first" and the engine is in the IAM window.
 * **It is armed in normal driving** by `0x045DF8`: the cell just learned is at or beyond −3.8° and 40 % of "Knock Correction Advance Max", in the IAM
   window, IAM ≥ 0.35. Also after a learned-state clear (item 124), and when IAM is 0.31–0.69 with four or more cells learned up.
-* **Reading logs:** FLKC cannot settle much below −4; going from −3 to 0 can be this wipe, and with IAM restarting at 1.0 it does not show in the IAM
-  column. 68 logs: lowest FLKC −3.0, one event that fits (4-24, rev 20.8, 5523 rpm, load 3.28); inferred, the cells were not read.
+* **Corrected (the owner disagreed, rightly):** −3.8 is not a floor. "FLKC cannot settle much below −4" was wrong as a general rule. Outside the IAM window (1800 to 6600 rpm,
+  load 1.0 to 4.0 in the tune), with knock advance under 3.8° or IAM under 0.35, nothing is armed and a cell can go on to its limit `0x0D2F4C`: −15 in the
+  tune, −11.75 stock. Inside them −4.0 and −11.4 both arm it [E4]. The −11.45 in the logs is FBKC (5-30, 6-15, 6-21), not FLKC.
+* **Reading logs:** going from −3 to 0 can be this wipe, and with IAM restarting at 1.0 it does not show in the IAM
+  column. 172 logs: lowest FLKC −3.0 (some of the owner's logs may not be on this machine); one event that fits (4-24, rev 20.8, 5523 rpm, load 3.28); inferred, the cells were not read.
 * `[8068]` is always 1.0; `0x0458A0` / `0x046104` only check the kept records at key-on; `0x046A4A` is the learned table's rpm / load window.
 
 Worth a log: byte `0xFFFF3244` and f32 `0xFFFF323C` beside FLKC and IAM. Named 10 functions and 2 cells (cluster `knock_wipe`).
@@ -9553,7 +9556,7 @@ Named 6 functions and 2 cells (cluster `kept_memory`). Nothing here needs a log.
 
 * `[6898]` = kept `[2210]`, learned by `0x022292` from `[4108]` while the air pump is off: 90 % of a step in 18 s, limits 400..800 mmHg. This is the
   value item 239 listed as an "offset" of that sensor.
-* **Sensor fault (`[9721]`):** 760 mmHg at once, for boost, throttle and idle air alike. (In 20.19c/e its codes are off, so this never happens: item 278.) Do not remove that sensor with an air-pump delete.
+* **Sensor fault (`[9721]`):** 760 mmHg at once, for boost, throttle and idle air alike. (In 20.19c/e P2431 to P2433 are off, but P2257 is on and sets the same byte: item 278.) Do not remove that sensor with an air-pump delete.
 * `[2240]`, a second estimate from the manifold sensor, is read only by fault monitors as far as found.
 * Output `[6A5C]` is on above about 1 psi of boost; which valve it drives is not known.
 * 172 logs: logged atmospheric pressure 13.93 to 14.95 psi, so the sensor works on this car.
@@ -9809,7 +9812,9 @@ Named 3 functions (cluster `injector_slots`). Nothing here needs a log. Not esta
 * It holds rpm, load, pressure, AFC, closed-loop target, timing, FBKC, FLKC, IAM, wastegate duty, cam angles, the Cruise/Non-Cruise flag and more.
 * No reader in this ROM was found (lower bound). Probably made for an outside tool (inferred).
 * **Possible use: with the 4-byte reads of the SSM patch, 23 entries fetch everything, against 58 entries and 232 reply bytes one by one.** Limits: 15.6
-  updates a second, coarser steps (0.35° for knock terms, 1/16 for IAM). Not tried on the car.
+  updates a second, coarser steps (0.35° for knock terms, 1/16 for IAM).
+* **Corrected: the block is already in use on the car.** The logged FFB channel is id `0xFF6852`, 16 bits, inside it. Other values can be added the same way, e.g.
+  `0xFF684C` = the air pressure the ECU uses (mmHg). Only FFB is proven on the car; the 4-byte form for the whole block is not.
 
 Named 2 functions and 1 cell (cluster `value_snapshot`). Nothing here needs a log. Not established: the logger's request size limit.
 
@@ -10002,7 +10007,7 @@ Named 2 functions (cluster `monitor_memory_check`). Nothing here needs a log.
 
 ---
 
-## 278. The tune's switched-off air-pump codes also removed a safety net: a dead air-pump pressure sensor would bring a boost fuel cut at 10 to 13 psi with no code — **ANSWERS plan row 83; ADDS to items 138, 245, 275; 2026-12-30; SINGLE READER**
+## 278. The tune's switched-off air-pump codes also removed a safety net: a dead air-pump pressure sensor would bring a boost fuel cut at 10 to 13 psi with no code — **ANSWERS plan row 83; ADDS to items 138, 245, 275; 2026-12-30; SINGLE READER; the title holds in emulation at 0 V only, CONTRADICTED by the owner's test on the car**
 
 `disassembly/analysis/fault_fallbacks_in_tune_trace.txt`; `scripts/trace/emu_fault_fallbacks_in_tune.py` (all PASS).
 
@@ -10011,11 +10016,15 @@ Named 2 functions (cluster `monitor_memory_check`). Nothing here needs a log.
   knock, crank, cam, front oxygen sensor and boost valve are all still there.
 * **The exception that matters: P2431 to P2433.** That sensor also gives the outside air pressure. Dead (0 V) in stock: code, 760 mmHg at once, spring-pressure boost.
   In 20.19c/e: no code, `[6898]` falls to 400 mmHg (425 after 10 s), boost target × 0.60 to 0.74, boost fuel cut at 9.9 to 12.8 psi instead of 25.7.
-* **Sign on the car:** hard fuel cut at 10 to 13 psi, no code, logged atmospheric pressure far under 13.9 psi. The sensor works today.
-* **Owner's choice, not done:** enable bytes `0x09A7E0` (P2432) and `0x09A7DF` (P2433) from 0 to 1 bring the stock behaviour back, with the light and spring-pressure
+* **Corrected: the owner has unplugged the sensor and saw 14.7 psi; the recommendation is withdrawn.** The case above assumed 0 V, and what an unplugged input reads is not known.
+  P2257 (on in the tune) sets the same fault byte, so unplugging may bring the 760 mmHg default that way (inferred, not shown).
+* **Not explained:** logged ATM is `[689C]` from kept `[2208]` (`0x021FE0`), which does not take the default: 5.8 psi at 0 V, 21.8 at 5 V, or its last value while held [F1].
+  Which sensor was unplugged, and where 14.7 was read, is not recorded.
+* **Settled by a log:** `0xFF684C` (16 bits, mmHg, the pressure used) beside ATM, sensor unplugged, parked at idle.
+* For the record, not advised: enable bytes `0x09A7E0` (P2432) and `0x09A7DF` (P2433) from 0 to 1 bring the stock behaviour back, with the light and spring-pressure
   boost while the fault is there.
 
-Named 4 functions (cluster `fault_fallbacks_in_tune`). Nothing here needs a new log.
+Named 4 functions (cluster `fault_fallbacks_in_tune`).
 
 ---
 

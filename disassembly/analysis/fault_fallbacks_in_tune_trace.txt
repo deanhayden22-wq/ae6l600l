@@ -29,18 +29,22 @@ THE QUESTION (row 83): what does 0x028210 decide, and which of its outputs reach
          boost fuel cut            normal                                      9.9 to 12.8 psi instead of 25.7 [D1]
      A sensor stuck HIGH gives 800 mmHg in the tune, which is close to normal.
 
-WHAT IT MEANS
+CORRECTED 2026-12-30: the owner unplugged this sensor on the car and saw 14.7 psi.  The table above is emulation at 0 V only; what an unplugged input reads is not
+known, and P2257 (on in the tune) sets the same fault byte [9721].  No change is advised.  Logged ATM [689C] comes from [2208] (0x021FE0) and never takes the 760
+default: 5.8 psi at 0 V, 21.8 at 5 V, with or without the fault byte [F1].  So the 14.7 is not explained yet.
+
+WHAT IT MEANS (for a sensor at 0 V)
   * If the car ever starts to cut fuel hard at 10 to 13 psi with no code, look at logged atmospheric pressure first.  A value far under 13.9 psi (the lowest in the
     logs) means this sensor, its plug or its wire.
   * Dean's choice: switching P2432 and P2433 back on (bytes 0x09A7E0 and 0x09A7DF from 0 to 1) brings back the code and the 760 mmHg.  Price: the check-engine light and
     spring-pressure boost while the fault is there, as in stock.  Not changed here, and not tried on the car.
   * The sensor works on this car today (item 245: 13.93 to 14.95 psi over 172 logs).
 
-NO LOG NEEDED; the ATM column that is already logged shows it.
+A LOG SETTLES IT: 0xFF684C (16 bits, mmHg, copy of [6898]) beside ATM, sensor unplugged, parked at idle.
 
 NOT ESTABLISHED
   * What P2257 (index 191, on in the tune) does here: it sets the same fault byte.  Its test 0x06CAFE looks at an output driver, not at the sensor (outline only).
-  * Whether logged atmospheric pressure [689C] falls as far as [6898]; it comes from the same sensor.
+  * Which sensor the owner unplugged, where 14.7 was read, and the voltage of an unplugged input.
 
 ====================================================================================================================
 FUNCTIONS

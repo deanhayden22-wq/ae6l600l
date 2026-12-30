@@ -21,7 +21,8 @@ THE QUESTION (row 68): when is the snapshot taken, where is it kept, can it be r
   WHY IT IS USEFUL.  The read patch in the car's ROM can fetch 4 bytes of RAM per request entry (tag F4, docs/ssm-read-patch.md).  23 such entries cover the
   whole block: 58 values and 41 flags in 92 reply bytes.  The same 58 values read one by one take 58 entries and 232 bytes.
   Limits: refreshed 15.6 times a second at most; coarser steps (timing, FBKC, FLKC 0.35 degrees, IAM 1/16).  Values are not guaranteed to come from the same
-  pass if a request falls in the middle of the update.  Not tried on the car, and the logger would need its own definitions.
+  pass if a request falls in the middle of the update.  CORRECTED 2026-12-30: the logged FFB channel
+  (logs/logcfg.txt, id 0xFF6852, 16 bits) already reads from this block on the car.  The 4-byte form for the whole block is not tried.
 
 MAP OF THE NUMBERS   value = raw * step + offset, shown as (source - offset) / step.  Names are the project's, not new findings.
        683C u16 = ([620C] - 0) / 1   manifold pressure

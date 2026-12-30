@@ -28,9 +28,10 @@ THE QUESTION (row 48): do the last unread functions of the knock range change th
   hold in the same pass.
 
   WHAT IT MEANS FOR READING LOGS
-    * FLKC cannot settle much below about -4: at -3.8 it goes to 0 and IAM learning takes over.  FLKC back at 0 after a pull that showed -3 is NOT
+    * CORRECTED 2026-12-30: -3.8 is not a floor.  Outside the IAM window, with [8258] < 3.8 or IAM < 0.35, nothing is armed and a cell can go on to its
+      limit 0x0D2F4C (-15 in the tune, -11.75 stock).  Inside them a cell at -4.0 or -11.4 arms the wipe [E4].  FLKC back at 0 after a pull that showed -3 is NOT
       proof that the knock went away.  In the tune IAM restarts at 1.0, so the wipe itself does not show in the IAM column.
-    * 68 logs (6.6 million rows): lowest logged FLKC -3.0.  One event fits (4-24, rev 20.8, t = 14931.2: -3 to 0 at 5523 rpm, load 3.28, pedal still
+    * 172 logs: lowest logged FLKC -3.0; the -11.45 in three of them is FBKC.  One event fits (4-24, rev 20.8, t = 14931.2: -3 to 0 at 5523 rpm, load 3.28, pedal still
       85 %, same cell, inside the learned-table window; IAM shows 0.5 1.2 s later).  That it is this wipe is INFERRED; the cell was not read.
       The other jumps to 0 in the logs are the car leaving the window (6482 rpm > 6400) or are single and unexplained (5-17 20.12).
 
