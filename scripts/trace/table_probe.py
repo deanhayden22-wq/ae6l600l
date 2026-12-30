@@ -34,8 +34,15 @@ def untag(bits):
     return a if 0x2000 <= a < 0xBF00 else None
 
 
+CALS = {}
+
+
 class P(E.Emu):
-    def setup(s, seed):
+    def setup(s, seed, fn=0):
+        if fn not in CALS:
+            q = [int.from_bytes(C[a:a + 4], 'big') for a in range(fn & ~3, (fn & ~3) + 0xA00, 4)]
+            CALS[fn] = [x for x in q if 0xC0000 <= x < 0xE0000]
+        s.own_cal = CALS[fn]
         s.seed, s.cache, s.own, s.reads, s.force = seed, {}, {}, [], {}
 
     def read(s, a, n):
@@ -48,6 +55,10 @@ class P(E.Emu):
             r = random.Random(s.seed * 1000003 + a * 7 + n)
             if n == 4:
                 v = tag(a, r) if r.random() > .06 else 0
+                if s.seed % 5 == 0 and s.own_cal and r.random() < .3:
+                    f = T.b2f(int.from_bytes(C[(c := r.choice(s.own_cal) & ~3):c + 4], 'big'))
+                    if 1e-4 < abs(f) < 1e6:
+                        v = T.f2b(f * r.choice((.9, .99, 1.01, 1.1)))
                 if s.seed & 1 and a & 0xFFFF in REAL:
                     lo, hi = REAL[a & 0xFFFF]
                     if s.seed & 2:                              # warm, slow running
@@ -56,6 +67,9 @@ class P(E.Emu):
                 s.reads.append(a)
             elif n == 2:
                 v = r.choice((0, 0, 1, 2, 5, 20, 100, 255, 400, 2000, 9000, 65535))
+                if s.own_cal and r.random() < .4:               # a counter at, or just past, a limit this function loads
+                    v = int.from_bytes(C[(c := r.choice(s.own_cal) & ~1):c + 2], 'big') + r.choice((0, 0, 1))
+                    v &= 0xFFFF
             else:
                 v = r.choice((0, 0, 0, 0, 1, 1, 1, 1, 2, 3, 4, 5, 8, 16, 0x80, 0xFF))
             s.cache[a, n] = v
@@ -75,7 +89,7 @@ def run(fn, seed, target=None, bend=None, force=None, img=C, steps=30000):
     e = P(img)
     e.init[:] = b'\x01' * len(e.init)
     e.out = {}
-    e.setup(seed)
+    e.setup(seed, fn)
     e.force = force or {}
     r = random.Random(seed)
     for i in range(4, 8):
@@ -156,7 +170,7 @@ def P_cache(fn, seed, a):
     e = P(C)
     e.init[:] = b'\x01' * len(e.init)
     e.out = {}
-    e.setup(seed)
+    e.setup(seed, fn)
     return e.read(a, 4)
 
 

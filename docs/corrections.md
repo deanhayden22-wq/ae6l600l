@@ -11272,3 +11272,16 @@ List: **`docs/undefined-tables.md`**. Trace: `disassembly/analysis/undefined_tab
 * The list says where a table acts first, not what an edit would do. None was tried on the car.
 
 Named no new function (cluster `undefined_tables_fuel`). Nothing here needs a log.
+
+---
+
+## 370. The other 292 undefined tables of the tuned code: 105 flat, 187 with a measured input and target cell, four of them switched off — **ANSWERS plan row 179; PROGRESS on open-holes 7; 2026-12-30; SINGLE READER**
+
+List: **`docs/undefined-tables.md`**. Trace: `disassembly/analysis/undefined_tables_rest_trace.txt`. Emulation: `scripts/trace/emu_undefined_tables_rest.py` (5 checks, all PASS). Method: item 369.
+
+* **Switched off** in stock and tune: `0x0AAC04`, `0x0AAC10`, `0x0AAD94` (old cruise pedal output) and `0x0AEEE4` (throttle run-down after key-off).
+* **`0x0AA89C`** looks like a wastegate correction by intake air and moves a duty cell, but only an unused branch reads that cell (item 126). Editing it does nothing. The live one is "Initial/Max Wastegate Duty Compensation (IAT)", which shares its axis.
+* **Idle air and idle speed** have the most undefined live tables: base air by coolant `0x0AE9CC` and `0x0AE9E0`, idle speed floors `0x0AEB34` to `0x0AEBC0`.
+* No boost target, boost correction or cam target table is missing a definition in this list, apart from the cam control tables `0x0AF7F4` to `0x0AF884`.
+
+Named no new function (cluster `undefined_tables_rest`). Nothing here needs a log.

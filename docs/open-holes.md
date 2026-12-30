@@ -295,8 +295,9 @@ monitor, 8 already-identified knock tables, 3 CL-fuelling siblings, 1 artefact.
 4. **Remaining slices** of the 786: 157 with an ECT/IAT axis, 116 RPM × unknown,
    29 load-only, 23 index-ramp (no units), 279 with no axis classified.
 
-**Update 2026-12-30 (item 369):** the undefined tables read by the fuel, ignition and knock code are listed with measured input and
-target cells in [`undefined-tables.md`](undefined-tables.md): 343 tables, 202 flat, 141 with content. Tool: `scripts/trace/table_probe.py`.
+**Update 2026-12-30 (items 369, 370):** every undefined table read by the tuned code is listed with its measured input and target cells
+in [`undefined-tables.md`](undefined-tables.md): 635 table and region pairs, 307 flat, 328 with content. Tool: `scripts/trace/table_probe.py`.
+Not listed: tables read only by the trouble code tests (`0x070000` up).
 
 ### Rules for this programme
 

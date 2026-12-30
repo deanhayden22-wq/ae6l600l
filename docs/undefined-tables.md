@@ -7,7 +7,8 @@ when only the lookup result is changed. ROM 20.19c. Corrections items 369 and 37
 How to use it:
 
 * The **addresses are descriptor records**, not data. `scripts/desc_types.py` `read_table()` gives axes and values.
-* "Moves first" is the next cell, not the end effect. Follow that cell before editing anything.
+* "Moves first" is the next cell, not the end effect. Follow that cell before editing anything:
+  `0x0AA89C` moves a wastegate cell that only an unused branch reads.
 * Cell names are project labels, a lead and not proof. The addresses are measured.
 * Flat tables (every cell equal) are left out.
 * Nothing here is a recommendation to edit. No table in this list has been tried on the car.
@@ -162,3 +163,221 @@ How to use it:
 | `0x0AE46C` | 6x16 | 0 to 20.04 | `[6350]` ect_current x `[63F8]` engine_load_current | `0x0415B8` ramp_state_machine_8000 | `[8018]`, `[8004]` ramp_state_8004 |
 | `0x0AE488` | 2x8 | 0 to 1 | `[62DC]` throttle_plate_angle x worked out in the code | `0x0415B8` ramp_state_machine_8000 | step of the timing ramp `[8000]` in state 2 |
 <!-- end fuel and ignition -->
+
+## Sensors, cruise control, vapour valve, catalyst model (`0x011000`..`0x02DFFF`)
+
+<!-- sensors, cruise, vapour, catalyst model -->
+| Record | Size | Values | Read at (cell) | Reader | Moves first |
+|---|---|---|---|---|---|
+| `0x0AA760` | x16 | 30 to 75 | `[65FC]` vehicle_speed_kmh | `0x011EAA`  | `[5BEC]`, `[5C02]` |
+| `0x0AA760` | x16 | 30 to 75 | `[65FC]` vehicle_speed_kmh | `0x012198` ac_pedal_cut_edge | `[5BEC]`, `[5C02]` |
+| `0x0AA774` | x16 | 30 to 75 | `[65FC]` vehicle_speed_kmh | `0x01229E` ac_off_time | `[5BF0]`, `[5BD8]` gbr_io_5BD8 |
+| `0x0AA788` | x5 | 0.7656 to 1 | `[4130]` battery_voltage | `0x0129E6` front_o2_heater_mode | `[5C54]`, `[5C14]` front_heater_duty_smoothed |
+| `0x0AA79C` | x5 | 60 to 100 | worked out in the code | `0x012B16` front_o2_heater_duty | not reached by the random runs; front sensor heater duty, one phase of its warm-up |
+| `0x0AA7D8` | x12 | 0 to 125 | `[6354]` ect_gated_c | `0x0129E6` front_o2_heater_mode | `[5C6B]`, `[5C10]` front_heater_duty_wanted |
+| `0x0AA80C` | x12 | 0 to 1626 | `[6368]` | `0x012F84` front_o2_dry_grams_wanted | `[5C3C]` front_o2_dry_grams |
+| `0x0AA820` | x5 | 0 to 75 | worked out in the code | `0x012B16` front_o2_heater_duty | returned to the caller |
+| `0x0AA834` | 17x18 | 0 to 1626 | `[6354]` ect_gated_c x `[6368]` | `0x012F84` front_o2_dry_grams_wanted | `[5C38]`, `[5C3C]` front_o2_dry_grams |
+| `0x0AA850` | 29x11 | 0 to 1045 | `[6354]` ect_gated_c x `[63D0]` air_mass_since_start | `0x012FF4` front_o2_dry_grams_store | `[20B0]` front_o2_dry_grams_kept, `[20B4]` |
+| `0x0AA86C` | 6x6 | 40 to 75 | `[6624]` rpm_current x `[63E8]` | `0x0129E6` front_o2_heater_mode | `[5C50]`, `[5C14]` front_heater_duty_smoothed |
+| `0x0AA89C` (changed) | x16 | 0.2969 to 1.117 | `[6364]` iat_current | `0x013D58` wastegate_duty | `[5CD4]`, which only an unused branch reads (item 126): no effect on boost |
+| `0x0AAA0C` | x6 | 3500 to 5000 | `[65FC]` vehicle_speed_kmh | `0x015AD2` can_0x600_bit1_indicator | `[5E14]` |
+| `0x0AAA20` | x10 | 0.2031 to 1 | `[6624]` rpm_current | `0x015AD2` can_0x600_bit1_indicator | `[5E18]`, `[5D24]` gbr_io_5D24 |
+| `0x0AAA34` | x15 | 28 to 54 | `[6624]` rpm_current | `0x014E58` lookup_0AAA34_at_6624_to_5D90 | `[5D90]` addend_0AAA34_of_rpm, `[5E1C]` |
+| `0x0AAA40` | x12 | 17.5 to 175 | `[6638]` | `0x015672` msg_overrun_5DD9 | `[5E10]` |
+| `0x0AAA4C` | x16 | 1500 to 3000 | `[63F8]` engine_load_current | `0x015820` shift_hint_rpm | `[5DC4]`, `[5DC8]` |
+| `0x0AAA58` | x6 | 150 to 750 | `[7700]` afc_model_branch_flag | `0x015820` shift_hint_rpm | `[5DC8]`, `[5E38]` |
+| `0x0AAAD4` | 3x3 | 200 to 500 | `[63F8]` engine_load_current x `[6624]` rpm_current | `0x015AD2` can_0x600_bit1_indicator | `[5DB0]` |
+| `0x0AAB18` | x15 | -250 to 250 | `[6060]` cruise_speed_error | `0x01962C` hold_ctl_proportional_term_6090 | `[60C4]` |
+| `0x0AAB2C` | x9 | 0.3999 to 2 | `[5FFC]` io_state_register | `0x01962C` hold_ctl_proportional_term_6090 | `[60CC]`, `[6090]` hold_ctl_prop_term |
+| `0x0AAB68` | x9 | 0.8008 to 6.001 | `[5FFC]` io_state_register | `0x01991A` hold_ctl_gain_6078_integrator_6080 | `[6110]` |
+| `0x0AAB7C` | x15 | -0.29 to 0.29 | `[6060]` cruise_speed_error | `0x01991A` hold_ctl_gain_6078_integrator_6080 | `[60E0]`, `[6080]` hold_ctl_integrator_U_rec |
+| `0x0AAB90` | x9 | 0.3999 to 2 | `[5FFC]` io_state_register | `0x01991A` hold_ctl_gain_6078_integrator_6080 | `[60E8]`, `[6080]` hold_ctl_integrator_U_rec |
+| `0x0AAC04` | x10 | 0 to 100 | worked out in the code | `0x019F12` cruise_pedal_output_unused | never: mode byte `0x0C21AE` = 2 (item 332) |
+| `0x0AAC10` | x10 | 0 to 100 | worked out in the code | `0x019F12` cruise_pedal_output_unused | never: mode byte `0x0C21AE` = 2 (item 332) |
+| `0x0AAC28` | x3 | 10 to 13 | `[5FFC]` io_state_register | `0x01AF24` hold_ctl_setpoint_records_20CC_20C4_update | `[20C4]` hold_ctl_target_B_rec, `[20C8]` |
+| `0x0AACD0` | 9x11 | 0.9995 to 5.501 | `[6054]` x `[6060]` cruise_speed_error | `0x019460` cruise_gain_climb | `[60F0]`, `[60A0]` |
+| `0x0AACEC` | 5x5 | 1 to 1.5 | `[620C]` manifold_pressure_map x `[6624]` rpm_current | `0x01962C` hold_ctl_proportional_term_6090 | `[60D0]` hold_ctl_rec_AACEC_value, `[6090]` hold_ctl_prop_term |
+| `0x0AAD08` | 6x11 | 7.046 to 261.5 | `[61B0]` x worked out in the code | `0x0196E6` cruise_road_load_power | `[6094]` cruise_road_load |
+| `0x0AAD24` | 6x11 | 1.411 to 331.1 | `[61B0]` x worked out in the code | `0x0196E6` cruise_road_load_power | `[6094]` cruise_road_load |
+| `0x0AAD5C` | 5x5 | 0 to 33 | `[5FFC]` io_state_register x `[6054]` | `0x019720` cruise_target_step_power | `[60DC]`, `[6098]` |
+| `0x0AAD78` | 9x11 | 0.9995 to 50 | `[6054]` x `[6060]` cruise_speed_error | `0x01991A` hold_ctl_gain_6078_integrator_6080 | `[60F4]`, `[6078]` hold_ctl_gain_G_rec |
+| `0x0AAD94` | 11x7 | 0 to 100 | worked out in the code x worked out in the code | `0x019F12` cruise_pedal_output_unused | never: mode byte `0x0C21AE` = 2 (item 332) |
+| `0x0AADB0` | 3x3 | 5 to 13 | `[5FFC]` io_state_register and `[6134]` adc_conditioning_ws_A x `[5FFC]` io_state_register | `0x01AF24` hold_ctl_setpoint_records_20CC_20C4_update | `[20C4]` hold_ctl_target_B_rec, `[20C8]` |
+| `0x0AADCC` | 5x4 | 0.25 to 0.8 | `[5FFC]` io_state_register x worked out in the code | `0x018DC0` cruise_speed_and_error | `[5FFC]` io_state_register |
+| `0x0AAE00` | x16 | 2.202 to 6.601 | `[6350]` ect_current | `0x0203DC` maf_window_sampler | `[6420]` maf_window_max, `[6424]` maf_window_min |
+| `0x0AAE00` | x16 | 2.202 to 6.601 | `[6350]` ect_current | `0x020678` seed_airflow_load_and_clear_latch | `[6420]` maf_window_max, `[6424]` maf_window_min |
+| `0x0AAE00` | x16 | 2.202 to 6.601 | `[6350]` ect_current | `0x020726` seed_and_clear_latch_if_65F6 | `[63C0]` maf_window_mid_gps, `[63C4]` mass_airflow_gps |
+| `0x0AAE50` | x16 | 0.3 to 1.12 | `[6350]` ect_current | `0x01FE46` airflow_cap_load_and_lift_latch | `[6400]`, `[63F8]` engine_load_current |
+| `0x0AAE50` | x16 | 0.3 to 1.12 | `[6350]` ect_current | `0x020678` seed_airflow_load_and_clear_latch | `[6400]`, `[6408]` |
+| `0x0AAE50` | x16 | 0.3 to 1.12 | `[6350]` ect_current | `0x020726` seed_and_clear_latch_if_65F6 | `[6400]`, `[6408]` |
+| `0x0AAE64` | x8 | 10 to 13 | `[6624]` rpm_current | `0x01FE46` airflow_cap_load_and_lift_latch | `[6404]` ffb_641C_threshold |
+| `0x0AAECC` | x9 | 0.3708 to 1.378 | `[4130]` battery_voltage | `0x02528A` sai_pump_factors | `[68F0]` sai_battery_factor_68F0, `[68D0]` sai_expected_rise_on_68D0 |
+| `0x0AAEE0` | x16 | 0.8286 to 1.114 | `[6364]` iat_current | `0x02528A` sai_pump_factors | `[68F4]` sai_iat_factor_68F4, `[68D0]` sai_expected_rise_on_68D0 |
+| `0x0AAEF4` | x8 | 0.5395 to 1 | `[2200]` pressure_ref_2200 | `0x02528A` sai_pump_factors | `[68F8]` sai_pressure_factor_68F8, `[68D0]` sai_expected_rise_on_68D0 |
+| `0x0AAF08` | x21 | 0 to 740.3 | `[224C]` sai_learned_rise_224C and `[68F0]` sai_battery_factor_68F0 | `0x025660` sai_flow_model | `[68D4]` sai_flow_68D4, `[68D8]` sai_air_mass_flow_68D8 |
+| `0x0AAF1C` | x4 | 0 to 2 | `[65FC]` vehicle_speed_kmh | `0x0258DE` outside_air_driving_gate | `[6924]`, `[691C]` |
+| `0x0AAF28` | x4 | 0 to 0.00732 | `[63C4]` mass_airflow_gps | `0x025B28` outside_air_estimate | `[6920]`, `[2270]` outside_air_estimate_cell |
+| `0x0AAF3C` | x2 | 901 to 1016 | worked out in the code | `0x01DA36` throttle_fine_top | `[624F]` throttle_fine_past_end |
+| `0x0AAF48` | x16 | 210 to 1240 | `[6354]` ect_gated_c | `0x026650`  | returned to the caller |
+| `0x0AAF5C` | x16 | 210 to 1240 | `[6354]` ect_gated_c | `0x026698` clear_69E6_69E7 | returned to the caller |
+| `0x0AAF70` | x16 | 540 to 1.83e+04 | `[6354]` ect_gated_c | `0x0266E0` purge_warmup_latch | `[69E8]` purge_warmup_done |
+| `0x0AAF84` | x15 | 13.64 to 57.3 | `[6624]` rpm_current | `0x024EE8` atm_estimate_wide_open | `[68AC]` |
+| `0x0AAF98` | x2 | 0.005 to 0.5 | `[68A4]` gbr_adc_68A4 | `0x024DE8` atm_estimate_update | `[68A8]`, `[2240]` atm_pressure_estimate |
+| `0x0AAFAC` | x10 | 0.04688 to 1 | `[4150]` rpm_from_tooth_period | `0x0232A6` copy_speed_4150_to_6624_and_lags | `[6794]` rec8_rpm_lag_k_0AAFAC, `[6798]` |
+| `0x0AAFB8` | x7 | 0 to 0.156 | `[6624]` rpm_current | `0x0209DC` tumble_valve_positions | `[6484]`, `[21B4]` |
+| `0x0AAFC4` | x7 | 0 to 0.312 | `[6624]` rpm_current | `0x0209DC` tumble_valve_positions | `[6488]`, `[21BC]` tumble_valve_open_end_1 |
+| `0x0AB03C` | 31x15 | 0 to 100 | `[6624]` rpm_current x `[62DC]` throttle_plate_angle | `0x024EE8` atm_estimate_wide_open | `[68A4]` gbr_adc_68A4 |
+| `0x0AB058` | 7x9 | 0 to 100 | `[6624]` rpm_current x `[62DC]` throttle_plate_angle | `0x01F5F2`  | `[62F4]` plate_airflow_step, `[62FC]` |
+| `0x0AB074` | 2x11 | 0 to 300 | `[6624]` rpm_current and `[895C]` idle_speed_target_final x `[6354]` ect_gated_c | `0x023BA4` start_stumble_detect | `[6806]`, `[67F0]` gbr_adc_67F0 |
+| `0x0AB088` | 5x4 | 0.725 to 1.395 | `[2200]` pressure_ref_2200 x `[6364]` iat_current | `0x025660` sai_flow_model | `[68FC]` sai_air_density_68FC, `[68D8]` sai_air_mass_flow_68D8 |
+| `0x0AB140` | x8 | 0 to 0.3496 | `[620C]` manifold_pressure_map | `0x026FA8` afl_limit_inputs_6A30 | `[6A00]` one_plus_afl_x_tbl0AB140, `[6A30]` |
+| `0x0AB21C` | x14 | 0 to 0.8177 | `[6A18]` gbr_adc_6A18 | `0x027032`  | `[6A0C]`, `[6A08]` |
+| `0x0AB26C` | 5x7 | 0 to 0.7861 | `[6A18]` gbr_adc_6A18 x worked out in the code | `0x027408` purge_valve_test | `[69F4]` |
+| `0x0AB26C` | 5x7 | 0 to 0.7861 | `[6A18]` gbr_adc_6A18 x worked out in the code | `0x027478` purge_step2_fixed | `[69F4]` |
+| `0x0AB26C` | 5x7 | 0 to 0.7861 | `[6A18]` gbr_adc_6A18 x `[A53C]` p0441_valve_wanted | `0x027498` purge_step10_test | `[69F4]` |
+| `0x0AB26C` | 5x7 | 0 to 0.7861 | `[6A18]` gbr_adc_6A18 x `[ACB8]` | `0x0274B8` purge_step11_test | `[69F4]` |
+| `0x0AB288` | 13x13 | 0.05338 to 1 | `[620C]` manifold_pressure_map and `[6898]` atm_pressure_current x `[6A0C]` | `0x027538`  | `[69F0]` ratio_0to1_69F0 |
+| `0x0AB41C` | x16 | 0 to 15 | `[6350]` ect_current | `0x02B334` cold_start_monitor_enables | `[6BB8]` gbr_adc_6BB8 |
+| `0x0AB4E0` | x12 | -800 to 200 | `[6B4C]` | `0x02ACD4` catalyst_heat_estimate | `[6B38]`, `[6B90]` |
+| `0x0AB4F4` | x9 | 0.85 to 1 | worked out in the code | `0x02ACD4` catalyst_heat_estimate | `[6B90]`, `[6B30]` catalyst_heat_est |
+| `0x0AB674` | x8 | 0 to 50 | worked out in the code | `0x02B68E` p050e_input_filters | `[6BC4]` |
+| `0x0AB688` | x10 | 71 to 200 | `[6354]` ect_gated_c | `0x02B7C0` p050e_counter | `[6BCC]` |
+| `0x0ABF54` | 2x11 | -300 to -150 | `[6350]` ect_current x worked out in the code | `0x02B940` p050a_counter | `[6BD0]` gbr_adc_6BD0, `[6C10]` |
+| `0x0AF450` | x16 | 0 to 65 | `[5EC0]` fuel_sender_ohms and `[638C]` | `0x01FA9C` fuel_level_litres | `[6374]` fuel_level_now |
+<!-- end sensors, cruise, vapour, catalyst model -->
+
+## Throttle, idle, cams, map switching (`0x047000`..`0x06FFFF`)
+
+<!-- throttle, idle, cams, map switching -->
+| Record | Size | Values | Read at (cell) | Reader | Moves first |
+|---|---|---|---|---|---|
+| `0x0AAE00` | x16 | 2.202 to 6.601 | `[6350]` ect_current | `0x067034` front_o2_monitor_init | `[9358]` sched_event_counter |
+| `0x0AB9E8` | x2 | 0 to 4 | `[93A0]` o2mon_movement | `0x06A61C` front_o2_verdict | returned to the caller |
+| `0x0ABBBC` | x8 | 5.864 to 11.65 | `[65FC]` vehicle_speed_kmh | `0x06F6E2` dtc_P1449_tank_pressure_jump | `[96B8]`, `[24F4]` |
+| `0x0ABED0` | 5x4 | 0 to 21 | `[9454]` x `[9458]` | `0x06A2E0` front_o2_test_delay_average | `[949A]`, `[94A0]` front_o2_delay_b |
+| `0x0ACF64` | x9 | 0.00301 to 0.03 | `[63CC]` airflow_smoothed_63CC | `0x066626` ctl7904_window_edges_copy | `[9314]` evap_pressure_delta |
+| `0x0ACF78` | x9 | 0.007 to 0.03 | `[63CC]` airflow_smoothed_63CC | `0x066626` ctl7904_window_edges_copy | `[9318]` evap_pressure_sum |
+| `0x0AE774` | 2x2 | -21 to 40 | `[4130]` battery_voltage x `[6210]` dt_lookup_input2 | `0x04B970` fuel_pump_start_value | `[8360]` fuel_pump_flow_lph |
+| `0x0AE774` | 2x2 | -21 to 40 | `[4130]` battery_voltage x `[6210]` dt_lookup_input2 | `0x04BDAA` fuel_pump_step_by_flow | a limit or count: compared, not added |
+| `0x0AE788` | 2x2 | -58.54 to 21.46 | `[4130]` battery_voltage x `[6210]` dt_lookup_input2 | `0x04BDAA` fuel_pump_step_by_flow | returned to the caller |
+| `0x0AE79C` | x10 | 15 to 100 | `[65FC]` vehicle_speed_kmh | `0x04F6E8`  | `[8588]`, `[86D0]` |
+| `0x0AE7B0` | x10 | 45 to 110 | `[65FC]` vehicle_speed_kmh | `0x04F6E8`  | `[858C]`, `[86D4]` |
+| `0x0AE7D8` | x20 | 0.09375 to 1 | worked out in the code | `0x051EF4` idle_feedback_candidate_and_tracking | `[899C]` idle_feedback_tracking_state, `[89D8]` |
+| `0x0AE800` | x10 | 0.102 to 1 | `[62F8]` plate_opening_above_idle_plate | `0x0553C4` air_term_8BF4_carry_over | `[8C04]`, `[8BFC]` |
+| `0x0AE814` | x10 | 0 to 1 | `[62F8]` plate_opening_above_idle_plate | `0x0553C4` air_term_8BF4_carry_over | `[8C00]`, `[8C04]` |
+| `0x0AE83C` | x15 | -18 to 381 | `[8C6C]` | `0x055A74` torque_cap_feedback | `[8C60]` gbr_tim_8C60 |
+| `0x0AE850` | x4 | 3.347e+04 to 3.354e+04 | worked out in the code | `0x05721E`  | `[8D1E]`, `[8D22]` servo_p_gain_hold |
+| `0x0AE85C` | x4 | 3.373e+04 to 3.405e+04 | worked out in the code | `0x05721E`  | `[8D20]`, `[8D44]` |
+| `0x0AE868` | x4 | 3.277e+04 to 3.506e+04 | worked out in the code | `0x05735A`  | `[8D2E]` |
+| `0x0AE874` | x6 | 224 to 597 | `[6598]` supply_volts_4034 | `0x0577E6`  | `[8D3A]` servo_output |
+| `0x0AE8A0` | x16 | 18 to 35 | `[6350]` ect_current | `0x04FD8E` idle_air_demand_limits | `[87C8]` idle_air_demand_ceiling |
+| `0x0AE9CC` | x16 | 2.64 to 17 | `[6350]` ect_current | `0x0500E8` base_idle_air_cells_seed | `[886C]` |
+| `0x0AE9CC` | x16 | 2.64 to 17 | `[6350]` ect_current | `0x050222` base_idle_air_by_coolant_87E8 | `[88E4]`, `[886C]` |
+| `0x0AE9E0` | x16 | 2.64 to 17 | `[6350]` ect_current | `0x0500E8` base_idle_air_cells_seed | `[886C]` |
+| `0x0AE9E0` | x16 | 2.64 to 17 | `[6350]` ect_current | `0x050222` base_idle_air_by_coolant_87E8 | `[88E4]`, `[886C]` |
+| `0x0AEA08` | x16 | 2.499 to 13 | `[6350]` ect_current | `0x0500E8` base_idle_air_cells_seed | `[8820]` |
+| `0x0AEA08` | x16 | 2.499 to 13 | `[6350]` ect_current | `0x050222` base_idle_air_by_coolant_87E8 | `[88D0]`, `[8820]` |
+| `0x0AEA1C` | x16 | 2.499 to 13 | `[6350]` ect_current | `0x0500E8` base_idle_air_cells_seed | `[8820]` |
+| `0x0AEA1C` | x16 | 2.499 to 13 | `[6350]` ect_current | `0x050222` base_idle_air_by_coolant_87E8 | `[88D0]`, `[8820]` |
+| `0x0AEA30` | x16 | 3 to 14.5 | `[6350]` ect_current | `0x0500E8` base_idle_air_cells_seed | `[8864]` |
+| `0x0AEA30` | x16 | 3 to 14.5 | `[6350]` ect_current | `0x050222` base_idle_air_by_coolant_87E8 | `[88E0]`, `[8864]` |
+| `0x0AEA44` | x16 | 3 to 14.5 | `[6350]` ect_current | `0x0500E8` base_idle_air_cells_seed | `[8864]` |
+| `0x0AEA44` | x16 | 3 to 14.5 | `[6350]` ect_current | `0x050222` base_idle_air_by_coolant_87E8 | `[88E0]`, `[8864]` |
+| `0x0AEA58` | x16 | 2.901 to 13 | `[6350]` ect_current | `0x0500E8` base_idle_air_cells_seed | `[8818]` |
+| `0x0AEA58` | x16 | 2.901 to 13 | `[6350]` ect_current | `0x050222` base_idle_air_by_coolant_87E8 | `[88CC]`, `[8818]` |
+| `0x0AEA6C` | x16 | 2.901 to 13 | `[6350]` ect_current | `0x0500E8` base_idle_air_cells_seed | `[8818]` |
+| `0x0AEA6C` | x16 | 2.901 to 13 | `[6350]` ect_current | `0x050222` base_idle_air_by_coolant_87E8 | `[88CC]`, `[8818]` |
+| `0x0AEAD0` | x4 | 0 to 5.2 | `[65FC]` vehicle_speed_kmh | `0x0508AA` min_idle_air_floor_88EC | `[88F0]`, `[88EC]` min_idle_air_floor |
+| `0x0AEAF8` | x16 | 0.1999 to 0.3006 | `[6350]` ect_current | `0x050E0C` idle_target_state_table_floors | `[8928]`, `[8978]` |
+| `0x0AEB0C` | x16 | 2.499 to 3.999 | `[6350]` ect_current | `0x050E0C` idle_target_state_table_floors | `[8928]`, `[8978]` |
+| `0x0AEB34` | x16 | 700 to 1700 | `[6350]` ect_current | `0x050E0C` idle_target_state_table_floors | `[8920]` sensor_struct_start, `[8924]` |
+| `0x0AEB5C` | x16 | 700 to 1700 | `[6350]` ect_current | `0x050E0C` idle_target_state_table_floors | `[8920]` sensor_struct_start, `[8924]` |
+| `0x0AEB84` | x16 | 700 to 1350 | `[6350]` ect_current | `0x050E0C` idle_target_state_table_floors | `[8920]` sensor_struct_start, `[8924]` |
+| `0x0AEB98` | x16 | 700 to 1350 | `[6350]` ect_current | `0x050E0C` idle_target_state_table_floors | `[8920]` sensor_struct_start, `[8924]` |
+| `0x0AEBAC` | x16 | 700 to 1700 | `[6350]` ect_current | `0x050E0C` idle_target_state_table_floors | `[8928]`, `[892C]` |
+| `0x0AEBC0` | x16 | 700 to 1700 | `[6350]` ect_current | `0x050E0C` idle_target_state_table_floors | `[8928]`, `[892C]` |
+| `0x0AEBFC` | x7 | 0 to 850 | `[9168]` cam_position_ch1_f32 | `0x051400`  | `[8968]` gbr_sens_8968 |
+| `0x0AEC4C` | x6 | 2.56 to 9.052 | `[89B0]` idle_speed_aim | `0x051D70` idle_wanted_manifold_pressure | `[89C0]`, `[89BC]` |
+| `0x0AEC60` | x20 | 40.04 to 400 | worked out in the code | `0x051C6A` idle_steady_clock | `[89F4]`, `[89E8]` idle_steady_passes |
+| `0x0AEC74` | x9 | -0.9994 to 0.9994 | `[8924]` and `[8964]` | `0x053124` idle_air_target_offset | `[8A54]` |
+| `0x0AECB0` | x16 | 0.5493 to 7.5 | `[6350]` ect_current | `0x0536BC` idle_air_in_gear_at | `[8A90]`, `[8AA8]` |
+| `0x0AECC4` | x16 | 1.5 to 10 | `[6350]` ect_current | `0x0536BC` idle_air_in_gear_at | `[8A94]` |
+| `0x0AECD8` | x16 | 0.00458 to 0.00763 | `[6350]` ect_current | `0x0536BC` idle_air_in_gear_at | `[8AAC]`, `[8A94]` |
+| `0x0AECEC` | x16 | 38 to 63 | `[6350]` ect_current | `0x0536BC` idle_air_in_gear_at | `[8AA2]`, `[8A8C]` idle_air_in_gear_at_cell |
+| `0x0AECF8` | x16 | 0 to 0.5005 | `[6350]` ect_current | `0x053A76` idle_air_8E46 | `[8AD4]`, `[8ADC]` |
+| `0x0AED20` | x16 | 0 to 2.4 | `[6350]` ect_current | `0x053C44` after_start_air_warm_load | `[8AE8]` |
+| `0x0AED34` | x16 | 0.96 to 0.99 | `[6350]` ect_current | `0x053C7E` after_start_air_warm_fade | `[8AE8]` |
+| `0x0AED48` | x16 | 2.499 to 20 | `[6350]` ect_current | `0x053CEA` after_start_air_load | `[8AEC]` |
+| `0x0AED5C` | x16 | 2.499 to 8 | `[6350]` ect_current | `0x053CEA` after_start_air_load | `[8AEC]` |
+| `0x0AED70` | x16 | 1.75 to 12 | `[6350]` ect_current | `0x053CEA` after_start_air_load | `[8AEC]` |
+| `0x0AED84` | x16 | 1.75 to 7.5 | `[6350]` ect_current | `0x053CEA` after_start_air_load | `[8AEC]` |
+| `0x0AED98` | x16 | 2.499 to 8 | `[6350]` ect_current | `0x053CEA` after_start_air_load | `[8AEC]` |
+| `0x0AEDAC` | x16 | 1.75 to 7.5 | `[6350]` ect_current | `0x053CEA` after_start_air_load | `[8AEC]` |
+| `0x0AEDC0` | x16 | 0 to 125 | `[6354]` ect_gated_c | `0x053D78` after_start_air_fade | `[8AEC]` |
+| `0x0AEDCC` | x16 | 0.99 to 0.992 | `[6350]` ect_current | `0x053D78` after_start_air_fade | `[8AF0]`, `[8AEC]` |
+| `0x0AEDE0` | x16 | 0.97 to 0.99 | `[6350]` ect_current | `0x053D78` after_start_air_fade | `[8AF0]`, `[8AEC]` |
+| `0x0AEE08` | x16 | 0.98 to 0.99 | `[6350]` ect_current | `0x053D78` after_start_air_fade | `[8AF0]`, `[8AEC]` |
+| `0x0AEE1C` | x9 | 0 to 1.75 | worked out in the code | `0x054CA2` anti_stall_air_calc | `[8B68]`, `[8B6C]` |
+| `0x0AEE30` | x9 | 0 to 3 | worked out in the code | `0x054CA2` anti_stall_air_calc | not reached by the random runs; twin of `0x0AEE1C` while rpm falls |
+| `0x0AEE44` | x10 | 0 to 0.00153 | worked out in the code | `0x054CA2` anti_stall_air_calc | `[8B70]`, `[8B74]` |
+| `0x0AEE58` | x10 | 0 to 3 | worked out in the code | `0x054CA2` anti_stall_air_calc | not reached by the random runs; gear or neutral twin of `0x0AEE6C` |
+| `0x0AEE6C` | x10 | 0 to 3 | worked out in the code | `0x054CA2` anti_stall_air_calc | `[8B78]` |
+| `0x0AEE80` | x12 | 0 to 1 | `[6634]` engine_speed_delta | `0x0553C4` air_term_8BF4_carry_over | `[8C08]`, `[8BF4]` |
+| `0x0AEE94` | x12 | 0.00778 to 1 | `[6634]` engine_speed_delta | `0x0553C4` air_term_8BF4_carry_over | `[8C08]`, `[8BF4]` |
+| `0x0AEED0` | x16 | 2.119 to 6.2 | `[6350]` ect_current | `0x055716` idle_air_subtract_limit | `[8C3C]` |
+| `0x0AEEE4` | x7 | 0 to 9.399 | worked out in the code | `0x055D10` throttle_rundown_target | never: switched off by byte `0x0D6188` = 1 |
+| `0x0AEEF8` | x16 | 24 to 55 | `[6350]` ect_current | `0x055E5E` throttle_rundown_slow_enough | `[8C8E]` rundown_slow_enough |
+| `0x0AEF18` | x6 | 0.002 to 0.1 | worked out in the code | `0x0550EE` idle_air_average_learn | `[8BE8]` |
+| `0x0AEF30` | x6 | 0.001 to 0.1 | worked out in the code | `0x0550EE` idle_air_average_learn | `[8BE8]`, `[3464]` idle_air_average |
+| `0x0AEF3C` | x8 | -0.7 to 3 | `[65FC]` vehicle_speed_kmh | `0x0552CE` speed_warmth_term | `[8BDC]`, `[8BD8]` |
+| `0x0AEF48` | x6 | -0.2 to 0.2 | `[9000]` | `0x0552CE` speed_warmth_term | `[8BD8]` |
+| `0x0AEF60` | x8 | 0.5 to 10 | `[6624]` rpm_current | `0x04F6E8`  | `[86C8]`, `[8590]` |
+| `0x0AEF6C` | x5 | 1 to 3 | `[8584]` gbr_eng_8584 | `0x04F6E8`  | `[8590]`, `[86D8]` |
+| `0x0AEF84` | x8 | 1 to 10 | `[6624]` rpm_current | `0x04F6E8`  | `[86CC]`, `[8594]` |
+| `0x0AEF90` | x5 | 1 to 5 | `[8584]` gbr_eng_8584 | `0x04F6E8`  | `[8594]`, `[86DC]` |
+| `0x0AEF9C` | x9 | 0.93 to 1 | `[895C]` idle_speed_target_final and `[89AC]` rpm_or_fast_lag_89AC | `0x051BCE` idle_speed_aim_path | `[89B4]`, `[89B0]` idle_speed_aim |
+| `0x0AEFA8` | x10 | 0 to 2 | `[6624]` rpm_current | `0x052084` idle_feedback_term_limiter_8998 | a limit or count: compared, not added |
+| `0x0AEFC0` | x16 | 0 to 180 | `[6350]` ect_current | `0x0536BC` idle_air_in_gear_at | `[8AB0]`, `[8ABD]` |
+| `0x0AEFCC` | x16 | 250 to 400 | `[6350]` ect_current | `0x0536BC` idle_air_in_gear_at | `[8AB4]`, `[8ABE]` |
+| `0x0AEFD8` | x16 | 0 to 0.3 | `[6350]` ect_current | `0x0536BC` idle_air_in_gear_at | `[8A8C]` idle_air_in_gear_at_cell, `[8AB8]` |
+| `0x0AEFE4` | x6 | 10 to 100 | `[6624]` rpm_current | `0x054852` idle_air_speed_sag_term | `[8B54]` boost_error, `[8BAC]` boost_desc_A_result |
+| `0x0AEFF0` | x6 | 10 to 50 | `[6624]` rpm_current | `0x054852` idle_air_speed_sag_term | `[8BB0]` boost_desc_B_result, `[8B50]` boost_gbr_base |
+| `0x0AEFFC` | x10 | 0 to 10 | `[8B50]` boost_gbr_base | `0x054852` idle_air_speed_sag_term | `[8BB4]` boost_desc_C_result, `[8B5C]` idle_air_speed_sag_term_8B5C |
+| `0x0AF008` | x11 | 1.477 to 3.204 | `[6350]` ect_current | `0x0558AC` idle_air_subtract_parts | `[8C28]` |
+| `0x0AF014` | x11 | 1.477 to 3.204 | `[6350]` ect_current | `0x0558AC` idle_air_subtract_parts | `[8C28]` |
+| `0x0AF020` | 6x8 | 0 to 1.898 | `[7FBC]` integ_7FBC and `[8000]` ramp_out_8000 x `[895C]` idle_speed_target_final | `0x053ED8` idle_air_timing_term | `[8B00]`, `[8B04]` |
+| `0x0AF03C` | 6x8 | 0 to 1.898 | `[7FBC]` integ_7FBC and `[8000]` ramp_out_8000 x `[895C]` idle_speed_target_final | `0x053ED8` idle_air_timing_term | `[8B00]`, `[8B04]` |
+| `0x0AF058` | 6x8 | 0 to 1.281 | `[7FBC]` integ_7FBC and `[8000]` ramp_out_8000 x `[895C]` idle_speed_target_final | `0x053ED8` idle_air_timing_term | `[8B00]`, `[8B04]` |
+| `0x0AF074` | 6x8 | 0 to 1.281 | `[7FBC]` integ_7FBC and `[8000]` ramp_out_8000 x `[895C]` idle_speed_target_final | `0x053ED8` idle_air_timing_term | `[8B00]`, `[8B04]` |
+| `0x0AF0E4` | 6x16 | 1 to 3.8 | `[6350]` ect_current x `[6354]` ect_gated_c | `0x053ED8` idle_air_timing_term | `[8B08]`, `[8B00]` |
+| `0x0AF100` | 16x16 | 0 to 86 | `[6624]` rpm_current x `[5F5C]` gbr_io_5F5C | `0x0554EC` plate_floor_8C14 | `[8C1C]`, `[8C14]` idle_air_plate_floor |
+| `0x0AF11C` | 8x11 | -0.5462 to 3.277 | `[6350]` ect_current x `[6624]` rpm_current and `[895C]` idle_speed_target_final | `0x0558AC` idle_air_subtract_parts | `[8C2C]` |
+| `0x0AF3C0` | x5 | 0 to 0.8 | `[6624]` rpm_current | `0x057FCC` rear_o2_heater_duty | `[8D84]`, `[8D9E]` rear_o2_heater_load_ok |
+| `0x0AF3D4` | x16 | 0 to 61 | `[6354]` ect_gated_c | `0x057FCC` rear_o2_heater_duty | `[8D9C]`, `[8D80]` |
+| `0x0AF3E0` | x16 | 50 to 99.2 | `[6354]` ect_gated_c | `0x057FCC` rear_o2_heater_duty | `[8D88]` |
+| `0x0AF3F4` | x16 | 29.69 to 59.77 | `[6354]` ect_gated_c | `0x057FCC` rear_o2_heater_duty | `[8D8C]`, `[8D80]` |
+| `0x0AF4C4` | 4x4 | 0.05 to 0.9 | `[63CC]` airflow_smoothed_63CC x `[63F8]` engine_load_current | `0x058944` front_afr_lag_share | `[8DE0]`, `[40E4]` front_afr_lag_share_cell |
+| `0x0AF504` | x16 | 0 to 719 | `[6364]` iat_current | `0x0596F8` sai_pump_time_limits | `[8E3C]` gbr_sched_8E3C |
+| `0x0AF510` | x16 | 0 to 313 | `[6364]` iat_current | `0x0596F8` sai_pump_time_limits | `[8E3E]` |
+| `0x0AF530` | x10 | -369 to -19 | `[6624]` rpm_current | `0x05A066` request_byte_8E65 | `[8E70]` |
+| `0x0AF53C` | 11x10 | 0 to 2500 | `[8E38]` sai_coolant_at_start x `[2254]` sai_air_total_2254 | `0x0599FE` sai_valve_time_left | `[8E54]`, `[366A]` |
+| `0x0AF550` | 11x9 | 5000 to 7.67e+04 | `[8E38]` sai_coolant_at_start x `[2254]` sai_air_total_2254 | `0x0599FE` sai_valve_time_left | `[8E4C]` |
+| `0x0AF5E0` | x5 | 69.92 to 75 | worked out in the code | `0x060C04` tgv_command_from_cruise | not reached by the random runs; tumble valve motor duty `[9094]` |
+| `0x0AF608` | x2 | 0 to 12.5 | `[645C]` u1_ratio_645C | `0x060C04` tgv_command_from_cruise | `[90D0]` |
+| `0x0AF61C` | x2 | 0 to 12.5 | `[6458]` u0_ratio_6458 | `0x060C04` tgv_command_from_cruise | `[90CC]` |
+| `0x0AF630` | x16 | 0 to 340 | `[90E8]` | `0x060ECC` cruise_condition_dwell | `[90F4]`, `[9116]` cruise_torque_ok_9116 |
+| `0x0AF644` | x16 | 0 to 350 | `[90E8]` | `0x060ECC` cruise_condition_dwell | `[90F8]`, `[9116]` cruise_torque_ok_9116 |
+| `0x0AF658` | x16 | 0 to 340 | `[90E8]` | `0x060ECC` cruise_condition_dwell | `[90F4]`, `[9116]` cruise_torque_ok_9116 |
+| `0x0AF66C` | x16 | 0 to 350 | `[90E8]` | `0x060ECC` cruise_condition_dwell | `[90F8]`, `[9116]` cruise_torque_ok_9116 |
+| `0x0AF680` | x16 | 0 to 340 | `[90E8]` | `0x060ECC` cruise_condition_dwell | `[90F4]`, `[9116]` cruise_torque_ok_9116 |
+| `0x0AF694` | x16 | 0 to 350 | `[90E8]` | `0x060ECC` cruise_condition_dwell | `[90F8]`, `[9116]` cruise_torque_ok_9116 |
+| `0x0AF6BC` | 4x3 | 0.809 to 1.99 | `[90E0]` gbr_sched_90E0 x `[4130]` battery_voltage | `0x06089C` tgv_motor_duty_out | `[9098]`, `[90A4]` |
+| `0x0AF7F4` | x13 | 0 to 0.00159 | `[92FC]` | `0x0633F8`  | `[92EC]`, `[92E4]` |
+| `0x0AF808` | x13 | 0 to 0.00159 | `[92F8]` | `0x0633F8`  | `[92E8]`, `[92E0]` |
+| `0x0AF81C` | x12 | 0 to 1.193 | `[91C4]` cam_duty_ch0_f32 | `0x063550`  | `[9300]`, `[9304]` |
+| `0x0AF830` | 9x9 | -10.55 to 4.691 | worked out in the code x worked out in the code | `0x0627D8` vvt_error_lookup_AF830 | `[91FC]` |
+| `0x0AF84C` | 9x9 | -10.55 to 4.691 | worked out in the code x worked out in the code | `0x0627F2`  | `[9200]` |
+| `0x0AF868` | 9x9 | -10.55 to 4.691 | worked out in the code x worked out in the code | `0x062840`  | `[9204]` |
+| `0x0AF884` | 9x9 | -10.55 to 4.691 | worked out in the code x worked out in the code | `0x06285A`  | `[9208]` |
+<!-- end throttle, idle, cams, map switching -->
