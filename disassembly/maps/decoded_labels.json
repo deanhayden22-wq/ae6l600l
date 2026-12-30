@@ -42792,20 +42792,20 @@
    "address": "0x00A59C",
    "kind": "function",
    "name": "map_filter_step",
-   "comment": "Lagged pressure reading [4300], scaled to [42FC] with 0x0D8AD8 / 0x0D8ADC. (item 336)",
-   "trace": "disassembly/analysis/injector_place_trace.txt",
-   "item": 336,
-   "cluster": "injector_place",
+   "comment": "Filters the pressure sensor count [4040] into [4300] and turns it into mmHg absolute: [42FC] = volts x 0x0D8AD8 + 0x0D8ADC. (item 418)",
+   "trace": "disassembly/analysis/map_sensor_limits_trace.txt",
+   "item": 418,
+   "cluster": "map_sensor_limits",
    "decoded_name": "map_filter_step"
   },
   {
    "address": "0x00A5DE",
    "kind": "function",
    "name": "map_reading_range",
-   "comment": "r0 := 1 too high (0x0D8A88), 2 too low (0x0D8A8A), 0 fine. (item 336)",
-   "trace": "disassembly/analysis/injector_place_trace.txt",
-   "item": 336,
-   "cluster": "injector_place",
+   "comment": "1 = count [4300] at or over 0x0D8A88 (4.47 V), 2 = under 0x0D8A8A (0.82 V), 0 = normal. (item 418)",
+   "trace": "disassembly/analysis/map_sensor_limits_trace.txt",
+   "item": 418,
+   "cluster": "map_sensor_limits",
    "decoded_name": "map_reading_range"
   },
   {
@@ -57292,10 +57292,10 @@
    "address": "0x05D4BC",
    "kind": "function",
    "name": "ssm_id_024",
-   "comment": "Standard logger id 0x024: sends [689C] [620C]. (item 400)",
-   "trace": "disassembly/analysis/ssm_ids_trace.txt",
-   "item": 400,
-   "cluster": "ssm_ids",
+   "comment": "Pressure over outside air in one byte; stops rising at 18.4 psi over outside air. (item 418)",
+   "trace": "disassembly/analysis/map_sensor_limits_trace.txt",
+   "item": 418,
+   "cluster": "map_sensor_limits",
    "decoded_name": "ssm_id_024"
   },
   {
@@ -63017,6 +63017,46 @@
    "item": 417,
    "cluster": "tables_without_effect",
    "decoded_name": "idle_target_b_coolant_min"
+  },
+  {
+   "address": "0xFFFF42FC",
+   "kind": "ram",
+   "name": "manifold_pressure_4ms",
+   "comment": "f32 manifold pressure, mmHg absolute, from the sensor. (item 418)",
+   "trace": "disassembly/analysis/map_sensor_limits_trace.txt",
+   "item": 418,
+   "cluster": "map_sensor_limits",
+   "decoded_name": "manifold_pressure_4ms"
+  },
+  {
+   "address": "0xFFFF4300",
+   "kind": "ram",
+   "name": "manifold_pressure_count",
+   "comment": "u16 filtered sensor count, 65536 = 5 V. (item 418)",
+   "trace": "disassembly/analysis/map_sensor_limits_trace.txt",
+   "item": 418,
+   "cluster": "map_sensor_limits",
+   "decoded_name": "manifold_pressure_count"
+  },
+  {
+   "address": "0xFFFF4040",
+   "kind": "ram",
+   "name": "manifold_pressure_raw",
+   "comment": "u16 sensor count, 65536 = 5 V. (item 418)",
+   "trace": "disassembly/analysis/map_sensor_limits_trace.txt",
+   "item": 418,
+   "cluster": "map_sensor_limits",
+   "decoded_name": "manifold_pressure_raw"
+  },
+  {
+   "address": "0x0D8A8A",
+   "kind": "rom",
+   "name": "map_sensor_limit_low",
+   "comment": "u16 10774: sensor count under which P0107 counts (0.82 V). (item 418)",
+   "trace": "disassembly/analysis/map_sensor_limits_trace.txt",
+   "item": 418,
+   "cluster": "map_sensor_limits",
+   "decoded_name": "map_sensor_limit_low"
   }
  ]
 }

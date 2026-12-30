@@ -11927,3 +11927,17 @@ Trace: `disassembly/analysis/tables_without_effect_trace.txt`. Emulation: `scrip
 * **Edits in 20.19c that do nothing:** 5th gear in "Timing Compensation Per Gear", its two activation tables, and the changed "CL Delay" limits.
 * **Known before, now in one place:** tip-in A set, three open loop maps, closed loop target B, cranking D to F, idle stability A, the two unused SI-DRIVE torque maps and Limit B.
 * **Not established:** that every other table has an effect on the engine. A table missing from the list was only not shown to be without effect.
+
+---
+
+## 418. In 20.19c and 20.19e the boost-limit fuel cut can never act: P0108 comes first and switches it off — **ANSWERS plan row 228; BUILDS ON items 126, 300 and 358; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/map_sensor_limits_trace.txt` (all limits in order). Emulation: `scripts/trace/emu_map_sensor_limits.py` (6 checks, all PASS).
+
+* **The fuel cut** ("Boost Limit (Fuel Cut)_", `0x0D2560`) needs 2069 mmHg, about 25.6 psi of boost, for 2.02 s. **P0108** needs 1886 mmHg, about 22.1 psi, for 0.58 s, and a MAP code holds the cut's counter at 0 (`0x03BD80`). So in the tune the cut never comes. What is left is wastegate duty 0, which does not help if the wastegate itself is stuck shut.
+* **In stock the order is the other way round:** cut from 1650 mmHg (17.5 psi) after 2.02 s, P0108 after 2.05 s.
+* **What made it so:** the limit was raised from 1650 to 2069 and the P0108 wait (`0x0D8A39`) cut from 31 to 8. The cut can act again only if its limit is under 36.48 psi absolute.
+* **Boost target against the P0108 limit:** the highest target cell is 1898 mmHg in every rev from 20.19 to 20.19d (4000 to 4800 rpm), 12 mmHg **above** the limit. A car that met that target for 0.58 s would have set P0108. 20.19e asks for 1691 mmHg (18.3 psi) and is clear of it.
+* **Another sensor** needs four numbers: `0x0D8AD8`, `0x0D8ADC`, `0x0D8A88`, `0x0D8A8A`. Everything after them is in mmHg absolute.
+* **Reports:** OBD pressure and SSM id `0x00D` stop at 37.0 psi absolute, SSM id `0x024` at 18.4 psi of boost. The logged RAM float does not stop.
+* **Not established:** none of this was seen on the car; the logs show 0.08 s at most over the P0108 limit (item 358). Boost figures are for 14.4 psi outside.

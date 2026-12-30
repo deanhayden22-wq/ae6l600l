@@ -71,7 +71,7 @@ GBR workspace base for boost: **0xFFFF8B50**.
 | Init Max WG Duty Comp ECT | 0xC0CB4 | ECT compensation on WG duty |
 | Init Max WG Duty Comp IAT | 0xC0C94 | IAT compensation on WG duty |
 | Init Max WG Duty Comp Atm | 0xC0E7C | altitude compensation on WG duty |
-| Boost Limit Fuel Cut | 0xD2560 | boost-pressure overpressure cut |
+| Boost Limit Fuel Cut | 0xD2560 | boost-pressure overpressure cut. **Cannot act in 20.19c/e:** P0108 comes first (36.48 psi absolute, 0.58 s) and holds its counter at 0 (item 418) |
 | Wastegate Duty Cycle Freq | 0xC009E | 15.3 Hz stock, 25.0 Hz in 20.19e |
 
 **RQTQ axis dependency:** Target Boost, Initial WG Duty, and Max WG
