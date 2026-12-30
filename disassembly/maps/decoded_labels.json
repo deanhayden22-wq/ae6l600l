@@ -26045,6 +26045,116 @@
    "item": 217,
    "cluster": "raw_switch_inputs",
    "decoded_name": "adc_16tick_count"
+  },
+  {
+   "address": "0x010C9C",
+   "kind": "function",
+   "name": "tick_timer_setup",
+   "comment": "Compare match timer 1: stopped, control 0x00C0 (peripheral clock / 8), compare 2499 = 1.000 ms at 20 MHz. (item 218)",
+   "trace": "disassembly/analysis/scheduler_time_base_trace.txt",
+   "item": 218,
+   "cluster": "scheduler_time_base",
+   "decoded_name": "tick_timer_setup"
+  },
+  {
+   "address": "0x010CC0",
+   "kind": "function",
+   "name": "tick_timer_start",
+   "comment": "Sets the start bit of compare match timer 1 (word 0xFFFFF710 bit 1). (item 218)",
+   "trace": "disassembly/analysis/scheduler_time_base_trace.txt",
+   "item": 218,
+   "cluster": "scheduler_time_base",
+   "decoded_name": "tick_timer_start"
+  },
+  {
+   "address": "0x010CE2",
+   "kind": "function",
+   "name": "tick_timer_refresh",
+   "comment": "Idle loop: writes start bit, control 0x00C0 and compare 2499 again. (item 218)",
+   "trace": "disassembly/analysis/scheduler_time_base_trace.txt",
+   "item": 218,
+   "cluster": "scheduler_time_base",
+   "decoded_name": "tick_timer_refresh"
+  },
+  {
+   "address": "0x00B0E4",
+   "kind": "function",
+   "name": "atu_clock_setup",
+   "comment": "Start-up: prescalers 1-4 := 4 (20 MHz / 5 = 4 MHz) and the timer controls: injector and wastegate timers / 16 = 250 kHz. (item 218)",
+   "trace": "disassembly/analysis/scheduler_time_base_trace.txt",
+   "item": 218,
+   "cluster": "scheduler_time_base",
+   "decoded_name": "atu_clock_setup"
+  },
+  {
+   "address": "0x00B1DA",
+   "kind": "function",
+   "name": "atu_clock_recheck",
+   "comment": "Background check of the registers of 0x00B0E4 through 0x00B99C. (item 218)",
+   "trace": "disassembly/analysis/scheduler_time_base_trace.txt",
+   "item": 218,
+   "cluster": "scheduler_time_base",
+   "decoded_name": "atu_clock_recheck"
+  },
+  {
+   "address": "0x00B99C",
+   "kind": "function",
+   "name": "port_byte_restore",
+   "comment": "If byte [r4] != r5: 0x010800(0x5000, r4), then [r4] := r5. (item 218)",
+   "trace": "disassembly/analysis/scheduler_time_base_trace.txt",
+   "item": 218,
+   "cluster": "scheduler_time_base",
+   "decoded_name": "port_byte_restore"
+  },
+  {
+   "address": "0x007DDA",
+   "kind": "function",
+   "name": "pulse_counters_7ab_setup",
+   "comment": "Start-up set-up of the pulse counters at 0xFFFFF580 / F582; clears [41D8]. (item 218)",
+   "trace": "disassembly/analysis/scheduler_time_base_trace.txt",
+   "item": 218,
+   "cluster": "scheduler_time_base",
+   "decoded_name": "pulse_counters_7ab_setup"
+  },
+  {
+   "address": "0x007E98",
+   "kind": "function",
+   "name": "pulse_counters_7ab_sync",
+   "comment": "Once: loads both pulse counters with 0.8 x tick timer count, cycle 4000 (2 ms), and starts them. (item 218)",
+   "trace": "disassembly/analysis/scheduler_time_base_trace.txt",
+   "item": 218,
+   "cluster": "scheduler_time_base",
+   "decoded_name": "pulse_counters_7ab_sync"
+  },
+  {
+   "address": "0x04B1C4",
+   "kind": "function",
+   "name": "tick_vs_pulse_counter_check",
+   "comment": "While [8CA0] == 1: tick timer x 0.8 against pulse counters 7A / 7B; more than 60 counts (30 us) apart latches [832D], counts in [33A8]. (item 218)",
+   "trace": "disassembly/analysis/scheduler_time_base_trace.txt",
+   "item": 218,
+   "cluster": "scheduler_time_base",
+   "decoded_name": "tick_vs_pulse_counter_check"
+  },
+  {
+   "address": "0x05A97C",
+   "kind": "function",
+   "name": "kline_baud_select",
+   "comment": "[8E94] == 90: BRR 59 (10,417 baud), address 0xF2; else BRR 129 (4,808 baud), 0xF0. At 20 MHz. (item 218)",
+   "trace": "disassembly/analysis/scheduler_time_base_trace.txt",
+   "item": 218,
+   "cluster": "scheduler_time_base",
+   "decoded_name": "kline_baud_select"
+  },
+  {
+   "address": "0xFFFF832D",
+   "kind": "ram",
+   "name": "tick_check_tripped",
+   "comment": "u8 latch: 1 = 0x04B1C4 found the tick timer and the pulse counters more than 30 us apart. (item 218)",
+   "trace": "disassembly/analysis/scheduler_time_base_trace.txt",
+   "item": 218,
+   "cluster": "scheduler_time_base",
+   "decoded_name": "tick_check_tripped"
   }
  ]
 }

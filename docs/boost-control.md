@@ -49,7 +49,7 @@ Two periodic scheduler tasks plus a reset:
 > "What `0x054852` does" below.
 
 The wastegate solenoid is driven via PWM at the frequency set by
-`WastegateDutyCycleFreq` (0xC009E): 15.3 Hz stock, 25.0 Hz in 20.19e (16375 / 10000 counts; Hz = 250000/x per `definitions/32BITBASE.xml:93`, count rate not confirmed from ROM bytes).
+`WastegateDutyCycleFreq` (0xC009E): 15.3 Hz stock, 25.0 Hz in 20.19e (16375 / 10000 counts; Hz = 250000/x per `definitions/32BITBASE.xml:93`, count rate confirmed from the timer set-up, item 218).
 
 GBR workspace base for boost: **0xFFFF8B50**.
 

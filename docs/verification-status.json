@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-29 23:27",
+ "generated": "2026-12-29 23:34",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 192
+  "disassembly_corpus_files": 193
  },
  "taxonomy": [
   {
@@ -31180,7 +31180,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "42 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_raw.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "43 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_raw.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -55869,7 +55869,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/scheduler_time_base_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59059,7 +59059,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/scheduler_time_base_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59076,7 +59076,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/throttle_servo_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/scheduler_time_base_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59093,7 +59093,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/throttle_servo_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/scheduler_time_base_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61257,7 +61257,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/overrun_ladder_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/startup_order_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/overrun_ladder_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/scheduler_time_base_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -78397,7 +78397,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/throttle_servo_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/scheduler_time_base_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -82570,7 +82570,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/throttle_servo_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/ol_bypass_state_machine.txt, disassembly/analysis/scheduler_time_base_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -83913,7 +83913,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/stub_tables_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/scheduler_time_base_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/stub_tables_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

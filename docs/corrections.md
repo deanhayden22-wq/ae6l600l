@@ -9075,3 +9075,29 @@ Named 15 functions and 5 RAM cells (cluster `raw_switch_inputs`).
 
 Not established: the connector pins and the stalk voltages on this car — log `0xFFFF447C`, `0xFFFF4482`, `0xFFFF4484` and `0xFFFF405A`
 while pressing each button and pedal; port F pin 8; which button is the "below 10 %" one.
+
+---
+
+## 218. One scheduler tick is 1.000 ms: the peripheral clock is 20 MHz, shown by three separate parts of the ROM — **ANSWERS plan row 23; closes the "1 ms tick" caveat of items 113, 134, 139 to 141 and others; 2026-12-29; SINGLE READER**
+
+`disassembly/analysis/scheduler_time_base_trace.txt`; `scripts/trace/emu_scheduler_time_base.py` (9 checks, all PASS, three bins
+identical). Register meanings are from the SH7058 hardware manual (REJ09B0046 rev. 3.00), read for this item, not recalled.
+
+* **The timer:** compare match timer channel 1, control `0x00C0` = peripheral clock / 8, compare 2499 (`0x010C9C`). One tick =
+  20,000 peripheral clocks. OBSERVED + manual.
+* **The clock is 20 MHz**, three ways. (a) `0x007B14` computes a true rpm only if the crank stamp clock is 4 MHz, and `0x00B0E4`
+  divides the peripheral clock by 5 for it. (b) Both CAN controllers are set to 20 quanta of 2 clocks, exactly 500 kbit/s.
+  (c) The K-line rate values 129 and 59 (item 134) give 4,808 and 10,417 baud, 0.16 % from 4,800 and 10,400. (b) and (c)
+  assume the standard rates; (a) does not.
+* **Periods:** task 7 1 ms; `0x048E16` 4 ms; `0x04907C` 8 ms; `0x049BA4` 16; `0x049CF0` 32; `0x04A03E` 64; `0x04A420` 128;
+  `0x04A674` 256; `0x04A6C6` 512; `0x04A6FA` 1,024. `0x047C40` runs once at start-up. Every "N passes" in this file can be read
+  as time. So "8 ms per count is not in the bytes" (item 113) and "Pφ is not in the ROM" (the filter-table item) no longer hold.
+* **Injector register:** 250 kHz, 4.000 us per count, from the timer set-up. Item 115 had it only from definition scalings.
+* **Wastegate PWM:** 250 kHz, so 10000 = 25.0 Hz (20.19c, 20.19e) and 16375 = 15.27 Hz (stock). The definition was right.
+* **The ECU tests its own tick:** `0x04B1C4` compares the tick timer with two 2 MHz pulse counters and latches `[832D]` when they
+  are more than 30 us apart.
+
+Named 10 functions and 1 RAM cell (cluster `scheduler_time_base`).
+
+Not established: the crystal's own error, and whether a task ever loses an activation at high rpm. Log u16 `0xFFFF67EC` against
+wall time: it must rise by 125 per second once cranking has ended.
