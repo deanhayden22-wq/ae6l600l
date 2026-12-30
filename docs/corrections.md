@@ -9837,3 +9837,16 @@ the equipment bits.
 * **P060A is a fault inside the ECU or its supply, not in the throttle body or the tune.**
 
 Named 7 functions and 2 cells (cluster `ecu_self_tests`). Nothing here needs a log. Not established: what the second chip is, and `0x02A7CC`.
+
+---
+
+## 266. The ECU sets a timer and wakes itself every hour after key-off; `[8EDC]` means "woken by the timer" — **ANSWERS plan row 71; EXPLAINS the rev-limit freeze byte of item 111; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/wake_timer_trace.txt`; `scripts/trace/emu_wake_timer.py` (4 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x05BB38` asks for 1 hour eight times, then 1.5 hours; `0x05CD04` sends it in minutes. Kept byte `[3694]` counts the wake-ups.
+* The counts 5, 7 and 9 at `0x0C47BF` are 5, 7 and 9.5 hours after key-off: the fuel tank leak test (use inferred).
+* Item 111's byte `[8EDC]` is non-zero only when the timer value fits, so when the ECU woke by itself. The engine is off then, and the frozen rev-limit latch
+  does not matter on the road (inferred: a key turn during a wake-up was not traced).
+
+Named 4 functions and 2 cells (cluster `wake_timer`). Nothing here needs a log. Not established: whether the timer is armed every night.

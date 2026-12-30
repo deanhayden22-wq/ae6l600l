@@ -15847,12 +15847,12 @@
   {
    "address": "0xFFFF3694",
    "kind": "ram",
-   "name": "cnt_3694",
-   "comment": "High byte of word 3694/3695: counter incremented on qualifying warm starts, compared with LIM 0xFFFF8EEE by 0x05CB1C.",
-   "trace": "disassembly/analysis/revlim_freeze_gate_trace.txt",
-   "item": 111,
-   "cluster": "revlim_freeze_gate",
-   "decoded_name": "cnt_3694"
+   "name": "wake_timer_count",
+   "comment": "kept byte: wake-ups since key-off. (item 266)",
+   "trace": "disassembly/analysis/wake_timer_trace.txt",
+   "item": 266,
+   "cluster": "wake_timer",
+   "decoded_name": "wake_timer_count"
   },
   {
    "address": "0xFFFF36BA",
@@ -30377,6 +30377,56 @@
    "item": 265,
    "cluster": "ecu_self_tests",
    "decoded_name": "throttle_cutoff_test_active"
+  },
+  {
+   "address": "0x05B82E",
+   "kind": "function",
+   "name": "wake_timer_first_setting",
+   "comment": "Sets or stops the wake-up timer on request bytes [AD35], [AD36]; three failed tries store a fault count. (item 266)",
+   "trace": "disassembly/analysis/wake_timer_trace.txt",
+   "item": 266,
+   "cluster": "wake_timer",
+   "decoded_name": "wake_timer_first_setting"
+  },
+  {
+   "address": "0x05BB38",
+   "kind": "function",
+   "name": "wake_timer_next_wait",
+   "comment": "Next wait in kept [3674]: 3600 s for wake-ups 0..7, 5400 s from the eighth. (item 266)",
+   "trace": "disassembly/analysis/wake_timer_trace.txt",
+   "item": 266,
+   "cluster": "wake_timer",
+   "decoded_name": "wake_timer_next_wait"
+  },
+  {
+   "address": "0x05C732",
+   "kind": "function",
+   "name": "wake_timer_state6",
+   "comment": "[8EC7] := 6 on [ACF7] = 1; [8ED7] := 1 when the state begins with battery >= 10.9 V. (item 266)",
+   "trace": "disassembly/analysis/wake_timer_trace.txt",
+   "item": 266,
+   "cluster": "wake_timer",
+   "decoded_name": "wake_timer_state6"
+  },
+  {
+   "address": "0x05CD04",
+   "kind": "function",
+   "name": "wake_timer_send",
+   "comment": "Sends [3674] / 60 (minutes) through 0x00C7D6; result in [8EF8]. (item 266)",
+   "trace": "disassembly/analysis/wake_timer_trace.txt",
+   "item": 266,
+   "cluster": "wake_timer",
+   "decoded_name": "wake_timer_send"
+  },
+  {
+   "address": "0xFFFF3674",
+   "kind": "ram",
+   "name": "wake_timer_seconds",
+   "comment": "kept f32: wait asked from the wake-up timer, s. (item 266)",
+   "trace": "disassembly/analysis/wake_timer_trace.txt",
+   "item": 266,
+   "cluster": "wake_timer",
+   "decoded_name": "wake_timer_seconds"
   }
  ]
 }
