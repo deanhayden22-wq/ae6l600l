@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 16:12",
+ "generated": "2026-12-30 16:15",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 362
+  "disassembly_corpus_files": 363
  },
  "taxonomy": [
   {
@@ -30302,7 +30302,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/can_bus_state_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt, disassembly/analysis/remaining_sensor_checks_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/can_bus_state_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt, disassembly/analysis/lost_network_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -61862,7 +61862,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/flags_415C_36BE_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/lost_network_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

@@ -11519,3 +11519,17 @@ Trace: `disassembly/analysis/scan_tool_message_layer_trace.txt`. Emulation: `scr
 * The 1 ms timer unit is inferred from the standard's usual times. The logger's own delay was not measured.
 
 Named 57 functions and 7 cells (cluster `scan_tool_message_layer`).
+
+---
+
+## 388. After a network fault of more than 0.44 s the used speed stays at 10 km/h until restart or "clear codes", even if the network comes back — **ANSWERS plan row 197; EXTENDS items 282, 290; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/lost_network_trace.txt`. Emulation: `scripts/trace/emu_lost_network.py` (5 checks, all PASS).
+
+* **Under 0.44 s:** no effect.
+* **Longer:** fault byte `0xFFFF5E40` = 1 and vehicle speed `0xFFFF65FC` = 10 km/h. Both stay when the network is healthy again. The next start-up or "clear codes" ends it.
+* **How to see it:** logged speed stands at 6.2 mph while the car drives. Then read byte `0xFFFF5E40`.
+* **The software** does not restart the network hardware while driving, only once after key-off. That the chip comes back by itself is inferred from bit 7 of its control register.
+* Which wiring fault sets the hardware's status bits was not checked.
+
+Named 34 functions and 2 cells (cluster `lost_network`).

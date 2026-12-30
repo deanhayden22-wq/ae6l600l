@@ -54287,6 +54287,366 @@
    "item": 387,
    "cluster": "scan_tool_message_layer",
    "decoded_name": "scan_timers_on"
+  },
+  {
+   "address": "0x005EA4",
+   "kind": "function",
+   "name": "can_receive_slot_read",
+   "comment": "Copies a received message of record r4 and clears its flags; tries again up to 5 times if a new one arrives meanwhile.  ANSWER 0 = read, 1 = nothing new, 2 = kept being overwritten. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_receive_slot_read"
+  },
+  {
+   "address": "0x006072",
+   "kind": "function",
+   "name": "can_send_slot",
+   "comment": "Sends r5 bytes in the slot of record r4.  ANSWER 0 = started, 1 = slot still busy.  No caller found. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_send_slot"
+  },
+  {
+   "address": "0x00613C",
+   "kind": "function",
+   "name": "can_status_bit0",
+   "comment": "Bit 0 of the network hardware's status 0xFFFFD002. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_status_bit0"
+  },
+  {
+   "address": "0x00615C",
+   "kind": "function",
+   "name": "can_status_bit1",
+   "comment": "Bit 1 of the same. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_status_bit1"
+  },
+  {
+   "address": "0x00617C",
+   "kind": "function",
+   "name": "can_slot_setup_if_idle",
+   "comment": "Sets a send slot up again unless it is busy.  No caller found. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_slot_setup_if_idle"
+  },
+  {
+   "address": "0x0061E6",
+   "kind": "function",
+   "name": "can_send_cancel",
+   "comment": "Cancels a send that is waiting.  No caller found. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_send_cancel"
+  },
+  {
+   "address": "0x006278",
+   "kind": "function",
+   "name": "can_send_busy",
+   "comment": "1 = slot still has a message to send.  No caller found. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_send_busy"
+  },
+  {
+   "address": "0x0062B0",
+   "kind": "function",
+   "name": "can_overrun_flag",
+   "comment": "1 = a message was overwritten before it was read.  No caller found. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_overrun_flag"
+  },
+  {
+   "address": "0x006300",
+   "kind": "function",
+   "name": "can_slot_id_read_thunk",
+   "comment": "Jumps to 0x01155A. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_slot_id_read_thunk"
+  },
+  {
+   "address": "0x00631E",
+   "kind": "function",
+   "name": "can_received_slots_thunk",
+   "comment": "Jumps to 0x0115F8. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_received_slots_thunk"
+  },
+  {
+   "address": "0x006334",
+   "kind": "function",
+   "name": "can_sent_slots_take",
+   "comment": "Which slots have been sent; clears those flags. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_sent_slots_take"
+  },
+  {
+   "address": "0x006E0E",
+   "kind": "function",
+   "name": "ext_chip_register_test",
+   "comment": "Tests registers of the outside chip in two settings, twice.  ANSWER 0, 1 or 2. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "ext_chip_register_test"
+  },
+  {
+   "address": "0x00FD6A",
+   "kind": "function",
+   "name": "stop_request_by_serial",
+   "comment": "The same request through the second way in (functions listed at 0x000FB0); which wire is not checked. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "stop_request_by_serial"
+  },
+  {
+   "address": "0x006E68",
+   "kind": "function",
+   "name": "ext_chip_register_test_once",
+   "comment": "Writes five pairs of registers and reads them back.  ANSWER 0 = all right, 1 = different. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "ext_chip_register_test_once"
+  },
+  {
+   "address": "0x00FD34",
+   "kind": "function",
+   "name": "stop_request_by_can",
+   "comment": "Looks for one special network message (record 0x011BC4). (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "stop_request_by_can"
+  },
+  {
+   "address": "0x01106C",
+   "kind": "function",
+   "name": "can_enter_setup",
+   "comment": "Asks the hardware for set-up mode, waits for bit 3 up to 290 rounds, leaves sleep mode off. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_enter_setup"
+  },
+  {
+   "address": "0x0110C4",
+   "kind": "function",
+   "name": "can_wait_setup_ended",
+   "comment": "Waits up to 290 rounds until bit 3 is off. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_wait_setup_ended"
+  },
+  {
+   "address": "0x0111C4",
+   "kind": "function",
+   "name": "can_copy_from_slot",
+   "comment": "Copies r5..r4+r5 bytes out of a slot. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_copy_from_slot"
+  },
+  {
+   "address": "0x0111EE",
+   "kind": "function",
+   "name": "can_copy_to_slot",
+   "comment": "Copies bytes into a slot and repeats each until it reads back the same. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_copy_to_slot"
+  },
+  {
+   "address": "0x011254",
+   "kind": "function",
+   "name": "can_enter_setup_channel",
+   "comment": "The same for channel r4. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_enter_setup_channel"
+  },
+  {
+   "address": "0x011334",
+   "kind": "function",
+   "name": "can_flags_reset",
+   "comment": "Clears all slot flags of channel r4. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_flags_reset"
+  },
+  {
+   "address": "0x0113B4",
+   "kind": "function",
+   "name": "can_control_bit2",
+   "comment": "Control register bit 2 := r5.  Always called with 0. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_control_bit2"
+  },
+  {
+   "address": "0x0113EC",
+   "kind": "function",
+   "name": "can_control_bit5",
+   "comment": "Control register bit 5 := r5.  Always called with 0. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_control_bit5"
+  },
+  {
+   "address": "0x011428",
+   "kind": "function",
+   "name": "can_control_bit7",
+   "comment": "Control register bit 7 := r5.  Always called with 0. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_control_bit7"
+  },
+  {
+   "address": "0x01149C",
+   "kind": "function",
+   "name": "can_slot_set_mask",
+   "comment": "Which identifier bits a slot ignores. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_slot_set_mask"
+  },
+  {
+   "address": "0x01150E",
+   "kind": "function",
+   "name": "can_slot_set_length",
+   "comment": "Message length of a slot. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_slot_set_length"
+  },
+  {
+   "address": "0x01155A",
+   "kind": "function",
+   "name": "can_slot_id_read",
+   "comment": "Identifier of a slot, short or long. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_slot_id_read"
+  },
+  {
+   "address": "0x0115A0",
+   "kind": "function",
+   "name": "can_overrun_slots",
+   "comment": "Which slots are not blocked.  No caller found. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_overrun_slots"
+  },
+  {
+   "address": "0x0115F8",
+   "kind": "function",
+   "name": "can_received_slots",
+   "comment": "Slots with a new message that may raise an interrupt. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_received_slots"
+  },
+  {
+   "address": "0x01164C",
+   "kind": "function",
+   "name": "can_received_flags_clear",
+   "comment": "Clears received flags.  No caller found. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_received_flags_clear"
+  },
+  {
+   "address": "0x011672",
+   "kind": "function",
+   "name": "can_sent_slots",
+   "comment": "Slots that have been sent and may raise an interrupt. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_sent_slots"
+  },
+  {
+   "address": "0x0116C6",
+   "kind": "function",
+   "name": "can_sent_flags_clear",
+   "comment": "Clears sent flags. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_sent_flags_clear"
+  },
+  {
+   "address": "0x0116EC",
+   "kind": "function",
+   "name": "can_slot_write_pattern",
+   "comment": "Start-up test: writes a pattern into a slot. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_slot_write_pattern"
+  },
+  {
+   "address": "0x011750",
+   "kind": "function",
+   "name": "can_slot_check_pattern",
+   "comment": "Start-up test: 1 = pattern does not read back. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_slot_check_pattern"
+  },
+  {
+   "address": "0xFFFF413C",
+   "kind": "ram",
+   "name": "can_slot_test_failed",
+   "comment": "1 = a network slot failed the start-up test.  No reader found. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_slot_test_failed"
+  },
+  {
+   "address": "0xFFFF5E4D",
+   "kind": "ram",
+   "name": "can_restarted_after_keyoff",
+   "comment": "1 = network set up again once after key-off. (item 388)",
+   "trace": "disassembly/analysis/lost_network_trace.txt",
+   "item": 388,
+   "cluster": "lost_network",
+   "decoded_name": "can_restarted_after_keyoff"
   }
  ]
 }
