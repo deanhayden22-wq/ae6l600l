@@ -33837,6 +33837,276 @@
    "item": 298,
    "cluster": "last_tuned_code",
    "decoded_name": "lowest_iat"
+  },
+  {
+   "address": "0x04B50C",
+   "kind": "function",
+   "name": "second_chip_report",
+   "comment": "Every 8 ms: sends the next health pair to the second chip; in the key-off tests sends the deliberately wrong pairs. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_report"
+  },
+  {
+   "address": "0x04B5EC",
+   "kind": "function",
+   "name": "second_chip_read_back",
+   "comment": "Reads the pair sent back from the chip into [8333], [8334], un-inverted copies in [8338].., counter register 14 into [8342]. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_read_back"
+  },
+  {
+   "address": "0x04B6BC",
+   "kind": "function",
+   "name": "second_chip_next_pair",
+   "comment": "Picks pair [834A] 1..5, inverts it every other round ([8349]) and writes registers 3..12. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_next_pair"
+  },
+  {
+   "address": "0x04B862",
+   "kind": "function",
+   "name": "second_chip_clear_pairs",
+   "comment": "Register 13 := r4 and the ten pair registers := start values. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_clear_pairs"
+  },
+  {
+   "address": "0x04B880",
+   "kind": "function",
+   "name": "second_chip_wrong_pair",
+   "comment": "Key-off test: sends the pair of table 0x063F0C for case r4 and step [6ACB]. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_wrong_pair"
+  },
+  {
+   "address": "0x006C6E",
+   "kind": "function",
+   "name": "second_chip_write_pair",
+   "comment": "Registers of pair r4 := r5, r6. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_write_pair"
+  },
+  {
+   "address": "0x006C9A",
+   "kind": "function",
+   "name": "second_chip_read_pair",
+   "comment": "[r5], [r6] := registers of pair r4. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_read_pair"
+  },
+  {
+   "address": "0x006C1E",
+   "kind": "function",
+   "name": "second_chip_pairs_start",
+   "comment": "Writes the five start pairs of table 0x01194A. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_pairs_start"
+  },
+  {
+   "address": "0x056CB4",
+   "kind": "function",
+   "name": "second_chip_restart_key_on",
+   "comment": "Key-on: register 32 := 0x5A and [8CFC] := 1, unless P0606 is kept and the last key-off was not completed. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_restart_key_on"
+  },
+  {
+   "address": "0x056CDE",
+   "kind": "function",
+   "name": "second_chip_restart_update",
+   "comment": "[8CFC] := 1 and register 32 := 0x5A at key-off count 425 and at steps of the key-off tests, else [8CFC] := 0. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_restart_update"
+  },
+  {
+   "address": "0x02BF00",
+   "kind": "function",
+   "name": "p0606_count_enable",
+   "comment": "[6C45] := 1 when the motor is on, 3 calls after the last restart command, outside key-off counts 425..445. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "p0606_count_enable"
+  },
+  {
+   "address": "0x02A5E6",
+   "kind": "function",
+   "name": "second_chip_compare_pair",
+   "comment": "r4 against r5 for slot r6: counts wrong in [6AE4+r6], right in [6AF7+r6]. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_compare_pair"
+  },
+  {
+   "address": "0x087C9E",
+   "kind": "function",
+   "name": "rom_sum_at_key_on",
+   "comment": "Whole-ROM checksum, up to two tries; bad: [2F44] := 1 (P0605), [A5B9] := 255; good: 90. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "rom_sum_at_key_on"
+  },
+  {
+   "address": "0x087D28",
+   "kind": "function",
+   "name": "rom_sum_while_running",
+   "comment": "Checks one of the small ROM regions per call; 32 bad calls: [2F46] := 1 (P0605). A bad region is tested again. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "rom_sum_while_running"
+  },
+  {
+   "address": "0x087E78",
+   "kind": "function",
+   "name": "rom_region_bad",
+   "comment": "r0 = 1 when checksum record r4 does not add up to 0x5AA5A55A. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "rom_region_bad"
+  },
+  {
+   "address": "0x087E06",
+   "kind": "function",
+   "name": "rom_region_shape_bad",
+   "comment": "r0 = 1 when the start or end of a region is not valid. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "rom_region_shape_bad"
+  },
+  {
+   "address": "0x087C64",
+   "kind": "function",
+   "name": "rom_answer_taken",
+   "comment": "[A5B8] := 0 once pair 2 was sent. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "rom_answer_taken"
+  },
+  {
+   "address": "0x086362",
+   "kind": "function",
+   "name": "copies_answer_taken",
+   "comment": "[A594] := 0 once pair 3 was sent. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "copies_answer_taken"
+  },
+  {
+   "address": "0x07E304",
+   "kind": "function",
+   "name": "double_values_answer_taken",
+   "comment": "Clears the sums and [A2A7] once pair 5 was sent. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "double_values_answer_taken"
+  },
+  {
+   "address": "0x0717DA",
+   "kind": "function",
+   "name": "call_count_check",
+   "comment": "[9795] := 1 when [979D] is not exactly 25, then [979D] := 0. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "call_count_check"
+  },
+  {
+   "address": "0x0717EC",
+   "kind": "function",
+   "name": "call_count_answer",
+   "comment": "Pair 4: [9794] := 8 good, 7 bad; bad for 250 calls stores [2540] (P0606). (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "call_count_answer"
+  },
+  {
+   "address": "0xFFFF8336",
+   "kind": "ram",
+   "name": "second_chip_pair_no",
+   "comment": "Pair sent in this call, 1..5. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_pair_no"
+  },
+  {
+   "address": "0xFFFF8349",
+   "kind": "ram",
+   "name": "second_chip_round_inverted",
+   "comment": "1 = this round is sent inverted. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_round_inverted"
+  },
+  {
+   "address": "0xFFFF8CFC",
+   "kind": "ram",
+   "name": "second_chip_restart_sent",
+   "comment": "1 = the restart command was sent in this pass. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "second_chip_restart_sent"
+  },
+  {
+   "address": "0xFFFFA5B9",
+   "kind": "ram",
+   "name": "rom_sum_answer",
+   "comment": "90 = checksum good, 255 = bad. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "rom_sum_answer"
+  },
+  {
+   "address": "0xFFFF2F44",
+   "kind": "ram",
+   "name": "p0605_whole_rom",
+   "comment": "Kept: whole-ROM checksum bad at key-on, P0605. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "p0605_whole_rom"
+  },
+  {
+   "address": "0xFFFF2F46",
+   "kind": "ram",
+   "name": "p0605_region",
+   "comment": "Kept: a small ROM region bad while running, P0605. (item 299)",
+   "trace": "disassembly/analysis/second_chip_answers_trace.txt",
+   "item": 299,
+   "cluster": "second_chip_answers",
+   "decoded_name": "p0605_region"
   }
  ]
 }

@@ -501,6 +501,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0006048EL, "task53_readiness_compare");
         n += drop(0x00066626L, "evap_ect_threshold_lookup");
         n += drop(0x0006E224L, "setpair_24E4_0");
+        n += drop(0x000717ECL, "eeprom_write_state_machine");
         n += drop(0x00071AFAL, "sensor_conditional_calc");
         n += drop(0x000724C8L, "sensor_data_acq_b");
         n += drop(0x00072674L, "call_07267E_then_0727F0");
@@ -772,6 +773,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF82ABL, "knock_cyl_track_state");
         n += drop(0xFFFF82B4L, "alt_fuel_cut_gate");
         n += drop(0xFFFF8320L, "r04907C_pass_counter_8320");
+        n += drop(0xFFFF8336L, "gbr_idle_8336");
         n += drop(0xFFFF8434L, "gbr_eng_8434");
         n += drop(0xFFFF85D4L, "gbr_eng_85D4");
         n += drop(0xFFFF85D7L, "fuel_system_state");
@@ -800,6 +802,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8C98L, "dtc_counter_struct_8C98");
         n += drop(0xFFFF8C9AL, "gbr_tim_8C9A");
         n += drop(0xFFFF8CE0L, "knock_timing_retard_base");
+        n += drop(0xFFFF8CFCL, "knock_struct_flag_8CFC");
         n += drop(0xFFFF8D14L, "ignition_ext_workspace_A");
         n += drop(0xFFFF8D22L, "gbr_tim_8D22");
         n += drop(0xFFFF8D2AL, "gbr_tim_8D2A");
@@ -855,7 +858,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 791 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 794 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

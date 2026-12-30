@@ -10303,3 +10303,17 @@ Named 16 functions and 4 cells (cluster `sensor_leftovers`). Nothing here needs 
 Labelled in cluster `last_tuned_code`; existing labels kept. Nothing here needs a log.
 
 ---
+
+## 299. The ECU reports its own health to a second chip every 8 ms, and a wrong ROM checksum at key-on stores P0605, which switches the throttle motor off — **ANSWERS plan row 104; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/second_chip_answers_trace.txt`; `scripts/trace/emu_second_chip_answers.py` (7 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x04B50C` sends five pairs in turn: a start mark, the ROM checksum result, two sums over double-kept values, and a call count. A pair that stays wrong when read back is P060A (item 265).
+* **None of the five functions switches the throttle motor off.** The chip can (inferred from the key-off test, which sends wrong pairs on purpose).
+* **Checksum:** `0x087C9E` checks the whole ROM once at key-on, two tries. Bad = kept `[2F44]`, P0605, throttle motor off (item 228). The running check covers ten small fixed regions, no tables.
+  So a table edit without a new checksum shows at the next key-on. All three bins pass. `scripts/rom_checksum.py` tests the same rule.
+* `[8CFC]` is "restart command sent to the second chip". It has nothing to do with knock.
+
+Named 21 functions and 6 cells (cluster `second_chip_answers`). Nothing here needs a log. Not established: whether a table edit can upset one of the 26 comparisons behind pair 5 (`0x07E31C`).
+
+---
