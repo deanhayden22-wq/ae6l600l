@@ -11449,3 +11449,17 @@ Trace: `disassembly/analysis/table_edit_self_tests_trace.txt`. Emulation: `scrip
 * **What remains is the checksum** (P0605). Twelve tables are summed again while driving: the requested torque maps, base and limits, the speed limiting maps and the throttle target maps.
 
 No new names. Not judged: tables that have no definition.
+
+---
+
+## 383. An ordinary OBD app shows misfires per cylinder and how near 57 self-tests are to their limits — **ANSWERS plan row 192; ADDS to items 375, 322 and 331; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/scan_tool_test_results_trace.txt` (list of all groups and tests). Emulation: `scripts/trace/emu_scan_tool_test_results.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Misfires per cylinder without a laptop:** "Mode 06", groups A2 to A5 (cylinder 1 to 4), test 0C = misfires of this drive; before the engine has run 1 s, those of the last drive. Test 0B = average over drives. Group A1 = all cylinders.
+* **Also there, each with its lowest and highest allowed value:** front and rear O2 sensors and heaters, catalyst, both cam channels, leak test, vapour flow, cold-start air pump and valves.
+* **Use:** a value close to its limit gives warning before the code comes.
+* **Three zeros** mean "no result yet", not "good".
+* With the test-mode connector plugged in, five groups show other results. Read with it unplugged.
+
+Named 4 functions and 6 cells (cluster `scan_tool_test_results`).

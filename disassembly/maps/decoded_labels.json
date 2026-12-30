@@ -53267,6 +53267,106 @@
    "item": 381,
    "cluster": "calibration_check_number",
    "decoded_name": "check_number_asked"
+  },
+  {
+   "address": "0x099130",
+   "kind": "function",
+   "name": "obd_service_06",
+   "comment": "Test results: one group per request, list of groups at 0x09C8F4. (item 383)",
+   "trace": "disassembly/analysis/scan_tool_test_results_trace.txt",
+   "item": 383,
+   "cluster": "scan_tool_test_results",
+   "decoded_name": "obd_service_06"
+  },
+  {
+   "address": "0x0991C4",
+   "kind": "function",
+   "name": "obd_test_group_find",
+   "comment": "Finds the group and calls 0x0992A4; unknown or switched-off group: silence. (item 383)",
+   "trace": "disassembly/analysis/scan_tool_test_results_trace.txt",
+   "item": 383,
+   "cluster": "scan_tool_test_results",
+   "decoded_name": "obd_test_group_find"
+  },
+  {
+   "address": "0x09922E",
+   "kind": "function",
+   "name": "obd_service_06_finish",
+   "comment": "Sends the reply or stays silent. (item 383)",
+   "trace": "disassembly/analysis/scan_tool_test_results_trace.txt",
+   "item": 383,
+   "cluster": "scan_tool_test_results",
+   "decoded_name": "obd_service_06_finish"
+  },
+  {
+   "address": "0x0992A4",
+   "kind": "function",
+   "name": "obd_test_group_build",
+   "comment": "24-byte records: test, mode mask, unit, pointers to \"no result\" byte, value, lowest, highest, switch (90 = on). Nine bytes per result. (item 383)",
+   "trace": "disassembly/analysis/scan_tool_test_results_trace.txt",
+   "item": 383,
+   "cluster": "scan_tool_test_results",
+   "decoded_name": "obd_test_group_build"
+  },
+  {
+   "address": "0xFFFFB200",
+   "kind": "ram",
+   "name": "obd_service_06_buffer",
+   "comment": "u16 reply length, then the request bytes. (item 383)",
+   "trace": "disassembly/analysis/scan_tool_test_results_trace.txt",
+   "item": 383,
+   "cluster": "scan_tool_test_results",
+   "decoded_name": "obd_service_06_buffer"
+  },
+  {
+   "address": "0xFFFFA18E",
+   "kind": "ram",
+   "name": "misfire_shown_all",
+   "comment": "u16: misfires of all cylinders for service 06, test A1/0C. (item 383)",
+   "trace": "disassembly/analysis/scan_tool_test_results_trace.txt",
+   "item": 383,
+   "cluster": "scan_tool_test_results",
+   "decoded_name": "misfire_shown_all"
+  },
+  {
+   "address": "0xFFFFA190",
+   "kind": "ram",
+   "name": "misfire_shown_cyl1",
+   "comment": "u16: cylinder 1, test A2/0C. (item 383)",
+   "trace": "disassembly/analysis/scan_tool_test_results_trace.txt",
+   "item": 383,
+   "cluster": "scan_tool_test_results",
+   "decoded_name": "misfire_shown_cyl1"
+  },
+  {
+   "address": "0xFFFFA192",
+   "kind": "ram",
+   "name": "misfire_shown_cyl2",
+   "comment": "u16: cylinder 2. (item 383)",
+   "trace": "disassembly/analysis/scan_tool_test_results_trace.txt",
+   "item": 383,
+   "cluster": "scan_tool_test_results",
+   "decoded_name": "misfire_shown_cyl2"
+  },
+  {
+   "address": "0xFFFFA194",
+   "kind": "ram",
+   "name": "misfire_shown_cyl3",
+   "comment": "u16: cylinder 3. (item 383)",
+   "trace": "disassembly/analysis/scan_tool_test_results_trace.txt",
+   "item": 383,
+   "cluster": "scan_tool_test_results",
+   "decoded_name": "misfire_shown_cyl3"
+  },
+  {
+   "address": "0xFFFFA196",
+   "kind": "ram",
+   "name": "misfire_shown_cyl4",
+   "comment": "u16: cylinder 4. (item 383)",
+   "trace": "disassembly/analysis/scan_tool_test_results_trace.txt",
+   "item": 383,
+   "cluster": "scan_tool_test_results",
+   "decoded_name": "misfire_shown_cyl4"
   }
  ]
 }
