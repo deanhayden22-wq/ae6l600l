@@ -1999,12 +1999,12 @@
   {
    "address": "0x00BC8C",
    "kind": "function",
-   "name": "window_close_post_event_25_26",
-   "comment": "r4 = channel 0/1. When the position byte matches the end of window i (0..3) and the window start flag is 1: moves SEVEN floats of the channel record up one slot (+0..+24 -> +4..+28), stores the new value at +0 (length byte +59 * 6666666.0 / elapsed counter difference), i at +60, byte [43B2] at +61, and posts event 25 + channel with argument i through 0x00FDB4. Position arithmetic not interpreted.",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "window_close_post_event_25_26"
+   "name": "crank_window_speed",
+   "comment": "Window start: time stamp. Window end: [4330] := length x 6666666.7 / elapsed 4 MHz counts = rpm over the window; older values shift up; event 25 / 26. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_speed"
   },
   {
    "address": "0x00C33E",
@@ -42417,6 +42417,196 @@
    "item": 334,
    "cluster": "cam_angle",
    "decoded_name": "cam_edge_seen_0"
+  },
+  {
+   "address": "0x00BB6C",
+   "kind": "function",
+   "name": "crank_window_step",
+   "comment": "Every crank tooth: picks window set 0 (normal) or set 1 (above 8000 rpm), then runs 0x00BC8C. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_step"
+  },
+  {
+   "address": "0x00BE1C",
+   "kind": "function",
+   "name": "crank_window_starts_clear",
+   "comment": "Clears the four \"started\" flags of set r4. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_starts_clear"
+  },
+  {
+   "address": "0x00BADC",
+   "kind": "function",
+   "name": "crank_window_init",
+   "comment": "Both sets: start 0, length 9 teeth, flags cleared. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_init"
+  },
+  {
+   "address": "0x00BB32",
+   "kind": "function",
+   "name": "crank_window_stop",
+   "comment": "Clears the start flags and counts of both sets. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_stop"
+  },
+  {
+   "address": "0x00BA84",
+   "kind": "function",
+   "name": "crank_window_set_place",
+   "comment": "Start slot r4 and length r5 of set r6; the misfire monitor passes 2 and 27 (10 degree slots). (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_set_place"
+  },
+  {
+   "address": "0x00BAC0",
+   "kind": "function",
+   "name": "crank_window_change_ack",
+   "comment": "Clears the two \"set changed\" flags [43B0] / [43B1]. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_change_ack"
+  },
+  {
+   "address": "0x00BF80",
+   "kind": "function",
+   "name": "cam_valve_pwm_init",
+   "comment": "Four cam oil valve outputs: duty 0, timers restarted. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "cam_valve_pwm_init"
+  },
+  {
+   "address": "0x00C148",
+   "kind": "function",
+   "name": "cam_valve_pwm_start",
+   "comment": "Loads period and duty of the four cam oil valve outputs at start-up. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "cam_valve_pwm_start"
+  },
+  {
+   "address": "0x00BF42",
+   "kind": "function",
+   "name": "cam_valve_pwm_blocked",
+   "comment": "r0 := byte [43F8 + r4]. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "cam_valve_pwm_blocked"
+  },
+  {
+   "address": "0x00BF4A",
+   "kind": "function",
+   "name": "cam_valve_current_get",
+   "comment": "fr0 := [43CC + 4 r4]. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "cam_valve_current_get"
+  },
+  {
+   "address": "0x00BA08",
+   "kind": "function",
+   "name": "mem_write_long_if_new",
+   "comment": "Writes r5 to the long at r4 through service 0x5000 when it differs. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "mem_write_long_if_new"
+  },
+  {
+   "address": "0x00BA30",
+   "kind": "function",
+   "name": "mem_clear_bits",
+   "comment": "Clears the bits r5 of the byte at r4 through service 0x5000. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "mem_clear_bits"
+  },
+  {
+   "address": "0x00BE58",
+   "kind": "function",
+   "name": "ext_device_reg15_init",
+   "comment": "Writes byte 0x0C00E6 (0) to register 15 of the outside device. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "ext_device_reg15_init"
+  },
+  {
+   "address": "0x00BE62",
+   "kind": "function",
+   "name": "ext_device_reg15_refresh",
+   "comment": "The same write, repeated in the background loop. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "ext_device_reg15_refresh"
+  },
+  {
+   "address": "0xFFFF4330",
+   "kind": "ram",
+   "name": "crank_window_rpm_0",
+   "comment": "Newest window speed, rpm; older ones at +4 .. +28. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_rpm_0"
+  },
+  {
+   "address": "0xFFFF4370",
+   "kind": "ram",
+   "name": "crank_window_rpm_1",
+   "comment": "The same for the set above 8000 rpm. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_rpm_1"
+  },
+  {
+   "address": "0xFFFF43B2",
+   "kind": "ram",
+   "name": "crank_window_set",
+   "comment": "0 = normal set, 2 = set above 8000 rpm, 1 = changing over. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_set"
+  },
+  {
+   "address": "0xFFFF43B0",
+   "kind": "ram",
+   "name": "crank_window_to_high",
+   "comment": "1 after a change to the high set. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_to_high"
+  },
+  {
+   "address": "0xFFFF43B1",
+   "kind": "ram",
+   "name": "crank_window_to_low",
+   "comment": "1 after a change back. (item 335)",
+   "trace": "disassembly/analysis/crank_window_trace.txt",
+   "item": 335,
+   "cluster": "crank_window",
+   "decoded_name": "crank_window_to_low"
   }
  ]
 }

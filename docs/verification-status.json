@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 12:34",
+ "generated": "2026-12-30 12:37",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 309
+  "disassembly_corpus_files": 310
  },
  "taxonomy": [
   {
@@ -30024,7 +30024,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_window_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -58734,7 +58734,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/crank_decoder_cold_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/crank_decoder_cold_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58751,7 +58751,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/crank_window_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58768,7 +58768,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/fns_03D856_02EB02_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_window_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60489,7 +60489,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/maps/task_call_graph.txt"
+     "detail": "4 file(s): disassembly/analysis/crank_window_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60506,7 +60506,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_window_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60523,7 +60523,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/maps/task_call_graph.txt"
+     "detail": "4 file(s): disassembly/analysis/crank_window_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fn_077FA0_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60540,7 +60540,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_077FA0_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_window_trace.txt, disassembly/analysis/fn_077FA0_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60574,7 +60574,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/avcs_target_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_window_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60591,7 +60591,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/avcs_target_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_window_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60706,7 +60706,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/avcs_target_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/crank_window_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

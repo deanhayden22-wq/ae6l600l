@@ -10799,3 +10799,17 @@ Trace: `disassembly/analysis/cam_angle_trace.txt`. Emulation: `scripts/trace/emu
 * **Limits:** timer hardware not modelled; whether cams 2 and 3 have sensors on this car is not in the ROM.
 
 Named 18 functions and 7 cells (cluster `cam_angle`). No lever.
+
+---
+
+## 335. The misfire monitor's window values are rpm, averaged over 270 crank degrees — **ANSWERS plan row 141; CLOSES the unit question of items 143 and 331; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/crank_window_trace.txt`. Emulation: `scripts/trace/emu_crank_window.py` (8 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Unit:** `[4330]` reads 3000.0 at a steady 3000 rpm. The log that item 143 asked for is not needed.
+* **Span:** each value covers 270 degrees and there are four per two turns, so they overlap. A drop lasting one half turn shows at two thirds of its size. The limits of item 331 apply to these averaged values.
+* **Lost tooth:** if the tooth at a window start is missed, one window reads far too low (818 instead of 3000 rpm), because the old start time is used again. Whether the crank decoder stops that first was not run.
+* **Second set** of windows: only above 8000 rpm, so never used.
+* **Limits:** invented speed traces.
+
+Named 15 functions and 5 cells (cluster `crank_window`). No lever.
