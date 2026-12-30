@@ -9732,3 +9732,16 @@ Named 3 functions and 2 cells (cluster `rear_sensor_heater`). Nothing here needs
 * **A nearly empty tank changes no fuelling, and "no codes" from such a drive proves little.**
 
 Named 4 functions and 3 cells (cluster `fuel_level`). Optional log: f32 `0xFFFF637C`.
+
+---
+
+## 258. `[2004]`..`[203A]` is the VIN, kept three times in the memory chip; it changes nothing in how the engine runs — **ANSWERS plan row 63; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/memory_chip_id_trace.txt`; `scripts/trace/emu_memory_chip_id.py` (5 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* 18 bytes, three copies from chip words `0x18`..`0x32`. `0x0A9A02` answers 1 + 17 characters as entry `0x02` of the vehicle-information table, which in the
+  scan-tool standard is the VIN (strong inference).
+* Two equal copies repair the third. If all three differ, the block is filled with `0xFF`.
+* Only scan-tool functions read it. A flash does not change it, because it is not in the ROM file.
+
+Named 5 functions and 1 cell (cluster `memory_chip_id`). Nothing here needs a log.

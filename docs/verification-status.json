@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 03:46",
+ "generated": "2026-12-30 03:48",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 232
+  "disassembly_corpus_files": 233
  },
  "taxonomy": [
   {
@@ -28886,7 +28886,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/stub_tables_trace.txt, disassembly/maps/ram_map_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/memory_chip_id_trace.txt, disassembly/analysis/stub_tables_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -71750,7 +71750,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/stub_tables_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/memory_chip_id_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/stub_tables_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -71794,6 +71794,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/memory_chip_id_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

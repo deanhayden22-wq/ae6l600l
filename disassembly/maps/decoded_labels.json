@@ -29907,6 +29907,66 @@
    "item": 257,
    "cluster": "fuel_level",
    "decoded_name": "fuel_sender_ohms"
+  },
+  {
+   "address": "0x02E050",
+   "kind": "function",
+   "name": "vin_copies_load",
+   "comment": "Reads three 18-byte copies of the VIN from the memory chip to [2004], [2016], [2028]; two of three win. (item 258)",
+   "trace": "disassembly/analysis/memory_chip_id_trace.txt",
+   "item": 258,
+   "cluster": "memory_chip_id",
+   "decoded_name": "vin_copies_load"
+  },
+  {
+   "address": "0x02E1A2",
+   "kind": "function",
+   "name": "vin_copies_check",
+   "comment": "Start-up: if the three copies differ, reads the chip again and votes as 0x02E050. (item 258)",
+   "trace": "disassembly/analysis/memory_chip_id_trace.txt",
+   "item": 258,
+   "cluster": "memory_chip_id",
+   "decoded_name": "vin_copies_check"
+  },
+  {
+   "address": "0x02E36C",
+   "kind": "function",
+   "name": "vin_write_dispatch",
+   "comment": "[723E] = 0x55: rewrite of the copies (0x02E67C); else a requested new number (0x02E45C). (item 258)",
+   "trace": "disassembly/analysis/memory_chip_id_trace.txt",
+   "item": 258,
+   "cluster": "memory_chip_id",
+   "decoded_name": "vin_write_dispatch"
+  },
+  {
+   "address": "0x02E394",
+   "kind": "function",
+   "name": "vin_agreed_copy",
+   "comment": "[203A..204B] := the copy two of three agree on, else 0xFF. (item 258)",
+   "trace": "disassembly/analysis/memory_chip_id_trace.txt",
+   "item": 258,
+   "cluster": "memory_chip_id",
+   "decoded_name": "vin_agreed_copy"
+  },
+  {
+   "address": "0x0A9A02",
+   "kind": "function",
+   "name": "obd_vehicle_info_02_vin",
+   "comment": "Answer: 1 + 17 characters from [203A]; r0 = 18. (item 258)",
+   "trace": "disassembly/analysis/memory_chip_id_trace.txt",
+   "item": 258,
+   "cluster": "memory_chip_id",
+   "decoded_name": "obd_vehicle_info_02_vin"
+  },
+  {
+   "address": "0xFFFF2004",
+   "kind": "ram",
+   "name": "vin_copy_1",
+   "comment": "18 bytes: first of three kept copies of the VIN (strong inference). (item 258)",
+   "trace": "disassembly/analysis/memory_chip_id_trace.txt",
+   "item": 258,
+   "cluster": "memory_chip_id",
+   "decoded_name": "vin_copy_1"
   }
  ]
 }
