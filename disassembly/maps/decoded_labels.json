@@ -34937,6 +34937,176 @@
    "item": 304,
    "cluster": "unused_block_69ac",
    "decoded_name": "unused_hold_69E0"
+  },
+  {
+   "address": "0x06BE98",
+   "kind": "function",
+   "name": "maf_check_counters_test_mode",
+   "comment": "Second P0101 check, used when [36F4] is of class 2: loaded under 1.50 V or idle at 2.50 V and more, 79 calls of 64 ms. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "maf_check_counters_test_mode"
+  },
+  {
+   "address": "0x06BDFE",
+   "kind": "function",
+   "name": "maf_check_allowed_test_mode",
+   "comment": "[9554] for the test-mode check; no coolant condition. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "maf_check_allowed_test_mode"
+  },
+  {
+   "address": "0x06B4CE",
+   "kind": "function",
+   "name": "p0030_conditions",
+   "comment": "[9540] := 1 after 42 s with a usable front sensor and 20 s without fuel cut. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "p0030_conditions"
+  },
+  {
+   "address": "0x06B5AE",
+   "kind": "function",
+   "name": "p0030_call",
+   "comment": "Calls 0x06B5CC with the front sensor resistance [40C8]. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "p0030_call"
+  },
+  {
+   "address": "0x06B5CC",
+   "kind": "function",
+   "name": "p0030_judge",
+   "comment": "Over 50 ohm (0x0C52AC) for 20 calls sets the code, at or under it for 20 calls clears it. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "p0030_judge"
+  },
+  {
+   "address": "0x06D222",
+   "kind": "function",
+   "name": "network_codes_allowed",
+   "comment": "[95D8] set allowed, [95D9] clear allowed: engine running, starter off, over 10.9 V. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "network_codes_allowed"
+  },
+  {
+   "address": "0x06D27A",
+   "kind": "function",
+   "name": "u0073_judge",
+   "comment": "Bus fault [5E40] sets U0073. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "u0073_judge"
+  },
+  {
+   "address": "0x06D2DE",
+   "kind": "function",
+   "name": "u0122_u0416_judge",
+   "comment": "[5F58] sets U0122, [5F5A] sets U0416 (brake / stability unit). (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "u0122_u0416_judge"
+  },
+  {
+   "address": "0x06D3A8",
+   "kind": "function",
+   "name": "u0101_u0402_judge",
+   "comment": "[5EAE] sets U0101, [5EB0] sets U0402 (gearbox unit). (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "u0101_u0402_judge"
+  },
+  {
+   "address": "0x06F5C2",
+   "kind": "function",
+   "name": "tank_pressure_steady_gate",
+   "comment": "[96B9] := 1 when the tank pressure has been steady long enough for the P1449 test. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "tank_pressure_steady_gate"
+  },
+  {
+   "address": "0x06F6B4",
+   "kind": "function",
+   "name": "tank_pressure_history_shift",
+   "comment": "Moves the ten stored tank pressures one place and stores the newest. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "tank_pressure_history_shift"
+  },
+  {
+   "address": "0x06F504",
+   "kind": "function",
+   "name": "tank_pressure_history_start",
+   "comment": "Fills the stored tank pressures at start. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "tank_pressure_history_start"
+  },
+  {
+   "address": "0xFFFF9540",
+   "kind": "ram",
+   "name": "p0030_allowed",
+   "comment": "1 = front sensor heat may be judged. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "p0030_allowed"
+  },
+  {
+   "address": "0xFFFF9544",
+   "kind": "ram",
+   "name": "passes_without_fuel_cut_p0030",
+   "comment": "512 ms passes since the last fuel cut. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "passes_without_fuel_cut_p0030"
+  },
+  {
+   "address": "0xFFFF96B9",
+   "kind": "ram",
+   "name": "p1449_allowed",
+   "comment": "1 = tank pressure steady. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "p1449_allowed"
+  },
+  {
+   "address": "0xFFFF95D8",
+   "kind": "ram",
+   "name": "network_codes_set_allowed",
+   "comment": "1 = U codes may be set. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "network_codes_set_allowed"
+  },
+  {
+   "address": "0xFFFF95D9",
+   "kind": "ram",
+   "name": "network_codes_clear_allowed",
+   "comment": "1 = U codes may be cleared. (item 305)",
+   "trace": "disassembly/analysis/remaining_sensor_checks_trace.txt",
+   "item": 305,
+   "cluster": "remaining_sensor_checks",
+   "decoded_name": "network_codes_clear_allowed"
   }
  ]
 }

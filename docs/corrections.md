@@ -10390,3 +10390,17 @@ Trace: `disassembly/analysis/unused_block_69ac_trace.txt`. Emulation: `scripts/t
 * The ROM sum in the first half of the block (item 282) goes to the anti-theft block and was left alone.
 
 Named 6 functions and 3 cells (cluster `unused_block_69ac`). No lever, nothing for a log.
+
+---
+
+## 305. Second P0101 check looks at voltage too; P0030, seven network codes and the tank pressure gate — **ANSWERS plan row 110; COMPLETES item 271; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/remaining_sensor_checks_trace.txt`. Emulation: `scripts/trace/emu_remaining_sensor_checks.py` (8 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **`0x06BE98` is the P0101 check of a test mode** (`[36F4]` of class 2). It compares the meter voltage: under 1.50 V loaded, 2.50 V and more at idle. A changed MAF curve or more boost cannot trip it.
+* **Item 271's 79 calls are 5.1 s** (64 ms each).
+* **P0030:** front oxygen sensor above 50 ohm after about 53 s of steady running.
+* **Network codes** (`0x06D20C`): U0073, U0122, U0416, U0101, U0402, U0140, U0422, one receive flag each, set at once. U0073, U0122 and U0416 share their flags with the fixed 10 km/h of item 282, so they explain a speed stuck at 10.
+* **P1449** is judged only after 10 s of steady tank pressure (`0x06F5C2`). There is no air pump test in this row.
+
+Named 12 functions and 5 cells (cluster `remaining_sensor_checks`). Nothing here needs a log. Not established: what writes `[5C4B]`.
