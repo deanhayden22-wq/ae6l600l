@@ -10042,3 +10042,15 @@ Named 9 functions (cluster `front_sensor_memory`). Optional parked read after a 
 * Cruise control dead for one drive and fine on the next = one of these two. No effect on fuel, timing or boost.
 
 Named 5 functions (cluster `cruise_button_check`). Only if it happens: read bytes `0xFFFF24E4` and `0xFFFF24A4` before switching off.
+
+---
+
+## 281. The rest of the wake-up timer code sets and tests the timer, nothing else; it never writes the rev-limit freeze byte — **ANSWERS plan row 86; closes the open point of items 266 and 269; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/wake_timer_running_trace.txt`; `scripts/trace/emu_wake_timer_running.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x05BE18`, `0x05C0C0`, `0x05C538`: in 6,000 random runs only the timer block `[8EA8..8EEF]` and its kept words `[3674..36B2]` changed. `[8EDC]` never did.
+* `0x05BE18` asks for the next wake-up. The other two start the timer from zero and count beside it: the timer's self-test, code P2610 (inferred), on in the tune.
+* No tuning lever, no hidden limit.
+
+Named 3 functions (cluster `wake_timer_running`). Nothing here needs a log.

@@ -12575,6 +12575,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0005BB38L, "wake_timer_next_wait",
             "[DECODED] Next wait in kept [3674]: 3600 s for wake-ups 0..7, 5400 s from the eighth. (item 266) "
             + "Trace: wake_timer_trace.txt (corrections item 266).");
+        count += labelComment(0x0005BE18L, "wake_timer_ask_next",
+            "[TRACED] Asks for the next wake-up: 3600 or 5400 s. Writes only the timer block. (item 281) "
+            + "Trace: wake_timer_running_trace.txt (corrections item 281).");
+        count += labelComment(0x0005C0C0L, "wake_timer_selftest_64ms",
+            "[TRACED] Starts the timer from zero, counts calls beside it, reads it back. Writes only the "
+            + "timer block. (item 281) Trace: wake_timer_running_trace.txt (corrections item 281).");
+        count += labelComment(0x0005C538L, "wake_timer_selftest_4ms",
+            "[TRACED] Same with the fast count [8EC4]. Writes only the timer block. (item 281) Trace: "
+            + "wake_timer_running_trace.txt (corrections item 281).");
         count += labelComment(0x0005C732L, "wake_timer_state6",
             "[DECODED] [8EC7] := 6 on [ACF7] = 1; [8ED7] := 1 when the state begins with battery >= 10.9 V. "
             + "(item 266) Trace: wake_timer_trace.txt (corrections item 266).");
@@ -12708,6 +12717,11 @@ public class ImportAE5L600L extends GhidraScript {
             + "rounded half-up and clamped to 0..255. Member parameters: X=0xffff9164 F=0xbe5a8 OFF=@05D858:-50 "
             + "(C2480000). Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections "
             + "item 108).");
+        return count;
+    }
+
+    private int decodedLabels5() {
+        int count = 0;
         count += labelComment(0x0005D6B8L, "f2u8_9168",
             "[DECODED] Shape class 51: r0 = sat8(f32[X] - OFF) & 0xFF (scale 1.0): (x + 40) or (x + 50) "
             + "rounded half-up and clamped to 0..255. Member parameters: X=0xffff9168 F=0xbe5a8 OFF=@05D858:-50 "
@@ -12721,11 +12735,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF91C8 C=0.39215683937072754 (0x3EC8C8C8 @ 0x05D864). Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels5() {
-        int count = 0;
         count += labelComment(0x0005D6FAL, "f2u8_643C",
             "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF643C C=0.03199999779462814 (0x3D03126E @ 0x05D870). Shape-matched and "
@@ -13744,6 +13753,11 @@ public class ImportAE5L600L extends GhidraScript {
             + "(item 275) Trace: air_pump_checks_trace.txt (corrections item 275).");
         count += labelComment(0x0006E224L, "cruise_button_flag_clear",
             "[TRACED] [24E4] = 0. (item 280) Trace: cruise_button_check_trace.txt (corrections item 280).");
+        return count;
+    }
+
+    private int decodedLabels6() {
+        int count = 0;
         count += labelComment(0x0006E250L, "cruise_button_flag_start",
             "[TRACED] At a start: [24E4] = 0 when kept [366C] = 1 (last key-off was normal). (item 280) "
             + "Trace: cruise_button_check_trace.txt (corrections item 280).");
@@ -13753,11 +13767,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0006E29AL, "cruise_button_check_allowed",
             "[TRACED] [9634] = 1 while the check may run: test state on, [24E4] = 0, switch 0x0C21BA = 1. "
             + "(item 280) Trace: cruise_button_check_trace.txt (corrections item 280).");
-        return count;
-    }
-
-    private int decodedLabels6() {
-        int count = 0;
         count += labelComment(0x0006E2C6L, "cruise_button_stuck_check",
             "[TRACED] [24E4] = 1 when one of five cruise inputs stays on for 16,251 calls (130 s). (item "
             + "280) Trace: cruise_button_check_trace.txt (corrections item 280).");
@@ -14823,6 +14832,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0009CFEEL, "ring_append_if_bound",
             "[DECODED] r4 = id, r5 = source, r6 = count. If u8[0xFFFFB6DF] == id, calls 0x09CCF8(0, r5, r6). "
             + "Trace: stub_tables_trace.txt (corrections item 107).");
+        return count;
+    }
+
+    private int decodedLabels7() {
+        int count = 0;
         count += labelComment(0x0009D052L, "ring_read_if_bound",
             "[DECODED] r4 = id, r5 = destination, r6 = count. If u8[0xFFFFB6DF] == id, calls 0x09CD50(0, r5, "
             + "r6); otherwise the destination is untouched. Only channel 0 is scanned. Trace: "
@@ -14833,11 +14847,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0009D92CL, "ret0_09D92C",
             "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels7() {
-        int count = 0;
         count += labelComment(0x0009DDF8L, "setpair_36EC_0",
             "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF36EC I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
@@ -15854,6 +15863,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5FCCL, "hold_resume_switch",
             "[TRACED] Byte: its rising edge makes the resume request (cruise RESUME, inferred). Trace: "
             + "hold_controller_permit_trace.txt (corrections item 145).");
+        return count;
+    }
+
+    private int decodedLabels8() {
+        int count = 0;
         count += labelComment(0xFFFF5FCDL, "cruise_cancel_5FCD",
             "[TRACED] Cancel byte: [5FC4] (u16 [447C] bit 1 clear) held 2 passes. Trace: "
             + "gear_byte_cruise_switches_trace.txt (corrections item 153).");
@@ -15863,11 +15877,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5FD0L, "cruise_buttons_released",
             "[TRACED] 1 once every button input has been released 3 passes with [5FD3] = 1 (0x018BD2); gates "
             + "set / resume. Trace: gear_byte_cruise_switches_trace.txt (corrections item 153).");
-        return count;
-    }
-
-    private int decodedLabels8() {
-        int count = 0;
         count += labelComment(0xFFFF5FD1L, "cruise_cancel_5FD1",
             "[TRACED] Cancel byte: [5FC6] (u16 [447C] bit 3 clear, with [65B1] = 1) held 2 passes. Trace: "
             + "gear_byte_cruise_switches_trace.txt (corrections item 153).");
@@ -16834,6 +16843,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] float. Seeded by EVENT 7 from 0x0AC710(X0), zeroed by EVENT 5, held 4 calls then "
             + "decayed by 0x03949E (store 039224). Weights O1 via aL/aE. Physical meaning not established. "
             + "Trace: fn_038E64_trace.txt (corrections item 108).");
+        return count;
+    }
+
+    private int decodedLabels9() {
+        int count = 0;
         count += labelComment(0xFFFF7B80L, "blk7B7C_state_C",
             "[TRACED] float. Seeded by EVENT 7 from 0x0AC724(X0), zeroed by EVENT 5, held 8 calls (counter "
             + "N0) then decayed (store 039262). Weights O1 via cL/cE*M. Trace: fn_038E64_trace.txt (corrections "
@@ -16844,11 +16858,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7B88L, "blk7B7C_state_D",
             "[TRACED] float. Seeded by EVENT 3 from 0x0AC74C(X0), zeroed by EVENTS 7 and 5, hold 0 (store "
             + "039282). Weights O2 via dL/dE*M. Trace: fn_038E64_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels9() {
-        int count = 0;
         count += labelComment(0xFFFF7B8CL, "blk7B7C_sum_S",
             "[TRACED] float, S = O1 + O2 stored at 0391D0. Zeroed by 0x0392C4. Read by 0x02FFE0 at 02FFFA and "
             + "added at 03004E. Bounded to <= +0.046875 with stock tables from a zero start. Trace: "
@@ -17789,6 +17798,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8E69L, "flag_8E69",
             "[TRACED] Written only by 0x05A26E (0x05A3DE); 1 only on its rules 10/11; read by 0x039F42 and "
             + "0x02538C. Trace: special_exit_gate_trace.txt (corrections item 111).");
+        return count;
+    }
+
+    private int decodedLabels10() {
+        int count = 0;
         count += labelComment(0xFFFF8E79L, "hyst_63C4_vs_8E6C",
             "[TRACED] 0x05A066: 1 when [63C4] >= [8E6C] (30.0018) or NaN, 0 when [63C4] < [8E6C]-5.0. Trace: "
             + "special_exit_gate_trace.txt (corrections item 111).");
@@ -17798,11 +17812,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8E7CL, "edge_flag_8E7C",
             "[TRACED] 0x05A26E: 0 when [8E46]==0; 1 on a rising edge of [8E65] with [365C]>=3125 or "
             + "[3664]>=1. Trace: special_exit_gate_trace.txt (corrections item 111).");
-        return count;
-    }
-
-    private int decodedLabels10() {
-        int count = 0;
         count += labelComment(0xFFFF8E98L, "bit_off_sequence_state",
             "[TRACED] Byte: 0 running, 1 after six 0x05AB44 calls with [65A9] != 1 (05AC72), 2 at the final "
             + "step before 0x00FACA (05AD5C). Trace: tipin_gate_trace.txt (corrections item 125).");

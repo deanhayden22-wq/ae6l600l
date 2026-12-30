@@ -31687,6 +31687,36 @@
    "item": 280,
    "cluster": "cruise_button_check",
    "decoded_name": "cruise_button_stuck_check"
+  },
+  {
+   "address": "0x05BE18",
+   "kind": "function",
+   "name": "wake_timer_ask_next",
+   "comment": "Asks for the next wake-up: 3600 or 5400 s. Writes only the timer block. (item 281)",
+   "trace": "disassembly/analysis/wake_timer_running_trace.txt",
+   "item": 281,
+   "cluster": "wake_timer_running",
+   "decoded_name": "wake_timer_ask_next"
+  },
+  {
+   "address": "0x05C0C0",
+   "kind": "function",
+   "name": "wake_timer_selftest_64ms",
+   "comment": "Starts the timer from zero, counts calls beside it, reads it back. Writes only the timer block. (item 281)",
+   "trace": "disassembly/analysis/wake_timer_running_trace.txt",
+   "item": 281,
+   "cluster": "wake_timer_running",
+   "decoded_name": "wake_timer_selftest_64ms"
+  },
+  {
+   "address": "0x05C538",
+   "kind": "function",
+   "name": "wake_timer_selftest_4ms",
+   "comment": "Same with the fast count [8EC4]. Writes only the timer block. (item 281)",
+   "trace": "disassembly/analysis/wake_timer_running_trace.txt",
+   "item": 281,
+   "cluster": "wake_timer_running",
+   "decoded_name": "wake_timer_selftest_4ms"
   }
  ]
 }
