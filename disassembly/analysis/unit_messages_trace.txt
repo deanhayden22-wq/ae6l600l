@@ -1,0 +1,933 @@
+====================================================================================================================
+WORK IN PROGRESS: 0x016FAA, READER OF MESSAGES FROM OTHER UNITS (part 2)
+====================================================================================================================
+Date           : 2026-12-30 (Batch 18 row 96, corrections item 291 -- NOT WRITTEN YET)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method so far  : code read of the listing below only.  Nothing emulated.  Every statement here is a lead.
+Builds on      : can_bus_state_trace.txt (item 290: [5E40], [5E42]), switch_status_block_trace.txt (excerpts: frame 0x514), item 270 ([5D50]).
+
+WHERE IT STANDS
+  * Same shape as 0x0167F0 of item 290: take a message box (0x005EA4 between 0x00317C and 0x003190), copy the bytes from the [5EBC].. buffer, count passes without a message
+    (0x0BE53C), and use default values (0x01786C, 0x0178A2, 0x0178CE, 0x01790C, 0x017938, 0x0179C8, 0x01799C) when the message is lost.
+  * Two message boxes are read: at 0x01703A and at 0x0174A0.
+  * Limits: u8/u16 at 0x0C21B8 (lost-message count), 0x0C149A (four guarded fault cells), 0x0C1498; floats at 0x0C15A0.
+
+NEXT STEPS
+  1. Which message boxes (r4 at 0x01703A and 0x0174A0) and their CAN numbers.
+  2. Emulate: a good message, then none, and list the values that change; count the passes to "lost".
+  3. What [5D50] gets from [5EBC], and the readers of [5F00].
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x016FAA ====
+CONTRACT   message reader, part 2 (not analysed yet)
+LISTING
+; function 0x016FAA..0x017704  863 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF5EBC
+016FAA: 2FE6  mov.l r14,@-r15
+016FAC: 4F22  sts.l pr,@-r15
+016FAE: FFEB  fmov.s fr14,@-r15
+016FB0: 4F13  stc.l gbr,@-r15
+016FB2: D07B  mov.l @(0x0171A0),r0          ; = 0xFFFF5EBC RAM
+016FB4: 401E  ldc r0,gbr                    ; GBR = 0xFFFF5EBC
+016FB6: 93BF  mov.w @(0x017138),r3          ; = 0xFF1C (-228) -> 0xFFFFFF1C PERIPH
+016FB8: 3F3C  add r3,r15
+016FBA: D67A  mov.l @(0x0171A4),r6          ; = 0xFFFF5E40 RAM
+016FBC: 6060  mov.b @r6,r0
+016FBE: 80F4  mov.b r0,@(4,r15)
+016FC0: D279  mov.l @(0x0171A8),r2          ; = 0xFFFF4130 RAM
+016FC2: FE28  fmov.s @r2,fr14
+016FC4: D279  mov.l @(0x0171AC),r2          ; = 0x00016558 ROM
+016FC6: 420B  jsr @r2                       ; -> 0x016558
+016FC8: 0009  nop
+016FCA: 80F8  mov.b r0,@(8,r15)
+016FCC: 64F3  mov r15,r4
+016FCE: DE78  mov.l @(0x0171B0),r14         ; = 0x000BE81C ROM
+016FD0: E5E0  mov #-32,r5
+016FD2: 4E0B  jsr @r14                      ; -> 0x0BE81C
+016FD4: 655C  extu.b r5,r5
+016FD6: D472  mov.l @(0x0171A0),r4          ; = 0xFFFF5EBC RAM
+016FD8: D76F  mov.l @(0x017198),r7          ; = 0x000BE980 ROM
+016FDA: 470B  jsr @r7                       ; -> 0x0BE980
+016FDC: 0009  nop
+016FDE: 620C  extu.b r0,r2
+016FE0: 2228  tst r2,r2
+016FE2: 8903  bt 0x016FEC
+016FE4: D26A  mov.l @(0x017190),r2          ; = 0x000BE9A0 ROM
+016FE6: 420B  jsr @r2                       ; -> 0x0BE9A0
+016FE8: E400  mov #0,r4
+016FEA: C100  mov.w r0,@(0,gbr)             ; gbr+0 = 0xFFFF5EBC
+016FEC: D171  mov.l @(0x0171B4),r1          ; = 0x000BE82C ROM
+016FEE: 410B  jsr @r1                       ; -> 0x0BE82C
+016FF0: 64F2  mov.l @r15,r4
+016FF2: 64F3  mov r15,r4
+016FF4: E5E0  mov #-32,r5
+016FF6: 4E0B  jsr @r14                      ; -> 0x0BE81C
+016FF8: 655C  extu.b r5,r5
+016FFA: D46F  mov.l @(0x0171B8),r4          ; = 0xFFFF5EBE RAM
+016FFC: D766  mov.l @(0x017198),r7          ; = 0x000BE980 ROM
+016FFE: 470B  jsr @r7                       ; -> 0x0BE980
+017000: 0009  nop
+017002: 620C  extu.b r0,r2
+017004: 2228  tst r2,r2
+017006: 8903  bt 0x017010
+017008: D261  mov.l @(0x017190),r2          ; = 0x000BE9A0 ROM
+01700A: 420B  jsr @r2                       ; -> 0x0BE9A0
+01700C: E400  mov #0,r4
+01700E: C101  mov.w r0,@(2,gbr)             ; gbr+2 = 0xFFFF5EBE
+017010: D168  mov.l @(0x0171B4),r1          ; = 0x000BE82C ROM
+017012: 410B  jsr @r1                       ; -> 0x0BE82C
+017014: 64F2  mov.l @r15,r4
+017016: 84F8  mov.b @(8,r15),r0
+017018: 2008  tst r0,r0
+01701A: 8901  bt 0x017020
+01701C: A358  bra 0x0176D0
+01701E: 0009  nop
+017020: 84F4  mov.b @(4,r15),r0
+017022: 8801  cmp/eq #1,r0
+017024: 8B01  bf 0x01702A
+017026: A353  bra 0x0176D0
+017028: 0009  nop
+01702A: D264  mov.l @(0x0171BC),r2          ; = 0x0000317C ROM
+01702C: 420B  jsr @r2                       ; -> 0x00317C
+01702E: E410  mov #16,r4
+017030: 2F02  mov.l r0,@r15
+017032: D463  mov.l @(0x0171C0),r4          ; = 0x00063690 ROM
+017034: 1F43  mov.l r4,@(12,r15)
+017036: 747F  add #127,r4
+017038: D262  mov.l @(0x0171C4),r2          ; = 0x00005EA4 ROM
+01703A: 420B  jsr @r2                       ; -> 0x005EA4
+01703C: 7401  add #1,r4
+01703E: 620C  extu.b r0,r2
+017040: 2228  tst r2,r2
+017042: 8D02  bt/s 0x01704A
+017044: 1F24  mov.l r2,@(16,r15)
+017046: A21F  bra 0x017488
+017048: 0009  nop
+01704A: C40D  mov.b @(13,gbr),r0            ; gbr+13 = 0xFFFF5EC9
+01704C: 6203  mov r0,r2
+01704E: E014  mov #20,r0
+017050: 0F24  mov.b r2,@(r0,r15)
+017052: B3F9  bsr 0x017848
+017054: 642C  extu.b r2,r4
+017056: C420  mov.b @(32,gbr),r0            ; gbr+32 = 0xFFFF5EDC
+017058: 6603  mov r0,r6
+01705A: E058  mov #88,r0
+01705C: 0F66  mov.l r6,@(r0,r15)
+01705E: C445  mov.b @(69,gbr),r0            ; gbr+69 = 0xFFFF5F01
+017060: 6203  mov r0,r2
+017062: E05C  mov #92,r0
+017064: 652C  extu.b r2,r5
+017066: 2558  tst r5,r5
+017068: 8F07  bf/s 0x01707A
+01706A: 0F26  mov.l r2,@(r0,r15)
+01706C: 6063  mov r6,r0
+01706E: C044  mov.b r0,@(68,gbr)            ; gbr+68 = 0xFFFF5F00
+017070: E001  mov #1,r0
+017072: C045  mov.b r0,@(69,gbr)            ; gbr+69 = 0xFFFF5F01
+017074: E000  mov #0,r0
+017076: A02F  bra 0x0170D8
+017078: C051  mov.b r0,@(81,gbr)            ; gbr+81 = 0xFFFF5F0D
+01707A: 606C  extu.b r6,r0
+01707C: 8801  cmp/eq #1,r0
+01707E: D252  mov.l @(0x0171C8),r2          ; = 0x000BE53C ROM
+017080: 8B16  bf 0x0170B0
+017082: C450  mov.b @(80,gbr),r0            ; gbr+80 = 0xFFFF5F0C
+017084: 6603  mov r0,r6
+017086: E060  mov #96,r0
+017088: 0F66  mov.l r6,@(r0,r15)
+01708A: 646C  extu.b r6,r4
+01708C: 420B  jsr @r2                       ; -> 0x0BE53C
+01708E: E501  mov #1,r5
+017090: C050  mov.b r0,@(80,gbr)            ; gbr+80 = 0xFFFF5F0C
+017092: C450  mov.b @(80,gbr),r0            ; gbr+80 = 0xFFFF5F0C
+017094: 6603  mov r0,r6
+017096: E064  mov #100,r0
+017098: 0F66  mov.l r6,@(r0,r15)
+01709A: 666C  extu.b r6,r6
+01709C: D54B  mov.l @(0x0171CC),r5          ; = 0x000C21B8 CAL
+01709E: 6250  mov.b @r5,r2
+0170A0: 652C  extu.b r2,r5
+0170A2: 3653  cmp/ge r5,r6
+0170A4: 8B01  bf 0x0170AA
+0170A6: E001  mov #1,r0
+0170A8: C044  mov.b r0,@(68,gbr)            ; gbr+68 = 0xFFFF5F00
+0170AA: E000  mov #0,r0
+0170AC: A016  bra 0x0170DC
+0170AE: C051  mov.b r0,@(81,gbr)            ; gbr+81 = 0xFFFF5F0D
+0170B0: C451  mov.b @(81,gbr),r0            ; gbr+81 = 0xFFFF5F0D
+0170B2: 6603  mov r0,r6
+0170B4: E068  mov #104,r0
+0170B6: 0F66  mov.l r6,@(r0,r15)
+0170B8: 646C  extu.b r6,r4
+0170BA: 420B  jsr @r2                       ; -> 0x0BE53C
+0170BC: E501  mov #1,r5
+0170BE: C051  mov.b r0,@(81,gbr)            ; gbr+81 = 0xFFFF5F0D
+0170C0: C451  mov.b @(81,gbr),r0            ; gbr+81 = 0xFFFF5F0D
+0170C2: 6603  mov r0,r6
+0170C4: E06C  mov #108,r0
+0170C6: 0F66  mov.l r6,@(r0,r15)
+0170C8: 666C  extu.b r6,r6
+0170CA: D540  mov.l @(0x0171CC),r5          ; = 0x000C21B8 CAL
+0170CC: 6250  mov.b @r5,r2
+0170CE: 652C  extu.b r2,r5
+0170D0: 3653  cmp/ge r5,r6
+0170D2: 8B01  bf 0x0170D8
+0170D4: E000  mov #0,r0
+0170D6: C044  mov.b r0,@(68,gbr)            ; gbr+68 = 0xFFFF5F00
+0170D8: E000  mov #0,r0
+0170DA: C050  mov.b r0,@(80,gbr)            ; gbr+80 = 0xFFFF5F0C
+0170DC: C40E  mov.b @(14,gbr),r0            ; gbr+14 = 0xFFFF5ECA
+0170DE: 6203  mov r0,r2
+0170E0: E018  mov #24,r0
+0170E2: 0F24  mov.b r2,@(r0,r15)
+0170E4: B3C2  bsr 0x01786C
+0170E6: 642C  extu.b r2,r4
+0170E8: C40F  mov.b @(15,gbr),r0            ; gbr+15 = 0xFFFF5ECB
+0170EA: 6203  mov r0,r2
+0170EC: E01C  mov #28,r0
+0170EE: 0F24  mov.b r2,@(r0,r15)
+0170F0: 642C  extu.b r2,r4
+0170F2: D237  mov.l @(0x0171D0),r2          ; = 0x000BE588 ROM
+0170F4: C737  mova @(0x0171D4),r0           ; -> 0x0171D4: long 0xC2200000 f32 -40
+0170F6: F508  fmov.s @r0,fr5
+0170F8: C737  mova @(0x0171D8),r0           ; -> 0x0171D8: long 0x3F000000 f32 0.5
+0170FA: 420B  jsr @r2                       ; -> 0x0BE588
+0170FC: F408  fmov.s @r0,fr4
+0170FE: D737  mov.l @(0x0171DC),r7          ; = 0xFFFF5F18 RAM
+017100: E0AC  mov #-84,r0
+017102: F707  fmov.s fr0,@(r0,r7)
+017104: C410  mov.b @(16,gbr),r0            ; gbr+16 = 0xFFFF5ECC
+017106: 6203  mov r0,r2
+017108: E020  mov #32,r0
+01710A: 0F24  mov.b r2,@(r0,r15)
+01710C: B3C9  bsr 0x0178A2
+01710E: 642C  extu.b r2,r4
+017110: C411  mov.b @(17,gbr),r0            ; gbr+17 = 0xFFFF5ECD
+017112: 6203  mov r0,r2
+017114: E024  mov #36,r0
+017116: 0F24  mov.b r2,@(r0,r15)
+017118: 642C  extu.b r2,r4
+01711A: E028  mov #40,r0
+01711C: B3D7  bsr 0x0178CE
+01711E: 0F44  mov.b r4,@(r0,r15)
+017120: E028  mov #40,r0
+017122: 05FC  mov.b @(r0,r15),r5
+017124: 6053  mov r5,r0
+017126: C903  and #3,r0
+017128: 2008  tst r0,r0
+01712A: 8906  bt 0x01713A
+01712C: 8801  cmp/eq #1,r0
+01712E: 8908  bt 0x017142
+017130: 8802  cmp/eq #2,r0
+017132: 890A  bt 0x01714A
+017134: A00E  bra 0x017154
+017136: 0009  nop
+;   pool 0x017138: .long 0xFF1CE600  const
+01713A: E600  mov #0,r6
+01713C: 6063  mov r6,r0
+01713E: A00D  bra 0x01715C
+017140: C03F  mov.b r0,@(63,gbr)            ; gbr+63 = 0xFFFF5EFB
+017142: E601  mov #1,r6
+017144: 6063  mov r6,r0
+017146: A009  bra 0x01715C
+017148: C03F  mov.b r0,@(63,gbr)            ; gbr+63 = 0xFFFF5EFB
+01714A: E001  mov #1,r0
+01714C: C03F  mov.b r0,@(63,gbr)            ; gbr+63 = 0xFFFF5EFB
+01714E: D624  mov.l @(0x0171E0),r6          ; = 0x000C1498 CAL
+017150: A004  bra 0x01715C
+017152: 6660  mov.b @r6,r6
+017154: C43C  mov.b @(60,gbr),r0            ; gbr+60 = 0xFFFF5EF8
+017156: 6603  mov r0,r6
+017158: E070  mov #112,r0
+01715A: 0F66  mov.l r6,@(r0,r15)
+01715C: 626C  extu.b r6,r2
+01715E: E007  mov #7,r0
+017160: 3207  cmp/gt r0,r2
+017162: 8900  bt 0x017166
+017164: 6063  mov r6,r0
+017166: C03C  mov.b r0,@(60,gbr)            ; gbr+60 = 0xFFFF5EF8
+017168: 6053  mov r5,r0
+01716A: C928  and #40,r0
+01716C: 2008  tst r0,r0
+01716E: 8907  bt 0x017180
+017170: 8808  cmp/eq #8,r0
+017172: 8905  bt 0x017180
+017174: 8820  cmp/eq #32,r0
+017176: 8905  bt 0x017184
+017178: 8828  cmp/eq #40,r0
+01717A: 8933  bt 0x0171E4
+01717C: A036  bra 0x0171EC
+01717E: 0009  nop
+017180: A001  bra 0x017186
+017182: E001  mov #1,r0
+017184: E000  mov #0,r0
+017186: C040  mov.b r0,@(64,gbr)            ; gbr+64 = 0xFFFF5EFC
+017188: E000  mov #0,r0
+01718A: A02F  bra 0x0171EC
+01718C: C041  mov.b r0,@(65,gbr)            ; gbr+65 = 0xFFFF5EFD
+;   pool 0x017190: .long 0x000BE9A0  ROM
+;   pool 0x017194: .long 0xFFFF20C0  RAM
+;   pool 0x017198: .long 0x000BE980  ROM
+;   pool 0x01719C: .long 0xFFFF20C2  RAM
+;   pool 0x0171A0: .long 0xFFFF5EBC  RAM
+;   pool 0x0171A4: .long 0xFFFF5E40  RAM
+;   pool 0x0171A8: .long 0xFFFF4130  RAM
+;   pool 0x0171AC: .long 0x00016558  ROM
+;   pool 0x0171B0: .long 0x000BE81C  ROM
+;   pool 0x0171B4: .long 0x000BE82C  ROM
+;   pool 0x0171B8: .long 0xFFFF5EBE  RAM
+;   pool 0x0171BC: .long 0x0000317C  ROM
+;   pool 0x0171C0: .long 0x00063690  ROM
+;   pool 0x0171C4: .long 0x00005EA4  ROM
+;   pool 0x0171C8: .long 0x000BE53C  ROM
+;   pool 0x0171CC: .long 0x000C21B8  CAL
+;   pool 0x0171D0: .long 0x000BE588  ROM
+;   pool 0x0171D4: .long 0xC2200000  const f32 -40
+;   pool 0x0171D8: .long 0x3F000000  const f32 0.5
+;   pool 0x0171DC: .long 0xFFFF5F18  RAM
+;   pool 0x0171E0: .long 0x000C1498  CAL
+0171E4: E000  mov #0,r0
+0171E6: C040  mov.b r0,@(64,gbr)            ; gbr+64 = 0xFFFF5EFC
+0171E8: E001  mov #1,r0
+0171EA: C041  mov.b r0,@(65,gbr)            ; gbr+65 = 0xFFFF5EFD
+0171EC: D18C  mov.l @(0x017420),r1          ; = 0xFFFF20C0 RAM
+0171EE: 6610  mov.b @r1,r6
+0171F0: 606C  extu.b r6,r0
+0171F2: E6A5  mov #-91,r6
+0171F4: 666C  extu.b r6,r6
+0171F6: 3060  cmp/eq r6,r0
+0171F8: 8926  bt 0x017248
+0171FA: 885A  cmp/eq #90,r0
+0171FC: 8924  bt 0x017248
+0171FE: C440  mov.b @(64,gbr),r0            ; gbr+64 = 0xFFFF5EFC
+017200: 6203  mov r0,r2
+017202: E074  mov #116,r0
+017204: 0F26  mov.l r2,@(r0,r15)
+017206: 602C  extu.b r2,r0
+017208: 8801  cmp/eq #1,r0
+01720A: D286  mov.l @(0x017424),r2          ; = 0x000BE53C ROM
+01720C: 8B0D  bf 0x01722A
+01720E: C44C  mov.b @(76,gbr),r0            ; gbr+76 = 0xFFFF5F08
+017210: 6603  mov r0,r6
+017212: E078  mov #120,r0
+017214: 0F66  mov.l r6,@(r0,r15)
+017216: 646C  extu.b r6,r4
+017218: 420B  jsr @r2                       ; -> 0x0BE53C
+01721A: E501  mov #1,r5
+01721C: C04C  mov.b r0,@(76,gbr)            ; gbr+76 = 0xFFFF5F08
+01721E: E000  mov #0,r0
+017220: C04D  mov.b r0,@(77,gbr)            ; gbr+77 = 0xFFFF5F09
+017222: E601  mov #1,r6
+017224: E02C  mov #44,r0
+017226: A015  bra 0x017254
+017228: 0F64  mov.b r6,@(r0,r15)
+01722A: E000  mov #0,r0
+01722C: C04C  mov.b r0,@(76,gbr)            ; gbr+76 = 0xFFFF5F08
+01722E: C44D  mov.b @(77,gbr),r0            ; gbr+77 = 0xFFFF5F09
+017230: 6603  mov r0,r6
+017232: E07C  mov #124,r0
+017234: 0F66  mov.l r6,@(r0,r15)
+017236: 646C  extu.b r6,r4
+017238: 420B  jsr @r2                       ; -> 0x0BE53C
+01723A: E501  mov #1,r5
+01723C: C04D  mov.b r0,@(77,gbr)            ; gbr+77 = 0xFFFF5F09
+01723E: E600  mov #0,r6
+017240: E02C  mov #44,r0
+017242: 0F64  mov.b r6,@(r0,r15)
+017244: A007  bra 0x017256
+017246: E201  mov #1,r2
+017248: E200  mov #0,r2
+01724A: 6023  mov r2,r0
+01724C: C04C  mov.b r0,@(76,gbr)            ; gbr+76 = 0xFFFF5F08
+01724E: C04D  mov.b r0,@(77,gbr)            ; gbr+77 = 0xFFFF5F09
+017250: E02C  mov #44,r0
+017252: 0F24  mov.b r2,@(r0,r15)
+017254: E200  mov #0,r2
+017256: E030  mov #48,r0
+017258: 0F24  mov.b r2,@(r0,r15)
+01725A: D171  mov.l @(0x017420),r1          ; = 0xFFFF20C0 RAM
+01725C: 8412  mov.b @(2,r1),r0
+01725E: 600C  extu.b r0,r0
+017260: E5A5  mov #-91,r5
+017262: 655C  extu.b r5,r5
+017264: 3050  cmp/eq r5,r0
+017266: 8927  bt 0x0172B8
+017268: 885A  cmp/eq #90,r0
+01726A: 8925  bt 0x0172B8
+01726C: C441  mov.b @(65,gbr),r0            ; gbr+65 = 0xFFFF5EFD
+01726E: 6203  mov r0,r2
+017270: E080  mov #-128,r0
+017272: 600C  extu.b r0,r0
+017274: 0F26  mov.l r2,@(r0,r15)
+017276: 602C  extu.b r2,r0
+017278: 8801  cmp/eq #1,r0
+01727A: D26A  mov.l @(0x017424),r2          ; = 0x000BE53C ROM
+01727C: 8B0C  bf 0x017298
+01727E: C44E  mov.b @(78,gbr),r0            ; gbr+78 = 0xFFFF5F0A
+017280: 6603  mov r0,r6
+017282: E084  mov #-124,r0
+017284: 600C  extu.b r0,r0
+017286: 0F66  mov.l r6,@(r0,r15)
+017288: 646C  extu.b r6,r4
+01728A: 420B  jsr @r2                       ; -> 0x0BE53C
+01728C: E501  mov #1,r5
+01728E: C04E  mov.b r0,@(78,gbr)            ; gbr+78 = 0xFFFF5F0A
+017290: E000  mov #0,r0
+017292: C04F  mov.b r0,@(79,gbr)            ; gbr+79 = 0xFFFF5F0B
+017294: A014  bra 0x0172C0
+017296: E201  mov #1,r2
+017298: E000  mov #0,r0
+01729A: C04E  mov.b r0,@(78,gbr)            ; gbr+78 = 0xFFFF5F0A
+01729C: C44F  mov.b @(79,gbr),r0            ; gbr+79 = 0xFFFF5F0B
+01729E: 6603  mov r0,r6
+0172A0: E088  mov #-120,r0
+0172A2: 600C  extu.b r0,r0
+0172A4: 0F66  mov.l r6,@(r0,r15)
+0172A6: 646C  extu.b r6,r4
+0172A8: 420B  jsr @r2                       ; -> 0x0BE53C
+0172AA: E501  mov #1,r5
+0172AC: C04F  mov.b r0,@(79,gbr)            ; gbr+79 = 0xFFFF5F0B
+0172AE: E200  mov #0,r2
+0172B0: E034  mov #52,r0
+0172B2: 0F24  mov.b r2,@(r0,r15)
+0172B4: A007  bra 0x0172C6
+0172B6: E501  mov #1,r5
+0172B8: E200  mov #0,r2
+0172BA: 6023  mov r2,r0
+0172BC: C04E  mov.b r0,@(78,gbr)            ; gbr+78 = 0xFFFF5F0A
+0172BE: C04F  mov.b r0,@(79,gbr)            ; gbr+79 = 0xFFFF5F0B
+0172C0: E034  mov #52,r0
+0172C2: 0F24  mov.b r2,@(r0,r15)
+0172C4: E500  mov #0,r5
+0172C6: E038  mov #56,r0
+0172C8: 0F54  mov.b r5,@(r0,r15)
+0172CA: E02C  mov #44,r0
+0172CC: 00FC  mov.b @(r0,r15),r0
+0172CE: 8801  cmp/eq #1,r0
+0172D0: 8B11  bf 0x0172F6
+0172D2: C44C  mov.b @(76,gbr),r0            ; gbr+76 = 0xFFFF5F08
+0172D4: 6603  mov r0,r6
+0172D6: E08C  mov #-116,r0
+0172D8: 600C  extu.b r0,r0
+0172DA: 0F66  mov.l r6,@(r0,r15)
+0172DC: 666C  extu.b r6,r6
+0172DE: D552  mov.l @(0x017428),r5          ; = 0x000C149A CAL
+0172E0: 6250  mov.b @r5,r2
+0172E2: 652C  extu.b r2,r5
+0172E4: 3653  cmp/ge r5,r6
+0172E6: 8B06  bf 0x0172F6
+0172E8: D250  mov.l @(0x01742C),r2          ; = 0x000BE9A0 ROM
+0172EA: E4A5  mov #-91,r4
+0172EC: 420B  jsr @r2                       ; -> 0x0BE9A0
+0172EE: 644C  extu.b r4,r4
+0172F0: D14B  mov.l @(0x017420),r1          ; = 0xFFFF20C0 RAM
+0172F2: A014  bra 0x01731E
+0172F4: 2101  mov.w r0,@r1
+0172F6: E030  mov #48,r0
+0172F8: 00FC  mov.b @(r0,r15),r0
+0172FA: 8801  cmp/eq #1,r0
+0172FC: 8B0F  bf 0x01731E
+0172FE: C44D  mov.b @(77,gbr),r0            ; gbr+77 = 0xFFFF5F09
+017300: 6603  mov r0,r6
+017302: E090  mov #-112,r0
+017304: 600C  extu.b r0,r0
+017306: 0F66  mov.l r6,@(r0,r15)
+017308: 666C  extu.b r6,r6
+01730A: D547  mov.l @(0x017428),r5          ; = 0x000C149A CAL
+01730C: 6250  mov.b @r5,r2
+01730E: 652C  extu.b r2,r5
+017310: 3653  cmp/ge r5,r6
+017312: 8B04  bf 0x01731E
+017314: D245  mov.l @(0x01742C),r2          ; = 0x000BE9A0 ROM
+017316: 420B  jsr @r2                       ; -> 0x0BE9A0
+017318: E45A  mov #90,r4
+01731A: D141  mov.l @(0x017420),r1          ; = 0xFFFF20C0 RAM
+01731C: 2101  mov.w r0,@r1
+01731E: E034  mov #52,r0
+017320: 00FC  mov.b @(r0,r15),r0
+017322: 8801  cmp/eq #1,r0
+017324: 8B11  bf 0x01734A
+017326: C44E  mov.b @(78,gbr),r0            ; gbr+78 = 0xFFFF5F0A
+017328: 6603  mov r0,r6
+01732A: E094  mov #-108,r0
+01732C: 600C  extu.b r0,r0
+01732E: 0F66  mov.l r6,@(r0,r15)
+017330: 666C  extu.b r6,r6
+017332: D53D  mov.l @(0x017428),r5          ; = 0x000C149A CAL
+017334: 6250  mov.b @r5,r2
+017336: 652C  extu.b r2,r5
+017338: 3653  cmp/ge r5,r6
+01733A: 8B06  bf 0x01734A
+01733C: D23B  mov.l @(0x01742C),r2          ; = 0x000BE9A0 ROM
+01733E: E4A5  mov #-91,r4
+017340: 420B  jsr @r2                       ; -> 0x0BE9A0
+017342: 644C  extu.b r4,r4
+017344: D136  mov.l @(0x017420),r1          ; = 0xFFFF20C0 RAM
+017346: A014  bra 0x017372
+017348: 8111  mov.w r0,@(2,r1)
+01734A: E038  mov #56,r0
+01734C: 00FC  mov.b @(r0,r15),r0
+01734E: 8801  cmp/eq #1,r0
+017350: 8B0F  bf 0x017372
+017352: C44F  mov.b @(79,gbr),r0            ; gbr+79 = 0xFFFF5F0B
+017354: 6603  mov r0,r6
+017356: E098  mov #-104,r0
+017358: 600C  extu.b r0,r0
+01735A: 0F66  mov.l r6,@(r0,r15)
+01735C: 666C  extu.b r6,r6
+01735E: D532  mov.l @(0x017428),r5          ; = 0x000C149A CAL
+017360: 6250  mov.b @r5,r2
+017362: 652C  extu.b r2,r5
+017364: 3653  cmp/ge r5,r6
+017366: 8B04  bf 0x017372
+017368: D230  mov.l @(0x01742C),r2          ; = 0x000BE9A0 ROM
+01736A: 420B  jsr @r2                       ; -> 0x0BE9A0
+01736C: E45A  mov #90,r4
+01736E: D12C  mov.l @(0x017420),r1          ; = 0xFFFF20C0 RAM
+017370: 8111  mov.w r0,@(2,r1)
+017372: C412  mov.b @(18,gbr),r0            ; gbr+18 = 0xFFFF5ECE
+017374: 6603  mov r0,r6
+017376: E03C  mov #60,r0
+017378: 0F64  mov.b r6,@(r0,r15)
+01737A: 626C  extu.b r6,r2
+01737C: 4218  shll8 r2
+01737E: E028  mov #40,r0
+017380: 00FC  mov.b @(r0,r15),r0
+017382: C9C0  and #192,r0
+017384: 320C  add r0,r2
+017386: 642D  extu.w r2,r4
+017388: 4409  shlr2 r4
+01738A: 4409  shlr2 r4
+01738C: 4409  shlr2 r4
+01738E: D228  mov.l @(0x017430),r2          ; = 0x000BE598 ROM
+017390: 644D  extu.w r4,r4
+017392: F58D  fldi0 fr5
+017394: C727  mova @(0x017434),r0           ; -> 0x017434: long 0x3DCCCCCC f32 0.09999999
+017396: 420B  jsr @r2                       ; -> 0x0BE598
+017398: F408  fmov.s @r0,fr4
+01739A: D727  mov.l @(0x017438),r7          ; = 0xFFFF5F18 RAM
+01739C: E0A8  mov #-88,r0
+01739E: F707  fmov.s fr0,@(r0,r7)
+0173A0: C413  mov.b @(19,gbr),r0            ; gbr+19 = 0xFFFF5ECF
+0173A2: 6203  mov r0,r2
+0173A4: E040  mov #64,r0
+0173A6: 0F24  mov.b r2,@(r0,r15)
+0173A8: 642C  extu.b r2,r4
+0173AA: E044  mov #68,r0
+0173AC: B2AE  bsr 0x01790C
+0173AE: 0F44  mov.b r4,@(r0,r15)
+0173B0: E044  mov #68,r0
+0173B2: 00FC  mov.b @(r0,r15),r0
+0173B4: C90F  and #15,r0
+0173B6: C00C  mov.b r0,@(12,gbr)            ; gbr+12 = 0xFFFF5EC8
+0173B8: E001  mov #1,r0
+0173BA: C05A  mov.b r0,@(90,gbr)            ; gbr+90 = 0xFFFF5F16
+0173BC: C436  mov.b @(54,gbr),r0            ; gbr+54 = 0xFFFF5EF2
+0173BE: 6603  mov r0,r6
+0173C0: E09C  mov #-100,r0
+0173C2: 600C  extu.b r0,r0
+0173C4: 0F66  mov.l r6,@(r0,r15)
+0173C6: C448  mov.b @(72,gbr),r0            ; gbr+72 = 0xFFFF5F04
+0173C8: 6203  mov r0,r2
+0173CA: E0A0  mov #-96,r0
+0173CC: 600C  extu.b r0,r0
+0173CE: 652C  extu.b r2,r5
+0173D0: 2558  tst r5,r5
+0173D2: 8F07  bf/s 0x0173E4
+0173D4: 0F26  mov.l r2,@(r0,r15)
+0173D6: 6063  mov r6,r0
+0173D8: C047  mov.b r0,@(71,gbr)            ; gbr+71 = 0xFFFF5F03
+0173DA: E001  mov #1,r0
+0173DC: C048  mov.b r0,@(72,gbr)            ; gbr+72 = 0xFFFF5F04
+0173DE: E000  mov #0,r0
+0173E0: A044  bra 0x01746C
+0173E2: C055  mov.b r0,@(85,gbr)            ; gbr+85 = 0xFFFF5F11
+0173E4: 606C  extu.b r6,r0
+0173E6: 8801  cmp/eq #1,r0
+0173E8: D20E  mov.l @(0x017424),r2          ; = 0x000BE53C ROM
+0173EA: 8B29  bf 0x017440
+0173EC: C454  mov.b @(84,gbr),r0            ; gbr+84 = 0xFFFF5F10
+0173EE: 6603  mov r0,r6
+0173F0: E0A4  mov #-92,r0
+0173F2: 600C  extu.b r0,r0
+0173F4: 0F66  mov.l r6,@(r0,r15)
+0173F6: 646C  extu.b r6,r4
+0173F8: 420B  jsr @r2                       ; -> 0x0BE53C
+0173FA: E501  mov #1,r5
+0173FC: C054  mov.b r0,@(84,gbr)            ; gbr+84 = 0xFFFF5F10
+0173FE: C454  mov.b @(84,gbr),r0            ; gbr+84 = 0xFFFF5F10
+017400: 6603  mov r0,r6
+017402: E0A8  mov #-88,r0
+017404: 600C  extu.b r0,r0
+017406: 0F66  mov.l r6,@(r0,r15)
+017408: 666C  extu.b r6,r6
+01740A: D50C  mov.l @(0x01743C),r5          ; = 0x000C21B8 CAL
+01740C: 6250  mov.b @r5,r2
+01740E: 652C  extu.b r2,r5
+017410: 3653  cmp/ge r5,r6
+017412: 8B01  bf 0x017418
+017414: E001  mov #1,r0
+017416: C047  mov.b r0,@(71,gbr)            ; gbr+71 = 0xFFFF5F03
+017418: E000  mov #0,r0
+01741A: A029  bra 0x017470
+01741C: C055  mov.b r0,@(85,gbr)            ; gbr+85 = 0xFFFF5F11
+;   pool 0x017420: .long 0xFFFF20C0  RAM
+;   pool 0x017424: .long 0x000BE53C  ROM
+;   pool 0x017428: .long 0x000C149A  CAL
+;   pool 0x01742C: .long 0x000BE9A0  ROM
+;   pool 0x017430: .long 0x000BE598  ROM
+;   pool 0x017434: .long 0x3DCCCCCC  const f32 0.09999999
+;   pool 0x017438: .long 0xFFFF5F18  RAM
+;   pool 0x01743C: .long 0x000C21B8  CAL
+017440: C455  mov.b @(85,gbr),r0            ; gbr+85 = 0xFFFF5F11
+017442: 6603  mov r0,r6
+017444: E0AC  mov #-84,r0
+017446: 600C  extu.b r0,r0
+017448: 0F66  mov.l r6,@(r0,r15)
+01744A: 646C  extu.b r6,r4
+01744C: 420B  jsr @r2                       ; -> 0x0BE53C
+01744E: E501  mov #1,r5
+017450: C055  mov.b r0,@(85,gbr)            ; gbr+85 = 0xFFFF5F11
+017452: C455  mov.b @(85,gbr),r0            ; gbr+85 = 0xFFFF5F11
+017454: 6603  mov r0,r6
+017456: E0B0  mov #-80,r0
+017458: 600C  extu.b r0,r0
+01745A: 0F66  mov.l r6,@(r0,r15)
+01745C: 666C  extu.b r6,r6
+01745E: D58F  mov.l @(0x01769C),r5          ; = 0x000C21B8 CAL
+017460: 6250  mov.b @r5,r2
+017462: 652C  extu.b r2,r5
+017464: 3653  cmp/ge r5,r6
+017466: 8B01  bf 0x01746C
+017468: E000  mov #0,r0
+01746A: C047  mov.b r0,@(71,gbr)            ; gbr+71 = 0xFFFF5F03
+01746C: E000  mov #0,r0
+01746E: C054  mov.b r0,@(84,gbr)            ; gbr+84 = 0xFFFF5F10
+017470: E000  mov #0,r0
+017472: C01D  mov.b r0,@(29,gbr)            ; gbr+29 = 0xFFFF5ED9
+017474: C414  mov.b @(20,gbr),r0            ; gbr+20 = 0xFFFF5ED0
+017476: 6203  mov r0,r2
+017478: E048  mov #72,r0
+01747A: 0F24  mov.b r2,@(r0,r15)
+01747C: B25C  bsr 0x017938
+01747E: 642C  extu.b r2,r4
+017480: B2A2  bsr 0x0179C8
+017482: 0009  nop
+017484: E001  mov #1,r0
+017486: C038  mov.b r0,@(56,gbr)            ; gbr+56 = 0xFFFF5EF4
+017488: D685  mov.l @(0x0176A0),r6          ; = 0x00003190 ROM
+01748A: 460B  jsr @r6                       ; -> 0x003190
+01748C: 64F2  mov.l @r15,r4
+01748E: D285  mov.l @(0x0176A4),r2          ; = 0x0000317C ROM
+017490: 420B  jsr @r2                       ; -> 0x00317C
+017492: E410  mov #16,r4
+017494: 2F02  mov.l r0,@r15
+017496: 54F3  mov.l @(12,r15),r4
+017498: E201  mov #1,r2
+01749A: 4218  shll8 r2
+01749C: 342C  add r2,r4
+01749E: D282  mov.l @(0x0176A8),r2          ; = 0x00005EA4 ROM
+0174A0: 420B  jsr @r2                       ; -> 0x005EA4
+0174A2: 0009  nop
+0174A4: 620C  extu.b r0,r2
+0174A6: E04C  mov #76,r0
+0174A8: 2228  tst r2,r2
+0174AA: 8F39  bf/s 0x017520
+0174AC: 0F26  mov.l r2,@(r0,r15)
+0174AE: C415  mov.b @(21,gbr),r0            ; gbr+21 = 0xFFFF5ED1
+0174B0: 6203  mov r0,r2
+0174B2: E050  mov #80,r0
+0174B4: 0F24  mov.b r2,@(r0,r15)
+0174B6: 642C  extu.b r2,r4
+0174B8: E054  mov #84,r0
+0174BA: B26F  bsr 0x01799C
+0174BC: 0F44  mov.b r4,@(r0,r15)
+0174BE: E054  mov #84,r0
+0174C0: 00FC  mov.b @(r0,r15),r0
+0174C2: C90E  and #14,r0
+0174C4: 2008  tst r0,r0
+0174C6: 890F  bt 0x0174E8
+0174C8: 8802  cmp/eq #2,r0
+0174CA: 8910  bt 0x0174EE
+0174CC: 8804  cmp/eq #4,r0
+0174CE: 8911  bt 0x0174F4
+0174D0: 8806  cmp/eq #6,r0
+0174D2: 8913  bt 0x0174FC
+0174D4: 8808  cmp/eq #8,r0
+0174D6: 8915  bt 0x017504
+0174D8: 880A  cmp/eq #10,r0
+0174DA: 8917  bt 0x01750C
+0174DC: 880C  cmp/eq #12,r0
+0174DE: E001  mov #1,r0
+0174E0: 8D18  bt/s 0x017514
+0174E2: C03E  mov.b r0,@(62,gbr)            ; gbr+62 = 0xFFFF5EFA
+0174E4: A018  bra 0x017518
+0174E6: 0009  nop
+0174E8: E000  mov #0,r0
+0174EA: A016  bra 0x01751A
+0174EC: C03E  mov.b r0,@(62,gbr)            ; gbr+62 = 0xFFFF5EFA
+0174EE: E001  mov #1,r0
+0174F0: A013  bra 0x01751A
+0174F2: C03E  mov.b r0,@(62,gbr)            ; gbr+62 = 0xFFFF5EFA
+0174F4: E001  mov #1,r0
+0174F6: C03E  mov.b r0,@(62,gbr)            ; gbr+62 = 0xFFFF5EFA
+0174F8: A00F  bra 0x01751A
+0174FA: E002  mov #2,r0
+0174FC: E001  mov #1,r0
+0174FE: C03E  mov.b r0,@(62,gbr)            ; gbr+62 = 0xFFFF5EFA
+017500: A00B  bra 0x01751A
+017502: E003  mov #3,r0
+017504: E001  mov #1,r0
+017506: C03E  mov.b r0,@(62,gbr)            ; gbr+62 = 0xFFFF5EFA
+017508: A007  bra 0x01751A
+01750A: E004  mov #4,r0
+01750C: E001  mov #1,r0
+01750E: C03E  mov.b r0,@(62,gbr)            ; gbr+62 = 0xFFFF5EFA
+017510: A003  bra 0x01751A
+017512: E005  mov #5,r0
+017514: A001  bra 0x01751A
+017516: E006  mov #6,r0
+017518: E007  mov #7,r0
+01751A: C03B  mov.b r0,@(59,gbr)            ; gbr+59 = 0xFFFF5EF7
+01751C: E001  mov #1,r0
+01751E: C038  mov.b r0,@(56,gbr)            ; gbr+56 = 0xFFFF5EF4
+017520: D65F  mov.l @(0x0176A0),r6          ; = 0x00003190 ROM
+017522: 460B  jsr @r6                       ; -> 0x003190
+017524: 64F2  mov.l @r15,r4
+017526: 57F4  mov.l @(16,r15),r7
+017528: 2778  tst r7,r7
+01752A: 8B35  bf 0x017598
+01752C: D25F  mov.l @(0x0176AC),r2          ; = 0x000C15A0 CAL
+01752E: F828  fmov.s @r2,fr8
+017530: F8E5  fcmp/gt fr14,fr8
+017532: 8925  bt 0x017580
+017534: C435  mov.b @(53,gbr),r0            ; gbr+53 = 0xFFFF5EF1
+017536: 6203  mov r0,r2
+017538: E0B4  mov #-76,r0
+01753A: 600C  extu.b r0,r0
+01753C: 0F26  mov.l r2,@(r0,r15)
+01753E: 602C  extu.b r2,r0
+017540: 8801  cmp/eq #1,r0
+017542: 8B1D  bf 0x017580
+017544: C439  mov.b @(57,gbr),r0            ; gbr+57 = 0xFFFF5EF5
+017546: 6203  mov r0,r2
+017548: E0B8  mov #-72,r0
+01754A: 600C  extu.b r0,r0
+01754C: 662C  extu.b r2,r6
+01754E: 4615  cmp/pl r6
+017550: 8F16  bf/s 0x017580
+017552: 0F26  mov.l r2,@(r0,r15)
+017554: D256  mov.l @(0x0176B0),r2          ; = 0x000BE53C ROM
+017556: C45B  mov.b @(91,gbr),r0            ; gbr+91 = 0xFFFF5F17
+017558: 6603  mov r0,r6
+01755A: E0BC  mov #-68,r0
+01755C: 600C  extu.b r0,r0
+01755E: 0F66  mov.l r6,@(r0,r15)
+017560: 646C  extu.b r6,r4
+017562: 420B  jsr @r2                       ; -> 0x0BE53C
+017564: E501  mov #1,r5
+017566: C05B  mov.b r0,@(91,gbr)            ; gbr+91 = 0xFFFF5F17
+017568: C45B  mov.b @(91,gbr),r0            ; gbr+91 = 0xFFFF5F17
+01756A: 6203  mov r0,r2
+01756C: E0C0  mov #-64,r0
+01756E: 600C  extu.b r0,r0
+017570: 0F26  mov.l r2,@(r0,r15)
+017572: 622C  extu.b r2,r2
+017574: E602  mov #2,r6
+017576: 3263  cmp/ge r6,r2
+017578: 8B0E  bf 0x017598
+01757A: E001  mov #1,r0
+01757C: A00C  bra 0x017598
+01757E: C049  mov.b r0,@(73,gbr)            ; gbr+73 = 0xFFFF5F05
+017580: C435  mov.b @(53,gbr),r0            ; gbr+53 = 0xFFFF5EF1
+017582: 6203  mov r0,r2
+017584: E0C4  mov #-60,r0
+017586: 600C  extu.b r0,r0
+017588: 0F26  mov.l r2,@(r0,r15)
+01758A: 602C  extu.b r2,r0
+01758C: 8801  cmp/eq #1,r0
+01758E: 8901  bt 0x017594
+017590: E000  mov #0,r0
+017592: C049  mov.b r0,@(73,gbr)            ; gbr+73 = 0xFFFF5F05
+017594: E000  mov #0,r0
+017596: C05B  mov.b r0,@(91,gbr)            ; gbr+91 = 0xFFFF5F17
+017598: E04C  mov #76,r0
+01759A: 01FE  mov.l @(r0,r15),r1
+01759C: 2118  tst r1,r1
+01759E: 8B35  bf 0x01760C
+0175A0: D242  mov.l @(0x0176AC),r2          ; = 0x000C15A0 CAL
+0175A2: F828  fmov.s @r2,fr8
+0175A4: F8E5  fcmp/gt fr14,fr8
+0175A6: 8925  bt 0x0175F4
+0175A8: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF5EF3
+0175AA: 6203  mov r0,r2
+0175AC: E0C8  mov #-56,r0
+0175AE: 600C  extu.b r0,r0
+0175B0: 0F26  mov.l r2,@(r0,r15)
+0175B2: 602C  extu.b r2,r0
+0175B4: 8801  cmp/eq #1,r0
+0175B6: 8B1D  bf 0x0175F4
+0175B8: C439  mov.b @(57,gbr),r0            ; gbr+57 = 0xFFFF5EF5
+0175BA: 6203  mov r0,r2
+0175BC: E0CC  mov #-52,r0
+0175BE: 600C  extu.b r0,r0
+0175C0: 662C  extu.b r2,r6
+0175C2: 4615  cmp/pl r6
+0175C4: 8F16  bf/s 0x0175F4
+0175C6: 0F26  mov.l r2,@(r0,r15)
+0175C8: D239  mov.l @(0x0176B0),r2          ; = 0x000BE53C ROM
+0175CA: C45C  mov.b @(92,gbr),r0            ; gbr+92 = 0xFFFF5F18
+0175CC: 6603  mov r0,r6
+0175CE: E0D0  mov #-48,r0
+0175D0: 600C  extu.b r0,r0
+0175D2: 0F66  mov.l r6,@(r0,r15)
+0175D4: 646C  extu.b r6,r4
+0175D6: 420B  jsr @r2                       ; -> 0x0BE53C
+0175D8: E501  mov #1,r5
+0175DA: C05C  mov.b r0,@(92,gbr)            ; gbr+92 = 0xFFFF5F18
+0175DC: C45C  mov.b @(92,gbr),r0            ; gbr+92 = 0xFFFF5F18
+0175DE: 6203  mov r0,r2
+0175E0: E0D4  mov #-44,r0
+0175E2: 600C  extu.b r0,r0
+0175E4: 0F26  mov.l r2,@(r0,r15)
+0175E6: 622C  extu.b r2,r2
+0175E8: E602  mov #2,r6
+0175EA: 3263  cmp/ge r6,r2
+0175EC: 8B0E  bf 0x01760C
+0175EE: E001  mov #1,r0
+0175F0: A00C  bra 0x01760C
+0175F2: C04A  mov.b r0,@(74,gbr)            ; gbr+74 = 0xFFFF5F06
+0175F4: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF5EF3
+0175F6: 6203  mov r0,r2
+0175F8: E0D8  mov #-40,r0
+0175FA: 600C  extu.b r0,r0
+0175FC: 0F26  mov.l r2,@(r0,r15)
+0175FE: 602C  extu.b r2,r0
+017600: 8801  cmp/eq #1,r0
+017602: 8901  bt 0x017608
+017604: E000  mov #0,r0
+017606: C04A  mov.b r0,@(74,gbr)            ; gbr+74 = 0xFFFF5F06
+017608: E000  mov #0,r0
+01760A: C05C  mov.b r0,@(92,gbr)            ; gbr+92 = 0xFFFF5F18
+01760C: D629  mov.l @(0x0176B4),r6          ; = 0xFFFF5E42 RAM
+01760E: 6060  mov.b @r6,r0
+017610: 8801  cmp/eq #1,r0
+017612: 8B53  bf 0x0176BC
+017614: 50F4  mov.l @(16,r15),r0
+017616: 8801  cmp/eq #1,r0
+017618: 8F09  bf/s 0x01762E
+01761A: E000  mov #0,r0
+01761C: D224  mov.l @(0x0176B0),r2          ; = 0x000BE53C ROM
+01761E: C456  mov.b @(86,gbr),r0            ; gbr+86 = 0xFFFF5F12
+017620: 6603  mov r0,r6
+017622: E0DC  mov #-36,r0
+017624: 600C  extu.b r0,r0
+017626: 0F66  mov.l r6,@(r0,r15)
+017628: 646C  extu.b r6,r4
+01762A: 420B  jsr @r2                       ; -> 0x0BE53C
+01762C: E501  mov #1,r5
+01762E: C056  mov.b r0,@(86,gbr)            ; gbr+86 = 0xFFFF5F12
+017630: E04C  mov #76,r0
+017632: 00FE  mov.l @(r0,r15),r0
+017634: 8801  cmp/eq #1,r0
+017636: 8B0A  bf 0x01764E
+017638: D21D  mov.l @(0x0176B0),r2          ; = 0x000BE53C ROM
+01763A: E501  mov #1,r5
+01763C: C457  mov.b @(87,gbr),r0            ; gbr+87 = 0xFFFF5F13
+01763E: 6603  mov r0,r6
+017640: E0E0  mov #-32,r0
+017642: 600C  extu.b r0,r0
+017644: 0F66  mov.l r6,@(r0,r15)
+017646: 420B  jsr @r2                       ; -> 0x0BE53C
+017648: 646C  extu.b r6,r4
+01764A: A002  bra 0x017652
+01764C: C057  mov.b r0,@(87,gbr)            ; gbr+87 = 0xFFFF5F13
+01764E: E000  mov #0,r0
+017650: C057  mov.b r0,@(87,gbr)            ; gbr+87 = 0xFFFF5F13
+017652: C456  mov.b @(86,gbr),r0            ; gbr+86 = 0xFFFF5F12
+017654: E63F  mov #63,r6
+017656: 3062  cmp/hs r6,r0
+017658: 8902  bt 0x017660
+01765A: C457  mov.b @(87,gbr),r0            ; gbr+87 = 0xFFFF5F13
+01765C: 3062  cmp/hs r6,r0
+01765E: 8B03  bf 0x017668
+017660: D215  mov.l @(0x0176B8),r2          ; = 0x000BE9A0 ROM
+017662: 420B  jsr @r2                       ; -> 0x0BE9A0
+017664: E401  mov #1,r4
+017666: C100  mov.w r0,@(0,gbr)             ; gbr+0 = 0xFFFF5EBC
+017668: C45A  mov.b @(90,gbr),r0            ; gbr+90 = 0xFFFF5F16
+01766A: 8801  cmp/eq #1,r0
+01766C: 8B28  bf 0x0176C0
+01766E: D210  mov.l @(0x0176B0),r2          ; = 0x000BE53C ROM
+017670: C458  mov.b @(88,gbr),r0            ; gbr+88 = 0xFFFF5F14
+017672: 640C  extu.b r0,r4
+017674: 420B  jsr @r2                       ; -> 0x0BE53C
+017676: E501  mov #1,r5
+017678: C058  mov.b r0,@(88,gbr)            ; gbr+88 = 0xFFFF5F14
+01767A: C459  mov.b @(89,gbr),r0            ; gbr+89 = 0xFFFF5F15
+01767C: 6603  mov r0,r6
+01767E: C40C  mov.b @(12,gbr),r0            ; gbr+12 = 0xFFFF5EC8
+017680: 3600  cmp/eq r0,r6
+017682: 8901  bt 0x017688
+017684: E000  mov #0,r0
+017686: C058  mov.b r0,@(88,gbr)            ; gbr+88 = 0xFFFF5F14
+017688: C458  mov.b @(88,gbr),r0            ; gbr+88 = 0xFFFF5F14
+01768A: E6FA  mov #-6,r6
+01768C: 3062  cmp/hs r6,r0
+01768E: 8B17  bf 0x0176C0
+017690: D209  mov.l @(0x0176B8),r2          ; = 0x000BE9A0 ROM
+017692: 420B  jsr @r2                       ; -> 0x0BE9A0
+017694: E401  mov #1,r4
+017696: A013  bra 0x0176C0
+017698: C101  mov.w r0,@(2,gbr)             ; gbr+2 = 0xFFFF5EBE
+;   pool 0x01769C: .long 0x000C21B8  CAL
+;   pool 0x0176A0: .long 0x00003190  ROM
+;   pool 0x0176A4: .long 0x0000317C  ROM
+;   pool 0x0176A8: .long 0x00005EA4  ROM
+;   pool 0x0176AC: .long 0x000C15A0  CAL
+;   pool 0x0176B0: .long 0x000BE53C  ROM
+;   pool 0x0176B4: .long 0xFFFF5E42  RAM
+;   pool 0x0176B8: .long 0x000BE9A0  ROM
+0176BC: B0BD  bsr 0x01783A
+0176BE: 0009  nop
+0176C0: C400  mov.b @(0,gbr),r0             ; gbr+0 = 0xFFFF5EBC
+0176C2: 8801  cmp/eq #1,r0
+0176C4: 8911  bt 0x0176EA
+0176C6: C402  mov.b @(2,gbr),r0             ; gbr+2 = 0xFFFF5EBE
+0176C8: 8801  cmp/eq #1,r0
+0176CA: 890E  bt 0x0176EA
+0176CC: A011  bra 0x0176F2
+0176CE: 0009  nop
+0176D0: 84F4  mov.b @(4,r15),r0
+0176D2: 8801  cmp/eq #1,r0
+0176D4: 8B07  bf 0x0176E6
+0176D6: D69D  mov.l @(0x01794C),r6          ; = 0x000BE9A0 ROM
+0176D8: 460B  jsr @r6                       ; -> 0x0BE9A0
+0176DA: E401  mov #1,r4
+0176DC: C100  mov.w r0,@(0,gbr)             ; gbr+0 = 0xFFFF5EBC
+0176DE: D69B  mov.l @(0x01794C),r6          ; = 0x000BE9A0 ROM
+0176E0: 460B  jsr @r6                       ; -> 0x0BE9A0
+0176E2: E401  mov #1,r4
+0176E4: C101  mov.w r0,@(2,gbr)             ; gbr+2 = 0xFFFF5EBE
+0176E6: B0A8  bsr 0x01783A
+0176E8: 0009  nop
+0176EA: E500  mov #0,r5
+0176EC: 84F8  mov.b @(8,r15),r0
+0176EE: B053  bsr 0x017798
+0176F0: 6403  mov r0,r4
+0176F2: C40C  mov.b @(12,gbr),r0            ; gbr+12 = 0xFFFF5EC8
+0176F4: C059  mov.b r0,@(89,gbr)            ; gbr+89 = 0xFFFF5F15
+0176F6: 93B8  mov.w @(0x01786A),r3          ; = 0x00E4 (228)
+0176F8: 3F3C  add r3,r15
+0176FA: 4F17  ldc.l @r15+,gbr
+0176FC: FEF9  fmov.s @r15+,fr14
+0176FE: 4F26  lds.l @r15+,pr
+017700: 000B  rts
+017702: 6EF6  mov.l @r15+,r14
+;   pool 0x017868: .long 0x805200E4  const
+;   pool 0x01794C: .long 0x000BE9A0  ROM
