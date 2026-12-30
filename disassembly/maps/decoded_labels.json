@@ -29477,6 +29477,86 @@
    "item": 251,
    "cluster": "adc_self_test",
    "decoded_name": "adc_self_test_fault"
+  },
+  {
+   "address": "0x0129E6",
+   "kind": "function",
+   "name": "front_o2_heater_mode",
+   "comment": "Every 128 ms: heater mode [5C6B]; 5.5 % until [63D0] exceeds [5C3C], then 30 % for 4 s, then full. (item 252)",
+   "trace": "disassembly/analysis/front_sensor_heater_trace.txt",
+   "item": 252,
+   "cluster": "front_sensor_heater",
+   "decoded_name": "front_o2_heater_mode"
+  },
+  {
+   "address": "0x012B16",
+   "kind": "function",
+   "name": "front_o2_heater_duty",
+   "comment": "[5C14] := heater duty % from mode and sensor resistance. (item 252)",
+   "trace": "disassembly/analysis/front_sensor_heater_trace.txt",
+   "item": 252,
+   "cluster": "front_sensor_heater",
+   "decoded_name": "front_o2_heater_duty"
+  },
+  {
+   "address": "0x012EBE",
+   "kind": "function",
+   "name": "front_o2_heater_output",
+   "comment": "[5C28] := duty given to the heater output, 0..100 %. (item 252)",
+   "trace": "disassembly/analysis/front_sensor_heater_trace.txt",
+   "item": 252,
+   "cluster": "front_sensor_heater",
+   "decoded_name": "front_o2_heater_output"
+  },
+  {
+   "address": "0x012F84",
+   "kind": "function",
+   "name": "front_o2_dry_grams_wanted",
+   "comment": "[5C3C] := min(table(coolant, start air) + kept [20B0], table(start air)): grams of air before heating. (item 252)",
+   "trace": "disassembly/analysis/front_sensor_heater_trace.txt",
+   "item": 252,
+   "cluster": "front_sensor_heater",
+   "decoded_name": "front_o2_dry_grams_wanted"
+  },
+  {
+   "address": "0x012FF4",
+   "kind": "function",
+   "name": "front_o2_dry_grams_store",
+   "comment": "Key-off: kept [20B0] := grams from the air used in the drive and the coolant. (item 252)",
+   "trace": "disassembly/analysis/front_sensor_heater_trace.txt",
+   "item": 252,
+   "cluster": "front_sensor_heater",
+   "decoded_name": "front_o2_dry_grams_store"
+  },
+  {
+   "address": "0xFFFF5C3C",
+   "kind": "ram",
+   "name": "front_o2_dry_grams",
+   "comment": "f32 g: air wanted before the front sensor is heated. (item 252)",
+   "trace": "disassembly/analysis/front_sensor_heater_trace.txt",
+   "item": 252,
+   "cluster": "front_sensor_heater",
+   "decoded_name": "front_o2_dry_grams"
+  },
+  {
+   "address": "0xFFFF20B0",
+   "kind": "ram",
+   "name": "front_o2_dry_grams_kept",
+   "comment": "f32 g (kept): water left in the exhaust by the last drive, as grams of air. (item 252)",
+   "trace": "disassembly/analysis/front_sensor_heater_trace.txt",
+   "item": 252,
+   "cluster": "front_sensor_heater",
+   "decoded_name": "front_o2_dry_grams_kept"
+  },
+  {
+   "address": "0xFFFF63D0",
+   "kind": "ram",
+   "name": "air_mass_since_start",
+   "comment": "f32 g: air mass used since the start. (item 252)",
+   "trace": "disassembly/analysis/front_sensor_heater_trace.txt",
+   "item": 252,
+   "cluster": "front_sensor_heater",
+   "decoded_name": "air_mass_since_start"
   }
  ]
 }

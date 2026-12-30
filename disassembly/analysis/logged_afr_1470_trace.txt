@@ -32,7 +32,7 @@ THE QUESTION (row 53): what sets and clears [5C44], and how does one recognise a
 NOTHING HERE NEEDS A LOG.  To see the sensor warm up: f32 0xFFFF40C8 (ohms).
 
 NOT ESTABLISHED
-  * Heater control 0x012B16 (294 instructions, not read), so why some cold starts take 47 s and others 7 s.
+  * Why some cold starts take 47 s and others 7 s: settled by item 252 (the drive before decides).
   * [20B8], the kept byte "sensor had been hot at key-off" (inferred), and its reader 0x01328E.
 
 ====================================================================================================================

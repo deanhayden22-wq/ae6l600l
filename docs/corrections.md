@@ -9605,7 +9605,7 @@ the open point of item 239.
 * The five stretches over 2 s at 14.70 while moving agree with the wideband column.
 * `[40C8]` is the front sensor's resistance in ohms: hot at 35 or less, cold above 40. This names the axis of the tables in items 111 and 112.
 
-Named 3 functions and 3 cells (cluster `logged_afr_1470`). Nothing here needs a log. The heater control `0x012B16` was not read.
+Named 3 functions and 3 cells (cluster `logged_afr_1470`). Nothing here needs a log. The heater control: item 252.
 
 ---
 
@@ -9649,3 +9649,18 @@ Named 4 functions and 3 cells (cluster `hard_stop_recorder`). Not established: w
 * The last readings and the battery voltage are saved once at `[2340]`..`[2354]`. `0xFFFF2354` tells whether the supply was low at that moment.
 
 Named 5 functions and 2 cells (cluster `adc_self_test`). Nothing here needs a log.
+
+---
+
+## 252. The front oxygen sensor is heated late after a short cold drive: the ECU keeps a "water in the exhaust" value — **ANSWERS plan row 57; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/front_sensor_heater_trace.txt`; `scripts/trace/emu_front_sensor_heater.py` (6 checks PASS); 115 logged starts. Same in stock,
+20.19c and 20.19e. Settles the open point of item 248. That the kept value stands for water is **inferred** from how it is used.
+
+* Key-off stores `[20B0]`, high after a short cold drive and 0 after a long or warm one.
+* The next start waits for that many grams of air, limited by intake air at start: 620 g at 5 °C, 207 g at 15 °C, none from 20 °C. Until then the
+  heater gets 5.5 %, then 30 % for 4 s, then full.
+* Logs: 642 and 702 g before the first AFR reading at 5 °C, 282 g at 15 °C; other starts at 0 to 5 °C needed only about 100 g.
+* So up to 50 s without closed loop after some cold starts is stock behaviour, not a fault. No table to change.
+
+Named 5 functions and 3 cells (cluster `front_sensor_heater`). Nothing here needs a log.
