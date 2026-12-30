@@ -31517,6 +31517,46 @@
    "item": 277,
    "cluster": "monitor_memory_check",
    "decoded_name": "misfire_memory_check"
+  },
+  {
+   "address": "0x028210",
+   "kind": "function",
+   "name": "stored_codes_to_fault_bytes",
+   "comment": "Every 64 ms: turns stored codes into the 33 fault bytes [9704..9724] (map in item 138). A code switched off can never set its byte. (item 278)",
+   "trace": "disassembly/analysis/fault_fallbacks_in_tune_trace.txt",
+   "item": 278,
+   "cluster": "fault_fallbacks_in_tune",
+   "decoded_name": "stored_codes_to_fault_bytes"
+  },
+  {
+   "address": "0x005736",
+   "kind": "function",
+   "name": "sai_pressure_sensor_range",
+   "comment": "2 when word [410C] is under 0.57 V, 1 when over 4.92 V, else 0. (item 278)",
+   "trace": "disassembly/analysis/fault_fallbacks_in_tune_trace.txt",
+   "item": 278,
+   "cluster": "fault_fallbacks_in_tune",
+   "decoded_name": "sai_pressure_sensor_range"
+  },
+  {
+   "address": "0x08827A",
+   "kind": "function",
+   "name": "sai_pressure_sensor_low_p2432",
+   "comment": "Sets code index 112 (P2432) while 0x005736 = 2; off in the tune. (item 278)",
+   "trace": "disassembly/analysis/fault_fallbacks_in_tune_trace.txt",
+   "item": 278,
+   "cluster": "fault_fallbacks_in_tune",
+   "decoded_name": "sai_pressure_sensor_low_p2432"
+  },
+  {
+   "address": "0x088350",
+   "kind": "function",
+   "name": "sai_pressure_sensor_high_p2433",
+   "comment": "Sets code index 111 (P2433) while 0x005736 = 1; off in the tune. (item 278)",
+   "trace": "disassembly/analysis/fault_fallbacks_in_tune_trace.txt",
+   "item": 278,
+   "cluster": "fault_fallbacks_in_tune",
+   "decoded_name": "sai_pressure_sensor_high_p2433"
   }
  ]
 }

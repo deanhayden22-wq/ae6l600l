@@ -9553,7 +9553,7 @@ Named 6 functions and 2 cells (cluster `kept_memory`). Nothing here needs a log.
 
 * `[6898]` = kept `[2210]`, learned by `0x022292` from `[4108]` while the air pump is off: 90 % of a step in 18 s, limits 400..800 mmHg. This is the
   value item 239 listed as an "offset" of that sensor.
-* **Sensor fault (`[9721]`):** 760 mmHg at once, for boost, throttle and idle air alike. Do not remove that sensor with an air-pump delete.
+* **Sensor fault (`[9721]`):** 760 mmHg at once, for boost, throttle and idle air alike. (In 20.19c/e its codes are off, so this never happens: item 278.) Do not remove that sensor with an air-pump delete.
 * `[2240]`, a second estimate from the manifold sensor, is read only by fault monitors as far as found.
 * Output `[6A5C]` is on above about 1 psi of boost; which valve it drives is not known.
 * 172 logs: logged atmospheric pressure 13.93 to 14.95 psi, so the sensor works on this car.
@@ -9999,3 +9999,20 @@ Named 11 functions and 1 cell (cluster `unread_tuned_branches`). Optional log, o
 * `0x02A7CC` has nothing to do with the second chip of item 265.
 
 Named 2 functions (cluster `monitor_memory_check`). Nothing here needs a log.
+
+---
+
+## 278. The tune's switched-off air-pump codes also removed a safety net: a dead air-pump pressure sensor would bring a boost fuel cut at 10 to 13 psi with no code — **ANSWERS plan row 83; ADDS to items 138, 245, 275; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/fault_fallbacks_in_tune_trace.txt`; `scripts/trace/emu_fault_fallbacks_in_tune.py` (all PASS).
+
+* **A code that is switched off also loses its fallback:** `0x09ED90` returns at once when the enable byte is 0, so the fault byte of item 138 never becomes 1.
+* The tune has 34 codes off that stock has on (tank, catalyst, rear oxygen sensor, air pump). The fallbacks for airflow meter, manifold pressure, coolant, intake air,
+  knock, crank, cam, front oxygen sensor and boost valve are all still there.
+* **The exception that matters: P2431 to P2433.** That sensor also gives the outside air pressure. Dead (0 V) in stock: code, 760 mmHg at once, spring-pressure boost.
+  In 20.19c/e: no code, `[6898]` falls to 400 mmHg (425 after 10 s), boost target × 0.60 to 0.74, boost fuel cut at 9.9 to 12.8 psi instead of 25.7.
+* **Sign on the car:** hard fuel cut at 10 to 13 psi, no code, logged atmospheric pressure far under 13.9 psi. The sensor works today.
+* **Owner's choice, not done:** enable bytes `0x09A7E0` (P2432) and `0x09A7DF` (P2433) from 0 to 1 bring the stock behaviour back, with the light and spring-pressure
+  boost while the fault is there.
+
+Named 4 functions (cluster `fault_fallbacks_in_tune`). Nothing here needs a new log.
