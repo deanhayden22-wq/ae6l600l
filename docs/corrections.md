@@ -10663,3 +10663,16 @@ Trace: `disassembly/analysis/fuel_pump_control_trace.txt`. Emulation: `scripts/t
 * The hot-idle-with-A/C rule needs a start coolant of 200 °C: dead.
 
 Named 8 functions and 9 cells (cluster `fuel_pump_control`). To watch it: f32 `0xFFFF8354` (duty) and f32 `0xFFFF8360` (l/h). Not established: what else uses the count of step-ups `[3164]`.
+
+---
+
+## 325. The ECU can stop a coil or an injector on purpose to test its misfire monitor, but the settings are 0 — **ANSWERS plan row 130; CLOSES a point left open in item 323; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/cylinder_test_output_trace.txt`. Emulation: `scripts/trace/emu_cylinder_test_output.py` (5 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x07BF3C` can stop one cylinder's coil for one firing in every N; `0x07C280` can stop one injector or a pair.
+* The cylinder settings `0x0C4772`..`0x0C4775` are 0 in every bin, so neither ever does anything: it cannot be the cause of a dropped cylinder on the road.
+* No other writer of the RAM bytes `[A157]`..`[A15A]` was found (lower bound). A tool that writes them would switch the test on: leave them alone.
+* The old "egr_..." labels on this code were wrong.
+
+Named 4 functions and 7 cells (cluster `cylinder_test_output`). No lever. Nothing here needs a log.

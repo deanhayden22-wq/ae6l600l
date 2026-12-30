@@ -544,6 +544,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000724C8L, "sensor_data_acq_b");
         n += drop(0x00072674L, "call_07267E_then_0727F0");
         n += drop(0x000758DEL, "egr_main_setup");
+        n += drop(0x0007BF3CL, "egr_sub_a_maturation");
+        n += drop(0x0007C242L, "egr_sub_b_completion");
+        n += drop(0x0007C280L, "egr_output_handler");
         n += drop(0x00090930L, "chain4_09111A_090AFC");
         n += drop(0x00098686L, "dtc_status_check");
         n += drop(0x0009CFEEL, "dtc_scan_loop");
@@ -594,6 +597,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF21ACL, "gbr_sys_21AC");
         n += drop(0xFFFF233CL, "timer_config_block");
         n += drop(0xFFFF25CCL, "system_tick_counter");
+        n += drop(0xFFFF2BFAL, "egr_channel_selector");
+        n += drop(0xFFFF2BFCL, "egr_timeout_counter");
         n += drop(0xFFFF30E4L, "desc_partial_copy_30E4");
         n += drop(0xFFFF3158L, "afl_diagnostic_flag");
         n += drop(0xFFFF318CL, "evap_pressure_baseline");
@@ -899,9 +904,11 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF9FC6L, "sched_timer_base");
         n += drop(0xFFFF9FE2L, "sched_timer_fractional");
         n += drop(0xFFFF9FE4L, "sched_timer_extended_B");
+        n += drop(0xFFFFA158L, "gbr_diag_A158");
         n += drop(0xFFFFA161L, "gbr_diag_A161");
         n += drop(0xFFFFA168L, "gbr_diag_A168");
         n += drop(0xFFFFA176L, "diag_maturation_counter");
+        n += drop(0xFFFFA17DL, "egr_completion_flag");
         n += drop(0xFFFFA198L, "rpm_snapshot_A198");
         n += drop(0xFFFFA2A0L, "diag_state_D_start");
         n += drop(0xFFFFAC06L, "gbr_diag_AC06");
@@ -913,7 +920,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 849 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 856 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

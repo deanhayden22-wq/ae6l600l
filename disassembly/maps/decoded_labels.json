@@ -39487,6 +39487,116 @@
    "item": 324,
    "cluster": "fuel_pump_control",
    "decoded_name": "fuel_pump_unit_fault_in"
+  },
+  {
+   "address": "0x07BF3C",
+   "kind": "function",
+   "name": "misfire_test_coil_pattern",
+   "comment": "Per firing (r4 = cylinder index): with a bit set in [A157], sets the coil stop bit [A182]..[A185] of that cylinder for one firing every [2BFA] passes, [2BFE] passes long. All settings 0: does nothing. (item 325)",
+   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
+   "item": 325,
+   "cluster": "cylinder_test_output",
+   "decoded_name": "misfire_test_coil_pattern"
+  },
+  {
+   "address": "0x07C242",
+   "kind": "function",
+   "name": "misfire_test_injector_arm",
+   "comment": "At pass 400: bit 0 of [A17D] := 1 when an injector pattern is set and no coil pattern is. (item 325)",
+   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
+   "item": 325,
+   "cluster": "cylinder_test_output",
+   "decoded_name": "misfire_test_injector_arm"
+  },
+  {
+   "address": "0x07C280",
+   "kind": "function",
+   "name": "misfire_test_injector_pattern",
+   "comment": "With a bit set in [A158]..[A15A]: stops one injector, or a pair, for [2BFC] passes, then goes to the next set bit. All settings 0: does nothing. (item 325)",
+   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
+   "item": 325,
+   "cluster": "cylinder_test_output",
+   "decoded_name": "misfire_test_injector_pattern"
+  },
+  {
+   "address": "0x07C1D0",
+   "kind": "function",
+   "name": "misfire_test_coil_mark",
+   "comment": "[A15C]..[A15F] := the coil stop bit of the cylinder at crank step 1, 13, 7, 19; [A15B] := 1 when any is set. (item 325)",
+   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
+   "item": 325,
+   "cluster": "cylinder_test_output",
+   "decoded_name": "misfire_test_coil_mark"
+  },
+  {
+   "address": "0xFFFFA157",
+   "kind": "ram",
+   "name": "misfire_test_coil_cylinders",
+   "comment": "Bits 0..3: cylinder whose coil the test stops. 0 = off. (item 325)",
+   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
+   "item": 325,
+   "cluster": "cylinder_test_output",
+   "decoded_name": "misfire_test_coil_cylinders"
+  },
+  {
+   "address": "0xFFFFA158",
+   "kind": "ram",
+   "name": "misfire_test_injector_single",
+   "comment": "Bits 0..3: one injector stopped by the test. 0 = off. (item 325)",
+   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
+   "item": 325,
+   "cluster": "cylinder_test_output",
+   "decoded_name": "misfire_test_injector_single"
+  },
+  {
+   "address": "0xFFFFA159",
+   "kind": "ram",
+   "name": "misfire_test_injector_pairs",
+   "comment": "Bits 0..3: injector pairs stopped by the test. 0 = off. (item 325)",
+   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
+   "item": 325,
+   "cluster": "cylinder_test_output",
+   "decoded_name": "misfire_test_injector_pairs"
+  },
+  {
+   "address": "0xFFFFA15A",
+   "kind": "ram",
+   "name": "misfire_test_injector_pairs_b",
+   "comment": "Bits 0..1: the other two pairs. 0 = off. (item 325)",
+   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
+   "item": 325,
+   "cluster": "cylinder_test_output",
+   "decoded_name": "misfire_test_injector_pairs_b"
+  },
+  {
+   "address": "0xFFFFA17D",
+   "kind": "ram",
+   "name": "misfire_test_injector_armed",
+   "comment": "Bit 0: injector pattern armed. (item 325)",
+   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
+   "item": 325,
+   "cluster": "cylinder_test_output",
+   "decoded_name": "misfire_test_injector_armed"
+  },
+  {
+   "address": "0xFFFF2BFA",
+   "kind": "ram",
+   "name": "misfire_test_coil_every",
+   "comment": "Passes between two coil stops (255 = never). (item 325)",
+   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
+   "item": 325,
+   "cluster": "cylinder_test_output",
+   "decoded_name": "misfire_test_coil_every"
+  },
+  {
+   "address": "0xFFFF2BFC",
+   "kind": "ram",
+   "name": "misfire_test_injector_length",
+   "comment": "Passes each injector stop lasts. (item 325)",
+   "trace": "disassembly/analysis/cylinder_test_output_trace.txt",
+   "item": 325,
+   "cluster": "cylinder_test_output",
+   "decoded_name": "misfire_test_injector_length"
   }
  ]
 }
