@@ -36347,6 +36347,326 @@
    "item": 311,
    "cluster": "serial_line_framing",
    "decoded_name": "kline_tester_address"
+  },
+  {
+   "address": "0x0664E2",
+   "kind": "function",
+   "name": "front_stuck_test_task",
+   "comment": "Every 128 ms: conditions, then P2195 and P2196. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_test_task"
+  },
+  {
+   "address": "0x06665E",
+   "kind": "function",
+   "name": "front_stuck_conditions",
+   "comment": "[932C] = 1 when the test may run. Not EVAP. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_conditions"
+  },
+  {
+   "address": "0x066880",
+   "kind": "function",
+   "name": "front_stuck_condition_count",
+   "comment": "[9320] counts passes with [932C] = 1, up to 32. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_condition_count"
+  },
+  {
+   "address": "0x0668B4",
+   "kind": "function",
+   "name": "front_stuck_low_allowed",
+   "comment": "[932D]: rear under 0.7 V and trim under its upper edge. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_low_allowed"
+  },
+  {
+   "address": "0x066904",
+   "kind": "function",
+   "name": "front_stuck_high_allowed",
+   "comment": "[932E]: rear over 0.2 V and trim over its lower edge. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_high_allowed"
+  },
+  {
+   "address": "0x066954",
+   "kind": "function",
+   "name": "front_stuck_low_judge",
+   "comment": "Record 173 (P2195) from [6540]. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_low_judge"
+  },
+  {
+   "address": "0x066A0C",
+   "kind": "function",
+   "name": "front_stuck_low_count",
+   "comment": "P2195 after 78 passes under 0.85. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_low_count"
+  },
+  {
+   "address": "0x066A9C",
+   "kind": "function",
+   "name": "front_stuck_high_judge",
+   "comment": "Record 174 (P2196) from [6540]. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_high_judge"
+  },
+  {
+   "address": "0x066ABC",
+   "kind": "function",
+   "name": "front_stuck_high_count",
+   "comment": "P2196 after 78 passes over 1.15. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_high_count"
+  },
+  {
+   "address": "0x066B4C",
+   "kind": "function",
+   "name": "front_moves_test_allowed",
+   "comment": "[932C] from sensor resistance in the other mode. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_moves_test_allowed"
+  },
+  {
+   "address": "0x066B8A",
+   "kind": "function",
+   "name": "front_moves_test",
+   "comment": "Clears both records when the front signal has moved. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_moves_test"
+  },
+  {
+   "address": "0x066BB0",
+   "kind": "function",
+   "name": "front_moves_judge",
+   "comment": "Clear when max - min is 0.002 or more. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_moves_judge"
+  },
+  {
+   "address": "0x066C40",
+   "kind": "function",
+   "name": "front_signal_min_max",
+   "comment": "[9324] max and [9328] min of [653C] in mode 2. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_signal_min_max"
+  },
+  {
+   "address": "0x066D20",
+   "kind": "function",
+   "name": "front_stuck_run_count_a",
+   "comment": "Drive counters for P2195. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_run_count_a"
+  },
+  {
+   "address": "0x066D5E",
+   "kind": "function",
+   "name": "front_stuck_run_count_a_step",
+   "comment": "Adds 1 at most once per drive. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_run_count_a_step"
+  },
+  {
+   "address": "0x066DEC",
+   "kind": "function",
+   "name": "front_stuck_run_count_b",
+   "comment": "Drive counters for P2196. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_run_count_b"
+  },
+  {
+   "address": "0x066E2E",
+   "kind": "function",
+   "name": "front_stuck_run_count_b_step",
+   "comment": "Adds 1 at most once per drive. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_run_count_b_step"
+  },
+  {
+   "address": "0x066EBC",
+   "kind": "function",
+   "name": "front_stuck_run_ratio",
+   "comment": "Ratios [931C] and [931E] for the scan tool. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_run_ratio"
+  },
+  {
+   "address": "0x066F94",
+   "kind": "function",
+   "name": "front_stuck_run_count_halve",
+   "comment": "Halves a full counter and its partner. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_run_count_halve"
+  },
+  {
+   "address": "0x0662D4",
+   "kind": "function",
+   "name": "front_stuck_kept_defaults",
+   "comment": "Defaults of the kept counters. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_kept_defaults"
+  },
+  {
+   "address": "0x066306",
+   "kind": "function",
+   "name": "front_stuck_kept_bad",
+   "comment": "1 when a kept value is damaged. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_kept_bad"
+  },
+  {
+   "address": "0x0663AA",
+   "kind": "function",
+   "name": "front_stuck_copy_bad",
+   "comment": "1 when a copy is damaged. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_copy_bad"
+  },
+  {
+   "address": "0x066416",
+   "kind": "function",
+   "name": "front_stuck_copy_restore",
+   "comment": "Copies to kept values. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_copy_restore"
+  },
+  {
+   "address": "0x06645C",
+   "kind": "function",
+   "name": "front_stuck_copy_save",
+   "comment": "Kept values to copies. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_copy_save"
+  },
+  {
+   "address": "0x0664A2",
+   "kind": "function",
+   "name": "front_stuck_start",
+   "comment": "Start values of the min / max. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_start"
+  },
+  {
+   "address": "0x067136",
+   "kind": "function",
+   "name": "front_o2_monitor_reset",
+   "comment": "Clears the front sensor test work values. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_o2_monitor_reset"
+  },
+  {
+   "address": "0xFFFF932C",
+   "kind": "ram",
+   "name": "front_stuck_test_on",
+   "comment": "Conditions of P2195 / P2196 hold. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_test_on"
+  },
+  {
+   "address": "0xFFFF932D",
+   "kind": "ram",
+   "name": "front_stuck_low_ok",
+   "comment": "See 0x0668B4. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_low_ok"
+  },
+  {
+   "address": "0xFFFF932E",
+   "kind": "ram",
+   "name": "front_stuck_high_ok",
+   "comment": "See 0x066904. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_high_ok"
+  },
+  {
+   "address": "0xFFFF9320",
+   "kind": "ram",
+   "name": "front_stuck_passes",
+   "comment": "128 ms passes with the conditions. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_stuck_passes"
+  },
+  {
+   "address": "0xFFFF9324",
+   "kind": "ram",
+   "name": "front_signal_max",
+   "comment": "Max of [653C]. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_signal_max"
+  },
+  {
+   "address": "0xFFFF9328",
+   "kind": "ram",
+   "name": "front_signal_min",
+   "comment": "Min of [653C]. (item 312)",
+   "trace": "disassembly/analysis/front_sensor_stuck_test_trace.txt",
+   "item": 312,
+   "cluster": "front_sensor_stuck_test",
+   "decoded_name": "front_signal_min"
   }
  ]
 }

@@ -10486,3 +10486,17 @@ Trace: `disassembly/analysis/serial_line_framing_trace.txt`. Emulation: `scripts
 * Nothing here touches engine control. The plan row's guess "start-up and key-off code" was wrong.
 
 Named 6 functions and 3 cells (cluster `serial_line_framing`). No lever. Nothing here needs a log.
+
+---
+
+## 312. P2195 and P2196 compare the front oxygen sensor with the rear one in steady closed-loop cruise — **ANSWERS plan row 117; CORRECTS the EVAP labels at `0x06665E`, `0x066D20`, `0x066DEC`, `0x066EBC`; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/front_sensor_stuck_test_trace.txt`. Emulation: `scripts/trace/emu_front_sensor_stuck_test.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **When it runs:** closed loop with rear trim, 70 °C, 20 km/h, 6 g/s, steady load, 60 s after start, no recent cut, rear sensor near its target or rear trim at its limit.
+* **P2195:** smoothed front lambda `[6540]` under 0.85 for 10 s while the rear is under 0.7 V. **P2196:** over 1.15 for 10 s while the rear is over 0.2 V. About 14 s in all.
+* **Name against ROM:** the definitions call P2195 "stuck lean", but the ROM sets it on a rich reading (under 0.85).
+* **The tune:** open-loop tables, boost and full throttle cannot set these.
+* The other functions count drives for the scan tool and keep those counts.
+
+Named 26 functions and 6 cells (cluster `front_sensor_stuck_test`). Nothing here needs a log unless a code appears.
