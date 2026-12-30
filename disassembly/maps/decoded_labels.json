@@ -43107,6 +43107,396 @@
    "item": 337,
    "cluster": "sensor_pass",
    "decoded_name": "throttle_fine_past_end"
+  },
+  {
+   "address": "0x01EDD4",
+   "kind": "function",
+   "name": "keyoff_rest_pass",
+   "comment": "Every 8 ms: takes the spring rest position of the plate after key-off. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "keyoff_rest_pass"
+  },
+  {
+   "address": "0x01F08A",
+   "kind": "function",
+   "name": "keyoff_rest_mean",
+   "comment": "Halving average of both throttle sensors while the key-off window is open; notes a reading outside 16.5..27.5. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "keyoff_rest_mean"
+  },
+  {
+   "address": "0x01F20E",
+   "kind": "function",
+   "name": "keyoff_rest_store",
+   "comment": "Stores the key-off rest position in [2158], [2168] once, 454 passes after key-off. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "keyoff_rest_store"
+  },
+  {
+   "address": "0x01EECC",
+   "kind": "function",
+   "name": "keyon_first_passes",
+   "comment": "[62AB] := 1 in the first 5 passes of the key-on window. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "keyon_first_passes"
+  },
+  {
+   "address": "0x01DC14",
+   "kind": "function",
+   "name": "plate_offset_complement",
+   "comment": "Second copy of the plate zero, inverted, at [6264]. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "plate_offset_complement"
+  },
+  {
+   "address": "0x01DC4A",
+   "kind": "function",
+   "name": "plate_offset_damaged_raw",
+   "comment": "r0 := 1 when [20F4] or [20FC] fails its check. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "plate_offset_damaged_raw"
+  },
+  {
+   "address": "0x01DC74",
+   "kind": "function",
+   "name": "plate_offset_damaged",
+   "comment": "The same with interrupts held off. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "plate_offset_damaged"
+  },
+  {
+   "address": "0x01DEA0",
+   "kind": "function",
+   "name": "idle_trim_start",
+   "comment": "[2104] := 0 when the last key-off was completed. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "idle_trim_start"
+  },
+  {
+   "address": "0x01DEC0",
+   "kind": "function",
+   "name": "idle_trim_damaged_raw",
+   "comment": "r0 := 1 when [2104] fails its check. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "idle_trim_damaged_raw"
+  },
+  {
+   "address": "0x01DEDC",
+   "kind": "function",
+   "name": "idle_trim_damaged",
+   "comment": "The same with interrupts held off. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "idle_trim_damaged"
+  },
+  {
+   "address": "0x01E0CC",
+   "kind": "function",
+   "name": "stop_learn_start",
+   "comment": "Start values of the closed-stop learning. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "stop_learn_start"
+  },
+  {
+   "address": "0x01E0FA",
+   "kind": "function",
+   "name": "stop_learn_defaults",
+   "comment": "Closed stop back to 10.384 and \"not learned\", after memory loss. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "stop_learn_defaults"
+  },
+  {
+   "address": "0x01E1DE",
+   "kind": "function",
+   "name": "stop_learn_damaged",
+   "comment": "r0 := 1 when a kept closed-stop value fails its check. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "stop_learn_damaged"
+  },
+  {
+   "address": "0x01E74A",
+   "kind": "function",
+   "name": "stuck_trim_start",
+   "comment": "[2140], [2148] := 0 when the last key-off was completed. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "stuck_trim_start"
+  },
+  {
+   "address": "0x01E76C",
+   "kind": "function",
+   "name": "stop_learn_flags_copy",
+   "comment": "Start copies of [212E] and [2130]. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "stop_learn_flags_copy"
+  },
+  {
+   "address": "0x01E79A",
+   "kind": "function",
+   "name": "motor_limit_damaged",
+   "comment": "r0 := 1 when [2138] fails its check. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "motor_limit_damaged"
+  },
+  {
+   "address": "0x01E7B6",
+   "kind": "function",
+   "name": "stuck_trim_damaged",
+   "comment": "r0 := 1 when [2140] or [2148] fails its check. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "stuck_trim_damaged"
+  },
+  {
+   "address": "0x01E7E0",
+   "kind": "function",
+   "name": "motor_limit_and_trim_damaged",
+   "comment": "Either of the two. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "motor_limit_and_trim_damaged"
+  },
+  {
+   "address": "0x01F396",
+   "kind": "function",
+   "name": "plate_lag_start",
+   "comment": "First value of [630C]. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "plate_lag_start"
+  },
+  {
+   "address": "0x01F3A2",
+   "kind": "function",
+   "name": "throttle_lag_start",
+   "comment": "First values of [6300], [6304]. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "throttle_lag_start"
+  },
+  {
+   "address": "0x01F3F6",
+   "kind": "function",
+   "name": "plate_lag_step",
+   "comment": "Lagged coarse plate reading [630C].  No reader found. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "plate_lag_step"
+  },
+  {
+   "address": "0x01F416",
+   "kind": "function",
+   "name": "throttle_lag_step",
+   "comment": "Lagged throttle sensors [6300], [6304]; held while either sensor has a fault. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "throttle_lag_step"
+  },
+  {
+   "address": "0x01F492",
+   "kind": "function",
+   "name": "second_plate_opening",
+   "comment": "[62D8] := second sensor above its zero.  No reader found. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "second_plate_opening"
+  },
+  {
+   "address": "0x01F5D0",
+   "kind": "function",
+   "name": "plate_change_history",
+   "comment": "Three-call history and change of [62F8]. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "plate_change_history"
+  },
+  {
+   "address": "0x01F6C0",
+   "kind": "function",
+   "name": "plate_opened_since_start",
+   "comment": "[6310] := 0 once the plate has gone past 0x0C32E4. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "plate_opened_since_start"
+  },
+  {
+   "address": "0x01F7E0",
+   "kind": "function",
+   "name": "coolant_at_stop_save",
+   "comment": "Coolant kept once as the engine stops or the key goes off. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "coolant_at_stop_save"
+  },
+  {
+   "address": "0x01F896",
+   "kind": "function",
+   "name": "coolant_kept_wake",
+   "comment": "First coolant reading into [217C]; -40 in the others. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "coolant_kept_wake"
+  },
+  {
+   "address": "0x01F8D0",
+   "kind": "function",
+   "name": "coolant_kept_damaged",
+   "comment": "r0 := 1 when a kept coolant value fails its check. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "coolant_kept_damaged"
+  },
+  {
+   "address": "0xFFFF2158",
+   "kind": "ram",
+   "name": "throttle_spring_rest_keyoff",
+   "comment": "f32 kept: plate position held by the springs after key-off; default 22. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "throttle_spring_rest_keyoff"
+  },
+  {
+   "address": "0xFFFF2168",
+   "kind": "ram",
+   "name": "throttle_spring_rest_keyoff_second",
+   "comment": "The same from the second sensor. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "throttle_spring_rest_keyoff_second"
+  },
+  {
+   "address": "0xFFFF2174",
+   "kind": "ram",
+   "name": "keyoff_rest_taken",
+   "comment": "Kept pair: a key-off rest measurement was reached. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "keyoff_rest_taken"
+  },
+  {
+   "address": "0xFFFF2176",
+   "kind": "ram",
+   "name": "keyoff_rest_valid",
+   "comment": "Kept pair: [2158] and [2168] are good. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "keyoff_rest_valid"
+  },
+  {
+   "address": "0xFFFF2178",
+   "kind": "ram",
+   "name": "keyoff_rest_done",
+   "comment": "Kept pair: done for this key-off. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "keyoff_rest_done"
+  },
+  {
+   "address": "0xFFFF217C",
+   "kind": "ram",
+   "name": "coolant_at_wake",
+   "comment": "f32 kept: first coolant reading of this wake-up. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "coolant_at_wake"
+  },
+  {
+   "address": "0xFFFF2184",
+   "kind": "ram",
+   "name": "coolant_at_engine_stop",
+   "comment": "f32 kept: coolant when the engine last stopped. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "coolant_at_engine_stop"
+  },
+  {
+   "address": "0xFFFF218C",
+   "kind": "ram",
+   "name": "coolant_at_engine_stop_2",
+   "comment": "Second copy with other readers. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "coolant_at_engine_stop_2"
+  },
+  {
+   "address": "0xFFFF2194",
+   "kind": "ram",
+   "name": "coolant_at_engine_stop_unused",
+   "comment": "Third copy; no reader found. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "coolant_at_engine_stop_unused"
+  },
+  {
+   "address": "0xFFFF62AE",
+   "kind": "ram",
+   "name": "keyoff_rest_abort",
+   "comment": "1 = this key-off measurement was given up. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "keyoff_rest_abort"
+  },
+  {
+   "address": "0xFFFF62AD",
+   "kind": "ram",
+   "name": "keyoff_rest_outside",
+   "comment": "1 = a reading was outside 16.5..27.5. (item 338)",
+   "trace": "disassembly/analysis/kept_positions_trace.txt",
+   "item": 338,
+   "cluster": "kept_positions",
+   "decoded_name": "keyoff_rest_outside"
   }
  ]
 }

@@ -10840,3 +10840,17 @@ Trace: `disassembly/analysis/sensor_pass_trace.txt`. Emulation: `scripts/trace/e
 * **Equipment bytes** `0x0C3037`..`39` (03 02 02) set one flag that no code was found to read. Their meaning is not known.
 
 Named 19 functions and 5 cells (cluster `sensor_pass`). No lever.
+
+---
+
+## 338. The plate's rest position taken at key-off corrects the closed position at the next start; a battery disconnect resets both — **ANSWERS plan row 144; EXTENDS item 246; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/kept_positions_trace.txt`. Emulation: `scripts/trace/emu_kept_positions.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Key-off:** 3.6 s after key-off the spring rest position of the plate goes into kept `[2158]`. Skipped with the key back on, a throttle fault, a failed spring test or an odd reading.
+* **Next start:** the closed position is moved by (rest at key-on − rest at key-off), at most 0.5 units.
+* **Battery disconnect:** closed position 10.384 and "not learned", rest 22; the closed stop is learned again as item 246 describes.
+* **Coolant:** `[217C]` is the first reading of this wake-up; `[2184]`, `[218C]` are the value when the engine stopped (−40 after a disconnect).
+* **Only the car can tell:** how far the rest position really moves. Parked read of f32 `0xFFFF2150`, `0xFFFF2158`, `0xFFFF625C`.
+
+Named 28 functions and 11 cells (cluster `kept_positions`). No lever.
