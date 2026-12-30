@@ -9872,6 +9872,19 @@ Named 6 functions and 1 cell (cluster `misfire_table_save`). Nothing here needs 
 * `[7BD0]` (`0x039820`, `0x039868`) is a wait, in firings, before the extra fuel after a cut may start. Its setting `0x0CBC03` is 0: no wait.
 * `0x02F85E` adds two tables that are 0 everywhere. `0x042E2E` clears the idle balance working cells with the engine stopped.
 * `0x038CDA`, `0x042DEC`, `0x03CCC2` are damage checks of kept values (item 244 says what follows).
-* Six functions of 30 or more instructions there are still unread or read in part: `0x02E45C`, `0x02E67C` (unread), `0x030ACC`, `0x03817C`, `0x03CBB4`, `0x045F9A` (64 to 77 % read).
+* Six functions of 30 or more instructions there are still unread or read in part: `0x02E45C`, `0x02E67C` (the VIN store, named in item 258 without a listing), `0x030ACC`, `0x03817C`, `0x03CBB4`, `0x045F9A` (64 to 77 % read).
 
 Named 8 functions and 1 cell (cluster `tuned_code_leftovers`). Nothing here needs a log. Not established: the kept values `[24E8]`..`[24F0]`.
+
+---
+
+## 269. Turning the key during a timed wake-up restarts the ECU, so the rev limiter cannot stay frozen — **ANSWERS plan row 74; CLOSES the open point of items 111 and 266; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/wake_and_key_trace.txt`; `scripts/trace/emu_wake_and_key.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* With the key on at start, `[8EDC]` is 0: the wake-up test needs the key bit to be 0.
+* During a wake-up the 4 ms task still reads the key bit. Its rise posts event 3, which ends in the endless loop `0x00FBA4`; the shutdown loop `0x00FACA`
+  polls the same bit and goes there too. The watchdog reset that follows is inferred.
+* So the rev limiter, launch control included, works on every start with the key.
+
+Named 4 functions (cluster `wake_and_key`). Nothing here needs a log. Not established: how long the restart takes.

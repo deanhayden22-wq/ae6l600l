@@ -30587,6 +30587,46 @@
    "item": 268,
    "cluster": "tuned_code_leftovers",
    "decoded_name": "post_cut_wait"
+  },
+  {
+   "address": "0x05AA74",
+   "kind": "function",
+   "name": "keyoff_state_first_value",
+   "comment": "[8E98] := 1 when 0x05CC9A returns 1 (timed wake-up), else 0. (item 269)",
+   "trace": "disassembly/analysis/wake_and_key_trace.txt",
+   "item": 269,
+   "cluster": "wake_and_key",
+   "decoded_name": "keyoff_state_first_value"
+  },
+  {
+   "address": "0x05ADF4",
+   "kind": "function",
+   "name": "key_on_restart",
+   "comment": "Event 3: ends in the endless loop 0x00FBA4, so the watchdog resets the chip. (item 269)",
+   "trace": "disassembly/analysis/wake_and_key_trace.txt",
+   "item": 269,
+   "cluster": "wake_and_key",
+   "decoded_name": "key_on_restart"
+  },
+  {
+   "address": "0x05AEB8",
+   "kind": "function",
+   "name": "outputs_off_during_wakeup",
+   "comment": "Turns the outputs off: valve duties 0, output bits 0. Called only with [8EDC] != 0. (item 269)",
+   "trace": "disassembly/analysis/wake_and_key_trace.txt",
+   "item": 269,
+   "cluster": "wake_and_key",
+   "decoded_name": "outputs_off_during_wakeup"
+  },
+  {
+   "address": "0x05B0A0",
+   "kind": "function",
+   "name": "outputs_off_during_wakeup_all",
+   "comment": "0x05AEB8 plus three more output bits and 0x00652E(0). (item 269)",
+   "trace": "disassembly/analysis/wake_and_key_trace.txt",
+   "item": 269,
+   "cluster": "wake_and_key",
+   "decoded_name": "outputs_off_during_wakeup_all"
   }
  ]
 }
