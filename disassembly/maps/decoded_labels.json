@@ -54827,6 +54827,216 @@
    "item": 389,
    "cluster": "kept_test_results",
    "decoded_name": "air_pump_counts"
+  },
+  {
+   "address": "0x08D3B6",
+   "kind": "function",
+   "name": "p0111_drive_counts",
+   "comment": "Once a second, normal mode: counts, then the ratio. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0111_drive_counts"
+  },
+  {
+   "address": "0x08D720",
+   "kind": "function",
+   "name": "p0111_drive_counts_step",
+   "comment": "[3080] +1 in a drive in which P0111 was tested, [3084] +1 in a standard drive; each once per drive. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0111_drive_counts_step"
+  },
+  {
+   "address": "0x08D7D0",
+   "kind": "function",
+   "name": "p0111_ratio",
+   "comment": "[A860] = [3080] / [3084] x 8192; 65535 when no drive has counted. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0111_ratio"
+  },
+  {
+   "address": "0x08D8B8",
+   "kind": "function",
+   "name": "p0111_counts_halve",
+   "comment": "Key-off: halves both when one has reached 65535. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0111_counts_halve"
+  },
+  {
+   "address": "0x08D324",
+   "kind": "function",
+   "name": "p0111_counts_defaults",
+   "comment": "Both counts 0 after lost memory. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0111_counts_defaults"
+  },
+  {
+   "address": "0x08D348",
+   "kind": "function",
+   "name": "p0111_counts_bad",
+   "comment": "Key-on check of both counts. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0111_counts_bad"
+  },
+  {
+   "address": "0x08D378",
+   "kind": "function",
+   "name": "p0111_counts_start",
+   "comment": "Start-up: timer 5.0 and the ratio. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0111_counts_start"
+  },
+  {
+   "address": "0x08E56C",
+   "kind": "function",
+   "name": "p0128_drive_counts",
+   "comment": "The same for P0128. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0128_drive_counts"
+  },
+  {
+   "address": "0x08EDAA",
+   "kind": "function",
+   "name": "p0128_drive_counts_step",
+   "comment": "The same for P0128 with [30A8] and [30AC]; a drive also needs 10 passes with coolant under 200 C, always true. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0128_drive_counts_step"
+  },
+  {
+   "address": "0x08EF14",
+   "kind": "function",
+   "name": "p0128_ratio",
+   "comment": "[A8CA]. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0128_ratio"
+  },
+  {
+   "address": "0x08EF62",
+   "kind": "function",
+   "name": "p0128_counts_halve",
+   "comment": "The same for P0128. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0128_counts_halve"
+  },
+  {
+   "address": "0x08E3E4",
+   "kind": "function",
+   "name": "p0128_counts_start",
+   "comment": "Start-up of the P0128 test and its ratio. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0128_counts_start"
+  },
+  {
+   "address": "0x08E4B6",
+   "kind": "function",
+   "name": "p0128_kept_values_bad",
+   "comment": "Key-on check of the P0128 kept values. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0128_kept_values_bad"
+  },
+  {
+   "address": "0x08E5D0",
+   "kind": "function",
+   "name": "p0128_extra_start_time",
+   "comment": "Extra time from coolant minus outside temperature.  Both constants (0x0C543C, 0x0C5440) are 0, so always 0. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0128_extra_start_time"
+  },
+  {
+   "address": "0xFFFF3080",
+   "kind": "ram",
+   "name": "p0111_tested_drives",
+   "comment": "Drives in which P0111 was tested. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0111_tested_drives"
+  },
+  {
+   "address": "0xFFFF3084",
+   "kind": "ram",
+   "name": "p0111_standard_drives",
+   "comment": "Standard drives. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0111_standard_drives"
+  },
+  {
+   "address": "0xFFFFA860",
+   "kind": "ram",
+   "name": "p0111_drive_ratio",
+   "comment": "Ratio x 8192. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0111_drive_ratio"
+  },
+  {
+   "address": "0xFFFF30A8",
+   "kind": "ram",
+   "name": "p0128_tested_drives",
+   "comment": "Drives in which P0128 was tested. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0128_tested_drives"
+  },
+  {
+   "address": "0xFFFF30AC",
+   "kind": "ram",
+   "name": "p0128_standard_drives",
+   "comment": "Standard drives. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0128_standard_drives"
+  },
+  {
+   "address": "0xFFFFA8CA",
+   "kind": "ram",
+   "name": "p0128_drive_ratio",
+   "comment": "Ratio x 8192. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0128_drive_ratio"
+  },
+  {
+   "address": "0xFFFFA8C8",
+   "kind": "ram",
+   "name": "p0128_extra_start_time_steps",
+   "comment": "Always 0 on this ROM. (item 390)",
+   "trace": "disassembly/analysis/drive_counts_p0111_p0128_trace.txt",
+   "item": 390,
+   "cluster": "drive_counts_p0111_p0128",
+   "decoded_name": "p0128_extra_start_time_steps"
   }
  ]
 }

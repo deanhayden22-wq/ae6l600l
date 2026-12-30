@@ -11547,3 +11547,16 @@ Trace: `disassembly/analysis/kept_test_results_trace.txt`. Emulation: `scripts/t
 * **In practice:** switch the key off and let the ECU finish before you disconnect the battery.
 
 Named 16 functions and 2 cells (cluster `kept_test_results`).
+
+---
+
+## 390. The two "unread code tests" set no code: they count drives for P0111 and P0128 — **ANSWERS plan row 199; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/drive_counts_p0111_p0128_trace.txt`. Emulation: `scripts/trace/emu_drive_counts_p0111_p0128.py` (4 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* Per code: drives in which the test ran, standard drives, and the ratio of the two. Once a second, each at most once per drive.
+* P0111 and P0128 are both switched on in the tune.
+* `0x08E5D0` would lengthen the P0128 warm-up estimate, but its constants are 0.
+* No effect on the engine, no lever, no log needed. No reader of the two ratios was found.
+
+Named 14 functions and 7 cells (cluster `drive_counts_p0111_p0128`).
