@@ -31717,6 +31717,66 @@
    "item": 281,
    "cluster": "wake_timer_running",
    "decoded_name": "wake_timer_selftest_4ms"
+  },
+  {
+   "address": "0x01CF0C",
+   "kind": "function",
+   "name": "option_byte_61F4_load",
+   "comment": "[61F4] = ROM byte 0x0C303A (0 in the known bins). (item 282)",
+   "trace": "disassembly/analysis/start_and_sensor_leftovers_trace.txt",
+   "item": 282,
+   "cluster": "start_and_sensor_leftovers",
+   "decoded_name": "option_byte_61F4_load"
+  },
+  {
+   "address": "0x026104",
+   "kind": "function",
+   "name": "equipment_bits_set",
+   "comment": "[69A8] = bit 0 of [61E4], [69A9] = 0, [69AA] = 1 on this ROM (byte 0x0C3036 = 0x5A). (item 282)",
+   "trace": "disassembly/analysis/start_and_sensor_leftovers_trace.txt",
+   "item": 282,
+   "cluster": "start_and_sensor_leftovers",
+   "decoded_name": "equipment_bits_set"
+  },
+  {
+   "address": "0x02303E",
+   "kind": "function",
+   "name": "vehicle_speed_update",
+   "comment": "[65FC] = [6600]; 10 km/h with a speed or network fault, 0 with bit 7 of [61F4]. (item 282)",
+   "trace": "disassembly/analysis/start_and_sensor_leftovers_trace.txt",
+   "item": 282,
+   "cluster": "start_and_sensor_leftovers",
+   "decoded_name": "vehicle_speed_update"
+  },
+  {
+   "address": "0x02BF54",
+   "kind": "function",
+   "name": "second_chip_fault_count",
+   "comment": "Kept [307C] (P0606) = 1 after 7 calls with [6C45] = 1, [65A2] = 1. (item 282)",
+   "trace": "disassembly/analysis/start_and_sensor_leftovers_trace.txt",
+   "item": 282,
+   "cluster": "start_and_sensor_leftovers",
+   "decoded_name": "second_chip_fault_count"
+  },
+  {
+   "address": "0x02C116",
+   "kind": "function",
+   "name": "memory_chip_write_step",
+   "comment": "One step of writing the external memory chip, up to 32 retries. (item 282)",
+   "trace": "disassembly/analysis/start_and_sensor_leftovers_trace.txt",
+   "item": 282,
+   "cluster": "start_and_sensor_leftovers",
+   "decoded_name": "memory_chip_write_step"
+  },
+  {
+   "address": "0x02C37C",
+   "kind": "function",
+   "name": "memory_chip_read_all",
+   "comment": "At start: reads 703 words of the memory chip into [6C62] on. (item 282)",
+   "trace": "disassembly/analysis/start_and_sensor_leftovers_trace.txt",
+   "item": 282,
+   "cluster": "start_and_sensor_leftovers",
+   "decoded_name": "memory_chip_read_all"
   }
  ]
 }

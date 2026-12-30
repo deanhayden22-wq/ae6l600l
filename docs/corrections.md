@@ -9820,7 +9820,7 @@ Named 2 functions and 1 cell (cluster `value_snapshot`). Nothing here needs a lo
 `disassembly/analysis/starter_control_trace.txt`; `scripts/trace/emu_starter_control.py` (3 checks PASS). Same in stock, 20.19c and 20.19e.
 
 * `0x05F954` works a starter output on port 17 bit 0 (identity inferred from its inputs and its fault monitor). It lets go at 650 rpm for 48 ms or 1000 rpm.
-* With `[69A9]` and `[69AA]` = 0 the output is always off. Whether they are set on this car is not known.
+* With `[69A9]` and `[69AA]` = 0 the output is always off. Item 282: on this ROM `[69AA]` = 1, so it is active.
 * No fuel, timing or throttle cell is written. The checks that allow a start belong to the anti-theft code and are not described.
 
 Named 4 functions and 2 cells (cluster `starter_control`). Optional parked read: bytes `0xFFFF69A9`, `0xFFFF69AA`. Not established: the pins and the source of
@@ -10054,3 +10054,17 @@ Named 5 functions (cluster `cruise_button_check`). Only if it happens: read byte
 * No tuning lever, no hidden limit.
 
 Named 3 functions (cluster `wake_timer_running`). Nothing here needs a log.
+
+---
+
+## 282. A lost speed signal reads as 10 km/h, so it cannot switch launch control on; `[61F4]` is a fixed option byte, 0 on this ROM — **ANSWERS plan row 87; CLOSES the open `[61F4]` and equipment-bit points of items 201, 220, 223 and 264; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/start_and_sensor_leftovers_trace.txt`; `scripts/trace/emu_start_and_sensor_leftovers.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Vehicle speed `[65FC]`:** with a stored speed code, a network code or a missing message (inferred) it is a fixed 10 km/h. That is above the launch patch's 8.05, so the
+  limiter stays at its normal value.
+* **`[61F4]` = ROM byte `0x0C303A` = 0.** Every condition on its bits in older items is always "clear". Do not change that byte.
+* **Equipment bits:** `[69A9]` = 0, `[69AA]` = 1 on this ROM, so the starter control of item 264 is active.
+* P0606 (`[307C]`) needs 7 calls of 8 ms with `[65A2]` = 1. The other functions check the ROM sum or serve the memory chip.
+
+Named 6 functions (cluster `start_and_sensor_leftovers`). Nothing here needs a log.
