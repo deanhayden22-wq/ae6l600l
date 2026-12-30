@@ -51417,6 +51417,196 @@
    "item": 371,
    "cluster": "code_snapshot_values",
    "decoded_name": "cold_or_high_drives_3CA4"
+  },
+  {
+   "address": "0x00E1B0",
+   "kind": "function",
+   "name": "background_loop",
+   "comment": "Endless: puts chip registers back, 0x0101BA (never armed), stack check, start again. Runs only when no task does; no fixed rate. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "background_loop"
+  },
+  {
+   "address": "0x00E2FC",
+   "kind": "function",
+   "name": "task_1ms",
+   "comment": "1 ms task: task limit check 0x0109B8, converters, 0x048DB8 list. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "task_1ms"
+  },
+  {
+   "address": "0x0109B8",
+   "kind": "function",
+   "name": "task_limit_check_1ms",
+   "comment": "13 tasks: requested and not started for 101 passes (0.1 s) = log 0x2000 + number, then the endless loop (watchdog restart). Also toggles the watchdog pin every 4 ms. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "task_limit_check_1ms"
+  },
+  {
+   "address": "0x0107F4",
+   "kind": "function",
+   "name": "task_requested",
+   "comment": "[5B90 + i] += 1. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "task_requested"
+  },
+  {
+   "address": "0x0107B6",
+   "kind": "function",
+   "name": "task_started_unasked_check",
+   "comment": "Task i runs without a request: log 0x2000, endless loop. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "task_started_unasked_check"
+  },
+  {
+   "address": "0x0101BA",
+   "kind": "function",
+   "name": "rom_sum_background_unused",
+   "comment": "Would sum the region [5B8A] when [5B8C] = 2; nothing sets that. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "rom_sum_background_unused"
+  },
+  {
+   "address": "0x0100AE",
+   "kind": "function",
+   "name": "rom_sum_background_request_unused",
+   "comment": "Sets [5B8A], [5B8C] = 2. No caller. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "rom_sum_background_request_unused"
+  },
+  {
+   "address": "0x0100CE",
+   "kind": "function",
+   "name": "rom_sum_result",
+   "comment": "[5B8C]: 0 good, 1 bad. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "rom_sum_result"
+  },
+  {
+   "address": "0x01002A",
+   "kind": "function",
+   "name": "rom_sum_record",
+   "comment": "Sums record r4 of 0x0FFB80 against 0x5AA5A55A; called at key-on by 0x087C9E. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "rom_sum_record"
+  },
+  {
+   "address": "0x010668",
+   "kind": "function",
+   "name": "rom_record_range_bad",
+   "comment": "1 when a record's start or end is not usable. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "rom_record_range_bad"
+  },
+  {
+   "address": "0x0106B6",
+   "kind": "function",
+   "name": "rom_sum_bad_log",
+   "comment": "Logs 0x7100 (inside the chip) or 0x7110. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "rom_sum_bad_log"
+  },
+  {
+   "address": "0x010A78",
+   "kind": "function",
+   "name": "stack_margin_check",
+   "comment": "Counts untouched fill words from [0x11CD4]; under 64 (256 bytes) logs 0x9000. Not a ROM size check. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "stack_margin_check"
+  },
+  {
+   "address": "0x010C26",
+   "kind": "function",
+   "name": "stack_fill_at_start",
+   "comment": "Fills the free stack with 0xC33C3CC3. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "stack_fill_at_start"
+  },
+  {
+   "address": "0x00E50E",
+   "kind": "function",
+   "name": "fault_log_clear_event_18",
+   "comment": "Empties the fault log; event 18, when the mark at [2000] is gone. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "fault_log_clear_event_18"
+  },
+  {
+   "address": "0x007F2C",
+   "kind": "function",
+   "name": "timer_F588_refresh",
+   "comment": "Background register refresh. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "timer_F588_refresh"
+  },
+  {
+   "address": "0x008C52",
+   "kind": "function",
+   "name": "port_F020_refresh",
+   "comment": "Background register refresh. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "port_F020_refresh"
+  },
+  {
+   "address": "0x00C702",
+   "kind": "function",
+   "name": "pwm_word_refresh",
+   "comment": "[4442] := 0x0C00C4. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "pwm_word_refresh"
+  },
+  {
+   "address": "0xFFFF5B90",
+   "kind": "ram",
+   "name": "task_requests_5B90",
+   "comment": "u8 x 13: requests per task not yet started. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "task_requests_5B90"
+  },
+  {
+   "address": "0xFFFF5B9D",
+   "kind": "ram",
+   "name": "task_wait_ms_5B9D",
+   "comment": "u8 x 13: 1 ms passes a request has waited. (item 372)",
+   "trace": "disassembly/analysis/background_jobs_trace.txt",
+   "item": 372,
+   "cluster": "background_jobs",
+   "decoded_name": "task_wait_ms_5B9D"
   }
  ]
 }

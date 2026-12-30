@@ -11300,3 +11300,17 @@ Trace: `disassembly/analysis/code_snapshot_values_trace.txt`. Emulation: `script
 * Three drives in a row that stay below 4.4 °C or above about 2,500 m make an inspection group count as finished without its test.
 
 Named 35 functions and 3 cells (cluster `code_snapshot_values`). No lever. Nothing here needs a log.
+
+---
+
+## 372. No ROM check can restart the engine while driving; the ECU keeps its own log of internal faults at `0xFFFF2060`, and nothing ever reads it — **ANSWERS plan row 181 and the open point of item 365; CORRECTS the label at `0x010A78`; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/background_jobs_trace.txt`. Emulation: `scripts/trace/emu_background_jobs.py` (6 checks, all PASS); the "nothing calls it" checks on stock, 20.19c and 20.19e.
+
+* **ROM checks:** the one in the background loop is never switched on. The working ones are at key-on and in a 16 ms task (item 299); a bad sum gives P0605 and switches the throttle motor off. It does not restart the ECU.
+* **What does restart it:** a task that waited 0.1 s for the processor, an unknown interrupt, timers apart, or chip register `F70B` wrong. Each writes a log entry first.
+* **The log survives key-off** and is emptied only when the battery was disconnected. **Read once with the engine off:** byte `0xFFFF2060` = number of entries. 0 means no internal fault since the battery was last connected. If it is not 0, read 12 bytes per entry from `0xFFFF2064`: code (u16), value (long), count (byte).
+* Code `0x2000` with a task number would mean the processor ran out of time. That is the one to look for after a patch or with very fast logging.
+* `0x010A78` measures how much stack was never used. It is not a ROM size check.
+
+Named 19 functions and 3 cells (cluster `background_jobs`). Not established: how long one background round takes; whether this car's log is empty.
