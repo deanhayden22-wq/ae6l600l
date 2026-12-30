@@ -67117,6 +67117,1356 @@
    "item": 429,
    "cluster": "undefined_numbers_sensors",
    "decoded_name": "purge_step"
+  },
+  {
+   "address": "0x0C008C",
+   "kind": "rom",
+   "name": "pedal_volts_offset",
+   "comment": "f32 0; a cell = (it + 7.62939e-05 * ([8DA0] * [4120])) or (? + 7.62939e-05 * ?); read by 0x005840 pedal_adc_spike_filter. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "pedal_volts_offset"
+  },
+  {
+   "address": "0x0C0094",
+   "kind": "rom",
+   "name": "pedal_spike_repeat_limit",
+   "comment": "u8 3; ? >= it; read by 0x005840 pedal_adc_spike_filter. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "pedal_spike_repeat_limit"
+  },
+  {
+   "address": "0x0C48DC",
+   "kind": "rom",
+   "name": "front_stuck_test_min_run_passes",
+   "comment": "u16 7500; [67EC] >= it; read by 0x06665E front_stuck_conditions. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "front_stuck_test_min_run_passes"
+  },
+  {
+   "address": "0x0C50DC",
+   "kind": "rom",
+   "name": "front_stuck_test_coolant_min",
+   "comment": "f32 70; it > [6350]; read by 0x06665E front_stuck_conditions. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "front_stuck_test_coolant_min"
+  },
+  {
+   "address": "0x0C50E0",
+   "kind": "rom",
+   "name": "front_stuck_test_speed_min",
+   "comment": "f32 20; it > [65FC]; read by 0x06665E front_stuck_conditions. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "front_stuck_test_speed_min"
+  },
+  {
+   "address": "0x0C50E4",
+   "kind": "rom",
+   "name": "front_stuck_test_airflow_min",
+   "comment": "f32 6; it > [63C4]; read by 0x06665E front_stuck_conditions. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "front_stuck_test_airflow_min"
+  },
+  {
+   "address": "0x0C50E8",
+   "kind": "rom",
+   "name": "front_stuck_test_load_change",
+   "comment": "f32 0.02; it > |[63FC] - 0|; read by 0x06665E front_stuck_conditions. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "front_stuck_test_load_change"
+  },
+  {
+   "address": "0x0CBBD6",
+   "kind": "rom",
+   "name": "closed_loop_wait_passes_745B",
+   "comment": "u8 4; [745B] >= it; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_wait_passes_745B"
+  },
+  {
+   "address": "0x0CBBEF",
+   "kind": "rom",
+   "name": "learn_7904_wait_count",
+   "comment": "u8 1; [6A44] >= it; read by 0x0267D8 purge_control_32ms. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "learn_7904_wait_count"
+  },
+  {
+   "address": "0x0CBC66",
+   "kind": "rom",
+   "name": "drive_off_enrich_run_passes",
+   "comment": "u16 0; [67EC] >= it; read by 0x036AB2 drive_off_enrich_trigger_7A0C. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "drive_off_enrich_run_passes"
+  },
+  {
+   "address": "0x0CBC68",
+   "kind": "rom",
+   "name": "drive_off_enrich_hold_passes",
+   "comment": "u16 56; [7A0E] >= it; read by 0x036AB2 drive_off_enrich_trigger_7A0C. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "drive_off_enrich_hold_passes"
+  },
+  {
+   "address": "0x0CBC6A",
+   "kind": "rom",
+   "name": "post_start_enrich_passes",
+   "comment": "u16 188; ([7A1C] + 1) >= it; read by 0x036C48 post_start_7A14_count_and_limit. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "post_start_enrich_passes"
+  },
+  {
+   "address": "0x0CBC6E",
+   "kind": "rom",
+   "name": "post_start_enrich_run_passes",
+   "comment": "u16 624; [67EC] >= it; read by 0x036C48 post_start_7A14_count_and_limit. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "post_start_enrich_run_passes"
+  },
+  {
+   "address": "0x0CBE64",
+   "kind": "rom",
+   "name": "closed_loop_coolant_min",
+   "comment": "f32 -15; it > [6350]; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_coolant_min"
+  },
+  {
+   "address": "0x0CBE68",
+   "kind": "rom",
+   "name": "closed_loop_vacuum_limit_A",
+   "comment": "f32 570; ([6898] - [620C]) > it; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_vacuum_limit_A"
+  },
+  {
+   "address": "0x0CBE6C",
+   "kind": "rom",
+   "name": "closed_loop_vacuum_limit_B",
+   "comment": "f32 580; ([6898] - [620C]) > it; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_vacuum_limit_B"
+  },
+  {
+   "address": "0x0CBE70",
+   "kind": "rom",
+   "name": "closed_loop_rpm_limit_A",
+   "comment": "f32 1000; [6624] > it; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_rpm_limit_A"
+  },
+  {
+   "address": "0x0CBE74",
+   "kind": "rom",
+   "name": "closed_loop_rpm_limit_B",
+   "comment": "f32 1100; [6624] > it; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_rpm_limit_B"
+  },
+  {
+   "address": "0x0CBE78",
+   "kind": "rom",
+   "name": "closed_loop_7BA8_max",
+   "comment": "f32 0.11; it > [7BA8]; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_7BA8_max"
+  },
+  {
+   "address": "0x0CBE8C",
+   "kind": "rom",
+   "name": "closed_loop_77C0_low_off",
+   "comment": "f32 0.5; it > [77C0]; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_77C0_low_off"
+  },
+  {
+   "address": "0x0CBE90",
+   "kind": "rom",
+   "name": "closed_loop_77C0_low_on",
+   "comment": "f32 0.5; it > [77C0]; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_77C0_low_on"
+  },
+  {
+   "address": "0x0CBE94",
+   "kind": "rom",
+   "name": "closed_loop_77C0_high_on",
+   "comment": "f32 5; it > [77C0]; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_77C0_high_on"
+  },
+  {
+   "address": "0x0CBE98",
+   "kind": "rom",
+   "name": "closed_loop_77C0_high_off",
+   "comment": "f32 5; it > [77C0]; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_77C0_high_off"
+  },
+  {
+   "address": "0x0CBEA0",
+   "kind": "rom",
+   "name": "closed_loop_pressure_hysteresis",
+   "comment": "f32 20; (table 0AD458 - it) > [620C]; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_pressure_hysteresis"
+  },
+  {
+   "address": "0x0CBEA4",
+   "kind": "rom",
+   "name": "closed_loop_target_77C8_min",
+   "comment": "f32 -1; [77C8] > it; read by 0x03161E closed_loop_permission_writer. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_loop_target_77C8_min"
+  },
+  {
+   "address": "0x0CBEC0",
+   "kind": "rom",
+   "name": "afc_model_front_o2_ohms_low",
+   "comment": "f32 500; compared with the front O2 sensor resistance [40C8] in ohms; read by 0x031DB4 afc_model_operating_point. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "afc_model_front_o2_ohms_low"
+  },
+  {
+   "address": "0x0CBEC4",
+   "kind": "rom",
+   "name": "afc_model_front_o2_ohms_high",
+   "comment": "f32 550; compared with the front O2 sensor resistance [40C8] in ohms; read by 0x031DB4 afc_model_operating_point. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "afc_model_front_o2_ohms_high"
+  },
+  {
+   "address": "0x0CBF3C",
+   "kind": "rom",
+   "name": "cl_target_lambda_min",
+   "comment": "f32 0.85; [77BC] = limit(limit(..., it to [7BDC]), 0.75 to 1.25); read by 0x033460 cl_lambda_target_and_reference. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cl_target_lambda_min"
+  },
+  {
+   "address": "0x0CBF40",
+   "kind": "rom",
+   "name": "cl_target_lambda_max_start",
+   "comment": "f32 1.05; [7BDC] = it; read by 0x0399EE cl_target_max_start. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cl_target_lambda_max_start"
+  },
+  {
+   "address": "0x0CBF4C",
+   "kind": "rom",
+   "name": "cl_target_lambda_offset",
+   "comment": "f32 0; [77BC] = limit(limit(..., 0.85 to [7BDC]), 0.75 to 1.25); read by 0x033460 cl_lambda_target_and_reference. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cl_target_lambda_offset"
+  },
+  {
+   "address": "0x0CBFF4",
+   "kind": "rom",
+   "name": "special_exit_speed_limit",
+   "comment": "f32 4; it > [65FC]; read by 0x0340A0 special_exit_blend_term. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "special_exit_speed_limit"
+  },
+  {
+   "address": "0x0CBFF8",
+   "kind": "rom",
+   "name": "special_exit_blend_step_up",
+   "comment": "f32 10; [780C] = min(([780C] + it), 1); read by 0x0340A0 special_exit_blend_term. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "special_exit_blend_step_up"
+  },
+  {
+   "address": "0x0CBFFC",
+   "kind": "rom",
+   "name": "special_exit_blend_step_down",
+   "comment": "f32 10; [780C] = max(([780C] - it), 0); read by 0x0340A0 special_exit_blend_term. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "special_exit_blend_step_down"
+  },
+  {
+   "address": "0x0CC020",
+   "kind": "rom",
+   "name": "afl_learn_airflow_max",
+   "comment": "f32 70; it > [788C]; read by 0x0345A4 afl_enable_conjunctions_78A3_7883. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "afl_learn_airflow_max"
+  },
+  {
+   "address": "0x0CC05C",
+   "kind": "rom",
+   "name": "afl_learn_step",
+   "comment": "f32 0.001; a cell = limit((? - it), -0.25 to 0.25); read by 0x034884 afl_learning_step. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "afl_learn_step"
+  },
+  {
+   "address": "0x0CC110",
+   "kind": "rom",
+   "name": "learn_7904_limit_7958_A",
+   "comment": "f32 25; it > [7958]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "learn_7904_limit_7958_A"
+  },
+  {
+   "address": "0x0CC114",
+   "kind": "rom",
+   "name": "learn_7904_limit_7958_B",
+   "comment": "f32 8; it > [7958]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "learn_7904_limit_7958_B"
+  },
+  {
+   "address": "0x0CC118",
+   "kind": "rom",
+   "name": "learn_7904_limit_7954",
+   "comment": "f32 70; it > [7954]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "learn_7904_limit_7954"
+  },
+  {
+   "address": "0x0CC11C",
+   "kind": "rom",
+   "name": "learn_7904_limit_change",
+   "comment": "f32 0.06; it > ?; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "learn_7904_limit_change"
+  },
+  {
+   "address": "0x0CC120",
+   "kind": "rom",
+   "name": "learn_7904_limit_7960",
+   "comment": "f32 0.02; it > [7960]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "learn_7904_limit_7960"
+  },
+  {
+   "address": "0x0CC124",
+   "kind": "rom",
+   "name": "learn_7904_rpm_low",
+   "comment": "f32 1000; it > [7964]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "learn_7904_rpm_low"
+  },
+  {
+   "address": "0x0CC128",
+   "kind": "rom",
+   "name": "learn_7904_rpm_high",
+   "comment": "f32 3000; it > [7964]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "learn_7904_rpm_high"
+  },
+  {
+   "address": "0x0CC12C",
+   "kind": "rom",
+   "name": "learn_7904_rpm_change",
+   "comment": "f32 300; it > [7968]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "learn_7904_rpm_change"
+  },
+  {
+   "address": "0x0CC1B0",
+   "kind": "rom",
+   "name": "at_gear1_ol_rpm_low",
+   "comment": "f32 6000; rpm limit of the open loop switch in gear 1 of an automatic (0x03643A, only when 0x022CF4 returns 0). (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "at_gear1_ol_rpm_low"
+  },
+  {
+   "address": "0x0CC1B4",
+   "kind": "rom",
+   "name": "at_gear1_ol_rpm_high",
+   "comment": "f32 6100; rpm limit of the open loop switch in gear 1 of an automatic (0x03643A, only when 0x022CF4 returns 0). (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "at_gear1_ol_rpm_high"
+  },
+  {
+   "address": "0x0CC1B8",
+   "kind": "rom",
+   "name": "at_gear2_ol_rpm_low",
+   "comment": "f32 6000; rpm limit of the open loop switch in gear 2 of an automatic (0x03643A, only when 0x022CF4 returns 0). (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "at_gear2_ol_rpm_low"
+  },
+  {
+   "address": "0x0CC1BC",
+   "kind": "rom",
+   "name": "at_gear2_ol_rpm_high",
+   "comment": "f32 6100; rpm limit of the open loop switch in gear 2 of an automatic (0x03643A, only when 0x022CF4 returns 0). (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "at_gear2_ol_rpm_high"
+  },
+  {
+   "address": "0x0CC1C0",
+   "kind": "rom",
+   "name": "at_gear3_ol_rpm_low",
+   "comment": "f32 6000; rpm limit of the open loop switch in gear 3 of an automatic (0x03643A, only when 0x022CF4 returns 0). (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "at_gear3_ol_rpm_low"
+  },
+  {
+   "address": "0x0CC1C4",
+   "kind": "rom",
+   "name": "at_gear3_ol_rpm_high",
+   "comment": "f32 6100; rpm limit of the open loop switch in gear 3 of an automatic (0x03643A, only when 0x022CF4 returns 0). (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "at_gear3_ol_rpm_high"
+  },
+  {
+   "address": "0x0CC1C8",
+   "kind": "rom",
+   "name": "at_gear4_ol_rpm_low",
+   "comment": "f32 5700; rpm limit of the open loop switch in gear 4 of an automatic (0x03643A, only when 0x022CF4 returns 0). (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "at_gear4_ol_rpm_low"
+  },
+  {
+   "address": "0x0CC1CC",
+   "kind": "rom",
+   "name": "at_gear4_ol_rpm_high",
+   "comment": "f32 5800; 6100 or 3500 or 3500 or 3500 or 3500 or 3500 or 4300 or it > [6624]; read by 0x03643A ol_delay_word_update. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "at_gear4_ol_rpm_high"
+  },
+  {
+   "address": "0x0CC1D0",
+   "kind": "rom",
+   "name": "at_gear5_ol_rpm_low",
+   "comment": "f32 4200; rpm limit of the open loop switch in gear 5 of an automatic (0x03643A, only when 0x022CF4 returns 0). (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "at_gear5_ol_rpm_low"
+  },
+  {
+   "address": "0x0CC1D4",
+   "kind": "rom",
+   "name": "at_gear5_ol_rpm_high",
+   "comment": "f32 4300; 6100 or 3500 or 3500 or 3500 or 3500 or 3500 or it or 5800 > [6624]; read by 0x03643A ol_delay_word_update. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "at_gear5_ol_rpm_high"
+  },
+  {
+   "address": "0x0CC1DC",
+   "kind": "rom",
+   "name": "ol_thin_air_pressure_low",
+   "comment": "f32 691.9; it > [6898]; read by 0x03643A ol_delay_word_update. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "ol_thin_air_pressure_low"
+  },
+  {
+   "address": "0x0CC1E0",
+   "kind": "rom",
+   "name": "ol_thin_air_pressure_high",
+   "comment": "f32 699.9; it > [6898]; read by 0x03643A ol_delay_word_update. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "ol_thin_air_pressure_high"
+  },
+  {
+   "address": "0x0CC1E4",
+   "kind": "rom",
+   "name": "ol_plate_limit_A_low",
+   "comment": "f32 90; it > [62DC]; read by 0x03643A ol_delay_word_update. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "ol_plate_limit_A_low"
+  },
+  {
+   "address": "0x0CC1E8",
+   "kind": "rom",
+   "name": "ol_plate_limit_A_high",
+   "comment": "f32 91; it > [62DC]; read by 0x03643A ol_delay_word_update. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "ol_plate_limit_A_high"
+  },
+  {
+   "address": "0x0CC1EC",
+   "kind": "rom",
+   "name": "ol_plate_limit_B_low",
+   "comment": "f32 90; it > [62DC]; read by 0x03643A ol_delay_word_update. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "ol_plate_limit_B_low"
+  },
+  {
+   "address": "0x0CC1F0",
+   "kind": "rom",
+   "name": "ol_plate_limit_B_high",
+   "comment": "f32 91; it > [62DC]; read by 0x03643A ol_delay_word_update. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "ol_plate_limit_B_high"
+  },
+  {
+   "address": "0x0CC1F8",
+   "kind": "rom",
+   "name": "ol_speed_limit_high",
+   "comment": "f32 144.928; it > [65FC]; read by 0x03643A ol_delay_word_update. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "ol_speed_limit_high"
+  },
+  {
+   "address": "0x0CC208",
+   "kind": "rom",
+   "name": "ol_load_limit_high",
+   "comment": "f32 1.25; it > [63F8]; read by 0x03643A ol_delay_word_update. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "ol_load_limit_high"
+  },
+  {
+   "address": "0x0CC224",
+   "kind": "rom",
+   "name": "exhaust_temp_step_limit",
+   "comment": "f32 20; [79AC] > ([79AC] + it); read by 0x036848 exhaust_temp_estimate. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "exhaust_temp_step_limit"
+  },
+  {
+   "address": "0x0CC228",
+   "kind": "rom",
+   "name": "drive_off_enrich_rpm_max",
+   "comment": "f32 2000; it > [6624]; read by 0x036AB2 drive_off_enrich_trigger_7A0C. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "drive_off_enrich_rpm_max"
+  },
+  {
+   "address": "0x0CC22C",
+   "kind": "rom",
+   "name": "drive_off_enrich_speed_max",
+   "comment": "f32 0; it > [65FC]; read by 0x036AB2 drive_off_enrich_trigger_7A0C. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "drive_off_enrich_speed_max"
+  },
+  {
+   "address": "0x0CC230",
+   "kind": "rom",
+   "name": "drive_off_enrich_step_down",
+   "comment": "f32 0.004; [7A08] = max(([7A08] - it), 0); read by 0x036B48 drive_off_enrich_7A08. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "drive_off_enrich_step_down"
+  },
+  {
+   "address": "0x0CC234",
+   "kind": "rom",
+   "name": "post_start_coolant_limit_A",
+   "comment": "f32 79; it > [6350]; read by 0x036BF4 post_start_7A14_start_value. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "post_start_coolant_limit_A"
+  },
+  {
+   "address": "0x0CC238",
+   "kind": "rom",
+   "name": "post_start_intake_limit_A",
+   "comment": "f32 0; it > [6364]; read by 0x036BF4 post_start_7A14_start_value. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "post_start_intake_limit_A"
+  },
+  {
+   "address": "0x0CC23C",
+   "kind": "rom",
+   "name": "post_start_coolant_limit_B",
+   "comment": "f32 70; it > [6350]; read by 0x036BF4 post_start_7A14_start_value. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "post_start_coolant_limit_B"
+  },
+  {
+   "address": "0x0CC240",
+   "kind": "rom",
+   "name": "post_start_intake_limit_B",
+   "comment": "f32 0; it > [6364]; read by 0x036BF4 post_start_7A14_start_value. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "post_start_intake_limit_B"
+  },
+  {
+   "address": "0x0CC244",
+   "kind": "rom",
+   "name": "post_start_enrich_A",
+   "comment": "f32 0.3; [7A18] = it; read by 0x036BF4 post_start_7A14_start_value. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "post_start_enrich_A"
+  },
+  {
+   "address": "0x0CC248",
+   "kind": "rom",
+   "name": "post_start_enrich_B",
+   "comment": "f32 0; [7A18] = it; read by 0x036BF4 post_start_7A14_start_value. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "post_start_enrich_B"
+  },
+  {
+   "address": "0x0CC254",
+   "kind": "rom",
+   "name": "post_start_enrich_step_A",
+   "comment": "f32 0.3; [7A18] = max(([7A18] - it), 0); read by 0x036D14 post_start_7A14_step_down. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "post_start_enrich_step_A"
+  },
+  {
+   "address": "0x0CC258",
+   "kind": "rom",
+   "name": "post_start_enrich_max",
+   "comment": "f32 0.15; [7A14] = min([7A18], it); read by 0x036C48 post_start_7A14_count_and_limit. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "post_start_enrich_max"
+  },
+  {
+   "address": "0x0CC32C",
+   "kind": "rom",
+   "name": "injector_factor_7AC0_step_up",
+   "comment": "f32 0; [7AC0] = min(([7AC0] + it), 1); read by 0x037E70 injector_factor_part_7AC0. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "injector_factor_7AC0_step_up"
+  },
+  {
+   "address": "0x0CC330",
+   "kind": "rom",
+   "name": "injector_factor_7AC0_step_down",
+   "comment": "f32 0; [7AC0] = max(([7AC0] - it), 0); read by 0x037E70 injector_factor_part_7AC0. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "injector_factor_7AC0_step_down"
+  },
+  {
+   "address": "0x0CC354",
+   "kind": "rom",
+   "name": "idle_correction_dead_coolant_A",
+   "comment": "f32 118; it > [6354]; read by 0x03817C idle_correction_permission_dead. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "idle_correction_dead_coolant_A"
+  },
+  {
+   "address": "0x0CC358",
+   "kind": "rom",
+   "name": "idle_correction_dead_coolant_B",
+   "comment": "f32 119; it > [6354]; read by 0x03817C idle_correction_permission_dead. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "idle_correction_dead_coolant_B"
+  },
+  {
+   "address": "0x0CC3B0",
+   "kind": "rom",
+   "name": "idle_balance_fuel_step",
+   "comment": "f32 0.001; [7B54] = min(min([7B58], [7B5C]), it); read by 0x0389C4 idle_balance_fuel_pick. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "idle_balance_fuel_step"
+  },
+  {
+   "address": "0x0CC3C4",
+   "kind": "rom",
+   "name": "block_7B7C_limit_3600",
+   "comment": "f32 3600; it > ?; read by 0x038E64 edge_seeded_hold_decay_block_7B7C. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "block_7B7C_limit_3600"
+  },
+  {
+   "address": "0x0CC3E8",
+   "kind": "rom",
+   "name": "rich_target_part_max",
+   "comment": "f32 0.03; [7BAC] = limit(((1 / (([77DC] + [77D8]) + 1)) + -1), 0 to it); read by 0x03961C rich_target_part_from_trims. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "rich_target_part_max"
+  },
+  {
+   "address": "0x0CC570",
+   "kind": "rom",
+   "name": "speedo_check_load_min",
+   "comment": "f32 0.46; it > [63F8]; read by 0x03B810 speed_signal_suspect_7CD3. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "speedo_check_load_min"
+  },
+  {
+   "address": "0x0CC574",
+   "kind": "rom",
+   "name": "speedo_check_rpm_A",
+   "comment": "f32 1000; it > [6624]; read by 0x03B810 speed_signal_suspect_7CD3. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "speedo_check_rpm_A"
+  },
+  {
+   "address": "0x0CC578",
+   "kind": "rom",
+   "name": "speedo_check_rpm_B",
+   "comment": "f32 2000; it > [6624]; read by 0x03B810 speed_signal_suspect_7CD3. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "speedo_check_rpm_B"
+  },
+  {
+   "address": "0x0D2980",
+   "kind": "rom",
+   "name": "cut_exit_retard_calls",
+   "comment": "u8 1; [8033] = it; read by 0x041BE4 cut_exit_retard_8028. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cut_exit_retard_calls"
+  },
+  {
+   "address": "0x0D2982",
+   "kind": "rom",
+   "name": "cut_exit_gearbox_byte_limit",
+   "comment": "u8 4; [5E94] >= it; read by 0x041BE4 cut_exit_retard_8028. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cut_exit_gearbox_byte_limit"
+  },
+  {
+   "address": "0x0D2ADC",
+   "kind": "rom",
+   "name": "base_timing_idle_min_speed",
+   "comment": "f32 8.05153; it > [65FC]; read by 0x03FCA2 closed_throttle_base_timing_7F18. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "base_timing_idle_min_speed"
+  },
+  {
+   "address": "0x0D2AE0",
+   "kind": "rom",
+   "name": "closed_throttle_timing_step",
+   "comment": "f32 20; [7F28] = min(([7F28] + it), [7F2C]); read by 0x03FCA2 closed_throttle_base_timing_7F18. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_throttle_timing_step"
+  },
+  {
+   "address": "0x0D2AE4",
+   "kind": "rom",
+   "name": "closed_throttle_blend_step",
+   "comment": "f32 0.07; [7F20] = min(table 0ADB9C, ([7F20] + it)); read by 0x03FCA2 closed_throttle_base_timing_7F18. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_throttle_blend_step"
+  },
+  {
+   "address": "0x0D2AF0",
+   "kind": "rom",
+   "name": "closed_throttle_rpm_limit_600",
+   "comment": "f32 600; it > [6624]; read by 0x03FCA2 closed_throttle_base_timing_7F18. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_throttle_rpm_limit_600"
+  },
+  {
+   "address": "0x0D2AF4",
+   "kind": "rom",
+   "name": "closed_throttle_value_7F34_A",
+   "comment": "f32 69.65; [7F34] = it or 69.65; read by 0x03FCA2 closed_throttle_base_timing_7F18. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "closed_throttle_value_7F34_A"
+  },
+  {
+   "address": "0x0D2BF0",
+   "kind": "rom",
+   "name": "ramp_8000_speed_min",
+   "comment": "f32 4; it > [65FC]; read by 0x0415B8 ramp_state_machine_8000. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "ramp_8000_speed_min"
+  },
+  {
+   "address": "0x0D2BF4",
+   "kind": "rom",
+   "name": "ramp_8000_step_up",
+   "comment": "f32 0.7; ([8004] + it); read by 0x0415B8 ramp_state_machine_8000. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "ramp_8000_step_up"
+  },
+  {
+   "address": "0x0D2BF8",
+   "kind": "rom",
+   "name": "ramp_8000_step_down",
+   "comment": "f32 0.02; ([8004] - 0.02 or it); read by 0x0415B8 ramp_state_machine_8000. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "ramp_8000_step_down"
+  },
+  {
+   "address": "0x0D2C08",
+   "kind": "rom",
+   "name": "cut_exit_retard_rpm_rate_limit",
+   "comment": "f32 -20; it > [6634]; read by 0x041BE4 cut_exit_retard_8028. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cut_exit_retard_rpm_rate_limit"
+  },
+  {
+   "address": "0x0D2C0C",
+   "kind": "rom",
+   "name": "cut_exit_retard_rpm_gate_zero",
+   "comment": "f32 0; it > [6624]; read by 0x041BE4 cut_exit_retard_8028. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cut_exit_retard_rpm_gate_zero"
+  },
+  {
+   "address": "0x0D2C28",
+   "kind": "rom",
+   "name": "mode_8024_value_zero",
+   "comment": "f32 0; [8024] = it; read by 0x041A7E mode_machine_8024. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "mode_8024_value_zero"
+  },
+  {
+   "address": "0x0D2CB0",
+   "kind": "rom",
+   "name": "idle_balance_timing_rpm_max",
+   "comment": "f32 850; it > [6624]; read by 0x042A78 idle_balance_timing_gate. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "idle_balance_timing_rpm_max"
+  },
+  {
+   "address": "0x0D2CB4",
+   "kind": "rom",
+   "name": "idle_balance_timing_rpm_error_max",
+   "comment": "f32 300; it > |[895C] - [6624]|; read by 0x042A78 idle_balance_timing_gate. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "idle_balance_timing_rpm_error_max"
+  },
+  {
+   "address": "0x0D2CB8",
+   "kind": "rom",
+   "name": "idle_balance_timing_coolant_min",
+   "comment": "f32 75; it > [6350]; read by 0x042A78 idle_balance_timing_gate. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "idle_balance_timing_coolant_min"
+  },
+  {
+   "address": "0x0D2CBC",
+   "kind": "rom",
+   "name": "idle_balance_timing_kept_share",
+   "comment": "f32 0.75; a cell = (? * it); read by 0x042B90 idle_balance_timing_trims. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "idle_balance_timing_kept_share"
+  },
+  {
+   "address": "0x0D2CC8",
+   "kind": "rom",
+   "name": "idle_balance_timing_min",
+   "comment": "f32 -4.5; [8088] = limit([320C], it to 4); read by 0x042D54 write_8088_idle_trims. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "idle_balance_timing_min"
+  },
+  {
+   "address": "0x0D2CCC",
+   "kind": "rom",
+   "name": "idle_balance_timing_max",
+   "comment": "f32 4; [8088] = limit([320C], -4.5 to it); read by 0x042D54 write_8088_idle_trims. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "idle_balance_timing_max"
+  },
+  {
+   "address": "0x0D2CD4",
+   "kind": "rom",
+   "name": "term_80B4_step_up",
+   "comment": "f32 0.01; ([80B4] + it); read by 0x042ED8 term_80B4_42ED8. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "term_80B4_step_up"
+  },
+  {
+   "address": "0x0D2CD8",
+   "kind": "rom",
+   "name": "timing_comp_iat_add_max",
+   "comment": "f32 1; min(([8258] - [8260]), it); read by 0x042F48 write_80B8_learned_advance. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "timing_comp_iat_add_max"
+  },
+  {
+   "address": "0x0D2CE0",
+   "kind": "rom",
+   "name": "learned_advance_80B8_step",
+   "comment": "f32 0.1; [322C] = limit(max(([80B8] - it), 0), 0 to 3); read by 0x042F48 write_80B8_learned_advance. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "learned_advance_80B8_step"
+  },
+  {
+   "address": "0x0D2CE4",
+   "kind": "rom",
+   "name": "learned_advance_80B8_step_B",
+   "comment": "f32 0.1; max(([80B8] - it), 0); read by 0x042F48 write_80B8_learned_advance. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "learned_advance_80B8_step_B"
+  },
+  {
+   "address": "0x0D2D20",
+   "kind": "rom",
+   "name": "low_pulse_timing_62F8_max",
+   "comment": "f32 100; it > [62F8]; read by 0x04346E low_pulse_timing_count_80EC. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "low_pulse_timing_62F8_max"
+  },
+  {
+   "address": "0x0D2D28",
+   "kind": "rom",
+   "name": "low_pulse_timing_rpm_A",
+   "comment": "f32 10000; it > [6624]; read by 0x04346E low_pulse_timing_count_80EC. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "low_pulse_timing_rpm_A"
+  },
+  {
+   "address": "0x0D2D2C",
+   "kind": "rom",
+   "name": "low_pulse_timing_rpm_B",
+   "comment": "f32 10000; both this and 0x0D2D28 are compared with engine speed; the definition calls it a pulse width; read by 0x04346E low_pulse_timing_count_80EC. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "low_pulse_timing_rpm_B"
+  },
+  {
+   "address": "0x0D2D38",
+   "kind": "rom",
+   "name": "per_gear_timing_rpm_on",
+   "comment": "f32 1000; it > [6624]; read by 0x0436B6. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "per_gear_timing_rpm_on"
+  },
+  {
+   "address": "0x0D2D3C",
+   "kind": "rom",
+   "name": "per_gear_timing_rpm_off",
+   "comment": "f32 1100; it > [6624]; read by 0x0436B6. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "per_gear_timing_rpm_off"
+  },
+  {
+   "address": "0x0D2D40",
+   "kind": "rom",
+   "name": "per_gear_timing_load_on",
+   "comment": "f32 0.95; it > [63F8]; read by 0x0436B6. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "per_gear_timing_load_on"
+  },
+  {
+   "address": "0x0D2D44",
+   "kind": "rom",
+   "name": "per_gear_timing_load_off",
+   "comment": "f32 1; it > [63F8]; read by 0x0436B6. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "per_gear_timing_load_off"
+  },
+  {
+   "address": "0x0D2D48",
+   "kind": "rom",
+   "name": "per_gear_timing_multiplier",
+   "comment": "f32 0; [80F0] = (it * [80F4]) or 0; read by 0x04359C write_80F0_per_gear_term. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "per_gear_timing_multiplier"
+  },
+  {
+   "address": "0x0D2D98",
+   "kind": "rom",
+   "name": "per_cylinder_timing_rpm_max",
+   "comment": "f32 7000; it > [6624]; read by 0x044188 write_81DC_per_cylinder_terms. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "per_cylinder_timing_rpm_max"
+  },
+  {
+   "address": "0x0D2F3C",
+   "kind": "rom",
+   "name": "value_828C_smoothing",
+   "comment": "f32 0.02; [828C] = smooth(min(?, 0), [828C], it) or min(?, 0); read by 0x046296. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "value_828C_smoothing"
+  },
+  {
+   "address": "0x0D8A40",
+   "kind": "rom",
+   "name": "p0336_wrong_turns_limit",
+   "comment": "u8 10; [96A6] >= it; read by 0x06F114 crank_count_p0336. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "p0336_wrong_turns_limit"
+  },
+  {
+   "address": "0x0D8A51",
+   "kind": "rom",
+   "name": "cam_missing_start_count",
+   "comment": "u8 4; [ABF4] >= it; read by 0x0900D2 cam_missing_running_check. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cam_missing_start_count"
+  },
+  {
+   "address": "0x0D8A52",
+   "kind": "rom",
+   "name": "cam_missing_count_limit",
+   "comment": "u8 14; ([ABE4] + 1) >= it; read by 0x090156 cam_missing_running_count. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cam_missing_count_limit"
+  },
+  {
+   "address": "0x0D8A53",
+   "kind": "rom",
+   "name": "cam_missing_count_step_up",
+   "comment": "u8 1; ([ABE4] + it) >= 14; read by 0x090156 cam_missing_running_count. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cam_missing_count_step_up"
+  },
+  {
+   "address": "0x0D8A54",
+   "kind": "rom",
+   "name": "cam_missing_count_step_down",
+   "comment": "u8 1; [ABE4] >= it; read by 0x090156 cam_missing_running_count. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cam_missing_count_step_down"
+  },
+  {
+   "address": "0x0D8AB8",
+   "kind": "rom",
+   "name": "cam_check_min_run_passes",
+   "comment": "u16 25; [67EC] >= it; read by 0x0900D2 cam_missing_running_check. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "cam_check_min_run_passes"
+  },
+  {
+   "address": "0x0D8ADC",
+   "kind": "rom",
+   "name": "map_sensor_offset_mmhg",
+   "comment": "f32 -414; [42FC] = (it + ([4300] * 7.62939e-05 + 0) * 514.2); read by 0x00A59C map_filter_step. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "map_sensor_offset_mmhg"
+  },
+  {
+   "address": "0x0D8B14",
+   "kind": "rom",
+   "name": "crank_check_battery_min",
+   "comment": "f32 8; it > [4130]; read by 0x06EFE4 crank_no_signal_p0335. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "crank_check_battery_min"
+  },
+  {
+   "address": "0x0D8B18",
+   "kind": "rom",
+   "name": "crank_check_rpm_max",
+   "comment": "f32 3000; it > [6624]; read by 0x06F0CE crank_count_allowed. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "crank_check_rpm_max"
+  },
+  {
+   "address": "0x0D9A3C",
+   "kind": "rom",
+   "name": "rev_output_smoothing_run_passes",
+   "comment": "u16 250; [67EC] >= it; read by 0x060392 rev_output_smoothing_pick. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "rev_output_smoothing_run_passes"
+  },
+  {
+   "address": "0x0D9A40",
+   "kind": "rom",
+   "name": "rev_output_smoothing_speed_max",
+   "comment": "f32 4; it > [65FC]; read by 0x060392 rev_output_smoothing_pick. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "rev_output_smoothing_speed_max"
+  },
+  {
+   "address": "0x0D9A44",
+   "kind": "rom",
+   "name": "rev_output_smoothing_rpm_max",
+   "comment": "f32 1000; it > [6624]; read by 0x060392 rev_output_smoothing_pick. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "rev_output_smoothing_rpm_max"
+  },
+  {
+   "address": "0x0D9A48",
+   "kind": "rom",
+   "name": "rev_output_smoothing_7FBC_max",
+   "comment": "f32 65535; it > [7FBC]; read by 0x060392 rev_output_smoothing_pick. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "rev_output_smoothing_7FBC_max"
+  },
+  {
+   "address": "0x0D9A4C",
+   "kind": "rom",
+   "name": "rev_output_smoothing_start",
+   "comment": "f32 1; [9080] = it; read by 0x060308 rev_output_reset. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "rev_output_smoothing_start"
+  },
+  {
+   "address": "0x0D9A50",
+   "kind": "rom",
+   "name": "rev_output_smoothing_0125",
+   "comment": "f32 0.125; [9080] = it; read by 0x060392 rev_output_smoothing_pick. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "rev_output_smoothing_0125"
+  },
+  {
+   "address": "0x0D9A54",
+   "kind": "rom",
+   "name": "rev_output_smoothing_1_A",
+   "comment": "f32 1; [9080] = it; read by 0x060392 rev_output_smoothing_pick. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "rev_output_smoothing_1_A"
+  },
+  {
+   "address": "0x0D9A58",
+   "kind": "rom",
+   "name": "rev_output_smoothing_005",
+   "comment": "f32 0.05; [9080] = it; read by 0x060392 rev_output_smoothing_pick. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "rev_output_smoothing_005"
+  },
+  {
+   "address": "0x0D9A5C",
+   "kind": "rom",
+   "name": "rev_output_smoothing_0005",
+   "comment": "f32 0.005; [9080] = it; read by 0x060392 rev_output_smoothing_pick. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "rev_output_smoothing_0005"
+  },
+  {
+   "address": "0x0D9A60",
+   "kind": "rom",
+   "name": "rev_output_smoothing_1_B",
+   "comment": "f32 1; [9080] = it; read by 0x060392 rev_output_smoothing_pick. (item 430)",
+   "trace": "disassembly/analysis/calibration_names_trace.txt",
+   "item": 430,
+   "cluster": "calibration_names",
+   "decoded_name": "rev_output_smoothing_1_B"
   }
  ]
 }

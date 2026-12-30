@@ -317,16 +317,10 @@ public class ImportAE5L600L extends GhidraScript {
         // =====================================================================
         // LOW PULSE WIDTH INJECTOR COMPENSATION
         // =====================================================================
-        count += labelComment(0x000D2D20, "LowPW_GateThresh_FR8_Max",
-            "[TRACED] Max FR8 gate threshold for Low PW comp (float)");
         count += labelComment(0x000D3988, "LowPW_BasePW_Axis",
             "[TRACED] Y axis - 8 float32: 0.7 to 4.5 ms");
         count += labelComment(0x000D39A8, "LowPW_InjectorComp_Data",
             "[TRACED] 8 x uint8, scaling: InjectorPulseWidthCompensation");
-        count += labelComment(0x000D2D28, "LowPW_MaxRPM",
-            "[TRACED] Max RPM gate (float). Currently 10000 = feature disabled.");
-        count += labelComment(0x000D2D2C, "LowPW_MaxIPW",
-            "[TRACED] Max IPW gate (float). Currently 10000 raw = 10.0 ms = feature disabled.");
 
         // =====================================================================
         // DTC TABLE
@@ -537,8 +531,6 @@ public class ImportAE5L600L extends GhidraScript {
         // =====================================================================
         count += labelComment(0x000CC074, "AFL_AirflowRanges",
             "[TRACED] A/F Learning #1 Airflow Ranges: A=6-23, B=40-80, C=0.95-1.05, D=35-0(disabled) g/s. 8 floats.");
-        count += labelComment(0x000CC020, "CL_MAF_Threshold",
-            "[TRACED] MAF threshold for CL learning enable = 70.0 g/s. Float.");
         count += labelComment(0x000CBF9C, "CL_FuelTarget_ECT_Disable",
             "[TRACED] CL Fuel Target ECT Disable = 119.0 degF. Above this, ECT comp stops. Float.");
         count += labelComment(0x000CBC62, "CL_to_OL_Delay",
@@ -566,82 +558,15 @@ public class ImportAE5L600L extends GhidraScript {
         // Note: existing CC180/CC1A8 labels cover start addresses; these add individual hi/lo pairs.
         // CC1A8 = 6000.0 (single float, context TBD — between gear-5 and neutral table blocks).
         // Neutral RPM limits indexed by neutral-state indicator (FFFF5E92 value 1-5):
-        count += labelComment(0x000CC1B0, "OL_NeutralState1_RPM_Lo",
-            "[TRACED] OL condition checker neutral-state-1 RPM lo threshold = 6000.0 RPM. "
-            + "Pair with CC1B4 (hi). Compared against FFFF6624 in ol_condition_checker (0x3643A).");
-        count += labelComment(0x000CC1B4, "OL_NeutralState1_RPM_Hi",
-            "[TRACED] OL condition checker neutral-state-1 RPM hi threshold = 6100.0 RPM. Hysteresis hi.");
-        count += labelComment(0x000CC1B8, "OL_NeutralState2_RPM_Lo",
-            "[TRACED] OL condition checker neutral-state-2 RPM lo threshold = 6000.0 RPM.");
-        count += labelComment(0x000CC1BC, "OL_NeutralState2_RPM_Hi",
-            "[TRACED] OL condition checker neutral-state-2 RPM hi threshold = 6100.0 RPM.");
-        count += labelComment(0x000CC1C0, "OL_NeutralState3_RPM_Lo",
-            "[TRACED] OL condition checker neutral-state-3 RPM lo threshold = 6000.0 RPM.");
-        count += labelComment(0x000CC1C4, "OL_NeutralState3_RPM_Hi",
-            "[TRACED] OL condition checker neutral-state-3 RPM hi threshold = 6100.0 RPM.");
-        count += labelComment(0x000CC1C8, "OL_NeutralState4_RPM_Lo",
-            "[TRACED] OL condition checker neutral-state-4 RPM lo threshold = 5700.0 RPM.");
-        count += labelComment(0x000CC1CC, "OL_NeutralState4_RPM_Hi",
-            "[TRACED] OL condition checker neutral-state-4 RPM hi threshold = 5800.0 RPM.");
-        count += labelComment(0x000CC1D0, "OL_NeutralState5_RPM_Lo",
-            "[TRACED] OL condition checker neutral-state-5 RPM lo threshold = 4200.0 RPM.");
-        count += labelComment(0x000CC1D4, "OL_NeutralState5_RPM_Hi",
-            "[TRACED] OL condition checker neutral-state-5 RPM hi threshold = 4300.0 RPM.");
 
         // ── Path A: condition checker hysteresis flag thresholds (written to FFFF7A00–7A05) ──
         // FR12=FFFF6898 (ATM PRESSURE -- 'RPM delta' corrected 2026-07-26) vs CC1DC/CC1E0 → writes FFFF7A05 (byte flag)
-        count += labelComment(0x000CC1DC, "OL_Condition_RPMDelta_Lo",
-            "[TRACED] OL condition flag RPM-delta hysteresis lo = 691.9. "
-            + "FFFF7A05 flag: set=1 when FFFF6898 < 691.9. Compared in ol_condition_checker (0x3643A).");
-        count += labelComment(0x000CC1E0, "OL_Condition_RPMDelta_Hi",
-            "[TRACED] OL condition flag RPM-delta hysteresis hi = 699.9. "
-            + "FFFF7A05 cleared=0 when FFFF6898 > 699.9. Hysteresis pair with CC1DC.");
         // FR13=FFFF62DC (THROTTLE PLATE ANGLE -- settled 2026-07-26) vs CC1E4/CC1E8 → writes FFFF7A00; CC1EC/CC1F0 → FFFF7A01
-        count += labelComment(0x000CC1E4, "OL_Condition_Load_A_Lo",
-            "[TRACED] OL condition flag A (FFFF7A00) lo threshold = 90.0. "
-            + "FFFF7A00 set=1 when FFFF62DC < 90.0. Hysteresis pair with CC1E8. ol_condition_checker.");
-        count += labelComment(0x000CC1E8, "OL_Condition_Load_A_Hi",
-            "[TRACED] OL condition flag A (FFFF7A00) hi threshold = 91.0. "
-            + "FFFF7A00 cleared=0 when FFFF62DC > 91.0.");
-        count += labelComment(0x000CC1EC, "OL_Condition_Load_B_Lo",
-            "[TRACED] OL condition flag B (FFFF7A01) lo threshold = 90.0. "
-            + "FFFF7A01 set=1 when FFFF62DC < 90.0. Hysteresis pair with CC1F0. ol_condition_checker.");
-        count += labelComment(0x000CC1F0, "OL_Condition_Load_B_Hi",
-            "[TRACED] OL condition flag B (FFFF7A01) hi threshold = 91.0. "
-            + "FFFF7A01 cleared=0 when FFFF62DC > 91.0.");
         // FR15=FFFF65FC (engine_load_current) vs CC1F4 (labeled) / CC1F8:
-        count += labelComment(0x000CC1F8, "OL_Condition_Speed_Hi",
-            "[TRACED] OL condition flag speed hysteresis hi = 140.0. "
-            + "Speed flag cleared=0 when FFFF65FC > 140.0. Pair with CC1F4 (lo=130.0). ol_condition_checker.");
         // FFFF63F8 (iat_current) vs CC204 (labeled) / CC208:
-        count += labelComment(0x000CC208, "OL_Condition_EngLoad_Hi",
-            "[TRACED] OL condition engine load hysteresis hi = 4.9 g/rev. "
-            + "Pair with CC204 (lo=4.8 g/rev). ol_condition_checker. "
-            + "Stock: both thresholds never reached → this condition never triggers OL in stock.");
 
         // ── Path A: clol_transition_core (0x3580C) enrichment gate calibrations ──
         // These gate the OL enrichment computation itself (sub at 0x3585E6 within 3580C):
-        count += labelComment(0x000CC110, "OL_EnrichGate_Threshold_A",
-            "[TRACED] OL enrichment gate threshold A (float) = 25.0. "
-            + "clol_transition_core (0x3580C): first enrichment sub-entry condition. "
-            + "Compared against saved engine state snapshot. All 6 conditions must pass for enrichment.");
-        count += labelComment(0x000CC114, "OL_EnrichGate_Threshold_B",
-            "[TRACED] OL enrichment gate threshold B = 8.0. Second entry condition in 0x3580C sub.");
-        count += labelComment(0x000CC118, "OL_EnrichGate_Threshold_C",
-            "[TRACED] OL enrichment gate threshold C = 70.0. Third entry condition in 0x3580C sub.");
-        count += labelComment(0x000CC11C, "OL_EnrichGate_Threshold_D",
-            "[TRACED] OL enrichment gate threshold D = 0.06. Fourth entry condition in 0x3580C sub.");
-        count += labelComment(0x000CC120, "OL_EnrichGate_Threshold_E",
-            "[TRACED] OL enrichment gate threshold E = 0.02. Fifth entry condition in 0x3580C sub.");
-        count += labelComment(0x000CC124, "OL_EnrichGate_RPM_Lo",
-            "[TRACED] OL enrichment gate RPM lo threshold = 1000.0. "
-            + "clol_transition_core sub: RPM window check. Compared against FFFF7984 offset.");
-        count += labelComment(0x000CC128, "OL_EnrichGate_RPM_Hi",
-            "[TRACED] OL enrichment gate RPM hi threshold = 3000.0. "
-            + "Upper bound of RPM window for OL enrichment entry. Pair with CC124.");
-        count += labelComment(0x000CC12C, "OL_EnrichGate_RPM_Range",
-            "[TRACED] OL enrichment gate RPM range threshold = 300.0. "
-            + "clol_transition_core sub: additional RPM range check.");
         count += labelComment(0x000CC170, "OL_Enrichment_MinThreshold",
             "[TRACED] OL enrichment output minimum clamping threshold = 0.05. "
             + "clol_transition_core / ol_enrichment_dispatch: if computed OL enrichment < 0.05, "
@@ -659,113 +584,15 @@ public class ImportAE5L600L extends GhidraScript {
 
         // ── Path A: post-condition handler (0x36848) enrichment table descriptors ──
         // At 0x368D2 / 0x368EC: CC224 is used as enrichment accumulation offset
-        count += labelComment(0x000CC224, "OL_Enrich_Accum_Offset",
-            "[TRACED] OL enrichment accumulator threshold offset = 20.0. "
-            + "post_condition_handler (0x36848): added to FFFF798C (enrichment blend) when computing "
-            + "whether to advance enrichment pipeline stage. Controls transition trigger point.");
 
         // ── Path A: enrichment map descriptors (used in post-condition handler 0x36848) ──
 
         // ── Path A: hysteresis handler (0x36AB2) calibrations ──
-        count += labelComment(0x000CBC66, "OL_Hyst_SpeedCounter_Threshold",
-            "[TRACED] OL hysteresis handler speed counter threshold (word) = 0. "
-            + "clol_hysteresis_handler (0x36AB2): word@FFFF67EC vs this. Counter gate.");
-        count += labelComment(0x000CBC68, "OL_Hyst_Timer_Threshold",
-            "[TRACED] OL hysteresis handler timer threshold (word) = 56. "
-            + "clol_hysteresis_handler: enrichment state timer must reach 56 counts.");
-        count += labelComment(0x000CC228, "OL_Hyst_RPM_Threshold",
-            "[TRACED] OL hysteresis handler RPM gate threshold = 2000.0. "
-            + "clol_hysteresis_handler (0x36B0C): rpm_current (FFFF6624) must be < 2000 for hysteresis sub. "
-            + "In practice always passes (RPM << 2000 at hysteresis entry).");
-        count += labelComment(0x000CC22C, "OL_Hyst_Speed_Threshold",
-            "[TRACED] OL hysteresis handler speed gate threshold = 0.0. "
-            + "clol_hysteresis_handler (0x36B2C): FFFF65FC must be <= 0.0. "
-            + "Stock=0.0 effectively disables this gate.");
-        count += labelComment(0x000CC230, "OL_Hyst_RateLimit",
-            "[TRACED] OL hysteresis sub rate limit = 0.004. "
-            + "clol_hysteresis_sub (0x36B8A): applied via float_max (0xBE960) "
-            + "to limit rate of change of enrichment working value at FFFF7A0C.");
 
         // ── Path A: delay manager B (0x36BF4) calibrations ──
         // FR8=FFFF6350, FR9=FFFF6364 compared against these thresholds:
-        count += labelComment(0x000CC234, "OL_DelayB_Thresh_A_Hi",
-            "[TRACED] OL delay manager B threshold A hi = 79.0. "
-            + "clol_delay_manager_B (0x36BF4): compared against FFFF6350. "
-            + "If FFFF6350 < 79.0 AND (CC238 or FFFF6364 conditions), take fast path.");
-        count += labelComment(0x000CC238, "OL_DelayB_Thresh_A_Lo",
-            "[TRACED] OL delay manager B threshold A lo = 0.0. "
-            + "clol_delay_manager_B: secondary condition check against FFFF6364.");
-        count += labelComment(0x000CC23C, "OL_DelayB_Thresh_B_Hi",
-            "[TRACED] OL delay manager B threshold B hi = 70.0. "
-            + "clol_delay_manager_B: alternate path threshold vs FFFF6350.");
-        count += labelComment(0x000CC240, "OL_DelayB_Thresh_B_Lo",
-            "[TRACED] OL delay manager B threshold B lo = 0.0. "
-            + "clol_delay_manager_B: alternate path secondary vs FFFF6364.");
-        count += labelComment(0x000CC244, "OL_DelayB_EnrichTarget_A",
-            "[TRACED] OL delay manager B enrichment target A = 0.3. "
-            + "clol_delay_manager_B: written to FFFF7A18 (enrichment delay step) on first condition path.");
-        count += labelComment(0x000CC248, "OL_DelayB_EnrichTarget_B",
-            "[TRACED] OL delay manager B enrichment target B = 0.0. "
-            + "clol_delay_manager_B: written to FFFF7A18 on second condition path.");
-        count += labelComment(0x000CBC6A, "OL_DelayB_Counter_Max",
-            "[TRACED] OL delay manager B integration counter maximum (word) = 188. "
-            + "clol_delay_manager_B (0x36CB2): word@FFFF7A1C clamped to this max value.");
-        count += labelComment(0x000CBC6E, "OL_DelayB_SpeedGate",
-            "[TRACED] OL delay manager B speed gate threshold (word) = 624. "
-            + "clol_delay_manager_B (0x36CD6): word@FFFF67EC vs 624 to gate enrichment ramp.");
-        count += labelComment(0x000CC254, "OL_DelayB_RateLimit_A",
-            "[TRACED] OL delay manager B rate limit A = 0.3. "
-            + "clol_delay_manager_B (0x36D5A): rate-limits FFFF7A1C-4 via float_max (0xBE960).");
-        count += labelComment(0x000CC258, "OL_DelayB_RateLimit_B",
-            "[TRACED] OL delay manager B rate limit B = 0.15. "
-            + "clol_delay_manager_B (0x36CE6): FFFF7A1C step-rate via float_min (0xBE970).");
 
         // Path B (FFFF7452) readiness thresholds — all identical stock vs modified
-        count += labelComment(0x000CBBEF, "CL_Phase1_Counter_Threshold",
-            "[TRACED] Phase 1 master counter threshold (byte). FFFF7986 must reach this value "
-            + "before clol_transition_core takes a state snapshot. Controls snapshot rate.");
-        count += labelComment(0x000CBBD6, "CL_Readiness_Delay_Threshold",
-            "[TRACED] CL readiness delay counter threshold (byte) = 4. Both FFFF745B and FFFF745C "
-            + "must reach this value before cl_master_readiness_eval allows CL mode.");
-        count += labelComment(0x000CBE64, "CL_RPM_Sanity_Min",
-            "[TRACED] CL readiness RPM sanity minimum (float) = -15.0. FFFF6350 must be >= this "
-            + "(always true in practice). cl_master_readiness_eval speed check precondition.");
-        count += labelComment(0x000CBE68, "CL_RPMDelta_Hyst_ON",
-            "[TRACED] CL readiness RPM delta hysteresis ON threshold (float) = 570.0. "
-            + "FFFF7458 set=1 if (FFFF6898-FFFF620C) <= 570, i.e. baro minus MAP = manifold vacuum "
-            + "(FFFF6898 corrected to ATMOSPHERIC PRESSURE 2026-07-26).");
-        count += labelComment(0x000CBE6C, "CL_RPMDelta_Hyst_OFF",
-            "[TRACED] CL readiness RPM delta hysteresis OFF threshold (float) = 580.0. "
-            + "FFFF7458 cleared=0 if delta > 580.");
-        count += labelComment(0x000CBE70, "CL_RPM_Hyst_ON",
-            "[TRACED] CL readiness RPM hysteresis ON threshold (float) = 1000.0 RPM. "
-            + "FFFF745D set=1 if rpm_current (FFFF6624) <= 1000.");
-        count += labelComment(0x000CBE74, "CL_RPM_Hyst_OFF",
-            "[TRACED] CL readiness RPM hysteresis OFF threshold (float) = 1100.0 RPM. "
-            + "FFFF745D cleared=0 if rpm_current (FFFF6624) > 1100.");
-        count += labelComment(0x000CBE78, "CL_AFRDeviation_Max",
-            "[TRACED] CL readiness AFR deviation upper bound (float) = 0.11. "
-            + "FFFF7BA8 must be < 0.11 for cl_master_readiness. "
-            + "NEVER blocking: afr_deviation_calc clamps FFFF7BA8 to max 0.03.");
-        count += labelComment(0x000CBEA0, "CL_SpeedTable_Hyst_Offset",
-            "[TRACED] CL readiness speed table hysteresis offset (float) = 20.0. "
-            + "Subtracted from speed table result to compute FFFF745E OFF threshold.");
-        count += labelComment(0x000CBEA4, "CL_AFC_Min",
-            "[TRACED] CL readiness AFC output minimum (float) = -1.0. "
-            + "FFFF77C8 must be > -1.0 for speed condition to pass.");
-        count += labelComment(0x000CBE8C, "CL_Coolant_Low_OFF",
-            "[TRACED] Coolant CL readiness low flag OFF threshold (float) = 0.5.");
-        count += labelComment(0x000CBE90, "CL_Coolant_Low_ON",
-            "[TRACED] Coolant CL readiness low flag ON threshold (float) = 0.5.");
-        count += labelComment(0x000CBE94, "CL_Coolant_High_ON",
-            "[TRACED] Coolant CL readiness high flag ON threshold (float) = 5.0.");
-        count += labelComment(0x000CBE98, "CL_Coolant_High_OFF",
-            "[TRACED] Coolant CL readiness high flag OFF threshold (float) = 5.0.");
-        count += labelComment(0x000CC3E8, "AFR_Deviation_Clamp_Max",
-            "[TRACED] Item 83: float 0.03, the upper clamp applied at 0x039656. No address= entry in the XML. "
-            +             "AFR deviation clamp maximum (float) = 0.03. Used by afr_deviation_clamp (0x3961C) "
-            + "to limit FFFF7BA8. Since 0.03 < CL_AFRDeviation_Max (0.11), condition 4 in "
-            + "cl_master_readiness_eval is NEVER the blocking factor for CL→OL transitions.");
         count += label(0x000CE640, "CLOL_CounterStep_MAF");
         count += labelComment(0x000D14D0, "CL_FuelTarget_CompA_Load",
             "[TRACED] CL Fueling Target Comp A (Load). 3D table, AFR additive adj. Typical -0.01 to -0.61.");
@@ -789,12 +616,6 @@ public class ImportAE5L600L extends GhidraScript {
             +             "AFC I-component descriptor (2D: engine load x MAF). Used by afc_pi_output integral chain.");
 
         // AFC Alpha Blend Thresholds (UNDOCUMENTED — found via afc_pi_output decompilation)
-        count += labelComment(0x000CBFF4, "AFC_AlphaActivation",
-            "[TRACED] Alpha blend activation threshold. When exceeded, alpha=1.0 (full P weight). Float.");
-        count += labelComment(0x000CBFF8, "AFC_AlphaStepUp",
-            "[TRACED] Alpha blend step-up value. Added to alpha per cycle when condition met. Float.");
-        count += labelComment(0x000CBFFC, "AFC_AlphaStepDown",
-            "[TRACED] Alpha blend step-down value. Subtracted from alpha per cycle (default decay). Float.");
 
         // AF 3 Correction (rear O2 - disabled)
         count += labelComment(0x00035FFC, "AF3_CorrectionLimits",
@@ -1470,9 +1291,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "Input: ADDR15 raw (FFFF4042). Output: FFFF40B4 (float, g/s).");
 
         // MAF scaling — baro constants
-        count += labelComment(0x000D8ADCL, "cal_baro_offset",
-            "[TRACED] Barometric pressure offset (float, -414.0). "
-            + "Used in baro calc at 0xA5C8.");
 
         // MAF scaling — RAM variables
 
@@ -1487,12 +1305,6 @@ public class ImportAE5L600L extends GhidraScript {
         // Torque management — RAM
 
         // Torque management — calibration
-        count += labelComment(0x000CC570L, "cal_torque_min_app",
-            "[TRACED] Min APP for torque request enable (float, 0.46).");
-        count += labelComment(0x000CC574L, "cal_torque_maf_upper",
-            "[TRACED] MAF upper gate for torque request (float, 1000.0 g/s).");
-        count += labelComment(0x000CC578L, "cal_torque_maf_max",
-            "[TRACED] MAF absolute maximum for torque request (float, 2000.0 g/s).");
 
         // Torque management — descriptor pointers
         count += labelComment(0x000AF2E0L, "desc_ReqTorque_Sport",
@@ -2735,20 +2547,6 @@ public class ImportAE5L600L extends GhidraScript {
         // -- InternalIO Ports (injection/ignition driver) --
 
         // -- Calibration --
-        count += labelComment(0x000CBF4C, "fuel_corr_offset",
-            "[TRACED] Fuel correction additive offset (float). Added in aggregator.");
-        count += labelComment(0x000CBF3C, "fuel_clamp_low",
-            "[TRACED] Fuel correction lower clamp bound (float).");
-        count += labelComment(0x000D2D38, "ign_engload_thresh_high",
-            "[TRACED] Task48 engine load hysteresis high threshold (float).");
-        count += labelComment(0x000D2D3C, "ign_engload_thresh_low",
-            "[TRACED] Task48 engine load hysteresis low threshold (float).");
-        count += labelComment(0x000D2D40, "ign_rpm_thresh_high",
-            "[TRACED] Task48 RPM hysteresis high threshold (float).");
-        count += labelComment(0x000D2D44, "ign_rpm_thresh_low",
-            "[TRACED] Task48 RPM hysteresis low threshold (float).");
-        count += labelComment(0x000D2D48, "ign_timing_scaler",
-            "[TRACED] Final ignition timing scaler (float). Multiplied with timing map output in task48.");
 
         // -- Ignition Timing Map Descriptors (per-mode) --
 
@@ -2776,10 +2574,6 @@ public class ImportAE5L600L extends GhidraScript {
         // -- Injection State RAM --
 
         // -- Calibration for ATU --
-        count += labelComment(0x000C008C, "atu_interp_cal_table",
-            "[TRACED] ATU interpolation calibration (float array). Used by ISR[2] FMAC computation.");
-        count += labelComment(0x000C0094, "atu_capture_threshold_cal",
-            "[TRACED] ATU capture threshold calibration (byte). Compared against counter in ISR[2].");
 
         // =====================================================================
         // AVCS (VARIABLE CAM TIMING) — CODE FUNCTIONS
@@ -2834,10 +2628,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] VVT Error feedback table 4 descriptor (9x9, zeroed in stock).");
 
         // ── AVCS Calibration ──
-        count += labelComment(0x000CBEC0, "cal_avcs_enable_rpm_lower",
-            "[TRACED] AVCS RPM lower threshold to disable (float, 500.0 RPM).");
-        count += labelComment(0x000CBEC4, "cal_avcs_enable_rpm_upper",
-            "[TRACED] AVCS RPM upper threshold to enable (float, 550.0 RPM).");
 
         // ── AVCS Table Data ──
         count += labelComment(0x000DA96C, "data_intake_cam_cruise",
@@ -2868,38 +2658,10 @@ public class ImportAE5L600L extends GhidraScript {
         // ── DTC Diagnostic RAM Regions ──
 
         // ── DTC Calibration ──
-        count += labelComment(0x000D9A3C, "cal_readiness_rpm_thresh",
-            "[TRACED] Diagnostic readiness RPM threshold (float, 0).");
-        count += labelComment(0x000D9A40, "cal_readiness_load_thresh",
-            "[TRACED] Diagnostic readiness load threshold (float, 4.0).");
-        count += labelComment(0x000D9A44, "cal_readiness_load_upper",
-            "[TRACED] Diagnostic readiness load upper limit (float, 1000.0).");
-        count += labelComment(0x000D9A48, "cal_readiness_timing_thresh",
-            "[TRACED] Diagnostic readiness timing threshold (float, 65535.0 = disabled).");
-        count += labelComment(0x000D9A4C, "cal_readiness_default",
-            "[TRACED] Diagnostic readiness default value (float, 1.0).");
-        count += labelComment(0x000D9A58, "cal_readiness_minimum",
-            "[TRACED] Diagnostic readiness minimum (float, 0.05).");
-        count += labelComment(0x000D8B14, "cal_maf_diag_iat_thresh",
-            "[TRACED] MAF diagnostic IAT threshold.");
-        count += labelComment(0x000D8B18, "cal_maf_diag_load_thresh",
-            "[TRACED] MAF diagnostic load threshold.");
-        count += labelComment(0x000D8A40, "cal_maf_diag_maturation_thresh",
-            "[TRACED] MAF diagnostic maturation counter threshold.");
         count += labelComment(0x0000F754, "hw_port_maf_status",
             "[TRACED] Port status register. Bits 0x20/0x40 = MAF fault lines.");
 
         // ── MPS Diagnostic Calibration ──
-        count += labelComment(0x000D8AB8, "cal_mps_min_run_time",
-            "[TRACED] MPS diagnostic minimum engine run time (u16).");
-        count += labelComment(0x000D8A51, "cal_mps_counter_gate",
-            "[TRACED] MPS maturation counter initial gate threshold (u8).");
-        count += labelComment(0x000D8A52, "cal_mps_confirm_thresh",
-            "[TRACED] MPS maturation confirm threshold (u8).");
-        count += labelComment(0x000D8A53, "cal_mps_increment_step",
-            "[TRACED] MPS maturation increment step size (u8).");
-        count += labelComment(0x000D8A54, "cal_mps_decay_thresh",
-            "[TRACED] MPS maturation decay/subtraction threshold (u8).");
         count += labelComment(0x000982A4, "mps_param_block_A",
             "[TRACED] MPS channel A parameter block (40 bytes, 10 pointers).");
         count += labelComment(0x000982CC, "mps_param_block_B",
@@ -2910,26 +2672,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] EVAP ECT-based lower pressure threshold table descriptor.");
         count += labelComment(0x000ACF78, "desc_evap_ect_upper",
             "[TRACED] EVAP ECT-based upper pressure threshold table descriptor.");
-        count += labelComment(0x000C48DC, "cal_evap_min_run_time",
-            "[TRACED] EVAP diagnostic min engine run time (u16).");
-        count += labelComment(0x000C50DC, "cal_evap_min_rpm",
-            "[TRACED] EVAP diagnostic min RPM (float).");
-        count += labelComment(0x000C50E0, "cal_evap_min_manifold_press",
-            "[TRACED] EVAP diagnostic min manifold pressure (float).");
-        count += labelComment(0x000C50E4, "cal_evap_min_iat",
-            "[TRACED] EVAP diagnostic min IAT-related threshold (float).");
-        count += labelComment(0x000C50E8, "cal_evap_min_purge_flow",
-            "[TRACED] EVAP diagnostic min purge flow rate (float).");
 
         // ── Readiness Additional Calibration ──
-        count += labelComment(0x000D9A50, "cal_readiness_low",
-            "[TRACED] Diagnostic readiness low value (float, 0.125). Set when manifold_pressure high.");
-        count += labelComment(0x000D9A54, "cal_readiness_fallback",
-            "[TRACED] Diagnostic readiness fallback (float, 1.0). All conditions passed.");
-        count += labelComment(0x000D9A5C, "cal_readiness_warmup_incomplete",
-            "[TRACED] Diagnostic readiness warmup incomplete (float, 0.005).");
-        count += labelComment(0x000D9A60, "cal_readiness_override",
-            "[TRACED] Diagnostic readiness override (float, 1.0). Timing correction exceeded.");
         count += labelComment(0x000AF5CC, "desc_readiness_vss_table",
             "[TRACED] Vehicle speed readiness 1D table descriptor. Used when engine_run_time < threshold.");
 
@@ -2947,48 +2691,6 @@ public class ImportAE5L600L extends GhidraScript {
         // ── Ignition Timing Workspace RAM ──
 
         // ── Ignition Timing Calibration Scalars ──
-        count += labelComment(0x000D2ADC, "cal_t30_rpm_mult_min",
-            "[TRACED] Task30 minimum RPM multiplier (float, 4.0).");
-        count += labelComment(0x000D2AE0, "cal_t30_advance_limit",
-            "[TRACED] Task30 advance limit (float, 20.0 degrees).");
-        count += labelComment(0x000D2AE4, "cal_t30_deadband",
-            "[TRACED] Task30 deadband threshold (float, 0.07).");
-        count += labelComment(0x000D2AF0, "cal_t30_warmup_rpm",
-            "[TRACED] Task30 warmup RPM threshold (float, 600.0).");
-        count += labelComment(0x000D2AF4, "cal_t30_temp_thresh",
-            "[TRACED] Task30 temperature threshold (float, 69.65 deg C).");
-        count += labelComment(0x000D2BF0, "cal_percond_scale",
-            "[TRACED] Per-condition timing correction scale (float, 4.0).");
-        count += labelComment(0x000D2BF4, "cal_percond_blend",
-            "[TRACED] Per-condition timing blend factor (float, 0.7).");
-        count += labelComment(0x000D2BF8, "cal_percond_step",
-            "[TRACED] Per-condition timing step size (float, 0.02).");
-        count += labelComment(0x000D2C08, "cal_percond_max_retard",
-            "[TRACED] Per-condition maximum retard (float, -20.0 degrees).");
-        count += labelComment(0x000D2CB0, "cal_dwell_idle_rpm",
-            "[TRACED] Dwell idle RPM reference (float, 850.0).");
-        count += labelComment(0x000D2CB4, "cal_dwell_min_rpm",
-            "[TRACED] Dwell minimum RPM (float, 300.0).");
-        count += labelComment(0x000D2CB8, "cal_dwell_angle",
-            "[TRACED] Dwell angle (float, 75.0 degrees).");
-        count += labelComment(0x000D2CBC, "cal_maf_corr_scale",
-            "[TRACED] MAF correction scale factor (float, 0.75).");
-        count += labelComment(0x000D2CC8, "cal_t41_min_timing",
-            "[TRACED] Task41 minimum timing / retard limit (float, -4.5 degrees).");
-        count += labelComment(0x000D2CCC, "cal_t41_max_timing",
-            "[TRACED] Task41 maximum timing / advance limit (float, 4.0 degrees).");
-        count += labelComment(0x000D2CD4, "cal_iam_min_inc",
-            "[TRACED] IAM minimum increment (float, 0.01).");
-        count += labelComment(0x000D2CD8, "cal_iam_max_comp",
-            "[TRACED] Maximum IAM compensation (float, 3.0 degrees).");
-        count += labelComment(0x000D2CE0, "cal_iam_step_up",
-            "[TRACED] IAM compensation step up (float, 0.1).");
-        count += labelComment(0x000D2CE4, "cal_iam_step_down",
-            "[TRACED] IAM compensation step down (float, 0.1).");
-        count += labelComment(0x000D2D98, "cal_percyl_rpm_gate",
-            "[TRACED] Per-cylinder corrections RPM gate (float, 7000.0).");
-        count += labelComment(0x000D2F3C, "cal_knock_learn_rate",
-            "[TRACED] Knock retard learning rate (float, 0.02, ~2%/cycle).");
 
         // ── Ignition Timing Descriptors ──
         count += labelComment(0x000ADAFC, "desc_base_advance_A",
@@ -3177,18 +2879,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] ECT warmup 1D descriptor (R6!=0, R5!=1). i16x16.");
 
         // ── Fueling Calibration Constants ──
-        count += labelComment(0x000CC354, "cal_wot_load_threshold",
-            "[TRACED] WOT load threshold (float, 118.0 g/rev).");
-        count += labelComment(0x000CC358, "cal_wot_load_hysteresis",
-            "[TRACED] WOT load hysteresis (float, 119.0 g/rev).");
-        count += labelComment(0x000CC05C, "cal_afl_step_size",
-            "[TRACED] AFL step size (float, 0.001).");
-        count += labelComment(0x000CC3B0, "cal_ltft_step_size",
-            "[TRACED] LTFT step size (float, 0.001).");
-        count += labelComment(0x000CC3C4, "cal_ltft_rpm_threshold",
-            "[TRACED] LTFT RPM threshold (float, 3600).");
-        count += labelComment(0x000CBF40, "cal_default_fuel_mult",
-            "[TRACED] Default fuel multiplier calibration (float, 1.05).");
 
         // ── Injector Latency Table Data ──
         count += labelComment(0x000D104CL, "inj_latency_vbatt_axis",
@@ -4567,21 +4257,9 @@ public class ImportAE5L600L extends GhidraScript {
         // =====================================================================
 
         // -- item 74: task37 one-shot timing retard ---------------------------
-        count += labelComment(0x000D2C0C, "cal_task37_rpm_gate_INERT",
-            "[TRACED] Compared as rpm_current < this. Value is 0.0, so the gate can NEVER "
-            + "fire. No XML definition. corrections.md item 74.");
-        count += labelComment(0x000D2980, "cal_task37_counter_B_reload",
-            "[TRACED] Reload for FFFF8033 = 1: the retard applies for exactly ONE call.");
         count += label(0x000D2981, "cal_task37_counter_A_reload");
-        count += labelComment(0x000D2982, "cal_task37_byte_gate",
-            "[TRACED] = 4. Compared against byte [FFFF5E94] when the engine is not running.");
 
         // -- item 72: func_37B74 fuel multiplier is dead ----------------------
-        count += labelComment(0x000CC32C, "cal_afl_ramp_up_rate_ZERO",
-            "[TRACED] AFL ramp-up rate = 0.0, so min(x+0,1) is a no-op and FFFF7AC0 is a "
-            + "STEP (1.0 or 0.0), not a ramp. No XML definition.");
-        count += labelComment(0x000CC330, "cal_afl_ramp_down_rate_ZERO",
-            "[TRACED] AFL ramp-down rate = 0.0. Same effect on the max(x-0,0) arm.");
         count += labelComment(0x000D0740, "cal_afl_2d_correction_NEUTRAL",
             "[TRACED] Data for desc 0xAD71C, 16x2 uint8. All 32 cells raw 0x80 = 0.0 after "
             + "scale 0.00390625 / bias -0.5. Neutral-filled, NOT empty. This is why "
@@ -4599,8 +4277,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "The function starts at 0x0BF604, not here. corrections.md item 78.");
 
         // -- item 79: the tier ladder is decel-fuelcut dwell; 8024 is inert ---
-        count += labelComment(0x000D2C28L, "cal_task37_stage3_mode3_ZERO",
-            "[TRACED] = 0.0. Stage 3 mode 3 writes this to gbr_kflk_8024 directly.");
 
         // -- item 80: five open-hole-1 adjudications --------------------------
         count += label(0x000D6280L, "cal_clamp_ceiling_1000");
@@ -19970,12 +19646,52 @@ public class ImportAE5L600L extends GhidraScript {
             + "(corrections item 397).");
         count += labelComment(0x000BF808L, "overlay_page_bit",
             "[DECODED] 1 << r4. (item 397) Trace: code_memory_leftovers_trace.txt (corrections item 397).");
+        count += labelComment(0x000C008CL, "pedal_volts_offset",
+            "[TRACED] f32 0; a cell = (it + 7.62939e-05 * ([8DA0] * [4120])) or (? + 7.62939e-05 * ?); read "
+            + "by 0x005840 pedal_adc_spike_filter. (item 430) Trace: calibration_names_trace.txt (corrections "
+            + "item 430).");
+        count += labelComment(0x000C0094L, "pedal_spike_repeat_limit",
+            "[TRACED] u8 3; ? >= it; read by 0x005840 pedal_adc_spike_filter. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000C303AL, "option_byte_61F4_rom",
             "[TRACED] u8 0: option bits copied to [61F4], all off. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
+        count += labelComment(0x000C48DCL, "front_stuck_test_min_run_passes",
+            "[TRACED] u16 7500; [67EC] >= it; read by 0x06665E front_stuck_conditions. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000C50DCL, "front_stuck_test_coolant_min",
+            "[TRACED] f32 70; it > [6350]; read by 0x06665E front_stuck_conditions. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000C50E0L, "front_stuck_test_speed_min",
+            "[TRACED] f32 20; it > [65FC]; read by 0x06665E front_stuck_conditions. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000C50E4L, "front_stuck_test_airflow_min",
+            "[TRACED] f32 6; it > [63C4]; read by 0x06665E front_stuck_conditions. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000C50E8L, "front_stuck_test_load_change",
+            "[TRACED] f32 0.02; it > |[63FC] - 0|; read by 0x06665E front_stuck_conditions. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000C7360L, "rear_test_flow_axis",
             "[TRACED] 8 x f32 fuel flow axis of table 0x0AB9F4, ms x rpm / 60. Scale at an injector swap. "
             + "(item 416) Trace: injector_swap_sweep_trace.txt (corrections item 416).");
+        count += labelComment(0x000CBBD6L, "closed_loop_wait_passes_745B",
+            "[TRACED] u8 4; [745B] >= it; read by 0x03161E closed_loop_permission_writer. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBBEFL, "learn_7904_wait_count",
+            "[TRACED] u8 1; [6A44] >= it; read by 0x0267D8 purge_control_32ms. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBC66L, "drive_off_enrich_run_passes",
+            "[TRACED] u16 0; [67EC] >= it; read by 0x036AB2 drive_off_enrich_trigger_7A0C. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBC68L, "drive_off_enrich_hold_passes",
+            "[TRACED] u16 56; [7A0E] >= it; read by 0x036AB2 drive_off_enrich_trigger_7A0C. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBC6AL, "post_start_enrich_passes",
+            "[TRACED] u16 188; ([7A1C] + 1) >= it; read by 0x036C48 post_start_7A14_count_and_limit. (item "
+            + "430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBC6EL, "post_start_enrich_run_passes",
+            "[TRACED] u16 624; [67EC] >= it; read by 0x036C48 post_start_7A14_count_and_limit. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000CBE00L, "limit_cold_start_sum",
             "[TRACED] f32 0.65, limit of [73A4] + [7BE4] in the fuel sum. (item 424) Trace: "
             + "undefined_numbers_fuel_trace.txt (corrections item 424).");
@@ -19985,12 +19701,80 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000CBE08L, "shortest_pulse_us",
             "[TRACED] f32 300: shortest injector pulse without dead time. Scale at an injector swap. (item "
             + "414) Trace: names_start_trace.txt (corrections item 414).");
+        count += labelComment(0x000CBE64L, "closed_loop_coolant_min",
+            "[TRACED] f32 -15; it > [6350]; read by 0x03161E closed_loop_permission_writer. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBE68L, "closed_loop_vacuum_limit_A",
+            "[TRACED] f32 570; ([6898] - [620C]) > it; read by 0x03161E closed_loop_permission_writer. (item "
+            + "430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBE6CL, "closed_loop_vacuum_limit_B",
+            "[TRACED] f32 580; ([6898] - [620C]) > it; read by 0x03161E closed_loop_permission_writer. (item "
+            + "430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBE70L, "closed_loop_rpm_limit_A",
+            "[TRACED] f32 1000; [6624] > it; read by 0x03161E closed_loop_permission_writer. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBE74L, "closed_loop_rpm_limit_B",
+            "[TRACED] f32 1100; [6624] > it; read by 0x03161E closed_loop_permission_writer. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBE78L, "closed_loop_7BA8_max",
+            "[TRACED] f32 0.11; it > [7BA8]; read by 0x03161E closed_loop_permission_writer. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBE8CL, "closed_loop_77C0_low_off",
+            "[TRACED] f32 0.5; it > [77C0]; read by 0x03161E closed_loop_permission_writer. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBE90L, "closed_loop_77C0_low_on",
+            "[TRACED] f32 0.5; it > [77C0]; read by 0x03161E closed_loop_permission_writer. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBE94L, "closed_loop_77C0_high_on",
+            "[TRACED] f32 5; it > [77C0]; read by 0x03161E closed_loop_permission_writer. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBE98L, "closed_loop_77C0_high_off",
+            "[TRACED] f32 5; it > [77C0]; read by 0x03161E closed_loop_permission_writer. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBEA0L, "closed_loop_pressure_hysteresis",
+            "[TRACED] f32 20; (table 0AD458 - it) > [620C]; read by 0x03161E closed_loop_permission_writer. "
+            + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBEA4L, "closed_loop_target_77C8_min",
+            "[TRACED] f32 -1; [77C8] > it; read by 0x03161E closed_loop_permission_writer. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBEC0L, "afc_model_front_o2_ohms_low",
+            "[TRACED] f32 500; compared with the front O2 sensor resistance [40C8] in ohms; read by 0x031DB4 "
+            + "afc_model_operating_point. (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBEC4L, "afc_model_front_o2_ohms_high",
+            "[TRACED] f32 550; compared with the front O2 sensor resistance [40C8] in ohms; read by 0x031DB4 "
+            + "afc_model_operating_point. (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBF3CL, "cl_target_lambda_min",
+            "[TRACED] f32 0.85; [77BC] = limit(limit(..., it to [7BDC]), 0.75 to 1.25); read by 0x033460 "
+            + "cl_lambda_target_and_reference. (item 430) Trace: calibration_names_trace.txt (corrections item "
+            + "430).");
+        count += labelComment(0x000CBF40L, "cl_target_lambda_max_start",
+            "[TRACED] f32 1.05; [7BDC] = it; read by 0x0399EE cl_target_max_start. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBF4CL, "cl_target_lambda_offset",
+            "[TRACED] f32 0; [77BC] = limit(limit(..., 0.85 to [7BDC]), 0.75 to 1.25); read by 0x033460 "
+            + "cl_lambda_target_and_reference. (item 430) Trace: calibration_names_trace.txt (corrections item "
+            + "430).");
+        count += labelComment(0x000CBFF4L, "special_exit_speed_limit",
+            "[TRACED] f32 4; it > [65FC]; read by 0x0340A0 special_exit_blend_term. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBFF8L, "special_exit_blend_step_up",
+            "[TRACED] f32 10; [780C] = min(([780C] + it), 1); read by 0x0340A0 special_exit_blend_term. (item "
+            + "430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CBFFCL, "special_exit_blend_step_down",
+            "[TRACED] f32 10; [780C] = max(([780C] - it), 0); read by 0x0340A0 special_exit_blend_term. (item "
+            + "430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC020L, "afl_learn_airflow_max",
+            "[TRACED] f32 70; it > [788C]; read by 0x0345A4 afl_enable_conjunctions_78A3_7883. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000CC024L, "afl_coolant_from",
             "[TRACED] f32 75, learned fuel is updated from this coolant temperature. (item 424) Trace: "
             + "undefined_numbers_fuel_trace.txt (corrections item 424).");
         count += labelComment(0x000CC028L, "afl_coolant_to",
             "[TRACED] f32 95, and under this one. (item 424) Trace: undefined_numbers_fuel_trace.txt "
             + "(corrections item 424).");
+        count += labelComment(0x000CC05CL, "afl_learn_step",
+            "[TRACED] f32 0.001; a cell = limit((? - it), -0.25 to 0.25); read by 0x034884 afl_learning_step. "
+            + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000CC064L, "AFL_limit_min_neg_0p25",
             "[TRACED] f32 -0.25: lower limit of the learned correction (\"A/F Learning #1 Limits\"). (item 406) "
             + "Trace: two_names_trace.txt (corrections item 406).");
@@ -20003,6 +19787,30 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000CC080L, "afl_airflow_to",
             "[TRACED] f32 80 g/s, and under this one. (item 424) Trace: undefined_numbers_fuel_trace.txt "
             + "(corrections item 424).");
+        count += labelComment(0x000CC110L, "learn_7904_limit_7958_A",
+            "[TRACED] f32 25; it > [7958]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC114L, "learn_7904_limit_7958_B",
+            "[TRACED] f32 8; it > [7958]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC118L, "learn_7904_limit_7954",
+            "[TRACED] f32 70; it > [7954]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC11CL, "learn_7904_limit_change",
+            "[TRACED] f32 0.06; it > ?; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC120L, "learn_7904_limit_7960",
+            "[TRACED] f32 0.02; it > [7960]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC124L, "learn_7904_rpm_low",
+            "[TRACED] f32 1000; it > [7964]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC128L, "learn_7904_rpm_high",
+            "[TRACED] f32 3000; it > [7964]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC12CL, "learn_7904_rpm_change",
+            "[TRACED] f32 300; it > [7968]; read by 0x0358A0 ctl7904_learn_allowed_7950. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000CC16CL, "cal_Primary_Open_Loop_Fuel_Map_Switch_IAM",
             "[TRACED] Definition name: \"Primary Open Loop Fuel Map Switch (IAM)\". The name comes from the "
             + "definition file, not from code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
@@ -20014,9 +19822,123 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Definition name: \"CL to OL Transition with Delay Throttle Hysteresis\". The name comes "
             + "from the definition file, not from code. (item 406) Trace: two_names_trace.txt (corrections item "
             + "406).");
+        count += labelComment(0x000CC1B0L, "at_gear1_ol_rpm_low",
+            "[TRACED] f32 6000; rpm limit of the open loop switch in gear 1 of an automatic (0x03643A, only "
+            + "when 0x022CF4 returns 0). (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1B4L, "at_gear1_ol_rpm_high",
+            "[TRACED] f32 6100; rpm limit of the open loop switch in gear 1 of an automatic (0x03643A, only "
+            + "when 0x022CF4 returns 0). (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1B8L, "at_gear2_ol_rpm_low",
+            "[TRACED] f32 6000; rpm limit of the open loop switch in gear 2 of an automatic (0x03643A, only "
+            + "when 0x022CF4 returns 0). (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1BCL, "at_gear2_ol_rpm_high",
+            "[TRACED] f32 6100; rpm limit of the open loop switch in gear 2 of an automatic (0x03643A, only "
+            + "when 0x022CF4 returns 0). (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1C0L, "at_gear3_ol_rpm_low",
+            "[TRACED] f32 6000; rpm limit of the open loop switch in gear 3 of an automatic (0x03643A, only "
+            + "when 0x022CF4 returns 0). (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1C4L, "at_gear3_ol_rpm_high",
+            "[TRACED] f32 6100; rpm limit of the open loop switch in gear 3 of an automatic (0x03643A, only "
+            + "when 0x022CF4 returns 0). (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1C8L, "at_gear4_ol_rpm_low",
+            "[TRACED] f32 5700; rpm limit of the open loop switch in gear 4 of an automatic (0x03643A, only "
+            + "when 0x022CF4 returns 0). (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1CCL, "at_gear4_ol_rpm_high",
+            "[TRACED] f32 5800; 6100 or 3500 or 3500 or 3500 or 3500 or 3500 or 4300 or it > [6624]; read by "
+            + "0x03643A ol_delay_word_update. (item 430) Trace: calibration_names_trace.txt (corrections item "
+            + "430).");
+        count += labelComment(0x000CC1D0L, "at_gear5_ol_rpm_low",
+            "[TRACED] f32 4200; rpm limit of the open loop switch in gear 5 of an automatic (0x03643A, only "
+            + "when 0x022CF4 returns 0). (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1D4L, "at_gear5_ol_rpm_high",
+            "[TRACED] f32 4300; 6100 or 3500 or 3500 or 3500 or 3500 or 3500 or it or 5800 > [6624]; read by "
+            + "0x03643A ol_delay_word_update. (item 430) Trace: calibration_names_trace.txt (corrections item "
+            + "430).");
+        count += labelComment(0x000CC1DCL, "ol_thin_air_pressure_low",
+            "[TRACED] f32 691.9; it > [6898]; read by 0x03643A ol_delay_word_update. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1E0L, "ol_thin_air_pressure_high",
+            "[TRACED] f32 699.9; it > [6898]; read by 0x03643A ol_delay_word_update. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1E4L, "ol_plate_limit_A_low",
+            "[TRACED] f32 90; it > [62DC]; read by 0x03643A ol_delay_word_update. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1E8L, "ol_plate_limit_A_high",
+            "[TRACED] f32 91; it > [62DC]; read by 0x03643A ol_delay_word_update. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1ECL, "ol_plate_limit_B_low",
+            "[TRACED] f32 90; it > [62DC]; read by 0x03643A ol_delay_word_update. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1F0L, "ol_plate_limit_B_high",
+            "[TRACED] f32 91; it > [62DC]; read by 0x03643A ol_delay_word_update. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC1F8L, "ol_speed_limit_high",
+            "[TRACED] f32 144.928; it > [65FC]; read by 0x03643A ol_delay_word_update. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC208L, "ol_load_limit_high",
+            "[TRACED] f32 1.25; it > [63F8]; read by 0x03643A ol_delay_word_update. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000CC210L, "exhaust_temp_no_ol_wait",
             "[TRACED] f32 930, exhaust temperature estimate above which the wait before open loop is dropped. "
             + "(item 425) Trace: undefined_numbers_open_loop_trace.txt (corrections item 425).");
+        count += labelComment(0x000CC224L, "exhaust_temp_step_limit",
+            "[TRACED] f32 20; [79AC] > ([79AC] + it); read by 0x036848 exhaust_temp_estimate. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC228L, "drive_off_enrich_rpm_max",
+            "[TRACED] f32 2000; it > [6624]; read by 0x036AB2 drive_off_enrich_trigger_7A0C. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC22CL, "drive_off_enrich_speed_max",
+            "[TRACED] f32 0; it > [65FC]; read by 0x036AB2 drive_off_enrich_trigger_7A0C. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC230L, "drive_off_enrich_step_down",
+            "[TRACED] f32 0.004; [7A08] = max(([7A08] - it), 0); read by 0x036B48 drive_off_enrich_7A08. "
+            + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC234L, "post_start_coolant_limit_A",
+            "[TRACED] f32 79; it > [6350]; read by 0x036BF4 post_start_7A14_start_value. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC238L, "post_start_intake_limit_A",
+            "[TRACED] f32 0; it > [6364]; read by 0x036BF4 post_start_7A14_start_value. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC23CL, "post_start_coolant_limit_B",
+            "[TRACED] f32 70; it > [6350]; read by 0x036BF4 post_start_7A14_start_value. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC240L, "post_start_intake_limit_B",
+            "[TRACED] f32 0; it > [6364]; read by 0x036BF4 post_start_7A14_start_value. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC244L, "post_start_enrich_A",
+            "[TRACED] f32 0.3; [7A18] = it; read by 0x036BF4 post_start_7A14_start_value. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC248L, "post_start_enrich_B",
+            "[TRACED] f32 0; [7A18] = it; read by 0x036BF4 post_start_7A14_start_value. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC254L, "post_start_enrich_step_A",
+            "[TRACED] f32 0.3; [7A18] = max(([7A18] - it), 0); read by 0x036D14 post_start_7A14_step_down. "
+            + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC258L, "post_start_enrich_max",
+            "[TRACED] f32 0.15; [7A14] = min([7A18], it); read by 0x036C48 post_start_7A14_count_and_limit. "
+            + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC32CL, "injector_factor_7AC0_step_up",
+            "[TRACED] f32 0; [7AC0] = min(([7AC0] + it), 1); read by 0x037E70 injector_factor_part_7AC0. "
+            + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC330L, "injector_factor_7AC0_step_down",
+            "[TRACED] f32 0; [7AC0] = max(([7AC0] - it), 0); read by 0x037E70 injector_factor_part_7AC0. "
+            + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC354L, "idle_correction_dead_coolant_A",
+            "[TRACED] f32 118; it > [6354]; read by 0x03817C idle_correction_permission_dead. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC358L, "idle_correction_dead_coolant_B",
+            "[TRACED] f32 119; it > [6354]; read by 0x03817C idle_correction_permission_dead. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC3B0L, "idle_balance_fuel_step",
+            "[TRACED] f32 0.001; [7B54] = min(min([7B58], [7B5C]), it); read by 0x0389C4 "
+            + "idle_balance_fuel_pick. (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC3C4L, "block_7B7C_limit_3600",
+            "[TRACED] f32 3600; it > ?; read by 0x038E64 edge_seeded_hold_decay_block_7B7C. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC3E8L, "rich_target_part_max",
+            "[TRACED] f32 0.03; [7BAC] = limit(((1 / (([77DC] + [77D8]) + 1)) + -1), 0 to it); read by "
+            + "0x03961C rich_target_part_from_trims. (item 430) Trace: calibration_names_trace.txt (corrections "
+            + "item 430).");
         count += labelComment(0x000CC400L, "small_pulse_gate_us",
             "[TRACED] f32 600: base pulse under which the small-pulse factor works. Scale at an injector "
             + "swap. (item 414) Trace: names_start_trace.txt (corrections item 414).");
@@ -20026,9 +19948,24 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000CC534L, "boost_cut_release_gap",
             "[TRACED] f32 168 mmHg, the boost-limit cut lets go this far under its limit. (item 425) Trace: "
             + "undefined_numbers_open_loop_trace.txt (corrections item 425).");
+        count += labelComment(0x000CC570L, "speedo_check_load_min",
+            "[TRACED] f32 0.46; it > [63F8]; read by 0x03B810 speed_signal_suspect_7CD3. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC574L, "speedo_check_rpm_A",
+            "[TRACED] f32 1000; it > [6624]; read by 0x03B810 speed_signal_suspect_7CD3. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000CC578L, "speedo_check_rpm_B",
+            "[TRACED] f32 2000; it > [6624]; read by 0x03B810 speed_signal_suspect_7CD3. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000D106CL, "cal_Injector_Latency",
             "[TRACED] Definition name: \"Injector Latency_\". The name comes from the definition file, not from "
             + "code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000D2980L, "cut_exit_retard_calls",
+            "[TRACED] u8 1; [8033] = it; read by 0x041BE4 cut_exit_retard_8028. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2982L, "cut_exit_gearbox_byte_limit",
+            "[TRACED] u8 4; [5E94] >= it; read by 0x041BE4 cut_exit_retard_8028. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000D2A0CL, "cal_Map_Switching_Requested_Torque_Ratio_Threshold",
             "[TRACED] Definition name: \"Map Switching Requested Torque Ratio Threshold\". The name comes from "
             + "the definition file, not from code. (item 406) Trace: two_names_trace.txt (corrections item "
@@ -20054,9 +19991,26 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D2A64L, "cal_Map_Switch_Ramping_Adder_B",
             "[TRACED] Definition name: \"Map Switch Ramping Adder B\". The name comes from the definition file, "
             + "not from code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000D2ADCL, "base_timing_idle_min_speed",
+            "[TRACED] f32 8.05153; it > [65FC]; read by 0x03FCA2 closed_throttle_base_timing_7F18. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2AE0L, "closed_throttle_timing_step",
+            "[TRACED] f32 20; [7F28] = min(([7F28] + it), [7F2C]); read by 0x03FCA2 "
+            + "closed_throttle_base_timing_7F18. (item 430) Trace: calibration_names_trace.txt (corrections "
+            + "item 430).");
+        count += labelComment(0x000D2AE4L, "closed_throttle_blend_step",
+            "[TRACED] f32 0.07; [7F20] = min(table 0ADB9C, ([7F20] + it)); read by 0x03FCA2 "
+            + "closed_throttle_base_timing_7F18. (item 430) Trace: calibration_names_trace.txt (corrections "
+            + "item 430).");
         count += labelComment(0x000D2AE8L, "cal_Timing_Blend_Lookup_Input_Threshold",
             "[TRACED] Definition name: \"Timing Blend Lookup Input Threshold\". The name comes from the "
             + "definition file, not from code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000D2AF0L, "closed_throttle_rpm_limit_600",
+            "[TRACED] f32 600; it > [6624]; read by 0x03FCA2 closed_throttle_base_timing_7F18. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2AF4L, "closed_throttle_value_7F34_A",
+            "[TRACED] f32 69.65; [7F34] = it or 69.65; read by 0x03FCA2 closed_throttle_base_timing_7F18. "
+            + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000D2B08L, "cal_Timing_Blend_Correction_Threshold",
             "[TRACED] Definition name: \"Timing Blend Correction Threshold\". The name comes from the "
             + "definition file, not from code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
@@ -20069,15 +20023,95 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D2B1CL, "cal_Timing_Blend_Ratio_Ceiling",
             "[TRACED] Definition name: \"Timing Blend Ratio Ceiling\". The name comes from the definition file, "
             + "not from code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000D2BF0L, "ramp_8000_speed_min",
+            "[TRACED] f32 4; it > [65FC]; read by 0x0415B8 ramp_state_machine_8000. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2BF4L, "ramp_8000_step_up",
+            "[TRACED] f32 0.7; ([8004] + it); read by 0x0415B8 ramp_state_machine_8000. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2BF8L, "ramp_8000_step_down",
+            "[TRACED] f32 0.02; ([8004] - 0.02 or it); read by 0x0415B8 ramp_state_machine_8000. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2C08L, "cut_exit_retard_rpm_rate_limit",
+            "[TRACED] f32 -20; it > [6634]; read by 0x041BE4 cut_exit_retard_8028. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2C0CL, "cut_exit_retard_rpm_gate_zero",
+            "[TRACED] f32 0; it > [6624]; read by 0x041BE4 cut_exit_retard_8028. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2C28L, "mode_8024_value_zero",
+            "[TRACED] f32 0; [8024] = it; read by 0x041A7E mode_machine_8024. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CB0L, "idle_balance_timing_rpm_max",
+            "[TRACED] f32 850; it > [6624]; read by 0x042A78 idle_balance_timing_gate. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CB4L, "idle_balance_timing_rpm_error_max",
+            "[TRACED] f32 300; it > |[895C] - [6624]|; read by 0x042A78 idle_balance_timing_gate. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CB8L, "idle_balance_timing_coolant_min",
+            "[TRACED] f32 75; it > [6350]; read by 0x042A78 idle_balance_timing_gate. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CBCL, "idle_balance_timing_kept_share",
+            "[TRACED] f32 0.75; a cell = (? * it); read by 0x042B90 idle_balance_timing_trims. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CC8L, "idle_balance_timing_min",
+            "[TRACED] f32 -4.5; [8088] = limit([320C], it to 4); read by 0x042D54 write_8088_idle_trims. "
+            + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CCCL, "idle_balance_timing_max",
+            "[TRACED] f32 4; [8088] = limit([320C], -4.5 to it); read by 0x042D54 write_8088_idle_trims. "
+            + "(item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CD4L, "term_80B4_step_up",
+            "[TRACED] f32 0.01; ([80B4] + it); read by 0x042ED8 term_80B4_42ED8. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CD8L, "timing_comp_iat_add_max",
+            "[TRACED] f32 1; min(([8258] - [8260]), it); read by 0x042F48 write_80B8_learned_advance. (item "
+            + "430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2CE0L, "learned_advance_80B8_step",
+            "[TRACED] f32 0.1; [322C] = limit(max(([80B8] - it), 0), 0 to 3); read by 0x042F48 "
+            + "write_80B8_learned_advance. (item 430) Trace: calibration_names_trace.txt (corrections item "
+            + "430).");
+        count += labelComment(0x000D2CE4L, "learned_advance_80B8_step_B",
+            "[TRACED] f32 0.1; max(([80B8] - it), 0); read by 0x042F48 write_80B8_learned_advance. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000D2CF4L, "cal_Timing_Compensation_B_IAT_IAM_Activation",
             "[TRACED] Definition name: \"Timing Compensation B (IAT) IAM Activation\". The name comes from the "
             + "definition file, not from code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000D2D20L, "low_pulse_timing_62F8_max",
+            "[TRACED] f32 100; it > [62F8]; read by 0x04346E low_pulse_timing_count_80EC. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2D28L, "low_pulse_timing_rpm_A",
+            "[TRACED] f32 10000; it > [6624]; read by 0x04346E low_pulse_timing_count_80EC. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2D2CL, "low_pulse_timing_rpm_B",
+            "[TRACED] f32 10000; both this and 0x0D2D28 are compared with engine speed; the definition calls "
+            + "it a pulse width; read by 0x04346E low_pulse_timing_count_80EC. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2D38L, "per_gear_timing_rpm_on",
+            "[TRACED] f32 1000; it > [6624]; read by 0x0436B6. (item 430) Trace: calibration_names_trace.txt "
+            + "(corrections item 430).");
+        count += labelComment(0x000D2D3CL, "per_gear_timing_rpm_off",
+            "[TRACED] f32 1100; it > [6624]; read by 0x0436B6. (item 430) Trace: calibration_names_trace.txt "
+            + "(corrections item 430).");
+        count += labelComment(0x000D2D40L, "per_gear_timing_load_on",
+            "[TRACED] f32 0.95; it > [63F8]; read by 0x0436B6. (item 430) Trace: calibration_names_trace.txt "
+            + "(corrections item 430).");
+        count += labelComment(0x000D2D44L, "per_gear_timing_load_off",
+            "[TRACED] f32 1; it > [63F8]; read by 0x0436B6. (item 430) Trace: calibration_names_trace.txt "
+            + "(corrections item 430).");
+        count += labelComment(0x000D2D48L, "per_gear_timing_multiplier",
+            "[TRACED] f32 0; [80F0] = (it * [80F4]) or 0; read by 0x04359C write_80F0_per_gear_term. (item "
+            + "430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D2D98L, "per_cylinder_timing_rpm_max",
+            "[TRACED] f32 7000; it > [6624]; read by 0x044188 write_81DC_per_cylinder_terms. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000D2E08L, "fbkc_coolant_from",
             "[TRACED] f32 60, knock correction works from this coolant temperature. (item 426) Trace: "
             + "undefined_numbers_timing_knock_trace.txt (corrections item 426).");
         count += labelComment(0x000D2EE8L, "iam_step_to_fine",
             "[TRACED] f32 0.0625, IAM learning ends when its step is this small. (item 426) Trace: "
             + "undefined_numbers_timing_knock_trace.txt (corrections item 426).");
+        count += labelComment(0x000D2F3CL, "value_828C_smoothing",
+            "[TRACED] f32 0.02; [828C] = smooth(min(?, 0), [828C], it) or min(?, 0); read by 0x046296. (item "
+            + "430) Trace: calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000D2F40L, "flkc_advance_branch_limit",
             "[TRACED] f32 100, picks one of two branches with the same step. (item 426) Trace: "
             + "undefined_numbers_timing_knock_trace.txt (corrections item 426).");
@@ -20114,12 +20148,69 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D64CCL, "idle_target_b_coolant_min",
             "[TRACED] f32 119.0: coolant from which a start uses Idle Speed Target B. (item 417) Trace: "
             + "tables_without_effect_trace.txt (corrections item 417).");
+        count += labelComment(0x000D8A40L, "p0336_wrong_turns_limit",
+            "[TRACED] u8 10; [96A6] >= it; read by 0x06F114 crank_count_p0336. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8A51L, "cam_missing_start_count",
+            "[TRACED] u8 4; [ABF4] >= it; read by 0x0900D2 cam_missing_running_check. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8A52L, "cam_missing_count_limit",
+            "[TRACED] u8 14; ([ABE4] + 1) >= it; read by 0x090156 cam_missing_running_count. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8A53L, "cam_missing_count_step_up",
+            "[TRACED] u8 1; ([ABE4] + it) >= 14; read by 0x090156 cam_missing_running_count. (item 430) "
+            + "Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8A54L, "cam_missing_count_step_down",
+            "[TRACED] u8 1; [ABE4] >= it; read by 0x090156 cam_missing_running_count. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000D8A8AL, "map_sensor_limit_low",
             "[TRACED] u16 10774: sensor count under which P0107 counts (0.82 V). (item 418) Trace: "
             + "map_sensor_limits_trace.txt (corrections item 418).");
+        count += labelComment(0x000D8AB8L, "cam_check_min_run_passes",
+            "[TRACED] u16 25; [67EC] >= it; read by 0x0900D2 cam_missing_running_check. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000D8AD8L, "cal_Manifold_Pressure_Sensor_Scaling",
             "[TRACED] Definition name: \"Manifold Pressure Sensor Scaling_\". The name comes from the "
             + "definition file, not from code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
+        count += labelComment(0x000D8ADCL, "map_sensor_offset_mmhg",
+            "[TRACED] f32 -414; [42FC] = (it + ([4300] * 7.62939e-05 + 0) * 514.2); read by 0x00A59C "
+            + "map_filter_step. (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8B14L, "crank_check_battery_min",
+            "[TRACED] f32 8; it > [4130]; read by 0x06EFE4 crank_no_signal_p0335. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8B18L, "crank_check_rpm_max",
+            "[TRACED] f32 3000; it > [6624]; read by 0x06F0CE crank_count_allowed. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9A3CL, "rev_output_smoothing_run_passes",
+            "[TRACED] u16 250; [67EC] >= it; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9A40L, "rev_output_smoothing_speed_max",
+            "[TRACED] f32 4; it > [65FC]; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9A44L, "rev_output_smoothing_rpm_max",
+            "[TRACED] f32 1000; it > [6624]; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9A48L, "rev_output_smoothing_7FBC_max",
+            "[TRACED] f32 65535; it > [7FBC]; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9A4CL, "rev_output_smoothing_start",
+            "[TRACED] f32 1; [9080] = it; read by 0x060308 rev_output_reset. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9A50L, "rev_output_smoothing_0125",
+            "[TRACED] f32 0.125; [9080] = it; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9A54L, "rev_output_smoothing_1_A",
+            "[TRACED] f32 1; [9080] = it; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9A58L, "rev_output_smoothing_005",
+            "[TRACED] f32 0.05; [9080] = it; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9A5CL, "rev_output_smoothing_0005",
+            "[TRACED] f32 0.005; [9080] = it; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9A60L, "rev_output_smoothing_1_B",
+            "[TRACED] f32 1; [9080] = it; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
+            + "calibration_names_trace.txt (corrections item 430).");
         count += labelComment(0x000F1000L, "launch_offset_inject",
             "[DECODED] Tuned only. fr15 += [0x0F1050]=2700.0 when speed<K (byte 0xFFFF65D0==1) or !(speed>K) "
             + "(otherwise); else [0x0F1054] / [0x0F1048], both 0.0 in 20.19c. fr8=[0x0CC500]; jmp 0x03B6B2. "
@@ -20250,6 +20341,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF218CL, "coolant_at_engine_stop_2",
             "[TRACED] Second copy with other readers. (item 338) Trace: kept_positions_trace.txt (corrections "
             + "item 338).");
+        return count;
+    }
+
+    private int decodedLabels16() {
+        int count = 0;
         count += labelComment(0xFFFF2194L, "coolant_at_engine_stop_unused",
             "[TRACED] Third copy; no reader found. (item 338) Trace: kept_positions_trace.txt (corrections "
             + "item 338).");
@@ -20662,11 +20758,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3360L, "flkc_cell_flags",
             "[TRACED] u8 pairs x 35, flag byte of each learned knock cell. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
-        return count;
-    }
-
-    private int decodedLabels16() {
-        int count = 0;
         count += labelComment(0xFFFF3428L, "idle_air_cell_base",
             "[TRACED] Kept REC8 float: learned idle-air cell 2 (0x052BCE), used in every load state. Trace: "
             + "idle_air_sum_terms_trace.txt (corrections item 142).");
@@ -21175,6 +21266,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF43B4L, "pwm_driver_adc_raw_u16x4",
             "[TRACED] u16 x4, copies of ADC words [4048] [404A] [404C] [404E]. Written by 0x00C374 "
             + "(00C390..00C3A4). Trace: avcs_target_trace.txt (corrections item 125).");
+        return count;
+    }
+
+    private int decodedLabels17() {
+        int count = 0;
         count += labelComment(0xFFFF43CCL, "pwm_driver_adc_scaled_f32x4",
             "[TRACED] f32 x4 = max(ADC word [4048+2i] * [0C00C8] * 5/65536 + [0C00CC], 0). Written by "
             + "0x00C374 (00C3C8). Only other loader of the address is the orphan getter 0x00BF4A. Trace: "
@@ -21583,11 +21679,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5F91L, "rx_501_seen",
             "[TRACED] u8 1 = frame 0x501 has arrived. (item 420) Trace: network_input_cells_trace.txt "
             + "(corrections item 420).");
-        return count;
-    }
-
-    private int decodedLabels17() {
-        int count = 0;
         count += labelComment(0xFFFF5F94L, "rx_torque_down_bit",
             "[TRACED] u8: bit 0 of byte 4 of frame 0x501. (item 221) Trace: torque_request_cap_trace.txt "
             + "(corrections item 221).");
@@ -22092,6 +22183,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] First-order lag (k = [0x0C3184] = 0.5, 0x0BEA40) of [653C], or a straight copy, or 1.0; "
             + "written by 0x021A3C / 0x021D7C. No rate limit. Trace: hole9_identity_trace.txt (corrections item "
             + "108).");
+        return count;
+    }
+
+    private int decodedLabels18() {
+        int count = 0;
         count += labelComment(0xFFFF6550L, "front_lean_length_6550",
             "[TRACED] u16 passes of the current [6554] episode. Trace: closed_loop_gate_bytes_trace.txt "
             + "(corrections item 152).");
@@ -22528,11 +22624,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] byte; 0x02BB10. Set when the consecutive count of slots more than 6.00128 above their "
             + "reference exceeds 156 while enabled. Latched through [6C2D]; cleared by [B71C] != 0. Readers not "
             + "followed. Trace: timing_sum_trace.txt (corrections item 125).");
-        return count;
-    }
-
-    private int decodedLabels18() {
-        int count = 0;
         count += labelComment(0xFFFF6BEDL, "timing_monitor_done_latch",
             "[TRACED] byte; 0x02BB10. Set when either the exceed count or the non-exceed count exceeds 156. "
             + "Latched through [6C2C]. Trace: timing_sum_trace.txt (corrections item 125).");
@@ -23043,6 +23134,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF787FL, "afl_cell_index_787F",
             "[TRACED] 0..3 from [63C4] vs 0x0CC074/78/7C (0x034D52); 0 when [78A0]==1. Trace: "
             + "afl_learning_trace.txt (corrections item 114).");
+        return count;
+    }
+
+    private int decodedLabels19() {
+        int count = 0;
         count += labelComment(0xFFFF7881L, "afl_window_samples",
             "[TRACED] Sample count of the current AFL window. Incremented at 0x034A44-0x034A4E, cleared at "
             + "0x034AFE. Not reset by a change of [787F]. Trace: afl_learning_trace.txt (corrections item 114).");
@@ -23456,11 +23552,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7C74L, "resume_band_terms_7C74",
             "[TRACED] f32 100*([5BE3]==1) + 1000*([7CA2]==1); writer 03AE2C Trace: "
             + "fns_03AF88_03AB94_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels19() {
-        int count = 0;
         count += labelComment(0xFFFF7C78L, "resume_threshold_7C78",
             "[TRACED] f32 lookup(0x0AD40C,[6350]) + [895C] + [7C7C], rpm units (compared with [6624]); only "
             + "writer 03AD06 Trace: fns_03AF88_03AB94_trace.txt (corrections item 108).");
@@ -23982,6 +24073,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8108L, "knock_rpm_delta_1",
             "[UNVERIFIED] f32 |rpm change over one 64-tick sample| (0x043F78). Trace: "
             + "knock_baseline_tracking_trace.txt (corrections item 148).");
+        return count;
+    }
+
+    private int decodedLabels20() {
+        int count = 0;
         count += labelComment(0xFFFF810CL, "knock_rpm_delta_5",
             "[UNVERIFIED] f32 |rpm change over five 64-tick samples| (0x043F78). Trace: "
             + "knock_baseline_tracking_trace.txt (corrections item 148).");
@@ -24397,11 +24493,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF87E8L, "base_idle_air",
             "[TRACED] f32 follows [87EC] (+100 / -0.01 per pass) (0x050222); first term of the idle air SUM. "
             + "Trace: throttle_plate_trace.txt (corrections item 125).");
-        return count;
-    }
-
-    private int decodedLabels20() {
-        int count = 0;
         count += labelComment(0xFFFF87ECL, "base_idle_air_target",
             "[TRACED] f32 the coolant cell selected by state byte [8970], [90BE], [69E4] (0x050222); also the "
             + "GBR base of 0x050222. Trace: throttle_plate_trace.txt (corrections item 125).");
@@ -24906,6 +24997,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8F33L, "kline_running_sum",
             "[TRACED] Sum of the bytes so far. (item 311) Trace: serial_line_framing_trace.txt (corrections "
             + "item 311).");
+        return count;
+    }
+
+    private int decodedLabels21() {
+        int count = 0;
         count += labelComment(0xFFFF8F34L, "kline_state",
             "[TRACED] State of the old serial connection. (item 415) Trace: names_sched_trace.txt "
             + "(corrections item 415).");
@@ -25379,11 +25475,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "123 P0417, 124 P0416, 192 P2258; array B: 107 P2444, 191 P2257), only while byte [AD44] == 1; "
             + "else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt "
             + "(corrections item 138).");
-        return count;
-    }
-
-    private int decodedLabels21() {
-        int count = 0;
         count += labelComment(0xFFFF9721L, "dtcflag_sai_5b_9721",
             "[TRACED] byte; secondary-air (the 5 of [9713]) DTC flag, rewritten by 0x028210 every call: 1 "
             + "while a status bit of one of these DTC records is set (array A: 110 P2431, 111 P2433, 112 P2432; "
@@ -25890,6 +25981,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA296L, "p219a_purge_passes",
             "[TRACED] u16: 32 ms passes with the purge valve open. (item 343) Trace: "
             + "cylinder_mixture_gate_trace.txt (corrections item 343).");
+        return count;
+    }
+
+    private int decodedLabels22() {
+        int count = 0;
         count += labelComment(0xFFFFA298L, "p219a_switch_wait",
             "[UNVERIFIED] u16: passes left after an A/C, fan or steering switch change (31). (item 343) Trace: "
             + "cylinder_mixture_gate_trace.txt (corrections item 343).");
@@ -26291,11 +26387,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAB76L, "p2135_allowed_flag",
             "[TRACED] u8 1 = the two plate sensors may be compared. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        return count;
-    }
-
-    private int decodedLabels22() {
-        int count = 0;
         count += labelComment(0xFFFFAB7CL, "p0123_high_calls",
             "[TRACED] u16 calls with plate sensor 1 too high; [AB7E] calls in range. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");

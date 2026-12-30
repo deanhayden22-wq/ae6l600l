@@ -12073,3 +12073,16 @@ Trace: `disassembly/analysis/undefined_numbers_sensors_trace.txt`. List: `docs/c
 * **Outside pressure** is learned with the engine stopped, at wide open throttle and while coasting in gear; it stays between 570 and 770 mmHg.
 * **The undefined wastegate numbers** are neutral, 0 or 100.
 * **Limits of the list:** as item 424.
+
+---
+
+## 430. Calibration names given by this project: 109 of 135 did not say what the number does; all now carry a name taken from its use — **ANSWERS plan row 240; 2026-12-30; SINGLE READER; NAMES COMPARED WITH THE CODE THAT READS THE NUMBER**
+
+Trace: `disassembly/analysis/calibration_names_trace.txt`. Check: `scripts/trace/emu_calibration_names.py` (unit words in the new names against the compared RAM cell; definition quotes against the definition file). The comparisons themselves were run in the emulator in items 424 to 429.
+
+* **264 labels quote a definition**: each stands on the address the definition gives. That does not prove the definition name is right.
+* **176 were this project's own words.** 135 were checked, 109 were wrong or too vague. 41 were left: 39 are definition names or axes and data of defined tables, two (`0x0CFA38`, `0x0D121C`) wait for the owner since item 112.
+* **Worst cases:** `0x0CC574` "MAF upper gate for torque request, 1000 g/s" is an rpm limit; `0x0D2CB8` "dwell angle 75 degrees" is a coolant temperature; `0x0CC354` "WOT load threshold 118 g/rev" is a coolant temperature; `0x0CBEC0`/`C4` "AVCS enable rpm" is the front O2 sensor resistance (500 / 550 ohms); `0x0C50DC` "EVAP min rpm" is a coolant temperature.
+* **`0x0CC1B0`..`0x0CC1D4` "neutral state 1..5"** are the rpm limits for gears 1 to 5 of an automatic. This manual car uses `0x0CC180`..`0x0CC1A4`.
+* **Found on the way:** the definition name "Low pulse width fuel injector compensation maximum IPW" (`0x0D2D2C`) is wrong too: the code compares it with engine speed. Other single-value definition names have not been checked this way.
+* In Ghidra: run `RetireStaleLabels.java` first, then the import script.
