@@ -9471,7 +9471,7 @@ Named 9 functions and 2 cells (cluster `secondary_air_pump`). Not established: w
 * Steps to or from exactly 14.70 are a substitute value, not the mixture.
 * `0x021FE0`, `0x022292`, `0x0224DA` and `[6584]`..`[6594]` belong to the secondary-air pressure sensor `[4108]`.
 
-Named 6 functions and 3 cells (cluster `front_afr_path`). Not established: what clears byte `[5C44]` while driving.
+Named 6 functions and 3 cells (cluster `front_afr_path`). What clears byte `[5C44]`: item 248.
 
 ---
 
@@ -9591,3 +9591,18 @@ byte `0xFFFF627E`.
   always closed, a high or middle one means open.
 
 Named 4 functions and 4 cells (cluster `tumble_valve_position`). **Two parked reads:** bytes `0xFFFF647C` and `0xFFFF647D`, at idle and at full throttle.
+
+---
+
+## 248. After a start the logged AFR sits at exactly 14.70 until the sensor is hot, up to 47 s; while driving 14.70 is a real reading — **ANSWERS plan row 53; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/logged_afr_1470_trace.txt`; `scripts/trace/emu_logged_afr_1470.py` (5 checks PASS). Same in stock, 20.19c and 20.19e. Closes
+the open point of item 239.
+
+* Byte `[5C44]` = 0 (logged AFR forced to 14.70) needs battery under 9 V or over 16 V, coolant under −40 °C, or cranking.
+* A cold sensor passes no current and also reads 14.70, with no flag in the log. Files start with 5 to 8 s of it mostly; 36 and 47 s at 43 °F.
+* **Rule for logs:** drop AFR from a start until the first value other than 14.70. The log's AFR step is about 0.115, so 14.70 later is ordinary.
+* The five stretches over 2 s at 14.70 while moving agree with the wideband column.
+* `[40C8]` is the front sensor's resistance in ohms: hot at 35 or less, cold above 40. This names the axis of the tables in items 111 and 112.
+
+Named 3 functions and 3 cells (cluster `logged_afr_1470`). Nothing here needs a log. The heater control `0x012B16` was not read.

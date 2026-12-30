@@ -38,7 +38,7 @@ THE QUESTION (row 44): when is the logged AFR lagged, held or corrected, and how
      to or from 14.70 in a log are that, not the mixture.
 
 NOT ESTABLISHED
-  * What clears [5C44] while driving; when the driver takes a new zero.
+  * When the driver takes a new zero.  ([5C44] is settled by item 248: only battery under 9 or over 16 V, or cranking.)
   * The sensor's own delay comes on top and is not in the ROM.
 
 ====================================================================================================================

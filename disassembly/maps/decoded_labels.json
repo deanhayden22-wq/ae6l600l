@@ -29227,6 +29227,66 @@
    "item": 247,
    "cluster": "tumble_valve_position",
    "decoded_name": "tumble_valve_open_end_1"
+  },
+  {
+   "address": "0x012928",
+   "kind": "function",
+   "name": "front_o2_use_permit",
+   "comment": "Every 32 ms: [5C44] := 1 at battery 9..16 V, coolant over -40, not cranking; else 0 (logged AFR then reads 14.70). (item 248)",
+   "trace": "disassembly/analysis/logged_afr_1470_trace.txt",
+   "item": 248,
+   "cluster": "logged_afr_1470",
+   "decoded_name": "front_o2_use_permit"
+  },
+  {
+   "address": "0x021B64",
+   "kind": "function",
+   "name": "front_o2_hot_flags",
+   "comment": "[6558], [6552] := 1 when sensor resistance [40C8] is 35 ohms or less, 0 above 40. (item 248)",
+   "trace": "disassembly/analysis/logged_afr_1470_trace.txt",
+   "item": 248,
+   "cluster": "logged_afr_1470",
+   "decoded_name": "front_o2_hot_flags"
+  },
+  {
+   "address": "0x005004",
+   "kind": "function",
+   "name": "front_o2_resistance",
+   "comment": "[40C8] := lagged 200 x 0.4 / test volts, 17.6..760.7 ohms. (item 248)",
+   "trace": "disassembly/analysis/logged_afr_1470_trace.txt",
+   "item": 248,
+   "cluster": "logged_afr_1470",
+   "decoded_name": "front_o2_resistance"
+  },
+  {
+   "address": "0xFFFF5C44",
+   "kind": "ram",
+   "name": "front_o2_usable",
+   "comment": "Byte: 0 = front sensor not used, lambda set to 1.0 (14.70). (item 248)",
+   "trace": "disassembly/analysis/logged_afr_1470_trace.txt",
+   "item": 248,
+   "cluster": "logged_afr_1470",
+   "decoded_name": "front_o2_usable"
+  },
+  {
+   "address": "0xFFFF40C8",
+   "kind": "ram",
+   "name": "front_o2_resistance_ohms",
+   "comment": "f32 ohms: front sensor resistance; low = hot. (item 248)",
+   "trace": "disassembly/analysis/logged_afr_1470_trace.txt",
+   "item": 248,
+   "cluster": "logged_afr_1470",
+   "decoded_name": "front_o2_resistance_ohms"
+  },
+  {
+   "address": "0xFFFF6552",
+   "kind": "ram",
+   "name": "front_o2_hot",
+   "comment": "Byte: 1 = front sensor hot (35 ohms or less). (item 248)",
+   "trace": "disassembly/analysis/logged_afr_1470_trace.txt",
+   "item": 248,
+   "cluster": "logged_afr_1470",
+   "decoded_name": "front_o2_hot"
   }
  ]
 }
