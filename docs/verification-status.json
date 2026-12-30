@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 10:59",
+ "generated": "2026-12-30 11:01",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 285
+  "disassembly_corpus_files": 286
  },
  "taxonomy": [
   {
@@ -33040,7 +33040,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/kline_frames_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/kline_frames_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -84503,6 +84503,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/serial_line_framing_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86034,6 +86038,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/serial_line_framing_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86047,6 +86055,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/serial_line_framing_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86060,6 +86072,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/serial_line_framing_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86073,6 +86089,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/serial_line_framing_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86086,6 +86106,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/serial_line_framing_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86136,7 +86160,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/kline_frames_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/kline_frames_trace.txt, disassembly/analysis/serial_line_framing_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86153,7 +86177,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/kline_frames_trace.txt, disassembly/analysis/stub_tables_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/kline_frames_trace.txt, disassembly/analysis/serial_line_framing_trace.txt, disassembly/analysis/stub_tables_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86170,7 +86194,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/kline_frames_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/kline_frames_trace.txt, disassembly/analysis/serial_line_framing_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86221,7 +86245,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/kline_frames_trace.txt, disassembly/analysis/stub_tables_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/kline_frames_trace.txt, disassembly/analysis/serial_line_framing_trace.txt, disassembly/analysis/stub_tables_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86255,7 +86279,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/kline_frames_trace.txt, disassembly/analysis/stub_tables_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/kline_frames_trace.txt, disassembly/analysis/serial_line_framing_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -86282,6 +86306,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/serial_line_framing_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

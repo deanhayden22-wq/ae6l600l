@@ -10473,3 +10473,16 @@ Trace: `disassembly/analysis/throttle_idle_leftovers_trace.txt`. Emulation: `scr
 * **The others** allow tests (`0x056502`), time the key-off run-down (`0x055E5E`, `0x056762`), check kept idle values, or set start-up values. None moves the plate while driving.
 
 Named 15 functions and 7 cells (cluster `throttle_idle_leftovers`). No lever. Nothing here needs a log.
+
+---
+
+## 311. The chain `0x057A9A`..`0x05ED62` is the receiving half of the old serial scan-tool line — **ANSWERS plan row 116; COMPLETES item 283; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/serial_line_framing_trace.txt`. Emulation: `scripts/trace/emu_serial_line_framing.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x05EC76` takes one byte, `0x05ED62` collects the message and passes it on only with the right sum, ECU address (0x10) and tester address `[904E]`.
+* A receive error or a gap of more than 11 calls of `0x05EBE4` clears it. The next good message works again.
+* `0x057A9A` sends service 0x27 (request for more access) to its own handler. That handler (`0x057C1A`, `0x057D86`, `0x057DDA`..`0x057FA0`) is the lock on reprogramming and is left unread on purpose.
+* Nothing here touches engine control. The plan row's guess "start-up and key-off code" was wrong.
+
+Named 6 functions and 3 cells (cluster `serial_line_framing`). No lever. Nothing here needs a log.

@@ -36257,6 +36257,96 @@
    "item": 310,
    "cluster": "throttle_idle_leftovers",
    "decoded_name": "rundown_motor_pushing"
+  },
+  {
+   "address": "0x05ED62",
+   "kind": "function",
+   "name": "kline_byte_collect",
+   "comment": "Adds a byte to [8F3D..]; passes a complete message with the right sum and addresses to 0x05F08C. (item 311)",
+   "trace": "disassembly/analysis/serial_line_framing_trace.txt",
+   "item": 311,
+   "cluster": "serial_line_framing",
+   "decoded_name": "kline_byte_collect"
+  },
+  {
+   "address": "0x05EC76",
+   "kind": "function",
+   "name": "kline_receive_interrupt",
+   "comment": "One received byte: error check, then collect, or check the echo while sending. (item 311)",
+   "trace": "disassembly/analysis/serial_line_framing_trace.txt",
+   "item": 311,
+   "cluster": "serial_line_framing",
+   "decoded_name": "kline_receive_interrupt"
+  },
+  {
+   "address": "0x05EBE4",
+   "kind": "function",
+   "name": "kline_timeouts",
+   "comment": "Counts calls since the last byte; over 11 clears the message. Starts the third reply step. (item 311)",
+   "trace": "disassembly/analysis/serial_line_framing_trace.txt",
+   "item": 311,
+   "cluster": "serial_line_framing",
+   "decoded_name": "kline_timeouts"
+  },
+  {
+   "address": "0x05ED02",
+   "kind": "function",
+   "name": "kline_receive_reset",
+   "comment": "Clears the message state and stops sending. (item 311)",
+   "trace": "disassembly/analysis/serial_line_framing_trace.txt",
+   "item": 311,
+   "cluster": "serial_line_framing",
+   "decoded_name": "kline_receive_reset"
+  },
+  {
+   "address": "0x057B02",
+   "kind": "function",
+   "name": "kline_state_clear",
+   "comment": "The same clearing for the other callers. (item 311)",
+   "trace": "disassembly/analysis/serial_line_framing_trace.txt",
+   "item": 311,
+   "cluster": "serial_line_framing",
+   "decoded_name": "kline_state_clear"
+  },
+  {
+   "address": "0x057A9A",
+   "kind": "function",
+   "name": "kline_access_request_test",
+   "comment": "Service 0x27 to its own handler; 0 = normal route. (item 311)",
+   "trace": "disassembly/analysis/serial_line_framing_trace.txt",
+   "item": 311,
+   "cluster": "serial_line_framing",
+   "decoded_name": "kline_access_request_test"
+  },
+  {
+   "address": "0xFFFF8F32",
+   "kind": "ram",
+   "name": "kline_bytes_collected",
+   "comment": "Bytes of the message so far. (item 311)",
+   "trace": "disassembly/analysis/serial_line_framing_trace.txt",
+   "item": 311,
+   "cluster": "serial_line_framing",
+   "decoded_name": "kline_bytes_collected"
+  },
+  {
+   "address": "0xFFFF8F33",
+   "kind": "ram",
+   "name": "kline_running_sum",
+   "comment": "Sum of the bytes so far. (item 311)",
+   "trace": "disassembly/analysis/serial_line_framing_trace.txt",
+   "item": 311,
+   "cluster": "serial_line_framing",
+   "decoded_name": "kline_running_sum"
+  },
+  {
+   "address": "0xFFFF904E",
+   "kind": "ram",
+   "name": "kline_tester_address",
+   "comment": "Tester address accepted. (item 311)",
+   "trace": "disassembly/analysis/serial_line_framing_trace.txt",
+   "item": 311,
+   "cluster": "serial_line_framing",
+   "decoded_name": "kline_tester_address"
   }
  ]
 }
