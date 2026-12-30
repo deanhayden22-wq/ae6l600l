@@ -11010,3 +11010,17 @@ Trace: `disassembly/analysis/code_storing_trace.txt`. Emulation: `scripts/trace/
 * A code switched off in the enable table leaves nothing, not even a pending bit.
 
 Named 14 functions and 1 cell (cluster `code_storing`). No lever.
+
+---
+
+## 350. After a repair the lamp goes off after 3 good drives and the code after 40 warm-ups; mixture codes only count drives in conditions like the failure — **ANSWERS plan row 156; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/code_healing_trace.txt`. Emulation: `scripts/trace/emu_code_healing.py` (11 checks, all PASS). The code record table is the same in stock, 20.19c and 20.19e.
+
+* **Lamp:** off after 3 good drives. A good drive needs the tests of all stored codes to have run. If the test never runs, the lamp stays on.
+* **Code:** erased after 40 warm-ups without a failure. A warm-up starts at 49 °C or colder and reaches 71 °C, so short trips never clear it.
+* **P0171, P0172, P219A:** a good drive counts only when the test passed at an engine speed, load and temperature near those of the failure. 90 other good drives leave the lamp on. A single failure without lamp is forgotten after 1 similar or 80 other good drives.
+* **P2610** needs one of its kept fault counts at 2, not only two failing drives.
+* All ordinary codes share one counter: a second stored code that keeps failing holds the lamp for all.
+
+Named 18 functions and 4 cells (cluster `code_healing`). No lever.

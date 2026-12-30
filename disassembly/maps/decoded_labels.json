@@ -46587,6 +46587,226 @@
    "item": 349,
    "cluster": "code_storing",
    "decoded_name": "dtc_failed_state"
+  },
+  {
+   "address": "0x09FB7E",
+   "kind": "function",
+   "name": "dtc_last_drive_clear",
+   "comment": "Key-off: clears the kept failed-last bit after a good drive; fuel, misfire and P219A codes only in similar conditions or after 80 good drives. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_last_drive_clear"
+  },
+  {
+   "address": "0x0A0344",
+   "kind": "function",
+   "name": "misfire_last_drive_clear",
+   "comment": "Key-off: the same for the misfire codes, counts [3702] / [3704] at 80. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "misfire_last_drive_clear"
+  },
+  {
+   "address": "0x0A0566",
+   "kind": "function",
+   "name": "lean_rich_other_good_drives",
+   "comment": "Key-off: [36F6] := good drives without similar conditions, up to 80 (P0171 / P0172). (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "lean_rich_other_good_drives"
+  },
+  {
+   "address": "0x0A077A",
+   "kind": "function",
+   "name": "lean_rich_good_drives",
+   "comment": "Key-off: [3706] +1 up to 3, only when passed in similar conditions. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "lean_rich_good_drives"
+  },
+  {
+   "address": "0x0A0D42",
+   "kind": "function",
+   "name": "p219a_good_drives",
+   "comment": "Key-off: [370E] +1 up to 3, only when passed in similar conditions. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "p219a_good_drives"
+  },
+  {
+   "address": "0x0A0FD0",
+   "kind": "function",
+   "name": "dtc_good_drives",
+   "comment": "Key-off: [3714] +1 up to 3 when every stored code was tested and none failed. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_good_drives"
+  },
+  {
+   "address": "0x0A109E",
+   "kind": "function",
+   "name": "dtc_warm_up_count",
+   "comment": "Key-off: [3716] +1 up to 40 when nothing failed in a drive with a full warm-up. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_warm_up_count"
+  },
+  {
+   "address": "0x0A10DE",
+   "kind": "function",
+   "name": "dtc_erase_healed",
+   "comment": "Key-off: all good-drive counters at 3 and 40 warm-ups: clears every stored bit and the snapshots. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_erase_healed"
+  },
+  {
+   "address": "0x0A115E",
+   "kind": "function",
+   "name": "dtc_healed",
+   "comment": "1 = all good-drive counters at 3 and [3716] at 40. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_healed"
+  },
+  {
+   "address": "0x0A4E7A",
+   "kind": "function",
+   "name": "dtc_good_drives_restart",
+   "comment": "[3714] := 0 when a stored code fails again. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_good_drives_restart"
+  },
+  {
+   "address": "0x0A4F64",
+   "kind": "function",
+   "name": "dtc_warm_ups_restart",
+   "comment": "[3716] := 0 when any code is stored or failed. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_warm_ups_restart"
+  },
+  {
+   "address": "0x0A4F88",
+   "kind": "function",
+   "name": "dtc_any_failed_or_stored",
+   "comment": "1 = some code is stored or failed in this drive. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_any_failed_or_stored"
+  },
+  {
+   "address": "0x0A267C",
+   "kind": "function",
+   "name": "dtc_store_lean_rich",
+   "comment": "Type 3 (P0171, P0172 and the pair 27 / 28): two failing drives, good-drive counters restarted. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_store_lean_rich"
+  },
+  {
+   "address": "0x0A2F42",
+   "kind": "function",
+   "name": "dtc_store_type4",
+   "comment": "Type 4 (records 70, 77, 91, 92): the same scheme with [370A] / [370C]. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_store_type4"
+  },
+  {
+   "address": "0x0A3528",
+   "kind": "function",
+   "name": "dtc_store_p219a",
+   "comment": "Type 5 (records 158, 159): the same scheme with [370E] / [3710]. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_store_p219a"
+  },
+  {
+   "address": "0x0A3846",
+   "kind": "function",
+   "name": "dtc_store_p2610",
+   "comment": "Type 6: failed in two drives and one of seven kept fault counts at 2 or more. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_store_p2610"
+  },
+  {
+   "address": "0x0A4D60",
+   "kind": "function",
+   "name": "dtc_snapshot_clear",
+   "comment": "Clears the whole kept snapshot [3718]..[3774]. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_snapshot_clear"
+  },
+  {
+   "address": "0x0A6396",
+   "kind": "function",
+   "name": "lean_rich_conditions_forget",
+   "comment": "Clears the kept failure conditions after 80 other good drives, or once healed with nothing pending. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "lean_rich_conditions_forget"
+  },
+  {
+   "address": "0xFFFF3714",
+   "kind": "ram",
+   "name": "dtc_good_drive_count",
+   "comment": "KEPT u8 pair: good drives in a row, 3 = lamp may go off. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_good_drive_count"
+  },
+  {
+   "address": "0xFFFF3716",
+   "kind": "ram",
+   "name": "dtc_warm_up_count_kept",
+   "comment": "KEPT u8 pair: warm-ups without a failure, 40 = erase the codes. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "dtc_warm_up_count_kept"
+  },
+  {
+   "address": "0xFFFF36F6",
+   "kind": "ram",
+   "name": "lean_rich_other_good_count",
+   "comment": "KEPT u8 pair: good drives without similar conditions, 80 = forget a single failure. (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "lean_rich_other_good_count"
+  },
+  {
+   "address": "0xFFFF3706",
+   "kind": "ram",
+   "name": "lean_good_drive_count",
+   "comment": "KEPT u8 pair: similar good drives, up to 3 (fuel mixture codes). (item 350)",
+   "trace": "disassembly/analysis/code_healing_trace.txt",
+   "item": 350,
+   "cluster": "code_healing",
+   "decoded_name": "lean_good_drive_count"
   }
  ]
 }
