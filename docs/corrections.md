@@ -9416,3 +9416,17 @@ Named 14 functions and 5 cells (cluster `purge_permission`). Not established: `[
 * The in-gear air `[8A8C]` is for automatics and is 0 on this car.
 
 Named 11 functions and 3 cells (cluster `idle_load_air`). Not established: `[8E46]`, `[8E0A]` / `[8E0B]` (radiator fans likely).
+
+---
+
+## 236. The air-conditioning compressor is cut at 75 % pedal for up to 18 s, and the radiator fans start at 95 and 97 C, or 100 and 102 C in calm cruise — **ANSWERS plan row 41; CLOSES the `[5BE3]`, `[8E0A]`, `[8E0B]` points of items 212 and 235; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/ac_and_fans_trace.txt`; `scripts/trace/emu_ac_and_fans.py` (9 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **`[5BE3]`** = compressor allowed (old label "peripheral_status"). Cut by the pedal at 75 % (30 % under about 36 km/h while moving), by 5800 rpm
+  and by 112 C coolant. A pedal cut lasts 18 s with the pedal held, then the compressor returns; it ends as soon as the pedal comes back (1 s at least).
+* **Fans** `[8E0A]`, `[8E0B]`: on at 95 and 97 C, off under 91 and 94. In calm cruise (45 to 90 km/h, no A/C, under 3000 rpm, low load) 5 C later.
+  With A/C on they run from the start. Coasting over 1100 rpm with 90 C or more turns both on.
+* A coolant swing between 91 and 102 C in a log is the fan rule, not a fault.
+
+Named 12 functions and 4 cells (cluster `ac_and_fans`). Not established: that the output bits are the fan relays (strong inference); `[2270]`.

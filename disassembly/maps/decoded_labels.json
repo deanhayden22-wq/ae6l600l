@@ -28077,6 +28077,166 @@
    "item": 235,
    "cluster": "idle_load_air",
    "decoded_name": "at_rpm_slip_cell"
+  },
+  {
+   "address": "0x01200A",
+   "kind": "function",
+   "name": "ac_compressor_permission",
+   "comment": "[5BE3] := 1 with the A/C switch on and no pedal, rpm, coolant or start-up block. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "ac_compressor_permission"
+  },
+  {
+   "address": "0x012198",
+   "kind": "function",
+   "name": "ac_pedal_cut_edge",
+   "comment": "[5BE4] := 1 for one pass when the pedal rises over table 0x0AA760 (30 % to 32 km/h, 75 % from 40) at 4 km/h or more. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "ac_pedal_cut_edge"
+  },
+  {
+   "address": "0x012232",
+   "kind": "function",
+   "name": "ac_coolant_block",
+   "comment": "[5BE5] := 1 at 112 C or more, 0 under 111. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "ac_coolant_block"
+  },
+  {
+   "address": "0x01227A",
+   "kind": "function",
+   "name": "ac_rpm_block",
+   "comment": "[5BE6] := 1 at 5800 rpm or more, 0 under 5500. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "ac_rpm_block"
+  },
+  {
+   "address": "0x01229E",
+   "kind": "function",
+   "name": "ac_off_time",
+   "comment": "[5BDA] counts passes since a pedal cut; [5BD8] := 266 passes with the pedal held, 0 after. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "ac_off_time"
+  },
+  {
+   "address": "0x011F16",
+   "kind": "function",
+   "name": "ac_output",
+   "comment": "[5BE2] and output bit from [5BE3]. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "ac_output"
+  },
+  {
+   "address": "0x059080",
+   "kind": "function",
+   "name": "fan_calm_cruise",
+   "comment": "[8E0E] := 1 when all of 45-90 km/h, A/C off, under 3000 rpm, low load, cool air: fans start 5 C later. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "fan_calm_cruise"
+  },
+  {
+   "address": "0x058E28",
+   "kind": "function",
+   "name": "fan_temp_and_speed_steps",
+   "comment": "[8E12] := coolant step 0..2; [8E13] := speed step 0..3 (20, 70, 106 km/h). (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "fan_temp_and_speed_steps"
+  },
+  {
+   "address": "0x058CA4",
+   "kind": "function",
+   "name": "fan_coasting_level",
+   "comment": "[8E08] := 2 while coasting over 1100 rpm with coolant 90 C or more. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "fan_coasting_level"
+  },
+  {
+   "address": "0x058AC2",
+   "kind": "function",
+   "name": "fan_level",
+   "comment": "[8E06] := 0..2 from table 0x0640F8 (speed step, A/C, pressure switch, coolant step) or [8E08]. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "fan_level"
+  },
+  {
+   "address": "0x058F08",
+   "kind": "function",
+   "name": "fan_level_out",
+   "comment": "[8E09] := [8E06], through level 1 first. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "fan_level_out"
+  },
+  {
+   "address": "0x058FDE",
+   "kind": "function",
+   "name": "fan_outputs",
+   "comment": "[8E0A] := level 1 or 2, [8E0B] := level 2; writes two output bits. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "fan_outputs"
+  },
+  {
+   "address": "0xFFFF5BE3",
+   "kind": "ram",
+   "name": "ac_compressor_on",
+   "comment": "byte: 1 = air-conditioning compressor allowed. Not a clutch or cruise state. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "ac_compressor_on"
+  },
+  {
+   "address": "0xFFFF8E0A",
+   "kind": "ram",
+   "name": "fan_1_on",
+   "comment": "byte: radiator fan level 1 or 2 (inferred). (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "fan_1_on"
+  },
+  {
+   "address": "0xFFFF8E0B",
+   "kind": "ram",
+   "name": "fan_2_on",
+   "comment": "byte: radiator fan level 2 (inferred). (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "fan_2_on"
+  },
+  {
+   "address": "0xFFFF8E0E",
+   "kind": "ram",
+   "name": "fan_calm_cruise_flag",
+   "comment": "byte: 1 = fan temperatures raised by 5 C. (item 236)",
+   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
+   "item": 236,
+   "cluster": "ac_and_fans",
+   "decoded_name": "fan_calm_cruise_flag"
   }
  ]
 }
