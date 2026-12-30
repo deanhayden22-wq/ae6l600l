@@ -11463,3 +11463,17 @@ Trace: `disassembly/analysis/scan_tool_test_results_trace.txt` (list of all grou
 * With the test-mode connector plugged in, five groups show other results. Read with it unplugged.
 
 Named 4 functions and 6 cells (cluster `scan_tool_test_results`).
+
+---
+
+## 384. A scan tool can start the tank leak test and read its result, although the tune stores no leak codes — **ANSWERS plan row 193; ADDS to items 354 and 383; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/remaining_scan_services_trace.txt`. Emulation: `scripts/trace/emu_remaining_scan_services.py` (7 checks, all PASS; model tanks of item 354).
+
+* **OBD service 08, test 01** starts the leak test with the key on and the engine stopped, at 10.9 V or more and 4.4 to 45 °C. In the model a tight tank takes 11 minutes, a leaking one 22.
+* **No code is set.** The values appear in "Mode 06", group 3C, with their limits. Tight tank: all inside. Leak: at least one outside.
+* **Why it matters:** the tune does not store P0455 and P0456 (item 354), so the car never reports a leaking tank, cap or hose by itself.
+* **Limits:** not tried on the car; the app must offer service 08; the pump runs on the battery all that time.
+* Services B6 and B7 always refuse, AA returns fixed bytes. Nothing else among them moves a part.
+
+Named 12 functions and 5 cells (cluster `remaining_scan_services`).

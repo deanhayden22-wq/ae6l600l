@@ -53367,6 +53367,176 @@
    "item": 383,
    "cluster": "scan_tool_test_results",
    "decoded_name": "misfire_shown_cyl4"
+  },
+  {
+   "address": "0x099630",
+   "kind": "function",
+   "name": "obd_service_08",
+   "comment": "Request to run a test; only number 01 exists. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "obd_service_08"
+  },
+  {
+   "address": "0x0996BA",
+   "kind": "function",
+   "name": "obd_service_08_find",
+   "comment": "Looks the number up in the list at 0x09C9A0 and calls its starter. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "obd_service_08_find"
+  },
+  {
+   "address": "0x09973E",
+   "kind": "function",
+   "name": "obd_service_08_finish",
+   "comment": "Yes, \"conditions not right\" (22), wrong format (12) or silence. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "obd_service_08_finish"
+  },
+  {
+   "address": "0x0A9756",
+   "kind": "function",
+   "name": "scan_leak_test_ask",
+   "comment": "Starts the tank leak test if key on, engine stopped, 10.9 V, 4.4 to 45 C and under 1641 s of testing; sets [B004] and [B005]. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "scan_leak_test_ask"
+  },
+  {
+   "address": "0x0A97FA",
+   "kind": "function",
+   "name": "scan_leak_test_temp_window",
+   "comment": "[B006] := warm enough, [B007] := too warm, each with 2.5 C hysteresis. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "scan_leak_test_temp_window"
+  },
+  {
+   "address": "0x0A9846",
+   "kind": "function",
+   "name": "scan_leak_test_flag_drop",
+   "comment": "[B004] := 0 while the test is not at step 20. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "scan_leak_test_flag_drop"
+  },
+  {
+   "address": "0x0A973C",
+   "kind": "function",
+   "name": "scan_leak_test_key_on_state",
+   "comment": "Runs the two above. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "scan_leak_test_key_on_state"
+  },
+  {
+   "address": "0x09A500",
+   "kind": "function",
+   "name": "obd_service_AA",
+   "comment": "105 fixed bytes from the pointer list at 0x065EF4. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "obd_service_AA"
+  },
+  {
+   "address": "0x09A5A4",
+   "kind": "function",
+   "name": "obd_service_B6_refused",
+   "comment": "Always a refusal. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "obd_service_B6_refused"
+  },
+  {
+   "address": "0x09A5E8",
+   "kind": "function",
+   "name": "obd_service_B7_refused",
+   "comment": "Always a refusal. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "obd_service_B7_refused"
+  },
+  {
+   "address": "0x09A0C0",
+   "kind": "function",
+   "name": "obd_bus_silence_count",
+   "comment": "Counts [B2EA] for service 28. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "obd_bus_silence_count"
+  },
+  {
+   "address": "0x09A0E6",
+   "kind": "function",
+   "name": "obd_bus_silence_reset",
+   "comment": "Clears the counters unless service 28 was accepted. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "obd_bus_silence_reset"
+  },
+  {
+   "address": "0xFFFFB004",
+   "kind": "ram",
+   "name": "scan_leak_test_asked",
+   "comment": "1 = the scan tool asked for the leak test. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "scan_leak_test_asked"
+  },
+  {
+   "address": "0xFFFFB005",
+   "kind": "ram",
+   "name": "scan_leak_test_active",
+   "comment": "1 = this run was asked for by the scan tool. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "scan_leak_test_active"
+  },
+  {
+   "address": "0xFFFFB006",
+   "kind": "ram",
+   "name": "scan_leak_test_warm_enough",
+   "comment": "1 from 4.4 C, 0 again under 1.9 C. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "scan_leak_test_warm_enough"
+  },
+  {
+   "address": "0xFFFFB007",
+   "kind": "ram",
+   "name": "scan_leak_test_too_warm",
+   "comment": "1 from 45 C, 0 again under 42.5 C. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "scan_leak_test_too_warm"
+  },
+  {
+   "address": "0xFFFFB2EA",
+   "kind": "ram",
+   "name": "obd_bus_silence_steps",
+   "comment": "Timer steps for service 28. (item 384)",
+   "trace": "disassembly/analysis/remaining_scan_services_trace.txt",
+   "item": 384,
+   "cluster": "remaining_scan_services",
+   "decoded_name": "obd_bus_silence_steps"
   }
  ]
 }
