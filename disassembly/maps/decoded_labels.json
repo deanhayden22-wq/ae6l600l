@@ -27187,6 +27187,126 @@
    "item": 229,
    "cluster": "vapour_fuel_hot_enrichment",
    "decoded_name": "hot_coolant_enrichment"
+  },
+  {
+   "address": "0x02F494",
+   "kind": "function",
+   "name": "cranking_injection_counts",
+   "comment": "[72A0] := coolant step 0..15; [72D3..72D9] injection counts by it. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "cranking_injection_counts"
+  },
+  {
+   "address": "0x02F6E0",
+   "kind": "function",
+   "name": "start_kind_72A1",
+   "comment": "While cranking: 0 first start, 1 key cycled after a run, 2 stalled and cranked again. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "start_kind_72A1"
+  },
+  {
+   "address": "0x02F718",
+   "kind": "function",
+   "name": "start_history_bytes",
+   "comment": "Kept [3160] := 1 once running; kept [315E] := 1 when the key is off with the engine stopped. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "start_history_bytes"
+  },
+  {
+   "address": "0x02F768",
+   "kind": "function",
+   "name": "start_history_clear",
+   "comment": "Clears kept [3158..3160] after 63 to 1875 passes of 32 ms with the key off. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "start_history_clear"
+  },
+  {
+   "address": "0x02FC5C",
+   "kind": "function",
+   "name": "cranking_pulse_table_72FC",
+   "comment": "[72FC] := one of the six Cranking Fuel Injector Pulse Width tables, by [72A1] and [90C1]. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "cranking_pulse_table_72FC"
+  },
+  {
+   "address": "0x02FAD4",
+   "kind": "function",
+   "name": "cranking_rpm_factor_72F0",
+   "comment": "[72F0] := record by rpm and coolant. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "cranking_rpm_factor_72F0"
+  },
+  {
+   "address": "0x02FB96",
+   "kind": "function",
+   "name": "long_crank_fuel_reduction_72F4",
+   "comment": "After 38 to 116 passes of 128 ms of cranking, [72F4] falls 0.023 per pass to 0.3. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "long_crank_fuel_reduction_72F4"
+  },
+  {
+   "address": "0x02FDE0",
+   "kind": "function",
+   "name": "test_mode_cranking_addend_7300",
+   "comment": "Extra pulse in test mode; limits 65535 and amounts 0, so always 0. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "test_mode_cranking_addend_7300"
+  },
+  {
+   "address": "0xFFFF72A1",
+   "kind": "ram",
+   "name": "start_kind",
+   "comment": "u8: 0 first start, 1 key cycled after a run, 2 stalled and cranked again. Picks the cranking fuel table. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "start_kind"
+  },
+  {
+   "address": "0xFFFF72FC",
+   "kind": "ram",
+   "name": "cranking_pulse_base",
+   "comment": "f32: injector pulse from the coolant table, us. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "cranking_pulse_base"
+  },
+  {
+   "address": "0xFFFF72F4",
+   "kind": "ram",
+   "name": "long_crank_fuel_factor",
+   "comment": "f32: 1, falling to 0.3 on a long crank. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "long_crank_fuel_factor"
+  },
+  {
+   "address": "0xFFFF72EC",
+   "kind": "ram",
+   "name": "cranking_rpm_factor",
+   "comment": "f32: lagged rpm and coolant factor of the cranking pulse. (item 230)",
+   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
+   "item": 230,
+   "cluster": "cranking_fuel",
+   "decoded_name": "cranking_rpm_factor"
   }
  ]
 }

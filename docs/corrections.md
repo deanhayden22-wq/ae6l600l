@@ -9325,3 +9325,19 @@ Named 12 functions and 4 cells (cluster `throttle_fault_bytes`). Not established
 * The old names "fuel_transient_comp" (`0x037186`) and "o2_sensor2_output" (`[7A20]`) were wrong.
 
 Named 8 functions and 2 cells (cluster `vapour_fuel_hot_enrichment`). Not established: what the kept flow sum `[3194]` is for.
+
+---
+
+## 230. Cranking fuel is a plain injector time that "Injector Flow Scaling" does not touch, so an injector swap needs the six cranking tables scaled by hand — **ANSWERS plan row 35; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/cranking_fuel_trace.txt`; `scripts/trace/emu_cranking_fuel.py` (7 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **Pulse** = coolant table x MAP x accelerator x IAT x rpm factor x long-crank factor. First start at 250 rpm: 83 ms at -20 C, 24 ms at 20 C,
+  5 ms from 80 C. The flow scaling is not in the formula.
+* **Which of "Cranking Fuel Injector Pulse Width A" to "F":** A first start, B key switched off and on again within the memory time (2 s warm, 60 s at
+  40 C and below), C stalled and cranked again with the key on. D, E, F are the same three for tumble valves starting open, which this car does not use
+  (item 222). The definition text calls this condition unknown.
+* **Flooding:** after 4.9 s of turning (9.7 s at -20 C) fuel falls to 30 % over 3.9 s. Accelerator to the floor cuts it, to zero at a reading of 90.
+* **Always off:** the addend `[7300]` belongs to the test-mode connector and its amounts are 0.
+
+Named 8 functions and 4 cells (cluster `cranking_fuel`); "transient_correction_fr9" on `[72F4]` was wrong.
