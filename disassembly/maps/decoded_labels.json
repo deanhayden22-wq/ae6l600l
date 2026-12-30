@@ -38227,6 +38227,336 @@
    "item": 318,
    "cluster": "engine_off_time",
    "decoded_name": "ignition_was_on_pair"
+  },
+  {
+   "address": "0x0486EE",
+   "kind": "function",
+   "name": "startup_list_end",
+   "comment": "[8323] := 0, then ten last start-up calls. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "startup_list_end"
+  },
+  {
+   "address": "0x04AFB2",
+   "kind": "function",
+   "name": "call_023016_if_8EDC_0",
+   "comment": "While [8EDC] = 0 calls 0x023016. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "call_023016_if_8EDC_0"
+  },
+  {
+   "address": "0x04AFEA",
+   "kind": "function",
+   "name": "call_01BFEC_if_8EDC_0",
+   "comment": "While [8EDC] = 0 calls 0x01BFEC. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "call_01BFEC_if_8EDC_0"
+  },
+  {
+   "address": "0x04AFFC",
+   "kind": "function",
+   "name": "clear_codes_extra_list",
+   "comment": "While [8EDC] = 0: clears network, wake-timer and vapour results after a clear-codes request. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "clear_codes_extra_list"
+  },
+  {
+   "address": "0x04F26C",
+   "kind": "function",
+   "name": "block_844E_start_values",
+   "comment": "[844E], [854C] := 1; five words [8464..8474] := inverse of their partners. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "block_844E_start_values"
+  },
+  {
+   "address": "0x04FAC8",
+   "kind": "function",
+   "name": "cam_low_result_step",
+   "comment": "[857C] steps up to 1 or down to 0 depending on [8580]. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "cam_low_result_step"
+  },
+  {
+   "address": "0x04FC54",
+   "kind": "function",
+   "name": "request_as_pedal_percent",
+   "comment": "[85D0] := pedal % at which the map of the SI-DRIVE mode gives the request [8574] (inverse lookup). (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "request_as_pedal_percent"
+  },
+  {
+   "address": "0x052EC0",
+   "kind": "function",
+   "name": "idle_air_cells_zero",
+   "comment": "Kept idle-air values [3428], [3430], [3438] := 0, [3440] := 0. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "idle_air_cells_zero"
+  },
+  {
+   "address": "0x0535B6",
+   "kind": "function",
+   "name": "idle_block_8A9C_start",
+   "comment": "[8A9C] := 1, [8A9E] := FFFF, [8AA5] := neutral switch. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "idle_block_8A9C_start"
+  },
+  {
+   "address": "0x0556F0",
+   "kind": "function",
+   "name": "idle_air_subtract_sum",
+   "comment": "[8C24] := limit([8C28] + [8C2C] + [8C30], 0, [8C3C]). (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "idle_air_subtract_sum"
+  },
+  {
+   "address": "0x056032",
+   "kind": "function",
+   "name": "pair_3474_bad",
+   "comment": "r0 = 1 if pair [3474] is damaged. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "pair_3474_bad"
+  },
+  {
+   "address": "0x056A28",
+   "kind": "function",
+   "name": "pair_3474_check_locked",
+   "comment": "0x056032 with interrupts held. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "pair_3474_check_locked"
+  },
+  {
+   "address": "0x0582E0",
+   "kind": "function",
+   "name": "test_store_word_ok",
+   "comment": "Value word (pair) and result byte 0. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "test_store_word_ok"
+  },
+  {
+   "address": "0x05836C",
+   "kind": "function",
+   "name": "test_store_3words_ok",
+   "comment": "Three value words and result byte 0. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "test_store_3words_ok"
+  },
+  {
+   "address": "0x0583D2",
+   "kind": "function",
+   "name": "test_store_plain_ok",
+   "comment": "Plain value word and result byte 0. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "test_store_plain_ok"
+  },
+  {
+   "address": "0x058404",
+   "kind": "function",
+   "name": "test_store_2words_fail",
+   "comment": "Two value words and result byte 1. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "test_store_2words_fail"
+  },
+  {
+   "address": "0x058458",
+   "kind": "function",
+   "name": "test_store_3words_fail",
+   "comment": "Three value words and result byte 1. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "test_store_3words_fail"
+  },
+  {
+   "address": "0x05892A",
+   "kind": "function",
+   "name": "input_edges_take",
+   "comment": "[8DEC], [8DED] := edge flags of inputs 0 and 1 (read and clear). (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "input_edges_take"
+  },
+  {
+   "address": "0x058964",
+   "kind": "function",
+   "name": "driver_chip_bit0_set",
+   "comment": "Bit 0 of [414E] := 1, sent to the driver chip. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "driver_chip_bit0_set"
+  },
+  {
+   "address": "0x059348",
+   "kind": "function",
+   "name": "timer_registers_start",
+   "comment": "Start values of the timer registers from 0xF720. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "timer_registers_start"
+  },
+  {
+   "address": "0x05A928",
+   "kind": "function",
+   "name": "serial_port_start",
+   "comment": "Sets up the K-line serial port registers. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "serial_port_start"
+  },
+  {
+   "address": "0x06659C",
+   "kind": "function",
+   "name": "front_stuck_1s_group",
+   "comment": "Calls the front-sensor stuck counters outside test mode. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "front_stuck_1s_group"
+  },
+  {
+   "address": "0x067B12",
+   "kind": "function",
+   "name": "front_test_1s_group",
+   "comment": "Front-sensor test counters, then averages. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "front_test_1s_group"
+  },
+  {
+   "address": "0x06D5B0",
+   "kind": "function",
+   "name": "air_test_block_start",
+   "comment": "Air-pump test block start values from air pressure and pump state. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "air_test_block_start"
+  },
+  {
+   "address": "0x06D5D8",
+   "kind": "function",
+   "name": "air_test_block_clear",
+   "comment": "Clears the block, then the kept results. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "air_test_block_clear"
+  },
+  {
+   "address": "0x06E234",
+   "kind": "function",
+   "name": "pair_24E4_bad",
+   "comment": "r0 = 1 if pair [24E4] is damaged. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "pair_24E4_bad"
+  },
+  {
+   "address": "0x06E844",
+   "kind": "function",
+   "name": "setpair_24EC",
+   "comment": "[24EC] := r4 (pair). (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "setpair_24EC"
+  },
+  {
+   "address": "0x06FBAA",
+   "kind": "function",
+   "name": "report_p0451",
+   "comment": "Sets or clears P0451 from [96F5] / [96F6]. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "report_p0451"
+  },
+  {
+   "address": "0xFFFF5C10",
+   "kind": "ram",
+   "name": "front_heater_duty_wanted",
+   "comment": "Wanted front-sensor heater duty, %, before smoothing. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "front_heater_duty_wanted"
+  },
+  {
+   "address": "0xFFFF5C14",
+   "kind": "ram",
+   "name": "front_heater_duty_smoothed",
+   "comment": "Smoothed heater duty, %. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "front_heater_duty_smoothed"
+  },
+  {
+   "address": "0xFFFF85D0",
+   "kind": "ram",
+   "name": "request_as_pedal_mode_map",
+   "comment": "Torque request as pedal %, for message 0x601. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "request_as_pedal_mode_map"
+  },
+  {
+   "address": "0xFFFF5DD5",
+   "kind": "ram",
+   "name": "msg601_request_pedal",
+   "comment": "Byte of message 0x601: [85D0] / 0.392. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "msg601_request_pedal"
+  },
+  {
+   "address": "0xFFFF3474",
+   "kind": "ram",
+   "name": "throttle_proven_pair",
+   "comment": "1 = four throttle self-tests passed. (item 319)",
+   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
+   "item": 319,
+   "cluster": "last_leftovers_047000",
+   "decoded_name": "throttle_proven_pair"
   }
  ]
 }

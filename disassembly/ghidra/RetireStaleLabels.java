@@ -441,6 +441,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0004793CL, "isr_rcan0");
         n += drop(0x0004793CL, "ol_fuel_learning_update");
         n += drop(0x00047C40L, "task10_clol_gate_update");
+        n += drop(0x000486EEL, "clol_background_dispatch");
         n += drop(0x00048732L, "isr22_injection_pw_apply");
         n += drop(0x00048732L, "isr_rcan1");
         n += drop(0x00048732L, "ol_fuel_correction_calc");
@@ -486,7 +487,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00054F36L, "air_term_8B60");
         n += drop(0x000582ACL, "check_diag_state");
         n += drop(0x000582D2L, "check_engine_running_diag");
+        n += drop(0x000582E0L, "diag_read_pack_2val");
         n += drop(0x00058318L, "comms_pack_response");
+        n += drop(0x00058404L, "comms_pack_response_B");
         n += drop(0x00059862L, "request_byte_8E44");
         n += drop(0x00059AE2L, "request_byte_8E45");
         n += drop(0x00059C3AL, "output_8E46");
@@ -595,6 +598,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF31ACL, "ect_filtered_31AC");
         n += drop(0xFFFF3244L, "flkc_fg_R0_init");
         n += drop(0xFFFF3438L, "cal_mirror_queue_index");
+        n += drop(0xFFFF3474L, "inj_channel_enable");
         n += drop(0xFFFF366CL, "io_inj_driver_ctrl");
         n += drop(0xFFFF366CL, "timer_counter_A");
         n += drop(0xFFFF3674L, "timer_counter_C");
@@ -614,6 +618,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF4483L, "device_reg17_debounced");
         n += drop(0xFFFF4484L, "switch_word_4484");
         n += drop(0xFFFF5BE3L, "peripheral_status");
+        n += drop(0xFFFF5C10L, "gbr_io_5C10");
         n += drop(0xFFFF5C3CL, "gbr_io_5C3C");
         n += drop(0xFFFF5C98L, "peripheral_control_GBR");
         n += drop(0xFFFF5D14L, "ssm_output_workspace");
@@ -901,7 +906,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 837 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 842 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

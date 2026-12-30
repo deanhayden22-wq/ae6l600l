@@ -10446,7 +10446,7 @@ Trace: `disassembly/analysis/open_setters_trace.txt`. Emulation: `scripts/trace/
 * `0x02A7CC` was already answered by item 277.
 * **New:** `0x013108` stops the front sensor heater once per start when the pedal is stamped on in the first 195 s, 1 to 18 s after `[5C10]` jumped. Heater only.
 
-Named 5 functions and 3 cells (cluster `open_setters`). No lever. Nothing here needs a log. Not established: what `[5C10]` is.
+Named 5 functions and 3 cells (cluster `open_setters`). No lever. Nothing here needs a log. (`[5C10]` = wanted heater duty, item 319.)
 
 ---
 
@@ -10579,3 +10579,16 @@ Trace: `disassembly/analysis/engine_off_time_trace.txt`. Emulation: `scripts/tra
 * `[36B4]`: "ignition was on", cleared 0.19 s after switching off.
 
 Named 24 functions and 5 cells (cluster `engine_off_time`). Nothing here needs a log. `0x05CD7C`, `0x05CDC6` belong to the access lock and were left unread on purpose.
+
+---
+
+## 319. The last small functions of `0x047000` to `0x06FFFF`; `[5C10]` is the wanted front-sensor heater duty — **ANSWERS plan row 124; CLOSES `[5C10]` of item 308 and the writer of `[24A8]` of item 314; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/last_leftovers_047000_trace.txt`. Emulation: `scripts/trace/emu_last_leftovers_047000.py` (8 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **`[5C10]`** = wanted heater duty of the front oxygen sensor, **`[5C14]`** = smoothed. Both are written by `0x012B16` through the address table `0x063608`; a search for the address cannot see that.
+* **`[24A8]`** is written by `0x06D8A2` (defaults) and `0x06D712` (restore).
+* **`[85D0]`** (`0x04FC54`): the torque request turned back into a pedal opening. Only message 0x601 uses it.
+* **`[3474]`** = 1 after four throttle self-tests have passed.
+
+Named 33 functions and 5 cells (cluster `last_leftovers_047000`). No lever, no log needed. Left: the fuel-pump control `0x04B970`..`0x04BD92`, added to the plan as row 129.
