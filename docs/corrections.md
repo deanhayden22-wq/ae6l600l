@@ -11258,3 +11258,17 @@ Trace: `disassembly/analysis/scan_tool_codes_trace.txt`. Emulation: `scripts/tra
 * **Lost codes:** the code memory is copied at key-off. If the ECU restarts without finishing a key-off (power cut, watchdog), the copy comes back and codes set since the last key-off are gone. Read codes before disconnecting anything.
 
 Named 20 functions and 2 cells (cluster `scan_tool_codes`). No lever. Nothing here needs a log.
+
+---
+
+## 369. Of 343 undefined tables read by the fuel, ignition and knock code, 202 are flat; the other 141 now have a measured input and target cell — **ANSWERS plan row 178; PROGRESS on open-holes 7; 2026-12-30; SINGLE READER**
+
+List: **`docs/undefined-tables.md`**. Trace: `disassembly/analysis/undefined_tables_fuel_trace.txt`. Emulation: `scripts/trace/emu_undefined_tables_fuel.py` (4 checks, all PASS), tool `scripts/trace/table_probe.py`.
+
+* **How:** the real reader runs on random states where each RAM value carries its own address, so the axis cell is measured, not guessed. Changing only the table result shows which cell moves. Five tables traced by hand earlier give the same answer.
+* **Changed by the tune although undefined:** `0x0ACB54` and `0x0ACB68` (extra fuel on a load rise, `[73B4]`, item 111) and one axis point of `0x0AC5F8` (thermal model, a code only, item 95). ECUFlash may show them through a table that shares their data.
+* **Worth knowing for the injector change:** `0x0AC760`, the small-pulse multiplier (1.00 to 1.27 against injector time, item 115), is live and has no definition.
+* **Dead:** `0x0ADAFC` (only from 12000 rpm).
+* The list says where a table acts first, not what an edit would do. None was tried on the car.
+
+Named no new function (cluster `undefined_tables_fuel`). Nothing here needs a log.
