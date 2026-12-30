@@ -30907,6 +30907,196 @@
    "item": 272,
    "cluster": "pedal_and_brake_checks",
    "decoded_name": "kept_pedal_compare_fault"
+  },
+  {
+   "address": "0x068096",
+   "kind": "function",
+   "name": "o2mon_airflow_smooth",
+   "comment": "[9358]: lag of air flow [63C4], other rate up than down. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_airflow_smooth"
+  },
+  {
+   "address": "0x0680C0",
+   "kind": "function",
+   "name": "o2mon_lambda_copies",
+   "comment": "[938C], [9364] (x0.1), [9368] (x1.0): lagged copies of front lambda [653C]; [9360] = average of 15. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_lambda_copies"
+  },
+  {
+   "address": "0x0685C0",
+   "kind": "function",
+   "name": "o2mon_collected_time",
+   "comment": "Counts collected calls [945E] and sums air flow and its change while the test conditions hold. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_collected_time"
+  },
+  {
+   "address": "0x06867A",
+   "kind": "function",
+   "name": "o2mon_sharpness_and_movement",
+   "comment": "Runs 0x0686A0, 0x068722, 0x0687BE. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_sharpness_and_movement"
+  },
+  {
+   "address": "0x0686A0",
+   "kind": "function",
+   "name": "o2mon_movement_every_64",
+   "comment": "Every 64 calls: 0x0686CA. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_movement_every_64"
+  },
+  {
+   "address": "0x0686CA",
+   "kind": "function",
+   "name": "o2mon_movement_sum",
+   "comment": "[93A0] += |change of the smoothed lambda [9364]| over 64 calls, while [94AA] = 1. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_movement_sum"
+  },
+  {
+   "address": "0x068722",
+   "kind": "function",
+   "name": "o2mon_sharpness_every_16",
+   "comment": "Every 16 calls: 0x06874C. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_sharpness_every_16"
+  },
+  {
+   "address": "0x06874C",
+   "kind": "function",
+   "name": "o2mon_sharpness_sum",
+   "comment": "[9398] += |second difference of lambda [9368]| over 16-call samples, while [94AA] = 1. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_sharpness_sum"
+  },
+  {
+   "address": "0x0687BE",
+   "kind": "function",
+   "name": "o2mon_sample_count",
+   "comment": "[9460]: calls used for both sums, to the limit [94D8]. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_sample_count"
+  },
+  {
+   "address": "0x068844",
+   "kind": "function",
+   "name": "o2mon_lambda_fast",
+   "comment": "[93A4]: copy of lambda [654C], held in 0.75 .. 2.0. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_lambda_fast"
+  },
+  {
+   "address": "0x0688A6",
+   "kind": "function",
+   "name": "o2mon_lambda_steps",
+   "comment": "[9462] := (lambda - 1) / 0.001 as a count; keeps the last three levels. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_lambda_steps"
+  },
+  {
+   "address": "0x068972",
+   "kind": "function",
+   "name": "o2mon_turn_dwell",
+   "comment": "Average ms standing at the rich turn [93B8] and the lean turn [93BC], after runs of 10 steps or more; differences [93B0], [93B4]. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_turn_dwell"
+  },
+  {
+   "address": "0x068C62",
+   "kind": "function",
+   "name": "o2mon_lambda_second",
+   "comment": "Offset 188: lagged copy of lambda [654C]. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_lambda_second"
+  },
+  {
+   "address": "0x068CAC",
+   "kind": "function",
+   "name": "o2mon_side_and_extremes",
+   "comment": "Side of the signal and its highest / lowest value since the last crossing. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_side_and_extremes"
+  },
+  {
+   "address": "0x068D92",
+   "kind": "function",
+   "name": "o2mon_target_moved",
+   "comment": "Marks a moved lambda target. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_target_moved"
+  },
+  {
+   "address": "0x068E7E",
+   "kind": "function",
+   "name": "o2mon_side_timers",
+   "comment": "Counts time on the rich and on the lean side. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_side_timers"
+  },
+  {
+   "address": "0x068F62",
+   "kind": "function",
+   "name": "o2mon_side_time_compare",
+   "comment": "Sums and compares rich and lean time (outline). (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_side_time_compare"
+  },
+  {
+   "address": "0xFFFF9398",
+   "kind": "ram",
+   "name": "o2mon_sharpness",
+   "comment": "f32: sum of bends of the front lambda signal; under [93A0] = slow sensor. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_sharpness"
+  },
+  {
+   "address": "0xFFFF93A0",
+   "kind": "ram",
+   "name": "o2mon_movement",
+   "comment": "f32: sum of slow movement of the front lambda signal. (item 273)",
+   "trace": "disassembly/analysis/front_sensor_sharpness_trace.txt",
+   "item": 273,
+   "cluster": "front_sensor_sharpness",
+   "decoded_name": "o2mon_movement"
   }
  ]
 }

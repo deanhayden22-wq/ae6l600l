@@ -13412,6 +13412,58 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Two flags: driving conditions fit for collecting front-sensor data (closed loop, warm "
             + "sensor, pressure, no related code). (item 260) Trace: front_sensor_limits_trace.txt (corrections "
             + "item 260).");
+        count += labelComment(0x00068096L, "o2mon_airflow_smooth",
+            "[TRACED] [9358]: lag of air flow [63C4], other rate up than down. (item 273) Trace: "
+            + "front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0x000680C0L, "o2mon_lambda_copies",
+            "[TRACED] [938C], [9364] (x0.1), [9368] (x1.0): lagged copies of front lambda [653C]; [9360] = "
+            + "average of 15. (item 273) Trace: front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0x000685C0L, "o2mon_collected_time",
+            "[TRACED] Counts collected calls [945E] and sums air flow and its change while the test "
+            + "conditions hold. (item 273) Trace: front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0x0006867AL, "o2mon_sharpness_and_movement",
+            "[TRACED] Runs 0x0686A0, 0x068722, 0x0687BE. (item 273) Trace: front_sensor_sharpness_trace.txt "
+            + "(corrections item 273).");
+        count += labelComment(0x000686A0L, "o2mon_movement_every_64",
+            "[TRACED] Every 64 calls: 0x0686CA. (item 273) Trace: front_sensor_sharpness_trace.txt "
+            + "(corrections item 273).");
+        count += labelComment(0x000686CAL, "o2mon_movement_sum",
+            "[TRACED] [93A0] += |change of the smoothed lambda [9364]| over 64 calls, while [94AA] = 1. "
+            + "(item 273) Trace: front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0x00068722L, "o2mon_sharpness_every_16",
+            "[TRACED] Every 16 calls: 0x06874C. (item 273) Trace: front_sensor_sharpness_trace.txt "
+            + "(corrections item 273).");
+        count += labelComment(0x0006874CL, "o2mon_sharpness_sum",
+            "[TRACED] [9398] += |second difference of lambda [9368]| over 16-call samples, while [94AA] = 1. "
+            + "(item 273) Trace: front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0x000687BEL, "o2mon_sample_count",
+            "[TRACED] [9460]: calls used for both sums, to the limit [94D8]. (item 273) Trace: "
+            + "front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0x00068844L, "o2mon_lambda_fast",
+            "[TRACED] [93A4]: copy of lambda [654C], held in 0.75 .. 2.0. (item 273) Trace: "
+            + "front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0x000688A6L, "o2mon_lambda_steps",
+            "[TRACED] [9462] := (lambda - 1) / 0.001 as a count; keeps the last three levels. (item 273) "
+            + "Trace: front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0x00068972L, "o2mon_turn_dwell",
+            "[TRACED] Average ms standing at the rich turn [93B8] and the lean turn [93BC], after runs of 10 "
+            + "steps or more; differences [93B0], [93B4]. (item 273) Trace: front_sensor_sharpness_trace.txt "
+            + "(corrections item 273).");
+        count += labelComment(0x00068C62L, "o2mon_lambda_second",
+            "[TRACED] Offset 188: lagged copy of lambda [654C]. (item 273) Trace: "
+            + "front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0x00068CACL, "o2mon_side_and_extremes",
+            "[TRACED] Side of the signal and its highest / lowest value since the last crossing. (item 273) "
+            + "Trace: front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0x00068D92L, "o2mon_target_moved",
+            "[TRACED] Marks a moved lambda target. (item 273) Trace: front_sensor_sharpness_trace.txt "
+            + "(corrections item 273).");
+        count += labelComment(0x00068E7EL, "o2mon_side_timers",
+            "[TRACED] Counts time on the rich and on the lean side. (item 273) Trace: "
+            + "front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0x00068F62L, "o2mon_side_time_compare",
+            "[TRACED] Sums and compares rich and lean time (outline). (item 273) Trace: "
+            + "front_sensor_sharpness_trace.txt (corrections item 273).");
         count += labelComment(0x00069158L, "front_o2_test_conditions",
             "[DECODED] Every 32 ms: speed, rpm, air flow, catalyst estimate, load change and vapour "
             + "conditions of the front-sensor test; calls 0x0693EC. (item 254) Trace: "
@@ -13717,6 +13769,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00070488L, "get_s8_9744",
             "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9744. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        return count;
+    }
+
+    private int decodedLabels6() {
+        int count = 0;
         count += labelComment(0x0007048EL, "get_s8_9745",
             "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9745. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -13773,11 +13830,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x071AFA. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
-        return count;
-    }
-
-    private int decodedLabels6() {
-        int count = 0;
         count += labelComment(0x00071AB6L, "thunk_to_071CE0",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x071CE0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
@@ -14825,6 +14877,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000BDB80L, "pair16_write",
             "[DECODED] in r4 = PAIR16 (long-aligned), r5 = word. long[r4] = (w<<16)|(~w&0xFFFF); r0 = 0. "
             + "Leaf, no mask window, SR untouched. Trace: helpers_desc_read_trace.txt (corrections item 107).");
+        return count;
+    }
+
+    private int decodedLabels7() {
+        int count = 0;
         count += labelComment(0x000BDB92L, "rec8_write_long",
             "[DECODED] in r4 = REC8 record, r5 = 32-bit value. Inside the mask window stores word +4 = CK, "
             + "long +0 = value, word +6 = CK (last in the jsr 0x003190 slot). No test of any kind; r0 = 0 "
@@ -14884,11 +14941,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "else fr6 (bit-exact move, no arithmetic). With low > high it returns fr5 for x <= fr5 and fr6 "
             + "otherwise. Changes only fr0 and fr7. Also entered by a tail jmp at 0x02FA20. Trace: "
             + "helpers_arith_trace.txt (corrections item 107).");
-        return count;
-    }
-
-    private int decodedLabels7() {
-        int count = 0;
         count += labelComment(0x000BE588L, "u8_to_float_scale_offset",
             "[DECODED] fr0 = fr4 * (float)(r4 & 0xFF) + fr5 by one fmac (raw = r4 zero-extended, SCALE = fr4, "
             + "OFFSET = fr5). Clobbers r4 fr0 fr3 fr5 fpul. Final rounding: firmware expects truncation; "
@@ -15824,6 +15876,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF63ADL, "rear_o2_high_count",
             "[UNVERIFIED] u8: consecutive 0x049CF0 passes with [43FC] >= 0.45. (item 158) Trace: "
             + "lean_step_7912_trace.txt (corrections item 158).");
+        return count;
+    }
+
+    private int decodedLabels8() {
+        int count = 0;
         count += labelComment(0xFFFF63B0L, "battery_voltage_lag",
             "[TRACED] Float volts: lagged copy of battery voltage [4130] (0x01FDF2 copies it, 0x01FDD4 lags "
             + "halfway toward it). Trace: throttle_servo_trace.txt (corrections item 139).");
@@ -15875,11 +15932,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6420L, "maf_window_max",
             "[UNVERIFIED] 0x0203DC: max([6420],[63B4]); restarted at [63B4] by 0x01FE46 Trace: "
             + "fn_01FE46_trace.txt (corrections item 114).");
-        return count;
-    }
-
-    private int decodedLabels8() {
-        int count = 0;
         count += labelComment(0xFFFF6424L, "maf_window_min",
             "[TRACED] 0x0203DC: min([6424],[63B4]); restarted at [63B4] by 0x01FE46 Trace: "
             + "fn_01FE46_trace.txt (corrections item 114).");
@@ -16805,6 +16857,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] byte: 1 = another unit cuts cylinders now or did within 250 calls; pauses fuel and "
             + "knock learning. Not a scheduler status. (item 242) Trace: gearbox_cylinder_cut_trace.txt "
             + "(corrections item 242).");
+        return count;
+    }
+
+    private int decodedLabels9() {
+        int count = 0;
         count += labelComment(0xFFFF7D2CL, "gearbox_cut_firings_kept",
             "[TRACED] byte 0..8: firings of eight that keep fuel; always 8 on a manual. (item 242) Trace: "
             + "gearbox_cylinder_cut_trace.txt (corrections item 242).");
@@ -16861,11 +16918,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7E68L, "test_pressure",
             "[TRACED] f32 mmHg: slow copy of [7E64]; read by fault monitors only. (item 253) Trace: "
             + "tank_pressure_pair_trace.txt (corrections item 253).");
-        return count;
-    }
-
-    private int decodedLabels9() {
-        int count = 0;
         count += labelComment(0xFFFF7E88L, "spark_mode",
             "[TRACED] u8: 2 running, 1 cranking, 0 cranking without spark. (item 227) Trace: "
             + "cold_restart_no_spark_trace.txt (corrections item 227).");
@@ -17706,6 +17758,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF928CL, "cam_hold_duty_ch1_f32",
             "[TRACED] f32 %, learned hold duty, clamped 24.4 .. 52.8. Writer 0x062F08. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
+        count += labelComment(0xFFFF9398L, "o2mon_sharpness",
+            "[TRACED] f32: sum of bends of the front lambda signal; under [93A0] = slow sensor. (item 273) "
+            + "Trace: front_sensor_sharpness_trace.txt (corrections item 273).");
+        count += labelComment(0xFFFF93A0L, "o2mon_movement",
+            "[TRACED] f32: sum of slow movement of the front lambda signal. (item 273) Trace: "
+            + "front_sensor_sharpness_trace.txt (corrections item 273).");
         count += labelComment(0xFFFF9498L, "front_o2_delay_a",
             "[TRACED] u16: average sensor delay, one direction, in 8 ms passes; limit 53. (item 260) Trace: "
             + "front_sensor_limits_trace.txt (corrections item 260).");
@@ -17760,6 +17818,11 @@ public class ImportAE5L600L extends GhidraScript {
             + "bit of one of these DTC records is set (array A: 42 P0131, 43 P0132, 49 P0032, 51 P0031, 61 "
             + "P0134), no gate; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + 2*slot. Trace: "
             + "dtc_flag_bytes_trace.txt (corrections item 138).");
+        return count;
+    }
+
+    private int decodedLabels10() {
+        int count = 0;
         count += labelComment(0xFFFF9709L, "dtcflag_front_o2_a_9709",
             "[TRACED] byte; front-O2 (13 records, array A) DTC flag, rewritten by 0x028210 every call: 1 "
             + "while a status bit of one of these DTC records is set (array A: 42 P0131, 43 P0132, 49 P0032, 51 "
@@ -17860,11 +17923,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "87 P2093, 88 P2092, 89 P2089, 90 P2088, 116 P0018, 117 P0016, 186 P0346, 187 P0341, 194 code "
             + "0000), only while byte [AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + "
             + "slot, B = 0xFFFF3836 + 2*slot. Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        return count;
-    }
-
-    private int decodedLabels10() {
-        int count = 0;
         count += labelComment(0xFFFF971CL, "dtcflag_can_971C",
             "[TRACED] byte; network (U-code) DTC flag, rewritten by 0x028210 every call: 1 while a status bit "
             + "of one of these DTC records is set (array B: 134 U0422, 135 U0140, 136 U0402, 137 U0101, 138 "

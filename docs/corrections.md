@@ -9930,3 +9930,16 @@ Named 5 functions and 1 cell (cluster `maf_voltage_check`). Nothing here needs a
 * Neither touches fuel or timing.
 
 Named 9 functions and 2 cells (cluster `pedal_and_brake_checks`). Only if cruise control will not switch on: read byte `0xFFFF24A4` once.
+
+---
+
+## 273. The "slow front sensor" code compares how sharply the signal bends with how far it moves — **ANSWERS plan row 78; closes the open point of item 260; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/front_sensor_sharpness_trace.txt`; `scripts/trace/emu_front_sensor_sharpness.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* `[9398]` = sum of |second difference| of front lambda, sampled every 128 ms. `[93A0]` = sum of |change| of a smoothed copy every 512 ms. Both over 90 s.
+* P014C / P014D need `[9398]` < min(`[93A0]`, 4). With a made-up 6 % step every half second the ratio is 2.5 at a lag of 20 ms and still 1.5 at 500 ms.
+* `[93B8]`, `[93BC]` are the ms the signal stands still at its rich and lean turns; `[93B0]`, `[93B4]` their differences.
+* **So no code means "not very slow", not "fresh".** Nothing here changes fuel.
+
+Named 17 functions and 2 cells (cluster `front_sensor_sharpness`). Optional parked read after a drive: f32 `0xFFFF9398`, `0xFFFF93A0`.
