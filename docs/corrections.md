@@ -12037,3 +12037,15 @@ Trace: `disassembly/analysis/undefined_numbers_timing_knock_trace.txt`. List: `d
 * **Fine correction steps:** the tune set +0.25 and -1.01. Five numbers beside them still hold the stock 0.35 / 1.4 / 2.8. They only go to `[8290]`, whose one reader multiplies it by record `0x0AE2CC`, all zero. **No need to change them.**
 * **Outside the definition file:** knock correction works from 60 °C coolant; -5° is used with a knock sensor fault; IAM learning ends when its step is 0.0625 or less.
 * **Limits of the list:** as item 424.
+
+---
+
+## 427. A list of the 423 single numbers of throttle, idle speed and torque that no definition names; the tune changed none of them — **ANSWERS plan row 237; 2026-12-30; SINGLE READER; READ FROM BYTES, COMPARISONS CHECKED IN THE EMULATOR**
+
+Trace: `disassembly/analysis/undefined_numbers_throttle_idle_trace.txt`. List: `docs/constants/throttle-idle-torque.md`. Check: `scripts/trace/emu_constants.py`: 221 plain comparisons in this area, 163 reached and right, 0 wrong, 58 not reached.
+
+* **Idle speed:** the 100 rpm offsets (`0x0518FC`) work only on an automatic in gear. A low battery sets a floor of 800 rpm, under the tune's warm target of 1000.
+* **Learned idle air** is updated from 70 °C coolant, within 35 rpm of the target.
+* **Throttle motor control:** gains 768 and 1280, command limited to 2048 = 100 %.
+* **Left out on purpose:** the access lock code (service 27).
+* **Limits of the list:** as item 424.

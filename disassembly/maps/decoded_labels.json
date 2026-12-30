@@ -21501,12 +21501,12 @@
   {
    "address": "0xFFFF8D3C",
    "kind": "ram",
-   "name": "servo_command_count",
-   "comment": "Throttle servo command count: the target [8D5E], rounded to a multiple of 4 in coarse mode.",
-   "trace": "disassembly/analysis/throttle_servo_trace.txt",
-   "item": 139,
-   "cluster": "throttle_servo",
-   "decoded_name": "servo_command_count"
+   "name": "throttle_target_ticks",
+   "comment": "u16 throttle target in sensor steps. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_target_ticks"
   },
   {
    "address": "0xFFFF8D4C",
@@ -61912,10 +61912,10 @@
    "address": "0xFFFF8944",
    "kind": "ram",
    "name": "idle_target_low_battery",
-   "comment": "f32 idle speed floor for low battery, 0 or 800 rpm. (item 412)",
-   "trace": "disassembly/analysis/names_idle_air_trace.txt",
-   "item": 412,
-   "cluster": "names_idle_air",
+   "comment": "f32 idle target for a low battery, 800 rpm. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
    "decoded_name": "idle_target_low_battery"
   },
   {
@@ -66337,6 +66337,286 @@
    "item": 426,
    "cluster": "undefined_numbers_timing_knock",
    "decoded_name": "flkc_cell_to_iam_weight"
+  },
+  {
+   "address": "0x05149A",
+   "kind": "function",
+   "name": "idle_floor_cams_8968",
+   "comment": "Idle speed floor [8968] while a cam works outside its window; times it in [898C]. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "idle_floor_cams_8968"
+  },
+  {
+   "address": "0x0516B0",
+   "kind": "function",
+   "name": "idle_target_ceiling_reset",
+   "comment": "[8958] = 12800, no ceiling on the idle target. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "idle_target_ceiling_reset"
+  },
+  {
+   "address": "0x0518BE",
+   "kind": "function",
+   "name": "idle_offset_8934",
+   "comment": "[8934], idle target offset for the air conditioning; both values are 0. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "idle_offset_8934"
+  },
+  {
+   "address": "0x0533DE",
+   "kind": "function",
+   "name": "idle_air_term_8A64",
+   "comment": "[8A64] is let down to 0; its constants are 0. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "idle_air_term_8A64"
+  },
+  {
+   "address": "0x05363A",
+   "kind": "function",
+   "name": "at_gear_load_flag_8A9C",
+   "comment": "Flag [8A9C] for the automatic's idle air term, from [65C0] and the slip [8A84] - [8A88]. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "at_gear_load_flag_8A9C"
+  },
+  {
+   "address": "0x05390A",
+   "kind": "function",
+   "name": "idle_in_gear_term_8A98",
+   "comment": "[8A98] = 0 on a manual car. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "idle_in_gear_term_8A98"
+  },
+  {
+   "address": "0x055B24",
+   "kind": "function",
+   "name": "flag_8C78_by_8C70",
+   "comment": "[8C78] = 0 when [8C70] is under 0, 1 when it is over 10.4, else kept. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "flag_8C78_by_8C70"
+  },
+  {
+   "address": "0x0567F6",
+   "kind": "function",
+   "name": "throttle_phase_wait_stop",
+   "comment": "Key-off phase [8CA2]: waits until the engine has stopped. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_phase_wait_stop"
+  },
+  {
+   "address": "0x05698A",
+   "kind": "function",
+   "name": "throttle_phase_test_run",
+   "comment": "Key-off phase [8CA4]: the test sequence itself. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_phase_test_run"
+  },
+  {
+   "address": "0x056430",
+   "kind": "function",
+   "name": "throttle_test_windows",
+   "comment": "Supply flags [8CCD], [8CCE] (6.0 / 6.2 V) and the test window flag [8CA9]. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_test_windows"
+  },
+  {
+   "address": "0x056E78",
+   "kind": "function",
+   "name": "throttle_control_reset",
+   "comment": "Start values of the throttle motor control: gains 768 and 1280, sums 0. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_control_reset"
+  },
+  {
+   "address": "0x056ED4",
+   "kind": "function",
+   "name": "throttle_observer_start",
+   "comment": "Starts the plate speed estimate [8D18] from target and position. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_observer_start"
+  },
+  {
+   "address": "0x056F40",
+   "kind": "function",
+   "name": "throttle_target_quantize",
+   "comment": "Throttle target [8D3C] and error [8D14]; [8D62] counts passes with a small error. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_target_quantize"
+  },
+  {
+   "address": "0x056FB0",
+   "kind": "function",
+   "name": "throttle_servo_pass",
+   "comment": "One pass: [8D1C], choice of gain set [8D50] (1 while the error is over 16 or was within 11 passes), control step, sum [8D38]. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_servo_pass"
+  },
+  {
+   "address": "0x05703C",
+   "kind": "function",
+   "name": "throttle_speed_estimate",
+   "comment": "Plate speed estimate [8D18] / [8D1A] from the position [624A]. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_speed_estimate"
+  },
+  {
+   "address": "0x0571A4",
+   "kind": "function",
+   "name": "throttle_gains_settled",
+   "comment": "Gains [8D26] and [8D44] move 1/16 of the way to 768 and 1280. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_gains_settled"
+  },
+  {
+   "address": "0x05721E",
+   "kind": "function",
+   "name": "throttle_gains_scaled",
+   "comment": "Gains scaled by 230/256 and 282/256 of the start values. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_gains_scaled"
+  },
+  {
+   "address": "0x0572FE",
+   "kind": "function",
+   "name": "throttle_p_and_i_input",
+   "comment": "P term [8D28] and the input of the I term, held at full command. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_p_and_i_input"
+  },
+  {
+   "address": "0x057492",
+   "kind": "function",
+   "name": "throttle_i_step_help",
+   "comment": "Bumps the I term after a large target step. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_i_step_help"
+  },
+  {
+   "address": "0x05755A",
+   "kind": "function",
+   "name": "throttle_i_update",
+   "comment": "I term [8D48] with its base [8D32]. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_i_update"
+  },
+  {
+   "address": "0x05763E",
+   "kind": "function",
+   "name": "throttle_i_base_filter",
+   "comment": "Mixes [8D48] into the base [8D32] by 240/256. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_i_base_filter"
+  },
+  {
+   "address": "0x057738",
+   "kind": "function",
+   "name": "throttle_friction_reset",
+   "comment": "[8D36] = 0. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_friction_reset"
+  },
+  {
+   "address": "0x05776A",
+   "kind": "function",
+   "name": "throttle_control_step",
+   "comment": "One pass of the throttle motor control: gains, P, I, sum. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_control_step"
+  },
+  {
+   "address": "0x0577E6",
+   "kind": "function",
+   "name": "throttle_command_by_voltage",
+   "comment": "[8D3A] = sum times the supply voltage table, limited to 2048. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_command_by_voltage"
+  },
+  {
+   "address": "0x05783C",
+   "kind": "function",
+   "name": "throttle_command_limit",
+   "comment": "[8D40], the motor command after the voltage limit. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_command_limit"
+  },
+  {
+   "address": "0xFFFF8D18",
+   "kind": "ram",
+   "name": "throttle_speed_estimate",
+   "comment": "s16 plate speed estimate of the motor control. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_speed_estimate"
+  },
+  {
+   "address": "0xFFFF8D26",
+   "kind": "ram",
+   "name": "throttle_gain_p",
+   "comment": "u16 P gain, 768 once the target is nearly reached. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_gain_p"
+  },
+  {
+   "address": "0xFFFF8D40",
+   "kind": "ram",
+   "name": "throttle_command_limited",
+   "comment": "u16 motor command after the voltage limit, 2048 = 100 %. (item 427)",
+   "trace": "disassembly/analysis/undefined_numbers_throttle_idle_trace.txt",
+   "item": 427,
+   "cluster": "undefined_numbers_throttle_idle",
+   "decoded_name": "throttle_command_limited"
   }
  ]
 }
