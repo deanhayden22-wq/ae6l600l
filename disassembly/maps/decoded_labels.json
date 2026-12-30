@@ -57967,6 +57967,106 @@
    "item": 402,
    "cluster": "small_cells",
    "decoded_name": "injection_angle_bench_value"
+  },
+  {
+   "address": "0x010D10",
+   "kind": "function",
+   "name": "clock_1ms_step",
+   "comment": "Every 1 ms: requests task 7; task 8 on ms 2 of 4; tasks 9 and 12 on ms 4 of 8 (event numbers 0, 1, 3, 4). (item 403)",
+   "trace": "disassembly/analysis/task_clock_trace.txt",
+   "item": 403,
+   "cluster": "task_clock",
+   "decoded_name": "clock_1ms_step"
+  },
+  {
+   "address": "0x010D58",
+   "kind": "function",
+   "name": "slow_list_picker",
+   "comment": "Every 8 ms in task 12: always event 5, then at most one of the lists 16, 32, 64, 128, 256, 512, 1024 ms, picked by the lowest set bit of a pass count. (item 403)",
+   "trace": "disassembly/analysis/task_clock_trace.txt",
+   "item": 403,
+   "cluster": "task_clock",
+   "decoded_name": "slow_list_picker"
+  },
+  {
+   "address": "0x010DF4",
+   "kind": "function",
+   "name": "spare_timers_clear",
+   "comment": "Clears four count-up and two count-down timers at 0xFFFF5BC0..5BD7. No caller found. (item 403)",
+   "trace": "disassembly/analysis/task_clock_trace.txt",
+   "item": 403,
+   "cluster": "task_clock",
+   "decoded_name": "spare_timers_clear"
+  },
+  {
+   "address": "0x010E12",
+   "kind": "function",
+   "name": "spare_timers_step_a",
+   "comment": "Steps the first half of the spare timers; sends event 0 at the end of the count-down. No caller found. (item 403)",
+   "trace": "disassembly/analysis/task_clock_trace.txt",
+   "item": 403,
+   "cluster": "task_clock",
+   "decoded_name": "spare_timers_step_a"
+  },
+  {
+   "address": "0x010F4C",
+   "kind": "function",
+   "name": "spare_timers_step_b",
+   "comment": "Steps the second half of the spare timers; sends event 0 at the end of the count-down. No caller found. (item 403)",
+   "trace": "disassembly/analysis/task_clock_trace.txt",
+   "item": 403,
+   "cluster": "task_clock",
+   "decoded_name": "spare_timers_step_b"
+  },
+  {
+   "address": "0x0118AC",
+   "kind": "function",
+   "name": "watchdog_pin_pulse",
+   "comment": "Outer watchdog pin (bit 15 of 0xFFFFF738) high, short wait, low, short wait. Used while the memory chip is read. (item 403)",
+   "trace": "disassembly/analysis/task_clock_trace.txt",
+   "item": 403,
+   "cluster": "task_clock",
+   "decoded_name": "watchdog_pin_pulse"
+  },
+  {
+   "address": "0x011E4C",
+   "kind": "function",
+   "name": "start_counter_damaged",
+   "comment": "1 when the kept start counter [20AC] is damaged. (item 403)",
+   "trace": "disassembly/analysis/task_clock_trace.txt",
+   "item": 403,
+   "cluster": "task_clock",
+   "decoded_name": "start_counter_damaged"
+  },
+  {
+   "address": "0x011EFA",
+   "kind": "function",
+   "name": "start_counter_check",
+   "comment": "The check behind 0x011E4C. (item 403)",
+   "trace": "disassembly/analysis/task_clock_trace.txt",
+   "item": 403,
+   "cluster": "task_clock",
+   "decoded_name": "start_counter_check"
+  },
+  {
+   "address": "0xFFFF5BBE",
+   "kind": "ram",
+   "name": "clock_1ms_count",
+   "comment": "Counts the 1 ms steps; its low bits place the 4 ms and 8 ms jobs (item 403)",
+   "trace": "disassembly/analysis/task_clock_trace.txt",
+   "item": 403,
+   "cluster": "task_clock",
+   "decoded_name": "clock_1ms_count"
+  },
+  {
+   "address": "0xFFFF5BBF",
+   "kind": "ram",
+   "name": "slow_list_count",
+   "comment": "Counts the 8 ms passes; its lowest set bit picks the slow list (item 403)",
+   "trace": "disassembly/analysis/task_clock_trace.txt",
+   "item": 403,
+   "cluster": "task_clock",
+   "decoded_name": "slow_list_count"
   }
  ]
 }

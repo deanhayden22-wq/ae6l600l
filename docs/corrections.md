@@ -11723,3 +11723,17 @@ Trace: `disassembly/analysis/small_cells_trace.txt`. Emulation: `scripts/trace/e
 * `[7453]` was already answered (strict closed-loop readiness, `closed_loop_permission_trace.txt`).
 
 Named 2 functions and 9 cells (cluster `small_cells`). No lever.
+
+---
+
+## 403. The millisecond clock: no two slow task lists ever fall in the same pass — **ANSWERS plan row 213; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/task_clock_trace.txt`. Emulation: `scripts/trace/emu_task_clock.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e. The row called these pieces a network driver; they are not.
+
+* **Clock `0x010D10`, every 1 ms:** the 4 ms task starts on ms 2 of 4, the two 8 ms tasks on ms 4 of 8. They never start on the same millisecond.
+* **Slow lists `0x010D58`, every 8 ms:** after the 8 ms list at most one of the 16, 32, 64, 128, 256, 512 and 1024 ms lists. **Useful for a new patch:** a job on a slow list shares its pass only with the 8 ms list.
+* **`0x0118AC`** pulses the outer watchdog pin while the memory chip is read at key-on.
+* **`0x010DF4`, `0x010E12`, `0x010F4C`** are six spare software timers without a caller.
+* **`0x011E4C`** checks the kept start counter `[20AC]`.
+
+Named 8 functions and 2 cells (cluster `task_clock`). No lever.
