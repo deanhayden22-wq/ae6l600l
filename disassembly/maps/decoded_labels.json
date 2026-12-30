@@ -22732,10 +22732,10 @@
    "address": "0x054852",
    "kind": "function",
    "name": "idle_air_speed_sag_term",
-   "comment": "Crank-synchronous. [8B5C]=max([8B5C]-0.005, T3(sag of [6640] below a falling reference)) at <=4 km/h after 8 steps; else -0.01 per step (-1.0 with [65C0] or [64F5]); 0..10.",
-   "trace": "disassembly/analysis/idle_air_sum_terms_trace.txt",
-   "item": 142,
-   "cluster": "idle_air_sum_terms",
+   "comment": "Pull-away idle air [8B5C]: 0 to 10 by how far rpm has dropped under a slow line [8B50], standing, in gear, pedal pressed. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
    "decoded_name": "idle_air_speed_sag_term"
   },
   {
@@ -24462,10 +24462,10 @@
    "address": "0x0549FA",
    "kind": "function",
    "name": "rpm_step_change_8B88",
-   "comment": "Crank-synchronous: [8B80] 0.5 lag of rpm, [8B88] smoothed change of it per step ([8BC0] previous), [8B84] the same for [8B7C].",
-   "trace": "disassembly/analysis/idle_air_term_8b60_trace.txt",
-   "item": 154,
-   "cluster": "idle_air_term_8b60",
+   "comment": "Smoothed rpm and rpm change per step for the pull-away and anti-stall air. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
    "decoded_name": "rpm_step_change_8B88"
   },
   {
@@ -61777,6 +61777,396 @@
    "item": 411,
    "cluster": "names_knock_timing",
    "decoded_name": "coil_off_mask"
+  },
+  {
+   "address": "0x0513BA",
+   "kind": "function",
+   "name": "idle_target_floor_max",
+   "comment": "Largest of the idle speed floors. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_target_floor_max"
+  },
+  {
+   "address": "0x0518FC",
+   "kind": "function",
+   "name": "idle_target_offset_8948",
+   "comment": "[8948] by neutral, A/C and state; 0.0 in every case. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_target_offset_8948"
+  },
+  {
+   "address": "0x053498",
+   "kind": "function",
+   "name": "idle_air_steering_edge_8A6C",
+   "comment": "[8A6C] for a while after the steering pump comes on; its constants are 0. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_air_steering_edge_8A6C"
+  },
+  {
+   "address": "0x055856",
+   "kind": "function",
+   "name": "idle_subtract_done_flags",
+   "comment": "[8C42] and [8C43]: the subtracted air [8C20] has reached [8C24]. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_subtract_done_flags"
+  },
+  {
+   "address": "0x056220",
+   "kind": "function",
+   "name": "ecu_test_step_counter_8C9C",
+   "comment": "Step counter of the key-off throttle test. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "ecu_test_step_counter_8C9C"
+  },
+  {
+   "address": "0x056DB8",
+   "kind": "function",
+   "name": "throttle_driver_enable_8D04",
+   "comment": "[8D04] = 1 holds the throttle motor driver off; one port bit. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "throttle_driver_enable_8D04"
+  },
+  {
+   "address": "0x051558",
+   "kind": "function",
+   "name": "idle_target_low_battery_8944",
+   "comment": "[8944] = 800 rpm floor after a long time under 12 V. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_target_low_battery_8944"
+  },
+  {
+   "address": "0x051400",
+   "kind": "function",
+   "name": "idle_target_floor_by_cams_8968",
+   "comment": "[8968]: idle speed floor from the cam position. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_target_floor_by_cams_8968"
+  },
+  {
+   "address": "0xFFFF8680",
+   "kind": "ram",
+   "name": "request_step_complement",
+   "comment": "Bit complement of the request step [85B8]; read by the double-value check. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "request_step_complement"
+  },
+  {
+   "address": "0xFFFF8694",
+   "kind": "ram",
+   "name": "request_limited_complement",
+   "comment": "Bit complement of [85DC]; read by the double-value check. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "request_limited_complement"
+  },
+  {
+   "address": "0xFFFF87A8",
+   "kind": "ram",
+   "name": "idle_air_by_pedal_87A8",
+   "comment": "f32 record 0x0AE8B4 by pedal. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_air_by_pedal_87A8"
+  },
+  {
+   "address": "0xFFFF890C",
+   "kind": "ram",
+   "name": "idle_target_plus_margin",
+   "comment": "f32 idle target + margin of the last pass. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_target_plus_margin"
+  },
+  {
+   "address": "0xFFFF8920",
+   "kind": "ram",
+   "name": "idle_target_base",
+   "comment": "f32 idle speed table value of the running state, rpm. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_target_base"
+  },
+  {
+   "address": "0xFFFF8944",
+   "kind": "ram",
+   "name": "idle_target_low_battery",
+   "comment": "f32 idle speed floor for low battery, 0 or 800 rpm. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_target_low_battery"
+  },
+  {
+   "address": "0xFFFF8948",
+   "kind": "ram",
+   "name": "idle_target_offset",
+   "comment": "f32 amount taken off the idle target; 0. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_target_offset"
+  },
+  {
+   "address": "0xFFFF8968",
+   "kind": "ram",
+   "name": "idle_target_by_cams",
+   "comment": "f32 idle speed floor from the cam position, rpm. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_target_by_cams"
+  },
+  {
+   "address": "0xFFFF8A1C",
+   "kind": "ram",
+   "name": "idle_air_learn_cold",
+   "comment": "f32 idle air learned while cold, lost at key-off. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_air_learn_cold"
+  },
+  {
+   "address": "0xFFFF8A24",
+   "kind": "ram",
+   "name": "idle_air_learn_long_done",
+   "comment": "1 = long wait of the idle air learning is over. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_air_learn_long_done"
+  },
+  {
+   "address": "0xFFFF8A6C",
+   "kind": "ram",
+   "name": "idle_air_steering_edge",
+   "comment": "f32, 0 with these constants. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_air_steering_edge"
+  },
+  {
+   "address": "0xFFFF8A74",
+   "kind": "ram",
+   "name": "steering_air_wanted",
+   "comment": "1 = steering pump asks for idle air. No knock. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "steering_air_wanted"
+  },
+  {
+   "address": "0xFFFF8AC0",
+   "kind": "ram",
+   "name": "idle_air_fan_part",
+   "comment": "f32 fan part of the idle air. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_air_fan_part"
+  },
+  {
+   "address": "0xFFFF8B50",
+   "kind": "ram",
+   "name": "pullaway_rpm_line",
+   "comment": "f32 slow rpm line. No boost. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "pullaway_rpm_line"
+  },
+  {
+   "address": "0xFFFF8B54",
+   "kind": "ram",
+   "name": "pullaway_line_lowest",
+   "comment": "f32 lowest value allowed for the line this step, rpm. No boost error. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "pullaway_line_lowest"
+  },
+  {
+   "address": "0xFFFF8B58",
+   "kind": "ram",
+   "name": "pullaway_rpm_under_line",
+   "comment": "f32 rpm minus the line. No airflow. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "pullaway_rpm_under_line"
+  },
+  {
+   "address": "0xFFFF8B80",
+   "kind": "ram",
+   "name": "rpm_smoothed_8B80",
+   "comment": "f32 lagged rpm. No boost correction. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "rpm_smoothed_8B80"
+  },
+  {
+   "address": "0xFFFF8BAC",
+   "kind": "ram",
+   "name": "pullaway_line_fall",
+   "comment": "f32 record 0x0AEFE4 by rpm: how fast the line may fall. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "pullaway_line_fall"
+  },
+  {
+   "address": "0xFFFF8BB0",
+   "kind": "ram",
+   "name": "pullaway_line_margin",
+   "comment": "f32 record 0x0AEFF0 by rpm: distance under rpm. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "pullaway_line_margin"
+  },
+  {
+   "address": "0xFFFF8BB4",
+   "kind": "ram",
+   "name": "pullaway_air_raw",
+   "comment": "f32 record 0x0AEFFC by [8B58], 0 to 10. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "pullaway_air_raw"
+  },
+  {
+   "address": "0xFFFF8BC0",
+   "kind": "ram",
+   "name": "rpm_change_prev_8BC0",
+   "comment": "f32 rpm change one step ago. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "rpm_change_prev_8BC0"
+  },
+  {
+   "address": "0xFFFF8BCC",
+   "kind": "ram",
+   "name": "pullaway_steps",
+   "comment": "u8 crank steps with the conditions met. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "pullaway_steps"
+  },
+  {
+   "address": "0xFFFF8BD0",
+   "kind": "ram",
+   "name": "pullaway_standing",
+   "comment": "1 = nearly standing (hysteresis on speed). No boost enable. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "pullaway_standing"
+  },
+  {
+   "address": "0xFFFF8C20",
+   "kind": "ram",
+   "name": "idle_air_subtracted",
+   "comment": "f32 air taken off; stays 0. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_air_subtracted"
+  },
+  {
+   "address": "0xFFFF8C38",
+   "kind": "ram",
+   "name": "idle_air_subtract_8C38",
+   "comment": "f32 written only; no reader found. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "idle_air_subtract_8C38"
+  },
+  {
+   "address": "0xFFFF8C60",
+   "kind": "ram",
+   "name": "torque_cap_feedback_p",
+   "comment": "f32 proportional part of the torque cap [8C58]. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "torque_cap_feedback_p"
+  },
+  {
+   "address": "0xFFFF8C9C",
+   "kind": "ram",
+   "name": "ecu_test_step",
+   "comment": "u16 step of the key-off test. No timing. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "ecu_test_step"
+  },
+  {
+   "address": "0xFFFF8D04",
+   "kind": "ram",
+   "name": "throttle_driver_off",
+   "comment": "1 = throttle motor driver held off. No ignition. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "throttle_driver_off"
+  },
+  {
+   "address": "0x0AEFE4",
+   "kind": "rom",
+   "name": "desc_pullaway_line_fall_by_rpm",
+   "comment": "Record: 10 to 100 rpm per step by rpm. No boost. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "desc_pullaway_line_fall_by_rpm"
+  },
+  {
+   "address": "0x0AEFF0",
+   "kind": "rom",
+   "name": "desc_pullaway_line_margin_by_rpm",
+   "comment": "Record: 10 to 50 rpm by rpm. No boost. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "desc_pullaway_line_margin_by_rpm"
+  },
+  {
+   "address": "0x0AEFFC",
+   "kind": "rom",
+   "name": "desc_pullaway_air_by_rpm_drop",
+   "comment": "Record: idle air 0 to 10 by rpm under the line. No boost. (item 412)",
+   "trace": "disassembly/analysis/names_idle_air_trace.txt",
+   "item": 412,
+   "cluster": "names_idle_air",
+   "decoded_name": "desc_pullaway_air_by_rpm_drop"
   }
  ]
 }

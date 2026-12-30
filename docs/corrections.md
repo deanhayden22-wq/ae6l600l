@@ -11848,3 +11848,15 @@ Trace: `disassembly/analysis/names_knock_timing_trace.txt`. Emulation: `scripts/
 * **Not established:** which cylinder number the fourth slot is.
 
 Named 14 functions and 49 cells (cluster `names_knock_timing`). No lever.
+
+---
+
+## 412. The eleven "boost" cells `[8B50]`..`[8BD0]` are extra idle air for pulling away; 28 idle names settled — **ANSWERS plan row 222, CLOSES the open part of item 99 on these cells; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/names_idle_air_trace.txt`. Emulation: `scripts/trace/emu_names_idle_air.py` (4 checks, all PASS). The code and tables run here are the same in stock, 20.19c and 20.19e.
+
+* **`0x054852` adds air when rpm drops while pulling away.** It draws a slow line under the rpm and adds 0 to 10 by how far rpm falls below it: 4.3 for 30 rpm lost per crank step, 10 for 60. It works standing, in gear, with the pedal pressed; not in neutral, not with the pedal released, not at 20 km/h.
+* **None of it is boost.** Setting pressure, target boost and duty to three different values left the result the same. `docs/boost-control.md` now says so at the cell list.
+* **Other wrong names:** `[8A74]` was "knock_flkc_state" and is the steering pump's request; `[8C9C]` was a "timing workspace" and is the step of the key-off throttle test; `[8D04]` was an "ignition counter" and holds the throttle motor driver off.
+
+Named 10 functions, 28 cells and 3 table records (cluster `names_idle_air`). No lever.

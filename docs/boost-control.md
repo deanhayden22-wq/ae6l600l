@@ -54,6 +54,9 @@ The duty reaches the output within 0.01 %; under 1.27 % the valve stays off and 
 
 GBR workspace base for boost: **0xFFFF8B50**.
 
+> **Item 412 (2026-12-30): not boost.** `[8B50]`..`[8BD0]` are the pull-away idle air: rpm lines and rpm differences.
+> Pressure, target boost and duty do not change them. Do not log them as boost.
+
 ## Tunable tables (from project XML)
 
 | Table | Address | Notes |
