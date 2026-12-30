@@ -34847,6 +34847,96 @@
    "item": 303,
    "cluster": "crank_decoder_cold",
    "decoded_name": "crank_teeth_since"
+  },
+  {
+   "address": "0x026410",
+   "kind": "function",
+   "name": "unused_block_conditions",
+   "comment": "[69D5], [69D6] := 1; with the 200 C coolant limit no other result is possible. (item 304)",
+   "trace": "disassembly/analysis/unused_block_69ac_trace.txt",
+   "item": 304,
+   "cluster": "unused_block_69ac",
+   "decoded_name": "unused_block_conditions"
+  },
+  {
+   "address": "0x026470",
+   "kind": "function",
+   "name": "unused_request_clear",
+   "comment": "[69D2] := 0 when stopped, not cranking or counted out; never writes 1. (item 304)",
+   "trace": "disassembly/analysis/unused_block_69ac_trace.txt",
+   "item": 304,
+   "cluster": "unused_block_69ac",
+   "decoded_name": "unused_request_clear"
+  },
+  {
+   "address": "0x0264A0",
+   "kind": "function",
+   "name": "unused_request_hold",
+   "comment": "[69D3], [69D4] and the hold time [69E0] (250 passes) from [69D2]; all stay 0. (item 304)",
+   "trace": "disassembly/analysis/unused_block_69ac_trace.txt",
+   "item": 304,
+   "cluster": "unused_block_69ac",
+   "decoded_name": "unused_request_hold"
+  },
+  {
+   "address": "0x026584",
+   "kind": "function",
+   "name": "unused_crank_step_count",
+   "comment": "[69D0] counts crank steps while [69D2] = 1; stays 0. (item 304)",
+   "trace": "disassembly/analysis/unused_block_69ac_trace.txt",
+   "item": 304,
+   "cluster": "unused_block_69ac",
+   "decoded_name": "unused_crank_step_count"
+  },
+  {
+   "address": "0x0265AE",
+   "kind": "function",
+   "name": "unused_crank_step_clear",
+   "comment": "[69D0] := 0 while the engine is stopped. (item 304)",
+   "trace": "disassembly/analysis/unused_block_69ac_trace.txt",
+   "item": 304,
+   "cluster": "unused_block_69ac",
+   "decoded_name": "unused_crank_step_clear"
+  },
+  {
+   "address": "0x0263FA",
+   "kind": "function",
+   "name": "unused_block_start_values",
+   "comment": "[69D1], [69D5], [69D6] := 1 at start. (item 304)",
+   "trace": "disassembly/analysis/unused_block_69ac_trace.txt",
+   "item": 304,
+   "cluster": "unused_block_69ac",
+   "decoded_name": "unused_block_start_values"
+  },
+  {
+   "address": "0xFFFF69D2",
+   "kind": "ram",
+   "name": "unused_request_69D2",
+   "comment": "Only ever written 0; copied to [7D54]. (item 304)",
+   "trace": "disassembly/analysis/unused_block_69ac_trace.txt",
+   "item": 304,
+   "cluster": "unused_block_69ac",
+   "decoded_name": "unused_request_69D2"
+  },
+  {
+   "address": "0xFFFF69D0",
+   "kind": "ram",
+   "name": "unused_step_count_69D0",
+   "comment": "Crank steps while [69D2] = 1; stays 0. (item 304)",
+   "trace": "disassembly/analysis/unused_block_69ac_trace.txt",
+   "item": 304,
+   "cluster": "unused_block_69ac",
+   "decoded_name": "unused_step_count_69D0"
+  },
+  {
+   "address": "0xFFFF69E0",
+   "kind": "ram",
+   "name": "unused_hold_69E0",
+   "comment": "Hold time, 250 passes; stays 0. (item 304)",
+   "trace": "disassembly/analysis/unused_block_69ac_trace.txt",
+   "item": 304,
+   "cluster": "unused_block_69ac",
+   "decoded_name": "unused_hold_69E0"
   }
  ]
 }

@@ -10377,3 +10377,16 @@ Trace: `disassembly/analysis/crank_decoder_cold_trace.txt`. Emulation: `scripts/
 * No tuning lever. Above -10 °C the flag is always 0.
 
 Named 4 functions and 6 cells (cluster `crank_decoder_cold`). Nothing here needs a log. The wheel pattern is inferred from the slot table; the cam-signal part of the chain was not followed.
+
+---
+
+## 304. The block `[69CC]`..`[69E1]` runs all the time and switches nothing — **ANSWERS plan row 109; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/unused_block_69ac_trace.txt`. Emulation: `scripts/trace/emu_unused_block_69ac.py` (5 checks, all PASS).
+
+* **The request byte `[69D2]` is only ever written 0** (`0x026470`). No writer of 1 was found; that is a search result, so a lower bound. `[69D0]`, `[69D3]`, `[69D4]`, `[69E0]` and `[7D54]` therefore stay 0.
+* **The readers ignore it:** `0x09DEAC` loads `[69D3]` and `[69D4]` without using them, and the injector cut word `[7D80]` does not depend on `[69D2]`.
+* `[69D5]` and `[69D6]` are always 1, because the coolant limit `0x0C3514` is 200 °C.
+* The ROM sum in the first half of the block (item 282) goes to the anti-theft block and was left alone.
+
+Named 6 functions and 3 cells (cluster `unused_block_69ac`). No lever, nothing for a log.
