@@ -9692,3 +9692,15 @@ Named 9 functions and 2 cells (cluster `tank_pressure_pair`). Not read: the moni
 * The lean and rich codes P0171 / P0172 (already traced in `afl_other_readers_trace.txt`) need about 27 to 40 % of total correction and are on.
 
 Named 7 functions and 2 cells (cluster `front_sensor_test`). Nothing here needs a log; byte `0xFFFF94B1` marks the test directly.
+
+---
+
+## 255. `0x055BD8` and `0x055D10` place the throttle plate while the engine is being stopped; they cannot act in driving — **ANSWERS plan row 60; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/throttle_stop_moves_trace.txt`; `scripts/trace/emu_throttle_stop_moves.py` (5 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `[8C88]` = 2.0 units above the zero while the engine runs down (phase byte `[8CA2]`); a table by rpm exists but is switched off.
+* `[8C7C]` lowers the wanted position to 0 in steps of 0.4 to press the plate on its stop (phase byte `[8CA3]`, item 246).
+* Both are used only while their phase byte is 1, and `0x05604E` sets those only around key-off and key-on. The row's title "position checks" was a guess.
+
+Named 2 functions and 2 cells (cluster `throttle_stop_moves`). Nothing here needs a log.

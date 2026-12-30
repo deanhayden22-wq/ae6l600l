@@ -29747,6 +29747,46 @@
    "item": 254,
    "cluster": "front_sensor_test",
    "decoded_name": "front_o2_test_phase"
+  },
+  {
+   "address": "0x055BD8",
+   "kind": "function",
+   "name": "throttle_press_shut_target",
+   "comment": "[8C7C] := position wanted in phase [8CA3]: from the plate down by 0.4 per pass to 0. (item 255)",
+   "trace": "disassembly/analysis/throttle_stop_moves_trace.txt",
+   "item": 255,
+   "cluster": "throttle_stop_moves",
+   "decoded_name": "throttle_press_shut_target"
+  },
+  {
+   "address": "0x055D10",
+   "kind": "function",
+   "name": "throttle_rundown_target",
+   "comment": "[8C88] := opening wanted in phase [8CA2]: 2.0 units (rpm table 0x0AEEE4 switched off by byte 0x0D6188). (item 255)",
+   "trace": "disassembly/analysis/throttle_stop_moves_trace.txt",
+   "item": 255,
+   "cluster": "throttle_stop_moves",
+   "decoded_name": "throttle_rundown_target"
+  },
+  {
+   "address": "0xFFFF8C7C",
+   "kind": "ram",
+   "name": "throttle_press_shut_position",
+   "comment": "f32: position wanted while the closed stop is learned. (item 255)",
+   "trace": "disassembly/analysis/throttle_stop_moves_trace.txt",
+   "item": 255,
+   "cluster": "throttle_stop_moves",
+   "decoded_name": "throttle_press_shut_position"
+  },
+  {
+   "address": "0xFFFF8C88",
+   "kind": "ram",
+   "name": "throttle_rundown_opening",
+   "comment": "f32: opening above the zero while the engine runs down. (item 255)",
+   "trace": "disassembly/analysis/throttle_stop_moves_trace.txt",
+   "item": 255,
+   "cluster": "throttle_stop_moves",
+   "decoded_name": "throttle_rundown_opening"
   }
  ]
 }
