@@ -3257,8 +3257,8 @@ This mirrors the rev limit, which has three parallel pairs in the same block —
 | `0xCC51C`–`0xCC528` speed limiter | 510 / 510 / 505 / 505 | unchanged |
 | `0xCC530` | 10000 | unchanged |
 
-510 km/h (~317 mph) is unreachable, i.e. **no speed limiter** — correct for a
-USDM car, and factory, not something the tune did. The only changes in this
+510 km/h (~317 mph) is unreachable, i.e. **no speed limiter by fuel** (there is one by
+throttle at 143 mph, item 240) — factory, not something the tune did. The only changes in this
 block are the three rev-limit resume values, 6650 → 6680.
 
 **"Tip-in/out gains: CC51C-CC530" is wrong** and should not be carried forward.
@@ -9472,3 +9472,17 @@ Named 9 functions and 2 cells (cluster `secondary_air_pump`). Not established: w
 * `0x021FE0`, `0x022292`, `0x0224DA` and `[6584]`..`[6594]` belong to the secondary-air pressure sensor `[4108]`.
 
 Named 6 functions and 3 cells (cluster `front_afr_path`). Not established: what clears byte `[5C44]` while driving.
+
+---
+
+## 240. The pedal zero cannot spoil the pedal maps; the stock 143 mph throttle speed limit is still live in the tune — **ANSWERS plan row 45; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/pedal_zero_and_speed_cut_trace.txt`; `scripts/trace/emu_pedal_zero_and_speed_cut.py` (8 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **Zero `[21D4]`, `[21DC]`:** moves down only on a steady release at a standstill, by at most 0.0645 sensor units (about 0.5 % pedal) each time;
+  up by 0.0322 at most once per start. One false low reading adds about 0.5 % pedal; a released pedal still reads 0.0.
+* **Throttle speed limit:** at 5082 rpm and over, `0x0BB9EA` cuts the pedal percent to 20 % between 228 and 230 km/h (141.6 to 142.8 mph). These are
+  the defined tables "Speed Limiting ... (Throttle)" (`0xF8948`, `0xF8954`, `0xF8960`), at stock values. The factory
+  **fuel** speed cut (510 km/h) can never act, so an earlier note here said "no speed limiter"; by throttle there is one.
+
+Named 9 functions and 3 cells (cluster `pedal_zero`). Not established: the car's own learned zeros (parked read of `0xFFFF21D4`, `0xFFFF21DC`).

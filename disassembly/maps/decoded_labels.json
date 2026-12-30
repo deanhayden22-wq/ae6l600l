@@ -28507,6 +28507,126 @@
    "item": 239,
    "cluster": "front_afr_path",
    "decoded_name": "front_afr_zero"
+  },
+  {
+   "address": "0x021094",
+   "kind": "function",
+   "name": "pedal_task_8ms",
+   "comment": "Every 8 ms: sensor smoothing, zero learning, pedal percent, speed limit, closed flags. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_task_8ms"
+  },
+  {
+   "address": "0x021150",
+   "kind": "function",
+   "name": "pedal_zeros_reset",
+   "comment": "[21D4] := 5.795, [21DC] := 6.535 and the rest of the kept block to start values. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_zeros_reset"
+  },
+  {
+   "address": "0x02121C",
+   "kind": "function",
+   "name": "pedal_block_start",
+   "comment": "Copies the kept zeros into the work cells at a start. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_block_start"
+  },
+  {
+   "address": "0x021338",
+   "kind": "function",
+   "name": "pedal_sensor_smoothing",
+   "comment": "Smooths [4118], [411C]; steady and moving-down flags [6536], [6537]. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_sensor_smoothing"
+  },
+  {
+   "address": "0x021416",
+   "kind": "function",
+   "name": "pedal_zero_learn",
+   "comment": "[21D4], [21DC]: down by up to 0.0645 per steady release at a standstill; up 0.0322 at most once per start. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_zero_learn"
+  },
+  {
+   "address": "0x0217E6",
+   "kind": "function",
+   "name": "pedal_dead_travel",
+   "comment": "[64D4] := lowest travel seen + 0.56, limits 0.56..0.84. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_dead_travel"
+  },
+  {
+   "address": "0x0BB5C8",
+   "kind": "function",
+   "name": "pedal_percent_calc",
+   "comment": "[64A8] := pedal percent from sensor - zero - dead travel. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_percent_calc"
+  },
+  {
+   "address": "0x0BB9EA",
+   "kind": "function",
+   "name": "pedal_speed_limit_factor",
+   "comment": "[64DC] := 1.0, or 0.20 from 230 km/h at 5082 rpm and over. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_speed_limit_factor"
+  },
+  {
+   "address": "0x0BB90C",
+   "kind": "function",
+   "name": "pedal_percent_final",
+   "comment": "[64D8] := [64A8] x [64DC], or the larger of pedal and cruise-control value. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_percent_final"
+  },
+  {
+   "address": "0xFFFF21D4",
+   "kind": "ram",
+   "name": "pedal_zero_sensor1",
+   "comment": "kept f32: learned rest position of pedal sensor 1. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_zero_sensor1"
+  },
+  {
+   "address": "0xFFFF21DC",
+   "kind": "ram",
+   "name": "pedal_zero_sensor2",
+   "comment": "kept f32: learned rest position of pedal sensor 2. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_zero_sensor2"
+  },
+  {
+   "address": "0xFFFF64DC",
+   "kind": "ram",
+   "name": "pedal_speed_limit_factor_now",
+   "comment": "f32 0.20..1.0: throttle speed limit multiplier on the pedal percent. (item 240)",
+   "trace": "disassembly/analysis/pedal_zero_and_speed_cut_trace.txt",
+   "item": 240,
+   "cluster": "pedal_zero",
+   "decoded_name": "pedal_speed_limit_factor_now"
   }
  ]
 }
