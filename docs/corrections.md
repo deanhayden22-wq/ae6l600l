@@ -9862,3 +9862,16 @@ Named 4 functions and 2 cells (cluster `wake_timer`). Nothing here needs a log. 
 * Below 6 V nothing is written. After an early battery cut the older copy stays (inferred) and the monitor learns again.
 
 Named 6 functions and 1 cell (cluster `misfire_table_save`). Nothing here needs a log. Not established: how long a full save takes, and when `0x02D17E` loads the tables back.
+
+---
+
+## 268. Seven small leftover functions of the tuned code change neither fuel nor timing — **ANSWERS plan row 73; EXTENDS item 220; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/tuned_code_leftovers_trace.txt`; `scripts/trace/emu_tuned_code_leftovers.py` (4 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `[7BD0]` (`0x039820`, `0x039868`) is a wait, in firings, before the extra fuel after a cut may start. Its setting `0x0CBC03` is 0: no wait.
+* `0x02F85E` adds two tables that are 0 everywhere. `0x042E2E` clears the idle balance working cells with the engine stopped.
+* `0x038CDA`, `0x042DEC`, `0x03CCC2` are damage checks of kept values (item 244 says what follows).
+* Six functions of 30 or more instructions there are still unread or read in part: `0x02E45C`, `0x02E67C` (unread), `0x030ACC`, `0x03817C`, `0x03CBB4`, `0x045F9A` (64 to 77 % read).
+
+Named 8 functions and 1 cell (cluster `tuned_code_leftovers`). Nothing here needs a log. Not established: the kept values `[24E8]`..`[24F0]`.

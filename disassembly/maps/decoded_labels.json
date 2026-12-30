@@ -30497,6 +30497,96 @@
    "item": 267,
    "cluster": "misfire_table_save",
    "decoded_name": "misfire_save_failed"
+  },
+  {
+   "address": "0x02E81E",
+   "kind": "function",
+   "name": "kept_24E8_restore_from_chip",
+   "comment": "First start: six chip words with sum 0xAA55 restore [24E8], a second word and [24F0]; kept [3154] := 0. (item 268)",
+   "trace": "disassembly/analysis/tuned_code_leftovers_trace.txt",
+   "item": 268,
+   "cluster": "tuned_code_leftovers",
+   "decoded_name": "kept_24E8_restore_from_chip"
+  },
+  {
+   "address": "0x02F85E",
+   "kind": "function",
+   "name": "start_fuel_group_init",
+   "comment": "First values of the start-up fuel group; tables 0x0AC2BC and 0x0AC2A4 are all 0. (item 268)",
+   "trace": "disassembly/analysis/tuned_code_leftovers_trace.txt",
+   "item": 268,
+   "cluster": "tuned_code_leftovers",
+   "decoded_name": "start_fuel_group_init"
+  },
+  {
+   "address": "0x039820",
+   "kind": "function",
+   "name": "post_cut_wait_per_firing",
+   "comment": "Runs 0x039868 when [65F0] is 0, 6, 12 or 18. (item 268)",
+   "trace": "disassembly/analysis/tuned_code_leftovers_trace.txt",
+   "item": 268,
+   "cluster": "tuned_code_leftovers",
+   "decoded_name": "post_cut_wait_per_firing"
+  },
+  {
+   "address": "0x039868",
+   "kind": "function",
+   "name": "post_cut_wait_count",
+   "comment": "[7BD0] := byte 0x0CBC03 (0) while [7C68] = 1, else counts down to 0. (item 268)",
+   "trace": "disassembly/analysis/tuned_code_leftovers_trace.txt",
+   "item": 268,
+   "cluster": "tuned_code_leftovers",
+   "decoded_name": "post_cut_wait_count"
+  },
+  {
+   "address": "0x03CCC2",
+   "kind": "function",
+   "name": "kept_31DC_check",
+   "comment": "Returns 1 if [31DC], [31E0] or [31E8] is damaged. (item 268)",
+   "trace": "disassembly/analysis/tuned_code_leftovers_trace.txt",
+   "item": 268,
+   "cluster": "tuned_code_leftovers",
+   "decoded_name": "kept_31DC_check"
+  },
+  {
+   "address": "0x038CDA",
+   "kind": "function",
+   "name": "idle_fuel_trims_check",
+   "comment": "Returns 1 if one of the four kept records at [31BC] is damaged. (item 268)",
+   "trace": "disassembly/analysis/tuned_code_leftovers_trace.txt",
+   "item": 268,
+   "cluster": "tuned_code_leftovers",
+   "decoded_name": "idle_fuel_trims_check"
+  },
+  {
+   "address": "0x042DEC",
+   "kind": "function",
+   "name": "idle_timing_trims_check",
+   "comment": "Returns 1 if one of the four kept records at [320C] is damaged. (item 268)",
+   "trace": "disassembly/analysis/tuned_code_leftovers_trace.txt",
+   "item": 268,
+   "cluster": "tuned_code_leftovers",
+   "decoded_name": "idle_timing_trims_check"
+  },
+  {
+   "address": "0x042E2E",
+   "kind": "function",
+   "name": "idle_balance_clear_when_stopped",
+   "comment": "Engine stopped: [8088]..[8094] := 0 and the idle balance flags are reset. (item 268)",
+   "trace": "disassembly/analysis/tuned_code_leftovers_trace.txt",
+   "item": 268,
+   "cluster": "tuned_code_leftovers",
+   "decoded_name": "idle_balance_clear_when_stopped"
+  },
+  {
+   "address": "0xFFFF7BD0",
+   "kind": "ram",
+   "name": "post_cut_wait",
+   "comment": "byte: firings to wait before the extra fuel after a cut; starts at 0 in every bin. (item 268)",
+   "trace": "disassembly/analysis/tuned_code_leftovers_trace.txt",
+   "item": 268,
+   "cluster": "tuned_code_leftovers",
+   "decoded_name": "post_cut_wait"
   }
  ]
 }
