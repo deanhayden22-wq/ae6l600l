@@ -27367,6 +27367,116 @@
    "item": 231,
    "cluster": "cl_target_helpers",
    "decoded_name": "cl_target_vapour_term"
+  },
+  {
+   "address": "0x039E6E",
+   "kind": "function",
+   "name": "cl_limit_flags_off",
+   "comment": "[7C04], [7C05], [7BEC]; conditions cannot be met in this calibration. (item 232)",
+   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
+   "item": 232,
+   "cluster": "neutral_fuel_terms",
+   "decoded_name": "cl_limit_flags_off"
+  },
+  {
+   "address": "0x03A350",
+   "kind": "function",
+   "name": "cyl_term_event_count",
+   "comment": "Counts events with a cylinder fuel term over 1.0 into [7C10 + 2i]; limit 65535, so without effect. (item 232)",
+   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
+   "item": 232,
+   "cluster": "neutral_fuel_terms",
+   "decoded_name": "cyl_term_event_count"
+  },
+  {
+   "address": "0x03A4A8",
+   "kind": "function",
+   "name": "high_load_term_7C1C_off",
+   "comment": "[7C1C] term for long high load; steps and cap 0. (item 232)",
+   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
+   "item": 232,
+   "cluster": "neutral_fuel_terms",
+   "decoded_name": "high_load_term_7C1C_off"
+  },
+  {
+   "address": "0x03A4FE",
+   "kind": "function",
+   "name": "high_load_flag_7C20",
+   "comment": "[7C20] := 1 after 18750 calls over load 5.0 and 301 km/h. (item 232)",
+   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
+   "item": 232,
+   "cluster": "neutral_fuel_terms",
+   "decoded_name": "high_load_flag_7C20"
+  },
+  {
+   "address": "0x037CA0",
+   "kind": "function",
+   "name": "calls_since_crank_and_cut",
+   "comment": "[7ADD], [7ADE] := 0 to 2 calls since cranking / since a fuel cut. (item 232)",
+   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
+   "item": 232,
+   "cluster": "neutral_fuel_terms",
+   "decoded_name": "calls_since_crank_and_cut"
+  },
+  {
+   "address": "0x037DD2",
+   "kind": "function",
+   "name": "factor_7AB4_gate_7ADC",
+   "comment": "[7ADC] := 1 only at 119 C with no airflow and no speed. (item 232)",
+   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
+   "item": 232,
+   "cluster": "neutral_fuel_terms",
+   "decoded_name": "factor_7AB4_gate_7ADC"
+  },
+  {
+   "address": "0x037FBA",
+   "kind": "function",
+   "name": "trip_count_31B8",
+   "comment": "Kept [31B8] + 1 once per start after 50 km/h. (item 232)",
+   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
+   "item": 232,
+   "cluster": "neutral_fuel_terms",
+   "decoded_name": "trip_count_31B8"
+  },
+  {
+   "address": "0x038076",
+   "kind": "function",
+   "name": "trip_trim_7AE4_off",
+   "comment": "[7AE4] := 0; mode byte 0x0CBBFC is 0 and all targets are 0. (item 232)",
+   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
+   "item": 232,
+   "cluster": "neutral_fuel_terms",
+   "decoded_name": "trip_trim_7AE4_off"
+  },
+  {
+   "address": "0xFFFF7AE4",
+   "kind": "ram",
+   "name": "trip_trim_off",
+   "comment": "f32: added to AFC and AFL in the injector pulse; always 0 in this calibration. (item 232)",
+   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
+   "item": 232,
+   "cluster": "neutral_fuel_terms",
+   "decoded_name": "trip_trim_off"
+  },
+  {
+   "address": "0xFFFF7C1C",
+   "kind": "ram",
+   "name": "high_load_term_off",
+   "comment": "f32: always 0 in this calibration. (item 232)",
+   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
+   "item": 232,
+   "cluster": "neutral_fuel_terms",
+   "decoded_name": "high_load_term_off"
+  },
+  {
+   "address": "0xFFFF31B8",
+   "kind": "ram",
+   "name": "trip_count",
+   "comment": "kept u8: starts that passed 50 km/h. No effect in this calibration. (item 232)",
+   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
+   "item": 232,
+   "cluster": "neutral_fuel_terms",
+   "decoded_name": "trip_count"
   }
  ]
 }

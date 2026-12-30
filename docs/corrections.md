@@ -9354,3 +9354,16 @@ Named 8 functions and 4 cells (cluster `cranking_fuel`); "transient_correction_f
 * `[7858]` / `[785A]` count passes since the throttle-closed and neutral bytes changed; `[785C]` / `[785E]` never count.
 
 Named 4 functions and 2 cells (cluster `cl_target_helpers`); "cl_afr_bound" and "fuel_corr_param_D" are replaced.
+
+---
+
+## 232. `[7AE4]`, the third trim in the injector pulse, is always 0; the injector trim is exactly AFC + AFL — **ANSWERS plan row 37; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/neutral_fuel_terms_trace.txt`; `scripts/trace/emu_neutral_fuel_terms.py` (8 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **`[7AE4]`** is a trim by number of trips. Its mode byte `0x0CBBFC` is 0 and its four targets are 0. Only its kept trip count `[31B8]` still runs.
+* **`[7A78 + 4i]`** (cited from `ffb_cl_side_trace.txt`): up to +0.8 and +0.6 of the basic fuel on two cylinders, only at rough hot idle 0.6 to 60 s
+  after a start. Not on the road.
+* **Off as well:** `[7C1C]` (load over 5.0 at over 301 km/h, amount 0), `[7C04]` / `[7C05]` / `[7BEC]`, the event counts `[7C10 + 2i]`, the gate `[7ADC]`.
+
+Named 8 functions and 3 cells (cluster `neutral_fuel_terms`); "fuel_enrichment_C" on `[7AE4]` was wrong.
