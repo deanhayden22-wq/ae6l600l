@@ -41407,6 +41407,316 @@
    "item": 329,
    "cluster": "rear_sensor_response",
    "decoded_name": "rear_stuck_lean_kept"
+  },
+  {
+   "address": "0x07FF40",
+   "kind": "function",
+   "name": "neutral_code_start",
+   "comment": "No stop and no drive window open; keeps the switch state in the \"never changed\" flag. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_start"
+  },
+  {
+   "address": "0x07FF6E",
+   "kind": "function",
+   "name": "neutral_code_after_clear",
+   "comment": "After \"clear codes\": trip counters 0, then 0x07FF40. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_after_clear"
+  },
+  {
+   "address": "0x07FF98",
+   "kind": "function",
+   "name": "neutral_code_8ms",
+   "comment": "Manual gearbox only: 0x080232, then 0x08034C. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_8ms"
+  },
+  {
+   "address": "0x07FFC6",
+   "kind": "function",
+   "name": "neutral_code_64ms",
+   "comment": "Counts time since the start; then 0x080054 and, by gearbox and service mode, the automatic (0x08011A, 0x0801D6) or service version (0x08040C, 0x08049C). (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_64ms"
+  },
+  {
+   "address": "0x080054",
+   "kind": "function",
+   "name": "neutral_code_allowed",
+   "comment": "[A39A] := 1: 32 passes since the start, engine over 500 rpm, records free. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_allowed"
+  },
+  {
+   "address": "0x0800BC",
+   "kind": "function",
+   "name": "neutral_code_auto_range",
+   "comment": "Automatic only: compares the switch with the gear range from the gearbox message. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_auto_range"
+  },
+  {
+   "address": "0x08011A",
+   "kind": "function",
+   "name": "neutral_code_auto_count",
+   "comment": "Automatic only: counts passes where switch and range disagree. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_auto_count"
+  },
+  {
+   "address": "0x0801D6",
+   "kind": "function",
+   "name": "neutral_code_auto_verdict",
+   "comment": "Automatic only: records 16 and 17 from those counts. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_auto_verdict"
+  },
+  {
+   "address": "0x080232",
+   "kind": "function",
+   "name": "neutral_code_trips",
+   "comment": "Manual: a trip = idle at standstill (600 to 900 rpm), then 64 km/h or more at 1600 to 2550 rpm. Counts trips with the switch never changed, one counter pair per state. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_trips"
+  },
+  {
+   "address": "0x08034C",
+   "kind": "function",
+   "name": "neutral_code_verdict",
+   "comment": "3 trips stuck on = record 16 (P0851), 3 stuck off = record 17 (P0852); the other state seen clears. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_verdict"
+  },
+  {
+   "address": "0x08040C",
+   "kind": "function",
+   "name": "neutral_code_service_manual",
+   "comment": "Service-mode version for the manual: seeing each state once passes. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_service_manual"
+  },
+  {
+   "address": "0x08049C",
+   "kind": "function",
+   "name": "neutral_code_service_auto",
+   "comment": "Same for the automatic. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_service_auto"
+  },
+  {
+   "address": "0x08CD4E",
+   "kind": "function",
+   "name": "starter_relay_tests",
+   "comment": "64 ms: 0x08CD78 and 0x08CE14 only with equipment bits [69A9] = [69AA] = 1; else both results := passed. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "starter_relay_tests"
+  },
+  {
+   "address": "0x08CD78",
+   "kind": "function",
+   "name": "starter_relay_high_test",
+   "comment": "Not run on this ROM: relay line [65D6] on for 31 passes with the starter output off. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "starter_relay_high_test"
+  },
+  {
+   "address": "0x08CE14",
+   "kind": "function",
+   "name": "starter_relay_low_test",
+   "comment": "Not run on this ROM: 13 passes of cranking with [65D6] never on. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "starter_relay_low_test"
+  },
+  {
+   "address": "0x08CF48",
+   "kind": "function",
+   "name": "clutch_interlock_8ms",
+   "comment": "Calls 0x08CF84 with both equipment bits set (not on this ROM). (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "clutch_interlock_8ms"
+  },
+  {
+   "address": "0x08CF62",
+   "kind": "function",
+   "name": "clutch_interlock_64ms",
+   "comment": "Calls 0x08CFBA with both equipment bits set; else only drops the pending bit of record 177. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "clutch_interlock_64ms"
+  },
+  {
+   "address": "0x08CF84",
+   "kind": "function",
+   "name": "clutch_interlock_chip_status",
+   "comment": "Fault bit of the output chip channel 12 -> [A848]. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "clutch_interlock_chip_status"
+  },
+  {
+   "address": "0x08CFBA",
+   "kind": "function",
+   "name": "clutch_interlock_verdict",
+   "comment": "P081A (record 177) after a crank of 13 passes, from [A848]; never on this ROM. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "clutch_interlock_verdict"
+  },
+  {
+   "address": "0x08D09E",
+   "kind": "function",
+   "name": "starter_signal_low_test",
+   "comment": "P0616: a crank of 13 passes (0.83 s) ended at under 1 km/h, 8 V or more, start signal [65CF] never on -> [A84C]. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "starter_signal_low_test"
+  },
+  {
+   "address": "0x08D1DE",
+   "kind": "function",
+   "name": "starter_signal_high_test",
+   "comment": "Start signal on for 469 passes (30 s) with the engine running: [A854] (P0617) with [69A9] = 0, record 170 (P0512) with [69A9] = 1. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "starter_signal_high_test"
+  },
+  {
+   "address": "0x07C9F2",
+   "kind": "function",
+   "name": "p0617_report",
+   "comment": "Record 172 from [A83C] / [A854] (fail) or [A83D] / [A855] (pass). (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "p0617_report"
+  },
+  {
+   "address": "0x07CA4C",
+   "kind": "function",
+   "name": "p0616_report",
+   "comment": "Record 171 from [A840] / [A84C] (fail) or [A841] / [A84D] (pass). (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "p0616_report"
+  },
+  {
+   "address": "0xFFFFA396",
+   "kind": "ram",
+   "name": "neutral_trips_stuck_on",
+   "comment": "u8: trips with the switch at neutral all the time. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_trips_stuck_on"
+  },
+  {
+   "address": "0xFFFFA397",
+   "kind": "ram",
+   "name": "neutral_trips_stuck_off",
+   "comment": "u8: trips with the switch at in gear all the time. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_trips_stuck_off"
+  },
+  {
+   "address": "0xFFFFA39A",
+   "kind": "ram",
+   "name": "neutral_code_enable",
+   "comment": "u8 1 = test allowed. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_code_enable"
+  },
+  {
+   "address": "0xFFFFA3A3",
+   "kind": "ram",
+   "name": "neutral_raw_previous",
+   "comment": "u8: switch state one pass ago. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_raw_previous"
+  },
+  {
+   "address": "0xFFFFA3A4",
+   "kind": "ram",
+   "name": "neutral_trip_idle_seen",
+   "comment": "u8 1 = the idle half of the trip was seen. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "neutral_trip_idle_seen"
+  },
+  {
+   "address": "0xFFFFA84C",
+   "kind": "ram",
+   "name": "starter_signal_low_fail",
+   "comment": "u8 1 = P0616 failed. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "starter_signal_low_fail"
+  },
+  {
+   "address": "0xFFFFA854",
+   "kind": "ram",
+   "name": "starter_signal_high_fail",
+   "comment": "u8 1 = P0617 failed. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "starter_signal_high_fail"
+  },
+  {
+   "address": "0xFFFFA848",
+   "kind": "ram",
+   "name": "clutch_interlock_fault",
+   "comment": "u8 1 = chip reports a fault on the interlock output. (item 330)",
+   "trace": "disassembly/analysis/switch_codes_trace.txt",
+   "item": 330,
+   "cluster": "switch_codes",
+   "decoded_name": "clutch_interlock_fault"
   }
  ]
 }

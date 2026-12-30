@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 12:05",
+ "generated": "2026-12-30 12:13",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 304
+  "disassembly_corpus_files": 305
  },
  "taxonomy": [
   {
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "145 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "146 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -29976,7 +29976,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "51 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "52 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31106,7 +31106,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "65 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_kept_results_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
+     "detail": "66 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_kept_results_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31132,7 +31132,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "83 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "84 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31180,7 +31180,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "71 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "72 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -63840,7 +63840,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "3 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/switch_codes_trace.txt, disassembly/maps/gbr_structures.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64040,7 +64040,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/can_bus_state_trace.txt, disassembly/analysis/remaining_sensor_checks_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/can_bus_state_trace.txt, disassembly/analysis/remaining_sensor_checks_trace.txt, disassembly/analysis/switch_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -68877,7 +68877,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/stub_tables_trace.txt, disassembly/analysis/switch_status_block_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/stub_tables_trace.txt, disassembly/analysis/switch_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -68911,7 +68911,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "13 file(s): disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt, disassembly/analysis/fuel_pump_control_trace.txt ..."
+     "detail": "14 file(s): disassembly/analysis/crank_and_valve_line_tests_trace.txt, disassembly/analysis/cruise_unit_messages_trace.txt, disassembly/analysis/fuel_pump_control_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -69251,7 +69251,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/stub_tables_trace.txt, disassembly/analysis/switch_status_block_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/stub_tables_trace.txt, disassembly/analysis/switch_codes_trace.txt, disassembly/analysis/switch_status_block_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -69336,7 +69336,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/starter_control_trace.txt, disassembly/analysis/starter_key_on_leftovers_trace.txt, disassembly/analysis/switch_status_block_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/starter_control_trace.txt, disassembly/analysis/starter_key_on_leftovers_trace.txt, disassembly/analysis/switch_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -70580,7 +70580,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/five_fuel_cuts_trace.txt, disassembly/analysis/spark_output_trace.txt, disassembly/analysis/start_hold_6620_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/five_fuel_cuts_trace.txt, disassembly/analysis/spark_output_trace.txt, disassembly/analysis/start_hold_6620_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -70597,7 +70597,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/five_fuel_cuts_trace.txt, disassembly/analysis/spark_output_trace.txt, disassembly/analysis/start_hold_6620_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/five_fuel_cuts_trace.txt, disassembly/analysis/spark_output_trace.txt, disassembly/analysis/start_hold_6620_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -72675,7 +72675,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/closed_loop_permission_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/cl_ol_state_machine.txt, disassembly/analysis/closed_loop_permission_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -86493,7 +86493,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/starter_control_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/starter_control_trace.txt, disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95647,6 +95647,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95660,6 +95664,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x4"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95673,6 +95681,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95686,6 +95698,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95702,7 +95718,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95736,7 +95752,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/dtc_diagnostics_analysis.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/dtc_diagnostics_analysis.txt, disassembly/analysis/switch_codes_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98299,7 +98315,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98316,7 +98332,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98330,6 +98346,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98346,7 +98366,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98363,7 +98383,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98377,6 +98397,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98427,7 +98451,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98444,7 +98468,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98461,7 +98485,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98478,7 +98502,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

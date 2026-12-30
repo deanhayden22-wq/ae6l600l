@@ -10728,3 +10728,17 @@ Trace: `disassembly/analysis/rear_sensor_response_trace.txt`. Emulation: `script
 * `0xFFFFA484` is an exhaust or catalyst temperature estimate (inferred from what feeds it).
 
 Named 101 functions and 20 cells (cluster `rear_sensor_response`), including the P0137 and P0140 steps, which are switched off. No lever. Nothing here needs a log.
+
+---
+
+## 330. Neutral and starter switch codes: three trips without a change set the neutral code; a wrong neutral signal touches the overrun cut, not the launch limiter — **ANSWERS plan row 136; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/switch_codes_trace.txt`. Emulation: `scripts/trace/emu_switch_codes.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **P0851 / P0852:** three trips from idle at a standstill to 64 km/h or more at 1600 to 2550 rpm with no change of the neutral switch. Stuck at neutral = P0851, stuck in gear = P0852.
+* **Launch and rev limiter:** the neutral signal makes no difference on a manual (264 cases). The idle speed target is the same too.
+* **Overrun fuel cut:** in neutral all steps use one fixed delay, 13 passes (`0x0CBC9E`), not the tuned delay tables. A switch stuck at neutral would switch those tables off.
+* **P0616:** cranked for 0.83 s at a standstill and the start signal never seen. **P0617:** start signal still on after 30 s of running.
+* **P081A and P0512** cannot be set on this ROM, because equipment bit `[69A9]` is 0.
+
+Named 23 functions and 8 cells (cluster `switch_codes`). No lever. Optional parked check: byte `0xFFFF65C0`, 1 in neutral and 0 in gear.
