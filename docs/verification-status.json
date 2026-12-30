@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 14:37",
+ "generated": "2026-12-30 14:40",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 335
+  "disassembly_corpus_files": 336
  },
  "taxonomy": [
   {
@@ -9024,7 +9024,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "129 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "130 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -29924,7 +29924,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "22 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_raw.txt, disassembly/analysis/cl_target_to_fuel_trace.txt ..."
+     "detail": "23 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_raw.txt, disassembly/analysis/cl_target_to_fuel_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31180,7 +31180,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "82 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "83 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -54887,7 +54887,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/inspection_drive_counts_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/heater_check_kept_trace.txt, disassembly/analysis/inspection_drive_counts_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -54969,6 +54969,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1, int32 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/heater_check_kept_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -54985,7 +54989,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/driver_chip_codes_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/driver_chip_codes_trace.txt, disassembly/analysis/heater_check_kept_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -54999,6 +55003,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1, int32 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/heater_check_kept_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60989,7 +60997,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/driver_chip_codes_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/driver_chip_codes_trace.txt, disassembly/analysis/heater_check_kept_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -62268,7 +62276,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/front_sensor_heater_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/front_sensor_heater_trace.txt, disassembly/analysis/heater_check_kept_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85104,7 +85112,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/driver_chip_codes_trace.txt, disassembly/analysis/rear_sensor_heater_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/driver_chip_codes_trace.txt, disassembly/analysis/heater_check_kept_trace.txt, disassembly/analysis/rear_sensor_heater_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -96560,6 +96568,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/heater_check_kept_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96739,6 +96751,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/heater_check_kept_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96752,6 +96768,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/heater_check_kept_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98005,7 +98025,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
+     "detail": "13 file(s): disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

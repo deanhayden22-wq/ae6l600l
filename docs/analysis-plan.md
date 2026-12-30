@@ -544,7 +544,7 @@ the journal on another model. About 3 hours.
 | 165 | ✓ **Pressure and temperature sensor range codes** — done 2026-12-30 (batch 27) | `0x085F8C`..`0x08614E`, `0x08FC10`..`0x08FC8A`, `0x0065CC` | item 358: 36.48 psi absolute (about 22 psi boost) for 0.58 s sets P0108 and drops duty to 0; logs show only spikes up to 0.08 s |
 | 166 | ✓ **The once-a-second block that reads all pending bits** — done 2026-12-30 (batch 27) | `0x087084`..`0x087BDE` | item 359: counts drives for the inspection in-use numbers, nothing for driving |
 | 167 | ✓ **Secondary air pump tests, first part: triage** — done 2026-12-30 (batch 27) | `0x088520`..`0x089948`, `0x08B2CC`..`0x08B4CC` | item 360: the test still shuts the air valves in turn 3.5 to 12.5 s after a cold start; phase length unchanged |
-| 168 | **Front sensor kept results and heater checks** (batch 27) | `0x080AFA`, `0x080B1C`, `0x080D9C`, `0x081986`, `0x081E14`, `0x081F74`, `0x082018`..`0x08211E`, `0x0821C4`, `0x08250C` | what do these keep between drives, and does any of it change fuel or the sensor heater? |
+| 168 | ✓ **Front sensor kept results and heater checks** — done 2026-12-30 (batch 27) | `0x080ACC`..`0x082298` | item 361: it is the REAR sensor: P0141 (off in the tune) and kept results; no effect on fuel |
 | 169 | **Misfire counting, the parts read only by emulation** (batch 27) | `0x075C4A`, `0x0792A2`, `0x07A708`, `0x074A82`, `0x074C4C`, `0x074E30`, `0x074FD0` | items 322, 323, 331 used them as a whole: is there a condition in them the log reviews should know? |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

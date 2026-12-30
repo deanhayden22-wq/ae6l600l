@@ -49257,6 +49257,256 @@
    "item": 360,
    "cluster": "air_pump_tests",
    "decoded_name": "air_pump_off_passes"
+  },
+  {
+   "address": "0x080ACC",
+   "kind": "function",
+   "name": "p0140_start",
+   "comment": "Start-up: distance start value 5.0, then the done ratio. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0140_start"
+  },
+  {
+   "address": "0x080AFA",
+   "kind": "function",
+   "name": "p0140_kept_defaults",
+   "comment": "Memory-lost defaults; keeps the two drive counters when [A59C] = 1. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0140_kept_defaults"
+  },
+  {
+   "address": "0x080B1C",
+   "kind": "function",
+   "name": "p0140_kept_check",
+   "comment": "Key-on check of the kept results, 1 = damaged. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0140_kept_check"
+  },
+  {
+   "address": "0x080BA4",
+   "kind": "function",
+   "name": "p0140_kept_restore",
+   "comment": "Puts the stored copies back. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0140_kept_restore"
+  },
+  {
+   "address": "0x080BFA",
+   "kind": "function",
+   "name": "p0140_kept_save",
+   "comment": "Stores the copies. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0140_kept_save"
+  },
+  {
+   "address": "0x080C5C",
+   "kind": "function",
+   "name": "p0140_counters_1024ms",
+   "comment": "1024 ms: done counters and ratio. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0140_counters_1024ms"
+  },
+  {
+   "address": "0x080D9C",
+   "kind": "function",
+   "name": "p0140_counters_halve",
+   "comment": "Halves both counters when one is full. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0140_counters_halve"
+  },
+  {
+   "address": "0x081986",
+   "kind": "function",
+   "name": "p0140_results_clear",
+   "comment": "Clears the kept results. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0140_results_clear"
+  },
+  {
+   "address": "0x081E14",
+   "kind": "function",
+   "name": "p0140_ratio_pair",
+   "comment": "Two safe divisions of counters: done / possible. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0140_ratio_pair"
+  },
+  {
+   "address": "0x081F74",
+   "kind": "function",
+   "name": "p0141_kept_check",
+   "comment": "Key-on check of the kept result, 1 = damaged. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_kept_check"
+  },
+  {
+   "address": "0x081FA8",
+   "kind": "function",
+   "name": "p0141_copy_check",
+   "comment": "Check of the copies. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_copy_check"
+  },
+  {
+   "address": "0x081FD8",
+   "kind": "function",
+   "name": "p0141_kept_restore",
+   "comment": "Puts the copy back. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_kept_restore"
+  },
+  {
+   "address": "0x081FF8",
+   "kind": "function",
+   "name": "p0141_kept_save",
+   "comment": "Stores the copy. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_kept_save"
+  },
+  {
+   "address": "0x082018",
+   "kind": "function",
+   "name": "p0141_heater_task",
+   "comment": "4 ms: rear oxygen sensor heater check. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_heater_task"
+  },
+  {
+   "address": "0x08204C",
+   "kind": "function",
+   "name": "p0141_allowed",
+   "comment": "[A42A] = 1: 1 s after cranking, coolant 70 C or more, front sensor 50 ohm or less, [5C28] 75 or less. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_allowed"
+  },
+  {
+   "address": "0x08209C",
+   "kind": "function",
+   "name": "p0141_count",
+   "comment": "Counts passes with the fault bit set while the heater is asked for under 30 %. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_count"
+  },
+  {
+   "address": "0x0820D0",
+   "kind": "function",
+   "name": "p0141_verdict",
+   "comment": "P0141 over 2500 passes; good when the fault bit is clear. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_verdict"
+  },
+  {
+   "address": "0x08211E",
+   "kind": "function",
+   "name": "p0141_defaults",
+   "comment": "Default results. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_defaults"
+  },
+  {
+   "address": "0x0821C4",
+   "kind": "function",
+   "name": "rear_heater_line_kept_check",
+   "comment": "Key-on check of the P0037 / P0038 results. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "rear_heater_line_kept_check"
+  },
+  {
+   "address": "0x082214",
+   "kind": "function",
+   "name": "rear_heater_line_copy_check",
+   "comment": "Check of the copies. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "rear_heater_line_copy_check"
+  },
+  {
+   "address": "0x082260",
+   "kind": "function",
+   "name": "rear_heater_line_restore",
+   "comment": "Puts the copies back. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "rear_heater_line_restore"
+  },
+  {
+   "address": "0x082298",
+   "kind": "function",
+   "name": "rear_heater_line_save",
+   "comment": "Stores the copies. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "rear_heater_line_save"
+  },
+  {
+   "address": "0xFFFFA428",
+   "kind": "ram",
+   "name": "p0141_passes",
+   "comment": "u16: 4 ms passes with the heater fault. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_passes"
+  },
+  {
+   "address": "0xFFFFA42A",
+   "kind": "ram",
+   "name": "p0141_allowed_flag",
+   "comment": "byte: 1 = conditions for P0141 are good. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_allowed_flag"
+  },
+  {
+   "address": "0xFFFF2E8C",
+   "kind": "ram",
+   "name": "p0141_result",
+   "comment": "u16 pair: kept result of P0141. (item 361)",
+   "trace": "disassembly/analysis/heater_check_kept_trace.txt",
+   "item": 361,
+   "cluster": "heater_check_kept",
+   "decoded_name": "p0141_result"
   }
  ]
 }

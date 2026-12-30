@@ -11159,3 +11159,14 @@ Trace: `disassembly/analysis/air_pump_tests_trace.txt`. Emulation: `scripts/trac
 * **The tune turns off the codes, not the test.** With no pump fitted P0410 is reported and dropped.
 
 Named 22 functions and 6 cells (cluster `air_pump_tests`). No lever. Not established: whether the pump is fitted on this car; the second part of the tests (`0x089830` on) only makes codes.
+
+---
+
+## 361. `0x080AFA`..`0x08250C` is the rear oxygen sensor's bookkeeping and P0141, not the front sensor; no effect on fuel — **ANSWERS plan row 168, whose name was wrong; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/heater_check_kept_trace.txt`. Emulation: `scripts/trace/emu_heater_check_kept.py` (5 checks, all PASS), 20.19c.
+
+* **P0141 (rear heater):** 10 s with the heater asked for under 30 % while the driver chip reports a fault, engine warm. On in stock, off in 20.19c/e.
+* **The rest** checks, copies and resets kept test results of P0140, P0141, P0037 and P0038.
+
+Named 22 functions and 3 cells (cluster `heater_check_kept`). No lever. Not established: what writes `0xFFFF5C28`, one of the P0141 conditions.
