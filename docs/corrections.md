@@ -10785,3 +10785,17 @@ Trace: `disassembly/analysis/cruise_set_speed_trace.txt`. Emulation: `scripts/tr
 * **Limits:** km/h and the button names are inferred; the speed was scripted.
 
 Named 13 functions and 7 cells (cluster `cruise_set_speed`). No lever.
+
+---
+
+## 334. The "coil and injector output" functions at `0x00D140`-`0x00DC58` measure the cam angles; the correction for sensor delay stops at 6000 rpm — **ANSWERS plan row 140; CLOSES note N3 of `avcs_target_trace.txt`; CORRECTS old labels such as `injection_atu_commit_A`; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/cam_angle_trace.txt`. Emulation: `scripts/trace/emu_cam_angle.py` (9 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Cam angle (`0x00D940`):** time since the cam edge divided by the time of the last half turn, times 180. Each intake cam is measured once per crank turn.
+* **Sensor delay:** a table adds 0.0006 degree per rpm (100 microseconds). It ends at 6000 rpm, so at 7000 rpm the reading is about 0.6 degree low if the delay is constant.
+* **Pulse check:** 3 pulses per two crank turns are expected; other counts lead to the cam sensor codes.
+* **Also here:** the rev counter output start and stop (`0x00D268`) and the tumble valve position reading (`0x00D4FC`).
+* **Limits:** timer hardware not modelled; whether cams 2 and 3 have sensors on this car is not in the ROM.
+
+Named 18 functions and 7 cells (cluster `cam_angle`). No lever.

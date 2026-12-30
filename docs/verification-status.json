@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 12:30",
+ "generated": "2026-12-30 12:34",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 308
+  "disassembly_corpus_files": 309
  },
  "taxonomy": [
   {
@@ -29832,7 +29832,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "28 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
+     "detail": "29 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30024,7 +30024,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/idle_cylinder_balance_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -58666,7 +58666,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "14 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/dtc_diagnostics_analysis.txt ..."
+     "detail": "15 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58802,7 +58802,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/knock_acquisition_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/injector_path_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60642,7 +60642,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/rtos_core_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/cam_angle_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60689,7 +60689,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rev_counter_output_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60876,7 +60876,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/switch_status_block_trace.txt, disassembly/analysis/tipin_gate_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/analysis/switch_status_block_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61029,7 +61029,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/rev_counter_output_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/rev_counter_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61046,7 +61046,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rev_counter_output_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61080,7 +61080,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rev_counter_output_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61097,7 +61097,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rev_counter_output_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/rev_counter_output_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61114,7 +61114,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/rev_counter_output_trace.txt, disassembly/analysis/task10_analysis.txt"
+     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/rev_counter_output_trace.txt, disassembly/analysis/task10_analysis.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61131,7 +61131,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fn_038E64_trace.txt, disassembly/analysis/tumble_valve_position_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/fn_038E64_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61148,7 +61148,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/adc_pipeline_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61182,7 +61182,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/injection_timing_analysis.txt, disassembly/analysis/throttle_servo_trace.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/injection_timing_analysis.txt, disassembly/analysis/throttle_servo_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -61199,7 +61199,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/cam_angle_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61220,7 +61220,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/avcs_target_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61234,6 +61234,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61250,7 +61254,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/diag_tasks_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "3 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/maps/ram_reference.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61264,6 +61268,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61277,6 +61285,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61303,6 +61315,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61316,6 +61332,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61329,6 +61349,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61355,6 +61379,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61368,6 +61396,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61381,6 +61413,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61410,7 +61446,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/disassembly.txt"
+     "detail": "2 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/maps/disassembly.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61424,6 +61460,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61437,6 +61477,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61463,6 +61507,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61476,6 +61524,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -61489,6 +61541,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cam_angle_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

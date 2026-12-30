@@ -42167,6 +42167,256 @@
    "item": 333,
    "cluster": "cruise_set_speed",
    "decoded_name": "cruise_buttons_armed"
+  },
+  {
+   "address": "0x00D940",
+   "kind": "function",
+   "name": "cam_angle_measure",
+   "comment": "For four cams: raw angle [44C4 + 4i] = time from cam edge to the crank step / last half turn x 180; [44D4 + 4i] = raw + speed table, clamped 0..180; count check -> [44E4 + i]. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_angle_measure"
+  },
+  {
+   "address": "0x00DBC0",
+   "kind": "function",
+   "name": "cam_edge_0",
+   "comment": "Cam 0 edge: capture time, count + 1, seen flags. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_edge_0"
+  },
+  {
+   "address": "0x00DBF4",
+   "kind": "function",
+   "name": "cam_edge_1",
+   "comment": "Cam 1 edge: capture time, count + 1, seen flags. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_edge_1"
+  },
+  {
+   "address": "0x00DC28",
+   "kind": "function",
+   "name": "cam_edge_2",
+   "comment": "Cam 2 edge: capture time, count + 1, seen flags. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_edge_2"
+  },
+  {
+   "address": "0x00D8D0",
+   "kind": "function",
+   "name": "cam_angle_clear",
+   "comment": "Clears angles, counts and seen flags; count result = 3 (not known). (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_angle_clear"
+  },
+  {
+   "address": "0x00D7BC",
+   "kind": "function",
+   "name": "cam_count_clear_and_setup",
+   "comment": "Capture inputs set up, counts and results cleared. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_count_clear_and_setup"
+  },
+  {
+   "address": "0x00D800",
+   "kind": "function",
+   "name": "cam_capture_setup",
+   "comment": "Sets the capture edge and interrupt bits for the four cam inputs. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_capture_setup"
+  },
+  {
+   "address": "0x00D78C",
+   "kind": "function",
+   "name": "cam_edge_seen_take",
+   "comment": "r0 := edge-seen flag of cam r4, then cleared. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_edge_seen_take"
+  },
+  {
+   "address": "0x00D268",
+   "kind": "function",
+   "name": "rev_output_run",
+   "comment": "Starts the rev counter square wave (half period = [4494] / 2) when ignition is on and two periods are known; stops it otherwise. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "rev_output_run"
+  },
+  {
+   "address": "0x00D140",
+   "kind": "function",
+   "name": "rev_output_init",
+   "comment": "Rev counter output off, smoothing factor 1. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "rev_output_init"
+  },
+  {
+   "address": "0x00D1AE",
+   "kind": "function",
+   "name": "rev_output_resume",
+   "comment": "Reloads the period and re-enables the output interrupt if it was running. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "rev_output_resume"
+  },
+  {
+   "address": "0x00D1F4",
+   "kind": "function",
+   "name": "rev_output_period_clear",
+   "comment": "Period := longest, count := 0. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "rev_output_period_clear"
+  },
+  {
+   "address": "0x00D4EC",
+   "kind": "function",
+   "name": "tumble_volts_seed",
+   "comment": "First values of the two tumble valve position readings. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "tumble_volts_seed"
+  },
+  {
+   "address": "0x00D4FC",
+   "kind": "function",
+   "name": "tumble_volts_filter",
+   "comment": "Lagged, scaled tumble valve positions [44A8] / [44AC]. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "tumble_volts_filter"
+  },
+  {
+   "address": "0x00D592",
+   "kind": "function",
+   "name": "tumble_volts_now",
+   "comment": "fr0 := unfiltered tumble valve position r4. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "tumble_volts_now"
+  },
+  {
+   "address": "0x00D5E0",
+   "kind": "function",
+   "name": "tumble_volts_range",
+   "comment": "r0 := 1 reading too high, 2 too low, 0 fine. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "tumble_volts_range"
+  },
+  {
+   "address": "0x00D64C",
+   "kind": "function",
+   "name": "throttle_input_seed",
+   "comment": "First values of the pair [44BC] / [44BE] used by 0x00D658. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "throttle_input_seed"
+  },
+  {
+   "address": "0x00D718",
+   "kind": "function",
+   "name": "throttle_input_range",
+   "comment": "r0 := 1 / 2 / 0 for reading r4 above [8DB8], below [8DBC], between. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "throttle_input_range"
+  },
+  {
+   "address": "0xFFFF44C4",
+   "kind": "ram",
+   "name": "cam_angle_raw_0",
+   "comment": "Raw cam angle, degrees before the measuring step (cams 0..3 at +4). (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_angle_raw_0"
+  },
+  {
+   "address": "0xFFFF44D4",
+   "kind": "ram",
+   "name": "cam_angle_0",
+   "comment": "Cam angle with the speed correction (cams 0..3 at +4). (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_angle_0"
+  },
+  {
+   "address": "0xFFFF44E4",
+   "kind": "ram",
+   "name": "cam_count_result_0",
+   "comment": "0 right, 1 too few, 2 too many, 3 not known (cams 0..3). (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_count_result_0"
+  },
+  {
+   "address": "0xFFFF4518",
+   "kind": "ram",
+   "name": "cam_pulse_count_0",
+   "comment": "Pulses since the last check (cams 0..3). (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_pulse_count_0"
+  },
+  {
+   "address": "0xFFFF4504",
+   "kind": "ram",
+   "name": "cam_edge_time_0",
+   "comment": "Time stamp of the last edge (cams 0..3, u16). (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_edge_time_0"
+  },
+  {
+   "address": "0xFFFF450C",
+   "kind": "ram",
+   "name": "cam_edge_new_0",
+   "comment": "1 = edge since the last measurement. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_edge_new_0"
+  },
+  {
+   "address": "0xFFFF4514",
+   "kind": "ram",
+   "name": "cam_edge_seen_0",
+   "comment": "1 = edge seen; taken by 0x00D78C. (item 334)",
+   "trace": "disassembly/analysis/cam_angle_trace.txt",
+   "item": 334,
+   "cluster": "cam_angle",
+   "decoded_name": "cam_edge_seen_0"
   }
  ]
 }
