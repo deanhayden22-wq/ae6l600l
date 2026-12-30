@@ -29967,6 +29967,66 @@
    "item": 258,
    "cluster": "memory_chip_id",
    "decoded_name": "vin_copy_1"
+  },
+  {
+   "address": "0x02D398",
+   "kind": "function",
+   "name": "odometer_copies_load",
+   "comment": "[3140], [3144], [3148] := chip words 0x33..0x35, two of three win; all different: 0. (item 259)",
+   "trace": "disassembly/analysis/distance_counter_trace.txt",
+   "item": 259,
+   "cluster": "distance_counter",
+   "decoded_name": "odometer_copies_load"
+  },
+  {
+   "address": "0x02D45A",
+   "kind": "function",
+   "name": "odometer_copies_check",
+   "comment": "Start-up: repairs or reloads the three copies when they differ. (item 259)",
+   "trace": "disassembly/analysis/distance_counter_trace.txt",
+   "item": 259,
+   "cluster": "distance_counter",
+   "decoded_name": "odometer_copies_check"
+  },
+  {
+   "address": "0x02D554",
+   "kind": "function",
+   "name": "odometer_save_at_key_off",
+   "comment": "Key-off: writes the three copies to the memory chip once. (item 259)",
+   "trace": "disassembly/analysis/distance_counter_trace.txt",
+   "item": 259,
+   "cluster": "distance_counter",
+   "decoded_name": "odometer_save_at_key_off"
+  },
+  {
+   "address": "0x02D67E",
+   "kind": "function",
+   "name": "odometer_count",
+   "comment": "Every 64 ms: adds speed; at 2 km [3140], [3144], [3148] += 1. (item 259)",
+   "trace": "disassembly/analysis/distance_counter_trace.txt",
+   "item": 259,
+   "cluster": "distance_counter",
+   "decoded_name": "odometer_count"
+  },
+  {
+   "address": "0xFFFF3140",
+   "kind": "ram",
+   "name": "odometer_2km",
+   "comment": "u16: distance driven in counts of 2 km, first of three copies. (item 259)",
+   "trace": "disassembly/analysis/distance_counter_trace.txt",
+   "item": 259,
+   "cluster": "distance_counter",
+   "decoded_name": "odometer_2km"
+  },
+  {
+   "address": "0xFFFF314C",
+   "kind": "ram",
+   "name": "odometer_part",
+   "comment": "f32: sum of speed since the last count. (item 259)",
+   "trace": "disassembly/analysis/distance_counter_trace.txt",
+   "item": 259,
+   "cluster": "distance_counter",
+   "decoded_name": "odometer_part"
   }
  ]
 }

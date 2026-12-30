@@ -440,7 +440,7 @@ the journal on another model. About 3 hours.
 | 61 | ✓ **Slow block `[8D7C]`..`[8D9C]`** — done 2026-12-29 (batch 14) | `0x057FCC` (282) | a control: very likely the rear oxygen sensor heater. 99 % for 15 s and 60 % to about a minute after a cold start, 30 % in cruise, off under load and from 4400 rpm. Its two trouble codes are switched off in the tune |
 | 62 | ✓ **Input `[6374]`, `[637C]`, kept `[219C]`** — done 2026-12-29 (batch 14) | `0x01FAFC` (123) | the fuel level in litres (`[637C]`, 12 s average, kept at key-off), received from another unit. Only monitors read it; under 9.6 litres the lean code P0171 is held back. No effect on fuel, timing or boost |
 | 63 | ✓ **Memory-chip block `[2004]`..`[203A]`** — done 2026-12-29 (batch 14) | `0x02E050` (169), `0x02E1A2` (206), `0x02E45C` (262), `0x02E67C` (156) | no: the block is the car's identification number (VIN), kept three times and repaired by vote; only scan-tool answers read it. It lives in the memory chip, so a flash does not change it |
-| 64 | **Memory-chip words `[3140]`..`[314C]`** (batch 14) | `0x02D398` (97), `0x02D45A` (118), `0x02D554` (149) | item 250 saves `[3140]` beside a hard stop: is it a mileage, a time or a count? |
+| 64 | ✓ **Memory-chip words `[3140]`..`[314C]`** — done 2026-12-29 (batch 14) | `0x02D398` (97), `0x02D45A` (118), `0x02D554` (149) | a mileage: one count = 2 km, saved to the memory chip at key-off, readable as u16 `0xFFFF3140`. So the hard-stop record of item 250 carries the distance at which it happened |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

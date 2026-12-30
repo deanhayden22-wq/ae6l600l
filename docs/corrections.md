@@ -9745,3 +9745,15 @@ Named 4 functions and 3 cells (cluster `fuel_level`). Optional log: f32 `0xFFFF6
 * Only scan-tool functions read it. A flash does not change it, because it is not in the ROM file.
 
 Named 5 functions and 1 cell (cluster `memory_chip_id`). Nothing here needs a log.
+
+---
+
+## 259. `[3140]` is the ECU's own odometer, one count per 2 km; the hard-stop record carries it — **ANSWERS plan row 64; settles the open word `[2278]` of item 250; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/distance_counter_trace.txt`; `scripts/trace/emu_distance_counter.py` (5 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x02D67E` sums the speed every 64 ms and adds 1 for each 2 km. Three copies, saved to the memory chip at key-off, two of three win at start.
+* It survives a battery change, and nothing in fuel, timing or boost reads it.
+* `[2278]` in the hard-stop record (item 250) is this distance at the time of the stop.
+
+Named 4 functions and 2 cells (cluster `distance_counter`). Optional parked read: u16 `0xFFFF3140` × 2 km against the dash.
