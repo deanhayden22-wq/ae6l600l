@@ -30287,6 +30287,96 @@
    "item": 264,
    "cluster": "starter_control",
    "decoded_name": "starter_engine_running"
+  },
+  {
+   "address": "0x029EFE",
+   "kind": "function",
+   "name": "ecu_test_second_chip_counter",
+   "comment": "Kept [2564] := 1 when [8342] stands still for 26 calls with the throttle relay on. (item 265)",
+   "trace": "disassembly/analysis/ecu_self_tests_trace.txt",
+   "item": 265,
+   "cluster": "ecu_self_tests",
+   "decoded_name": "ecu_test_second_chip_counter"
+  },
+  {
+   "address": "0x02A0C0",
+   "kind": "function",
+   "name": "ecu_test_throttle_cutoff",
+   "comment": "[6AD5] = 1: plate moved >= 2.0 for 4 calls: kept [2566] := 1; still for 11 calls: passed, := 0. (item 265)",
+   "trace": "disassembly/analysis/ecu_self_tests_trace.txt",
+   "item": 265,
+   "cluster": "ecu_self_tests",
+   "decoded_name": "ecu_test_throttle_cutoff"
+  },
+  {
+   "address": "0x02A182",
+   "kind": "function",
+   "name": "ecu_test_step_window",
+   "comment": "[6ACC] := 1 in the key-off window counted by [8C9C] with [8D04] = 1. (item 265)",
+   "trace": "disassembly/analysis/ecu_self_tests_trace.txt",
+   "item": 265,
+   "cluster": "ecu_self_tests",
+   "decoded_name": "ecu_test_step_window"
+  },
+  {
+   "address": "0x02A1BC",
+   "kind": "function",
+   "name": "ecu_test_ten_steps",
+   "comment": "Kept [2568]: ten steps, [65A2] must drop and return in time. (item 265)",
+   "trace": "disassembly/analysis/ecu_self_tests_trace.txt",
+   "item": 265,
+   "cluster": "ecu_self_tests",
+   "decoded_name": "ecu_test_ten_steps"
+  },
+  {
+   "address": "0x02A3D2",
+   "kind": "function",
+   "name": "ecu_test_kept_check",
+   "comment": "Repairs kept [256A] and [256C] from their copies if damaged. (item 265)",
+   "trace": "disassembly/analysis/ecu_self_tests_trace.txt",
+   "item": 265,
+   "cluster": "ecu_self_tests",
+   "decoded_name": "ecu_test_kept_check"
+  },
+  {
+   "address": "0x02A46C",
+   "kind": "function",
+   "name": "ecu_test_second_chip_answers",
+   "comment": "Kept [256E]: 19 answers of the second chip must match. (item 265)",
+   "trace": "disassembly/analysis/ecu_self_tests_trace.txt",
+   "item": 265,
+   "cluster": "ecu_self_tests",
+   "decoded_name": "ecu_test_second_chip_answers"
+  },
+  {
+   "address": "0x02A6A0",
+   "kind": "function",
+   "name": "ecu_test_p060a",
+   "comment": "Kept [2570] := 1 when any of [2564], [2566], [2568], [256A], [256E] is 1; := 0 when all five passed. (item 265)",
+   "trace": "disassembly/analysis/ecu_self_tests_trace.txt",
+   "item": 265,
+   "cluster": "ecu_self_tests",
+   "decoded_name": "ecu_test_p060a"
+  },
+  {
+   "address": "0xFFFF2570",
+   "kind": "ram",
+   "name": "p060a_fault",
+   "comment": "kept byte: 1 = P060A, throttle motor off. (item 265)",
+   "trace": "disassembly/analysis/ecu_self_tests_trace.txt",
+   "item": 265,
+   "cluster": "ecu_self_tests",
+   "decoded_name": "p060a_fault"
+  },
+  {
+   "address": "0xFFFF6AD5",
+   "kind": "ram",
+   "name": "throttle_cutoff_test_active",
+   "comment": "byte: 1 = end of the key-off sequence, plate commanded to 45 with the motor cut. (item 265)",
+   "trace": "disassembly/analysis/ecu_self_tests_trace.txt",
+   "item": 265,
+   "cluster": "ecu_self_tests",
+   "decoded_name": "throttle_cutoff_test_active"
   }
  ]
 }

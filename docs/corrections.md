@@ -9824,3 +9824,16 @@ Named 2 functions and 1 cell (cluster `value_snapshot`). Nothing here needs a lo
 
 Named 4 functions and 2 cells (cluster `starter_control`). Optional parked read: bytes `0xFFFF69A9`, `0xFFFF69AA`. Not established: the pins and the source of
 the equipment bits.
+
+---
+
+## 265. P060A: five tests of the ECU's second chip and of the throttle cut-off; any failure switches the throttle motor off — **ANSWERS plan row 70; closes `[6AD5]` of item 261; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/ecu_self_tests_trace.txt`; `scripts/trace/emu_ecu_self_tests.py` (4 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x02A6A0` sets kept byte `[2570]` (P060A, on in the tune) when any of `[2564]`, `[2566]`, `[2568]`, `[256A]`, `[256E]` is 1. Item 228: motor off, limp.
+* A counter from a second chip must keep changing (fault after 0.2 s), and its answers must match.
+* At the end of the key-off sequence the plate is told to open with the motor cut. If it moves 2 units, the cut-off does not work.
+* **P060A is a fault inside the ECU or its supply, not in the throttle body or the tune.**
+
+Named 7 functions and 2 cells (cluster `ecu_self_tests`). Nothing here needs a log. Not established: what the second chip is, and `0x02A7CC`.
