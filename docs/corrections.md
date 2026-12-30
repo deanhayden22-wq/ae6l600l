@@ -9811,3 +9811,16 @@ Named 3 functions (cluster `injector_slots`). Nothing here needs a log. Not esta
   updates a second, coarser steps (0.35° for knock terms, 1/16 for IAM). Not tried on the car.
 
 Named 2 functions and 1 cell (cluster `value_snapshot`). Nothing here needs a log. Not established: the logger's request size limit.
+
+---
+
+## 264. Block `[9058]` is the ECU's own starter control, active only with an equipment bit set — **ANSWERS plan row 69; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/starter_control_trace.txt`; `scripts/trace/emu_starter_control.py` (3 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x05F954` works a starter output on port 17 bit 0 (identity inferred from its inputs and its fault monitor). It lets go at 650 rpm for 48 ms or 1000 rpm.
+* With `[69A9]` and `[69AA]` = 0 the output is always off. Whether they are set on this car is not known.
+* No fuel, timing or throttle cell is written. The checks that allow a start belong to the anti-theft code and are not described.
+
+Named 4 functions and 2 cells (cluster `starter_control`). Optional parked read: bytes `0xFFFF69A9`, `0xFFFF69AA`. Not established: the pins and the source of
+the equipment bits.

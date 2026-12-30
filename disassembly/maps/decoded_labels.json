@@ -30227,6 +30227,66 @@
    "item": 263,
    "cluster": "value_snapshot",
    "decoded_name": "packed_snapshot_block"
+  },
+  {
+   "address": "0x05F954",
+   "kind": "function",
+   "name": "starter_output_control",
+   "comment": "Decides [905A] and puts it on port 17 bit 0; always off with equipment bits [69A9] = [69AA] = 0. (item 264)",
+   "trace": "disassembly/analysis/starter_control_trace.txt",
+   "item": 264,
+   "cluster": "starter_control",
+   "decoded_name": "starter_output_control"
+  },
+  {
+   "address": "0x05FD78",
+   "kind": "function",
+   "name": "starter_output_off",
+   "comment": "[905A] := 0 and port 17 bit 0 off. (item 264)",
+   "trace": "disassembly/analysis/starter_control_trace.txt",
+   "item": 264,
+   "cluster": "starter_control",
+   "decoded_name": "starter_output_off"
+  },
+  {
+   "address": "0x05FE7C",
+   "kind": "function",
+   "name": "starter_engine_runs",
+   "comment": "[905B] := 1 at 650 rpm for 6 passes or 1000 rpm; 0 with the engine stopped. (item 264)",
+   "trace": "disassembly/analysis/starter_control_trace.txt",
+   "item": 264,
+   "cluster": "starter_control",
+   "decoded_name": "starter_engine_runs"
+  },
+  {
+   "address": "0x060044",
+   "kind": "function",
+   "name": "starter_second_output",
+   "comment": "[9070] on port F bit 12, beside the starter output. (item 264)",
+   "trace": "disassembly/analysis/starter_control_trace.txt",
+   "item": 264,
+   "cluster": "starter_control",
+   "decoded_name": "starter_second_output"
+  },
+  {
+   "address": "0xFFFF905A",
+   "kind": "ram",
+   "name": "starter_output",
+   "comment": "byte: 1 = ECU starter output on (identity inferred). (item 264)",
+   "trace": "disassembly/analysis/starter_control_trace.txt",
+   "item": 264,
+   "cluster": "starter_control",
+   "decoded_name": "starter_output"
+  },
+  {
+   "address": "0xFFFF905B",
+   "kind": "ram",
+   "name": "starter_engine_running",
+   "comment": "byte: 1 = engine runs, starter output off. (item 264)",
+   "trace": "disassembly/analysis/starter_control_trace.txt",
+   "item": 264,
+   "cluster": "starter_control",
+   "decoded_name": "starter_engine_running"
   }
  ]
 }
