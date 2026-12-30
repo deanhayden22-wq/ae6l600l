@@ -354,7 +354,7 @@ LISTING
 ;   pool 0x0596F4: .long 0x000BE53C  ROM
 
 ==== 0x0596F8 ====
-CONTRACT   pump time limits [8E3C], [8E3E] by the lower of coolant and air; counts [365C], [3660]. [observed P1, P2]
+CONTRACT   pump time limits [8E3C], [8E3E] by the HIGHER of coolant and air (corrected, item 415); counts [365C], [3660]. [observed P1, P2]
 LISTING
 ; function 0x0596F8..0x05979C  82 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF8E34

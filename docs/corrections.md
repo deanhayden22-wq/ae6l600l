@@ -11887,3 +11887,17 @@ Trace: `disassembly/analysis/names_start_trace.txt`. Emulation: `scripts/trace/e
 * **Wrong old names:** `[71EA]` "fuel timing state" is part of saving misfire counts; `[726F]`..`[728C]` "coolant decay" is the after-start floor of the pulse; `[73AC]` "base fuel map output" is always 0.
 
 Named 7 functions and 22 cells (cluster `names_start`).
+
+---
+
+## 415. The "scheduler" cells are fans, air pump, wake-up timer, serial line and starter; `[8F08]` is extra fuel from a scan tool — **ANSWERS plan row 225, CORRECTS a line in `secondary_air_pump_trace.txt`; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/names_sched_trace.txt`. Emulation: `scripts/trace/emu_names_sched.py` (5 checks, all PASS).
+
+* **None of the 25 cells belongs to a scheduler or to closed-loop control.** The old names were guesses.
+* **`[8F08]` ("cl readiness") is a request from a scan tool for 0 to 20 % more fuel.** It works only in test mode, which ends about 3.6 s after the last unlock (item 316). In normal driving the factor is 1.0.
+* **`[8E7E]` ("afc enable flag A") is the state of the cold-start air valves.** It does stop normal closed-loop targets while they are open (item 111), so the old name was near the effect, not the cause.
+* **Radiator fans:** step 1 at 95 °C and off under 91, step 2 at 97 and off under 94, the same in stock, 20.19c and 20.19e. While byte `0xFFFF8E0E` is set the limits are 100 and 102.
+* **Corrected:** the air pump time limits follow the higher of coolant and air temperature, not the lower.
+
+The cells written by the access lock code were left alone on purpose. Named 4 functions and 25 cells (cluster `names_sched`). No lever, no log needed.

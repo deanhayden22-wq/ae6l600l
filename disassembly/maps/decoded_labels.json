@@ -11416,10 +11416,10 @@
    "address": "0x05E99E",
    "kind": "function",
    "name": "keepalive_8F24_from_8F12",
-   "comment": "If byte [8F12]==0x5A: byte [8F24]=1, byte [8F1C]=0; elif [8F1C]>=6: [8F24]=0, [8F1C]=0; else [8F1C]+=1. Then byte [8F12]=0.",
-   "trace": "disassembly/analysis/timing_sum_trace.txt",
-   "item": 125,
-   "cluster": "timing_sum",
+   "comment": "Test mode [8F24] on after an unlock; off after 7 passes without one. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
    "decoded_name": "keepalive_8F24_from_8F12"
   },
   {
@@ -28152,10 +28152,10 @@
    "address": "0x058E28",
    "kind": "function",
    "name": "fan_temp_and_speed_steps",
-   "comment": "[8E12] := coolant step 0..2; [8E13] := speed step 0..3 (20, 70, 106 km/h). (item 236)",
-   "trace": "disassembly/analysis/ac_and_fans_trace.txt",
-   "item": 236,
-   "cluster": "ac_and_fans",
+   "comment": "Radiator fan steps: [8E12] by coolant (95 / 97 C), [8E13] by speed (20 / 70 / 106 km/h). (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
    "decoded_name": "fan_temp_and_speed_steps"
   },
   {
@@ -28352,10 +28352,10 @@
    "address": "0x0596F8",
    "kind": "function",
    "name": "sai_pump_time_limits",
-   "comment": "[8E3C], [8E3E] := pump time limits by coolant or air; counts pump passes in kept [365C], [3660]. (item 238)",
-   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
-   "item": 238,
-   "cluster": "secondary_air_pump",
+   "comment": "Cold-start air pump time limits by the higher of coolant and air temperature [8E34]. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
    "decoded_name": "sai_pump_time_limits"
   },
   {
@@ -62707,6 +62707,266 @@
    "item": 414,
    "cluster": "names_start",
    "decoded_name": "shortest_pulse_us"
+  },
+  {
+   "address": "0x02FFA2",
+   "kind": "function",
+   "name": "scan_tool_fuel_factor_7340",
+   "comment": "Fuel factor [7340] = 1 + [8F08] / 100 (1.0 to 1.2) in scan-tool test mode; else 1.0. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "scan_tool_fuel_factor_7340"
+  },
+  {
+   "address": "0xFFFF8DA0",
+   "kind": "ram",
+   "name": "knock_cal_copy_end",
+   "comment": "Last cell of the copied knock constants 0x058800; no reader found. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "knock_cal_copy_end"
+  },
+  {
+   "address": "0xFFFF8DF0",
+   "kind": "ram",
+   "name": "fan_on_temp_1",
+   "comment": "f32 coolant for fan step 1 with its hysteresis, C. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "fan_on_temp_1"
+  },
+  {
+   "address": "0xFFFF8E02",
+   "kind": "ram",
+   "name": "fan_coasting_delay",
+   "comment": "Cell of the coasting fan level 0x058CA4. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "fan_coasting_delay"
+  },
+  {
+   "address": "0xFFFF8E06",
+   "kind": "ram",
+   "name": "fan_level",
+   "comment": "u8 radiator fan level asked for. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "fan_level"
+  },
+  {
+   "address": "0xFFFF8E34",
+   "kind": "ram",
+   "name": "sai_warmer_of_coolant_air",
+   "comment": "f32 higher of coolant and intake air, C, for the cold-start air pump. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "sai_warmer_of_coolant_air"
+  },
+  {
+   "address": "0xFFFF8E3C",
+   "kind": "ram",
+   "name": "sai_pump_time_limit",
+   "comment": "u16 time limit of the cold-start air pump, passes. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "sai_pump_time_limit"
+  },
+  {
+   "address": "0xFFFF8E44",
+   "kind": "ram",
+   "name": "sai_pump_wanted",
+   "comment": "1 = conditions for the cold-start air pump met. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "sai_pump_wanted"
+  },
+  {
+   "address": "0xFFFF8E48",
+   "kind": "ram",
+   "name": "sai_cooled_down",
+   "comment": "1 = engine cooled by 25 C since the last key-off. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "sai_cooled_down"
+  },
+  {
+   "address": "0xFFFF8E64",
+   "kind": "ram",
+   "name": "sai_valve_request",
+   "comment": "Request byte of the cold-start air valves. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "sai_valve_request"
+  },
+  {
+   "address": "0xFFFF8E7E",
+   "kind": "ram",
+   "name": "sai_valve_state",
+   "comment": "State of the cold-start air valve sequence. No AFC enable. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "sai_valve_state"
+  },
+  {
+   "address": "0xFFFF8EA8",
+   "kind": "ram",
+   "name": "wake_timer_wait",
+   "comment": "f32 wait time of the wake-up timer. No scheduler. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "wake_timer_wait"
+  },
+  {
+   "address": "0xFFFF8EB4",
+   "kind": "ram",
+   "name": "wake_timer_test_value",
+   "comment": "f32 value of the wake-up timer self-test. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "wake_timer_test_value"
+  },
+  {
+   "address": "0xFFFF8EC4",
+   "kind": "ram",
+   "name": "wake_timer_test_count",
+   "comment": "u16 counter of the wake-up timer self-test. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "wake_timer_test_count"
+  },
+  {
+   "address": "0xFFFF8EC7",
+   "kind": "ram",
+   "name": "wake_timer_state",
+   "comment": "u8 state of the wake-up timer. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "wake_timer_state"
+  },
+  {
+   "address": "0xFFFF8EDE",
+   "kind": "ram",
+   "name": "wake_chip_time_raw",
+   "comment": "u16 time read from the wake-up chip. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "wake_chip_time_raw"
+  },
+  {
+   "address": "0xFFFF8EF8",
+   "kind": "ram",
+   "name": "wake_timer_send_state",
+   "comment": "Send state of the wake-up timer. No closed-loop readiness. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "wake_timer_send_state"
+  },
+  {
+   "address": "0xFFFF8F08",
+   "kind": "ram",
+   "name": "scan_tool_fuel_percent",
+   "comment": "s8 extra fuel in percent asked by a scan tool; works only in test mode [8F24]; 0 to 20. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "scan_tool_fuel_percent"
+  },
+  {
+   "address": "0xFFFF8F1C",
+   "kind": "ram",
+   "name": "test_mode_pass_count",
+   "comment": "u8 passes since the last test-mode unlock. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "test_mode_pass_count"
+  },
+  {
+   "address": "0xFFFF8F28",
+   "kind": "ram",
+   "name": "kline_message_base",
+   "comment": "Base of the old serial connection's cells. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "kline_message_base"
+  },
+  {
+   "address": "0xFFFF8F2A",
+   "kind": "ram",
+   "name": "kline_timeout_count",
+   "comment": "u8 timeout counter of the old serial connection. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "kline_timeout_count"
+  },
+  {
+   "address": "0xFFFF8F2C",
+   "kind": "ram",
+   "name": "kline_receive_cell",
+   "comment": "Receive cell of the old serial connection. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "kline_receive_cell"
+  },
+  {
+   "address": "0xFFFF8F34",
+   "kind": "ram",
+   "name": "kline_state",
+   "comment": "State of the old serial connection. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "kline_state"
+  },
+  {
+   "address": "0xFFFF903C",
+   "kind": "ram",
+   "name": "kline_reply_bytes",
+   "comment": "Reply buffer of the old serial connection. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "kline_reply_bytes"
+  },
+  {
+   "address": "0xFFFF9058",
+   "kind": "ram",
+   "name": "starter_state",
+   "comment": "State cell of the starter control. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "starter_state"
+  },
+  {
+   "address": "0xFFFF9070",
+   "kind": "ram",
+   "name": "starter_second_output_state",
+   "comment": "State cell of the second output beside the starter. (item 415)",
+   "trace": "disassembly/analysis/names_sched_trace.txt",
+   "item": 415,
+   "cluster": "names_sched",
+   "decoded_name": "starter_second_output_state"
   }
  ]
 }

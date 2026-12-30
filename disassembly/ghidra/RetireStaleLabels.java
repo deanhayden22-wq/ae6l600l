@@ -1409,21 +1409,46 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8D3AL, "gbr_tim_8D3A");
         n += drop(0xFFFF8D3CL, "gbr_tim_8D3C");
         n += drop(0xFFFF8D7CL, "gbr_tim_8D7C");
+        n += drop(0xFFFF8DA0L, "atu_interp_float_state");
         n += drop(0xFFFF8DA8L, "atu_upper_threshold");
         n += drop(0xFFFF8DACL, "atu_lower_threshold");
+        n += drop(0xFFFF8DF0L, "gbr_tim_8DF0");
+        n += drop(0xFFFF8E02L, "gbr_sched_8E02");
+        n += drop(0xFFFF8E06L, "gbr_sched_8E06");
         n += drop(0xFFFF8E0EL, "gbr_sched_8E0E");
+        n += drop(0xFFFF8E34L, "gbr_sched_8E34");
         n += drop(0xFFFF8E38L, "knock_level_accum");
+        n += drop(0xFFFF8E3CL, "gbr_sched_8E3C");
+        n += drop(0xFFFF8E44L, "gbr_sched_8E44");
         n += drop(0xFFFF8E46L, "fuel_mode_flags");
+        n += drop(0xFFFF8E48L, "gbr_sched_8E48");
+        n += drop(0xFFFF8E64L, "gbr_sched_8E64");
         n += drop(0xFFFF8E65L, "gbr_sched_8E65");
+        n += drop(0xFFFF8E7EL, "afc_enable_flag_A");
         n += drop(0xFFFF8E98L, "cl_inhibit_sensor_flag");
         n += drop(0xFFFF8E98L, "cl_state_struct");
+        n += drop(0xFFFF8EA8L, "sched_control_GBR");
         n += drop(0xFFFF8EB0L, "gbr_sched_8EB0");
+        n += drop(0xFFFF8EB4L, "gbr_sched_8EB4");
+        n += drop(0xFFFF8EC4L, "gbr_sched_8EC4");
+        n += drop(0xFFFF8EC7L, "sched_control_secondary");
         n += drop(0xFFFF8ECCL, "gbr_sched_8ECC");
         n += drop(0xFFFF8EDCL, "ol_dispatch_gate");
         n += drop(0xFFFF8EDCL, "sched_disable_flag");
+        n += drop(0xFFFF8EDEL, "sensor_filter_workspace");
+        n += drop(0xFFFF8EF8L, "cl_readiness_state");
+        n += drop(0xFFFF8F08L, "cl_readiness_A_input");
+        n += drop(0xFFFF8F1CL, "status90_debounce_counter");
         n += drop(0xFFFF8F24L, "cl_global_enable");
         n += drop(0xFFFF8F24L, "cl_readiness_B_input");
         n += drop(0xFFFF8F24L, "status90_debounced_flag");
+        n += drop(0xFFFF8F28L, "cl_ol_scheduler_workspace");
+        n += drop(0xFFFF8F2AL, "gbr_sched_8F2A");
+        n += drop(0xFFFF8F2CL, "gbr_sched_8F2C");
+        n += drop(0xFFFF8F34L, "gbr_sched_8F34");
+        n += drop(0xFFFF903CL, "sched_task_dispatch_state");
+        n += drop(0xFFFF9058L, "sched_state_A");
+        n += drop(0xFFFF9070L, "scheduler_state_B");
         n += drop(0xFFFF9080L, "diag_readiness_workspace");
         n += drop(0xFFFF9094L, "sched_task_GBR");
         n += drop(0xFFFF90A0L, "gbr_sched_90A0");
@@ -1513,7 +1538,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB6C8L, "stack_workspace_var");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 1449 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 1474 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
