@@ -58067,6 +58067,76 @@
    "item": 403,
    "cluster": "task_clock",
    "decoded_name": "slow_list_count"
+  },
+  {
+   "address": "0x014454",
+   "kind": "function",
+   "name": "gearbox_limit_self_test_feed",
+   "comment": "Every 32 ms: runs 0x0BB400 with fixed test inputs 1 and 2, interrupts off; the results go to [5DF0]/[5DF1] for self-test 0x07EC02. (item 404)",
+   "trace": "disassembly/analysis/start_pieces_trace.txt",
+   "item": 404,
+   "cluster": "start_pieces",
+   "decoded_name": "gearbox_limit_self_test_feed"
+  },
+  {
+   "address": "0x016240",
+   "kind": "function",
+   "name": "start_counts_reset",
+   "comment": "Lost memory: kept counts [20BC] and [20BE] := 0 with good check bytes. (item 404)",
+   "trace": "disassembly/analysis/start_pieces_trace.txt",
+   "item": 404,
+   "cluster": "start_pieces",
+   "decoded_name": "start_counts_reset"
+  },
+  {
+   "address": "0x01672C",
+   "kind": "function",
+   "name": "can_restart_after_keyoff",
+   "comment": "Every 1 ms after key-off: if the network chip reports a fault, sets it up again, once. (item 404)",
+   "trace": "disassembly/analysis/start_pieces_trace.txt",
+   "item": 404,
+   "cluster": "start_pieces",
+   "decoded_name": "can_restart_after_keyoff"
+  },
+  {
+   "address": "0x016544",
+   "kind": "function",
+   "name": "can_setup_19_boxes",
+   "comment": "Sets up the network chip from the 19-record table 0x063690. (item 404)",
+   "trace": "disassembly/analysis/start_pieces_trace.txt",
+   "item": 404,
+   "cluster": "start_pieces",
+   "decoded_name": "can_setup_19_boxes"
+  },
+  {
+   "address": "0x018630",
+   "kind": "function",
+   "name": "cruise_kept_damaged",
+   "comment": "1 when either kept cruise block is damaged. (item 404)",
+   "trace": "disassembly/analysis/start_pieces_trace.txt",
+   "item": 404,
+   "cluster": "start_pieces",
+   "decoded_name": "cruise_kept_damaged"
+  },
+  {
+   "address": "0x018672",
+   "kind": "function",
+   "name": "cruise_inputs_16ms",
+   "comment": "Every 16 ms: cruise switches, released check, debounce, [5FCF], distance button, gear byte. (item 404)",
+   "trace": "disassembly/analysis/start_pieces_trace.txt",
+   "item": 404,
+   "cluster": "start_pieces",
+   "decoded_name": "cruise_inputs_16ms"
+  },
+  {
+   "address": "0x018BC6",
+   "kind": "function",
+   "name": "cruise_button_bit_copy",
+   "comment": "[5FCF] = 1 when [5FD6] = 1. (item 404)",
+   "trace": "disassembly/analysis/start_pieces_trace.txt",
+   "item": 404,
+   "cluster": "start_pieces",
+   "decoded_name": "cruise_button_bit_copy"
   }
  ]
 }

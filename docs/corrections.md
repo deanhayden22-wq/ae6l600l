@@ -11737,3 +11737,16 @@ Trace: `disassembly/analysis/task_clock_trace.txt`. Emulation: `scripts/trace/em
 * **`0x011E4C`** checks the kept start counter `[20AC]`.
 
 Named 8 functions and 2 cells (cluster `task_clock`). No lever.
+
+---
+
+## 404. Five small start-up and slow-task pieces; none touches fuel, timing or boost — **ANSWERS plan row 214; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/start_pieces_trace.txt`. Emulation: `scripts/trace/emu_start_pieces.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **`0x01672C`, every 1 ms:** only after key-off. If the network chip reports a fault it is set up again, once.
+* **`0x014454`, every 32 ms:** feeds the self-test of the gearbox request with fixed inputs. The sum is 2 at any overrun limit `[7C78]`, and the test wants 2 (byte `0x0C4738`). So no edit of the overrun table can trip it.
+* **`0x018672`, every 16 ms:** reads the cruise switches in a fixed order. **`0x018630`** is the damage check of the kept cruise values.
+* **`0x016240`:** after lost memory two kept start counts `[20BC]` and `[20BE]` go to 0. They are only sent on the network (frame 0x412).
+
+Named 7 functions (cluster `start_pieces`). No lever.
