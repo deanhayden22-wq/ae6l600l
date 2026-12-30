@@ -11369,3 +11369,18 @@ Trace: `disassembly/analysis/converter_readings_trace.txt`. Emulation: `scripts/
 * **`0x004DAC` is the front O2 heater**, switched with a 128 ms period, not converter code.
 
 Named 16 functions and 4 cells (cluster `converter_readings`). No lever.
+
+---
+
+## 377. A flash that is cut off does not silence the ECU while the first 4 KB are intact: it still listens on CAN at power-up — **ANSWERS plan row 186; BUILDS ON items 117 and 299; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/boot_decision_trace.txt`. Emulation: `scripts/trace/emu_boot_decision.py` (9 checks, all PASS). The first 8 KB are the same bytes in stock, 20.19c and 20.19e.
+
+* **Two boot stages.** Stage 1 (`0x000000`..`0x000FFF`) waits at every power-up for one CAN message and then enters its own loader, whatever the rest of the ROM holds. Stage 2 (`0x001000`..`0x001FFF`) has a second command loop.
+* **Rest blank:** the ECU stays in one of the two loops without any message.
+* **Middle blank, last part still old:** it jumps into the erased program and hangs. Then only the stage 1 message at the next power-up helps.
+* **The wait is about 11 ms** (inferred), so a tool must already be sending when power comes on.
+* **No sum is made at this point.** The boot code only looks for blank words; the main program's checksum follows at key-on (item 299).
+* **So the first 8 KB are the part to leave alone.** No tune revision here changes them.
+
+Named 15 functions and 1 cell (cluster `boot_decision`). Not tried on an ECU. Not established: whether the flash tool in use speaks this loader and in which order it erases.

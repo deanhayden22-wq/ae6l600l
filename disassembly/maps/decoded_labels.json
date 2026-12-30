@@ -52367,6 +52367,166 @@
    "item": 376,
    "cluster": "converter_readings",
    "decoded_name": "front_o2_heater_duty_128"
+  },
+  {
+   "address": "0x000762",
+   "kind": "function",
+   "name": "boot_watchdog_start",
+   "comment": "Watchdog counter as a plain timer, 0xA53C (or 0xA53D on the small chip). (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot_watchdog_start"
+  },
+  {
+   "address": "0x00078E",
+   "kind": "function",
+   "name": "boot_can_pins",
+   "comment": "Pins of the CAN unit for the boot code. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot_can_pins"
+  },
+  {
+   "address": "0x0001B4",
+   "kind": "function",
+   "name": "boot_can_setup",
+   "comment": "Both CAN units: bit rate, mailbox 0 receive, mailbox 1 send. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot_can_setup"
+  },
+  {
+   "address": "0x000484",
+   "kind": "function",
+   "name": "boot_watchdog_service",
+   "comment": "At an overflow: restart the timer; with [BFAD] = 0x77 also toggle the outer watchdog pin (bit 15 of 0xFFFFF738). (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot_watchdog_service"
+  },
+  {
+   "address": "0x000556",
+   "kind": "function",
+   "name": "boot_messages_waiting",
+   "comment": "(written - read) mod 100 of the message ring. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot_messages_waiting"
+  },
+  {
+   "address": "0x000344",
+   "kind": "function",
+   "name": "boot_can_receive",
+   "comment": "Takes 8 bytes from mailbox 0; 1 = got one. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot_can_receive"
+  },
+  {
+   "address": "0x0005CC",
+   "kind": "function",
+   "name": "boot_ram_receive",
+   "comment": "The same from RAM bytes 0xFFFFBFE4.. (marker 0x55). (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot_ram_receive"
+  },
+  {
+   "address": "0x00089E",
+   "kind": "function",
+   "name": "boot_entry_message",
+   "comment": "1 when the 8 bytes are FF 86 00 00 00 00 00 00. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot_entry_message"
+  },
+  {
+   "address": "0x000AD8",
+   "kind": "function",
+   "name": "boot_outputs_off",
+   "comment": "Interrupts off, four port words := 0. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot_outputs_off"
+  },
+  {
+   "address": "0x000EE4",
+   "kind": "function",
+   "name": "boot_chip_type",
+   "comment": "0, 1 or 2 from the chip's own id register. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot_chip_type"
+  },
+  {
+   "address": "0x001994",
+   "kind": "function",
+   "name": "boot2_chip_type",
+   "comment": "The same for stage 2: 0 = SH7058 family, 1 = other, 0xFF = unknown. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot2_chip_type"
+  },
+  {
+   "address": "0x001332",
+   "kind": "function",
+   "name": "boot2_watchdog_start",
+   "comment": "Watchdog for stage 2. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot2_watchdog_start"
+  },
+  {
+   "address": "0x001014",
+   "kind": "function",
+   "name": "boot2_clock_word",
+   "comment": "Clock control register word. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot2_clock_word"
+  },
+  {
+   "address": "0x00105C",
+   "kind": "function",
+   "name": "boot2_can_setup",
+   "comment": "Both CAN units for stage 2: receive id word 0x7E0, send id word 0x7E8. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot2_can_setup"
+  },
+  {
+   "address": "0x001EC8",
+   "kind": "function",
+   "name": "boot2_outputs_off",
+   "comment": "All output port words to a fixed idle pattern before the command loop starts from a power-up. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot2_outputs_off"
+  },
+  {
+   "address": "0xFFFFBFAD",
+   "kind": "ram",
+   "name": "boot_outer_watchdog_on",
+   "comment": "0x77 = the boot code also toggles the outer watchdog pin. (item 377)",
+   "trace": "disassembly/analysis/boot_decision_trace.txt",
+   "item": 377,
+   "cluster": "boot_decision",
+   "decoded_name": "boot_outer_watchdog_on"
   }
  ]
 }
