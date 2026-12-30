@@ -18885,12 +18885,12 @@
   {
    "address": "0xFFFF7EC8",
    "kind": "ram",
-   "name": "timing_subtrahend",
-   "comment": "0x03F00C: 0x0ADB10([620C]) on rising edge of [7EED], held while 1, -100/call to 0 while 0.",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "timing_subtrahend"
+   "name": "clutch_lift_retard_deg",
+   "comment": "f32: degrees taken off timing on a clutch lift with rising rpm; 7.4..20 by manifold pressure, ends after 0.8 s or with the pedal. (item 226)",
+   "trace": "disassembly/analysis/clutch_lift_retard_trace.txt",
+   "item": 226,
+   "cluster": "clutch_lift_retard",
+   "decoded_name": "clutch_lift_retard_deg"
   },
   {
    "address": "0xFFFF7ECC",
@@ -26807,6 +26807,36 @@
    "item": 225,
    "cluster": "idle_cylinder_balance",
    "decoded_name": "idle_balance_fuel_kept"
+  },
+  {
+   "address": "0x03EEB2",
+   "kind": "function",
+   "name": "clutch_lift_retard_trigger",
+   "comment": "[7EEC] := 1 when pedal closed, clutch pressed, rpm rising >= 10 per update, >= 20 km/h; holds until the pedal opens. (item 226)",
+   "trace": "disassembly/analysis/clutch_lift_retard_trace.txt",
+   "item": 226,
+   "cluster": "clutch_lift_retard",
+   "decoded_name": "clutch_lift_retard_trigger"
+  },
+  {
+   "address": "0x03EBD8",
+   "kind": "function",
+   "name": "press_timing_cap_trigger_dead",
+   "comment": "[7EEA]: needs coolant >= 200, so the [7EC0] cap never loads. (item 226)",
+   "trace": "disassembly/analysis/clutch_lift_retard_trace.txt",
+   "item": 226,
+   "cluster": "clutch_lift_retard",
+   "decoded_name": "press_timing_cap_trigger_dead"
+  },
+  {
+   "address": "0xFFFF7EEC",
+   "kind": "ram",
+   "name": "clutch_lift_retard_request",
+   "comment": "u8: clutch-lift timing pull requested (0x03EEB2). (item 226)",
+   "trace": "disassembly/analysis/clutch_lift_retard_trace.txt",
+   "item": 226,
+   "cluster": "clutch_lift_retard",
+   "decoded_name": "clutch_lift_retard_request"
   }
  ]
 }

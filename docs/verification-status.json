@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 00:36",
+ "generated": "2026-12-30 00:42",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 200
+  "disassembly_corpus_files": 201
  },
  "taxonomy": [
   {
@@ -9024,7 +9024,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "85 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/ad258_wot_enrichment_trace.txt ..."
+     "detail": "86 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/ad258_wot_enrichment_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9076,7 +9076,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "38 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "39 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "95 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afc_coefficients_trace.txt ..."
+     "detail": "96 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afc_coefficients_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -13232,7 +13232,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
+     "detail": "6 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14064,7 +14064,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/map_switching_raw.txt ..."
+     "detail": "7 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14108,7 +14108,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/map_switching_raw.txt ..."
+     "detail": "7 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14152,7 +14152,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/map_switching_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14192,7 +14192,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
+     "detail": "5 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14236,7 +14236,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
+     "detail": "5 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14280,7 +14280,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
+     "detail": "5 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14324,7 +14324,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
+     "detail": "5 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14368,7 +14368,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
+     "detail": "5 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14412,7 +14412,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
+     "detail": "6 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14456,7 +14456,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
+     "detail": "5 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14720,7 +14720,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "3 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/maps/cal_crossref.txt"
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14764,7 +14764,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "3 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/maps/cal_crossref.txt"
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14808,7 +14808,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "3 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/maps/cal_crossref.txt"
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14852,7 +14852,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "3 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/maps/cal_crossref.txt"
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -14896,7 +14896,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "3 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/maps/cal_crossref.txt"
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -31106,7 +31106,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "48 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
+     "detail": "49 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31132,7 +31132,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "55 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "56 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31158,7 +31158,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "13 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/hold_controller_permit_trace.txt, disassembly/analysis/idle_speed_trace.txt ..."
+     "detail": "14 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/hold_controller_permit_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31202,7 +31202,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "16 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "17 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31628,7 +31628,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/overrun_timing_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/ignition_timing_raw.txt, disassembly/analysis/map_switching_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32464,7 +32464,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "43 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_trace.txt ..."
+     "detail": "44 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -63214,7 +63214,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/requested_torque_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -66523,7 +66523,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/timing_sum_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -67557,7 +67557,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "13 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/fns_01AF24_01991A_trace.txt ..."
+     "detail": "14 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/fn_042506_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -68472,7 +68472,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt ..."
+     "detail": "13 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/clutch_lift_retard_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -76697,7 +76697,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/crank_monitor_thresholds_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76765,7 +76765,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/overrun_timing_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/clutch_lift_retard_trace.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/overrun_timing_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

@@ -706,6 +706,12 @@ init-set bit, `[0xFFFF6252]`, falls with the first plate target above zero. Afte
 plain plate-low latch. **Only the log is left:** `0xFFFF6252`, `0xFFFF6254`, `0xFFFF2170`,
 `0xFFFF6258`, `0xFFFF844E` from key-on through the first pedal press.
 
+### Update 2026-12-30 — existing logs show `[6254]` clears in driving (corrections item 226)
+
+`clutch_lift_retard_trace.txt`. A timing pull that can only start when `[6254]` was 0 starts and times out in 202 logged
+lifts. So `[6254]` is 0 with the throttle open and this gate does not block tip-in. Inferred, not a direct reading; a log of
+`0xFFFF6254` and the tip-in pulse itself is still worth having.
+
 ---
 
 ## Closed this session — do not re-litigate

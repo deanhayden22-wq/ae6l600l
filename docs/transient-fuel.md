@@ -11,7 +11,7 @@ the navigation layer + tuning-relevant summary.
 >   longer pulse on one that is injecting. It is not in the FFB sum or the pulse-width formula. Trigger:
 >   throttle PLATE change over two task-9 passes ≥ 0.85; amount: "Throttle Tip-in Enrichment B" × RPM ×
 >   boost-error × "Compensation C (ECT)"; the A tables are never read. No pulse while byte `0xFFFF6254`
->   != 0 — and whether that byte ever clears on the car is open (`docs/open-holes.md` #15).
+>   != 0 — the logs show that byte does clear in driving (item 226; `docs/open-holes.md` #15).
 > * **`0x37186` is not a "transient compensation dispatcher"** and `0x371E6` is not a "final
 >   enrichment": `0x0371E6` writes the fuel addend `[0xFFFF7A44]` = 100·`[7D68]`·`[7A48]`, a slow term
 >   driven by AFC through `[7D68]` (it looks like evaporative-purge compensation; not proven), with no

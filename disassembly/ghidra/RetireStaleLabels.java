@@ -344,6 +344,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0003B810L, "torque_request_main");
         n += drop(0x0003B8E6L, "torque_request_hyst_gates");
         n += drop(0x0003BB6CL, "fuel_accel_enrich");
+        n += drop(0x0003EBD8L, "overrun_resume_pergear");
         n += drop(0x0003F00CL, "task49_base_advance");
         n += drop(0x0003F368L, "task50_timing_blend_int");
         n += drop(0x0003FA8CL, "warmup_state_init");
@@ -618,6 +619,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7EA0L, "out_03F368_7EA0");
         n += drop(0xFFFF7EB0L, "timing_slot0_minus_min_limit_7EB0");
         n += drop(0xFFFF7EC0L, "base_advance_state");
+        n += drop(0xFFFF7EC8L, "timing_subtrahend");
+        n += drop(0xFFFF7EECL, "gbr_tim_7EEC");
         n += drop(0xFFFF7F0CL, "blend_out_sum_term0");
         n += drop(0xFFFF7F0CL, "timing_blend_app");
         n += drop(0xFFFF7F10L, "gbr_base_timing_ws");
@@ -728,7 +731,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 664 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 667 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

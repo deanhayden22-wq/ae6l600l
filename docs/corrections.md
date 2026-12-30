@@ -9254,3 +9254,24 @@ Named 8 functions and 4 cells (cluster `idle_cylinder_balance`).
 
 **Log to settle how even the cylinders are** (warm idle, f32): timing trims `0xFFFF320C`, `3214`, `321C`, `3224`; fuel trims `0xFFFF31BC`, `31C4`,
 `31CC`, `31D4`. A trim at its limit points to a weak or rough cylinder. Not established: which slot is which cylinder.
+
+---
+
+## 226. Clutch in, pedal closed and rpm still climbing pulls 7 to 20 degrees of timing for about 0.9 s; and the logs show the tip-in gate opens — **ANSWERS plan row 31, N10 of `overrun_timing_trace.txt` and most of open-holes 15; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/clutch_lift_retard_trace.txt`; `scripts/trace/emu_clutch_lift_retard.py` (7 checks PASS). Same in stock, 20.19c and
+20.19e.
+
+* **Clutch-lift timing pull `[7EC8]`** (`0x03EEB2`, `0x03EF58`, `0x03F00C`): starts with pedal closed, clutch pressed, rpm rising and 20 km/h or
+  more. Size by manifold pressure at that moment: 7.4 degrees up to 400 mmHg, 20 from 700. It ends when the pedal opens or 0.80 s after byte
+  `[6254]` goes to 1. **It is not knock.**
+* **In the logs:** of 2,987 lifts, those where rpm still climbs show about 3 degrees 0.3 s later, against 24 otherwise. 202 lifts recover in
+  one step to 20 degrees, 90 % of them 0.88 to 0.92 s after the lift. The clutch is not logged, so the match is inferred from size and duration.
+* **Tip-in (open-holes 15):** this pull cannot start if `[6254]` is stuck at 1. So on this car `[6254]` is 0 with the throttle open, and it does
+  not block tip-in enrichment (inferred from the logs).
+* **The other closed-pedal term is dead:** `0x03EBD8` needs coolant at 200 C, so the `[7EC0]` cap never loads.
+* The "Map Switching ..." definition names on `0xD2AA4`..`0xD2AB4` and `0xD29B0` are wrong: they are this pull's limits (definitions not edited).
+
+Named 2 functions and 2 cells (cluster `clutch_lift_retard`).
+
+**Log to confirm:** byte `0xFFFF7EED`, f32 `0xFFFF7EC8`, byte `0xFFFF65D0` in quick shifts; byte `0xFFFF6254` as before.

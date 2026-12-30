@@ -269,9 +269,11 @@ its status. Two worth carrying in your head:
 - **Tip-in enrichment is extra injector time added in the driver, outside FFB and the pulse
   formula** (item 121): trigger = throttle PLATE change over two task-9 passes ≥ 0.85, amount =
   "Throttle Tip-in Enrichment **B**" × RPM × boost-error × "Compensation **C** (ECT)"; the A tables
-  are never read. **No pulse while byte `0xFFFF6254` != 0, and in one start-up state that byte is
-  forced to 1 — whether tip-in fires on the car at all is not established (open-holes #15). Log
-  `0xFFFF6254` before tuning tip-in.**
+  are never read. **No pulse while byte `0xFFFF6254` != 0, forced to 1 in
+  the first passes of a start.** The logs show it does clear in driving (item 226, inferred from 202 lifts), so it does
+  not block tip-in (open-holes #15).
+- **Clutch-lift timing pull** (item 226): clutch in, pedal closed, rpm rising: 7-20 degrees off for about 0.9 s, by manifold
+  pressure. Timing near 0-5 right after a quick lift is this, not knock.
 - **The 20° coasting plateau is "Base Timing Idle Minimum"** (item 122), applied while the
   accelerator-released flag `0xFFFF85D7` is set and speed ≥ `0xD2ADC` (8.05 km/h in the tune). FBKC
   takes no knock steps during that blend and for ~64 calls after the pedal goes back down.
