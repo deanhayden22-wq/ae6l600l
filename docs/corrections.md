@@ -11118,3 +11118,17 @@ Trace: `disassembly/analysis/vapour_flow_test_trace.txt`. Emulation: `scripts/tr
 * **For reading logs:** in 20.19c and 20.19e an odd fuel trim in cruise is not this test.
 
 Named 14 functions and 6 cells (cluster `vapour_flow_test`). No lever. Nothing here needs a log.
+
+---
+
+## 358. Boost held above about 22 psi for 0.58 s sets P0108, which drops wastegate duty to 0; short spikes in the logs already touch the limit — **ANSWERS plan row 165; BUILDS ON item 300; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/sensor_range_codes_trace.txt`. Emulation: `scripts/trace/emu_sensor_range_codes.py` (6 checks, all PASS), run for stock, 20.19c and 20.19e.
+
+* **P0108:** pressure reading of 4.47 V or more, **36.48 psi absolute**, for 9 checks in a row. That is about 22.1 psi of boost at 14.4 psi outside. It is a sensor fault limit, but a real pressure sets it too.
+* **The wait is shorter in the tune:** 0.58 s against 2.05 s in stock ("Manifold Pressure Sensor CEL Delays", `0x0D8A39`, 31 to 8). Limit: "Manifold Pressure Sensor Limits (CEL)", `0x0D8A88`.
+* **What follows (item 300):** wastegate duty 0 and the boost-limit fuel cut off.
+* **In the logs:** peaks of 36.98 psi absolute (7-18, 20.18a), 36.68 (5-8, 20.11) and 36.54 (8-8, 20.19c). Longest time at or above the limit is 0.08 s, so none of these runs would have set it.
+* **P0107** under 0.82 V. **P0118** at 4.70 V or more, **P0117** under 0.46 V, all after 0.58 s.
+
+Not seen on the car: codes are not logged. A sudden drop of duty to 0 while boost stands above 22 psi would be the sign. Named 16 functions and 6 cells (cluster `sensor_range_codes`).

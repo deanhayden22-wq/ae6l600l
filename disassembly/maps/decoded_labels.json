@@ -48617,6 +48617,176 @@
    "item": 357,
    "cluster": "vapour_flow_test",
    "decoded_name": "p0441_valve_wanted"
+  },
+  {
+   "address": "0x0065CC",
+   "kind": "function",
+   "name": "coolant_reading_range",
+   "comment": "1 = coolant sensor reading at or above 4.70 V, 2 = under 0.46 V, 0 = good. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "coolant_reading_range"
+  },
+  {
+   "address": "0x085F96",
+   "kind": "function",
+   "name": "p0108_map_high",
+   "comment": "P0108 after 9 checks in a row at or above the high limit (0x0D8A88, delay byte 0x0D8A39). (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p0108_map_high"
+  },
+  {
+   "address": "0x085FFC",
+   "kind": "function",
+   "name": "p0107_map_low",
+   "comment": "P0107 after 9 checks in a row under the low limit (0x0D8A8A, delay byte 0x0D8A3A). (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p0107_map_low"
+  },
+  {
+   "address": "0x0860B2",
+   "kind": "function",
+   "name": "p2431_allowed",
+   "comment": "[A588] = 1: engine and car stopped, pump off, long enough since the last run. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p2431_allowed"
+  },
+  {
+   "address": "0x08611A",
+   "kind": "function",
+   "name": "p2431_key_on_pressure",
+   "comment": "Averages the first two key-on pressures once. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p2431_key_on_pressure"
+  },
+  {
+   "address": "0x08614E",
+   "kind": "function",
+   "name": "p2431_verdict",
+   "comment": "P2431 when the pump pressure sensor is 200 mmHg away from manifold pressure for 10 checks. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p2431_verdict"
+  },
+  {
+   "address": "0x086332",
+   "kind": "function",
+   "name": "p0604_kept_check",
+   "comment": "Key-on check of two kept test bytes: 1 = damaged. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p0604_kept_check"
+  },
+  {
+   "address": "0x08FB88",
+   "kind": "function",
+   "name": "p0125_coldest_coolant",
+   "comment": "Keeps the coldest coolant value. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p0125_coldest_coolant"
+  },
+  {
+   "address": "0x08FC1A",
+   "kind": "function",
+   "name": "p0118_coolant_high",
+   "comment": "P0118 after 9 checks in a row at or above 4.70 V. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p0118_coolant_high"
+  },
+  {
+   "address": "0x08FC8A",
+   "kind": "function",
+   "name": "p0117_coolant_low",
+   "comment": "P0117 after 9 checks in a row under 0.46 V. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p0117_coolant_low"
+  },
+  {
+   "address": "0x08FD2E",
+   "kind": "function",
+   "name": "p0116_kept_defaults",
+   "comment": "Memory-lost defaults of the P0116 values. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p0116_kept_defaults"
+  },
+  {
+   "address": "0xFFFFA580",
+   "kind": "ram",
+   "name": "p0108_checks",
+   "comment": "byte: checks in a row with the pressure reading too high. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p0108_checks"
+  },
+  {
+   "address": "0xFFFFA581",
+   "kind": "ram",
+   "name": "p0107_checks",
+   "comment": "byte: checks in a row with the pressure reading too low. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p0107_checks"
+  },
+  {
+   "address": "0xFFFFABC4",
+   "kind": "ram",
+   "name": "p0118_checks",
+   "comment": "byte: checks in a row with the coolant reading too high. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p0118_checks"
+  },
+  {
+   "address": "0xFFFFABC5",
+   "kind": "ram",
+   "name": "p0117_checks",
+   "comment": "byte: checks in a row with the coolant reading too low. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p0117_checks"
+  },
+  {
+   "address": "0xFFFFA588",
+   "kind": "ram",
+   "name": "p2431_allowed_flag",
+   "comment": "byte: 1 = air pump pressure sensor check may run. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p2431_allowed_flag"
+  },
+  {
+   "address": "0xFFFFA584",
+   "kind": "ram",
+   "name": "p2431_pressure_at_key_on",
+   "comment": "f32: manifold pressure at key-on, mmHg. (item 358)",
+   "trace": "disassembly/analysis/sensor_range_codes_trace.txt",
+   "item": 358,
+   "cluster": "sensor_range_codes",
+   "decoded_name": "p2431_pressure_at_key_on"
   }
  ]
 }
