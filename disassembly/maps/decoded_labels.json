@@ -66837,6 +66837,286 @@
    "item": 428,
    "cluster": "undefined_numbers_cams_fans",
    "decoded_name": "cam_error_slow_ch0"
+  },
+  {
+   "address": "0x0126A4",
+   "kind": "function",
+   "name": "ac_low_vacuum_flag",
+   "comment": "[5BE9]: 1 from 30 km/h or with strong vacuum (gauge pressure at or under -350); 0 under 10 km/h with weak vacuum. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "ac_low_vacuum_flag"
+  },
+  {
+   "address": "0x01E27A",
+   "kind": "function",
+   "name": "throttle_stop_average",
+   "comment": "[6270], [6274]: averages of both throttle sensors. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "throttle_stop_average"
+  },
+  {
+   "address": "0x01E6C4",
+   "kind": "function",
+   "name": "throttle_stop_wait_flag",
+   "comment": "[627C] = 1 when [627D] is 1 or [8C9A] has reached 625 passes. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "throttle_stop_wait_flag"
+  },
+  {
+   "address": "0x01E816",
+   "kind": "function",
+   "name": "throttle_at_stop_saturated",
+   "comment": "[6288], [628A]: count passes with the motor over 95 % and the plate not moving. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "throttle_at_stop_saturated"
+  },
+  {
+   "address": "0x01EACA",
+   "kind": "function",
+   "name": "throttle_upper_stop_learn",
+   "comment": "Kept upper stop [2138]: moved by the measured position less 1.286, not under 97.9235. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "throttle_upper_stop_learn"
+  },
+  {
+   "address": "0x01F3D8",
+   "kind": "function",
+   "name": "throttle_sensor_lag_6308",
+   "comment": "[6308] follows [44B4] by 0.25 per call. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "throttle_sensor_lag_6308"
+  },
+  {
+   "address": "0x0205A4",
+   "kind": "function",
+   "name": "pressure_low_pass_count",
+   "comment": "[6419]: counts calls with gauge pressure under 5000; 255 when 0x02F8EA returns 1. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "pressure_low_pass_count"
+  },
+  {
+   "address": "0x0207D4",
+   "kind": "function",
+   "name": "valve_current_battery_flag",
+   "comment": "[6456] = 1 from 9.0 V, 0 under 8.5 V. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "valve_current_battery_flag"
+  },
+  {
+   "address": "0x0207FA",
+   "kind": "function",
+   "name": "cam_valve_current_measure",
+   "comment": "Cam valve currents [643C], [6448] from two analog inputs. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "cam_valve_current_measure"
+  },
+  {
+   "address": "0x0218F6",
+   "kind": "function",
+   "name": "pedal_released_flags",
+   "comment": "[64F0] count, [64F5] and [64F6] pedal released flags. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "pedal_released_flags"
+  },
+  {
+   "address": "0x0219B2",
+   "kind": "function",
+   "name": "pedal_flag_64F3_clear",
+   "comment": "[64F3] = 0 when the pedal is at 90 % or more. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "pedal_flag_64F3_clear"
+  },
+  {
+   "address": "0x0219C8",
+   "kind": "function",
+   "name": "pedal_flag_64F7",
+   "comment": "[64F7]: 1 when [64A0] is under 0.56, 0 from 0.568. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "pedal_flag_64F7"
+  },
+  {
+   "address": "0x021A3C",
+   "kind": "function",
+   "name": "front_lambda_filters",
+   "comment": "Front lambda after the outside pressure correction, and its smoothed copies [6540]..[654C]. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "front_lambda_filters"
+  },
+  {
+   "address": "0x022230",
+   "kind": "function",
+   "name": "pressure_agree_flag_6587",
+   "comment": "[6587], decided once: key-off state 0, battery from 7 V, both pressures within 58 mmHg, no pressure code. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "pressure_agree_flag_6587"
+  },
+  {
+   "address": "0x023B18",
+   "kind": "function",
+   "name": "start_stumble_allowed",
+   "comment": "[67FC]: 1 when a start stumbled and none of six fault groups is stored. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "start_stumble_allowed"
+  },
+  {
+   "address": "0x0242DE",
+   "kind": "function",
+   "name": "coldest_temp_defaults",
+   "comment": "Kept [2224] and [222C] = 40, [2234] = 50. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "coldest_temp_defaults"
+  },
+  {
+   "address": "0x024E7C",
+   "kind": "function",
+   "name": "outside_pressure_stopped",
+   "comment": "[68B4] = 1 when the engine has stood for 625 passes or [2248] is 1; clears [2248]. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "outside_pressure_stopped"
+  },
+  {
+   "address": "0x024F9C",
+   "kind": "function",
+   "name": "outside_pressure_wide_open_ok",
+   "comment": "[68B6] = 1 when [68B0] is 200 or more and 0x029AA0 returns 0. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "outside_pressure_wide_open_ok"
+  },
+  {
+   "address": "0x0250AA",
+   "kind": "function",
+   "name": "outside_pressure_flag_68B7",
+   "comment": "[68B7] = 1 when [7CB7] has been 1 for 625 calls and the estimate is not over 733 mmHg. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "outside_pressure_flag_68B7"
+  },
+  {
+   "address": "0x026650",
+   "kind": "function",
+   "name": "warm_mass_flags_69E4",
+   "comment": "Clears [69E4], [69E5] past 70 / 60 C or when the air mass since start reaches a table. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "warm_mass_flags_69E4"
+  },
+  {
+   "address": "0x026E10",
+   "kind": "function",
+   "name": "purge_wait_start",
+   "comment": "[6A20] = 49 in both branches (35 C limit without effect). (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "purge_wait_start"
+  },
+  {
+   "address": "0x026E30",
+   "kind": "function",
+   "name": "purge_step_size",
+   "comment": "[6A14] = 0.01 in both branches. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "purge_step_size"
+  },
+  {
+   "address": "0x0139F0",
+   "kind": "function",
+   "name": "target_boost_final",
+   "comment": "Target boost [5CA8] = table times coolant, air and pressure factors; 1260 when byte [5D03] is 90. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "target_boost_final"
+  },
+  {
+   "address": "0xFFFF5BE9",
+   "kind": "ram",
+   "name": "ac_vacuum_flag",
+   "comment": "u8 1 from 30 km/h or with strong vacuum. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "ac_vacuum_flag"
+  },
+  {
+   "address": "0xFFFF6419",
+   "kind": "ram",
+   "name": "pressure_low_count",
+   "comment": "u8 calls with gauge pressure under 5000. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "pressure_low_count"
+  },
+  {
+   "address": "0xFFFF6456",
+   "kind": "ram",
+   "name": "valve_current_battery_ok",
+   "comment": "u8 1 from 9.0 V, 0 under 8.5 V. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "valve_current_battery_ok"
+  },
+  {
+   "address": "0xFFFF6A20",
+   "kind": "ram",
+   "name": "purge_wait_count",
+   "comment": "u16 start value 49. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "purge_wait_count"
+  },
+  {
+   "address": "0xFFFF6A14",
+   "kind": "ram",
+   "name": "purge_step",
+   "comment": "f32 0.01. (item 429)",
+   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
+   "item": 429,
+   "cluster": "undefined_numbers_sensors",
+   "decoded_name": "purge_step"
   }
  ]
 }

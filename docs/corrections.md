@@ -12061,3 +12061,15 @@ Trace: `disassembly/analysis/undefined_numbers_cams_fans_trace.txt`. List: `docs
 * **Cruise / non-cruise blend** needs 125 passes from one side to the other.
 * **Left out on purpose:** the anti-theft code.
 * **Limits of the list:** as item 424.
+
+---
+
+## 429. A list of the 810 single numbers of sensors, air conditioning, cruise control and network that no definition names; the tune changed none of them — **ANSWERS plan row 239; 2026-12-30; SINGLE READER; READ FROM BYTES, COMPARISONS CHECKED IN THE EMULATOR**
+
+Trace: `disassembly/analysis/undefined_numbers_sensors_trace.txt`. List: `docs/constants/sensors-and-network.md`. Check: `scripts/trace/emu_constants.py`: 503 plain comparisons in this area, 399 reached and right, 0 wrong, 104 not reached.
+
+* **Air conditioning** is blocked from 112 °C coolant and from 5800 rpm.
+* **Load from the pressure sensor** (used with a stored MAF code) = 0.001751 x mmHg - 0.0834. These are stock engine numbers (`0x0C312C`, `0x0C3130`).
+* **Outside pressure** is learned with the engine stopped, at wide open throttle and while coasting in gear; it stays between 570 and 770 mmHg.
+* **The undefined wastegate numbers** are neutral, 0 or 100.
+* **Limits of the list:** as item 424.
