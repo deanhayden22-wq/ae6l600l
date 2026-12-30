@@ -70097,6 +70097,106 @@
    "item": 435,
    "cluster": "definition_other_tables",
    "decoded_name": "engine_torque_d_non_cruise_low_iam"
+  },
+  {
+   "address": "0xFFFF5D00",
+   "kind": "ram",
+   "name": "wastegate_bench_switch",
+   "comment": "u8: 90 would make the wastegate duty the fixed value [5C9C]. No writer in the ROM. (item 437)",
+   "trace": "disassembly/analysis/cells_without_writer_trace.txt",
+   "item": 437,
+   "cluster": "cells_without_writer",
+   "decoded_name": "wastegate_bench_switch"
+  },
+  {
+   "address": "0xFFFF5C9C",
+   "kind": "ram",
+   "name": "wastegate_bench_duty",
+   "comment": "f32 percent: used only when [5D00] = 90. No writer. (item 437)",
+   "trace": "disassembly/analysis/cells_without_writer_trace.txt",
+   "item": 437,
+   "cluster": "cells_without_writer",
+   "decoded_name": "wastegate_bench_duty"
+  },
+  {
+   "address": "0xFFFF5D03",
+   "kind": "ram",
+   "name": "target_boost_bench_switch",
+   "comment": "u8: 90 would make target boost the constant 0x0C0C04, 1260 mmHg absolute. No writer. (item 437)",
+   "trace": "disassembly/analysis/cells_without_writer_trace.txt",
+   "item": 437,
+   "cluster": "cells_without_writer",
+   "decoded_name": "target_boost_bench_switch"
+  },
+  {
+   "address": "0xFFFF6A27",
+   "kind": "ram",
+   "name": "vapour_valve_bench_switch",
+   "comment": "u8: 90 would make the vapour valve opening the fixed value [6A1C]. No writer. (item 437)",
+   "trace": "disassembly/analysis/cells_without_writer_trace.txt",
+   "item": 437,
+   "cluster": "cells_without_writer",
+   "decoded_name": "vapour_valve_bench_switch"
+  },
+  {
+   "address": "0xFFFF6A1C",
+   "kind": "ram",
+   "name": "vapour_valve_bench_share",
+   "comment": "f32 0..1: used only when [6A27] = 90. No writer. (item 437)",
+   "trace": "disassembly/analysis/cells_without_writer_trace.txt",
+   "item": 437,
+   "cluster": "cells_without_writer",
+   "decoded_name": "vapour_valve_bench_share"
+  },
+  {
+   "address": "0xFFFF844C",
+   "kind": "ram",
+   "name": "plate_target_bench_mode",
+   "comment": "u8: 1 plate target = [8430]; 2 = [8430] + idle air plate [8798]; 3 = [8444] + [843C]. No writer, so 0: the normal target. (item 437)",
+   "trace": "disassembly/analysis/cells_without_writer_trace.txt",
+   "item": 437,
+   "cluster": "cells_without_writer",
+   "decoded_name": "plate_target_bench_mode"
+  },
+  {
+   "address": "0xFFFF8430",
+   "kind": "ram",
+   "name": "plate_target_bench_value",
+   "comment": "f32: used only when [844C] is 1 or 2. No writer. (item 437)",
+   "trace": "disassembly/analysis/cells_without_writer_trace.txt",
+   "item": 437,
+   "cluster": "cells_without_writer",
+   "decoded_name": "plate_target_bench_value"
+  },
+  {
+   "address": "0xFFFF843C",
+   "kind": "ram",
+   "name": "plate_target_bench_offset",
+   "comment": "f32: used only when [844C] = 3. No writer. (item 437)",
+   "trace": "disassembly/analysis/cells_without_writer_trace.txt",
+   "item": 437,
+   "cluster": "cells_without_writer",
+   "decoded_name": "plate_target_bench_offset"
+  },
+  {
+   "address": "0xFFFF79B8",
+   "kind": "ram",
+   "name": "ol_enrich_bench_value",
+   "comment": "f32: used only when [79C6] = 1. No writer. (item 437)",
+   "trace": "disassembly/analysis/cells_without_writer_trace.txt",
+   "item": 437,
+   "cluster": "cells_without_writer",
+   "decoded_name": "ol_enrich_bench_value"
+  },
+  {
+   "address": "0xFFFF79BC",
+   "kind": "ram",
+   "name": "ol_enrich_bench_offset",
+   "comment": "f32: used only when [79C6] = 2. No writer. (item 437)",
+   "trace": "disassembly/analysis/cells_without_writer_trace.txt",
+   "item": 437,
+   "cluster": "cells_without_writer",
+   "decoded_name": "ol_enrich_bench_offset"
   }
  ]
 }

@@ -12165,3 +12165,16 @@ Trace: `disassembly/analysis/tune_edits_trace.txt`. Emulation: `scripts/trace/em
 * **No effect:** 25 edits, among them the "KCA Additive B" fuel maps, "CL Fueling Target Compensation B", the 5th gear timing table, the delay tables whose delay is 0, and "Rev Limit Off (2)". Two are only rounding by the editor.
 
 Emulation shows that a result changes, not by how much on the road.
+
+---
+
+## 437. Six hidden switches of the factory software (fixed wastegate duty, target boost, plate, enrichment, injection angle, vapour valve) are never set: no code writes them — **ANSWERS plan row 247; ADDS to items 126, 130 and 402; 2026-12-30; SINGLE READER; EMULATED ON THREE ROMS**
+
+Trace: `disassembly/analysis/cells_without_writer_trace.txt`. Emulation: `scripts/trace/emu_cells_without_writer.py`. New tool: `scripts/trace/ram_writers.py` (writers of every RAM byte, including writes through pointers and helpers).
+
+* **Row's cells:** nine of eleven have a writer. `[72A3]` and `[727C]` have none.
+* **Whole ROM:** 14,241 bytes are read, 179 of them have no writer. 34 of those are six switches and their values: byte `[5D00]` = 90 would fix the wastegate duty, `[5D03]` the target boost at 1260 mmHg, `[6A27]` the vapour valve, `[72A3]` the injection angle; `[844C]` 1 to 3 the throttle plate; `[79C6]` 1 or 2 the open loop enrichment.
+* **On the car:** reset clears them and nothing sets them, so the normal code always runs. Over CAN the ECU takes no write except reset, so a scan tool cannot set them either. They are probably left from the maker's test bench (inferred).
+* **For a patch:** these are ready-made entry points in stock code. Fixing the throttle plate or the wastegate this way skips the normal limits after the map; not a recommendation.
+
+The other 145 bytes are buffers and indexed tables, sorted by reader and place only. A search like this is a lower bound.
