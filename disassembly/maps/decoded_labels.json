@@ -59267,6 +59267,676 @@
    "item": 407,
    "cluster": "last_sensor_pieces",
    "decoded_name": "power_chip_wake_timer_mode"
+  },
+  {
+   "address": "0x0312BC",
+   "kind": "function",
+   "name": "load_or_pressure_for_wall_model",
+   "comment": "[73B0] = load [63F8] when byte 0x0CBBD4 is 1, else pressure x 0.01. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "load_or_pressure_for_wall_model"
+  },
+  {
+   "address": "0x031600",
+   "kind": "function",
+   "name": "cl_pass_counters_start",
+   "comment": "[745B] and [745C] start full (255). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_pass_counters_start"
+  },
+  {
+   "address": "0x031C08",
+   "kind": "function",
+   "name": "overrun_cut_call_count",
+   "comment": "[7468] = calls in a row with an overrun cut on [7C9A], else 0. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "overrun_cut_call_count"
+  },
+  {
+   "address": "0x033186",
+   "kind": "function",
+   "name": "expected_front_lambda_with_air",
+   "comment": "Returns (1/target) x (airflow + air pump flow)/airflow - [7BE4] - 1. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "expected_front_lambda_with_air"
+  },
+  {
+   "address": "0x0332A2",
+   "kind": "function",
+   "name": "cl_target_reset_engine_stopped",
+   "comment": "Engine stopped: target, ramps and hand-over cells to 1.0 / 0; else nothing. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_target_reset_engine_stopped"
+  },
+  {
+   "address": "0x0339E4",
+   "kind": "function",
+   "name": "cl_target_cold_part_77D4",
+   "comment": "[77D0] = cold table by coolant and load (cruise or not); [77D4] = the same while [6354] is under 0x0CBF9C, else 0. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_target_cold_part_77D4"
+  },
+  {
+   "address": "0x033F9E",
+   "kind": "function",
+   "name": "cl_target_test_part_77F8",
+   "comment": "[77F8] = f32 0x0CBFF0 only in a test mode above speed 0x0CBFEC, else 0. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_target_test_part_77F8"
+  },
+  {
+   "address": "0x0342A8",
+   "kind": "function",
+   "name": "cl_handover_error_7814_7818",
+   "comment": "Lambda error at the start of closed loop with the special target; needs an error above 0x0CC000, so 0 in practice. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_handover_error_7814_7818"
+  },
+  {
+   "address": "0x0344EE",
+   "kind": "function",
+   "name": "afl_cells_damaged",
+   "comment": "r0 = 1 when one of the four learned fuel cells fails its check. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afl_cells_damaged"
+  },
+  {
+   "address": "0x034C18",
+   "kind": "function",
+   "name": "afl_lag_window_787E",
+   "comment": "[787E] = record 0x0AC524 at [7874] (5 everywhere) when its trigger changes. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afl_lag_window_787E"
+  },
+  {
+   "address": "0x034CC8",
+   "kind": "function",
+   "name": "afl_start_delay_over_7880",
+   "comment": "[7880] = 1 when passes [7898] reach the cold or warm limit 0x0CBC42 / 44. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afl_start_delay_over_7880"
+  },
+  {
+   "address": "0x034CEE",
+   "kind": "function",
+   "name": "afl_wait_after_change_787C",
+   "comment": "[787C] = waiting passes from record 0x0ACEF0 when the lag window runs out. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afl_wait_after_change_787C"
+  },
+  {
+   "address": "0x034D2E",
+   "kind": "function",
+   "name": "afl_wait_countdown_787C",
+   "comment": "[787C] - 1 while bit 7 of [6A29] is set. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afl_wait_countdown_787C"
+  },
+  {
+   "address": "0x034DA6",
+   "kind": "function",
+   "name": "afl_no_cut_count_789C",
+   "comment": "[789C] counts calls with [6254] = 1 and no cut; 0 when [6254] is not 1. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afl_no_cut_count_789C"
+  },
+  {
+   "address": "0x034DD6",
+   "kind": "function",
+   "name": "closed_loop_call_counts_78A7",
+   "comment": "[78A7] and [78A8] count calls in a row with [7448] and [7453] at 1. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "closed_loop_call_counts_78A7"
+  },
+  {
+   "address": "0x035318",
+   "kind": "function",
+   "name": "air_mass_sum_78B0",
+   "comment": "[78B0] + airflow [63CC] each call unless cranking, at most 76800. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "air_mass_sum_78B0"
+  },
+  {
+   "address": "0xFFFF7448",
+   "kind": "ram",
+   "name": "closed_loop_active",
+   "comment": "1 = closed loop fuel control on. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "closed_loop_active"
+  },
+  {
+   "address": "0xFFFF7449",
+   "kind": "ram",
+   "name": "closed_loop_front_state_2",
+   "comment": "1 = permission and front sensor state 2 (written through 0x06394C). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "closed_loop_front_state_2"
+  },
+  {
+   "address": "0xFFFF744A",
+   "kind": "ram",
+   "name": "closed_loop_front_state_1",
+   "comment": "1 = permission and front sensor state 1 (written through 0x06394C). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "closed_loop_front_state_1"
+  },
+  {
+   "address": "0xFFFF744B",
+   "kind": "ram",
+   "name": "copy_keyoff_state_744B",
+   "comment": "Copy of [8E98]. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "copy_keyoff_state_744B"
+  },
+  {
+   "address": "0xFFFF744C",
+   "kind": "ram",
+   "name": "copy_8F08_744C",
+   "comment": "Copy of [8F08] (test request). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "copy_8F08_744C"
+  },
+  {
+   "address": "0xFFFF744D",
+   "kind": "ram",
+   "name": "copy_8F24_744D",
+   "comment": "Copy of [8F24]. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "copy_8F24_744D"
+  },
+  {
+   "address": "0xFFFF744E",
+   "kind": "ram",
+   "name": "front_sensor_state_744E",
+   "comment": "0, 1 or 2 from 0x021D9A. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "front_sensor_state_744E"
+  },
+  {
+   "address": "0xFFFF7450",
+   "kind": "ram",
+   "name": "cl_ready_byte_7450",
+   "comment": "One of four readiness bytes of 0x03161E; read by the rear sensor tests. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_ready_byte_7450"
+  },
+  {
+   "address": "0xFFFF7451",
+   "kind": "ram",
+   "name": "cl_ready_byte_7451",
+   "comment": "One of four readiness bytes of 0x03161E; read by the P0441 test. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_ready_byte_7451"
+  },
+  {
+   "address": "0xFFFF7453",
+   "kind": "ram",
+   "name": "cl_ready_byte_7453",
+   "comment": "Readiness byte used by the learned fuel correction and the rear trim. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_ready_byte_7453"
+  },
+  {
+   "address": "0xFFFF7454",
+   "kind": "ram",
+   "name": "cl_start_delay_passes",
+   "comment": "Start delay from tables 0x0ACDF4 / 0x0ACE00, in 8 ms passes. Not a speed. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_start_delay_passes"
+  },
+  {
+   "address": "0xFFFF7456",
+   "kind": "ram",
+   "name": "cl_start_delay_passes_b",
+   "comment": "Second start delay of 0x03161E, in 8 ms passes. Not a speed. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_start_delay_passes_b"
+  },
+  {
+   "address": "0xFFFF7458",
+   "kind": "ram",
+   "name": "cl_vacuum_too_deep",
+   "comment": "Hysteresis flag of 0x03161E. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_vacuum_too_deep"
+  },
+  {
+   "address": "0xFFFF7459",
+   "kind": "ram",
+   "name": "cl_test_a56b_prev",
+   "comment": "Last value of a test byte (counter [745B]). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_test_a56b_prev"
+  },
+  {
+   "address": "0xFFFF745A",
+   "kind": "ram",
+   "name": "cl_test_acf0_prev",
+   "comment": "Last value of a test byte (counter [745C]). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_test_acf0_prev"
+  },
+  {
+   "address": "0xFFFF745B",
+   "kind": "ram",
+   "name": "cl_passes_since_test_a",
+   "comment": "Passes since a test byte changed; four needed. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_passes_since_test_a"
+  },
+  {
+   "address": "0xFFFF745C",
+   "kind": "ram",
+   "name": "cl_passes_since_test_b",
+   "comment": "Passes since a test byte changed; four needed. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_passes_since_test_b"
+  },
+  {
+   "address": "0xFFFF745D",
+   "kind": "ram",
+   "name": "cl_hyst_745D",
+   "comment": "Hysteresis flag of 0x03161E. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_hyst_745D"
+  },
+  {
+   "address": "0xFFFF745E",
+   "kind": "ram",
+   "name": "cl_hyst_745E",
+   "comment": "Hysteresis flag of 0x03161E. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_hyst_745E"
+  },
+  {
+   "address": "0xFFFF745F",
+   "kind": "ram",
+   "name": "cl_hyst_coolant_745F",
+   "comment": "Hysteresis flag of 0x03161E on coolant. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_hyst_coolant_745F"
+  },
+  {
+   "address": "0xFFFF7460",
+   "kind": "ram",
+   "name": "cl_hyst_coolant_7460",
+   "comment": "Hysteresis flag of 0x03161E on coolant. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_hyst_coolant_7460"
+  },
+  {
+   "address": "0xFFFF73B0",
+   "kind": "ram",
+   "name": "wall_model_load_input",
+   "comment": "f32: load, or pressure x 0.01 (0x0312BC). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "wall_model_load_input"
+  },
+  {
+   "address": "0xFFFF747C",
+   "kind": "ram",
+   "name": "afc_model_dead_time_rel",
+   "comment": "f32: dead time [7478] x sample rate [7474]. No cam duty. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afc_model_dead_time_rel"
+  },
+  {
+   "address": "0xFFFF74BC",
+   "kind": "ram",
+   "name": "afc_model_P1",
+   "comment": "f32 coefficient P1 of the closed-loop model. Not a flag. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afc_model_P1"
+  },
+  {
+   "address": "0xFFFF74BD",
+   "kind": "ram",
+   "name": "afc_model_P1_byte_1",
+   "comment": "Second byte of the f32 at [74BC]; no byte of its own. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afc_model_P1_byte_1"
+  },
+  {
+   "address": "0xFFFF76E8",
+   "kind": "ram",
+   "name": "afc_model_time_constant_map",
+   "comment": "f32 from record 0x0AD848 (airflow, rpm), s. No exhaust cam. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afc_model_time_constant_map"
+  },
+  {
+   "address": "0xFFFF76EC",
+   "kind": "ram",
+   "name": "afc_model_time_constant_ect",
+   "comment": "f32 factor by coolant for [76E8]. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afc_model_time_constant_ect"
+  },
+  {
+   "address": "0xFFFF76F0",
+   "kind": "ram",
+   "name": "afc_model_factor_76F0",
+   "comment": "f32 table factor of the closed-loop model time constant. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afc_model_factor_76F0"
+  },
+  {
+   "address": "0xFFFF76F4",
+   "kind": "ram",
+   "name": "afc_model_factor_76F4",
+   "comment": "f32 coolant factor of the closed-loop model time constant. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afc_model_factor_76F4"
+  },
+  {
+   "address": "0xFFFF77C0",
+   "kind": "ram",
+   "name": "cl_target_special_value",
+   "comment": "f32 target used on the SPECIAL exit (1.0 or 1.2). Not a coolant temperature. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_target_special_value"
+  },
+  {
+   "address": "0xFFFF77DC",
+   "kind": "ram",
+   "name": "cl_target_part_77DC",
+   "comment": "f32 part of the closed-loop target sum, written by 0x033CC0. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_target_part_77DC"
+  },
+  {
+   "address": "0xFFFF77F4",
+   "kind": "ram",
+   "name": "cl_target_part_77F4_zero",
+   "comment": "f32 part of the target sum; always 0. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_target_part_77F4_zero"
+  },
+  {
+   "address": "0xFFFF7814",
+   "kind": "ram",
+   "name": "cl_handover_error_start",
+   "comment": "f32 lambda error at the start of closed loop; 0 in practice. No P term. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_handover_error_start"
+  },
+  {
+   "address": "0xFFFF7818",
+   "kind": "ram",
+   "name": "cl_handover_error_left",
+   "comment": "f32 the same worked off; 0 in practice. No integrator. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_handover_error_left"
+  },
+  {
+   "address": "0xFFFF7829",
+   "kind": "ram",
+   "name": "cl_target_special_was_used",
+   "comment": "1 = SPECIAL exit of 0x033460 taken; selects the start delay table. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_target_special_was_used"
+  },
+  {
+   "address": "0xFFFF782A",
+   "kind": "ram",
+   "name": "cl_handover_done_782A",
+   "comment": "1 = first hand-over done. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_handover_done_782A"
+  },
+  {
+   "address": "0xFFFF782C",
+   "kind": "ram",
+   "name": "cl_warmup_limit_active",
+   "comment": "1 = 0x033FCE limits the target. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_warmup_limit_active"
+  },
+  {
+   "address": "0xFFFF7838",
+   "kind": "ram",
+   "name": "cl_special_add_a_ect",
+   "comment": "f32 table part of [7804], by coolant (0.2). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_special_add_a_ect"
+  },
+  {
+   "address": "0xFFFF783C",
+   "kind": "ram",
+   "name": "cl_special_add_a_air",
+   "comment": "f32 table part of [7804], by air ratio [68DC] (0). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_special_add_a_air"
+  },
+  {
+   "address": "0xFFFF7840",
+   "kind": "ram",
+   "name": "cl_special_add_a_factor",
+   "comment": "f32 factor of [7804], by air sum [78B0] (1). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_special_add_a_factor"
+  },
+  {
+   "address": "0xFFFF7844",
+   "kind": "ram",
+   "name": "cl_special_add_b_map",
+   "comment": "f32 table part of [7808] (0). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_special_add_b_map"
+  },
+  {
+   "address": "0xFFFF7848",
+   "kind": "ram",
+   "name": "cl_special_add_b_ect",
+   "comment": "f32 table part of [7808] (0). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_special_add_b_ect"
+  },
+  {
+   "address": "0xFFFF784C",
+   "kind": "ram",
+   "name": "cl_special_add_b_air",
+   "comment": "f32 table part of [7808] (0). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_special_add_b_air"
+  },
+  {
+   "address": "0xFFFF7850",
+   "kind": "ram",
+   "name": "cl_special_add_b_factor",
+   "comment": "f32 factor of [7808] (0). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_special_add_b_factor"
+  },
+  {
+   "address": "0xFFFF7858",
+   "kind": "ram",
+   "name": "passes_since_throttle_change",
+   "comment": "u16 passes since byte [6254] changed. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "passes_since_throttle_change"
+  },
+  {
+   "address": "0xFFFF7865",
+   "kind": "ram",
+   "name": "closed_loop_active_prev",
+   "comment": "Last value of [7448] in 0x0342A8. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "closed_loop_active_prev"
+  },
+  {
+   "address": "0xFFFF7870",
+   "kind": "ram",
+   "name": "cl_target_special_block",
+   "comment": "Start of the block used by 0x0340A0 and 0x033DBE; f32 parts lie below it. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "cl_target_special_block"
+  },
+  {
+   "address": "0xFFFF7888",
+   "kind": "ram",
+   "name": "afl_copy_ect",
+   "comment": "f32 copy of coolant for the learning gates. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afl_copy_ect"
+  },
+  {
+   "address": "0xFFFF78A0",
+   "kind": "ram",
+   "name": "afl_state_78A0",
+   "comment": "State byte of the learning block (0x03452A). (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "afl_state_78A0"
+  },
+  {
+   "address": "0xFFFF78AC",
+   "kind": "ram",
+   "name": "ctl7904_input_offset_78AC",
+   "comment": "f32 from record 0x0AC544 by speed, or 0x0CC0DC. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "ctl7904_input_offset_78AC"
+  },
+  {
+   "address": "0xFFFF78B0",
+   "kind": "ram",
+   "name": "air_mass_sum_since_start",
+   "comment": "f32 sum of airflow [63CC] per call since cranking, at most 76800. (item 408)",
+   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
+   "item": 408,
+   "cluster": "names_closed_loop",
+   "decoded_name": "air_mass_sum_since_start"
   }
  ]
 }

@@ -9149,7 +9149,7 @@ Not established: the unlogged gate inputs. Log byte `0xFFFF90BE` and f32 `0xFFFF
 
 Named 4 functions and 3 cells (cluster `closed_loop_permission`); retired `cl_gate_7464_always_0`.
 
-Not established: what `[7D10]` / `[7D11]` and bit 3 of `[61F4]` are; who sets `[7829]`; the owners of `[A56B]` / `[ACF0]`. Log byte
+Not established: what `[7D10]` / `[7D11]` and bit 3 of `[61F4]` are; who sets `[7829]` (item 408); the owners of `[A56B]` / `[ACF0]`. Log byte
 `0xFFFF7464`, byte `0xFFFF7452`, f32 `0xFFFF7BCC` and f32 `0xFFFF43FC` across an overrun cut.
 
 ---
@@ -11793,3 +11793,17 @@ Trace: `disassembly/analysis/last_sensor_pieces_trace.txt`. Emulation: `scripts/
 * **`0x037450`** makes a copy nobody reads (item 402). **`0x004826`, `0x004B92`** have no caller (item 399).
 
 Named 5 functions (cluster `last_sensor_pieces`). No lever.
+
+---
+
+## 408. Closed loop: 51 guessed RAM names replaced; there is no separate P or I cell to log — **ANSWERS plan row 218 and "who sets `[7829]`" of item 220; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/names_closed_loop_trace.txt`. Emulation: `scripts/trace/emu_names_closed_loop.py` (10 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **"afc_p_term" `[7814]` and "afc_i_accum" `[7818]`** are the lambda error at the moment closed loop starts. They stay 0. The seven cells `[7838]`..`[7850]` named "P" and "I" are parts of one target addend that only counts with the air pump sequence.
+* **To log closed loop use f32 `[76D4]`** (the correction, = logged AFC) **and `[77C8]`** (the target).
+* **Other wrong names:** `[77C0]` "coolant" is a target value; `[7454]`/`[7456]` "speed threshold" are start delays in 8 ms passes; `[747C]`, `[76E8]`.. "intake/exhaust duty" belong to the closed-loop model; `[78B0]` is the airflow added up since the start.
+* **`[7829]`** is set by `0x033460` itself: 1 after its SPECIAL exit. It picks the start delay table.
+* Neutral names were kept for five hysteresis flags that were read but not run one by one.
+
+Named 16 functions and 51 cells (cluster `names_closed_loop`). No lever.
