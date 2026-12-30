@@ -10347,3 +10347,19 @@ Trace: `disassembly/analysis/torque_self_tests_trace.txt`. Emulation: `scripts/t
   Practical rule unchanged: fix the checksums before flashing.
 
 Named 37 functions and 8 cells (cluster `torque_self_tests`). Nothing here needs a log. Not established: the meaning of nine of the test results one by one.
+
+---
+
+## 302. P0604: 43 values are kept twice; a table edit cannot break one, a patch that writes one can — **ANSWERS plan row 107; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/double_kept_values_trace.txt` (it lists all 43 pairs). Emulation: `scripts/trace/emu_double_kept_values.py` (8 checks, all PASS).
+
+* **`0x08641C`** adds 43 values and their 43 inverted copies every 32 ms and compares the two sums. They cover the pedal, engine speed, throttle target, requested torque and measured plate.
+* **16 different rounds in a row (0.5 s)** store kept `[2F1E]` = P0604, and the throttle motor goes off (item 228).
+* **A table edit cannot cause it.** Each writer makes the copy from the value it just wrote. No writer of a value without its copy was found.
+* **RULE FOR PATCHES:** never write one of these cells, for example engine speed `[6624]`, map speed `[679C]`, final plate target `[842C]` or requested torque `[8558]`, unless the inverted copy is written too.
+  Change the value in a register instead. The launch patch does that and has no store; the SSM read patch writes only its reply buffer.
+* The sums are one byte, so about 1 wrong value in 256 is not seen.
+* A failed power-on RAM test also gives P0604 (`[2F1C]`).
+
+Named 5 functions and 12 cells (cluster `double_kept_values`). Nothing here needs a log.

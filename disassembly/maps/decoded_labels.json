@@ -34577,6 +34577,176 @@
    "item": 301,
    "cluster": "torque_self_tests",
    "decoded_name": "p2119_test_passed"
+  },
+  {
+   "address": "0x08641C",
+   "kind": "function",
+   "name": "double_values_sum_and_test",
+   "comment": "Every 32 ms: sums 43 values and their 43 inverted copies, one byte each to [A595] and [A596]. 16 different rounds in a row with [AF3D] = 0: kept [2F1E] := 1 (P0604). (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "double_values_sum_and_test"
+  },
+  {
+   "address": "0x086310",
+   "kind": "function",
+   "name": "p0604_clear",
+   "comment": "Clears [2F1C], [2F1E] and their copies. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "p0604_clear"
+  },
+  {
+   "address": "0x086374",
+   "kind": "function",
+   "name": "p0604_ram_key_on",
+   "comment": "Key-on: clears [2F1C] when the last key-off was completed; copies it to [A592]. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "p0604_ram_key_on"
+  },
+  {
+   "address": "0x086394",
+   "kind": "function",
+   "name": "p0604_from_ram_test",
+   "comment": "[2F1C] := 1 when the power-on RAM test result [5B88] or [5B89] is not 0; else [A590] := 1. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "p0604_from_ram_test"
+  },
+  {
+   "address": "0x0863C4",
+   "kind": "function",
+   "name": "p0604_sum_key_on",
+   "comment": "Key-on: clears [2F1E] when the last key-off was completed; copies it to [A593]. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "p0604_sum_key_on"
+  },
+  {
+   "address": "0xFFFF2F1C",
+   "kind": "ram",
+   "name": "p0604_ram_test",
+   "comment": "Kept: power-on RAM test failed, P0604. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "p0604_ram_test"
+  },
+  {
+   "address": "0xFFFF2F1E",
+   "kind": "ram",
+   "name": "p0604_double_values",
+   "comment": "Kept: a double-kept value and its copy differ for 16 rounds, P0604. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "p0604_double_values"
+  },
+  {
+   "address": "0xFFFFA591",
+   "kind": "ram",
+   "name": "double_values_test_passed",
+   "comment": "1 after 63 good rounds of the double-kept values. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "double_values_test_passed"
+  },
+  {
+   "address": "0xFFFFA595",
+   "kind": "ram",
+   "name": "double_values_sum",
+   "comment": "One-byte sum of the 43 values. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "double_values_sum"
+  },
+  {
+   "address": "0xFFFFA596",
+   "kind": "ram",
+   "name": "double_values_copy_sum",
+   "comment": "One-byte sum of the 43 inverted copies. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "double_values_copy_sum"
+  },
+  {
+   "address": "0xFFFFA598",
+   "kind": "ram",
+   "name": "double_values_good_count",
+   "comment": "Good rounds in a row. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "double_values_good_count"
+  },
+  {
+   "address": "0xFFFFA59A",
+   "kind": "ram",
+   "name": "double_values_bad_count",
+   "comment": "Bad rounds in a row; 16 = P0604. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "double_values_bad_count"
+  },
+  {
+   "address": "0xFFFF67AC",
+   "kind": "ram",
+   "name": "rpm_current_inverted",
+   "comment": "Inverted copy of [6624]. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "rpm_current_inverted"
+  },
+  {
+   "address": "0xFFFF67B4",
+   "kind": "ram",
+   "name": "rpm_map_speed_inverted",
+   "comment": "Inverted copy of [679C]. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "rpm_map_speed_inverted"
+  },
+  {
+   "address": "0xFFFF8468",
+   "kind": "ram",
+   "name": "final_plate_target_inverted",
+   "comment": "Inverted copy of [842C]. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "final_plate_target_inverted"
+  },
+  {
+   "address": "0xFFFF86AC",
+   "kind": "ram",
+   "name": "requested_torque_inverted",
+   "comment": "Inverted copy of [8558]. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "requested_torque_inverted"
+  },
+  {
+   "address": "0xFFFF8CE4",
+   "kind": "ram",
+   "name": "motor_position_target_inverted",
+   "comment": "Inverted copy of [8CE0]. (item 302)",
+   "trace": "disassembly/analysis/double_kept_values_trace.txt",
+   "item": 302,
+   "cluster": "double_kept_values",
+   "decoded_name": "motor_position_target_inverted"
   }
  ]
 }
