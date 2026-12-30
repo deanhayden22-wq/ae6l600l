@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 15:43",
+ "generated": "2026-12-30 15:46",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 355
+  "disassembly_corpus_files": 356
  },
  "taxonomy": [
   {
@@ -54428,7 +54428,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -54445,7 +54445,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/catalyst_test_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55210,7 +55210,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/inspection_drive_counts_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/inspection_drive_counts_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55227,7 +55227,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/inspection_drive_counts_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/inspection_drive_counts_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55244,7 +55244,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/inspection_drive_counts_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/inspection_drive_counts_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55261,7 +55261,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/inspection_drive_counts_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/inspection_drive_counts_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55278,7 +55278,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/inspection_drive_counts_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/inspection_drive_counts_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55295,7 +55295,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/inspection_drive_counts_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/inspection_drive_counts_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55312,7 +55312,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/inspection_drive_counts_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/inspection_drive_counts_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55329,7 +55329,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/inspection_drive_counts_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/inspection_drive_counts_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55465,7 +55465,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/air_pump_tests_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/calibration_check_number_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55482,7 +55482,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/air_pump_tests_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/calibration_check_number_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56693,7 +56693,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/tank_sensor_codes_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56710,7 +56710,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/tank_sensor_codes_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/calibration_check_number_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -57982,6 +57982,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1, int32 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/calibration_check_number_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103035,6 +103039,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int32 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/calibration_check_number_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103061,6 +103069,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/calibration_check_number_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -103436,6 +103448,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x5"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/calibration_check_number_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

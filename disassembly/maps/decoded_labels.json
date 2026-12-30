@@ -53057,6 +53057,216 @@
    "item": 380,
    "cluster": "flash_request_services",
    "decoded_name": "obd_codes_held"
+  },
+  {
+   "address": "0x0997D0",
+   "kind": "function",
+   "name": "obd_service_09",
+   "comment": "Vehicle information: one item per request, from the table at 0x09C9DC. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "obd_service_09"
+  },
+  {
+   "address": "0x0998AA",
+   "kind": "function",
+   "name": "obd_vehicle_info_build",
+   "comment": "Finds the item, calls its builder, adds the bytes to the reply; 04 = asked too soon. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "obd_vehicle_info_build"
+  },
+  {
+   "address": "0x099984",
+   "kind": "function",
+   "name": "obd_service_09_finish",
+   "comment": "Sends the reply, or stays silent for an unknown item. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "obd_service_09_finish"
+  },
+  {
+   "address": "0x09985A",
+   "kind": "function",
+   "name": "obd_check_number_late_reply",
+   "comment": "Sends the check number by itself once the sum is ready, when it was asked for too soon. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "obd_check_number_late_reply"
+  },
+  {
+   "address": "0x0A9A96",
+   "kind": "function",
+   "name": "obd_vehicle_info_04_calibration_id",
+   "comment": "Bytes 0x0D8898..0x0D889F (\"AE5L600L\"). (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "obd_vehicle_info_04_calibration_id"
+  },
+  {
+   "address": "0x0A9AE4",
+   "kind": "function",
+   "name": "obd_vehicle_info_06_check_number",
+   "comment": "[3CF8] and [3CFC]; 0 when the sum is not ready. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "obd_vehicle_info_06_check_number"
+  },
+  {
+   "address": "0x0A9BA0",
+   "kind": "function",
+   "name": "obd_vehicle_info_08_test_counters",
+   "comment": "How often each monitor ran against how often it could have. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "obd_vehicle_info_08_test_counters"
+  },
+  {
+   "address": "0x0A9CD0",
+   "kind": "function",
+   "name": "obd_vehicle_info_0A_ecu_name",
+   "comment": "Fixed text. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "obd_vehicle_info_0A_ecu_name"
+  },
+  {
+   "address": "0x0A9902",
+   "kind": "function",
+   "name": "check_number_start",
+   "comment": "Pointers to 0x0C0034 and 0x002038, sums 0. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_start"
+  },
+  {
+   "address": "0x0A9914",
+   "kind": "function",
+   "name": "check_number_step",
+   "comment": "128 words per call from the background loop; 16-bit add, then rotate left by one. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_step"
+  },
+  {
+   "address": "0x0A98A0",
+   "kind": "function",
+   "name": "check_number_defaults",
+   "comment": "All three kept values to 0, not ready. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_defaults"
+  },
+  {
+   "address": "0x0A98C4",
+   "kind": "function",
+   "name": "check_number_kept_damaged",
+   "comment": "1 = a kept value does not match its complement. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_kept_damaged"
+  },
+  {
+   "address": "0xFFFF3CF8",
+   "kind": "ram",
+   "name": "check_number_tables",
+   "comment": "Kept u16 with complement: first half of the check number. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_tables"
+  },
+  {
+   "address": "0xFFFF3CFC",
+   "kind": "ram",
+   "name": "check_number_code",
+   "comment": "Kept u16 with complement: second half. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_code"
+  },
+  {
+   "address": "0xFFFF3D00",
+   "kind": "ram",
+   "name": "check_number_ready",
+   "comment": "Kept byte with complement: 1 = both halves are ready. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_ready"
+  },
+  {
+   "address": "0xFFFFB008",
+   "kind": "ram",
+   "name": "check_number_pos_tables",
+   "comment": "u32 read position in the tables. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_pos_tables"
+  },
+  {
+   "address": "0xFFFFB00C",
+   "kind": "ram",
+   "name": "check_number_pos_code",
+   "comment": "u32 read position in the code. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_pos_code"
+  },
+  {
+   "address": "0xFFFFB010",
+   "kind": "ram",
+   "name": "check_number_sum_tables",
+   "comment": "u16 running sum. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_sum_tables"
+  },
+  {
+   "address": "0xFFFFB012",
+   "kind": "ram",
+   "name": "check_number_sum_code",
+   "comment": "u16 running sum. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_sum_code"
+  },
+  {
+   "address": "0xFFFFB014",
+   "kind": "ram",
+   "name": "check_number_done",
+   "comment": "-1 = finished since key-on. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_done"
+  },
+  {
+   "address": "0xFFFFB016",
+   "kind": "ram",
+   "name": "check_number_asked",
+   "comment": "1 = a scan tool asked too soon and still gets the answer. (item 381)",
+   "trace": "disassembly/analysis/calibration_check_number_trace.txt",
+   "item": 381,
+   "cluster": "calibration_check_number",
+   "decoded_name": "check_number_asked"
   }
  ]
 }

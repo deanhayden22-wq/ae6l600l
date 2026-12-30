@@ -11424,3 +11424,16 @@ Trace: `disassembly/analysis/flash_request_services_trace.txt`. Emulation: `scri
 * **Which way the flash tool takes is not in the ROM.** The power-up message of item 377 has none of these conditions.
 
 The access step itself is left unread on purpose. Named 9 functions and 4 cells (cluster `flash_request_services`).
+
+---
+
+## 381. The scan tool's check number tells which tune is in the car; the ECU does not notice a changed ROM, but the flash loader wipes the learned values anyway — **ANSWERS plan row 190; BUILDS ON items 379, 244 and 117; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/calibration_check_number_trace.txt`. Emulation: `scripts/trace/emu_calibration_check_number.py` (6 checks, all PASS).
+
+* **Check number** (OBD service 09, item 06), tables then code: stock `CBC7 C2B3`, 20.19c `E092 B4AC`, 20.19e `A24E B4AC`. The calibration id reads `AE5L600L` in all three.
+* **Use it to confirm a flash:** an ordinary OBD app can show which bin is in the car. The numbers for any bin can be worked out with `cvn()` in the script.
+* **It covers** `0x0C0034`..`0x0FC003` and `0x002038`..`0x0BF603`, not the boot blocks.
+* **After a flash** no key-on check compares the ROM with the learned values. But the loader writes the tool's program over kept memory (item 379); eight wrong bytes fail one check, and one failed check resets everything (item 244): AFL, IAM, FLKC, idle air, codes and readiness. Inferred, since the tool's program was not seen.
+
+Named 12 functions and 9 cells (cluster `calibration_check_number`).
