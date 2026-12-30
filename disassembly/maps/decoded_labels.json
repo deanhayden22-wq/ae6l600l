@@ -3979,12 +3979,12 @@
   {
    "address": "0x0182EC",
    "kind": "function",
-   "name": "call4_then_tail_branch",
-   "comment": "Class 23 (11 members): bsr A, B, C, D, then bra E with the caller's PR restored. Each callee receives what the previous one left.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_shapes_a",
-   "decoded_name": "call4_then_tail_branch"
+   "name": "rx_501_after_decode",
+   "comment": "Runs the five steps that use frames 0x501 and 0x512. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rx_501_after_decode"
   },
   {
    "address": "0x0184FC",
@@ -63237,6 +63237,456 @@
    "item": 419,
    "cluster": "raw_sensor_cells",
    "decoded_name": "injector_register_table"
+  },
+  {
+   "address": "0x012432",
+   "kind": "function",
+   "name": "ac_switch_on_time",
+   "comment": "[5BDE] counts 64 ms passes since the A/C switch came on. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_switch_on_time"
+  },
+  {
+   "address": "0x012472",
+   "kind": "function",
+   "name": "ac_brake_press_timers",
+   "comment": "[5BE7], [5BE8]: how long ago the brake-press counts [5BDF], [5BE0] reached their limits. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_brake_press_timers"
+  },
+  {
+   "address": "0x0124F0",
+   "kind": "function",
+   "name": "ac_brake_press_counts",
+   "comment": "Counts brake presses at a stop for the A/C; its speed limit 0x0C0264 is 0 km/h, so it never counts. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_brake_press_counts"
+  },
+  {
+   "address": "0x0126D8",
+   "kind": "function",
+   "name": "ac_factory_run_permit",
+   "comment": "[5BE1] = 1: compressor allowed with the test connector plugged in and the engine over 2000 rpm, only while the kept count [20AC] is 938 or less (60 s of running in all). (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_factory_run_permit"
+  },
+  {
+   "address": "0x012728",
+   "kind": "function",
+   "name": "ac_factory_run_count",
+   "comment": "Kept count [20AC] of 64 ms passes with the compressor on; set to 0 at key-on when [366E] = 1. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_factory_run_count"
+  },
+  {
+   "address": "0x01278C",
+   "kind": "function",
+   "name": "ac_hot_coolant_cut",
+   "comment": "[5BEA] = 1 when [7A28] = 1, the coolant is over 120 C and [5BE5] is 0. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_hot_coolant_cut"
+  },
+  {
+   "address": "0x015C14",
+   "kind": "function",
+   "name": "sidrive_numbers_zero",
+   "comment": "Sets [5D7D], [5DB5], [5DB6] and [5DB7] to 0. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "sidrive_numbers_zero"
+  },
+  {
+   "address": "0x0183A4",
+   "kind": "function",
+   "name": "rx_501_flags_clear",
+   "comment": "Clears [5F91] and [5FB9]..[5FBC]. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rx_501_flags_clear"
+  },
+  {
+   "address": "0xFFFF5BD8",
+   "kind": "ram",
+   "name": "ac_off_time_wanted",
+   "comment": "u16 passes the compressor must stay off before it may come on again. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_off_time_wanted"
+  },
+  {
+   "address": "0xFFFF5BDF",
+   "kind": "ram",
+   "name": "ac_brake_presses",
+   "comment": "u8 brake presses at a stop; always 0 (speed limit 0 km/h). (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_brake_presses"
+  },
+  {
+   "address": "0xFFFF5BE1",
+   "kind": "ram",
+   "name": "ac_factory_run",
+   "comment": "u8 1 = compressor allowed for the factory run, test connector only. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_factory_run"
+  },
+  {
+   "address": "0xFFFF5BE2",
+   "kind": "ram",
+   "name": "ac_compressor_output",
+   "comment": "u8 1 = compressor output on. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_compressor_output"
+  },
+  {
+   "address": "0xFFFF5BE4",
+   "kind": "ram",
+   "name": "ac_pedal_edge",
+   "comment": "u8 1 for one pass when the pedal goes over its table: compressor off. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_pedal_edge"
+  },
+  {
+   "address": "0xFFFF5BE5",
+   "kind": "ram",
+   "name": "ac_coolant_too_hot",
+   "comment": "u8 1 = coolant over the A/C limit (112 C on, 111 C off) or coolant sensor code. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_coolant_too_hot"
+  },
+  {
+   "address": "0xFFFF20AC",
+   "kind": "ram",
+   "name": "ac_factory_run_passes",
+   "comment": "guarded u16, kept: 64 ms passes with the compressor on. Not a start-up counter. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "ac_factory_run_passes"
+  },
+  {
+   "address": "0xFFFF5C24",
+   "kind": "ram",
+   "name": "front_o2_heater_input",
+   "comment": "f32 copy of the number handed to the front O2 heater duty step. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "front_o2_heater_input"
+  },
+  {
+   "address": "0xFFFF5C75",
+   "kind": "ram",
+   "name": "tumble_motor_line_bits",
+   "comment": "u8 one motor line, debounced; [5C76] holds the same. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "tumble_motor_line_bits"
+  },
+  {
+   "address": "0xFFFF5D24",
+   "kind": "ram",
+   "name": "can_600_indicator_hold",
+   "comment": "u8 passes the frame 0x600 indicator bit stays on. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "can_600_indicator_hold"
+  },
+  {
+   "address": "0xFFFF5D47",
+   "kind": "ram",
+   "name": "can_601_atm_pressure",
+   "comment": "u8 outside air pressure as sent in frame 0x601. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "can_601_atm_pressure"
+  },
+  {
+   "address": "0xFFFF5D7A",
+   "kind": "ram",
+   "name": "msg_very_cold",
+   "comment": "u8 coolant under -40 C on an automatic; always 0 on this car. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "msg_very_cold"
+  },
+  {
+   "address": "0xFFFF5D7D",
+   "kind": "ram",
+   "name": "can_600_bit_zero",
+   "comment": "u8 always 0, sent in frame 0x600. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "can_600_bit_zero"
+  },
+  {
+   "address": "0xFFFF5D7E",
+   "kind": "ram",
+   "name": "can_411_sidrive_bits",
+   "comment": "u8 [5DB6] as two bits, with [5D7F]; always 0. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "can_411_sidrive_bits"
+  },
+  {
+   "address": "0xFFFF5D80",
+   "kind": "ram",
+   "name": "can_600_sidrive_bits",
+   "comment": "u8 [5DB7] as two bits, with [5D81]; always 0. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "can_600_sidrive_bits"
+  },
+  {
+   "address": "0xFFFF5D86",
+   "kind": "ram",
+   "name": "gearbox_request_ignored",
+   "comment": "u8 1 = the gearbox request for less torque is ignored. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "gearbox_request_ignored"
+  },
+  {
+   "address": "0xFFFF5D9C",
+   "kind": "ram",
+   "name": "torque_cap_not_possible",
+   "comment": "u8 first of the two \"throttle cap not possible\" bytes. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "torque_cap_not_possible"
+  },
+  {
+   "address": "0xFFFF5D9E",
+   "kind": "ram",
+   "name": "torque_cap_delay",
+   "comment": "u8 delay counter of the throttle cap answer. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "torque_cap_delay"
+  },
+  {
+   "address": "0xFFFF5D9F",
+   "kind": "ram",
+   "name": "rpm_too_low_for_cut",
+   "comment": "u8 1 = rpm too low for a cylinder cut on request. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rpm_too_low_for_cut"
+  },
+  {
+   "address": "0xFFFF5DBA",
+   "kind": "ram",
+   "name": "msg_5DBA_zero_cell",
+   "comment": "u8 always 0; SSM id 0x120. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "msg_5DBA_zero_cell"
+  },
+  {
+   "address": "0xFFFF5DC0",
+   "kind": "ram",
+   "name": "shift_hint_on_passes",
+   "comment": "u16 passes the shift-up hint has been on; 65535 when off. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "shift_hint_on_passes"
+  },
+  {
+   "address": "0xFFFF5DEC",
+   "kind": "ram",
+   "name": "sidrive_reset_passes",
+   "comment": "u8 passes at full pedal with speed falling; never counts. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "sidrive_reset_passes"
+  },
+  {
+   "address": "0xFFFF5E58",
+   "kind": "ram",
+   "name": "gearbox_frame_copy",
+   "comment": "u8 x 8, first automatic gearbox frame; not filled on a manual car. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "gearbox_frame_copy"
+  },
+  {
+   "address": "0xFFFF5E76",
+   "kind": "ram",
+   "name": "gearbox_request_passes",
+   "comment": "u16 passes since the gearbox request [5E94] changed. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "gearbox_request_passes"
+  },
+  {
+   "address": "0xFFFF5E94",
+   "kind": "ram",
+   "name": "gearbox_torque_request",
+   "comment": "u8 0, 2 or 4: automatic gearbox asks for less torque; 0 on a manual car. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "gearbox_torque_request"
+  },
+  {
+   "address": "0xFFFF5EDB",
+   "kind": "ram",
+   "name": "rx_514_byte7_bit5",
+   "comment": "u8 bit 5 of frame 0x514 byte 7, before its debounce. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rx_514_byte7_bit5"
+  },
+  {
+   "address": "0xFFFF5F1C",
+   "kind": "ram",
+   "name": "rx_515_520_bytes",
+   "comment": "u8 x 16, frames 0x515 and 0x520 as received; read only with [5F00] = 1. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rx_515_520_bytes"
+  },
+  {
+   "address": "0xFFFF5F58",
+   "kind": "ram",
+   "name": "rx_501_lost",
+   "comment": "guarded u8 1 = frame 0x501 lost. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rx_501_lost"
+  },
+  {
+   "address": "0xFFFF5F5C",
+   "kind": "ram",
+   "name": "rx_501_torque_request",
+   "comment": "f32 number from frame 0x501, 1.6 per bit, used by the idle air floor. Meaning inferred from its use. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rx_501_torque_request"
+  },
+  {
+   "address": "0xFFFF5F91",
+   "kind": "ram",
+   "name": "rx_501_seen",
+   "comment": "u8 1 = frame 0x501 has arrived. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rx_501_seen"
+  },
+  {
+   "address": "0xFFFF5F97",
+   "kind": "ram",
+   "name": "rx_512_cruise_block_1",
+   "comment": "u8 frame 0x512 byte 1 bit 3; 1 blocks cruise control. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rx_512_cruise_block_1"
+  },
+  {
+   "address": "0xFFFF5F98",
+   "kind": "ram",
+   "name": "rx_512_cruise_block_2",
+   "comment": "u8 frame 0x512 byte 1 bit 2; 1 blocks cruise control. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rx_512_cruise_block_2"
+  },
+  {
+   "address": "0xFFFF5F99",
+   "kind": "ram",
+   "name": "rx_512_cruise_block_3",
+   "comment": "u8 frame 0x512 byte 1 bit 1; 1 blocks cruise control. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rx_512_cruise_block_3"
+  },
+  {
+   "address": "0xFFFF5F9D",
+   "kind": "ram",
+   "name": "rx_512_byte2_bit4",
+   "comment": "u8 frame 0x512 byte 2 bit 4; used for the gear set choice [5FB8]. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "rx_512_byte2_bit4"
+  },
+  {
+   "address": "0xFFFF5FC7",
+   "kind": "ram",
+   "name": "cruise_main_on",
+   "comment": "u8 1 = cruise main switch on. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "cruise_main_on"
+  },
+  {
+   "address": "0xFFFF5FDC",
+   "kind": "ram",
+   "name": "cruise_rearm_passes",
+   "comment": "u16 passes since cruise dropped out; [5FDE] is the same for resume. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "cruise_rearm_passes"
+  },
+  {
+   "address": "0xFFFF5FFC",
+   "kind": "ram",
+   "name": "cruise_speed",
+   "comment": "f32 lagged speed the cruise control works with, km/h. (item 420)",
+   "trace": "disassembly/analysis/network_input_cells_trace.txt",
+   "item": 420,
+   "cluster": "network_input_cells",
+   "decoded_name": "cruise_speed"
   }
  ]
 }

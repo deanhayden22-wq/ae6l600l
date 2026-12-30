@@ -11953,3 +11953,15 @@ Trace: `disassembly/analysis/raw_sensor_cells_trace.txt` (old and new names side
 * **Injector pulses over 65535 ticks** are run in two parts; the rest waits in `[4294 + 28 i]`. A long pulse is not cut off by the 16-bit register.
 * **Worth logging:** f32 `[40B4]` (`0xFFFF40B4`) is airflow every 1 ms before averaging and before the MAF limit. It shows what the sensor said when the logged airflow looks smoothed. Optional.
 * **Not described on purpose:** `[4254]` and `[425F]`, which belong to anti-theft code.
+
+---
+
+## 420. 36 network and input cells named; "system_init_counter_A" is a factory A/C run timer and "engine_condition_flags" is the A/C compressor output — **ANSWERS plan row 230; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/network_input_cells_trace.txt`. Emulation: `scripts/trace/emu_network_input_cells.py` (7 checks, all PASS).
+
+* **Wrong names, now fixed:** `[20AC]` A/C run time, `[5BE2]` A/C compressor output, `[5C75]` tumble motor line, `[5E94]` gearbox torque request (0 on a manual car), `[5F97]`..`[5F99]` three bits of frame 0x512 that block cruise control, `[5FFC]` cruise control speed.
+* **Factory A/C run:** with the test connector plugged in and over 2000 rpm the compressor may run without its normal conditions, for 60 s in all. The count is kept with the key off. Without the connector it does nothing.
+* **Brake-press count for the A/C** is switched off by a speed limit of 0 km/h.
+* **No tuning use:** the cells here that touch throttle or fuel stay 0 on this car. Nothing here needs a log.
+* **Inferred, not proven:** that `[5F5C]` (frame 0x501) is a torque number; only its use by the idle air floor points to that. Which unit sends each frame is not in this ROM.
