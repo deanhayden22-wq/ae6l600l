@@ -10500,3 +10500,16 @@ Trace: `disassembly/analysis/front_sensor_stuck_test_trace.txt`. Emulation: `scr
 * The other functions count drives for the scan tool and keep those counts.
 
 Named 26 functions and 6 cells (cluster `front_sensor_stuck_test`). Nothing here needs a log unless a code appears.
+
+---
+
+## 313. MAF "too high" (P0103) needs 4.952 V for 0.58 s; the car's logs top out at 4.38 V — **ANSWERS plan row 118; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/kept_test_counters_trace.txt`. Emulation: `scripts/trace/emu_kept_test_counters.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **MAF volts:** `0x06BAE2` P0103 at 4.952 V or more, `0x06BB52` P0102 under 0.220 V, nine passes of 64 ms. A stored MAF code switches load to the pressure sensor (item 300). The tune's curve ends at 4.96 V = 440.6 g/s; the highest value in 172 saved logs is 4.38 V, so there is room.
+* **Front heater line:** P0031 after 1.0 s, P0032 after 2.0 s.
+* **Pedal signals:** out of range at 4.783 V or more or under 0.301 V; kept flags `[249C]`, `[249E]`, `[24A0]`, `[24A2]` after 32 or 104 ms, cleared at key-on only after a completed key-off.
+* **Others:** P2257, P2258, P04DB, P0560.
+
+Named 48 functions and 6 cells (cluster `kept_test_counters`). No log needed now.

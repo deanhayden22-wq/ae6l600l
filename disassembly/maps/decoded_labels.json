@@ -36667,6 +36667,416 @@
    "item": 312,
    "cluster": "front_sensor_stuck_test",
    "decoded_name": "front_signal_min"
+  },
+  {
+   "address": "0x06B418",
+   "kind": "function",
+   "name": "kept_2474_test_reset",
+   "comment": "[9544] := 255 after clear codes. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "kept_2474_test_reset"
+  },
+  {
+   "address": "0x06B420",
+   "kind": "function",
+   "name": "kept_2474_bad",
+   "comment": "1 when [2474] or [247C] is damaged. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "kept_2474_bad"
+  },
+  {
+   "address": "0x06B454",
+   "kind": "function",
+   "name": "kept_2474_copy_bad",
+   "comment": "1 when the copy is damaged. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "kept_2474_copy_bad"
+  },
+  {
+   "address": "0x06B484",
+   "kind": "function",
+   "name": "kept_2474_restore",
+   "comment": "Copy to kept values. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "kept_2474_restore"
+  },
+  {
+   "address": "0x06B4A4",
+   "kind": "function",
+   "name": "kept_2474_save",
+   "comment": "Kept values to copy. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "kept_2474_save"
+  },
+  {
+   "address": "0x06B716",
+   "kind": "function",
+   "name": "kept_2474_defaults",
+   "comment": "Defaults of [2474] and [247C]. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "kept_2474_defaults"
+  },
+  {
+   "address": "0x06B758",
+   "kind": "function",
+   "name": "kept_2480_bad",
+   "comment": "1 when one of four kept heater values is damaged. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "kept_2480_bad"
+  },
+  {
+   "address": "0x06B7A8",
+   "kind": "function",
+   "name": "kept_2480_copy_bad",
+   "comment": "1 when a copy is damaged. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "kept_2480_copy_bad"
+  },
+  {
+   "address": "0x06B7F4",
+   "kind": "function",
+   "name": "kept_2480_restore",
+   "comment": "Copies to kept values. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "kept_2480_restore"
+  },
+  {
+   "address": "0x06B82C",
+   "kind": "function",
+   "name": "kept_2480_save",
+   "comment": "Kept values to copies. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "kept_2480_save"
+  },
+  {
+   "address": "0x06B872",
+   "kind": "function",
+   "name": "front_heater_line_allowed",
+   "comment": "[954C]: test may run. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "front_heater_line_allowed"
+  },
+  {
+   "address": "0x06B8B6",
+   "kind": "function",
+   "name": "front_heater_line_count",
+   "comment": "[9548] and [954A] count a line that does not follow the duty. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "front_heater_line_count"
+  },
+  {
+   "address": "0x06B93C",
+   "kind": "function",
+   "name": "front_heater_line_call",
+   "comment": "Loads the two counts and kept cells. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "front_heater_line_call"
+  },
+  {
+   "address": "0x06B978",
+   "kind": "function",
+   "name": "front_heater_line_judge",
+   "comment": "P0031 over 250 passes, P0032 over 500. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "front_heater_line_judge"
+  },
+  {
+   "address": "0x06BA6A",
+   "kind": "function",
+   "name": "kept_2480_defaults",
+   "comment": "Defaults of [2480]..[2494]. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "kept_2480_defaults"
+  },
+  {
+   "address": "0x06BAE2",
+   "kind": "function",
+   "name": "maf_volts_high_p0103",
+   "comment": "4.952 V or more in nine passes. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "maf_volts_high_p0103"
+  },
+  {
+   "address": "0x06BB52",
+   "kind": "function",
+   "name": "maf_volts_low_p0102",
+   "comment": "Under 0.220 V in nine passes. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "maf_volts_low_p0102"
+  },
+  {
+   "address": "0x06C3B4",
+   "kind": "function",
+   "name": "pedal_compare_flag_key_on",
+   "comment": "Clears [2498] after a completed key-off. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal_compare_flag_key_on"
+  },
+  {
+   "address": "0x06C3E6",
+   "kind": "function",
+   "name": "pedal_compare_flag_bad",
+   "comment": "1 when [2498] is damaged. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal_compare_flag_bad"
+  },
+  {
+   "address": "0x06C6A4",
+   "kind": "function",
+   "name": "pedal1_high_flag_key_on",
+   "comment": "Clears [249C] after a completed key-off. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal1_high_flag_key_on"
+  },
+  {
+   "address": "0x06C6BE",
+   "kind": "function",
+   "name": "pedal1_low_flag_key_on",
+   "comment": "Clears [249E] after a completed key-off. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal1_low_flag_key_on"
+  },
+  {
+   "address": "0x06C6F8",
+   "kind": "function",
+   "name": "pedal1_flags_bad",
+   "comment": "1 when a flag pair is damaged. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal1_flags_bad"
+  },
+  {
+   "address": "0x06C736",
+   "kind": "function",
+   "name": "pedal1_range_task",
+   "comment": "Repairs the flags from [959A], then judges high and low. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal1_range_task"
+  },
+  {
+   "address": "0x06C790",
+   "kind": "function",
+   "name": "pedal1_high_judge",
+   "comment": "[249C] := 1 after 4 passes high. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal1_high_judge"
+  },
+  {
+   "address": "0x06C80A",
+   "kind": "function",
+   "name": "pedal1_low_judge",
+   "comment": "[249E] := 1 after 13 passes low. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal1_low_judge"
+  },
+  {
+   "address": "0x06C8CC",
+   "kind": "function",
+   "name": "pedal2_high_flag_key_on",
+   "comment": "Clears [24A0] after a completed key-off. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal2_high_flag_key_on"
+  },
+  {
+   "address": "0x06C8E6",
+   "kind": "function",
+   "name": "pedal2_low_flag_key_on",
+   "comment": "Clears [24A2] after a completed key-off. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal2_low_flag_key_on"
+  },
+  {
+   "address": "0x06C920",
+   "kind": "function",
+   "name": "pedal2_flags_bad",
+   "comment": "1 when a flag pair is damaged. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal2_flags_bad"
+  },
+  {
+   "address": "0x06C95E",
+   "kind": "function",
+   "name": "pedal2_range_task",
+   "comment": "Repairs the flags from [95A6], then judges high and low. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal2_range_task"
+  },
+  {
+   "address": "0x06C9B8",
+   "kind": "function",
+   "name": "pedal2_high_judge",
+   "comment": "[24A0] := 1 after 13 passes high. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal2_high_judge"
+  },
+  {
+   "address": "0x06CA32",
+   "kind": "function",
+   "name": "pedal2_low_judge",
+   "comment": "[24A2] := 1 after 13 passes low. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal2_low_judge"
+  },
+  {
+   "address": "0x06CB98",
+   "kind": "function",
+   "name": "air_pump_state_p2258",
+   "comment": "P2258 after 21 passes with [97F5] = 1 and port bit 4 set. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "air_pump_state_p2258"
+  },
+  {
+   "address": "0x06CC48",
+   "kind": "function",
+   "name": "crankcase_line_p04db",
+   "comment": "P04DB after 40 passes with [65B5] = 0. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "crankcase_line_p04db"
+  },
+  {
+   "address": "0x06CD00",
+   "kind": "function",
+   "name": "supply_p0560",
+   "comment": "P0560 after 40 passes with bit 2 of chip register 17. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "supply_p0560"
+  },
+  {
+   "address": "0x06CDC0",
+   "kind": "function",
+   "name": "brake_contact_flag_bad",
+   "comment": "1 when [24A4] is damaged. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "brake_contact_flag_bad"
+  },
+  {
+   "address": "0xFFFF249C",
+   "kind": "ram",
+   "name": "pedal1_high_kept",
+   "comment": "First pedal signal too high. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal1_high_kept"
+  },
+  {
+   "address": "0xFFFF249E",
+   "kind": "ram",
+   "name": "pedal1_low_kept",
+   "comment": "First pedal signal too low. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal1_low_kept"
+  },
+  {
+   "address": "0xFFFF24A0",
+   "kind": "ram",
+   "name": "pedal2_high_kept",
+   "comment": "Second pedal signal too high. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal2_high_kept"
+  },
+  {
+   "address": "0xFFFF24A2",
+   "kind": "ram",
+   "name": "pedal2_low_kept",
+   "comment": "Second pedal signal too low. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "pedal2_low_kept"
+  },
+  {
+   "address": "0xFFFF9550",
+   "kind": "ram",
+   "name": "maf_high_passes",
+   "comment": "Passes at 4.952 V or more. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "maf_high_passes"
+  },
+  {
+   "address": "0xFFFF9551",
+   "kind": "ram",
+   "name": "maf_low_passes",
+   "comment": "Passes under 0.220 V. (item 313)",
+   "trace": "disassembly/analysis/kept_test_counters_trace.txt",
+   "item": 313,
+   "cluster": "kept_test_counters",
+   "decoded_name": "maf_low_passes"
   }
  ]
 }
