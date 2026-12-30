@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 15:39",
+ "generated": "2026-12-30 15:40",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 352
+  "disassembly_corpus_files": 353
  },
  "taxonomy": [
   {
@@ -52125,7 +52125,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "15 file(s): disassembly/analysis/avcs_raw.txt, disassembly/analysis/background_jobs_trace.txt, disassembly/analysis/disasm_3162C_annotated.txt ..."
+     "detail": "16 file(s): disassembly/analysis/avcs_raw.txt, disassembly/analysis/background_jobs_trace.txt, disassembly/analysis/boot_loader_commands_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -104057,7 +104057,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/kline_frames_trace.txt, disassembly/analysis/merpmod_sd_port_analysis.txt, disassembly/analysis/poweron_state_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/boot_loader_commands_trace.txt, disassembly/analysis/kline_frames_trace.txt, disassembly/analysis/merpmod_sd_port_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -104071,6 +104071,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int32 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/boot_loader_commands_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -104101,6 +104105,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int32 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/boot_loader_commands_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -104117,7 +104125,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/boot_loader_commands_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

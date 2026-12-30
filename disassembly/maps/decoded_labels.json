@@ -52527,6 +52527,186 @@
    "item": 377,
    "cluster": "boot_decision",
    "decoded_name": "boot_outer_watchdog_on"
+  },
+  {
+   "address": "0x000924",
+   "kind": "function",
+   "name": "boot_loader_loop",
+   "comment": "The boot block's own loader: takes one message, serves it, services the watchdog; no way out but A0 or FF. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_loop"
+  },
+  {
+   "address": "0x000A34",
+   "kind": "function",
+   "name": "boot_loader_set_address",
+   "comment": "Command 98: address for the next store, sum or jump. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_set_address"
+  },
+  {
+   "address": "0x000A7A",
+   "kind": "function",
+   "name": "boot_loader_store",
+   "comment": "Command A8: up to six bytes to the running address. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_store"
+  },
+  {
+   "address": "0x000B1C",
+   "kind": "function",
+   "name": "boot_loader_ram_copy",
+   "comment": "Byte copy; refuses (1) a target outside RAM 0xFFFF0000..0xFFFFBFFF. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_ram_copy"
+  },
+  {
+   "address": "0x0000B4",
+   "kind": "function",
+   "name": "boot_loader_jump",
+   "comment": "Command A0: starts the program at the set address. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_jump"
+  },
+  {
+   "address": "0x0000C2",
+   "kind": "function",
+   "name": "boot_loader_sum",
+   "comment": "Command B0: 8-bit sum from the set address to the given one. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_sum"
+  },
+  {
+   "address": "0x000152",
+   "kind": "function",
+   "name": "boot_byte_sum",
+   "comment": "8-bit sum of a byte range, watchdog served. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_byte_sum"
+  },
+  {
+   "address": "0x00009C",
+   "kind": "function",
+   "name": "boot_loader_id_90",
+   "comment": "Command 90: six fixed bytes at 0x000FF8. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_id_90"
+  },
+  {
+   "address": "0x0000F8",
+   "kind": "function",
+   "name": "boot_loader_id_C0",
+   "comment": "Command C0: six fixed bytes at 0x000FE4. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_id_C0"
+  },
+  {
+   "address": "0x000110",
+   "kind": "function",
+   "name": "boot_loader_hang",
+   "comment": "First byte FF, command C8: interrupts off, endless loop, so the outer watchdog restarts the chip (inferred). (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_hang"
+  },
+  {
+   "address": "0x00012C",
+   "kind": "function",
+   "name": "boot_be32_read",
+   "comment": "Four bytes to a long. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_be32_read"
+  },
+  {
+   "address": "0x000058",
+   "kind": "function",
+   "name": "boot_clock_word",
+   "comment": "Clock control register word. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_clock_word"
+  },
+  {
+   "address": "0x0003C4",
+   "kind": "function",
+   "name": "boot_can_send",
+   "comment": "Reply over CAN: device byte, command + length, data. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_can_send"
+  },
+  {
+   "address": "0x0005F8",
+   "kind": "function",
+   "name": "boot_ram_reply",
+   "comment": "The same into RAM bytes 0xFFFFBFF0.. . (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_ram_reply"
+  },
+  {
+   "address": "0xFFFFBFA0",
+   "kind": "ram",
+   "name": "boot_loader_address",
+   "comment": "u32: address of commands 98 / A0 / B0. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_address"
+  },
+  {
+   "address": "0xFFFFBFBC",
+   "kind": "ram",
+   "name": "boot_loader_store_running",
+   "comment": "1 = the next A8 goes on where the last one ended. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_store_running"
+  },
+  {
+   "address": "0xFFFFBFC0",
+   "kind": "ram",
+   "name": "boot_loader_store_address",
+   "comment": "u32: running store address. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_store_address"
+  },
+  {
+   "address": "0xFFFFBFA4",
+   "kind": "ram",
+   "name": "boot_loader_jump_message",
+   "comment": "u32: where the A0 message lies, for the started program. (item 378)",
+   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
+   "item": 378,
+   "cluster": "boot_loader_commands",
+   "decoded_name": "boot_loader_jump_message"
   }
  ]
 }

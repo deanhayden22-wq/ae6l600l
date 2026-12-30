@@ -11384,3 +11384,16 @@ Trace: `disassembly/analysis/boot_decision_trace.txt`. Emulation: `scripts/trace
 * **So the first 8 KB are the part to leave alone.** No tune revision here changes them.
 
 Named 15 functions and 1 cell (cluster `boot_decision`). Not tried on an ECU. Not established: whether the flash tool in use speaks this loader and in which order it erases.
+
+---
+
+## 378. The boot block can only load a small program into RAM over CAN and start it; it cannot erase or write the ROM itself — **ANSWERS plan row 187; BUILDS ON item 377; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/boot_loader_commands_trace.txt`. Emulation: `scripts/trace/emu_boot_loader_commands.py` (6 checks, all PASS). The same 4 KB in stock, 20.19c and 20.19e.
+
+* **Commands:** set an address, store up to six bytes, sum a range, start at the address, three fixed identity answers.
+* **Stores reach RAM only** (`0xFFFF0000`..`0xFFFFBFFF`). ROM and chip registers are refused.
+* **The erasing and writing code comes from the flash tool.** A search of all known code found nothing that addresses the chip's flash control registers. So what gets erased, in which order, and whether it is checked afterwards is up to the tool.
+* **A wrong or unknown message** gets no answer; the loader keeps waiting.
+
+Named 14 functions and 4 cells (cluster `boot_loader_commands`). Not established: bit rate and message ids.
