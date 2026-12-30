@@ -52927,6 +52927,136 @@
    "item": 379,
    "cluster": "flash_stage_two",
    "decoded_name": "boot2_commands_open"
+  },
+  {
+   "address": "0x099B3C",
+   "kind": "function",
+   "name": "obd_service_10_session",
+   "comment": "Session change 03, 02, 43, 42 with its conditions; 02 and 42 hand over to the flash loader (0x001296). (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_service_10_session"
+  },
+  {
+   "address": "0x09A190",
+   "kind": "function",
+   "name": "obd_service_31_refused",
+   "comment": "Checks the format, then always answers \"conditions not right\" (22). (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_service_31_refused"
+  },
+  {
+   "address": "0x09A200",
+   "kind": "function",
+   "name": "obd_service_34_refused",
+   "comment": "The same: no download into the running program. (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_service_34_refused"
+  },
+  {
+   "address": "0x09A254",
+   "kind": "function",
+   "name": "obd_service_35_refused",
+   "comment": "The same: no upload. (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_service_35_refused"
+  },
+  {
+   "address": "0x09A2A8",
+   "kind": "function",
+   "name": "obd_service_37_refused",
+   "comment": "The same. (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_service_37_refused"
+  },
+  {
+   "address": "0x09A2E4",
+   "kind": "function",
+   "name": "obd_service_85",
+   "comment": "Stops the storing of codes; only in session 02 or 03. Sets [B01C]. (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_service_85"
+  },
+  {
+   "address": "0x09A004",
+   "kind": "function",
+   "name": "obd_service_28",
+   "comment": "Stops normal bus messages; only in session 03 or 43 after three timer steps. (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_service_28"
+  },
+  {
+   "address": "0x09A106",
+   "kind": "function",
+   "name": "obd_bus_silence_byte",
+   "comment": "[B01B] := 1 once more than 25 passes have gone by since service 28 was accepted; not when no other unit was heard. (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_bus_silence_byte"
+  },
+  {
+   "address": "0x00C77C",
+   "kind": "function",
+   "name": "chip_outputs_off_for_flash",
+   "comment": "External chip registers 20, 23, 24 to a rest value before the hand-over. (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "chip_outputs_off_for_flash"
+  },
+  {
+   "address": "0xFFFFB018",
+   "kind": "ram",
+   "name": "obd_session",
+   "comment": "1 normal, 2 / 3 / 0x42 / 0x43 as asked for by service 0x10. (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_session"
+  },
+  {
+   "address": "0xFFFFB019",
+   "kind": "ram",
+   "name": "obd_access_passed",
+   "comment": "1 = the access step was passed. (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_access_passed"
+  },
+  {
+   "address": "0xFFFFB01B",
+   "kind": "ram",
+   "name": "obd_bus_silence",
+   "comment": "1 = normal bus messages are held back. (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_bus_silence"
+  },
+  {
+   "address": "0xFFFFB01C",
+   "kind": "ram",
+   "name": "obd_codes_held",
+   "comment": "1 = service 0x85 stopped the storing of codes. (item 380)",
+   "trace": "disassembly/analysis/flash_request_services_trace.txt",
+   "item": 380,
+   "cluster": "flash_request_services",
+   "decoded_name": "obd_codes_held"
   }
  ]
 }

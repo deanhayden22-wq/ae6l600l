@@ -11410,3 +11410,17 @@ Trace: `disassembly/analysis/flash_stage_two_trace.txt`. Emulation: `scripts/tra
 * **For log reviews:** expect AFL and IAM to be fresh after a flash, not carried over, unless a log shows otherwise.
 
 Named 16 functions and 7 cells (cluster `flash_stage_two`). Row 190 looks at what the main program does after a ROM change.
+
+---
+
+## 380. The running ECU refuses a flash request at 14.0 V or more, under 10 V, from 100 rpm or while rolling — **ANSWERS plan row 189; BUILDS ON items 377 to 379; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/flash_request_services_trace.txt`. Emulation: `scripts/trace/emu_flash_request_services.py` (8 checks, all PASS), first check on stock, 20.19c and 20.19e.
+
+* **Conditions:** battery 10.0 V to just under 14.0 V, under 100 rpm, under 1 km/h, coolant between -40 and 215 °C.
+* **A battery charger can be too strong.** One that holds the battery at 14.0 V or more makes the ECU answer "conditions not right".
+* **Reading and writing services (31, 34, 35, 37) are always refused** by the running program. Loading happens in the boot code only.
+* **An ECU alone on a bench** has a second way in that asks for the voltage only.
+* **Which way the flash tool takes is not in the ROM.** The power-up message of item 377 has none of these conditions.
+
+The access step itself is left unread on purpose. Named 9 functions and 4 cells (cluster `flash_request_services`).
