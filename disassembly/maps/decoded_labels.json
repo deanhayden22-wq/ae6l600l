@@ -36037,6 +36037,226 @@
    "item": 309,
    "cluster": "idle_pressure_regulator",
    "decoded_name": "idle_steady_passes"
+  },
+  {
+   "address": "0x056B02",
+   "kind": "function",
+   "name": "pedal_fault_plate_target",
+   "comment": "[8CF0]: plate target used with a pedal fault: idle opening for 0.5 s at level 3, then the spring rest position. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "pedal_fault_plate_target"
+  },
+  {
+   "address": "0x056AEC",
+   "kind": "function",
+   "name": "pedal_fault_plate_target_start",
+   "comment": "[8CF0] := spring rest position at start-up. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "pedal_fault_plate_target_start"
+  },
+  {
+   "address": "0x056A16",
+   "kind": "function",
+   "name": "pedal_fault_plate_wanted",
+   "comment": "1 while the pedal fault action [973D] is on. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "pedal_fault_plate_wanted"
+  },
+  {
+   "address": "0x029B20",
+   "kind": "function",
+   "name": "pedal_fault_action_code",
+   "comment": "2 when [973D] is set, else 0. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "pedal_fault_action_code"
+  },
+  {
+   "address": "0x056502",
+   "kind": "function",
+   "name": "throttle_tests_allowed",
+   "comment": "[8CAA] [8CAB] [8CAC] from battery, ignition, motor drive and fault [AF3D]. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "throttle_tests_allowed"
+  },
+  {
+   "address": "0x055E5E",
+   "kind": "function",
+   "name": "throttle_rundown_slow_enough",
+   "comment": "[8C8E]: under 550 rpm for 0.19 to 0.44 s during key-off. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "throttle_rundown_slow_enough"
+  },
+  {
+   "address": "0x056762",
+   "kind": "function",
+   "name": "throttle_rundown_motor_pushing",
+   "comment": "[8CAF]: duty 95 % or more for 5 passes during key-off. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "throttle_rundown_motor_pushing"
+  },
+  {
+   "address": "0x055F18",
+   "kind": "function",
+   "name": "throttle_motor_supply_off_at_start",
+   "comment": "Clears [8CA8] and output bit 0x0200 of 0xFFFFF75E. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "throttle_motor_supply_off_at_start"
+  },
+  {
+   "address": "0x055000",
+   "kind": "function",
+   "name": "idle_average_kept_bad",
+   "comment": "1 when a kept value at [345C]..[3470] is damaged. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "idle_average_kept_bad"
+  },
+  {
+   "address": "0x0541CE",
+   "kind": "function",
+   "name": "idle_drift_kept_bad",
+   "comment": "1 when a kept value at [3444]..[3454] is damaged. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "idle_drift_kept_bad"
+  },
+  {
+   "address": "0x052EE8",
+   "kind": "function",
+   "name": "idle_cells_kept_bad",
+   "comment": "1 when a learned idle air cell [3428]..[3438] is damaged. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "idle_cells_kept_bad"
+  },
+  {
+   "address": "0x054194",
+   "kind": "function",
+   "name": "idle_drift_kept_defaults",
+   "comment": "Zero defaults for [3444]..[3454]. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "idle_drift_kept_defaults"
+  },
+  {
+   "address": "0x052E62",
+   "kind": "function",
+   "name": "idle_learn_start",
+   "comment": "Start-up copies of the load switches for idle air learning. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "idle_learn_start"
+  },
+  {
+   "address": "0x054228",
+   "kind": "function",
+   "name": "idle_drift_start",
+   "comment": "Start-up copies of the load switches for idle air drift. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "idle_drift_start"
+  },
+  {
+   "address": "0x054822",
+   "kind": "function",
+   "name": "anti_stall_start",
+   "comment": "Start-up values for the anti-stall step. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "anti_stall_start"
+  },
+  {
+   "address": "0xFFFF8CA5",
+   "kind": "ram",
+   "name": "plate_from_pedal_fault",
+   "comment": "1: motor target is [8CF0] (pedal fault). (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "plate_from_pedal_fault"
+  },
+  {
+   "address": "0xFFFF8CF0",
+   "kind": "ram",
+   "name": "pedal_fault_plate",
+   "comment": "Plate target with a pedal fault. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "pedal_fault_plate"
+  },
+  {
+   "address": "0xFFFF8CAA",
+   "kind": "ram",
+   "name": "throttle_test_allowed_a",
+   "comment": "See 0x056502. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "throttle_test_allowed_a"
+  },
+  {
+   "address": "0xFFFF8CAB",
+   "kind": "ram",
+   "name": "throttle_test_allowed_b",
+   "comment": "See 0x056502. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "throttle_test_allowed_b"
+  },
+  {
+   "address": "0xFFFF8CAC",
+   "kind": "ram",
+   "name": "throttle_test_allowed_c",
+   "comment": "See 0x056502. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "throttle_test_allowed_c"
+  },
+  {
+   "address": "0xFFFF8C8E",
+   "kind": "ram",
+   "name": "rundown_slow_enough",
+   "comment": "See 0x055E5E. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "rundown_slow_enough"
+  },
+  {
+   "address": "0xFFFF8CAF",
+   "kind": "ram",
+   "name": "rundown_motor_pushing",
+   "comment": "See 0x056762. (item 310)",
+   "trace": "disassembly/analysis/throttle_idle_leftovers_trace.txt",
+   "item": 310,
+   "cluster": "throttle_idle_leftovers",
+   "decoded_name": "rundown_motor_pushing"
   }
  ]
 }

@@ -306,6 +306,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00029A18L, "diag_check_P0222");
         n += drop(0x00029A30L, "diag_check_P0223");
         n += drop(0x00029A40L, "diag_check_P0230");
+        n += drop(0x00029B20L, "diag_check_P0606");
         n += drop(0x0002B1DCL, "call_02ACD4_then_02B0D0");
         n += drop(0x0002B220L, "diag_ws_check_A179");
         n += drop(0x0002C078L, "eeprom_persistence_state_machine");
@@ -464,14 +465,17 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00051B06L, "etb_rpm_correction");
         n += drop(0x00052644L, "etb_pedal_interpret");
         n += drop(0x00052BCEL, "etb_torque_map");
+        n += drop(0x00052E62L, "etb_pedal_process");
         n += drop(0x00052F80L, "etb_ect_throttle_trim");
         n += drop(0x00053C2CL, "maxf_8AE8_8AEC_to_8AE4");
         n += drop(0x00053C44L, "air_term_8AE8_start");
         n += drop(0x00053C7EL, "air_term_8AE8_decay");
         n += drop(0x00053ED8L, "etb_thermal_protection");
+        n += drop(0x00054228L, "etb_clutch_process");
         n += drop(0x00054260L, "etb_altitude_temp_comp");
         n += drop(0x0005456EL, "etb_clutch_intervention");
         n += drop(0x00054640L, "etb_env_compensation");
+        n += drop(0x00054822L, "etb_boost_limit");
         n += drop(0x00054852L, "task51_boost_wg_calc");
         n += drop(0x000549D4L, "boost_ign_switch_filter");
         n += drop(0x000549FAL, "task52_boost_feedback");
@@ -866,7 +870,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 802 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 806 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

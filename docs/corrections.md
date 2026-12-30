@@ -10461,3 +10461,15 @@ Trace: `disassembly/analysis/idle_pressure_regulator_trace.txt`. Emulation: `scr
 * **"Steady at idle" clock** `[89E8]`: the allowed error shrinks from 400 to 40 rpm in about 4 s.
 
 Named 5 functions and 7 cells (cluster `idle_pressure_regulator`). To judge a change, log f32 `0xFFFF89C8`, `0xFFFF6634`, `0xFFFF89B8` and `0xFFFF61FC` while coasting to a stop.
+
+---
+
+## 310. With a serious pedal-sensor fault the throttle plate goes to its spring position; the other idle and throttle leftovers do not move it — **ANSWERS plan row 115; COMPLETES items 130 and 228; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/throttle_idle_leftovers_trace.txt`. Emulation: `scripts/trace/emu_throttle_idle_leftovers.py` (9 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Pedal fault level 2 or 3** (`[972A]`, item 228): `0x056B02` gives the plate target `[8CF0]` and byte `[8CA5]` puts it in charge. Level 2 goes straight to the spring's rest position `[2150]`. Level 3 waits at the idle opening for about 0.5 s, then opens slowly (about 1.1 per second) to the same place.
+* This closes the open point of the throttle servo item for `[8CA5]`; `[8CA2]` and `[8CA3]` were item 255.
+* **The others** allow tests (`0x056502`), time the key-off run-down (`0x055E5E`, `0x056762`), check kept idle values, or set start-up values. None moves the plate while driving.
+
+Named 15 functions and 7 cells (cluster `throttle_idle_leftovers`). No lever. Nothing here needs a log.
