@@ -9233,3 +9233,24 @@ Named 3 functions and 3 cells (cluster `tipin_timing_pull`).
 
 Not established: whether it can be felt; `[805C]` was not logged, so the match in time and size is the evidence. **Log to settle: f32
 `0xFFFF805C` with the pedal and rpm.** Two of the 64 drops the replay missed were read; both were gentle presses at the edge of the trigger.
+
+---
+
+## 225. At warm idle each cylinder gets its own timing and fuel trim, learned from how much it slows the engine — **ANSWERS plan row 30 and half of row 32; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/idle_cylinder_balance_trace.txt`; `scripts/trace/emu_idle_cylinder_balance.py` (9 checks PASS). Same in stock, 20.19c
+and 20.19e; no definition.
+
+* **Measurement** (`0x023458`): each cylinder's crank-speed loss over its own firing, average and scatter of ten.
+* **Timing** (`0x042B90`): up to 3.5 degrees, more advance for a weak cylinder. Active at idle under 850 rpm, coolant from 75. Kept over a
+  restart in `[320C + 8j]`, used only under 1000 rpm and load 0.5.
+* **Fuel** (`0x0389C4`, `0x038BD2`): the roughest cylinder gets richer and the steadiest leaner, 0.1 % per ten firings, up to 3 %. Active under
+  900 rpm, coolant from 70. Kept in `[31BC + 8j]`. So besides AFL there is one more learned fuel value, for idle only.
+* **It runs on this car:** in the 20.19c/e logs warm idle is about 804 rpm, and 94 % of its rows are under 850. A warm idle target of 850 or
+  more would switch the timing half off.
+* `0x04322A` only resets the dead timing term `[80C4]`.
+
+Named 8 functions and 4 cells (cluster `idle_cylinder_balance`).
+
+**Log to settle how even the cylinders are** (warm idle, f32): timing trims `0xFFFF320C`, `3214`, `321C`, `3224`; fuel trims `0xFFFF31BC`, `31C4`,
+`31CC`, `31D4`. A trim at its limit points to a weak or rough cylinder. Not established: which slot is which cylinder.

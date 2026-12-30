@@ -326,6 +326,8 @@ its status. Two worth carrying in your head:
   3200 rpm) and above CLEAR(rpm) exits (0 from 3600), MAF 45/50 g/s, 3.0 s re-entry lockout, 1.0 s ramp of `[90A8]` (0 = Cruise).
   The maps start on Cruise at every power-on. `[85E4]` is logged RQTQ (item 219): at 3000 rpm cruise ends at 10.9 % pedal, and in
   the logs the Cruise maps run 10-15 % of the time at 70-80 mph and never above 80. The big table pairs are identical in 20.19c/e.
+- **Idle cylinder balance** (item 225): under 850 rpm warm, each cylinder learns its own timing trim (up to 3.5 degrees, `[320C + 8j]`) and,
+  under 900, fuel trim (up to 3 %, `[31BC + 8j]`). Logging those eight cells at idle is a free cylinder health check.
 - **Tip-in timing pull** (item 224): for 0.7 s after the pedal leaves closed, each quick rpm rise takes 12 to 30 degrees out (`[805C]`, by gear).
   Stock, no definition. In logs: a one-to-three-row timing drop with FBKC 0. It is not knock.
 - **A parked rev limit by time** (item 223): stopped, pedal down, warm, all injectors are cut after 30 s at 5600 rpm, 70 s at 4000 or 300 s

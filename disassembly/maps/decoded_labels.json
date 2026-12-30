@@ -26687,6 +26687,126 @@
    "item": 224,
    "cluster": "tipin_timing_pull",
    "decoded_name": "plate_airflow_step"
+  },
+  {
+   "address": "0x023458",
+   "kind": "function",
+   "name": "cyl_speed_loss_average",
+   "comment": "Per cylinder: average [6764+4j] and scatter [6774+4j] of its speed loss over ten firings. (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "cyl_speed_loss_average"
+  },
+  {
+   "address": "0x0239F2",
+   "kind": "function",
+   "name": "cyl_speed_loss_none",
+   "comment": "Averages := 4000, scatters := 8000, counts := 0 while neither idle balance gate is open. (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "cyl_speed_loss_none"
+  },
+  {
+   "address": "0x042A78",
+   "kind": "function",
+   "name": "idle_balance_timing_gate",
+   "comment": "Bit 5 of [8098]: idle control on, rpm < 850, within 300 of target, coolant >= 75, for 5 s. (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "idle_balance_timing_gate"
+  },
+  {
+   "address": "0x042B90",
+   "kind": "function",
+   "name": "idle_balance_timing_trims",
+   "comment": "Kept trims [320C+8j] := table(average speed loss), +/-3.5 deg; x 0.75 once when the gate closes. (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "idle_balance_timing_trims"
+  },
+  {
+   "address": "0x038940",
+   "kind": "function",
+   "name": "idle_balance_fuel_gate_7B62",
+   "comment": "[7B62]: idle control on, rpm < 900, within 100 of target, coolant >= 70, load < 0.5. (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "idle_balance_fuel_gate_7B62"
+  },
+  {
+   "address": "0x0389C4",
+   "kind": "function",
+   "name": "idle_balance_fuel_pick",
+   "comment": "Finds the roughest [7B61] and steadiest [7B60] cylinder and the step [7B54] (0.001). (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "idle_balance_fuel_pick"
+  },
+  {
+   "address": "0x038BD2",
+   "kind": "function",
+   "name": "idle_balance_fuel_trims",
+   "comment": "Kept trims [31BC+8j]: roughest +0.001, steadiest -0.001, limits +/-0.03. (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "idle_balance_fuel_trims"
+  },
+  {
+   "address": "0x04322A",
+   "kind": "function",
+   "name": "timing_80C4_request_reset",
+   "comment": "Clears [80C9] [80CA] of the dead timing term [80C4]. (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "timing_80C4_request_reset"
+  },
+  {
+   "address": "0xFFFF6764",
+   "kind": "ram",
+   "name": "cyl_speed_loss_avg",
+   "comment": "f32[4]: average crank-speed loss of each cylinder over ten firings; 4000 = none. (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "cyl_speed_loss_avg"
+  },
+  {
+   "address": "0xFFFF6774",
+   "kind": "ram",
+   "name": "cyl_speed_loss_scatter",
+   "comment": "f32[4]: sum of distances from that average; 8000 = none. (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "cyl_speed_loss_scatter"
+  },
+  {
+   "address": "0xFFFF320C",
+   "kind": "ram",
+   "name": "idle_balance_timing_kept",
+   "comment": "Four kept records, 8 bytes apart: idle timing trim per cylinder, degrees. (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "idle_balance_timing_kept"
+  },
+  {
+   "address": "0xFFFF31BC",
+   "kind": "ram",
+   "name": "idle_balance_fuel_kept",
+   "comment": "Four kept records, 8 bytes apart: idle fuel trim per cylinder. (item 225)",
+   "trace": "disassembly/analysis/idle_cylinder_balance_trace.txt",
+   "item": 225,
+   "cluster": "idle_cylinder_balance",
+   "decoded_name": "idle_balance_fuel_kept"
   }
  ]
 }
