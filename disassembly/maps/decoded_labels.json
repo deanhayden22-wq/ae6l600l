@@ -31867,6 +31867,106 @@
    "item": 284,
    "cluster": "after_start_idle_air",
    "decoded_name": "idle_air_subtract_parts"
+  },
+  {
+   "address": "0x0602DC",
+   "kind": "function",
+   "name": "rev_output_crank_step",
+   "comment": "[9088] = last half turn in us; then rpm, smoothing and hand-over of the rev counter signal. (item 285)",
+   "trace": "disassembly/analysis/rev_counter_output_trace.txt",
+   "item": 285,
+   "cluster": "rev_counter_output",
+   "decoded_name": "rev_output_crank_step"
+  },
+  {
+   "address": "0x060308",
+   "kind": "function",
+   "name": "rev_output_reset",
+   "comment": "Engine stopped: [9080] = 1, [9084] = 0. (item 285)",
+   "trace": "disassembly/analysis/rev_counter_output_trace.txt",
+   "item": 285,
+   "cluster": "rev_counter_output",
+   "decoded_name": "rev_output_reset"
+  },
+  {
+   "address": "0x06032A",
+   "kind": "function",
+   "name": "rev_output_switch_timer",
+   "comment": "[9090] = passes since byte [65C0] changed. (item 285)",
+   "trace": "disassembly/analysis/rev_counter_output_trace.txt",
+   "item": 285,
+   "cluster": "rev_counter_output",
+   "decoded_name": "rev_output_switch_timer"
+  },
+  {
+   "address": "0x06035A",
+   "kind": "function",
+   "name": "rev_output_rpm",
+   "comment": "[9084] = 30e6 / output period in us. (item 285)",
+   "trace": "disassembly/analysis/rev_counter_output_trace.txt",
+   "item": 285,
+   "cluster": "rev_counter_output",
+   "decoded_name": "rev_output_rpm"
+  },
+  {
+   "address": "0x060392",
+   "kind": "function",
+   "name": "rev_output_smoothing_pick",
+   "comment": "[9080] = share of each new value: 1 normally, 0.005 rolling below idle target with the pedal up, 0.125 standing below 1000 rpm. (item 285)",
+   "trace": "disassembly/analysis/rev_counter_output_trace.txt",
+   "item": 285,
+   "cluster": "rev_counter_output",
+   "decoded_name": "rev_output_smoothing_pick"
+  },
+  {
+   "address": "0x06048E",
+   "kind": "function",
+   "name": "rev_output_hand_over",
+   "comment": "Hands [9080] and [908C] to 0x00D118. (item 285)",
+   "trace": "disassembly/analysis/rev_counter_output_trace.txt",
+   "item": 285,
+   "cluster": "rev_counter_output",
+   "decoded_name": "rev_output_hand_over"
+  },
+  {
+   "address": "0x00D118",
+   "kind": "function",
+   "name": "rev_output_store_pair",
+   "comment": "[4498] = smoothing, [449C] = half-turn time. (item 285)",
+   "trace": "disassembly/analysis/rev_counter_output_trace.txt",
+   "item": 285,
+   "cluster": "rev_counter_output",
+   "decoded_name": "rev_output_store_pair"
+  },
+  {
+   "address": "0x00D3DC",
+   "kind": "function",
+   "name": "rev_output_period",
+   "comment": "[4494] = smoothed half-turn time / 4 us = period of the square wave. (item 285)",
+   "trace": "disassembly/analysis/rev_counter_output_trace.txt",
+   "item": 285,
+   "cluster": "rev_counter_output",
+   "decoded_name": "rev_output_period"
+  },
+  {
+   "address": "0xFFFF4494",
+   "kind": "ram",
+   "name": "rev_output_period_4us",
+   "comment": "u16: period of the rev counter signal in 4 us steps. (item 285) (item 285)",
+   "trace": "disassembly/analysis/rev_counter_output_trace.txt",
+   "item": 285,
+   "cluster": "rev_counter_output",
+   "decoded_name": "rev_output_period_4us"
+  },
+  {
+   "address": "0xFFFF9080",
+   "kind": "ram",
+   "name": "rev_output_smoothing",
+   "comment": "f32: share of each new value, 1 = no smoothing. (item 285) (item 285)",
+   "trace": "disassembly/analysis/rev_counter_output_trace.txt",
+   "item": 285,
+   "cluster": "rev_counter_output",
+   "decoded_name": "rev_output_smoothing"
   }
  ]
 }

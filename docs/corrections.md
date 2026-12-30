@@ -10094,3 +10094,16 @@ Named 5 functions (cluster `kline_frames`). Not established: how fast it is agai
 * None of these functions changes the idle speed target `[895C]`.
 
 Named 7 functions (cluster `after_start_idle_air`). Nothing here needs a log.
+
+---
+
+## 285. `0x060392` is not a timing check: it smooths the rev counter signal, which can hide an rpm dip while rolling to a stop — **ANSWERS plan row 90; RETRACTS the "diag_monitor" / "diag_readiness" labels of this group; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/rev_counter_output_trace.txt`; `scripts/trace/emu_rev_counter_output.py` (4 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* The ECU puts out a square wave with one pulse per half turn (a rev counter signal, inferred). Normally it follows engine speed without smoothing.
+* Rolling with the pedal up and rpm below the idle target, it moves only 0.5 % per crank step: a dip from 1000 to 700 rpm shows as 855.
+* Logged engine speed `[6624]` does not go through this. Trust the log, not the needle, for dips when coasting to a stop.
+* No fuel, timing or air value is written.
+
+Named 8 functions and 2 cells (cluster `rev_counter_output`). Not established: the pin, and whether the gauge uses it or CAN. Nothing here needs a log.

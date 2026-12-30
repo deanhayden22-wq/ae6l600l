@@ -240,6 +240,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0000C33EL, "map_sensor_calibration");
         n += drop(0x0000CA72L, "timer_reload");
         n += drop(0x0000CBACL, "maf_timer_prescaler");
+        n += drop(0x0000D118L, "atomic_store_float_pair");
+        n += drop(0x0000D3DCL, "injection_atu_write_B");
         n += drop(0x0000DF14L, "rtos_task10_sensors");
         n += drop(0x0000E4BAL, "rtos_task6_fuel_subB");
         n += drop(0x0000E508L, "jmp_to_048732");
@@ -466,6 +468,13 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0005E798L, "diag_monitor_pack_write_36BC");
         n += drop(0x0005E872L, "put_8F22");
         n += drop(0x0005EB32L, "test_8F22_m20");
+        n += drop(0x000602DCL, "task53_diag_monitor");
+        n += drop(0x0006035AL, "diag_readiness_path_a");
+        n += drop(0x0006035AL, "task53_readiness_path_A");
+        n += drop(0x00060392L, "diag_readiness_path_b");
+        n += drop(0x00060392L, "task53_readiness_path_B");
+        n += drop(0x0006048EL, "diag_readiness_output_filter");
+        n += drop(0x0006048EL, "task53_readiness_compare");
         n += drop(0x00066626L, "evap_ect_threshold_lookup");
         n += drop(0x0006E224L, "setpair_24E4_0");
         n += drop(0x00071AFAL, "sensor_conditional_calc");
@@ -776,6 +785,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8F24L, "cl_global_enable");
         n += drop(0xFFFF8F24L, "cl_readiness_B_input");
         n += drop(0xFFFF8F24L, "status90_debounced_flag");
+        n += drop(0xFFFF9080L, "diag_readiness_workspace");
         n += drop(0xFFFF9094L, "sched_task_GBR");
         n += drop(0xFFFF90A8L, "timing_dispatch_state");
         n += drop(0xFFFF90B0L, "gbr_sched_90B0");
@@ -811,7 +821,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 747 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 757 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
