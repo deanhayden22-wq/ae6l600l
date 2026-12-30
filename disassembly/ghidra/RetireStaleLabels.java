@@ -590,6 +590,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0007BF3CL, "egr_sub_a_maturation");
         n += drop(0x0007C242L, "egr_sub_b_completion");
         n += drop(0x0007C280L, "egr_output_handler");
+        n += drop(0x0007D554L, "o2_diag_init");
+        n += drop(0x0007D620L, "o2_catalyst_diag_coordinator");
+        n += drop(0x0007E014L, "o2_eeprom_adapt_store");
         n += drop(0x00082A9CL, "percyl_pack_workspace_A");
         n += drop(0x00082B40L, "call_0833A4_then_08340C");
         n += drop(0x000839F8L, "percyl_pack_workspace_B");
@@ -973,6 +976,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFA176L, "diag_maturation_counter");
         n += drop(0xFFFFA17DL, "egr_completion_flag");
         n += drop(0xFFFFA198L, "rpm_snapshot_A198");
+        n += drop(0xFFFFA290L, "diag_monitor_state");
         n += drop(0xFFFFA2A0L, "diag_state_D_start");
         n += drop(0xFFFFA350L, "gbr_diag_A350");
         n += drop(0xFFFFA3D8L, "gbr_diag_A3D8");
@@ -986,7 +990,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 922 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 926 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

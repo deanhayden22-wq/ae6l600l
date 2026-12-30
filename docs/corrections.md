@@ -10913,3 +10913,19 @@ Trace: `disassembly/analysis/misfire_clearing_trace.txt`. Emulation: `scripts/tr
 * **First-time code:** forgotten after a pass, or after 80 drives without a failure (the removal is read, not run).
 
 Named 22 functions and 16 cells (cluster `misfire_clearing`). No lever.
+
+---
+
+## 343. The unknown check at `0x07D554` is the entry gate of P219A (one cylinder richer or leaner than the others): it only tests in steady warm closed-loop cruising — **ANSWERS plan row 149; COMPLETES item 136; CORRECTS three labels; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/cylinder_mixture_gate_trace.txt`. Emulation: `scripts/trace/emu_cylinder_mixture_gate.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Labels corrected:** `0x07D554`, `0x07D620` and `0x07E014` were named as oxygen sensor / catalyst code. They serve P219A.
+* **When it tests:** 120 s after start, closed loop, no enrichment, no recent fuel cut, coolant above 70 °C, intake air below 70 °C, steady load and throttle, load above 0.22 to 0.25 g/rev, injector pulses above the minimum, and one second after any A/C, fan or steering switch change.
+* **Meaning for the car:** it never runs in open loop or at full throttle, so a lean cylinder at high boost will not set this code.
+* **Kept with the code:** rpm f32 `0xFFFF2E08`, load % f32 `0xFFFF2E10`, coolant f32 `0xFFFF2E18`.
+* **No effect on the engine** in the functions read here.
+
+Not traced: `[A56A]` (`0x08578C`) and `[ACE6]` (`0x094542`), written by the vapour and tank code.
+
+Named 8 functions and 10 cells (cluster `cylinder_mixture_gate`). No lever.

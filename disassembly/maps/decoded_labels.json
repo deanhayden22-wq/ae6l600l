@@ -44627,6 +44627,186 @@
    "item": 342,
    "cluster": "misfire_clearing",
    "decoded_name": "misfire_good_drive_count"
+  },
+  {
+   "address": "0x07D554",
+   "kind": "function",
+   "name": "p219a_reset_stopped",
+   "comment": "Engine stopped: counters and signal history of the cylinder mixture test start over. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_reset_stopped"
+  },
+  {
+   "address": "0x07D620",
+   "kind": "function",
+   "name": "p219a_conditions",
+   "comment": "[A290] := the cylinder mixture test (P219A) may run. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_conditions"
+  },
+  {
+   "address": "0x07E014",
+   "kind": "function",
+   "name": "p219a_snapshot_store",
+   "comment": "Keeps rpm, load % and coolant of a failure in [2E08], [2E10], [2E18]; wipes them when the code is gone. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_snapshot_store"
+  },
+  {
+   "address": "0x07E13C",
+   "kind": "function",
+   "name": "p219a_similar",
+   "comment": "[A295] := now within 375 rpm and 20 % load of the kept point, coolant on the same side of 71 C. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_similar"
+  },
+  {
+   "address": "0x07D4B0",
+   "kind": "function",
+   "name": "p219a_start",
+   "comment": "Start values at key-on. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_start"
+  },
+  {
+   "address": "0x07D4DC",
+   "kind": "function",
+   "name": "p219a_kept_defaults",
+   "comment": "Kept values after memory loss: 0, 0, -40, not passed. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_kept_defaults"
+  },
+  {
+   "address": "0x07D50E",
+   "kind": "function",
+   "name": "p219a_snapshot_task",
+   "comment": "64 ms: runs 0x07E014 with interrupts held. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_snapshot_task"
+  },
+  {
+   "address": "0x07E2AA",
+   "kind": "function",
+   "name": "torque_test_copy_check",
+   "comment": "1 = the kept pair [2E24] is damaged. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "torque_test_copy_check"
+  },
+  {
+   "address": "0xFFFFA290",
+   "kind": "ram",
+   "name": "p219a_may_run",
+   "comment": "u8: 1 = the cylinder mixture test may run. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_may_run"
+  },
+  {
+   "address": "0xFFFFA295",
+   "kind": "ram",
+   "name": "p219a_similar_now",
+   "comment": "u8: 1 = conditions like those of the kept failure. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_similar_now"
+  },
+  {
+   "address": "0xFFFFA296",
+   "kind": "ram",
+   "name": "p219a_purge_passes",
+   "comment": "u16: 32 ms passes with the purge valve open. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_purge_passes"
+  },
+  {
+   "address": "0xFFFFA298",
+   "kind": "ram",
+   "name": "p219a_switch_wait",
+   "comment": "u16: passes left after an A/C, fan or steering switch change (31). (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_switch_wait"
+  },
+  {
+   "address": "0xFFFFA29A",
+   "kind": "ram",
+   "name": "p219a_fan_before",
+   "comment": "u8: fan level one pass ago. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_fan_before"
+  },
+  {
+   "address": "0xFFFFA29B",
+   "kind": "ram",
+   "name": "p219a_ac_before",
+   "comment": "u8: A/C one pass ago. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_ac_before"
+  },
+  {
+   "address": "0xFFFFA29C",
+   "kind": "ram",
+   "name": "p219a_steering_before",
+   "comment": "u8: steering switch one pass ago. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_steering_before"
+  },
+  {
+   "address": "0xFFFF2E08",
+   "kind": "ram",
+   "name": "p219a_kept_rpm",
+   "comment": "kept f32: rpm of the P219A failure. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_kept_rpm"
+  },
+  {
+   "address": "0xFFFF2E10",
+   "kind": "ram",
+   "name": "p219a_kept_load",
+   "comment": "kept f32: load % of the P219A failure. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_kept_load"
+  },
+  {
+   "address": "0xFFFF2E18",
+   "kind": "ram",
+   "name": "p219a_kept_coolant",
+   "comment": "kept f32: coolant of the P219A failure. (item 343)",
+   "trace": "disassembly/analysis/cylinder_mixture_gate_trace.txt",
+   "item": 343,
+   "cluster": "cylinder_mixture_gate",
+   "decoded_name": "p219a_kept_coolant"
   }
  ]
 }
