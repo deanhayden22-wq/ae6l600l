@@ -85,6 +85,9 @@ Source cells were read from the logger's own routines in the 20.19c bytes on 202
 
 ## What to add to the log
 
+**Look in [`ssm-ids.md`](ssm-ids.md) first** (item 400): battery volts, throttle motor duty, fuel pump duty, the second cam, the clutch and the misfire counts
+have a one-byte id, against four bytes for a RAM float.
+
 `logs/logcfg_trace_channels.txt` has these ready to paste. Addresses come from the traces; **none has been confirmed on
 the car yet.** Each channel costs sample rate, so add only the group being worked on,
 and **keep the existing channels**: `explain_channel.py` needs them and `combine_logs.py` needs matching columns in a batch.

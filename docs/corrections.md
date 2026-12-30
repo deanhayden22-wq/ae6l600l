@@ -11681,3 +11681,17 @@ Trace: `disassembly/analysis/program_errors_trace.txt`. Emulation: `scripts/trac
 * **Shutdown:** switching the key back on while the ECU waits for its power to go makes it restart.
 
 Named 32 functions and 1 cell (cluster `program_errors`). No lever. Not established: whether this car's log is empty.
+
+---
+
+## 400. What the 848 standard logger ids send; several replace a four-byte RAM read — **ANSWERS plan row 210; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+List: **`docs/ssm-ids.md`** (cell, step and offset of every usable id). Trace: `disassembly/analysis/ssm_ids_trace.txt`. Emulation, which also writes the list: `scripts/trace/emu_ssm_ids.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Counts:** 113 numbers, 17 switch bytes, 57 that always send the same byte, 158 trouble-code bytes, 503 empty.
+* **Useful, saves log space:** an id costs 1 byte of the request, a RAM float 4 (item 386). `0x01C` battery volts, `0x03B` fuel pump duty, `0x0FA` throttle motor duty, `0x03C` the other intake cam, `0x03E`/`0x03F` cam valve duty, `0x0D0` closed-loop trim, `0x0CE`, `0x0CF`, `0x0D8`, `0x0D9` misfire counts. They are coarser than the float.
+* **Useful for shifts:** id `0x121` has the clutch switch in bit 7 and the brake in bit 3. Id `0x062` has neutral in bit 7 and pedal released in bit 6. Id `0x196` bit 7 is the check-engine lamp.
+* **No id** for engine load `[63F8]`, map speed `[679C]`, requested torque `[8558]`, target boost `[5CA4]` or FBKC `[81F0]`.
+* None of the new ids has been read on the car yet.
+
+Named 53 functions (cluster `ssm_ids`). No lever.

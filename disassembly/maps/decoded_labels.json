@@ -57217,6 +57217,536 @@
    "item": 399,
    "cluster": "program_errors",
    "decoded_name": "shutdown_wait_count_kept"
+  },
+  {
+   "address": "0x05D2C0",
+   "kind": "function",
+   "name": "ssm_id_009",
+   "comment": "Standard logger id 0x009: sends [76D4]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_009"
+  },
+  {
+   "address": "0x05D2DA",
+   "kind": "function",
+   "name": "ssm_id_00A",
+   "comment": "Standard logger id 0x00A: sends [7878]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_00A"
+  },
+  {
+   "address": "0x05D2F2",
+   "kind": "function",
+   "name": "ssm_id_00B",
+   "comment": "Standard logger id 0x00B: always the same byte. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_00B"
+  },
+  {
+   "address": "0x05D3AC",
+   "kind": "function",
+   "name": "ssm_id_013",
+   "comment": "Standard logger id 0x013: sends [63C4]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_013"
+  },
+  {
+   "address": "0x05D400",
+   "kind": "function",
+   "name": "ssm_id_018",
+   "comment": "Standard logger id 0x018: sends [43FC]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_018"
+  },
+  {
+   "address": "0x05D454",
+   "kind": "function",
+   "name": "ssm_id_01D",
+   "comment": "Standard logger id 0x01D: sends [4042]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_01D"
+  },
+  {
+   "address": "0x05D48E",
+   "kind": "function",
+   "name": "ssm_id_021",
+   "comment": "Standard logger id 0x021: sends [7D88]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_021"
+  },
+  {
+   "address": "0x05D4BC",
+   "kind": "function",
+   "name": "ssm_id_024",
+   "comment": "Standard logger id 0x024: sends [689C] [620C]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_024"
+  },
+  {
+   "address": "0x05D4DA",
+   "kind": "function",
+   "name": "ssm_id_028",
+   "comment": "Standard logger id 0x028: sends [8260] [828C]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_028"
+  },
+  {
+   "address": "0x05D560",
+   "kind": "function",
+   "name": "ssm_id_032",
+   "comment": "Standard logger id 0x032: sends [69F0]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_032"
+  },
+  {
+   "address": "0x05D61C",
+   "kind": "function",
+   "name": "ssm_id_033",
+   "comment": "Standard logger id 0x033: sends [403A]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_033"
+  },
+  {
+   "address": "0x05D640",
+   "kind": "function",
+   "name": "ssm_id_034",
+   "comment": "Standard logger id 0x034: sends [4046]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_034"
+  },
+  {
+   "address": "0x05D754",
+   "kind": "function",
+   "name": "ssm_id_044",
+   "comment": "Standard logger id 0x044: sends [40C8]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_044"
+  },
+  {
+   "address": "0x05D7A4",
+   "kind": "function",
+   "name": "ssm_id_060",
+   "comment": "Standard logger id 0x060: sends [36BE]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_060"
+  },
+  {
+   "address": "0x05D7B6",
+   "kind": "function",
+   "name": "ssm_id_061",
+   "comment": "Standard logger id 0x061: sends [AE0F] [65B1] [65AD] [68EE] [8F24]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_061"
+  },
+  {
+   "address": "0x05D8A8",
+   "kind": "function",
+   "name": "ssm_id_062",
+   "comment": "Standard logger id 0x062: sends [65AC] [85D7] [65CE] [65BA] [65A9] [65AB] [65C4]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_062"
+  },
+  {
+   "address": "0x05D948",
+   "kind": "function",
+   "name": "ssm_id_063",
+   "comment": "Standard logger id 0x063: sends [65B3] [65CF] [7913] [81BA]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_063"
+  },
+  {
+   "address": "0x05D99C",
+   "kind": "function",
+   "name": "ssm_id_064",
+   "comment": "Standard logger id 0x064: sends [65C8] [65C7] [65C6] [65C9] [65C3] [8F17]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_064"
+  },
+  {
+   "address": "0x05DA28",
+   "kind": "function",
+   "name": "ssm_id_065",
+   "comment": "Standard logger id 0x065: sends [5BE2] [8E0A] [8E0B] [65B5]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_065"
+  },
+  {
+   "address": "0x05DA88",
+   "kind": "function",
+   "name": "ssm_id_066",
+   "comment": "Standard logger id 0x066: sends [6A54] [9094] [90BB]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_066"
+  },
+  {
+   "address": "0x05DB60",
+   "kind": "function",
+   "name": "ssm_id_068",
+   "comment": "Standard logger id 0x068: sends [6A5C] [8040] [7D2E] [5DDF] [5F94] [65B6] [65B7]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_068"
+  },
+  {
+   "address": "0x05DBF6",
+   "kind": "function",
+   "name": "ssm_id_069",
+   "comment": "Standard logger id 0x069: sends [5DD7]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_069"
+  },
+  {
+   "address": "0x05DC14",
+   "kind": "function",
+   "name": "ssm_id_06A",
+   "comment": "Standard logger id 0x06A: sends [5DDC]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_06A"
+  },
+  {
+   "address": "0x05DC50",
+   "kind": "function",
+   "name": "ssm_id_06E",
+   "comment": "Standard logger id 0x06E: sends [5EDE]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_06E"
+  },
+  {
+   "address": "0x05DC6E",
+   "kind": "function",
+   "name": "ssm_id_06F",
+   "comment": "Standard logger id 0x06F: sends [8F04]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_06F"
+  },
+  {
+   "address": "0x05DCCE",
+   "kind": "function",
+   "name": "ssm_id_0AE",
+   "comment": "Standard logger id 0x0AE: sends [3B06]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_0AE"
+  },
+  {
+   "address": "0x05DD12",
+   "kind": "function",
+   "name": "ssm_id_0D1",
+   "comment": "Standard logger id 0x0D1: sends [318C]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_0D1"
+  },
+  {
+   "address": "0x05DD34",
+   "kind": "function",
+   "name": "ssm_id_0D5",
+   "comment": "Standard logger id 0x0D5: sends [B019]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_0D5"
+  },
+  {
+   "address": "0x05DD52",
+   "kind": "function",
+   "name": "ssm_id_0D6",
+   "comment": "Standard logger id 0x0D6: sends [5DBC]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_0D6"
+  },
+  {
+   "address": "0x05DDF4",
+   "kind": "function",
+   "name": "ssm_id_0D7",
+   "comment": "Standard logger id 0x0D7: sends [5EBC] [5EBE] [B01A] [5FD6] [8E46] [8E80] [8E7F] [5FD7]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_0D7"
+  },
+  {
+   "address": "0x05DEAC",
+   "kind": "function",
+   "name": "ssm_id_0DA",
+   "comment": "Standard logger id 0x0DA: always the same byte. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_0DA"
+  },
+  {
+   "address": "0x05DEB2",
+   "kind": "function",
+   "name": "ssm_id_0DB",
+   "comment": "Standard logger id 0x0DB: always the same byte. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_0DB"
+  },
+  {
+   "address": "0x05DEB8",
+   "kind": "function",
+   "name": "ssm_id_0DC",
+   "comment": "Standard logger id 0x0DC: always the same byte. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_0DC"
+  },
+  {
+   "address": "0x05DEC6",
+   "kind": "function",
+   "name": "ssm_id_0DF",
+   "comment": "Standard logger id 0x0DF: always the same byte. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_0DF"
+  },
+  {
+   "address": "0x05DEF8",
+   "kind": "function",
+   "name": "ssm_id_0E0",
+   "comment": "Standard logger id 0x0E0: sends [8F0C]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_0E0"
+  },
+  {
+   "address": "0x05DF20",
+   "kind": "function",
+   "name": "ssm_id_0E1",
+   "comment": "Standard logger id 0x0E1: sends [83AC]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_0E1"
+  },
+  {
+   "address": "0x05E030",
+   "kind": "function",
+   "name": "ssm_id_100",
+   "comment": "Standard logger id 0x100: sends [4028]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_100"
+  },
+  {
+   "address": "0x05E0F4",
+   "kind": "function",
+   "name": "ssm_id_101",
+   "comment": "Standard logger id 0x101: sends [4024]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_101"
+  },
+  {
+   "address": "0x05E118",
+   "kind": "function",
+   "name": "ssm_id_102",
+   "comment": "Standard logger id 0x102: sends [4038]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_102"
+  },
+  {
+   "address": "0x05E13C",
+   "kind": "function",
+   "name": "ssm_id_103",
+   "comment": "Standard logger id 0x103: sends [4036]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_103"
+  },
+  {
+   "address": "0x05E19E",
+   "kind": "function",
+   "name": "ssm_id_10B",
+   "comment": "Standard logger id 0x10B: always the same byte. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_10B"
+  },
+  {
+   "address": "0x05E1B4",
+   "kind": "function",
+   "name": "ssm_id_10C",
+   "comment": "Standard logger id 0x10C: always the same byte. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_10C"
+  },
+  {
+   "address": "0x05E1E0",
+   "kind": "function",
+   "name": "ssm_id_10E",
+   "comment": "Standard logger id 0x10E: sends [3140]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_10E"
+  },
+  {
+   "address": "0x05E1F2",
+   "kind": "function",
+   "name": "ssm_id_10F",
+   "comment": "Standard logger id 0x10F: sends [3140]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_10F"
+  },
+  {
+   "address": "0x05E2EA",
+   "kind": "function",
+   "name": "ssm_id_120",
+   "comment": "Standard logger id 0x120: sends [8CA8] [64F3] [6310] [5DBA] [7235] [7234]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_120"
+  },
+  {
+   "address": "0x05E3E8",
+   "kind": "function",
+   "name": "ssm_id_121",
+   "comment": "Standard logger id 0x121: sends [65D0] [5FC5] [5FC2] [5FC3] [5FC4] [5FC8] [5FC1]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_121"
+  },
+  {
+   "address": "0x05E4D4",
+   "kind": "function",
+   "name": "ssm_id_182",
+   "comment": "Standard logger id 0x182: sends [68D8]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_182"
+  },
+  {
+   "address": "0x05E55C",
+   "kind": "function",
+   "name": "ssm_id_193",
+   "comment": "Standard logger id 0x193: sends [7D4C]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_193"
+  },
+  {
+   "address": "0x05E580",
+   "kind": "function",
+   "name": "ssm_id_196",
+   "comment": "Standard logger id 0x196: sends [AD44] [65D4] [7E58] [7E60]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_196"
+  },
+  {
+   "address": "0x05E60C",
+   "kind": "function",
+   "name": "ssm_id_19A",
+   "comment": "Standard logger id 0x19A: always the same byte. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_19A"
+  },
+  {
+   "address": "0x05E63C",
+   "kind": "function",
+   "name": "ssm_id_200",
+   "comment": "Standard logger id 0x200: sends [69B0]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_200"
+  },
+  {
+   "address": "0x05E646",
+   "kind": "function",
+   "name": "ssm_id_201",
+   "comment": "Standard logger id 0x201: sends [69B0]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_201"
+  },
+  {
+   "address": "0x05E710",
+   "kind": "function",
+   "name": "ssm_id_202",
+   "comment": "Standard logger id 0x202: sends [69B0]. (item 400)",
+   "trace": "disassembly/analysis/ssm_ids_trace.txt",
+   "item": 400,
+   "cluster": "ssm_ids",
+   "decoded_name": "ssm_id_202"
   }
  ]
 }
