@@ -32177,6 +32177,76 @@
    "item": 289,
    "cluster": "wake_timer_limits",
    "decoded_name": "dtc_P2610_wake_timer_judge"
+  },
+  {
+   "address": "0x016580",
+   "kind": "function",
+   "name": "can_bus_fault_watch",
+   "comment": "CAN status bit 0 or 1 set for 0.44 s, after the first second: [5E40] = 1. (item 290)",
+   "trace": "disassembly/analysis/can_bus_state_trace.txt",
+   "item": 290,
+   "cluster": "can_bus_state",
+   "decoded_name": "can_bus_fault_watch"
+  },
+  {
+   "address": "0x01675C",
+   "kind": "function",
+   "name": "can_bus_fault_init",
+   "comment": "Start-up: clears [5E40] and [5E50]. (item 290)",
+   "trace": "disassembly/analysis/can_bus_state_trace.txt",
+   "item": 290,
+   "cluster": "can_bus_state",
+   "decoded_name": "can_bus_fault_init"
+  },
+  {
+   "address": "0x016776",
+   "kind": "function",
+   "name": "can_bus_fault_clear",
+   "comment": "Clears the CAN fault byte [5E40] and its counter [5E4A]. (item 290)",
+   "trace": "disassembly/analysis/can_bus_state_trace.txt",
+   "item": 290,
+   "cluster": "can_bus_state",
+   "decoded_name": "can_bus_fault_clear"
+  },
+  {
+   "address": "0x0167F0",
+   "kind": "function",
+   "name": "gearbox_messages_read",
+   "comment": "Reads three messages into [5E58]..; does nothing when [65C5] = 1 (always here). (item 290)",
+   "trace": "disassembly/analysis/can_bus_state_trace.txt",
+   "item": 290,
+   "cluster": "can_bus_state",
+   "decoded_name": "gearbox_messages_read"
+  },
+  {
+   "address": "0x016C84",
+   "kind": "function",
+   "name": "gearbox_messages_reset_counts",
+   "comment": "Clears the lost-message counters [5EB2]..[5EB7]. (item 290)",
+   "trace": "disassembly/analysis/can_bus_state_trace.txt",
+   "item": 290,
+   "cluster": "can_bus_state",
+   "decoded_name": "gearbox_messages_reset_counts"
+  },
+  {
+   "address": "0xFFFF5E40",
+   "kind": "ram",
+   "name": "can_bus_fault",
+   "comment": "guarded u8 (value and its inverse): 1 = CAN hardware fault; message readers fall back to fixed values. (item 290) (item 290)",
+   "trace": "disassembly/analysis/can_bus_state_trace.txt",
+   "item": 290,
+   "cluster": "can_bus_state",
+   "decoded_name": "can_bus_fault"
+  },
+  {
+   "address": "0xFFFF5E42",
+   "kind": "ram",
+   "name": "can_messages_judged",
+   "comment": "u8: 1 = ignition on over 10.9 V for 1 s, messages may be judged. (item 290) (item 290)",
+   "trace": "disassembly/analysis/can_bus_state_trace.txt",
+   "item": 290,
+   "cluster": "can_bus_state",
+   "decoded_name": "can_messages_judged"
   }
  ]
 }

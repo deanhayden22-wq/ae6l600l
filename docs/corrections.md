@@ -10160,3 +10160,16 @@ Named 4 functions (cluster `sensor_check_leftovers`). Nothing here needs a log. 
 * It is a check of the ECU's clock. Run here it wrote only its own results; no fuel, timing or throttle.
 
 Named 1 function (cluster `wake_timer_limits`). Nothing here needs a log. Not established: what sets the kept bit in `[399E]`.
+
+---
+
+## 290. The message reader `0x0167F0` is off on this ROM; `[5E40]` is the CAN hardware fault byte — **ANSWERS plan row 95; ADDS to items 270 and 282; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/can_bus_state_trace.txt`; `scripts/trace/emu_can_bus_state.py` (5 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **`0x0167F0`** reads three messages (automatic gearbox, inferred) only when `[65C5]` is not 1. It is always 1 here, so none is read.
+* **`0x016580`** watches the CAN hardware with the ignition on and over 10.9 V: a fault for 0.44 s, after the first second, sets `[5E40]`. It stays set until cleared at a
+  start or by `0x016776`. The readers then use fixed values, such as the 10 km/h of item 282.
+* No fuel, timing or boost lever.
+
+Named 5 functions and 2 cells (cluster `can_bus_state`). Nothing here needs a log. Not established: when `0x016776` runs.
