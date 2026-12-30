@@ -33427,6 +33427,416 @@
    "item": 297,
    "cluster": "sensor_leftovers",
    "decoded_name": "p2101_good"
+  },
+  {
+   "address": "0x02E45C",
+   "kind": "function",
+   "name": "vin_write_new",
+   "comment": "New VIN on a scan-tool request: copies copy 1 to copies 2 and 3, writes 27 chip words, one per call, reads them back, ends the request. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "vin_write_new"
+  },
+  {
+   "address": "0x02E67C",
+   "kind": "function",
+   "name": "vin_write_repair",
+   "comment": "[723E] = 0x55: writes the three repaired VIN copies to the chip, one word per call. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "vin_write_repair"
+  },
+  {
+   "address": "0x030C10",
+   "kind": "function",
+   "name": "count_7442_while_7C9D",
+   "comment": "[7442] counts calls while [7C9D] = 1, else 0; read by the transient fuel follower 0x0312DE. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "count_7442_while_7C9D"
+  },
+  {
+   "address": "0x033278",
+   "kind": "function",
+   "name": "cl_target_start",
+   "comment": "Key-on: [7858], [785A] := 0xFFFF; 0x0332A2; [77E8], [77EC], [77F0] := constants 0x0CBFB8, 0x0CBFC0, 0x0CBFC8. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "cl_target_start"
+  },
+  {
+   "address": "0x037A90",
+   "kind": "function",
+   "name": "soak_temps_damaged",
+   "comment": "r0 = 1 when [31A4] or [31AC] fails its check. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "soak_temps_damaged"
+  },
+  {
+   "address": "0x03AB60",
+   "kind": "function",
+   "name": "overrun_start",
+   "comment": "Key-on: overrun cut counters := 0xFFFF (long done), [7CA0] := 1, switch copies [7CB5], [7CB6]. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "overrun_start"
+  },
+  {
+   "address": "0x04343C",
+   "kind": "function",
+   "name": "low_pulse_timing_clear_if_stopped",
+   "comment": "Engine stopped: [80E8], [80EC] := 0; [80ED] := air conditioning byte. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "low_pulse_timing_clear_if_stopped"
+  },
+  {
+   "address": "0x04356C",
+   "kind": "function",
+   "name": "per_gear_timing_clear_if_stopped",
+   "comment": "Engine stopped: 0x0436B6(rpm, load) and [80F0] := 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "per_gear_timing_clear_if_stopped"
+  },
+  {
+   "address": "0x02E8A4",
+   "kind": "function",
+   "name": "kept_3154_damaged",
+   "comment": "r0 = 1 when the guarded byte [3154] fails its check. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "kept_3154_damaged"
+  },
+  {
+   "address": "0x02F8F4",
+   "kind": "function",
+   "name": "is_726D_eq1",
+   "comment": "r0 = ([726D] == 1). (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "is_726D_eq1"
+  },
+  {
+   "address": "0x02FA84",
+   "kind": "function",
+   "name": "run_02FAA6_if_65F1_0",
+   "comment": "Runs 0x02FAA6 only while [65F1] = 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "run_02FAA6_if_65F1_0"
+  },
+  {
+   "address": "0x02FCF0",
+   "kind": "function",
+   "name": "kept_3164_3168_reset",
+   "comment": "Learned-value reset: [3164] and [3168] := guarded 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "kept_3164_3168_reset"
+  },
+  {
+   "address": "0x02FD42",
+   "kind": "function",
+   "name": "run_02FD5A_02FDE0_if_65F1_0",
+   "comment": "Runs 0x02FD5A and 0x02FDE0 only while [65F1] = 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "run_02FD5A_02FDE0_if_65F1_0"
+  },
+  {
+   "address": "0x03160A",
+   "kind": "function",
+   "name": "thunk_to_03161E",
+   "comment": "Jump to 0x03161E. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "thunk_to_03161E"
+  },
+  {
+   "address": "0x03160E",
+   "kind": "function",
+   "name": "lookup_0ACDF4",
+   "comment": "r0 = u16 table 0x0ACDF4 at fr4. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "lookup_0ACDF4"
+  },
+  {
+   "address": "0x03756C",
+   "kind": "function",
+   "name": "thunk_to_03757E",
+   "comment": "Jump to 0x03757E. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "thunk_to_03757E"
+  },
+  {
+   "address": "0x037A74",
+   "kind": "function",
+   "name": "soak_temps_reset",
+   "comment": "Learned-value reset: [31A4], [31AC] := 0 and [7AE2] := 1, so they are seeded again. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "soak_temps_reset"
+  },
+  {
+   "address": "0x037B4C",
+   "kind": "function",
+   "name": "afl_counters_clear_if_stopped",
+   "comment": "Engine stopped: [7ADD], [7ADE] := 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "afl_counters_clear_if_stopped"
+  },
+  {
+   "address": "0x037B68",
+   "kind": "function",
+   "name": "thunk_to_037B74",
+   "comment": "Jump to 0x037B74. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "thunk_to_037B74"
+  },
+  {
+   "address": "0x037F94",
+   "kind": "function",
+   "name": "trip_31B4_reset",
+   "comment": "Learned-value reset: [31B4] := constant 0x0CC338, [31B8] := 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "trip_31B4_reset"
+  },
+  {
+   "address": "0x038D16",
+   "kind": "function",
+   "name": "idle_balance_start",
+   "comment": "Key-on: [7B60], [7B61] := 0xFF; [7B54], [7B58], [7B5C] := constant 0x0CC3B0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "idle_balance_start"
+  },
+  {
+   "address": "0x039952",
+   "kind": "function",
+   "name": "post_cut_clear_if_stopped",
+   "comment": "Engine stopped: [7BD0], [7BCC] := 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "post_cut_clear_if_stopped"
+  },
+  {
+   "address": "0x039E4A",
+   "kind": "function",
+   "name": "count_7C02_while_7C04",
+   "comment": "[7C02] counts calls while [7C04] = 1, else 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "count_7C02_while_7C04"
+  },
+  {
+   "address": "0x03A210",
+   "kind": "function",
+   "name": "rpm_limits_7C08_start",
+   "comment": "Key-on: [7C08], [7C0C] := 8000. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "rpm_limits_7C08_start"
+  },
+  {
+   "address": "0x03CC80",
+   "kind": "function",
+   "name": "copy_69D2_then_03D2FC",
+   "comment": "[7D54] := ([69D2] == 1), then 0x03D2FC. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "copy_69D2_then_03D2FC"
+  },
+  {
+   "address": "0x03CCA4",
+   "kind": "function",
+   "name": "kept_31DC_31E0_31E8_reset",
+   "comment": "Learned-value reset: [31DC], [31E0], [31E8] := 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "kept_31DC_31E0_31E8_reset"
+  },
+  {
+   "address": "0x03E6B8",
+   "kind": "function",
+   "name": "test_pressure_start",
+   "comment": "Key-on: 0x03E766, 0x03E7C0, then [7E70] := 0xFFFF. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "test_pressure_start"
+  },
+  {
+   "address": "0x041D8C",
+   "kind": "function",
+   "name": "kept_3204_damaged",
+   "comment": "r0 = 1 when the kept float [3204] fails its check. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "kept_3204_damaged"
+  },
+  {
+   "address": "0x041EE4",
+   "kind": "function",
+   "name": "counters_807A_start",
+   "comment": "Key-on: [807A], [807C] := 0xFFFF, then 0x0429D2. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "counters_807A_start"
+  },
+  {
+   "address": "0x042A18",
+   "kind": "function",
+   "name": "clear_8084_if_stopped",
+   "comment": "Engine stopped: [8084] := 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "clear_8084_if_stopped"
+  },
+  {
+   "address": "0x042E28",
+   "kind": "function",
+   "name": "counter_80AC_start",
+   "comment": "Key-on: [80AC] := 0xFFFF. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "counter_80AC_start"
+  },
+  {
+   "address": "0x04304A",
+   "kind": "function",
+   "name": "kept_322C_reset",
+   "comment": "Learned-value reset: [322C] := constant 0x0D2CF0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "kept_322C_reset"
+  },
+  {
+   "address": "0x043054",
+   "kind": "function",
+   "name": "kept_322C_damaged",
+   "comment": "r0 = 1 when the kept float [322C] fails its check. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "kept_322C_damaged"
+  },
+  {
+   "address": "0x0432B8",
+   "kind": "function",
+   "name": "load_timing_clear_if_stopped",
+   "comment": "Engine stopped: [80C4], [80C9], [80CA] := 0 and [80C8] := 0xFF. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "load_timing_clear_if_stopped"
+  },
+  {
+   "address": "0x04421E",
+   "kind": "function",
+   "name": "per_cyl_corr_clear_if_stopped",
+   "comment": "Engine stopped: [81DC]..[81E8] := 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "per_cyl_corr_clear_if_stopped"
+  },
+  {
+   "address": "0x04427C",
+   "kind": "function",
+   "name": "knock_sum_clear_if_stopped",
+   "comment": "Engine stopped: [81EC] := 0. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "knock_sum_clear_if_stopped"
+  },
+  {
+   "address": "0x044DE0",
+   "kind": "function",
+   "name": "calls_without_knock_8224",
+   "comment": "[8224] counts calls while the knock flag [81BA] = 0, back to 0 on knock. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "calls_without_knock_8224"
+  },
+  {
+   "address": "0x045098",
+   "kind": "function",
+   "name": "lowest_iat_8210",
+   "comment": "[8210] := the lower of IAT [6364] and [8210]. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "lowest_iat_8210"
+  },
+  {
+   "address": "0x0469A4",
+   "kind": "function",
+   "name": "flag_82A1_update",
+   "comment": "[82A1] := 0 when [8296] >= constant 0x0D29F0; := 1 when [827C] = 1. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "flag_82A1_update"
+  },
+  {
+   "address": "0xFFFF8224",
+   "kind": "ram",
+   "name": "calls_since_knock",
+   "comment": "Calls of 0x044DE0 since the knock flag was last set. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "calls_since_knock"
+  },
+  {
+   "address": "0xFFFF8210",
+   "kind": "ram",
+   "name": "lowest_iat",
+   "comment": "Lowest IAT since it was last set. (item 298)",
+   "trace": "disassembly/analysis/last_tuned_code_trace.txt",
+   "item": 298,
+   "cluster": "last_tuned_code",
+   "decoded_name": "lowest_iat"
   }
  ]
 }

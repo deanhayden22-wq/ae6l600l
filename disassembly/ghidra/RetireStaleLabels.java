@@ -313,17 +313,20 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0002E7E2L, "check_fuel_7235");
         n += drop(0x0002EFD2L, "fn_2EFD2_coolant_decay_bank");
         n += drop(0x0002F550L, "set_7288");
+        n += drop(0x0002F8F4L, "check_fuel_mode_byte_1");
         n += drop(0x0002FB1CL, "float_getter");
         n += drop(0x000301E4L, "fuel_pulse_width_calc");
         n += drop(0x00030430L, "status_byte_copy");
         n += drop(0x00030744L, "sensor_prep");
         n += drop(0x00030ACCL, "base_fuel_map_combiner");
+        n += drop(0x0003160AL, "major_correction_aggregator");
         n += drop(0x00031A4CL, "fuel_trim_init_B");
         n += drop(0x00031C9CL, "fuel_percyl_array_init");
         n += drop(0x00031DB4L, "avcs_control");
         n += drop(0x00032892L, "per_element_correction_calc");
         n += drop(0x00032958L, "correction_filter_reset_to_1");
         n += drop(0x00032AA8L, "fuel_correction_array");
+        n += drop(0x00033278L, "fuel_precalc");
         n += drop(0x00033460L, "fuel_aggregator_tail");
         n += drop(0x00033D1CL, "cl_fuel_target_B");
         n += drop(0x00033DBEL, "afc_cl_decision");
@@ -354,9 +357,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00036F76L, "clol_post_transition_B");
         n += drop(0x00036F76L, "ol_transition_completion_check");
         n += drop(0x00037186L, "fuel_transient_comp");
+        n += drop(0x0003756CL, "injector_trim_init");
         n += drop(0x00037ABAL, "iat_ect_filter_and_blend");
+        n += drop(0x00037B68L, "fuel_injector_comp");
         n += drop(0x00037F00L, "iat_ect_weighted_blend");
         n += drop(0x00038158L, "main_ipw_calculator");
+        n += drop(0x00038D16L, "ltft_learning_init");
         n += drop(0x00038E30L, "ltft_learning_algorithm");
         n += drop(0x0003AB20L, "check_engine_status");
         n += drop(0x0003AE6CL, "overrun_fuelcut_classifier");
@@ -404,6 +410,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000448F4L, "task10_knock_config");
         n += drop(0x00044DB0L, "load_lag_filter_and_delta");
         n += drop(0x00044E04L, "task08_knock_window");
+        n += drop(0x00045098L, "iat_running_min_update");
         n += drop(0x000450AEL, "task07_knock_det");
         n += drop(0x0004530AL, "task05_knock_det");
         n += drop(0x00045354L, "task06_knock_det");
@@ -417,6 +424,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00045E96L, "task19_flkc_post");
         n += drop(0x00045F0AL, "zero_rec_3234");
         n += drop(0x000467F4L, "task23_knock_cyl_track");
+        n += drop(0x000469A4L, "task24_flkc_output");
         n += drop(0x00046B54L, "spark_test_gate");
         n += drop(0x00046BCCL, "fuel_cut_gating");
         n += drop(0x00046BCCL, "fuel_cut_output_tail");
@@ -750,6 +758,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8144L, "knock_dev_increment");
         n += drop(0xFFFF81ECL, "fbkc_timing_term");
         n += drop(0xFFFF81F8L, "knock_thresh_config");
+        n += drop(0xFFFF8210L, "knock_window_state");
         n += drop(0xFFFF8218L, "knock_det_workspace_ext");
         n += drop(0xFFFF821CL, "knock_thresh_calc");
         n += drop(0xFFFF8233L, "flkc_fg_flag_8233");
@@ -846,7 +855,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 782 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 791 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

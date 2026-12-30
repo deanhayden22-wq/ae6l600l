@@ -10290,3 +10290,16 @@ Limits: sensors and the memory chip read as zero in that run. Named 1 function a
 Named 16 functions and 4 cells (cluster `sensor_leftovers`). Nothing here needs a log. No lever. Not established: what the crank decoder does differently in the cold case.
 
 ---
+
+## 298. The last 89 unread functions of the tuned code `0x02E000`..`0x046FFF`: the VIN writers, start values and small helpers, no lever — **ANSWERS plan row 103; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/last_tuned_code_trace.txt`; `scripts/trace/emu_last_tuned_code.py` (7 checks PASS). The checked code is the same in stock, 20.19c and 20.19e.
+
+* **Every function the census knows in `0x02E000`..`0x046FFF` (641, 41,795 instructions) is now in a trace.** That means decoded, not that every name or purpose is settled.
+* `0x02E45C` / `0x02E67C` write the VIN to the memory chip (new number / repaired copies), 27 words, one per call.
+* Eight functions clear timing, knock and lambda helper cells while the engine is stopped. `0x04356C` (reads load and rpm) is one of them.
+* `[8224]` counts calls since the last knock; `[8210]` keeps the lowest intake temperature.
+
+Labelled in cluster `last_tuned_code`; existing labels kept. Nothing here needs a log.
+
+---
