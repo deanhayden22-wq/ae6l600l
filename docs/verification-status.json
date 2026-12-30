@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-29 23:42",
+ "generated": "2026-12-29 23:46",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
