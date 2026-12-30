@@ -541,7 +541,17 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0006F8B2L, "thunk_to_06F968");
         n += drop(0x0006F8B6L, "chain3_06F8C4_06FBAA");
         n += drop(0x000717ECL, "eeprom_write_state_machine");
+        n += drop(0x00071A8EL, "sensor_diag_eeprom_init");
+        n += drop(0x00071ABAL, "sensor_diag_dispatch_1_body");
         n += drop(0x00071AFAL, "sensor_conditional_calc");
+        n += drop(0x00071B58L, "sensor_computation_fpu");
+        n += drop(0x00071D08L, "sensor_float_clamp_a");
+        n += drop(0x00071D92L, "sensor_float_interpolation");
+        n += drop(0x00072108L, "sensor_dtc_monitor_4");
+        n += drop(0x00072218L, "sensor_dtc_monitor_5");
+        n += drop(0x00072272L, "sensor_dtc_monitor_6");
+        n += drop(0x00072314L, "sensor_eeprom_storage");
+        n += drop(0x000723ACL, "sensor_final_handler");
         n += drop(0x000724C8L, "sensor_data_acq_b");
         n += drop(0x00072674L, "call_07267E_then_0727F0");
         n += drop(0x000758DEL, "egr_main_setup");
@@ -922,7 +932,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 858 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 868 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

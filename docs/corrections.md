@@ -10703,3 +10703,15 @@ Trace: `disassembly/analysis/knock_coil_codes_trace.txt`. Emulation: `scripts/tr
 * `[4311]` was called "MAP/Pressure Threshold"; it is the knock sensor line check.
 
 Named 9 functions and 8 cells (cluster `knock_coil_codes`). No lever. Nothing here needs a log.
+
+---
+
+## 328. Lean / rich codes: about 50 s outside the limit, 42 minutes with a low tank; the rpm, load and coolant of the first fail are kept — **ANSWERS plan row 133; completes the P0171 / P0172 part of `afl_other_readers_trace.txt`; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/lean_rich_codes_trace.txt`. Emulation: `scripts/trace/emu_lean_rich_codes.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **How long:** total correction outside about ±27 to 40 % for five steps of 10 s. Steps add up; 10 s of good running in a row clears them. Under 9.6 litres of fuel it takes 255 steps (42 min).
+* **When:** while A/F learning is allowed, or in closed loop at 70 °C or warmer with steady load above about 0.22-0.25. Never in open loop, so full-throttle fuelling cannot set either code.
+* **Kept over key-off:** rpm, load % and coolant of the first fail (f32 `0xFFFF2544`, `0xFFFF254C`, `0xFFFF2554`). A stored code heals only by good running in similar conditions: rpm within 375, load within 20 %, coolant on the same side of 71 °C.
+
+Named 13 functions and 10 cells (cluster `lean_rich_codes`). No lever. Nothing here needs a log.

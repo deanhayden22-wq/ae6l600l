@@ -39997,6 +39997,236 @@
    "item": 327,
    "cluster": "knock_coil_codes",
    "decoded_name": "coil_1_driver_status"
+  },
+  {
+   "address": "0x071A32",
+   "kind": "function",
+   "name": "lean_rich_kept_defaults",
+   "comment": "Memory-lost defaults of the kept conditions [2544] [254C] [2554] and pass marks [255C] [255E]. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_kept_defaults"
+  },
+  {
+   "address": "0x071A8E",
+   "kind": "function",
+   "name": "lean_rich_kept_conditions_clear",
+   "comment": "Kept rpm 0, load 0, coolant -40. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_kept_conditions_clear"
+  },
+  {
+   "address": "0x071ABA",
+   "kind": "function",
+   "name": "lean_rich_code_task",
+   "comment": "Every 256 ms: the thirteen steps of P0171 / P0172. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_code_task"
+  },
+  {
+   "address": "0x071B58",
+   "kind": "function",
+   "name": "lean_rich_judge_allowed",
+   "comment": "[97BA] := 1 when A/F learning is allowed, or closed loop runs warm (70 C), steady, with load over 0.22-0.25 or [6254] on for 78 x 128 ms. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_judge_allowed"
+  },
+  {
+   "address": "0x071CE0",
+   "kind": "function",
+   "name": "lean_rich_6254_timer",
+   "comment": "[97C8]: 128 ms passes with [6254] = 1. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_6254_timer"
+  },
+  {
+   "address": "0x071D08",
+   "kind": "function",
+   "name": "lean_judge_allowed_copy",
+   "comment": "[97BB] := [97BA] (gate of P0171). (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_judge_allowed_copy"
+  },
+  {
+   "address": "0x071D92",
+   "kind": "function",
+   "name": "lean_rich_similar_conditions",
+   "comment": "[97BD] := 1 when rpm is within 375, load within 20 % and coolant on the same side of 71 C as at the first fail, and a code is stored. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_similar_conditions"
+  },
+  {
+   "address": "0x072108",
+   "kind": "function",
+   "name": "rich_code_count",
+   "comment": "[97B9] + 1 for each 39 passes with the correction under its limit. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "rich_code_count"
+  },
+  {
+   "address": "0x072218",
+   "kind": "function",
+   "name": "rich_code_set",
+   "comment": "P0172 at 5 steps (255 under 9.6 litres of fuel). (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "rich_code_set"
+  },
+  {
+   "address": "0x072272",
+   "kind": "function",
+   "name": "rich_code_clear",
+   "comment": "P0172 cleared after 40 good passes; pass mark [255E] when in similar conditions. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "rich_code_clear"
+  },
+  {
+   "address": "0x072314",
+   "kind": "function",
+   "name": "lean_rich_conditions_keep",
+   "comment": "At the first fail stores rpm, load % and coolant in kept memory; never overwrites them. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_conditions_keep"
+  },
+  {
+   "address": "0x0723AC",
+   "kind": "function",
+   "name": "lean_rich_conditions_forget",
+   "comment": "Clears them once neither code has any stored or pending bit. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_conditions_forget"
+  },
+  {
+   "address": "0x0725AE",
+   "kind": "function",
+   "name": "lean_rich_kept_check",
+   "comment": "Boot check: 1 when any of the five kept records is damaged. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_kept_check"
+  },
+  {
+   "address": "0xFFFF97BA",
+   "kind": "ram",
+   "name": "lean_rich_judge_allowed_flag",
+   "comment": "u8 1 = P0171 / P0172 may be judged. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_judge_allowed_flag"
+  },
+  {
+   "address": "0xFFFF97BB",
+   "kind": "ram",
+   "name": "lean_judge_flag",
+   "comment": "u8 gate of P0171. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_judge_flag"
+  },
+  {
+   "address": "0xFFFF97BD",
+   "kind": "ram",
+   "name": "lean_rich_similar_flag",
+   "comment": "u8 1 = same conditions as at the first fail. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_similar_flag"
+  },
+  {
+   "address": "0xFFFF97B9",
+   "kind": "ram",
+   "name": "rich_code_steps",
+   "comment": "u8: 10 s steps too rich; 5 = P0172. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "rich_code_steps"
+  },
+  {
+   "address": "0xFFFF97C8",
+   "kind": "ram",
+   "name": "lean_rich_6254_passes",
+   "comment": "u8: 128 ms passes with [6254] = 1. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_6254_passes"
+  },
+  {
+   "address": "0xFFFF2544",
+   "kind": "ram",
+   "name": "lean_rich_fail_rpm",
+   "comment": "KEPT f32: rpm at the first lean / rich fail. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_fail_rpm"
+  },
+  {
+   "address": "0xFFFF254C",
+   "kind": "ram",
+   "name": "lean_rich_fail_load_pct",
+   "comment": "KEPT f32: load % at the first lean / rich fail. (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_fail_load_pct"
+  },
+  {
+   "address": "0xFFFF2554",
+   "kind": "ram",
+   "name": "lean_rich_fail_coolant",
+   "comment": "KEPT f32: coolant C at the first lean / rich fail (-40 = none). (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_rich_fail_coolant"
+  },
+  {
+   "address": "0xFFFF255C",
+   "kind": "ram",
+   "name": "lean_good_in_similar",
+   "comment": "KEPT u8 pair: 1 = passed in similar conditions (P0171). (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "lean_good_in_similar"
+  },
+  {
+   "address": "0xFFFF255E",
+   "kind": "ram",
+   "name": "rich_good_in_similar",
+   "comment": "KEPT u8 pair: 1 = passed in similar conditions (P0172). (item 328)",
+   "trace": "disassembly/analysis/lean_rich_codes_trace.txt",
+   "item": 328,
+   "cluster": "lean_rich_codes",
+   "decoded_name": "rich_good_in_similar"
   }
  ]
 }
