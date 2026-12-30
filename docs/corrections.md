@@ -11573,3 +11573,17 @@ Trace: `disassembly/analysis/factory_frame_and_open_points_trace.txt`. Emulation
 * **Vapour valve `[6A45]`:** a stored code of the vapour system or key-off closes it before any other rule.
 
 Named 12 functions and 3 cells (cluster `factory_frame_and_open_points`). No lever, no log needed.
+
+---
+
+## 392. The last unread pieces below `0x020000`: one network request ends the overrun fuel cut, the rest has no engine effect — **ANSWERS plan row 201; ADDS to items 221, 290 and 385; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/start_up_pieces_below_020000_trace.txt`. Emulation: `scripts/trace/emu_start_up_pieces_below_020000.py` (6 checks, all PASS). Code the same in stock and 20.19c.
+
+* **`[5FB7]`** (`0x018534`) = a bit of frame 0x501 AND a bit of frame 0x512 AND pedal released AND engine able to give torque. While it is 1 the overrun fuel cut ends at once and the slow run-down of the torque request (item 385) is skipped. It looks like the stability control's aid against engine braking (inferred); whether the car ever sends it is not known.
+* **Automatic gearbox unpackers** (`0x016BAE` and 12 more): never fed on this ROM, values stay at their defaults.
+* **`[5FB8]`** picks between gear tables with the same data: no effect.
+* **`[61C0]`**: writer found. One of three fault bytes refuses cruise control.
+* **`[639C]`**: rear O2 value at the moment `[7C9D]` goes on, for the catalyst and rear sensor tests.
+
+Named 42 functions and 6 cells (cluster `start_up_pieces_below_020000`). No lever. Optional log: byte `0xFFFF5FB7`. Not established: which fault sets `[9741]` and `[AD44]`.

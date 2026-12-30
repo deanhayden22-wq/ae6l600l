@@ -55167,6 +55167,486 @@
    "item": 391,
    "cluster": "factory_frame_and_open_points",
    "decoded_name": "vapour_valve_mode"
+  },
+  {
+   "address": "0x016BAE",
+   "kind": "function",
+   "name": "gearbox_messages_unpack",
+   "comment": "Every 8 ms: calls the unpackers of the automatic gearbox messages; no message is ever read here (item 290). (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_messages_unpack"
+  },
+  {
+   "address": "0x016BE4",
+   "kind": "function",
+   "name": "gearbox_messages_start",
+   "comment": "Start-up: receive records and defaults. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_messages_start"
+  },
+  {
+   "address": "0x016C04",
+   "kind": "function",
+   "name": "gearbox_messages_restart",
+   "comment": "Receive records again, counters cleared. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_messages_restart"
+  },
+  {
+   "address": "0x016C1E",
+   "kind": "function",
+   "name": "gearbox_messages_defaults",
+   "comment": "Default bytes: [5E94] = 0, [5E95] = 8, the rest 0. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_messages_defaults"
+  },
+  {
+   "address": "0x016C94",
+   "kind": "function",
+   "name": "gearbox_lever_unpack",
+   "comment": "[5E91] := lever code to bit. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_lever_unpack"
+  },
+  {
+   "address": "0x016CFE",
+   "kind": "function",
+   "name": "gearbox_gear_unpack",
+   "comment": "[5E92], [5E93] := two gear numbers. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_gear_unpack"
+  },
+  {
+   "address": "0x016D42",
+   "kind": "function",
+   "name": "gearbox_overrun_bit",
+   "comment": "[5E98] := message bit AND pedal released AND not a manual gearbox. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_overrun_bit"
+  },
+  {
+   "address": "0x016DCA",
+   "kind": "function",
+   "name": "gearbox_request_5E94",
+   "comment": "[5E94] := 0, 2 or 4 and a pass count. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_request_5E94"
+  },
+  {
+   "address": "0x016E24",
+   "kind": "function",
+   "name": "gearbox_request_change_count",
+   "comment": "[5E76] counts passes since [5E94] changed to or from 4. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_request_change_count"
+  },
+  {
+   "address": "0x016E60",
+   "kind": "function",
+   "name": "gearbox_unpack_5E95",
+   "comment": "[5E95] at most 8, two compare bits. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_unpack_5E95"
+  },
+  {
+   "address": "0x016E94",
+   "kind": "function",
+   "name": "gearbox_unpack_5EA2",
+   "comment": "Two bits. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_unpack_5EA2"
+  },
+  {
+   "address": "0x016EAE",
+   "kind": "function",
+   "name": "gearbox_unpack_5EA3",
+   "comment": "Three bits. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_unpack_5EA3"
+  },
+  {
+   "address": "0x016EDC",
+   "kind": "function",
+   "name": "gearbox_unpack_5E9B",
+   "comment": "[5E9B] := upper nibble 4 or 9. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_unpack_5E9B"
+  },
+  {
+   "address": "0x016EF8",
+   "kind": "function",
+   "name": "gearbox_unpack_5E97",
+   "comment": "[5E97] := two bits as 0..3. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gearbox_unpack_5E97"
+  },
+  {
+   "address": "0x017722",
+   "kind": "function",
+   "name": "starter_request_5F07",
+   "comment": "[5F07] := [5F05] = 1 and [5F06] = 1 and bit 0 of [61E4]. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "starter_request_5F07"
+  },
+  {
+   "address": "0x018302",
+   "kind": "function",
+   "name": "rx_501_start",
+   "comment": "Start-up of the frame 0x501 / 0x512 / 0x513 reader. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "rx_501_start"
+  },
+  {
+   "address": "0x01832E",
+   "kind": "function",
+   "name": "rx_501_restart",
+   "comment": "The same after a network restart. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "rx_501_restart"
+  },
+  {
+   "address": "0x01841C",
+   "kind": "function",
+   "name": "rx512_byte2_unpack",
+   "comment": "Four top bits to [5F9B], [5F9C], [5F9E], [5F9D]. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "rx512_byte2_unpack"
+  },
+  {
+   "address": "0x018534",
+   "kind": "function",
+   "name": "overrun_stop_request_5FB7",
+   "comment": "[5FB7] := frame 0x501 bit AND frame 0x512 bit AND pedal released AND engine able to give torque. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "overrun_stop_request_5FB7"
+  },
+  {
+   "address": "0x01856A",
+   "kind": "function",
+   "name": "gear_set_select_5FB8",
+   "comment": "[5FB8] from two frame 0x512 bits, held 63 passes. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gear_set_select_5FB8"
+  },
+  {
+   "address": "0x01868C",
+   "kind": "function",
+   "name": "cruise_buttons_start",
+   "comment": "Start-up values of the button bytes. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "cruise_buttons_start"
+  },
+  {
+   "address": "0x018C5E",
+   "kind": "function",
+   "name": "cruise_distance_button_steps",
+   "comment": "A press of [5FD7] steps [5FD8] / [5FD9]; sent in frame 0x411 only. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "cruise_distance_button_steps"
+  },
+  {
+   "address": "0x01BBF0",
+   "kind": "function",
+   "name": "cruise_refused_for_code",
+   "comment": "[61C0] := one of three fault bytes, unless [AE0F] = 1. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "cruise_refused_for_code"
+  },
+  {
+   "address": "0x01BFEC",
+   "kind": "function",
+   "name": "cruise_reason_kept_defaults",
+   "comment": "Two kept bytes to 0. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "cruise_reason_kept_defaults"
+  },
+  {
+   "address": "0x01C006",
+   "kind": "function",
+   "name": "cruise_reason_start",
+   "comment": "Start-up copies of the previous states. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "cruise_reason_start"
+  },
+  {
+   "address": "0x01FCF0",
+   "kind": "function",
+   "name": "rear_o2_at_state_start",
+   "comment": "[639C] := rear O2 value on the first pass with [7C9D] on, 0 when off. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "rear_o2_at_state_start"
+  },
+  {
+   "address": "0x01FD20",
+   "kind": "function",
+   "name": "rear_o2_at_state_stop",
+   "comment": "The same cell to 0 with the engine stopped. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "rear_o2_at_state_stop"
+  },
+  {
+   "address": "0x01FE18",
+   "kind": "function",
+   "name": "kept_21A4_bad",
+   "comment": "Key-on check of [21A4]. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "kept_21A4_bad"
+  },
+  {
+   "address": "0x0127DA",
+   "kind": "function",
+   "name": "ac_state_pass_count",
+   "comment": "Passes since [5BE2] changed, while [5BEA] = 1. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "ac_state_pass_count"
+  },
+  {
+   "address": "0x012890",
+   "kind": "function",
+   "name": "ac_state_settled",
+   "comment": "[5BEB] := state held for its time (both times are 0). (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "ac_state_settled"
+  },
+  {
+   "address": "0x0128D8",
+   "kind": "function",
+   "name": "front_o2_kept_bad_call",
+   "comment": "Key-on check, calls the next one. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "front_o2_kept_bad_call"
+  },
+  {
+   "address": "0x0128F8",
+   "kind": "function",
+   "name": "front_o2_kept_bad",
+   "comment": "Key-on check of [20B0] and [20B8]. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "front_o2_kept_bad"
+  },
+  {
+   "address": "0x011E6C",
+   "kind": "function",
+   "name": "ac_slow_task",
+   "comment": "The fifteen air conditioning steps, every 64 ms. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "ac_slow_task"
+  },
+  {
+   "address": "0x011EAA",
+   "kind": "function",
+   "name": "ac_start",
+   "comment": "Start-up of the air conditioning cells. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "ac_start"
+  },
+  {
+   "address": "0x013422",
+   "kind": "function",
+   "name": "tumble_motor_line_read",
+   "comment": "Every 24 calls: both drivers off for a moment, reads the two fault pins. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "tumble_motor_line_read"
+  },
+  {
+   "address": "0x0137AE",
+   "kind": "function",
+   "name": "pin_low_twice",
+   "comment": "Two equal low reads. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "pin_low_twice"
+  },
+  {
+   "address": "0x01429C",
+   "kind": "function",
+   "name": "can_kept_bad",
+   "comment": "Key-on check, any of two. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "can_kept_bad"
+  },
+  {
+   "address": "0x0142CC",
+   "kind": "function",
+   "name": "can_send_start",
+   "comment": "Start-up of the send side. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "can_send_start"
+  },
+  {
+   "address": "0x0161EC",
+   "kind": "function",
+   "name": "msg601_pedal_with_limit",
+   "comment": "Pedal byte of frame 0x601, limited by speed; all three limit tables are 100. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "msg601_pedal_with_limit"
+  },
+  {
+   "address": "0x01625A",
+   "kind": "function",
+   "name": "kept_20BC_20BE_bad",
+   "comment": "Key-on check of [20BC] and [20BE]. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "kept_20BC_20BE_bad"
+  },
+  {
+   "address": "0x016352",
+   "kind": "function",
+   "name": "can_send_cells_start",
+   "comment": "Start-up of the send cells. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "can_send_cells_start"
+  },
+  {
+   "address": "0x016558",
+   "kind": "function",
+   "name": "battery_low_5E45",
+   "comment": "[5E45] := battery under 9.0 V, off at 9.5 V. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "battery_low_5E45"
+  },
+  {
+   "address": "0xFFFF5FB7",
+   "kind": "ram",
+   "name": "overrun_stop_request",
+   "comment": "1 = network asks for no overrun cut and no slow torque run-down, pedal released (item 392). (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "overrun_stop_request"
+  },
+  {
+   "address": "0xFFFF5FB8",
+   "kind": "ram",
+   "name": "gear_set_select",
+   "comment": "Chooses between identical tables: no effect. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "gear_set_select"
+  },
+  {
+   "address": "0xFFFF61C0",
+   "kind": "ram",
+   "name": "cruise_refused_for_code",
+   "comment": "1 = a fault byte refuses cruise control. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "cruise_refused_for_code"
+  },
+  {
+   "address": "0xFFFF639C",
+   "kind": "ram",
+   "name": "rear_o2_at_state_start",
+   "comment": "Rear O2 value when [7C9D] went on. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "rear_o2_at_state_start"
+  },
+  {
+   "address": "0xFFFF5F07",
+   "kind": "ram",
+   "name": "starter_request_can",
+   "comment": "Starter request from two message bits and [61E4]. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "starter_request_can"
+  },
+  {
+   "address": "0xFFFF5E45",
+   "kind": "ram",
+   "name": "battery_low_9V",
+   "comment": "Under 9.0 V, off at 9.5 V. (item 392)",
+   "trace": "disassembly/analysis/start_up_pieces_below_020000_trace.txt",
+   "item": 392,
+   "cluster": "start_up_pieces_below_020000",
+   "decoded_name": "battery_low_9V"
   }
  ]
 }
