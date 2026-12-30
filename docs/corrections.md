@@ -11170,3 +11170,15 @@ Trace: `disassembly/analysis/heater_check_kept_trace.txt`. Emulation: `scripts/t
 * **The rest** checks, copies and resets kept test results of P0140, P0141, P0037 and P0038.
 
 Named 22 functions and 3 cells (cluster `heater_check_kept`). No lever. Not established: what writes `0xFFFF5C28`, one of the P0141 conditions.
+
+---
+
+## 362. Misfire flag bits run in firing order (1, 3, 2, 4), the live counts `0xFFFF9FD1`..`9FD4` in cylinder order; no hidden condition in the counting — **ANSWERS plan row 169; BUILDS ON items 322, 323 and 331; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/misfire_count_parts_trace.txt`. Emulation: `scripts/trace/emu_misfire_count_parts.py` (6 checks, all PASS), run on 20.19c; same bytes in stock and 20.19e.
+
+* **Bits:** in `[A170]`, `[A186]` and `[A188]` bit 0 is cylinder 1, bit 1 cylinder 3, bit 2 cylinder 2, bit 3 cylinder 4. **A log of these bytes must be read that way.** The four counts need no change.
+* **When a window counts:** marked now, or marked as a candidate and not cleared by both later checks (64 combinations run).
+* **After start** the crank pattern learning waits 62 turns.
+
+Named 11 functions and 2 cells (cluster `misfire_count_parts`). No lever.

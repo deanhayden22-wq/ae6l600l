@@ -49507,6 +49507,106 @@
    "item": 361,
    "cluster": "heater_check_kept",
    "decoded_name": "p0141_result"
+  },
+  {
+   "address": "0x074A82",
+   "kind": "function",
+   "name": "misfire_start_values",
+   "comment": "Start-up values of the misfire monitor. (item 362)",
+   "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
+   "item": 362,
+   "cluster": "misfire_count_parts",
+   "decoded_name": "misfire_start_values"
+  },
+  {
+   "address": "0x074C4C",
+   "kind": "function",
+   "name": "misfire_clear_counts",
+   "comment": "After clear codes: snapshots, kept counters and the working counters to 0. (item 362)",
+   "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
+   "item": 362,
+   "cluster": "misfire_count_parts",
+   "decoded_name": "misfire_clear_counts"
+  },
+  {
+   "address": "0x074E30",
+   "kind": "function",
+   "name": "misfire_kept_counters_clear",
+   "comment": "Kept counters to 0. (item 362)",
+   "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
+   "item": 362,
+   "cluster": "misfire_count_parts",
+   "decoded_name": "misfire_kept_counters_clear"
+  },
+  {
+   "address": "0x074FD0",
+   "kind": "function",
+   "name": "misfire_kept_counters_check",
+   "comment": "Check of the copies, 1 = damaged. (item 362)",
+   "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
+   "item": 362,
+   "cluster": "misfire_count_parts",
+   "decoded_name": "misfire_kept_counters_check"
+  },
+  {
+   "address": "0x07515E",
+   "kind": "function",
+   "name": "misfire_kept_counters_restore",
+   "comment": "Puts the copies back. (item 362)",
+   "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
+   "item": 362,
+   "cluster": "misfire_count_parts",
+   "decoded_name": "misfire_kept_counters_restore"
+  },
+  {
+   "address": "0x0752D4",
+   "kind": "function",
+   "name": "misfire_kept_counters_save",
+   "comment": "Stores the copies. (item 362)",
+   "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
+   "item": 362,
+   "cluster": "misfire_count_parts",
+   "decoded_name": "misfire_kept_counters_save"
+  },
+  {
+   "address": "0x075826",
+   "kind": "function",
+   "name": "misfire200_snapshot_clear",
+   "comment": "Clears the 200-turn code snapshot. (item 362)",
+   "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
+   "item": 362,
+   "cluster": "misfire_count_parts",
+   "decoded_name": "misfire200_snapshot_clear"
+  },
+  {
+   "address": "0x075846",
+   "kind": "function",
+   "name": "misfire1000_snapshot_clear",
+   "comment": "Clears the 1000-turn code snapshot. (item 362)",
+   "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
+   "item": 362,
+   "cluster": "misfire_count_parts",
+   "decoded_name": "misfire1000_snapshot_clear"
+  },
+  {
+   "address": "0x07A708",
+   "kind": "function",
+   "name": "misfire_learn_wait",
+   "comment": "Countdown [9FAC], one step per two turns. (item 362)",
+   "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
+   "item": 362,
+   "cluster": "misfire_count_parts",
+   "decoded_name": "misfire_learn_wait"
+  },
+  {
+   "address": "0xFFFF9FAC",
+   "kind": "ram",
+   "name": "misfire_learn_wait_left",
+   "comment": "u16: two-turn steps left before the crank pattern learning may sample. (item 362)",
+   "trace": "disassembly/analysis/misfire_count_parts_trace.txt",
+   "item": 362,
+   "cluster": "misfire_count_parts",
+   "decoded_name": "misfire_learn_wait_left"
   }
  ]
 }
