@@ -581,6 +581,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000723ACL, "sensor_final_handler");
         n += drop(0x000724C8L, "sensor_data_acq_b");
         n += drop(0x00072674L, "call_07267E_then_0727F0");
+        n += drop(0x00072F5EL, "drv_status_fetch_all");
         n += drop(0x000758DEL, "egr_main_setup");
         n += drop(0x00078800L, "misfire_mon_reader_9A80");
         n += drop(0x000789C0L, "misfire_mon_reader_9A5C");
@@ -691,6 +692,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF4284L, "injdt_workspace");
         n += drop(0xFFFF42F4L, "injdt_companion");
         n += drop(0xFFFF447AL, "maf_prescale_counter");
+        n += drop(0xFFFF447BL, "maf_timer_counter");
         n += drop(0xFFFF447CL, "atu_timer_period");
         n += drop(0xFFFF4483L, "device_reg17_debounced");
         n += drop(0xFFFF4484L, "switch_word_4484");
@@ -972,6 +974,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF972BL, "throttle_sensor_state");
         n += drop(0xFFFF972CL, "gbr_learn_972C");
         n += drop(0xFFFF9758L, "gbr_learn_9758");
+        n += drop(0xFFFF97F0L, "gbr_learn_97F0");
         n += drop(0xFFFF980CL, "sched_periodic_GBR");
         n += drop(0xFFFF984AL, "gbr_sched_984A");
         n += drop(0xFFFF984CL, "gbr_sched_984C");
@@ -1004,7 +1007,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 940 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 943 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

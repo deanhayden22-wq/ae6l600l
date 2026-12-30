@@ -10969,3 +10969,16 @@ Trace: `disassembly/analysis/coolant_cam_supply_checks_trace.txt`. Emulation: `s
 * **P060B:** the two readings of the throttle sensor differ by about 10 % for 24 ms.
 
 Named 16 functions and 12 cells (cluster `coolant_cam_supply_checks`). No lever.
+
+---
+
+## 347. P1400 stays on in the tune: unplugging the tank pressure valve sets it; a silent output chip is another cause of P0606 — **ANSWERS plan row 153; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/driver_chip_codes_trace.txt`. Emulation: `scripts/trace/emu_driver_chip_codes.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **P1400 / P1420:** one valve line (port `0xFFFFF74E` bit 15, moved by `0x02796C` in the tank leak test). A wrong line status for 2.7 s sets P1400 while off, P1420 while on. Both codes are on in 20.19c and 20.19e, while the other vapour codes are off. So if that valve is removed, its plug needs an equal load, or P1400 comes (inferred: an open line reads status 2 or 3).
+* **P0606:** also set when one of the two output chips gives no status on any line for 2.7 s. P0606 switches the throttle motor off (item 301).
+* **P0037 / P0038:** rear sensor heater line against its duty, 10 s and 2.6 s. Off in the tune.
+* The plan row called `0x0825E8` a spring test; it is not.
+
+Named 18 functions and 7 cells (cluster `driver_chip_codes`). No lever.

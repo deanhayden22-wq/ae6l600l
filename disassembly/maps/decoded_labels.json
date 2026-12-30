@@ -22461,12 +22461,12 @@
   {
    "address": "0x072F5E",
    "kind": "function",
-   "name": "drv_status_fetch_all",
-   "comment": "[97F1]=0x00C9E8(0,0); [97F2+i] = 0x00C9E8 of (0,10)(1,9)(1,8)(1,10)(0,1)(1,1)(1,0)(1,4)(0,2)(1,2)(0,3)(1,3)(0,16)(1,16)(0,17)(1,17). Called from 0x04907C every 16th pass.",
-   "trace": "disassembly/analysis/boost_disable_inputs_trace.txt",
-   "item": 141,
-   "cluster": "boost_disable_inputs",
-   "decoded_name": "drv_status_fetch_all"
+   "name": "output_line_status_copy",
+   "comment": "Copies 17 line status bytes to [97F1]..[9801]. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "output_line_status_copy"
   },
   {
    "address": "0x09EED8",
@@ -45817,6 +45817,246 @@
    "item": 346,
    "cluster": "coolant_cam_supply_checks",
    "decoded_name": "key_on_passes"
+  },
+  {
+   "address": "0x0825E8",
+   "kind": "function",
+   "name": "output_chip_silent_check",
+   "comment": "128 ms: an output chip without status ([97F0]) or a bad chip answer for 21 calls sets [2EB0] (P0606). (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "output_chip_silent_check"
+  },
+  {
+   "address": "0x082702",
+   "kind": "function",
+   "name": "output_chip_silent_check_service",
+   "comment": "Same in the service mode: result only to [2EB2] / [2EB4], used at key-off. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "output_chip_silent_check_service"
+  },
+  {
+   "address": "0x0825A0",
+   "kind": "function",
+   "name": "output_chip_copies_check",
+   "comment": "1 = a kept value is damaged. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "output_chip_copies_check"
+  },
+  {
+   "address": "0x08257C",
+   "kind": "function",
+   "name": "output_chip_kept_defaults",
+   "comment": "Three kept values := 0. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "output_chip_kept_defaults"
+  },
+  {
+   "address": "0x073006",
+   "kind": "function",
+   "name": "output_chips_silent_flag",
+   "comment": "[97F0] := 1 when all lines of one output chip give no status. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "output_chips_silent_flag"
+  },
+  {
+   "address": "0x07307E",
+   "kind": "function",
+   "name": "output_chips_status_group",
+   "comment": "One group of up to four line status bytes. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "output_chips_status_group"
+  },
+  {
+   "address": "0x073118",
+   "kind": "function",
+   "name": "output_line_status_valid",
+   "comment": "r0 = 0..3 as given, else 255. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "output_line_status_valid"
+  },
+  {
+   "address": "0x00CAC4",
+   "kind": "function",
+   "name": "output_chip_answer_take",
+   "comment": "r0 = [447B], then [447B] := 2 (no answer yet). (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "output_chip_answer_take"
+  },
+  {
+   "address": "0x0822DE",
+   "kind": "function",
+   "name": "rear_heater_codes_allowed",
+   "comment": "[A430]: test allowed, 1 s after cranking, under 8000 rpm. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "rear_heater_codes_allowed"
+  },
+  {
+   "address": "0x08232E",
+   "kind": "function",
+   "name": "rear_heater_line_count",
+   "comment": "Counts passes with the heater line against its duty. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "rear_heater_line_count"
+  },
+  {
+   "address": "0x08245C",
+   "kind": "function",
+   "name": "rear_heater_codes_report",
+   "comment": "P0037 after 1250 passes, P0038 after 320 passes of 8 ms. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "rear_heater_codes_report"
+  },
+  {
+   "address": "0x0823C4",
+   "kind": "function",
+   "name": "rear_heater_codes_step",
+   "comment": "Calls 0x08245C with the two code numbers. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "rear_heater_codes_step"
+  },
+  {
+   "address": "0x08250C",
+   "kind": "function",
+   "name": "rear_heater_test_defaults",
+   "comment": "Kept results := 0 and 1. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "rear_heater_test_defaults"
+  },
+  {
+   "address": "0x084E80",
+   "kind": "function",
+   "name": "p1400_check",
+   "comment": "Pressure valve line off: status 2 or 3 for 20 calls reports P1400. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "p1400_check"
+  },
+  {
+   "address": "0x084F86",
+   "kind": "function",
+   "name": "p1400_check_service",
+   "comment": "Same in the service mode, result kept in [2EEC] / [2EEE]. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "p1400_check_service"
+  },
+  {
+   "address": "0x085068",
+   "kind": "function",
+   "name": "p1420_check",
+   "comment": "Pressure valve line on: status 1 for 20 calls reports P1420. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "p1420_check"
+  },
+  {
+   "address": "0x085164",
+   "kind": "function",
+   "name": "p1420_check_service",
+   "comment": "Same in the service mode, result kept in [2EF0] / [2EF2]. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "p1420_check_service"
+  },
+  {
+   "address": "0xFFFF2EB0",
+   "kind": "ram",
+   "name": "p0606_output_chip",
+   "comment": "kept u8: 1 = output chip fault. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "p0606_output_chip"
+  },
+  {
+   "address": "0xFFFF97F0",
+   "kind": "ram",
+   "name": "output_chip_silent",
+   "comment": "u8: 1 = one output chip gives no status. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "output_chip_silent"
+  },
+  {
+   "address": "0xFFFF97F1",
+   "kind": "ram",
+   "name": "pressure_valve_line_status",
+   "comment": "u8: 0 good, 1 fault while on, 2 / 3 fault while off, 255 none. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "pressure_valve_line_status"
+  },
+  {
+   "address": "0xFFFF447B",
+   "kind": "ram",
+   "name": "output_chip_answer",
+   "comment": "u8: 0 good, 1 bad, 2 none yet. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "output_chip_answer"
+  },
+  {
+   "address": "0xFFFFA430",
+   "kind": "ram",
+   "name": "rear_heater_test_on",
+   "comment": "u8: 1 = P0037 / P0038 tests allowed. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "rear_heater_test_on"
+  },
+  {
+   "address": "0xFFFF2EEC",
+   "kind": "ram",
+   "name": "p1400_service_result",
+   "comment": "kept u8: fault seen in the service mode. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "p1400_service_result"
+  },
+  {
+   "address": "0xFFFF2EF0",
+   "kind": "ram",
+   "name": "p1420_service_result",
+   "comment": "kept u8: fault seen in the service mode. (item 347)",
+   "trace": "disassembly/analysis/driver_chip_codes_trace.txt",
+   "item": 347,
+   "cluster": "driver_chip_codes",
+   "decoded_name": "p1420_service_result"
   }
  ]
 }
