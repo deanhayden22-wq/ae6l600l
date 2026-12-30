@@ -1,0 +1,201 @@
+====================================================================================================================
+KEPT MEMORY NAMED: WHAT STAYS OVER KEY-OFF AND WHAT "CLEAR CODES" WIPES
+====================================================================================================================
+Date           : 2026-12-30 (Batch 35 row 233, corrections item 423)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_kept_cells_named.py (all PASS); fn_dump listings.
+Builds on      : items 124, 294, 372, 389 and the traces that decoded each writer.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 233): what is really kept over key-off, and what does "clear codes" wipe?
+
+  KEPT: learned fuel (four cells), IAM and its step, the 35 learned knock cells, codes and their 37 stored values, results of the
+  long tests, misfire learning, throttle and idle learning, wake-up timer, cruise-off reasons, the program fault log.
+  "CLEAR CODES": learned fuel, IAM and the knock grid at the next start (item 124) [K1..K3], test results at once (item 389).
+  Misfire tables come back from their own chip (item 294).
+  NOT COPIED at key-off: learned fuel, IAM, knock grid (item 389).
+
+  Names that said something wrong: [36F0] "diag_mode_status" (cylinder bits of the last misfire code), [3C90] "knock_status_shadow"
+  (km with the lamp on), [323C] "FLKC_BASE_STEP" (step of IAM), [322C] "FLKC_slow_learning_value", [3D08]..[3D1C] "inj_..." (memory
+  test only), [2368] "evap_workspace_base" (front O2 sensor), [2D38] "timer" (misfire result), [3654] "cal_mirror_cache_A" (coolant at engine stop).
+
+  LEFT OUT ON PURPOSE: [33F4], [341A], [341C], [3420] belong to the anti-theft system.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x0344BA ====
+CONTRACT   The four learned fuel cells [316C] [3174] [317C] [3184] := 0.
+LISTING
+; function 0x0344BA..0x0344EE  26 instructions  rom AE5L600L 20g rev 20.19c.bin
+0344BA: 2FC6  mov.l r12,@-r15
+0344BC: 2FD6  mov.l r13,@-r15
+0344BE: 2FE6  mov.l r14,@-r15
+0344C0: 4F22  sts.l pr,@-r15
+0344C2: FFEB  fmov.s fr14,@-r15
+0344C4: EE00  mov #0,r14
+0344C6: 6DE3  mov r14,r13
+0344C8: EC04  mov #4,r12
+0344CA: A007  bra 0x0344DC
+0344CC: FE8D  fldi0 fr14
+0344CE: D46C  mov.l @(0x034680),r4          ; = 0xFFFF316C RAM
+0344D0: 34DC  add r13,r4
+0344D2: D270  mov.l @(0x034694),r2          ; = 0x000BDBCC ROM
+0344D4: 420B  jsr @r2                       ; -> 0x0BDBCC
+0344D6: F4EC  fmov fr14,fr4
+0344D8: 7E01  add #1,r14
+0344DA: 7D08  add #8,r13
+0344DC: 62EC  extu.b r14,r2
+0344DE: 32C3  cmp/ge r12,r2
+0344E0: 8BF5  bf 0x0344CE
+0344E2: FEF9  fmov.s @r15+,fr14
+0344E4: 4F26  lds.l @r15+,pr
+0344E6: 6EF6  mov.l @r15+,r14
+0344E8: 6DF6  mov.l @r15+,r13
+0344EA: 000B  rts
+0344EC: 6CF6  mov.l @r15+,r12
+;   pool 0x034680: .long 0xFFFF316C  RAM
+;   pool 0x034694: .long 0x000BDBCC  ROM
+
+==== 0x045874 ====
+CONTRACT   IAM [3234] := "Advance Multiplier (Initial)", its step [323C] := 0.25, IAM learning mode set in [3244].
+LISTING
+; function 0x045874..0x0458A0  22 instructions  rom AE5L600L 20g rev 20.19c.bin
+045874: 4F22  sts.l pr,@-r15
+045876: D493  mov.l @(0x045AC4),r4          ; = 0xFFFF3234 RAM
+045878: D293  mov.l @(0x045AC8),r2          ; = 0x000BDBCC ROM
+04587A: D694  mov.l @(0x045ACC),r6          ; = 0x000D2EE0 CAL
+04587C: 420B  jsr @r2                       ; -> 0x0BDBCC
+04587E: F468  fmov.s @r6,fr4
+045880: D493  mov.l @(0x045AD0),r4          ; = 0xFFFF323C RAM
+045882: D291  mov.l @(0x045AC8),r2          ; = 0x000BDBCC ROM
+045884: D693  mov.l @(0x045AD4),r6          ; = 0x000D2EE4 CAL
+045886: 420B  jsr @r2                       ; -> 0x0BDBCC
+045888: F468  fmov.s @r6,fr4
+04588A: D693  mov.l @(0x045AD8),r6          ; = 0xFFFF3244 RAM
+04588C: 6060  mov.b @r6,r0
+04588E: C9FC  and #252,r0
+045890: CB02  or #2,r0
+045892: 2600  mov.b r0,@r6
+045894: 6060  mov.b @r6,r0
+045896: C9F3  and #243,r0
+045898: CB08  or #8,r0
+04589A: 4F26  lds.l @r15+,pr
+04589C: 000B  rts
+04589E: 2600  mov.b r0,@r6
+;   pool 0x045AC4: .long 0xFFFF3234  RAM
+;   pool 0x045AC8: .long 0x000BDBCC  ROM
+;   pool 0x045ACC: .long 0x000D2EE0  CAL
+;   pool 0x045AD0: .long 0xFFFF323C  RAM
+;   pool 0x045AD4: .long 0x000D2EE4  CAL
+;   pool 0x045AD8: .long 0xFFFF3244  RAM
+
+==== 0x0460B4 ====
+CONTRACT   The 35 learned knock cells [3248].. := 0 and their 35 flag bytes [3360].. := 0.
+LISTING
+; function 0x0460B4..0x046104  40 instructions  rom AE5L600L 20g rev 20.19c.bin
+0460B4: 2FA6  mov.l r10,@-r15
+0460B6: 2FB6  mov.l r11,@-r15
+0460B8: 2FC6  mov.l r12,@-r15
+0460BA: 2FD6  mov.l r13,@-r15
+0460BC: 2FE6  mov.l r14,@-r15
+0460BE: 4F22  sts.l pr,@-r15
+0460C0: FFEB  fmov.s fr14,@-r15
+0460C2: EE00  mov #0,r14
+0460C4: 6CE3  mov r14,r12
+0460C6: 6DE3  mov r14,r13
+0460C8: EB23  mov #35,r11
+0460CA: FE8D  fldi0 fr14
+0460CC: A00F  bra 0x0460EE
+0460CE: 6AE3  mov r14,r10
+0460D0: D490  mov.l @(0x046314),r4          ; = 0xFFFF3248 RAM
+0460D2: 34DC  add r13,r4
+0460D4: D290  mov.l @(0x046318),r2          ; = 0x000BDBCC ROM
+0460D6: 420B  jsr @r2                       ; -> 0x0BDBCC
+0460D8: F4EC  fmov fr14,fr4
+0460DA: D290  mov.l @(0x04631C),r2          ; = 0x000BE9A0 ROM
+0460DC: 420B  jsr @r2                       ; -> 0x0BE9A0
+0460DE: 64A3  mov r10,r4
+0460E0: 6203  mov r0,r2
+0460E2: D68F  mov.l @(0x046320),r6          ; = 0xFFFF3360 RAM
+0460E4: 60C3  mov r12,r0
+0460E6: 0625  mov.w r2,@(r0,r6)
+0460E8: 7E01  add #1,r14
+0460EA: 7D08  add #8,r13
+0460EC: 7C02  add #2,r12
+0460EE: 62EC  extu.b r14,r2
+0460F0: 32B3  cmp/ge r11,r2
+0460F2: 8BED  bf 0x0460D0
+0460F4: FEF9  fmov.s @r15+,fr14
+0460F6: 4F26  lds.l @r15+,pr
+0460F8: 6EF6  mov.l @r15+,r14
+0460FA: 6DF6  mov.l @r15+,r13
+0460FC: 6CF6  mov.l @r15+,r12
+0460FE: 6BF6  mov.l @r15+,r11
+046100: 000B  rts
+046102: 6AF6  mov.l @r15+,r10
+;   pool 0x046314: .long 0xFFFF3248  RAM
+;   pool 0x046318: .long 0x000BDBCC  ROM
+;   pool 0x04631C: .long 0x000BE9A0  ROM
+;   pool 0x046320: .long 0xFFFF3360  RAM
+
+==== 0x0594A0 ====
+CONTRACT   Kept values of the air pump group back to their start values: temperature [3654] = -40, pump times 0.
+LISTING
+; function 0x0594A0..0x0594F8  44 instructions  rom AE5L600L 20g rev 20.19c.bin
+0594A0: 2FD6  mov.l r13,@-r15
+0594A2: 2FE6  mov.l r14,@-r15
+0594A4: 4F22  sts.l pr,@-r15
+0594A6: D27F  mov.l @(0x0596A4),r2          ; = 0xFFFF8E30 RAM
+0594A8: 6620  mov.b @r2,r6
+0594AA: 2668  tst r6,r6
+0594AC: 8B20  bf 0x0594F0
+0594AE: D472  mov.l @(0x059678),r4          ; = 0xFFFF364C RAM
+0594B0: D27D  mov.l @(0x0596A8),r2          ; = 0x000BDBCC ROM
+0594B2: C77E  mova @(0x0596AC),r0           ; -> 0x0596AC: long 0x47960000 f32 76800
+0594B4: 420B  jsr @r2                       ; -> 0x0BDBCC
+0594B6: F408  fmov.s @r0,fr4
+0594B8: D471  mov.l @(0x059680),r4          ; = 0xFFFF3654 RAM
+0594BA: D27B  mov.l @(0x0596A8),r2          ; = 0x000BDBCC ROM
+0594BC: C77C  mova @(0x0596B0),r0           ; -> 0x0596B0: long 0xC2200000 f32 -40
+0594BE: 420B  jsr @r2                       ; -> 0x0BDBCC
+0594C0: F408  fmov.s @r0,fr4
+0594C2: D67C  mov.l @(0x0596B4),r6          ; = 0x000BE9B0 ROM
+0594C4: 460B  jsr @r6                       ; -> 0x0BE9B0
+0594C6: E400  mov #0,r4
+0594C8: DD6E  mov.l @(0x059684),r13         ; = 0xFFFF365C RAM
+0594CA: 2D02  mov.l r0,@r13
+0594CC: D679  mov.l @(0x0596B4),r6          ; = 0x000BE9B0 ROM
+0594CE: 460B  jsr @r6                       ; -> 0x0BE9B0
+0594D0: E400  mov #0,r4
+0594D2: 1D01  mov.l r0,@(4,r13)
+0594D4: DE78  mov.l @(0x0596B8),r14         ; = 0x000BE9A0 ROM
+0594D6: E4FF  mov #-1,r4
+0594D8: 4E0B  jsr @r14                      ; -> 0x0BE9A0
+0594DA: 644C  extu.b r4,r4
+0594DC: 81D4  mov.w r0,@(8,r13)
+0594DE: 4E0B  jsr @r14                      ; -> 0x0BE9A0
+0594E0: E401  mov #1,r4
+0594E2: 81D5  mov.w r0,@(10,r13)
+0594E4: 4E0B  jsr @r14                      ; -> 0x0BE9A0
+0594E6: E400  mov #0,r4
+0594E8: 81D6  mov.w r0,@(12,r13)
+0594EA: 4E0B  jsr @r14                      ; -> 0x0BE9A0
+0594EC: E400  mov #0,r4
+0594EE: 81D7  mov.w r0,@(14,r13)
+0594F0: 4F26  lds.l @r15+,pr
+0594F2: 6EF6  mov.l @r15+,r14
+0594F4: 000B  rts
+0594F6: 6DF6  mov.l @r15+,r13
+;   pool 0x059678: .long 0xFFFF364C  RAM
+;   pool 0x059680: .long 0xFFFF3654  RAM
+;   pool 0x059684: .long 0xFFFF365C  RAM
+;   pool 0x0596A4: .long 0xFFFF8E30  RAM
+;   pool 0x0596A8: .long 0x000BDBCC  ROM
+;   pool 0x0596B4: .long 0x000BE9B0  ROM
+;   pool 0x0596B8: .long 0x000BE9A0  ROM

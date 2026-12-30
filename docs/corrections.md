@@ -11989,3 +11989,16 @@ Trace: `disassembly/analysis/check_and_code_cells_trace.txt`. Emulation: `script
 * **`[AF3B]`** = engine has run for 1 s in this drive.
 * **No tuning use.** These cells feed checks, codes and scan tool answers only.
 * **`[A224]`** has no reader or writer that the index can see; that is a lower bound.
+
+---
+
+## 423. Kept memory named: 50 cells, among them learned fuel, IAM and the knock grid; five "injector", "knock" and "mode" names there were wrong — **ANSWERS plan row 233; BUILDS ON items 124 and 389; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/kept_cells_named_trace.txt`. Emulation: `scripts/trace/emu_kept_cells_named.py` (6 checks, all PASS). Cells without a check are named from the store instruction and the already decoded function around it.
+
+* **Learned fuel:** f32 `[316C]`, `[3174]`, `[317C]`, `[3184]`. **IAM:** f32 `[3234]`, its step `[323C]`. **Knock grid:** 35 records from `[3248]`, flags from `[3360]`.
+* **"Clear codes"** sets all of these to their start values at the next start (item 124), and test results at once (item 389).
+* **Wrong names:** `[3C90]` "knock_status_shadow" is km driven with the lamp on; `[36F0]` "diag_mode_status" is the cylinder bits of the last misfire code; `[323C]` "FLKC_BASE_STEP" belongs to IAM; `[3D08]`..`[3D1C]` "inj_..." only test the memory at key-on; `[2368]` "evap_..." is the front O2 sensor.
+* **`[3654]`** = coolant temperature when the engine stopped, used at the next start for the air pump.
+* **Left out on purpose:** `[33F4]`, `[341A]`, `[341C]`, `[3420]` (anti-theft).
+* **`[322C]`** is a learned timing term, 0 to 1.0 degree, added to timing only while IAM is under 1 and falling 0.1 per call on knock (`0x042F48`, `timing_sum_trace.txt`). At IAM = 1 it adds nothing.

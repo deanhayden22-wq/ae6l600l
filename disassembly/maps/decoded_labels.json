@@ -6544,10 +6544,10 @@
    "address": "0x0344BA",
    "kind": "function",
    "name": "afl_cells_clear",
-   "comment": "Writes the four cell records 0xFFFF316C+8i := 0.0 with valid check words. Its only call site is 0x048972 in 0x048732, reached straight-line from 0x048732's entry. 0x048732 has two callers: event 17 and 0x047C40 (bsr 0x047DA6).",
-   "trace": "disassembly/analysis/afl_learning_trace.txt",
-   "item": 114,
-   "cluster": "afl_learning",
+   "comment": "The four learned fuel cells [316C] [3174] [317C] [3184] := 0. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
    "decoded_name": "afl_cells_clear"
   },
   {
@@ -65377,6 +65377,536 @@
    "item": 422,
    "cluster": "check_and_code_cells",
    "decoded_name": "codes_blocked"
+  },
+  {
+   "address": "0x045874",
+   "kind": "function",
+   "name": "iam_records_reset",
+   "comment": "IAM [3234] := \"Advance Multiplier (Initial)\", its step [323C] := 0.25, IAM learning mode set in [3244]. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "iam_records_reset"
+  },
+  {
+   "address": "0x0460B4",
+   "kind": "function",
+   "name": "flkc_grid_clear",
+   "comment": "The 35 learned knock cells [3248].. := 0 and their 35 flag bytes [3360].. := 0. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "flkc_grid_clear"
+  },
+  {
+   "address": "0x0594A0",
+   "kind": "function",
+   "name": "sai_kept_defaults_all",
+   "comment": "Kept values of the air pump group back to their start values: temperature [3654] = -40, pump times 0. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "sai_kept_defaults_all"
+  },
+  {
+   "address": "0xFFFF2064",
+   "kind": "ram",
+   "name": "trap_log_entries",
+   "comment": "kept fault log, up to 5 entries of 12 bytes; count in [2060]. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "trap_log_entries"
+  },
+  {
+   "address": "0xFFFF20A0",
+   "kind": "ram",
+   "name": "trap_log_last_code",
+   "comment": "u16 pair, code of the last program error. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "trap_log_last_code"
+  },
+  {
+   "address": "0xFFFF20A4",
+   "kind": "ram",
+   "name": "trap_log_last_value",
+   "comment": "u32 value stored with the last program error. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "trap_log_last_value"
+  },
+  {
+   "address": "0xFFFF20BC",
+   "kind": "ram",
+   "name": "engine_runs_count",
+   "comment": "u8 pair, counts drives in which the engine ran for 1 s; sent on the car network. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "engine_runs_count"
+  },
+  {
+   "address": "0xFFFF20C0",
+   "kind": "ram",
+   "name": "network_equipment_known",
+   "comment": "u8 pair, 0xA5 = equipment on the car network has been learned; [20C2] what it is. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "network_equipment_known"
+  },
+  {
+   "address": "0xFFFF20D4",
+   "kind": "ram",
+   "name": "cruise_off_reason_newest",
+   "comment": "u8 pair, first of the kept cruise-off reasons [20D4]..[20E8]. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "cruise_off_reason_newest"
+  },
+  {
+   "address": "0xFFFF2368",
+   "kind": "ram",
+   "name": "front_stuck_kept_result",
+   "comment": "u16 pair, result of the front sensor stuck check. Not a vapour system cell. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "front_stuck_kept_result"
+  },
+  {
+   "address": "0xFFFF236C",
+   "kind": "ram",
+   "name": "front_stuck_kept_copy",
+   "comment": "u16 pair, copy of [2368]. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "front_stuck_kept_copy"
+  },
+  {
+   "address": "0xFFFF2398",
+   "kind": "ram",
+   "name": "front_o2_kept_results",
+   "comment": "first of the 11 results of the last front O2 test. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "front_o2_kept_results"
+  },
+  {
+   "address": "0xFFFF24A8",
+   "kind": "ram",
+   "name": "air_test_kept_results",
+   "comment": "first of nine kept air pump and valve results. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "air_test_kept_results"
+  },
+  {
+   "address": "0xFFFF2AAC",
+   "kind": "ram",
+   "name": "misfire_kept_count_400",
+   "comment": "u16 pair, kept copy of the misfire count [9FA8]. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "misfire_kept_count_400"
+  },
+  {
+   "address": "0xFFFF2AB4",
+   "kind": "ram",
+   "name": "misfire_cells_learned",
+   "comment": "bytes, which misfire learning cells are learned. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "misfire_cells_learned"
+  },
+  {
+   "address": "0xFFFF2BF8",
+   "kind": "ram",
+   "name": "misfire_test_values_new",
+   "comment": "u8 pair, 1 = misfire counts of the last drive wait to be averaged. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "misfire_test_values_new"
+  },
+  {
+   "address": "0xFFFF2D38",
+   "kind": "ram",
+   "name": "misfire_kept_value_1",
+   "comment": "f32 record of the misfire results; copy in [2D40]. Not a timer. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "misfire_kept_value_1"
+  },
+  {
+   "address": "0xFFFF2D40",
+   "kind": "ram",
+   "name": "misfire_kept_value_1_copy",
+   "comment": "f32 record, copy of [2D38]. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "misfire_kept_value_1_copy"
+  },
+  {
+   "address": "0xFFFF2D88",
+   "kind": "ram",
+   "name": "misfire_kept_counters",
+   "comment": "u16 pair, first of the kept misfire counters. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "misfire_kept_counters"
+  },
+  {
+   "address": "0xFFFF2E48",
+   "kind": "ram",
+   "name": "p0140_kept_results",
+   "comment": "u16 pair, first of the kept rear O2 activity results. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "p0140_kept_results"
+  },
+  {
+   "address": "0xFFFF2EF4",
+   "kind": "ram",
+   "name": "p0441_kept_results",
+   "comment": "u16 pair, first of the kept vapour flow results. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "p0441_kept_results"
+  },
+  {
+   "address": "0xFFFF3174",
+   "kind": "ram",
+   "name": "afl_cell_1",
+   "comment": "f32 record, second learned fuel cell (airflow range 2 of 4). (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "afl_cell_1"
+  },
+  {
+   "address": "0xFFFF317C",
+   "kind": "ram",
+   "name": "afl_cell_2",
+   "comment": "f32 record, third learned fuel cell (airflow range 3 of 4). (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "afl_cell_2"
+  },
+  {
+   "address": "0xFFFF3184",
+   "kind": "ram",
+   "name": "afl_cell_3",
+   "comment": "f32 record, last learned fuel cell (highest airflow). (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "afl_cell_3"
+  },
+  {
+   "address": "0xFFFF322C",
+   "kind": "ram",
+   "name": "kept_advance_322C",
+   "comment": "f32 record, learned advance term written by 0x042F48, reset value ROM 0x0D2CF0. Not a knock cell. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "kept_advance_322C"
+  },
+  {
+   "address": "0xFFFF3234",
+   "kind": "ram",
+   "name": "iam",
+   "comment": "f32 record, ignition advance multiplier. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "iam"
+  },
+  {
+   "address": "0xFFFF323C",
+   "kind": "ram",
+   "name": "iam_step_size",
+   "comment": "f32 record, present step of IAM learning, 0.25 at reset. Not the FLKC step. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "iam_step_size"
+  },
+  {
+   "address": "0xFFFF3248",
+   "kind": "ram",
+   "name": "flkc_cells",
+   "comment": "f32 records x 35, the learned knock grid. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "flkc_cells"
+  },
+  {
+   "address": "0xFFFF3360",
+   "kind": "ram",
+   "name": "flkc_cell_flags",
+   "comment": "u8 pairs x 35, flag byte of each learned knock cell. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "flkc_cell_flags"
+  },
+  {
+   "address": "0xFFFF3444",
+   "kind": "ram",
+   "name": "idle_drift_state",
+   "comment": "u8 pair, state of the idle air drift correction. Not a code enable. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "idle_drift_state"
+  },
+  {
+   "address": "0xFFFF3480",
+   "kind": "ram",
+   "name": "leak_test_kept_1",
+   "comment": "u16 pair, first kept value of the leak test. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "leak_test_kept_1"
+  },
+  {
+   "address": "0xFFFF34EC",
+   "kind": "ram",
+   "name": "leak_test_results_copy",
+   "comment": "u16 pair, first of the copies of the leak test results. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "leak_test_results_copy"
+  },
+  {
+   "address": "0xFFFF35E4",
+   "kind": "ram",
+   "name": "p2610_kept_results",
+   "comment": "u8 pair, first kept result of the key-off timer check. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "p2610_kept_results"
+  },
+  {
+   "address": "0xFFFF35F4",
+   "kind": "ram",
+   "name": "p2610_kept_result_9",
+   "comment": "u8 pair, kept result of the key-off timer check. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "p2610_kept_result_9"
+  },
+  {
+   "address": "0xFFFF35FC",
+   "kind": "ram",
+   "name": "p2610_kept_result_13",
+   "comment": "u8 pair, kept result of the key-off timer check. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "p2610_kept_result_13"
+  },
+  {
+   "address": "0xFFFF3604",
+   "kind": "ram",
+   "name": "p2610_kept_result_17",
+   "comment": "u8 pair, kept result of the key-off timer check. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "p2610_kept_result_17"
+  },
+  {
+   "address": "0xFFFF3654",
+   "kind": "ram",
+   "name": "coolant_at_engine_stop",
+   "comment": "f32 record, coolant temperature when the engine stopped; compared at the next start for the air pump. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "coolant_at_engine_stop"
+  },
+  {
+   "address": "0xFFFF365C",
+   "kind": "ram",
+   "name": "air_pump_time_1",
+   "comment": "u16 pair, first of the kept air pump times. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "air_pump_time_1"
+  },
+  {
+   "address": "0xFFFF3668",
+   "kind": "ram",
+   "name": "air_pump_scan_test_done",
+   "comment": "u8 pair, 1 after a pump run asked for by a scan tool. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "air_pump_scan_test_done"
+  },
+  {
+   "address": "0xFFFF366E",
+   "kind": "ram",
+   "name": "key_off_unfinished",
+   "comment": "u8 pair, 0 once the key-off has finished, 1 after lost memory. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "key_off_unfinished"
+  },
+  {
+   "address": "0xFFFF367C",
+   "kind": "ram",
+   "name": "wake_timer_unit",
+   "comment": "u8 pair, selects the time unit of the wake-up timer. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "wake_timer_unit"
+  },
+  {
+   "address": "0xFFFF3682",
+   "kind": "ram",
+   "name": "wake_timer_results",
+   "comment": "u8 pair, first kept result of the wake-up timer. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "wake_timer_results"
+  },
+  {
+   "address": "0xFFFF36C0",
+   "kind": "ram",
+   "name": "starter_wait_count",
+   "comment": "u16, passes the starter output still waits; [36C2] the second one. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "starter_wait_count"
+  },
+  {
+   "address": "0xFFFF36F0",
+   "kind": "ram",
+   "name": "misfire_last_drive_cylinders",
+   "comment": "u8 pair, cylinder bits of the misfire code in the last drive; [36F2] the other code. Not a mode. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "misfire_last_drive_cylinders"
+  },
+  {
+   "address": "0xFFFF3718",
+   "kind": "ram",
+   "name": "snapshot_coolant",
+   "comment": "u8 pair, first of the 37 values stored with a code: coolant. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "snapshot_coolant"
+  },
+  {
+   "address": "0xFFFF399E",
+   "kind": "ram",
+   "name": "code_status_words",
+   "comment": "u16 words, one stored-mark bit per code. Not a timer. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "code_status_words"
+  },
+  {
+   "address": "0xFFFF3C80",
+   "kind": "ram",
+   "name": "lamp_on_distance",
+   "comment": "u32 record, distance driven with the lamp on. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "lamp_on_distance"
+  },
+  {
+   "address": "0xFFFF3C88",
+   "kind": "ram",
+   "name": "lamp_on_distance_copy",
+   "comment": "u32 record, copy of [3C80]. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "lamp_on_distance_copy"
+  },
+  {
+   "address": "0xFFFF3C90",
+   "kind": "ram",
+   "name": "lamp_on_km",
+   "comment": "u16 pair, the same in km for the scan tool. No knock value. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "lamp_on_km"
+  },
+  {
+   "address": "0xFFFF3D08",
+   "kind": "ram",
+   "name": "kept_test_record",
+   "comment": "f32 record, only written with 0 and read back at key-on as a memory test. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "kept_test_record"
+  },
+  {
+   "address": "0xFFFF3D10",
+   "kind": "ram",
+   "name": "kept_test_record_end",
+   "comment": "end address of [3D08]; nothing stored here. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "kept_test_record_end"
+  },
+  {
+   "address": "0xFFFF3D18",
+   "kind": "ram",
+   "name": "kept_test_bytes",
+   "comment": "u8 pairs, only used for the memory test at key-on. No injector value. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "kept_test_bytes"
+  },
+  {
+   "address": "0xFFFF3D1C",
+   "kind": "ram",
+   "name": "kept_memory_end",
+   "comment": "end address of the last kept value. (item 423)",
+   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
+   "item": 423,
+   "cluster": "kept_cells_named",
+   "decoded_name": "kept_memory_end"
   }
  ]
 }
