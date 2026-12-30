@@ -11477,3 +11477,17 @@ Trace: `disassembly/analysis/remaining_scan_services_trace.txt`. Emulation: `scr
 * Services B6 and B7 always refuse, AA returns fixed bytes. Nothing else among them moves a part.
 
 Named 12 functions and 5 cells (cluster `remaining_scan_services`).
+
+---
+
+## 385. After a lift in gear the torque request runs down over 0.4 to 1.2 s; the pedal map read backwards is harmless as it is — **ANSWERS plan row 194; EXTENDS items 120 and 122; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/torque_map_backwards_trace.txt`. Emulation: `scripts/trace/emu_torque_map_backwards.py` (6 checks, all PASS).
+
+* **Lift with the clutch up:** the request falls at once to 15 / 45 / 80 / 300 (1500 / 2500 / 4000 / 6000 rpm) and then runs down in 1.2 / 0.7 / 0.44 / 0.35 s. Throttle, boost target and wastegate duty follow it. With the clutch pressed: 8 ms. Same in stock.
+* **Tip-in from zero:** full pedal 40 to 56 ms, quarter pedal 64 to 104 ms.
+* **Reading logs:** a plate that stays open for about half a second after a lift in gear is this, not a fault.
+* **Backwards map:** gives the first pedal opening with that torque. **Do not put zeros beyond the first pedal column** of the Sport map: the ECU would take the pedal as released there, with coasting timing. No current bin does.
+* Item 120 left the pass time open; it is 8 ms (item 295).
+
+Named 10 functions (cluster `torque_map_backwards`). Optional log: f32 `0xFFFF8558` beside the pedal, to see the run-down.

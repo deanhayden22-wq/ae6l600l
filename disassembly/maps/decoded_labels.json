@@ -53537,6 +53537,106 @@
    "item": 384,
    "cluster": "remaining_scan_services",
    "decoded_name": "obd_bus_silence_steps"
+  },
+  {
+   "address": "0x0BDD9C",
+   "kind": "function",
+   "name": "table_2D_inverse",
+   "comment": "Inverse of the 2-D lookup: which value of the +4 axis gives the target fr4 at fr5.  First match from the left; no match: position of the row's nearest extreme. (item 385)",
+   "trace": "disassembly/analysis/torque_map_backwards_trace.txt",
+   "item": 385,
+   "cluster": "torque_map_backwards",
+   "decoded_name": "table_2D_inverse"
+  },
+  {
+   "address": "0x0BD68C",
+   "kind": "function",
+   "name": "request_as_pedal_sport_map",
+   "comment": "[8584] := the Sport pedal map read backwards at the request [8574]. (item 385)",
+   "trace": "disassembly/analysis/torque_map_backwards_trace.txt",
+   "item": 385,
+   "cluster": "torque_map_backwards",
+   "decoded_name": "request_as_pedal_sport_map"
+  },
+  {
+   "address": "0x04F6E8",
+   "kind": "function",
+   "name": "request_rise_limits_by_gear",
+   "comment": "[8588]..[8594] := the two thresholds and two steps of the rise ramp, by gear, speed, rpm and [8584]. (item 385)",
+   "trace": "disassembly/analysis/torque_map_backwards_trace.txt",
+   "item": 385,
+   "cluster": "torque_map_backwards",
+   "decoded_name": "request_rise_limits_by_gear"
+  },
+  {
+   "address": "0x0BC728",
+   "kind": "function",
+   "name": "request_rise_ramp",
+   "comment": "[8564] := the request, rising by at most the step; bypassed with clutch pressed, in neutral, or under 3 km/h. (item 385)",
+   "trace": "disassembly/analysis/torque_map_backwards_trace.txt",
+   "item": 385,
+   "cluster": "torque_map_backwards",
+   "decoded_name": "request_rise_ramp"
+  },
+  {
+   "address": "0x04F9D8",
+   "kind": "function",
+   "name": "request_second_tip_in_latch",
+   "comment": "[85D8] = 1 makes the steps 2 or 3 times larger for a second tip-in. (item 385)",
+   "trace": "disassembly/analysis/torque_map_backwards_trace.txt",
+   "item": 385,
+   "cluster": "torque_map_backwards",
+   "decoded_name": "request_second_tip_in_latch"
+  },
+  {
+   "address": "0x0BCAA0",
+   "kind": "function",
+   "name": "request_table_cap_500",
+   "comment": "Cap from 0x0AF280, 500 in every cell. (item 385)",
+   "trace": "disassembly/analysis/torque_map_backwards_trace.txt",
+   "item": 385,
+   "cluster": "torque_map_backwards",
+   "decoded_name": "request_table_cap_500"
+  },
+  {
+   "address": "0x0BC608",
+   "kind": "function",
+   "name": "request_external_cap",
+   "comment": "Cap [8C50] when [8C54] = 1. (item 385)",
+   "trace": "disassembly/analysis/torque_map_backwards_trace.txt",
+   "item": 385,
+   "cluster": "torque_map_backwards",
+   "decoded_name": "request_external_cap"
+  },
+  {
+   "address": "0x0BC57C",
+   "kind": "function",
+   "name": "request_rpm_cap_500",
+   "comment": "Cap from 0x0AF158, 500 in every cell. (item 385)",
+   "trace": "disassembly/analysis/torque_map_backwards_trace.txt",
+   "item": 385,
+   "cluster": "torque_map_backwards",
+   "decoded_name": "request_rpm_cap_500"
+  },
+  {
+   "address": "0x0BD514",
+   "kind": "function",
+   "name": "request_intelligent_limit",
+   "comment": "Limit [85C4] of the Intelligent candidate; 500 in every cell. (item 385)",
+   "trace": "disassembly/analysis/torque_map_backwards_trace.txt",
+   "item": 385,
+   "cluster": "torque_map_backwards",
+   "decoded_name": "request_intelligent_limit"
+  },
+  {
+   "address": "0x04F2FC",
+   "kind": "function",
+   "name": "torque_request_task",
+   "comment": "8 ms: runs the whole chain from pedal to throttle request. (item 385)",
+   "trace": "disassembly/analysis/torque_map_backwards_trace.txt",
+   "item": 385,
+   "cluster": "torque_map_backwards",
+   "decoded_name": "torque_request_task"
   }
  ]
 }
