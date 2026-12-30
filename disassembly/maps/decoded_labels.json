@@ -12959,22 +12959,22 @@
   {
    "address": "0x079A30",
    "kind": "function",
-   "name": "misfire_mon_400_below_limit_clear",
-   "comment": "Only at word [9FA4] == 400: when NOT (u16 [9FA8] >= u8 [9FCE] and ([9FA8]*cal byte 0x0C4765 (4)) >> 2 >= u8 [9FC9]) it calls 0x09EDEC(40), clears bit 0 of byte [A178] and zeroes the 400-window counts (zeroing is bytes only). Otherwise nothing.",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "misfire_mon_400_below_limit_clear"
+   "name": "misfire200_window_good",
+   "comment": "End of a good 200-turn window: report good, add the count to the kept totals, clear the counters. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_window_good"
   },
   {
    "address": "0x079AFA",
    "kind": "function",
-   "name": "misfire_mon_400_limit_reached_set",
-   "comment": "Only at word [9FA4] == 400 and when u16 [9FA8] >= u8 [9FCE] and ([9FA8]*4) >> 2 >= u8 [9FC9]: sets bit 0 of byte [A178] (0x079B5C). The rest of the function (byte [9FE1], share floats) is not decoded.",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "misfire_mon_400_limit_reached_set"
+   "name": "misfire200_window_bad",
+   "comment": "End of a bad window: failed count [9FE1] + 1, share of each cylinder. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_window_bad"
   },
   {
    "address": "0x079D00",
@@ -12999,12 +12999,12 @@
   {
    "address": "0x079F8E",
    "kind": "function",
-   "name": "misfire_mon_2000_report_record39",
-   "comment": "Only at word [9FA6] == 2000: 0x09EDEC(39) when u16 [9FAA] < u8 [9FCF] or ([9FAA]*4) >> 2 < u8 [9FCA]; otherwise stores mask bytes [9FE4]/[9FE5] and calls 0x09ED90(39). Either way zeroes word [9FAA] and byte [9FCA] (and, bytes only, the other 2000-window counts).",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "misfire_mon_2000_report_record39"
+   "name": "misfire1000_window_end",
+   "comment": "End of 1000 turns: report record 39, cylinder over the share limit [9FE4], worst cylinder [9FE5]. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_window_end"
   },
   {
    "address": "0x07C9E8",
@@ -44277,6 +44277,356 @@
    "item": 341,
    "cluster": "misfire_learned_cells",
    "decoded_name": "misfire_cell_rpm"
+  },
+  {
+   "address": "0x07B6CA",
+   "kind": "function",
+   "name": "misfire_snapshot_take",
+   "comment": "At a misfire: rpm, load % and coolant to [9F74], [9F78], [9F7C], unless an \"easy\" snapshot is already held. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire_snapshot_take"
+  },
+  {
+   "address": "0x07B70E",
+   "kind": "function",
+   "name": "misfire_snapshot_easy",
+   "comment": "[A17B] bit 0 := the snapshot lies in 1000..2000 rpm, 4.7..25.1 % load, coolant >= 75 C. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire_snapshot_easy"
+  },
+  {
+   "address": "0x07B7A8",
+   "kind": "function",
+   "name": "misfire200_snapshot_store",
+   "comment": "Record 40: snapshot to kept [259C], [25A4], [25AC] when a code exists; cleared when none does. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_snapshot_store"
+  },
+  {
+   "address": "0x07B8C2",
+   "kind": "function",
+   "name": "misfire1000_snapshot_store",
+   "comment": "The same for record 39: [25B4], [25BC], [25C4]. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_snapshot_store"
+  },
+  {
+   "address": "0x07BA3C",
+   "kind": "function",
+   "name": "misfire200_similar",
+   "comment": "[A17A] bit 0 := now similar to the kept snapshot (375 rpm, 20 % load, same side of 71 C). (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_similar"
+  },
+  {
+   "address": "0x07BCC0",
+   "kind": "function",
+   "name": "misfire1000_similar",
+   "comment": "The same for record 39: [A16E]. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_similar"
+  },
+  {
+   "address": "0x07BB2A",
+   "kind": "function",
+   "name": "misfire200_similar_misfires",
+   "comment": "Misfires in similar conditions, [9FB6]. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_similar_misfires"
+  },
+  {
+   "address": "0x07BB68",
+   "kind": "function",
+   "name": "misfire200_similar_firings",
+   "comment": "Firings in similar conditions, [9FB4]; at 400 [2BF0] := 1. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_similar_firings"
+  },
+  {
+   "address": "0x07BDAE",
+   "kind": "function",
+   "name": "misfire1000_similar_misfires",
+   "comment": "The same for record 39: [9FBA]. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_similar_misfires"
+  },
+  {
+   "address": "0x07BDEA",
+   "kind": "function",
+   "name": "misfire1000_similar_firings",
+   "comment": "[9FB8]; at 2000 [2BF2] := 1. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_similar_firings"
+  },
+  {
+   "address": "0x07BBAE",
+   "kind": "function",
+   "name": "misfire200_similar_passed",
+   "comment": "[2BEC] := 1 with fewer than 20 misfires in those 400. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_similar_passed"
+  },
+  {
+   "address": "0x07BE30",
+   "kind": "function",
+   "name": "misfire1000_similar_passed",
+   "comment": "[2BEE] := 1 with fewer than 17 misfires in 2000. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_similar_passed"
+  },
+  {
+   "address": "0x07BBE4",
+   "kind": "function",
+   "name": "misfire200_lamp_passed",
+   "comment": "[2BF6]: 1 = passed for the lamp-off count, 0 after a failure. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_lamp_passed"
+  },
+  {
+   "address": "0x07BE64",
+   "kind": "function",
+   "name": "misfire1000_lamp_passed",
+   "comment": "[2BF4]: the same for record 39. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_lamp_passed"
+  },
+  {
+   "address": "0x07A192",
+   "kind": "function",
+   "name": "misfire_rpm_8000_flags",
+   "comment": "[A166], [A167] by engine speed below or above 8000 rpm. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire_rpm_8000_flags"
+  },
+  {
+   "address": "0x07AEEC",
+   "kind": "function",
+   "name": "misfire_switch_wait",
+   "comment": "[A208] := passes since the last switch event. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire_switch_wait"
+  },
+  {
+   "address": "0x0A0DF0",
+   "kind": "function",
+   "name": "misfire200_drive_count",
+   "comment": "[3702] := drives without a failure, up to 80; 0 again after similar conditions. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_drive_count"
+  },
+  {
+   "address": "0x0A0E6E",
+   "kind": "function",
+   "name": "misfire1000_drive_count",
+   "comment": "[3704]: the same for record 39. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_drive_count"
+  },
+  {
+   "address": "0x0A0F1C",
+   "kind": "function",
+   "name": "misfire_good_drives",
+   "comment": "[3712] := good drives with a stored misfire code, up to 3. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire_good_drives"
+  },
+  {
+   "address": "0xFFFFA17B",
+   "kind": "ram",
+   "name": "misfire_snapshot_is_easy",
+   "comment": "bit 0: the snapshot is in easy conditions, do not replace it. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire_snapshot_is_easy"
+  },
+  {
+   "address": "0xFFFFA17A",
+   "kind": "ram",
+   "name": "misfire200_similar_now",
+   "comment": "bit 0: now similar to the kept snapshot of record 40. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_similar_now"
+  },
+  {
+   "address": "0xFFFFA16E",
+   "kind": "ram",
+   "name": "misfire1000_similar_now",
+   "comment": "bit 0: the same for record 39. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_similar_now"
+  },
+  {
+   "address": "0xFFFF9FB4",
+   "kind": "ram",
+   "name": "misfire200_similar_count",
+   "comment": "u16: firings in similar conditions, to 400. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_similar_count"
+  },
+  {
+   "address": "0xFFFF9FB6",
+   "kind": "ram",
+   "name": "misfire200_similar_bad",
+   "comment": "u16: misfires among them. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_similar_bad"
+  },
+  {
+   "address": "0xFFFF9FB8",
+   "kind": "ram",
+   "name": "misfire1000_similar_count",
+   "comment": "u16: firings in similar conditions, to 2000. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_similar_count"
+  },
+  {
+   "address": "0xFFFF9FBA",
+   "kind": "ram",
+   "name": "misfire1000_similar_bad",
+   "comment": "u16: misfires among them. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_similar_bad"
+  },
+  {
+   "address": "0xFFFF9F74",
+   "kind": "ram",
+   "name": "misfire_snapshot_rpm",
+   "comment": "f32: rpm at the last misfire. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire_snapshot_rpm"
+  },
+  {
+   "address": "0xFFFF9F78",
+   "kind": "ram",
+   "name": "misfire_snapshot_load",
+   "comment": "f32: load % at the last misfire. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire_snapshot_load"
+  },
+  {
+   "address": "0xFFFF9F7C",
+   "kind": "ram",
+   "name": "misfire_snapshot_coolant",
+   "comment": "f32: coolant at the last misfire. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire_snapshot_coolant"
+  },
+  {
+   "address": "0xFFFF259C",
+   "kind": "ram",
+   "name": "misfire200_kept_rpm",
+   "comment": "kept f32: rpm of the misfire code. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_kept_rpm"
+  },
+  {
+   "address": "0xFFFF25A4",
+   "kind": "ram",
+   "name": "misfire200_kept_load",
+   "comment": "kept f32: load % of the misfire code. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_kept_load"
+  },
+  {
+   "address": "0xFFFF25AC",
+   "kind": "ram",
+   "name": "misfire200_kept_coolant",
+   "comment": "kept f32: coolant of the misfire code. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_kept_coolant"
+  },
+  {
+   "address": "0xFFFF3702",
+   "kind": "ram",
+   "name": "misfire200_clean_drives",
+   "comment": "kept u8: drives without failure, 80 = forget a first-time code. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire200_clean_drives"
+  },
+  {
+   "address": "0xFFFF3704",
+   "kind": "ram",
+   "name": "misfire1000_clean_drives",
+   "comment": "kept u8: the same for record 39. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire1000_clean_drives"
+  },
+  {
+   "address": "0xFFFF3712",
+   "kind": "ram",
+   "name": "misfire_good_drive_count",
+   "comment": "kept u8: good drives with a stored code, 3 = enough. (item 342)",
+   "trace": "disassembly/analysis/misfire_clearing_trace.txt",
+   "item": 342,
+   "cluster": "misfire_clearing",
+   "decoded_name": "misfire_good_drive_count"
   }
  ]
 }

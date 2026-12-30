@@ -10898,3 +10898,18 @@ Trace: `disassembly/analysis/misfire_learned_cells_trace.txt`. Emulation: `scrip
 * **Practical (inferred):** after clearing codes, a quiet misfire monitor means less until the car has cruised steadily for a while.
 
 Named 5 functions and 9 cells (cluster `misfire_learned_cells`). No lever.
+
+---
+
+## 342. A stored misfire code only counts a drive as good if the same speed and load came back without misfires — **ANSWERS plan row 148; EXTENDS item 322; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/misfire_clearing_trace.txt`. Emulation: `scripts/trace/emu_misfire_clearing.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Kept with the code:** engine speed (`0xFFFF259C`), load % (`0xFFFF25A4`) and coolant (`0xFFFF25AC`) at the misfire; for the 1000-turn code `0xFFFF25B4`, `0xFFFF25BC`, `0xFFFF25C4`. Worth reading before clearing a misfire code: it says where it happened.
+* **One catch:** a misfire at 1000 to 2000 rpm, light load, warm engine is preferred, so the kept point is not always the first or the worst.
+* **Similar conditions:** within 375 rpm and 20 % load, coolant on the same side of 71 °C.
+* **Pass:** 400 firings there with fewer than 20 misfires (1000-turn code: 2000 firings, fewer than 17; read, not run).
+* **Stored code:** needs 3 drives where both tests passed. Gentle driving after a high-load misfire does not count.
+* **First-time code:** forgotten after a pass, or after 80 drives without a failure (the removal is read, not run).
+
+Named 22 functions and 16 cells (cluster `misfire_clearing`). No lever.
