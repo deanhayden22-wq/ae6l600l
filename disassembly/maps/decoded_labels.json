@@ -32477,6 +32477,276 @@
    "item": 291,
    "cluster": "unit_messages",
    "decoded_name": "rx514_temperature"
+  },
+  {
+   "address": "0x017AB8",
+   "kind": "function",
+   "name": "can515_520_read",
+   "comment": "Reads frames 0x515 and 0x520 into [5F2C]..[5F54]; [5F4A] = 1 lost for 63 passes, [5F4C] = 1 counter still for 63; both only with [5F00] = 1. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "can515_520_read"
+  },
+  {
+   "address": "0x017D3C",
+   "kind": "function",
+   "name": "can515_520_init",
+   "comment": "Start-up: clears [5F4A], [5F4C] and puts all outputs on 0. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "can515_520_init"
+  },
+  {
+   "address": "0x017DA4",
+   "kind": "function",
+   "name": "can515_520_faults_clear",
+   "comment": "Clears [5F4A], [5F4C] and their counters. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "can515_520_faults_clear"
+  },
+  {
+   "address": "0x017DBE",
+   "kind": "function",
+   "name": "can515_520_fixed_values",
+   "comment": "Fixed values when lost: speeds, strength and all bits 0. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "can515_520_fixed_values"
+  },
+  {
+   "address": "0x017DEA",
+   "kind": "function",
+   "name": "rx515_strength_copy",
+   "comment": "[5F38] = [5F2C]. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "rx515_strength_copy"
+  },
+  {
+   "address": "0x017DF4",
+   "kind": "function",
+   "name": "can515_520_agree",
+   "comment": "[5F46] = 1 when both frames ask for the same (speed within 0.1, bit 3 equal); 63 passes of mismatch -> [5F46] = 0, [5F47] = 1. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "can515_520_agree"
+  },
+  {
+   "address": "0x017E84",
+   "kind": "function",
+   "name": "rx515_byte5_unpack",
+   "comment": "Bits 0..3 -> [5F3D]..[5F40]. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "rx515_byte5_unpack"
+  },
+  {
+   "address": "0x017EB0",
+   "kind": "function",
+   "name": "rx520_byte0_bit0",
+   "comment": "Bit 0 -> [5F45]. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "rx520_byte0_bit0"
+  },
+  {
+   "address": "0x017EBE",
+   "kind": "function",
+   "name": "rx520_byte4_unpack",
+   "comment": "Bits 0..3 -> [5F41]..[5F44]. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "rx520_byte4_unpack"
+  },
+  {
+   "address": "0x0183DC",
+   "kind": "function",
+   "name": "rx512_byte1_unpack",
+   "comment": "Byte 1 of frame 0x512: bits 7, 6, 3, 2, 1, 0 -> [5F95]..[5F9A]. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "rx512_byte1_unpack"
+  },
+  {
+   "address": "0x0155F8",
+   "kind": "function",
+   "name": "engine_fault_lamp_5DE1",
+   "comment": "[5DE1] = 1 when [AD44] = 1 or [A179] bit 0 is set. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "engine_fault_lamp_5DE1"
+  },
+  {
+   "address": "0x01A32E",
+   "kind": "function",
+   "name": "hold_ctl_stuck_button_6168",
+   "comment": "[6168] = 1 when a cruise button is held for u16 0x0C21FA passes right after key-on. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "hold_ctl_stuck_button_6168"
+  },
+  {
+   "address": "0x01A60E",
+   "kind": "function",
+   "name": "hold_ctl_unit_braking_616C",
+   "comment": "[616C] = 1 while [5F00] = 1 and [5F38] is over 0.02, and for u16 0x0C21FC passes after. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "hold_ctl_unit_braking_616C"
+  },
+  {
+   "address": "0x01A6B8",
+   "kind": "function",
+   "name": "hold_ctl_unit_target_low_616D",
+   "comment": "[616D] = 1 when the asked speed is under 0x0C2360 (0.0) for 63 passes; cannot happen with a real frame. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "hold_ctl_unit_target_low_616D"
+  },
+  {
+   "address": "0x01B828",
+   "kind": "function",
+   "name": "hold_ctl_target_speed_61B0",
+   "comment": "Working cruise target [61B0]: the other unit's asked speed limited to the set speed, else ramps to the set speed. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "hold_ctl_target_speed_61B0"
+  },
+  {
+   "address": "0x01BC4C",
+   "kind": "function",
+   "name": "cruise_unit_fault_61C4",
+   "comment": "[61C4] = 1 for a cruise fault: [5F47], [6068], or 125 passes with [5F95] = 0, [5EE3], [5EE2], [5E97] = 2 or [5F45]. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "cruise_unit_fault_61C4"
+  },
+  {
+   "address": "0x0983E4",
+   "kind": "function",
+   "name": "no_unit_heard_B01A",
+   "comment": "[B01A] = 1 when none of [5E9C], [5EF4], [5F9F], [5F48] was set in 250 passes with the ignition on. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "no_unit_heard_B01A"
+  },
+  {
+   "address": "0xFFFF5F30",
+   "kind": "ram",
+   "name": "cruise_unit_target_speed",
+   "comment": "f32: speed asked for by frame 0x515, 0.1 per count. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "cruise_unit_target_speed"
+  },
+  {
+   "address": "0xFFFF5F46",
+   "kind": "ram",
+   "name": "cruise_unit_request",
+   "comment": "u8: 1 = frames 0x515 and 0x520 agree on a request. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "cruise_unit_request"
+  },
+  {
+   "address": "0xFFFF5F47",
+   "kind": "ram",
+   "name": "cruise_unit_mismatch",
+   "comment": "u8: 1 = the two frames disagreed for 63 passes. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "cruise_unit_mismatch"
+  },
+  {
+   "address": "0xFFFF5F4A",
+   "kind": "ram",
+   "name": "cruise_unit_lost",
+   "comment": "guarded u8: 1 = no 0x515 or 0x520 for 0.5 s. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "cruise_unit_lost"
+  },
+  {
+   "address": "0xFFFF5F95",
+   "kind": "ram",
+   "name": "rx512_sender_ok",
+   "comment": "u8: bit 7 of byte 1 of frame 0x512; 0 when the frame is lost. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "rx512_sender_ok"
+  },
+  {
+   "address": "0xFFFF5DE1",
+   "kind": "ram",
+   "name": "engine_fault_lamp",
+   "comment": "u8: 1 = a stored code is active or misfire is active (lamp state, inferred). (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "engine_fault_lamp"
+  },
+  {
+   "address": "0xFFFF7E76",
+   "kind": "ram",
+   "name": "engine_not_started",
+   "comment": "u8: 1 below the start speed (500 rpm up, 300 rpm down). (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "engine_not_started"
+  },
+  {
+   "address": "0xFFFF6167",
+   "kind": "ram",
+   "name": "cruise_speed_jumps",
+   "comment": "u8 latch: speed signal jumped 11 looks running. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "cruise_speed_jumps"
+  },
+  {
+   "address": "0xFFFF6168",
+   "kind": "ram",
+   "name": "cruise_button_stuck_keyon",
+   "comment": "u8 latch: a cruise button was held from key-on. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "cruise_button_stuck_keyon"
+  },
+  {
+   "address": "0xFFFF616C",
+   "kind": "ram",
+   "name": "cruise_unit_braking",
+   "comment": "u8: 1 = the other unit is braking, brake lamp switch does not cancel cruise. (item 292)",
+   "trace": "disassembly/analysis/cruise_unit_messages_trace.txt",
+   "item": 292,
+   "cluster": "cruise_unit_messages",
+   "decoded_name": "cruise_unit_braking"
   }
  ]
 }

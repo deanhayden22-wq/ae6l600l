@@ -10197,3 +10197,20 @@ Named 5 functions and 2 cells (cluster `can_bus_state`). Nothing here needs a lo
 
 Named 19 functions and 4 cells (cluster `unit_messages`). Nothing here needs a log. Not established: the names of the switches; one start-up condition is of the family
 of item 264 and is not described.
+
+---
+
+## 292. Frames 0x515 and 0x520 come from a unit that asks cruise control for a speed; `[5F95]`, `[5DE1]`, `[7E76]`, `[6167]`, `[6168]` named — **ANSWERS plan row 97 and the open points of items 270 and 287; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/cruise_unit_messages_trace.txt`; `scripts/trace/emu_cruise_unit_messages.py` (13 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **The two frames carry the same request twice** (target speed, request bit, stop bit). When they agree, cruise follows that speed, never above the driver's set speed,
+  and the brake lamp switch stops cancelling cruise while the unit brakes. By this it is a radar or camera cruise unit (inferred).
+* **It needs `[5F00]` = 1**, a bit from the body unit. With 0 nothing of it is used and a missing unit is not counted as a fault.
+* **`[5F95]`**: the sender of frame 0x512 works. **`[5DE1]`**: check-engine lamp state (inferred). **`[7E76]`**: engine not started (500 rpm up, 300 rpm down). Each of these can
+  turn the throttle cap of item 221 off.
+* **`[6167]`**: jumping speed signal. **`[6168]`**: a cruise button held from key-on. Both refuse the cruise main switch until the next start.
+* No fuel, timing or boost cell is written. No lever.
+
+Named 17 functions and 10 cells (cluster `cruise_unit_messages`). Nothing here needs a log; byte `0xFFFF5F00` would tell whether the car reports such a unit.
+Not established: which units send the frames.
