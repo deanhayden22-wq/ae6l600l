@@ -12002,3 +12002,15 @@ Trace: `disassembly/analysis/kept_cells_named_trace.txt`. Emulation: `scripts/tr
 * **`[3654]`** = coolant temperature when the engine stopped, used at the next start for the air pump.
 * **Left out on purpose:** `[33F4]`, `[341A]`, `[341C]`, `[3420]` (anti-theft).
 * **`[322C]`** is a learned timing term, 0 to 1.0 degree, added to timing only while IAM is under 1 and falling 0.1 per call on knock (`0x042F48`, `timing_sum_trace.txt`). At IAM = 1 it adds nothing.
+
+---
+
+## 424. A list of the 297 single numbers the fuel code reads and no definition names; the tune changed none of them — **ANSWERS plan row 234; 2026-12-30; SINGLE READER; READ FROM BYTES, COMPARISONS CHECKED IN THE EMULATOR**
+
+Trace: `disassembly/analysis/undefined_numbers_fuel_trace.txt`. List: `docs/constants/fuel.md`. Tool: `scripts/mapping/constant_uses.py` (`--doc` writes the pages). Check: `scripts/trace/emu_constants.py`: 187 plain comparisons in this area, 136 reached and right, 0 wrong, 51 not reached.
+
+* **Richest open loop:** `0x0CBE04` = 0.52 limits the enrichment sum, about 9.7 AFR.
+* **Learned fuel** is only updated with coolant 75 to 95 °C and airflow 1.6 to 80 g/s (as item 116). At 80 g/s and above the last cell is used but not changed.
+* **Correction limits:** closed loop 0.75 to 1.25, learned fuel -25 % to +25 %.
+* **Switched off by value:** limits of 10000 to 13000 rpm and of 119 °C.
+* **Limits of the list:** it says what is compared with what, not whether that path is ever taken. "?" marks a value the tool could not follow (about 25 rows).

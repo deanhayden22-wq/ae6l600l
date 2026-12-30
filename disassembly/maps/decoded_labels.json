@@ -59901,12 +59901,12 @@
   {
    "address": "0xFFFF7888",
    "kind": "ram",
-   "name": "afl_copy_ect",
-   "comment": "f32 copy of coolant for the learning gates. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "afl_copy_ect"
+   "name": "afl_gate_coolant",
+   "comment": "f32 copy of coolant used by the learned fuel gate, 75 to 95 C. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "afl_gate_coolant"
   },
   {
    "address": "0xFFFF78A0",
@@ -65907,6 +65907,156 @@
    "item": 423,
    "cluster": "kept_cells_named",
    "decoded_name": "kept_memory_end"
+  },
+  {
+   "address": "0x02F57E",
+   "kind": "function",
+   "name": "short_restart_flags",
+   "comment": "Marks a restart soon after a stop in the kept pair [3158]..: engine over 800 rpm, or [72C6] = 500 passes of cranking, ends it. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "short_restart_flags"
+  },
+  {
+   "address": "0x02FAA6",
+   "kind": "function",
+   "name": "start_term_72EC_smooth",
+   "comment": "[72EC] = [72F0] smoothed with 0.5. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "start_term_72EC_smooth"
+  },
+  {
+   "address": "0x030F02",
+   "kind": "function",
+   "name": "transient_fuel_terms",
+   "comment": "Three terms of the transient fuel sum: [73F0], [73F4], [73F8] from the load change values [73D8] and [73DC]. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "transient_fuel_terms"
+  },
+  {
+   "address": "0x0352DE",
+   "kind": "function",
+   "name": "rear_o2_side_compare",
+   "comment": "Rich / lean side flag of the rear O2 trim: smoothed target [78B8] against [78B4] with 0.0048 V of play. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "rear_o2_side_compare"
+  },
+  {
+   "address": "0x035340",
+   "kind": "function",
+   "name": "rear_o2_step_direction",
+   "comment": "Picks the step and its sign for the rear O2 trim from the side flag; sizes come from flat tables 0x0ACF14 and 0x0ACF28. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "rear_o2_step_direction"
+  },
+  {
+   "address": "0xFFFF7890",
+   "kind": "ram",
+   "name": "afl_gate_load_change",
+   "comment": "f32 copy of [63FC], load change; learning needs less than 0.012. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "afl_gate_load_change"
+  },
+  {
+   "address": "0xFFFF730C",
+   "kind": "ram",
+   "name": "ffb_cylinder_2",
+   "comment": "f32 fuel factor of the second cylinder slot, 0 to 32. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "ffb_cylinder_2"
+  },
+  {
+   "address": "0xFFFF7310",
+   "kind": "ram",
+   "name": "ffb_cylinder_3",
+   "comment": "f32 fuel factor of the third cylinder slot, 0 to 32. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "ffb_cylinder_3"
+  },
+  {
+   "address": "0xFFFF7314",
+   "kind": "ram",
+   "name": "ffb_cylinder_4",
+   "comment": "f32 fuel factor of the fourth cylinder slot, 0 to 32. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "ffb_cylinder_4"
+  },
+  {
+   "address": "0x0CBE04",
+   "kind": "rom",
+   "name": "limit_open_loop_sum",
+   "comment": "f32 0.52, limit of open loop enrichment plus [7A20]. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "limit_open_loop_sum"
+  },
+  {
+   "address": "0x0CBE00",
+   "kind": "rom",
+   "name": "limit_cold_start_sum",
+   "comment": "f32 0.65, limit of [73A4] + [7BE4] in the fuel sum. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "limit_cold_start_sum"
+  },
+  {
+   "address": "0x0CC024",
+   "kind": "rom",
+   "name": "afl_coolant_from",
+   "comment": "f32 75, learned fuel is updated from this coolant temperature. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "afl_coolant_from"
+  },
+  {
+   "address": "0x0CC028",
+   "kind": "rom",
+   "name": "afl_coolant_to",
+   "comment": "f32 95, and under this one. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "afl_coolant_to"
+  },
+  {
+   "address": "0x0CC070",
+   "kind": "rom",
+   "name": "afl_airflow_from",
+   "comment": "f32 1.6 g/s, learned fuel is updated from this airflow. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "afl_airflow_from"
+  },
+  {
+   "address": "0x0CC080",
+   "kind": "rom",
+   "name": "afl_airflow_to",
+   "comment": "f32 80 g/s, and under this one. (item 424)",
+   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
+   "item": 424,
+   "cluster": "undefined_numbers_fuel",
+   "decoded_name": "afl_airflow_to"
   }
  ]
 }
