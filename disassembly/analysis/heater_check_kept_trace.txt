@@ -18,7 +18,8 @@ ANSWER: they belong to the REAR sensor, not the front one, and none of them chan
   only from 1 s after cranking, coolant 70 C or more, front sensor resistance 50 ohm or less and [5C28] 75 or less [H2]. Off in 20.19c/e [H3].
   The other functions guard kept test results of P0140, P0141, P0037 and P0038: check at key-on, second copy, defaults [H4, H5].
 
-LIMITS: what writes [5C28] was not found (its address is only in a pointer list at 0x063620 and here). The fault bit is bit 0 of [444C], the chip's own answer.
+[5C28] is the FRONT sensor heater's duty in % (front_sensor_heater_trace.txt).
+LIMITS: The fault bit is bit 0 of [444C], the chip's own answer.
 
 ====================================================================================================================
 FUNCTIONS

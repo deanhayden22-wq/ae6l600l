@@ -11169,7 +11169,7 @@ Trace: `disassembly/analysis/heater_check_kept_trace.txt`. Emulation: `scripts/t
 * **P0141 (rear heater):** 10 s with the heater asked for under 30 % while the driver chip reports a fault, engine warm. On in stock, off in 20.19c/e.
 * **The rest** checks, copies and resets kept test results of P0140, P0141, P0037 and P0038.
 
-Named 22 functions and 3 cells (cluster `heater_check_kept`). No lever. Not established: what writes `0xFFFF5C28`, one of the P0141 conditions.
+Named 22 functions and 3 cells (cluster `heater_check_kept`). No lever. `0xFFFF5C28` in the P0141 conditions is the FRONT sensor heater's duty in % (`front_sensor_heater_trace.txt`), so P0141 is judged only at 75 % or less.
 
 ---
 
@@ -11220,3 +11220,15 @@ Trace: `disassembly/analysis/chip_register_recheck_trace.txt`. Emulation: `scrip
 * **For tuning: nothing here.**
 
 Named 19 functions (cluster `chip_register_recheck`). No lever. Not established: how often `0x00E1B0` runs it.
+
+---
+
+## 366. Tank pressure sensor codes P0452 (under 0.973 V) and P0453 (4.095 V or more) after 1.1 s, both off in the tune; `[35E4]`..`[35FA]` are P2610's kept results — **ANSWERS plan row 175; BUILDS ON items 289, 306 and 354; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/tank_sensor_codes_trace.txt`. Emulation: `scripts/trace/emu_tank_sensor_codes.py` (6 checks, all PASS), 20.19c.
+
+* **On in stock, off in 20.19c/e.** A dead tank pressure sensor therefore gives no code in the tune.
+* A fault seen during the parked leak test is kept and reported at the next key-on.
+* `[35DC]` and `[35E0]` count drives for the leak test's inspection number. `0x0971A6` checks that the key-off timer chip steps at the right moment.
+
+Named 23 functions and 5 cells (cluster `tank_sensor_codes`). No lever. Nothing here needs a log.

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 14:48",
+ "generated": "2026-12-30 14:51",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 340
+  "disassembly_corpus_files": 341
  },
  "taxonomy": [
   {
@@ -29438,7 +29438,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/maps/gbr_registry.txt ..."
+     "detail": "7 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29570,7 +29570,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29592,7 +29592,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29832,7 +29832,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "34 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
+     "detail": "35 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29976,7 +29976,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "57 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/air_pump_tests_trace.txt ..."
+     "detail": "58 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/air_pump_tests_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32886,7 +32886,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "66 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
+     "detail": "67 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32930,7 +32930,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32974,7 +32974,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33718,7 +33718,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33740,7 +33740,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
     }
    ],
    "flag": "DISASM-ONLY"
@@ -56659,7 +56659,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56676,7 +56676,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/code_snapshots_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/code_effects_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56690,6 +56690,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x4, int32 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/tank_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56703,6 +56707,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/tank_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -56719,7 +56727,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56736,7 +56744,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56753,7 +56761,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56770,7 +56778,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56787,7 +56795,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56804,7 +56812,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/maps/gbr_registry.txt ..."
+     "detail": "5 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56821,7 +56829,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56838,7 +56846,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56855,7 +56863,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/monitor_memory_check_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/monitor_memory_check_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56974,7 +56982,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -57076,7 +57084,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_leak_codes_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_leak_codes_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57093,7 +57101,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57110,7 +57118,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57127,7 +57135,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/maps/gbr_structures.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -57144,7 +57152,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/maps/gbr_structures.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -57229,7 +57237,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85783,7 +85791,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_trace.txt, disassembly/maps/gbr_registry.txt"
+     "detail": "4 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85800,7 +85808,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85817,7 +85825,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85834,7 +85842,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85851,7 +85859,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85868,7 +85876,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/maps/gbr_registry.txt"
+     "detail": "4 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85885,7 +85893,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85902,7 +85910,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86004,7 +86012,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86021,7 +86029,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86038,7 +86046,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_running_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98029,7 +98037,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "13 file(s): disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
+     "detail": "14 file(s): disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/catalyst_test_start_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -98043,6 +98051,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/tank_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98093,7 +98105,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/front_sensor_memory_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/front_sensor_memory_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -100788,7 +100800,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/tank_leak_codes_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/tank_leak_codes_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101009,7 +101021,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101026,7 +101038,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101043,7 +101055,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101128,7 +101140,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

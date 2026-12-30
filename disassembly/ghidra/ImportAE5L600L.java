@@ -5526,9 +5526,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAD20L, "diag_active_fault_D",
             "[TRACED] Active fault status byte D. diag_state_E array offset +0x0C.");
         count += labelComment(0xFFFFAD24L, "diag_active_fault_E",
-            "[UNVERIFIED] Active fault status byte E. diag_state_E array offset +0x10.");
+            "[TRACED] Active fault status byte E. diag_state_E array offset +0x10.");
         count += labelComment(0xFFFFAD28L, "diag_active_fault_F",
-            "[UNVERIFIED] Active fault status byte F. diag_state_E array offset +0x14.");
+            "[TRACED] Active fault status byte F. diag_state_E array offset +0x14.");
         count += labelComment(0xFFFFAD50L, "diag_session_state_B",
             "[TRACED] Diagnostic session state variable B");
         count += labelComment(0xFFFFAF73L, "diag_fault_history_byte",
@@ -18118,21 +18118,89 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000960EAL, "p2402_check_key_off",
             "[DECODED] The same with the key off: result kept in [35CC] / [35CE]. (item 354) Trace: "
             + "tank_leak_codes_trace.txt (corrections item 354).");
+        count += labelComment(0x0009619CL, "tank_sensor_kept_defaults",
+            "[TRACED] Memory-lost defaults of [35D4]..[35DA]. (item 366) Trace: tank_sensor_codes_trace.txt "
+            + "(corrections item 366).");
+        count += labelComment(0x000961CCL, "tank_sensor_kept_check",
+            "[TRACED] Key-on check of them, 1 = damaged. (item 366) Trace: tank_sensor_codes_trace.txt "
+            + "(corrections item 366).");
+        count += labelComment(0x00096218L, "tank_sensor_codes_64ms",
+            "[DECODED] 64 ms: P0453 then P0452 with the raw word [4032]. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
+        count += labelComment(0x0009622EL, "tank_sensor_codes_parked",
+            "[TRACED] The same while the ECU is awake after key-off. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
+        count += labelComment(0x00096244L, "p0453_tank_sensor_high",
+            "[TRACED] P0453 at 4.095 V or more, pass 17. (item 366) Trace: tank_sensor_codes_trace.txt "
+            + "(corrections item 366).");
+        count += labelComment(0x00096308L, "p0453_parked",
+            "[TRACED] Parked: keeps the verdict in [35D4] / [35D6]. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
+        count += labelComment(0x00096386L, "p0452_tank_sensor_low",
+            "[TRACED] P0452 below 0.973 V, pass 17. (item 366) Trace: tank_sensor_codes_trace.txt "
+            + "(corrections item 366).");
+        count += labelComment(0x0009648EL, "p0452_parked",
+            "[TRACED] Parked: keeps the verdict in [35D8] / [35DA]. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
         count += labelComment(0x00096534L, "call_0582AC_tail_096640_if0",
             "[TRACED] Shape class 42: r = F(); if (r & 0xFF) == 0: tail-call G (r0 = r at G); else return r "
             + "unchanged. Member parameters: F=0x582ac G=0x96640. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x0009654CL, "leak_test_counts_defaults",
+            "[TRACED] Memory-lost defaults of the leak test drive counters. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
+        count += labelComment(0x00096570L, "leak_test_counts_check",
+            "[TRACED] Key-on check of them. (item 366) Trace: tank_sensor_codes_trace.txt (corrections item "
+            + "366).");
+        count += labelComment(0x000965A0L, "leak_test_counts_1024ms",
+            "[TRACED] 1024 ms: counters, then the ratio. (item 366) Trace: tank_sensor_codes_trace.txt "
+            + "(corrections item 366).");
         count += labelComment(0x000965BCL, "thunk_to_096690",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x096690. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
+        count += labelComment(0x000965C0L, "leak_test_counts_step",
+            "[TRACED] Done and possible drives, once each per drive. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
+        count += labelComment(0x00096640L, "leak_test_ratio",
+            "[TRACED] [AD2C] = done / possible. (item 366) Trace: tank_sensor_codes_trace.txt (corrections "
+            + "item 366).");
+        count += labelComment(0x00096690L, "leak_test_counts_halve",
+            "[TRACED] Halves both when one is full. (item 366) Trace: tank_sensor_codes_trace.txt "
+            + "(corrections item 366).");
+        count += labelComment(0x00096718L, "p2610_results_clear",
+            "[TRACED] After clear codes: results of P2610 to 0. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
         count += labelComment(0x000967C8L, "set2_AD34_0",
             "[TRACED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFAD34 "
             + "K+12=0xFFFFAD40 I=0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
+        count += labelComment(0x000967D2L, "p2610_results_defaults",
+            "[TRACED] Memory-lost defaults of [35E4]..[35FA]. (item 366) Trace: tank_sensor_codes_trace.txt "
+            + "(corrections item 366).");
+        count += labelComment(0x00096882L, "p2610_results_check",
+            "[TRACED] Key-on check. (item 366) Trace: tank_sensor_codes_trace.txt (corrections item 366).");
+        count += labelComment(0x0009697CL, "p2610_results_copy_check",
+            "[TRACED] Check of the copies. (item 366) Trace: tank_sensor_codes_trace.txt (corrections item "
+            + "366).");
+        count += labelComment(0x00096A38L, "p2610_results_restore",
+            "[TRACED] Puts the copies back. (item 366) Trace: tank_sensor_codes_trace.txt (corrections item "
+            + "366).");
+        count += labelComment(0x00096AB0L, "p2610_results_save",
+            "[TRACED] Stores the copies. (item 366) Trace: tank_sensor_codes_trace.txt (corrections item "
+            + "366).");
         count += labelComment(0x00096B64L, "dtc_P2610_wake_timer_judge",
             "[DECODED] Timer [8EB4] against [8EC0] x 64 ms: over 24 % apart = bad; [8EB8] must be 2.046. "
             + "(item 289) Trace: wake_timer_limits_trace.txt (corrections item 289).");
+        count += labelComment(0x0009710CL, "p2610_wake_evidence_start",
+            "[TRACED] Start-up: whether the ECU woke by its timer or not. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
+        count += labelComment(0x000971A6L, "wake_chip_step_test",
+            "[TRACED] Key-off timer chip at five fixed moments after a start. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
+        count += labelComment(0x000973B0L, "p2610_snapshot",
+            "[TRACED] One copy of the timer values when a fault count reaches 2. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
         count += labelComment(0x00097514L, "set_8E30_0",
             "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E30 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -18810,6 +18878,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000BE944L, "table_lookup_2D_int",
             "[DECODED] 2-D record. r0 = trunc(bilinear interpolation of uint16 cells) & 0xFFFF. Byte +16, +20 "
             + "and +24 are not read. Trace: helpers_wrap_trace.txt (corrections item 107).");
+        return count;
+    }
+
+    private int decodedLabels12() {
+        int count = 0;
         count += labelComment(0x000BE960L, "float_max",
             "[DECODED] fr0 = fr6 = fr4 if fr4 > fr5, else fr5: the larger. Equal inputs or a NaN in either "
             + "return fr5. Trace: helpers_wrap_trace.txt (corrections item 107).");
@@ -18896,11 +18969,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 2-D contract of 0x0BEBC0 with signed 16-bit cells (stride count0*2) through 0x0BEB00; "
             + "writes fpul. Reachable only via slot 0x0BE924; no real record uses it. Trace: "
             + "helpers_interp_trace.txt (corrections item 107).");
-        return count;
-    }
-
-    private int decodedLabels12() {
-        int count = 0;
         count += labelComment(0x000BEC4CL, "interp_2d_uint8",
             "[DECODED] 2-D contract of 0x0BEBC0 with uint8 cells (stride count0) through 0x0BEB20; writes "
             + "fpul. Called via slot 0x0BE918 (typecode 0x04) and bsr from 0x0BE928. Trace: "
@@ -19392,6 +19460,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF34E8L, "leak_result_pass",
             "[TRACED] u8 pair: 1 = test passed. (item 354) Trace: tank_leak_codes_trace.txt (corrections item "
             + "354).");
+        count += labelComment(0xFFFF35D4L, "p0453_parked_fault",
+            "[TRACED] u16 pair: P0453 seen while parked. (item 366) Trace: tank_sensor_codes_trace.txt "
+            + "(corrections item 366).");
+        count += labelComment(0xFFFF35D8L, "p0452_parked_fault",
+            "[TRACED] u16 pair: P0452 seen while parked. (item 366) Trace: tank_sensor_codes_trace.txt "
+            + "(corrections item 366).");
+        count += labelComment(0xFFFF35DCL, "leak_test_drives_possible",
+            "[TRACED] u16 pair: drives that count for the leak test. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
+        count += labelComment(0xFFFF35E0L, "leak_test_drives_done",
+            "[TRACED] u16 pair: drives with a finished leak test. (item 366) Trace: "
+            + "tank_sensor_codes_trace.txt (corrections item 366).");
         count += labelComment(0xFFFF366CL, "keyoff_completed_pair",
             "[TRACED] Kept pair: 0x01FE by 0x05AAB2 and by arm 5 of 0x05AB44 (fall of [8CAD], state != 0); "
             + "0x00FF by arm 4 ([65A9]==1, arms 1..3 not taken). Gates 0x01EBE0. Trace: tipin_gate_trace.txt "
@@ -19491,6 +19571,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3C98L, "readiness_unfinished",
             "[TRACED] u8 pair: PID 01 byte D, groups unfinished since the last clear; 0 = all finished. (item "
             + "355) Trace: inspection_readiness_trace.txt (corrections item 355).");
+        count += labelComment(0xFFFF4032L, "adc_tank_pressure",
+            "[TRACED] u16: tank pressure sensor, 65536 = 5 V. (item 366) Trace: tank_sensor_codes_trace.txt "
+            + "(corrections item 366).");
         count += labelComment(0xFFFF405AL, "adc_ch27_cruise_stalk",
             "[TRACED] u16 A/D channel 27: the cruise stalk resistor ladder. Read only by 0x00D0C0. (item 217) "
             + "Trace: raw_switch_inputs_trace.txt (corrections item 217).");
@@ -19756,6 +19839,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF450CL, "cam_edge_new_0",
             "[TRACED] 1 = edge since the last measurement. (item 334) Trace: cam_angle_trace.txt (corrections "
             + "item 334).");
+        return count;
+    }
+
+    private int decodedLabels13() {
+        int count = 0;
         count += labelComment(0xFFFF4514L, "cam_edge_seen_0",
             "[TRACED] 1 = edge seen; taken by 0x00D78C. (item 334) Trace: cam_angle_trace.txt (corrections "
             + "item 334).");
@@ -19839,11 +19927,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5D04L, "wg_cap_latch",
             "[TRACED] u8 (0x013D58 at 0141B0): set with [7BE0]==1 and [7BE1]==1, held by [7BE0]==1, cleared "
             + "when the cap meets [5CB4]. Trace: boost_control_trace.txt (corrections item 125).");
-        return count;
-    }
-
-    private int decodedLabels13() {
-        int count = 0;
         count += labelComment(0xFFFF5D05L, "fine_corr_scan_flag",
             "[TRACED] u8 (0x013960 at 013970; cleared by 0x01398E at 0139A6). Trace: boost_control_trace.txt "
             + "(corrections item 125).");
@@ -20705,6 +20788,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6C4CL, "first_self_test_fault",
             "[TRACED] Number of the first self-test fault, from chip word 127. (item 321) Trace: "
             + "throttle_safety_report_trace.txt (corrections item 321).");
+        return count;
+    }
+
+    private int decodedLabels14() {
+        int count = 0;
         count += labelComment(0xFFFF6C4DL, "second_self_test_fault",
             "[TRACED] Number of the second one. (item 321) Trace: throttle_safety_report_trace.txt "
             + "(corrections item 321).");
@@ -20794,11 +20882,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7374L, "post_start_addend_b",
             "[TRACED] f32 CL-side FFB addend = P0*[7390]*AD5CC with the shipped tables, written by 0x03082E. "
             + "Range [0, 1.540802]. Trace: ffb_cl_side_trace.txt (corrections item 114).");
-        return count;
-    }
-
-    private int decodedLabels14() {
-        int count = 0;
         count += labelComment(0xFFFF7378L, "post_start_b_seed_pair_a",
             "[UNVERIFIED] f32 P0 when [90C1]==0 and [647C]==1. Seeded by 0x03076E, decays linearly in 0x03082E. "
             + "Trace: ffb_cl_side_trace.txt (corrections item 114).");
@@ -21677,6 +21760,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Written only by 0x0448F4 at 0x044CCA (0 or 1). 0x04438C needs it == 1 for blocks "
             + "A/B/C/main. 0x02487C packs it into bit 6 of [6893]. Trace: fn_0448F4_trace.txt (corrections item "
             + "114).");
+        return count;
+    }
+
+    private int decodedLabels15() {
+        int count = 0;
         count += labelComment(0xFFFF8235L, "fbkc_rpm_hi_ok_copy",
             "[TRACED] 0x04581A: 1 iff [824C] == 1. The value 0 selects head exit 7 ([81F0] = [81FC]). Trace: "
             + "fn_0448F4_trace.txt (corrections item 114).");
@@ -21761,11 +21849,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8322L, "task_crank_180deg_divider",
             "[TRACED] Counts 3..0 in 0x04AA58; 0: 0x03A8C8 and 0x0903EA run. (item 295) Trace: "
             + "task_lists_trace.txt (corrections item 295).");
-        return count;
-    }
-
-    private int decodedLabels15() {
-        int count = 0;
         count += labelComment(0xFFFF8323L, "startup_list_running",
             "[TRACED] 1 while 0x047C40 runs, then 0. No reader found (lower bound). (item 296) Trace: "
             + "start_list_trace.txt (corrections item 296).");
@@ -22671,6 +22754,11 @@ public class ImportAE5L600L extends GhidraScript {
             + "(corrections item 328).");
         count += labelComment(0xFFFF97BBL, "lean_judge_flag",
             "[TRACED] u8 gate of P0171. (item 328) Trace: lean_rich_codes_trace.txt (corrections item 328).");
+        return count;
+    }
+
+    private int decodedLabels16() {
+        int count = 0;
         count += labelComment(0xFFFF97BDL, "lean_rich_similar_flag",
             "[TRACED] u8 1 = same conditions as at the first fail. (item 328) Trace: "
             + "lean_rich_codes_trace.txt (corrections item 328).");
@@ -22752,11 +22840,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF994CL, "misfire_sig_S1_ch1",
             "[TRACED] Float S1 = (x1 - x0) + (x2 - x3) or x1 - x0, channel 1 (0x0764EE). Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
-        return count;
-    }
-
-    private int decodedLabels16() {
-        int count = 0;
         count += labelComment(0xFFFF996CL, "misfire_sig_S2_ch1",
             "[TRACED] Float S2 = (x1 - x0) + (x4 - x5) or x1 - x0, channel 1 (0x0764EE). Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
@@ -23209,7 +23292,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] byte: 1 = this drive counts. (item 359) Trace: inspection_drive_counts_trace.txt "
             + "(corrections item 359).");
         count += labelComment(0xFFFFA59EL, "drive_conditions_met_cold",
-            "[UNVERIFIED] byte: 1 = this drive counts and was a cold start. (item 359) Trace: "
+            "[TRACED] byte: 1 = this drive counts and was a cold start. (item 359) Trace: "
             + "inspection_drive_counts_trace.txt (corrections item 359).");
         count += labelComment(0xFFFFA5AFL, "drive_count_allowed",
             "[TRACED] byte: 1 = none of the 19 sensor codes fails. (item 359) Trace: "

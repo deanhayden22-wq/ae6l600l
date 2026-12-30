@@ -50177,6 +50177,286 @@
    "item": 365,
    "cluster": "chip_register_recheck",
    "decoded_name": "timers_in_step_check"
+  },
+  {
+   "address": "0x09619C",
+   "kind": "function",
+   "name": "tank_sensor_kept_defaults",
+   "comment": "Memory-lost defaults of [35D4]..[35DA]. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "tank_sensor_kept_defaults"
+  },
+  {
+   "address": "0x0961CC",
+   "kind": "function",
+   "name": "tank_sensor_kept_check",
+   "comment": "Key-on check of them, 1 = damaged. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "tank_sensor_kept_check"
+  },
+  {
+   "address": "0x096218",
+   "kind": "function",
+   "name": "tank_sensor_codes_64ms",
+   "comment": "64 ms: P0453 then P0452 with the raw word [4032]. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "tank_sensor_codes_64ms"
+  },
+  {
+   "address": "0x09622E",
+   "kind": "function",
+   "name": "tank_sensor_codes_parked",
+   "comment": "The same while the ECU is awake after key-off. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "tank_sensor_codes_parked"
+  },
+  {
+   "address": "0x096244",
+   "kind": "function",
+   "name": "p0453_tank_sensor_high",
+   "comment": "P0453 at 4.095 V or more, pass 17. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p0453_tank_sensor_high"
+  },
+  {
+   "address": "0x096308",
+   "kind": "function",
+   "name": "p0453_parked",
+   "comment": "Parked: keeps the verdict in [35D4] / [35D6]. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p0453_parked"
+  },
+  {
+   "address": "0x096386",
+   "kind": "function",
+   "name": "p0452_tank_sensor_low",
+   "comment": "P0452 below 0.973 V, pass 17. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p0452_tank_sensor_low"
+  },
+  {
+   "address": "0x09648E",
+   "kind": "function",
+   "name": "p0452_parked",
+   "comment": "Parked: keeps the verdict in [35D8] / [35DA]. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p0452_parked"
+  },
+  {
+   "address": "0x09654C",
+   "kind": "function",
+   "name": "leak_test_counts_defaults",
+   "comment": "Memory-lost defaults of the leak test drive counters. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "leak_test_counts_defaults"
+  },
+  {
+   "address": "0x096570",
+   "kind": "function",
+   "name": "leak_test_counts_check",
+   "comment": "Key-on check of them. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "leak_test_counts_check"
+  },
+  {
+   "address": "0x0965A0",
+   "kind": "function",
+   "name": "leak_test_counts_1024ms",
+   "comment": "1024 ms: counters, then the ratio. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "leak_test_counts_1024ms"
+  },
+  {
+   "address": "0x0965C0",
+   "kind": "function",
+   "name": "leak_test_counts_step",
+   "comment": "Done and possible drives, once each per drive. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "leak_test_counts_step"
+  },
+  {
+   "address": "0x096640",
+   "kind": "function",
+   "name": "leak_test_ratio",
+   "comment": "[AD2C] = done / possible. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "leak_test_ratio"
+  },
+  {
+   "address": "0x096690",
+   "kind": "function",
+   "name": "leak_test_counts_halve",
+   "comment": "Halves both when one is full. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "leak_test_counts_halve"
+  },
+  {
+   "address": "0x096718",
+   "kind": "function",
+   "name": "p2610_results_clear",
+   "comment": "After clear codes: results of P2610 to 0. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p2610_results_clear"
+  },
+  {
+   "address": "0x0967D2",
+   "kind": "function",
+   "name": "p2610_results_defaults",
+   "comment": "Memory-lost defaults of [35E4]..[35FA]. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p2610_results_defaults"
+  },
+  {
+   "address": "0x096882",
+   "kind": "function",
+   "name": "p2610_results_check",
+   "comment": "Key-on check. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p2610_results_check"
+  },
+  {
+   "address": "0x09697C",
+   "kind": "function",
+   "name": "p2610_results_copy_check",
+   "comment": "Check of the copies. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p2610_results_copy_check"
+  },
+  {
+   "address": "0x096A38",
+   "kind": "function",
+   "name": "p2610_results_restore",
+   "comment": "Puts the copies back. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p2610_results_restore"
+  },
+  {
+   "address": "0x096AB0",
+   "kind": "function",
+   "name": "p2610_results_save",
+   "comment": "Stores the copies. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p2610_results_save"
+  },
+  {
+   "address": "0x09710C",
+   "kind": "function",
+   "name": "p2610_wake_evidence_start",
+   "comment": "Start-up: whether the ECU woke by its timer or not. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p2610_wake_evidence_start"
+  },
+  {
+   "address": "0x0971A6",
+   "kind": "function",
+   "name": "wake_chip_step_test",
+   "comment": "Key-off timer chip at five fixed moments after a start. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "wake_chip_step_test"
+  },
+  {
+   "address": "0x0973B0",
+   "kind": "function",
+   "name": "p2610_snapshot",
+   "comment": "One copy of the timer values when a fault count reaches 2. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p2610_snapshot"
+  },
+  {
+   "address": "0xFFFF35D8",
+   "kind": "ram",
+   "name": "p0452_parked_fault",
+   "comment": "u16 pair: P0452 seen while parked. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p0452_parked_fault"
+  },
+  {
+   "address": "0xFFFF35D4",
+   "kind": "ram",
+   "name": "p0453_parked_fault",
+   "comment": "u16 pair: P0453 seen while parked. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "p0453_parked_fault"
+  },
+  {
+   "address": "0xFFFF35E0",
+   "kind": "ram",
+   "name": "leak_test_drives_done",
+   "comment": "u16 pair: drives with a finished leak test. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "leak_test_drives_done"
+  },
+  {
+   "address": "0xFFFF35DC",
+   "kind": "ram",
+   "name": "leak_test_drives_possible",
+   "comment": "u16 pair: drives that count for the leak test. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "leak_test_drives_possible"
+  },
+  {
+   "address": "0xFFFF4032",
+   "kind": "ram",
+   "name": "adc_tank_pressure",
+   "comment": "u16: tank pressure sensor, 65536 = 5 V. (item 366)",
+   "trace": "disassembly/analysis/tank_sensor_codes_trace.txt",
+   "item": 366,
+   "cluster": "tank_sensor_codes",
+   "decoded_name": "adc_tank_pressure"
   }
  ]
 }
