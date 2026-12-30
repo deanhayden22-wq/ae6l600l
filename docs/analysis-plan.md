@@ -554,6 +554,14 @@ the journal on another model. About 3 hours.
 | 175 | ✓ **Tank pressure sensor, crank sensor and kept values in `0x096`** — done 2026-12-30 (batch 28) | `0x09619C`..`0x0973B0` | item 366: P0452 / P0453 at 0.973 / 4.095 V, off in the tune; the kept block belongs to P2610 |
 | 176 | ✓ **Secondary air pump tests, second part** — done 2026-12-30 (batch 28) | `0x089830`..`0x08C0F8` | item 367: codes only, all off in the tune; valves shut 3.5 to 6.5 s, not 12.5 s (item 360 corrected) |
 | 177 | ✓ **What a scan tool is told about codes** — done 2026-12-30 (batch 28) | `0x09B778`, `0x098E68`..`0x099590`, `0x09E218`..`0x09F952` | item 368: 03 stored, 07 pending, switched-off codes never; a restart without key-off loses that drive's codes |
+| 178 | **Undefined tables read by the fuel, ignition and knock code** (batch 29) | unnamed descriptors with a consumer in `0x02E000`..`0x046FFF` | open-holes #7: every reader is now read, so which of these tables steer the engine, on what axes, and which are dead? |
+| 179 | **Undefined tables read by the sensor, boost, throttle, idle and cam code** (batch 29) | unnamed descriptors with a consumer in `0x011000`..`0x02DFFF`, `0x047000`..`0x06FFFF` | the same question for the rest of the tuned code |
+| 180 | **What a code snapshot holds** (batch 29) | `0x0A67DC`..`0x0A8CFA`, `0x0A6FD2`, `[AF71]`..`[AFB5]` | left open by items 322 and 351: which values are frozen with a code, and are they what the logger shows? |
+| 181 | **Background jobs: how often the ECU checks its own ROM and chip** (batch 29) | `0x00E1B0`, `0x00E2FC`, `0x0101BA`, `0x01002A`, `0x010A78`, `0x0109B8`, `0x010668` | left open by item 365; can a ROM sum restart the engine while driving? |
+| 182 | **A failed test report, step by step, first half** (batch 29) | `0x0A1CC0`, `0x0A08AE`, `0x0A0ABA`, `0x0A0BEE`, `0x0A12EE` | which counters does one failed test move, and what does a changed trip count do? |
+| 183 | **A passed test report and the similar-conditions memory** (batch 29) | `0x0A5180`, `0x0A5AF0`, `0x0A5D40`, `0x0A4FE4`, `0x0A50A0` | item 124 left open what `0x0A50A0` does; when does a passed test wipe a pending code? |
+| 184 | **Live data for a scan tool (service 01 and 02)** (batch 29) | `0x0989A4`, `0x098BC4`, `0x09852A`, `0x098728`, `0x098A32`, `0x098C54`, `0x0A718C`, `0x0A78E0`, `0x0A8006`, `0x0A8176` | which values does an ordinary OBD app read, and how do they differ from the SSM ones? |
+| 185 | **Converter readings: how a voltage becomes a value** (batch 29) | `0x00432A`..`0x004DAC` | how often is each sensor sampled and averaged, so how old is a logged value? |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
