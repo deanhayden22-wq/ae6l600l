@@ -11821,3 +11821,16 @@ Trace: `disassembly/analysis/names_open_loop_trace.txt`. Emulation: `scripts/tra
 * **`[7A08]`** is extra fuel for leaving neutral; it is off on this car (byte `[65C5]` = 1).
 
 Named 22 functions, 42 cells and 7 table records (cluster `names_open_loop`). No lever.
+
+---
+
+## 410. Cells around the fuel cut: "transient fuel" `[7BE4]` is the extra fuel of the cold-start air pump, "AFR deviation" `[7BA8]` is not a measurement — **ANSWERS plan row 220, ADDS to item 109; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/names_fuel_cut_trace.txt`. Emulation: `scripts/trace/emu_names_fuel_cut.py` (6 checks, all PASS). The code and constants run here are the same in stock, 20.19c and 20.19e.
+
+* **`0x039F42` adds fuel while the cold-start air pump runs:** f32 `[7BE4]`, up to about +0.21 between about 2 and 18 s after a start at 20 °C or more, nothing from 0 °C down. When the pump stops it runs off by 0.02 per call, or 0.03 with the pedal released.
+* **`0x03952C` adds at most 0.03** when the closed-loop target is richer than 1.0, and nothing once open-loop enrichment runs. It is a request, not a measured error.
+* **Do not log these by their old names:** `[7BE2]` was "cl_enable_final" and is a flag for the lower target limit; the closed-loop switch is byte `[7448]`. `[7BE4]` was "transient fuel"; tip-in is `[7C30]`. `[7CBC]` and `[7CC8]` were "torque" cells and are the key-off cut and a speed-signal count.
+* **Not run to its end:** `[7BB0]` (rear sensor rich for long). My inputs did not set it.
+
+Named 22 functions and 33 cells (cluster `names_fuel_cut`). No lever.

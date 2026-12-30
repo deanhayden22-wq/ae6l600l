@@ -60607,6 +60607,556 @@
    "item": 409,
    "cluster": "names_open_loop",
    "decoded_name": "desc_exhaust_temp_lag_slow"
+  },
+  {
+   "address": "0x03952C",
+   "kind": "function",
+   "name": "rich_target_part_7BA8",
+   "comment": "[7BA8] = closed-loop target asked richer than 1.0, as extra fuel, at most 0.03; 0 with open-loop enrichment on. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "rich_target_part_7BA8"
+  },
+  {
+   "address": "0x03961C",
+   "kind": "function",
+   "name": "rich_target_part_from_trims",
+   "comment": "[r4] = clamp(1 / (1 + r4 part + r5 part) - 1, 0, 0x0CC3E8). (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "rich_target_part_from_trims"
+  },
+  {
+   "address": "0x039668",
+   "kind": "function",
+   "name": "rear_o2_rich_hold_7BB0",
+   "comment": "[7BB0] = 1 after 0x0CBC8C calls of rear voltage above a limit with closed loop on and learning paused. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "rear_o2_rich_hold_7BB0"
+  },
+  {
+   "address": "0x0399EE",
+   "kind": "function",
+   "name": "cl_target_max_start",
+   "comment": "[7BDC] and [7BD8] = constant 0x0CBF40. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "cl_target_max_start"
+  },
+  {
+   "address": "0x039D1C",
+   "kind": "function",
+   "name": "cl_target_max_by_rear_trim_7BDC",
+   "comment": "Upper limit [7BDC] of the closed-loop target, 0.95 or 1.05, and flag [7BE2] (hole9_identity). (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "cl_target_max_by_rear_trim_7BDC"
+  },
+  {
+   "address": "0x039E20",
+   "kind": "function",
+   "name": "air_pump_fuel_reset_stopped",
+   "comment": "[7BE4] and three bytes = 0 while the engine is stopped. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "air_pump_fuel_reset_stopped"
+  },
+  {
+   "address": "0x039F42",
+   "kind": "function",
+   "name": "air_pump_fuel_7BE4",
+   "comment": "[7BE4]: extra fuel while the cold-start air pump runs, by coolant at start and seconds; stepped up and down. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "air_pump_fuel_7BE4"
+  },
+  {
+   "address": "0x03A196",
+   "kind": "function",
+   "name": "air_pump_fuel_other_formula",
+   "comment": "Other formula for [7BE4]; never runs (byte 0x0CBC06 = 1). (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "air_pump_fuel_other_formula"
+  },
+  {
+   "address": "0x03A3E6",
+   "kind": "function",
+   "name": "neutral_fuel_counts_reset",
+   "comment": "Counts reset with the engine stopped. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "neutral_fuel_counts_reset"
+  },
+  {
+   "address": "0x03A5E4",
+   "kind": "function",
+   "name": "tipin_factor_start",
+   "comment": "Tip-in factor D start values. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "tipin_factor_start"
+  },
+  {
+   "address": "0x03A610",
+   "kind": "function",
+   "name": "tipin_step",
+   "comment": "Tip-in step (tipin_enrichment_trace). (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "tipin_step"
+  },
+  {
+   "address": "0x03A8C8",
+   "kind": "function",
+   "name": "tipin_factor_step",
+   "comment": "Tip-in factor D step. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "tipin_factor_step"
+  },
+  {
+   "address": "0x038002",
+   "kind": "function",
+   "name": "neutral_fuel_mode",
+   "comment": "Mode byte from 0x0CBBFC. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "neutral_fuel_mode"
+  },
+  {
+   "address": "0x03802E",
+   "kind": "function",
+   "name": "neutral_fuel_target",
+   "comment": "Target by trip count; all 0. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "neutral_fuel_target"
+  },
+  {
+   "address": "0x03B62C",
+   "kind": "function",
+   "name": "overrun_resume_step",
+   "comment": "Overrun ladder step (overrun_ladder_trace). (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "overrun_resume_step"
+  },
+  {
+   "address": "0x03B74A",
+   "kind": "function",
+   "name": "rev_limit_tail",
+   "comment": "Tail of the rev limiter (launch_closure_trace). (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "rev_limit_tail"
+  },
+  {
+   "address": "0x03C206",
+   "kind": "function",
+   "name": "corner_cut_zone_next",
+   "comment": "Next zone of the corner cut from the old one. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "corner_cut_zone_next"
+  },
+  {
+   "address": "0x03C67A",
+   "kind": "function",
+   "name": "torque_cut_count_7D0C",
+   "comment": "Count after the cut index changes. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "torque_cut_count_7D0C"
+  },
+  {
+   "address": "0x03C6B2",
+   "kind": "function",
+   "name": "torque_cut_count_7D0E",
+   "comment": "Count while a cut is on. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "torque_cut_count_7D0E"
+  },
+  {
+   "address": "0x03C76C",
+   "kind": "function",
+   "name": "gearbox_cut_edge_7D20",
+   "comment": "[7D20] := 1 on a 0 to 1 step of [7D12]. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "gearbox_cut_edge_7D20"
+  },
+  {
+   "address": "0x03C784",
+   "kind": "function",
+   "name": "rotate_eight_firing_pattern",
+   "comment": "Rotates the eight-firing pattern r4 right by r5. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "rotate_eight_firing_pattern"
+  },
+  {
+   "address": "0x03C800",
+   "kind": "function",
+   "name": "gearbox_cut_reset_stopped",
+   "comment": "No cut with the engine stopped. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "gearbox_cut_reset_stopped"
+  },
+  {
+   "address": "0xFFFF7B60",
+   "kind": "ram",
+   "name": "steadiest_cylinder",
+   "comment": "u8 index of the steadiest cylinder at idle. No fuel trim. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "steadiest_cylinder"
+  },
+  {
+   "address": "0xFFFF7B6C",
+   "kind": "ram",
+   "name": "injector_trim_cyl_a",
+   "comment": "f32 per-cylinder injector factor. No blend. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "injector_trim_cyl_a"
+  },
+  {
+   "address": "0xFFFF7B70",
+   "kind": "ram",
+   "name": "injector_trim_cyl_b",
+   "comment": "f32 per-cylinder injector factor. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "injector_trim_cyl_b"
+  },
+  {
+   "address": "0xFFFF7B74",
+   "kind": "ram",
+   "name": "injector_trim_cyl_c",
+   "comment": "f32 per-cylinder injector factor. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "injector_trim_cyl_c"
+  },
+  {
+   "address": "0xFFFF7B78",
+   "kind": "ram",
+   "name": "injector_trim_cyl_d",
+   "comment": "f32 per-cylinder injector factor. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "injector_trim_cyl_d"
+  },
+  {
+   "address": "0xFFFF7BA8",
+   "kind": "ram",
+   "name": "rich_target_part",
+   "comment": "f32 extra fuel for a closed-loop target richer than 1.0, 0 to 0.03. No measured deviation. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "rich_target_part"
+  },
+  {
+   "address": "0xFFFF7BAC",
+   "kind": "ram",
+   "name": "rich_target_part_raw",
+   "comment": "f32 same before the open-loop test. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "rich_target_part_raw"
+  },
+  {
+   "address": "0xFFFF7BB0",
+   "kind": "ram",
+   "name": "rear_o2_rich_hold",
+   "comment": "1 = rear sensor voltage long enough above its limit; holds closed loop off (0x03161E). (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "rear_o2_rich_hold"
+  },
+  {
+   "address": "0xFFFF7BB2",
+   "kind": "ram",
+   "name": "rear_o2_rich_count",
+   "comment": "u16 calls for [7BB0]. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "rear_o2_rich_count"
+  },
+  {
+   "address": "0xFFFF7BB8",
+   "kind": "ram",
+   "name": "copy_rear_o2_code",
+   "comment": "Input copy for [7BB0]. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "copy_rear_o2_code"
+  },
+  {
+   "address": "0xFFFF7BB9",
+   "kind": "ram",
+   "name": "copy_rear_o2_state",
+   "comment": "Input copy for [7BB0]. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "copy_rear_o2_state"
+  },
+  {
+   "address": "0xFFFF7BBA",
+   "kind": "ram",
+   "name": "copy_closed_loop_on",
+   "comment": "Input copy for [7BB0]. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "copy_closed_loop_on"
+  },
+  {
+   "address": "0xFFFF7BBB",
+   "kind": "ram",
+   "name": "copy_front_o2_state",
+   "comment": "Input copy for [7BB0]. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "copy_front_o2_state"
+  },
+  {
+   "address": "0xFFFF7BBC",
+   "kind": "ram",
+   "name": "copy_cl_ready",
+   "comment": "Input copy for [7BB0]. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "copy_cl_ready"
+  },
+  {
+   "address": "0xFFFF7BC0",
+   "kind": "ram",
+   "name": "rich_target_coolant_factor",
+   "comment": "f32 record 0x0AD258 by coolant, 1.0 everywhere. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "rich_target_coolant_factor"
+  },
+  {
+   "address": "0xFFFF7BC4",
+   "kind": "ram",
+   "name": "small_pulse_factor",
+   "comment": "f32 live small-pulse injector multiplier, 0.5 to 1.5 (record 0x0AC760). (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "small_pulse_factor"
+  },
+  {
+   "address": "0xFFFF7BDC",
+   "kind": "ram",
+   "name": "cl_target_max",
+   "comment": "f32 upper limit of the closed-loop target. No multiplier. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "cl_target_max"
+  },
+  {
+   "address": "0xFFFF7BE2",
+   "kind": "ram",
+   "name": "cl_target_max_low",
+   "comment": "1 = the limit is 0.95. No closed-loop enable. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "cl_target_max_low"
+  },
+  {
+   "address": "0xFFFF7BE4",
+   "kind": "ram",
+   "name": "air_pump_fuel",
+   "comment": "f32 extra fuel while the cold-start air pump runs. No transient term. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "air_pump_fuel"
+  },
+  {
+   "address": "0xFFFF7C30",
+   "kind": "ram",
+   "name": "tipin_amount",
+   "comment": "f32 tip-in amount of this pass, 0.001 ms. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "tipin_amount"
+  },
+  {
+   "address": "0xFFFF7C34",
+   "kind": "ram",
+   "name": "tipin_factor_d_state",
+   "comment": "f32 state of tip-in factor D. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "tipin_factor_d_state"
+  },
+  {
+   "address": "0xFFFF7C94",
+   "kind": "ram",
+   "name": "overrun_rung_2",
+   "comment": "u16 rung 2 of the overrun cut ladder. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "overrun_rung_2"
+  },
+  {
+   "address": "0xFFFF7C96",
+   "kind": "ram",
+   "name": "overrun_rung_3",
+   "comment": "u16 rung 3 of the overrun cut ladder. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "overrun_rung_3"
+  },
+  {
+   "address": "0xFFFF7C9D",
+   "kind": "ram",
+   "name": "overrun_cut_on",
+   "comment": "1 = overrun cut at tier 1 or higher. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "overrun_cut_on"
+  },
+  {
+   "address": "0xFFFF7CBC",
+   "kind": "ram",
+   "name": "cut_ignition_off",
+   "comment": "1 = fuel cut because the key is off. No torque. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "cut_ignition_off"
+  },
+  {
+   "address": "0xFFFF7CC8",
+   "kind": "ram",
+   "name": "speed_suspect_count",
+   "comment": "u16 passes of standing speed with load and rpm in gear. No torque. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "speed_suspect_count"
+  },
+  {
+   "address": "0xFFFF7CCA",
+   "kind": "ram",
+   "name": "parked_rev_limit_count_a",
+   "comment": "u16 count, first of four, of the parked rev limit. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "parked_rev_limit_count_a"
+  },
+  {
+   "address": "0xFFFF7D04",
+   "kind": "ram",
+   "name": "torque_cap_percent",
+   "comment": "f32 100 x allowed / asked torque, 100 = no cut. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "torque_cap_percent"
+  },
+  {
+   "address": "0xFFFF7D08",
+   "kind": "ram",
+   "name": "torque_cut_pattern_7D08",
+   "comment": "Pattern cell of the torque cut 0x03C516. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "torque_cut_pattern_7D08"
+  },
+  {
+   "address": "0xFFFF7D11",
+   "kind": "ram",
+   "name": "torque_cut_by_message",
+   "comment": "1 = cut by frame 0x501. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "torque_cut_by_message"
+  },
+  {
+   "address": "0xFFFF7D28",
+   "kind": "ram",
+   "name": "gearbox_cut_pattern_a",
+   "comment": "u16 pattern of the gearbox cylinder cut. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "gearbox_cut_pattern_a"
+  },
+  {
+   "address": "0xFFFF7D2A",
+   "kind": "ram",
+   "name": "gearbox_cut_pattern_b",
+   "comment": "u16 pattern sent to the cylinder bytes. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "gearbox_cut_pattern_b"
+  },
+  {
+   "address": "0xFFFF7D5C",
+   "kind": "ram",
+   "name": "afl_ratio_lag_fast",
+   "comment": "f32 lag 0.125 of [7D58]. (item 410)",
+   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
+   "item": 410,
+   "cluster": "names_fuel_cut",
+   "decoded_name": "afl_ratio_lag_fast"
   }
  ]
 }
