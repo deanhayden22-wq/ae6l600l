@@ -19,7 +19,7 @@ THE QUESTION (row 102): what do ten unread sensor and self-test functions do, an
   1. THE GEAR, STEADIED (0x024024, every 16 ms).  A new gear estimate [6811] must stand for 32 passes, 0.5 s, with the neutral switch off, before [6812] takes it [A1].
      [6812] picks the per-gear timing table (0x04359C), whose result is multiplied by 0.0 (item 128), and goes out in messages.  So nothing in the engine follows it.
   2. COLD CRANK FLAG (0x022EB4, every 32 ms).  [65F7] = 1 when the starter is asked for, the crank position is known and coolant is under -10 C.  It ends after 2 s above 1000 rpm [B1].
-     Its copy [4171] is read only by the crank signal decoder 0x0073F2, which then takes another branch in its position check.  What changes there was not followed.
+     Its copy [4171] is read only by the crank signal decoder 0x0073F2, which then takes another branch in its position check.  Followed in item 303: it then keeps a confirmed position through one odd reading.
   3. P2101, THROTTLE MOTOR CIRCUIT (0x029C2A, every 16 ms).  While the throttle motor drive is on, input [65A1] must be 0.  32 passes (0.5 s) with 1 set the kept byte [2560] [C1],
      and 0x0707A8 reports record 69 = P2101 from it (on in stock and in the tune).  125 good passes (2 s) set [6AB5], and the code is reported good.
      The test pauses while the key-off counter is 425 to 445, when item 265's tests cut the motor on purpose.
@@ -37,7 +37,7 @@ THE QUESTION (row 102): what do ten unread sensor and self-test functions do, an
 NOTHING HERE NEEDS A LOG.
 
 NOT ESTABLISHED
-  * What the crank decoder does differently with [4171] = 1.
+  * (Settled in item 303: what the crank decoder does differently with [4171] = 1.)
   * What wire [65A1] is.
 
 ====================================================================================================================

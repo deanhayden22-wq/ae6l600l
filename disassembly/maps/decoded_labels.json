@@ -34747,6 +34747,106 @@
    "item": 302,
    "cluster": "double_kept_values",
    "decoded_name": "motor_position_target_inverted"
+  },
+  {
+   "address": "0x0073F2",
+   "kind": "function",
+   "name": "crank_gap_decoder",
+   "comment": "Once per tooth: finds the gaps in the crank wheel and keeps the slot number [4165]. [4171] = 1 (cold cranking): a confirmed position is kept without testing the kind of gap again. (item 303)",
+   "trace": "disassembly/analysis/crank_decoder_cold_trace.txt",
+   "item": 303,
+   "cluster": "crank_decoder_cold",
+   "decoded_name": "crank_gap_decoder"
+  },
+  {
+   "address": "0x00760A",
+   "kind": "function",
+   "name": "tooth_time_over_ratio",
+   "comment": "r0 = 1 when this tooth time [417C] is at least fr4 times the one before [4180]: a gap. (item 303)",
+   "trace": "disassembly/analysis/crank_decoder_cold_trace.txt",
+   "item": 303,
+   "cluster": "crank_decoder_cold",
+   "decoded_name": "tooth_time_over_ratio"
+  },
+  {
+   "address": "0x0072A2",
+   "kind": "function",
+   "name": "crank_position_restart",
+   "comment": "Slot 36, state 0: search for the position again; drops the position when it was in use. (item 303)",
+   "trace": "disassembly/analysis/crank_decoder_cold_trace.txt",
+   "item": 303,
+   "cluster": "crank_decoder_cold",
+   "decoded_name": "crank_position_restart"
+  },
+  {
+   "address": "0x0076B0",
+   "kind": "function",
+   "name": "missing_tooth_timer_clear",
+   "comment": "Clears the hardware count of teeth missed and [4190]. (item 303)",
+   "trace": "disassembly/analysis/crank_decoder_cold_trace.txt",
+   "item": 303,
+   "cluster": "crank_decoder_cold",
+   "decoded_name": "missing_tooth_timer_clear"
+  },
+  {
+   "address": "0xFFFF4165",
+   "kind": "ram",
+   "name": "crank_slot",
+   "comment": "Slot number 0 to 35 on the crank wheel; 36 = not known. (item 303)",
+   "trace": "disassembly/analysis/crank_decoder_cold_trace.txt",
+   "item": 303,
+   "cluster": "crank_decoder_cold",
+   "decoded_name": "crank_slot"
+  },
+  {
+   "address": "0xFFFF418D",
+   "kind": "ram",
+   "name": "crank_decoder_state",
+   "comment": "0 search, 1 after a gap, 3 counting teeth, 2 gap expected. (item 303)",
+   "trace": "disassembly/analysis/crank_decoder_cold_trace.txt",
+   "item": 303,
+   "cluster": "crank_decoder_cold",
+   "decoded_name": "crank_decoder_state"
+  },
+  {
+   "address": "0xFFFF418F",
+   "kind": "ram",
+   "name": "crank_gap_agree_count",
+   "comment": "Gaps in a row that agreed with the position. (item 303)",
+   "trace": "disassembly/analysis/crank_decoder_cold_trace.txt",
+   "item": 303,
+   "cluster": "crank_decoder_cold",
+   "decoded_name": "crank_gap_agree_count"
+  },
+  {
+   "address": "0xFFFF417C",
+   "kind": "ram",
+   "name": "tooth_time",
+   "comment": "This tooth time, 4 MHz counts. (item 303)",
+   "trace": "disassembly/analysis/crank_decoder_cold_trace.txt",
+   "item": 303,
+   "cluster": "crank_decoder_cold",
+   "decoded_name": "tooth_time"
+  },
+  {
+   "address": "0xFFFF4180",
+   "kind": "ram",
+   "name": "tooth_time_previous",
+   "comment": "The tooth time before. (item 303)",
+   "trace": "disassembly/analysis/crank_decoder_cold_trace.txt",
+   "item": 303,
+   "cluster": "crank_decoder_cold",
+   "decoded_name": "tooth_time_previous"
+  },
+  {
+   "address": "0xFFFF418E",
+   "kind": "ram",
+   "name": "crank_teeth_since",
+   "comment": "Teeth since the last state change. (item 303)",
+   "trace": "disassembly/analysis/crank_decoder_cold_trace.txt",
+   "item": 303,
+   "cluster": "crank_decoder_cold",
+   "decoded_name": "crank_teeth_since"
   }
  ]
 }

@@ -10363,3 +10363,17 @@ Trace: `disassembly/analysis/double_kept_values_trace.txt` (it lists all 43 pair
 * A failed power-on RAM test also gives P0604 (`[2F1C]`).
 
 Named 5 functions and 12 cells (cluster `double_kept_values`). Nothing here needs a log.
+
+---
+
+## 303. Cranking below -10 °C: the crank decoder keeps a confirmed position through odd tooth times — **ANSWERS plan row 108; closes the open point of item 297; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/crank_decoder_cold_trace.txt`. Emulation: `scripts/trace/emu_crank_decoder_cold.py` (7 checks on a modelled crank wheel, all PASS).
+
+* **`0x0073F2`** finds the three gaps in the crank wheel. A gap is a tooth time over 1.66 times the one before; the next tooth time tells which gap it is.
+* **`[4171]` = 1** (cranking under -10 °C with the position known) skips that second test once one gap has agreed. In the model, wrong positions from uneven cranking fall from 28 to 0 teeth at ±45 % and from 84 to 0 at ±60 %.
+* **The first search is unchanged,** so it does not delay a cold start. At even speed the position is known after 3 to 18 teeth.
+* **Slowest cranking:** the search needs more than about 30 rpm as the gap passes (167 ms limit); below that the position is not found.
+* No tuning lever. Above -10 °C the flag is always 0.
+
+Named 4 functions and 6 cells (cluster `crank_decoder_cold`). Nothing here needs a log. The wheel pattern is inferred from the slot table; the cam-signal part of the chain was not followed.

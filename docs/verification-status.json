@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 10:34",
+ "generated": "2026-12-30 10:40",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 277
+  "disassembly_corpus_files": 278
  },
  "taxonomy": [
   {
@@ -58674,7 +58674,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58759,7 +58759,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58776,7 +58776,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58810,7 +58810,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58827,7 +58827,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58844,7 +58844,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/flags_415C_36BE_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58861,7 +58861,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/flags_415C_36BE_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58878,7 +58878,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58892,6 +58892,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x5"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_decoder_cold_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58908,7 +58912,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/startup_order_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58922,6 +58926,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_decoder_cold_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58935,6 +58943,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_decoder_cold_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58951,7 +58963,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/startup_order_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/startup_order_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58965,6 +58977,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_decoder_cold_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58981,7 +58997,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/startup_order_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/startup_order_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58995,6 +59011,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/crank_decoder_cold_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -59011,7 +59031,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/startup_order_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/startup_order_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
