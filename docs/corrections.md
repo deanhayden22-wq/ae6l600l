@@ -10261,3 +10261,17 @@ stock, 20.19c and 20.19e.
 Named 13 functions and 2 cells (cluster `task_lists`). Nothing here needs a log. No lever.
 
 ---
+
+## 296. The start-up list: 267 calls in fixed order at key-on, 12 or 6 when the timer wakes the ECU, and no order fault found — **ANSWERS plan row 101, 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/start_list_trace.txt` (the table), `scripts/trace/emu_start_list.py` (6 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **After "clear codes"** the learned-value reset `0x048732` runs before every other start function, so they all see the reset values.
+* **Woken by the timer** (`[8EDC]`, item 266) only 12 or 6 calls are made; learned values are not reset.
+* **Ignition off again** within the wait: the ECU switches down through `0x00FACA` and the list does not run.
+* **Order check:** all 267 were run for real on empty memory. 17 cells are read before they are set; only `[85D7]` (accelerator released) and the message cell `[5FC4]` then get
+  something other than the 0 that was read. The first gives the timing block one false "pedal released" edge while the engine is still stopped, which should not matter (inferred).
+
+Limits: sensors and the memory chip read as zero in that run. Named 1 function and 1 cell (cluster `start_list`). Nothing here needs a log. No lever.
+
+---

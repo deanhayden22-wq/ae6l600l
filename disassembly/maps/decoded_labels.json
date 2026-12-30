@@ -33217,6 +33217,16 @@
    "item": 295,
    "cluster": "task_lists",
    "decoded_name": "task_crank_180deg_divider"
+  },
+  {
+   "address": "0xFFFF8323",
+   "kind": "ram",
+   "name": "startup_list_running",
+   "comment": "1 while 0x047C40 runs, then 0. No reader found (lower bound). (item 296)",
+   "trace": "disassembly/analysis/start_list_trace.txt",
+   "item": 296,
+   "cluster": "start_list",
+   "decoded_name": "startup_list_running"
   }
  ]
 }

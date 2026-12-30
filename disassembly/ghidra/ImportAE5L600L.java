@@ -17824,6 +17824,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8322L, "task_crank_180deg_divider",
             "[TRACED] Counts 3..0 in 0x04AA58; 0: 0x03A8C8 and 0x0903EA run. (item 295) Trace: "
             + "task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0xFFFF8323L, "startup_list_running",
+            "[TRACED] 1 while 0x047C40 runs, then 0. No reader found (lower bound). (item 296) Trace: "
+            + "start_list_trace.txt (corrections item 296).");
         count += labelComment(0xFFFF832DL, "tick_check_tripped",
             "[UNVERIFIED] u8 latch: 1 = 0x04B1C4 found the tick timer and the pulse counters more than 30 us "
             + "apart. (item 218) Trace: scheduler_time_base_trace.txt (corrections item 218).");
@@ -18677,14 +18680,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAC44L, "cam_track_mon_sum_ahead_ch0",
             "[UNVERIFIED] f32 deg*passes, sum of negative errors; P0011 below -5300. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
-        count += labelComment(0xFFFFAC50L, "cam_track_mon_sum_behind_ch1",
-            "[TRACED] f32 deg*passes, sum of positive errors; P0021 above 5300. Trace: "
-            + "avcs_monitors_trace.txt (corrections item 140).");
         return count;
     }
 
     private int decodedLabels11() {
         int count = 0;
+        count += labelComment(0xFFFFAC50L, "cam_track_mon_sum_behind_ch1",
+            "[TRACED] f32 deg*passes, sum of positive errors; P0021 above 5300. Trace: "
+            + "avcs_monitors_trace.txt (corrections item 140).");
         count += labelComment(0xFFFFAC54L, "cam_track_mon_sum_ahead_ch1",
             "[UNVERIFIED] f32 deg*passes, sum of negative errors; P0021 below -5300. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
