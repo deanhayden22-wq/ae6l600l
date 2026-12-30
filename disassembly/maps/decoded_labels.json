@@ -30197,6 +30197,36 @@
    "item": 262,
    "cluster": "injector_slots",
    "decoded_name": "torque_cap_reset_when_stopped"
+  },
+  {
+   "address": "0x0243B6",
+   "kind": "function",
+   "name": "snapshot_pack_numbers",
+   "comment": "Every 64 ms: 58 running values scaled into [683C]..[688E]; map in value_snapshot_trace.txt. (item 263)",
+   "trace": "disassembly/analysis/value_snapshot_trace.txt",
+   "item": 263,
+   "cluster": "value_snapshot",
+   "decoded_name": "snapshot_pack_numbers"
+  },
+  {
+   "address": "0x02487C",
+   "kind": "function",
+   "name": "snapshot_pack_flags",
+   "comment": "Every 64 ms: 41 on/off flags into [688F]..[6895]; map in value_snapshot_trace.txt. (item 263)",
+   "trace": "disassembly/analysis/value_snapshot_trace.txt",
+   "item": 263,
+   "cluster": "value_snapshot",
+   "decoded_name": "snapshot_pack_flags"
+  },
+  {
+   "address": "0xFFFF683C",
+   "kind": "ram",
+   "name": "packed_snapshot_block",
+   "comment": "90 bytes: 58 running values and 41 flags, refreshed every 64 ms; no reader found in the ROM. (item 263)",
+   "trace": "disassembly/analysis/value_snapshot_trace.txt",
+   "item": 263,
+   "cluster": "value_snapshot",
+   "decoded_name": "packed_snapshot_block"
   }
  ]
 }

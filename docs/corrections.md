@@ -9797,3 +9797,17 @@ Named 7 functions and 1 cell (cluster `throttle_spring_test`). Nothing here need
 * `0x03C3A4` sets the torque cap `[7D04]` to 100 with the engine stopped, and writes nothing while it turns.
 
 Named 3 functions (cluster `injector_slots`). Nothing here needs a log. Not established: the connector pin of each channel.
+
+---
+
+## 263. A ready-made logging block: 58 running values and 41 flags in 90 bytes at `0xFFFF683C`, refreshed every 64 ms — **ANSWERS plan row 68; answers "who reads `[683C]`" of item 127 as far as the ROM can; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/value_snapshot_trace.txt` (full map); `scripts/trace/emu_value_snapshot.py` (4 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x0243B6` and `0x02487C` pack the block in the 64 ms task, always, not on a fault. A reset clears it, so it is no crash record.
+* It holds rpm, load, pressure, AFC, closed-loop target, timing, FBKC, FLKC, IAM, wastegate duty, cam angles, the Cruise/Non-Cruise flag and more.
+* No reader in this ROM was found (lower bound). Probably made for an outside tool (inferred).
+* **Possible use: with the 4-byte reads of the SSM patch, 23 entries fetch everything, against 58 entries and 232 reply bytes one by one.** Limits: 15.6
+  updates a second, coarser steps (0.35° for knock terms, 1/16 for IAM). Not tried on the car.
+
+Named 2 functions and 1 cell (cluster `value_snapshot`). Nothing here needs a log. Not established: the logger's request size limit.
