@@ -474,7 +474,7 @@ routines read. The A/D question (`0xFFFF43FC`) is unchanged.
 * **(b) narrowed, not closed.** `[8E7E]` = an output of the sequencer `0x05A498` is on; it can
   turn on only with `[8E38]` (coolant `[4144]` latched at start-up) in [0, 60), `[225C]` != 0
   and several latches clear, and `[9720]` is built only from secondary-air DTC bits (which
-  20.19c disables). Reading: SPECIAL is the cold-start secondary-air phase — a hypothesis.
+  20.19c disables). Reading: SPECIAL is the cold-start secondary-air phase — settled in item 238 (20 s at most, never warm).
   **Settle with one cold-start log of `0xFFFF8E7E`, `0xFFFF8E66`, `0xFFFF8E65`, `0xFFFF8E68`,
   `0xFFFF8EDC`.** If `[8E7E]` drops to 0 once warm and stays there, the trim acts in all
   warm closed loop and re-enabling it is a live fuel change (with the gates still to pass).

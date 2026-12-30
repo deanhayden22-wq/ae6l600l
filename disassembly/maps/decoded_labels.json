@@ -9673,32 +9673,32 @@
   {
    "address": "0x059862",
    "kind": "function",
-   "name": "request_byte_8E44",
-   "comment": "[8E44] := 0 unless [8E58] on, [682C] in [3,120), !([3666]!=0&&[225C]!=0), [9720]/[9705]/[9706]/[9707]/[9714] flags 0, [65F6]!=1, [65BD]==1; then [8E5B]/[8E46]/[4166] rule.",
-   "trace": "disassembly/analysis/special_exit_gate_trace.txt",
-   "item": 111,
-   "cluster": "special_exit_gate",
-   "decoded_name": "request_byte_8E44"
+   "name": "sai_pump_conditions",
+   "comment": "[8E44] := 1 with battery, temperature, no codes and time left. (item 238)",
+   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
+   "item": 238,
+   "cluster": "secondary_air_pump",
+   "decoded_name": "sai_pump_conditions"
   },
   {
    "address": "0x059AE2",
    "kind": "function",
-   "name": "request_byte_8E45",
-   "comment": "[8E50]:=0.0 (table 0x0AF4F0); [8E45] := 0<=[8E38]<60 (NaN fails) && [366A]==1 && ([85D7]==0 || !([8E50]>[7FBC])).",
-   "trace": "disassembly/analysis/special_exit_gate_trace.txt",
-   "item": 111,
-   "cluster": "special_exit_gate",
-   "decoded_name": "request_byte_8E45"
+   "name": "sai_valve_window",
+   "comment": "[8E45] := 1 with coolant at the start 0..60 C, valve time left and timing not negative on a closed pedal. (item 238)",
+   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
+   "item": 238,
+   "cluster": "secondary_air_pump",
+   "decoded_name": "sai_valve_window"
   },
   {
    "address": "0x059C3A",
    "kind": "function",
-   "name": "output_8E46",
-   "comment": "[8E46] state machine (min on-time 31 calls; normal: set only while [8E44]==1); drives bit 0x10 of 0xFFFFF754; edge events 5/6 via latch [8E60].",
-   "trace": "disassembly/analysis/special_exit_gate_trace.txt",
-   "item": 111,
-   "cluster": "special_exit_gate",
-   "decoded_name": "output_8E46"
+   "name": "sai_pump_output",
+   "comment": "[8E46] and output bit 0x10 of 0xFFFFF754. (item 238)",
+   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
+   "item": 238,
+   "cluster": "secondary_air_pump",
+   "decoded_name": "sai_pump_output"
   },
   {
    "address": "0x059F94",
@@ -28337,6 +28337,86 @@
    "item": 237,
    "cluster": "outside_air_estimate",
    "decoded_name": "intake_heat_soak_cell"
+  },
+  {
+   "address": "0x059564",
+   "kind": "function",
+   "name": "sai_pump_time_used",
+   "comment": "[3664], [3666] := the pump has had its time for this cold start. (item 238)",
+   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
+   "item": 238,
+   "cluster": "secondary_air_pump",
+   "decoded_name": "sai_pump_time_used"
+  },
+  {
+   "address": "0x0596F8",
+   "kind": "function",
+   "name": "sai_pump_time_limits",
+   "comment": "[8E3C], [8E3E] := pump time limits by coolant or air; counts pump passes in kept [365C], [3660]. (item 238)",
+   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
+   "item": 238,
+   "cluster": "secondary_air_pump",
+   "decoded_name": "sai_pump_time_limits"
+  },
+  {
+   "address": "0x0597D4",
+   "kind": "function",
+   "name": "sai_cold_soak_flag",
+   "comment": "[8E48], [8E49] := 1 when coolant is 25 C or more below the last key-off. (item 238)",
+   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
+   "item": 238,
+   "cluster": "secondary_air_pump",
+   "decoded_name": "sai_cold_soak_flag"
+  },
+  {
+   "address": "0x0599FE",
+   "kind": "function",
+   "name": "sai_valve_time_left",
+   "comment": "Kept [366A] := 1 until 20 s (table 0x0AF53C), the engine-air limit, or 4 km/h. (item 238)",
+   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
+   "item": 238,
+   "cluster": "secondary_air_pump",
+   "decoded_name": "sai_valve_time_left"
+  },
+  {
+   "address": "0x059B42",
+   "kind": "function",
+   "name": "sai_pump_test_run",
+   "comment": "[8E47] := 1 during a scan-tool pump test. (item 238)",
+   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
+   "item": 238,
+   "cluster": "secondary_air_pump",
+   "decoded_name": "sai_pump_test_run"
+  },
+  {
+   "address": "0x059DB4",
+   "kind": "function",
+   "name": "sai_status_bytes",
+   "comment": "Packs the block into [8E42], [8E43]. (item 238)",
+   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
+   "item": 238,
+   "cluster": "secondary_air_pump",
+   "decoded_name": "sai_status_bytes"
+  },
+  {
+   "address": "0xFFFF8E46",
+   "kind": "ram",
+   "name": "sai_pump_on",
+   "comment": "byte: 1 = secondary-air pump on, up to 23 s after a cold start (strong inference). Not fuel mode flags. (item 238)",
+   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
+   "item": 238,
+   "cluster": "secondary_air_pump",
+   "decoded_name": "sai_pump_on"
+  },
+  {
+   "address": "0xFFFF8E38",
+   "kind": "ram",
+   "name": "sai_coolant_at_start",
+   "comment": "f32 C: coolant at the start; 70 with a coolant-sensor code. Not a knock value. (item 238)",
+   "trace": "disassembly/analysis/secondary_air_pump_trace.txt",
+   "item": 238,
+   "cluster": "secondary_air_pump",
+   "decoded_name": "sai_coolant_at_start"
   }
  ]
 }

@@ -9443,3 +9443,17 @@ Named 12 functions and 4 cells (cluster `ac_and_fans`). Not established: that th
 * Old label "adc_processed_misc" of `[682C]` was wrong.
 
 Named 7 functions and 3 cells (cluster `outside_air_estimate`). Not established: `[637C]`, an average of `[6374]` with the key on.
+
+---
+
+## 238. `[8E46]` is the secondary-air pump: about 20 s after a cold start, never warm; the pinned closed-loop target is that phase — **ANSWERS plan row 43; SETTLES the "SPECIAL is the cold-start secondary-air phase" hypothesis of item 111; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/secondary_air_pump_trace.txt`; `scripts/trace/emu_secondary_air_pump.py` (6 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **Emulated start at 20 C:** pump and both valves on during cranking, valves closed at 20.0 s, pump off at 22.6 s. Coolant at the start 0 to 60 C.
+* **Needs** coolant 25 C under the last key-off, so a warm restart never runs it. The valves close as soon as the car moves (4 km/h).
+* **For the tune:** while a valve is open the closed-loop target is pinned at 1.0 or 1.20 (item 108). It is a cold-start state only; leave those
+  seconds out of fuel reviews. 20.19c turns off the trouble codes, not the pump.
+* Old labels "fuel_mode_flags" (`[8E46]`) and "knock_level_accum" (`[8E38]`, coolant at the start) were wrong.
+
+Named 9 functions and 2 cells (cluster `secondary_air_pump`). Not established: whether the pump is fitted on this car.

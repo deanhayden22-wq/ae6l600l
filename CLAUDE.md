@@ -241,7 +241,7 @@ its status. Two worth carrying in your head:
   output"; `0xFFFF653C` is the atmospheric-compensated front-O2 lambda, not a sensor
   voltage. Hole #9's zeroed trim adds to that target (positive = leaner), but only when
   `0x033460` is not on its SPECIAL exit — which looks cold-start-only (secondary-air
-  DTCs, coolant-at-start window; a hypothesis, item 111).
+  DTCs, coolant-at-start window; settled in item 238: 20 s at most after a cold start, never warm).
 - **Logged AFC (`0xFFFF76D4`) is a live closed-loop integrator** (item 111). Its error
   is 1/target − 1/front-O2 lambda, and its gains are recomputed every call from a plant model.
   **"Intake Duty Correction A" (`0xCFA38`) and "Exhaust Duty Correction A" (`0xD121C`) are
