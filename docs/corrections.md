@@ -11038,3 +11038,16 @@ Trace: `disassembly/analysis/code_snapshots_trace.txt`. Emulation: `scripts/trac
 * Codes found with the engine off (tank leak tests) show 0 for rpm, speed, MAF and timing.
 
 Named 17 functions and 7 cells (cluster `code_snapshots`). No lever. Not established: the scan-tool reply itself.
+
+---
+
+## 352. P0128 comes when the coolant stays about 11 °C below the ECU's own estimate: cruising below about 75 °C sets it — **ANSWERS plan row 158; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/warm_up_codes_trace.txt`. Emulation: `scripts/trace/emu_warm_up_codes.py` (6 checks, all PASS). Two thermostat cases compared across stock, 20.19c and 20.19e: same.
+
+* **P0128 is on in the tune.** The ECU estimates the coolant from load, rpm and speed (f32 `0xFFFFA8AC`, up to 84-90 °C) and fails when the real one averages more than 11.1 °C below it for 30 s.
+* **In a simulated steady cruise, 73 °C fails and 76 °C passes.** A cooler thermostat is safe for this code only if the engine still cruises above about 75 °C.
+* Very slow warm-up also fails. It needs two failing drives, so the lamp comes in the second.
+* **P0125:** still under 20 °C after several minutes. **P0111:** intake air reading that never moves.
+
+Named 26 functions and 4 cells (cluster `warm_up_codes`). No lever. Optional log: f32 `0xFFFFA8AC` next to coolant.

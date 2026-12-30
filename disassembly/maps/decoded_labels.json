@@ -47047,6 +47047,296 @@
    "item": 351,
    "cluster": "code_snapshots",
    "decoded_name": "key_off_snapshot_ready"
+  },
+  {
+   "address": "0x08E408",
+   "kind": "function",
+   "name": "p0128_start",
+   "comment": "Clears the P0128 test at start-up. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_start"
+  },
+  {
+   "address": "0x08E48C",
+   "kind": "function",
+   "name": "p0128_kept_defaults",
+   "comment": "Kept start temperature [30A0] := 120 when the kept memory is lost. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_kept_defaults"
+  },
+  {
+   "address": "0x08E4F4",
+   "kind": "function",
+   "name": "p0128_step",
+   "comment": "64 ms; model and verdict every third pass (192 ms). (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_step"
+  },
+  {
+   "address": "0x08E58C",
+   "kind": "function",
+   "name": "p0128_start_temp",
+   "comment": "[30A0]: outside temperature estimate for this start. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_start_temp"
+  },
+  {
+   "address": "0x08E694",
+   "kind": "function",
+   "name": "p0128_model_heat",
+   "comment": "Heat into the modelled coolant from load and rpm (0 in a fuel cut), loss from speed. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_model_heat"
+  },
+  {
+   "address": "0x08E774",
+   "kind": "function",
+   "name": "p0128_model_temp",
+   "comment": "[A8A8]: modelled coolant, starting from the real one. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_model_temp"
+  },
+  {
+   "address": "0x08E84E",
+   "kind": "function",
+   "name": "p0128_model_limit",
+   "comment": "[A8AC]: the model, held between 84 and 90 C once it has passed 84. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_model_limit"
+  },
+  {
+   "address": "0x08E964",
+   "kind": "function",
+   "name": "p0128_difference_sums",
+   "comment": "Model minus real coolant: 30 s sums (156 samples). (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_difference_sums"
+  },
+  {
+   "address": "0x08EA56",
+   "kind": "function",
+   "name": "p0128_verdict_early",
+   "comment": "Fails / passes at any model temperature above the start table. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_verdict_early"
+  },
+  {
+   "address": "0x08EB70",
+   "kind": "function",
+   "name": "p0128_allowed",
+   "comment": "Gate: test allowed, start temperature, speed 30 km/h. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_allowed"
+  },
+  {
+   "address": "0x08EC3C",
+   "kind": "function",
+   "name": "p0128_verdict_warm",
+   "comment": "Verdict once the model is above 70 / 75 C. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_verdict_warm"
+  },
+  {
+   "address": "0x08ED54",
+   "kind": "function",
+   "name": "p0128_report",
+   "comment": "Any fail flag sets P0128; all three pass flags clear it. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_report"
+  },
+  {
+   "address": "0x08FA54",
+   "kind": "function",
+   "name": "p0125_time_limit",
+   "comment": "[ABB8]: ms allowed, 451 s - 25.87 s per degree of the start coolant, at least 192 s. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0125_time_limit"
+  },
+  {
+   "address": "0x08FA78",
+   "kind": "function",
+   "name": "p0125_speed_credit",
+   "comment": "[ABB4]: extra ms counted per pass while driving. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0125_speed_credit"
+  },
+  {
+   "address": "0x08FAA4",
+   "kind": "function",
+   "name": "p0125_timer",
+   "comment": "[ABBC]: running time, stopped in a fuel cut. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0125_timer"
+  },
+  {
+   "address": "0x08FAEC",
+   "kind": "function",
+   "name": "p0125_allowed",
+   "comment": "Gate: start coolant below 20 C. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0125_allowed"
+  },
+  {
+   "address": "0x08FB58",
+   "kind": "function",
+   "name": "p0125_report",
+   "comment": "Time up and coolant below 20 C sets P0125. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0125_report"
+  },
+  {
+   "address": "0x08D39C",
+   "kind": "function",
+   "name": "p0111_step",
+   "comment": "P0111 chain, 1024 ms. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0111_step"
+  },
+  {
+   "address": "0x08D3D6",
+   "kind": "function",
+   "name": "p0111_stop_count",
+   "comment": "Counts long enough stops after driving. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0111_stop_count"
+  },
+  {
+   "address": "0x08D43A",
+   "kind": "function",
+   "name": "p0111_warm_gate",
+   "comment": "Coolant 70 C and air mass since start. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0111_warm_gate"
+  },
+  {
+   "address": "0x08D498",
+   "kind": "function",
+   "name": "p0111_drive_gate",
+   "comment": "Driving part of the condition. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0111_drive_gate"
+  },
+  {
+   "address": "0x08D53E",
+   "kind": "function",
+   "name": "p0111_standing_timer",
+   "comment": "Passes under 4 km/h. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0111_standing_timer"
+  },
+  {
+   "address": "0x08D5EE",
+   "kind": "function",
+   "name": "p0111_allowed",
+   "comment": "All P0111 conditions. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0111_allowed"
+  },
+  {
+   "address": "0x08D6BE",
+   "kind": "function",
+   "name": "p0111_report",
+   "comment": "Highest minus lowest intake air reading under 0.02 C sets P0111. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0111_report"
+  },
+  {
+   "address": "0x08D6F4",
+   "kind": "function",
+   "name": "p0111_min_max",
+   "comment": "Lowest / highest intake air reading. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0111_min_max"
+  },
+  {
+   "address": "0xFFFF30A0",
+   "kind": "ram",
+   "name": "p0128_outside_temp",
+   "comment": "KEPT f32: outside temperature estimate used by the coolant model. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0128_outside_temp"
+  },
+  {
+   "address": "0xFFFFA8AC",
+   "kind": "ram",
+   "name": "modelled_coolant",
+   "comment": "f32: modelled coolant, C; P0128 compares the real coolant with it. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "modelled_coolant"
+  },
+  {
+   "address": "0xFFFFA8A8",
+   "kind": "ram",
+   "name": "modelled_coolant_raw",
+   "comment": "f32: the same before the 84..90 limit. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "modelled_coolant_raw"
+  },
+  {
+   "address": "0xFFFFABBC",
+   "kind": "ram",
+   "name": "p0125_time_ms",
+   "comment": "f32: ms counted toward P0125. (item 352)",
+   "trace": "disassembly/analysis/warm_up_codes_trace.txt",
+   "item": 352,
+   "cluster": "warm_up_codes",
+   "decoded_name": "p0125_time_ms"
   }
  ]
 }
