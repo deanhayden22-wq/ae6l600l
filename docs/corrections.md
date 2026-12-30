@@ -10956,7 +10956,7 @@ Trace: `disassembly/analysis/catalyst_test_trace.txt`. Emulation: `scripts/trace
 * **What it measures:** rear sensor movement against front sensor movement for 10 s, then the rear sensor's fall time in the next fuel cut. The number must stay at or under 7.94.
 * **Changed exhaust:** a missing or weak catalyst makes the rear sensor follow the front one and raises the number; with the code off nothing is tested.
 
-Not established: the writer of `[93E0]`; whether "clear codes" with the engine running can start the test in the tune. Named 14 functions and 12 cells (cluster `catalyst_test`).
+Both open points of this item (the writer of `[93E0]`, and "clear codes") are settled in item 356. Named 14 functions and 12 cells (cluster `catalyst_test`).
 
 ---
 
@@ -11093,3 +11093,16 @@ Trace: `disassembly/analysis/inspection_readiness_trace.txt`. Emulation: `script
 * A failing test keeps its group unfinished until its code is stored.
 
 Named 14 functions and 4 cells (cluster `inspection_readiness`). No lever. Nothing here needs a log.
+
+---
+
+## 356. The catalyst test cannot start in the tune, not even after "clear codes"; "CL Fueling Target Compensation B" is never read — **ANSWERS plan row 163 and both open points of item 345; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/catalyst_test_start_trace.txt`. Emulation: `scripts/trace/emu_catalyst_test_start.py` (4 checks, all PASS), run for stock, 20.19c and 20.19e.
+
+* The test needs P0420's bit in the "still to test" list at `0xFFFFADAC`. Only key-on and "clear codes" fill that list, and both skip switched-off codes. The service mode needs the same bit.
+* So in 20.19c and 20.19e byte `0xFFFF984D` stays 0 and **edits to Compensation B (`0x0D1740`) do nothing**. Table A (`0x0D14D0`) is the live one.
+* With P0420 switched back on, the test would start after about 2 s of warm steady cruise.
+* `[93E0]` is written by the front sensor test at `0x06AF8C`; its table `0x0AB5A8` is 1.0 everywhere, so it has no effect.
+
+Not proven: a write to the list through a passed pointer would have been missed. Named 14 functions and 3 cells (cluster `catalyst_test_start`).

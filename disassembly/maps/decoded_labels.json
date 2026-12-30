@@ -48247,6 +48247,176 @@
    "item": 355,
    "cluster": "inspection_readiness",
    "decoded_name": "readiness_possible_this_drive"
+  },
+  {
+   "address": "0x073164",
+   "kind": "function",
+   "name": "catalyst_test_init",
+   "comment": "Start-up of the catalyst test memory; [984A] = 1. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_test_init"
+  },
+  {
+   "address": "0x0731C4",
+   "kind": "function",
+   "name": "catalyst_test_clear",
+   "comment": "After clear codes: test sums, counters and kept number back to start. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_test_clear"
+  },
+  {
+   "address": "0x073244",
+   "kind": "function",
+   "name": "catalyst_test_inputs_init",
+   "comment": "Start values of the sensor copies. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_test_inputs_init"
+  },
+  {
+   "address": "0x07326C",
+   "kind": "function",
+   "name": "catalyst_kept_defaults",
+   "comment": "Memory-lost defaults of the kept test values [2574]..[2598]. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_kept_defaults"
+  },
+  {
+   "address": "0x0732D2",
+   "kind": "function",
+   "name": "catalyst_kept_check",
+   "comment": "Key-on check of the kept test values: 1 = damaged. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_kept_check"
+  },
+  {
+   "address": "0x073348",
+   "kind": "function",
+   "name": "catalyst_kept_copy_check",
+   "comment": "Check of the second copies. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_kept_copy_check"
+  },
+  {
+   "address": "0x073386",
+   "kind": "function",
+   "name": "catalyst_kept_restore",
+   "comment": "Restore from the second copies. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_kept_restore"
+  },
+  {
+   "address": "0x0733B2",
+   "kind": "function",
+   "name": "catalyst_kept_save",
+   "comment": "Save to the second copies. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_kept_save"
+  },
+  {
+   "address": "0x0734C0",
+   "kind": "function",
+   "name": "catalyst_drive_counts_task",
+   "comment": "1024 ms: drive counts and their ratio, normal mode only. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_drive_counts_task"
+  },
+  {
+   "address": "0x0745FE",
+   "kind": "function",
+   "name": "catalyst_measuring_step",
+   "comment": "Sets [984D]: allowed by [984C], rear trim on, load and lambda steady for the required passes. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_measuring_step"
+  },
+  {
+   "address": "0x074770",
+   "kind": "function",
+   "name": "catalyst_scan_copies",
+   "comment": "Copies scan-tool values into the test record when the test ends. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_scan_copies"
+  },
+  {
+   "address": "0x074850",
+   "kind": "function",
+   "name": "catalyst_drive_counts",
+   "comment": "Counts drives with a finished test and drives where it could have run. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_drive_counts"
+  },
+  {
+   "address": "0x074900",
+   "kind": "function",
+   "name": "catalyst_drive_ratio",
+   "comment": "[9848] = finished / possible drives, for the scan tool. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_drive_ratio"
+  },
+  {
+   "address": "0x07494E",
+   "kind": "function",
+   "name": "catalyst_drive_counts_halve",
+   "comment": "Halves both counts when one is full. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_drive_counts_halve"
+  },
+  {
+   "address": "0xFFFF93E0",
+   "kind": "ram",
+   "name": "catalyst_front_sensor_factor",
+   "comment": "f32: factor on the P0420 number from the front sensor test; its table is 1.0 everywhere. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_front_sensor_factor"
+  },
+  {
+   "address": "0xFFFF9848",
+   "kind": "ram",
+   "name": "catalyst_drive_ratio",
+   "comment": "u16: finished / possible drives of the catalyst test, scan tool only. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_drive_ratio"
+  },
+  {
+   "address": "0xFFFF9896",
+   "kind": "ram",
+   "name": "catalyst_measuring_passes",
+   "comment": "u16: steady passes before [984D] goes to 1. (item 356)",
+   "trace": "disassembly/analysis/catalyst_test_start_trace.txt",
+   "item": 356,
+   "cluster": "catalyst_test_start",
+   "decoded_name": "catalyst_measuring_passes"
   }
  ]
 }
