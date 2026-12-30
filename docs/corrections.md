@@ -11695,3 +11695,16 @@ List: **`docs/ssm-ids.md`** (cell, step and offset of every usable id). Trace: `
 * None of the new ids has been read on the car yet.
 
 Named 53 functions (cluster `ssm_ids`). No lever.
+
+---
+
+## 401. The 26 messages between tasks; a full queue refuses silently; the key-off power hold ends after ten minutes at most — **ANSWERS plan row 211; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/messages_trace.txt`. Emulation: `scripts/trace/emu_messages.py` (4 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **One sender, `0x00DCE4`,** picks a record from three groups (9, 15 and 2 messages). 12 of the 26 run at once in the sender. 14 wait in the queue of a task.
+* **Full queue:** 10, 10, 30 and 230 places. The next message is refused. The sender gets a 1, but no direct sender reads it and nothing counts it. That a queue ever fills on the car is not shown.
+* **Useful, key-off:** fourteen jobs vote with "stay awake" (`[8E9A]`) and "done" (`[8E9B]`). The ECU switches itself off when both are equal. If one job never ends, it holds its own power for **600 s** and then switches off anyway. So a stuck job costs ten minutes of battery, not a flat one.
+* **After key-off with a finished save** the power goes off after at least 6 passes (about 0.2 s) of the 32 ms task.
+
+Named 10 functions and 2 cells (cluster `messages`). No lever.

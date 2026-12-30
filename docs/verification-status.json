@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 16:48",
+ "generated": "2026-12-30 16:50",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 375
+  "disassembly_corpus_files": 376
  },
  "taxonomy": [
   {
@@ -32952,7 +32952,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "41 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
+     "detail": "42 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -52312,7 +52312,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "21 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/background_jobs_trace.txt ..."
+     "detail": "22 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/background_jobs_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -59766,7 +59766,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/messages_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -62002,7 +62002,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/background_jobs_trace.txt, disassembly/analysis/poweron_state_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/background_jobs_trace.txt, disassembly/analysis/messages_trace.txt, disassembly/analysis/poweron_state_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
