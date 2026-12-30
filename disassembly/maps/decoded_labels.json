@@ -14390,12 +14390,12 @@
   {
    "address": "0x0990EA",
    "kind": "function",
-   "name": "set_B71C_0",
-   "comment": "Shape class 8: byte [K] = I Member parameters: K=0xFFFFB71C I=0 (byte 0x00). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set_B71C_0"
+   "name": "codes_hold_off",
+   "comment": "[B71C] = 0: code reports accepted again. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "codes_hold_off"
   },
   {
    "address": "0x09A3AC",
@@ -39152,10 +39152,10 @@
    "address": "0x077538",
    "kind": "function",
    "name": "misfire_rpm_step",
-   "comment": "32 ms: [9A50] := change of rpm since the last pass. (item 323)",
-   "trace": "disassembly/analysis/misfire_learning_trace.txt",
-   "item": 323,
-   "cluster": "misfire_learning",
+   "comment": "[9A50] = change of rpm since the last time [A1F0] was full; [A19C] keeps that rpm. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
    "decoded_name": "misfire_rpm_step"
   },
   {
@@ -56381,12 +56381,12 @@
   {
    "address": "0x0900B8",
    "kind": "function",
-   "name": "test_count_abf4_stop_clear",
-   "comment": "[ABF4] := 0 with the engine stopped. (item 396)",
-   "trace": "disassembly/analysis/key_on_checks_trace.txt",
-   "item": 396,
-   "cluster": "key_on_checks",
-   "decoded_name": "test_count_abf4_stop_clear"
+   "name": "cam_missing_count_clear",
+   "comment": "[ABF4] = 0 with the engine stopped. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "cam_missing_count_clear"
   },
   {
    "address": "0x0903EE",
@@ -64267,6 +64267,1116 @@
    "item": 421,
    "cluster": "sensor_area_cells",
    "decoded_name": "option_byte_61F4_rom"
+  },
+  {
+   "address": "0x08F020",
+   "kind": "function",
+   "name": "p2135_run",
+   "comment": "Restores [30B0] if damaged, then runs the three steps of the throttle sensor comparison P2135. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p2135_run"
+  },
+  {
+   "address": "0x08F054",
+   "kind": "function",
+   "name": "p2135_allowed",
+   "comment": "[AB76] = 1 when no other throttle sensor code is set and the analogue self-test is good. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p2135_allowed"
+  },
+  {
+   "address": "0x08F094",
+   "kind": "function",
+   "name": "p2135_openings",
+   "comment": "[AB64], [AB68] = opening of plate sensor 1 and 2 over their learned closed values, not under 0. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p2135_openings"
+  },
+  {
+   "address": "0x08F5B0",
+   "kind": "function",
+   "name": "p0223_check",
+   "comment": "Second plate sensor too high. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0223_check"
+  },
+  {
+   "address": "0x08F6C2",
+   "kind": "function",
+   "name": "p0222_check",
+   "comment": "Second plate sensor too low. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0222_check"
+  },
+  {
+   "address": "0xFFFF933C",
+   "kind": "ram",
+   "name": "front_stuck_rear_volts",
+   "comment": "f32 rear O2 volts used by the front sensor stuck check. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "front_stuck_rear_volts"
+  },
+  {
+   "address": "0xFFFF9358",
+   "kind": "ram",
+   "name": "front_o2_airflow_smooth",
+   "comment": "f32 smoothed airflow for the front O2 checks. Not an event count. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "front_o2_airflow_smooth"
+  },
+  {
+   "address": "0xFFFF93BC",
+   "kind": "ram",
+   "name": "front_o2_lean_turn_ms",
+   "comment": "f32 average ms the front signal stands still at its lean turn; [93B8] rich. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "front_o2_lean_turn_ms"
+  },
+  {
+   "address": "0xFFFF93E8",
+   "kind": "ram",
+   "name": "front_o2_signal_smooth",
+   "comment": "f32 start value 1 at a reset of the front O2 checks. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "front_o2_signal_smooth"
+  },
+  {
+   "address": "0xFFFF94BC",
+   "kind": "ram",
+   "name": "front_o2_test_sum",
+   "comment": "f32 working sum of the front O2 test, 0 when its conditions fail. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "front_o2_test_sum"
+  },
+  {
+   "address": "0xFFFF94C4",
+   "kind": "ram",
+   "name": "front_o2_last_load",
+   "comment": "f32 load in the last pass; [935C] is its change. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "front_o2_last_load"
+  },
+  {
+   "address": "0xFFFF95B4",
+   "kind": "ram",
+   "name": "brake_contacts_disagree",
+   "comment": "u8 the two brake contacts disagree (item of plan row 77). (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "brake_contacts_disagree"
+  },
+  {
+   "address": "0xFFFF95F0",
+   "kind": "ram",
+   "name": "air_pressure_change_sum",
+   "comment": "f32 sum of pressure changes, 1275 at most. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pressure_change_sum"
+  },
+  {
+   "address": "0xFFFF9618",
+   "kind": "ram",
+   "name": "air_pressure_reference",
+   "comment": "f32 pressure from which a move of 200 is counted. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pressure_reference"
+  },
+  {
+   "address": "0xFFFF96BC",
+   "kind": "ram",
+   "name": "tank_pressure_last",
+   "comment": "f32 last tank pressure in the steady check. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "tank_pressure_last"
+  },
+  {
+   "address": "0xFFFF96F0",
+   "kind": "ram",
+   "name": "key_on_pressure_mean",
+   "comment": "f32 mean of 20 pressure readings at key-on. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "key_on_pressure_mean"
+  },
+  {
+   "address": "0xFFFF972A",
+   "kind": "ram",
+   "name": "pedal_fault_level",
+   "comment": "u8 0 to 3: how bad the pedal fault is. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "pedal_fault_level"
+  },
+  {
+   "address": "0xFFFF9735",
+   "kind": "ram",
+   "name": "pedal_sensor_1_fault_group",
+   "comment": "u8 pedal fault group byte; [9736], [9737] follow. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "pedal_sensor_1_fault_group"
+  },
+  {
+   "address": "0xFFFF9740",
+   "kind": "ram",
+   "name": "throttle_motor_supply_low",
+   "comment": "u8 1 = under 6.0 V for 5 s with the relay on. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "throttle_motor_supply_low"
+  },
+  {
+   "address": "0xFFFF97A4",
+   "kind": "ram",
+   "name": "trim_limit_lean",
+   "comment": "f32 limit of the lean trim code by airflow. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "trim_limit_lean"
+  },
+  {
+   "address": "0xFFFF97B8",
+   "kind": "ram",
+   "name": "lean_code_events",
+   "comment": "u8 events counted for the lean trim code. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "lean_code_events"
+  },
+  {
+   "address": "0xFFFF9854",
+   "kind": "ram",
+   "name": "catalyst_scan_coolant",
+   "comment": "u8 copy of [AF71], coolant for the P0420 stored values. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "catalyst_scan_coolant"
+  },
+  {
+   "address": "0xFFFF9888",
+   "kind": "ram",
+   "name": "catalyst_front_swing",
+   "comment": "f32 working value of the catalyst test, front side. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "catalyst_front_swing"
+  },
+  {
+   "address": "0xFFFF98A0",
+   "kind": "ram",
+   "name": "catalyst_last_front",
+   "comment": "f32 last front value [6548] in the catalyst test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "catalyst_last_front"
+  },
+  {
+   "address": "0xFFFF9F80",
+   "kind": "ram",
+   "name": "misfire_200_shares",
+   "comment": "f32 x 4, misfire share of each cylinder in 200 turns. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "misfire_200_shares"
+  },
+  {
+   "address": "0xFFFF9F90",
+   "kind": "ram",
+   "name": "misfire_1000_shares",
+   "comment": "f32 x 4, misfire share of each cylinder in 1000 turns. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "misfire_1000_shares"
+  },
+  {
+   "address": "0xFFFF9FA2",
+   "kind": "ram",
+   "name": "misfire_start_delay",
+   "comment": "u16 passes misfire counting still waits. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "misfire_start_delay"
+  },
+  {
+   "address": "0xFFFF9FAE",
+   "kind": "ram",
+   "name": "coil_test_step",
+   "comment": "u16 firings since the coil cut test started. This car has no EGR valve code. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "coil_test_step"
+  },
+  {
+   "address": "0xFFFF9FB0",
+   "kind": "ram",
+   "name": "misfire_scan_rpm",
+   "comment": "u16 rpm copy of [AF78] taken when a misfire is counted. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "misfire_scan_rpm"
+  },
+  {
+   "address": "0xFFFF9FB2",
+   "kind": "ram",
+   "name": "injector_test_step",
+   "comment": "u16 firings since the injector cut test started. Not EGR. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "injector_test_step"
+  },
+  {
+   "address": "0xFFFF9FBC",
+   "kind": "ram",
+   "name": "misfire_turns_200",
+   "comment": "u16 count inside the 200-turn window. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "misfire_turns_200"
+  },
+  {
+   "address": "0xFFFFA156",
+   "kind": "ram",
+   "name": "coil_test_running",
+   "comment": "u8 1 = coil cut test running. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "coil_test_running"
+  },
+  {
+   "address": "0xFFFFA15B",
+   "kind": "ram",
+   "name": "coil_test_any_cut",
+   "comment": "u8 1 = a coil is being stopped by the test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "coil_test_any_cut"
+  },
+  {
+   "address": "0xFFFFA160",
+   "kind": "ram",
+   "name": "misfire_channel_now",
+   "comment": "u8 bit 0: which of the two channels is active. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "misfire_channel_now"
+  },
+  {
+   "address": "0xFFFFA163",
+   "kind": "ram",
+   "name": "misfire_channel_before",
+   "comment": "u8 bit 0: channel in the last pass. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "misfire_channel_before"
+  },
+  {
+   "address": "0xFFFFA166",
+   "kind": "ram",
+   "name": "misfire_rpm_over_8000",
+   "comment": "u8 flags by engine speed under or over 8000 rpm. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "misfire_rpm_over_8000"
+  },
+  {
+   "address": "0xFFFFA19C",
+   "kind": "ram",
+   "name": "misfire_rpm_last",
+   "comment": "f32 rpm at the last step; [9A50] is the change. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "misfire_rpm_last"
+  },
+  {
+   "address": "0xFFFFA1B8",
+   "kind": "ram",
+   "name": "misfire_wait_last_value",
+   "comment": "f32 last value in the waits of the misfire learning. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "misfire_wait_last_value"
+  },
+  {
+   "address": "0xFFFFA1FA",
+   "kind": "ram",
+   "name": "coil_test_cylinder_1",
+   "comment": "u8 coil test pattern for cylinder 1. Not EGR. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "coil_test_cylinder_1"
+  },
+  {
+   "address": "0xFFFFA224",
+   "kind": "ram",
+   "name": "unused_A224",
+   "comment": "u8 no reader or writer found. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "unused_A224"
+  },
+  {
+   "address": "0xFFFFA228",
+   "kind": "ram",
+   "name": "injector_check_allowed",
+   "comment": "u8 1 = injector circuit check may run. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "injector_check_allowed"
+  },
+  {
+   "address": "0xFFFFA26C",
+   "kind": "ram",
+   "name": "p219a_window_count",
+   "comment": "u16 0 to 900: place in the window of the cylinder balance check. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p219a_window_count"
+  },
+  {
+   "address": "0xFFFFA2F0",
+   "kind": "ram",
+   "name": "test_7EC02_sum",
+   "comment": "s32 sum of [5DF0] and [5DF1] in a self-test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "test_7EC02_sum"
+  },
+  {
+   "address": "0xFFFFA32C",
+   "kind": "ram",
+   "name": "test_7E664_pedal_copy",
+   "comment": "f32 copy of [64C0] in a pedal self-test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "test_7E664_pedal_copy"
+  },
+  {
+   "address": "0xFFFFA3B8",
+   "kind": "ram",
+   "name": "rear_o2_trim_limit",
+   "comment": "f32 0.75 to 0.95 by rear airflow, for the rear O2 checks. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "rear_o2_trim_limit"
+  },
+  {
+   "address": "0xFFFFA494",
+   "kind": "ram",
+   "name": "rear_fall_done",
+   "comment": "u8 result byte of the rear O2 falling test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "rear_fall_done"
+  },
+  {
+   "address": "0xFFFFA4D4",
+   "kind": "ram",
+   "name": "rear_rise_done",
+   "comment": "u8 result byte of the rear O2 rising test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "rear_rise_done"
+  },
+  {
+   "address": "0xFFFFA550",
+   "kind": "ram",
+   "name": "p0441_time",
+   "comment": "s32 time count of the passive vapour flow test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0441_time"
+  },
+  {
+   "address": "0xFFFFA562",
+   "kind": "ram",
+   "name": "p0441_wait",
+   "comment": "u16 wait before the active vapour flow test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0441_wait"
+  },
+  {
+   "address": "0xFFFFA5B6",
+   "kind": "ram",
+   "name": "rom_sum_copy",
+   "comment": "u8 working copy of kept byte [2F44]. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "rom_sum_copy"
+  },
+  {
+   "address": "0xFFFFA604",
+   "kind": "ram",
+   "name": "air_pump_expected_pressure",
+   "comment": "f32 pressure the air pump should make, from a table. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pump_expected_pressure"
+  },
+  {
+   "address": "0xFFFFA630",
+   "kind": "ram",
+   "name": "air_pulse_valve_2_mean",
+   "comment": "f32 pressure pulse mean, valve 2. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pulse_valve_2_mean"
+  },
+  {
+   "address": "0xFFFFA64C",
+   "kind": "ram",
+   "name": "air_swing_valve_1_low",
+   "comment": "f32 lowest pressure, valve 1. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_swing_valve_1_low"
+  },
+  {
+   "address": "0xFFFFA650",
+   "kind": "ram",
+   "name": "air_swing_valve_1",
+   "comment": "f32 highest minus lowest pressure, valve 1. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_swing_valve_1"
+  },
+  {
+   "address": "0xFFFFA654",
+   "kind": "ram",
+   "name": "air_swing_valve_2_most",
+   "comment": "f32 largest swing, valve 2. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_swing_valve_2_most"
+  },
+  {
+   "address": "0xFFFFA660",
+   "kind": "ram",
+   "name": "air_swing_valve_2_result",
+   "comment": "f32 swing of valve 2 in the last judgement. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_swing_valve_2_result"
+  },
+  {
+   "address": "0xFFFFA664",
+   "kind": "ram",
+   "name": "air_swing_valve_2_high",
+   "comment": "f32 highest pressure, valve 2. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_swing_valve_2_high"
+  },
+  {
+   "address": "0xFFFFA670",
+   "kind": "ram",
+   "name": "air_pulse_both_shut_result",
+   "comment": "f32 pulse with both valves shut, last judgement. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pulse_both_shut_result"
+  },
+  {
+   "address": "0xFFFFA67C",
+   "kind": "ram",
+   "name": "air_pulse_both_shut_high",
+   "comment": "f32 highest pressure in the both-shut window. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pulse_both_shut_high"
+  },
+  {
+   "address": "0xFFFFA684",
+   "kind": "ram",
+   "name": "air_step_1_sum",
+   "comment": "f32 pressure sum of step 1. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_step_1_sum"
+  },
+  {
+   "address": "0xFFFFA690",
+   "kind": "ram",
+   "name": "air_step_1_mean",
+   "comment": "f32 mean pressure of step 1. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_step_1_mean"
+  },
+  {
+   "address": "0xFFFFA698",
+   "kind": "ram",
+   "name": "air_step_1_rise",
+   "comment": "f32 mean pressure rise of step 1. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_step_1_rise"
+  },
+  {
+   "address": "0xFFFFA69C",
+   "kind": "ram",
+   "name": "air_step_2_sum",
+   "comment": "f32 pressure sum of step 2. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_step_2_sum"
+  },
+  {
+   "address": "0xFFFFA6AC",
+   "kind": "ram",
+   "name": "air_step_3_sum",
+   "comment": "f32 pressure sum of step 3. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_step_3_sum"
+  },
+  {
+   "address": "0xFFFFA6E4",
+   "kind": "ram",
+   "name": "air_valve_open_low",
+   "comment": "f32 lowest value of the \"valve stays open\" check. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_valve_open_low"
+  },
+  {
+   "address": "0xFFFFA6F8",
+   "kind": "ram",
+   "name": "air_service_pressure",
+   "comment": "f32 pressure kept for the service test codes. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_service_pressure"
+  },
+  {
+   "address": "0xFFFFA714",
+   "kind": "ram",
+   "name": "air_pump_on_passes_32ms",
+   "comment": "u16 passes the air pump has run. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pump_on_passes_32ms"
+  },
+  {
+   "address": "0xFFFFA716",
+   "kind": "ram",
+   "name": "air_pulse_valve_1_count",
+   "comment": "u16 readings in the valve 1 pulse window. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pulse_valve_1_count"
+  },
+  {
+   "address": "0xFFFFA71A",
+   "kind": "ram",
+   "name": "air_pulse_valve_2_count",
+   "comment": "u16 readings in the valve 2 pulse window. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pulse_valve_2_count"
+  },
+  {
+   "address": "0xFFFFA726",
+   "kind": "ram",
+   "name": "air_pump_service_passes",
+   "comment": "u16 passes the air pump ran for the service test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pump_service_passes"
+  },
+  {
+   "address": "0xFFFFA734",
+   "kind": "ram",
+   "name": "air_valve_2_request",
+   "comment": "u8 1 = air pump test asks for valve 2; [A733] valve 1. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_valve_2_request"
+  },
+  {
+   "address": "0xFFFFA736",
+   "kind": "ram",
+   "name": "air_pump_test_flag_b",
+   "comment": "u8 always written 0 here. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pump_test_flag_b"
+  },
+  {
+   "address": "0xFFFFA738",
+   "kind": "ram",
+   "name": "air_pressure_rise_seen",
+   "comment": "u8 1 = pressure rise judged. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pressure_rise_seen"
+  },
+  {
+   "address": "0xFFFFA739",
+   "kind": "ram",
+   "name": "air_pressure_rise_failed",
+   "comment": "u8 1 = pressure rise too small. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "air_pressure_rise_failed"
+  },
+  {
+   "address": "0xFFFFA820",
+   "kind": "ram",
+   "name": "code_values_3060_flag",
+   "comment": "u8 0 after \"clear codes\". (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "code_values_3060_flag"
+  },
+  {
+   "address": "0xFFFFA862",
+   "kind": "ram",
+   "name": "p0111_standing_passes",
+   "comment": "u8 passes standing still, intake air sensor check. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0111_standing_passes"
+  },
+  {
+   "address": "0xFFFFA863",
+   "kind": "ram",
+   "name": "p0111_stops",
+   "comment": "u8 stops counted, intake air sensor check. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0111_stops"
+  },
+  {
+   "address": "0xFFFFA89C",
+   "kind": "ram",
+   "name": "p0128_heat",
+   "comment": "f32 heat sum of the thermostat model. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0128_heat"
+  },
+  {
+   "address": "0xFFFFAB64",
+   "kind": "ram",
+   "name": "plate_1_opening",
+   "comment": "f32 plate sensor 1 over its learned closed value; [AB68] sensor 2. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "plate_1_opening"
+  },
+  {
+   "address": "0xFFFFAB76",
+   "kind": "ram",
+   "name": "p2135_allowed_flag",
+   "comment": "u8 1 = the two plate sensors may be compared. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p2135_allowed_flag"
+  },
+  {
+   "address": "0xFFFFAB7C",
+   "kind": "ram",
+   "name": "p0123_high_calls",
+   "comment": "u16 calls with plate sensor 1 too high; [AB7E] calls in range. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0123_high_calls"
+  },
+  {
+   "address": "0xFFFFAB90",
+   "kind": "ram",
+   "name": "p0223_high_calls",
+   "comment": "u16 calls with plate sensor 2 too high; [AB92] calls in range. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0223_high_calls"
+  },
+  {
+   "address": "0xFFFFAB96",
+   "kind": "ram",
+   "name": "p0222_low_calls",
+   "comment": "u16 calls with plate sensor 2 too low; [AB98] calls in range. Not a MAP sensor cell. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0222_low_calls"
+  },
+  {
+   "address": "0xFFFFABF4",
+   "kind": "ram",
+   "name": "cam_missing_count",
+   "comment": "u8 count of the \"cam signal missing\" check. Not a MAP sensor cell. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "cam_missing_count"
+  },
+  {
+   "address": "0xFFFFAC68",
+   "kind": "ram",
+   "name": "leak_test_sum",
+   "comment": "f32 working sum of the leak test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "leak_test_sum"
+  },
+  {
+   "address": "0xFFFFAC6C",
+   "kind": "ram",
+   "name": "leak_test_pressure",
+   "comment": "f32 tank pressure minus its zero, mmHg. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "leak_test_pressure"
+  },
+  {
+   "address": "0xFFFFAC7C",
+   "kind": "ram",
+   "name": "leak_test_zero",
+   "comment": "f32 zero of the tank pressure sensor. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "leak_test_zero"
+  },
+  {
+   "address": "0xFFFFACA8",
+   "kind": "ram",
+   "name": "leak_test_reference",
+   "comment": "f32 reference pressure of the scan tool leak test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "leak_test_reference"
+  },
+  {
+   "address": "0xFFFFACAC",
+   "kind": "ram",
+   "name": "leak_test_purge_share",
+   "comment": "f32 vapour valve opening of the scan tool leak test, 1 at most. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "leak_test_purge_share"
+  },
+  {
+   "address": "0xFFFFACBC",
+   "kind": "ram",
+   "name": "leak_test_large_limit",
+   "comment": "f32 pressure for the large leak, start value -62.5 mmHg. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "leak_test_large_limit"
+  },
+  {
+   "address": "0xFFFFACC0",
+   "kind": "ram",
+   "name": "leak_test_coldest",
+   "comment": "f32 coldest temperature for the leak test, start value 200. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "leak_test_coldest"
+  },
+  {
+   "address": "0xFFFFACCE",
+   "kind": "ram",
+   "name": "leak_test_step_passes",
+   "comment": "u16 passes in the present step of the scan tool leak test. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "leak_test_step_passes"
+  },
+  {
+   "address": "0xFFFFACE0",
+   "kind": "ram",
+   "name": "leak_test_vent_output",
+   "comment": "u8 vent output; [ACDD] changeover valve, [ACDE] pump, [ACDF] vapour valve. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "leak_test_vent_output"
+  },
+  {
+   "address": "0xFFFFAD14",
+   "kind": "ram",
+   "name": "p2419_bad_passes",
+   "comment": "u16 bad passes; [AD16] good passes. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p2419_bad_passes"
+  },
+  {
+   "address": "0xFFFFAD18",
+   "kind": "ram",
+   "name": "p2420_bad_passes",
+   "comment": "u16 bad passes; [AD1A] good passes. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p2420_bad_passes"
+  },
+  {
+   "address": "0xFFFFAD1C",
+   "kind": "ram",
+   "name": "p2401_bad_passes",
+   "comment": "u16 bad passes; [AD1E] good passes. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p2401_bad_passes"
+  },
+  {
+   "address": "0xFFFFAD20",
+   "kind": "ram",
+   "name": "p2402_bad_passes",
+   "comment": "u16 bad passes; [AD22] good passes. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p2402_bad_passes"
+  },
+  {
+   "address": "0xFFFFAD24",
+   "kind": "ram",
+   "name": "p0452_bad_passes",
+   "comment": "u16 bad passes; [AD26] good passes. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0452_bad_passes"
+  },
+  {
+   "address": "0xFFFFAD28",
+   "kind": "ram",
+   "name": "p0453_bad_passes",
+   "comment": "u16 bad passes; [AD2A] good passes. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "p0453_bad_passes"
+  },
+  {
+   "address": "0xFFFFAD50",
+   "kind": "ram",
+   "name": "misfire_cylinders_40",
+   "comment": "u8 cylinder bits of code slot 40; [AD51] slot 39. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "misfire_cylinders_40"
+  },
+  {
+   "address": "0xFFFFAE06",
+   "kind": "ram",
+   "name": "service_lamp_fast_passes",
+   "comment": "u16 256 ms passes at 2000 rpm or more in a service mode. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "service_lamp_fast_passes"
+  },
+  {
+   "address": "0xFFFFAF3B",
+   "kind": "ram",
+   "name": "engine_has_run",
+   "comment": "u8 1 = engine has run for 1 s in this drive. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "engine_has_run"
+  },
+  {
+   "address": "0xFFFFAF3D",
+   "kind": "ram",
+   "name": "key_off_messages_sent",
+   "comment": "u8 1 = key-off messages sent; throttle tests stop. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "key_off_messages_sent"
+  },
+  {
+   "address": "0xFFFFAF60",
+   "kind": "ram",
+   "name": "key_off_code_slots",
+   "comment": "u8 90 = number of code slots, set at key-off. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "key_off_code_slots"
+  },
+  {
+   "address": "0xFFFFAF70",
+   "kind": "ram",
+   "name": "scan_lamp_and_codes",
+   "comment": "u8 bit 7 lamp, bits 0-6 number of stored codes. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "scan_lamp_and_codes"
+  },
+  {
+   "address": "0xFFFFAF73",
+   "kind": "ram",
+   "name": "scan_load",
+   "comment": "u8 calculated load for the scan tool. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "scan_load"
+  },
+  {
+   "address": "0xFFFFAF80",
+   "kind": "ram",
+   "name": "scan_plate_volts",
+   "comment": "u8 plate sensor 1 volts for the scan tool. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "scan_plate_volts"
+  },
+  {
+   "address": "0xFFFFB210",
+   "kind": "ram",
+   "name": "obd_test_group",
+   "comment": "u8 number of the Mode 06 group being answered. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "obd_test_group"
+  },
+  {
+   "address": "0xFFFFB6CC",
+   "kind": "ram",
+   "name": "scan_answer_state",
+   "comment": "u8 state of the answer being sent. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "scan_answer_state"
+  },
+  {
+   "address": "0xFFFFB6E1",
+   "kind": "ram",
+   "name": "scan_layer_state",
+   "comment": "u8 state of the scan tool message layer. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "scan_layer_state"
+  },
+  {
+   "address": "0xFFFFB71C",
+   "kind": "ram",
+   "name": "codes_blocked",
+   "comment": "u8 1 = code reports are dropped, only while \"clear codes\" runs. The old name said the opposite. (item 422)",
+   "trace": "disassembly/analysis/check_and_code_cells_trace.txt",
+   "item": 422,
+   "cluster": "check_and_code_cells",
+   "decoded_name": "codes_blocked"
   }
  ]
 }

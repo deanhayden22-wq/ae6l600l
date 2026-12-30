@@ -11976,3 +11976,16 @@ Trace: `disassembly/analysis/sensor_area_cells_trace.txt`. Emulation: `scripts/t
 * **Right all along:** pressure, rpm, load, speed, pedal, plate, coolant and intake air. They now have a checked record.
 * **Older notes** that read `[69FC]` or `[69F0]` as coolant or intake air temperature are wrong; `CLAUDE.md` already withdrew `[69F0]`.
 * **Not named on purpose:** `[69AC]`, part of the anti-theft sum.
+
+---
+
+## 422. 106 check and code cells named; "dtc_master_enable" blocks codes instead of enabling them, and the "EGR" cells belong to coil and injector cut tests — **ANSWERS plan row 232; BUILDS ON item 131; 2026-12-30; SINGLE READER; EMULATION ONLY FOR FIVE CELLS**
+
+Trace: `disassembly/analysis/check_and_code_cells_trace.txt`. Emulation: `scripts/trace/emu_check_and_code_cells.py` (5 checks, all PASS). The other cells are named from the store instruction and the already decoded function around it, not from a run.
+
+* **`[B71C]`** = 1 drops every code report. It is 1 only while "clear codes" runs. The old name "dtc_master_enable" said the opposite.
+* **No EGR:** `[9FAE]`, `[9FB2]`, `[A1FA]` are steps of the coil and injector cut tests.
+* **No MAP sensor:** `[ABF4]` counts missing cam signals, `[AB96]` is the second throttle plate sensor too low (P0222).
+* **`[AF3B]`** = engine has run for 1 s in this drive.
+* **No tuning use.** These cells feed checks, codes and scan tool answers only.
+* **`[A224]`** has no reader or writer that the index can see; that is a lower bound.

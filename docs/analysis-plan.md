@@ -608,7 +608,7 @@ the journal on another model. About 3 hours.
 | 229 | ✓ **RAM names never checked: raw sensor values** — done 2026-12-30 (batch 35) | `0xFFFF4040`..`0xFFFF44C4`, `0x011A7C` | item 419: nine cells and one ROM table had the wrong name, now fixed; `[40B4]` = airflow every 1 ms, before averaging, may be logged |
 | 230 | ✓ **RAM names never checked: network and input cells** — done 2026-12-30 (batch 35) | `0xFFFF5BD8`..`0xFFFF5FFC`, `0xFFFF20AC` | item 420: 36 cells named; `[20AC]` is a 60 s factory A/C run timer, `[5BE2]` the compressor output, `[5F97]`..`[5F99]` network bits that block cruise |
 | 231 | ✓ **RAM names never checked: sensor area** — done 2026-12-30 (batch 35) | `0xFFFF6130`..`0xFFFF6BDC` | item 421: 54 cells named; `[69FC]` / `[69F0]` are the fuel tank vapour valve, `[65F1]` a crank step number, `[61F4]` an option byte that is 0; the main sensor cells were right |
-| 232 | **RAM names never checked: checks and codes** (batch 35) | `0xFFFF933C`..`0xFFFFB71C`; code `0x066000`..`0x0A9FFF` | the same ("egr_...", "mps_diag_state", "sched_ext_workspace"); this car has no EGR valve code |
+| 232 | ✓ **RAM names never checked: checks and codes** — done 2026-12-30 (batch 35) | `0xFFFF933C`..`0xFFFFB71C` | item 422: 106 cells named; `[B71C]` = 1 blocks codes (old name said the opposite), the "egr" cells are coil and injector cut tests, the "mps" cells cam and throttle checks |
 | 233 | **RAM names never checked: kept memory** (batch 35) | `0xFFFF2064`..`0xFFFF3D1C` | what is really kept over key-off, and what "clear codes" wipes; the same names ("evap_workspace_base", "cal_mirror_...") |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
