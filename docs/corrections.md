@@ -9664,3 +9664,16 @@ Named 5 functions and 2 cells (cluster `adc_self_test`). Nothing here needs a lo
 * So up to 50 s without closed loop after some cold starts is stock behaviour, not a fault. No table to change.
 
 Named 5 functions and 3 cells (cluster `front_sensor_heater`). Nothing here needs a log.
+
+---
+
+## 253. The kept pair `[31F0]` / `[31F8]` and outputs `[7E58]` / `[7E60]` belong to a pressure test, not to fuel or timing — **ANSWERS plan row 58; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/tank_pressure_pair_trace.txt`; `scripts/trace/emu_tank_pressure_pair.py` (6 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `[31F0]`, `[31F8]` hold the last pressure seen with both outputs off for 78 passes. No reader outside the block was found (a lower bound).
+* Outputs `[7E58]`, `[7E60]` follow the monitor's request bytes `[ACDD]`, `[ACDE]` or a scan-tool test, and are held off below −38.3 mmHg.
+* That this is the fuel tank leak test is **inferred** from how the outputs and the pressure are used; the pins were not traced.
+* Nothing to tune. The old label `fuel_timing_corr` on `[7E68]` is wrong: it is a pressure that only fault monitors read.
+
+Named 9 functions and 2 cells (cluster `tank_pressure_pair`). Not read: the monitor `0x091AA4` (2,263 instructions).

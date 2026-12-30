@@ -29557,6 +29557,116 @@
    "item": 252,
    "cluster": "front_sensor_heater",
    "decoded_name": "air_mass_since_start"
+  },
+  {
+   "address": "0x03E2BC",
+   "kind": "function",
+   "name": "leak_test_out1_soak",
+   "comment": "Output [7E58] from request [ACDD] or [A56B]; held off while [AC6C] < -38.3 until > -36.96. Called on the [8EDC] = 0xFF path. (item 253)",
+   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
+   "item": 253,
+   "cluster": "tank_pressure_pair",
+   "decoded_name": "leak_test_out1_soak"
+  },
+  {
+   "address": "0x03E352",
+   "kind": "function",
+   "name": "leak_test_out1_run",
+   "comment": "Output [7E58] as 0x03E2BC, plus the scan-tool test pattern. (item 253)",
+   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
+   "item": 253,
+   "cluster": "tank_pressure_pair",
+   "decoded_name": "leak_test_out1_run"
+  },
+  {
+   "address": "0x03E4C4",
+   "kind": "function",
+   "name": "leak_test_out2_soak",
+   "comment": "Output [7E60] from request [ACDE]; same pressure limit. Called on the [8EDC] = 0xFF path. (item 253)",
+   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
+   "item": 253,
+   "cluster": "tank_pressure_pair",
+   "decoded_name": "leak_test_out2_soak"
+  },
+  {
+   "address": "0x03E54C",
+   "kind": "function",
+   "name": "leak_test_out2_run",
+   "comment": "Output [7E60] as 0x03E4C4, plus the scan-tool test pattern. (item 253)",
+   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
+   "item": 253,
+   "cluster": "tank_pressure_pair",
+   "decoded_name": "leak_test_out2_run"
+  },
+  {
+   "address": "0x03E654",
+   "kind": "function",
+   "name": "quiet_pressure_init",
+   "comment": "First start: kept [31F0], [31F8] := 760. (item 253)",
+   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
+   "item": 253,
+   "cluster": "tank_pressure_pair",
+   "decoded_name": "quiet_pressure_init"
+  },
+  {
+   "address": "0x03E67A",
+   "kind": "function",
+   "name": "quiet_pressure_check",
+   "comment": "r0 = 1 when kept [31F0] or [31F8] is damaged. (item 253)",
+   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
+   "item": 253,
+   "cluster": "tank_pressure_pair",
+   "decoded_name": "quiet_pressure_check"
+  },
+  {
+   "address": "0x03E6E0",
+   "kind": "function",
+   "name": "quiet_pressure_store",
+   "comment": "After 78 quiet passes: kept [31F0] := [7E68], [31F8] := [7E64]; fault [9713]: [31F0] := 760. (item 253)",
+   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
+   "item": 253,
+   "cluster": "tank_pressure_pair",
+   "decoded_name": "quiet_pressure_store"
+  },
+  {
+   "address": "0x03E766",
+   "kind": "function",
+   "name": "test_pressure_copy",
+   "comment": "[7E64] := [4328] and two raw words. (item 253)",
+   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
+   "item": 253,
+   "cluster": "tank_pressure_pair",
+   "decoded_name": "test_pressure_copy"
+  },
+  {
+   "address": "0x03E7C0",
+   "kind": "function",
+   "name": "test_pressure_filter_soak",
+   "comment": "[7E68] := slow copy of [7E64] when byte [8ECC] = 1 or the count [68A0] is reached. (item 253)",
+   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
+   "item": 253,
+   "cluster": "tank_pressure_pair",
+   "decoded_name": "test_pressure_filter_soak"
+  },
+  {
+   "address": "0xFFFF31F0",
+   "kind": "ram",
+   "name": "quiet_pressure_kept",
+   "comment": "f32 mmHg (kept): last quiet test pressure. No reader outside its block found. (item 253)",
+   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
+   "item": 253,
+   "cluster": "tank_pressure_pair",
+   "decoded_name": "quiet_pressure_kept"
+  },
+  {
+   "address": "0xFFFF7E68",
+   "kind": "ram",
+   "name": "test_pressure",
+   "comment": "f32 mmHg: slow copy of [7E64]; read by fault monitors only. (item 253)",
+   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
+   "item": 253,
+   "cluster": "tank_pressure_pair",
+   "decoded_name": "test_pressure"
   }
  ]
 }

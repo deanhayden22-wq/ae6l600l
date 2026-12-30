@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 03:24",
+ "generated": "2026-12-30 03:31",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 227
+  "disassembly_corpus_files": 228
  },
  "taxonomy": [
   {
@@ -29832,7 +29832,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "21 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "22 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31570,7 +31570,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/air_pressure_trace.txt, disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/tank_pressure_pair_trace.txt, disassembly/maps/ram_map_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33586,7 +33586,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/maps/gbr_registry.txt, disassembly/maps/ram_map_raw.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/tank_pressure_pair_trace.txt, disassembly/maps/gbr_registry.txt, disassembly/maps/ram_map_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -55838,6 +55838,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/tank_pressure_pair_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60215,6 +60219,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/tank_pressure_pair_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60231,7 +60239,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/maps/ram_reference.txt"
+     "detail": "3 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/tank_pressure_pair_trace.txt, disassembly/maps/ram_reference.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -69802,7 +69810,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/tank_pressure_pair_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -70359,7 +70367,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -76976,7 +76984,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_tables_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_tables_trace.txt, disassembly/analysis/tank_pressure_pair_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -77006,7 +77014,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_tables_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_tables_trace.txt, disassembly/analysis/tank_pressure_pair_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -77033,6 +77041,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/tank_pressure_pair_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -77049,7 +77061,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/tank_pressure_pair_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95572,7 +95584,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/closed_loop_permission_trace.txt, disassembly/analysis/disasm_3162C_annotated.txt, disassembly/analysis/purge_permission_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/closed_loop_permission_trace.txt, disassembly/analysis/disasm_3162C_annotated.txt, disassembly/analysis/purge_permission_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -98240,6 +98252,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/tank_pressure_pair_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98253,6 +98269,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/tank_pressure_pair_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
