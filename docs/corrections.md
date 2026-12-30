@@ -11941,3 +11941,15 @@ Trace: `disassembly/analysis/map_sensor_limits_trace.txt` (all limits in order).
 * **Another sensor** needs four numbers: `0x0D8AD8`, `0x0D8ADC`, `0x0D8A88`, `0x0D8A8A`. Everything after them is in mmHg absolute.
 * **Reports:** OBD pressure and SSM id `0x00D` stop at 37.0 psi absolute, SSM id `0x024` at 18.4 psi of boost. The logged RAM float does not stop.
 * **Not established:** none of this was seen on the car; the logs show 0.08 s at most over the P0108 limit (item 358). Boost figures are for 14.4 psi outside.
+
+---
+
+## 419. Nine raw sensor cells had the wrong name: "filtered_charge" is crank angle, "batv_calibrated" is tank pressure, "knock_adc_group1" is a block of converter channels — **ANSWERS plan row 229; BUILDS ON items 115 and 418; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/raw_sensor_cells_trace.txt` (old and new names side by side). Emulation: `scripts/trace/emu_raw_sensor_cells.py` (8 checks, all PASS).
+
+* **Wrong and now fixed:** `[407C]`, `[40AB]`, `[4168]`, `[4294]`, `[42FC]`, `[432C]`, `[43FC]`, `[44BC]`, `[44C0]`, and the ROM table `0x011A7C` (the four injector output registers, not "intake channels").
+* **Right:** `[4042]` airflow sensor count, `[40B4]` airflow, `[4130]` battery, `[4150]` rpm, `[4280]` injector dead time.
+* **Injector pulses over 65535 ticks** are run in two parts; the rest waits in `[4294 + 28 i]`. A long pulse is not cut off by the 16-bit register.
+* **Worth logging:** f32 `[40B4]` (`0xFFFF40B4`) is airflow every 1 ms before averaging and before the MAF limit. It shows what the sensor said when the logged airflow looks smoothed. Optional.
+* **Not described on purpose:** `[4254]` and `[425F]`, which belong to anti-theft code.

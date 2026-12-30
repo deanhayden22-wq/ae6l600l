@@ -284,13 +284,17 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00009A58L, "intake_tick_counter");
         n += drop(0x00009A72L, "intake_channel_processor");
         n += drop(0x00009B2CL, "crank_angle_calc_9B2C");
+        n += drop(0x00009E4AL, "dead_time_apply_stub");
         n += drop(0x0000A470L, "full_maf_recalc");
+        n += drop(0x0000A4E0L, "maf_process_channel");
+        n += drop(0x0000A55EL, "maf_get_channel_count");
         n += drop(0x0000A594L, "map_baro_processing");
         n += drop(0x0000A5DEL, "map_range_classify");
         n += drop(0x0000A660L, "init_byte_arrays_4309_430D");
         n += drop(0x0000A694L, "stubpool_target_50");
         n += drop(0x0000A844L, "stubpool_target_29");
         n += drop(0x0000A878L, "charge_accumulator");
+        n += drop(0x0000ACF4L, "task10_batv_calibrate");
         n += drop(0x0000ACFCL, "stubpool_target_36");
         n += drop(0x0000ADD6L, "diagnostic_monitor_dispatch");
         n += drop(0x0000AE50L, "task10_init_irq_scratch");
@@ -341,6 +345,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00010D58L, "stubpool_target_20");
         n += drop(0x000117FCL, "hw_register_get");
         n += drop(0x00011880L, "io_F738_toggle_bit15");
+        n += drop(0x00011A7CL, "intake_channel_table");
         n += drop(0x00013D58L, "ssm_fuel_state_evaluator");
         n += drop(0x00016558L, "battery_voltage_state_eval");
         n += drop(0x00016708L, "gpio_fault_status_eval");
@@ -917,7 +922,11 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF4024L, "ATU_primary_ctrl");
         n += drop(0xFFFF4024L, "knock_adc_working");
         n += drop(0xFFFF4024L, "sensor_group_base");
+        n += drop(0xFFFF4042L, "maf_sensor_adc_counts");
         n += drop(0xFFFF4064L, "knock_adc_group0");
+        n += drop(0xFFFF407CL, "knock_adc_group1");
+        n += drop(0xFFFF40ABL, "knock_cylinder_count");
+        n += drop(0xFFFF40B4L, "maf_instantaneous_gps");
         n += drop(0xFFFF40C8L, "ATU_compare_reg");
         n += drop(0xFFFF40C8L, "cam_angle_sensor");
         n += drop(0xFFFF4118L, "atu_output_timing_chA");
@@ -925,18 +934,26 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF4124L, "atu_counter_threshold");
         n += drop(0xFFFF4138L, "baro_correction_factor");
         n += drop(0xFFFF4144L, "ect_output_fmac");
+        n += drop(0xFFFF4150L, "rpm_from_tooth_period");
+        n += drop(0xFFFF4168L, "filtered_charge");
         n += drop(0xFFFF41D0L, "monitoring_state");
         n += drop(0xFFFF41DCL, "maf_correction_factor");
         n += drop(0xFFFF41F0L, "percyl_timing_array");
+        n += drop(0xFFFF4280L, "injector_dead_time_applied");
         n += drop(0xFFFF4284L, "injdt_workspace");
+        n += drop(0xFFFF4294L, "intake_accumulator_base");
         n += drop(0xFFFF42F4L, "injdt_companion");
         n += drop(0xFFFF42FCL, "baro_pressure");
         n += drop(0xFFFF4300L, "map_filtered_accum");
+        n += drop(0xFFFF432CL, "batv_calibrated");
+        n += drop(0xFFFF43FCL, "sensor_misc_state");
         n += drop(0xFFFF447AL, "maf_prescale_counter");
         n += drop(0xFFFF447BL, "maf_timer_counter");
         n += drop(0xFFFF447CL, "atu_timer_period");
         n += drop(0xFFFF4483L, "device_reg17_debounced");
         n += drop(0xFFFF4484L, "switch_word_4484");
+        n += drop(0xFFFF44BCL, "atu_output_timing_chC");
+        n += drop(0xFFFF44C0L, "atu_output_timing_chD");
         n += drop(0xFFFF44E8L, "mps_current_readings");
         n += drop(0xFFFF5BE3L, "peripheral_status");
         n += drop(0xFFFF5C10L, "gbr_io_5C10");
@@ -1544,7 +1561,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB6C8L, "stack_workspace_var");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 1480 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 1497 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

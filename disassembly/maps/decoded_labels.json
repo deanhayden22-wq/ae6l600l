@@ -63057,6 +63057,186 @@
    "item": 418,
    "cluster": "map_sensor_limits",
    "decoded_name": "map_sensor_limit_low"
+  },
+  {
+   "address": "0x00ACF4",
+   "kind": "function",
+   "name": "tank_pressure_filter_start",
+   "comment": "Clears the fault count [432E] and runs the tank pressure step. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "tank_pressure_filter_start"
+  },
+  {
+   "address": "0x00A4E0",
+   "kind": "function",
+   "name": "injector_ticks_set",
+   "comment": "Sets injector i's output register (table 0x011A7C, 12 bytes each) to at most 65535 ticks and keeps the rest in [4294 + 28 i]. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "injector_ticks_set"
+  },
+  {
+   "address": "0x00A55E",
+   "kind": "function",
+   "name": "injector_ticks_left",
+   "comment": "Ticks still to run for injector i: register plus [4294 + 28 i]. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "injector_ticks_left"
+  },
+  {
+   "address": "0x009E4A",
+   "kind": "function",
+   "name": "injector_dead_time_store",
+   "comment": "[4280] = r4, the ticks added to every injector pulse. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "injector_dead_time_store"
+  },
+  {
+   "address": "0xFFFF4042",
+   "kind": "ram",
+   "name": "maf_sensor_counts",
+   "comment": "u16 airflow sensor count, 65536 = 5 V. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "maf_sensor_counts"
+  },
+  {
+   "address": "0xFFFF407C",
+   "kind": "ram",
+   "name": "adc_words_12_to_23",
+   "comment": "u16 x 12, converter channels 12 to 23, copied in one block; no knock signal in it. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "adc_words_12_to_23"
+  },
+  {
+   "address": "0xFFFF40AB",
+   "kind": "ram",
+   "name": "adc_group0_channels",
+   "comment": "u8 how many converter channels group 0 reads this time (12, 8, 4 or 1). (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "adc_group0_channels"
+  },
+  {
+   "address": "0xFFFF40B4",
+   "kind": "ram",
+   "name": "airflow_1ms",
+   "comment": "f32 airflow g/s straight from the sensor count, every 1 ms, before any averaging or limit. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "airflow_1ms"
+  },
+  {
+   "address": "0xFFFF4130",
+   "kind": "ram",
+   "name": "battery_voltage",
+   "comment": "f32 battery volts, filtered. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "battery_voltage"
+  },
+  {
+   "address": "0xFFFF4150",
+   "kind": "ram",
+   "name": "rpm_last_180deg",
+   "comment": "f32 rpm from the last six 30-degree steps. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "rpm_last_180deg"
+  },
+  {
+   "address": "0xFFFF4168",
+   "kind": "ram",
+   "name": "crank_angle_last_step",
+   "comment": "f32 crank angle in degrees at the last step: 30 x step - 10, 0 to 720. Not a charge. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "crank_angle_last_step"
+  },
+  {
+   "address": "0xFFFF4280",
+   "kind": "ram",
+   "name": "injector_dead_time_ticks",
+   "comment": "u32 dead time added to every injector pulse, ticks. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "injector_dead_time_ticks"
+  },
+  {
+   "address": "0xFFFF4294",
+   "kind": "ram",
+   "name": "injector_ticks_over_65535",
+   "comment": "u32 per injector (28 bytes apart): part of the pulse that did not fit in the 16-bit register. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "injector_ticks_over_65535"
+  },
+  {
+   "address": "0xFFFF432C",
+   "kind": "ram",
+   "name": "tank_pressure_counts",
+   "comment": "u16 fuel tank pressure sensor count. Not battery voltage. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "tank_pressure_counts"
+  },
+  {
+   "address": "0xFFFF43FC",
+   "kind": "ram",
+   "name": "rear_o2_volts_raw",
+   "comment": "f32 rear O2 sensor volts, unfiltered. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "rear_o2_volts_raw"
+  },
+  {
+   "address": "0xFFFF44BC",
+   "kind": "ram",
+   "name": "plate_sensor_counts",
+   "comment": "u16 x 2, throttle plate sensor 1 and 2 counts ([44BC], [44BE]). (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "plate_sensor_counts"
+  },
+  {
+   "address": "0xFFFF44C0",
+   "kind": "ram",
+   "name": "plate_sensor_bad_counts",
+   "comment": "u8 x 2, readings in a row outside the range for plate sensor 1 and 2. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "plate_sensor_bad_counts"
+  },
+  {
+   "address": "0x011A7C",
+   "kind": "rom",
+   "name": "injector_register_table",
+   "comment": "4 records of 12 bytes: pulse register, second register, output bit of each injector. Not an intake table. (item 419)",
+   "trace": "disassembly/analysis/raw_sensor_cells_trace.txt",
+   "item": 419,
+   "cluster": "raw_sensor_cells",
+   "decoded_name": "injector_register_table"
   }
  ]
 }

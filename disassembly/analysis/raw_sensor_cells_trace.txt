@@ -1,0 +1,152 @@
+====================================================================================================================
+NINE RAW SENSOR CELLS HAD THE WRONG NAME; NONE OF THEM HOLDS KNOCK, CHARGE OR INTAKE DATA
+====================================================================================================================
+Date           : 2026-12-30 (Batch 35 row 229, corrections item 419)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_raw_sensor_cells.py (all PASS); fn_dump listings.
+Builds on      : items 110, 115 and 414.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 229): which raw sensor values are named right, and which may be logged?
+
+  RIGHT      [4042] airflow sensor count, [40B4] airflow every 1 ms, [4130] battery, [4150] rpm, [4280] injector dead time.
+  WRONG      [407C] "knock_adc_group1"        = converter channels 12 to 23
+             [40AB] "knock_cylinder_count"    = number of channels to read this time
+             [4168] "filtered_charge"         = crank angle at the last 30-degree step
+             [4294] "intake_accumulator_base" = part of an injector pulse over 65535 ticks
+             [42FC] "baro_pressure"           = manifold pressure (item 418)
+             [432C] "batv_calibrated"         = fuel tank pressure count
+             [43FC] "sensor_misc_state"       = rear O2 sensor volts
+             [44BC] "atu_output_timing_chC"   = throttle plate sensor counts
+             [44C0] "atu_output_timing_chD"   = count of bad plate readings
+             ROM 0x011A7C "intake_channel_table" = the four injector output registers
+  LEFT OUT   [4254] and [425F] belong to code that is not described on purpose.
+
+  Reading any of these cells changes nothing; they are plain copies [observed: every writer runs on its own schedule].
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x00ACF4 ====
+CONTRACT   Clears the fault count [432E] and runs the tank pressure step.
+LISTING
+; function 0x00ACF4..0x00ACFC  4 instructions  rom AE5L600L 20g rev 20.19c.bin
+; has no terminator on its last path: execution FALLS INTO 0x00ACFC (next census entry)
+00ACF4: D31D  mov.l @(0x00AD6C),r3          ; = 0xFFFF4032 RAM
+00ACF6: 6231  mov.w @r3,r2
+00ACF8: D11D  mov.l @(0x00AD70),r1          ; = 0xFFFF432C RAM
+00ACFA: 2121  mov.w r2,@r1
+;   pool 0x00AD6C: .long 0xFFFF4032  RAM
+;   pool 0x00AD70: .long 0xFFFF432C  RAM
+
+==== 0x00A4E0 ====
+CONTRACT   Sets injector i's output register (table 0x011A7C, 12 bytes each) to at most 65535 ticks and keeps the rest in [4294 + 28 i].
+LISTING
+; function 0x00A4E0..0x00A55E  40 instructions  rom AE5L600L 20g rev 20.19c.bin
+00A4E0: 2FE6  mov.l r14,@-r15
+00A4E2: 6E53  mov r5,r14
+00A4E4: 2FD6  mov.l r13,@-r15
+00A4E6: 4F22  sts.l pr,@-r15
+00A4E8: 4F12  sts.l macl,@-r15
+00A4EA: 7FFC  add #-4,r15
+00A4EC: 2F40  mov.b r4,@r15
+00A4EE: D40D  mov.l @(0x00A524),r4          ; = 0x0000FFFF const
+00A4F0: 3E46  cmp/hi r4,r14
+00A4F2: 8F1B  bf/s 0x00A52C
+00A4F4: 0009  nop
+00A4F6: DD0C  mov.l @(0x00A528),r13         ; = 0xFFFF0001 RAM
+00A4F8: 3DEC  add r14,r13
+00A4FA: A018  bra 0x00A52E
+00A4FC: 6E43  mov r4,r14
+;   pool 0x00A4FE: .word 0x7FFF
+;   pool 0x00A500: .long 0xF440F66C  const
+;   pool 0x00A502: .word 0xF66C
+;   pool 0x00A504: .long 0x00E00000  const
+;   pool 0x00A506: .word 0x0000
+;   pool 0x00A508: .long 0x00008000  ROM
+;   pool 0x00A50A: .word 0x8000
+;   pool 0x00A50C: .long 0x00011A84  ROM
+;   pool 0x00A50E: .word 0x1A84
+;   pool 0x00A510: .long 0x0000E6E4  ROM
+;   pool 0x00A512: .word 0xE6E4
+;   pool 0x00A514: .long 0x000BE82C  ROM
+;   pool 0x00A516: .word 0xE82C
+;   pool 0x00A518: .long 0xFFFF4284  RAM
+;   pool 0x00A51A: .word 0x4284
+;   pool 0x00A51C: .long 0x000BE81C  ROM
+;   pool 0x00A51E: .word 0xE81C
+;   pool 0x00A520: .long 0x0007A120  ROM
+;   pool 0x00A522: .word 0xA120
+;   pool 0x00A524: .long 0x0000FFFF  const
+;   pool 0x00A526: .word 0xFFFF
+;   pool 0x00A528: .long 0xFFFF0001  RAM
+;   pool 0x00A52A: .word 0x0001
+00A52C: ED00  mov #0,r13
+00A52E: 65E3  mov r14,r5
+00A530: 64F0  mov.b @r15,r4
+00A532: 644C  extu.b r4,r4
+00A534: D014  mov.l @(0x00A588),r0          ; = 0x00011A7C ROM
+00A536: 6343  mov r4,r3
+00A538: 4400  shll r4
+00A53A: 343C  add r3,r4
+00A53C: D313  mov.l @(0x00A58C),r3          ; = 0x00011848 ROM
+00A53E: 4408  shll2 r4
+00A540: 430B  jsr @r3                       ; -> 0x011848
+00A542: 044E  mov.l @(r0,r4),r4
+00A544: 62F0  mov.b @r15,r2
+00A546: E31C  mov #28,r3
+00A548: D011  mov.l @(0x00A590),r0          ; = 0xFFFF4294 RAM
+00A54A: 622C  extu.b r2,r2
+00A54C: 223E  mulu.w r3,r2
+00A54E: 021A  sts macl,r2
+00A550: 02D6  mov.l r13,@(r0,r2)
+00A552: 7F04  add #4,r15
+00A554: 4F16  lds.l @r15+,macl
+00A556: 4F26  lds.l @r15+,pr
+00A558: 6DF6  mov.l @r15+,r13
+00A55A: 000B  rts
+00A55C: 6EF6  mov.l @r15+,r14
+;   pool 0x00A588: .long 0x00011A7C  ROM
+;   pool 0x00A58C: .long 0x00011848  ROM
+;   pool 0x00A590: .long 0xFFFF4294  RAM
+
+==== 0x00A55E ====
+CONTRACT   Ticks still to run for injector i: register plus [4294 + 28 i].
+LISTING
+; function 0x00A55E..0x00A586  20 instructions  rom AE5L600L 20g rev 20.19c.bin
+00A55E: 634C  extu.b r4,r3
+00A560: 4F12  sts.l macl,@-r15
+00A562: E21C  mov #28,r2
+00A564: 232E  mulu.w r2,r3
+00A566: 614C  extu.b r4,r1
+00A568: 031A  sts macl,r3
+00A56A: 6013  mov r1,r0
+00A56C: 4100  shll r1
+00A56E: 310C  add r0,r1
+00A570: D005  mov.l @(0x00A588),r0          ; = 0x00011A7C ROM
+00A572: 4108  shll2 r1
+00A574: 011E  mov.l @(r0,r1),r1
+00A576: 6111  mov.w @r1,r1
+00A578: 611D  extu.w r1,r1
+00A57A: D005  mov.l @(0x00A590),r0          ; = 0xFFFF4294 RAM
+00A57C: 043E  mov.l @(r0,r3),r4
+00A57E: 341C  add r1,r4
+00A580: 6043  mov r4,r0
+00A582: 000B  rts
+00A584: 4F16  lds.l @r15+,macl
+;   pool 0x00A588: .long 0x00011A7C  ROM
+;   pool 0x00A590: .long 0xFFFF4294  RAM
+
+==== 0x009E4A ====
+CONTRACT   [4280] = r4, the ticks added to every injector pulse.
+LISTING
+; function 0x009E4A..0x009E50  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+009E4A: D214  mov.l @(0x009E9C),r2          ; = 0xFFFF4280 RAM
+009E4C: 000B  rts
+009E4E: 2242  mov.l r4,@r2
+;   pool 0x009E9C: .long 0xFFFF4280  RAM
