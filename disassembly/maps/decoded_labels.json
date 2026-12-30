@@ -49987,6 +49987,196 @@
    "item": 364,
    "cluster": "output_duty_drivers",
    "decoded_name": "vapour_output_block"
+  },
+  {
+   "address": "0x00AD98",
+   "kind": "function",
+   "name": "chip_registers_setup",
+   "comment": "Start-up: all port, timer, serial and network set-up in order. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "chip_registers_setup"
+  },
+  {
+   "address": "0x00ADD6",
+   "kind": "function",
+   "name": "chip_registers_recheck",
+   "comment": "Running (list 0x00E1B0): compares the registers with their proper values and puts them back. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "chip_registers_recheck"
+  },
+  {
+   "address": "0x00AE70",
+   "kind": "function",
+   "name": "chip_interrupt_flags_clear",
+   "comment": "Start-up: clears interrupt flags, counters and masks. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "chip_interrupt_flags_clear"
+  },
+  {
+   "address": "0x00AFB0",
+   "kind": "function",
+   "name": "irq_priority_recheck",
+   "comment": "Interrupt priorities. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "irq_priority_recheck"
+  },
+  {
+   "address": "0x00B038",
+   "kind": "function",
+   "name": "bus_setup",
+   "comment": "Outside bus registers. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "bus_setup"
+  },
+  {
+   "address": "0x00B050",
+   "kind": "function",
+   "name": "bus_recheck",
+   "comment": "The same, checked. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "bus_recheck"
+  },
+  {
+   "address": "0x00B076",
+   "kind": "function",
+   "name": "dma_enable",
+   "comment": "DMA master enable. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "dma_enable"
+  },
+  {
+   "address": "0x00B2C6",
+   "kind": "function",
+   "name": "watchdog_recheck",
+   "comment": "Watchdog control byte. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "watchdog_recheck"
+  },
+  {
+   "address": "0x00B34C",
+   "kind": "function",
+   "name": "serial_ports_reset",
+   "comment": "Serial ports to a safe state. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "serial_ports_reset"
+  },
+  {
+   "address": "0x00B368",
+   "kind": "function",
+   "name": "network_chip_reset",
+   "comment": "Clears the 2 x 31 mailboxes of the network chip and waits until it is ready. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "network_chip_reset"
+  },
+  {
+   "address": "0x00B3E4",
+   "kind": "function",
+   "name": "network_chip_recheck",
+   "comment": "Fixed bits of the network mailboxes. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "network_chip_recheck"
+  },
+  {
+   "address": "0x00B4A0",
+   "kind": "function",
+   "name": "port_start_levels",
+   "comment": "First output levels. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "port_start_levels"
+  },
+  {
+   "address": "0x00B72E",
+   "kind": "function",
+   "name": "sleep_mode_off",
+   "comment": "Register 0xEC26 = 0. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "sleep_mode_off"
+  },
+  {
+   "address": "0x00B736",
+   "kind": "function",
+   "name": "sleep_mode_recheck",
+   "comment": "The same, checked. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "sleep_mode_recheck"
+  },
+  {
+   "address": "0x00B7A0",
+   "kind": "function",
+   "name": "flash_write_guard_setup",
+   "comment": "Flash control register at start. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "flash_write_guard_setup"
+  },
+  {
+   "address": "0x00B7D2",
+   "kind": "function",
+   "name": "flash_write_guard_check",
+   "comment": "Stops the program when the flash control bits are wrong. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "flash_write_guard_check"
+  },
+  {
+   "address": "0x00B846",
+   "kind": "function",
+   "name": "adc_trigger_off",
+   "comment": "Sensor converter triggers off. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "adc_trigger_off"
+  },
+  {
+   "address": "0x00B85A",
+   "kind": "function",
+   "name": "adc_trigger_recheck",
+   "comment": "The same, checked. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "adc_trigger_recheck"
+  },
+  {
+   "address": "0x00B8A8",
+   "kind": "function",
+   "name": "timers_in_step_check",
+   "comment": "Eight timers against the main one; more than 14 counts away stops the program. (item 365)",
+   "trace": "disassembly/analysis/chip_register_recheck_trace.txt",
+   "item": 365,
+   "cluster": "chip_register_recheck",
+   "decoded_name": "timers_in_step_check"
   }
  ]
 }

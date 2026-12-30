@@ -11208,3 +11208,15 @@ Trace: `disassembly/analysis/output_duty_drivers_trace.txt`. Emulation: `scripts
 * **Inferred, not in the ROM:** the valve's own opening delay takes a bigger share of the period at 25 Hz than at 15 Hz, so a duty table made for one frequency does not carry over to the other.
 
 Named 24 functions and 2 cells (cluster `output_duty_drivers`). No new lever; `0x0C009E` was known.
+
+---
+
+## 365. `0x00AD98`..`0x00B99A` sets up the chip's registers and puts them back while running; there is no rpm limit in it — **ANSWERS plan row 172, whose name was wrong; CORRECTS the label at `0x00ADD6`; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/chip_register_recheck_trace.txt`. Emulation: `scripts/trace/emu_chip_register_recheck.py` (6 checks, all PASS), 20.19c; same bytes in stock and 20.19e.
+
+* **Guard:** one flipped bit in any of 56 registers is put back at the next pass; 51 are also reported as an event, 5 are only rewritten.
+* **Timers:** eight timers must stay within 14 counts (56 us) of the main one, or the program stops and the watchdog restarts the ECU. All share one clock, so only a chip fault can do that (inferred).
+* **For tuning: nothing here.**
+
+Named 19 functions (cluster `chip_register_recheck`). No lever. Not established: how often `0x00E1B0` runs it.
