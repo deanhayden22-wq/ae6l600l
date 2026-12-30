@@ -10676,3 +10676,17 @@ Trace: `disassembly/analysis/cylinder_test_output_trace.txt`. Emulation: `script
 * The old "egr_..." labels on this code were wrong.
 
 Named 4 functions and 7 cells (cluster `cylinder_test_output`). No lever. Nothing here needs a log.
+
+---
+
+## 326. Idle speed codes: 100 rpm low or 200 rpm high for about 35 s, and only when the ECU has run out of air control — **ANSWERS plan row 131; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/idle_speed_codes_trace.txt`. Emulation: `scripts/trace/emu_idle_speed_codes.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **P0506:** more than 100 rpm under target (`0x0C5424`) for about 35 s with the idle feedback air held at its cap (`[89ED]` = 1).
+* **P0507:** more than 200 rpm over target (`0x0C5428`) for about 35 s with the feedback air at its lower limit (`[89EB]` = 1); over 700 rpm high it needs no limit flag.
+* Both compare with the target `[895C]`, so a higher idle target alone cannot set a code. Idle air tables that are too high or too low can.
+* Judged only warm (70 °C), standing, idle feedback on, lambda 0.9-1.1, and with steady manifold pressure (no 30 mmHg swing in about 5 s). A hunting idle is never judged.
+* Not settled: how often the car reaches the two limits. Bytes `0xFFFF89EB` and `0xFFFF89ED` in a warm idle log would show it; only useful if idle misbehaves.
+
+Named 12 functions and 11 cells (cluster `idle_speed_codes`). No lever.

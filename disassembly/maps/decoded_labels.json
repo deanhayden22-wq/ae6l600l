@@ -39597,6 +39597,236 @@
    "item": 325,
    "cluster": "cylinder_test_output",
    "decoded_name": "misfire_test_injector_length"
+  },
+  {
+   "address": "0x07F02C",
+   "kind": "function",
+   "name": "idle_code_state_reset",
+   "comment": "Start-up: pressure window, change timers and flags of the idle speed codes. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_state_reset"
+  },
+  {
+   "address": "0x07F054",
+   "kind": "function",
+   "name": "idle_code_task",
+   "comment": "Every 128 ms: the nine steps of P0506 / P0507. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_task"
+  },
+  {
+   "address": "0x07F07A",
+   "kind": "function",
+   "name": "idle_code_map_window_restart",
+   "comment": "Restarts the manifold pressure window (high = low = now) and its timer. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_map_window_restart"
+  },
+  {
+   "address": "0x07F08A",
+   "kind": "function",
+   "name": "idle_code_map_window",
+   "comment": "Tracks highest and lowest manifold pressure; restarts when they differ by 30 mmHg. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_map_window"
+  },
+  {
+   "address": "0x07F0E0",
+   "kind": "function",
+   "name": "idle_code_map_steady_timer",
+   "comment": "[A350]: passes with steady manifold pressure. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_map_steady_timer"
+  },
+  {
+   "address": "0x07F106",
+   "kind": "function",
+   "name": "idle_code_conditions",
+   "comment": "[A354] := 1 when idle may be judged: warm 70 C, idle feedback on, standing still, lambda 0.9-1.1, all steady for 40 passes. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_conditions"
+  },
+  {
+   "address": "0x07F32A",
+   "kind": "function",
+   "name": "idle_code_low_ok",
+   "comment": "[A355] := 1 after 78 passes no more than 100 rpm under target. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_low_ok"
+  },
+  {
+   "address": "0x07F36E",
+   "kind": "function",
+   "name": "idle_code_high_ok",
+   "comment": "[A356] := 1 after 78 passes no more than 200 rpm over target. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_high_ok"
+  },
+  {
+   "address": "0x07F3B2",
+   "kind": "function",
+   "name": "idle_code_low_count",
+   "comment": "[A351] + 1 for each 78 passes over 100 rpm low with the idle feedback air held at its cap. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_low_count"
+  },
+  {
+   "address": "0x07F418",
+   "kind": "function",
+   "name": "idle_code_low_report",
+   "comment": "P0506: set at 3 steps (1 when byte [36F4] is 0xFF or 0xA5), cleared when good. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_low_report"
+  },
+  {
+   "address": "0x07F460",
+   "kind": "function",
+   "name": "idle_code_high_count",
+   "comment": "[A352] + 1 for each 78 passes over 200 rpm high with the feedback air at its lower limit, or over 700 rpm high. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_high_count"
+  },
+  {
+   "address": "0x07F4EA",
+   "kind": "function",
+   "name": "idle_code_high_report",
+   "comment": "P0507: set at 3 steps (1 when byte [36F4] is 0xFF or 0xA5), cleared when good. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_high_report"
+  },
+  {
+   "address": "0xFFFFA350",
+   "kind": "ram",
+   "name": "idle_code_map_steady_count",
+   "comment": "u8: passes with manifold pressure inside a 30 mmHg window. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_map_steady_count"
+  },
+  {
+   "address": "0xFFFFA351",
+   "kind": "ram",
+   "name": "idle_code_low_steps",
+   "comment": "u8: 10 s steps with idle too low; 3 = P0506. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_low_steps"
+  },
+  {
+   "address": "0xFFFFA352",
+   "kind": "ram",
+   "name": "idle_code_high_steps",
+   "comment": "u8: 10 s steps with idle too high; 3 = P0507. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_high_steps"
+  },
+  {
+   "address": "0xFFFFA354",
+   "kind": "ram",
+   "name": "idle_code_judge_now",
+   "comment": "u8 1 = conditions for judging idle hold. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_judge_now"
+  },
+  {
+   "address": "0xFFFFA355",
+   "kind": "ram",
+   "name": "idle_code_low_good",
+   "comment": "u8 1 = idle not too low. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_low_good"
+  },
+  {
+   "address": "0xFFFFA356",
+   "kind": "ram",
+   "name": "idle_code_high_good",
+   "comment": "u8 1 = idle not too high. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_high_good"
+  },
+  {
+   "address": "0xFFFFA357",
+   "kind": "ram",
+   "name": "idle_code_low_good_count",
+   "comment": "u8 pass counter of [A355]. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_low_good_count"
+  },
+  {
+   "address": "0xFFFFA358",
+   "kind": "ram",
+   "name": "idle_code_high_good_count",
+   "comment": "u8 pass counter of [A356]. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_high_good_count"
+  },
+  {
+   "address": "0xFFFFA359",
+   "kind": "ram",
+   "name": "idle_code_low_count_78",
+   "comment": "u8 pass counter of [A351]. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_low_count_78"
+  },
+  {
+   "address": "0xFFFFA35A",
+   "kind": "ram",
+   "name": "idle_code_high_count_78",
+   "comment": "u8 pass counter of [A352]. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_high_count_78"
+  },
+  {
+   "address": "0xFFFFA35E",
+   "kind": "ram",
+   "name": "idle_code_no_anti_stall_count",
+   "comment": "u16 passes without anti-stall air. (item 326)",
+   "trace": "disassembly/analysis/idle_speed_codes_trace.txt",
+   "item": 326,
+   "cluster": "idle_speed_codes",
+   "decoded_name": "idle_code_no_anti_stall_count"
   }
  ]
 }
