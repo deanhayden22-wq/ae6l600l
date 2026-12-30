@@ -212,3 +212,10 @@ Anyone writing new code for this ROM should read it first.
 
 A stock function (`0x03B8E6`, corrections item 223) cuts all injectors after 70 s at 4000 rpm or more with the car stopped, the pedal down
 and coolant at 60 or more. It reads the real engine speed, not the patched one. Releasing the pedal resets it.
+
+## Fuel returns only when boost has dropped (item 435)
+
+After any rev cut, the launch limit included, being back under the resume speed is not enough. The cut also
+stays on until manifold pressure is under "Rev Limit Fuel Resume (Boost)" (`0x0CC518`), 1260 mmHg = 9.67 psi
+boost, the same in stock and in every ROM here (`0x03B72C`; byte `[7CB8]`). Seen in the code and in the emulator,
+not looked for in a log.

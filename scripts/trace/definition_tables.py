@@ -87,7 +87,10 @@ def axis_cells(ts):
 
 def idle_list():
     s = open(os.path.join(R, 'docs/tables-without-effect.md')).read()
-    return {int(x, 16) for x in re.findall(r'0x0?([0-9A-F]{5})\b', s)}
+    out = {int(x, 16) for x in re.findall(r'0x0?([0-9A-F]{5})\b', s)}
+    for a, b in re.findall(r'`0x0?([0-9A-F]{5})`\.\.`0x0?([0-9A-F]{5})`', s):
+        out |= set(range(int(a, 16), int(b, 16) + 1))
+    return out
 
 
 def build(pat, notes):

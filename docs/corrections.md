@@ -12139,3 +12139,16 @@ Trace: `disassembly/analysis/definition_timing_tables_trace.txt`. Emulation: `sc
 * **Numbers shown are right**, except 5th gear timing (`0x0D5454`), which has no effect because the code multiplies it by 0 (item 297).
 
 The "Map Switching" and "Timing Blend" single numbers are item 432. Nothing here needs a log.
+
+---
+
+## 435. The other 71 tables in ECUFlash have fitting names and axes apart from the two "Duty Correction" ones; after a rev cut, fuel also waits for boost to drop under 9.67 psi — **ANSWERS plan row 245; 2026-12-30; SINGLE READER; EMULATED ON THREE ROMS**
+
+Trace: `disassembly/analysis/definition_other_tables_trace.txt`. Emulation: `scripts/trace/emu_definition_other_tables.py`. List: `docs/definition-names-checked.md`.
+
+* **Boost, wastegate, throttle, idle, cam, fan, gear and sensor tables:** all axes and shown numbers agree with the code. Only "Intake Duty Correction A" and "Exhaust Duty Correction A" are named wrong (item 112).
+* **Rev limit:** once fuel is cut, it comes back only when engine speed is under the resume limit **and** manifold pressure is under "Rev Limit Fuel Resume (Boost)" (`0x0CC518`, 9.67 psi boost). At high boost the cut therefore lasts until boost has fallen, not just 20 rpm. Same in stock and in every ROM here; the launch limit uses the same release.
+* **Engine torque tables:** A and C are for Cruise, B and D for Non-Cruise; C and D count only as IAM falls.
+* **Idle speed target:** A just after the start, C when driven and warm, D when driven and still cold. All four hold the same values in 20.19c/e.
+
+Optional log: byte `0xFFFF7CB8` (1 = rev cut active) with manifold pressure. Rows 243 to 245 together: 242 tables checked, 13 with a wrong name or axis.

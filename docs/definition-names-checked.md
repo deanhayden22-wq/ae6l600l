@@ -267,10 +267,90 @@ Same method as above.
 | `0x0D2EE4` | Advance Multiplier Step Value | sets `[323C]` | yes |  |
 | `0x0D91E0` | Ignition Dwell | `[4150]` engine speed x `[4130]` battery | yes |  |
 | `0x0D5394` | Timing Compensation Per Gear (1st) | `[63F8]` load x `[6624]` engine speed | yes | no effect today |
-| `0x0D53C4` | Timing Compensation Per Gear (2nd) | `[63F8]` load x `[6624]` engine speed | yes |  |
-| `0x0D53F4` | Timing Compensation Per Gear (3rd) | `[63F8]` load x `[6624]` engine speed | yes |  |
-| `0x0D5424` | Timing Compensation Per Gear (4th) | `[63F8]` load x `[6624]` engine speed | yes |  |
+| `0x0D53C4` | Timing Compensation Per Gear (2nd) | `[63F8]` load x `[6624]` engine speed | yes | no effect today |
+| `0x0D53F4` | Timing Compensation Per Gear (3rd) | `[63F8]` load x `[6624]` engine speed | yes | no effect today |
+| `0x0D5424` | Timing Compensation Per Gear (4th) | `[63F8]` load x `[6624]` engine speed | yes | no effect today |
 | `0x0D5454` | Timing Compensation Per Gear (5th) | `[63F8]` load x `[6624]` engine speed | yes | no effect today |
 | `0x0D2D38` | Timing Compensation Per Gear Activation (RPM) | `[6624]` engine speed | yes | no effect today |
 | `0x0D2D40` | Timing Compensation Per Gear Activation (Load) | `[63F8]` load | yes | no effect today |
 <!-- end timing tables -->
+
+## Boost, throttle, idle, cam, limit and sensor tables (item 435)
+
+Same method as above.
+
+<!-- other tables -->
+| Address | Name in ECUFlash | Read or compared with | Name fits | Remark |
+|---|---|---|---|---|
+| `0x0C1340` | Target Boost | `[8558]` requested torque x `[6624]` engine speed | yes |  |
+| `0x0C0CF4` | Target Boost Compensation (ECT) | `[6350]` coolant | yes |  |
+| `0x0C0C0C` | Target Boost Compensation (1st Gear) | limits `[5CFC]` | yes | no effect today |
+| `0x0C0C08` | Target Boost Compensation (1st Gear) Speed Disable | `[65FC]` speed | yes | 0, so only at standstill |
+| `0x0C0E3C` | Target Boost Compensation (IAT) | `[6364]` intake air temp | yes |  |
+| `0x0C0EC4` | Target Boost Compensation (Atm. Pressure) | `[6898]` outside pressure x `[6624]` engine speed | yes |  |
+| `0x0D2560` | Boost Limit (Fuel Cut) | `[6898]` outside pressure x `[6624]` engine speed | yes |  |
+| `0x0C0BFC` | Boost Control Disable (IAM) | `[3234]` IAM | yes |  |
+| `0x0C0BF8` | Boost Control Disable (Fine Correction) | learned knock correction | yes |  |
+| `0x0C0BAD` | Boost Control Disable Delay (Fine Correction) | `[5D02]` passes | yes |  |
+| `0x0C1150` | Initial Wastegate Duty | `[8558]` requested torque x `[6624]` engine speed | yes |  |
+| `0x0C0F58` | Max Wastegate Duty | `[8558]` requested torque x `[6624]` engine speed | yes |  |
+| `0x014004` | Max Wastegate Duty Limit Post-Compensation | a number in the code | yes | caps every wastegate duty |
+| `0x0C0C94` | Initial/Max Wastegate Duty Compensation (IAT) | `[6364]` intake air temp | yes |  |
+| `0x0C0CB4` | Initial/Max Wastegate Duty Compensation (ECT) | `[6350]` coolant | yes |  |
+| `0x0C0E7C` | Initial/Max Wastegate Duty Compensation (Atm. Pressure) | `[6898]` outside pressure x `[6624]` engine speed | yes |  |
+| `0x0C0D28` | Turbo Dynamics Proportional | `[5CA0]` boost error | yes |  |
+| `0x0C0D98` | Turbo Dynamics Integral Positive | `[5CA0]` boost error | yes |  |
+| `0x0C0D60` | Turbo Dynamics Integral Negative | `[5CA0]` boost error | yes |  |
+| `0x0C0CC4` | TD Proportional Compensation (IAT) | `[6364]` intake air temp | yes |  |
+| `0x0C0CE4` | TD Integral Positive Compensation (IAT) | `[6364]` intake air temp | yes |  |
+| `0x0C0CD4` | TD Integral Negative Compensation (IAT) | `[6364]` intake air temp | yes |  |
+| `0x0C0BE8` | TD Activation Thresholds (RPM) | `[6624]` engine speed | yes |  |
+| `0x0C0BD4` | TD Activation Thresholds (Target Boost) | `[5CA4]` target boost | yes | target minus outside pressure |
+| `0x0C0BF0` | TD Integral Cumulative Range (WGDC Correction) | limits `[5CB0]` integral | yes |  |
+| `0x0C0BDC` | TD Integral Negative Activation (Boost Error) | `[5CA0]` boost error | yes |  |
+| `0x0C0BE0` | TD Integral Positive Activation (Boost Error) | `[5CA0]` boost error | yes |  |
+| `0x0C0BE4` | TD Integral Negative Activation (Wastegate Duty) | `[5C98]` wastegate duty | yes |  |
+| `0x0D8AD8` | Manifold Pressure Sensor Scaling | `[4300]` MAP voltage | yes |  |
+| `0x0D8A88` | Manifold Pressure Sensor Limits (CEL) | `[4300]` MAP voltage | yes |  |
+| `0x0D8A39` | Manifold Pressure Sensor CEL Delays | passes of a fault test | yes |  |
+| `0x0DA96C` | Intake Cam Advance Angle Cruise (AVCS) | `[63F8]` load x `[6624]` engine speed | yes |  |
+| `0x0DAC34` | Intake Cam Advance Angle Non-Cruise (AVCS) | `[63F8]` load x `[6624]` engine speed | yes |  |
+| `0x0F99E0` | Requested Torque (Accelerator Pedal) SI-DRIVE Sport | `[64D8]` pedal x `[679C]` map engine speed | yes |  |
+| `0x0F9C60` | Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp | `[64D8]` pedal x `[679C]` map engine speed | yes | no effect today |
+| `0x0F9EE0` | Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent | `[64D8]` pedal x `[679C]` map engine speed | yes | no effect today |
+| `0x0F8B54` | Requested Torque Base (RPM) | `[679C]` map engine speed | yes |  |
+| `0x0F9004` | Target Throttle Plate Position Cruise (Requested Torque Ratio) | `[8558]` requested torque x `[679C]` map engine speed | yes |  |
+| `0x0F9284` | Target Throttle Plate Position Non-Cruise (Requested Torque Ratio) | `[8558]` requested torque x `[679C]` map engine speed | yes |  |
+| `0x0F9504` | Target Throttle Plate Position Maximum (Requested Torque Ratio) | `[8558]` requested torque x `[679C]` map engine speed | yes |  |
+| `0x0CC500` | Rev Limit (Fuel Cut) | engine speed | yes |  |
+| `0x0CC518` | Rev Limit Fuel Resume (Boost) | `[620C]` manifold pressure | yes | fuel returns after a rev cut only under this pressure, 9.67 psi boost |
+| `0x0CC520` | Speed Limiting Enable (Fuel Cut) | `[65FC]` speed | yes | no effect today |
+| `0x0CC528` | Speed Limiting Disable (Fuel Cut) | `[65FC]` speed | yes | no effect today |
+| `0x0F8948` | Speed Limiting A (Throttle) SI-DRIVE Sport/Sport Sharp | vehicle speed | yes |  |
+| `0x0F8960` | Speed Limiting B (Throttle) SI-DRIVE Sport/Sport Sharp | vehicle speed | yes |  |
+| `0x0F8954` | Speed Limiting (Throttle) SI-DRIVE Intelligent | vehicle speed | yes | no effect today |
+| `0x0D9024` | Fuel Temp Sensor Scaling | worked out | yes |  |
+| `0x0D8F34` | Intake Temp Sensor Scaling | worked out | yes |  |
+| `0x0D8E4C` | Coolant Temp Sensor Scaling | worked out | yes |  |
+| `0x0D932C` | Radiator Fan Modes A (ECT) | sets `[8DF0]` | yes |  |
+| `0x0D933C` | Radiator Fan Modes B (ECT) | sets `[8DF0]` | yes | steady cruising: fans start later |
+| `0x0D934C` | Radiator Fan Modes (Veh. Speed) | `[65FC]` speed | yes |  |
+| `0x0C3474` | Gear Determination Thresholds A | sets `[6814]` | yes | A, B and C must stay equal |
+| `0x0C3488` | Gear Determination Thresholds B | sets `[6814]` | yes | same |
+| `0x0C349C` | Gear Determination Thresholds C | sets `[6814]` | yes | same |
+| `0x0D6F34` | Idle Speed Target A | `[6350]` coolant | yes | just started, engine warming up or stopped |
+| `0x0D6F74` | Idle Speed Target B | `[6350]` coolant | yes | no effect today |
+| `0x0D6FB4` | Idle Speed Target C | `[6350]` coolant | yes | driven, warm |
+| `0x0D7054` | Idle Speed Target D | `[6350]` coolant | yes | driven, not yet warm |
+| `0x0D7EE8` | Idle Speed Stability A | `[895C]` idle target x `[6634]` rpm change | yes | no effect today |
+| `0x0D8084` | Idle Speed Stability B | `[895C]` idle target x `[6634]` rpm change | yes |  |
+| `0x0C1800` | Calculated Engine Torque A | `[63F8]` load x `[6624]` engine speed | yes | Cruise |
+| `0x0C1A80` | Calculated Engine Torque B | `[63F8]` load x `[6624]` engine speed | yes | Non-Cruise |
+| `0x0C1D00` | Calculated Engine Torque C | `[63F8]` load x `[6624]` engine speed | yes | Cruise, used as IAM falls |
+| `0x0C1F80` | Calculated Engine Torque D | `[63F8]` load x `[6624]` engine speed | yes | Non-Cruise, used as IAM falls |
+| `0x0CFA38` | Intake Duty Correction A | `[63C4]` airflow x `[6624]` engine speed | no | dead time of the closed loop fuel model; nothing to do with cams |
+| `0x0D121C` | Exhaust Duty Correction A | `[63C4]` airflow x `[6624]` engine speed | no | time constant of the same model; the number shown is wrong too |
+| `0x0F9788` | Requested Torque Limit A (Per Gear/Engine Speed) | `[679C]` map engine speed x worked out | yes |  |
+| `0x0F98A0` | Requested Torque Limit B (Per Gear/Engine Speed) | `[679C]` map engine speed x worked out | yes | no effect today |
+| `0x0D7E40` | Idle Airflow Min Target Decel Adder (RPM x ECT) | `[6624]` engine speed x `[6350]` coolant | yes |  |
+<!-- end other tables -->

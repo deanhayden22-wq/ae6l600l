@@ -70057,6 +70057,46 @@
    "item": 434,
    "cluster": "definition_timing_tables",
    "decoded_name": "timing_ect_cruise_b"
+  },
+  {
+   "address": "0x0AAA64",
+   "kind": "rom",
+   "name": "engine_torque_a_cruise",
+   "comment": "Record of Calculated Engine Torque A: Cruise side of [5D50]. (item 435)",
+   "trace": "disassembly/analysis/definition_other_tables_trace.txt",
+   "item": 435,
+   "cluster": "definition_other_tables",
+   "decoded_name": "engine_torque_a_cruise"
+  },
+  {
+   "address": "0x0AAA80",
+   "kind": "rom",
+   "name": "engine_torque_b_non_cruise",
+   "comment": "Record of Calculated Engine Torque B: Non-Cruise side of [5D50]. (item 435)",
+   "trace": "disassembly/analysis/definition_other_tables_trace.txt",
+   "item": 435,
+   "cluster": "definition_other_tables",
+   "decoded_name": "engine_torque_b_non_cruise"
+  },
+  {
+   "address": "0x0AAA9C",
+   "kind": "rom",
+   "name": "engine_torque_c_cruise_low_iam",
+   "comment": "Record of Calculated Engine Torque C: Cruise side of [5D54], taken in as IAM falls. (item 435)",
+   "trace": "disassembly/analysis/definition_other_tables_trace.txt",
+   "item": 435,
+   "cluster": "definition_other_tables",
+   "decoded_name": "engine_torque_c_cruise_low_iam"
+  },
+  {
+   "address": "0x0AAAB8",
+   "kind": "rom",
+   "name": "engine_torque_d_non_cruise_low_iam",
+   "comment": "Record of Calculated Engine Torque D: Non-Cruise side of [5D54], taken in as IAM falls. (item 435)",
+   "trace": "disassembly/analysis/definition_other_tables_trace.txt",
+   "item": 435,
+   "cluster": "definition_other_tables",
+   "decoded_name": "engine_torque_d_non_cruise_low_iam"
   }
  ]
 }
