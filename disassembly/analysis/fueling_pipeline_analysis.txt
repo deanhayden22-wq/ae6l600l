@@ -113,9 +113,9 @@ Only runs when CL mode is active (FFFF65F0 matches ROM 0xCBBD8-DB).
   Stage 2: cl_fuel_target_A @ 0x33CC0  [PREVIOUSLY ANALYZED]
   ─────────────────────────────────────────────────────────────────────────
   2D table lookup (RPM × Load) for CL target compensation.
-  Table selection based on AT/MT flag (FFFF984D) and sub_22CF4 result:
-    AT+flag1: desc 0xAD90C    AT+flag0: desc 0xAD8F0
-    MT+flag1: desc 0xAD8D4    MT+flag0: desc 0xAD8B8
+  Table selection (CORRECTED by item 345: FFFF984D = catalyst test running, 0x022CF4 = manual gearbox):
+    test off: manual desc 0xAD8B8, automatic desc 0xAD8D4
+    test on:  manual desc 0xAD8F0, automatic desc 0xAD90C
   Output: FFFF77DC (CL_target_comp_A_output)
 
   Stage 3: func_33658 — AFC Sensor Conditioning  [NEW]

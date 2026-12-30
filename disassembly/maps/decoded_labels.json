@@ -45247,6 +45247,306 @@
    "item": 344,
    "cluster": "fuel_level_codes",
    "decoded_name": "p2103_untested"
+  },
+  {
+   "address": "0x0733DE",
+   "kind": "function",
+   "name": "catalyst_test_task",
+   "comment": "32 ms: P0420 test; service mode 2 uses 0x0737F4. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_test_task"
+  },
+  {
+   "address": "0x0734E6",
+   "kind": "function",
+   "name": "catalyst_test_normal",
+   "comment": "Copies inputs, runs the steps, forms the number [2574] and hands over to the verdict. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_test_normal"
+  },
+  {
+   "address": "0x0737F4",
+   "kind": "function",
+   "name": "catalyst_test_service",
+   "comment": "Same with the service mode limits; needs no fuel cut. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_test_service"
+  },
+  {
+   "address": "0x073BF0",
+   "kind": "function",
+   "name": "catalyst_test_measuring_flag",
+   "comment": "[984D] := 1 while driving is steady enough to measure, for 31 passes in a row. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_test_measuring_flag"
+  },
+  {
+   "address": "0x073EE8",
+   "kind": "function",
+   "name": "catalyst_sums_keep",
+   "comment": "Keeps the sums when measuring stops for a short time. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_sums_keep"
+  },
+  {
+   "address": "0x073F26",
+   "kind": "function",
+   "name": "catalyst_passes_count",
+   "comment": "[983C]: measured passes. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_passes_count"
+  },
+  {
+   "address": "0x073FC4",
+   "kind": "function",
+   "name": "catalyst_airflow_mean",
+   "comment": "[9834]: mean airflow over the measured passes. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_airflow_mean"
+  },
+  {
+   "address": "0x074054",
+   "kind": "function",
+   "name": "catalyst_front_swing_sum",
+   "comment": "[980C] += change of the front sensor lambda, every 4 passes. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_front_swing_sum"
+  },
+  {
+   "address": "0x07411E",
+   "kind": "function",
+   "name": "catalyst_rear_swing_sum",
+   "comment": "[9814] += change of the rear sensor voltage, every 4 passes. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_rear_swing_sum"
+  },
+  {
+   "address": "0x074208",
+   "kind": "function",
+   "name": "catalyst_swing_ratio",
+   "comment": "[9820] := rear swing / front swing after 313 passes and enough front swing; else starts over. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_swing_ratio"
+  },
+  {
+   "address": "0x0742C4",
+   "kind": "function",
+   "name": "catalyst_rear_fall_time",
+   "comment": "In a fuel cut: passes the rear sensor needs from 0.5 V to 0.2 V -> [9846], [984E] = 1. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_rear_fall_time"
+  },
+  {
+   "address": "0x0744B2",
+   "kind": "function",
+   "name": "p0420_verdict",
+   "comment": "Number [2574] above [9850] (7.94) reports P0420, else clears it.  Then the sums start over. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "p0420_verdict"
+  },
+  {
+   "address": "0x07396E",
+   "kind": "function",
+   "name": "catalyst_cut_wait",
+   "comment": "No measuring in a fuel cut and for a while after it. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_cut_wait"
+  },
+  {
+   "address": "0x033CC0",
+   "kind": "function",
+   "name": "cl_target_load_table",
+   "comment": "Closed-loop target change by load and rpm: Compensation A, or Compensation B while [984D] = 1. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "cl_target_load_table"
+  },
+  {
+   "address": "0xFFFF984D",
+   "kind": "ram",
+   "name": "catalyst_test_measuring",
+   "comment": "u8: 1 = the P0420 test is measuring; selects target table B. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_test_measuring"
+  },
+  {
+   "address": "0xFFFF984A",
+   "kind": "ram",
+   "name": "catalyst_no_recent_cut",
+   "comment": "u8: 1 = no fuel cut lately. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_no_recent_cut"
+  },
+  {
+   "address": "0xFFFF984B",
+   "kind": "ram",
+   "name": "catalyst_ratio_ready",
+   "comment": "u8: 1 = the swing ratio is measured. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_ratio_ready"
+  },
+  {
+   "address": "0xFFFF984E",
+   "kind": "ram",
+   "name": "catalyst_fall_time_ready",
+   "comment": "u8: 1 = the rear sensor fall time is measured. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_fall_time_ready"
+  },
+  {
+   "address": "0xFFFF980C",
+   "kind": "ram",
+   "name": "catalyst_front_swing",
+   "comment": "f32: sum of front lambda changes. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_front_swing"
+  },
+  {
+   "address": "0xFFFF9814",
+   "kind": "ram",
+   "name": "catalyst_rear_swing",
+   "comment": "f32: sum of rear voltage changes. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_rear_swing"
+  },
+  {
+   "address": "0xFFFF9820",
+   "kind": "ram",
+   "name": "catalyst_swing_ratio_value",
+   "comment": "f32: rear / front. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_swing_ratio_value"
+  },
+  {
+   "address": "0xFFFF9834",
+   "kind": "ram",
+   "name": "catalyst_mean_airflow",
+   "comment": "f32: g/s. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_mean_airflow"
+  },
+  {
+   "address": "0xFFFF983C",
+   "kind": "ram",
+   "name": "catalyst_measured_passes",
+   "comment": "u16: passes of 32 ms. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_measured_passes"
+  },
+  {
+   "address": "0xFFFF9846",
+   "kind": "ram",
+   "name": "catalyst_rear_fall_passes",
+   "comment": "u16: rear sensor fall time in passes. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "catalyst_rear_fall_passes"
+  },
+  {
+   "address": "0xFFFF9850",
+   "kind": "ram",
+   "name": "p0420_limit",
+   "comment": "f32: 7.94. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "p0420_limit"
+  },
+  {
+   "address": "0xFFFF2574",
+   "kind": "ram",
+   "name": "p0420_number",
+   "comment": "kept f32: result of the catalyst test. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "p0420_number"
+  },
+  {
+   "address": "0x0AD8B8",
+   "kind": "rom",
+   "name": "desc_cl_target_comp_A_manual",
+   "comment": "Record of \"CL Fueling Target Compensation A (Load)\", normal driving. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "desc_cl_target_comp_A_manual"
+  },
+  {
+   "address": "0x0AD8F0",
+   "kind": "rom",
+   "name": "desc_cl_target_comp_B_manual_cat_test",
+   "comment": "Record of \"CL Fueling Target Compensation B (Load)\", only while the catalyst test measures. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "desc_cl_target_comp_B_manual_cat_test"
+  },
+  {
+   "address": "0x0AD8D4",
+   "kind": "rom",
+   "name": "desc_cl_target_comp_auto",
+   "comment": "Automatic gearbox twin of 0x0AD8B8; not used in this car. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "desc_cl_target_comp_auto"
+  },
+  {
+   "address": "0x0AD90C",
+   "kind": "rom",
+   "name": "desc_cl_target_comp_auto_cat_test",
+   "comment": "Automatic gearbox twin of 0x0AD8F0; not used in this car. (item 345)",
+   "trace": "disassembly/analysis/catalyst_test_trace.txt",
+   "item": 345,
+   "cluster": "catalyst_test",
+   "decoded_name": "desc_cl_target_comp_auto_cat_test"
   }
  ]
 }

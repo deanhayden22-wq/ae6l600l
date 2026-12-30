@@ -34,8 +34,8 @@ THE QUESTION (row 36): which parts of the closed-loop target move it while cruis
   expect about 14.2.
 
 NOT ESTABLISHED
-  * Byte [984D] (0x074526, 0x074748) swaps the target table and the vapour slope for a second set.  The callers here pass r6 / r5 = 0, which skips it, so
-    it does not reach this chain.
+  * CORRECTED by item 345: byte [984D] = 1 while the catalyst test P0420 is running.  It swaps the target table (Compensation B instead of A) and the vapour
+    slope.  The caller passes r5 / r6 = 0, and 0 means the byte IS read.  In 20.19c and 20.19e the test is off and the byte stays 0.
   LOG TO SETTLE: f32 0xFFFF77C8 (target in use) beside the wideband; f32 0xFFFF77E4 and 0xFFFF7800.
 
 ====================================================================================================================

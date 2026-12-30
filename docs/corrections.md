@@ -10943,3 +10943,17 @@ Trace: `disassembly/analysis/fuel_level_codes_trace.txt`. Emulation: `scripts/tr
 * **The tune has 34 codes switched off** that stock has on: catalyst P0420, rear sensor P0037, P0038, P0137, P0138, P0140, P0141, P2096, P2097, purge P0458, P0459, P0441, tank P0451-P0453, P0455, P0456, P2419, P2420, and the air pump codes P0410, P0411, P0413, P0414, P0416, P0417, P1410, P2431-P2433, P2440-P2444. Those tests may still run; nothing is reported.
 
 Named 27 functions and 17 cells (cluster `fuel_level_codes`). No lever.
+
+---
+
+## 345. "CL Fueling Target Compensation B (Load)" is only used while the catalyst test P0420 runs, so in the tune it is never used — **ANSWERS plan row 151; CORRECTS item 70's reading of `[984D]`; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/catalyst_test_trace.txt`. Emulation: `scripts/trace/emu_catalyst_test.py` (9 checks, all PASS). Code and test constants are the same in stock, 20.19c and 20.19e.
+
+* **The table choice:** byte `0xFFFF984D` = 1 while the catalyst test is measuring. Only then does `0x033CC0` read Compensation B (`0x0D1740`); otherwise it reads Compensation A (`0x0D14D0`). It is not an automatic/manual flag; `0xAD8D4` and `0xAD90C` are the automatic gearbox twins.
+* **In the tune:** P0420 is switched off in 20.19c and 20.19e, so the test never starts and **edits to table B do nothing; edit table A**. If P0420 is ever switched on again, B is used for some seconds of steady cruising per drive, so keep B equal to A in meaning.
+* **When it runs (stock):** once per drive, warm, 60 km/h or more, 10-50 g/s, steady load, closed loop.
+* **What it measures:** rear sensor movement against front sensor movement for 10 s, then the rear sensor's fall time in the next fuel cut. The number must stay at or under 7.94.
+* **Changed exhaust:** a missing or weak catalyst makes the rear sensor follow the front one and raises the number; with the code off nothing is tested.
+
+Not established: the writer of `[93E0]`; whether "clear codes" with the engine running can start the test in the tune. Named 14 functions and 12 cells (cluster `catalyst_test`).
