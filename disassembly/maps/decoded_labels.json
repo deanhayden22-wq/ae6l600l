@@ -69907,6 +69907,76 @@
    "item": 432,
    "cluster": "definition_single_names",
    "decoded_name": "base_timing_last"
+  },
+  {
+   "address": "0x0ACB40",
+   "kind": "rom",
+   "name": "load_rise_fuel_ect_not_used",
+   "comment": "Record: coolant factor of load-rise fuel, taken only with [844F] = 1, which is never set. (item 433)",
+   "trace": "disassembly/analysis/definition_fuel_tables_trace.txt",
+   "item": 433,
+   "cluster": "definition_fuel_tables",
+   "decoded_name": "load_rise_fuel_ect_not_used"
+  },
+  {
+   "address": "0x0ACB54",
+   "kind": "rom",
+   "name": "load_rise_fuel_ect_tumble_open",
+   "comment": "Record: coolant factor of load-rise fuel, tumble valves open. Row 2 of definition table 0x0CD6E6. (item 433)",
+   "trace": "disassembly/analysis/definition_fuel_tables_trace.txt",
+   "item": 433,
+   "cluster": "definition_fuel_tables",
+   "decoded_name": "load_rise_fuel_ect_tumble_open"
+  },
+  {
+   "address": "0x0ACB68",
+   "kind": "rom",
+   "name": "load_rise_fuel_ect_tumble_shut",
+   "comment": "Record: coolant factor of load-rise fuel, both tumble valves shut. Row 3 of definition table 0x0CD6E6. (item 433)",
+   "trace": "disassembly/analysis/definition_fuel_tables_trace.txt",
+   "item": 433,
+   "cluster": "definition_fuel_tables",
+   "decoded_name": "load_rise_fuel_ect_tumble_shut"
+  },
+  {
+   "address": "0x0ACB7C",
+   "kind": "rom",
+   "name": "load_fall_fuel_ect_1_tumble_open",
+   "comment": "Record: coolant factor of load-fall fuel, first part, tumble valves open. (item 433)",
+   "trace": "disassembly/analysis/definition_fuel_tables_trace.txt",
+   "item": 433,
+   "cluster": "definition_fuel_tables",
+   "decoded_name": "load_fall_fuel_ect_1_tumble_open"
+  },
+  {
+   "address": "0x0ACB90",
+   "kind": "rom",
+   "name": "load_fall_fuel_ect_1_tumble_shut",
+   "comment": "Record: coolant factor of load-fall fuel, first part, tumble valves shut. (item 433)",
+   "trace": "disassembly/analysis/definition_fuel_tables_trace.txt",
+   "item": 433,
+   "cluster": "definition_fuel_tables",
+   "decoded_name": "load_fall_fuel_ect_1_tumble_shut"
+  },
+  {
+   "address": "0x0ACBCC",
+   "kind": "rom",
+   "name": "load_fall_fuel_ect_2_tumble_open",
+   "comment": "Record: coolant factor of load-fall fuel, second part, tumble valves open. (item 433)",
+   "trace": "disassembly/analysis/definition_fuel_tables_trace.txt",
+   "item": 433,
+   "cluster": "definition_fuel_tables",
+   "decoded_name": "load_fall_fuel_ect_2_tumble_open"
+  },
+  {
+   "address": "0x0ACBE0",
+   "kind": "rom",
+   "name": "load_fall_fuel_ect_2_tumble_shut",
+   "comment": "Record: coolant factor of load-fall fuel, second part, tumble valves shut. (item 433)",
+   "trace": "disassembly/analysis/definition_fuel_tables_trace.txt",
+   "item": 433,
+   "cluster": "definition_fuel_tables",
+   "decoded_name": "load_fall_fuel_ect_2_tumble_shut"
   }
  ]
 }

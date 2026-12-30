@@ -83,3 +83,127 @@ changed any of them, and there is no reason to start: use the timing maps.
 | `0x0D6214` | Idle Airflow Min Target Decel Initial Idle Activation Max Mode Counter | yes; also the pass count that starts idle speed feedback |
 | `0x0D6480`, `0x0D6484`, `0x0D64A4`, `0x0D64A8` | Idle Airflow Min Target Decel: Active Veh Speed A, Initial Idle Min Airflow A, Ramping Adder | yes |
 | `0x0F104C`, `0x0F1050`, `0x0F1054` | LC disable speed, LC RPM delta, FFS RPM delta | the launch patch; see `rev-limit-patch.md` |
+
+## Fuel and airflow tables (item 433)
+
+"Read or compared with" is measured: the RAM cell that arrives at the lookup when the real code runs in
+the emulator, or the cell a number is compared with. "Name fits" = no means the name or an axis says
+something the code does not do. "No effect today" comes from `tables-without-effect.md`.
+
+<!-- fuel tables -->
+| Address | Name in ECUFlash | Read or compared with | Name fits | Remark |
+|---|---|---|---|---|
+| `0x035FFC` | AF 3 Correction Limits | a number in the code | yes | limits the rear sensor trim; 0 in the tune, 0.5 in stock |
+| `0x0CE5A4` | AFL Ramp Rate (CL to OL Transition Speed) | `[6624]` engine speed | no | step at which open loop enrichment comes in; not fuel learning |
+| `0x0D0244` | Primary Open Loop Fueling (KCA Additive B Low) | never looked up | yes | no effect today |
+| `0x0D0404` | Primary Open Loop Fueling (KCA Additive B High) | never looked up | yes | no effect today |
+| `0x0D05C4` | Primary Open Loop Fueling (Failsafe) | never looked up | yes | no effect today |
+| `0x0CFD30` | Primary Open Loop Fueling (KCA Alternate Mode) | `[63F8]` load x `[6624]` engine speed | yes |  |
+| `0x0CFEF0` | Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode) | `[63F8]` load x `[6624]` engine speed | yes |  |
+| `0x0CC16C` | Primary Open Loop Fuel Map Switch (IAM) | `[3234]` IAM | yes |  |
+| `0x0CC170` | Minimum Active Primary Open Loop Enrichment | enrichment wanted | yes | less enrichment than this counts as none |
+| `0x0CCDA0` | Minimum Primary Open Loop Enrichment (Throttle) | `[62DC]` throttle plate | yes |  |
+| `0x0CCDC0` | Minimum Primary Open Loop Enrichment (Accelerator) | `[64D8]` pedal | yes |  |
+| `0x0CE6CC` | Primary Open Loop Fueling Compensation (ECT) | `[6350]` coolant | yes |  |
+| `0x0CCD30` | Primary Open Loop Fueling Compensation (Timing Compensation) | `[7F6C]` intake air timing term | no | only the intake air part of timing is looked up; all cells are 0 |
+| `0x0D8DA8` | Front Oxygen Sensor Scaling | `[40E0]` front sensor current | yes |  |
+| `0x021CAC` | Front Oxygen Sensor Rich Limit | a number in the code | yes |  |
+| `0x0C3708` | Front Oxygen Sensor Compensation (Atm. Pressure) | `[6898]` outside pressure | yes |  |
+| `0x0D14D0` | CL Fueling Target Compensation A (Load) | `[63F8]` load x `[6624]` engine speed | yes |  |
+| `0x0D1740` | CL Fueling Target Compensation B (Load) | `[63F8]` load x `[6624]` engine speed | yes | no effect today |
+| `0x0D13B0` | CL Fueling Target Compensation Imm. Cruise (ECT) | `[6350]` coolant x `[63F8]` load | yes |  |
+| `0x0D141C` | CL Fueling Target Compensation Imm. Non-Cruise (ECT) | `[6350]` coolant x `[63F8]` load | yes |  |
+| `0x0CBF9C` | CL Fueling Target Compensation (ECT) Disable | `[6354]` coolant | yes |  |
+| `0x0CBC62` | CL to OL Delay | sets `[79C4]` | yes | 0 in the tune: open loop at once |
+| `0x0CBC5C` | CL to OL Delay/Switch SI-DRIVE Intelligent | sets `[79C4]` | yes | no effect today |
+| `0x0CCD78` | CL to OL Transition with Delay (Throttle) | `[6624]` engine speed | yes | no effect today |
+| `0x0CC178` | CL to OL Transition with Delay Throttle Hysteresis | `[62DC]` throttle plate | yes | no effect today |
+| `0x0CE5F8` | CL to OL Transition with Delay (Base Pulse Width) | `[6624]` engine speed | yes | no effect today |
+| `0x0CC174` | CL to OL Transition with Delay BPW Hysteresis | `[7348]` base pulse | yes | no effect today |
+| `0x0CE640` | CL to OL Transition Counter Step Value (MAF) | `[63C4]` airflow | yes | no effect today |
+| `0x0CC1D8` | CL Delay Maximum (Throttle) | `[62DC]` throttle plate | yes | no effect today |
+| `0x0CC1F4` | CL Delay Maximum (Vehicle Speed) | `[65FC]` speed | yes | no effect today |
+| `0x0CC17C` | CL Delay Minimum (ECT) | `[6350]` coolant | yes | no effect today |
+| `0x0CC204` | CL Delay Maximum (Engine Load) | `[63F8]` load | yes | no effect today |
+| `0x0CBC5A` | CL Delay Engine Load Counter Threshold | `[79EE]` passes | yes | no effect today |
+| `0x0CC180` | CL Delay Maximum Engine Speed (Per Gear) | `[6624]` engine speed | yes | no effect today |
+| `0x0CC1A8` | CL Delay Maximum Engine Speed (Neutral) | `[6624]` engine speed | yes | no effect today |
+| `0x0D106C` | Injector Latency | `[4130]` battery x `[6210]` manifold minus outside pressure | yes |  |
+| `0x0CBE0C` | Injector Flow Scaling | multiplies `[63F8]` load | yes |  |
+| `0x0D07E8` | Per Injector Pulse Width Compensation A | `[7324]` base pulse x `[6624]` engine speed | yes |  |
+| `0x0D0994` | Per Injector Pulse Width Compensation B | `[7324]` base pulse x `[6624]` engine speed | yes |  |
+| `0x0D0B40` | Per Injector Pulse Width Compensation C | `[7324]` base pulse x `[6624]` engine speed | yes |  |
+| `0x0D0CEC` | Per Injector Pulse Width Compensation D | `[7324]` base pulse x `[6624]` engine speed | yes |  |
+| `0x0CD2E6` | Cranking Fuel Injector Pulse Width A (ECT) | `[6350]` coolant | yes |  |
+| `0x0CD306` | Cranking Fuel Injector Pulse Width B (ECT) | `[6350]` coolant | yes |  |
+| `0x0CD326` | Cranking Fuel Injector Pulse Width C (ECT) | `[6350]` coolant | yes |  |
+| `0x0CD346` | Cranking Fuel Injector Pulse Width D (ECT) | `[6350]` coolant | yes | no effect today |
+| `0x0CD366` | Cranking Fuel Injector Pulse Width E (ECT) | `[6350]` coolant | yes | no effect today |
+| `0x0CD386` | Cranking Fuel Injector Pulse Width F (ECT) | `[6350]` coolant | yes | no effect today |
+| `0x0CF704` | Cranking Fuel IPW Compensation Imm. Cruise (RPM) | `[6624]` engine speed x `[6350]` coolant | yes |  |
+| `0x0CF6B0` | Cranking Fuel IPW Compensation Imm. Non-Cruise (RPM) | `[6624]` engine speed x `[6350]` coolant | yes |  |
+| `0x0CC868` | Cranking Fuel IPW Compensation (MAP) | `[620C]` manifold pressure | yes |  |
+| `0x0CC89C` | Cranking Fuel IPW Compensation (Accelerator) | `[64D8]` pedal | yes |  |
+| `0x0CC8BC` | Cranking Fuel IPW Compensation (IAT) | `[6364]` intake air temp | yes |  |
+| `0x0CED50` | Throttle Tip-in Enrichment A | `[62E4]` plate change | yes | no effect today |
+| `0x0CEDBC` | Throttle Tip-in Enrichment B | `[62E4]` plate change | yes |  |
+| `0x0CC4A4` | Minimum Tip-in Enrichment Activation | `[7C30]` tip-in amount | yes | ECUFlash shows 4 times the real number: 1.00 ms is 0.25 ms |
+| `0x0CC4A0` | Minimum Tip-in Enrichment Activation (Throttle) | `[62E4]` plate change | yes | throttle plate, not pedal |
+| `0x0CD14C` | Tip-in Enrichment Compensation (Boost Error) | worked out: larger of target boost `[5CA8]` and outside pressure, minus manifold pressure | yes |  |
+| `0x0CD118` | Tip-in Enrichment Compensation (RPM) | `[6624]` engine speed | yes |  |
+| `0x0CD155` | Tip-in Enrichment Compensation A (ECT) | `[6350]` coolant | yes |  |
+| `0x0CEDE0` | Tip-in Enrichment Compensation B (ECT) | `[6350]` coolant | yes | no effect today |
+| `0x0CEE00` | Tip-in Enrichment Compensation C (ECT) | `[6350]` coolant | yes |  |
+| `0x0CEE40` | Tip-in Enrichment Compensation D (ECT) | `[6354]` coolant | yes |  |
+| `0x0CC4A8` | Tip-in Enrichment Compensation D (ECT) Activation | `[62E4]` plate change | yes |  |
+| `0x0CD165` | Tip-in Enrichment Disable Applied Counter Threshold A (ECT) | `[6350]` coolant | yes | no effect today |
+| `0x0CD175` | Tip-in Enrichment Disable Applied Counter Threshold B (ECT) | `[6350]` coolant | yes |  |
+| `0x0CBC08` | Tip-in Enrichment Applied Counter Reset | `[7C64]` passes | yes |  |
+| `0x0CEE60` | Tip-in Enrichment Disable Throttle Cumulative Threshold A (ECT) | `[6350]` coolant | yes | no effect today |
+| `0x0CEE80` | Tip-in Enrichment Disable Throttle Cumulative Threshold B (ECT) | `[6350]` coolant | yes |  |
+| `0x0CBC09` | Tip-in Throttle Cumulative Reset | `[7C64]` passes | yes |  |
+| `0x0CF95C` | Min Primary Base Enrichment 1 Cruise | `[6350]` coolant x `[63F8]` load | yes |  |
+| `0x0CF8B8` | Min Primary Base Enrichment 1 Non-Cruise | `[6350]` coolant x `[63F8]` load | yes |  |
+| `0x0CC830` | Min Primary Base Enrichment 1 (Non-Primary OL) | `[6350]` coolant | no | factor on the after-start fuel while the test-mode connector is joined; ECUFlash shows half the real number; no effect today |
+| `0x0CC064` | A/F Learning #1 Limits | limits `[7878]` | yes |  |
+| `0x0CC074` | A/F Learning #1 Airflow Ranges | `[63C4]` airflow | yes |  |
+| `0x0C3100` | MAF Limit (Maximum) | limits `[63C4]` airflow | yes | above the end of the MAF curve (440.6), so it clips nothing |
+| `0x0D8C9C` | MAF Sensor Scaling | `[4000]` MAF voltage | yes |  |
+| `0x0C3BB0` | MAF Compensation (IAT) | `[6364]` intake air temp x `[6420]` airflow | yes |  |
+| `0x020384` | Engine Load Limit A (Maximum) | a number in the code | yes |  |
+| `0x0C3608` | Engine Load Limit B Maximum (RPM) | `[6624]` engine speed | yes |  |
+| `0x0C3C3C` | Engine Load Compensation Cruise (MP) | `[620C]` manifold pressure x `[6624]` engine speed | yes |  |
+| `0x0C3D3C` | Engine Load Compensation Non-Cruise (MP) | `[620C]` manifold pressure x `[6624]` engine speed | yes |  |
+| `0x0CD446` | Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1A | `[6350]` coolant | yes |  |
+| `0x0CD4A6` | Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1B | `[6350]` coolant | yes |  |
+| `0x0CD4E6` | Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2A | `[6350]` coolant | yes |  |
+| `0x0CD546` | Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2B | `[6350]` coolant | yes |  |
+| `0x0CD3A6` | Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1A | `[6350]` coolant | yes |  |
+| `0x0CD3C6` | Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1B | `[6350]` coolant | yes |  |
+| `0x0CD3E6` | Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2A | `[6350]` coolant | yes |  |
+| `0x0CD406` | Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2B | `[6350]` coolant | yes |  |
+| `0x0CD5A6` | Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_1 | `[6350]` coolant | yes |  |
+| `0x0CD5E6` | Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_2 | `[6350]` coolant | yes |  |
+| `0x0CD426` | Table_Post_Start_Enrich_Low_Speed_Decay_Delay_1 | `[6350]` coolant | yes |  |
+| `0x0CD586` | Table_Post_Start_Enrich_Low_Speed_Decay_Delay_2 | `[6354]` coolant | yes |  |
+| `0x0CD666` | Table_Post_Start_Enrich_Low_Speed_Decay_Delay_Multiplier | `[6350]` coolant | yes |  |
+| `0x0C1598` | Cluster Display Fuel Consumption Correction | multiplies `[5F64]` fuel use | yes | display only |
+| `0x0D39A8` | Low Pulse Width Fuel Injector Compensation | `[6624]` engine speed | no | nothing to do with injectors; map switching for a pulse of timing; no effect today |
+| `0x0D2D28` | Low pulse width fuel injector compensation maximum RPM | `[6624]` engine speed | no | lower speed limit for the table above; no effect today |
+| `0x0D2D2C` | Low pulse width fuel injector compensation maximum IPW | `[6624]` engine speed | no | upper speed limit, not a pulse width; no effect today |
+| `0x0AAE20` | Engine Load Limit B Maximum (RPM) - Multiplier | a number in the lookup record | yes |  |
+| `0x04BBAC` | Fuel Pump Duty | numbers in the code | yes | the 100 % step is not in this list |
+| `0x0CD746` | Tau Input A Falling Load Activation | `[6350]` coolant | no | coolant factor of the fuel taken back when load falls; not a switch-on limit. Tumble valves open, first part |
+| `0x0CD766` | Tau Input A Falling Load Activation A | `[6350]` coolant | no | coolant factor of the fuel taken back when load falls; not a switch-on limit. Tumble valves shut, first part |
+| `0x0CD848` | Tau Input A Falling Load Activation B | `[6350]` coolant | no | coolant factor of the fuel taken back when load falls; not a switch-on limit. Tumble valves open, second part |
+| `0x0CD868` | Tau Input A Falling Load Activation C | `[6350]` coolant | no | coolant factor of the fuel taken back when load falls; not a switch-on limit. Tumble valves shut, second part |
+| `0x0CD6E6` | Tau Input A Rising Load Activation | `[6350]` coolant only | no | three separate coolant tables for a load rise, not a load axis. Row 1: never used. Row 2: tumble valves open, normal driving. Row 3: tumble valves shut |
+| `0x0CEED0` | Overrun Fueling RPM Resume Threshold | `[6350]` coolant | yes |  |
+| `0x0CC498` | Overrun Enrich RPM Delta Activation | `[6634]` rpm change | yes |  |
+| `0x0CC49C` | Overrun initial injector enrichment (pulsewidth) | sets `[7C28]` | yes |  |
+| `0x0CC4EC` | Overrun Fueling Cut Counter RPM Threshold | `[6624]` engine speed | yes |  |
+| `0x0CBCA0` | Overrun Fuel Cut Delay (1st Gear) | passes with the pedal released | yes | count to the first step, which cuts one injector |
+| `0x0CBCA8` | Overrun Fuel Cut Delay (2nd Gear) | same | yes | same |
+| `0x0CBCB0` | Overrun Fuel Cut Delay (3rd Gear) | same | yes | same |
+| `0x0CBCB8` | Overrun Fuel Cut Delay (4th and 5th Gear) | same | yes | same |
+<!-- end fuel tables -->

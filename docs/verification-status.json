@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 18:24",
+ "generated": "2026-12-30 18:30",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 407
+  "disassembly_corpus_files": 408
  },
  "taxonomy": [
   {
@@ -1134,7 +1134,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ffb_residual_trace.txt, disassembly/analysis/tau_alpha_analysis.txt, disassembly/analysis/tau_alpha_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/definition_fuel_tables_trace.txt, disassembly/analysis/ffb_residual_trace.txt, disassembly/analysis/tau_alpha_analysis.txt ..."
     }
    ],
    "notes": [
@@ -11388,7 +11388,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/injector_swap_sweep_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt, disassembly/maps/disassembly.txt"
+     "detail": "4 file(s): disassembly/analysis/definition_fuel_tables_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -26487,7 +26487,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/ffb_cl_side_trace.txt, disassembly/analysis/transient_knock_window_trace.txt, disassembly/maps/cal_crossref.txt ..."
+     "detail": "6 file(s): disassembly/analysis/definition_fuel_tables_trace.txt, disassembly/analysis/ffb_cl_side_trace.txt, disassembly/analysis/transient_knock_window_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
@@ -27315,7 +27315,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/ffb_residual_trace.txt, disassembly/analysis/startup_enrichment_analysis.txt, disassembly/analysis/tau_alpha_analysis.txt ..."
+     "detail": "8 file(s): disassembly/analysis/definition_fuel_tables_trace.txt, disassembly/analysis/ffb_residual_trace.txt, disassembly/analysis/startup_enrichment_analysis.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",

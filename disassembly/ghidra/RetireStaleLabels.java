@@ -937,6 +937,13 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000ACAA0L, "desc_1D_ECT_u16_16_ACAA0");
         n += drop(0x000ACAF0L, "PSE_Desc_LSD_DelayMult");
         n += drop(0x000ACAF0L, "desc_1D_ECT_u16_16_ACAF0");
+        n += drop(0x000ACB40L, "desc_1D_ECT_u16_16_ACB40");
+        n += drop(0x000ACB54L, "desc_1D_ECT_u16_16_ACB54");
+        n += drop(0x000ACB68L, "desc_1D_ECT_u16_16_ACB68");
+        n += drop(0x000ACB7CL, "desc_1D_ECT_u16_16_ACB7C");
+        n += drop(0x000ACB90L, "desc_1D_ECT_u16_16_ACB90");
+        n += drop(0x000ACBCCL, "desc_1D_ECT_u16_16_ACBCC");
+        n += drop(0x000ACBE0L, "desc_1D_ECT_u16_16_ACBE0");
         n += drop(0x000ACEA0L, "AFC_PGain_A_Desc");
         n += drop(0x000ACEB4L, "AFC_PGain_B_Desc");
         n += drop(0x000ACEC8L, "AFC_IGain_A_Desc");
@@ -2099,7 +2106,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2035 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2042 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

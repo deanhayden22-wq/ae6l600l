@@ -1,0 +1,27 @@
+====================================================================================================================
+FUEL AND AIRFLOW TABLES OF THE DEFINITION FILE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 37 row 243, corrections item 433)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_definition_fuel_tables.py (all PASS); fn_dump listings.
+Builds on      : items 36, 111, 121, 123, 369, 409, 417.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 243): do the names and axes that ECUFlash shows for the 113 fuel and airflow tables fit the code?
+
+  METHOD   75 have a lookup record.  Compared: axis addresses and sizes, shown number against the number the code works out, and the
+           RAM cell that arrives at the lookup (scripts/trace/table_probe.py).  38 are lists of numbers: the cell compared with them.
+  RESULT   74 of 75 have the right axes.  Numbers shown are right except 0x0CC830 (half) and, known before, 0x0CC4A4 (4 times).
+  0x0CD6E6 "Tau Input A Rising Load Activation" is shown as coolant x Engine Load.  It is three coolant tables:
+           030D2C-030D42  record 0x0ACB68 if [647C] = 1 (both tumble valves shut); else 0x0ACB54; 0x0ACB40 only with [844F] = 1, never set.
+           Load is not looked at.  Its "Engine Load" numbers at 0x0CCDCC are points 2..4 of the axis of 0x0AC5F8, the
+           exhaust temperature estimate of 0x036848 (item 409).  Stock 2 / 4 / 8, tune since 20.8 1.4 / 3 / 8.
+  Full list: docs/definition-names-checked.md, section "Fuel and airflow tables".
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

@@ -12112,3 +12112,17 @@ Trace: `disassembly/analysis/definition_single_names_trace.txt`. Emulation: `scr
 * **Examples:** "MAF/Load Threshold" is 2 km/h; "Ratio Minimum Bound" is a coolant temperature; "Timing Blend IAT Threshold A" is an upper limit in degrees of timing; "SI-Drive Mode Threshold" is a timing of 4 degrees.
 * **Other single numbers:** the idle, boost and rev limit names fit the code. "CL to OL Enrichment Threshold (MAF)" (`0x0CCDA0`) is only the first cell of a table that is defined properly elsewhere.
 * **Nothing to do for the tune.** Renaming waits for the owner (`docs/definition-renames.md`, section E).
+
+---
+
+## 433. "Tau Input A Rising Load Activation" has no load axis: its rows are three coolant tables, and only rows 2 and 3 are used; the other 112 fuel tables have the right axes — **ANSWERS plan row 243; 2026-12-30; SINGLE READER; EMULATED ON THREE ROMS**
+
+Trace: `disassembly/analysis/definition_fuel_tables_trace.txt`. Emulation: `scripts/trace/emu_definition_fuel_tables.py`, tool `scripts/trace/definition_tables.py`. List: `docs/definition-names-checked.md`.
+
+* **`0x0CD6E6`, extra fuel when load rises.** ECUFlash shows coolant against engine load. The code never looks at load here. Row 2 is used in normal driving (tumble valves open), row 3 while both tumble valves are shut, row 1 never. **An edit meant for "high load" (row 3) works at every load, but only with the valves shut; the edit of row 1 in 20.18 and later (3.4 to 2.9) does nothing.**
+* **Its three "Engine Load" numbers belong to the exhaust temperature estimate** (record `0x0AC5F8`). The tune changed them from 2 / 4 / 8 to 1.4 / 3 / 8. No harm: that estimate changes nothing in 20.19c/e (item 409). This also explains the three "undefined tables changed by the tune" of item 369.
+* **The four "Falling Load Activation" tables** are factors by coolant, not switch-on limits; valves open or shut chooses the pair.
+* **Wrong number shown:** `0x0CC830` (half the real value; test-mode connector only). `0x0CC4A4` was known.
+* Names that do not fit are marked in the list; proposals are in `docs/definition-renames.md`, section G.
+
+**For tuning load-rise fuel: warm engine, row 2 only.** Not tried on the car.
