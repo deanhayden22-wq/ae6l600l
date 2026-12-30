@@ -26545,6 +26545,106 @@
    "item": 222,
    "cluster": "tumble_valve_control",
    "decoded_name": "tgv_start_open"
+  },
+  {
+   "address": "0x03B7C4",
+   "kind": "function",
+   "name": "cut_ignition_off_7CBC",
+   "comment": "Full fuel cut from the second call after ignition [65BD] falls. (item 223)",
+   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
+   "item": 223,
+   "cluster": "five_fuel_cuts",
+   "decoded_name": "cut_ignition_off_7CBC"
+  },
+  {
+   "address": "0x03B810",
+   "kind": "function",
+   "name": "speed_signal_suspect_7CD3",
+   "comment": "[7CD3] := 1 when speed reads 0 but the engine is loaded in gear for 1 s, or speed falls 50 km/h within 1 s; 0 at speed >= 1. (item 223)",
+   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
+   "item": 223,
+   "cluster": "five_fuel_cuts",
+   "decoded_name": "speed_signal_suspect_7CD3"
+  },
+  {
+   "address": "0x03B8E6",
+   "kind": "function",
+   "name": "cut_parked_rev_limit_7CD5",
+   "comment": "Car stopped, pedal down, warm: full cut after 30 s at 5600 rpm, 70 s at 4000 or 300 s at 2600, until pedal release. (item 223)",
+   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
+   "item": 223,
+   "cluster": "five_fuel_cuts",
+   "decoded_name": "cut_parked_rev_limit_7CD5"
+  },
+  {
+   "address": "0x03BB6C",
+   "kind": "function",
+   "name": "cut_speed_limiter_7CE1",
+   "comment": "Speed limiter, set to 510 km/h and 10,000 rpm in every bin: cannot act. (item 223)",
+   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
+   "item": 223,
+   "cluster": "five_fuel_cuts",
+   "decoded_name": "cut_speed_limiter_7CE1"
+  },
+  {
+   "address": "0x03BDF8",
+   "kind": "function",
+   "name": "cut_anti_theft_7CF4",
+   "comment": "Full cut unless the bytes [33F4] [83AD] [840C] [69A8]..[69AA] allow fuel. Immobilizer inferred. (item 223)",
+   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
+   "item": 223,
+   "cluster": "five_fuel_cuts",
+   "decoded_name": "cut_anti_theft_7CF4"
+  },
+  {
+   "address": "0x03BE70",
+   "kind": "function",
+   "name": "cut_throttle_fault_7CF9",
+   "comment": "Cut bytes [7CF9]..[7CFD] only while a throttle-system fault byte is set. (item 223)",
+   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
+   "item": 223,
+   "cluster": "five_fuel_cuts",
+   "decoded_name": "cut_throttle_fault_7CF9"
+  },
+  {
+   "address": "0x03BFA6",
+   "kind": "function",
+   "name": "throttle_fault_zone",
+   "comment": "Pedal x rpm zone with hysteresis -> cut state for faults [973B] / [9740]. (item 223)",
+   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
+   "item": 223,
+   "cluster": "five_fuel_cuts",
+   "decoded_name": "throttle_fault_zone"
+  },
+  {
+   "address": "0xFFFF7CD5",
+   "kind": "ram",
+   "name": "cut_parked_rev_limit",
+   "comment": "u8: 1 = full cut by the parked rev limit 0x03B8E6. (item 223)",
+   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
+   "item": 223,
+   "cluster": "five_fuel_cuts",
+   "decoded_name": "cut_parked_rev_limit"
+  },
+  {
+   "address": "0xFFFF7CD3",
+   "kind": "ram",
+   "name": "speed_signal_suspect",
+   "comment": "u8: 1 = speed reads 0 while the engine looks driven. (item 223)",
+   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
+   "item": 223,
+   "cluster": "five_fuel_cuts",
+   "decoded_name": "speed_signal_suspect"
+  },
+  {
+   "address": "0xFFFF7CF4",
+   "kind": "ram",
+   "name": "cut_anti_theft",
+   "comment": "u8: 1 = full cut by 0x03BDF8. (item 223)",
+   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
+   "item": 223,
+   "cluster": "five_fuel_cuts",
+   "decoded_name": "cut_anti_theft"
   }
  ]
 }

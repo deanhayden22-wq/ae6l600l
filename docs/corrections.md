@@ -9194,3 +9194,22 @@ Named 12 functions and 3 cells (cluster `tumble_valve_control`); `[9094]` "sched
 
 Not established: whether the car has working valves. Log f32 `0xFFFF6458`, `0xFFFF645C` and byte `0xFFFF90BE`: 0 with the flag on
 and 100 with it off means working. The key-off sequence `0x061294` was read, not emulated.
+
+---
+
+## 223. Five more fuel cuts, and none can cause a stumble on the road: a parked rev limit by time, a dead speed limiter, anti-theft, throttle fault, ignition off — **ANSWERS plan row 28; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/five_fuel_cuts_trace.txt`; `scripts/trace/emu_five_fuel_cuts.py` (8 checks PASS). All values are the same in stock,
+20.19c and 20.19e, and none has a definition. All cut fuel through `[7D80]`; none touches spark.
+
+* **Parked rev limit** (`0x03B8E6`, byte `[7CD5]`): with the car under 6 km/h, the pedal down and coolant from 60, all injectors are cut
+  after 30 s at 5600 rpm, 70 s at 4000 or 300 s at 2600. Fuel returns under 1250 rpm and is cut again at 1500, until the pedal is
+  released. **It uses the real engine speed, so the 4000 rpm launch hold ends in this cut after 70 s.**
+* **Suspect speed signal** (`0x03B810`, byte `[7CD3]`): keeps a failed speed sensor from tripping that limit while driving.
+* **Speed limiter** (`0x03BB6C`): needs 10,000 rpm, so it cannot act.
+* **Anti-theft** (`0x03BDF8`, `[7CF4]`), **throttle fault** (`0x03BE70`, `[7CF9]`), **ignition off** (`0x03B7C4`, `[7CBC]`): full cuts that
+  need their own condition. With no fault stored the throttle one never cuts.
+
+Named 7 functions and 3 cells (cluster `five_fuel_cuts`).
+
+Not established: what sets the throttle-system fault bytes `[972C]`..`[9741]` (`0x06FC8A` and neighbours); `[61F4]` bit 7.

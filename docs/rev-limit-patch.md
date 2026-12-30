@@ -207,3 +207,8 @@ technique: it redirects via a **literal-pool value** rather than patching an
 instruction, borrows the existing `jmp` delay slot to preserve the stock load,
 and returns mid-function with registers set up exactly as the host expects.
 Anyone writing new code for this ROM should read it first.
+
+## A second limit on a long two-step hold
+
+A stock function (`0x03B8E6`, corrections item 223) cuts all injectors after 70 s at 4000 rpm or more with the car stopped, the pedal down
+and coolant at 60 or more. It reads the real engine speed, not the patched one. Releasing the pedal resets it.

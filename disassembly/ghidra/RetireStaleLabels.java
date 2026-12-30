@@ -340,6 +340,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00038E30L, "ltft_learning_algorithm");
         n += drop(0x0003AB20L, "check_engine_status");
         n += drop(0x0003AE6CL, "overrun_fuelcut_classifier");
+        n += drop(0x0003B7C4L, "torque_request_decel_gate");
+        n += drop(0x0003B810L, "torque_request_main");
+        n += drop(0x0003B8E6L, "torque_request_hyst_gates");
+        n += drop(0x0003BB6CL, "fuel_accel_enrich");
         n += drop(0x0003F00CL, "task49_base_advance");
         n += drop(0x0003F368L, "task50_timing_blend_int");
         n += drop(0x0003FA8CL, "warmup_state_init");
@@ -719,7 +723,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 655 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 659 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
