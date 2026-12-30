@@ -9770,3 +9770,17 @@ Named 4 functions and 2 cells (cluster `distance_counter`). Optional parked read
 
 Named 4 functions and 3 cells (cluster `front_sensor_limits`). Optional parked read after a cruise: u16 `0xFFFF9498`, `0xFFFF94A0` (× 8 ms). Not
 established: how `[9398]` and `[93A0]` are built.
+
+---
+
+## 261. After key-off the ECU drives the throttle half open and lets it fall to test the return spring (P1160) — **ANSWERS plan row 66; closes "what the monitor behind `[627E]` stores" of item 246; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/throttle_spring_test_trace.txt`; `scripts/trace/emu_throttle_spring_test.py` (5 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* Phase `[8CA4]` lasts about 3.6 s: 7 units, a ramp to 40 units, motor off at 1.8 s.
+* The plate must fall 2 units by itself. If not, kept byte `[2F48]` = 1, code P1160 "abnormal return spring", which is on in the tune.
+* The matching test of the opening spring has limits of 0 and always passes, in stock too.
+* A dropped closed-stop value goes to `[2E2C]`, code P2109.
+* **The throttle noise for about 4 s after switching off is this test, not a fault.**
+
+Named 7 functions and 1 cell (cluster `throttle_spring_test`). Nothing here needs a log. Not established: what `[6AD5]` is for.

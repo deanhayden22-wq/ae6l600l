@@ -30097,6 +30097,86 @@
    "item": 260,
    "cluster": "front_sensor_limits",
    "decoded_name": "front_o2_delay_b"
+  },
+  {
+   "address": "0x056BB8",
+   "kind": "function",
+   "name": "throttle_spring_test_target",
+   "comment": "[8CF8] := opening wanted during the key-off test: 7, ramp to 40, then down to the rest position. (item 261)",
+   "trace": "disassembly/analysis/throttle_spring_test_trace.txt",
+   "item": 261,
+   "cluster": "throttle_spring_test",
+   "decoded_name": "throttle_spring_test_target"
+  },
+  {
+   "address": "0x082882",
+   "kind": "function",
+   "name": "throttle_open_spring_test_start",
+   "comment": "[A44A] := 1 when the plate holds 7 units at pass 37 and nothing forbids the test. (item 261)",
+   "trace": "disassembly/analysis/throttle_spring_test_trace.txt",
+   "item": 261,
+   "cluster": "throttle_spring_test",
+   "decoded_name": "throttle_open_spring_test_start"
+  },
+  {
+   "address": "0x08294A",
+   "kind": "function",
+   "name": "throttle_open_spring_test_mark",
+   "comment": "[A444] := plate position at pass 37. (item 261)",
+   "trace": "disassembly/analysis/throttle_spring_test_trace.txt",
+   "item": 261,
+   "cluster": "throttle_spring_test",
+   "decoded_name": "throttle_open_spring_test_mark"
+  },
+  {
+   "address": "0x082974",
+   "kind": "function",
+   "name": "throttle_open_spring_test_result",
+   "comment": "[2EB8] := 0; limits are 0, so this test always passes. (item 261)",
+   "trace": "disassembly/analysis/throttle_spring_test_trace.txt",
+   "item": 261,
+   "cluster": "throttle_spring_test",
+   "decoded_name": "throttle_open_spring_test_result"
+  },
+  {
+   "address": "0x087F7A",
+   "kind": "function",
+   "name": "throttle_return_spring_test_start",
+   "comment": "[A5DE] := 1 and [A5D8] := plate position when the plate is within 2 units of its target at pass 224. (item 261)",
+   "trace": "disassembly/analysis/throttle_spring_test_trace.txt",
+   "item": 261,
+   "cluster": "throttle_spring_test",
+   "decoded_name": "throttle_return_spring_test_start"
+  },
+  {
+   "address": "0x08804A",
+   "kind": "function",
+   "name": "throttle_return_spring_test_result",
+   "comment": "Plate fell 2 units for 3 passes: [A5DF] := 1, kept [2F48] := 0; not by pass 424: [2F48] := 1 (P1160). (item 261)",
+   "trace": "disassembly/analysis/throttle_spring_test_trace.txt",
+   "item": 261,
+   "cluster": "throttle_spring_test",
+   "decoded_name": "throttle_return_spring_test_result"
+  },
+  {
+   "address": "0x07F826",
+   "kind": "function",
+   "name": "throttle_stop_learn_dropped",
+   "comment": "[A36E] := closed-stop learning dropped its value ([212E] or [2130]), unless [2E2C] already says so. (item 261)",
+   "trace": "disassembly/analysis/throttle_spring_test_trace.txt",
+   "item": 261,
+   "cluster": "throttle_spring_test",
+   "decoded_name": "throttle_stop_learn_dropped"
+  },
+  {
+   "address": "0xFFFFA5DF",
+   "kind": "ram",
+   "name": "throttle_return_spring_ok",
+   "comment": "byte: 1 = return spring pulled the plate back in this key-off test. (item 261)",
+   "trace": "disassembly/analysis/throttle_spring_test_trace.txt",
+   "item": 261,
+   "cluster": "throttle_spring_test",
+   "decoded_name": "throttle_return_spring_ok"
   }
  ]
 }
