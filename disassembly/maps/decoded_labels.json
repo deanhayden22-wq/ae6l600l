@@ -42607,6 +42607,266 @@
    "item": 335,
    "cluster": "crank_window",
    "decoded_name": "crank_window_to_low"
+  },
+  {
+   "address": "0x009B2C",
+   "kind": "function",
+   "name": "injector_place_by_end",
+   "comment": "Normal running: pulse length r5 (0.25 us units), wanted END angle fr4.  Start = end - length; armed within 35 degrees of it.  r6 = 1: not placed when the start is already past. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_place_by_end"
+  },
+  {
+   "address": "0x009A72",
+   "kind": "function",
+   "name": "injector_place_by_start",
+   "comment": "While cranking: the same with a wanted START angle. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_place_by_start"
+  },
+  {
+   "address": "0x009C38",
+   "kind": "function",
+   "name": "injector_pulse_change",
+   "comment": "New length for a placed pulse: while waiting the start moves; while open the rest is made longer or shorter. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_pulse_change"
+  },
+  {
+   "address": "0x009D48",
+   "kind": "function",
+   "name": "injector_cancel_waiting",
+   "comment": "Cancels a pulse that has not begun; an open one runs on. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_cancel_waiting"
+  },
+  {
+   "address": "0x009DEE",
+   "kind": "function",
+   "name": "injector_force_closed",
+   "comment": "Closes injector r4 at once (scan tool path 0x05AEB8). (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_force_closed"
+  },
+  {
+   "address": "0x0099E4",
+   "kind": "function",
+   "name": "injector_cancel_waiting_all",
+   "comment": "0x009D48 for all four. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_cancel_waiting_all"
+  },
+  {
+   "address": "0x009A14",
+   "kind": "function",
+   "name": "injector_step_all",
+   "comment": "Every 30 crank degrees: 0x009F1C for all four. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_step_all"
+  },
+  {
+   "address": "0x009A34",
+   "kind": "function",
+   "name": "injector_restart_angle_all",
+   "comment": "0x009EA0 for all four. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_restart_angle_all"
+  },
+  {
+   "address": "0x009F1C",
+   "kind": "function",
+   "name": "injector_step",
+   "comment": "Angle to go - 30; below 35 the timer is armed (0x009F72). (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_step"
+  },
+  {
+   "address": "0x009EA0",
+   "kind": "function",
+   "name": "injector_start_from_end",
+   "comment": "Start angle worked out again from the new length and speed so the end stays. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_start_from_end"
+  },
+  {
+   "address": "0x00A1A6",
+   "kind": "function",
+   "name": "injector_second_pulse_start",
+   "comment": "Timer interrupt: starts a pulse that was waiting for the one before it. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_second_pulse_start"
+  },
+  {
+   "address": "0x00A470",
+   "kind": "function",
+   "name": "injector_long_pulse_refill",
+   "comment": "Every 128 ms: reloads the timer for pulses over 262 ms. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_long_pulse_refill"
+  },
+  {
+   "address": "0x009A58",
+   "kind": "function",
+   "name": "injector_refill_every_16",
+   "comment": "Calls 0x00A470 on every 16th 8 ms pass. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_refill_every_16"
+  },
+  {
+   "address": "0x009860",
+   "kind": "function",
+   "name": "injector_timers_init",
+   "comment": "Four injector timers and records cleared. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_timers_init"
+  },
+  {
+   "address": "0x00993C",
+   "kind": "function",
+   "name": "injector_timers_refresh",
+   "comment": "Clock choice of the injector timers written again (background loop). (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_timers_refresh"
+  },
+  {
+   "address": "0x009E44",
+   "kind": "function",
+   "name": "injector_latency_store",
+   "comment": "[42F4] := r4. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_latency_store"
+  },
+  {
+   "address": "0x009E50",
+   "kind": "function",
+   "name": "injector_open_now",
+   "comment": "r0 := 1 while the timer of injector r4 runs.  No caller found. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_open_now"
+  },
+  {
+   "address": "0x00A594",
+   "kind": "function",
+   "name": "map_filter_seed",
+   "comment": "First value of the filtered pressure reading [4300]. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "map_filter_seed"
+  },
+  {
+   "address": "0x00A59C",
+   "kind": "function",
+   "name": "map_filter_step",
+   "comment": "Lagged pressure reading [4300], scaled to [42FC] with 0x0D8AD8 / 0x0D8ADC. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "map_filter_step"
+  },
+  {
+   "address": "0x00A5DE",
+   "kind": "function",
+   "name": "map_reading_range",
+   "comment": "r0 := 1 too high (0x0D8A88), 2 too low (0x0D8A8A), 0 fine. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "map_reading_range"
+  },
+  {
+   "address": "0xFFFF4284",
+   "kind": "ram",
+   "name": "injector_record_0",
+   "comment": "28 bytes per injector: +0 length, +4 angle to go, +8 length in degrees, +12 last length, +20 start time, +23 waiting (1 by start, 2 by end), +24 second pulse waiting. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_record_0"
+  },
+  {
+   "address": "0xFFFF42F4",
+   "kind": "ram",
+   "name": "injector_latency_ticks",
+   "comment": "Opening delay used only to work out the start angle. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "injector_latency_ticks"
+  },
+  {
+   "address": "0x009154",
+   "kind": "function",
+   "name": "key_line_receive",
+   "comment": "Serial line of the anti-theft unit, receive side. Named from its callers only; not read further on purpose. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "key_line_receive"
+  },
+  {
+   "address": "0x00938E",
+   "kind": "function",
+   "name": "key_line_send",
+   "comment": "Serial line of the anti-theft unit, send side. Named from its callers only; not read further on purpose. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "key_line_send"
+  },
+  {
+   "address": "0x00910A",
+   "kind": "function",
+   "name": "key_line_step",
+   "comment": "Serial line of the anti-theft unit, runs both sides. Named from its callers only; not read further on purpose. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "key_line_step"
+  },
+  {
+   "address": "0x009326",
+   "kind": "function",
+   "name": "key_line_level",
+   "comment": "Serial line of the anti-theft unit, settled level. Named from its callers only; not read further on purpose. (item 336)",
+   "trace": "disassembly/analysis/injector_place_trace.txt",
+   "item": 336,
+   "cluster": "injector_place",
+   "decoded_name": "key_line_level"
   }
  ]
 }

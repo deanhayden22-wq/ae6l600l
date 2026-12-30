@@ -234,6 +234,16 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000082B6L, "cyl_timing_normalizer");
         n += drop(0x000082DEL, "percyl_pulse_emit");
         n += drop(0x00008528L, "stubpool_target_14");
+        n += drop(0x00009860L, "task10_injdt_workspace");
+        n += drop(0x000099E4L, "stubpool_target_47");
+        n += drop(0x00009A14L, "integration_loop_A");
+        n += drop(0x00009A34L, "integration_loop_B");
+        n += drop(0x00009A58L, "intake_tick_counter");
+        n += drop(0x00009A72L, "intake_channel_processor");
+        n += drop(0x00009B2CL, "crank_angle_calc_9B2C");
+        n += drop(0x0000A470L, "full_maf_recalc");
+        n += drop(0x0000A594L, "map_baro_processing");
+        n += drop(0x0000A5DEL, "map_range_classify");
         n += drop(0x0000A660L, "init_byte_arrays_4309_430D");
         n += drop(0x0000A694L, "stubpool_target_50");
         n += drop(0x0000A844L, "stubpool_target_29");
@@ -652,6 +662,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF4144L, "ect_output_fmac");
         n += drop(0xFFFF41D0L, "monitoring_state");
         n += drop(0xFFFF41F0L, "percyl_timing_array");
+        n += drop(0xFFFF4284L, "injdt_workspace");
+        n += drop(0xFFFF42F4L, "injdt_companion");
         n += drop(0xFFFF447AL, "maf_prescale_counter");
         n += drop(0xFFFF447CL, "atu_timer_period");
         n += drop(0xFFFF4483L, "device_reg17_debounced");
@@ -956,7 +968,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 892 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 904 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

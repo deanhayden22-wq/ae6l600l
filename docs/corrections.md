@@ -10813,3 +10813,17 @@ Trace: `disassembly/analysis/crank_window_trace.txt`. Emulation: `scripts/trace/
 * **Limits:** invented speed traces.
 
 Named 15 functions and 5 cells (cluster `crank_window`). No lever.
+
+---
+
+## 336. The "injection state machine" at `0x009154` is the anti-theft line; the injector timing beside it holds the end of the pulse and moves the start — **ANSWERS plan row 142; CLOSES the four unread drivers of `fns_03D856_02EB02_trace.txt` and the "not covered" list of item 115 except mode 0; CORRECTS several `maf_*` and `injection_*` labels; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/injector_place_trace.txt`. Emulation: `scripts/trace/emu_injector_place.py` (10 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **`0x009154`, `0x00938E`, `0x00910A`, `0x009326`:** a slow serial line used only by the anti-theft code. Named only; left unread on purpose.
+* **Injector pulses end at a fixed crank angle.** A longer pulse starts earlier. If it is too late to start on time, the pulse begins at once and ends late.
+* **Changes in flight:** an open injector gets the new total length straight away. A fuel cut cancels waiting pulses, but an open injector finishes.
+* **For the injector swap:** shorter pulses start later and end at the same angle. No number in this code has to change.
+* **Limits:** the timer hardware is modelled simply.
+
+Read and named 20 functions and 2 cells, and named 4 more unread (cluster `injector_place`). No lever.

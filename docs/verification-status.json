@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 12:37",
+ "generated": "2026-12-30 12:40",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 310
+  "disassembly_corpus_files": 311
  },
  "taxonomy": [
   {
@@ -2554,7 +2554,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/maf_scaling_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/injector_place_trace.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
     }
    ],
    "notes": [
@@ -17535,7 +17535,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/maf_scaling_raw.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "4 file(s): disassembly/analysis/injector_place_trace.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/maf_scaling_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -57803,7 +57803,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
+     "detail": "7 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/injector_place_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58666,7 +58666,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "15 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
+     "detail": "16 file(s): disassembly/analysis/cam_angle_trace.txt, disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58785,7 +58785,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
+     "detail": "6 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_place_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60136,7 +60136,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_deadtime_analysis.txt, disassembly/analysis/injector_path_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_deadtime_analysis.txt, disassembly/analysis/injector_path_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60153,7 +60153,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/injector_path_trace.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/maf_scaling_raw.txt ..."
+     "detail": "7 file(s): disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_place_trace.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60170,7 +60170,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/injector_deadtime_analysis.txt, disassembly/analysis/injector_path_trace.txt, disassembly/maps/ram_reference.txt"
+     "detail": "4 file(s): disassembly/analysis/injector_deadtime_analysis.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_place_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60187,7 +60187,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/maf_scaling_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/injector_place_trace.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/maf_scaling_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60204,7 +60204,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/catalyst_heat_estimate_trace.txt ..."
+     "detail": "12 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/catalyst_heat_estimate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60221,7 +60221,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/maf_scaling_analysis.txt, disassembly/analysis/maf_scaling_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/injector_place_trace.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
