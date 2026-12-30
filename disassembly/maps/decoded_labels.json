@@ -47337,6 +47337,106 @@
    "item": 352,
    "cluster": "warm_up_codes",
    "decoded_name": "p0125_time_ms"
+  },
+  {
+   "address": "0x091246",
+   "kind": "function",
+   "name": "p0500_allowed",
+   "comment": "Gate: tests allowed, 2 s after cranking, bit 7 of [61F4] clear. (item 353)",
+   "trace": "disassembly/analysis/speed_sensor_codes_trace.txt",
+   "item": 353,
+   "cluster": "speed_sensor_codes",
+   "decoded_name": "p0500_allowed"
+  },
+  {
+   "address": "0x091292",
+   "kind": "function",
+   "name": "p0500_step",
+   "comment": "Every 256 ms: a wheel speed at or above 300 km/h with the notice bit clear, 11 passes in a row, sets P0500; both above 0 and below 300 for as long clears it. (item 353)",
+   "trace": "disassembly/analysis/speed_sensor_codes_trace.txt",
+   "item": 353,
+   "cluster": "speed_sensor_codes",
+   "decoded_name": "p0500_step"
+  },
+  {
+   "address": "0x025F76",
+   "kind": "function",
+   "name": "wheel_speeds_filter",
+   "comment": "Every 8 ms: smooths the four wheel speeds [5FA4]..[5FB0] into [6928]..[6934], used by the hard-stop check. (item 353)",
+   "trace": "disassembly/analysis/speed_sensor_codes_trace.txt",
+   "item": 353,
+   "cluster": "speed_sensor_codes",
+   "decoded_name": "wheel_speeds_filter"
+  },
+  {
+   "address": "0x0905A6",
+   "kind": "function",
+   "name": "cam_track_mon_kept_check",
+   "comment": "Key-on check of the kept cam-following words. (item 353)",
+   "trace": "disassembly/analysis/speed_sensor_codes_trace.txt",
+   "item": 353,
+   "cluster": "speed_sensor_codes",
+   "decoded_name": "cam_track_mon_kept_check"
+  },
+  {
+   "address": "0x0906EE",
+   "kind": "function",
+   "name": "cam_track_mon_twin_check",
+   "comment": "The same for their second copies. (item 353)",
+   "trace": "disassembly/analysis/speed_sensor_codes_trace.txt",
+   "item": 353,
+   "cluster": "speed_sensor_codes",
+   "decoded_name": "cam_track_mon_twin_check"
+  },
+  {
+   "address": "0x09068A",
+   "kind": "function",
+   "name": "cam_track_mon_start",
+   "comment": "Start-up: copies the cam targets, then blanks the monitor. (item 353)",
+   "trace": "disassembly/analysis/speed_sensor_codes_trace.txt",
+   "item": 353,
+   "cluster": "speed_sensor_codes",
+   "decoded_name": "cam_track_mon_start"
+  },
+  {
+   "address": "0xFFFFAC64",
+   "kind": "ram",
+   "name": "p0500_test_on",
+   "comment": "byte: 1 = P0500 may be judged; +1 / +2 = bad / good passes. (item 353)",
+   "trace": "disassembly/analysis/speed_sensor_codes_trace.txt",
+   "item": 353,
+   "cluster": "speed_sensor_codes",
+   "decoded_name": "p0500_test_on"
+  },
+  {
+   "address": "0xFFFF5FA4",
+   "kind": "ram",
+   "name": "wheel_speed_1",
+   "comment": "f32 km/h: first wheel speed of frame 0x513. (item 353)",
+   "trace": "disassembly/analysis/speed_sensor_codes_trace.txt",
+   "item": 353,
+   "cluster": "speed_sensor_codes",
+   "decoded_name": "wheel_speed_1"
+  },
+  {
+   "address": "0xFFFF5FA8",
+   "kind": "ram",
+   "name": "wheel_speed_2",
+   "comment": "f32 km/h: second wheel speed of frame 0x513. (item 353)",
+   "trace": "disassembly/analysis/speed_sensor_codes_trace.txt",
+   "item": 353,
+   "cluster": "speed_sensor_codes",
+   "decoded_name": "wheel_speed_2"
+  },
+  {
+   "address": "0xFFFF5F96",
+   "kind": "ram",
+   "name": "brake_unit_speed_notice",
+   "comment": "byte: bit 6 of byte 1 of frame 0x512; while 1 a wheel speed at or above 300 is not counted as P0500. (item 353)",
+   "trace": "disassembly/analysis/speed_sensor_codes_trace.txt",
+   "item": 353,
+   "cluster": "speed_sensor_codes",
+   "decoded_name": "brake_unit_speed_notice"
   }
  ]
 }

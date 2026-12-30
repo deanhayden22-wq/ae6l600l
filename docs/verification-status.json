@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 13:57",
+ "generated": "2026-12-30 13:59",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 327
+  "disassembly_corpus_files": 328
  },
  "taxonomy": [
   {
@@ -31180,7 +31180,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "78 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "79 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -55723,7 +55723,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/monitor_inhibit_list_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/monitor_inhibit_list_trace.txt, disassembly/analysis/speed_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55740,7 +55740,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/monitor_inhibit_list_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/monitor_inhibit_list_trace.txt, disassembly/analysis/speed_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55754,6 +55754,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/speed_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -55767,6 +55771,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/speed_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65092,7 +65100,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/torque_request_cap_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/speed_sensor_codes_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65126,7 +65134,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/speed_sensor_codes_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65194,7 +65202,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/hard_stop_recorder_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/hard_stop_recorder_trace.txt, disassembly/analysis/speed_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65211,7 +65219,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/hard_stop_recorder_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_gain_trace.txt, disassembly/analysis/hard_stop_recorder_trace.txt, disassembly/analysis/speed_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65228,7 +65236,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/hard_stop_recorder_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/hard_stop_recorder_trace.txt, disassembly/analysis/speed_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65245,7 +65253,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/hard_stop_recorder_trace.txt, disassembly/analysis/unit_messages_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/hard_stop_recorder_trace.txt, disassembly/analysis/speed_sensor_codes_trace.txt, disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -88110,7 +88118,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/avcs_follow_monitor_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/avcs_follow_monitor_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -88127,7 +88135,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/avcs_follow_monitor_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/avcs_follow_monitor_trace.txt, disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -100244,6 +100252,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "float x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/speed_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -100257,6 +100269,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/speed_sensor_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

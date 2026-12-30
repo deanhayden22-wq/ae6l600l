@@ -11051,3 +11051,16 @@ Trace: `disassembly/analysis/warm_up_codes_trace.txt`. Emulation: `scripts/trace
 * **P0125:** still under 20 °C after several minutes. **P0111:** intake air reading that never moves.
 
 Named 26 functions and 4 cells (cluster `warm_up_codes`). No lever. Optional log: f32 `0xFFFFA8AC` next to coolant.
+
+---
+
+## 353. P0500 comes only when the brake unit sends a wheel speed of 300 km/h or more; a speed stuck at 0 never sets it — **ANSWERS plan row 160; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/speed_sensor_codes_trace.txt`. Emulation: `scripts/trace/emu_speed_sensor_codes.py` (5 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* Speed reaches the engine unit only from the brake (ABS) unit over the network. P0500 = one of two wheel speeds at or above 300 km/h for 2.8 s, unless the brake unit announces it.
+* **A speed stuck at 0 is not seen.** The launch limiter works below 8 km/h, so with a false 0 it would stay on while driving (inferred from item 300 and the limiter's own rule, not run).
+* A silent brake unit gives a network code instead; both make the ECU use 10 km/h, which turns the launch limiter off.
+* Plan row 159 (P0011 / P0021, P0016 / P0018) was already answered by items 140, 204 and 206.
+
+Named 7 functions and 4 cells (cluster `speed_sensor_codes`). No lever.
