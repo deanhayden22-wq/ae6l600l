@@ -35297,6 +35297,546 @@
    "item": 306,
    "cluster": "wake_timer_kept_values",
    "decoded_name": "cpu_self_test_fail_count"
+  },
+  {
+   "address": "0x020468",
+   "kind": "function",
+   "name": "airflow_smooth_63CC_63D8",
+   "comment": "Two lag copies of [63C4]; factors 0x0C3108 = 0.5 and 0x0C315C = 1.0. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "airflow_smooth_63CC_63D8"
+  },
+  {
+   "address": "0x0204BA",
+   "kind": "function",
+   "name": "air_total_since_start",
+   "comment": "[63D0] += [63CC] x 1.024 each 1024 ms, not in a fuel cut or while cranking. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "air_total_since_start"
+  },
+  {
+   "address": "0x02053E",
+   "kind": "function",
+   "name": "air_total_store_at_stop",
+   "comment": "Stores the air total in kept [21A4] when the engine stops or at key-off. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "air_total_store_at_stop"
+  },
+  {
+   "address": "0x021DC8",
+   "kind": "function",
+   "name": "kept_2200_block_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_2200_block_damaged"
+  },
+  {
+   "address": "0x023104",
+   "kind": "function",
+   "name": "kept_2220_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_2220_damaged"
+  },
+  {
+   "address": "0x024302",
+   "kind": "function",
+   "name": "kept_2224_block_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_2224_block_damaged"
+  },
+  {
+   "address": "0x024CC0",
+   "kind": "function",
+   "name": "kept_223C_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_223C_damaged"
+  },
+  {
+   "address": "0x024D96",
+   "kind": "function",
+   "name": "kept_2240_2248_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_2240_2248_damaged"
+  },
+  {
+   "address": "0x025210",
+   "kind": "function",
+   "name": "kept_224C_block_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_224C_block_damaged"
+  },
+  {
+   "address": "0x025888",
+   "kind": "function",
+   "name": "kept_2260_block_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_2260_block_damaged"
+  },
+  {
+   "address": "0x027D28",
+   "kind": "function",
+   "name": "kept_2338_block_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_2338_block_damaged"
+  },
+  {
+   "address": "0x029C0E",
+   "kind": "function",
+   "name": "kept_2560_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_2560_damaged"
+  },
+  {
+   "address": "0x02BEDA",
+   "kind": "function",
+   "name": "kept_307C_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_307C_damaged"
+  },
+  {
+   "address": "0x02C254",
+   "kind": "function",
+   "name": "kept_313C_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_313C_damaged"
+  },
+  {
+   "address": "0x02D7A0",
+   "kind": "function",
+   "name": "kept_3150_damaged",
+   "comment": "Kept-value check: 1 when a copy does not match. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_3150_damaged"
+  },
+  {
+   "address": "0x021EF6",
+   "kind": "function",
+   "name": "sai_pressure_low_high",
+   "comment": "Smooths [4108] and keeps its highest [658C] and lowest [6590]. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "sai_pressure_low_high"
+  },
+  {
+   "address": "0x021F4A",
+   "kind": "function",
+   "name": "pressure_offset_load",
+   "comment": "[6580] from the kept word [2218]. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "pressure_offset_load"
+  },
+  {
+   "address": "0x02260C",
+   "kind": "function",
+   "name": "supply_volts_first_value",
+   "comment": "[6598] starts at the first reading. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "supply_volts_first_value"
+  },
+  {
+   "address": "0x02262C",
+   "kind": "function",
+   "name": "supply_volts_adc_copy",
+   "comment": "[659E] := ADC word. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "supply_volts_adc_copy"
+  },
+  {
+   "address": "0x022636",
+   "kind": "function",
+   "name": "supply_volts_mean",
+   "comment": "Running mean, weight one half; [6598] in volts. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "supply_volts_mean"
+  },
+  {
+   "address": "0x022688",
+   "kind": "function",
+   "name": "pin_F746_bit7_copy",
+   "comment": "[65A0] := pin bit 7. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "pin_F746_bit7_copy"
+  },
+  {
+   "address": "0x0226A2",
+   "kind": "function",
+   "name": "pin_F754_bit0_first",
+   "comment": "[65A2] := pin bit 0 at start. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "pin_F754_bit0_first"
+  },
+  {
+   "address": "0x0226B6",
+   "kind": "function",
+   "name": "pin_F754_bit0_two_passes",
+   "comment": "[65A2] changes after two equal passes (16 ms). (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "pin_F754_bit0_two_passes"
+  },
+  {
+   "address": "0x023008",
+   "kind": "function",
+   "name": "rpm_copy_1ms",
+   "comment": "[6600] := [5FA0]. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "rpm_copy_1ms"
+  },
+  {
+   "address": "0x023016",
+   "kind": "function",
+   "name": "speed_history_shift",
+   "comment": "Moves the last speed periods along by one. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "speed_history_shift"
+  },
+  {
+   "address": "0x024C6C",
+   "kind": "function",
+   "name": "low_rpm_crank_pass_count",
+   "comment": "Kept [223C] += 1 below 2000 rpm with the crank position known. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "low_rpm_crank_pass_count"
+  },
+  {
+   "address": "0x02524E",
+   "kind": "function",
+   "name": "sai_kept_defaults",
+   "comment": "Defaults for [224C], [2254] = 76800, [225C]. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "sai_kept_defaults"
+  },
+  {
+   "address": "0x025848",
+   "kind": "function",
+   "name": "intake_heat_start_values",
+   "comment": "Start values of the [690C] block. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "intake_heat_start_values"
+  },
+  {
+   "address": "0x025866",
+   "kind": "function",
+   "name": "intake_heat_kept_defaults",
+   "comment": "Defaults 0, -40 and 50 C for [2260], [2268], [2270]. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "intake_heat_kept_defaults"
+  },
+  {
+   "address": "0x0272B8",
+   "kind": "function",
+   "name": "purge_valve_start",
+   "comment": "First opening of the vapour valve: closed, or fully open in a leak test. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "purge_valve_start"
+  },
+  {
+   "address": "0x0273D6",
+   "kind": "function",
+   "name": "purge_step6_set",
+   "comment": "Service tool sets the opening from [6A1C]. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "purge_step6_set"
+  },
+  {
+   "address": "0x0273FA",
+   "kind": "function",
+   "name": "purge_step0_flow_zero",
+   "comment": "Flow [69F4] := 0, opening copied. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "purge_step0_flow_zero"
+  },
+  {
+   "address": "0x027478",
+   "kind": "function",
+   "name": "purge_step2_fixed",
+   "comment": "Opening 0x0C41F0 (0), flow from table 0x0AB26C. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "purge_step2_fixed"
+  },
+  {
+   "address": "0x027498",
+   "kind": "function",
+   "name": "purge_step10_test",
+   "comment": "Opening [A53C], flow from table 0x0AB26C. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "purge_step10_test"
+  },
+  {
+   "address": "0x0274B8",
+   "kind": "function",
+   "name": "purge_step11_test",
+   "comment": "Opening [ACB8], flow from table 0x0AB26C. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "purge_step11_test"
+  },
+  {
+   "address": "0x027586",
+   "kind": "function",
+   "name": "purge_step5_slow_open",
+   "comment": "Opens 0.0078 every fourth pass up to 0.50; flow counted as 0. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "purge_step5_slow_open"
+  },
+  {
+   "address": "0x027778",
+   "kind": "function",
+   "name": "purge_block_start_values",
+   "comment": "Start values of the [69F8] block. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "purge_block_start_values"
+  },
+  {
+   "address": "0x027918",
+   "kind": "function",
+   "name": "drain_valve_pin_first",
+   "comment": "First state of pin 0xFFFFF74E bit 15 from [ACE0]. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "drain_valve_pin_first"
+  },
+  {
+   "address": "0x027CFE",
+   "kind": "function",
+   "name": "kept_2338_check_masked",
+   "comment": "Runs the [2338] check with interrupts held off. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_2338_check_masked"
+  },
+  {
+   "address": "0x029BE4",
+   "kind": "function",
+   "name": "kept_2560_check_masked",
+   "comment": "Runs the [2560] check with interrupts held off. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_2560_check_masked"
+  },
+  {
+   "address": "0x02BEB0",
+   "kind": "function",
+   "name": "kept_307C_check_masked",
+   "comment": "Runs the [307C] check with interrupts held off. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "kept_307C_check_masked"
+  },
+  {
+   "address": "0x029EC6",
+   "kind": "function",
+   "name": "ecu_self_test_list_8ms",
+   "comment": "Calls the ten ECU self-tests every 8 ms. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "ecu_self_test_list_8ms"
+  },
+  {
+   "address": "0x029EF0",
+   "kind": "function",
+   "name": "ecu_test_enable_copy",
+   "comment": "[6AD3] := ([8CAC] = 1). (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "ecu_test_enable_copy"
+  },
+  {
+   "address": "0x02A428",
+   "kind": "function",
+   "name": "ecu_test_reset_cause_store",
+   "comment": "Stores which kind of reset came last, from [414C]. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "ecu_test_reset_cause_store"
+  },
+  {
+   "address": "0x02BE78",
+   "kind": "function",
+   "name": "second_chip_fault_start",
+   "comment": "Loads the kept fault count [307C]. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "second_chip_fault_start"
+  },
+  {
+   "address": "0x02BE9C",
+   "kind": "function",
+   "name": "second_chip_fault_store",
+   "comment": "Stores the fault count [307C]. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "second_chip_fault_store"
+  },
+  {
+   "address": "0x02C034",
+   "kind": "function",
+   "name": "permanent_code_kept_damaged",
+   "comment": "1 when any of three kept memory-chip values is damaged. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "permanent_code_kept_damaged"
+  },
+  {
+   "address": "0x02C078",
+   "kind": "function",
+   "name": "memory_chip_steps_start",
+   "comment": "Start values of the memory-chip steps. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "memory_chip_steps_start"
+  },
+  {
+   "address": "0x02C0A2",
+   "kind": "function",
+   "name": "memory_chip_steps_finish",
+   "comment": "Sets the result and, when asked, marks the write as wanted. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "memory_chip_steps_finish"
+  },
+  {
+   "address": "0x02C0BC",
+   "kind": "function",
+   "name": "memory_chip_write_after_keyoff",
+   "comment": "Runs a write step only when [8E9A] = [8E9B] after key-off. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "memory_chip_write_after_keyoff"
+  },
+  {
+   "address": "0x02D31E",
+   "kind": "function",
+   "name": "misfire_neutral_once_a",
+   "comment": "Resets the misfire tables once when [7234] = 1. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "misfire_neutral_once_a"
+  },
+  {
+   "address": "0x02D33C",
+   "kind": "function",
+   "name": "misfire_neutral_once_b",
+   "comment": "Resets the misfire tables once when a load failed. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "misfire_neutral_once_b"
+  },
+  {
+   "address": "0xFFFF63D8",
+   "kind": "ram",
+   "name": "airflow_copy_63D8",
+   "comment": "Airflow; smoothing factor 1.0, so a plain copy. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "airflow_copy_63D8"
+  },
+  {
+   "address": "0xFFFF63CC",
+   "kind": "ram",
+   "name": "airflow_smoothed_63CC",
+   "comment": "Airflow, half way each 32 ms. (item 307)",
+   "trace": "disassembly/analysis/small_leftovers_020000_trace.txt",
+   "item": 307,
+   "cluster": "small_leftovers_020000",
+   "decoded_name": "airflow_smoothed_63CC"
   }
  ]
 }

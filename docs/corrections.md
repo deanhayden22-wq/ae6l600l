@@ -10418,3 +10418,17 @@ Trace: `disassembly/analysis/wake_timer_kept_values_trace.txt`. Emulation: `scri
 * Emulator limit: it does not model the FPU status flags, so one flag was set by hand for this test.
 
 Named 15 functions and 4 cells (cluster `wake_timer_kept_values`). Nothing here needs a log.
+
+---
+
+## 307. The last small functions of `0x020000` to `0x02DFFF`: filters, self-checks and vapour-valve steps — **ANSWERS plan row 112; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/small_leftovers_020000_trace.txt`. Emulation: `scripts/trace/emu_small_leftovers_020000.py` (10 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Air total since start** `[63D0]` grows only with the engine running and no fuel cut. `[63CC]` is airflow smoothed half way each 32 ms; `[63D8]` is a plain copy.
+* **Vapour valve:** `[69F0]` is its opening, 0 to 1, which settles what item 33 left open. Step 5 opens it to 0.50 over 8.3 s and counts its flow as 0. In tests the opening is set directly and the flow comes from table `0x0AB26C`.
+* **`[65A2]`** follows pin `0xFFFFF754` bit 0 after 16 ms. **`[6598]`** (supply volts, inferred) moves half way each 8 ms.
+* **After key-off** the memory chip is written only when all "stay awake" events are released (`[8E9A]` = `[8E9B]`).
+* **No tuning lever.** The ROM-sum and anti-theft part `0x0261B2`..`0x02639A` is left alone.
+
+Nothing here needs a log. Not established: what sets bit 5 of `[6A29]`, which selects step 5.
