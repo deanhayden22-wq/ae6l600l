@@ -11396,7 +11396,7 @@ Trace: `disassembly/analysis/boot_loader_commands_trace.txt`. Emulation: `script
 * **The erasing and writing code comes from the flash tool.** A search of all known code found nothing that addresses the chip's flash control registers. So what gets erased, in which order, and whether it is checked afterwards is up to the tool.
 * **A wrong or unknown message** gets no answer; the loader keeps waiting.
 
-Named 14 functions and 4 cells (cluster `boot_loader_commands`). Not established: bit rate and message ids.
+Named 14 functions and 4 cells (cluster `boot_loader_commands`). Bit rate and message ids: item 405.
 
 ---
 
@@ -11750,3 +11750,17 @@ Trace: `disassembly/analysis/start_pieces_trace.txt`. Emulation: `scripts/trace/
 * **`0x016240`:** after lost memory two kept start counts `[20BC]` and `[20BE]` go to 0. They are only sent on the network (frame 0x412).
 
 Named 7 functions (cluster `start_pieces`). No lever.
+
+---
+
+## 405. The boot loader uses the same bit rate as the running ECU; ids 0xFFFFE/0x21 for stage 1 and 0x7E0/0x7E8 for stage 2 — **ANSWERS plan row 215 and the open point of item 378; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/boot_network_trace.txt`. Emulation: `scripts/trace/emu_boot_network.py` (5 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **The leftovers `0x001040`..`0x00193A`** are the network driver of boot stage 2. They add no check before or after a flash; items 377 to 380 already answer that. Seven of them have no caller.
+* **Bit rate:** stage 1 and the main program write the same two words (0xD411, 0x0001). Stage 2 leaves the rate alone.
+* **Ids:** stage 1 listens to the long id 0xFFFFE and answers with 0x21, on both network units. Stage 2 uses the normal diagnostic pair 0x7E0 / 0x7E8.
+* **After a cut-off flash** the ECU can be reached at one of these two pairs, at normal speed. When which one answers is in item 377. Not tried on an ECU.
+* `0x001D7C`..`0x001E62` unscramble the loaded program. They belong to the access protection and stay undescribed on purpose.
+
+Named 19 functions (cluster `boot_network`). No lever.

@@ -58137,6 +58137,196 @@
    "item": 404,
    "cluster": "start_pieces",
    "decoded_name": "cruise_button_bit_copy"
+  },
+  {
+   "address": "0x001040",
+   "kind": "function",
+   "name": "boot2_key_register_write",
+   "comment": "Writes a register that needs the key byte 0x3C in the upper half. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_key_register_write"
+  },
+  {
+   "address": "0x0010E2",
+   "kind": "function",
+   "name": "boot2_message_take",
+   "comment": "Takes a message from box 14: length must be 8, copies 8 bytes, clears the flags. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_message_take"
+  },
+  {
+   "address": "0x001140",
+   "kind": "function",
+   "name": "boot2_message_put",
+   "comment": "Waits until box 15 is free, copies 8 bytes, sends. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_message_put"
+  },
+  {
+   "address": "0x00124A",
+   "kind": "function",
+   "name": "boot2_message_waiting",
+   "comment": "1 when a good message was taken into 0xFFFF8004. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_message_waiting"
+  },
+  {
+   "address": "0x001260",
+   "kind": "function",
+   "name": "boot2_message_buffer",
+   "comment": "Returns the address of the message buffer 0xFFFF8004. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_message_buffer"
+  },
+  {
+   "address": "0x001610",
+   "kind": "function",
+   "name": "boot2_can_setup_mode_enter",
+   "comment": "Asks a network unit for set-up mode and waits, at most 4000 tries. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_setup_mode_enter"
+  },
+  {
+   "address": "0x001638",
+   "kind": "function",
+   "name": "boot2_can_setup_mode_wait",
+   "comment": "Waits for a status bit of a network unit, at most 4000 tries. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_setup_mode_wait"
+  },
+  {
+   "address": "0x001654",
+   "kind": "function",
+   "name": "boot2_can_box_setup",
+   "comment": "Sets one message box: direction, id (short or long), length. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_box_setup"
+  },
+  {
+   "address": "0x0016FC",
+   "kind": "function",
+   "name": "boot2_bytes_from_box",
+   "comment": "Copies bytes from a message box. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_bytes_from_box"
+  },
+  {
+   "address": "0x001726",
+   "kind": "function",
+   "name": "boot2_bytes_to_box",
+   "comment": "Copies bytes into a message box and checks each one. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_bytes_to_box"
+  },
+  {
+   "address": "0x001760",
+   "kind": "function",
+   "name": "boot2_can_setup_enter_unit",
+   "comment": "0x001610 for unit 0 or 1. No caller found. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_setup_enter_unit"
+  },
+  {
+   "address": "0x001778",
+   "kind": "function",
+   "name": "boot2_can_setup_wait_unit",
+   "comment": "0x001638 for unit 0 or 1. No caller found. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_setup_wait_unit"
+  },
+  {
+   "address": "0x00178E",
+   "kind": "function",
+   "name": "boot2_can_box_setup_by_number",
+   "comment": "0x001654 by box number 0 to 63. No caller found. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_box_setup_by_number"
+  },
+  {
+   "address": "0x00183A",
+   "kind": "function",
+   "name": "boot2_can_flags_clear",
+   "comment": "Clears the flags of one network unit. No caller found. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_flags_clear"
+  },
+  {
+   "address": "0x0018A6",
+   "kind": "function",
+   "name": "boot2_can_control_bit2",
+   "comment": "Sets bit 2 of the control word. No caller found. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_control_bit2"
+  },
+  {
+   "address": "0x0018CC",
+   "kind": "function",
+   "name": "boot2_can_box_length",
+   "comment": "Sets the length of one box. No caller found. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_box_length"
+  },
+  {
+   "address": "0x001906",
+   "kind": "function",
+   "name": "boot2_can_box_id",
+   "comment": "Reads the short id of one box. No caller found. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_box_id"
+  },
+  {
+   "address": "0x00192A",
+   "kind": "function",
+   "name": "boot2_can_unit_address",
+   "comment": "Register address in unit 0 or 1. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_unit_address"
+  },
+  {
+   "address": "0x00193A",
+   "kind": "function",
+   "name": "boot2_can_box_address",
+   "comment": "Address of one message box. (item 405)",
+   "trace": "disassembly/analysis/boot_network_trace.txt",
+   "item": 405,
+   "cluster": "boot_network",
+   "decoded_name": "boot2_can_box_address"
   }
  ]
 }
