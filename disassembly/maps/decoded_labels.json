@@ -12239,12 +12239,12 @@
   {
    "address": "0x06E224",
    "kind": "function",
-   "name": "setpair_24E4_0",
-   "comment": "Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member parameters: K=0xFFFF24E4 I=0 stored word 0x00FF. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "setpair_24E4_0"
+   "name": "cruise_button_flag_clear",
+   "comment": "[24E4] = 0. (item 280)",
+   "trace": "disassembly/analysis/cruise_button_check_trace.txt",
+   "item": 280,
+   "cluster": "cruise_button_check",
+   "decoded_name": "cruise_button_flag_clear"
   },
   {
    "address": "0x06E47C",
@@ -31647,6 +31647,46 @@
    "item": 279,
    "cluster": "front_sensor_memory",
    "decoded_name": "front_o2_counts_halve"
+  },
+  {
+   "address": "0x06E250",
+   "kind": "function",
+   "name": "cruise_button_flag_start",
+   "comment": "At a start: [24E4] = 0 when kept [366C] = 1 (last key-off was normal). (item 280)",
+   "trace": "disassembly/analysis/cruise_button_check_trace.txt",
+   "item": 280,
+   "cluster": "cruise_button_check",
+   "decoded_name": "cruise_button_flag_start"
+  },
+  {
+   "address": "0x06E26A",
+   "kind": "function",
+   "name": "cruise_button_check_8ms",
+   "comment": "Repairs the copy of [24E4], then runs the check. (item 280)",
+   "trace": "disassembly/analysis/cruise_button_check_trace.txt",
+   "item": 280,
+   "cluster": "cruise_button_check",
+   "decoded_name": "cruise_button_check_8ms"
+  },
+  {
+   "address": "0x06E29A",
+   "kind": "function",
+   "name": "cruise_button_check_allowed",
+   "comment": "[9634] = 1 while the check may run: test state on, [24E4] = 0, switch 0x0C21BA = 1. (item 280)",
+   "trace": "disassembly/analysis/cruise_button_check_trace.txt",
+   "item": 280,
+   "cluster": "cruise_button_check",
+   "decoded_name": "cruise_button_check_allowed"
+  },
+  {
+   "address": "0x06E2C6",
+   "kind": "function",
+   "name": "cruise_button_stuck_check",
+   "comment": "[24E4] = 1 when one of five cruise inputs stays on for 16,251 calls (130 s). (item 280)",
+   "trace": "disassembly/analysis/cruise_button_check_trace.txt",
+   "item": 280,
+   "cluster": "cruise_button_check",
+   "decoded_name": "cruise_button_stuck_check"
   }
  ]
 }

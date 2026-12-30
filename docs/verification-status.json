@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 04:48",
+ "generated": "2026-12-30 04:54",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 254
+  "disassembly_corpus_files": 255
  },
  "taxonomy": [
   {
@@ -29526,7 +29526,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/helpers_arith_trace.txt, disassembly/analysis/injection_timing_analysis.txt ..."
+     "detail": "11 file(s): disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/helpers_arith_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30456,7 +30456,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/stub_tables_trace.txt, disassembly/maps/gbr_registry.txt ..."
+     "detail": "7 file(s): disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/stub_tables_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -53852,7 +53852,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/hold_controller_permit_trace.txt, disassembly/analysis/pedal_and_brake_checks_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/hold_controller_permit_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -53869,7 +53869,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/hold_controller_permit_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/hold_controller_permit_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -64807,7 +64807,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/stub_tables_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/stub_tables_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -64824,7 +64824,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/stub_tables_trace.txt, disassembly/maps/gbr_structures.txt"
+     "detail": "4 file(s): disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/stub_tables_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -65079,7 +65079,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -65096,7 +65096,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/stub_tables_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cruise_button_check_trace.txt, disassembly/analysis/gear_byte_cruise_switches_trace.txt, disassembly/analysis/stub_tables_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -88792,6 +88792,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cruise_button_check_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -88805,6 +88809,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x2"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/cruise_button_check_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

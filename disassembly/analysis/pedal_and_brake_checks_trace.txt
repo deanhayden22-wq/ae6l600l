@@ -31,7 +31,7 @@ WHAT IT MEANS
 LOG (only if cruise control fails): byte 0xFFFF24A4, bytes 0xFFFF5FC4 and 0xFFFF5FC5 while pressing the brake.
 
 NOT ESTABLISHED
-  * What clears [24A4] in normal use; 0x06CDDC clears it at start when kept byte [366C] = 1.
+  * What clears [24A4] in normal use; 0x06CDDC clears it at start when kept byte [366C] = 1.  Item 280: that is every start after a normal key-off.
   * 0x01C13E, a second reader of [24A4], was read in outline: it chooses a cruise-off reason.
 
 ====================================================================================================================

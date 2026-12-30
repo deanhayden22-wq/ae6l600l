@@ -9925,7 +9925,7 @@ Named 5 functions and 1 cell (cluster `maf_voltage_check`). Nothing here needs a
 `disassembly/analysis/pedal_and_brake_checks_trace.txt`; `scripts/trace/emu_pedal_and_brake_checks.py` (all PASS). Same in stock, 20.19c and 20.19e.
 
 * **Brake contacts** (`0x06CE8A`): after 40 km/h, a stop with one of `[5FC4]` / `[5FC5]` on and the other off for 5 s is a bad stop. Eight of them set kept
-  byte `[24A4]`, which keeps cruise control's main switch off. No trouble code was found for it. That these two are the brake contacts is inferred.
+  byte `[24A4]`, which keeps cruise control's main switch off until the next normal key-off (item 280). No trouble code was found for it. That these two are the brake contacts is inferred.
 * **P2138** (`0x06C4A2`): the two pedal sensors, each less its rest value, differ by more than 1.47 (closed) to 3.12 (open) for 120 ms.
 * Neither touches fuel or timing.
 
@@ -10029,3 +10029,16 @@ Named 4 functions (cluster `fault_fallbacks_in_tune`). Nothing here needs a new 
   **Monitor 01, test DF = sensor delay in ms (the shorter of the two directions), limit 424.** The same number is u16 `0xFFFF2438`. A rising value over months = an ageing sensor.
 
 Named 9 functions (cluster `front_sensor_memory`). Optional parked read after a cruise: u16 `0xFFFF2438`, byte `0xFFFF2470` (0 = done).
+
+---
+
+## 280. A cruise button stuck for 130 s switches cruise control off until the next key-off; so does the brake contact flag of item 272 — **ANSWERS plan row 85; COMPLETES item 272; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/cruise_button_check_trace.txt`; `scripts/trace/emu_cruise_button_check.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* Main, set, resume, cancel or the lowest ladder step on without a break for 130.0 s: kept byte `[24E4]` = 1, and the cruise main switch no longer latches. No code.
+* **It is cleared at the next start after a normal key-off** (kept `[366C]` = 1), not by letting go. **The same holds for `[24A4]`**, and its eight bad stops must happen
+  in one drive.
+* Cruise control dead for one drive and fine on the next = one of these two. No effect on fuel, timing or boost.
+
+Named 5 functions (cluster `cruise_button_check`). Only if it happens: read bytes `0xFFFF24E4` and `0xFFFF24A4` before switching off.
