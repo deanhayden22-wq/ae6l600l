@@ -11889,10 +11889,10 @@
    "address": "0x061FEA",
    "kind": "function",
    "name": "cam_duty_select",
-   "comment": "Duty [91C4]/[91C8]: floor arm clamp([0D8B04],9.36,99.998) when [9124]==1, [9125]==1, code byte [971B] set, or [9127]==1 with [91D4] < 63; clamp(hold [9288]/[928C] + term + kick, [0DA010], [0DA014]) when [91F9]==1; else [0DA010]=9.36. Writes mode byte [91D7], tails 0x0622A0.",
-   "trace": "disassembly/analysis/avcs_target_trace.txt",
-   "item": 125,
-   "cluster": "avcs_target",
+   "comment": "Picks both cam valve duties; normal mode: learned hold duty + error part + kick, within limits. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
    "decoded_name": "cam_duty_select"
   },
   {
@@ -11909,10 +11909,10 @@
    "address": "0x0623FE",
    "kind": "function",
    "name": "cam_feedback_terms",
-   "comment": "Terms active ([91F9]=1) iff [9126]==1, [67EC] >= u16 tbl 0x0AF7B4([6354]), [922C]==1, ([36E8]==1 with [0D9E5D]==1), ([0D9E9C] > [6364] or [922D]==1), ([922F]==1 or [922E]==1); then term per channel = (surface(error,rpm) outside +-[0D9EB8] + rate part)*[0D9EC4] to [91E0]/[91E4]; else terms and [91F9] = 0.",
-   "trace": "disassembly/analysis/avcs_target_trace.txt",
-   "item": 125,
-   "cluster": "avcs_target",
+   "comment": "Error parts [91E0] [91E4] from tables by error and rpm; active only after start delay, warm oil side and learned base angle. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
    "decoded_name": "cam_feedback_terms"
   },
   {
@@ -62167,6 +62167,286 @@
    "item": 412,
    "cluster": "names_idle_air",
    "decoded_name": "desc_pullaway_air_by_rpm_drop"
+  },
+  {
+   "address": "0x06273A",
+   "kind": "function",
+   "name": "cam_feedback_conditions",
+   "comment": "Four hysteresis bytes [922C]..[922F]. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_feedback_conditions"
+  },
+  {
+   "address": "0x0627D8",
+   "kind": "function",
+   "name": "cam_error_part_ch0",
+   "comment": "Channel 0: table 0x0AF830 by error and rpm x [9210]. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_error_part_ch0"
+  },
+  {
+   "address": "0x0627F2",
+   "kind": "function",
+   "name": "cam_error_part_ch0_coast",
+   "comment": "Channel 0, pedal released and slow: table 0x0AF84C x [920C]. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_error_part_ch0_coast"
+  },
+  {
+   "address": "0x062840",
+   "kind": "function",
+   "name": "cam_error_part_ch1",
+   "comment": "Channel 1: table 0x0AF868 x [9210]. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_error_part_ch1"
+  },
+  {
+   "address": "0x06285A",
+   "kind": "function",
+   "name": "cam_error_part_ch1_coast",
+   "comment": "Channel 1, pedal released and slow: table 0x0AF884 x [920C]. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_error_part_ch1_coast"
+  },
+  {
+   "address": "0x06280C",
+   "kind": "function",
+   "name": "cam_second_part_ch0",
+   "comment": "Channel 0 second input; its table 0x0AF8A0 is 0. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_second_part_ch0"
+  },
+  {
+   "address": "0x062874",
+   "kind": "function",
+   "name": "cam_second_part_ch1",
+   "comment": "Channel 1 second input; its table 0x0AF8BC is 0. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_second_part_ch1"
+  },
+  {
+   "address": "0x062F08",
+   "kind": "function",
+   "name": "cam_hold_duty_learn",
+   "comment": "Learns the hold duty [9288] [928C] while target and position stand still; 24.4 to 52.8 %. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_hold_duty_learn"
+  },
+  {
+   "address": "0x062EEC",
+   "kind": "function",
+   "name": "cam_hold_duty_start",
+   "comment": "Hold duties = 40.0 at start-up. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_hold_duty_start"
+  },
+  {
+   "address": "0x062310",
+   "kind": "function",
+   "name": "cam_clean_strokes",
+   "comment": "Five strokes between 9.36 and 95 % duty, then done. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_clean_strokes"
+  },
+  {
+   "address": "0x0633F8",
+   "kind": "function",
+   "name": "cam_valve_gain_correct",
+   "comment": "Corrects the two output gains from measured against expected current; 0 to 16. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_valve_gain_correct"
+  },
+  {
+   "address": "0x063550",
+   "kind": "function",
+   "name": "cam_valve_expected_current",
+   "comment": "Expected current by duty, table 0x0AF81C. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_valve_expected_current"
+  },
+  {
+   "address": "0xFFFF90C5",
+   "kind": "ram",
+   "name": "tumble_valve_at_stop_90C5",
+   "comment": "u8 flag of the tumble valve end stops 0x060912. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "tumble_valve_at_stop_90C5"
+  },
+  {
+   "address": "0xFFFF90C7",
+   "kind": "ram",
+   "name": "tumble_valve_near_closed",
+   "comment": "u8 flag: tumble valve near closed. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "tumble_valve_near_closed"
+  },
+  {
+   "address": "0xFFFF90E0",
+   "kind": "ram",
+   "name": "cruise_decision_coolant",
+   "comment": "f32 coolant copy of the cruise decision. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cruise_decision_coolant"
+  },
+  {
+   "address": "0xFFFF9124",
+   "kind": "ram",
+   "name": "cam_base_learn_request",
+   "comment": "1 = cam parked for the base angle learning. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_base_learn_request"
+  },
+  {
+   "address": "0xFFFF91E0",
+   "kind": "ram",
+   "name": "cam_error_part_0",
+   "comment": "f32 error part of cam valve duty, channel 0, percent. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_error_part_0"
+  },
+  {
+   "address": "0xFFFF920C",
+   "kind": "ram",
+   "name": "cam_coolant_factor_coast",
+   "comment": "f32 coolant factor of the coasting tables; 1.0. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_coolant_factor_coast"
+  },
+  {
+   "address": "0xFFFF9210",
+   "kind": "ram",
+   "name": "cam_coolant_factor",
+   "comment": "f32 coolant factor of the error tables; 1.0. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_coolant_factor"
+  },
+  {
+   "address": "0xFFFF9218",
+   "kind": "ram",
+   "name": "cam_warm_limit",
+   "comment": "f32 temperature needed for cam control, 60. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_warm_limit"
+  },
+  {
+   "address": "0xFFFF9220",
+   "kind": "ram",
+   "name": "cam_second_factor_0",
+   "comment": "f32 factor of the second part, channel 0; that part is 0. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_second_factor_0"
+  },
+  {
+   "address": "0xFFFF9228",
+   "kind": "ram",
+   "name": "cam_second_factor_1",
+   "comment": "f32 factor of the second part, channel 1; that part is 0. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_second_factor_1"
+  },
+  {
+   "address": "0xFFFF922C",
+   "kind": "ram",
+   "name": "cam_warm_enough",
+   "comment": "1 = warm enough for cam control. No counter. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_warm_enough"
+  },
+  {
+   "address": "0xFFFF9240",
+   "kind": "ram",
+   "name": "cam_target_raw",
+   "comment": "f32 cam target from the maps before its conditions, degrees. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_target_raw"
+  },
+  {
+   "address": "0xFFFF9258",
+   "kind": "ram",
+   "name": "cam_gate_9258",
+   "comment": "u8 condition byte of the cam target 0x06297E. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_gate_9258"
+  },
+  {
+   "address": "0xFFFF9280",
+   "kind": "ram",
+   "name": "cam_hold_duty_learned_0",
+   "comment": "f32 learned hold duty, channel 0, percent; back to 40 at each start-up. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "cam_hold_duty_learned_0"
+  },
+  {
+   "address": "0xFFFF9314",
+   "kind": "ram",
+   "name": "ctl7904_window_low",
+   "comment": "f32 kept rear trim minus a band by airflow; no reader. No evap pressure. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "ctl7904_window_low"
+  },
+  {
+   "address": "0xFFFF9318",
+   "kind": "ram",
+   "name": "ctl7904_window_high",
+   "comment": "f32 kept rear trim plus a band by airflow; no reader. No evap pressure. (item 413)",
+   "trace": "disassembly/analysis/names_cam_trace.txt",
+   "item": 413,
+   "cluster": "names_cam",
+   "decoded_name": "ctl7904_window_high"
   }
  ]
 }

@@ -11860,3 +11860,16 @@ Trace: `disassembly/analysis/names_idle_air_trace.txt`. Emulation: `scripts/trac
 * **Other wrong names:** `[8A74]` was "knock_flkc_state" and is the steering pump's request; `[8C9C]` was a "timing workspace" and is the step of the key-off throttle test; `[8D04]` was an "ignition counter" and holds the throttle motor driver off.
 
 Named 10 functions, 28 cells and 3 table records (cluster `names_idle_air`). No lever.
+
+---
+
+## 413. Cam valve duty = learned hold duty + error part; the hold duty starts at 40 % at every start-up — **ANSWERS plan row 223, ADDS to items 67, 127 and 140; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/names_cam_trace.txt`; listings in `avcs_target_trace.txt`. Emulation: `scripts/trace/emu_names_cam.py` (5 checks, all PASS). The code and tables run here are the same in stock, 20.19c and 20.19e.
+
+* **Duty = hold duty `[9288]` + error part `[91E0]`.** At 3000 rpm the error part is +3.3 % for a cam 3° short of target, +4.7 % at most, and −9.0 % for a cam 10° too far. Both cams and both pedal states use the same numbers.
+* **The hold duty is learned anew on every drive.** It starts at 40 %, moves only while target and cam stand still for 63 passes and the target is above 3°, and stays within 24.4 to 52.8 %. While the target moves, nothing corrects a wrong hold duty, so the cam then lags or overshoots by a steady amount.
+* **For a log of cam following** take the error f32 `0xFFFF9184` and the hold duty f32 `0xFFFF9288`. Compare cam error late in a drive, not in the first minutes. How large the error is on the car is not established; only a log shows it.
+* **Wrong old names:** `[920C]` `[9210]` `[9220]` `[9228]` were "vvt error feedback" and are coolant factors, all 1.0. `[9314]` `[9318]` were "evap pressure" and are a band around the kept rear sensor trim; no reader was found.
+
+Named 14 functions and 16 cells (cluster `names_cam`). No lever.
