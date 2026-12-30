@@ -10827,3 +10827,16 @@ Trace: `disassembly/analysis/injector_place_trace.txt`. Emulation: `scripts/trac
 * **Limits:** the timer hardware is modelled simply.
 
 Read and named 20 functions and 2 cells, and named 4 more unread (cluster `injector_place`). No lever.
+
+---
+
+## 337. The 8 ms sensor pass reads the throttle and ends with the tip-in override; a plate correction in it is switched off by a 200 °C coolant limit — **ANSWERS plan row 143; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/sensor_pass_trace.txt`. Emulation: `scripts/trace/emu_sensor_pass.py` (8 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **`0x01D31C`:** 22 calls in a fixed order. The last, `0x01DAAE`, is the only one that writes `[6254]`. Items 120 and 129 are unchanged.
+* **Never runs:** `0x01D540` would correct the closed plate position (`[20EC]`), but only with coolant at 200 °C or more. The sensor table ends at 120 °C.
+* **Throttle reading:** a finer reading is used near closed, a coarse one further open; both are matched just after key-on.
+* **Equipment bytes** `0x0C3037`..`39` (03 02 02) set one flag that no code was found to read. Their meaning is not known.
+
+Named 19 functions and 5 cells (cluster `sensor_pass`). No lever.

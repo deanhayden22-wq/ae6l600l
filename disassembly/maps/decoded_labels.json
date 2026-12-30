@@ -42867,6 +42867,246 @@
    "item": 336,
    "cluster": "injector_place",
    "decoded_name": "key_line_level"
+  },
+  {
+   "address": "0x01D31C",
+   "kind": "function",
+   "name": "sensor_pass_8ms",
+   "comment": "Every 8 ms: 22 calls for throttle sensors, learned zeros and plate position; the tip-in override step 0x01DAAE is last. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "sensor_pass_8ms"
+  },
+  {
+   "address": "0x01D26A",
+   "kind": "function",
+   "name": "sensor_pass_start",
+   "comment": "Start-up values for the blocks of 0x01D31C. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "sensor_pass_start"
+  },
+  {
+   "address": "0x01D1FC",
+   "kind": "function",
+   "name": "sensor_kept_defaults",
+   "comment": "Defaults of the kept throttle values after memory loss. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "sensor_kept_defaults"
+  },
+  {
+   "address": "0x01D1A0",
+   "kind": "function",
+   "name": "throttle_kept_damaged",
+   "comment": "r0 := 1 when any kept throttle value fails its check. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "throttle_kept_damaged"
+  },
+  {
+   "address": "0x01CA48",
+   "kind": "function",
+   "name": "sensor_kept_damaged",
+   "comment": "r0 := 1 when any of 16 kept blocks fails its check; part of the key-on check. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "sensor_kept_damaged"
+  },
+  {
+   "address": "0x01D540",
+   "kind": "function",
+   "name": "plate_heat_correction",
+   "comment": "[20EC] := learned plate correction in steps of 0.01 (limit 0.875).  Needs coolant >= 200 C, so it never moves. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "plate_heat_correction"
+  },
+  {
+   "address": "0x01D524",
+   "kind": "function",
+   "name": "plate_heat_correction_damaged",
+   "comment": "r0 := 1 when [20EC] fails its check. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "plate_heat_correction_damaged"
+  },
+  {
+   "address": "0x01D508",
+   "kind": "function",
+   "name": "plate_heat_correction_start",
+   "comment": "[20EC] := 0 when the last key-off was completed. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "plate_heat_correction_start"
+  },
+  {
+   "address": "0x01CB68",
+   "kind": "function",
+   "name": "equipment_bits_unpack",
+   "comment": "Turns ROM bytes 0x0C3037..39 into ten flag bytes [61E7]..[61F0].  Nothing reads the ten. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "equipment_bits_unpack"
+  },
+  {
+   "address": "0x01CEBE",
+   "kind": "function",
+   "name": "equipment_choice_61E6",
+   "comment": "r0 := number of the lowest set bit of [61E6].  No caller found. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "equipment_choice_61E6"
+  },
+  {
+   "address": "0x01D0B0",
+   "kind": "function",
+   "name": "manifold_pressure_peaks",
+   "comment": "Every 1 ms: highest [6214] and lowest [6218] manifold pressure. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "manifold_pressure_peaks"
+  },
+  {
+   "address": "0x01D0E0",
+   "kind": "function",
+   "name": "manifold_pressure_start",
+   "comment": "First values of the manifold pressure cells. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "manifold_pressure_start"
+  },
+  {
+   "address": "0x01D114",
+   "kind": "function",
+   "name": "manifold_pressure_stopped",
+   "comment": "With the engine stopped the averages follow the sensor directly. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "manifold_pressure_stopped"
+  },
+  {
+   "address": "0x01D700",
+   "kind": "function",
+   "name": "throttle_volts",
+   "comment": "Two throttle sensor readings in volts, [6230] and [6234]. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "throttle_volts"
+  },
+  {
+   "address": "0x01D6D0",
+   "kind": "function",
+   "name": "throttle_main_start",
+   "comment": "Main throttle reading at start; sensor match [6238] := none. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "throttle_main_start"
+  },
+  {
+   "address": "0x01D85A",
+   "kind": "function",
+   "name": "throttle_sensor_match",
+   "comment": "[6238] := lagged difference of the fine and coarse throttle readings, at most 27 counts; learned only in the first passes after key-on. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "throttle_sensor_match"
+  },
+  {
+   "address": "0x01D8F4",
+   "kind": "function",
+   "name": "throttle_main_choose",
+   "comment": "Main throttle reading: the fine one near closed, the coarse one further open. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "throttle_main_choose"
+  },
+  {
+   "address": "0x01D9F0",
+   "kind": "function",
+   "name": "throttle_reading_ranges",
+   "comment": "Range flags [624D], [624E] of the coarse reading. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "throttle_reading_ranges"
+  },
+  {
+   "address": "0x01DA36",
+   "kind": "function",
+   "name": "throttle_fine_top",
+   "comment": "[624F] := 1 above the end of the fine reading (depends on supply volts). (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "throttle_fine_top"
+  },
+  {
+   "address": "0xFFFF6214",
+   "kind": "ram",
+   "name": "manifold_pressure_highest",
+   "comment": "f32 highest reading since the last crank sample. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "manifold_pressure_highest"
+  },
+  {
+   "address": "0xFFFF6218",
+   "kind": "ram",
+   "name": "manifold_pressure_lowest",
+   "comment": "f32 lowest reading since the last crank sample. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "manifold_pressure_lowest"
+  },
+  {
+   "address": "0xFFFF6224",
+   "kind": "ram",
+   "name": "plate_heat_correction_wait",
+   "comment": "u16 passes with the conditions met; 375 needed. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "plate_heat_correction_wait"
+  },
+  {
+   "address": "0xFFFF6238",
+   "kind": "ram",
+   "name": "throttle_sensor_match_pair",
+   "comment": "u16 and complement: 0x8000 + match of the fine reading. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "throttle_sensor_match_pair"
+  },
+  {
+   "address": "0xFFFF624F",
+   "kind": "ram",
+   "name": "throttle_fine_past_end",
+   "comment": "1 = use the coarse reading. (item 337)",
+   "trace": "disassembly/analysis/sensor_pass_trace.txt",
+   "item": 337,
+   "cluster": "sensor_pass",
+   "decoded_name": "throttle_fine_past_end"
   }
  ]
 }
