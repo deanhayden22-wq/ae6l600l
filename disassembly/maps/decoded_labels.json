@@ -66617,6 +66617,226 @@
    "item": 427,
    "cluster": "undefined_numbers_throttle_idle",
    "decoded_name": "throttle_command_limited"
+  },
+  {
+   "address": "0x061626",
+   "kind": "function",
+   "name": "cam_warm_pass_count",
+   "comment": "Counts passes in [9130] once coolant has reached 50 C. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_warm_pass_count"
+  },
+  {
+   "address": "0x0616F0",
+   "kind": "function",
+   "name": "cam_enable_limits",
+   "comment": "Limit flags [9134].. for the cam control: engine speed 200 / 300 and 8500 / 8600, coolant 0 / 5 and 110 / 115. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_enable_limits"
+  },
+  {
+   "address": "0x061B3C",
+   "kind": "function",
+   "name": "cam_zero_reset",
+   "comment": "Learned cam zero angles [36D8], [36E0] = 30, learned flag [36E8] = 0. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_zero_reset"
+  },
+  {
+   "address": "0x061C20",
+   "kind": "function",
+   "name": "cam_zero_learn",
+   "comment": "Learned zero angles follow the measured angles by 0.1875 when more than 0.2 degrees off, limited to 0..50. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_zero_learn"
+  },
+  {
+   "address": "0x061DA0",
+   "kind": "function",
+   "name": "cam_zero_steady_count",
+   "comment": "Counts passes with a steady cam and unchanged loads (air conditioning, steering, neutral). (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_zero_steady_count"
+  },
+  {
+   "address": "0x061E70",
+   "kind": "function",
+   "name": "cam_zero_done_count",
+   "comment": "Counts passes with both angles within 0.5 degrees of the learned zero; then the learning is done. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_zero_done_count"
+  },
+  {
+   "address": "0x061F02",
+   "kind": "function",
+   "name": "cam_zero_flag_store",
+   "comment": "Kept flag [36E8]: 1 when learned, 0 on a cam code. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_zero_flag_store"
+  },
+  {
+   "address": "0x061F3C",
+   "kind": "function",
+   "name": "cam_zero_rpm_flag",
+   "comment": "[91C0] = 1 under 1100 rpm, 0 from 1200. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_zero_rpm_flag"
+  },
+  {
+   "address": "0x061FD4",
+   "kind": "function",
+   "name": "cam_duty_park",
+   "comment": "Both cam duties = 9.36 %. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_duty_park"
+  },
+  {
+   "address": "0x0622F0",
+   "kind": "function",
+   "name": "cam_clean_start",
+   "comment": "Starts the cleaning strokes: both duties 95 %. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_clean_start"
+  },
+  {
+   "address": "0x063150",
+   "kind": "function",
+   "name": "cam_p_term_ch0",
+   "comment": "P term [92AC] of cam 0: 0 unless error [9184] and its fast part [92BC] are both past 5 degrees; then fast part times 1.25 (positive) or 1.5 (negative) times two tables. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_p_term_ch0"
+  },
+  {
+   "address": "0x0631FC",
+   "kind": "function",
+   "name": "cam_p_term_ch1",
+   "comment": "P term [92B0] of cam 1, the same. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_p_term_ch1"
+  },
+  {
+   "address": "0x0632A8",
+   "kind": "function",
+   "name": "cam_error_split_ch0",
+   "comment": "Slow part [92C4] of the error [9184], reset to 0 when the error changes sign; fast part [92BC] is the rest. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_error_split_ch0"
+  },
+  {
+   "address": "0x063312",
+   "kind": "function",
+   "name": "cam_error_split_ch1",
+   "comment": "The same for cam 1. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_error_split_ch1"
+  },
+  {
+   "address": "0x0634F2",
+   "kind": "function",
+   "name": "cam_valve_current_error",
+   "comment": "Expected valve current minus the smoothed measured one, [92F8] and [92FC]. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_valve_current_error"
+  },
+  {
+   "address": "0x0618A8",
+   "kind": "function",
+   "name": "cam_angle_smooth",
+   "comment": "Edge angle [44D4 + 4b] plus a coolant table, limited to 0..150, then smoothed. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_angle_smooth"
+  },
+  {
+   "address": "0x061968",
+   "kind": "function",
+   "name": "cam_angle_above_zero",
+   "comment": "Cam angle above the learned zero, smoothed; its change times engine speed / 60; mean of the last two. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_angle_above_zero"
+  },
+  {
+   "address": "0xFFFF36D8",
+   "kind": "ram",
+   "name": "cam_zero_learned_ch0",
+   "comment": "f32 kept: learned zero angle of cam 0, 0 to 50. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_zero_learned_ch0"
+  },
+  {
+   "address": "0xFFFF36E0",
+   "kind": "ram",
+   "name": "cam_zero_learned_ch1",
+   "comment": "f32 kept: learned zero angle of cam 1. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_zero_learned_ch1"
+  },
+  {
+   "address": "0xFFFF91C0",
+   "kind": "ram",
+   "name": "cam_zero_rpm_low",
+   "comment": "u8 1 under 1100 rpm. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_zero_rpm_low"
+  },
+  {
+   "address": "0xFFFF92BC",
+   "kind": "ram",
+   "name": "cam_error_fast_ch0",
+   "comment": "f32 fast part of the cam error. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_error_fast_ch0"
+  },
+  {
+   "address": "0xFFFF92C4",
+   "kind": "ram",
+   "name": "cam_error_slow_ch0",
+   "comment": "f32 slow part of the cam error. (item 428)",
+   "trace": "disassembly/analysis/undefined_numbers_cams_fans_trace.txt",
+   "item": 428,
+   "cluster": "undefined_numbers_cams_fans",
+   "decoded_name": "cam_error_slow_ch0"
   }
  ]
 }

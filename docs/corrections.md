@@ -12049,3 +12049,15 @@ Trace: `disassembly/analysis/undefined_numbers_throttle_idle_trace.txt`. List: `
 * **Throttle motor control:** gains 768 and 1280, command limited to 2048 = 100 %.
 * **Left out on purpose:** the access lock code (service 27).
 * **Limits of the list:** as item 424.
+
+---
+
+## 428. A list of the 350 single numbers of cams, fans, air pump and torque request that no definition names; the tune changed none of them — **ANSWERS plan row 238; 2026-12-30; SINGLE READER; READ FROM BYTES, COMPARISONS CHECKED IN THE EMULATOR**
+
+Trace: `disassembly/analysis/undefined_numbers_cams_fans_trace.txt`. List: `docs/constants/boost-cams-pump.md`. Check: `scripts/trace/emu_constants.py`: 189 plain comparisons in this area, 155 reached and right, 0 wrong, 34 not reached.
+
+* **Cams** work from 0 to 5 °C up to 110 to 115 °C coolant, and from 200 to 300 up to 8500 to 8600 rpm.
+* **Cam control:** the direct correction is 0 within 5° of error, then 1.25 (positive) or 1.5 (negative) times two tables; learned holding duty 24.4 to 52.8 %; learned zero angle 0 to 50°.
+* **Cruise / non-cruise blend** needs 125 passes from one side to the other.
+* **Left out on purpose:** the anti-theft code.
+* **Limits of the list:** as item 424.
