@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 18:01",
+ "generated": "2026-12-30 18:03",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 400
+  "disassembly_corpus_files": 401
  },
  "taxonomy": [
   {
@@ -31456,7 +31456,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "36 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "37 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31478,7 +31478,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "18 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/cl_target_helpers_trace.txt, disassembly/analysis/cl_target_to_fuel_trace.txt ..."
+     "detail": "19 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/cl_target_helpers_trace.txt, disassembly/analysis/cl_target_to_fuel_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31962,7 +31962,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/last_tuned_code_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_0410D4_0415B8_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/last_tuned_code_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_0410D4_0415B8_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -56204,7 +56204,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "19 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/fbkc_path_trace.txt ..."
+     "detail": "20 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/fbkc_path_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -78372,7 +78372,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/timing_sum_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/timing_sum_trace.txt, disassembly/analysis/undefined_numbers_timing_knock_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -78576,7 +78576,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/timing_0410D4_0415B8_trace.txt, disassembly/maps/task_call_graph.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_0410D4_0415B8_trace.txt, disassembly/analysis/undefined_numbers_timing_knock_trace.txt, disassembly/maps/task_call_graph.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -78971,7 +78971,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/injection_timing_analysis.txt, disassembly/analysis/last_tuned_code_trace.txt, disassembly/analysis/names_knock_timing_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/injection_timing_analysis.txt, disassembly/analysis/last_tuned_code_trace.txt, disassembly/analysis/names_knock_timing_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -79523,7 +79523,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/knock_flkc_analysis.txt"
+     "detail": "2 file(s): disassembly/analysis/knock_flkc_analysis.txt, disassembly/analysis/undefined_numbers_timing_knock_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

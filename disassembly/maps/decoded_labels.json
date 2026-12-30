@@ -61632,10 +61632,10 @@
    "address": "0xFFFF8290",
    "kind": "ram",
    "name": "flkc_last_step",
-   "comment": "f32 last learned step, goes to 0x045BFE. No base address. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
+   "comment": "f32 size of the last fine correction step; its only reader multiplies it by 0. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
    "decoded_name": "flkc_last_step"
   },
   {
@@ -66177,6 +66177,166 @@
    "item": 425,
    "cluster": "undefined_numbers_open_loop",
    "decoded_name": "exhaust_temp_no_ol_wait"
+  },
+  {
+   "address": "0x0418AC",
+   "kind": "function",
+   "name": "enrich_timing_factor_8008",
+   "comment": "[8008] = record 0x0AE164 of the enrichment, let down 0.003 per pass; the record is 1 everywhere. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "enrich_timing_factor_8008"
+  },
+  {
+   "address": "0x0434F2",
+   "kind": "function",
+   "name": "low_pulse_timing_80E8",
+   "comment": "[80E8] = 0: loads and steps are 0, so this timing term is dead. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "low_pulse_timing_80E8"
+  },
+  {
+   "address": "0x045F68",
+   "kind": "function",
+   "name": "iam_or_fine_after_step",
+   "comment": "After an IAM step: stay in IAM learning while the step is over 0.0625 and [8276] is under 2, else fine learning. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "iam_or_fine_after_step"
+  },
+  {
+   "address": "0x042A32",
+   "kind": "function",
+   "name": "overrun_timing_term_8084",
+   "comment": "[8084] = 0 when [7EEB] is set, else let down by 10 to 0. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "overrun_timing_term_8084"
+  },
+  {
+   "address": "0xFFFF8010",
+   "kind": "ram",
+   "name": "enrichment_for_timing",
+   "comment": "f32 [7BE4] + [798C], not under 0. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "enrichment_for_timing"
+  },
+  {
+   "address": "0xFFFF8276",
+   "kind": "ram",
+   "name": "iam_steps_at_end",
+   "comment": "u8 count of IAM steps that ended within 0.0625 of 0 or 1; at 2 fine learning takes over. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "iam_steps_at_end"
+  },
+  {
+   "address": "0x0D2F64",
+   "kind": "rom",
+   "name": "flkc_step_strong_knock",
+   "comment": "f32 2.8 degrees, for the second knock level, which cannot be reached. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "flkc_step_strong_knock"
+  },
+  {
+   "address": "0x0D2F5C",
+   "kind": "rom",
+   "name": "flkc_last_step_down_a",
+   "comment": "f32 1.4 stored to [8290], no effect. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "flkc_last_step_down_a"
+  },
+  {
+   "address": "0x0D2F60",
+   "kind": "rom",
+   "name": "flkc_last_step_down_b",
+   "comment": "f32 1.4 stored to [8290], no effect. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "flkc_last_step_down_b"
+  },
+  {
+   "address": "0x0D2F54",
+   "kind": "rom",
+   "name": "flkc_last_step_up_a",
+   "comment": "f32 0.35 stored to [8290], no effect. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "flkc_last_step_up_a"
+  },
+  {
+   "address": "0x0D2F58",
+   "kind": "rom",
+   "name": "flkc_last_step_up_b",
+   "comment": "f32 0.35 stored to [8290], no effect. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "flkc_last_step_up_b"
+  },
+  {
+   "address": "0x0D2F68",
+   "kind": "rom",
+   "name": "flkc_last_step_strong",
+   "comment": "f32 2.8 stored to [8290], no effect. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "flkc_last_step_strong"
+  },
+  {
+   "address": "0x0D2F40",
+   "kind": "rom",
+   "name": "flkc_advance_branch_limit",
+   "comment": "f32 100, picks one of two branches with the same step. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "flkc_advance_branch_limit"
+  },
+  {
+   "address": "0x0D2E08",
+   "kind": "rom",
+   "name": "fbkc_coolant_from",
+   "comment": "f32 60, knock correction works from this coolant temperature. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "fbkc_coolant_from"
+  },
+  {
+   "address": "0x0D2EE8",
+   "kind": "rom",
+   "name": "iam_step_to_fine",
+   "comment": "f32 0.0625, IAM learning ends when its step is this small. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "iam_step_to_fine"
+  },
+  {
+   "address": "0x0AE2CC",
+   "kind": "rom",
+   "name": "flkc_cell_to_iam_weight",
+   "comment": "Record, 35 cells, all 0: share of a fine correction step passed on to IAM. (item 426)",
+   "trace": "disassembly/analysis/undefined_numbers_timing_knock_trace.txt",
+   "item": 426,
+   "cluster": "undefined_numbers_timing_knock",
+   "decoded_name": "flkc_cell_to_iam_weight"
   }
  ]
 }

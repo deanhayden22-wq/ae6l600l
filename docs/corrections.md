@@ -12026,3 +12026,14 @@ Trace: `disassembly/analysis/undefined_numbers_open_loop_trace.txt`. List: `docs
 * **Boost-limit cut** lets go 168 mmHg (3.2 psi) under its limit. See item 418 first: the cut cannot act in 20.19c/e.
 * **Not in use, all zero:** `0x0CC2F4`..`0x0CC348` and `0x0CC350`..`0x0CC3A0`.
 * **Limits of the list:** as item 424.
+
+---
+
+## 426. A list of the 289 single numbers of timing and knock that no definition names; the leftover stock steps beside "Fine Correction" do nothing — **ANSWERS plan row 236, CLOSES the open point on `[8290]` in `docs/knock.md`; 2026-12-30; SINGLE READER; READ FROM BYTES, COMPARISONS CHECKED IN THE EMULATOR**
+
+Trace: `disassembly/analysis/undefined_numbers_timing_knock_trace.txt`. List: `docs/constants/timing-and-knock.md`. Check: `scripts/trace/emu_constants.py`: 178 plain comparisons in this area, 121 reached and right, 0 wrong, 2 right at first and then the next one of a list, 57 not reached.
+
+* **The tune changed one of them:** `0x0D29C4`, 0 to 438 (item 111).
+* **Fine correction steps:** the tune set +0.25 and -1.01. Five numbers beside them still hold the stock 0.35 / 1.4 / 2.8. They only go to `[8290]`, whose one reader multiplies it by record `0x0AE2CC`, all zero. **No need to change them.**
+* **Outside the definition file:** knock correction works from 60 °C coolant; -5° is used with a knock sensor fault; IAM learning ends when its step is 0.0625 or less.
+* **Limits of the list:** as item 424.

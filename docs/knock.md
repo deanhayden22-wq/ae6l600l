@@ -70,8 +70,9 @@ Rev 20.19c.
 The earlier version called `0xD2F48` the retard step per knock event; the
 retard step is `0xD2F50`. It called `0xD2F40` a gate on retard and
 `0xD2F54`/`0xD2F58` recovery rates; neither holds as written. What reads
-`[0xFFFF8290]` was **not checked**, so no replacement meaning is given for
-`0xD2F54`/`0xD2F58`. `0xFFFF8258` carried three conflicting labels in
+`[0xFFFF8290]` is settled (2026-12-30, corrections item 426): only `0x045BFE`
+reads it and multiplies it by record `0x0AE2CC`, which is all zero. So
+`0xD2F54`/`0xD2F58` (0.35), `0xD2F5C`/`0xD2F60` (1.4) and `0xD2F68` (2.8) have no effect. `0xFFFF8258` carried three conflicting labels in
 `ImportAE5L600L.java` (`flkc_fg_limit_FR15`, `flkc_retard`,
 `knock_metric_accum`). **Settled 2026-11-27 (corrections item 114, `fn_0448F4_trace.txt`):**
 `0x045970` overwrites it every call with (1−w)·"KC Advance Max (Cruise)" + w·"KC Advance Max

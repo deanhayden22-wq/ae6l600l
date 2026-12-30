@@ -523,6 +523,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00040516L, "task34_timing_throttle");
         n += drop(0x00040520L, "task34_throttle_calc_sub");
         n += drop(0x000415B8L, "task36_timing_percond");
+        n += drop(0x000418ACL, "task35_timing_corr");
         n += drop(0x000419BAL, "task37_timing_multiaxis");
         n += drop(0x00041A02L, "task37_stage1");
         n += drop(0x00041A48L, "task37_stage2");
@@ -815,6 +816,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000AE170L, "desc_task37_stage3_mode2_ZERO");
         n += drop(0x000AE17CL, "desc_1D_RPM_f32_6");
         n += drop(0x000AE17CL, "desc_task37_stage3_mode1_ZERO");
+        n += drop(0x000AE2CCL, "desc_1D_Boost_f32_35");
         n += drop(0x000AEFE4L, "desc_boost_base_wg_duty");
         n += drop(0x000AEFF0L, "desc_boost_rpm_scale");
         n += drop(0x000AEFFCL, "desc_boost_error_corr");
@@ -874,6 +876,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000D2B1CL, "TimingBlend_RatioCeiling");
         n += drop(0x000D2CF4L, "cal_TimingCompB_IAT_IAM_Activation");
         n += drop(0x000D2CF4L, "cal_flkc_activation");
+        n += drop(0x000D2F40L, "FLKC_FG_LIMIT_100");
         n += drop(0x000D2F44L, "FineCorr_AdvanceLimit");
         n += drop(0x000D2F44L, "tbl_d2f44_8p0");
         n += drop(0x000D2F48L, "FineCorr_AdvanceValue");
@@ -882,6 +885,12 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000D2F4CL, "tbl_d2f4c_n15");
         n += drop(0x000D2F50L, "FLKC_RETARD_STEP");
         n += drop(0x000D2F50L, "FineCorr_RetardValue");
+        n += drop(0x000D2F54L, "tbl_d2f54_0p35");
+        n += drop(0x000D2F58L, "tbl_d2f58_0p35");
+        n += drop(0x000D2F5CL, "tbl_d2f5c_1p40");
+        n += drop(0x000D2F60L, "tbl_d2f60_1p40");
+        n += drop(0x000D2F64L, "FLKC_RETARD_BANK1");
+        n += drop(0x000D2F68L, "tbl_d2f68_2p80");
         n += drop(0x000D8AD8L, "cal_baro_scale");
         n += drop(0xFFFF0000L, "SH7058_STBCR");
         n += drop(0xFFFF0004L, "SH7058_STBCR2");
@@ -1814,7 +1823,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 1750 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 1759 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
