@@ -19643,12 +19643,12 @@
   {
    "address": "0xFFFF8320",
    "kind": "ram",
-   "name": "r04907C_pass_counter_8320",
-   "comment": "With gate 0xFF, 0x04907C adds 1 per call and makes its five calls when the low nibble is 0.",
-   "trace": "disassembly/analysis/revlim_freeze_gate_trace.txt",
-   "item": 111,
-   "cluster": "revlim_freeze_gate",
-   "decoded_name": "r04907C_pass_counter_8320"
+   "name": "task_8ms_pass_counter",
+   "comment": "Counts passes of 0x04907C; low 4 bits 0: the 128 ms monitors; +1, low 5 bits 0: the 256 ms ones. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_8ms_pass_counter"
   },
   {
    "address": "0xFFFF842C",
@@ -33077,6 +33077,146 @@
    "item": 294,
    "cluster": "misfire_table_load",
    "decoded_name": "misfire_chip_image"
+  },
+  {
+   "address": "0x048DB8",
+   "kind": "function",
+   "name": "task_1ms_list",
+   "comment": "Runs every 1 ms (task 7): 13 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_1ms_list"
+  },
+  {
+   "address": "0x048E16",
+   "kind": "function",
+   "name": "task_4ms_list",
+   "comment": "Runs every 4 ms (task 8): 35 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_4ms_list"
+  },
+  {
+   "address": "0x04907C",
+   "kind": "function",
+   "name": "task_8ms_list",
+   "comment": "Runs every 8 ms (task 9): 278 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_8ms_list"
+  },
+  {
+   "address": "0x049A7A",
+   "kind": "function",
+   "name": "task_8ms_list_second",
+   "comment": "Runs every 8 ms (task 12, event 5): 7 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_8ms_list_second"
+  },
+  {
+   "address": "0x049BA4",
+   "kind": "function",
+   "name": "task_16ms_list",
+   "comment": "Runs every 16 ms (event 6): 51 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_16ms_list"
+  },
+  {
+   "address": "0x049CF0",
+   "kind": "function",
+   "name": "task_32ms_list",
+   "comment": "Runs every 32 ms (event 7): 92 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_32ms_list"
+  },
+  {
+   "address": "0x04A03E",
+   "kind": "function",
+   "name": "task_64ms_list",
+   "comment": "Runs every 64 ms (event 8): 79 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_64ms_list"
+  },
+  {
+   "address": "0x04A420",
+   "kind": "function",
+   "name": "task_128ms_list",
+   "comment": "Runs every 128 ms (event 9): 31 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_128ms_list"
+  },
+  {
+   "address": "0x04A674",
+   "kind": "function",
+   "name": "task_256ms_list",
+   "comment": "Runs every 256 ms (event 10): 11 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_256ms_list"
+  },
+  {
+   "address": "0x04A6C6",
+   "kind": "function",
+   "name": "task_512ms_list",
+   "comment": "Runs every 512 ms (event 11): 6 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_512ms_list"
+  },
+  {
+   "address": "0x04A6FA",
+   "kind": "function",
+   "name": "task_1024ms_list",
+   "comment": "Runs every 1,024 ms (event 12): 36 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_1024ms_list"
+  },
+  {
+   "address": "0x04A94C",
+   "kind": "function",
+   "name": "task_crank_30deg_list",
+   "comment": "Runs every crank position (task 5): 24 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_crank_30deg_list"
+  },
+  {
+   "address": "0x04AA58",
+   "kind": "function",
+   "name": "task_crank_180deg_list",
+   "comment": "Runs every crank steps 0, 6, 12, 18 of 24, so four times per 720 degrees (task 6): 98 calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_crank_180deg_list"
+  },
+  {
+   "address": "0xFFFF8322",
+   "kind": "ram",
+   "name": "task_crank_180deg_divider",
+   "comment": "Counts 3..0 in 0x04AA58; 0: 0x03A8C8 and 0x0903EA run. (item 295)",
+   "trace": "disassembly/analysis/task_lists_trace.txt",
+   "item": 295,
+   "cluster": "task_lists",
+   "decoded_name": "task_crank_180deg_divider"
   }
  ]
 }

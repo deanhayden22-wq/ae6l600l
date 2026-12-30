@@ -429,6 +429,19 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00048732L, "isr22_injection_pw_apply");
         n += drop(0x00048732L, "isr_rcan1");
         n += drop(0x00048732L, "ol_fuel_correction_calc");
+        n += drop(0x00048DB8L, "ol_gated_injection_dispatch");
+        n += drop(0x00048E16L, "ol_gated_atu_dispatch");
+        n += drop(0x0004907CL, "fuel_dispatch_tableA_runner");
+        n += drop(0x00049A7AL, "stubpool_target_27");
+        n += drop(0x00049BA4L, "stubpool_target_30");
+        n += drop(0x00049CF0L, "fuel_dispatch_tableB_runner");
+        n += drop(0x0004A03EL, "stubpool_target_37");
+        n += drop(0x0004A420L, "stubpool_target_41");
+        n += drop(0x0004A674L, "stubpool_target_42");
+        n += drop(0x0004A6C6L, "stubpool_target_43");
+        n += drop(0x0004A6FAL, "stubpool_target_44");
+        n += drop(0x0004A94CL, "sched_periodic_dispatch");
+        n += drop(0x0004AA58L, "stubpool_target_16");
         n += drop(0x0004AED4L, "ol_ignition_timing_A");
         n += drop(0x0004AF12L, "ol_ignition_timing_B");
         n += drop(0x0004AFC4L, "ol_sensor_processing");
@@ -748,6 +761,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF829EL, "flkc_fg_enable");
         n += drop(0xFFFF82ABL, "knock_cyl_track_state");
         n += drop(0xFFFF82B4L, "alt_fuel_cut_gate");
+        n += drop(0xFFFF8320L, "r04907C_pass_counter_8320");
         n += drop(0xFFFF8434L, "gbr_eng_8434");
         n += drop(0xFFFF85D4L, "gbr_eng_85D4");
         n += drop(0xFFFF85D7L, "fuel_system_state");
@@ -831,7 +845,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 767 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 781 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

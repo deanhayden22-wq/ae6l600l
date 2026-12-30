@@ -10245,3 +10245,19 @@ Named 16 functions and 3 cells (cluster `permanent_codes`). Nothing here needs a
 Named 12 functions and 2 cells (cluster `misfire_table_load`; `0x02C226` keeps its older name). Nothing here needs a log. No lever.
 
 ---
+
+## 295. Every periodic call of the ECU in one table: 761 calls in 13 lists, with rate and order — **ANSWERS plan row 100; RETIRES the names "fuel_dispatch_table..." and "ol_gated_..." of the task lists; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/task_lists_trace.txt` (the table), `disassembly/maps/task_calls.json` (the same for scripts), `scripts/trace/emu_task_lists.py` (5 checks PASS). Same in
+stock, 20.19c and 20.19e.
+
+* **Periods:** 1, 4, 8, 16, 32, 64, 128, 256, 512 and 1,024 ms, and two crank lists. 278 of the calls are in the 8 ms list `0x04907C`.
+* **Exceptions to "rate of the list":** in `0x04907C` twelve monitors run every 128 ms and two every 256 ms. In `0x04AA58` `0x06F0B8` runs on two of four crank steps, and
+  `0x03A8C8` / `0x0903EA` on every 4th call.
+* **The only condition is `[8EDC]`** (woken by the timer, item 266). Then the normal lists do not run at all; the short lists share only
+  the interrupt mask pair, `0x03E6E0`, `0x05AB44`, `0x05C788` and `0x072F54` with them.
+* **No older label that states a rate contradicts the table.** Look rates up in it from now on, instead of counting them again.
+
+Named 13 functions and 2 cells (cluster `task_lists`). Nothing here needs a log. No lever.
+
+---

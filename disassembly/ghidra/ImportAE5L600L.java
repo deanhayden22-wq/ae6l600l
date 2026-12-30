@@ -73,12 +73,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Default exception handler - infinite loop (bra self)");
 
         // Scheduler / Task table
-        count += labelComment(0x0004A94C, "sched_periodic_dispatch",
-            "[TRACED] NOT AN ISR (item 84): absent from the 0x0-0x400 vector table, and its body is a straight-line run of 23 jsr plus one tail jmp gated on byte[0xFFFF8EDC]. "
-            +             "COUNT CORRECTED 2026-08-19 (item 84): 23 jsr @r2 + one tail jmp @r2 = 24 tasks, "
-            + "NOT 59, and there is no task_table. Straight-line body, gated on "
-            + "byte[0xFFFF8EDC] != 0 at 0x04A954, rts at 0x04A9F0. Task 1 = 0x043750 "
-            + "(knock_wrapper), task 9 = 0x033304, tail jmp -> 0x00022F8A.");
 
         // -- item 87: unnamed-table slice 2 (coolant axis) -----------------------
         count += labelComment(0x0002F03C, "fn_2F03C_coolant_fraction_select",
@@ -2015,11 +2009,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00E620, "stubpool_slot_13", "[TRACED] Literal pool slot 13 at 0x0E620 holds 0x009A14. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
         count += labelComment(0x00E624, "stubpool_slot_14", "[TRACED] Literal pool slot 14 at 0x0E624 holds 0x008528. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
         count += labelComment(0x00E62C, "stubpool_slot_16", "[TRACED] Literal pool slot 16 at 0x0E62C holds 0x04AA58. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
-        count += labelComment(0x04AA58, "stubpool_target_16",
-            "[TRACED] Slot 16 of the LITERAL POOL at 0x00E5EC (0x0E62C), called from a 0x00E4xx task stub. "
-            + "RENAMED from \"isr_handler_16\", which was positional over a structure misread as an "
-            + "ISR dispatch table -- it is a literal pool (item 84), and this address is NOT in "
-            + "the 0x0-0x400 vector table. corrections.md item 91.");
         count += labelComment(0x00E630, "stubpool_slot_17", "[TRACED] Literal pool slot 17 at 0x0E630 holds 0x009A34. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
         count += labelComment(0x00E634, "stubpool_slot_18", "[TRACED] Literal pool slot 18 at 0x0E634 holds 0x0085AC. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
         count += labelComment(0x00E638, "stubpool_slot_19", "[TRACED] Literal pool slot 19 at 0x0E638 holds 0x00D3DC. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
@@ -2036,11 +2025,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00E650, "stubpool_slot_25", "[TRACED] Literal pool slot 25 at 0x0E650 holds 0x010124. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
         count += labelComment(0x00E654, "stubpool_slot_26", "[TRACED] Literal pool slot 26 at 0x0E654 holds 0x047B66. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
         count += labelComment(0x00E658, "stubpool_slot_27", "[TRACED] Literal pool slot 27 at 0x0E658 holds 0x049A7A. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
-        count += labelComment(0x049A7A, "stubpool_target_27",
-            "[DECODED] Slot 27 of the LITERAL POOL at 0x00E5EC (0x0E658), called from a 0x00E4xx task stub. "
-            + "RENAMED from \"isr_handler_27\", which was positional over a structure misread as an "
-            + "ISR dispatch table -- it is a literal pool (item 84), and this address is NOT in "
-            + "the 0x0-0x400 vector table. corrections.md item 91.");
         count += labelComment(0x00E65C, "stubpool_slot_28", "[TRACED] Literal pool slot 28 at 0x0E65C holds 0x00C36C. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
         count += labelComment(0x00C36C, "stubpool_target_28",
             "[DECODED] Slot 28 of the LITERAL POOL at 0x00E5EC (0x0E65C), called from a 0x00E4xx task stub. "
@@ -2054,11 +2038,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "ISR dispatch table -- it is a literal pool (item 84), and this address is NOT in "
             + "the 0x0-0x400 vector table. corrections.md item 91.");
         count += labelComment(0x00E664, "stubpool_slot_30", "[TRACED] Literal pool slot 30 at 0x0E664 holds 0x049BA4. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
-        count += labelComment(0x049BA4, "stubpool_target_30",
-            "[TRACED] Slot 30 of the LITERAL POOL at 0x00E5EC (0x0E664), called from a 0x00E4xx task stub. "
-            + "RENAMED from \"isr_handler_30\", which was positional over a structure misread as an "
-            + "ISR dispatch table -- it is a literal pool (item 84), and this address is NOT in "
-            + "the 0x0-0x400 vector table. corrections.md item 91.");
         count += labelComment(0x00E668, "stubpool_slot_31", "[TRACED] Literal pool slot 31 at 0x0E668 holds 0x00C370. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
         count += labelComment(0x00C370, "stubpool_target_31",
             "[DECODED] Slot 31 of the LITERAL POOL at 0x00E5EC (0x0E668), called from a 0x00E4xx task stub. "
@@ -2086,11 +2065,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "ISR dispatch table -- it is a literal pool (item 84), and this address is NOT in "
             + "the 0x0-0x400 vector table. corrections.md item 91.");
         count += labelComment(0x00E680, "stubpool_slot_37", "[TRACED] Literal pool slot 37 at 0x0E680 holds 0x04A03E. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
-        count += labelComment(0x04A03E, "stubpool_target_37",
-            "[TRACED] Slot 37 of the LITERAL POOL at 0x00E5EC (0x0E680), called from a 0x00E4xx task stub. "
-            + "RENAMED from \"isr_handler_37\", which was positional over a structure misread as an "
-            + "ISR dispatch table -- it is a literal pool (item 84), and this address is NOT in "
-            + "the 0x0-0x400 vector table. corrections.md item 91.");
         count += labelComment(0x00E684, "stubpool_slot_38", "[UNVERIFIED] Literal pool slot 38 at 0x0E684 holds 0x00658C. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
         count += labelComment(0x00E688, "stubpool_slot_39", "[UNVERIFIED] Literal pool slot 39 at 0x0E688 holds 0x005980. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
         count += labelComment(0x005980, "stubpool_target_39",
@@ -2105,29 +2079,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "ISR dispatch table -- it is a literal pool (item 84), and this address is NOT in "
             + "the 0x0-0x400 vector table. corrections.md item 91.");
         count += labelComment(0x00E690, "stubpool_slot_41", "[UNVERIFIED] Literal pool slot 41 at 0x0E690 holds 0x04A420. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
-        count += labelComment(0x04A420, "stubpool_target_41",
-            "[TRACED] Slot 41 of the LITERAL POOL at 0x00E5EC (0x0E690), called from a 0x00E4xx task stub. "
-            + "RENAMED from \"isr_handler_41\", which was positional over a structure misread as an "
-            + "ISR dispatch table -- it is a literal pool (item 84), and this address is NOT in "
-            + "the 0x0-0x400 vector table. corrections.md item 91.");
         count += labelComment(0x00E694, "stubpool_slot_42", "[UNVERIFIED] Literal pool slot 42 at 0x0E694 holds 0x04A674. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
-        count += labelComment(0x04A674, "stubpool_target_42",
-            "[TRACED] Slot 42 of the LITERAL POOL at 0x00E5EC (0x0E694), called from a 0x00E4xx task stub. "
-            + "RENAMED from \"isr_handler_42\", which was positional over a structure misread as an "
-            + "ISR dispatch table -- it is a literal pool (item 84), and this address is NOT in "
-            + "the 0x0-0x400 vector table. corrections.md item 91.");
         count += labelComment(0x00E698, "stubpool_slot_43", "[UNVERIFIED] Literal pool slot 43 at 0x0E698 holds 0x04A6C6. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
-        count += labelComment(0x04A6C6, "stubpool_target_43",
-            "[TRACED] Slot 43 of the LITERAL POOL at 0x00E5EC (0x0E698), called from a 0x00E4xx task stub. "
-            + "RENAMED from \"isr_handler_43\", which was positional over a structure misread as an "
-            + "ISR dispatch table -- it is a literal pool (item 84), and this address is NOT in "
-            + "the 0x0-0x400 vector table. corrections.md item 91.");
         count += labelComment(0x00E69C, "stubpool_slot_44", "[UNVERIFIED] Literal pool slot 44 at 0x0E69C holds 0x04A6FA. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
-        count += labelComment(0x04A6FA, "stubpool_target_44",
-            "[TRACED] Slot 44 of the LITERAL POOL at 0x00E5EC (0x0E69C), called from a 0x00E4xx task stub. "
-            + "RENAMED from \"isr_handler_44\", which was positional over a structure misread as an "
-            + "ISR dispatch table -- it is a literal pool (item 84), and this address is NOT in "
-            + "the 0x0-0x400 vector table. corrections.md item 91.");
         count += labelComment(0x00E6A0, "stubpool_slot_45", "[UNVERIFIED] Literal pool slot 45 at 0x0E6A0 holds 0x00D8D0. NOT a dispatch table (item 84) -- 0x00E5EC-0x00E6C0 is the shared literal pool of the 0x00E4xx task stubs. Renamed from dtbl_isr_*, which asserted a table that does not exist.");
         count += labelComment(0x00D8D0, "stubpool_target_45",
             "[TRACED] Slot 45 of the LITERAL POOL at 0x00E5EC (0x0E6A0), called from a 0x00E4xx task stub. "
@@ -2336,31 +2290,9 @@ public class ImportAE5L600L extends GhidraScript {
 
 
         // -- Sub-task pool: OL-gated dispatchers (all check FFFF8EDC) --
-        count += labelComment(0x00049CF0L, "fuel_dispatch_tableB_runner",
-            "[TRACED] fuel_dispatch_table_B RUNNER. Checks ol_dispatch_gate (FFFF8EDC): "
-            + "if 0x00 = OL active: dispatches all 18 table-B functions (including 7-phase OL pipeline). "
-            + "if 0xFF = special mode: JMP to 0x5AB44 (cl_monitor_state_machine) with R4=1. "
-            + "if other non-zero: JMP to 0x5AB44 (cl_monitor_state_machine) with R4=0. "
-            + "Called via secondary dispatch: Task2/3 -> F97C -> E54E -> 5798 -> 049CF0. "
-            + "Also labeled isr_handler_33 (that label is also valid).");
 
-        count += labelComment(0x00004907CL, "fuel_dispatch_tableA_runner",
-            "[TRACED] fuel_dispatch_table_A RUNNER. Called directly from Task 9 (rtos_task9_fuel_clol). "
-            + "Checks ol_dispatch_gate (FFFF8EDC): same gate logic as 0x049CF0. "
-            + "If OL active: calls 0x43750 and 0x22DB0 sub-dispatch chains. "
-            + "Also labeled isr_handler_5 (that label is also valid).");
 
-        count += labelComment(0x000048DB8L, "ol_gated_injection_dispatch",
-            "[TRACED] OL-gated injection timing dispatch. Called from Task 7 (rtos_task7_signal_timing). "
-            + "Checks ol_dispatch_gate (FFFF8EDC): same gate logic as 0x049CF0. "
-            + "If OL active: calls 0x58902 (injection timing sub-dispatch). "
-            + "Also labeled isr_handler (entry in sub-table 0x11C08 area).");
 
-        count += labelComment(0x000048E16L, "ol_gated_atu_dispatch",
-            "[TRACED] OL-gated ATU channel dispatch. Called from Task 8 (rtos_task8_atu_hw). "
-            + "Checks ol_dispatch_gate (FFFF8EDC): same gate logic as 0x049CF0. "
-            + "If OL active: dispatches ATU channels for OL injection mode. "
-            + "Also labeled isr_handler (entry in sub-table area).");
 
         // -- Secondary sub-task wrappers (pool table 0xE5EC entries 32-33) --
         count += labelComment(0x0000E54EL, "subtask_wrap_fuel_tableB",
@@ -6826,7 +6758,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] EEPROM validation: reads 5 slots (FFFF2520-253C) via desc_read_int_safe. "
             + "Returns 0=valid, 1=corrupt.");
         count += labelComment(0x000712CCL, "eeprom_cycle_trigger",
-            "[UNVERIFIED] EEPROM cycle trigger: calls eeprom_read_check + eeprom_state_machine.");
+            "[TRACED] EEPROM cycle trigger: calls eeprom_read_check + eeprom_state_machine.");
         count += labelComment(0x000717B2L, "eeprom_maturation_check",
             "[DECODED] EEPROM maturation counter: increments FFFF979D if state matches expected, "
             + "else resets to 0xFF.");
@@ -7027,6 +6959,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += decodedLabels8();
         count += decodedLabels9();
         count += decodedLabels10();
+        count += decodedLabels11();
         // <<< END decoded labels <<<
         printf("ImportAE5L600L: Applied %d labels/comments.\n", count);
         printf("Done! ROM is labeled for AE5L600L analysis.\n");
@@ -12046,6 +11979,46 @@ public class ImportAE5L600L extends GhidraScript {
             + "7,096 kept bytes (7,102 if external words 0x033..0x035 all differ); with gate bytes [A59C] "
             + "[8E30] [61E0] = 1 (the 0x4055 path) 262 skipped; 315 depend on old content; only READ commands "
             + "to the external memory. Trace: flags_415C_36BE_trace.txt (corrections item 120).");
+        count += labelComment(0x00048DB8L, "task_1ms_list",
+            "[TRACED] Runs every 1 ms (task 7): 13 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x00048E16L, "task_4ms_list",
+            "[TRACED] Runs every 4 ms (task 8): 35 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x0004907CL, "task_8ms_list",
+            "[TRACED] Runs every 8 ms (task 9): 278 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x00049A7AL, "task_8ms_list_second",
+            "[DECODED] Runs every 8 ms (task 12, event 5): 7 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x00049BA4L, "task_16ms_list",
+            "[TRACED] Runs every 16 ms (event 6): 51 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x00049CF0L, "task_32ms_list",
+            "[TRACED] Runs every 32 ms (event 7): 92 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x0004A03EL, "task_64ms_list",
+            "[TRACED] Runs every 64 ms (event 8): 79 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x0004A420L, "task_128ms_list",
+            "[TRACED] Runs every 128 ms (event 9): 31 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x0004A674L, "task_256ms_list",
+            "[TRACED] Runs every 256 ms (event 10): 11 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x0004A6C6L, "task_512ms_list",
+            "[TRACED] Runs every 512 ms (event 11): 6 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x0004A6FAL, "task_1024ms_list",
+            "[TRACED] Runs every 1,024 ms (event 12): 36 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x0004A94CL, "task_crank_30deg_list",
+            "[TRACED] Runs every crank position (task 5): 24 calls in fixed order while [8EDC] = 0. List in "
+            + "task_lists_trace.txt. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0x0004AA58L, "task_crank_180deg_list",
+            "[TRACED] Runs every crank steps 0, 6, 12, 18 of 24, so four times per 720 degrees (task 6): 98 "
+            + "calls in fixed order while [8EDC] = 0. List in task_lists_trace.txt. (item 295) Trace: "
+            + "task_lists_trace.txt (corrections item 295).");
         count += labelComment(0x0004AED4L, "event25_misfire_mon_ch0_body",
             "[DECODED] Returns at once when byte [8EDC] != 0; else calls 0x0758DE and, if byte [98F6] == 1, "
             + "0x07D526, 0x0232A2, 0x03757A and tail-jumps to 0x03A226. Held as the handler of event id 25 "
@@ -12589,6 +12562,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00058944L, "front_afr_lag_share",
             "[DECODED] [40E4] := table 0x0AF4C4 by airflow and load: 0.9, down to 0.05 at low airflow and "
             + "high load. (item 239) Trace: front_afr_path_trace.txt (corrections item 239).");
+        return count;
+    }
+
+    private int decodedLabels5() {
+        int count = 0;
         count += labelComment(0x00058992L, "adc_reference_read",
             "[DECODED] [8DE8] := A/D word 0xFFFF402A in volts. (item 251) Trace: adc_self_test_trace.txt "
             + "(corrections item 251).");
@@ -12628,11 +12606,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000594F8L, "latch_8E38_from_4144",
             "[DECODED] [8E38]:=f32[4144]; [8E61]:=([65F6]==1); u16 [8E3C]:=0xFFFF. Trace: "
             + "special_exit_gate_trace.txt (corrections item 111).");
-        return count;
-    }
-
-    private int decodedLabels5() {
-        int count = 0;
         count += labelComment(0x0005951CL, "request_chain_dispatcher",
             "[DECODED] [8E5B]:=[65C2]; calls 0x05979C..0x059DB4 incl. 0x059862, 0x059AE2, 0x059C3A; "
             + "[8E5C]:=[8E5B]. Trace: special_exit_gate_trace.txt (corrections item 111).");
@@ -13645,6 +13618,11 @@ public class ImportAE5L600L extends GhidraScript {
             + "lag(0x0BEA40, k=[0D9EE0]/[0D9EE4]=1.0, snap eps 0.002746582); [9238]/[923C] = lag of those with "
             + "k=[0D9EE8]=0.96875. With k=1.0 the first lag is an identity. Trace: avcs_target_trace.txt "
             + "(corrections item 125).");
+        return count;
+    }
+
+    private int decodedLabels6() {
+        int count = 0;
         count += labelComment(0x00062C42L, "cam_target_from_maps",
             "[DECODED] raw = max((1-w)*rec 0x0AF8D8(load [63F8], rpm [6624]) + w*rec 0x0AF8F4(same) + rec "
             + "0x0AF910*tbl 0x0AF750([6350]), 0), w=[90A8]; target = raw*tbl 0x0AF764([912C]) + [0D9F08] stored "
@@ -13689,11 +13667,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00067B32L, "jmp_to_06B1D8",
             "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x06B1D8. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels6() {
-        int count = 0;
         count += labelComment(0x00067B38L, "front_o2_conditions_pack",
             "[DECODED] Collects warm / rpm / delay flags and calls 0x067D18. (item 286) Trace: "
             + "small_flags_trace.txt (corrections item 286).");
@@ -14681,6 +14654,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Shape class 36: f32[B] = f32[A] (a 32-bit copy through fr8; fr8 is left holding the "
             + "value). Member parameters: A=0xffff42fc B=0xffffa584. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_b_trace.txt (corrections item 108).");
+        return count;
+    }
+
+    private int decodedLabels7() {
+        int count = 0;
         count += labelComment(0x00086096L, "set4_A589_0",
             "[TRACED] Shape class 35: u8[A] = u8[A+D1] = u8[A+D2] = u8[A+D3] = V; r0 = V. V = 0 except "
             + "0x026634 (V = 1). Member parameters: V=0 A=0xffffa589 D1=+1 D2=+3 D3=+4. Shape-matched and "
@@ -14727,11 +14705,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00088270L, "call_08827A_then_088350",
             "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x08827A B=0x088350. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        return count;
-    }
-
-    private int decodedLabels7() {
-        int count = 0;
         count += labelComment(0x0008827AL, "sai_pressure_sensor_low_p2432",
             "[DECODED] Sets code index 112 (P2432) while 0x005736 = 2; off in the tune. (item 278) Trace: "
             + "fault_fallbacks_in_tune_trace.txt (corrections item 278).");
@@ -15755,6 +15728,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF313CL, "misfire_save_failed",
             "[TRACED] kept byte: 1 = the last key-off save did not finish. (item 267) Trace: "
             + "misfire_table_save_trace.txt (corrections item 267).");
+        return count;
+    }
+
+    private int decodedLabels8() {
+        int count = 0;
         count += labelComment(0xFFFF3140L, "odometer_2km",
             "[TRACED] u16: distance driven in counts of 2 km, first of three copies. (item 259) Trace: "
             + "distance_counter_trace.txt (corrections item 259).");
@@ -15797,11 +15775,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF320CL, "idle_balance_timing_kept",
             "[TRACED] Four kept records, 8 bytes apart: idle timing trim per cylinder, degrees. (item 225) "
             + "Trace: idle_cylinder_balance_trace.txt (corrections item 225).");
-        return count;
-    }
-
-    private int decodedLabels8() {
-        int count = 0;
         count += labelComment(0xFFFF3244L, "knock_learning_mode",
             "[TRACED] byte, kept: low bits 0x0A = learn IAM first (armed wipe), 0x06 = IAM learning, 0x05 = "
             + "FLKC learning. (item 243) Trace: knock_learning_first_run_trace.txt (corrections item 243).");
@@ -16724,6 +16697,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF68EFL, "sai_cut_seen_68EF",
             "[TRACED] Sticky byte from 0x0252D4: a fuel cut seen with [8E68] = 1; blocks re-learn of [224C] "
             + "(item 155). Trace: iat_factor_68f4_trace.txt (corrections item 155).");
+        return count;
+    }
+
+    private int decodedLabels9() {
+        int count = 0;
         count += labelComment(0xFFFF68F0L, "sai_battery_factor_68F0",
             "[UNVERIFIED] Secondary-air pump model: 0x0AAECC(battery), 1.0 at 13.5 V (item 155). Trace: "
             + "iat_factor_68f4_trace.txt (corrections item 155).");
@@ -16766,11 +16744,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6B30L, "catalyst_heat_est",
             "[TRACED] f32: slow heat estimate from manifold pressure, 30..800; read by monitors only. (item "
             + "249) Trace: catalyst_heat_estimate_trace.txt (corrections item 249).");
-        return count;
-    }
-
-    private int decodedLabels9() {
-        int count = 0;
         count += labelComment(0xFFFF6BE4L, "cold_start_condition",
             "[TRACED] Byte: cold-start condition for the P050E enable (0x02B2D0). Trace: "
             + "timing_monitor_group_trace.txt (corrections item 144).");
@@ -17697,6 +17670,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8[4]: gain index g per slot; the detector subtracts 32 x g. Written by 0x043B7C each "
             + "event, 7 at engine stop (0x043FE0). (item 156) Trace: knock_acquisition_trace.txt (corrections "
             + "item 156).");
+        return count;
+    }
+
+    private int decodedLabels10() {
+        int count = 0;
         count += labelComment(0xFFFF81ECL, "timing_knock_sum",
             "[TRACED] f32, writer 0x044296: [81F0]+[8260]+[828C]; 0.0 while byte [6254]==1; one cell common "
             + "to the four slots. Trace: timing_sum_trace.txt (corrections item 125).");
@@ -17739,11 +17717,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: 0xFFFF while [8584] >= 85, else passes since (to 0xFFFE); 0xFFFE at a stop. "
             + "Mode-10 probe input only. (item 157) Trace: knock_task_leftovers_trace.txt (corrections item "
             + "157).");
-        return count;
-    }
-
-    private int decodedLabels10() {
-        int count = 0;
         count += labelComment(0xFFFF822AL, "knock_probe_count_822A",
             "[TRACED] byte counter of 0x044834 (window empty as shipped, so 0); read by 0x045BBC (gated off). "
             + "Trace: knock_response_inputs_trace.txt (corrections item 147).");
@@ -17845,9 +17818,12 @@ public class ImportAE5L600L extends GhidraScript {
             + "Trace: start_hold_6620_trace.txt (corrections item 241).");
         count += labelComment(0xFFFF82BCL, "spark_pair_mask_cell",
             "[TRACED] u16: 0x0FC0 or 0. (item 233) Trace: spark_output_trace.txt (corrections item 233).");
-        count += labelComment(0xFFFF8320L, "r04907C_pass_counter_8320",
-            "[TRACED] With gate 0xFF, 0x04907C adds 1 per call and makes its five calls when the low nibble "
-            + "is 0. Trace: revlim_freeze_gate_trace.txt (corrections item 111).");
+        count += labelComment(0xFFFF8320L, "task_8ms_pass_counter",
+            "[TRACED] Counts passes of 0x04907C; low 4 bits 0: the 128 ms monitors; +1, low 5 bits 0: the 256 "
+            + "ms ones. (item 295) Trace: task_lists_trace.txt (corrections item 295).");
+        count += labelComment(0xFFFF8322L, "task_crank_180deg_divider",
+            "[TRACED] Counts 3..0 in 0x04AA58; 0: 0x03A8C8 and 0x0903EA run. (item 295) Trace: "
+            + "task_lists_trace.txt (corrections item 295).");
         count += labelComment(0xFFFF832DL, "tick_check_tripped",
             "[UNVERIFIED] u8 latch: 1 = 0x04B1C4 found the tick timer and the pulse counters more than 30 us "
             + "apart. (item 218) Trace: scheduler_time_base_trace.txt (corrections item 218).");
@@ -18704,6 +18680,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAC50L, "cam_track_mon_sum_behind_ch1",
             "[TRACED] f32 deg*passes, sum of positive errors; P0021 above 5300. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
+        return count;
+    }
+
+    private int decodedLabels11() {
+        int count = 0;
         count += labelComment(0xFFFFAC54L, "cam_track_mon_sum_ahead_ch1",
             "[UNVERIFIED] f32 deg*passes, sum of negative errors; P0021 below -5300. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
