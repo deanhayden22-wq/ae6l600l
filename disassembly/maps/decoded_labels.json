@@ -52707,6 +52707,226 @@
    "item": 378,
    "cluster": "boot_loader_commands",
    "decoded_name": "boot_loader_jump_message"
+  },
+  {
+   "address": "0x001296",
+   "kind": "function",
+   "name": "boot2_entry_from_program",
+   "comment": "Entry used by service 0x10 of the running program: 0x0012C0 with r4 = 1, so the command loop starts at once. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_entry_from_program"
+  },
+  {
+   "address": "0x00134E",
+   "kind": "function",
+   "name": "boot2_command_loop",
+   "comment": "Puts CAN frames together, gives up after 611 timer steps without the next one, and calls the handler for 10, 31, 34, 37 or B6. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_command_loop"
+  },
+  {
+   "address": "0x0014CC",
+   "kind": "function",
+   "name": "boot2_single_frame",
+   "comment": "One-frame message (1 to 7 bytes) to [800E]... (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_single_frame"
+  },
+  {
+   "address": "0x001516",
+   "kind": "function",
+   "name": "boot2_first_frame",
+   "comment": "First frame of a long message. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_first_frame"
+  },
+  {
+   "address": "0x001572",
+   "kind": "function",
+   "name": "boot2_flow_control_send",
+   "comment": "Tells the tool to go on. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_flow_control_send"
+  },
+  {
+   "address": "0x00157A",
+   "kind": "function",
+   "name": "boot2_next_frame",
+   "comment": "Following frame; 1 = wrong order, -2 = complete. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_next_frame"
+  },
+  {
+   "address": "0x0011B8",
+   "kind": "function",
+   "name": "boot2_timer_step",
+   "comment": "At a watchdog overflow: restart, toggle the outer watchdog pin, count [8000]. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_timer_step"
+  },
+  {
+   "address": "0x0011B0",
+   "kind": "function",
+   "name": "boot2_timer_clear",
+   "comment": "[8000] := 0. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_timer_clear"
+  },
+  {
+   "address": "0x0011F6",
+   "kind": "function",
+   "name": "boot2_reply_send",
+   "comment": "Sends a reply of up to seven bytes. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_reply_send"
+  },
+  {
+   "address": "0x001A0A",
+   "kind": "function",
+   "name": "boot2_cmd_10",
+   "comment": "Session change; answers for modes 02 and 42. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_cmd_10"
+  },
+  {
+   "address": "0x001A72",
+   "kind": "function",
+   "name": "boot2_cmd_31",
+   "comment": "Start: only when the long sum over the loaded range is 0x5AA5A55A; jumps to 0xFFFF3000. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_cmd_31"
+  },
+  {
+   "address": "0x001B3C",
+   "kind": "function",
+   "name": "boot2_cmd_34",
+   "comment": "Announces a download: start must be 0xFFFF3000, end at most 0xFFFF4FFF, length a multiple of 128. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_cmd_34"
+  },
+  {
+   "address": "0x001C10",
+   "kind": "function",
+   "name": "boot2_cmd_37",
+   "comment": "End of the download: refused while announced bytes are missing. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_cmd_37"
+  },
+  {
+   "address": "0x001C6E",
+   "kind": "function",
+   "name": "boot2_cmd_B6",
+   "comment": "One block of 128 bytes to RAM 0xFFFF3000..0xFFFF4FFF. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_cmd_B6"
+  },
+  {
+   "address": "0x001EB0",
+   "kind": "function",
+   "name": "boot2_be24_read",
+   "comment": "Three bytes to a long. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_be24_read"
+  },
+  {
+   "address": "0x001E8C",
+   "kind": "function",
+   "name": "boot2_be32_read",
+   "comment": "Four bytes to a long. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_be32_read"
+  },
+  {
+   "address": "0xFFFF800E",
+   "kind": "ram",
+   "name": "boot2_message",
+   "comment": "Service byte, length, two spare bytes, then the data. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_message"
+  },
+  {
+   "address": "0xFFFF809C",
+   "kind": "ram",
+   "name": "boot2_download_state",
+   "comment": "0 none, 1 announced, 2 blocks arriving, 3 complete. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_download_state"
+  },
+  {
+   "address": "0xFFFF80A0",
+   "kind": "ram",
+   "name": "boot2_download_start",
+   "comment": "u32. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_download_start"
+  },
+  {
+   "address": "0xFFFF80A4",
+   "kind": "ram",
+   "name": "boot2_download_length",
+   "comment": "u32. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_download_length"
+  },
+  {
+   "address": "0xFFFF80A8",
+   "kind": "ram",
+   "name": "boot2_download_received",
+   "comment": "u32: bytes so far. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_download_received"
+  },
+  {
+   "address": "0xFFFF80AC",
+   "kind": "ram",
+   "name": "boot2_commands_open",
+   "comment": "1 = commands 10, 31, 37, B6 are answered. (item 379)",
+   "trace": "disassembly/analysis/flash_stage_two_trace.txt",
+   "item": 379,
+   "cluster": "flash_stage_two",
+   "decoded_name": "boot2_commands_open"
   }
  ]
 }

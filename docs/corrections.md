@@ -11397,3 +11397,16 @@ Trace: `disassembly/analysis/boot_loader_commands_trace.txt`. Emulation: `script
 * **A wrong or unknown message** gets no answer; the loader keeps waiting.
 
 Named 14 functions and 4 cells (cluster `boot_loader_commands`). Not established: bit rate and message ids.
+
+---
+
+## 379. The flash loader of boot stage 2 writes only to RAM `0xFFFF3000`..`0xFFFF4FFF`, which wipes learned trims, IAM and stored codes; the ROM is written by the tool's own program — **ANSWERS plan row 188 and part of the open point of item 373; BUILDS ON items 377, 378 and 117; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/flash_stage_two_trace.txt`. Emulation: `scripts/trace/emu_flash_stage_two.py` (7 checks, all PASS). The same 4 KB in stock, 20.19c and 20.19e.
+
+* **No erase or write code here either.** It takes a program of up to 8 KB, checks its sum and starts it. Nothing is checked after the flash.
+* **ROM addresses are refused** in every command. Whether the first 8 KB get touched is up to the program the tool loads.
+* **Learned memory:** the program lands on the second half of the kept memory. Slow trims, IAM, idle air, stored codes and readiness lie there, so after a flash along this road they start from their defaults (inferred; the length of the tool's program is not known).
+* **For log reviews:** expect AFL and IAM to be fresh after a flash, not carried over, unless a log shows otherwise.
+
+Named 16 functions and 7 cells (cluster `flash_stage_two`). Row 190 looks at what the main program does after a ROM change.
