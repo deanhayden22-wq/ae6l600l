@@ -13469,12 +13469,12 @@
   {
    "address": "0x082B40",
    "kind": "function",
-   "name": "call_0833A4_then_08340C",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x0833A4 B=0x08340C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_0833A4_then_08340C"
+   "name": "rear_fall_32ms",
+   "comment": "Zone, then fall time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_32ms"
   },
   {
    "address": "0x0839C4",
@@ -13489,12 +13489,12 @@
   {
    "address": "0x083AB8",
    "kind": "function",
-   "name": "chain3_083B6C_083DF0",
-   "comment": "Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x083B6C B=0x083C70 C=0x083DF0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain3_083B6C_083DF0"
+   "name": "rear_rise_32ms",
+   "comment": "Zone, time and steadiness of the rise. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_32ms"
   },
   {
    "address": "0x083AC6",
@@ -13549,12 +13549,12 @@
   {
    "address": "0x084D82",
    "kind": "function",
-   "name": "set2_A527_0",
-   "comment": "Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFA527 K+1=0xFFFFA528 I=0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "set2_A527_0"
+   "name": "rear_stuck_lean_flags_clear",
+   "comment": "[A527], [A528] := 0. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_flags_clear"
   },
   {
    "address": "0x084E6C",
@@ -40227,6 +40227,1186 @@
    "item": 328,
    "cluster": "lean_rich_codes",
    "decoded_name": "rich_good_in_similar"
+  },
+  {
+   "address": "0x0806AC",
+   "kind": "function",
+   "name": "rear_o2_switch_state_store",
+   "comment": "[A3D4] := 0x00C612(0). (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_o2_switch_state_store"
+  },
+  {
+   "address": "0x08070E",
+   "kind": "function",
+   "name": "p0137_step",
+   "comment": "P0137 low-voltage test (record 41, switched off in every bin): settle timers, zone bits, verdict. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0137_step"
+  },
+  {
+   "address": "0x0807F0",
+   "kind": "function",
+   "name": "p0137_since_cut_timer",
+   "comment": "[A3B4]: 64 ms passes since the last fuel cut ended. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0137_since_cut_timer"
+  },
+  {
+   "address": "0x08081C",
+   "kind": "function",
+   "name": "p0137_zone_after_cut",
+   "comment": "Zone bit 0x40 of [A3AE]-style byte: long enough after a cut and flag [20] = 2. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0137_zone_after_cut"
+  },
+  {
+   "address": "0x080840",
+   "kind": "function",
+   "name": "p0137_zone_bit5",
+   "comment": "Bit 0x20 when the first struct flag is 1. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0137_zone_bit5"
+  },
+  {
+   "address": "0x080852",
+   "kind": "function",
+   "name": "p0137_airflow_pass_count",
+   "comment": "Counts passes outside a cut. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0137_airflow_pass_count"
+  },
+  {
+   "address": "0x080876",
+   "kind": "function",
+   "name": "p0137_zone_bit4",
+   "comment": "Bit 0x10 after a waiting time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0137_zone_bit4"
+  },
+  {
+   "address": "0x0808C2",
+   "kind": "function",
+   "name": "p0137_verdict",
+   "comment": "Low-voltage timers by airflow zone; sets or clears record 41. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0137_verdict"
+  },
+  {
+   "address": "0x080C7C",
+   "kind": "function",
+   "name": "p0140_done_counters",
+   "comment": "Adds 1 to the kept count \"test finished\" and / or \"test possible\" of the P0140 test, once per drive each. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_done_counters"
+  },
+  {
+   "address": "0x080DEC",
+   "kind": "function",
+   "name": "p0140_done_ratio",
+   "comment": "Finished / possible, stored x 1/8192. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_done_ratio"
+  },
+  {
+   "address": "0x080E44",
+   "kind": "function",
+   "name": "p0140_task",
+   "comment": "64 ms: cut timer, the P0140 steps in normal mode, 0x081608 in the service modes. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_task"
+  },
+  {
+   "address": "0x081038",
+   "kind": "function",
+   "name": "p0140_low_arm",
+   "comment": "Arms the \"goes low\" half after a long enough lean cut that began over 1600 rpm. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_low_arm"
+  },
+  {
+   "address": "0x0810F6",
+   "kind": "function",
+   "name": "p0140_low_ready",
+   "comment": "Ready once the wanted number of cuts was seen. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_low_ready"
+  },
+  {
+   "address": "0x081120",
+   "kind": "function",
+   "name": "p0140_low_verdict",
+   "comment": "Lowest rear voltage of the cut against the limit; keeps the value. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_low_verdict"
+  },
+  {
+   "address": "0x08138A",
+   "kind": "function",
+   "name": "p0140_high_arm",
+   "comment": "Same arming for the \"goes high\" half. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_high_arm"
+  },
+  {
+   "address": "0x08143E",
+   "kind": "function",
+   "name": "p0140_high_ready",
+   "comment": "Ready flag of that half. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_high_ready"
+  },
+  {
+   "address": "0x081468",
+   "kind": "function",
+   "name": "p0140_high_verdict",
+   "comment": "Highest rear voltage against the limit; keeps the value. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_high_verdict"
+  },
+  {
+   "address": "0x0815B4",
+   "kind": "function",
+   "name": "p0140_report",
+   "comment": "Sets or clears record 114 (P0140, switched off in every bin) from the two halves. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_report"
+  },
+  {
+   "address": "0x081608",
+   "kind": "function",
+   "name": "p0140_service",
+   "comment": "Service-mode version of the test. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_service"
+  },
+  {
+   "address": "0x081626",
+   "kind": "function",
+   "name": "p0140_service_verdict",
+   "comment": "Compares low, high and swing of the rear voltage in service mode. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_service_verdict"
+  },
+  {
+   "address": "0x081766",
+   "kind": "function",
+   "name": "p0140_service_report",
+   "comment": "Clears record 114 when both halves passed. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "p0140_service_report"
+  },
+  {
+   "address": "0x08179A",
+   "kind": "function",
+   "name": "overrun_cut_lean_timer",
+   "comment": "[A3E0]: 64 ms passes of fuel cut with the front sensor lean ([7C9D] = 1 and [6554] = 1); at the start of such a cut keeps rpm [A3D8] and the temperature estimate [A3DC]. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "overrun_cut_lean_timer"
+  },
+  {
+   "address": "0x08189E",
+   "kind": "function",
+   "name": "overrun_cut_timer_reset",
+   "comment": "[A3E0] := 0 while no cut is on (8 ms). (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "overrun_cut_timer_reset"
+  },
+  {
+   "address": "0x0818B0",
+   "kind": "function",
+   "name": "rear_o2_high_low_track",
+   "comment": "Highest and lowest rear voltage, every 32 ms. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_o2_high_low_track"
+  },
+  {
+   "address": "0x0818E2",
+   "kind": "function",
+   "name": "rear_o2_p0140_kept_check",
+   "comment": "Boot check of the kept P0140 values: 1 = damaged. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_o2_p0140_kept_check"
+  },
+  {
+   "address": "0x081A80",
+   "kind": "function",
+   "name": "rear_response_ratio_defaults",
+   "comment": "Memory-lost defaults: ratio counters [2E74]..[2E88] := 0. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_response_ratio_defaults"
+  },
+  {
+   "address": "0x081ABE",
+   "kind": "function",
+   "name": "rear_response_ratio_kept_check",
+   "comment": "Boot check of [2E74]..[2E88]: 1 = damaged. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_response_ratio_kept_check"
+  },
+  {
+   "address": "0x081B26",
+   "kind": "function",
+   "name": "rear_response_ratio_task",
+   "comment": "1024 ms: counts and ratio of the response tests. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_response_ratio_task"
+  },
+  {
+   "address": "0x081B4A",
+   "kind": "function",
+   "name": "rear_response_report",
+   "comment": "Turns the pass / fail flags into P013A (165), P013E (163), P013B (164), P013F (162), then drops the flags. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_response_report"
+  },
+  {
+   "address": "0x081C84",
+   "kind": "function",
+   "name": "rear_response_done_counters",
+   "comment": "Kept counts [2E74]..: test finished / test possible, once per drive each. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_response_done_counters"
+  },
+  {
+   "address": "0x081D86",
+   "kind": "function",
+   "name": "rear_response_counters_halve",
+   "comment": "Halves both counts of a pair when one is full (65535). (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_response_counters_halve"
+  },
+  {
+   "address": "0x081EB2",
+   "kind": "function",
+   "name": "rear_response_ratio_pick",
+   "comment": "Reports the pair with the lower ratio. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_response_ratio_pick"
+  },
+  {
+   "address": "0x082A9C",
+   "kind": "function",
+   "name": "rear_fall_start",
+   "comment": "[A48A] := none, then 0x082ABE. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_start"
+  },
+  {
+   "address": "0x082AA4",
+   "kind": "function",
+   "name": "rear_fall_after_clear",
+   "comment": "After \"clear codes\": forgets the P013A run. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_after_clear"
+  },
+  {
+   "address": "0x082ABE",
+   "kind": "function",
+   "name": "rear_fall_zones_clear",
+   "comment": "Voltage zone bytes := 0. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_zones_clear"
+  },
+  {
+   "address": "0x082A6C",
+   "kind": "function",
+   "name": "rear_fall_kept_check",
+   "comment": "Boot check of the kept P013A time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_kept_check"
+  },
+  {
+   "address": "0x082AD0",
+   "kind": "function",
+   "name": "rear_fall_copy_check",
+   "comment": "Checks the copy. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_copy_check"
+  },
+  {
+   "address": "0x082B00",
+   "kind": "function",
+   "name": "rear_fall_restore",
+   "comment": "Kept value := copy. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_restore"
+  },
+  {
+   "address": "0x082B20",
+   "kind": "function",
+   "name": "rear_fall_save",
+   "comment": "Copy := kept value. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_save"
+  },
+  {
+   "address": "0x082B4A",
+   "kind": "function",
+   "name": "rear_fall_64ms",
+   "comment": "Heater timers, allowed flag, arming, verdict of P013A. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_64ms"
+  },
+  {
+   "address": "0x082B66",
+   "kind": "function",
+   "name": "exhaust_temp_estimate_task",
+   "comment": "128 ms: the steps of the temperature estimate [A484]. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "exhaust_temp_estimate_task"
+  },
+  {
+   "address": "0x082B84",
+   "kind": "function",
+   "name": "rear_fall_ect_limit",
+   "comment": "70 C (0 C in service mode). (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_ect_limit"
+  },
+  {
+   "address": "0x082BA6",
+   "kind": "function",
+   "name": "rear_heater_warm_timer",
+   "comment": "[A48C]: 64 ms passes with the rear heater on; restarts after a very long cut or heater pause. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_heater_warm_timer"
+  },
+  {
+   "address": "0x082C54",
+   "kind": "function",
+   "name": "rear_heater_on_timer",
+   "comment": "[A48E]: passes since the heater came on. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_heater_on_timer"
+  },
+  {
+   "address": "0x082CF4",
+   "kind": "function",
+   "name": "rear_fall_allowed",
+   "comment": "[A495] := 1: closed-loop state 2, rear heater on for 2813 passes (3 min), test allowed. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_allowed"
+  },
+  {
+   "address": "0x082D76",
+   "kind": "function",
+   "name": "exhaust_temp_fuel_part",
+   "comment": "Heat from airflow x fuel, lowered by the three enrichment terms. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "exhaust_temp_fuel_part"
+  },
+  {
+   "address": "0x082E68",
+   "kind": "function",
+   "name": "rear_heater_power",
+   "comment": "Heater duty against the table by battery voltage. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_heater_power"
+  },
+  {
+   "address": "0x082E96",
+   "kind": "function",
+   "name": "rear_heater_low_timer",
+   "comment": "[A492]: passes with little heater power. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_heater_low_timer"
+  },
+  {
+   "address": "0x082EC2",
+   "kind": "function",
+   "name": "exhaust_temp_start",
+   "comment": "Start value of the estimate from coolant, coldest temperature and engine-off time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "exhaust_temp_start"
+  },
+  {
+   "address": "0x082FF0",
+   "kind": "function",
+   "name": "exhaust_temp_step1",
+   "comment": "First lag of the estimate; speed chosen by airflow, warm-up and time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "exhaust_temp_step1"
+  },
+  {
+   "address": "0x0831AC",
+   "kind": "function",
+   "name": "exhaust_temp_step2",
+   "comment": "Second lag, by airflow and temperature. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "exhaust_temp_step2"
+  },
+  {
+   "address": "0x0832F8",
+   "kind": "function",
+   "name": "exhaust_temp_step3",
+   "comment": "Speed and time corrections; result [A484]. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "exhaust_temp_step3"
+  },
+  {
+   "address": "0x0833A4",
+   "kind": "function",
+   "name": "rear_fall_zone",
+   "comment": "Rear voltage zone: 0.55 / 0.5 / 0.2 / 0.15 V. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_zone"
+  },
+  {
+   "address": "0x08340C",
+   "kind": "function",
+   "name": "rear_fall_time",
+   "comment": "[A48A]: 32 ms passes from 0.5 down to 0.2 V; [A488] the smallest ever. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_time"
+  },
+  {
+   "address": "0x08356C",
+   "kind": "function",
+   "name": "rear_fall_arm",
+   "comment": "[A497] := 1: cut of 78 passes (5 s), begun over 1600 rpm and 450 C estimate, coolant 70 C, rear voltage 0.55 V before it. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_arm"
+  },
+  {
+   "address": "0x083688",
+   "kind": "function",
+   "name": "rear_fall_verdict_call",
+   "comment": "Reads whether P013A still waits for a result this drive, calls 0x0836CE. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_verdict_call"
+  },
+  {
+   "address": "0x0836CE",
+   "kind": "function",
+   "name": "rear_fall_verdict",
+   "comment": "P013A: fall time over 26 passes = fail; keeps the time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_verdict"
+  },
+  {
+   "address": "0x083964",
+   "kind": "function",
+   "name": "rear_fall_flags_clear",
+   "comment": "[A498], [A499] := 0. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_flags_clear"
+  },
+  {
+   "address": "0x0839C8",
+   "kind": "function",
+   "name": "rear_rise_kept_check",
+   "comment": "Boot check of the kept P013B time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_kept_check"
+  },
+  {
+   "address": "0x0839F8",
+   "kind": "function",
+   "name": "rear_rise_start",
+   "comment": "Start values of the P013B run. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_start"
+  },
+  {
+   "address": "0x083A18",
+   "kind": "function",
+   "name": "rear_rise_after_clear",
+   "comment": "After \"clear codes\": forgets the P013B run. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_after_clear"
+  },
+  {
+   "address": "0x083A34",
+   "kind": "function",
+   "name": "rear_rise_zones_clear",
+   "comment": "Zone bytes := 0. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_zones_clear"
+  },
+  {
+   "address": "0x083A48",
+   "kind": "function",
+   "name": "rear_rise_copy_check",
+   "comment": "Checks the copy. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_copy_check"
+  },
+  {
+   "address": "0x083A78",
+   "kind": "function",
+   "name": "rear_rise_restore",
+   "comment": "Kept value := copy. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_restore"
+  },
+  {
+   "address": "0x083A98",
+   "kind": "function",
+   "name": "rear_rise_save",
+   "comment": "Copy := kept value. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_save"
+  },
+  {
+   "address": "0x083ADC",
+   "kind": "function",
+   "name": "rear_rise_allowed",
+   "comment": "Same conditions as 0x082CF4, for P013B. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_allowed"
+  },
+  {
+   "address": "0x083B6C",
+   "kind": "function",
+   "name": "rear_rise_zone",
+   "comment": "Rear voltage zone: 0.25 / 0.3 / 0.5 / 0.55 V. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_zone"
+  },
+  {
+   "address": "0x083C70",
+   "kind": "function",
+   "name": "rear_rise_time",
+   "comment": "[A4D2]: 32 ms passes from 0.3 up to 0.5 V after the cut. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_time"
+  },
+  {
+   "address": "0x083DF0",
+   "kind": "function",
+   "name": "rear_rise_jump_check",
+   "comment": "Marks the run bad when the voltage jumps or swings back. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_jump_check"
+  },
+  {
+   "address": "0x083EC0",
+   "kind": "function",
+   "name": "rear_rise_arm",
+   "comment": "Arms after a long enough lean cut. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_arm"
+  },
+  {
+   "address": "0x083F48",
+   "kind": "function",
+   "name": "rear_rise_wait_flag",
+   "comment": "Waiting for the rise after the cut. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_wait_flag"
+  },
+  {
+   "address": "0x083F8E",
+   "kind": "function",
+   "name": "rear_rise_steady",
+   "comment": "Fuel back for long enough, front lambda on target, load over about 0.22-0.25. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_steady"
+  },
+  {
+   "address": "0x084028",
+   "kind": "function",
+   "name": "rear_rise_verdict_call",
+   "comment": "Reads whether P013B still waits, calls 0x08406E. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_verdict_call"
+  },
+  {
+   "address": "0x08406E",
+   "kind": "function",
+   "name": "rear_rise_verdict",
+   "comment": "P013B: rise time over 125 passes = fail; keeps the time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_verdict"
+  },
+  {
+   "address": "0x08431C",
+   "kind": "function",
+   "name": "rear_rise_flags_clear",
+   "comment": "[A4D9], [A4DA] := 0. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_flags_clear"
+  },
+  {
+   "address": "0x08437C",
+   "kind": "function",
+   "name": "rear_stuck_rich_kept_check",
+   "comment": "Boot check of the kept P013E time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_kept_check"
+  },
+  {
+   "address": "0x0843AC",
+   "kind": "function",
+   "name": "rear_stuck_rich_start",
+   "comment": "Start values. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_start"
+  },
+  {
+   "address": "0x0843BE",
+   "kind": "function",
+   "name": "rear_stuck_rich_after_clear",
+   "comment": "After \"clear codes\". (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_after_clear"
+  },
+  {
+   "address": "0x0843C8",
+   "kind": "function",
+   "name": "rear_stuck_rich_copy_check",
+   "comment": "Checks the copy. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_copy_check"
+  },
+  {
+   "address": "0x0843F8",
+   "kind": "function",
+   "name": "rear_stuck_rich_restore",
+   "comment": "Kept value := copy. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_restore"
+  },
+  {
+   "address": "0x084418",
+   "kind": "function",
+   "name": "rear_stuck_rich_save",
+   "comment": "Copy := kept value. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_save"
+  },
+  {
+   "address": "0x084438",
+   "kind": "function",
+   "name": "rear_stuck_rich_task",
+   "comment": "32 ms: the steps of P013E. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_task"
+  },
+  {
+   "address": "0x08447A",
+   "kind": "function",
+   "name": "rear_stuck_rich_arm",
+   "comment": "Armed at the start of a cut: rear rich, no enrichment for a while, over 1600 rpm, 450 C, coolant 70 C. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_arm"
+  },
+  {
+   "address": "0x0846BE",
+   "kind": "function",
+   "name": "rear_stuck_rich_count",
+   "comment": "Passes over 0.5 V in the cut. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_count"
+  },
+  {
+   "address": "0x084748",
+   "kind": "function",
+   "name": "rear_cut_passes",
+   "comment": "[A508]: 32 ms passes in this cut. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_cut_passes"
+  },
+  {
+   "address": "0x08477C",
+   "kind": "function",
+   "name": "rear_stuck_rich_fall_seen",
+   "comment": "Lowest voltage and \"it moved\" flag. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_fall_seen"
+  },
+  {
+   "address": "0x084870",
+   "kind": "function",
+   "name": "rear_stuck_rich_verdict",
+   "comment": "P013E at the end of a cut of 156 passes (5 s): still over 0.5 V = fail. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_verdict"
+  },
+  {
+   "address": "0x084978",
+   "kind": "function",
+   "name": "rear_stuck_rich_defaults",
+   "comment": "Memory-lost defaults. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_defaults"
+  },
+  {
+   "address": "0x0849F8",
+   "kind": "function",
+   "name": "rear_stuck_lean_kept_check",
+   "comment": "Boot check of the kept P013F time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_kept_check"
+  },
+  {
+   "address": "0x084A28",
+   "kind": "function",
+   "name": "rear_stuck_lean_start",
+   "comment": "Start values. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_start"
+  },
+  {
+   "address": "0x084A42",
+   "kind": "function",
+   "name": "rear_stuck_lean_copy_check",
+   "comment": "Checks the copy. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_copy_check"
+  },
+  {
+   "address": "0x084A72",
+   "kind": "function",
+   "name": "rear_stuck_lean_restore",
+   "comment": "Kept value := copy. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_restore"
+  },
+  {
+   "address": "0x084A92",
+   "kind": "function",
+   "name": "rear_stuck_lean_save",
+   "comment": "Copy := kept value. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_save"
+  },
+  {
+   "address": "0x084AB2",
+   "kind": "function",
+   "name": "rear_stuck_lean_task",
+   "comment": "32 ms: the steps of P013F. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_task"
+  },
+  {
+   "address": "0x084AC2",
+   "kind": "function",
+   "name": "rear_stuck_lean_inputs",
+   "comment": "Inputs, then 0x084B1A. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_inputs"
+  },
+  {
+   "address": "0x084B1A",
+   "kind": "function",
+   "name": "rear_stuck_lean_arm",
+   "comment": "Armed when a cut of over 156 passes ends with the rear under 0.15 V. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_arm"
+  },
+  {
+   "address": "0x084CD4",
+   "kind": "function",
+   "name": "rear_stuck_lean_verdict",
+   "comment": "P013F: 3750 passes (2 min) under 0.3 V after the cut = fail. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_verdict"
+  },
+  {
+   "address": "0x084D8C",
+   "kind": "function",
+   "name": "rear_stuck_lean_defaults",
+   "comment": "Memory-lost defaults. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_defaults"
+  },
+  {
+   "address": "0xFFFFA3E0",
+   "kind": "ram",
+   "name": "cut_lean_passes",
+   "comment": "u16: 64 ms passes of fuel cut with the front sensor lean. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "cut_lean_passes"
+  },
+  {
+   "address": "0xFFFFA3D8",
+   "kind": "ram",
+   "name": "cut_start_rpm",
+   "comment": "f32 rpm at the start of the lean cut. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "cut_start_rpm"
+  },
+  {
+   "address": "0xFFFFA3DC",
+   "kind": "ram",
+   "name": "cut_start_temp_estimate",
+   "comment": "f32 [A484] at the start of the lean cut. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "cut_start_temp_estimate"
+  },
+  {
+   "address": "0xFFFFA484",
+   "kind": "ram",
+   "name": "exhaust_temp_estimate",
+   "comment": "f32: exhaust or catalyst temperature estimate, C (inferred). (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "exhaust_temp_estimate"
+  },
+  {
+   "address": "0xFFFFA48A",
+   "kind": "ram",
+   "name": "rear_fall_passes",
+   "comment": "u16: 32 ms passes from 0.5 to 0.2 V; 65535 = none. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_passes"
+  },
+  {
+   "address": "0xFFFFA4D2",
+   "kind": "ram",
+   "name": "rear_rise_passes",
+   "comment": "u16: 32 ms passes from 0.3 to 0.5 V; 65535 = none. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_passes"
+  },
+  {
+   "address": "0xFFFFA48C",
+   "kind": "ram",
+   "name": "rear_heater_warm_passes",
+   "comment": "u16: 64 ms passes with the rear heater on. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_heater_warm_passes"
+  },
+  {
+   "address": "0xFFFFA498",
+   "kind": "ram",
+   "name": "rear_fall_pass_flag",
+   "comment": "u8 1 = P013A passed. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_pass_flag"
+  },
+  {
+   "address": "0xFFFFA499",
+   "kind": "ram",
+   "name": "rear_fall_fail_flag",
+   "comment": "u8 1 = P013A failed. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_fail_flag"
+  },
+  {
+   "address": "0xFFFFA4D9",
+   "kind": "ram",
+   "name": "rear_rise_pass_flag",
+   "comment": "u8 1 = P013B passed. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_pass_flag"
+  },
+  {
+   "address": "0xFFFFA4DA",
+   "kind": "ram",
+   "name": "rear_rise_fail_flag",
+   "comment": "u8 1 = P013B failed. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_fail_flag"
+  },
+  {
+   "address": "0xFFFFA511",
+   "kind": "ram",
+   "name": "rear_stuck_rich_fail_flag",
+   "comment": "u8 1 = P013E failed. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_fail_flag"
+  },
+  {
+   "address": "0xFFFFA512",
+   "kind": "ram",
+   "name": "rear_stuck_rich_pass_flag",
+   "comment": "u8 1 = P013E passed. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_pass_flag"
+  },
+  {
+   "address": "0xFFFFA527",
+   "kind": "ram",
+   "name": "rear_stuck_lean_fail_flag",
+   "comment": "u8 1 = P013F failed. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_fail_flag"
+  },
+  {
+   "address": "0xFFFFA528",
+   "kind": "ram",
+   "name": "rear_stuck_lean_pass_flag",
+   "comment": "u8 1 = P013F passed. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_pass_flag"
+  },
+  {
+   "address": "0xFFFFA508",
+   "kind": "ram",
+   "name": "rear_cut_pass_count",
+   "comment": "u16: 32 ms passes in this fuel cut. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_cut_pass_count"
+  },
+  {
+   "address": "0xFFFF2EBC",
+   "kind": "ram",
+   "name": "rear_fall_kept",
+   "comment": "KEPT guarded u16: last P013A fall time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_fall_kept"
+  },
+  {
+   "address": "0xFFFF2EC8",
+   "kind": "ram",
+   "name": "rear_rise_kept",
+   "comment": "KEPT guarded u16: last P013B rise time. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_rise_kept"
+  },
+  {
+   "address": "0xFFFF2ED4",
+   "kind": "ram",
+   "name": "rear_stuck_rich_kept",
+   "comment": "KEPT guarded u16: last P013E result. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_rich_kept"
+  },
+  {
+   "address": "0xFFFF2EE0",
+   "kind": "ram",
+   "name": "rear_stuck_lean_kept",
+   "comment": "KEPT guarded u16: last P013F result. (item 329)",
+   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
+   "item": 329,
+   "cluster": "rear_sensor_response",
+   "decoded_name": "rear_stuck_lean_kept"
   }
  ]
 }

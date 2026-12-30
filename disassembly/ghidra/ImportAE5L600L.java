@@ -5888,7 +5888,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2D88L, "desc_partial_copy_2D88",
             "[TRACED] Descriptor partial copy. 122 bytes, 40 fields.");
         count += labelComment(0xFFFF2E48L, "desc_region_workspace",
-            "[CITED] Descriptor region workspace. 3 GBR uses.");
+            "[TRACED] Descriptor region workspace. 3 GBR uses.");
 
         // --- cal_mirrors ---
         count += labelComment(0xFFFF33F4L, "gbr_cal_33F4",
@@ -6363,16 +6363,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] GBR workspace base (1 use). Region: diag trip/fault.");
         count += labelComment(0xFFFFA3B8L, "gbr_diag_A3B8",
             "[TRACED] GBR workspace base (1 use). Region: diag trip/fault.");
-        count += labelComment(0xFFFFA3D8L, "gbr_diag_A3D8",
-            "[UNVERIFIED] GBR workspace base (1 use). Region: diag trip/fault.");
         count += labelComment(0xFFFFA450L, "gbr_diag_A450",
-            "[UNVERIFIED] GBR workspace base (2 uses). Region: diag trip/fault.");
+            "[TRACED] GBR workspace base (2 uses). Region: diag trip/fault.");
         count += labelComment(0xFFFFA494L, "gbr_diag_A494",
             "[TRACED] GBR workspace base (1 use). Region: diag trip/fault.");
         count += labelComment(0xFFFFA4D4L, "gbr_diag_A4D4",
             "[TRACED] GBR workspace base (1 use). Region: diag trip/fault.");
-        count += labelComment(0xFFFFA508L, "gbr_diag_A508",
-            "[UNVERIFIED] GBR workspace base (1 use). Region: diag trip/fault.");
         count += labelComment(0xFFFFA53CL, "gbr_diag_A53C",
             "[TRACED] GBR workspace base (1 use). Region: diag trip/fault.");
         count += labelComment(0xFFFFA550L, "gbr_diag_A550",
@@ -6597,24 +6593,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00081E14L, "percyl_interp_pipeline",
             "[TRACED] Sub of Stage 1: 4x fmac_interp_uint16 + axis_frac_to_uint16 + float_safe_div. "
             + "Reads desc at 0x09800C.");
-        count += labelComment(0x00082A9CL, "percyl_pack_workspace_A",
-            "[DECODED] Stage 2: Init GBR workspace at FFFFA494, call pack_sub_A, "
-            + "clear output at FFFFA4BA.");
         count += labelComment(0x0008396EL, "percyl_pack_sub_A",
             "[TRACED] Sub of Stage 2: GBR=FFFF2EBC, 2x uint16_pack + 2x uint8_pack. "
             + "Float-to-integer packing.");
-        count += labelComment(0x000839F8L, "percyl_pack_workspace_B",
-            "[DECODED] Stage 3: Float accumulation from FFFF43FC, init GBR workspace at FFFFA4D4, "
-            + "clear output at FFFFA4F9.");
         count += labelComment(0x00084326L, "percyl_pack_sub_B",
             "[TRACED] Sub of Stage 3: GBR=FFFF2EC8, 2x uint16_pack + 2x uint8_pack. "
             + "Parallel packing workspace B.");
-        count += labelComment(0x000843ACL, "percyl_state_capture",
-            "[DECODED] Stage 4: Read float from workspace, read fuel_state_byte (FFFF7C9D), "
-            + "store to output at FFFFA518.");
-        count += labelComment(0x00084A28L, "percyl_engine_status_gate",
-            "[DECODED] Stage 5: Call check_engine_status (0x3AB20), store result + fuel_state_byte "
-            + "to output at FFFFA52D.");
         count += labelComment(0x0008C31EL, "percyl_completion_flag",
             "[DECODED] Stage 6: Write constant 2 to FFFFA827. Pipeline completion marker "
             + "(2=normal injection mode).");
@@ -15830,6 +15814,30 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Bit 7 of [A3AE] = 156-pass count of rear-O2 (record 44 P0138 family) preconditions, "
             + "incl. u16 [9FA8] < 65535; bit 3 with [A3BE]. Trace: misfire_signal_writer_trace.txt (corrections "
             + "item 143).");
+        count += labelComment(0x000806ACL, "rear_o2_switch_state_store",
+            "[TRACED] [A3D4] := 0x00C612(0). (item 329) Trace: rear_sensor_response_trace.txt (corrections "
+            + "item 329).");
+        count += labelComment(0x0008070EL, "p0137_step",
+            "[TRACED] P0137 low-voltage test (record 41, switched off in every bin): settle timers, zone "
+            + "bits, verdict. (item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x000807F0L, "p0137_since_cut_timer",
+            "[TRACED] [A3B4]: 64 ms passes since the last fuel cut ended. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x0008081CL, "p0137_zone_after_cut",
+            "[TRACED] Zone bit 0x40 of [A3AE]-style byte: long enough after a cut and flag [20] = 2. (item "
+            + "329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00080840L, "p0137_zone_bit5",
+            "[TRACED] Bit 0x20 when the first struct flag is 1. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00080852L, "p0137_airflow_pass_count",
+            "[TRACED] Counts passes outside a cut. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00080876L, "p0137_zone_bit4",
+            "[TRACED] Bit 0x10 after a waiting time. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x000808C2L, "p0137_verdict",
+            "[TRACED] Low-voltage timers by airflow zone; sets or clears record 41. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00080C50L, "thunk_to_08189E",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08189E. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
@@ -15846,20 +15854,93 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x080D9C. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
+        count += labelComment(0x00080C7CL, "p0140_done_counters",
+            "[TRACED] Adds 1 to the kept count \"test finished\" and / or \"test possible\" of the P0140 test, "
+            + "once per drive each. (item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00080DECL, "p0140_done_ratio",
+            "[TRACED] Finished / possible, stored x 1/8192. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00080E44L, "p0140_task",
+            "[TRACED] 64 ms: cut timer, the P0140 steps in normal mode, 0x081608 in the service modes. (item "
+            + "329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00080E92L, "p0140_enable_A3FA",
             "[DECODED] Byte [A3FA] = 1 after 3125 passes of the record-114 (P0140) preconditions, incl. u16 "
             + "[9FA8] < 65535. Trace: misfire_signal_writer_trace.txt (corrections item 143).");
+        count += labelComment(0x00081038L, "p0140_low_arm",
+            "[TRACED] Arms the \"goes low\" half after a long enough lean cut that began over 1600 rpm. (item "
+            + "329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x000810F6L, "p0140_low_ready",
+            "[TRACED] Ready once the wanted number of cuts was seen. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00081120L, "p0140_low_verdict",
+            "[TRACED] Lowest rear voltage of the cut against the limit; keeps the value. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00081240L, "p0140_enable_A3FB",
             "[DECODED] Twin of 0x080E92: byte [A3FB], count [A3EE]. Trace: misfire_signal_writer_trace.txt "
             + "(corrections item 143).");
+        count += labelComment(0x0008138AL, "p0140_high_arm",
+            "[TRACED] Same arming for the \"goes high\" half. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x0008143EL, "p0140_high_ready",
+            "[TRACED] Ready flag of that half. (item 329) Trace: rear_sensor_response_trace.txt (corrections "
+            + "item 329).");
+        count += labelComment(0x00081468L, "p0140_high_verdict",
+            "[TRACED] Highest rear voltage against the limit; keeps the value. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x000815B4L, "p0140_report",
+            "[TRACED] Sets or clears record 114 (P0140, switched off in every bin) from the two halves. "
+            + "(item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00081608L, "p0140_service",
+            "[TRACED] Service-mode version of the test. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00081626L, "p0140_service_verdict",
+            "[TRACED] Compares low, high and swing of the rear voltage in service mode. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00081766L, "p0140_service_report",
+            "[TRACED] Clears record 114 when both halves passed. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x0008179AL, "overrun_cut_lean_timer",
+            "[TRACED] [A3E0]: 64 ms passes of fuel cut with the front sensor lean ([7C9D] = 1 and [6554] = "
+            + "1); at the start of such a cut keeps rpm [A3D8] and the temperature estimate [A3DC]. (item 329) "
+            + "Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x0008189EL, "overrun_cut_timer_reset",
+            "[TRACED] [A3E0] := 0 while no cut is on (8 ms). (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x000818B0L, "rear_o2_high_low_track",
+            "[TRACED] Highest and lowest rear voltage, every 32 ms. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x000818E2L, "rear_o2_p0140_kept_check",
+            "[TRACED] Boot check of the kept P0140 values: 1 = damaged. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00081A80L, "rear_response_ratio_defaults",
+            "[TRACED] Memory-lost defaults: ratio counters [2E74]..[2E88] := 0. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00081ABEL, "rear_response_ratio_kept_check",
+            "[TRACED] Boot check of [2E74]..[2E88]: 1 = damaged. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00081B22L, "thunk_to_081B4A",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x081B4A. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
+        count += labelComment(0x00081B26L, "rear_response_ratio_task",
+            "[TRACED] 1024 ms: counts and ratio of the response tests. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00081B46L, "thunk_to_081D86",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x081D86. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
+        count += labelComment(0x00081B4AL, "rear_response_report",
+            "[TRACED] Turns the pass / fail flags into P013A (165), P013E (163), P013B (164), P013F (162), "
+            + "then drops the flags. (item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00081C84L, "rear_response_done_counters",
+            "[TRACED] Kept counts [2E74]..: test finished / test possible, once per drive each. (item 329) "
+            + "Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00081D86L, "rear_response_counters_halve",
+            "[TRACED] Halves both counts of a pair when one is full (65535). (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00081EB2L, "rear_response_ratio_pick",
+            "[TRACED] Reports the pair with the lower ratio. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00081F70L, "thunk_to_08211E_081F70",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08211E. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
@@ -15908,41 +15989,236 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08396E. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
-        count += labelComment(0x00082B40L, "call_0833A4_then_08340C",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0833A4 B=0x08340C. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x00082A6CL, "rear_fall_kept_check",
+            "[TRACED] Boot check of the kept P013A time. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00082A9CL, "rear_fall_start",
+            "[DECODED] [A48A] := none, then 0x082ABE. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00082AA4L, "rear_fall_after_clear",
+            "[DECODED] After \"clear codes\": forgets the P013A run. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00082ABEL, "rear_fall_zones_clear",
+            "[DECODED] Voltage zone bytes := 0. (item 329) Trace: rear_sensor_response_trace.txt (corrections "
+            + "item 329).");
+        count += labelComment(0x00082AD0L, "rear_fall_copy_check",
+            "[TRACED] Checks the copy. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00082B00L, "rear_fall_restore",
+            "[TRACED] Kept value := copy. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00082B20L, "rear_fall_save",
+            "[TRACED] Copy := kept value. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00082B40L, "rear_fall_32ms",
+            "[TRACED] Zone, then fall time. (item 329) Trace: rear_sensor_response_trace.txt (corrections "
+            + "item 329).");
+        count += labelComment(0x00082B4AL, "rear_fall_64ms",
+            "[TRACED] Heater timers, allowed flag, arming, verdict of P013A. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00082B66L, "exhaust_temp_estimate_task",
+            "[TRACED] 128 ms: the steps of the temperature estimate [A484]. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00082B84L, "rear_fall_ect_limit",
+            "[TRACED] 70 C (0 C in service mode). (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00082BA6L, "rear_heater_warm_timer",
+            "[TRACED] [A48C]: 64 ms passes with the rear heater on; restarts after a very long cut or heater "
+            + "pause. (item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00082C54L, "rear_heater_on_timer",
+            "[TRACED] [A48E]: passes since the heater came on. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00082CF4L, "rear_fall_allowed",
+            "[TRACED] [A495] := 1: closed-loop state 2, rear heater on for 2813 passes (3 min), test "
+            + "allowed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00082D76L, "exhaust_temp_fuel_part",
+            "[TRACED] Heat from airflow x fuel, lowered by the three enrichment terms. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00082E68L, "rear_heater_power",
+            "[TRACED] Heater duty against the table by battery voltage. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00082E96L, "rear_heater_low_timer",
+            "[TRACED] [A492]: passes with little heater power. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00082EC2L, "exhaust_temp_start",
+            "[TRACED] Start value of the estimate from coolant, coldest temperature and engine-off time. "
+            + "(item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00082FF0L, "exhaust_temp_step1",
+            "[TRACED] First lag of the estimate; speed chosen by airflow, warm-up and time. (item 329) "
+            + "Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x000831ACL, "exhaust_temp_step2",
+            "[TRACED] Second lag, by airflow and temperature. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x000832F8L, "exhaust_temp_step3",
+            "[TRACED] Speed and time corrections; result [A484]. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x000833A4L, "rear_fall_zone",
+            "[TRACED] Rear voltage zone: 0.55 / 0.5 / 0.2 / 0.15 V. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x0008340CL, "rear_fall_time",
+            "[TRACED] [A48A]: 32 ms passes from 0.5 down to 0.2 V; [A488] the smallest ever. (item 329) "
+            + "Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x0008356CL, "rear_fall_arm",
+            "[TRACED] [A497] := 1: cut of 78 passes (5 s), begun over 1600 rpm and 450 C estimate, coolant "
+            + "70 C, rear voltage 0.55 V before it. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00083688L, "rear_fall_verdict_call",
+            "[TRACED] Reads whether P013A still waits for a result this drive, calls 0x0836CE. (item 329) "
+            + "Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x000836CEL, "rear_fall_verdict",
+            "[TRACED] P013A: fall time over 26 passes = fail; keeps the time. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00083964L, "rear_fall_flags_clear",
+            "[DECODED] [A498], [A499] := 0. (item 329) Trace: rear_sensor_response_trace.txt (corrections "
+            + "item 329).");
         count += labelComment(0x000839C4L, "thunk_to_084326",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x084326. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
-        count += labelComment(0x00083AB8L, "chain3_083B6C_083DF0",
-            "[TRACED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x083B6C "
-            + "B=0x083C70 C=0x083DF0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
-            + "(corrections item 108).");
+        count += labelComment(0x000839C8L, "rear_rise_kept_check",
+            "[TRACED] Boot check of the kept P013B time. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x000839F8L, "rear_rise_start",
+            "[DECODED] Start values of the P013B run. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00083A18L, "rear_rise_after_clear",
+            "[DECODED] After \"clear codes\": forgets the P013B run. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00083A34L, "rear_rise_zones_clear",
+            "[DECODED] Zone bytes := 0. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00083A48L, "rear_rise_copy_check",
+            "[TRACED] Checks the copy. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00083A78L, "rear_rise_restore",
+            "[TRACED] Kept value := copy. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00083A98L, "rear_rise_save",
+            "[TRACED] Copy := kept value. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00083AB8L, "rear_rise_32ms",
+            "[TRACED] Zone, time and steadiness of the rise. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00083AC6L, "chain5_083ADC_084028",
             "[TRACED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x083ADC "
             + "B=0x083EC0 C=0x083F48 D=0x083F8E E=0x084028. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x00083ADCL, "rear_rise_allowed",
+            "[TRACED] Same conditions as 0x082CF4, for P013B. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00083B6CL, "rear_rise_zone",
+            "[TRACED] Rear voltage zone: 0.25 / 0.3 / 0.5 / 0.55 V. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00083C70L, "rear_rise_time",
+            "[TRACED] [A4D2]: 32 ms passes from 0.3 up to 0.5 V after the cut. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00083DF0L, "rear_rise_jump_check",
+            "[TRACED] Marks the run bad when the voltage jumps or swings back. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00083EC0L, "rear_rise_arm",
+            "[TRACED] Arms after a long enough lean cut. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00083F48L, "rear_rise_wait_flag",
+            "[TRACED] Waiting for the rise after the cut. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00083F8EL, "rear_rise_steady",
+            "[TRACED] Fuel back for long enough, front lambda on target, load over about 0.22-0.25. (item "
+            + "329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00084028L, "rear_rise_verdict_call",
+            "[TRACED] Reads whether P013B still waits, calls 0x08406E. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x0008406EL, "rear_rise_verdict",
+            "[TRACED] P013B: rise time over 125 passes = fail; keeps the time. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x0008431CL, "rear_rise_flags_clear",
+            "[TRACED] [A4D9], [A4DA] := 0. (item 329) Trace: rear_sensor_response_trace.txt (corrections "
+            + "item 329).");
         count += labelComment(0x00084378L, "thunk_to_084978",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x084978. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
+        count += labelComment(0x0008437CL, "rear_stuck_rich_kept_check",
+            "[TRACED] Boot check of the kept P013E time. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x000843ACL, "rear_stuck_rich_start",
+            "[DECODED] Start values. (item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x000843BEL, "rear_stuck_rich_after_clear",
+            "[TRACED] After \"clear codes\". (item 329) Trace: rear_sensor_response_trace.txt (corrections "
+            + "item 329).");
+        count += labelComment(0x000843C8L, "rear_stuck_rich_copy_check",
+            "[TRACED] Checks the copy. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x000843F8L, "rear_stuck_rich_restore",
+            "[TRACED] Kept value := copy. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00084418L, "rear_stuck_rich_save",
+            "[TRACED] Copy := kept value. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00084438L, "rear_stuck_rich_task",
+            "[TRACED] 32 ms: the steps of P013E. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x0008447AL, "rear_stuck_rich_arm",
+            "[TRACED] Armed at the start of a cut: rear rich, no enrichment for a while, over 1600 rpm, 450 "
+            + "C, coolant 70 C. (item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x000846BEL, "rear_stuck_rich_count",
+            "[TRACED] Passes over 0.5 V in the cut. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00084748L, "rear_cut_passes",
+            "[TRACED] [A508]: 32 ms passes in this cut. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x0008477CL, "rear_stuck_rich_fall_seen",
+            "[TRACED] Lowest voltage and \"it moved\" flag. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00084870L, "rear_stuck_rich_verdict",
+            "[TRACED] P013E at the end of a cut of 156 passes (5 s): still over 0.5 V = fail. (item 329) "
+            + "Trace: rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x0008496EL, "set2_A511_0",
             "[TRACED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFA511 "
             + "K+1=0xFFFFA512 I=0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
+        count += labelComment(0x00084978L, "rear_stuck_rich_defaults",
+            "[TRACED] Memory-lost defaults. (item 329) Trace: rear_sensor_response_trace.txt (corrections "
+            + "item 329).");
         count += labelComment(0x000849F4L, "thunk_to_084D8C_0849F4",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x084D8C. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
+        count += labelComment(0x000849F8L, "rear_stuck_lean_kept_check",
+            "[TRACED] Boot check of the kept P013F time. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00084A28L, "rear_stuck_lean_start",
+            "[DECODED] Start values. (item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00084A3EL, "thunk_to_084D8C_084A3E",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x084D8C. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
-        count += labelComment(0x00084D82L, "set2_A527_0",
-            "[TRACED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFA527 "
-            + "K+1=0xFFFFA528 I=0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
-            + "(corrections item 108).");
+        count += labelComment(0x00084A42L, "rear_stuck_lean_copy_check",
+            "[TRACED] Checks the copy. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00084A72L, "rear_stuck_lean_restore",
+            "[TRACED] Kept value := copy. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00084A92L, "rear_stuck_lean_save",
+            "[TRACED] Copy := kept value. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0x00084AB2L, "rear_stuck_lean_task",
+            "[TRACED] 32 ms: the steps of P013F. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0x00084AC2L, "rear_stuck_lean_inputs",
+            "[TRACED] Inputs, then 0x084B1A. (item 329) Trace: rear_sensor_response_trace.txt (corrections "
+            + "item 329).");
+        count += labelComment(0x00084B1AL, "rear_stuck_lean_arm",
+            "[TRACED] Armed when a cut of over 156 passes ends with the rear under 0.15 V. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00084CD4L, "rear_stuck_lean_verdict",
+            "[TRACED] P013F: 3750 passes (2 min) under 0.3 V after the cut = fail. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0x00084D82L, "rear_stuck_lean_flags_clear",
+            "[TRACED] [A527], [A528] := 0. (item 329) Trace: rear_sensor_response_trace.txt (corrections "
+            + "item 329).");
+        count += labelComment(0x00084D8CL, "rear_stuck_lean_defaults",
+            "[TRACED] Memory-lost defaults. (item 329) Trace: rear_sensor_response_trace.txt (corrections "
+            + "item 329).");
         count += labelComment(0x00084E6CL, "call_084E80_then_085068",
             "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x084E80 B=0x085068. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -15984,6 +16260,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00086394L, "p0604_from_ram_test",
             "[DECODED] [2F1C] := 1 when the power-on RAM test result [5B88] or [5B89] is not 0; else [A590] "
             + ":= 1. (item 302) Trace: double_kept_values_trace.txt (corrections item 302).");
+        return count;
+    }
+
+    private int decodedLabels9() {
+        int count = 0;
         count += labelComment(0x000863C4L, "p0604_sum_key_on",
             "[DECODED] Key-on: clears [2F1E] when the last key-off was completed; copies it to [A593]. (item "
             + "302) Trace: double_kept_values_trace.txt (corrections item 302).");
@@ -16326,11 +16607,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00096B64L, "dtc_P2610_wake_timer_judge",
             "[DECODED] Timer [8EB4] against [8EC0] x 64 ms: over 24 % apart = bad; [8EB8] must be 2.046. "
             + "(item 289) Trace: wake_timer_limits_trace.txt (corrections item 289).");
-        return count;
-    }
-
-    private int decodedLabels9() {
-        int count = 0;
         count += labelComment(0x00097514L, "set_8E30_0",
             "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E30 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -17057,6 +17333,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF24A2L, "pedal2_low_kept",
             "[TRACED] Second pedal signal too low. (item 313) Trace: kept_test_counters_trace.txt "
             + "(corrections item 313).");
+        return count;
+    }
+
+    private int decodedLabels10() {
+        int count = 0;
         count += labelComment(0xFFFF24A4L, "kept_brake_contact_fault",
             "[TRACED] kept byte: 1 = the two brake contacts disagree; cruise control stays off. (item 272) "
             + "Trace: pedal_and_brake_checks_trace.txt (corrections item 272).");
@@ -17124,6 +17405,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2E2AL, "cpu_self_test_fail_count",
             "[TRACED] Kept count of failed self-tests in a row. (item 306) Trace: "
             + "wake_timer_kept_values_trace.txt (corrections item 306).");
+        count += labelComment(0xFFFF2EBCL, "rear_fall_kept",
+            "[TRACED] KEPT guarded u16: last P013A fall time. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0xFFFF2EC8L, "rear_rise_kept",
+            "[TRACED] KEPT guarded u16: last P013B rise time. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0xFFFF2ED4L, "rear_stuck_rich_kept",
+            "[TRACED] KEPT guarded u16: last P013E result. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0xFFFF2EE0L, "rear_stuck_lean_kept",
+            "[TRACED] KEPT guarded u16: last P013F result. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
         count += labelComment(0xFFFF2F1CL, "p0604_ram_test",
             "[TRACED] Kept: power-on RAM test failed, P0604. (item 302) Trace: double_kept_values_trace.txt "
             + "(corrections item 302).");
@@ -17368,11 +17661,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF41D0L, "crank_pulse_count_state",
             "[TRACED] 1 = 30 pulses in the last revolution, 2 = another number, 0 = not known. (item 315) "
             + "Trace: crank_and_valve_line_tests_trace.txt (corrections item 315).");
-        return count;
-    }
-
-    private int decodedLabels10() {
-        int count = 0;
         count += labelComment(0xFFFF41D2L, "crank_pulse_count",
             "[TRACED] Pulses in this revolution. (item 315) Trace: crank_and_valve_line_tests_trace.txt "
             + "(corrections item 315).");
@@ -17988,6 +18276,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Float volts = lagged converter word [4034] * 20 / 65536. SSM getter index 0xFB reads it "
             + "/ 0.08, which the RomRaider logger definition names Throttle Motor Voltage. The servo scales its "
             + "output by 14 / this. Trace: throttle_servo_trace.txt (corrections item 139).");
+        return count;
+    }
+
+    private int decodedLabels11() {
+        int count = 0;
         count += labelComment(0xFFFF65A9L, "ignition_switch_gated_copy",
             "[TRACED] Bit 1 of byte [4483]; set only while [8E98] == 0 (0x022CB6). Same as [65BD]. Trace: "
             + "switch_status_block_trace.txt (corrections item 216).");
@@ -18327,11 +18620,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6C4CL, "first_self_test_fault",
             "[TRACED] Number of the first self-test fault, from chip word 127. (item 321) Trace: "
             + "throttle_safety_report_trace.txt (corrections item 321).");
-        return count;
-    }
-
-    private int decodedLabels11() {
-        int count = 0;
         count += labelComment(0xFFFF6C4DL, "second_self_test_fault",
             "[TRACED] Number of the second one. (item 321) Trace: throttle_safety_report_trace.txt "
             + "(corrections item 321).");
@@ -18790,7 +19078,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] byte; one-way latch set by 0x03A230 when word [9FA6] >= 1000 (cal 0x0CBDA8); blocks "
             + "setting [7C18] afterwards. Trace: fn_077FA0_trace.txt (corrections item 125).");
         count += labelComment(0xFFFF7C1CL, "high_load_term_off",
-            "[UNVERIFIED] f32: always 0 in this calibration. (item 232) Trace: neutral_fuel_terms_trace.txt "
+            "[TRACED] f32: always 0 in this calibration. (item 232) Trace: neutral_fuel_terms_trace.txt "
             + "(corrections item 232).");
         count += labelComment(0xFFFF7C68L, "any_cut_byte",
             "[TRACED] 0x03AAA4: 1 iff any of eleven cut bytes incl. [7C9D] == 1. Trace: "
@@ -18968,6 +19256,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7E54L, "sched_last_step_byte",
             "[TRACED] S+12: the unreduced r4&0xFF of the last 0x03D856 call (0x03D880). Read by 0x03DD4E. "
             + "Trace: fns_03D856_02EB02_trace.txt (corrections item 114).");
+        return count;
+    }
+
+    private int decodedLabels12() {
+        int count = 0;
         count += labelComment(0xFFFF7E55L, "sched_init_request",
             "[TRACED] S+13: 1 makes the next 0x03D856 call take the init path. Set by 0x03D708 and 0x03DBF4; "
             + "cleared at 0x03D8A2. Trace: fns_03D856_02EB02_trace.txt (corrections item 114).");
@@ -19299,11 +19592,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Written only by 0x0448F4 at 0x044CCA (0 or 1). 0x04438C needs it == 1 for blocks "
             + "A/B/C/main. 0x02487C packs it into bit 6 of [6893]. Trace: fn_0448F4_trace.txt (corrections item "
             + "114).");
-        return count;
-    }
-
-    private int decodedLabels12() {
-        int count = 0;
         count += labelComment(0xFFFF8235L, "fbkc_rpm_hi_ok_copy",
             "[TRACED] 0x04581A: 1 iff [824C] == 1. The value 0 selects head exit 7 ([81F0] = [81FC]). Trace: "
             + "fn_0448F4_trace.txt (corrections item 114).");
@@ -19912,6 +20200,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9154L, "cam_angle_lagged_ch0_f32",
             "[TRACED] f32 deg, lagged cam angle. Writer 0x0618A8. Trace: avcs_monitors_trace.txt (corrections "
             + "item 140).");
+        return count;
+    }
+
+    private int decodedLabels13() {
+        int count = 0;
         count += labelComment(0xFFFF9158L, "cam_angle_lagged_ch1_f32",
             "[TRACED] f32 deg, lagged cam angle. Writer 0x0618A8. Trace: avcs_monitors_trace.txt (corrections "
             + "item 140).");
@@ -20294,11 +20587,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF97FEL, "coil_1_driver_status",
             "[TRACED] u8, first of four: coil driver status from the chip. (item 327) Trace: "
             + "knock_coil_codes_trace.txt (corrections item 327).");
-        return count;
-    }
-
-    private int decodedLabels13() {
-        int count = 0;
         count += labelComment(0xFFFF984CL, "cat_monitor_enable",
             "[TRACED] Byte: catalyst-monitor enable, written by 0x073A74 / 0x074568. Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
@@ -20532,15 +20820,63 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA3AEL, "rear_o2_enable_bits",
             "[TRACED] Byte: bit 7 / bit 3 rear-O2 monitor enables, written by 0x08054A. Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
+        count += labelComment(0xFFFFA3D8L, "cut_start_rpm",
+            "[TRACED] f32 rpm at the start of the lean cut. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0xFFFFA3DCL, "cut_start_temp_estimate",
+            "[TRACED] f32 [A484] at the start of the lean cut. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0xFFFFA3E0L, "cut_lean_passes",
+            "[TRACED] u16: 64 ms passes of fuel cut with the front sensor lean. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0xFFFFA3FAL, "p0140_enable_a",
             "[UNVERIFIED] Byte: written by 0x080E92 (P0140 family enable). Trace: misfire_signal_writer_trace.txt "
             + "(corrections item 143).");
         count += labelComment(0xFFFFA3FBL, "p0140_enable_b",
             "[UNVERIFIED] Byte: written by 0x081240 (P0140 family enable). Trace: misfire_signal_writer_trace.txt "
             + "(corrections item 143).");
+        count += labelComment(0xFFFFA484L, "exhaust_temp_estimate",
+            "[TRACED] f32: exhaust or catalyst temperature estimate, C (inferred). (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0xFFFFA48AL, "rear_fall_passes",
+            "[TRACED] u16: 32 ms passes from 0.5 to 0.2 V; 65535 = none. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0xFFFFA48CL, "rear_heater_warm_passes",
+            "[TRACED] u16: 64 ms passes with the rear heater on. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0xFFFFA498L, "rear_fall_pass_flag",
+            "[TRACED] u8 1 = P013A passed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0xFFFFA499L, "rear_fall_fail_flag",
+            "[TRACED] u8 1 = P013A failed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0xFFFFA4D2L, "rear_rise_passes",
+            "[TRACED] u16: 32 ms passes from 0.3 to 0.5 V; 65535 = none. (item 329) Trace: "
+            + "rear_sensor_response_trace.txt (corrections item 329).");
+        count += labelComment(0xFFFFA4D9L, "rear_rise_pass_flag",
+            "[TRACED] u8 1 = P013B passed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0xFFFFA4DAL, "rear_rise_fail_flag",
+            "[TRACED] u8 1 = P013B failed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
         count += labelComment(0xFFFFA4DDL, "lean_step_long_select_0",
             "[TRACED] u8: no store anywhere (lower bound) -> 0; so the lean-step counter uses 234 passes, "
             + "never 2188. (item 158) Trace: lean_step_7912_trace.txt (corrections item 158).");
+        count += labelComment(0xFFFFA508L, "rear_cut_pass_count",
+            "[TRACED] u16: 32 ms passes in this fuel cut. (item 329) Trace: rear_sensor_response_trace.txt "
+            + "(corrections item 329).");
+        count += labelComment(0xFFFFA511L, "rear_stuck_rich_fail_flag",
+            "[TRACED] u8 1 = P013E failed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0xFFFFA512L, "rear_stuck_rich_pass_flag",
+            "[TRACED] u8 1 = P013E passed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0xFFFFA527L, "rear_stuck_lean_fail_flag",
+            "[TRACED] u8 1 = P013F failed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
+        count += labelComment(0xFFFFA528L, "rear_stuck_lean_pass_flag",
+            "[TRACED] u8 1 = P013F passed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
+            + "329).");
         count += labelComment(0xFFFFA591L, "double_values_test_passed",
             "[TRACED] 1 after 63 good rounds of the double-kept values. (item 302) Trace: "
             + "double_kept_values_trace.txt (corrections item 302).");

@@ -10715,3 +10715,16 @@ Trace: `disassembly/analysis/lean_rich_codes_trace.txt`. Emulation: `scripts/tra
 * **Kept over key-off:** rpm, load % and coolant of the first fail (f32 `0xFFFF2544`, `0xFFFF254C`, `0xFFFF2554`). A stored code heals only by good running in similar conditions: rpm within 375, load within 20 %, coolant on the same side of 71 °C.
 
 Named 13 functions and 10 cells (cluster `lean_rich_codes`). No lever. Nothing here needs a log.
+
+---
+
+## 329. Rear oxygen sensor response codes: the ECU only waits for a 5-second overrun fuel cut; it does not change the fuel for the test — **ANSWERS plan row 134; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/rear_sensor_response_trace.txt`. Emulation: `scripts/trace/emu_rear_sensor_response.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e; all four codes are on.
+
+* **Passive.** Everything these tests write is in their own memory; no fuel code reads it. The rich-to-lean step is the driver lifting off.
+* **P013A:** rear sensor takes over 0.83 s from 0.5 to 0.2 V. **P013E:** still over 0.5 V after a 5 s cut. **P013B:** over 4.0 s from 0.3 to 0.5 V once the fuel is back. **P013F:** under 0.3 V for 2 minutes after the cut.
+* **Needs:** a lean cut of 5 s begun over 1600 rpm, coolant over 70 °C, a temperature estimate `0xFFFFA484` over 450, rear heater on for 3 minutes, and a rear voltage of at least 0.55 V before the cut. Without that rich start there is no P013A result at all.
+* `0xFFFFA484` is an exhaust or catalyst temperature estimate (inferred from what feeds it).
+
+Named 101 functions and 20 cells (cluster `rear_sensor_response`), including the P0137 and P0140 steps, which are switched off. No lever. Nothing here needs a log.
