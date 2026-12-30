@@ -12086,3 +12086,17 @@ Trace: `disassembly/analysis/calibration_names_trace.txt`. Check: `scripts/trace
 * **`0x0CC1B0`..`0x0CC1D4` "neutral state 1..5"** are the rpm limits for gears 1 to 5 of an automatic. This manual car uses `0x0CC180`..`0x0CC1A4`.
 * **Found on the way:** the definition name "Low pulse width fuel injector compensation maximum IPW" (`0x0D2D2C`) is wrong too: the code compares it with engine speed. Other single-value definition names have not been checked this way.
 * In Ghidra: run `RetireStaleLabels.java` first, then the import script.
+
+---
+
+## 431. Code names older than the function programme: 242 are right by rule, 139 replaced — **ANSWERS plan row 241; 2026-12-30; SINGLE READER; NAMES COMPARED WITH BYTES AND WITH EARLIER TRACES**
+
+Trace: `disassembly/analysis/code_names_trace.txt`. Emulation and byte rules: `scripts/trace/emu_code_names.py`.
+
+* **406 names below `0x0A9000` had no settled trace**: 140 on a function start, 48 inside a function, 218 on data.
+* **Right, in all three bins:** 12 interrupt names, 53 pool slot names, 26 "return 0" names and all 151 fault code switch names. So the switches seen in ECUFlash do belong to the codes they name.
+* **Replaced: 139.** 91 function names, 40 names inside a function (now `mid_...`), 8 names of data.
+* **Worst cases:** `avcs_control__...` (`0x031DEA`..`0x031EAE`) is the closed-loop fuel model; `fuel_system_init` (`0x00FC04`) stops the program for reflashing; `stack_frame_setup` (`0x002EDC`) starts a task; `ipw_output_pack` (`0x02EE78`) clears kept bytes; `sensor_dtc_dispatch` (`0x07CCD0`) sets the injector codes; `evap_workspace_init` (`0x0665C0`) belongs to the front O2 sensor check.
+* **Task times in the old names were wrong**: task 8 runs every 4 ms and task 9 every 8 ms (item 403), not 20 ms.
+* **Limit:** the function contracts are one reader's summary of short code; 15 of them were run in the emulator, 12 empty ones and jumps were checked by rule, the others come from the listing or from an earlier trace. Older prose may still use the old names.
+* In Ghidra: run `RetireStaleLabels.java` first, then the import script.

@@ -617,7 +617,7 @@ the journal on another model. About 3 hours.
 | 238 | ✓ **Constants no definition names: boost, cams, fuel pump, fans** — done 2026-12-30 (batch 36) | `0x047000`..`0x04FFFF`, `0x058000`..`0x065FFF` | item 428: list of 350 in `docs/constants/boost-cams-pump.md`, none changed by the tune; cams work from 0 to 115 °C coolant; the direct cam correction is 0 within 5° of error |
 | 239 | ✓ **Constants no definition names: sensors and network** — done 2026-12-30 (batch 36) | `0x011000`..`0x02DFFF` | item 429: list of 810 in `docs/constants/sensors-and-network.md`, none changed by the tune; air conditioning blocked from 112 °C and 5800 rpm; load from pressure = 0.001751 x mmHg - 0.0834 |
 | 240 | ✓ **Calibration names given by this project, not by the definition file** — done 2026-12-30 (batch 36) | 176 own names in `0x0C0000`..`0x0DFFFF` | item 430: 135 compared with the code, 109 wrong or too vague, all renamed; 264 labels that quote a definition stand on the right address |
-| 241 | **Code names never checked** (batch 36) | 425 code addresses named before the function programme, among them "ISR_...", "stubpool_...", "dt_accumulate_float" | which are function starts, which are in the middle of a function, and which say something wrong |
+| 241 | ✓ **Code names never checked** — done 2026-12-30 (batch 36) | 406 names below `0x0A9000` | item 431: 242 right by rule (all 151 fault code switches among them), 139 replaced: wrong, inside a function, or naming what lies elsewhere |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

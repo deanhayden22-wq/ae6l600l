@@ -68467,6 +68467,1396 @@
    "item": 430,
    "cluster": "calibration_names",
    "decoded_name": "rev_output_smoothing_1_B"
+  },
+  {
+   "address": "0x002EDC",
+   "kind": "function",
+   "name": "os_activate_task",
+   "comment": "Requests task r4: takes one from its free-count and puts it in the ready queue; returns 4 when the count is 0. Not a stack helper. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "os_activate_task"
+  },
+  {
+   "address": "0x002FEC",
+   "kind": "function",
+   "name": "os_call_hook_3F28",
+   "comment": "Sets bit 14 of the OS state word [1290], calls the function at ROM 0x3F28 (0x00E4FA), clears the bit. No injector. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "os_call_hook_3F28"
+  },
+  {
+   "address": "0x004CCA",
+   "kind": "function",
+   "name": "empty_fn_004CCA",
+   "comment": "rts, nop. No throttle calculation. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "empty_fn_004CCA"
+  },
+  {
+   "address": "0x006828",
+   "kind": "function",
+   "name": "memory_chip_send_command",
+   "comment": "Selects the memory chip, sends the 4-byte command r4, deselects. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "memory_chip_send_command"
+  },
+  {
+   "address": "0x006884",
+   "kind": "function",
+   "name": "memory_chip_busy",
+   "comment": "1 while the memory chip is still writing (port bit 9 low). (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "memory_chip_busy"
+  },
+  {
+   "address": "0x006B5A",
+   "kind": "function",
+   "name": "memory_chip_command_word",
+   "comment": "Command word for the memory chip from operation r4, address r5, data r6. Not a calibration offset. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "memory_chip_command_word"
+  },
+  {
+   "address": "0x0085AC",
+   "kind": "function",
+   "name": "coil_dwell_task_jump",
+   "comment": "Jump to the coil dwell lookup 0x008948. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "coil_dwell_task_jump"
+  },
+  {
+   "address": "0x0084D8",
+   "kind": "function",
+   "name": "coil_requests_clear",
+   "comment": "Clears the coil requests. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "coil_requests_clear"
+  },
+  {
+   "address": "0x009106",
+   "kind": "function",
+   "name": "empty_fn_009106",
+   "comment": "rts, nop. No injection state machine. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "empty_fn_009106"
+  },
+  {
+   "address": "0x00C36C",
+   "kind": "function",
+   "name": "jump_00C374",
+   "comment": "Jump to 0x00C374. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "jump_00C374"
+  },
+  {
+   "address": "0x00C370",
+   "kind": "function",
+   "name": "jump_00C3DA",
+   "comment": "Jump to 0x00C3DA. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "jump_00C3DA"
+  },
+  {
+   "address": "0x00CBEE",
+   "kind": "function",
+   "name": "empty_fn_00CBEE",
+   "comment": "rts, nop. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "empty_fn_00CBEE"
+  },
+  {
+   "address": "0x00D658",
+   "kind": "function",
+   "name": "throttle_position_range_check",
+   "comment": "Two throttle position words: stored only inside their limits, bad ones counted. Not an interrupt, no crank angle. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "throttle_position_range_check"
+  },
+  {
+   "address": "0x00DCE4",
+   "kind": "function",
+   "name": "message_send_by_table",
+   "comment": "Builds a message from table r4, row r5 and the longs at r6. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "message_send_by_table"
+  },
+  {
+   "address": "0x00E3B2",
+   "kind": "function",
+   "name": "os_task_8_4ms",
+   "comment": "Task 8: switches, battery, air pressure, then the 4 ms list. 4 ms, not 20. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "os_task_8_4ms"
+  },
+  {
+   "address": "0x00E3E4",
+   "kind": "function",
+   "name": "os_task_11_empty",
+   "comment": "Task 11: ends at once. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "os_task_11_empty"
+  },
+  {
+   "address": "0x00E448",
+   "kind": "function",
+   "name": "os_task_9_8ms",
+   "comment": "Task 9: throttle position check, then the 8 ms list. 8 ms, not 20. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "os_task_9_8ms"
+  },
+  {
+   "address": "0x00E486",
+   "kind": "function",
+   "name": "os_task_5_crank_30deg",
+   "comment": "Task 5: knock window, cam angle, injectors, coils and the 30 degree list, once per crank step. Not 20 ms. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "os_task_5_crank_30deg"
+  },
+  {
+   "address": "0x00E4E6",
+   "kind": "function",
+   "name": "os_task_12_slow_lists",
+   "comment": "Task 12: calls the picker of the slow lists 0x010D58. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "os_task_12_slow_lists"
+  },
+  {
+   "address": "0x00E54E",
+   "kind": "function",
+   "name": "slow_step_32ms",
+   "comment": "Calls 0x005798, then the 32 ms list. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "slow_step_32ms"
+  },
+  {
+   "address": "0x00F312",
+   "kind": "function",
+   "name": "adc0_unexpected_halt",
+   "comment": "Converter group 0 interrupt, not used: clears its flag, then writes the fault log and halts. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "adc0_unexpected_halt"
+  },
+  {
+   "address": "0x00F320",
+   "kind": "function",
+   "name": "crank_irq_vector_178",
+   "comment": "Vector 178: clears bit 2 of the timer status, then 0x007110, 0x007D26 and 0x00BB6C. Not the converter. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "crank_irq_vector_178"
+  },
+  {
+   "address": "0x007110",
+   "kind": "function",
+   "name": "crank_tooth_irq_work",
+   "comment": "Work of vector 178 while [4172] = 0: engine-stopped handling and tooth state. Copies no converter results. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "crank_tooth_irq_work"
+  },
+  {
+   "address": "0x00FC04",
+   "kind": "function",
+   "name": "reprogram_request_stop",
+   "comment": "Stops the program for reflashing when a request came by CAN or serial line and the engine is stopped. No fuel set-up. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "reprogram_request_stop"
+  },
+  {
+   "address": "0x00FDEC",
+   "kind": "function",
+   "name": "mailbox_write_alternate",
+   "comment": "Writes r5 to the next of two slots of mailbox r4; the reader is 0x00FE22. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mailbox_write_alternate"
+  },
+  {
+   "address": "0x010800",
+   "kind": "function",
+   "name": "trap_log_write",
+   "comment": "Writes code r4 and value r5 in the kept fault log [2060], interrupts masked. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "trap_log_write"
+  },
+  {
+   "address": "0x010B2A",
+   "kind": "function",
+   "name": "trap_log_add_entry",
+   "comment": "Looks through the five kept fault log entries for the same code and counts it, or adds it. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "trap_log_add_entry"
+  },
+  {
+   "address": "0x010A46",
+   "kind": "function",
+   "name": "task_pass_gate",
+   "comment": "Start of a task: one pass less waiting [5B90 + id], [5B9D + id] = 0. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "task_pass_gate"
+  },
+  {
+   "address": "0x0117E8",
+   "kind": "function",
+   "name": "hcan_register_address",
+   "comment": "r0 = r5 for CAN unit 0, r5 + 0x800 for the other unit. Writes nothing. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "hcan_register_address"
+  },
+  {
+   "address": "0x01CF16",
+   "kind": "function",
+   "name": "option_bit_7_61F4",
+   "comment": "Bit 7 of option byte [61F4], 0 here. Not an engine state. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "option_bit_7_61F4"
+  },
+  {
+   "address": "0x023E48",
+   "kind": "function",
+   "name": "start_stumbled_is_1",
+   "comment": "r0 = ([67FC] == 1). Nothing to do with learned fuel. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "start_stumbled_is_1"
+  },
+  {
+   "address": "0x02EE78",
+   "kind": "function",
+   "name": "kept_3158_bytes_clear",
+   "comment": "Five kept bytes at [3158]..[3160] = 0. No injector output. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "kept_3158_bytes_clear"
+  },
+  {
+   "address": "0x02F8EA",
+   "kind": "function",
+   "name": "cranking_or_stalled_is_1",
+   "comment": "r0 = ([726C] == 1): cranking or stalled. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "cranking_or_stalled_is_1"
+  },
+  {
+   "address": "0x03605E",
+   "kind": "function",
+   "name": "ol_delay_word_jump",
+   "comment": "Jump to 0x03643A. Reads no knock value itself. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "ol_delay_word_jump"
+  },
+  {
+   "address": "0x036A98",
+   "kind": "function",
+   "name": "drive_off_enrich_clear",
+   "comment": "Start values of the drive-off enrichment bytes [7A0C]..; copies the neutral switch. No hysteresis. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "drive_off_enrich_clear"
+  },
+  {
+   "address": "0x036C3C",
+   "kind": "function",
+   "name": "post_start_7A14_jump",
+   "comment": "Jump to 0x036C48. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "post_start_7A14_jump"
+  },
+  {
+   "address": "0x039528",
+   "kind": "function",
+   "name": "rear_o2_rich_hold_jump",
+   "comment": "Jump to 0x039668. No full-load enrichment. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "rear_o2_rich_hold_jump"
+  },
+  {
+   "address": "0x03A222",
+   "kind": "function",
+   "name": "misfire_count_flag_jump",
+   "comment": "Jump to 0x03A230. No fuel trim. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "misfire_count_flag_jump"
+  },
+  {
+   "address": "0x03D63A",
+   "kind": "function",
+   "name": "injector_dead_time_get",
+   "comment": "r0 = long [4280]. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "injector_dead_time_get"
+  },
+  {
+   "address": "0x040314",
+   "kind": "function",
+   "name": "base_timing_warmup_term",
+   "comment": "[7F2C] by coolant from one of four tables, chosen by neutral and [647C]. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "base_timing_warmup_term"
+  },
+  {
+   "address": "0x040918",
+   "kind": "function",
+   "name": "timing_integrator_chain",
+   "comment": "Calls the four routines of the timing integrator [7FBC]. Initialises nothing. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "timing_integrator_chain"
+  },
+  {
+   "address": "0x0436B6",
+   "kind": "function",
+   "name": "per_gear_timing_gates",
+   "comment": "Speed and load hysteresis bytes [80F8], [80F9] for the per-gear timing that is multiplied by 0. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "per_gear_timing_gates"
+  },
+  {
+   "address": "0x0459F6",
+   "kind": "function",
+   "name": "knock_advance_applied_8260",
+   "comment": "[8260] = knock advance [8258] times the learned advance, plus [8268] (table 0x0AE6B8, all 0) times [8200] when byte 0x0D299B is set. No knock window. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "knock_advance_applied_8260"
+  },
+  {
+   "address": "0x045A3E",
+   "kind": "function",
+   "name": "flkc_window_all_ok",
+   "comment": "[8277] = 1 when rpm and load are in the window and bytes [8287]..[828A] are all 1. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "flkc_window_all_ok"
+  },
+  {
+   "address": "0x045EEA",
+   "kind": "function",
+   "name": "flkc_wait_count_clear",
+   "comment": "Word [8274] = 0. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "flkc_wait_count_clear"
+  },
+  {
+   "address": "0x046296",
+   "kind": "function",
+   "name": "flkc_correction_filtered",
+   "comment": "[828C] from the current learned cell, limited to 0 or by the learned advance, smoothed while no knock. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "flkc_correction_filtered"
+  },
+  {
+   "address": "0x046F82",
+   "kind": "function",
+   "name": "spark_dwell_room_check",
+   "comment": "While running: is enough angle left for the dwell? (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "spark_dwell_room_check"
+  },
+  {
+   "address": "0x047B66",
+   "kind": "function",
+   "name": "knock_cal_copy_jump",
+   "comment": "Calls 0x058800, then an empty function. No injection window. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "knock_cal_copy_jump"
+  },
+  {
+   "address": "0x04AE6A",
+   "kind": "function",
+   "name": "run_if_gate_8EDC_clear",
+   "comment": "Runs its list only while [8EDC] = 0. Not an open loop test. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "run_if_gate_8EDC_clear"
+  },
+  {
+   "address": "0x04AE7C",
+   "kind": "function",
+   "name": "gate_8EDC_load_only",
+   "comment": "Loads [8EDC] and returns. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "gate_8EDC_load_only"
+  },
+  {
+   "address": "0x04AE82",
+   "kind": "function",
+   "name": "crank_state_change_list",
+   "comment": "r4 = 1: start values for running; else timing and spark cleared. No fuel table. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "crank_state_change_list"
+  },
+  {
+   "address": "0x04B4D8",
+   "kind": "function",
+   "name": "jump_05A928",
+   "comment": "Jump to 0x05A928, one of four such jumps. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "jump_05A928"
+  },
+  {
+   "address": "0x0584BE",
+   "kind": "function",
+   "name": "checks_allowed_AE08",
+   "comment": "r0 = ([AE08] == 1). (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "checks_allowed_AE08"
+  },
+  {
+   "address": "0x0584C8",
+   "kind": "function",
+   "name": "checks_allowed_AE09",
+   "comment": "r0 = ([AE09] == 1): as AE08, and battery 10.9 V or more. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "checks_allowed_AE09"
+  },
+  {
+   "address": "0x05850E",
+   "kind": "function",
+   "name": "code_status_byte_get",
+   "comment": "Status byte [AD52 + k] of code slot k. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "code_status_byte_get"
+  },
+  {
+   "address": "0x058518",
+   "kind": "function",
+   "name": "code_stored_byte_get",
+   "comment": "Stored byte [3B06 + 2k] of code slot k. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "code_stored_byte_get"
+  },
+  {
+   "address": "0x058902",
+   "kind": "function",
+   "name": "front_o2_lambda_from_current",
+   "comment": "[8DE4] from table 0x0AF468 by [40E0]. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "front_o2_lambda_from_current"
+  },
+  {
+   "address": "0x05D1DA",
+   "kind": "function",
+   "name": "ram_byte_8F0B_get",
+   "comment": "r0 = byte [8F0B]. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "ram_byte_8F0B_get"
+  },
+  {
+   "address": "0x05D1E0",
+   "kind": "function",
+   "name": "cal_byte_0D97F0_get",
+   "comment": "r0 = ROM byte 0x0D97F0. A reply value, not a code switch. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "cal_byte_0D97F0_get"
+  },
+  {
+   "address": "0x05D1E6",
+   "kind": "function",
+   "name": "cal_byte_0D97F1_get",
+   "comment": "r0 = ROM byte 0x0D97F1. A reply value, not a code switch. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "cal_byte_0D97F1_get"
+  },
+  {
+   "address": "0x05D1EC",
+   "kind": "function",
+   "name": "cal_byte_0D97F2_get",
+   "comment": "r0 = ROM byte 0x0D97F2. A reply value, not a code switch. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "cal_byte_0D97F2_get"
+  },
+  {
+   "address": "0x05D1F2",
+   "kind": "function",
+   "name": "cal_byte_0D97F3_get",
+   "comment": "r0 = ROM byte 0x0D97F3. A reply value, not a code switch. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "cal_byte_0D97F3_get"
+  },
+  {
+   "address": "0x05D1F8",
+   "kind": "function",
+   "name": "cal_byte_0D97F4_get",
+   "comment": "r0 = ROM byte 0x0D97F4. A reply value, not a code switch. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "cal_byte_0D97F4_get"
+  },
+  {
+   "address": "0x05D1FE",
+   "kind": "function",
+   "name": "scan_load_get",
+   "comment": "r0 = scan tool load [AF73]. No fault history. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "scan_load_get"
+  },
+  {
+   "address": "0x05E76E",
+   "kind": "function",
+   "name": "word_36BE_set_byte",
+   "comment": "Byte [36BE] = r4. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "word_36BE_set_byte"
+  },
+  {
+   "address": "0x05E774",
+   "kind": "function",
+   "name": "value_8F04_set",
+   "comment": "[8F04] = r4 as a float. No interpolation. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "value_8F04_set"
+  },
+  {
+   "address": "0x0662D0",
+   "kind": "function",
+   "name": "front_stuck_kept_start_jump",
+   "comment": "Jump to 0x0665C0. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "front_stuck_kept_start_jump"
+  },
+  {
+   "address": "0x066580",
+   "kind": "function",
+   "name": "front_stuck_minmax_in_test_mode",
+   "comment": "In test mode 1 or 2 only: jumps to 0x066C40. No vapour purge. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "front_stuck_minmax_in_test_mode"
+  },
+  {
+   "address": "0x0665C0",
+   "kind": "function",
+   "name": "front_stuck_kept_start",
+   "comment": "Start values of the kept cells of the front sensor stuck check. No vapour system. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "front_stuck_kept_start"
+  },
+  {
+   "address": "0x071224",
+   "kind": "function",
+   "name": "kept_2530_zero",
+   "comment": "Guarded kept float [2530] = 0. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "kept_2530_zero"
+  },
+  {
+   "address": "0x071A76",
+   "kind": "function",
+   "name": "empty_fn_071A76",
+   "comment": "rts, nop. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "empty_fn_071A76"
+  },
+  {
+   "address": "0x071A7A",
+   "kind": "function",
+   "name": "rich_good_in_similar_clear",
+   "comment": "Kept byte [255E] = 0. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "rich_good_in_similar_clear"
+  },
+  {
+   "address": "0x071D14",
+   "kind": "function",
+   "name": "rich_check_allowed_97BC",
+   "comment": "[97BC] = 1 when P0172 may count: vapour valve off, or on long enough. (item 116) (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "rich_check_allowed_97BC"
+  },
+  {
+   "address": "0x071F48",
+   "kind": "function",
+   "name": "lean_count_p0171",
+   "comment": "Counts the passes over the lean limit for P0171. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "lean_count_p0171"
+  },
+  {
+   "address": "0x07200C",
+   "kind": "function",
+   "name": "lean_code_set_p0171",
+   "comment": "Sets P0171 after 5 lean counts, not at low fuel level. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "lean_code_set_p0171"
+  },
+  {
+   "address": "0x072066",
+   "kind": "function",
+   "name": "lean_code_clear_p0171",
+   "comment": "Clears P0171 after 39 passes under 1.15. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "lean_code_clear_p0171"
+  },
+  {
+   "address": "0x072584",
+   "kind": "function",
+   "name": "lean_rich_limits_by_airflow",
+   "comment": "Lean limit [97A4] and rich limit [97A8] by smoothed airflow. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "lean_rich_limits_by_airflow"
+  },
+  {
+   "address": "0x0758CA",
+   "kind": "function",
+   "name": "misfire_test_outputs",
+   "comment": "Calls the coil and injector parts of the misfire test. No exhaust gas recirculation. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "misfire_test_outputs"
+  },
+  {
+   "address": "0x07CC30",
+   "kind": "function",
+   "name": "injector_fault_counts",
+   "comment": "Counts bad injector circuit states per cylinder. No sensor. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "injector_fault_counts"
+  },
+  {
+   "address": "0x07CCD0",
+   "kind": "function",
+   "name": "injector_codes_set_clear",
+   "comment": "Sets or clears P0201 to P0204. No oxygen sensor. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "injector_codes_set_clear"
+  },
+  {
+   "address": "0x081A64",
+   "kind": "function",
+   "name": "rear_ratio_start_outside_test_mode",
+   "comment": "Start-up: unless in test mode, runs the rear sensor ratio start values. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "rear_ratio_start_outside_test_mode"
+  },
+  {
+   "address": "0x08C31E",
+   "kind": "function",
+   "name": "byte_A827_set_2",
+   "comment": "Byte [A827] = 2. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "byte_A827_set_2"
+  },
+  {
+   "address": "0x08E474",
+   "kind": "function",
+   "name": "p0128_coolant_start",
+   "comment": "Coolant at start for the P0128 test, twice, and a limit from 0x0C545C. Nothing per cylinder. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "p0128_coolant_start"
+  },
+  {
+   "address": "0x098832",
+   "kind": "function",
+   "name": "scan_reply_set_ok",
+   "comment": "Copies four longs {id, length, data} to the reply [B030] and marks it. No monitor gate. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "scan_reply_set_ok"
+  },
+  {
+   "address": "0x09884E",
+   "kind": "function",
+   "name": "scan_reply_set_refused",
+   "comment": "Reply [B040] = refused, with service r4 and reason r5. No monitor. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "scan_reply_set_refused"
+  },
+  {
+   "address": "0x09CABE",
+   "kind": "function",
+   "name": "message_send_table_2",
+   "comment": "Sends table 2, row 1 with the longs at r4. No stored picture. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "message_send_table_2"
+  },
+  {
+   "address": "0x09ED44",
+   "kind": "function",
+   "name": "key_off_messages_sent_set",
+   "comment": "[AF3D] = 1. No closed loop. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "key_off_messages_sent_set"
+  },
+  {
+   "address": "0x0083B8",
+   "kind": "function",
+   "name": "coils_and_dwell_clear",
+   "comment": "Clears all four coils, then the dwell. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "coils_and_dwell_clear"
+  },
+  {
+   "address": "0x07D526",
+   "kind": "function",
+   "name": "misfire_monitor_runner",
+   "comment": "Ten calls and a jump, run after the misfire chain when [98F6] = 1. No catalyst and no oxygen sensor. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "misfire_monitor_runner"
+  },
+  {
+   "address": "0x0281CC",
+   "kind": "function",
+   "name": "byte_96A0_is_1",
+   "comment": "r0 = ([96A0] == 1). (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "byte_96A0_is_1"
+  },
+  {
+   "address": "0x029AD0",
+   "kind": "function",
+   "name": "byte_9737_to_2",
+   "comment": "r0 = 2 when byte [9737] is not 0, else 0. No writer of [9737] found; nothing ties it to a fault code. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "byte_9737_to_2"
+  },
+  {
+   "address": "0x0040DE",
+   "kind": "rom",
+   "name": "mid_adc_bulk_read_0040DE",
+   "comment": "Inside 0x0040D4, third instruction. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_adc_bulk_read_0040DE"
+  },
+  {
+   "address": "0x0040E0",
+   "kind": "rom",
+   "name": "mid_adc_bulk_read_0040E0",
+   "comment": "Inside 0x0040D4, fourth instruction. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_adc_bulk_read_0040E0"
+  },
+  {
+   "address": "0x00437C",
+   "kind": "rom",
+   "name": "mid_adc_group0_store",
+   "comment": "Inside 0x00432A. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_adc_group0_store"
+  },
+  {
+   "address": "0x004410",
+   "kind": "rom",
+   "name": "mid_adc_group1_store",
+   "comment": "Inside 0x0043EE. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_adc_group1_store"
+  },
+  {
+   "address": "0x00700A",
+   "kind": "rom",
+   "name": "mid_pos_irq_gate_set",
+   "comment": "Inside 0x006FFC, which sets [4172]. No loop state. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_pos_irq_gate_set"
+  },
+  {
+   "address": "0x009ED6",
+   "kind": "rom",
+   "name": "mid_injector_start_adds_dead_time",
+   "comment": "Inside 0x009EA0. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_injector_start_adds_dead_time"
+  },
+  {
+   "address": "0x00A0C8",
+   "kind": "rom",
+   "name": "mid_injector_event_00A0C8",
+   "comment": "Inside 0x009F72, the injector timer set-up. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_injector_event_00A0C8"
+  },
+  {
+   "address": "0x00A148",
+   "kind": "rom",
+   "name": "mid_injector_event_00A148",
+   "comment": "Inside 0x009F72, the injector timer set-up. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_injector_event_00A148"
+  },
+  {
+   "address": "0x00F754",
+   "kind": "rom",
+   "name": "mid_wdt_exit_pop",
+   "comment": "A register pop at the end of the timer interrupt 0x00F6E6. Not a port and no airflow meter bits. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_wdt_exit_pop"
+  },
+  {
+   "address": "0x01FE54",
+   "kind": "rom",
+   "name": "mid_airflow_cap_entry",
+   "comment": "Inside 0x01FE46. No front sensor. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_airflow_cap_entry"
+  },
+  {
+   "address": "0x021A40",
+   "kind": "rom",
+   "name": "mid_front_lambda_filters",
+   "comment": "Third instruction of 0x021A3C. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_front_lambda_filters"
+  },
+  {
+   "address": "0x02F03C",
+   "kind": "rom",
+   "name": "mid_after_start_pulse_floor",
+   "comment": "Inside 0x02EFD2. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_after_start_pulse_floor"
+  },
+  {
+   "address": "0x02F984",
+   "kind": "rom",
+   "name": "cranking_factor_lookups_body",
+   "comment": "Body of 0x02F974, reached only while [65F1] = 0. Cranking factors, no transient fuel. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "cranking_factor_lookups_body"
+  },
+  {
+   "address": "0x0303C2",
+   "kind": "rom",
+   "name": "mid_injector_dead_time",
+   "comment": "Second instruction of 0x0303C0. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_injector_dead_time"
+  },
+  {
+   "address": "0x030674",
+   "kind": "rom",
+   "name": "literal_pool_030674",
+   "comment": "Data in the literal pool of 0x0304BE, not code. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "literal_pool_030674"
+  },
+  {
+   "address": "0x031628",
+   "kind": "rom",
+   "name": "mid_closed_loop_permission_1",
+   "comment": "Sixth instruction of 0x03161E. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_closed_loop_permission_1"
+  },
+  {
+   "address": "0x03162C",
+   "kind": "rom",
+   "name": "mid_closed_loop_permission_2",
+   "comment": "Eighth instruction of 0x03161E. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_closed_loop_permission_2"
+  },
+  {
+   "address": "0x031966",
+   "kind": "rom",
+   "name": "mid_closed_loop_permission_store",
+   "comment": "Inside 0x03161E: stores [7452] = 0. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_closed_loop_permission_store"
+  },
+  {
+   "address": "0x031DEA",
+   "kind": "rom",
+   "name": "mid_afc_model_031DEA",
+   "comment": "Inside 0x031DB4, the closed-loop fuel model. No cams. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_afc_model_031DEA"
+  },
+  {
+   "address": "0x031E12",
+   "kind": "rom",
+   "name": "mid_afc_model_dead_time_lookup",
+   "comment": "Inside 0x031DB4: dead time table 0x0CFA38. No cams. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_afc_model_dead_time_lookup"
+  },
+  {
+   "address": "0x031E34",
+   "kind": "rom",
+   "name": "mid_afc_model_time_constant_lookup",
+   "comment": "Inside 0x031DB4: time constant table 0x0D121C. No cams. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_afc_model_time_constant_lookup"
+  },
+  {
+   "address": "0x031E58",
+   "kind": "rom",
+   "name": "mid_afc_model_031E58",
+   "comment": "Inside 0x031DB4. No cams. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_afc_model_031E58"
+  },
+  {
+   "address": "0x031E98",
+   "kind": "rom",
+   "name": "mid_afc_model_031E98",
+   "comment": "Inside 0x031DB4. No cams. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_afc_model_031E98"
+  },
+  {
+   "address": "0x031EAE",
+   "kind": "rom",
+   "name": "mid_afc_model_product",
+   "comment": "Inside 0x031DB4. No cam duty. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_afc_model_product"
+  },
+  {
+   "address": "0x033CC4",
+   "kind": "rom",
+   "name": "mid_cl_target_load_table",
+   "comment": "Third instruction of 0x033CC0. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_cl_target_load_table"
+  },
+  {
+   "address": "0x036070",
+   "kind": "rom",
+   "name": "mid_ol_enrichment_update",
+   "comment": "Inside 0x03606C, the open loop enrichment. Not the loop change. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_ol_enrichment_update"
+  },
+  {
+   "address": "0x03644E",
+   "kind": "rom",
+   "name": "mid_ol_delay_word_update",
+   "comment": "Inside 0x03643A. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_ol_delay_word_update"
+  },
+  {
+   "address": "0x03684A",
+   "kind": "rom",
+   "name": "mid_exhaust_temp_estimate",
+   "comment": "Second instruction of 0x036848. No pair select. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_exhaust_temp_estimate"
+  },
+  {
+   "address": "0x03697A",
+   "kind": "rom",
+   "name": "mid_cl_ol_transition_test",
+   "comment": "Second instruction of 0x036978. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_cl_ol_transition_test"
+  },
+  {
+   "address": "0x043470",
+   "kind": "rom",
+   "name": "mid_low_pulse_timing_count",
+   "comment": "Second instruction of 0x04346E. A timing count, not an injector gate. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_low_pulse_timing_count"
+  },
+  {
+   "address": "0x046E64",
+   "kind": "rom",
+   "name": "mid_spark_request_cranking",
+   "comment": "Third instruction of 0x046E60. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_spark_request_cranking"
+  },
+  {
+   "address": "0x0480B8",
+   "kind": "rom",
+   "name": "literal_pool_0480B8",
+   "comment": "Eight function addresses of the start-up list 0x047C40. Not a dispatch table. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "literal_pool_0480B8"
+  },
+  {
+   "address": "0x04A0B8",
+   "kind": "rom",
+   "name": "literal_pool_04A0B8",
+   "comment": "Function addresses of the 64 ms list 0x04A03E. Not a dispatch table. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "literal_pool_04A0B8"
+  },
+  {
+   "address": "0x04BA30",
+   "kind": "rom",
+   "name": "mid_fuel_pump_step_select",
+   "comment": "Inside 0x04BA1A. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_fuel_pump_step_select"
+  },
+  {
+   "address": "0x052092",
+   "kind": "rom",
+   "name": "mid_idle_feedback_term_limiter",
+   "comment": "Eighth instruction of 0x052084. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_idle_feedback_term_limiter"
+  },
+  {
+   "address": "0x086500",
+   "kind": "rom",
+   "name": "mid_double_values_sum",
+   "comment": "Inside 0x08641C. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_double_values_sum"
+  },
+  {
+   "address": "0x087100",
+   "kind": "rom",
+   "name": "mid_drive_counts_task",
+   "comment": "Inside 0x0870F4. Not a code check cluster. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_drive_counts_task"
+  },
+  {
+   "address": "0x011BA4",
+   "kind": "rom",
+   "name": "message_queue_table",
+   "comment": "Four entries of 8 bytes: RAM pointer, u16 task number 1 to 4, u8 queue size 10, 10, 30, 230. Read by 0x00F870. No sub-tasks. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "message_queue_table"
+  },
+  {
+   "address": "0x020384",
+   "kind": "rom",
+   "name": "literal_020384_load_limit_a",
+   "comment": "f32 8.0 in code space; the definition calls it Engine Load Limit A (Maximum). (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "literal_020384_load_limit_a"
+  },
+  {
+   "address": "0x035FFC",
+   "kind": "rom",
+   "name": "af3_correction_limits_zero",
+   "comment": "f32 0.0 and 0.0; the definition calls it AF 3 Correction Limits. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "af3_correction_limits_zero"
+  },
+  {
+   "address": "0x0640D4",
+   "kind": "rom",
+   "name": "table_tail_0640D4",
+   "comment": "Tail of the data before 0x0640F8, not a table header. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "table_tail_0640D4"
+  },
+  {
+   "address": "0x064100",
+   "kind": "rom",
+   "name": "limit_pointer_table_mid_064100",
+   "comment": "Inside a table of three pointers per entry that starts before it; 0x0D92E2.. are limits. Read from 0x0640F8 by the fan level routine 0x058AC2. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "limit_pointer_table_mid_064100"
+  },
+  {
+   "address": "0x08D838",
+   "kind": "rom",
+   "name": "literal_pool_08D838",
+   "comment": "Literal pool of the function before it. Not a pointer table. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "literal_pool_08D838"
+  },
+  {
+   "address": "0x0982A4",
+   "kind": "rom",
+   "name": "cam_check_pointers_cam_1",
+   "comment": "Ten RAM pointers (counts and flags) of one cam for 0x090156 and 0x090272. No pressure sensor. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "cam_check_pointers_cam_1"
+  },
+  {
+   "address": "0x0982CC",
+   "kind": "rom",
+   "name": "cam_check_pointers_cam_2",
+   "comment": "The same ten for the other cam. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "cam_check_pointers_cam_2"
+  },
+  {
+   "address": "0x000BF6",
+   "kind": "rom",
+   "name": "mid_boot_nmi",
+   "comment": "Inside 0x000BAC. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_boot_nmi"
+  },
+  {
+   "address": "0x015400",
+   "kind": "rom",
+   "name": "mid_msg_stored_codes",
+   "comment": "Inside 0x0153D0, which fills CAN message 0x411. Not OBD service 03. (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "mid_msg_stored_codes"
+  },
+  {
+   "address": "0x04AD40",
+   "kind": "rom",
+   "name": "literal_pool_04AD40",
+   "comment": "Literal pool of 0x04AA58. Not a table (item 84). (item 431)",
+   "trace": "disassembly/analysis/code_names_trace.txt",
+   "item": 431,
+   "cluster": "code_names",
+   "decoded_name": "literal_pool_04AD40"
   }
  ]
 }
