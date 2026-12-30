@@ -9903,3 +9903,17 @@ Named 4 functions (cluster `wake_and_key`). Nothing here needs a log. Not establ
 * The engine's own torque `[5D98]` is `[5D50]` + friction `[5D90]`.
 
 Named 8 functions and 3 cells (cluster `torque_not_able`). Nothing here needs a log. Not established: what `[7E76]`, `[5DE1]` and `[5F95]` are.
+
+---
+
+## 271. P0101 looks at the airflow meter's voltage, not at g/s; this car keeps 0.38 V of margin — **ANSWERS plan row 76 (its boost valve guess was wrong); 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/maf_voltage_check_trace.txt`; `scripts/trace/emu_maf_voltage_check.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x06BC5C`: loaded (rpm ≥ 2500, plate ≥ 15, manifold ≥ 400 mmHg absolute) under 1.50 V, or idle (600 to 900 rpm, closed plate) at 1.95 V and more, for
+  79 calls, sets P0101. Rescaling the MAF table cannot trip or clear it.
+* 170 logs: lowest loaded voltage 1.88 V, highest idle voltage 1.52 V, no row past a limit.
+* **A larger intake tube lowers the voltage.** After such a change check MAF(V) at 2500 rpm and light load.
+* `0x06C00A` is the front sensor's pin check (P0131 / P0132): a wiring fault, not a mixture.
+
+Named 5 functions and 1 cell (cluster `maf_voltage_check`). Nothing here needs a log. Not established: how many seconds 79 calls are.

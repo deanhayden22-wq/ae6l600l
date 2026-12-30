@@ -30737,6 +30737,66 @@
    "item": 270,
    "cluster": "torque_not_able",
    "decoded_name": "own_torque_total"
+  },
+  {
+   "address": "0x06BBEC",
+   "kind": "function",
+   "name": "maf_check_p0101",
+   "comment": "Runs 0x06BC1A and 0x06BC5C with the key on, 0x06BDFE and 0x06BE98 in key-off state 2, then 0x06BF6E. (item 271)",
+   "trace": "disassembly/analysis/maf_voltage_check_trace.txt",
+   "item": 271,
+   "cluster": "maf_voltage_check",
+   "decoded_name": "maf_check_p0101"
+  },
+  {
+   "address": "0x06BC1A",
+   "kind": "function",
+   "name": "maf_check_allowed",
+   "comment": "[9554] := 1 with no blocking code and coolant >= 70 C. (item 271)",
+   "trace": "disassembly/analysis/maf_voltage_check_trace.txt",
+   "item": 271,
+   "cluster": "maf_voltage_check",
+   "decoded_name": "maf_check_allowed"
+  },
+  {
+   "address": "0x06BC5C",
+   "kind": "function",
+   "name": "maf_check_counters",
+   "comment": "Loaded: meter < 1.50 V for 79 calls sets [9555]. Idle: >= 1.95 V (1.70 V with a stored lean or rich code) for 79 calls sets [9557]. (item 271)",
+   "trace": "disassembly/analysis/maf_voltage_check_trace.txt",
+   "item": 271,
+   "cluster": "maf_voltage_check",
+   "decoded_name": "maf_check_counters"
+  },
+  {
+   "address": "0x06BF6E",
+   "kind": "function",
+   "name": "maf_check_result",
+   "comment": "Sets code index 60 (P0101) on [9555] or [9557]; clears it when both passed. (item 271)",
+   "trace": "disassembly/analysis/maf_voltage_check_trace.txt",
+   "item": 271,
+   "cluster": "maf_voltage_check",
+   "decoded_name": "maf_check_result"
+  },
+  {
+   "address": "0x06C00A",
+   "kind": "function",
+   "name": "front_sensor_pin_check",
+   "comment": "Pins [4056] / [403E]: too high sets index 43 (P0132), too low index 42 (P0131). (item 271)",
+   "trace": "disassembly/analysis/maf_voltage_check_trace.txt",
+   "item": 271,
+   "cluster": "maf_voltage_check",
+   "decoded_name": "front_sensor_pin_check"
+  },
+  {
+   "address": "0xFFFF9554",
+   "kind": "ram",
+   "name": "maf_check_allowed",
+   "comment": "byte: 1 = the P0101 check may run. (item 271)",
+   "trace": "disassembly/analysis/maf_voltage_check_trace.txt",
+   "item": 271,
+   "cluster": "maf_voltage_check",
+   "decoded_name": "maf_check_allowed"
   }
  ]
 }
