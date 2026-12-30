@@ -9513,3 +9513,19 @@ Named 4 functions and 2 cells (cluster `start_hold`). Not established: whether `
   nothing when `[65C5]` = 1, always so on this car: 400 random message states gave no cut.
 
 Named 7 functions and 2 cells (cluster `gearbox_cut`). Nothing here needs a log.
+
+---
+
+## 243. One FLKC cell at −3.8° wipes the whole learned knock table and restarts IAM learning — **ANSWERS plan row 48; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/knock_learning_first_run_trace.txt`; `scripts/trace/emu_knock_learning_first_run.py` (11 checks PASS). Code same in stock, 20.19c and 20.19e.
+
+* **The wipe is `0x045B44`**: IAM `[3234]` := `0x0D2EE0` (1.0 in the tune, 0.5 stock), its step := 0.25, all 35 FLKC cells := 0. It runs once each time
+  kept byte `[3244]` says "learn IAM first" and the engine is in the IAM window.
+* **It is armed in normal driving** by `0x045DF8`: the cell just learned is at or beyond −3.8° and 40 % of "Knock Correction Advance Max", in the IAM
+  window, IAM ≥ 0.35. Also after a learned-state clear (item 124), and when IAM is 0.31–0.69 with four or more cells learned up.
+* **Reading logs:** FLKC cannot settle much below −4; going from −3 to 0 can be this wipe, and with IAM restarting at 1.0 it does not show in the IAM
+  column. 68 logs: lowest FLKC −3.0, one event that fits (4-24, rev 20.8, 5523 rpm, load 3.28); inferred, the cells were not read.
+* `[8068]` is always 1.0; `0x0458A0` / `0x046104` only check the kept records at key-on; `0x046A4A` is the learned table's rpm / load window.
+
+Worth a log: byte `0xFFFF3244` and f32 `0xFFFF323C` beside FLKC and IAM. Named 10 functions and 2 cells (cluster `knock_wipe`).

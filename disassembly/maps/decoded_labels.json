@@ -28757,6 +28757,126 @@
    "item": 242,
    "cluster": "gearbox_cut",
    "decoded_name": "gearbox_cut_firings_kept"
+  },
+  {
+   "address": "0x045A84",
+   "kind": "function",
+   "name": "iam_learning_allowed",
+   "comment": "[8278] := 1 in IAM-learning mode, inside the IAM window, knock advance >= 3.8, [8233] = 0. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "iam_learning_allowed"
+  },
+  {
+   "address": "0x045B44",
+   "kind": "function",
+   "name": "knock_learning_wipe",
+   "comment": "When armed: IAM := 0x0D2EE0, its step := 0.25, all 35 FLKC cells := 0. Once per arming. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "knock_learning_wipe"
+  },
+  {
+   "address": "0x045DF8",
+   "kind": "function",
+   "name": "knock_back_to_iam_learning",
+   "comment": "A cell at or beyond 3.8 deg and 40 % of knock advance: [3244] low bits := 0x0A, which arms the wipe. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "knock_back_to_iam_learning"
+  },
+  {
+   "address": "0x0458A0",
+   "kind": "function",
+   "name": "iam_records_damaged",
+   "comment": "Key-on: r0 = 1 if a kept IAM record or its state bits are bad. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "iam_records_damaged"
+  },
+  {
+   "address": "0x046104",
+   "kind": "function",
+   "name": "flkc_records_damaged",
+   "comment": "Key-on: r0 = 1 if any of the 35 cells or flags is bad. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "flkc_records_damaged"
+  },
+  {
+   "address": "0x04687A",
+   "kind": "function",
+   "name": "flkc_raised_cell_count",
+   "comment": "Counts cells learned up past a limit; [829F] := 1 from 4. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "flkc_raised_cell_count"
+  },
+  {
+   "address": "0x0469CE",
+   "kind": "function",
+   "name": "flkc_cells_zero",
+   "comment": "Writes 0.0 to all 35 FLKC cells. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "flkc_cells_zero"
+  },
+  {
+   "address": "0x046A02",
+   "kind": "function",
+   "name": "flkc_cell_flags_zero",
+   "comment": "Writes 0 to all 35 cell flags [3360]. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "flkc_cell_flags_zero"
+  },
+  {
+   "address": "0x046A4A",
+   "kind": "function",
+   "name": "flkc_window_bytes",
+   "comment": "[82AD]..[82B0]: rpm and load window of the learned table. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "flkc_window_bytes"
+  },
+  {
+   "address": "0x04248C",
+   "kind": "function",
+   "name": "tip_in_timing_factor_8068",
+   "comment": "[8068] := 1.0 in every state. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "tip_in_timing_factor_8068"
+  },
+  {
+   "address": "0xFFFF3244",
+   "kind": "ram",
+   "name": "knock_learning_mode",
+   "comment": "byte, kept: low bits 0x0A = learn IAM first (armed wipe), 0x06 = IAM learning, 0x05 = FLKC learning. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "knock_learning_mode"
+  },
+  {
+   "address": "0xFFFF8278",
+   "kind": "ram",
+   "name": "iam_learning_now",
+   "comment": "byte: 1 = IAM learning may run. (item 243)",
+   "trace": "disassembly/analysis/knock_learning_first_run_trace.txt",
+   "item": 243,
+   "cluster": "knock_wipe",
+   "decoded_name": "iam_learning_now"
   }
  ]
 }
