@@ -10214,3 +10214,20 @@ of item 264 and is not described.
 
 Named 17 functions and 10 cells (cluster `cruise_unit_messages`). Nothing here needs a log; byte `0xFFFF5F00` would tell whether the car reports such a unit.
 Not established: which units send the frames.
+
+---
+
+## 293. The memory-chip block `[7204]` holds four permanent fault codes, not fuel corrections — **ANSWERS plan row 98; RETIRES the "fuel correction loader" label of `0x02D718`; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/permanent_codes_trace.txt`; `scripts/trace/emu_permanent_codes.py` (10 checks PASS). Code the same in stock, 20.19c and 20.19e.
+
+* **What it is:** up to four codes that a scan tool reads with OBD request 0x0A (permanent codes). They sit twice in the memory chip.
+* **How one leaves:** only when the eight kept counters of item 140 all reach 3 (three good drives, inferred). Clearing codes with a tool, or taking the battery off, does not remove it.
+* **Codes the tune switches off** (34 against stock) cannot stay there.
+* **Learned fuel, FLKC and IAM are not in the memory chip** among the writers found, so they go when the battery is disconnected (inferred). The chip also holds the VIN, the
+  odometer copies, the misfire tables and the learned cam rest angles.
+* The code list `0x09A838` (20 bytes a record, first word = the code) names every record number from ROM bytes: record 0x87 = U0140, 0x86 = U0422.
+
+Named 16 functions and 3 cells (cluster `permanent_codes`). Nothing here needs a log. No lever.
+
+---

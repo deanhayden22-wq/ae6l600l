@@ -32747,6 +32747,196 @@
    "item": 292,
    "cluster": "cruise_unit_messages",
    "decoded_name": "cruise_unit_braking"
+  },
+  {
+   "address": "0x02D718",
+   "kind": "function",
+   "name": "permanent_codes_load",
+   "comment": "Start-up: chip words 54..65 -> [7204]..[721A], then the check 0x02D7E8. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_load"
+  },
+  {
+   "address": "0x02D7BC",
+   "kind": "function",
+   "name": "permanent_codes_save_task",
+   "comment": "Key-off: checks the kept result [3150], then runs the save steps 0x02D9B8. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_save_task"
+  },
+  {
+   "address": "0x02D7E8",
+   "kind": "function",
+   "name": "permanent_codes_check",
+   "comment": "Checks sum and inverse of both copies; repairs one from the other; both bad: empties them and returns 1. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_check"
+  },
+  {
+   "address": "0x02D92C",
+   "kind": "function",
+   "name": "permanent_code_set",
+   "comment": "Writes code r5 in place r4 (0..3) of both copies and renews the sums. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_code_set"
+  },
+  {
+   "address": "0x02D9B8",
+   "kind": "function",
+   "name": "permanent_codes_save_steps",
+   "comment": "Steps through clear, compare, write, result while the key is off. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_save_steps"
+  },
+  {
+   "address": "0x02DA5E",
+   "kind": "function",
+   "name": "permanent_codes_clear_on_request",
+   "comment": "[36B8] = 0xA5: empties all four codes in both copies and in [3800]. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_clear_on_request"
+  },
+  {
+   "address": "0x02DAF4",
+   "kind": "function",
+   "name": "permanent_codes_compare_chip",
+   "comment": "Drops codes that are switched off, then compares the block with the chip; equal: nothing to write. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_compare_chip"
+  },
+  {
+   "address": "0x02DC7E",
+   "kind": "function",
+   "name": "permanent_codes_write_chip",
+   "comment": "Writes the block to the chip word by word and reads each back; stops below 6 V. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_write_chip"
+  },
+  {
+   "address": "0x02DF98",
+   "kind": "function",
+   "name": "permanent_codes_save_result",
+   "comment": "Keeps the result in [3150]: 0 = saved, 1 = failed. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_save_result"
+  },
+  {
+   "address": "0x02DFE6",
+   "kind": "function",
+   "name": "code_is_not_allowed",
+   "comment": "r0 = 1 when code r4 is not in the list 0x09A838 with enable byte 1; 0 for an empty place. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "code_is_not_allowed"
+  },
+  {
+   "address": "0x099AB8",
+   "kind": "function",
+   "name": "permanent_codes_copy_out",
+   "comment": "Copies the non-empty codes to the reply buffer and returns their number. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_copy_out"
+  },
+  {
+   "address": "0x0999FC",
+   "kind": "function",
+   "name": "obd_service_0A_reply",
+   "comment": "Answers OBD request 0x0A: 0x4A, count, permanent codes. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "obd_service_0A_reply"
+  },
+  {
+   "address": "0x09F28C",
+   "kind": "function",
+   "name": "kept_code_list_slot_clear",
+   "comment": "[3800 + 4 x r4] := 0 with its inverse. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "kept_code_list_slot_clear"
+  },
+  {
+   "address": "0x0A1200",
+   "kind": "function",
+   "name": "permanent_codes_update",
+   "comment": "Copies new codes of [3800] into the block; removes a code after three good drives. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_update"
+  },
+  {
+   "address": "0x0A12C0",
+   "kind": "function",
+   "name": "permanent_code_remove_if_3_good",
+   "comment": "Empties a place when 0x09DE3C says all eight counters are at 3 or more. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_code_remove_if_3_good"
+  },
+  {
+   "address": "0x0A3AC8",
+   "kind": "function",
+   "name": "kept_code_list_add",
+   "comment": "Puts the code of record r4 in the first free place of [3800]; never twice, four at most. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "kept_code_list_add"
+  },
+  {
+   "address": "0xFFFF7204",
+   "kind": "ram",
+   "name": "permanent_codes_copy1",
+   "comment": "4 x u16 fault code, sum, inverted sum; mirror of chip words 54..59. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_copy1"
+  },
+  {
+   "address": "0xFFFF7210",
+   "kind": "ram",
+   "name": "permanent_codes_copy2",
+   "comment": "Second copy of [7204]; chip words 60..65. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "permanent_codes_copy2"
+  },
+  {
+   "address": "0xFFFF3800",
+   "kind": "ram",
+   "name": "kept_code_list",
+   "comment": "4 x (u16 fault code + inverse), battery-kept. (item 293)",
+   "trace": "disassembly/analysis/permanent_codes_trace.txt",
+   "item": 293,
+   "cluster": "permanent_codes",
+   "decoded_name": "kept_code_list"
   }
  ]
 }
