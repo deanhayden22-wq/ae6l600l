@@ -29787,6 +29787,56 @@
    "item": 255,
    "cluster": "throttle_stop_moves",
    "decoded_name": "throttle_rundown_opening"
+  },
+  {
+   "address": "0x057FCC",
+   "kind": "function",
+   "name": "rear_o2_heater_duty",
+   "comment": "[8D7C] := duty 0..100 % every 256 ms, very likely the rear oxygen sensor heater (inferred from codes P0037 / P0038). (item 256)",
+   "trace": "disassembly/analysis/rear_sensor_heater_trace.txt",
+   "item": 256,
+   "cluster": "rear_sensor_heater",
+   "decoded_name": "rear_o2_heater_duty"
+  },
+  {
+   "address": "0x00C70C",
+   "kind": "function",
+   "name": "pwm_output_set_ch0",
+   "comment": "Writes fr4 (0..1) x 65536 to [4400] and the compare value [4446]; does nothing for channel r4 != 0. (item 256)",
+   "trace": "disassembly/analysis/rear_sensor_heater_trace.txt",
+   "item": 256,
+   "cluster": "rear_sensor_heater",
+   "decoded_name": "pwm_output_set_ch0"
+  },
+  {
+   "address": "0x023ACE",
+   "kind": "function",
+   "name": "seconds_counters_67EA",
+   "comment": "Every 1.024 s: [67EA] += 1 and [67EE] += 1; while cranking [67EE] := 0. (item 256)",
+   "trace": "disassembly/analysis/rear_sensor_heater_trace.txt",
+   "item": 256,
+   "cluster": "rear_sensor_heater",
+   "decoded_name": "seconds_counters_67EA"
+  },
+  {
+   "address": "0xFFFF8D7C",
+   "kind": "ram",
+   "name": "rear_o2_heater_duty_pct",
+   "comment": "f32: heater duty in percent. (item 256)",
+   "trace": "disassembly/analysis/rear_sensor_heater_trace.txt",
+   "item": 256,
+   "cluster": "rear_sensor_heater",
+   "decoded_name": "rear_o2_heater_duty_pct"
+  },
+  {
+   "address": "0xFFFF8D9E",
+   "kind": "ram",
+   "name": "rear_o2_heater_load_ok",
+   "comment": "byte: 1 = load is below the limit by rpm, heater allowed. (item 256)",
+   "trace": "disassembly/analysis/rear_sensor_heater_trace.txt",
+   "item": 256,
+   "cluster": "rear_sensor_heater",
+   "decoded_name": "rear_o2_heater_load_ok"
   }
  ]
 }

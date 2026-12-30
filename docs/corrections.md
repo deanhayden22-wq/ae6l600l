@@ -9704,3 +9704,17 @@ Named 7 functions and 2 cells (cluster `front_sensor_test`). Nothing here needs 
 * Both are used only while their phase byte is 1, and `0x05604E` sets those only around key-off and key-on. The row's title "position checks" was a guess.
 
 Named 2 functions and 2 cells (cluster `throttle_stop_moves`). Nothing here needs a log.
+
+---
+
+## 256. `[8D7C]` is a heater duty, very likely of the rear oxygen sensor: 30 % in cruise, off under load — **ANSWERS plan row 61; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/rear_sensor_heater_trace.txt`; `scripts/trace/emu_rear_sensor_heater.py` (5 checks PASS). Same code in stock, 20.19c and 20.19e.
+
+* `0x057FCC` (every 256 ms) works out 0..100 % and hands it to output driver `0x00C70C`. The rear sensor is inferred: the check group that reads
+  `[8D7C]` stores P0037 / P0038.
+* Start at 20 °C: 99 % for about 15 s, 60 % to about 61 s, then 30 %. At −10 °C nothing for about 20 s.
+* Off above a load of 0.80 (to 2000 rpm) falling to 0.45 (3600 rpm), and always from 4400 rpm.
+* The tune has P0037 and P0038 switched off, so a broken heater wire stores no code. No effect on fuel, timing or boost.
+
+Named 3 functions and 2 cells (cluster `rear_sensor_heater`). Nothing here needs a log.
