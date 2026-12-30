@@ -10147,3 +10147,16 @@ Not established: what sets `[6167]` and `[6168]`.
 * **P0451** (`0x06FA10`): tank pressure 49 mmHg from its reference. **Switched off in 20.19c and 20.19e** (byte `0x09A80C`), on in stock.
 
 Named 4 functions (cluster `sensor_check_leftovers`). Nothing here needs a log. Not established: what writes `[97F5]`; what the ECU does after each code.
+
+---
+
+## 289. P2610: the key-off timer may be 24 % out before the code is set — **ANSWERS plan row 94; COMPLETES item 281; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/wake_timer_limits_trace.txt`; `scripts/trace/emu_wake_timer_limits.py` (6 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **Long test** (`0x096B64`): timer against the ECU's own count, more than 24 % apart is bad. Counts for runs of 600 s to 17 h, above 10.9 V.
+* **Short test:** `[8EB8]` must be exactly 2.046.
+* The code is asked for at once, or at the second bad result in a row when a kept bit in `[399E]` is set. Switched on in the tune.
+* It is a check of the ECU's clock. Run here it wrote only its own results; no fuel, timing or throttle.
+
+Named 1 function (cluster `wake_timer_limits`). Nothing here needs a log. Not established: what sets the kept bit in `[399E]`.

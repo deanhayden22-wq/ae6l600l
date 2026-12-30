@@ -5792,7 +5792,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF366EL, "io_output_packed",
             "[TRACED] I/O output register packed status (word). Timing/output values.");
         count += labelComment(0xFFFF3682L, "cal_output_buffer",
-            "[UNVERIFIED] Cal output buffer (GBR base). 22 fields, single caller 0x5B16C.");
+            "[TRACED] Cal output buffer (GBR base). 22 fields, single caller 0x5B16C.");
         count += labelComment(0xFFFF36C0L, "cal_mirror_state",
             "[TRACED] Calibration mirror state variable");
         count += labelComment(0xFFFF3718L, "cal_descriptor_queue",
@@ -6143,11 +6143,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF34ECL, "desc_table_copy_34EC",
             "[CITED] Descriptor table clone. 218 bytes, 64 fields. Near-full descriptor copy.");
         count += labelComment(0xFFFF35F4L, "gbr_cal_35F4",
-            "[UNVERIFIED] GBR workspace base (1 use). Region: cal_mirrors.");
+            "[TRACED] GBR workspace base (1 use). Region: cal_mirrors.");
         count += labelComment(0xFFFF35FCL, "gbr_cal_35FC",
-            "[UNVERIFIED] GBR workspace base (1 use). Region: cal_mirrors.");
+            "[TRACED] GBR workspace base (1 use). Region: cal_mirrors.");
         count += labelComment(0xFFFF3604L, "gbr_cal_3604",
-            "[UNVERIFIED] GBR workspace base (1 use). Region: cal_mirrors.");
+            "[TRACED] GBR workspace base (1 use). Region: cal_mirrors.");
 
         // --- I/O peripheral ---
         count += labelComment(0xFFFF5BD8L, "gbr_io_5BD8",
@@ -14838,6 +14838,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFAD34 "
             + "K+12=0xFFFFAD40 I=0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
+        count += labelComment(0x00096B64L, "dtc_P2610_wake_timer_judge",
+            "[TRACED] Timer [8EB4] against [8EC0] x 64 ms: over 24 % apart = bad; [8EB8] must be 2.046. "
+            + "(item 289) Trace: wake_timer_limits_trace.txt (corrections item 289).");
         count += labelComment(0x00097514L, "set_8E30_0",
             "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E30 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -15824,14 +15827,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5CACL, "td_proportional",
             "[UNVERIFIED] f32 P term (0x013B98 at 013C18 / 013CB4; zeroed by 0x013D58 at 014030). Trace: "
             + "boost_control_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF5CB0L, "td_integral",
-            "[UNVERIFIED] f32 I term (0x013B98 at 013C62 / 013CAC / 013CB8; zeroed by 0x013D58 at 01403E). Bounds "
-            + "[0x0C0BF0]..[0x0C0BF4]. Trace: boost_control_trace.txt (corrections item 125).");
         return count;
     }
 
     private int decodedLabels8() {
         int count = 0;
+        count += labelComment(0xFFFF5CB0L, "td_integral",
+            "[UNVERIFIED] f32 I term (0x013B98 at 013C62 / 013CAC / 013CB8; zeroed by 0x013D58 at 01403E). Bounds "
+            + "[0x0C0BF0]..[0x0C0BF4]. Trace: boost_control_trace.txt (corrections item 125).");
         count += labelComment(0xFFFF5CB4L, "wg_duty_before_cap",
             "[UNVERIFIED] f32 duty before the cap tail (0x013D58 at 014022 / 014084 / 0140F0). Trace: "
             + "boost_control_trace.txt (corrections item 125).");
@@ -16797,15 +16800,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7874L, "copy_of_7D68",
             "[TRACED] f32 copied from [7D68] by 0x03452A (034586) before bsr 0x034CC8 Trace: "
             + "injector_path_trace.txt (corrections item 114).");
-        count += labelComment(0xFFFF787EL, "afc_lag_window_countdown",
-            "[TRACED] Decremented by 0x034C54 when non-zero and 0.95 < [7708] < 1.05 (with bytes [7448] == 1 "
-            + "and [7453] == 1); zeroed when byte [789E] reaches cal 0x0CBBEE. Its setter is not traced. Trace: "
-            + "afc_coefficients_trace.txt (corrections item 111).");
         return count;
     }
 
     private int decodedLabels9() {
         int count = 0;
+        count += labelComment(0xFFFF787EL, "afc_lag_window_countdown",
+            "[TRACED] Decremented by 0x034C54 when non-zero and 0.95 < [7708] < 1.05 (with bytes [7448] == 1 "
+            + "and [7453] == 1); zeroed when byte [789E] reaches cal 0x0CBBEE. Its setter is not traced. Trace: "
+            + "afc_coefficients_trace.txt (corrections item 111).");
         count += labelComment(0xFFFF787FL, "afl_cell_index_787F",
             "[TRACED] 0..3 from [63C4] vs 0x0CC074/78/7C (0x034D52); 0 when [78A0]==1. Trace: "
             + "afl_learning_trace.txt (corrections item 114).");
@@ -17760,14 +17763,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8B88L, "rpm_fall_rate_8B88",
             "[TRACED] Smoothed rpm change per crank step (negative = falling), 0x0549FA. Trace: "
             + "idle_air_term_8b60_trace.txt (corrections item 154).");
-        count += labelComment(0xFFFF8B8CL, "idle_target_ramped",
-            "[TRACED] Rate-limited idle target (0x054BF2). Trace: idle_air_term_8b60_trace.txt (corrections "
-            + "item 154).");
         return count;
     }
 
     private int decodedLabels10() {
         int count = 0;
+        count += labelComment(0xFFFF8B8CL, "idle_target_ramped",
+            "[TRACED] Rate-limited idle target (0x054BF2). Trace: idle_air_term_8b60_trace.txt (corrections "
+            + "item 154).");
         count += labelComment(0xFFFF8B90L, "battery_lag_8B90",
             "[TRACED] 0.5 lag of battery voltage. Trace: idle_air_term_8b60_trace.txt (corrections item 154).");
         count += labelComment(0xFFFF8B9CL, "battery_max2_8B9C",

@@ -32167,6 +32167,16 @@
    "item": 288,
    "cluster": "sensor_check_leftovers",
    "decoded_name": "dtc_P0451_compare"
+  },
+  {
+   "address": "0x096B64",
+   "kind": "function",
+   "name": "dtc_P2610_wake_timer_judge",
+   "comment": "Timer [8EB4] against [8EC0] x 64 ms: over 24 % apart = bad; [8EB8] must be 2.046. (item 289)",
+   "trace": "disassembly/analysis/wake_timer_limits_trace.txt",
+   "item": 289,
+   "cluster": "wake_timer_limits",
+   "decoded_name": "dtc_P2610_wake_timer_judge"
   }
  ]
 }
