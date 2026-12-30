@@ -7562,12 +7562,12 @@
   {
    "address": "0x03C37C",
    "kind": "function",
-   "name": "chain5_03C3A4_03C76C",
-   "comment": "Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x03C3A4 B=0x03C6B2 C=0x03C67A D=0x03C6D8 E=0x03C76C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain5_03C3A4_03C76C"
+   "name": "torque_cap_block_init",
+   "comment": "Calls 0x03C3A4, 0x03C6B2, 0x03C67A, 0x03C6D8, 0x03C76C. (item 262)",
+   "trace": "disassembly/analysis/injector_slots_trace.txt",
+   "item": 262,
+   "cluster": "injector_slots",
+   "decoded_name": "torque_cap_block_init"
   },
   {
    "address": "0x03C392",
@@ -30177,6 +30177,26 @@
    "item": 261,
    "cluster": "throttle_spring_test",
    "decoded_name": "throttle_return_spring_ok"
+  },
+  {
+   "address": "0x03D7F0",
+   "kind": "function",
+   "name": "injector_records_init",
+   "comment": "Four 40-byte records at [7DA8]: angle from 0x063E20 (0, 360, 180, 540), channel from 0x063E30 (0, 1, 2, 3). (item 262)",
+   "trace": "disassembly/analysis/injector_slots_trace.txt",
+   "item": 262,
+   "cluster": "injector_slots",
+   "decoded_name": "injector_records_init"
+  },
+  {
+   "address": "0x03C3A4",
+   "kind": "function",
+   "name": "torque_cap_reset_when_stopped",
+   "comment": "Engine stopped: [7D04] := 100, [7D08], [7D0A] := 255, [7D10] := 8, other bytes 0. (item 262)",
+   "trace": "disassembly/analysis/injector_slots_trace.txt",
+   "item": 262,
+   "cluster": "injector_slots",
+   "decoded_name": "torque_cap_reset_when_stopped"
   }
  ]
 }

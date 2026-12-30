@@ -9784,3 +9784,16 @@ established: how `[9398]` and `[93A0]` are built.
 * **The throttle noise for about 4 s after switching off is this test, not a fault.**
 
 Named 7 functions and 1 cell (cluster `throttle_spring_test`). Nothing here needs a log. Not established: what `[6AD5]` is for.
+
+---
+
+## 262. The four injector records are cylinders 1 to 4 in order (inferred); the torque cap is cleared at standstill — **ANSWERS plan row 67; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/injector_slots_trace.txt`; `scripts/trace/emu_injector_slots.py` (3 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* The tank valve outputs of this row were finished in item 253: no fuel or timing term.
+* `0x03D7F0` gives records 0..3 at `0xFFFF7DA8` the crank angles 0, 360, 180 and 540 and channels 0..3. With firing order 1-3-2-4 that is cylinder 1, 2,
+  3, 4. The coils follow the same order (item 233). Inferred: it needs angle 0 to be cylinder 1.
+* `0x03C3A4` sets the torque cap `[7D04]` to 100 with the engine stopped, and writes nothing while it turns.
+
+Named 3 functions (cluster `injector_slots`). Nothing here needs a log. Not established: the connector pin of each channel.

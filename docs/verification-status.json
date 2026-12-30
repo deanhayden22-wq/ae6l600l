@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 03:55",
+ "generated": "2026-12-30 03:57",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 236
+  "disassembly_corpus_files": 237
  },
  "taxonomy": [
   {
@@ -31522,7 +31522,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/torque_request_cap_trace.txt, disassembly/maps/gbr_registry.txt, disassembly/maps/ram_map_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/injector_slots_trace.txt, disassembly/analysis/torque_request_cap_trace.txt, disassembly/maps/gbr_registry.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -76256,7 +76256,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/injector_slots_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -76273,7 +76273,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/overrun_timing_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/injector_slots_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -76290,7 +76290,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/injector_slots_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -76307,7 +76307,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/injector_slots_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76324,7 +76324,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/injector_slots_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76341,7 +76341,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/injector_slots_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76358,7 +76358,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/injector_slots_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76868,7 +76868,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_slots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
