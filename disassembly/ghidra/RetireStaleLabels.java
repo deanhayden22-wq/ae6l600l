@@ -418,6 +418,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00030430L, "status_byte_copy");
         n += drop(0x00030744L, "sensor_prep");
         n += drop(0x00030ACCL, "base_fuel_map_combiner");
+        n += drop(0x00030ACCL, "min_warmup_enrichment");
+        n += drop(0x00030B68L, "base_fuel_table_calc");
         n += drop(0x00031600L, "fuel_init_flag_writer");
         n += drop(0x0003160AL, "major_correction_aggregator");
         n += drop(0x00031A4CL, "fuel_trim_init_B");
@@ -1014,17 +1016,39 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF6A84L, "gbr_adc_6A84");
         n += drop(0xFFFF6B30L, "gbr_adc_6B30");
         n += drop(0xFFFF6C48L, "diag_status_code_6C48");
+        n += drop(0xFFFF71E0L, "gbr_fuel_71E0");
         n += drop(0xFFFF71E2L, "gbr_fuel_71E2");
+        n += drop(0xFFFF71E6L, "gbr_fuel_71E6");
+        n += drop(0xFFFF71EAL, "fuel_timing_state");
+        n += drop(0xFFFF721CL, "gbr_fuel_721C");
+        n += drop(0xFFFF7244L, "gbr_fuel_7244");
         n += drop(0xFFFF726CL, "transient_state_flag");
+        n += drop(0xFFFF726DL, "gbr_fuel_726D");
         n += drop(0xFFFF726EL, "transient_knock_inhibit");
+        n += drop(0xFFFF726FL, "coolant_decay_flag_0");
+        n += drop(0xFFFF7270L, "coolant_decay_flag_1");
+        n += drop(0xFFFF7271L, "coolant_decay_flag_2");
+        n += drop(0xFFFF7272L, "coolant_decay_flag_3");
         n += drop(0xFFFF7278L, "gbr_fuel_7278");
+        n += drop(0xFFFF728CL, "coolant_decay_accumulator");
+        n += drop(0xFFFF72A0L, "gbr_fuel_72A0");
+        n += drop(0xFFFF72B4L, "gbr_fuel_72B4");
+        n += drop(0xFFFF72D0L, "coolant_decay_bank_base");
         n += drop(0xFFFF72DCL, "coolant_decay_charge_value");
+        n += drop(0xFFFF72E8L, "transient_correction_out");
         n += drop(0xFFFF72F4L, "transient_correction_fr9");
+        n += drop(0xFFFF7300L, "transient_correction_fr4");
+        n += drop(0xFFFF7324L, "last_calc_base_pulse_width");
+        n += drop(0xFFFF7344L, "fuel_per_cyl_struct");
         n += drop(0xFFFF7348L, "fuel_base_factor");
+        n += drop(0xFFFF7350L, "injector_dead_time_ticks");
         n += drop(0xFFFF7354L, "gbr_fuel_7354");
         n += drop(0xFFFF7374L, "gbr_fuel_7374");
         n += drop(0xFFFF73A4L, "fuel_correction_A");
+        n += drop(0xFFFF73ACL, "base_fuel_map_output");
         n += drop(0xFFFF73B0L, "gbr_fuel_73B0");
+        n += drop(0xFFFF73E0L, "gbr_fuel_73E0");
+        n += drop(0xFFFF7400L, "base_fuel_table_output");
         n += drop(0xFFFF7448L, "clol_mode_flag");
         n += drop(0xFFFF7449L, "clol_cond_A");
         n += drop(0xFFFF744AL, "clol_cond_B");
@@ -1489,7 +1513,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB6C8L, "stack_workspace_var");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 1425 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 1449 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

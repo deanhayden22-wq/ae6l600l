@@ -11873,3 +11873,17 @@ Trace: `disassembly/analysis/names_cam_trace.txt`; listings in `avcs_target_trac
 * **Wrong old names:** `[920C]` `[9210]` `[9220]` `[9228]` were "vvt error feedback" and are coolant factors, all 1.0. `[9314]` `[9318]` were "evap pressure" and are a band around the kept rear sensor trim; no reader was found.
 
 Named 14 functions and 16 cells (cluster `names_cam`). No lever.
+
+---
+
+## 414. Three small-pulse numbers are missing from the injector swap list — **ANSWERS plan row 224, CORRECTS `docs/injector-rescale.md` §3, ADDS to items 115 and 369; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/names_start_trace.txt`. Emulation: `scripts/trace/emu_names_start.py` (6 checks, all PASS).
+
+* **`docs/injector-rescale.md` said this ROM has no small-pulse table. It has one** (record `0x0AC760`, item 115). Below 4000 rpm and below a base pulse of 0.6 ms it adds up to 26.6 % fuel. The same in stock, 20.19c and 20.19e.
+* **For the planned swap three more numbers must be scaled:** the gate f32 `0x0CC400` = 600, the eight axis values at `0x0CD058` (300 to 650), and the shortest pulse f32 `0x0CBE08` = 300. None has a definition and `scripts/injector_rescale.py` does not list them.
+* **Left alone with 1000 cc/min injectors,** light-load fuel that takes 0.8 ms today would get 6 % too much, 0.6 ms 20 %. With gate and axis scaled the factors are the same as today. The document now lists them.
+* **Not established:** the shortest pulse the new injector delivers reliably, and whether the stock multiplier fits it. That needs its data sheet.
+* **Wrong old names:** `[71EA]` "fuel timing state" is part of saving misfire counts; `[726F]`..`[728C]` "coolant decay" is the after-start floor of the pulse; `[73AC]` "base fuel map output" is always 0.
+
+Named 7 functions and 22 cells (cluster `names_start`).

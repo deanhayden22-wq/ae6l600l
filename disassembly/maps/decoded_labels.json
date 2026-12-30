@@ -5964,20 +5964,20 @@
    "address": "0x02F974",
    "kind": "function",
    "name": "mode0_factor_lookups",
-   "comment": "Returns at once if byte [0xFFFF65F1] != 0. If (signed) byte [726C] == 1: [72E0]/[72E4]/[72E8] = 1-D lookups of 0x0AC34C/0x0AC360/0x0AC374 at f32 [620C]/[64D8]/[6364], and [72DC] = 0x02F9E0(r4=[7E4C]+1), where r4 is unused.",
-   "trace": "disassembly/analysis/fns_03D856_02EB02_trace.txt",
-   "item": 114,
-   "cluster": "fns_03D856_02EB02",
+   "comment": "Cranking pulse factors by manifold pressure, pedal and intake air temperature. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
    "decoded_name": "mode0_factor_lookups"
   },
   {
    "address": "0x02F9E0",
    "kind": "function",
    "name": "mode0_duration_clamp",
-   "comment": "fr0 = clamp([7300] + [72FC]*[72E0]*[72E4]*[72EC]*[72F4]*[72E8], 0, 262136) via 0x0BE56C. The r4 argument has no effect.",
-   "trace": "disassembly/analysis/fns_03D856_02EB02_trace.txt",
-   "item": 114,
-   "cluster": "fns_03D856_02EB02",
+   "comment": "Cranking pulse: product of the cranking factors plus test addend [7300], 0 to 262136 us. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
    "decoded_name": "mode0_duration_clamp"
   },
   {
@@ -6084,10 +6084,10 @@
    "address": "0x02FF8E",
    "kind": "function",
    "name": "set_pulse_lower_clamp",
-   "comment": "[733C] = 0.0 if byte [641C]==1 (sign-extended cmp/eq) else [0x0CBE08]=300.0; only writer found; called at 02FF7E right before the tail branch to 0x0301E4.",
-   "trace": "disassembly/analysis/injector_path_trace.txt",
-   "item": 114,
-   "cluster": "injector_path",
+   "comment": "Shortest pulse [733C] = 300 us, or 0 while the lift latch [641C] is set. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
    "decoded_name": "set_pulse_lower_clamp"
   },
   {
@@ -7203,10 +7203,10 @@
    "address": "0x0397AC",
    "kind": "function",
    "name": "small_pulse_factor_F",
-   "comment": "if 4000.0 > [6624] and 600.0 > [7344] (strict, NaN fails): [7BC8]=T(AC760,[7344]), [7BC4]=clamp([7BC8],0.5,1.5); else [7BC4]=1.0 ([7BC8] untouched).",
-   "trace": "disassembly/analysis/injector_path_trace.txt",
-   "item": 114,
-   "cluster": "injector_path",
+   "comment": "Below 4000 rpm and a base pulse under 600 us: factor [7BC4] from record 0x0AC760, 0.5 to 1.5; else 1.0. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
    "decoded_name": "small_pulse_factor_F"
   },
   {
@@ -31381,12 +31381,12 @@
   {
    "address": "0x030ACC",
    "kind": "function",
-   "name": "min_warmup_enrichment",
-   "comment": "[73A8] := Min Primary Base Enrichment 1, Cruise x (1-[90A8]) + Non-Cruise x [90A8]; [73A4] := that + [73AC] (0). (item 276)",
-   "trace": "disassembly/analysis/unread_tuned_branches_trace.txt",
-   "item": 276,
-   "cluster": "unread_tuned_branches",
-   "decoded_name": "min_warmup_enrichment"
+   "name": "cold_enrichment_by_load",
+   "comment": "Cold enrichment [73A4] from tables 0x0AD604 / 0x0AD5E8 by coolant and load; its first part [73AC] is 0. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "cold_enrichment_by_load"
   },
   {
    "address": "0x03817C",
@@ -62447,6 +62447,266 @@
    "item": 413,
    "cluster": "names_cam",
    "decoded_name": "ctl7904_window_high"
+  },
+  {
+   "address": "0x0303C0",
+   "kind": "function",
+   "name": "injector_dead_time",
+   "comment": "Dead time [7350] from table 0x0AD7E0 by battery voltage; [734C] the same in us. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "injector_dead_time"
+  },
+  {
+   "address": "0x030B68",
+   "kind": "function",
+   "name": "transient_multiplier_start",
+   "comment": "Start values of the transient fuel multiplier [7400] by coolant. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "transient_multiplier_start"
+  },
+  {
+   "address": "0xFFFF71E0",
+   "kind": "ram",
+   "name": "misfire_save_cell_71E0",
+   "comment": "State cell of the misfire count save 0x02C7C0. No fuel. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "misfire_save_cell_71E0"
+  },
+  {
+   "address": "0xFFFF71E6",
+   "kind": "ram",
+   "name": "misfire_save_cell_71E6",
+   "comment": "State cell of the misfire count save 0x02C270. No fuel. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "misfire_save_cell_71E6"
+  },
+  {
+   "address": "0xFFFF71EA",
+   "kind": "ram",
+   "name": "misfire_save_changes",
+   "comment": "Marks which misfire counts must be saved. No fuel, no timing. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "misfire_save_changes"
+  },
+  {
+   "address": "0xFFFF721C",
+   "kind": "ram",
+   "name": "permanent_codes_write_state",
+   "comment": "State cell of the permanent code write 0x02DC7E. No fuel. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "permanent_codes_write_state"
+  },
+  {
+   "address": "0xFFFF7244",
+   "kind": "ram",
+   "name": "eeprom_writeback_state",
+   "comment": "State cell of the memory chip write 0x02EB02. No fuel. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "eeprom_writeback_state"
+  },
+  {
+   "address": "0xFFFF726D",
+   "kind": "ram",
+   "name": "crank_flag_726D",
+   "comment": "Second start flag, written next to [726C]. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "crank_flag_726D"
+  },
+  {
+   "address": "0xFFFF726F",
+   "kind": "ram",
+   "name": "after_start_floor_on_0",
+   "comment": "1 = after-start floor of the pulse still active, channel 0. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "after_start_floor_on_0"
+  },
+  {
+   "address": "0xFFFF7270",
+   "kind": "ram",
+   "name": "after_start_floor_on_1",
+   "comment": "The same, channel 1. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "after_start_floor_on_1"
+  },
+  {
+   "address": "0xFFFF7271",
+   "kind": "ram",
+   "name": "after_start_floor_on_2",
+   "comment": "The same, channel 2. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "after_start_floor_on_2"
+  },
+  {
+   "address": "0xFFFF7272",
+   "kind": "ram",
+   "name": "after_start_floor_on_3",
+   "comment": "The same, channel 3. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "after_start_floor_on_3"
+  },
+  {
+   "address": "0xFFFF728C",
+   "kind": "ram",
+   "name": "after_start_pulse_floor",
+   "comment": "f32 after-start floor of all four pulses, us; decays each call. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "after_start_pulse_floor"
+  },
+  {
+   "address": "0xFFFF72A0",
+   "kind": "ram",
+   "name": "cranking_injection_count_72A0",
+   "comment": "Cell of the cranking injection counter 0x02F494. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "cranking_injection_count_72A0"
+  },
+  {
+   "address": "0xFFFF72B4",
+   "kind": "ram",
+   "name": "injection_angle_base_72B4",
+   "comment": "f32 injection angle part from 0x02F22A. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "injection_angle_base_72B4"
+  },
+  {
+   "address": "0xFFFF72D0",
+   "kind": "ram",
+   "name": "start_group_flag_72D0",
+   "comment": "u8 flag of the start fuel group 0x02F85E. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "start_group_flag_72D0"
+  },
+  {
+   "address": "0xFFFF72E8",
+   "kind": "ram",
+   "name": "crank_factor_iat",
+   "comment": "f32 cranking pulse factor by intake air temperature. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "crank_factor_iat"
+  },
+  {
+   "address": "0xFFFF7300",
+   "kind": "ram",
+   "name": "crank_test_addend",
+   "comment": "f32 cranking addend of the test-mode connector; 0. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "crank_test_addend"
+  },
+  {
+   "address": "0xFFFF7324",
+   "kind": "ram",
+   "name": "base_pulse_with_trims",
+   "comment": "f32 pulse in us that picks the per-injector compensation column. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "base_pulse_with_trims"
+  },
+  {
+   "address": "0xFFFF7344",
+   "kind": "ram",
+   "name": "base_pulse_small_check",
+   "comment": "f32 base pulse in us that the small-pulse factor looks at. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "base_pulse_small_check"
+  },
+  {
+   "address": "0xFFFF7350",
+   "kind": "ram",
+   "name": "injector_dead_time_count",
+   "comment": "u16 injector dead time, 0.25 us each. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "injector_dead_time_count"
+  },
+  {
+   "address": "0xFFFF73AC",
+   "kind": "ram",
+   "name": "cold_enrichment_part_1",
+   "comment": "f32 first part of the cold enrichment; its table is 0. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "cold_enrichment_part_1"
+  },
+  {
+   "address": "0xFFFF73E0",
+   "kind": "ram",
+   "name": "transient_multiplier_part_1",
+   "comment": "f32 first part of the transient multiplier [7400]. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "transient_multiplier_part_1"
+  },
+  {
+   "address": "0xFFFF7400",
+   "kind": "ram",
+   "name": "transient_fuel_multiplier",
+   "comment": "f32 multiplier of the load-change fuel; 1.0 when settled. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "transient_fuel_multiplier"
+  },
+  {
+   "address": "0x0CC400",
+   "kind": "rom",
+   "name": "small_pulse_gate_us",
+   "comment": "f32 600: base pulse under which the small-pulse factor works. Scale at an injector swap. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "small_pulse_gate_us"
+  },
+  {
+   "address": "0x0CBE08",
+   "kind": "rom",
+   "name": "shortest_pulse_us",
+   "comment": "f32 300: shortest injector pulse without dead time. Scale at an injector swap. (item 414)",
+   "trace": "disassembly/analysis/names_start_trace.txt",
+   "item": 414,
+   "cluster": "names_start",
+   "decoded_name": "shortest_pulse_us"
   }
  ]
 }

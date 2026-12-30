@@ -152,6 +152,10 @@ times over four cylinders. Per-cylinder is the well-supported reading. (What is
 *proven* is four parallel channels in the fuel path; the mapping of A/B/C/D onto
 cylinders 1–4 in that order is not independently confirmed.)
 
+> **Corrected 2026-12-30 (corrections items 115 and 414): the next paragraph is wrong.** A separate
+> small-pulse multiplier exists: record `0x0AC760`, data `0x0CD078`, ×1.266 at 0.3 ms falling to ×1.0 at
+> 0.6 ms, below 4000 rpm. It has no definition. See §6 for what to scale.
+
 **So: no separate low-pulse-width linearisation table exists on this ROM.** The
 `32BITBASE` feature of that name is not present here — the pulse-width-indexed
 compensation is this set, and short-pulse behaviour is simply the low end of
@@ -331,6 +335,21 @@ search and has nothing to do with fuel.
   fuel use is about 0.55 of the real one; divide it by k to keep it right
   (arithmetic, not tried on the car). Fuelling does not read it. That the dash
   uses it for fuel economy is inferred.
+- **Small-pulse multiplier, no definition** (corrections item 414). Below 4000 rpm
+  and below a base pulse of 0.6 ms the ECU adds up to 26.6 % fuel. The numbers are
+  absolute times, so they belong to the swap:
+
+  | Address | What | Now | At 1000 cc/min (× k = 0.5507) |
+  |---|---|---|---|
+  | `0x0CC400` f32 | gate | 600 (0.6 ms) | 330.4 |
+  | `0x0CD058` 8 × f32 | axis | 300, 350 … 650 | each × k |
+  | `0x0CBE08` f32 | shortest pulse | 300 (0.3 ms) | 165.2, or the shortest pulse the new injector's data sheet allows |
+
+  Left alone with 1000 cc/min injectors, the same light-load fuel that takes 0.8 ms
+  today would get 6 % too much and 0.6 ms would get 20 % (emulated, not tried on the
+  car). `scripts/injector_rescale.py` does not list these three. The data
+  `0x0CD078` describes the stock injector; whether it suits the new one, the ROM
+  cannot say.
 - **Per-injector trim data** — see the open question in §3.
 - **Nothing in the MAF, AFR, boost or timing layers changes.** If the rescale is
   right, logged AFR before and after should be indistinguishable. That is the
