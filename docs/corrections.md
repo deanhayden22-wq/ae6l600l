@@ -10231,3 +10231,17 @@ Not established: which units send the frames.
 Named 16 functions and 3 cells (cluster `permanent_codes`). Nothing here needs a log. No lever.
 
 ---
+
+## 294. The saved misfire tables come back only after a learned-value reset, and only when their sum is right — **ANSWERS plan row 99 and item 267's open points, 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/misfire_table_load_trace.txt`; `scripts/trace/emu_misfire_table_load.py` (7 checks PASS). Code the same in stock, 20.19c and 20.19e.
+
+* **When:** the only caller of the loader `0x02C226` is `0x048732`, the learned-value reset of item 124. At a normal key-on the tables are still in kept memory and nothing is loaded.
+* **The check:** the 703 chip words must add up to 0xAA55. The closing word, chip word 482, is computed for that and written last.
+* **Bad copy** (one wrong word, empty chip, save cut half way): nothing is loaded. All cells stay at the neutral 0x8000 that `0x074C7E` has just written, and all are saved again at
+  the next key-off. The misfire monitor then learns again.
+* **So "clear codes" wipes the fuel and knock learning but not the misfire tables.** They return as they were at the last complete save.
+
+Named 12 functions and 2 cells (cluster `misfire_table_load`; `0x02C226` keeps its older name). Nothing here needs a log. No lever.
+
+---

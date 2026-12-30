@@ -32937,6 +32937,146 @@
    "item": 293,
    "cluster": "permanent_codes",
    "decoded_name": "kept_code_list"
+  },
+  {
+   "address": "0x02C404",
+   "kind": "function",
+   "name": "sum_703_words_6C62",
+   "comment": "r0 = 16-bit sum of the 703 words at [6C62]. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "sum_703_words_6C62"
+  },
+  {
+   "address": "0x02D17E",
+   "kind": "function",
+   "name": "misfire_tables_unpack",
+   "comment": "Puts the chip image [6C62] back in the tables [25CC] and the state bytes [2AB4]. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_tables_unpack"
+  },
+  {
+   "address": "0x02CDCA",
+   "kind": "function",
+   "name": "misfire_save_closing_sum",
+   "comment": "Computes the closing word [71E2] = 0xAA55 - sum of tables and states; chip word 482 already equal: finished. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_save_closing_sum"
+  },
+  {
+   "address": "0x02CFAC",
+   "kind": "function",
+   "name": "misfire_save_write_closing_word",
+   "comment": "Writes [71E2] to chip word 482 and reads it back; stops at the retry limit 0x0C472C or below 6 V. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_save_write_closing_word"
+  },
+  {
+   "address": "0x07C604",
+   "kind": "function",
+   "name": "misfire_cell_set",
+   "comment": "Cell r5 of table r4 - 1 := r6 (guarded); state 1 when r7 is not 0, else 2. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_cell_set"
+  },
+  {
+   "address": "0x07C994",
+   "kind": "function",
+   "name": "misfire_cells_mark_all",
+   "comment": "Sets bits 0..5 of every mark byte [2C00], [2C9C], so all are saved again. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_cells_mark_all"
+  },
+  {
+   "address": "0x07C81A",
+   "kind": "function",
+   "name": "misfire_cell_mark_value",
+   "comment": "Marks the value of cell r5, table r4 for saving in [2C00]. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_cell_mark_value"
+  },
+  {
+   "address": "0x07C86C",
+   "kind": "function",
+   "name": "misfire_cell_mark_state",
+   "comment": "Marks the state of cell r5, table r4 for saving in [2C9C]. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_cell_mark_state"
+  },
+  {
+   "address": "0x07C8BE",
+   "kind": "function",
+   "name": "misfire_cell_unmark_value",
+   "comment": "Clears the mark of cell r5, table r4 in [2C00]. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_cell_unmark_value"
+  },
+  {
+   "address": "0x07C510",
+   "kind": "function",
+   "name": "misfire_cell_state_learned",
+   "comment": "State of cell r5, table r4 := 1, and marks it for saving. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_cell_state_learned"
+  },
+  {
+   "address": "0x07C56C",
+   "kind": "function",
+   "name": "misfire_cell_state_neutral",
+   "comment": "State of cell r5, table r4 := 2, and marks it for saving when r6 is 0. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_cell_state_neutral"
+  },
+  {
+   "address": "0x074C7E",
+   "kind": "function",
+   "name": "misfire_kept_values_reset",
+   "comment": "Learned-value reset: all 312 cells := 0x8000 with state 2, marks and counters cleared. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_kept_values_reset"
+  },
+  {
+   "address": "0xFFFF71E2",
+   "kind": "ram",
+   "name": "misfire_save_closing_word",
+   "comment": "0xAA55 minus the sum of the tables and states; written to chip word 482. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_save_closing_word"
+  },
+  {
+   "address": "0xFFFF6C62",
+   "kind": "ram",
+   "name": "misfire_chip_image",
+   "comment": "703 words read from the memory chip. (item 294)",
+   "trace": "disassembly/analysis/misfire_table_load_trace.txt",
+   "item": 294,
+   "cluster": "misfire_table_load",
+   "decoded_name": "misfire_chip_image"
   }
  ]
 }
