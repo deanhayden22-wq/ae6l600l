@@ -40,7 +40,7 @@ THE QUESTION (row 38): is the timing that is logged the timing that is fired?
      stroke, so the engine runs without knowing which half of the cycle it is in (inferred).
 
 NOT ESTABLISHED
-  * The test gate [82B4] (0x046B54; bytes [69A8..69AA], [33F4], [83AD]) : 1 stops all sparks.  Which tool command sets it was not followed.
+  * [82B4] (0x046B54; 1 stops all sparks) is the anti-theft spark stop, not a test gate: item 241, start_hold_6620_trace.txt.
   * That the timer registers do what the model says (compare on, compare off, one-shot guard of 25000 steps); inferred from how the code uses them.
   NOTHING HERE NEEDS A LOG.
 
@@ -1780,7 +1780,7 @@ LISTING
 ;   pool 0x0477DC: .long 0x00008318  ROM
 
 ==== 0x046B54 ====
-CONTRACT   test gate [82B4]. [bytes]
+CONTRACT   anti-theft spark stop [82B4] (item 241). [bytes]
 LISTING
 ; function 0x046B54..0x046BAC  44 instructions  rom AE5L600L 20g rev 20.19c.bin
 046B54: 4F22  sts.l pr,@-r15

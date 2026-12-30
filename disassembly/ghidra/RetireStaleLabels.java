@@ -401,6 +401,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00045BBCL, "task16_flkc_pre");
         n += drop(0x00045E96L, "task19_flkc_post");
         n += drop(0x000467F4L, "task23_knock_cyl_track");
+        n += drop(0x00046B54L, "spark_test_gate");
         n += drop(0x00046BCCL, "fuel_cut_gating");
         n += drop(0x00046BCCL, "fuel_cut_output_tail");
         n += drop(0x00046EE4L, "cyl_pulse_emit");
@@ -688,6 +689,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8286L, "flkc_post_state");
         n += drop(0xFFFF829EL, "flkc_fg_enable");
         n += drop(0xFFFF82ABL, "knock_cyl_track_state");
+        n += drop(0xFFFF82B4L, "alt_fuel_cut_gate");
         n += drop(0xFFFF8434L, "gbr_eng_8434");
         n += drop(0xFFFF85D4L, "gbr_eng_85D4");
         n += drop(0xFFFF85D7L, "fuel_system_state");
@@ -766,7 +768,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 702 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 704 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

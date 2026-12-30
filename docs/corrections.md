@@ -9308,7 +9308,7 @@ and 20.19e.
 * **On this car:** 1.9 million steady-pedal log rows hold one throttle sag, and there requested torque dropped first (item 221), so no sign of it.
 * **`[9740]`** (motor supply under 6.0 V for 5 s) has no code of its own.
 
-Named 12 functions and 4 cells (cluster `throttle_fault_bytes`). Not established: what `[2504]` changes afterwards (reader `0x0231C2`).
+Named 12 functions and 4 cells (cluster `throttle_fault_bytes`). What `[2504]` changes afterwards: item 241.
 
 ---
 
@@ -9384,7 +9384,7 @@ output timer). Same in stock, 20.19c and 20.19e.
 * **Camshaft sensor trouble code:** byte `[65F8]` = 1 and the coils fire in pairs.
 
 Named 23 functions and 5 cells (cluster `spark_output`). "cyl_timing_normalizer", "percyl_pulse_emit" and "percyl_timing_array" were loose names for
-the coil requests. Not established: what sets the test gate `[82B4]`.
+the coil requests. `[82B4]` is the anti-theft spark stop (item 241).
 
 ---
 
@@ -9486,3 +9486,17 @@ Named 6 functions and 3 cells (cluster `front_afr_path`). Not established: what 
   **fuel** speed cut (510 km/h) can never act, so an earlier note here said "no speed limiter"; by throttle there is one.
 
 Named 9 functions and 3 cells (cluster `pedal_zero`). Not established: the car's own learned zeros (parked read of `0xFFFF21D4`, `0xFFFF21DC`).
+
+---
+
+## 241. A remembered throttle fault only delays the next start; `[82B4]` is the anti-theft spark stop, not a test gate — **ANSWERS plan row 46; CORRECTS item 233's "test gate"; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/start_hold_6620_trace.txt`; `scripts/trace/emu_start_hold_6620.py` (6 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **Start hold `[6620]`:** at key-on it is 1 after a remembered throttle fault (`[2504]` = 1), with no learned closed-throttle position (`[212C]` = 0)
+  or after an unfinished key-off routine (`[3474]` = 0). No crank request, fuel or spark until the throttle motor has moved to its target.
+  After a remembered fault that takes about 0.1 s if all throttle checks pass, up to 5 s if not. The flag is cleared in the same start.
+* **On the car:** one start that cranks for a few seconds before firing, then normal. Driving is not changed.
+* **`[82B4]`** gives the same answer as the anti-theft fuel cut `[7CF4]` (item 223) for all 96 input states.
+
+Named 4 functions and 2 cells (cluster `start_hold`). Not established: whether `[65C2]` drives a starter relay on this car.

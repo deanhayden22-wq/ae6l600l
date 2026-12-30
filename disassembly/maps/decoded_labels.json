@@ -27611,12 +27611,12 @@
   {
    "address": "0x046B54",
    "kind": "function",
-   "name": "spark_test_gate",
-   "comment": "[82B4] := 1 (all sparks off) from bytes [69A8..69AA], [33F4], [83AD]; then 0x046BCC. (item 233)",
-   "trace": "disassembly/analysis/spark_output_trace.txt",
-   "item": 233,
-   "cluster": "spark_output",
-   "decoded_name": "spark_test_gate"
+   "name": "anti_theft_spark_stop",
+   "comment": "[82B4]: same logic as the fuel cut 0x03BDF8. Not a test gate. (item 241)",
+   "trace": "disassembly/analysis/start_hold_6620_trace.txt",
+   "item": 241,
+   "cluster": "start_hold",
+   "decoded_name": "anti_theft_spark_stop"
   },
   {
    "address": "0x0082B6",
@@ -28627,6 +28627,56 @@
    "item": 240,
    "cluster": "pedal_zero",
    "decoded_name": "pedal_speed_limit_factor_now"
+  },
+  {
+   "address": "0x0231C2",
+   "kind": "function",
+   "name": "start_hold_init",
+   "comment": "[6620] := 1 after a remembered throttle fault, unlearned closed position or unfinished key-off routine. (item 241)",
+   "trace": "disassembly/analysis/start_hold_6620_trace.txt",
+   "item": 241,
+   "cluster": "start_hold",
+   "decoded_name": "start_hold_init"
+  },
+  {
+   "address": "0x023120",
+   "kind": "function",
+   "name": "start_hold_release",
+   "comment": "[6620] := 0 when the throttle motor reached 80 % of its target and the checks are done, or on a throttle code. (item 241)",
+   "trace": "disassembly/analysis/start_hold_6620_trace.txt",
+   "item": 241,
+   "cluster": "start_hold",
+   "decoded_name": "start_hold_release"
+  },
+  {
+   "address": "0x022E8A",
+   "kind": "function",
+   "name": "start_hold_to_stop_flag",
+   "comment": "[65F5] := 1 while a start hold is on; keeps the engine-stopped flag set. (item 241)",
+   "trace": "disassembly/analysis/start_hold_6620_trace.txt",
+   "item": 241,
+   "cluster": "start_hold",
+   "decoded_name": "start_hold_to_stop_flag"
+  },
+  {
+   "address": "0xFFFF6620",
+   "kind": "ram",
+   "name": "start_hold",
+   "comment": "byte: 1 = no crank request, fuel or spark until the throttle check is done. (item 241)",
+   "trace": "disassembly/analysis/start_hold_6620_trace.txt",
+   "item": 241,
+   "cluster": "start_hold",
+   "decoded_name": "start_hold"
+  },
+  {
+   "address": "0xFFFF82B4",
+   "kind": "ram",
+   "name": "anti_theft_spark_stop_flag",
+   "comment": "byte: 1 = all sparks stopped, key not accepted (immobilizer inferred). (item 241)",
+   "trace": "disassembly/analysis/start_hold_6620_trace.txt",
+   "item": 241,
+   "cluster": "start_hold",
+   "decoded_name": "anti_theft_spark_stop_flag"
   }
  ]
 }
