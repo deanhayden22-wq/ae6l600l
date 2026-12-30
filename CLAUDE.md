@@ -326,6 +326,8 @@ its status. Two worth carrying in your head:
   3200 rpm) and above CLEAR(rpm) exits (0 from 3600), MAF 45/50 g/s, 3.0 s re-entry lockout, 1.0 s ramp of `[90A8]` (0 = Cruise).
   The maps start on Cruise at every power-on. `[85E4]` is logged RQTQ (item 219): at 3000 rpm cruise ends at 10.9 % pedal, and in
   the logs the Cruise maps run 10-15 % of the time at 70-80 mph and never above 80. The big table pairs are identical in 20.19c/e.
+- **"Cruise" maps = tumble valves (TGV) closed, "Non-Cruise" = open** (item 222): the cruise flag `[90BE]` also drives the valve motor, and
+  a valve fault does not stop the map switch. Whether the car still has the valves is not recorded; log `0xFFFF6458` / `0xFFFF645C`.
 - **Another control unit can cap the torque request** (item 221): received frame 0x501 bit 0 with a target in byte 3 × 1.6 caps logged
   RQTQ below the pedal map (`[5FB5]`, `[8C58]`); a target of 0 also cuts six firings of eight (`[7D10]`). Log `0xFFFF5FB5` before
   blaming a map for an RQTQ drop at steady pedal.

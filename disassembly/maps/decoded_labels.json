@@ -26395,6 +26395,156 @@
    "item": 221,
    "cluster": "torque_request_cap",
    "decoded_name": "torque_cut_index"
+  },
+  {
+   "address": "0x0606A6",
+   "kind": "function",
+   "name": "tgv_slow_timers",
+   "comment": "Task 8: count since ignition off [9122]; every 24th call the open-hold timer [90B6] and reverse-pulse timer [90B8]. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_slow_timers"
+  },
+  {
+   "address": "0x0608EE",
+   "kind": "function",
+   "name": "tgv_travel_timers",
+   "comment": "[90AC] (opening) and [90AE] (closing) +1 a pass, saturating. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_travel_timers"
+  },
+  {
+   "address": "0x060912",
+   "kind": "function",
+   "name": "tgv_at_stop_flags",
+   "comment": "[90C5] := a valve at the high (open) stop; [90C6] := a valve at the low (closed) stop. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_at_stop_flags"
+  },
+  {
+   "address": "0x0609DA",
+   "kind": "function",
+   "name": "tgv_near_closed_flag",
+   "comment": "[90C7] := a valve near the low stop. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_near_closed_flag"
+  },
+  {
+   "address": "0x060AC4",
+   "kind": "function",
+   "name": "tgv_first_position",
+   "comment": "After start: drives to the closed stop ([90C1] = 0) or the open stop, then [90BD] := 1. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_first_position"
+  },
+  {
+   "address": "0x060C04",
+   "kind": "function",
+   "name": "tgv_command_from_cruise",
+   "comment": "Cruise flag [90BE] = 1 closes the tumble valves, 0 opens them; duty [9094] by travel timer. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_command_from_cruise"
+  },
+  {
+   "address": "0x061294",
+   "kind": "function",
+   "name": "tgv_key_off_sequence",
+   "comment": "Ignition off: closes, then opens 25 passes at 25.1 %, then done. Read, not emulated. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_key_off_sequence"
+  },
+  {
+   "address": "0x0613C0",
+   "kind": "function",
+   "name": "tgv_fault_park",
+   "comment": "Circuit fault: 0 %. Stuck closed: 12.5 % toward closed. Stuck open: 12.5 % toward open. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_fault_park"
+  },
+  {
+   "address": "0x061428",
+   "kind": "function",
+   "name": "tgv_state_reset",
+   "comment": "Duty 12.5, direction from [90C1], [90BD] := 0. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_state_reset"
+  },
+  {
+   "address": "0x061468",
+   "kind": "function",
+   "name": "tgv_start_open_wanted",
+   "comment": "1 when coolant < -40 or >= 120, else 0. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_start_open_wanted"
+  },
+  {
+   "address": "0x06089C",
+   "kind": "function",
+   "name": "tgv_motor_duty_out",
+   "comment": "Duty [9094] x table 0x0AF6BC(coolant, battery), max 100 %, sign from [90BB], to 0x0133D8. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_motor_duty_out"
+  },
+  {
+   "address": "0x0133D8",
+   "kind": "function",
+   "name": "tgv_motor_output",
+   "comment": "[5C8A] := duty in counts of 24; [5C87] := 0 off, 1 open, 2 close. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_motor_output"
+  },
+  {
+   "address": "0xFFFF9094",
+   "kind": "ram",
+   "name": "tgv_motor_duty",
+   "comment": "f32: tumble-valve motor duty in % before the battery factor. Also the GBR base of 0x0606A6..0x0613C0. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_motor_duty"
+  },
+  {
+   "address": "0xFFFF90BB",
+   "kind": "ram",
+   "name": "tgv_direction_open",
+   "comment": "u8: 1 = motor drives toward open, 0 = toward closed. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_direction_open"
+  },
+  {
+   "address": "0xFFFF90C1",
+   "kind": "ram",
+   "name": "tgv_start_open",
+   "comment": "u8: start-up choice, 0 = closed first (coolant -40..120), 1 = open. Fuel code picks its tables by it. (item 222)",
+   "trace": "disassembly/analysis/tumble_valve_control_trace.txt",
+   "item": 222,
+   "cluster": "tumble_valve_control",
+   "decoded_name": "tgv_start_open"
   }
  ]
 }

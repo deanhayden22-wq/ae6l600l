@@ -9171,3 +9171,26 @@ Named 11 functions and 5 cells (cluster `torque_request_cap`).
 
 Not established: whether this car's unit ever sets the bit; the conditions of `[5DDF]` / `[5DE0]`; how `[5D98]` is built. Log byte
 `0xFFFF5FB5`, f32 `0xFFFF5F60`, byte `0xFFFF7D10`.
+
+---
+
+## 222. The "Cruise" maps are the tumble-valves-closed maps: the second machine behind the cruise decision drives the TGV motor — **ANSWERS plan row 27 and the lead in item 151; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/tumble_valve_control_trace.txt`; `scripts/trace/emu_tumble_valve_control.py` (7 checks PASS: the ROM's own
+task code against a toy valve).
+
+* **What it is:** `[9094]` is a motor duty; `0x06089C` corrects it for battery and coolant and gives it a direction (`[90BB]`). The
+  machine reads the tumble-valve fault bytes `[9715]` / `[9716]` / `[9717]` and the valve positions `[6458]` / `[645C]` (0 to 100).
+* **What the cruise flag does:** `[90BE]` = 1 closes the valves, 0 opens them. The map ratio `[90A8]` moves in the same second. So
+  "Cruise" / "Non-Cruise" really mean valves closed / valves open. That 0 is the closed end is inferred from two signs that agree
+  (which way each "stuck" fault parks the motor; closed at light load).
+* **Faults:** a valve fault stops or parks the motor but not the map switch.
+* **Start:** valves are driven closed first at any coolant from −40 to 120, and `[90C1]` stays 0, so the fuel code always uses its
+  `[90C1]` = 0 tables.
+* **For the tune:** equal Cruise / Non-Cruise pairs (20.19c, item 219) are right if the valves are gone or locked open. With working
+  valves the two sets serve two different engine states. The repo does not say which the car has; the twelve DTCs are enabled.
+
+Named 12 functions and 3 cells (cluster `tumble_valve_control`); `[9094]` "sched_task_GBR" and `[90C1]` "fn_2F03C_gate" are replaced.
+
+Not established: whether the car has working valves. Log f32 `0xFFFF6458`, `0xFFFF645C` and byte `0xFFFF90BE`: 0 with the flag on
+and 100 with it off means working. The key-off sequence `0x061294` was read, not emulated.
