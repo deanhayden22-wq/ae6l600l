@@ -9850,3 +9850,15 @@ Named 7 functions and 2 cells (cluster `ecu_self_tests`). Nothing here needs a l
   does not matter on the road (inferred: a key turn during a wake-up was not traced).
 
 Named 4 functions and 2 cells (cluster `wake_timer`). Nothing here needs a log. Not established: whether the timer is armed every night.
+
+---
+
+## 267. At key-off the misfire monitor's learned tables are copied to the memory chip; nothing the engine needs — **ANSWERS plan row 72; EXTENDS items 143, 259; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/misfire_table_save_trace.txt`; `scripts/trace/emu_misfire_table_save.py` (4 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x02C270` runs the save in the key-off sequence only: mark what differs, write one cell at a time, check, store the result in kept `[313C]`.
+* Saved: the four tables of 78 cells at `[25CC]` and their states at `[2AB4]`. No fuel trim, knock learning or idle learning is in this block.
+* Below 6 V nothing is written. After an early battery cut the older copy stays (inferred) and the monitor learns again.
+
+Named 6 functions and 1 cell (cluster `misfire_table_save`). Nothing here needs a log. Not established: how long a full save takes, and when `0x02D17E` loads the tables back.

@@ -30427,6 +30427,76 @@
    "item": 266,
    "cluster": "wake_timer",
    "decoded_name": "wake_timer_seconds"
+  },
+  {
+   "address": "0x02C270",
+   "kind": "function",
+   "name": "misfire_save_sequence",
+   "comment": "Background loop, only with [8E98] != 0 (key-off): runs 0x02C47C, 0x02C7C0, 0x02CDCA, 0x02CFAC, 0x02D128 in turn. (item 267)",
+   "trace": "disassembly/analysis/misfire_table_save_trace.txt",
+   "item": 267,
+   "cluster": "misfire_table_save",
+   "decoded_name": "misfire_save_sequence"
+  },
+  {
+   "address": "0x02C47C",
+   "kind": "function",
+   "name": "misfire_save_mark_changes",
+   "comment": "Compares the memory chip with [25CC] / [2AB4] and marks differing cells in [2C00] / [2C9C]. (item 267)",
+   "trace": "disassembly/analysis/misfire_table_save_trace.txt",
+   "item": 267,
+   "cluster": "misfire_table_save",
+   "decoded_name": "misfire_save_mark_changes"
+  },
+  {
+   "address": "0x02C7C0",
+   "kind": "function",
+   "name": "misfire_save_write_cells",
+   "comment": "Writes each marked cell to the chip and reads it back; no write below 6 V. (item 267)",
+   "trace": "disassembly/analysis/misfire_table_save_trace.txt",
+   "item": 267,
+   "cluster": "misfire_table_save",
+   "decoded_name": "misfire_save_write_cells"
+  },
+  {
+   "address": "0x02D128",
+   "kind": "function",
+   "name": "misfire_save_result",
+   "comment": "Kept [313C] := 0 when both parts were saved, 1 when not. (item 267)",
+   "trace": "disassembly/analysis/misfire_table_save_trace.txt",
+   "item": 267,
+   "cluster": "misfire_table_save",
+   "decoded_name": "misfire_save_result"
+  },
+  {
+   "address": "0x07C6A4",
+   "kind": "function",
+   "name": "misfire_tables_set_neutral",
+   "comment": "All 4 x 78 cells of [25CC] := 0x8000, state 2, all marks set. (item 267)",
+   "trace": "disassembly/analysis/misfire_table_save_trace.txt",
+   "item": 267,
+   "cluster": "misfire_table_save",
+   "decoded_name": "misfire_tables_set_neutral"
+  },
+  {
+   "address": "0x07C756",
+   "kind": "function",
+   "name": "misfire_tables_check",
+   "comment": "Returns 1 when any cell state, kept cell or mark is damaged. (item 267)",
+   "trace": "disassembly/analysis/misfire_table_save_trace.txt",
+   "item": 267,
+   "cluster": "misfire_table_save",
+   "decoded_name": "misfire_tables_check"
+  },
+  {
+   "address": "0xFFFF313C",
+   "kind": "ram",
+   "name": "misfire_save_failed",
+   "comment": "kept byte: 1 = the last key-off save did not finish. (item 267)",
+   "trace": "disassembly/analysis/misfire_table_save_trace.txt",
+   "item": 267,
+   "cluster": "misfire_table_save",
+   "decoded_name": "misfire_save_failed"
   }
  ]
 }
