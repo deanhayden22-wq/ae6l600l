@@ -11901,3 +11901,17 @@ Trace: `disassembly/analysis/names_sched_trace.txt`. Emulation: `scripts/trace/e
 * **Corrected:** the air pump time limits follow the higher of coolant and air temperature, not the lower.
 
 The cells written by the access lock code were left alone on purpose. Named 4 functions and 25 cells (cluster `names_sched`). No lever, no log needed.
+
+---
+
+## 416. The injector swap list is complete: six entries have no definition, one of them is new — **ANSWERS plan row 226, ADDS to items 324, 339 and 414; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/injector_swap_sweep_trace.txt` (a table of every reader). Emulation: `scripts/trace/emu_injector_swap_sweep.py` (5 checks, all PASS).
+
+* **Every function that reads an injector time was checked.** One more number turned up: the fuel flow axis at `0x0C7360` (8 values), used only by the rear oxygen sensor test. It does not affect how the engine runs.
+* **Six entries have no definition, so ECUFlash cannot show them:** `0x0CC400`, `0x0CD058`, `0x0CBE08`, `0x0D6028`, `0x0C14D0`, `0x0C7360`. They are the same in stock, 20.19c and 20.19e. `scripts/injector_rescale.py` now prints them as group 4, and both worksheets are regenerated. Nothing else in the worksheets changed.
+* **Checked by emulation at 1000 cc/min:** with the six scaled, the fuel pump flow estimate, the small-pulse factor and the test's heat term come out as today. Left alone the pump estimate is 45 % low.
+* **Injection timing needs no change.** The angle does not depend on the pulse length.
+* **Not established:** anything about the new injectors themselves (dead time, shortest pulse, small-pulse behaviour); nothing was tried on the car.
+
+Named 3 functions and 3 cells (cluster `injector_swap_sweep`).

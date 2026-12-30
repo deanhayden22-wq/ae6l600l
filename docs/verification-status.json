@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 17:20",
+ "generated": "2026-12-30 17:23",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 390
+  "disassembly_corpus_files": 391
  },
  "taxonomy": [
   {
@@ -5457,7 +5457,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/avcs_raw.txt, disassembly/analysis/injector_path_trace.txt, disassembly/maps/cal_crossref.txt ..."
+     "detail": "6 file(s): disassembly/analysis/avcs_raw.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "177 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "178 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -11108,7 +11108,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "8 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -11308,7 +11308,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/fueling_pipeline_analysis.txt, disassembly/analysis/names_fuel_cut_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/fueling_pipeline_analysis.txt, disassembly/analysis/injector_swap_sweep_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -11388,7 +11388,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/tipin_enrichment_trace.txt, disassembly/maps/disassembly.txt"
+     "detail": "3 file(s): disassembly/analysis/injector_swap_sweep_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt, disassembly/maps/disassembly.txt"
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -12320,7 +12320,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "9 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -31180,7 +31180,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "90 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "91 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31456,7 +31456,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "35 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "36 file(s): disassembly/analysis/cl_ol_analysis.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -73679,7 +73679,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/names_fuel_cut_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -75756,7 +75756,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "19 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
+     "detail": "20 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/cl_ol_comprehensive_review.txt, disassembly/analysis/cl_ol_state_machine.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -76570,7 +76570,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/names_fuel_cut_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/hole9_afl_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -76706,7 +76706,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/injector_swap_sweep_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -77913,7 +77913,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/ssm_ids_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77930,7 +77930,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/fuel_pump_control_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/fuel_pump_control_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77947,7 +77947,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -77964,7 +77964,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_slots_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_slots_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85236,7 +85236,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/driver_chip_codes_trace.txt, disassembly/analysis/heater_check_kept_trace.txt, disassembly/analysis/rear_sensor_heater_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/driver_chip_codes_trace.txt, disassembly/analysis/heater_check_kept_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -95558,7 +95558,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/tipin_enrichment_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/injector_swap_sweep_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -97258,7 +97258,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rear_sensor_response_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/injector_swap_sweep_trace.txt, disassembly/analysis/rear_sensor_response_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

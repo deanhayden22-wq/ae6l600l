@@ -18735,22 +18735,22 @@
   {
    "address": "0xFFFF7D84",
    "kind": "ram",
-   "name": "sched_active_duration_plus_734C",
-   "comment": "f32 [7D84+4k] = [7D94+4k] + f32 [734C], or 0.0 while cut (0x03D648).",
-   "trace": "disassembly/analysis/fns_03D856_02EB02_trace.txt",
-   "item": 114,
-   "cluster": "fns_03D856_02EB02",
-   "decoded_name": "sched_active_duration_plus_734C"
+   "name": "injection_time_with_dead_time",
+   "comment": "4 x f32 injector time with dead time, us. (item 416)",
+   "trace": "disassembly/analysis/injector_swap_sweep_trace.txt",
+   "item": 416,
+   "cluster": "injector_swap_sweep",
+   "decoded_name": "injection_time_with_dead_time"
   },
   {
    "address": "0xFFFF7D94",
    "kind": "ram",
-   "name": "sched_active_duration_export",
-   "comment": "f32 [7D94+4k] = rec_k+20 * 0.25, or 0.0 while cut (0x03D648).",
-   "trace": "disassembly/analysis/fns_03D856_02EB02_trace.txt",
-   "item": 114,
-   "cluster": "fns_03D856_02EB02",
-   "decoded_name": "sched_active_duration_export"
+   "name": "injection_time",
+   "comment": "4 x f32 injector time without dead time, us. (item 416)",
+   "trace": "disassembly/analysis/injector_swap_sweep_trace.txt",
+   "item": 416,
+   "cluster": "injector_swap_sweep",
+   "decoded_name": "injection_time"
   },
   {
    "address": "0xFFFF7DA4",
@@ -40682,10 +40682,10 @@
    "address": "0x082D76",
    "kind": "function",
    "name": "exhaust_temp_fuel_part",
-   "comment": "Heat from airflow x fuel, lowered by the three enrichment terms. (item 329)",
-   "trace": "disassembly/analysis/rear_sensor_response_trace.txt",
-   "item": 329,
-   "cluster": "rear_sensor_response",
+   "comment": "Rear sensor test: heat from fuel, table 0x0AB9F4 by injector time x rpm / 60 less three enrichment terms. (item 416)",
+   "trace": "disassembly/analysis/injector_swap_sweep_trace.txt",
+   "item": 416,
+   "cluster": "injector_swap_sweep",
    "decoded_name": "exhaust_temp_fuel_part"
   },
   {
@@ -62967,6 +62967,46 @@
    "item": 415,
    "cluster": "names_sched",
    "decoded_name": "starter_second_output_state"
+  },
+  {
+   "address": "0x07CB30",
+   "kind": "function",
+   "name": "injector_check_allowed",
+   "comment": "Injector circuit test only for pulses over 1 ms with dead time and at least 1 ms of gap. (item 416)",
+   "trace": "disassembly/analysis/injector_swap_sweep_trace.txt",
+   "item": 416,
+   "cluster": "injector_swap_sweep",
+   "decoded_name": "injector_check_allowed"
+  },
+  {
+   "address": "0x03D648",
+   "kind": "function",
+   "name": "injection_durations_export",
+   "comment": "Copies the four pulse times to [7D94] and with dead time to [7D84], us. (item 416)",
+   "trace": "disassembly/analysis/injector_swap_sweep_trace.txt",
+   "item": 416,
+   "cluster": "injector_swap_sweep",
+   "decoded_name": "injection_durations_export"
+  },
+  {
+   "address": "0xFFFFA450",
+   "kind": "ram",
+   "name": "rear_test_fuel_flow",
+   "comment": "f32 fuel flow of the rear sensor test, ms x rpm / 60. (item 416)",
+   "trace": "disassembly/analysis/injector_swap_sweep_trace.txt",
+   "item": 416,
+   "cluster": "injector_swap_sweep",
+   "decoded_name": "rear_test_fuel_flow"
+  },
+  {
+   "address": "0x0C7360",
+   "kind": "rom",
+   "name": "rear_test_flow_axis",
+   "comment": "8 x f32 fuel flow axis of table 0x0AB9F4, ms x rpm / 60. Scale at an injector swap. (item 416)",
+   "trace": "disassembly/analysis/injector_swap_sweep_trace.txt",
+   "item": 416,
+   "cluster": "injector_swap_sweep",
+   "decoded_name": "rear_test_flow_axis"
   }
  ]
 }

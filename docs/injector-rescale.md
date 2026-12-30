@@ -347,9 +347,16 @@ search and has nothing to do with fuel.
 
   Left alone with 1000 cc/min injectors, the same light-load fuel that takes 0.8 ms
   today would get 6 % too much and 0.6 ms would get 20 % (emulated, not tried on the
-  car). `scripts/injector_rescale.py` does not list these three. The data
+  car). The data
   `0x0CD078` describes the stock injector; whether it suits the new one, the ROM
   cannot say.
+- **Rear oxygen sensor test** @ `0x0C7360`, 8 × f32, no definition (corrections item
+  416): a fuel flow axis in ms × rpm / 60. Scale by k. Left alone the test works with
+  too little exhaust heat; engine running is not affected.
+- **The list is complete as far as the code shows** (item 416). Every reader of the
+  injector time cells was checked. The six entries without a definition are group 4
+  of `scripts/injector_rescale.py` and both worksheets. Injection timing needs no
+  change: the angle does not depend on the pulse length.
 - **Per-injector trim data** — see the open question in §3.
 - **Nothing in the MAF, AFR, boost or timing layers changes.** If the rescale is
   right, logged AFR before and after should be indistinguishable. That is the

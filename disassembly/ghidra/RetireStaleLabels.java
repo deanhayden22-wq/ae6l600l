@@ -704,6 +704,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0007BF3CL, "egr_sub_a_maturation");
         n += drop(0x0007C242L, "egr_sub_b_completion");
         n += drop(0x0007C280L, "egr_output_handler");
+        n += drop(0x0007CB30L, "sensor_rationality_check");
         n += drop(0x0007D144L, "call_0582AC_tail_07D2C4_if0");
         n += drop(0x0007D554L, "o2_diag_init");
         n += drop(0x0007D620L, "o2_catalyst_diag_coordinator");
@@ -1240,6 +1241,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7D2AL, "gbr_tim_7D2A");
         n += drop(0xFFFF7D5CL, "gbr_tim_7D5C");
         n += drop(0xFFFF7D68L, "throttle_delta_pos");
+        n += drop(0xFFFF7D84L, "sched_active_duration_plus_734C");
+        n += drop(0xFFFF7D94L, "sched_active_duration_export");
         n += drop(0xFFFF7E4CL, "transient_accum_ptr");
         n += drop(0xFFFF7E68L, "fuel_timing_corr");
         n += drop(0xFFFF7E8CL, "overrun_state");
@@ -1516,6 +1519,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFA2A0L, "diag_state_D_start");
         n += drop(0xFFFFA350L, "gbr_diag_A350");
         n += drop(0xFFFFA3D8L, "gbr_diag_A3D8");
+        n += drop(0xFFFFA450L, "gbr_diag_A450");
         n += drop(0xFFFFA508L, "gbr_diag_A508");
         n += drop(0xFFFFA53CL, "gbr_diag_A53C");
         n += drop(0xFFFFA59DL, "diag_fault_enable_flags");
@@ -1538,7 +1542,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB6C8L, "stack_workspace_var");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 1474 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 1478 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
