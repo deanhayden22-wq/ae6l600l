@@ -9213,3 +9213,23 @@ and 100 with it off means working. The key-off sequence `0x061294` was read, not
 Named 7 functions and 3 cells (cluster `five_fuel_cuts`).
 
 Not established: what sets the throttle-system fault bytes `[972C]`..`[9741]` (`0x06FC8A` and neighbours); `[61F4]` bit 7.
+
+---
+
+## 224. Pressing the pedal can pull 12 to 30 degrees of timing for a moment: a stock anti-shunt term, seen in the logs — **ANSWERS plan row 29 and item 107's open points on `0x042506`; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/tipin_timing_pull_trace.txt`; `scripts/trace/emu_tipin_timing_pull.py` (6 checks PASS);
+`scripts/trace/replay_tipin_timing_pull.py` (log replay). Same bytes in stock, 20.19c and 20.19e; no definition.
+
+* **Window** (`0x041EEE`): 0.7 s from the moment the pedal leaves closed, in gear, 600 to 6000 rpm, 4 to 200 km/h. It is armed when the
+  throttle plate opens quickly.
+* **Trigger** (`0x04209A`): engine speed over its own lagged value `[804C]` by 22 rpm, or 50 from 3000 rpm. Steady or falling speed: no pull.
+* **Size** (`[805C]`, warm): up to 30.6 degrees in 1st, 24.5 in 2nd and 3rd, 18.4 in 4th, 12.2 in 5th. On and off in one step.
+* **Logs:** of 420 random pedal presses in 20.19c/e, 254 show a sudden timing drop. The ROM code replayed on the logged data gives a pull in
+  190 of those, with the same median size (-15.4 against -15.5 degrees), and none in 156 of the 166 presses without a drop.
+* **It is not knock retard.** A one-to-three-row timing drop of about 15 degrees just after tip-in, with FBKC at 0, is this term.
+
+Named 3 functions and 3 cells (cluster `tipin_timing_pull`).
+
+Not established: whether it can be felt; `[805C]` was not logged, so the match in time and size is the evidence. **Log to settle: f32
+`0xFFFF805C` with the pedal and rpm.** Two of the 64 drops the replay missed were read; both were gentle presses at the edge of the trigger.

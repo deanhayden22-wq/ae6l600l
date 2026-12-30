@@ -229,3 +229,8 @@ Documented in `knock_flkc_report.txt`, kept here for context:
   (`0x44F70`, `0x45AC4`, `0x45D94`, `0x46060`). `0xFFFF9270` has no literal
   reference anywhere in the image. Where IAM is **written** was not
   checked (rev 20.19c, 2026-10-11).
+
+## A timing drop at tip-in that is not knock
+
+Just after the pedal is pressed, logged timing can drop by about 15 degrees for one to three rows while FBKC and FLKC stay 0. That is the
+stock tip-in timing pull `[805C]` (corrections item 224), not the knock control. It shows in about 6 of 10 presses from a closed pedal.

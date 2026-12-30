@@ -19355,12 +19355,12 @@
   {
    "address": "0xFFFF804C",
    "kind": "ram",
-   "name": "engine_speed_lagged_804C",
-   "comment": "f32, writer 0x04209A: x while bit 1 of byte [8075] is clear, 0x0BEA40 lag of x (factor [8058]) while set.",
-   "trace": "disassembly/analysis/timing_sum_trace.txt",
-   "item": 125,
-   "cluster": "timing_sum",
-   "decoded_name": "engine_speed_lagged_804C"
+   "name": "engine_speed_lagged",
+   "comment": "f32: engine speed, moving 0.2 of the way per 8 ms while the tip-in pull is armed; else equal to it. (item 224)",
+   "trace": "disassembly/analysis/tipin_timing_pull_trace.txt",
+   "item": 224,
+   "cluster": "tipin_timing_pull",
+   "decoded_name": "engine_speed_lagged"
   },
   {
    "address": "0xFFFF805C",
@@ -19373,10 +19373,12 @@
   {
    "address": "0xFFFF8080",
    "kind": "ram",
-   "name": "flags16_8080",
-   "comment": "u16 flag word; bits 0x1000/0x2000/0x4000 select 0x042506's output path. Stored at twelve sites in 0x04209A, 0x042368 and 0x041EEE (three through a stack-held base find_writers.py misses). No knock quantity read.",
-   "trace": "disassembly/analysis/fn_042506_trace.txt",
-   "item": 107
+   "name": "tipin_pull_flags",
+   "comment": "u16: 0x4000 = speed over the lagged speed, pull on; 0x0200 = quick plate opening; 0x0100 = speed over 4 km/h. (item 224)",
+   "trace": "disassembly/analysis/tipin_timing_pull_trace.txt",
+   "item": 224,
+   "cluster": "tipin_timing_pull",
+   "decoded_name": "tipin_pull_flags"
   },
   {
    "address": "0xFFFF80B4",
@@ -26645,6 +26647,46 @@
    "item": 223,
    "cluster": "five_fuel_cuts",
    "decoded_name": "cut_anti_theft"
+  },
+  {
+   "address": "0x041EEE",
+   "kind": "function",
+   "name": "tipin_pull_window_8075",
+   "comment": "Bit 0 of [8075] := 1 for 88 calls (0.7 s) after the pedal leaves closed, in gear, 600..6000 rpm, 4..200 km/h. (item 224)",
+   "trace": "disassembly/analysis/tipin_timing_pull_trace.txt",
+   "item": 224,
+   "cluster": "tipin_timing_pull",
+   "decoded_name": "tipin_pull_window_8075"
+  },
+  {
+   "address": "0x04209A",
+   "kind": "function",
+   "name": "tipin_pull_speed_lag_804C",
+   "comment": "Lagged engine speed [804C] and the bits of [8080] that say real speed is over it by 22 rpm (50 from 3000). (item 224)",
+   "trace": "disassembly/analysis/tipin_timing_pull_trace.txt",
+   "item": 224,
+   "cluster": "tipin_timing_pull",
+   "decoded_name": "tipin_pull_speed_lag_804C"
+  },
+  {
+   "address": "0x0217C0",
+   "kind": "function",
+   "name": "pedal_rising_flag_64F4",
+   "comment": "[64F4] := 1 when pedal rate [6498] >= 0.05, 0 when under -0.025. (item 224)",
+   "trace": "disassembly/analysis/tipin_timing_pull_trace.txt",
+   "item": 224,
+   "cluster": "tipin_timing_pull",
+   "decoded_name": "pedal_rising_flag_64F4"
+  },
+  {
+   "address": "0xFFFF62F4",
+   "kind": "ram",
+   "name": "plate_airflow_step",
+   "comment": "f32: change over two calls of record 0x0AB058 (plate x rpm). 1.56 arms the tip-in pull. (item 224)",
+   "trace": "disassembly/analysis/tipin_timing_pull_trace.txt",
+   "item": 224,
+   "cluster": "tipin_timing_pull",
+   "decoded_name": "plate_airflow_step"
   }
  ]
 }
