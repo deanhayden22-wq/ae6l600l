@@ -58327,6 +58327,906 @@
    "item": 405,
    "cluster": "boot_network",
    "decoded_name": "boot2_can_box_address"
+  },
+  {
+   "address": "0x021D9A",
+   "kind": "function",
+   "name": "front_o2_state_code",
+   "comment": "2 when byte [6552] is 1, else 1 when [6553] is 1, else 0. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "front_o2_state_code"
+  },
+  {
+   "address": "0x02F8FE",
+   "kind": "function",
+   "name": "get_test_connector_joined_726E",
+   "comment": "1 when byte [726E] is 1 (test connector joined). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "get_test_connector_joined_726E"
+  },
+  {
+   "address": "0x0320AE",
+   "kind": "function",
+   "name": "afc_delay_model_coeff_fill",
+   "comment": "Fills the coefficient list of the closed-loop model from its dead time and lag; no fuel correction is formed here. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "afc_delay_model_coeff_fill"
+  },
+  {
+   "address": "0x033304",
+   "kind": "function",
+   "name": "cl_target_chain_by_crank_step",
+   "comment": "Runs the closed-loop target pieces when byte [65F0] is one of the four steps at 0x0CBBD8. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cl_target_chain_by_crank_step"
+  },
+  {
+   "address": "0x033658",
+   "kind": "function",
+   "name": "cl_target_step_on_enable_77CC",
+   "comment": "[77CC]: step taken over when closed loop switches on (contract in hole9_identity_trace). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cl_target_step_on_enable_77CC"
+  },
+  {
+   "address": "0x03439E",
+   "kind": "function",
+   "name": "cl_target_addend_781C_const",
+   "comment": "[781C] = f32 0x0CC010 (0.0) or 0.0: always 0 in the three bins. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cl_target_addend_781C_const"
+  },
+  {
+   "address": "0x036E60",
+   "kind": "function",
+   "name": "hot_enrichment_start_value",
+   "comment": "[7A20] and [7A38] = f32 0x0CC288 or 0x0CC284 by the manual/automatic byte (both 0.1). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "hot_enrichment_start_value"
+  },
+  {
+   "address": "0x03CD34",
+   "kind": "function",
+   "name": "driver_7D58_to_7D6C",
+   "comment": "Runs 0x03D0B8, 0x03CD4A, 0x03CF96, 0x03CFDA; not a warm-up enrichment. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "driver_7D58_to_7D6C"
+  },
+  {
+   "address": "0x043464",
+   "kind": "function",
+   "name": "timing_term_80E8_driver",
+   "comment": "Runs 0x04346E (counter [80EC]) and 0x0434F2 (timing term [80E8]). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "timing_term_80E8_driver"
+  },
+  {
+   "address": "0x0717B2",
+   "kind": "function",
+   "name": "step_counter_979D",
+   "comment": "[979D] + 1 when it equals r4, else 0xFF. No memory chip involved. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "step_counter_979D"
+  },
+  {
+   "address": "0x000BFA",
+   "kind": "function",
+   "name": "boot_error_endless_loop",
+   "comment": "Endless loop for every error in the first 4 KB; nothing is logged. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "boot_error_endless_loop"
+  },
+  {
+   "address": "0xFFFF4024",
+   "kind": "ram",
+   "name": "adc_results_32",
+   "comment": "Start of the 32 converter results (u16), written by the converter read 0x0040D4. Not knock, not a chip register. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "adc_results_32"
+  },
+  {
+   "address": "0xFFFF3B06",
+   "kind": "ram",
+   "name": "dtc_stored_words",
+   "comment": "Kept u16 per code slot (90): code stored. 0x058518 reads one by slot. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "dtc_stored_words"
+  },
+  {
+   "address": "0xFFFF5DB5",
+   "kind": "ram",
+   "name": "si_drive_selector_5DB5",
+   "comment": "SI-DRIVE selector byte; only ever written 0 (item 120). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "si_drive_selector_5DB5"
+  },
+  {
+   "address": "0xFFFF781C",
+   "kind": "ram",
+   "name": "cl_target_addend_781C",
+   "comment": "Addend of the closed-loop target; always 0 (0x03439E). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cl_target_addend_781C"
+  },
+  {
+   "address": "0xFFFF7828",
+   "kind": "ram",
+   "name": "cl_target_special_flag_7828",
+   "comment": "1 on the SPECIAL and STEP exits of 0x033460, else 0 (item 108). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cl_target_special_flag_7828"
+  },
+  {
+   "address": "0xFFFF7878",
+   "kind": "ram",
+   "name": "afl_applied_7878",
+   "comment": "Learned fuel correction in use = logged AFL (item 116). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "afl_applied_7878"
+  },
+  {
+   "address": "0xFFFF7954",
+   "kind": "ram",
+   "name": "ctl7904_block_base",
+   "comment": "Start of the RAM block of the 7904 controller; f32 copy of the filtered airflow, read by 0x0358A0. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "ctl7904_block_base"
+  },
+  {
+   "address": "0xFFFF7AD8",
+   "kind": "ram",
+   "name": "ect_copy_7AD8",
+   "comment": "Coolant temperature copy taken by 0x037B74. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "ect_copy_7AD8"
+  },
+  {
+   "address": "0xFFFF80F8",
+   "kind": "ram",
+   "name": "rpm_ge_1000_flag_80F8",
+   "comment": "0/1 byte: first input of 0x0436B6 at or above f32 0x0D2D38 (1000). Not a timing value. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "rpm_ge_1000_flag_80F8"
+  },
+  {
+   "address": "0xFFFFA248",
+   "kind": "ram",
+   "name": "p219a_history_A248",
+   "comment": "Newest of three stored values of the P219A test; moved on by 0x07DAE8. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "p219a_history_A248"
+  },
+  {
+   "address": "0xFFFF316C",
+   "kind": "ram",
+   "name": "afl_cell_0",
+   "comment": "Learned fuel correction, airflow range 0 (guarded f32; four cells, 8 bytes apart). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "afl_cell_0"
+  },
+  {
+   "address": "0x000000",
+   "kind": "rom",
+   "name": "vec_power_on_pc",
+   "comment": "Boot vector table, vector 0. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_power_on_pc"
+  },
+  {
+   "address": "0x000004",
+   "kind": "rom",
+   "name": "vec_power_on_sp",
+   "comment": "Boot vector table, vector 1. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_power_on_sp"
+  },
+  {
+   "address": "0x000008",
+   "kind": "rom",
+   "name": "vec_manual_reset_pc",
+   "comment": "Boot vector table, vector 2. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_manual_reset_pc"
+  },
+  {
+   "address": "0x00000C",
+   "kind": "rom",
+   "name": "vec_manual_reset_sp",
+   "comment": "Boot vector table, vector 3. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_manual_reset_sp"
+  },
+  {
+   "address": "0x000010",
+   "kind": "rom",
+   "name": "vec_illegal_instruction",
+   "comment": "Boot vector table, vector 4. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_illegal_instruction"
+  },
+  {
+   "address": "0x000014",
+   "kind": "rom",
+   "name": "vec_boot_not_used_5",
+   "comment": "Boot vector table, vector 5. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_boot_not_used_5"
+  },
+  {
+   "address": "0x000018",
+   "kind": "rom",
+   "name": "vec_illegal_slot",
+   "comment": "Boot vector table, vector 6. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_illegal_slot"
+  },
+  {
+   "address": "0x00001C",
+   "kind": "rom",
+   "name": "vec_boot_not_used_7",
+   "comment": "Boot vector table, vector 7. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_boot_not_used_7"
+  },
+  {
+   "address": "0x000020",
+   "kind": "rom",
+   "name": "vec_boot_not_used_8",
+   "comment": "Boot vector table, vector 8. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_boot_not_used_8"
+  },
+  {
+   "address": "0x000024",
+   "kind": "rom",
+   "name": "vec_cpu_address_error",
+   "comment": "Boot vector table, vector 9. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_cpu_address_error"
+  },
+  {
+   "address": "0x000028",
+   "kind": "rom",
+   "name": "vec_dma_address_error",
+   "comment": "Boot vector table, vector 10. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_dma_address_error"
+  },
+  {
+   "address": "0x00002C",
+   "kind": "rom",
+   "name": "vec_nmi",
+   "comment": "Boot vector table, vector 11. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "vec_nmi"
+  },
+  {
+   "address": "0x0AAF84",
+   "kind": "rom",
+   "name": "desc_1D_RPM_u16_15_AAF84",
+   "comment": "Record, data 0x0C3A50; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_RPM_u16_15_AAF84"
+  },
+  {
+   "address": "0x0AB03C",
+   "kind": "rom",
+   "name": "desc_2D_RPMxrange_11_84_u8_15x31",
+   "comment": "Record, data 0x0C3E90; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_2D_RPMxrange_11_84_u8_15x31"
+  },
+  {
+   "address": "0x0AC34C",
+   "kind": "rom",
+   "name": "desc_Cranking_Fuel_IPW_Compensation_MAP",
+   "comment": "Record of \"Cranking Fuel IPW Compensation (MAP)\" (data 0x0CC868). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_Cranking_Fuel_IPW_Compensation_MAP"
+  },
+  {
+   "address": "0x0AC360",
+   "kind": "rom",
+   "name": "desc_Cranking_Fuel_IPW_Compensation_Accelerator",
+   "comment": "Record of \"Cranking Fuel IPW Compensation (Accelerator)\" (data 0x0CC89C). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_Cranking_Fuel_IPW_Compensation_Accelerator"
+  },
+  {
+   "address": "0x0AC374",
+   "kind": "rom",
+   "name": "desc_Cranking_Fuel_IPW_Compensation_IAT",
+   "comment": "Record of \"Cranking Fuel IPW Compensation (IAT)\" (data 0x0CC8BC). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_Cranking_Fuel_IPW_Compensation_IAT"
+  },
+  {
+   "address": "0x0AC4FC",
+   "kind": "rom",
+   "name": "desc_1D_RPM_wide_u8_11_AC4FC",
+   "comment": "Record, data 0x0CCB8C; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_RPM_wide_u8_11_AC4FC"
+  },
+  {
+   "address": "0x0AC510",
+   "kind": "rom",
+   "name": "desc_1D_RPM_wide_u8_11_AC510",
+   "comment": "Record, data 0x0CCBC4; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_RPM_wide_u8_11_AC510"
+  },
+  {
+   "address": "0x0AC5F8",
+   "kind": "rom",
+   "name": "desc_1D_IPW_u8_6_AC5F8",
+   "comment": "Record, data 0x0CCDE0; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_IPW_u8_6_AC5F8"
+  },
+  {
+   "address": "0x0AC60C",
+   "kind": "rom",
+   "name": "desc_1D_IPW_u8_6_AC60C",
+   "comment": "Record, data 0x0CCE00; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_IPW_u8_6_AC60C"
+  },
+  {
+   "address": "0x0AC948",
+   "kind": "rom",
+   "name": "desc_PSE_Low_Speed_Decay_Initial_1A",
+   "comment": "Record of \"Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1A\" (data 0x0CD3A6). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_Low_Speed_Decay_Initial_1A"
+  },
+  {
+   "address": "0x0AC95C",
+   "kind": "rom",
+   "name": "desc_PSE_Low_Speed_Decay_Initial_1B",
+   "comment": "Record of \"Table_Post_Start_Enrich_Low_Speed_Decay_Initial_1B\" (data 0x0CD3C6). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_Low_Speed_Decay_Initial_1B"
+  },
+  {
+   "address": "0x0AC970",
+   "kind": "rom",
+   "name": "desc_PSE_Low_Speed_Decay_Initial_2A",
+   "comment": "Record of \"Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2A\" (data 0x0CD3E6). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_Low_Speed_Decay_Initial_2A"
+  },
+  {
+   "address": "0x0AC984",
+   "kind": "rom",
+   "name": "desc_PSE_Low_Speed_Decay_Initial_2B",
+   "comment": "Record of \"Table_Post_Start_Enrich_Low_Speed_Decay_Initial_2B\" (data 0x0CD406). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_Low_Speed_Decay_Initial_2B"
+  },
+  {
+   "address": "0x0AC998",
+   "kind": "rom",
+   "name": "desc_PSE_Low_Speed_Decay_Delay_1",
+   "comment": "Record of \"Table_Post_Start_Enrich_Low_Speed_Decay_Delay_1\" (data 0x0CD426). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_Low_Speed_Decay_Delay_1"
+  },
+  {
+   "address": "0x0AC9A4",
+   "kind": "rom",
+   "name": "desc_PSE_High_Speed_Decay_Initial_Start_1A",
+   "comment": "Record of \"Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1A\" (data 0x0CD446). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_High_Speed_Decay_Initial_Start_1A"
+  },
+  {
+   "address": "0x0AC9E0",
+   "kind": "rom",
+   "name": "desc_PSE_High_Speed_Decay_Initial_Start_1B",
+   "comment": "Record of \"Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1B\" (data 0x0CD4A6). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_High_Speed_Decay_Initial_Start_1B"
+  },
+  {
+   "address": "0x0ACA08",
+   "kind": "rom",
+   "name": "desc_PSE_High_Speed_Decay_Initial_Start_2A",
+   "comment": "Record of \"Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2A\" (data 0x0CD4E6). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_High_Speed_Decay_Initial_Start_2A"
+  },
+  {
+   "address": "0x0ACA44",
+   "kind": "rom",
+   "name": "desc_PSE_High_Speed_Decay_Initial_Start_2B",
+   "comment": "Record of \"Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_2B\" (data 0x0CD546). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_High_Speed_Decay_Initial_Start_2B"
+  },
+  {
+   "address": "0x0ACA6C",
+   "kind": "rom",
+   "name": "desc_PSE_Low_Speed_Decay_Delay_2",
+   "comment": "Record of \"Table_Post_Start_Enrich_Low_Speed_Decay_Delay_2\" (data 0x0CD586). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_Low_Speed_Decay_Delay_2"
+  },
+  {
+   "address": "0x0ACA78",
+   "kind": "rom",
+   "name": "desc_PSE_High_Speed_Decay_Step_Value_1",
+   "comment": "Record of \"Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_1\" (data 0x0CD5A6). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_High_Speed_Decay_Step_Value_1"
+  },
+  {
+   "address": "0x0ACAA0",
+   "kind": "rom",
+   "name": "desc_PSE_High_Speed_Decay_Step_Value_2",
+   "comment": "Record of \"Table_Post_Start_Enrich_High_Speed_Decay_Step_Value_2\" (data 0x0CD5E6). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_High_Speed_Decay_Step_Value_2"
+  },
+  {
+   "address": "0x0ACAF0",
+   "kind": "rom",
+   "name": "desc_PSE_Low_Speed_Decay_Delay_Multiplier",
+   "comment": "Record of \"Table_Post_Start_Enrich_Low_Speed_Decay_Delay_Multiplier\" (data 0x0CD666). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_PSE_Low_Speed_Decay_Delay_Multiplier"
+  },
+  {
+   "address": "0x0ACEA0",
+   "kind": "rom",
+   "name": "desc_1D_ECT_u16_16_ACEA0",
+   "comment": "Record, data 0x0CE05C; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_ECT_u16_16_ACEA0"
+  },
+  {
+   "address": "0x0ACEB4",
+   "kind": "rom",
+   "name": "desc_1D_Load_u16_11_ACEB4",
+   "comment": "Record, data 0x0CE0A8; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_Load_u16_11_ACEB4"
+  },
+  {
+   "address": "0x0ACEC8",
+   "kind": "rom",
+   "name": "desc_1D_ECT_u16_16_ACEC8",
+   "comment": "Record, data 0x0CE0BE; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_ECT_u16_16_ACEC8"
+  },
+  {
+   "address": "0x0ACEDC",
+   "kind": "rom",
+   "name": "desc_1D_Load_u16_11_ACEDC",
+   "comment": "Record, data 0x0CE10C; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_Load_u16_11_ACEDC"
+  },
+  {
+   "address": "0x0AD960",
+   "kind": "rom",
+   "name": "desc_2D_LoadxRPM_u16_12x15_AD960",
+   "comment": "Record, data 0x0D1C38; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_2D_LoadxRPM_u16_12x15_AD960"
+  },
+  {
+   "address": "0x0AD97C",
+   "kind": "rom",
+   "name": "desc_2D_LoadxRPM_u16_12x15_AD97C",
+   "comment": "Record, data 0x0D1E0C; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_2D_LoadxRPM_u16_12x15_AD97C"
+  },
+  {
+   "address": "0x0ADE08",
+   "kind": "rom",
+   "name": "desc_1D_ECT_u8_16_ADE08",
+   "comment": "Record, data 0x0D3437; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_ECT_u8_16_ADE08"
+  },
+  {
+   "address": "0x0AE170",
+   "kind": "rom",
+   "name": "desc_1D_RPM_f32_6_AE170",
+   "comment": "Record, data 0x0D3D48; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_RPM_f32_6_AE170"
+  },
+  {
+   "address": "0x0AE17C",
+   "kind": "rom",
+   "name": "desc_1D_RPM_f32_6_AE17C",
+   "comment": "Record, data 0x0D3D78; no definition name. The other name claimed a use. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "desc_1D_RPM_f32_6_AE17C"
+  },
+  {
+   "address": "0x0CC064",
+   "kind": "rom",
+   "name": "AFL_limit_min_neg_0p25",
+   "comment": "f32 -0.25: lower limit of the learned correction (\"A/F Learning #1 Limits\"). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "AFL_limit_min_neg_0p25"
+  },
+  {
+   "address": "0x0CC068",
+   "kind": "rom",
+   "name": "AFL_limit_max_pos_0p25",
+   "comment": "f32 0.25: upper limit of the learned correction. 0x0CC064 is the lower one (-0.25). (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "AFL_limit_max_pos_0p25"
+  },
+  {
+   "address": "0x0CC16C",
+   "kind": "rom",
+   "name": "cal_Primary_Open_Loop_Fuel_Map_Switch_IAM",
+   "comment": "Definition name: \"Primary Open Loop Fuel Map Switch (IAM)\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Primary_Open_Loop_Fuel_Map_Switch_IAM"
+  },
+  {
+   "address": "0x0CC174",
+   "kind": "rom",
+   "name": "cal_CL_to_OL_Transition_with_Delay_BPW_Hysteresis",
+   "comment": "Definition name: \"CL to OL Transition with Delay BPW Hysteresis\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_CL_to_OL_Transition_with_Delay_BPW_Hysteresis"
+  },
+  {
+   "address": "0x0CC178",
+   "kind": "rom",
+   "name": "cal_CL_to_OL_Transition_with_Delay_Throttle_Hysteresis",
+   "comment": "Definition name: \"CL to OL Transition with Delay Throttle Hysteresis\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_CL_to_OL_Transition_with_Delay_Throttle_Hysteresis"
+  },
+  {
+   "address": "0x0D106C",
+   "kind": "rom",
+   "name": "cal_Injector_Latency",
+   "comment": "Definition name: \"Injector Latency_\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Injector_Latency"
+  },
+  {
+   "address": "0x0D2A0C",
+   "kind": "rom",
+   "name": "cal_Map_Switching_Requested_Torque_Ratio_Threshold",
+   "comment": "Definition name: \"Map Switching Requested Torque Ratio Threshold\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Map_Switching_Requested_Torque_Ratio_Threshold"
+  },
+  {
+   "address": "0x0D2A10",
+   "kind": "rom",
+   "name": "cal_Map_Switching_MAF_Load_Threshold",
+   "comment": "Definition name: \"Map Switching MAF/Load Threshold\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Map_Switching_MAF_Load_Threshold"
+  },
+  {
+   "address": "0x0D2A14",
+   "kind": "rom",
+   "name": "cal_Map_Switching_Vehicle_Speed_Low_Threshold",
+   "comment": "Definition name: \"Map Switching Vehicle Speed Low Threshold\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Map_Switching_Vehicle_Speed_Low_Threshold"
+  },
+  {
+   "address": "0x0D2A18",
+   "kind": "rom",
+   "name": "cal_Map_Switching_Vehicle_Speed_High_Threshold",
+   "comment": "Definition name: \"Map Switching Vehicle Speed High Threshold\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Map_Switching_Vehicle_Speed_High_Threshold"
+  },
+  {
+   "address": "0x0D2A1C",
+   "kind": "rom",
+   "name": "cal_Map_Switching_IAT_Threshold",
+   "comment": "Definition name: \"Map Switching IAT Threshold\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Map_Switching_IAT_Threshold"
+  },
+  {
+   "address": "0x0D2A38",
+   "kind": "rom",
+   "name": "cal_Map_Switching_SI_Drive_Mode_Threshold",
+   "comment": "Definition name: \"Map Switching SI-Drive Mode Threshold\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Map_Switching_SI_Drive_Mode_Threshold"
+  },
+  {
+   "address": "0x0D2A60",
+   "kind": "rom",
+   "name": "cal_Map_Switch_Ramping_Adder_A",
+   "comment": "Definition name: \"Map Switch Ramping Adder A\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Map_Switch_Ramping_Adder_A"
+  },
+  {
+   "address": "0x0D2A64",
+   "kind": "rom",
+   "name": "cal_Map_Switch_Ramping_Adder_B",
+   "comment": "Definition name: \"Map Switch Ramping Adder B\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Map_Switch_Ramping_Adder_B"
+  },
+  {
+   "address": "0x0D2AE8",
+   "kind": "rom",
+   "name": "cal_Timing_Blend_Lookup_Input_Threshold",
+   "comment": "Definition name: \"Timing Blend Lookup Input Threshold\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Timing_Blend_Lookup_Input_Threshold"
+  },
+  {
+   "address": "0x0D2B08",
+   "kind": "rom",
+   "name": "cal_Timing_Blend_Correction_Threshold",
+   "comment": "Definition name: \"Timing Blend Correction Threshold\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Timing_Blend_Correction_Threshold"
+  },
+  {
+   "address": "0x0D2B0C",
+   "kind": "rom",
+   "name": "cal_Timing_Blend_Half_Ratio_Map_Ratio_E42",
+   "comment": "Definition name: \"Timing Blend Half Ratio (Map Ratio E42)\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Timing_Blend_Half_Ratio_Map_Ratio_E42"
+  },
+  {
+   "address": "0x0D2B14",
+   "kind": "rom",
+   "name": "cal_Timing_Blend_RPM_Limit",
+   "comment": "Definition name: \"Timing Blend RPM Limit\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Timing_Blend_RPM_Limit"
+  },
+  {
+   "address": "0x0D2B1C",
+   "kind": "rom",
+   "name": "cal_Timing_Blend_Ratio_Ceiling",
+   "comment": "Definition name: \"Timing Blend Ratio Ceiling\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Timing_Blend_Ratio_Ceiling"
+  },
+  {
+   "address": "0x0D2CF4",
+   "kind": "rom",
+   "name": "cal_Timing_Compensation_B_IAT_IAM_Activation",
+   "comment": "Definition name: \"Timing Compensation B (IAT) IAM Activation\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Timing_Compensation_B_IAT_IAM_Activation"
+  },
+  {
+   "address": "0x0D2F44",
+   "kind": "rom",
+   "name": "cal_Fine_Correction_Advance_Limit",
+   "comment": "Definition name: \"Fine Correction Advance Limit\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Fine_Correction_Advance_Limit"
+  },
+  {
+   "address": "0x0D2F48",
+   "kind": "rom",
+   "name": "cal_Fine_Correction_Advance_Value",
+   "comment": "Definition name: \"Fine Correction Advance Value\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Fine_Correction_Advance_Value"
+  },
+  {
+   "address": "0x0D2F4C",
+   "kind": "rom",
+   "name": "cal_Fine_Correction_Retard_Limit",
+   "comment": "Definition name: \"Fine Correction Retard Limit\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Fine_Correction_Retard_Limit"
+  },
+  {
+   "address": "0x0D2F50",
+   "kind": "rom",
+   "name": "cal_Fine_Correction_Retard_Value",
+   "comment": "Definition name: \"Fine Correction Retard Value\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Fine_Correction_Retard_Value"
+  },
+  {
+   "address": "0x0D8AD8",
+   "kind": "rom",
+   "name": "cal_Manifold_Pressure_Sensor_Scaling",
+   "comment": "Definition name: \"Manifold Pressure Sensor Scaling_\". The name comes from the definition file, not from code. (item 406)",
+   "trace": "disassembly/analysis/two_names_trace.txt",
+   "item": 406,
+   "cluster": "two_names",
+   "decoded_name": "cal_Manifold_Pressure_Sensor_Scaling"
   }
  ]
 }

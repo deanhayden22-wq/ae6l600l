@@ -313,7 +313,9 @@ Not listed: tables read only by the trouble code tests (`0x070000` up).
 
 ---
 
-## 8. 72 Ghidra label conflicts remain (was 118)
+## 8. Ghidra label conflicts — CLOSED 2026-12-30 (item 406; was 118)
+
+> The last 85 addresses with two or three names have one each. The text below is history.
 
 `docs/corrections.md` items 90 and **91**.
 

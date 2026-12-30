@@ -11764,3 +11764,18 @@ Trace: `disassembly/analysis/boot_network_trace.txt`. Emulation: `scripts/trace/
 * `0x001D7C`..`0x001E62` unscramble the loaded program. They belong to the access protection and stay undescribed on purpose.
 
 Named 19 functions (cluster `boot_network`). No lever.
+
+---
+
+## 406. 85 addresses carried two or three names; each has one now, chosen from the bytes or the definition file — **ANSWERS plan row 216, CLOSES open-holes item 8; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/two_names_trace.txt`. Emulation: `scripts/trace/emu_two_names.py` (8 checks, all PASS).
+
+* **Names that could have misled a tune edit:** the three records called `TipIn_Enrichment_*` (`0x0AC34C`, `0x0AC360`, `0x0AC374`) are the **cranking** fuel tables. The AFL limits were labelled the wrong way round: `0x0CC064` is -0.25, `0x0CC068` is +0.25.
+* **Names that were simply wrong:** `[80F8]` "final timing advance" is a 0/1 byte. `[4024]` "knock" is the start of the 32 converter results. `0x0717B2` "eeprom" is a step counter. `0x03CD34` "warm-up enrichment" and `0x0320AE` "final fuel correction" do neither.
+* **Boot vectors:** `0x24` is a bad address, `0x2C` the NMI pin; the names at `0x20` and `0x2C` were shifted.
+* **No effect in the three bins:** `0x03439E` always writes 0, `0x036E60` picks between two values that are both 0.1.
+* The 25 calibration constants keep the definition name. **That is not proof of what they do** (items 38 and 133 have examples that do something else or nothing).
+* In Ghidra: run `RetireStaleLabels.java` first, then the import.
+
+One name at 90 addresses (cluster `two_names`). No lever.
