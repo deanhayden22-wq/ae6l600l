@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 15:33",
+ "generated": "2026-12-30 15:36",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 350
+  "disassembly_corpus_files": 351
  },
  "taxonomy": [
   {
@@ -29832,7 +29832,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "37 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
+     "detail": "38 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/adc_self_test_trace.txt, disassembly/analysis/air_pump_checks_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29854,7 +29854,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fn_01FE46_trace.txt, disassembly/analysis/hole9_identity_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/fn_01FE46_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29876,7 +29876,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/knock_acquisition_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/disassembly.txt ..."
+     "detail": "6 file(s): disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/knock_acquisition_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29898,7 +29898,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/fn_01FE46_trace.txt, disassembly/analysis/injection_timing_analysis.txt ..."
+     "detail": "9 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/fn_01FE46_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -58236,7 +58236,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/disassembly.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58253,7 +58253,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/maps/disassembly.txt ..."
+     "detail": "5 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/hole9_identity_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58270,7 +58270,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/raw_switch_inputs_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58287,7 +58287,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/ram_map_raw.txt"
+     "detail": "2 file(s): disassembly/analysis/converter_readings_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58338,7 +58338,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/hole9_identity_trace.txt, disassembly/maps/disassembly.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/maps/disassembly.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58355,7 +58355,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/raw_switch_inputs_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58508,7 +58508,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/logged_afr_1470_trace.txt, disassembly/analysis/rtos_core_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/logged_afr_1470_trace.txt, disassembly/analysis/rtos_core_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58525,7 +58525,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/logged_afr_1470_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/logged_afr_1470_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58542,7 +58542,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/logged_afr_1470_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/logged_afr_1470_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58559,7 +58559,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/logged_afr_1470_trace.txt, disassembly/analysis/open_setters_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/converter_readings_trace.txt, disassembly/analysis/logged_afr_1470_trace.txt, disassembly/analysis/open_setters_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

@@ -224,6 +224,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00003190L, "irq_level_restore");
         n += drop(0x000035FCL, "inj_channel_timer_setup");
         n += drop(0x00004218L, "adc_prescaler_counters");
+        n += drop(0x00004A2CL, "frontO2_scaling_init");
         n += drop(0x00005798L, "fuel_tableB_precalc");
         n += drop(0x00005840L, "isr2_crank_angle_interp_AB");
         n += drop(0x00005980L, "stubpool_target_39");
@@ -698,6 +699,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF3836L, "io_ign_driver_ctrl");
         n += drop(0xFFFF3C70L, "cal_mirror_state_base");
         n += drop(0xFFFF3C98L, "cal_descriptor_ptr_ws");
+        n += drop(0xFFFF4064L, "knock_adc_group0");
         n += drop(0xFFFF40C8L, "ATU_compare_reg");
         n += drop(0xFFFF40C8L, "cam_angle_sensor");
         n += drop(0xFFFF4118L, "atu_output_timing_chA");
@@ -1036,7 +1038,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAF3EL, "gbr_diag_AF3E");
         n += drop(0xFFFFB024L, "gbr_stk_B024");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 972 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 974 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

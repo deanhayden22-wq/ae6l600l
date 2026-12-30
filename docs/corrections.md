@@ -11355,3 +11355,17 @@ Trace: `disassembly/analysis/scan_tool_live_data_trace.txt`. Emulation: `scripts
 * **Freeze frame (service 02)** answers only while a code is stored. "Clear codes" empties it.
 
 Named 17 functions and 3 cells (cluster `scan_tool_live_data`). No lever. Nothing here needs a log.
+
+---
+
+## 376. MAF and manifold pressure are the middle between the highest and lowest 1 ms reading of each half turn, so one spike counts for half; sensor words are 1 to 16 ms old — **ANSWERS plan row 185; EXTENDS items 29, 249 and 340; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/converter_readings_trace.txt`. Emulation: `scripts/trace/emu_converter_readings.py` (5 checks, all PASS). Sampling order the same in stock, 20.19c and 20.19e.
+
+* **Read every 1 ms:** throttle plate, battery, air pressure, front O2 current, manifold pressure, MAF. **Every 4 ms:** pedal, tumble valves, rear O2. **Every 16 ms:** coolant, intake air, fuel temperature, cruise stalk.
+* **No averaging in the converter code.** Filters come later (items 200 and 340).
+* **MAF `[63C4]` and manifold pressure `[61FC]`** are (highest + lowest) / 2 of the 1 ms readings in each half turn of the crank. Item 249 called `[61FC]` a mean of samples; it is the middle of the range. A single 1 ms spike moves the value by half its height.
+* **Delay at the moment of renewal:** 16 ms at 1000 rpm, 6 ms at 3000, 3.5 ms at 6000. In a log the logger's own delay is added; the ROM does not say how long that is.
+* **`0x004DAC` is the front O2 heater**, switched with a 128 ms period, not converter code.
+
+Named 16 functions and 4 cells (cluster `converter_readings`). No lever.

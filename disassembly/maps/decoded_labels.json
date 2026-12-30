@@ -52167,6 +52167,206 @@
    "item": 375,
    "cluster": "scan_tool_live_data",
    "decoded_name": "obd_service_02_reply"
+  },
+  {
+   "address": "0x0042CA",
+   "kind": "function",
+   "name": "adc_words_copy_1ms",
+   "comment": "1 ms: copies the finished words of all 32 inputs from [4064].. to [4024]... (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "adc_words_copy_1ms"
+  },
+  {
+   "address": "0x004306",
+   "kind": "function",
+   "name": "adc_group0_copy",
+   "comment": "Inputs 0..11: [4064].. to [4024]... (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "adc_group0_copy"
+  },
+  {
+   "address": "0x0043C8",
+   "kind": "function",
+   "name": "adc_group1_copy",
+   "comment": "Inputs 12..23: [407C].. to [403C]... (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "adc_group1_copy"
+  },
+  {
+   "address": "0x004454",
+   "kind": "function",
+   "name": "adc_group2_copy",
+   "comment": "Inputs 24..31: [4094].. to [4054]... (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "adc_group2_copy"
+  },
+  {
+   "address": "0x00432A",
+   "kind": "function",
+   "name": "adc_group0_store",
+   "comment": "Converter registers 0xFFFFF800.. to [4064]..: as many as the last start asked for (4, 8 or 12). (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "adc_group0_store"
+  },
+  {
+   "address": "0x0043EE",
+   "kind": "function",
+   "name": "adc_group1_store",
+   "comment": "Converter registers 0xFFFFF820.. to [407C]..: 4, 8 or 12 words. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "adc_group1_store"
+  },
+  {
+   "address": "0x0044C8",
+   "kind": "function",
+   "name": "adc_group0_start",
+   "comment": "Starts inputs 0..: 8 on an ordinary tick, 12 on every 4th. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "adc_group0_start"
+  },
+  {
+   "address": "0x0045A6",
+   "kind": "function",
+   "name": "adc_group1_start",
+   "comment": "Starts inputs 12..: 4 on an ordinary tick, 12 on every 4th. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "adc_group1_start"
+  },
+  {
+   "address": "0x00477C",
+   "kind": "function",
+   "name": "adc_group2_start",
+   "comment": "Starts inputs 24..31: only on every 16th tick. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "adc_group2_start"
+  },
+  {
+   "address": "0x004A2C",
+   "kind": "function",
+   "name": "maf_volts_to_gps_1ms",
+   "comment": "1 ms: [40B4] = MAF scaling table (0x0AF45C) of input 15. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "maf_volts_to_gps_1ms"
+  },
+  {
+   "address": "0x004A4E",
+   "kind": "function",
+   "name": "maf_volts_window",
+   "comment": "1 = at or above word 0x0D8AA0 (4.952 V), 2 = below 0x0D8AA2 (0.220 V), 0 = inside. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "maf_volts_window"
+  },
+  {
+   "address": "0x004A98",
+   "kind": "function",
+   "name": "front_o2_heater_duty_set",
+   "comment": "[40EE] = duty (0..1) * 128. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "front_o2_heater_duty_set"
+  },
+  {
+   "address": "0x004B1C",
+   "kind": "function",
+   "name": "front_o2_heater_duty_first",
+   "comment": "The same for the first request; also moves the state byte [40F2] from 1 to 3 or from 2 to 0. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "front_o2_heater_duty_first"
+  },
+  {
+   "address": "0x004CCE",
+   "kind": "function",
+   "name": "front_o2_step_1ms",
+   "comment": "1 ms: heater switching, then resistance and current of the front O2 sensor. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "front_o2_step_1ms"
+  },
+  {
+   "address": "0x004DAC",
+   "kind": "function",
+   "name": "front_o2_heater_switch",
+   "comment": "Counts 128 ms periods and switches the heater line on for [40EC] of them. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "front_o2_heater_switch"
+  },
+  {
+   "address": "0x004D0A",
+   "kind": "function",
+   "name": "front_o2_heater_line",
+   "comment": "Port bit 5 of 0xFFFFF76C := r5; copy in [40E8]. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "front_o2_heater_line"
+  },
+  {
+   "address": "0xFFFF4064",
+   "kind": "ram",
+   "name": "adc_words_new",
+   "comment": "u16 x 32: conversions as stored at the tick; copied to [4024].. by the 1 ms task. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "adc_words_new"
+  },
+  {
+   "address": "0xFFFF40AA",
+   "kind": "ram",
+   "name": "adc_tick_kind",
+   "comment": "0 ordinary tick, 1 every 4th, 2 every 16th. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "adc_tick_kind"
+  },
+  {
+   "address": "0xFFFF40E8",
+   "kind": "ram",
+   "name": "front_o2_heater_line_copy",
+   "comment": "1 = heater line on. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "front_o2_heater_line_copy"
+  },
+  {
+   "address": "0xFFFF40EE",
+   "kind": "ram",
+   "name": "front_o2_heater_duty_128",
+   "comment": "u16: asked duty in 128ths. (item 376)",
+   "trace": "disassembly/analysis/converter_readings_trace.txt",
+   "item": 376,
+   "cluster": "converter_readings",
+   "decoded_name": "front_o2_heater_duty_128"
   }
  ]
 }
