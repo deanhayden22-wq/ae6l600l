@@ -9275,3 +9275,20 @@ Named 8 functions and 4 cells (cluster `idle_cylinder_balance`).
 Named 2 functions and 2 cells (cluster `clutch_lift_retard`).
 
 **Log to confirm:** byte `0xFFFF7EED`, f32 `0xFFFF7EC8`, byte `0xFFFF65D0` in quick shifts; byte `0xFFFF6254` as before.
+
+---
+
+## 227. A restart between -25 and -3 C cranks its first 3 or 4 counts without spark; `[3158]` means "restart", not a diagnostic flag — **ANSWERS the rest of plan row 32; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/cold_restart_no_spark_trace.txt`; `scripts/trace/emu_cold_restart_no_spark.py` (6 checks PASS). Same in stock, 20.19c
+and 20.19e.
+
+* **Row 32's question:** besides AFL and FLKC only the idle fuel balance `[31BC]` (item 225) is learned into fuelling. `0x03E8DC` is not fuel.
+* **`0x03E8DC` sets the spark mode `[7E88]`:** 2 running, 1 cranking, 0 cranking with every coil masked. Mode 0 needs a restart (`[3158]` = 1) and
+  coolant from -25 to -3; it lasts 4 counts below -15 and 3 above. Purpose (inferred): clear wet plugs.
+* **`[3158]`** = this crank follows a run, or a long crank, with the key off for less than 2 to 60 s since. `[3202]` = the last start worked.
+  `[3200]` = counts since then, kept over a reset.
+* **`0x03EB8C`** masks all coils 0.5 s after the key goes off.
+* Two old names were wrong: "afl_diagnostic_flag" (`[3158]`) and "fuel_overrun_cutoff" (`0x03EB8C`).
+
+Named 7 functions and 4 cells (cluster `cold_restart_no_spark`). Not established: how much crank turn one count is; `0x046B54`.

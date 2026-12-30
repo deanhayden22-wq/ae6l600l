@@ -344,6 +344,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0003B810L, "torque_request_main");
         n += drop(0x0003B8E6L, "torque_request_hyst_gates");
         n += drop(0x0003BB6CL, "fuel_accel_enrich");
+        n += drop(0x0003EB8CL, "fuel_overrun_cutoff");
+        n += drop(0x0003EB8CL, "overrun_fuel_cutoff");
         n += drop(0x0003EBD8L, "overrun_resume_pergear");
         n += drop(0x0003F00CL, "task49_base_advance");
         n += drop(0x0003F368L, "task50_timing_blend_int");
@@ -389,6 +391,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00045BBCL, "task16_flkc_pre");
         n += drop(0x00045E96L, "task19_flkc_post");
         n += drop(0x000467F4L, "task23_knock_cyl_track");
+        n += drop(0x00046BCCL, "fuel_cut_gating");
+        n += drop(0x00046BCCL, "fuel_cut_output_tail");
         n += drop(0x00047C40L, "task10_clol_gate_update");
         n += drop(0x00048732L, "isr22_injection_pw_apply");
         n += drop(0x00048732L, "isr_rcan1");
@@ -480,6 +484,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF20F4L, "system_config_timer_A");
         n += drop(0xFFFF25CCL, "system_tick_counter");
         n += drop(0xFFFF30E4L, "desc_partial_copy_30E4");
+        n += drop(0xFFFF3158L, "afl_diagnostic_flag");
         n += drop(0xFFFF318CL, "evap_pressure_baseline");
         n += drop(0xFFFF31A4L, "iat_filtered_31A4");
         n += drop(0xFFFF31ACL, "ect_filtered_31AC");
@@ -731,7 +736,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 667 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 672 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

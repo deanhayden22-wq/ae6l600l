@@ -26837,6 +26837,116 @@
    "item": 226,
    "cluster": "clutch_lift_retard",
    "decoded_name": "clutch_lift_retard_request"
+  },
+  {
+   "address": "0x03E8DC",
+   "kind": "function",
+   "name": "spark_mode_7E88",
+   "comment": "[7E88]: 2 running, 1 cranking with spark, 0 cranking without spark (cold restart). Counts [3200]. (item 227)",
+   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
+   "item": 227,
+   "cluster": "cold_restart_no_spark",
+   "decoded_name": "spark_mode_7E88"
+  },
+  {
+   "address": "0x03E9C8",
+   "kind": "function",
+   "name": "no_spark_count_limit_7E74",
+   "comment": "Counts without spark by coolant: 4 at -25..-15, 3 at -15..-3, else 0. (item 227)",
+   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
+   "item": 227,
+   "cluster": "cold_restart_no_spark",
+   "decoded_name": "no_spark_count_limit_7E74"
+  },
+  {
+   "address": "0x03EA0C",
+   "kind": "function",
+   "name": "last_start_ok_3202",
+   "comment": "[3202] := 0 while cranking, 1 above idle target - 300 rpm. (item 227)",
+   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
+   "item": 227,
+   "cluster": "cold_restart_no_spark",
+   "decoded_name": "last_start_ok_3202"
+  },
+  {
+   "address": "0x03EAA8",
+   "kind": "function",
+   "name": "spark_mode_powerup",
+   "comment": "Power-up: [3200] := 0 if [3202] == 1. (item 227)",
+   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
+   "item": 227,
+   "cluster": "cold_restart_no_spark",
+   "decoded_name": "spark_mode_powerup"
+  },
+  {
+   "address": "0x03EB8C",
+   "kind": "function",
+   "name": "spark_off_after_key_off",
+   "comment": "[7E8C] := 1 after the ignition has been off for 16 passes (0.5 s); then rebuilds the coil mask. (item 227)",
+   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
+   "item": 227,
+   "cluster": "cold_restart_no_spark",
+   "decoded_name": "spark_off_after_key_off"
+  },
+  {
+   "address": "0x046BCC",
+   "kind": "function",
+   "name": "coil_cut_mask_82B8",
+   "comment": "[82B8]: all ones after key-off or with [82B4] == 1, else the per-cylinder cut bits. (item 227)",
+   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
+   "item": 227,
+   "cluster": "cold_restart_no_spark",
+   "decoded_name": "coil_cut_mask_82B8"
+  },
+  {
+   "address": "0x046C9C",
+   "kind": "function",
+   "name": "coil_mask_for_driver",
+   "comment": "All ones when [7E88] == 0, else [82B8], or-ed with [82BC]. (item 227)",
+   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
+   "item": 227,
+   "cluster": "cold_restart_no_spark",
+   "decoded_name": "coil_mask_for_driver"
+  },
+  {
+   "address": "0xFFFF3158",
+   "kind": "ram",
+   "name": "restart_soon_after_stop",
+   "comment": "u16 pair, value byte: 1 = this crank follows a run or long crank less than 2..60 s of key-off ago. Not a diagnostic flag. (item 227)",
+   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
+   "item": 227,
+   "cluster": "cold_restart_no_spark",
+   "decoded_name": "restart_soon_after_stop"
+  },
+  {
+   "address": "0xFFFF3200",
+   "kind": "ram",
+   "name": "crank_count_since_good_start",
+   "comment": "u16 pair, value byte: crank counts; zeroed at power-up only after a start that worked. (item 227)",
+   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
+   "item": 227,
+   "cluster": "cold_restart_no_spark",
+   "decoded_name": "crank_count_since_good_start"
+  },
+  {
+   "address": "0xFFFF3202",
+   "kind": "ram",
+   "name": "last_start_ok",
+   "comment": "u16 pair, value byte: 1 = the last start worked. (item 227)",
+   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
+   "item": 227,
+   "cluster": "cold_restart_no_spark",
+   "decoded_name": "last_start_ok"
+  },
+  {
+   "address": "0xFFFF7E88",
+   "kind": "ram",
+   "name": "spark_mode",
+   "comment": "u8: 2 running, 1 cranking, 0 cranking without spark. (item 227)",
+   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
+   "item": 227,
+   "cluster": "cold_restart_no_spark",
+   "decoded_name": "spark_mode"
   }
  ]
 }
