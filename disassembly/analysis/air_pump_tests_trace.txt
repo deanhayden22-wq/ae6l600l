@@ -14,7 +14,8 @@ ANSWER
 THE QUESTION (row 167): do the pump tests still switch the pump or valves, or hold back closed loop, at a cold start in the tune?
 
 ANSWER: yes to the valves, no to the rest.
-  At a cold start with the pump running the test shuts the two air valves in turn from 3.5 s to 12.5 s after cranking [A2]:
+  At a cold start with the pump running the test shuts the two air valves in turn from 3.5 s to 12.5 s after cranking [A2]
+  (CORRECTED by item 367: 3.5 to 6.5 s when its 4 ms and 8 ms tasks run too; 12.5 s is the limit when they give no result):
   one shut, both shut for 4 s, the other shut, then both open again. The pump phase ends at the same second as without the test [A3]: valves 20.0 s, pump 22.6 s.
   While both are shut [8E7E] is 0, so for those 4 s the closed-loop target is not the pinned one of item 111. It does not make the phase longer.
   Driving off ends it as before [A6].

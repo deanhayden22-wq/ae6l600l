@@ -11149,13 +11149,13 @@ Named 15 functions and 5 cells (cluster `inspection_drive_counts`). No lever. Th
 
 ---
 
-## 360. The air pump test still shuts the two air valves in turn at a cold start, from 3.5 to 12.5 s; it does not make the cold-start phase longer — **ANSWERS plan row 167; BUILDS ON items 238 and 111; 2026-12-30; SINGLE READER**
+## 360. The air pump test still shuts the two air valves in turn at a cold start, from 3.5 to 6.5 s; it does not make the cold-start phase longer — **CORRECTED by item 367 (times); ANSWERS plan row 167; BUILDS ON items 238 and 111; 2026-12-30; SINGLE READER**
 
 Trace: `disassembly/analysis/air_pump_tests_trace.txt`. Emulation: `scripts/trace/emu_air_pump_tests.py` (6 checks, all PASS), 20.19c; no constant of the block differs from stock.
 
-* **At a cold start (20 C):** one valve shut at 3.5 s, both at 4.5 s, the other at 8.5 s, both open again at 12.5 s. Once a drive.
+* **At a cold start (20 C):** one valve shut at 3.5 s, both at 4.5 s, the other at 5.5 s, both open again at 6.5 s. Once a drive. (First written as 8.5 and 12.5 s: that emulation left out two tasks of the test, so each step ran to its 4 s limit. Item 367.)
 * **The phase itself is the same:** valves shut at 20.0 s, pump off at 22.6 s, with or without the test.
-* **Closed loop:** for the 4 s with both valves shut the pinned target of item 111 is off. Another reason to leave the first 25 s after a cold start out of fuel reviews.
+* **Closed loop:** for the 1 s (4 s at most) with both valves shut the pinned target of item 111 is off. Another reason to leave the first 25 s after a cold start out of fuel reviews.
 * **The tune turns off the codes, not the test.** With no pump fitted P0410 is reported and dropped.
 
 Named 22 functions and 6 cells (cluster `air_pump_tests`). No lever. Not established: whether the pump is fitted on this car; the second part of the tests (`0x089830` on) only makes codes.
@@ -11232,3 +11232,16 @@ Trace: `disassembly/analysis/tank_sensor_codes_trace.txt`. Emulation: `scripts/t
 * `[35DC]` and `[35E0]` count drives for the leak test's inspection number. `0x0971A6` checks that the key-off timer chip steps at the right moment.
 
 Named 23 functions and 5 cells (cluster `tank_sensor_codes`). No lever. Nothing here needs a log.
+
+---
+
+## 367. The second part of the air pump tests makes P0411 and P2440-P2443, all off in the tune, and ends the valve steps early: valves shut 3.5 to 6.5 s after a cold start, not 12.5 s — **ANSWERS plan row 176; CORRECTS item 360 (times); 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/air_pump_codes_trace.txt`. Emulation: `scripts/trace/emu_air_pump_codes.py` (5 checks, all PASS), 20.19c. The air line in it is a simple model with my own numbers.
+
+* **Correction:** item 360's emulation left out the 4 ms and 8 ms halves of the test, so every step ran to its 4 s limit. With them each step takes 1 s, and both valves are shut for 1 s, not 4.
+* **Which fault gives which code:** a valve stuck shut P2441 or P2443, stuck open P2440 or P2442 with P0411, pump and valves blocked off only P0410.
+* **Nothing else uses the results.** No reader in fuel, timing or boost; the pump phase ends at the same second in every case.
+* Leaving the first 25 s after a cold start out of fuel reviews still holds: the phase itself lasts that long.
+
+Named 38 functions and 3 cells (cluster `air_pump_codes`). No lever. Not established: which exhaust pipe each valve feeds.

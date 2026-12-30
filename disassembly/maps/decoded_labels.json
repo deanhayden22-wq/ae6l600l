@@ -50457,6 +50457,396 @@
    "item": 366,
    "cluster": "tank_sensor_codes",
    "decoded_name": "adc_tank_pressure"
+  },
+  {
+   "address": "0x08870A",
+   "kind": "function",
+   "name": "air_pump_tests_1024ms",
+   "comment": "1024 ms: drive counters and test ratio. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_tests_1024ms"
+  },
+  {
+   "address": "0x08872A",
+   "kind": "function",
+   "name": "air_pump_run_32ms",
+   "comment": "32 ms: calls 0x08C0C4. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_run_32ms"
+  },
+  {
+   "address": "0x088744",
+   "kind": "function",
+   "name": "air_pump_counts_wrap",
+   "comment": "Calls the halving of the drive counters. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_counts_wrap"
+  },
+  {
+   "address": "0x08922C",
+   "kind": "function",
+   "name": "air_line_volts_history",
+   "comment": "[A5EC] volts from [402E] and a 12-deep history. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_line_volts_history"
+  },
+  {
+   "address": "0x089268",
+   "kind": "function",
+   "name": "air_line_volts_lag",
+   "comment": "[A5F0] smoothed volts. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_line_volts_lag"
+  },
+  {
+   "address": "0x089830",
+   "kind": "function",
+   "name": "air_pump_ready_state_1",
+   "comment": "Step 1 may be judged: load, plate, no fuel cut, long enough. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_ready_state_1"
+  },
+  {
+   "address": "0x089AB6",
+   "kind": "function",
+   "name": "air_pulse_valve_1_judge",
+   "comment": "Pulses with valve 1 shut. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pulse_valve_1_judge"
+  },
+  {
+   "address": "0x089C18",
+   "kind": "function",
+   "name": "air_pulse_valve_1_sum",
+   "comment": "Sum of pulses for it. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pulse_valve_1_sum"
+  },
+  {
+   "address": "0x089D28",
+   "kind": "function",
+   "name": "air_pulse_valve_2_judge",
+   "comment": "Pulses with valve 2 shut. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pulse_valve_2_judge"
+  },
+  {
+   "address": "0x089F12",
+   "kind": "function",
+   "name": "air_pulse_valve_2_sum",
+   "comment": "Sum of pulses for it. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pulse_valve_2_sum"
+  },
+  {
+   "address": "0x08A028",
+   "kind": "function",
+   "name": "air_swing_valve_1_judge",
+   "comment": "Swing of the line pressure, first single valve step. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_swing_valve_1_judge"
+  },
+  {
+   "address": "0x08A20C",
+   "kind": "function",
+   "name": "air_swing_valve_1_range",
+   "comment": "Highest, lowest and swing. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_swing_valve_1_range"
+  },
+  {
+   "address": "0x08A27C",
+   "kind": "function",
+   "name": "air_swing_valve_2_judge",
+   "comment": "The same for the other valve. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_swing_valve_2_judge"
+  },
+  {
+   "address": "0x08A44C",
+   "kind": "function",
+   "name": "air_swing_valve_2_range",
+   "comment": "Highest, lowest and swing. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_swing_valve_2_range"
+  },
+  {
+   "address": "0x08A4BC",
+   "kind": "function",
+   "name": "p2441_valve_1_shut",
+   "comment": "P2441: valve 1 does not open. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "p2441_valve_1_shut"
+  },
+  {
+   "address": "0x08A682",
+   "kind": "function",
+   "name": "p2443_valve_2_shut",
+   "comment": "P2443: valve 2 does not open. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "p2443_valve_2_shut"
+  },
+  {
+   "address": "0x08A8AC",
+   "kind": "function",
+   "name": "air_pulse_both_shut_judge",
+   "comment": "Pulses with both valves shut. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pulse_both_shut_judge"
+  },
+  {
+   "address": "0x08A9F2",
+   "kind": "function",
+   "name": "air_pulse_both_shut_sum",
+   "comment": "Sum of pulses over up to 208 passes. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pulse_both_shut_sum"
+  },
+  {
+   "address": "0x08AA8A",
+   "kind": "function",
+   "name": "air_pressure_step_1",
+   "comment": "Line pressure and battery in the first step. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pressure_step_1"
+  },
+  {
+   "address": "0x08ABC4",
+   "kind": "function",
+   "name": "air_pressure_step_2",
+   "comment": "The same with both shut. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pressure_step_2"
+  },
+  {
+   "address": "0x08AD02",
+   "kind": "function",
+   "name": "air_pressure_step_3",
+   "comment": "The same in the third step. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pressure_step_3"
+  },
+  {
+   "address": "0x08ADF6",
+   "kind": "function",
+   "name": "air_flow_estimate",
+   "comment": "Air flow from the pressures, tables 0x0ABF00 and 0x0ABF1C. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_flow_estimate"
+  },
+  {
+   "address": "0x08B00E",
+   "kind": "function",
+   "name": "p2440_p2442_valve_open",
+   "comment": "P2440 or P2442: pulses though both valves should be shut. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "p2440_p2442_valve_open"
+  },
+  {
+   "address": "0x08B11E",
+   "kind": "function",
+   "name": "p0411_air_flow",
+   "comment": "P0411: air flow under its limit. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "p0411_air_flow"
+  },
+  {
+   "address": "0x08B53C",
+   "kind": "function",
+   "name": "air_pump_on_passes",
+   "comment": "Passes with the pump on. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_on_passes"
+  },
+  {
+   "address": "0x08B55C",
+   "kind": "function",
+   "name": "air_pump_on_shut_passes",
+   "comment": "Passes with the pump on and both valves shut. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_on_shut_passes"
+  },
+  {
+   "address": "0x08B58C",
+   "kind": "function",
+   "name": "air_pressure_rise_lag",
+   "comment": "[A6E8] smoothed pressure rise. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pressure_rise_lag"
+  },
+  {
+   "address": "0x08B5AA",
+   "kind": "function",
+   "name": "air_service_test_steps",
+   "comment": "Service test: steps. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_service_test_steps"
+  },
+  {
+   "address": "0x08B8BE",
+   "kind": "function",
+   "name": "air_service_test_judge",
+   "comment": "Service test: pressure and pulses against limits. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_service_test_judge"
+  },
+  {
+   "address": "0x08BA7C",
+   "kind": "function",
+   "name": "air_service_test_codes",
+   "comment": "Service test: which of the six codes. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_service_test_codes"
+  },
+  {
+   "address": "0x08BD5A",
+   "kind": "function",
+   "name": "air_service_test_clear",
+   "comment": "Clears its twelve flags. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_service_test_clear"
+  },
+  {
+   "address": "0x08BDB8",
+   "kind": "function",
+   "name": "air_pump_drive_counts",
+   "comment": "[2F74] / [2F78] done and possible drives. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_drive_counts"
+  },
+  {
+   "address": "0x08BFEC",
+   "kind": "function",
+   "name": "air_pump_counts_halve",
+   "comment": "Halves both when one is full. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_counts_halve"
+  },
+  {
+   "address": "0x08C034",
+   "kind": "function",
+   "name": "air_pump_ratio",
+   "comment": "Ratio of the two. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_ratio"
+  },
+  {
+   "address": "0x08C0C4",
+   "kind": "function",
+   "name": "air_pump_on_time_32ms",
+   "comment": "Time with pump on. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_on_time_32ms"
+  },
+  {
+   "address": "0x08C0F8",
+   "kind": "function",
+   "name": "air_pump_results_defaults",
+   "comment": "Defaults of the kept results. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_results_defaults"
+  },
+  {
+   "address": "0xFFFF2F74",
+   "kind": "ram",
+   "name": "air_pump_drives_possible",
+   "comment": "u16 pair: [2F74] and [2F78], drives for the inspection number. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_drives_possible"
+  },
+  {
+   "address": "0xFFFFA75D",
+   "kind": "ram",
+   "name": "air_pump_tests_results_complete",
+   "comment": "byte: all measurements made this drive. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pump_tests_results_complete"
+  },
+  {
+   "address": "0xFFFFA6E8",
+   "kind": "ram",
+   "name": "air_pressure_rise_smoothed",
+   "comment": "f32: smoothed pressure rise. (item 367)",
+   "trace": "disassembly/analysis/air_pump_codes_trace.txt",
+   "item": 367,
+   "cluster": "air_pump_codes",
+   "decoded_name": "air_pressure_rise_smoothed"
   }
  ]
 }
