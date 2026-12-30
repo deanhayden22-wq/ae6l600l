@@ -10617,3 +10617,19 @@ Trace: `disassembly/analysis/throttle_safety_report_trace.txt`. Emulation: `scri
 * **Word 127 of the memory chip** keeps the first two different self-test faults (P0604 to P062F). They are never replaced, and neither "clear codes" nor a flat battery removes them. Read bytes `0xFFFF6C4C` and `0xFFFF6C4D`; 0x80 or more is a stored number, but what a new chip holds is not known.
 
 Named 8 functions and 4 cells (cluster `throttle_safety_report`). No lever, no log needed.
+
+---
+
+## 322. Misfire codes: about 5 % to 25 % of firings over 200 turns, or 17 misfires in 1000 turns — **ANSWERS plan row 127; ADDS to items 131, 136 and 143; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/misfire_counting_trace.txt`. Emulation: `scripts/trace/emu_misfire_counting.py` (10 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **200 turns (400 firings):** the limit is the lowest value of table `0x0ABC1C` (load × rpm) met in the window: 100 of 400 at light load and low rpm, 20 to 23 at load 1.0 and more from 3500 rpm.
+* **One failed window sets the code** if a misfire was counted above 1000 mmHg or above 3600 rpm. Otherwise it takes three.
+* **1000 turns (2000 firings):** 17 misfires (0.85 %).
+* **Both limits rise with rough running:** the misfires must be at least as many as the passes that were rough but no misfire.
+* **Cylinder:** more than 90 % of the misfires on one cylinder gives P0301 to P0304, otherwise P0300.
+* After a stumbling start the first 200-turn window is thrown away once, unless it holds 90 or more misfires.
+* To watch it live: bytes `0xFFFF9FD1` to `0xFFFF9FD4` are the misfires of cylinders 1 to 4 in the present 200 turns.
+
+Named 12 functions and 10 cells (cluster `misfire_counting`). No lever. Not run: the paths where a misfire code is already stored; not traced: what the snapshot bytes `[AF71]`..`[AFB5]` hold.

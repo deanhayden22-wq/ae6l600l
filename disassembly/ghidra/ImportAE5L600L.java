@@ -6372,7 +6372,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9FACL, "gbr_sched_9FAC",
             "[UNVERIFIED] GBR workspace base (1 use). Region: scheduler timers.");
         count += labelComment(0xFFFF9FB0L, "gbr_sched_9FB0",
-            "[UNVERIFIED] GBR workspace base (1 use). Region: scheduler timers.");
+            "[TRACED] GBR workspace base (1 use). Region: scheduler timers.");
 
         // --- diag monitor ---
         count += labelComment(0xFFFFA158L, "gbr_diag_A158",
@@ -6518,7 +6518,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAF3EL, "gbr_diag_AF3E",
             "[UNVERIFIED] GBR workspace base (1 use). Region: diag history.");
         count += labelComment(0xFFFFAF80L, "gbr_diag_AF80",
-            "[UNVERIFIED] GBR workspace base (1 use). Region: diag history.");
+            "[TRACED] GBR workspace base (1 use). Region: diag history.");
 
         // --- stack_area ---
         count += labelComment(0xFFFFB024L, "gbr_stk_B024",
@@ -6806,6 +6806,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += decodedLabels10();
         count += decodedLabels11();
         count += decodedLabels12();
+        count += decodedLabels13();
         // <<< END decoded labels <<<
         printf("ImportAE5L600L: Applied %d labels/comments.\n", count);
         printf("Done! ROM is labeled for AE5L600L analysis.\n");
@@ -15347,6 +15348,15 @@ public class ImportAE5L600L extends GhidraScript {
             + "13 lookups (0x0BE830 x11, 0x0BE8E4 x2) on records chosen by three two-way selectors and writes "
             + "exactly the 11 floats [9A5C..9A7C], [9A80], [9A88] (44 bytes). [9A88]/[9A80] = 2-D(L,N) * 1-D(T) "
             + "* M. Trace: fn_077FA0_trace.txt (corrections item 125).");
+        count += labelComment(0x00078396L, "misfire_severe_flag",
+            "[TRACED] Bit 0 of [A16C] := 1 when a misfire is counted above 1000 mmHg or above 3600 rpm. "
+            + "(item 322) Trace: misfire_counting_trace.txt (corrections item 322).");
+        count += labelComment(0x000783C2L, "misfire_limit_running_min",
+            "[DECODED] [9FCB] := lowest value of table 0x0ABC1C (load, rpm) met in the 400-firing window. "
+            + "(item 322) Trace: misfire_counting_trace.txt (corrections item 322).");
+        count += labelComment(0x00078404L, "misfire_start_stumble_flag",
+            "[TRACED] Bit 0 of [A16D] := 1 after a stumbling start ([67FC] = 1 or [67F0] >= 115). (item 322) "
+            + "Trace: misfire_counting_trace.txt (corrections item 322).");
         count += labelComment(0x00078800L, "misfire_mon_reader_9A80",
             "[TRACED] With bit 0 of [A176]: bit 0 of [A221] = ([A189] == 1 and y > lim); with [A18A] == 1: "
             + "r1 = y > [9A28], r13 = (bit of [A171]) and [9A80] > [998C]; then per index writes bits of "
@@ -15369,6 +15379,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "= reference - [9990], and [9A84] > [9A88] -> tally +1 and bit of [A170]. Writes only [A170], "
             + "[A171], [9FE0], [9A84] and the reference float. Trace: fn_077FA0_trace.txt (corrections item "
             + "125).");
+        count += labelComment(0x00079108L, "misfire_count_now",
+            "[TRACED] Counts one misfire at once: +1 to the cylinder of window index 0..3 (= cylinder 2, 4, "
+            + "1, 3), to the 400- and 2000-firing totals and to the kept test values. (item 322) Trace: "
+            + "misfire_counting_trace.txt (corrections item 322).");
         count += labelComment(0x000792A2L, "misfire_mon_count_events",
             "[TRACED] Per index 0..3 (bit/history bit/count byte/count word = 08/80/[9FD4]/[9FDC], "
             + "01/10/[9FD1]/[9FD6], 02/20/[9FD3]/[9FDA], 04/40/[9FD2]/[9FD8]): a count is taken when the bit of "
@@ -15376,6 +15390,28 @@ public class ImportAE5L600L extends GhidraScript {
             + "a count adds 1 (saturating) to the count byte, count word, words [9FA8] and [9FAA], calls "
             + "0x0583D2 twice, sets bit 0 of [A177] and the bit of ... Trace: fn_077FA0_trace.txt (corrections "
             + "item 125).");
+        count += labelComment(0x00079558L, "misfire_test_values_key_off",
+            "[TRACED] At key-off (or on [AF3B] = 1): keeps the five misfire counts as test values and sets "
+            + "[2BF8]. (item 322) Trace: misfire_counting_trace.txt (corrections item 322).");
+        count += labelComment(0x0007963CL, "misfire_test_values_key_on",
+            "[TRACED] At key-on with [2BF8] = 1: averages the five kept counts (90 % old, 10 % new) and "
+            + "clears [2BF8]. (item 322) Trace: misfire_counting_trace.txt (corrections item 322).");
+        count += labelComment(0x0007973EL, "misfire_count_average_90_10",
+            "[TRACED] Kept float := 0.9 * old + 0.1 * count; r0 = it as u16. (item 322) Trace: "
+            + "misfire_counting_trace.txt (corrections item 322).");
+        count += labelComment(0x00079770L, "misfire_test_values_show",
+            "[TRACED] Copies the five counts for the scan tool: kept ones with [AF3B] = 0, live ones "
+            + "otherwise. (item 322) Trace: misfire_counting_trace.txt (corrections item 322).");
+        count += labelComment(0x000797BEL, "misfire_counting_snapshot",
+            "[TRACED] When a misfire is counted: copies bytes [AF71]..[AFB5] to [9FE6]..[A019] and [9FB0] "
+            + "(what they hold is not traced). (item 322) Trace: misfire_counting_trace.txt (corrections item "
+            + "322).");
+        count += labelComment(0x000798B0L, "misfire_first_window_discard",
+            "[TRACED] At firing 400 with bit 0 of [A16D] set: throws the window away once, unless it holds "
+            + "90 or more misfires. (item 322) Trace: misfire_counting_trace.txt (corrections item 322).");
+        count += labelComment(0x00079A18L, "misfire_limit_latch_400",
+            "[DECODED] At firing 400: limit [9FCE] := [9FCB]. (item 322) Trace: misfire_counting_trace.txt "
+            + "(corrections item 322).");
         count += labelComment(0x00079A30L, "misfire_mon_400_below_limit_clear",
             "[TRACED] Only at word [9FA4] == 400: when NOT (u16 [9FA8] >= u8 [9FCE] and ([9FA8]*cal byte "
             + "0x0C4765 (4)) >> 2 >= u8 [9FC9]) it calls 0x09EDEC(40), clears bit 0 of byte [A178] and zeroes "
@@ -15395,6 +15431,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Bit 0 of byte [A179] = bit 0 of [A178] AND (status bit of DTC record 40 or 39 in the "
             + "word array 0xFFFF399E or 0xFFFF3B06); other bits kept; nothing else written. Chain call 46 of "
             + "64. Trace: fn_077FA0_trace.txt (corrections item 125).");
+        count += labelComment(0x00079F70L, "misfire_limit_load_2000",
+            "[TRACED] At firing 2000: limits [9FCF] := 17, [9FD0] := 3. (item 322) Trace: "
+            + "misfire_counting_trace.txt (corrections item 322).");
         count += labelComment(0x00079F8EL, "misfire_mon_2000_report_record39",
             "[TRACED] Only at word [9FA6] == 2000: 0x09EDEC(39) when u16 [9FAA] < u8 [9FCF] or ([9FAA]*4) >> "
             + "2 < u8 [9FCA]; otherwise stores mask bytes [9FE4]/[9FE5] and calls 0x09ED90(39). Either way "
@@ -16359,6 +16398,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Walks the record list at *(0x0AA3E4 + 8*r4), end mark 0xC3: 0 at the first record "
             + "whose bit is set in the kept DTC array, else 1. Trace: avcs_monitors_trace.txt (corrections item "
             + "140).");
+        return count;
+    }
+
+    private int decodedLabels9() {
+        int count = 0;
         count += labelComment(0x000A67CCL, "copyb_34DC_AFBF",
             "[TRACED] Shape class 40: u8[B] = u8[A]; r2 = s8[A] (sign-extended copy left in r2). Member "
             + "parameters: A=0xffff34dc B=0xffffafbf. Shape-matched and emulated per member. Trace: "
@@ -16405,11 +16449,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A96C6L, "clear_codes_answer_4",
             "[TRACED] Calls 0x0A96FA for answer 4. (item 321) Trace: throttle_safety_report_trace.txt "
             + "(corrections item 321).");
-        return count;
-    }
-
-    private int decodedLabels9() {
-        int count = 0;
         count += labelComment(0x000A96FAL, "clear_codes_with_fault_finish",
             "[TRACED] If [AFFC] = 1: [B000] := 1 and goes on to 0x09EB42. (item 321) Trace: "
             + "throttle_safety_report_trace.txt (corrections item 321).");
@@ -17375,6 +17414,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5D98L, "own_torque_total",
             "[TRACED] f32: the engine torque estimate including friction. (item 270) Trace: "
             + "torque_not_able_trace.txt (corrections item 270).");
+        return count;
+    }
+
+    private int decodedLabels10() {
+        int count = 0;
         count += labelComment(0xFFFF5DD5L, "msg601_request_pedal",
             "[TRACED] Byte of message 0x601: [85D0] / 0.392. (item 319) Trace: "
             + "last_leftovers_047000_trace.txt (corrections item 319).");
@@ -17411,11 +17455,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5EC4L, "rx514_temperature",
             "[TRACED] f32: byte 2 of frame 0x514 x 0.5 - 40; -40 when lost. (item 291) Trace: "
             + "unit_messages_trace.txt (corrections item 291).");
-        return count;
-    }
-
-    private int decodedLabels10() {
-        int count = 0;
         count += labelComment(0xFFFF5EE4L, "rx514_b6_wiper",
             "[TRACED] Bit 6 of byte 3 of received frame 0x514. Trace: switch_status_block_trace.txt "
             + "(corrections item 216).");
@@ -18344,6 +18383,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7800L, "cl_target_warmup_limit",
             "[TRACED] f32: 0 or up to 0.031; min(table, -[7800]) in the closed-loop target. (item 231) Trace: "
             + "cl_target_helpers_trace.txt (corrections item 231).");
+        return count;
+    }
+
+    private int decodedLabels11() {
+        int count = 0;
         count += labelComment(0xFFFF7804L, "special_blend_term_a",
             "[TRACED] 0x0340A0: (T_0x0ACEA0([6350]) + T_0x0ACEB4([68DC])) * T_0x0AC4FC([78B0]); 0.20001221 in "
             + "20.19c/stock. Trace: hole9_identity_trace.txt (corrections item 108).");
@@ -18384,11 +18428,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Decremented by 0x034C54 when non-zero and 0.95 < [7708] < 1.05 (with bytes [7448] == 1 "
             + "and [7453] == 1); zeroed when byte [789E] reaches cal 0x0CBBEE. Its setter is not traced. Trace: "
             + "afc_coefficients_trace.txt (corrections item 111).");
-        return count;
-    }
-
-    private int decodedLabels11() {
-        int count = 0;
         count += labelComment(0xFFFF787FL, "afl_cell_index_787F",
             "[TRACED] 0..3 from [63C4] vs 0x0CC074/78/7C (0x034D52); 0 when [78A0]==1. Trace: "
             + "afl_learning_trace.txt (corrections item 114).");
@@ -19308,6 +19347,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 idle-speed feedback addend of the air SUM, stored on sample passes only by 0x052084 "
             + "(0525E6 / 0525EE); capped last at record 0x0AEFA8(engine speed). GBR base of 0x052084. Trace: "
             + "throttle_plate_trace.txt (corrections item 125).");
+        return count;
+    }
+
+    private int decodedLabels12() {
+        int count = 0;
         count += labelComment(0xFFFF899CL, "idle_feedback_tracking_state",
             "[TRACED] f32 follows the limited [8998] by at most 0.05 * 0x0AE7D8 gain per sample pass "
             + "(0x051EF4 051FD8); 0 when [8910] != 1. Trace: throttle_plate_trace.txt (corrections item 125).");
@@ -19346,11 +19390,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF89EAL, "idle_feedback_hold_flag",
             "[TRACED] u8 1 = a hold test fired (0x052084 0524A6); 89EB / 89EC / 89ED = lower limit / upper "
             + "limit / cap applied. Trace: throttle_plate_trace.txt (corrections item 125).");
-        return count;
-    }
-
-    private int decodedLabels12() {
-        int count = 0;
         count += labelComment(0xFFFF89F8L, "idle_feedback_candidate",
             "[TRACED] f32 [899C] + [89CC] + [89D0] on a sample pass with [8910] == 1 (0x051EF4 051F70). "
             + "Trace: throttle_plate_trace.txt (corrections item 125).");
@@ -20118,13 +20157,34 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] byte 0..3; written by 0x0763A4 from [A204] / [A205] by bit 0 of [A160]; also read "
             + "outside the monitor by 0x023458, 0x0375B8, 0x03A350, 0x07DB80, 0x07DC04. Trace: "
             + "fn_077FA0_trace.txt (corrections item 125).");
+        count += labelComment(0xFFFF9FC9L, "misfire_rough_passes_200",
+            "[TRACED] Rough but not misfire passes in the present 200 turns. (item 322) Trace: "
+            + "misfire_counting_trace.txt (corrections item 322).");
+        count += labelComment(0xFFFF9FCAL, "misfire_rough_passes_1000",
+            "[TRACED] The same for 1000 turns. (item 322) Trace: misfire_counting_trace.txt (corrections item "
+            + "322).");
+        count += labelComment(0xFFFF9FCEL, "misfire_limit_200",
+            "[TRACED] Count that fails the 200-turn window. (item 322) Trace: misfire_counting_trace.txt "
+            + "(corrections item 322).");
+        count += labelComment(0xFFFF9FCFL, "misfire_limit_1000",
+            "[TRACED] Count that fails the 1000-turn window (17). (item 322) Trace: "
+            + "misfire_counting_trace.txt (corrections item 322).");
         count += labelComment(0xFFFF9FD1L, "misfire_mon_index_count_9FD1",
             "[TRACED] byte; per-index event count ([9FD1..9FD4]; 0x0792A2 index 1 / 3 / 2 / 0); zeroed at "
             + "pass 400; exported by s8 getters 0x05DCEE, 0x05DCF4, 0x05DEA0, 0x05DEA6 (pointer table "
             + "0x064574..). Trace: fn_077FA0_trace.txt (corrections item 125).");
+        count += labelComment(0xFFFF9FD2L, "misfire_count_cyl2_200",
+            "[TRACED] Cylinder 2. (item 322) Trace: misfire_counting_trace.txt (corrections item 322).");
+        count += labelComment(0xFFFF9FD3L, "misfire_count_cyl3_200",
+            "[TRACED] Cylinder 3. (item 322) Trace: misfire_counting_trace.txt (corrections item 322).");
+        count += labelComment(0xFFFF9FD4L, "misfire_count_cyl4_200",
+            "[TRACED] Cylinder 4. (item 322) Trace: misfire_counting_trace.txt (corrections item 322).");
         count += labelComment(0xFFFF9FDEL, "misfire_mon_tally_9FDE",
             "[TRACED] byte; saturating tally of 0x0789C0 ([9FDF]: 0x078AC2, [9FE0]: 0x078DEC); zeroed at pass "
             + "400; no reader found. Trace: fn_077FA0_trace.txt (corrections item 125).");
+        count += labelComment(0xFFFF9FE1L, "misfire_failed_windows",
+            "[TRACED] Failed 200-turn windows. (item 322) Trace: misfire_counting_trace.txt (corrections item "
+            + "322).");
         count += labelComment(0xFFFF9FE2L, "misfire_mon_mask_record40",
             "[TRACED] byte; written by 0x079D00 (share floats above 0.9, or 0x40); 0x0A1CC0(40) ORs the masks "
             + "of records 33..38 / 188 for its bits 0..5 / 6. Trace: fn_077FA0_trace.txt (corrections item "
@@ -20132,6 +20192,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9FE4L, "misfire_mon_mask_record39",
             "[TRACED] byte; written by 0x079F8E (0x07A11A); 0x0A1CC0(39) copies its bits 0..5 / 6 into the "
             + "status bits of records 33..38 / 188. Trace: fn_077FA0_trace.txt (corrections item 125).");
+        count += labelComment(0xFFFFA16CL, "misfire_severe",
+            "[TRACED] Bit 0: a misfire was counted above 1000 mmHg or 3600 rpm. (item 322) Trace: "
+            + "misfire_counting_trace.txt (corrections item 322).");
         count += labelComment(0xFFFFA174L, "misfire_mon_flags_A174",
             "[TRACED] byte; bit 0 = selector B0, written by 0x077336 (byte [65C0] == 1, |[65FC]| <= 1, [61FC] "
             + "< [9A54] + 100). Trace: fn_077FA0_trace.txt (corrections item 125).");
@@ -20280,6 +20343,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFBFBAL, "boot_ring_rd_index",
             "[TRACED] word; mod 100, 0 at reset (0x00054A, 0x000524) Trace: poweron_state_trace.txt "
             + "(corrections item 114).");
+        return count;
+    }
+
+    private int decodedLabels13() {
+        int count = 0;
         count += labelComment(0xFFFFBFFCL, "boot_marker_BFFC",
             "[TRACED] long 0x5AA5A55A written by 0x000756 on every boot-block exit; gates only the message "
             + "window Trace: poweron_state_trace.txt (corrections item 114).");

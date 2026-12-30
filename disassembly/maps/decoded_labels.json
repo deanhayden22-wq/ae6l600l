@@ -38877,6 +38877,216 @@
    "item": 321,
    "cluster": "throttle_safety_report",
    "decoded_name": "second_self_test_fault"
+  },
+  {
+   "address": "0x079108",
+   "kind": "function",
+   "name": "misfire_count_now",
+   "comment": "Counts one misfire at once: +1 to the cylinder of window index 0..3 (= cylinder 2, 4, 1, 3), to the 400- and 2000-firing totals and to the kept test values. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_count_now"
+  },
+  {
+   "address": "0x078396",
+   "kind": "function",
+   "name": "misfire_severe_flag",
+   "comment": "Bit 0 of [A16C] := 1 when a misfire is counted above 1000 mmHg or above 3600 rpm. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_severe_flag"
+  },
+  {
+   "address": "0x0783C2",
+   "kind": "function",
+   "name": "misfire_limit_running_min",
+   "comment": "[9FCB] := lowest value of table 0x0ABC1C (load, rpm) met in the 400-firing window. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_limit_running_min"
+  },
+  {
+   "address": "0x078404",
+   "kind": "function",
+   "name": "misfire_start_stumble_flag",
+   "comment": "Bit 0 of [A16D] := 1 after a stumbling start ([67FC] = 1 or [67F0] >= 115). (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_start_stumble_flag"
+  },
+  {
+   "address": "0x0798B0",
+   "kind": "function",
+   "name": "misfire_first_window_discard",
+   "comment": "At firing 400 with bit 0 of [A16D] set: throws the window away once, unless it holds 90 or more misfires. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_first_window_discard"
+  },
+  {
+   "address": "0x079A18",
+   "kind": "function",
+   "name": "misfire_limit_latch_400",
+   "comment": "At firing 400: limit [9FCE] := [9FCB]. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_limit_latch_400"
+  },
+  {
+   "address": "0x079F70",
+   "kind": "function",
+   "name": "misfire_limit_load_2000",
+   "comment": "At firing 2000: limits [9FCF] := 17, [9FD0] := 3. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_limit_load_2000"
+  },
+  {
+   "address": "0x079558",
+   "kind": "function",
+   "name": "misfire_test_values_key_off",
+   "comment": "At key-off (or on [AF3B] = 1): keeps the five misfire counts as test values and sets [2BF8]. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_test_values_key_off"
+  },
+  {
+   "address": "0x07963C",
+   "kind": "function",
+   "name": "misfire_test_values_key_on",
+   "comment": "At key-on with [2BF8] = 1: averages the five kept counts (90 % old, 10 % new) and clears [2BF8]. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_test_values_key_on"
+  },
+  {
+   "address": "0x07973E",
+   "kind": "function",
+   "name": "misfire_count_average_90_10",
+   "comment": "Kept float := 0.9 * old + 0.1 * count; r0 = it as u16. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_count_average_90_10"
+  },
+  {
+   "address": "0x079770",
+   "kind": "function",
+   "name": "misfire_test_values_show",
+   "comment": "Copies the five counts for the scan tool: kept ones with [AF3B] = 0, live ones otherwise. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_test_values_show"
+  },
+  {
+   "address": "0x0797BE",
+   "kind": "function",
+   "name": "misfire_counting_snapshot",
+   "comment": "When a misfire is counted: copies bytes [AF71]..[AFB5] to [9FE6]..[A019] and [9FB0] (what they hold is not traced). (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_counting_snapshot"
+  },
+  {
+   "address": "0xFFFF9FD2",
+   "kind": "ram",
+   "name": "misfire_count_cyl2_200",
+   "comment": "Cylinder 2. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_count_cyl2_200"
+  },
+  {
+   "address": "0xFFFF9FD3",
+   "kind": "ram",
+   "name": "misfire_count_cyl3_200",
+   "comment": "Cylinder 3. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_count_cyl3_200"
+  },
+  {
+   "address": "0xFFFF9FD4",
+   "kind": "ram",
+   "name": "misfire_count_cyl4_200",
+   "comment": "Cylinder 4. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_count_cyl4_200"
+  },
+  {
+   "address": "0xFFFF9FC9",
+   "kind": "ram",
+   "name": "misfire_rough_passes_200",
+   "comment": "Rough but not misfire passes in the present 200 turns. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_rough_passes_200"
+  },
+  {
+   "address": "0xFFFF9FCA",
+   "kind": "ram",
+   "name": "misfire_rough_passes_1000",
+   "comment": "The same for 1000 turns. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_rough_passes_1000"
+  },
+  {
+   "address": "0xFFFF9FCE",
+   "kind": "ram",
+   "name": "misfire_limit_200",
+   "comment": "Count that fails the 200-turn window. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_limit_200"
+  },
+  {
+   "address": "0xFFFF9FCF",
+   "kind": "ram",
+   "name": "misfire_limit_1000",
+   "comment": "Count that fails the 1000-turn window (17). (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_limit_1000"
+  },
+  {
+   "address": "0xFFFF9FE1",
+   "kind": "ram",
+   "name": "misfire_failed_windows",
+   "comment": "Failed 200-turn windows. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_failed_windows"
+  },
+  {
+   "address": "0xFFFFA16C",
+   "kind": "ram",
+   "name": "misfire_severe",
+   "comment": "Bit 0: a misfire was counted above 1000 mmHg or 3600 rpm. (item 322)",
+   "trace": "disassembly/analysis/misfire_counting_trace.txt",
+   "item": 322,
+   "cluster": "misfire_counting",
+   "decoded_name": "misfire_severe"
   }
  ]
 }
