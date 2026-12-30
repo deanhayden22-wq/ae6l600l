@@ -38767,6 +38767,116 @@
    "item": 320,
    "cluster": "cam_signal_input",
    "decoded_name": "degrees_since_search"
+  },
+  {
+   "address": "0x0706E4",
+   "kind": "function",
+   "name": "fault_map_damaged",
+   "comment": "r0 = 1 if any of the eight kept map bytes [250C]..[251A] is damaged. (item 321)",
+   "trace": "disassembly/analysis/throttle_safety_report_trace.txt",
+   "item": 321,
+   "cluster": "throttle_safety_report",
+   "decoded_name": "fault_map_damaged"
+  },
+  {
+   "address": "0x07069C",
+   "kind": "function",
+   "name": "fault_map_clear",
+   "comment": "Kept fault map := 0. (item 321)",
+   "trace": "disassembly/analysis/throttle_safety_report_trace.txt",
+   "item": 321,
+   "cluster": "throttle_safety_report",
+   "decoded_name": "fault_map_clear"
+  },
+  {
+   "address": "0x070602",
+   "kind": "function",
+   "name": "throttle_follow_test_32ms",
+   "comment": "Runs the plate-follow tests (P2119) every 32 ms. (item 321)",
+   "trace": "disassembly/analysis/throttle_safety_report_trace.txt",
+   "item": 321,
+   "cluster": "throttle_safety_report",
+   "decoded_name": "throttle_follow_test_32ms"
+  },
+  {
+   "address": "0x07076C",
+   "kind": "function",
+   "name": "fault_map_update",
+   "comment": "Every 64 ms: repairs, then updates the kept fault map. (item 321)",
+   "trace": "disassembly/analysis/throttle_safety_report_trace.txt",
+   "item": 321,
+   "cluster": "throttle_safety_report",
+   "decoded_name": "fault_map_update"
+  },
+  {
+   "address": "0x070F9C",
+   "kind": "function",
+   "name": "fault_map_and_first_two",
+   "comment": "One bit per fault in [250C]..[251A]; the first two self-test faults get a number for the memory chip. (item 321)",
+   "trace": "disassembly/analysis/throttle_safety_report_trace.txt",
+   "item": 321,
+   "cluster": "throttle_safety_report",
+   "decoded_name": "fault_map_and_first_two"
+  },
+  {
+   "address": "0x0A96C6",
+   "kind": "function",
+   "name": "clear_codes_answer_4",
+   "comment": "Calls 0x0A96FA for answer 4. (item 321)",
+   "trace": "disassembly/analysis/throttle_safety_report_trace.txt",
+   "item": 321,
+   "cluster": "throttle_safety_report",
+   "decoded_name": "clear_codes_answer_4"
+  },
+  {
+   "address": "0x0A96FA",
+   "kind": "function",
+   "name": "clear_codes_with_fault_finish",
+   "comment": "If [AFFC] = 1: [B000] := 1 and goes on to 0x09EB42. (item 321)",
+   "trace": "disassembly/analysis/throttle_safety_report_trace.txt",
+   "item": 321,
+   "cluster": "throttle_safety_report",
+   "decoded_name": "clear_codes_with_fault_finish"
+  },
+  {
+   "address": "0xFFFF977C",
+   "kind": "ram",
+   "name": "throttle_or_self_test_fault",
+   "comment": "1 = a fault with a throttle, pedal or P06xx code is present. (item 321)",
+   "trace": "disassembly/analysis/throttle_safety_report_trace.txt",
+   "item": 321,
+   "cluster": "throttle_safety_report",
+   "decoded_name": "throttle_or_self_test_fault"
+  },
+  {
+   "address": "0xFFFF250C",
+   "kind": "ram",
+   "name": "fault_map_kept",
+   "comment": "First of eight kept bytes, one bit per throttle-system fault. (item 321)",
+   "trace": "disassembly/analysis/throttle_safety_report_trace.txt",
+   "item": 321,
+   "cluster": "throttle_safety_report",
+   "decoded_name": "fault_map_kept"
+  },
+  {
+   "address": "0xFFFF6C4C",
+   "kind": "ram",
+   "name": "first_self_test_fault",
+   "comment": "Number of the first self-test fault, from chip word 127. (item 321)",
+   "trace": "disassembly/analysis/throttle_safety_report_trace.txt",
+   "item": 321,
+   "cluster": "throttle_safety_report",
+   "decoded_name": "first_self_test_fault"
+  },
+  {
+   "address": "0xFFFF6C4D",
+   "kind": "ram",
+   "name": "second_self_test_fault",
+   "comment": "Number of the second one. (item 321)",
+   "trace": "disassembly/analysis/throttle_safety_report_trace.txt",
+   "item": 321,
+   "cluster": "throttle_safety_report",
+   "decoded_name": "second_self_test_fault"
   }
  ]
 }

@@ -10605,3 +10605,15 @@ Trace: `disassembly/analysis/cam_signal_input_trace.txt`. Emulation: `scripts/tr
 * `0x007C24` (tooth ratios) never runs: option byte `0x0C00AA` is 0, it needs 90.
 
 Named 15 functions and 7 cells (cluster `cam_signal_input`). No lever, no log needed for the tune. The pulse pattern is inferred from the code; where the real pulses lie is not known from the ROM.
+
+---
+
+## 321. "Clear codes" is refused with a throttle or self-test fault while the engine runs; the first two self-test faults stay in the memory chip — **ANSWERS plan row 126; CLOSES note N5 (`[977C]`) of `flags_415C_36BE_trace.txt` and what `0x02C116` writes; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/throttle_safety_report_trace.txt`. Emulation: `scripts/trace/emu_throttle_safety_report.py` (8 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **`0x0707A8`** (every 8 ms) reports 22 codes from the kept fault bytes: P0122, P0123, P0222, P0223, P1160, P2101, P2102, P2103, P2109, P2119, P2122, P2123, P2127, P2128, P2135, P2138, P0604, P0605, P0606 and P060A, P060B, P062F. It cuts nothing itself.
+* **`[977C]`** = 1 while one of them is present. Then "clear codes" is refused while the engine runs (answer 0x22). Ignition on, engine off: it works.
+* **Word 127 of the memory chip** keeps the first two different self-test faults (P0604 to P062F). They are never replaced, and neither "clear codes" nor a flat battery removes them. Read bytes `0xFFFF6C4C` and `0xFFFF6C4D`; 0x80 or more is a stored number, but what a new chip holds is not known.
+
+Named 8 functions and 4 cells (cluster `throttle_safety_report`). No lever, no log needed.

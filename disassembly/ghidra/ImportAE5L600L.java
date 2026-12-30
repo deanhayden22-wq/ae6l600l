@@ -15164,13 +15164,28 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000705BCL, "throttle_follow_test_task",
             "[DECODED] Repairs [2508] from its copy and runs the three parts of the P2119 test. (item 301) "
             + "Trace: torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0x00070602L, "throttle_follow_test_32ms",
+            "[TRACED] Runs the plate-follow tests (P2119) every 32 ms. (item 321) Trace: "
+            + "throttle_safety_report_trace.txt (corrections item 321).");
+        count += labelComment(0x0007069CL, "fault_map_clear",
+            "[TRACED] Kept fault map := 0. (item 321) Trace: throttle_safety_report_trace.txt (corrections "
+            + "item 321).");
+        count += labelComment(0x000706E4L, "fault_map_damaged",
+            "[TRACED] r0 = 1 if any of the eight kept map bytes [250C]..[251A] is damaged. (item 321) Trace: "
+            + "throttle_safety_report_trace.txt (corrections item 321).");
         count += labelComment(0x00070768L, "thunk_to_0707A8",
             "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0707A8. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
+        count += labelComment(0x0007076CL, "fault_map_update",
+            "[TRACED] Every 64 ms: repairs, then updates the kept fault map. (item 321) Trace: "
+            + "throttle_safety_report_trace.txt (corrections item 321).");
         count += labelComment(0x000707A8L, "throttle_system_code_report",
             "[TRACED] Reports the trouble code of each of 29 kept fault bytes ([30B4] P0123 ... [307C] "
             + "P0606). (item 228) Trace: throttle_fault_bytes_trace.txt (corrections item 228).");
+        count += labelComment(0x00070F9CL, "fault_map_and_first_two",
+            "[TRACED] One bit per fault in [250C]..[251A]; the first two self-test faults get a number for "
+            + "the memory chip. (item 321) Trace: throttle_safety_report_trace.txt (corrections item 321).");
         count += labelComment(0x000710C8L, "call_0710D2_then_071152",
             "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0710D2 B=0x071152. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -15321,6 +15336,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00077BBAL, "set_9A48_to_1",
             "[DECODED] float [9A48] = 1.0. Only store to that cell found. Chain call 12 of 64 (13 of 66). "
             + "Trace: fn_077FA0_trace.txt (corrections item 125).");
+        return count;
+    }
+
+    private int decodedLabels8() {
+        int count = 0;
         count += labelComment(0x00077FA0L, "misfire_mon_threshold_loader",
             "[DECODED] No argument, no return value. Reads floats [63F8] (L), [A198] (N), [6350] (T), [9A48] "
             + "(M), bit 0 of byte [A174] (twice), byte [6254] and byte [65B1] through 0x022CEA; makes exactly "
@@ -15349,11 +15369,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "= reference - [9990], and [9A84] > [9A88] -> tally +1 and bit of [A170]. Writes only [A170], "
             + "[A171], [9FE0], [9A84] and the reference float. Trace: fn_077FA0_trace.txt (corrections item "
             + "125).");
-        return count;
-    }
-
-    private int decodedLabels8() {
-        int count = 0;
         count += labelComment(0x000792A2L, "misfire_mon_count_events",
             "[TRACED] Per index 0..3 (bit/history bit/count byte/count word = 08/80/[9FD4]/[9FDC], "
             + "01/10/[9FD1]/[9FD6], 02/20/[9FD3]/[9FDA], 04/40/[9FD2]/[9FD8]): a count is taken when the bit of "
@@ -16387,6 +16402,17 @@ public class ImportAE5L600L extends GhidraScript {
             + "= f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff4130 F=0xbe5d8 "
             + "SC=@0A93C8:0.000999999931 (3A83126E) O=0xffffaf98. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x000A96C6L, "clear_codes_answer_4",
+            "[TRACED] Calls 0x0A96FA for answer 4. (item 321) Trace: throttle_safety_report_trace.txt "
+            + "(corrections item 321).");
+        return count;
+    }
+
+    private int decodedLabels9() {
+        int count = 0;
+        count += labelComment(0x000A96FAL, "clear_codes_with_fault_finish",
+            "[TRACED] If [AFFC] = 1: [B000] := 1 and goes on to 0x09EB42. (item 321) Trace: "
+            + "throttle_safety_report_trace.txt (corrections item 321).");
         count += labelComment(0x000A9858L, "ret2_0A9858",
             "[TRACED] Shape class 6: r0 = constant I Member parameters: I=2. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -16406,11 +16432,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000BB9EAL, "pedal_speed_limit_factor",
             "[DECODED] [64DC] := 1.0, or 0.20 from 230 km/h at 5082 rpm and over. (item 240) Trace: "
             + "pedal_zero_and_speed_cut_trace.txt (corrections item 240).");
-        return count;
-    }
-
-    private int decodedLabels9() {
-        int count = 0;
         count += labelComment(0x000BBBF4L, "throttle_follow_test_allowed",
             "[DECODED] [9768] := 1 when the motor drive is on ([8CAB]), no key-off test runs and the ADC "
             + "self-test is good. (item 301) Trace: torque_self_tests_trace.txt (corrections item 301).");
@@ -16879,6 +16900,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2508L, "p2119_fault",
             "[TRACED] Kept: throttle plate does not follow the motor target, P2119. (item 301) Trace: "
             + "torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0xFFFF250CL, "fault_map_kept",
+            "[TRACED] First of eight kept bytes, one bit per throttle-system fault. (item 321) Trace: "
+            + "throttle_safety_report_trace.txt (corrections item 321).");
         count += labelComment(0xFFFF2560L, "p2101_kept",
             "[TRACED] Kept: 1 = throttle motor circuit fault, code P2101 (record 69). (item 297) Trace: "
             + "sensor_leftovers_trace.txt (corrections item 297).");
@@ -17387,6 +17411,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5EC4L, "rx514_temperature",
             "[TRACED] f32: byte 2 of frame 0x514 x 0.5 - 40; -40 when lost. (item 291) Trace: "
             + "unit_messages_trace.txt (corrections item 291).");
+        return count;
+    }
+
+    private int decodedLabels10() {
+        int count = 0;
         count += labelComment(0xFFFF5EE4L, "rx514_b6_wiper",
             "[TRACED] Bit 6 of byte 3 of received frame 0x514. Trace: switch_status_block_trace.txt "
             + "(corrections item 216).");
@@ -17411,11 +17440,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5F47L, "cruise_unit_mismatch",
             "[TRACED] u8: 1 = the two frames disagreed for 63 passes. (item 292) Trace: "
             + "cruise_unit_messages_trace.txt (corrections item 292).");
-        return count;
-    }
-
-    private int decodedLabels10() {
-        int count = 0;
         count += labelComment(0xFFFF5F4AL, "cruise_unit_lost",
             "[TRACED] guarded u8: 1 = no 0x515 or 0x520 for 0.5 s. (item 292) Trace: "
             + "cruise_unit_messages_trace.txt (corrections item 292).");
@@ -18095,6 +18119,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] In 0x02EB02 / 0x02E968: 0 = free, 0xEE written by 0x02EB02 on ready non-aborting "
             + "passes, 0 at finish. Other sentinels belong to other clients (not established). Trace: "
             + "fns_03D856_02EB02_trace.txt (corrections item 114).");
+        count += labelComment(0xFFFF6C4CL, "first_self_test_fault",
+            "[TRACED] Number of the first self-test fault, from chip word 127. (item 321) Trace: "
+            + "throttle_safety_report_trace.txt (corrections item 321).");
+        count += labelComment(0xFFFF6C4DL, "second_self_test_fault",
+            "[TRACED] Number of the second one. (item 321) Trace: throttle_safety_report_trace.txt "
+            + "(corrections item 321).");
         count += labelComment(0xFFFF6C62L, "misfire_chip_image",
             "[TRACED] 703 words read from the memory chip. (item 294) Trace: misfire_table_load_trace.txt "
             + "(corrections item 294).");
@@ -18354,6 +18384,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Decremented by 0x034C54 when non-zero and 0.95 < [7708] < 1.05 (with bytes [7448] == 1 "
             + "and [7453] == 1); zeroed when byte [789E] reaches cal 0x0CBBEE. Its setter is not traced. Trace: "
             + "afc_coefficients_trace.txt (corrections item 111).");
+        return count;
+    }
+
+    private int decodedLabels11() {
+        int count = 0;
         count += labelComment(0xFFFF787FL, "afl_cell_index_787F",
             "[TRACED] 0..3 from [63C4] vs 0x0CC074/78/7C (0x034D52); 0 when [78A0]==1. Trace: "
             + "afl_learning_trace.txt (corrections item 114).");
@@ -18388,11 +18423,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: written every pass by 0x034FDA through 0x063A88+108 (0x035106 := 1, 0x0351DE := 0): "
             + "the [7904] rear-O2 controller enable; latches [786B]. (item 158) Trace: lean_step_7912_trace.txt "
             + "(corrections item 158).");
-        return count;
-    }
-
-    private int decodedLabels11() {
-        int count = 0;
         count += labelComment(0xFFFF798CL, "ol_enrichment",
             "[TRACED] open-loop enrichment; OL side of FFB sum 0x02FFE0 is min([798C]+[7A20],0.52); "
             + "written only by 0x03606C (ramp/direct) and reset 0x03602A Trace: ol_enrichment_trace.txt "
@@ -19316,6 +19346,11 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF89EAL, "idle_feedback_hold_flag",
             "[TRACED] u8 1 = a hold test fired (0x052084 0524A6); 89EB / 89EC / 89ED = lower limit / upper "
             + "limit / cap applied. Trace: throttle_plate_trace.txt (corrections item 125).");
+        return count;
+    }
+
+    private int decodedLabels12() {
+        int count = 0;
         count += labelComment(0xFFFF89F8L, "idle_feedback_candidate",
             "[TRACED] f32 [899C] + [89CC] + [89D0] on a sample pass with [8910] == 1 (0x051EF4 051F70). "
             + "Trace: throttle_plate_trace.txt (corrections item 125).");
@@ -19347,11 +19382,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8B28L, "idle_air_measured_minus_commanded",
             "[TRACED] f32 lag(MAF [63C4]) - max(lag([87A0]-[8A1C]),0) at idle (0x054640 054764). Trace: "
             + "idle_air_sum_terms_trace.txt (corrections item 142).");
-        return count;
-    }
-
-    private int decodedLabels12() {
-        int count = 0;
         count += labelComment(0xFFFF8B30L, "idle_air_drift_correction_8B30",
             "[TRACED] f32 added to the clamped idle air demand ([87B0]=[87A0]+[8B30]); -1.25..1.20, held off "
             + "idle (0x054260 05453A). Trace: idle_air_sum_terms_trace.txt (corrections item 142).");
@@ -20003,6 +20033,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9769L, "p2119_test_passed",
             "[TRACED] 1 after 250 calls within the allowed error. (item 301) Trace: "
             + "torque_self_tests_trace.txt (corrections item 301).");
+        count += labelComment(0xFFFF977CL, "throttle_or_self_test_fault",
+            "[TRACED] 1 = a fault with a throttle, pedal or P06xx code is present. (item 321) Trace: "
+            + "throttle_safety_report_trace.txt (corrections item 321).");
         count += labelComment(0xFFFF97B0L, "max0_653C_m_77C8_p_76D4_p_afl",
             "[TRACED] 0x071AFA: max([653C]-[77C8]+[76D4]+[7878], 0), or 1.0 when [65F6]==1 or [7449]==0. "
             + "[97B4] is its k=0.125 lag. Trace: afl_learning_trace.txt (corrections item 114).");

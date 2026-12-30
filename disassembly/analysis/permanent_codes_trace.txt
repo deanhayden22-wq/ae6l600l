@@ -27,13 +27,12 @@ THE QUESTION (row 98): an old label calls 0x02D718 a fuel correction loader.  Is
 
 WHAT THE CHIP HOLDS, by its writers (all callers of the write routine 0x006828): the VIN (item 258), the odometer copies (259), the misfire monitor's tables (267),
   the two learned cam rest angles [24E8] / [24EC] with their flag [24F0] (names from item 140; restored by 0x02E81E, item 268), these permanent codes, the general
-  routine 0x02C116 (item 282, which word it writes was not followed), and anti-theft data that is left alone on purpose.
+  routine 0x02C116 (item 321: word 127, the first two self-test faults), and anti-theft data that is left alone on purpose.
   No writer of learned fuel (AFL) or learned knock (FLKC, IAM) was found among them.  So those are lost with the battery [inferred from the list].
 
 NOTHING HERE NEEDS A LOG.  No fuel, timing, boost or throttle lever.
 
 NOT ESTABLISHED
-  * What the general routine 0x02C116 writes.
   * The chip driver was replaced by a simple memory in the emulation; its own code was read in item 114 and 282.
 
 ====================================================================================================================
