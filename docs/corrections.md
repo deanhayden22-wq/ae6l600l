@@ -10929,3 +10929,17 @@ Trace: `disassembly/analysis/cylinder_mixture_gate_trace.txt`. Emulation: `scrip
 Not traced: `[A56A]` (`0x08578C`) and `[ACE6]` (`0x094542`), written by the vapour and tank code.
 
 Named 8 functions and 10 cells (cluster `cylinder_mixture_gate`). No lever.
+
+---
+
+## 344. Fuel level codes P0461-P0463, throttle motor codes P2102, P2103, P2109, P2119, and one byte that says "all tests finished" — **ANSWERS plan row 150; EXTENDS items 228 and 257; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/fuel_level_codes_trace.txt`. Emulation: `scripts/trace/emu_fuel_level_codes.py` (10 checks, all PASS). Same code in stock, 20.19c and 20.19e.
+
+* **Fuel level:** P0463 at 7.21 V or more, P0462 under 0.173 V, P0461 when 165 kg of air (about 15 litres of petrol) moved the level by less than 2.6 litres.
+* **Injector swap:** the P0461 test counts air, not injector time, so bigger injectors do not upset it.
+* **Throttle motor:** P2119 when the motor works at 95 % or more for 2 s (5 s below 500 rpm); P2102 supply missing; P2103 supply stays on; P2109 learned closed position out of range.
+* **Useful byte:** u8 `0xFFFFA374` = 0 means every enabled code has been tested since codes were cleared.
+* **The tune has 34 codes switched off** that stock has on: catalyst P0420, rear sensor P0037, P0038, P0137, P0138, P0140, P0141, P2096, P2097, purge P0458, P0459, P0441, tank P0451-P0453, P0455, P0456, P2419, P2420, and the air pump codes P0410, P0411, P0413, P0414, P0416, P0417, P1410, P2431-P2433, P2440-P2444. Those tests may still run; nothing is reported.
+
+Named 27 functions and 17 cells (cluster `fuel_level_codes`). No lever.

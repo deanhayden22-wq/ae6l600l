@@ -44807,6 +44807,446 @@
    "item": 343,
    "cluster": "cylinder_mixture_gate",
    "decoded_name": "p219a_kept_coolant"
+  },
+  {
+   "address": "0x0710D2",
+   "kind": "function",
+   "name": "p0463_check",
+   "comment": "Sender signal at or above 7.212 V for 9 calls reports P0463. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0463_check"
+  },
+  {
+   "address": "0x071152",
+   "kind": "function",
+   "name": "p0462_check",
+   "comment": "Sender signal under 0.173 V for 21 calls reports P0462. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0462_check"
+  },
+  {
+   "address": "0x07132C",
+   "kind": "function",
+   "name": "p0461_check",
+   "comment": "After 165375 g of air with less than 2.6 litres of level change: P0461.  Then the sums start over. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0461_check"
+  },
+  {
+   "address": "0x0714A4",
+   "kind": "function",
+   "name": "fuel_level_min_max",
+   "comment": "Lowest [2520] and highest [2528] average fuel level. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "fuel_level_min_max"
+  },
+  {
+   "address": "0x071502",
+   "kind": "function",
+   "name": "fuel_check_air_sum",
+   "comment": "[2530] += airflow x 1.024 s, not while cranking or in a fuel cut. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "fuel_check_air_sum"
+  },
+  {
+   "address": "0x07153E",
+   "kind": "function",
+   "name": "fuel_check_distance",
+   "comment": "[9788] += metres driven in 10.24 s. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "fuel_check_distance"
+  },
+  {
+   "address": "0x0712CC",
+   "kind": "function",
+   "name": "fuel_check_sums_task",
+   "comment": "1024 ms: air sum; distance in the service modes only. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "fuel_check_sums_task"
+  },
+  {
+   "address": "0x07130C",
+   "kind": "function",
+   "name": "p0461_ratio_task",
+   "comment": "1024 ms: test counters of P0461 for the scan tool. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0461_ratio_task"
+  },
+  {
+   "address": "0x071564",
+   "kind": "function",
+   "name": "p0461_ratio_counts",
+   "comment": "Counts drives [2538] and finished P0461 tests [253C]. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0461_ratio_counts"
+  },
+  {
+   "address": "0x071624",
+   "kind": "function",
+   "name": "p0461_ratio",
+   "comment": "[978C] := drives / tests x 8192. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0461_ratio"
+  },
+  {
+   "address": "0x071672",
+   "kind": "function",
+   "name": "p0461_ratio_halve",
+   "comment": "Halves both counters when one is full. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0461_ratio_halve"
+  },
+  {
+   "address": "0x07122C",
+   "kind": "function",
+   "name": "p0461_kept_defaults",
+   "comment": "Kept values after memory loss: 70, 0, 0. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0461_kept_defaults"
+  },
+  {
+   "address": "0x071268",
+   "kind": "function",
+   "name": "p0461_copies_check",
+   "comment": "1 = a kept value of the P0461 test is damaged. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0461_copies_check"
+  },
+  {
+   "address": "0x07FB3C",
+   "kind": "function",
+   "name": "throttle_duty_check_task",
+   "comment": "16 ms: keeps [2E38] sound, then 0x07FB6C and 0x07FB7A. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "throttle_duty_check_task"
+  },
+  {
+   "address": "0x07FB6C",
+   "kind": "function",
+   "name": "throttle_duty_check_allowed",
+   "comment": "[A37E] := [8CAB] is 1. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "throttle_duty_check_allowed"
+  },
+  {
+   "address": "0x07FB7A",
+   "kind": "function",
+   "name": "throttle_duty_check",
+   "comment": "Motor duty 95 % or more for 2 s (5 s under 500 rpm) sets [2E38]. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "throttle_duty_check"
+  },
+  {
+   "address": "0x07FD08",
+   "kind": "function",
+   "name": "throttle_supply_check_task",
+   "comment": "16 ms: keeps [2E3C], [2E3E] sound, then the two supply tests. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "throttle_supply_check_task"
+  },
+  {
+   "address": "0x07FD6A",
+   "kind": "function",
+   "name": "throttle_supply_low_allowed",
+   "comment": "[A38C]: relay on, battery 11 V or more (stays until under 6 V). (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "throttle_supply_low_allowed"
+  },
+  {
+   "address": "0x07FDBE",
+   "kind": "function",
+   "name": "throttle_supply_low_check",
+   "comment": "Relay on and supply 5 V or less for 22 passes sets [2E3C]. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "throttle_supply_low_check"
+  },
+  {
+   "address": "0x07FE28",
+   "kind": "function",
+   "name": "throttle_supply_stuck_allowed",
+   "comment": "[A38D]: relay off, battery 6 V or more. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "throttle_supply_stuck_allowed"
+  },
+  {
+   "address": "0x07FE5C",
+   "kind": "function",
+   "name": "throttle_supply_stuck_check",
+   "comment": "Relay off and supply 5 V or more for 38 passes sets [2E3E]. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "throttle_supply_stuck_check"
+  },
+  {
+   "address": "0x07FC90",
+   "kind": "function",
+   "name": "throttle_supply_key_on",
+   "comment": "Clears [2E3C] at key-on after a completed key-off. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "throttle_supply_key_on"
+  },
+  {
+   "address": "0x07F70C",
+   "kind": "function",
+   "name": "throttle_stop_check_allowed",
+   "comment": "[A36C] := [8CAC] is 1. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "throttle_stop_check_allowed"
+  },
+  {
+   "address": "0x07F71A",
+   "kind": "function",
+   "name": "throttle_stop_check",
+   "comment": "A learned closed throttle position outside 9.88 to 20.12 sets [2E2C]. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "throttle_stop_check"
+  },
+  {
+   "address": "0x07F962",
+   "kind": "function",
+   "name": "monitor_flags_update",
+   "comment": "[2E30], [2E32], [2E34]: P2109, P1160, P2103 still to be tested since codes were cleared or since the last key-off. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "monitor_flags_update"
+  },
+  {
+   "address": "0x07FA08",
+   "kind": "function",
+   "name": "all_tests_finished_check",
+   "comment": "[A374] := 0 when no enabled code still waits for its test. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "all_tests_finished_check"
+  },
+  {
+   "address": "0x07F8D0",
+   "kind": "function",
+   "name": "monitor_flags_after_clear",
+   "comment": "After clear codes: everything waits for a test again. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "monitor_flags_after_clear"
+  },
+  {
+   "address": "0xFFFF6390",
+   "kind": "ram",
+   "name": "fuel_sender_volts",
+   "comment": "f32: sender signal on a 14 V scale, smoothed. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "fuel_sender_volts"
+  },
+  {
+   "address": "0xFFFF9780",
+   "kind": "ram",
+   "name": "p0463_calls",
+   "comment": "u8: calls with the signal too high. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0463_calls"
+  },
+  {
+   "address": "0xFFFF9781",
+   "kind": "ram",
+   "name": "p0462_calls",
+   "comment": "u8: calls with the signal too low. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0462_calls"
+  },
+  {
+   "address": "0xFFFF2520",
+   "kind": "ram",
+   "name": "fuel_level_lowest",
+   "comment": "kept f32: lowest average level since the last P0461 test. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "fuel_level_lowest"
+  },
+  {
+   "address": "0xFFFF2528",
+   "kind": "ram",
+   "name": "fuel_level_highest",
+   "comment": "kept f32: highest average level. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "fuel_level_highest"
+  },
+  {
+   "address": "0xFFFF2530",
+   "kind": "ram",
+   "name": "fuel_check_air",
+   "comment": "kept f32: grams of air since the last P0461 test. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "fuel_check_air"
+  },
+  {
+   "address": "0xFFFF9788",
+   "kind": "ram",
+   "name": "fuel_check_metres",
+   "comment": "f32: metres, service modes only. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "fuel_check_metres"
+  },
+  {
+   "address": "0xFFFF2538",
+   "kind": "ram",
+   "name": "p0461_drives",
+   "comment": "kept u16: drives counted. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0461_drives"
+  },
+  {
+   "address": "0xFFFF253C",
+   "kind": "ram",
+   "name": "p0461_tests",
+   "comment": "kept u16: finished tests. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p0461_tests"
+  },
+  {
+   "address": "0xFFFF2E38",
+   "kind": "ram",
+   "name": "p2119_duty_fault",
+   "comment": "kept u8: throttle motor duty stayed at 95 % or more. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p2119_duty_fault"
+  },
+  {
+   "address": "0xFFFF2E3C",
+   "kind": "ram",
+   "name": "p2102_fault",
+   "comment": "kept u8: throttle motor supply missing. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p2102_fault"
+  },
+  {
+   "address": "0xFFFF2E3E",
+   "kind": "ram",
+   "name": "p2103_fault",
+   "comment": "kept u8: throttle motor supply stays on. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p2103_fault"
+  },
+  {
+   "address": "0xFFFF2E2C",
+   "kind": "ram",
+   "name": "p2109_fault",
+   "comment": "kept u8: closed throttle position out of range. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p2109_fault"
+  },
+  {
+   "address": "0xFFFFA374",
+   "kind": "ram",
+   "name": "tests_unfinished",
+   "comment": "u8: 1 = some enabled code still waits for its test since codes were cleared. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "tests_unfinished"
+  },
+  {
+   "address": "0xFFFF2E30",
+   "kind": "ram",
+   "name": "p2109_untested",
+   "comment": "kept u8: 1 = P2109 waits for its test. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p2109_untested"
+  },
+  {
+   "address": "0xFFFF2E32",
+   "kind": "ram",
+   "name": "p1160_untested",
+   "comment": "kept u8: 1 = P1160 waits for its test. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p1160_untested"
+  },
+  {
+   "address": "0xFFFF2E34",
+   "kind": "ram",
+   "name": "p2103_untested",
+   "comment": "kept u8: 1 = P2103 waits for its test. (item 344)",
+   "trace": "disassembly/analysis/fuel_level_codes_trace.txt",
+   "item": 344,
+   "cluster": "fuel_level_codes",
+   "decoded_name": "p2103_untested"
   }
  ]
 }
