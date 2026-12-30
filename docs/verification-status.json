@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 02:26",
+ "generated": "2026-12-30 02:29",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 216
+  "disassembly_corpus_files": 217
  },
  "taxonomy": [
   {
@@ -9024,7 +9024,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "95 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "96 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "106 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "107 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -62154,7 +62154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/maps/axis_names.txt"
+     "detail": "3 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/maps/axis_names.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -62333,7 +62333,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/overrun_ladder_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/can_transmit_set_trace.txt, disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -62350,7 +62350,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/overrun_ladder_trace.txt, disassembly/maps/gbr_registry.txt"
+     "detail": "3 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/overrun_ladder_trace.txt, disassembly/maps/gbr_registry.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -62746,7 +62746,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/timing_sum_and_can_retard_trace.txt, disassembly/analysis/timing_sum_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/timing_sum_and_can_retard_trace.txt, disassembly/analysis/timing_sum_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -63327,7 +63327,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/timing_sum_and_can_retard_trace.txt, disassembly/analysis/timing_sum_trace.txt, disassembly/maps/axis_names.txt"
+     "detail": "4 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/timing_sum_and_can_retard_trace.txt, disassembly/analysis/timing_sum_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -63344,7 +63344,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/overrun_ladder_trace.txt, disassembly/analysis/throttle_plate_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/overrun_ladder_trace.txt, disassembly/analysis/throttle_plate_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -63497,7 +63497,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/cruise_map_switch_gates_trace.txt, disassembly/analysis/map_switching_analysis.txt, disassembly/analysis/overrun_ladder_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/cruise_map_switch_gates_trace.txt, disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/map_switching_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -68887,7 +68887,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/fn_0448F4_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/gearbox_cylinder_cut_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76067,6 +76067,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76080,6 +76084,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76113,7 +76121,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/overrun_timing_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/launch_closure_trace.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -76130,7 +76138,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/torque_request_cap_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76215,7 +76223,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "20 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/closed_loop_permission_trace.txt ..."
+     "detail": "21 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/boost_disable_inputs_trace.txt, disassembly/analysis/closed_loop_permission_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -76232,7 +76240,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/tipin_enrichment_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76249,7 +76257,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/gbr_registry.txt"
+     "detail": "2 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/maps/gbr_registry.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76266,7 +76274,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_b_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76300,7 +76308,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/launch_closure_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/launch_closure_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76317,7 +76325,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/launch_closure_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/launch_closure_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76334,7 +76342,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/launch_closure_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/launch_closure_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76351,7 +76359,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/launch_closure_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt, disassembly/analysis/launch_closure_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76365,6 +76373,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76378,6 +76390,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -76391,6 +76407,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/gearbox_cylinder_cut_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

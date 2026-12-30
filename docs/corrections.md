@@ -9500,3 +9500,16 @@ Named 9 functions and 3 cells (cluster `pedal_zero`). Not established: the car's
 * **`[82B4]`** gives the same answer as the anti-theft fuel cut `[7CF4]` (item 223) for all 96 input states.
 
 Named 4 functions and 2 cells (cluster `start_hold`). Not established: whether `[65C2]` drives a starter relay on this car.
+
+---
+
+## 242. `[7D18]` marks a cylinder cut asked for by another control unit; the gate `[7D2C]` is for an automatic gearbox and never acts here — **ANSWERS plan row 47 and item 116's `[7D18]`; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/gearbox_cylinder_cut_trace.txt`; `scripts/trace/emu_gearbox_cylinder_cut.py` (5 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* **`[7D18]`** is 1 while the cut `[7D11]` of item 221 (frame 0x501, stability control inferred) is on and for 250 calls after it. Fuel learning,
+  closed loop and knock learning pause meanwhile. Without such a cut it is always 0.
+* **`[7D2C]`** = firings of eight that keep fuel, from a torque reduction a gearbox unit sends (50 % asked: 4 of 8). Its receive function does
+  nothing when `[65C5]` = 1, always so on this car: 400 random message states gave no cut.
+
+Named 7 functions and 2 cells (cluster `gearbox_cut`). Nothing here needs a log.

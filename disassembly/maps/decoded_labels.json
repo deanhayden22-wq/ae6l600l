@@ -7602,12 +7602,12 @@
   {
    "address": "0x03C7EE",
    "kind": "function",
-   "name": "chain4_03C82E_03CAAE",
-   "comment": "Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x03C82E B=0x03C8FE C=0x03C972 D=0x03CAAE. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "chain4_03C82E_03CAAE"
+   "name": "gearbox_cut_per_firing",
+   "comment": "Every firing: the automatic-gearbox cylinder cut. Never acts on a manual car. (item 242)",
+   "trace": "disassembly/analysis/gearbox_cylinder_cut_trace.txt",
+   "item": 242,
+   "cluster": "gearbox_cut",
+   "decoded_name": "gearbox_cut_per_firing"
   },
   {
    "address": "0x03CB62",
@@ -28677,6 +28677,86 @@
    "item": 241,
    "cluster": "start_hold",
    "decoded_name": "anti_theft_spark_stop_flag"
+  },
+  {
+   "address": "0x03C6F0",
+   "kind": "function",
+   "name": "ext_cut_hold_flag",
+   "comment": "[7D18] := 1 during the cylinder cut [7D11] of another unit and for 250 calls after. (item 242)",
+   "trace": "disassembly/analysis/gearbox_cylinder_cut_trace.txt",
+   "item": 242,
+   "cluster": "gearbox_cut",
+   "decoded_name": "ext_cut_hold_flag"
+  },
+  {
+   "address": "0x03C82E",
+   "kind": "function",
+   "name": "gearbox_cut_amount",
+   "comment": "[7D24] := firings of eight that keep fuel; 8 = no cut. (item 242)",
+   "trace": "disassembly/analysis/gearbox_cylinder_cut_trace.txt",
+   "item": 242,
+   "cluster": "gearbox_cut",
+   "decoded_name": "gearbox_cut_amount"
+  },
+  {
+   "address": "0x03C8FE",
+   "kind": "function",
+   "name": "gearbox_cut_round",
+   "comment": "[7D2C] := [7D24] as a whole number. (item 242)",
+   "trace": "disassembly/analysis/gearbox_cylinder_cut_trace.txt",
+   "item": 242,
+   "cluster": "gearbox_cut",
+   "decoded_name": "gearbox_cut_round"
+  },
+  {
+   "address": "0x03C972",
+   "kind": "function",
+   "name": "gearbox_cut_pattern",
+   "comment": "Spreads the cut over eight firings (table 0x0AD434). (item 242)",
+   "trace": "disassembly/analysis/gearbox_cylinder_cut_trace.txt",
+   "item": 242,
+   "cluster": "gearbox_cut",
+   "decoded_name": "gearbox_cut_pattern"
+  },
+  {
+   "address": "0x03CABE",
+   "kind": "function",
+   "name": "gearbox_cut_cylinder_bytes",
+   "comment": "[7D2F]..[7D32]: cut byte per cylinder. (item 242)",
+   "trace": "disassembly/analysis/gearbox_cylinder_cut_trace.txt",
+   "item": 242,
+   "cluster": "gearbox_cut",
+   "decoded_name": "gearbox_cut_cylinder_bytes"
+  },
+  {
+   "address": "0x03CB46",
+   "kind": "function",
+   "name": "gearbox_cut_none",
+   "comment": "[7D24] := 8, cut bytes 0. (item 242)",
+   "trace": "disassembly/analysis/gearbox_cylinder_cut_trace.txt",
+   "item": 242,
+   "cluster": "gearbox_cut",
+   "decoded_name": "gearbox_cut_none"
+  },
+  {
+   "address": "0xFFFF7D18",
+   "kind": "ram",
+   "name": "ext_cut_active_or_recent",
+   "comment": "byte: 1 = another unit cuts cylinders now or did within 250 calls; pauses fuel and knock learning. Not a scheduler status. (item 242)",
+   "trace": "disassembly/analysis/gearbox_cylinder_cut_trace.txt",
+   "item": 242,
+   "cluster": "gearbox_cut",
+   "decoded_name": "ext_cut_active_or_recent"
+  },
+  {
+   "address": "0xFFFF7D2C",
+   "kind": "ram",
+   "name": "gearbox_cut_firings_kept",
+   "comment": "byte 0..8: firings of eight that keep fuel; always 8 on a manual. (item 242)",
+   "trace": "disassembly/analysis/gearbox_cylinder_cut_trace.txt",
+   "item": 242,
+   "cluster": "gearbox_cut",
+   "decoded_name": "gearbox_cut_firings_kept"
   }
  ]
 }
