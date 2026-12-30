@@ -25390,10 +25390,10 @@
    "address": "0x031A4C",
    "kind": "function",
    "name": "clear_7464_engine_stopped",
-   "comment": "[7464] := 0 while the engine is stopped -- the only store to [7464]. (item 158)",
-   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
-   "item": 158,
-   "cluster": "lean_step_7912",
+   "comment": "[7464] := 0 while the engine is stopped. The other writer is 0x031A6A (through 0x06395C). (item 220)",
+   "trace": "disassembly/analysis/closed_loop_permission_trace.txt",
+   "item": 220,
+   "cluster": "closed_loop_permission",
    "decoded_name": "clear_7464_engine_stopped"
   },
   {
@@ -25459,12 +25459,12 @@
   {
    "address": "0xFFFF7464",
    "kind": "ram",
-   "name": "cl_gate_7464_always_0",
-   "comment": "u8: only store is 0x031A4C (:= 0 at a stop), so 0 after every reset; read by 0x03161E, 0x033A22, 0x033AD4. (item 158)",
-   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
-   "item": 158,
-   "cluster": "lean_step_7912",
-   "decoded_name": "cl_gate_7464_always_0"
+   "name": "post_cut_hold_firings",
+   "comment": "u8: 144 during a fuel cut, counts down per firing after it; blocks closed loop and enables the +0.15 fuel term. Written through 0x06395C by 0x031A6A, cleared by 0x031A4C. (item 220)",
+   "trace": "disassembly/analysis/closed_loop_permission_trace.txt",
+   "item": 220,
+   "cluster": "closed_loop_permission",
+   "decoded_name": "post_cut_hold_firings"
   },
   {
    "address": "0xFFFF94B1",
@@ -26175,6 +26175,66 @@
    "item": 219,
    "cluster": "torque_85E4",
    "decoded_name": "requested_torque_after_ramps"
+  },
+  {
+   "address": "0x03161E",
+   "kind": "function",
+   "name": "closed_loop_permission_writer",
+   "comment": "Writes [7450]..[7453]. [7452] = 1 needs coolant >= -15, start delay, no OL enrichment, no cut, hold [7464] = 0, vacuum <= 570 or rpm <= 1000, [7BA8] < 0.11, [7BB0] = 0. (item 220)",
+   "trace": "disassembly/analysis/closed_loop_permission_trace.txt",
+   "item": 220,
+   "cluster": "closed_loop_permission",
+   "decoded_name": "closed_loop_permission_writer"
+  },
+  {
+   "address": "0x031A6A",
+   "kind": "function",
+   "name": "post_cut_hold_7464",
+   "comment": "Per firing: [7464] (via 0x06395C slot 2) := 144 in a fuel cut, then -1; 0 when front lambda returns from >= 1.15 to < 1.05; one step 0x0AC450(rpm) when the plate opens. (item 220)",
+   "trace": "disassembly/analysis/closed_loop_permission_trace.txt",
+   "item": 220,
+   "cluster": "closed_loop_permission",
+   "decoded_name": "post_cut_hold_7464"
+  },
+  {
+   "address": "0x03988E",
+   "kind": "function",
+   "name": "post_cut_fuel_7BCC",
+   "comment": "[7BCC] := 0.15 while [7464] > 0, rear O2 [43FC] < 0.25 V, front lambda >= 1.0, no OL enrichment; else 0. (item 220)",
+   "trace": "disassembly/analysis/closed_loop_permission_trace.txt",
+   "item": 220,
+   "cluster": "closed_loop_permission",
+   "decoded_name": "post_cut_fuel_7BCC"
+  },
+  {
+   "address": "0x033DBE",
+   "kind": "function",
+   "name": "write_77F4_always_0",
+   "comment": "[77F4] := 0 on every reachable call (zero table 0x0ACE8C, gate at 10,000 rpm). (item 220)",
+   "trace": "disassembly/analysis/closed_loop_permission_trace.txt",
+   "item": 220,
+   "cluster": "closed_loop_permission",
+   "decoded_name": "write_77F4_always_0"
+  },
+  {
+   "address": "0xFFFF7452",
+   "kind": "ram",
+   "name": "closed_loop_permission",
+   "comment": "u8: 1 = every closed-loop condition holds (0x03161E). (item 220)",
+   "trace": "disassembly/analysis/closed_loop_permission_trace.txt",
+   "item": 220,
+   "cluster": "closed_loop_permission",
+   "decoded_name": "closed_loop_permission"
+  },
+  {
+   "address": "0xFFFF7BCC",
+   "kind": "ram",
+   "name": "post_cut_fuel_term",
+   "comment": "f32 FFB addend: 0.15 after a cut until the rear sensor goes rich or the hold ends, else 0. (item 220)",
+   "trace": "disassembly/analysis/closed_loop_permission_trace.txt",
+   "item": 220,
+   "cluster": "closed_loop_permission",
+   "decoded_name": "post_cut_fuel_term"
   }
  ]
 }

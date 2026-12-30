@@ -8455,6 +8455,7 @@ none is defined.
   `0x021D9A` ∈ {1, 2}.
 * **Pinned bytes, all pinned open.** `[94B1]` and `[A4DD]` have no store anywhere, so both are 0 (the 2,188-pass
   branch is dead). `[7464]`'s only store is `0x031A4C`, := 0 at an engine stop, so the step's `[7464]` = 0 always holds.
+  **(WRONG, item 220: `0x031A6A` sets it to 144 in a fuel cut through `0x06395C`; it counts down after the cut.)**
 * **End to end** (three bins): gates held → `[7912]` = 1 → `[786B]` latches → a lean episode ends with `[7824]` = 234
   → `[77D8]` = −0.06 while `[43FC]` < 0.25. With `[63A4]` = 0, or with the load floor raised, nothing moves. **So once a
   drive has been warm in closed loop with the rear O2 active, every later overrun cut is followed by up to 234 passes
@@ -9124,3 +9125,29 @@ wall time: it must rise by 125 per second once cranking has ended.
 Named 1 function and 1 RAM cell (cluster `torque_85E4`); retired "fuel_knock_state_var".
 
 Not established: the unlogged gate inputs. Log byte `0xFFFF90BE` and f32 `0xFFFF90A8` on a highway run to confirm the replay.
+
+---
+
+## 220. The full closed-loop permission, and a hold after every fuel cut with 15 % extra fuel — **CORRECTS item 158: `[7464]` is NOT always 0; ANSWERS plan row 25; 2026-12-29; SINGLE READER**
+
+`disassembly/analysis/closed_loop_permission_trace.txt`; `scripts/trace/emu_closed_loop_permission.py` (8 checks PASS, three bins);
+`scripts/analysis/cl_ol_reasons.py`.
+
+* **Permission `[7452]`** (`0x03161E`) needs all of: coolant ≥ −15 °C; start delay over (3.1 s at 90 °C, 10.5 s at 40 to 70, 17.8 s at 0,
+  101.7 s at −40); open-loop enrichment `[798C]` = 0; `[7A20]` ≤ 1/256; no cut byte `[7D18]`; vacuum ≤ 570 or rpm ≤ 1000; engine
+  running; hold `[7464]` = 0; `[7BA8]` < 0.11; `[7BB0]` = 0; two diagnostic bytes settled; bit 3 of `[61F4]` clear.
+* **The hold.** `0x031A6A` writes `[7464]` through slot 2 of the pointer table `0x06395C`. It is 144 in a fuel cut and drops by 1 per
+  firing after it. It ends early when the front sensor comes back from ≥ 1.15 to < 1.05 lambda, and loses 100 to 0 counts (by rpm)
+  when the throttle opens. Longest: 2.16 s at 2000 rpm closed, about 0.95 s with the throttle open. Item 158 called `0x031A4C` its only
+  store; one more "no writer found" that was a lower bound. So item 152's lean step also waits for the hold to end.
+* **15 % extra fuel in the hold.** `0x03988E` sets the fuel-base term `[7BCC]` to 0.15 while the hold runs, the rear sensor reads under
+  0.25 V and front lambda is ≥ 1.0. The values are the words `0x0CC410`..`0x0CC41C`; no definition names them.
+* **Logs** (10.6 h warm, 20.19c and e): the logged fuel base after a cut is 12.67 = 14.57 / 1.15; the state is back to closed after a
+  median 0.80 s in two logs and 2.0 s in the 8-2 log. Logged CL/OL is 6 + `[AF71]`. Only 0.3 to 1.2 % of the time is open loop
+  without a decoded reason.
+* `0x033DBE` always writes `[77F4]` = 0.
+
+Named 4 functions and 3 cells (cluster `closed_loop_permission`); retired `cl_gate_7464_always_0`.
+
+Not established: what `[7D10]` / `[7D11]` and bit 3 of `[61F4]` are; who sets `[7829]`; the owners of `[A56B]` / `[ACF0]`. Log byte
+`0xFFFF7464`, byte `0xFFFF7452`, f32 `0xFFFF7BCC` and f32 `0xFFFF43FC` across an overrun cut.

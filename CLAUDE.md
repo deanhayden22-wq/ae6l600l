@@ -326,6 +326,9 @@ its status. Two worth carrying in your head:
   3200 rpm) and above CLEAR(rpm) exits (0 from 3600), MAF 45/50 g/s, 3.0 s re-entry lockout, 1.0 s ramp of `[90A8]` (0 = Cruise).
   The maps start on Cruise at every power-on. `[85E4]` is logged RQTQ (item 219): at 3000 rpm cruise ends at 10.9 % pedal, and in
   the logs the Cruise maps run 10-15 % of the time at 70-80 mph and never above 80. The big table pairs are identical in 20.19c/e.
+- **After every fuel cut the ECU holds closed loop off and adds 15 % fuel** (item 220): counter `[7464]`, up to 144 firings (about 0.95 s
+  with the throttle open), term `[7BCC]` = 0.15 (`0x0CC410`..`0x0CC41C`) until the rear sensor goes rich. A logged FFB of 12.67 just
+  after a cut is this, not a lean-out or tip-in. The full closed-loop condition list is in that item.
 - **`[77D8]` HAS a writer** (item 152, correcting item 83): `0x033A22` sets −0.06 into the closed-loop target after a lean
   episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s, ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
   `[7912]` is written every pass by `0x034F94` through table `0x063A88` (item 158): the rear-O2 trim enable, 1 in warm closed loop

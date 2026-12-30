@@ -63,7 +63,7 @@ worth knowing before doing any log analysis:
 | **AFR** | Stock O2 sensor reading. "Fine but not totally reliable." Value **20.327** is a flag/state placeholder (likely DFCO/fuel-cut), not a real AFR — appears as a top-5 most-common value. Don't conflate with commanded; FFB is commanded. |
 | **wbo2** | Measured wideband AFR. Has **~320ms sensor lag** (peak cross-correlation between wbo2 and FFB at 8 samples × 0.04s/sample at 25 Hz). Use for actual cylinder AFR but expect transient excursions to lag the command. |
 | **EGT** | Measured in **OHMS, not degrees**. **Lower ohms = HOTTER.** 31–33 ohms is normal cruise; 29 is hotter than 31. Inverted from intuition. |
-| **CL/OL** | Fueling state. State **8 = closed-loop stoich**. State **10 = open-loop** (covers acceleration enrichment AND decel/post-DFCO; it's not "OL = always accel"). |
+| **CL/OL** | Fueling state. State **8 = closed-loop stoich**. State **10 = open-loop** (covers acceleration enrichment AND decel/post-DFCO; it's not "OL = always accel"). State 7 = not ready yet after a start. After a cut, state 10 with FFB 12.67 is the ECU's own 15 % enrichment (item 220). |
 | **AFC** | Accel enrichment value. **Negative = enriching**; the more negative, the more fuel added. Fires during tip-in events, decays after. |
 | **AFL** | Appears related to AFC (accel fueling learning?). Not deeply characterized. Don't lean on it. |
 | **FBKC** | Feedback knock correction (degrees). **Negative = pulling timing for active knock.** |
