@@ -9636,3 +9636,16 @@ Named 4 functions and 2 cells (cluster `catalyst_heat_estimate`). Nothing here n
   `0xFFFF22F4` (km/h) and `0xFFFF2312`, every second byte, newest first.
 
 Named 4 functions and 3 cells (cluster `hard_stop_recorder`). Not established: what the word `[2278]` (copy of `[3140]`) counts.
+
+---
+
+## 251. `[2338]`..`[2354]` is the self-test of the ECU's analogue inputs (P060B); it corrects nothing — **ANSWERS plan row 56; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/adc_self_test_trace.txt`; `scripts/trace/emu_adc_self_test.py` (6 checks PASS). Same in stock, 20.19c and 20.19e. The row's guess
+(an airflow value learned at key-off) was wrong.
+
+* The ECU reads a fixed reference on its own A/D channel (`[8DE8]`), which should be 2.625 V.
+* More than 0.078 V off, or jumps of more than 0.029 V, for 0.2 s sets `[233C]`: P060B, and by item 228 throttle limp mode.
+* The last readings and the battery voltage are saved once at `[2340]`..`[2354]`. `0xFFFF2354` tells whether the supply was low at that moment.
+
+Named 5 functions and 2 cells (cluster `adc_self_test`). Nothing here needs a log.

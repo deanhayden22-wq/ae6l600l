@@ -29407,6 +29407,76 @@
    "item": 250,
    "cluster": "hard_stop_recorder",
    "decoded_name": "hard_stop_record_speed"
+  },
+  {
+   "address": "0x027D86",
+   "kind": "function",
+   "name": "adc_reference_level_test",
+   "comment": "Kept fault [2338] := 1 after 26 calls with [8DE8] over 0.078 V away from 2.625 V. (item 251)",
+   "trace": "disassembly/analysis/adc_self_test_trace.txt",
+   "item": 251,
+   "cluster": "adc_self_test",
+   "decoded_name": "adc_reference_level_test"
+  },
+  {
+   "address": "0x027E34",
+   "kind": "function",
+   "name": "adc_reference_steady_test",
+   "comment": "Kept fault [233A] := 1 after 26 calls with jumps over 0.029 V. (item 251)",
+   "trace": "disassembly/analysis/adc_self_test_trace.txt",
+   "item": 251,
+   "cluster": "adc_self_test",
+   "decoded_name": "adc_reference_steady_test"
+  },
+  {
+   "address": "0x0280CC",
+   "kind": "function",
+   "name": "adc_self_test_result",
+   "comment": "[233C] := 1 (P060B) on either fault, readings saved once; [6A87] := 1 when both tests passed. (item 251)",
+   "trace": "disassembly/analysis/adc_self_test_trace.txt",
+   "item": 251,
+   "cluster": "adc_self_test",
+   "decoded_name": "adc_self_test_result"
+  },
+  {
+   "address": "0x027C20",
+   "kind": "function",
+   "name": "adc_self_test_start",
+   "comment": "Key-on start values of the A/D self-test. (item 251)",
+   "trace": "disassembly/analysis/adc_self_test_trace.txt",
+   "item": 251,
+   "cluster": "adc_self_test",
+   "decoded_name": "adc_self_test_start"
+  },
+  {
+   "address": "0x058992",
+   "kind": "function",
+   "name": "adc_reference_read",
+   "comment": "[8DE8] := A/D word 0xFFFF402A in volts. (item 251)",
+   "trace": "disassembly/analysis/adc_self_test_trace.txt",
+   "item": 251,
+   "cluster": "adc_self_test",
+   "decoded_name": "adc_reference_read"
+  },
+  {
+   "address": "0xFFFF8DE8",
+   "kind": "ram",
+   "name": "adc_reference_volts",
+   "comment": "f32 V: reference channel, 2.625 expected. (item 251)",
+   "trace": "disassembly/analysis/adc_self_test_trace.txt",
+   "item": 251,
+   "cluster": "adc_self_test",
+   "decoded_name": "adc_reference_volts"
+  },
+  {
+   "address": "0xFFFF233C",
+   "kind": "ram",
+   "name": "adc_self_test_fault",
+   "comment": "Byte (kept): 1 = P060B, the A/D self-test failed. (item 251)",
+   "trace": "disassembly/analysis/adc_self_test_trace.txt",
+   "item": 251,
+   "cluster": "adc_self_test",
+   "decoded_name": "adc_self_test_fault"
   }
  ]
 }
