@@ -69977,6 +69977,86 @@
    "item": 433,
    "cluster": "definition_fuel_tables",
    "decoded_name": "load_fall_fuel_ect_2_tumble_shut"
+  },
+  {
+   "address": "0x0ADB4C",
+   "kind": "rom",
+   "name": "base_timing_idle_a_in_gear",
+   "comment": "Record of Base Timing Idle A (In-Gear): in gear, both tumble valves shut. (item 434)",
+   "trace": "disassembly/analysis/definition_timing_tables_trace.txt",
+   "item": 434,
+   "cluster": "definition_timing_tables",
+   "decoded_name": "base_timing_idle_a_in_gear"
+  },
+  {
+   "address": "0x0ADB60",
+   "kind": "rom",
+   "name": "base_timing_idle_b_in_gear",
+   "comment": "Record of Base Timing Idle B (In-Gear): in gear, tumble valves open. (item 434)",
+   "trace": "disassembly/analysis/definition_timing_tables_trace.txt",
+   "item": 434,
+   "cluster": "definition_timing_tables",
+   "decoded_name": "base_timing_idle_b_in_gear"
+  },
+  {
+   "address": "0x0ADB74",
+   "kind": "rom",
+   "name": "base_timing_idle_a_neutral",
+   "comment": "Record of Base Timing Idle A (Neutral): neutral, both tumble valves shut. (item 434)",
+   "trace": "disassembly/analysis/definition_timing_tables_trace.txt",
+   "item": 434,
+   "cluster": "definition_timing_tables",
+   "decoded_name": "base_timing_idle_a_neutral"
+  },
+  {
+   "address": "0x0ADB88",
+   "kind": "rom",
+   "name": "base_timing_idle_b_neutral",
+   "comment": "Record of Base Timing Idle B (Neutral): neutral, tumble valves open. (item 434)",
+   "trace": "disassembly/analysis/definition_timing_tables_trace.txt",
+   "item": 434,
+   "cluster": "definition_timing_tables",
+   "decoded_name": "base_timing_idle_b_neutral"
+  },
+  {
+   "address": "0x0ADBC4",
+   "kind": "rom",
+   "name": "timing_ect_non_cruise_a",
+   "comment": "Record of Timing Compensation Imm. Non-Cruise A (ECT): throttle closed. (item 434)",
+   "trace": "disassembly/analysis/definition_timing_tables_trace.txt",
+   "item": 434,
+   "cluster": "definition_timing_tables",
+   "decoded_name": "timing_ect_non_cruise_a"
+  },
+  {
+   "address": "0x0ADBD8",
+   "kind": "rom",
+   "name": "timing_ect_non_cruise_b",
+   "comment": "Record of Timing Compensation Imm. Non-Cruise B (ECT): throttle open. (item 434)",
+   "trace": "disassembly/analysis/definition_timing_tables_trace.txt",
+   "item": 434,
+   "cluster": "definition_timing_tables",
+   "decoded_name": "timing_ect_non_cruise_b"
+  },
+  {
+   "address": "0x0ADBEC",
+   "kind": "rom",
+   "name": "timing_ect_cruise_a",
+   "comment": "Record of Timing Compensation Imm. Cruise A (ECT): throttle closed. (item 434)",
+   "trace": "disassembly/analysis/definition_timing_tables_trace.txt",
+   "item": 434,
+   "cluster": "definition_timing_tables",
+   "decoded_name": "timing_ect_cruise_a"
+  },
+  {
+   "address": "0x0ADC00",
+   "kind": "rom",
+   "name": "timing_ect_cruise_b",
+   "comment": "Record of Timing Compensation Imm. Cruise B (ECT): throttle open. (item 434)",
+   "trace": "disassembly/analysis/definition_timing_tables_trace.txt",
+   "item": 434,
+   "cluster": "definition_timing_tables",
+   "decoded_name": "timing_ect_cruise_b"
   }
  ]
 }

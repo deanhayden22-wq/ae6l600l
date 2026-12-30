@@ -12126,3 +12126,16 @@ Trace: `disassembly/analysis/definition_fuel_tables_trace.txt`. Emulation: `scri
 * Names that do not fit are marked in the list; proposals are in `docs/definition-renames.md`, section G.
 
 **For tuning load-rise fuel: warm engine, row 2 only.** Not tried on the car.
+
+---
+
+## 434. All 58 timing and knock tables in ECUFlash have fitting names and axes; which of the A and B tables is used is now settled — **ANSWERS plan row 244; 2026-12-30; SINGLE READER; EMULATED ON THREE ROMS**
+
+Trace: `disassembly/analysis/definition_timing_tables_trace.txt`. Emulation: `scripts/trace/emu_definition_timing_tables.py`. List: `docs/definition-names-checked.md`.
+
+* **"Base Timing Idle A" is for closed tumble valves, "B" for open ones** (warm engine). "In-Gear" and "Neutral" are right.
+* **"Timing Compensation Imm. ... A (ECT)" is for a closed throttle, "B" for an open one.** "Cruise" and "Non-Cruise" are right.
+* **"Per Cylinder A" to "D" are the four firing slots in order.** Which cylinder a slot is stays open (item 411).
+* **Numbers shown are right**, except 5th gear timing (`0x0D5454`), which has no effect because the code multiplies it by 0 (item 297).
+
+The "Map Switching" and "Timing Blend" single numbers are item 432. Nothing here needs a log.

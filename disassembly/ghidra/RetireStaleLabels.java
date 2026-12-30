@@ -959,6 +959,14 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000AD998L, "desc_2D_LoadxRPM_u16_12x13_AD998");
         n += drop(0x000AD9B4L, "desc_2D_LoadxRPM_u16_12x13_AD9B4");
         n += drop(0x000AD9D0L, "desc_2D_LoadxRPM_u16_12x13_AD9D0");
+        n += drop(0x000ADB4CL, "desc_timing_blend_0");
+        n += drop(0x000ADB60L, "desc_timing_blend_1");
+        n += drop(0x000ADB74L, "desc_timing_blend_2");
+        n += drop(0x000ADB88L, "desc_timing_blend_3");
+        n += drop(0x000ADBC4L, "desc_ect_warmup_1D_mode00");
+        n += drop(0x000ADBD8L, "desc_ect_warmup_1D_mode01");
+        n += drop(0x000ADBECL, "desc_ect_warmup_1D_mode10");
+        n += drop(0x000ADC00L, "desc_ect_warmup_1D_mode11");
         n += drop(0x000ADE08L, "desc_task37_ect_retard");
         n += drop(0x000AE170L, "desc_task37_stage3_mode2_ZERO");
         n += drop(0x000AE17CL, "desc_1D_RPM_f32_6");
@@ -2106,7 +2114,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2042 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2050 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

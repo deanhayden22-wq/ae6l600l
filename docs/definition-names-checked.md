@@ -207,3 +207,70 @@ something the code does not do. "No effect today" comes from `tables-without-eff
 | `0x0CBCB0` | Overrun Fuel Cut Delay (3rd Gear) | same | yes | same |
 | `0x0CBCB8` | Overrun Fuel Cut Delay (4th and 5th Gear) | same | yes | same |
 <!-- end fuel tables -->
+
+## Timing and knock tables (item 434)
+
+Same method as above.
+
+<!-- timing tables -->
+| Address | Name in ECUFlash | Read or compared with | Name fits | Remark |
+|---|---|---|---|---|
+| `0x0D4714` | Base Timing Primary Cruise | `[63F8]` load x `[679C]` map engine speed | yes |  |
+| `0x0D4A94` | Base Timing Reference Cruise (AVCS related) | `[63F8]` load x `[679C]` map engine speed | yes | keep equal to Primary |
+| `0x0D48D4` | Base Timing Primary Non-Cruise | `[63F8]` load x `[679C]` map engine speed | yes |  |
+| `0x0D4C54` | Base Timing Reference Non-Cruise (AVCS related) | `[63F8]` load x `[679C]` map engine speed | yes | keep equal to Primary |
+| `0x0D31A6` | Base Timing Idle A (In-Gear) | `[6350]` coolant | yes | while both tumble valves are shut |
+| `0x0D31B6` | Base Timing Idle B (In-Gear) | `[6350]` coolant | yes | tumble valves open, normal driving |
+| `0x0D31C6` | Base Timing Idle A (Neutral) | `[6350]` coolant | yes | while both tumble valves are shut |
+| `0x0D31D6` | Base Timing Idle B (Neutral) | `[6350]` coolant | yes | tumble valves open, normal driving |
+| `0x0D319D` | Base Timing Idle Minimum | `[6624]` engine speed | yes |  |
+| `0x0D2ADC` | Base Timing Idle Minimum Vehicle Speed Enable | `[65FC]` speed | yes |  |
+| `0x0D5904` | Knock Correction Advance Max Cruise | `[63F8]` load x `[7F4C]` map engine speed | yes |  |
+| `0x0D5AC4` | Knock Correction Advance Max Non-Cruise | `[63F8]` load x `[7F4C]` map engine speed | yes |  |
+| `0x0D3288` | Timing Compensation A (IAT) | `[6364]` intake air temp | yes |  |
+| `0x0D4DC8` | Timing Compensation A (IAT) Activation | `[6624]` engine speed x `[63F8]` load | yes |  |
+| `0x0D38A0` | Timing Compensation B (IAT) | `[6364]` intake air temp | yes |  |
+| `0x0D2CF4` | Timing Compensation B (IAT) IAM Activation | `[3234]` IAM | yes |  |
+| `0x0D2CD8` | Timing Compensation B (IAT) Max Additive | limits `[8258]` minus `[8260]` | yes |  |
+| `0x0D3226` | Timing Compensation Imm. Cruise A (ECT) | `[6350]` coolant | yes | throttle closed |
+| `0x0D3236` | Timing Compensation Imm. Cruise B (ECT) | `[6350]` coolant | yes | throttle open |
+| `0x0D3206` | Timing Compensation Imm. Non-Cruise A (ECT) | `[6350]` coolant | yes | throttle closed |
+| `0x0D3216` | Timing Compensation Imm. Non-Cruise B (ECT) | `[6350]` coolant | yes | throttle open |
+| `0x0D54B0` | Timing Compensation Per Cylinder A | `[6624]` engine speed x `[63F8]` load | yes | first firing slot, not cylinder A |
+| `0x0D5544` | Timing Compensation Per Cylinder B | `[6624]` engine speed x `[63F8]` load | yes | second slot |
+| `0x0D55D8` | Timing Compensation Per Cylinder C | `[6624]` engine speed x `[63F8]` load | yes | third slot |
+| `0x0D5670` | Timing Compensation Per Cylinder D | `[6624]` engine speed x `[63F8]` load | yes | fourth slot |
+| `0x0D2D9C` | Timing Comp Minimum Load (Per Cylinder) | `[63F8]` load | yes |  |
+| `0x0D2D98` | Timing Comp Maximum RPM (Per Cylinder) | `[6624]` engine speed | yes |  |
+| `0x0D2DA0` | Timing Comp Minimum Coolant Temp (Per Cylinder) | `[6350]` coolant | yes |  |
+| `0x0D2DAC` | Feedback Correction Range (RPM) | `[6624]` engine speed | yes |  |
+| `0x0D2DA4` | Feedback Correction Minimum Load | `[63F8]` load | yes |  |
+| `0x0D2DCC` | Feedback Correction Retard Value | taken from `[81F0]` | yes |  |
+| `0x0D2DC8` | Feedback Correction Retard Limit | limits `[81F0]` | yes |  |
+| `0x0D2DD0` | Feedback Correction Negative Advance Value | added to `[81F0]` | yes |  |
+| `0x0D29DE` | Feedback Correction Negative Advance Delay | `[8224]` passes | yes |  |
+| `0x0D2DD8` | Extended Feedback Correction High RPM Compensation | multiplies `[81FC]` | yes | 1.0 in stock and tune |
+| `0x0D2F6C` | Fine Correction Range (RPM) | `[6624]` engine speed | yes |  |
+| `0x0D2F7C` | Fine Correction Range (Load) | `[63F8]` load | yes |  |
+| `0x0D2F0C` | Fine Correction Rows (RPM) | `[6624]` engine speed | yes |  |
+| `0x0D2F28` | Fine Correction Columns (Load) | `[63F8]` load | yes |  |
+| `0x0D2F50` | Fine Correction Retard Value | taken from the learned cell | yes |  |
+| `0x0D2F4C` | Fine Correction Retard Limit | limits the learned cell | yes |  |
+| `0x0D2F48` | Fine Correction Advance Value | added to the learned cell | yes |  |
+| `0x0D2F44` | Fine Correction Advance Limit | limits the learned cell | yes |  |
+| `0x0D29EE` | Fine Correction Advance Delay | `[8294]` passes | yes |  |
+| `0x0D2EBC` | Rough Correction Range (RPM) | `[6624]` engine speed | yes |  |
+| `0x0D2ECC` | Rough Correction Range (Load) | `[63F8]` load | yes |  |
+| `0x0D2EDC` | Rough Correction Minimum KC Advance Map Value | `[8258]` knock advance | yes |  |
+| `0x0D3C2C` | Rough Correction Learning Delay (Increasing) | `[6624]` engine speed | yes |  |
+| `0x0D2EE0` | Advance Multiplier (Initial) | sets `[3234]` IAM | yes |  |
+| `0x0D2EE4` | Advance Multiplier Step Value | sets `[323C]` | yes |  |
+| `0x0D91E0` | Ignition Dwell | `[4150]` engine speed x `[4130]` battery | yes |  |
+| `0x0D5394` | Timing Compensation Per Gear (1st) | `[63F8]` load x `[6624]` engine speed | yes | no effect today |
+| `0x0D53C4` | Timing Compensation Per Gear (2nd) | `[63F8]` load x `[6624]` engine speed | yes |  |
+| `0x0D53F4` | Timing Compensation Per Gear (3rd) | `[63F8]` load x `[6624]` engine speed | yes |  |
+| `0x0D5424` | Timing Compensation Per Gear (4th) | `[63F8]` load x `[6624]` engine speed | yes |  |
+| `0x0D5454` | Timing Compensation Per Gear (5th) | `[63F8]` load x `[6624]` engine speed | yes | no effect today |
+| `0x0D2D38` | Timing Compensation Per Gear Activation (RPM) | `[6624]` engine speed | yes | no effect today |
+| `0x0D2D40` | Timing Compensation Per Gear Activation (Load) | `[63F8]` load | yes | no effect today |
+<!-- end timing tables -->

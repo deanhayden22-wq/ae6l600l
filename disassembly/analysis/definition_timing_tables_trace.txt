@@ -1,0 +1,25 @@
+====================================================================================================================
+TIMING AND KNOCK TABLES OF THE DEFINITION FILE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 37 row 244, corrections item 434)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_definition_timing_tables.py (all PASS); fn_dump listings.
+Builds on      : items 113, 122, 128, 133, 297, 411, 417, 433.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 244): do the names and axes that ECUFlash shows for the timing and knock tables fit the code?
+
+  Yes, all 58 (29 with a lookup record, 29 lists of numbers).  Axes and shown numbers agree.  One shown number is off, 5th gear
+  timing (0x0D5454), and that table is multiplied by 0.
+  A or B of the tables that come in pairs:
+    Base Timing Idle      040326 [65C0] = 0 in gear / 1 neutral;  04032C both tumble valves shut -> A, open -> B
+    Timing Compensation (ECT)  0403D2 [90BE] cruise / non-cruise;  0403D8 [6254] = 1 throttle closed -> A, open -> B
+  Map speed: the base timing and knock advance maps are entered with [679C] / [7F4C], not with logged rpm (item 133).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
