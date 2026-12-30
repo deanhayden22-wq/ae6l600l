@@ -9677,3 +9677,18 @@ Named 5 functions and 3 cells (cluster `front_sensor_heater`). Nothing here need
 * Nothing to tune. The old label `fuel_timing_corr` on `[7E68]` is wrong: it is a pressure that only fault monitors read.
 
 Named 9 functions and 2 cells (cluster `tank_pressure_pair`). Not read: the monitor `0x091AA4` (2,263 instructions).
+
+---
+
+## 254. At steady cruise the ECU swings fuel ±3 % once a second to test the front oxygen sensor; the logs show it — **ANSWERS plan row 59 and open point N4 of `fn_032204_trace.txt`; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/front_sensor_test_trace.txt`; `scripts/trace/emu_front_sensor_test.py` (5 checks PASS); 172 log files. Same in stock, 20.19c and
+20.19e.
+
+* `[94B1]` = 1 makes `0x032204` replace its correction by a square wave: average +3 % for 0.5 s, −3 % for 0.5 s. A/F learning is paused.
+* It needs 40 km/h, 1000 to 4000 rpm, 10 to 40 g/s, a warm engine and catalyst, closed loop and steady load, and first starts after about 170 s.
+* 115 of 172 log files hold at least one run of such steps, alternating every 0.50 s.
+* **Leave these stretches out when averaging AFC by MAF cell.** They are not hunting, a leak or a MAF error.
+* The lean and rich codes P0171 / P0172 (already traced in `afl_other_readers_trace.txt`) need about 27 to 40 % of total correction and are on.
+
+Named 7 functions and 2 cells (cluster `front_sensor_test`). Nothing here needs a log; byte `0xFFFF94B1` marks the test directly.

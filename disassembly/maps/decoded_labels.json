@@ -25471,12 +25471,12 @@
   {
    "address": "0xFFFF94B1",
    "kind": "ram",
-   "name": "cl_gate_94B1_always_0",
-   "comment": "u8: no store anywhere (lower bound) -> 0; read as \"== 0\" by the [7912] gate and AFL learning. (item 158)",
-   "trace": "disassembly/analysis/lean_step_7912_trace.txt",
-   "item": 158,
-   "cluster": "lean_step_7912",
-   "decoded_name": "cl_gate_94B1_always_0"
+   "name": "front_o2_test_active",
+   "comment": "byte: 1 = fuel is being swung +-3 % for the front-sensor test; A/F learning paused. (item 254)",
+   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
+   "item": 254,
+   "cluster": "front_sensor_test",
+   "decoded_name": "front_o2_test_active"
   },
   {
    "address": "0xFFFFA4DD",
@@ -29667,6 +29667,86 @@
    "item": 253,
    "cluster": "tank_pressure_pair",
    "decoded_name": "test_pressure"
+  },
+  {
+   "address": "0x069158",
+   "kind": "function",
+   "name": "front_o2_test_conditions",
+   "comment": "Every 32 ms: speed, rpm, air flow, catalyst estimate, load change and vapour conditions of the front-sensor test; calls 0x0693EC. (item 254)",
+   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
+   "item": 254,
+   "cluster": "front_sensor_test",
+   "decoded_name": "front_o2_test_conditions"
+  },
+  {
+   "address": "0x0693EC",
+   "kind": "function",
+   "name": "front_o2_test_gate",
+   "comment": "[94B1] := 1 when every condition of the front-sensor test has held long enough; 0 as soon as one fails. (item 254)",
+   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
+   "item": 254,
+   "cluster": "front_sensor_test",
+   "decoded_name": "front_o2_test_gate"
+  },
+  {
+   "address": "0x069812",
+   "kind": "function",
+   "name": "front_o2_test_load_change",
+   "comment": "[935C] := |load - previous load|. (item 254)",
+   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
+   "item": 254,
+   "cluster": "front_sensor_test",
+   "decoded_name": "front_o2_test_load_change"
+  },
+  {
+   "address": "0x069856",
+   "kind": "function",
+   "name": "front_o2_test_averages",
+   "comment": "Slow averages of AFC and target before the test: [93E4] = centre of the fuel square wave. (item 254)",
+   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
+   "item": 254,
+   "cluster": "front_sensor_test",
+   "decoded_name": "front_o2_test_averages"
+  },
+  {
+   "address": "0x069A56",
+   "kind": "function",
+   "name": "front_o2_test_square_wave",
+   "comment": "[94B3] flips every 0.5 s while [94B1] = 1. (item 254)",
+   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
+   "item": 254,
+   "cluster": "front_sensor_test",
+   "decoded_name": "front_o2_test_square_wave"
+  },
+  {
+   "address": "0x069B10",
+   "kind": "function",
+   "name": "front_o2_test_sensor_side",
+   "comment": "[94B4] := 1 while the sensor value is at or below its average. (item 254)",
+   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
+   "item": 254,
+   "cluster": "front_sensor_test",
+   "decoded_name": "front_o2_test_sensor_side"
+  },
+  {
+   "address": "0x0724C8",
+   "kind": "function",
+   "name": "vapour_pause_on_trim",
+   "comment": "Word [97AC] := 703 after 40 passes with [97B4] outside its two limits; else counts down. (item 254)",
+   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
+   "item": 254,
+   "cluster": "front_sensor_test",
+   "decoded_name": "vapour_pause_on_trim"
+  },
+  {
+   "address": "0xFFFF94B3",
+   "kind": "ram",
+   "name": "front_o2_test_phase",
+   "comment": "byte: 0 = +3 %, 1 = -3 %. (item 254)",
+   "trace": "disassembly/analysis/front_sensor_test_trace.txt",
+   "item": 254,
+   "cluster": "front_sensor_test",
+   "decoded_name": "front_o2_test_phase"
   }
  ]
 }
