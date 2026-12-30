@@ -14049,12 +14049,12 @@
   {
    "address": "0x08E13C",
    "kind": "function",
-   "name": "call_08E148_twice_08E13C",
-   "comment": "Shape class 54: call F(r4 = R1), then FALL THROUGH into F with r4 = R2: F is the function that starts at the member's end Member parameters: R1=0x9827c F=0x8e148 R2=0x98288. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "call_08E148_twice_08E13C"
+   "name": "tumble_statistics_ratio_both",
+   "comment": "0x08E148 twice. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_statistics_ratio_both"
   },
   {
    "address": "0x08E1F6",
@@ -46057,6 +46057,386 @@
    "item": 347,
    "cluster": "driver_chip_codes",
    "decoded_name": "p1420_service_result"
+  },
+  {
+   "address": "0x08DC3E",
+   "kind": "function",
+   "name": "tumble_motor_codes_allowed",
+   "comment": "[A884]: motor line codes allowed; also hands it to the motor driver. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_codes_allowed"
+  },
+  {
+   "address": "0x08DC92",
+   "kind": "function",
+   "name": "tumble_motor_codes_clear",
+   "comment": "Good line state clears P2009 / P2012 and P2008 / P2011. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_codes_clear"
+  },
+  {
+   "address": "0x08DCF2",
+   "kind": "function",
+   "name": "tumble_motor_code_on_side",
+   "comment": "Count [5C7C] at 10 reports P2009 (valve 1) or P2012 (valve 2). (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_code_on_side"
+  },
+  {
+   "address": "0x08DD28",
+   "kind": "function",
+   "name": "tumble_motor_code_off_side",
+   "comment": "Count [5C80] at 20 reports P2008 (valve 1) or P2011 (valve 2). (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_code_off_side"
+  },
+  {
+   "address": "0x08DC80",
+   "kind": "function",
+   "name": "tumble_motor_codes_clear_both",
+   "comment": "0x08DC92 for both valves. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_codes_clear_both"
+  },
+  {
+   "address": "0x08DCE4",
+   "kind": "function",
+   "name": "tumble_motor_codes_on_both",
+   "comment": "0x08DCF2 for both valves. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_codes_on_both"
+  },
+  {
+   "address": "0x08DD1A",
+   "kind": "function",
+   "name": "tumble_motor_codes_off_both",
+   "comment": "0x08DD28 for both valves. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_codes_off_both"
+  },
+  {
+   "address": "0x08DE94",
+   "kind": "function",
+   "name": "tumble_position_codes_allowed",
+   "comment": "[A888]: position codes allowed; needs the first position reached, coolant and coldest start value over -30 C. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_position_codes_allowed"
+  },
+  {
+   "address": "0x08DEE6",
+   "kind": "function",
+   "name": "tumble_stuck_closed_code",
+   "comment": "Still under 64.3 after 575 passes of opening, 94 times: P2006 / P2007. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_stuck_closed_code"
+  },
+  {
+   "address": "0x08DF40",
+   "kind": "function",
+   "name": "tumble_stuck_open_code",
+   "comment": "Still at 64.3 or more after 400 passes of closing, 94 times: P2004 / P2005. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_stuck_open_code"
+  },
+  {
+   "address": "0x08DE2E",
+   "kind": "function",
+   "name": "tumble_position_codes_step",
+   "comment": "Every 32 ms: the four position codes. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_position_codes_step"
+  },
+  {
+   "address": "0x08E2AE",
+   "kind": "function",
+   "name": "tumble_sensor_codes_allowed",
+   "comment": "[A894]: position sensor codes allowed. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_sensor_codes_allowed"
+  },
+  {
+   "address": "0x08E2FC",
+   "kind": "function",
+   "name": "tumble_sensor_high_code",
+   "comment": "Reading too high for 125 calls of 4 ms: P2017 / P2022. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_sensor_high_code"
+  },
+  {
+   "address": "0x08E364",
+   "kind": "function",
+   "name": "tumble_sensor_low_code",
+   "comment": "Reading too low for 125 calls of 4 ms: P2016 / P2021. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_sensor_low_code"
+  },
+  {
+   "address": "0x08E2DE",
+   "kind": "function",
+   "name": "tumble_sensor_high_codes_both",
+   "comment": "0x08E2FC for both valves. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_sensor_high_codes_both"
+  },
+  {
+   "address": "0x08E346",
+   "kind": "function",
+   "name": "tumble_sensor_low_codes_both",
+   "comment": "0x08E364 for both valves. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_sensor_low_codes_both"
+  },
+  {
+   "address": "0x08DD8C",
+   "kind": "function",
+   "name": "tumble_statistics_defaults",
+   "comment": "Six kept counters := 0 after lost memory. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_statistics_defaults"
+  },
+  {
+   "address": "0x08DDCA",
+   "kind": "function",
+   "name": "tumble_statistics_check",
+   "comment": "1 = one of the six kept counters is damaged. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_statistics_check"
+  },
+  {
+   "address": "0x08DE70",
+   "kind": "function",
+   "name": "tumble_statistics_step",
+   "comment": "Every 1024 ms: scan-tool statistics of the stuck-valve and P0068 records. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_statistics_step"
+  },
+  {
+   "address": "0x08E020",
+   "kind": "function",
+   "name": "tumble_statistics_drive_counts",
+   "comment": "Counts drives and tests once per drive. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_statistics_drive_counts"
+  },
+  {
+   "address": "0x08E09C",
+   "kind": "function",
+   "name": "tumble_statistics_drive_count_one",
+   "comment": "One counter pair of 0x08E020. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_statistics_drive_count_one"
+  },
+  {
+   "address": "0x08E148",
+   "kind": "function",
+   "name": "tumble_statistics_ratio",
+   "comment": "Ratio tests / drives as u16. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_statistics_ratio"
+  },
+  {
+   "address": "0x08E1A4",
+   "kind": "function",
+   "name": "tumble_cruise_weight_counter",
+   "comment": "Counts passes of [90A4] outside the window 0 +- 0.39. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_cruise_weight_counter"
+  },
+  {
+   "address": "0x08E202",
+   "kind": "function",
+   "name": "tumble_statistics_halve",
+   "comment": "Both counters halved when one is full. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_statistics_halve"
+  },
+  {
+   "address": "0x085D9A",
+   "kind": "function",
+   "name": "p0068_allowed",
+   "comment": "[A574]: warm engine over 70 C, throttle stop learned. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "p0068_allowed"
+  },
+  {
+   "address": "0x085DE8",
+   "kind": "function",
+   "name": "p0068_low_count",
+   "comment": "Pressure line under 1.00 V with open throttle and load over 1.36, under 2500 rpm. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "p0068_low_count"
+  },
+  {
+   "address": "0x085E5C",
+   "kind": "function",
+   "name": "p0068_high_count",
+   "comment": "Pressure line at 2.36 V or more at a closed-throttle idle of 600-900 rpm. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "p0068_high_count"
+  },
+  {
+   "address": "0x085EE2",
+   "kind": "function",
+   "name": "p0068_report",
+   "comment": "Sets or clears P0068 after 78 calls of 64 ms. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "p0068_report"
+  },
+  {
+   "address": "0x013534",
+   "kind": "function",
+   "name": "tumble_motor_line_sample",
+   "comment": "Reads the four motor line bits and keeps the fault counters. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_line_sample"
+  },
+  {
+   "address": "0x013772",
+   "kind": "function",
+   "name": "tumble_motor_line_state",
+   "comment": "2 after two high reads, 1 after two low reads. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_line_state"
+  },
+  {
+   "address": "0x0137C6",
+   "kind": "function",
+   "name": "tumble_motor_line_fault_count",
+   "comment": "+1 on state 2, 0 on state 1. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_line_fault_count"
+  },
+  {
+   "address": "0x013330",
+   "kind": "function",
+   "name": "tumble_motor_driver_start",
+   "comment": "Start-up state of the tumble motor driver. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_driver_start"
+  },
+  {
+   "address": "0xFFFFA884",
+   "kind": "ram",
+   "name": "tumble_motor_codes_on",
+   "comment": "u8: 1 = motor line codes allowed. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_codes_on"
+  },
+  {
+   "address": "0xFFFFA888",
+   "kind": "ram",
+   "name": "tumble_position_codes_on",
+   "comment": "u8: 1 = position codes allowed. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_position_codes_on"
+  },
+  {
+   "address": "0xFFFFA894",
+   "kind": "ram",
+   "name": "tumble_sensor_codes_on",
+   "comment": "u8: 1 = sensor line codes allowed. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_sensor_codes_on"
+  },
+  {
+   "address": "0xFFFFA574",
+   "kind": "ram",
+   "name": "p0068_test_on",
+   "comment": "u8: 1 = P0068 test allowed. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "p0068_test_on"
+  },
+  {
+   "address": "0xFFFF5C7C",
+   "kind": "ram",
+   "name": "tumble_motor_fault_count_a",
+   "comment": "u16 x 2: P2009 / P2012 at 10. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_fault_count_a"
+  },
+  {
+   "address": "0xFFFF5C80",
+   "kind": "ram",
+   "name": "tumble_motor_fault_count_b",
+   "comment": "u16 x 2: P2008 / P2011 at 20. (item 348)",
+   "trace": "disassembly/analysis/intake_flap_codes_trace.txt",
+   "item": 348,
+   "cluster": "intake_flap_codes",
+   "decoded_name": "tumble_motor_fault_count_b"
   }
  ]
 }

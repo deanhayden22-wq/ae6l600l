@@ -10982,3 +10982,17 @@ Trace: `disassembly/analysis/driver_chip_codes_trace.txt`. Emulation: `scripts/t
 * The plan row called `0x0825E8` a spring test; it is not.
 
 Named 18 functions and 7 cells (cluster `driver_chip_codes`). No lever.
+
+---
+
+## 348. All 12 tumble valve (intake flap) codes are on in the tune: a flap delete must leave the motors and sensors plugged in — **ANSWERS plan row 154; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/intake_flap_codes_trace.txt`. Emulation: `scripts/trace/emu_intake_flap_codes.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Stuck closed** P2006 / P2007: under 64.3 after 4.6 s of opening, for 3 s. **Stuck open** P2004 / P2005: 64.3 or more after 3.2 s of closing, for 3 s.
+* **Sensor line** P2016, P2017, P2021, P2022: out of range for 0.5 s. **Motor line** P2008, P2009, P2011, P2012.
+* **Flap delete (inferred):** with only the plates removed every test still passes. With a motor or sensor unplugged a code comes. A stored one sets boost duty to 0 and feedback knock to −5.0° while a valve reads under 20 % (item 300).
+* **P0068:** pressure sensor under 1.00 V (about 1.9 psi absolute) with throttle over 10, load over 1.36, under 2500 rpm; or 2.36 V (about 15.5 psi absolute) and more at a closed-throttle idle; 5 s.
+* Row 154 named `0x0860B2` and `0x08611A`; they serve P2431. Row 159 lists `0x08DC80`..`0x08E1A4` for cam codes; they belong here.
+
+Named 33 functions and 6 cells (cluster `intake_flap_codes`). No lever. Not established: the motor pins.
