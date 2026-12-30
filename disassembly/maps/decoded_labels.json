@@ -35107,6 +35107,196 @@
    "item": 305,
    "cluster": "remaining_sensor_checks",
    "decoded_name": "network_codes_clear_allowed"
+  },
+  {
+   "address": "0x05B21A",
+   "kind": "function",
+   "name": "wake_timer_values_clear",
+   "comment": "[3674] and the 28 kept bytes [367C]..[36B2] := 0, with inverse copies. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_values_clear"
+  },
+  {
+   "address": "0x05B158",
+   "kind": "function",
+   "name": "wake_timer_results_clear",
+   "comment": "Clears the test results, not the settings. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_results_clear"
+  },
+  {
+   "address": "0x05B2E4",
+   "kind": "function",
+   "name": "wake_timer_values_damaged",
+   "comment": "r0 = 1 when any of the 19 values in use does not match its inverse. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_values_damaged"
+  },
+  {
+   "address": "0x05B470",
+   "kind": "function",
+   "name": "wake_timer_saved_damaged",
+   "comment": "r0 = 1 when any of the ten saved results does not match its inverse. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_saved_damaged"
+  },
+  {
+   "address": "0x05B510",
+   "kind": "function",
+   "name": "wake_timer_results_restore",
+   "comment": "Copies the ten saved results back. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_results_restore"
+  },
+  {
+   "address": "0x05B574",
+   "kind": "function",
+   "name": "wake_timer_results_save",
+   "comment": "Copies ten results to their saved places. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_results_save"
+  },
+  {
+   "address": "0x05B7FA",
+   "kind": "function",
+   "name": "wake_timer_run_flag",
+   "comment": "[3680] := 1 on a new request, 0 when a timer test is running. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_run_flag"
+  },
+  {
+   "address": "0x05C788",
+   "kind": "function",
+   "name": "wake_timer_awake_events_a",
+   "comment": "Sends event 5 (stay awake) or 6 (done) for the timer test. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_awake_events_a"
+  },
+  {
+   "address": "0x05C874",
+   "kind": "function",
+   "name": "wake_timer_awake_events_b",
+   "comment": "Second half of 0x05C788: event 6 at the end, event 5 when the wake-up starts a test. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_awake_events_b"
+  },
+  {
+   "address": "0x05C94C",
+   "kind": "function",
+   "name": "wake_timer_results_clear_after_judging",
+   "comment": "Clears 11 results once [AD37] = 1 and the key is on. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_results_clear_after_judging"
+  },
+  {
+   "address": "0x05AB2C",
+   "kind": "function",
+   "name": "awake_release_count",
+   "comment": "[8E9B] += 1 (event 6). (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "awake_release_count"
+  },
+  {
+   "address": "0x05CC72",
+   "kind": "function",
+   "name": "wake_timer_reset_seconds",
+   "comment": "[3674] := 0, [36A0] := 1, and sends the setting to the timer. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_reset_seconds"
+  },
+  {
+   "address": "0x058594",
+   "kind": "function",
+   "name": "cpu_self_test",
+   "comment": "Saves registers, then runs the CPU and FPU self-test 0x0585B0. 0x55555555 = good. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "cpu_self_test"
+  },
+  {
+   "address": "0x0585B0",
+   "kind": "function",
+   "name": "cpu_self_test_body",
+   "comment": "Whole-number, float and FPU status tests; any failure answers 0xAAAAAAAA. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "cpu_self_test_body"
+  },
+  {
+   "address": "0x07EF4A",
+   "kind": "function",
+   "name": "cpu_self_test_judge",
+   "comment": "Once per start: two failed self-tests in a row set [2E28] (P0606). (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "cpu_self_test_judge"
+  },
+  {
+   "address": "0xFFFF3680",
+   "kind": "ram",
+   "name": "wake_timer_run_flag_kept",
+   "comment": "Kept byte with inverse: a timer test was asked for. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "wake_timer_run_flag_kept"
+  },
+  {
+   "address": "0xFFFF8E9B",
+   "kind": "ram",
+   "name": "awake_release_count_b",
+   "comment": "Adds one per event 6. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "awake_release_count_b"
+  },
+  {
+   "address": "0xFFFF2E28",
+   "kind": "ram",
+   "name": "cpu_self_test_failed",
+   "comment": "Kept byte: CPU self-test failed twice in a row; reported as P0606. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "cpu_self_test_failed"
+  },
+  {
+   "address": "0xFFFF2E2A",
+   "kind": "ram",
+   "name": "cpu_self_test_fail_count",
+   "comment": "Kept count of failed self-tests in a row. (item 306)",
+   "trace": "disassembly/analysis/wake_timer_kept_values_trace.txt",
+   "item": 306,
+   "cluster": "wake_timer_kept_values",
+   "decoded_name": "cpu_self_test_fail_count"
   }
  ]
 }

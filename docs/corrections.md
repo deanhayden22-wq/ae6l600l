@@ -10404,3 +10404,17 @@ Trace: `disassembly/analysis/remaining_sensor_checks_trace.txt`. Emulation: `scr
 * **P1449** is judged only after 10 s of steady tank pressure (`0x06F5C2`). There is no air pump test in this row.
 
 Named 12 functions and 5 cells (cluster `remaining_sensor_checks`). Nothing here needs a log. Not established: what writes `[5C4B]`.
+
+---
+
+## 306. `[3674]`..`[36B2]` are the key-off wake timer's settings and results; `0x0585B0` is the CPU self-test — **ANSWERS plan row 111; ADDS to items 281, 289 and 301; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/wake_timer_kept_values_trace.txt`. Emulation: `scripts/trace/emu_wake_timer_kept_values.py` (9 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **The kept values** are the seconds `[3674]` and 28 bytes with inverse copies, all for the timer that wakes the ECU after key-off (P2610). No reader in fuel, timing, boost or throttle was found.
+* **Cleared** all at once by `0x05B21A`, the results alone by `0x05B158`, and 11 of them by `0x05C94C` once the test has been judged.
+* **`0x05C788` / `0x05C874`** only send "stay awake" and "done" events for the timer test.
+* **CPU self-test** (`0x058594`, `0x0585B0`): once per start; two failures in a row set kept byte `[2E28]`, a third way to P0606. A tune cannot influence it.
+* Emulator limit: it does not model the FPU status flags, so one flag was set by hand for this test.
+
+Named 15 functions and 4 cells (cluster `wake_timer_kept_values`). Nothing here needs a log.
