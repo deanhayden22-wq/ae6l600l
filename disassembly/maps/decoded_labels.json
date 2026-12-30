@@ -15759,12 +15759,12 @@
   {
    "address": "0xFFFF2150",
    "kind": "ram",
-   "name": "keyon_sample_rec_a",
-   "comment": "Kept guarded float record: clamped mean of [6228] stored at key-on (01F1F0); 22.0 default.",
-   "trace": "disassembly/analysis/tipin_gate_trace.txt",
-   "item": 125,
-   "cluster": "tipin_gate",
-   "decoded_name": "keyon_sample_rec_a"
+   "name": "throttle_spring_rest",
+   "comment": "f32 kept: plate position held by the spring alone, sampled at key-on; default 22.0. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_spring_rest"
   },
   {
    "address": "0xFFFF2160",
@@ -28952,7 +28952,7 @@
    "address": "0x024DE8",
    "kind": "function",
    "name": "atm_estimate_update",
-   "comment": "[2240] := manifold sensor (engine stopped 10 s), manifold + drop (wide open), +2.5 per 200 m-like units downhill; 570..770; 760 on fault. (item 245)",
+   "comment": "[2240] := manifold sensor (engine stopped 10 s), manifold + drop (wide open), +2.5 per 200 m rolled downhill (speed/225 per 16 ms); 570..770; 760 on fault. (item 245)",
    "trace": "disassembly/analysis/air_pressure_trace.txt",
    "item": 245,
    "cluster": "air_pressure",
@@ -29027,6 +29027,126 @@
    "item": 245,
    "cluster": "air_pressure",
    "decoded_name": "atm_pressure_estimate"
+  },
+  {
+   "address": "0x01E208",
+   "kind": "function",
+   "name": "throttle_stop_learn_pass",
+   "comment": "Learning pass for the closed stop; key-on set if [8CA7] = 1, else key-off set. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_stop_learn_pass"
+  },
+  {
+   "address": "0x01E360",
+   "kind": "function",
+   "name": "throttle_stop_learn_store",
+   "comment": "Stores the measured closed stop: whole at first, then a quarter of the difference; 9.355..20.645; dropped if within 0.887 of the spring rest position. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_stop_learn_store"
+  },
+  {
+   "address": "0x01DF06",
+   "kind": "function",
+   "name": "throttle_zero_idle_trim",
+   "comment": "[2104]: +-0.03 steps (limit 0.5) while idle air sits at its limit. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_zero_idle_trim"
+  },
+  {
+   "address": "0x01E9F0",
+   "kind": "function",
+   "name": "throttle_zero_stuck_trim",
+   "comment": "[2140], [2148]: up to 2.5 when the motor saturates shut before the target. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_zero_stuck_trim"
+  },
+  {
+   "address": "0x05604E",
+   "kind": "function",
+   "name": "throttle_keyoff_phases",
+   "comment": "Every 8 ms: phases [8CA1..8CA6] of the key-off (and first key-on) throttle sequence. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_keyoff_phases"
+  },
+  {
+   "address": "0x0568D8",
+   "kind": "function",
+   "name": "throttle_phase_learn_stop",
+   "comment": "[8CA3]: press the plate shut: after key-off under 300 rpm, within 5 s; at key-on only if never learned. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_phase_learn_stop"
+  },
+  {
+   "address": "0x05668E",
+   "kind": "function",
+   "name": "throttle_steady_on_stop",
+   "comment": "[8CAE] := 1 after 10 steady passes at 95 % motor duty. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_steady_on_stop"
+  },
+  {
+   "address": "0x04B358",
+   "kind": "function",
+   "name": "throttle_event_list",
+   "comment": "Kept list [33AA..33B3] of ten throttle-motor event causes, with readings. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_event_list"
+  },
+  {
+   "address": "0xFFFF212C",
+   "kind": "ram",
+   "name": "throttle_stop_learned",
+   "comment": "Kept byte: 1 = the closed stop has been learned. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_stop_learned"
+  },
+  {
+   "address": "0xFFFF211C",
+   "kind": "ram",
+   "name": "throttle_stop_keyoff",
+   "comment": "f32 kept: closed stop learned at key-off, main sensor. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_stop_keyoff"
+  },
+  {
+   "address": "0xFFFF210C",
+   "kind": "ram",
+   "name": "throttle_stop_keyon",
+   "comment": "f32 kept: closed stop learned at key-on, main sensor. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_stop_keyon"
+  },
+  {
+   "address": "0xFFFF2104",
+   "kind": "ram",
+   "name": "throttle_zero_trim_idle",
+   "comment": "f32 kept: correction of the zero from idle air, +-0.5. (item 246)",
+   "trace": "disassembly/analysis/throttle_zero_trace.txt",
+   "item": 246,
+   "cluster": "throttle_zero",
+   "decoded_name": "throttle_zero_trim_idle"
   }
  ]
 }

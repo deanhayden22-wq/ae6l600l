@@ -9558,3 +9558,20 @@ Named 6 functions and 2 cells (cluster `kept_memory`). Nothing here needs a log.
 * 172 logs: logged atmospheric pressure 13.93 to 14.95 psi, so the sensor works on this car.
 
 Named 7 functions and 2 cells (cluster `air_pressure`). Nothing here needs a log.
+
+---
+
+## 246. The throttle's closed position is learned at every key-off by pressing the plate on its stop — **ANSWERS plan row 51; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/throttle_zero_trace.txt`; `scripts/trace/emu_throttle_zero.py` (7 checks PASS). Same in stock, 20.19c and 20.19e. Settles
+the open reading in `tipin_gate_trace.txt` that `[20F4]` is a learned zero.
+
+* **Key-off:** once under 300 rpm, within 5 s, the motor pushes the plate shut; a steady reading goes into kept `[211C]`. First time whole, later a
+  quarter of the difference. Range 9.355 to 20.645 units (1 unit = 1.25 points of logged throttle). Key-on does it only if nothing was learned.
+* **Check:** a reading within 0.887 of the spring's rest position (`[2150]`, about 22) means the motor did not move the plate; default 10.384.
+* **While driving:** idle air sitting at its limit moves the zero 0.03 at a time, at most 0.5 (`[2104]`).
+* A cleaned or dirty throttle body corrects itself over a few key-offs. Do not cut the battery feed within 10 s of key-off.
+* The sentence in the item 245 label about distance is now exact (metres).
+
+Named 8 functions and 5 cells (cluster `throttle_zero`). **One parked read:** f32 `0xFFFF20F4`, `0xFFFF211C`, `0xFFFF2104`, `0xFFFF2140`,
+byte `0xFFFF627E`.
