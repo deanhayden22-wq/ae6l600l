@@ -49737,6 +49737,256 @@
    "item": 363,
    "cluster": "rear_trim_codes",
    "decoded_name": "rear_trim_code_ready"
+  },
+  {
+   "address": "0x0054E4",
+   "kind": "function",
+   "name": "spare_output_init",
+   "comment": "Start-up of the third pulsed output: off. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "spare_output_init"
+  },
+  {
+   "address": "0x005598",
+   "kind": "function",
+   "name": "spare_output_start",
+   "comment": "Start-up: period from 0x0C0082 (12500 counts, 20 Hz). (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "spare_output_start"
+  },
+  {
+   "address": "0x005650",
+   "kind": "function",
+   "name": "spare_output_reload",
+   "comment": "Loads the period again. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "spare_output_reload"
+  },
+  {
+   "address": "0x005686",
+   "kind": "function",
+   "name": "spare_output_set_duty",
+   "comment": "Duty 0..1 to on-counts of block [4410]. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "spare_output_set_duty"
+  },
+  {
+   "address": "0x005A80",
+   "kind": "function",
+   "name": "wastegate_output_init",
+   "comment": "Start-up: wastegate valve output off. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "wastegate_output_init"
+  },
+  {
+   "address": "0x005B0A",
+   "kind": "function",
+   "name": "wastegate_output_start",
+   "comment": "Start-up: period from 0x0C009E and first compare. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "wastegate_output_start"
+  },
+  {
+   "address": "0x005BF8",
+   "kind": "function",
+   "name": "wastegate_output_reload",
+   "comment": "Loads the period again. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "wastegate_output_reload"
+  },
+  {
+   "address": "0x00637C",
+   "kind": "function",
+   "name": "vapour_output_init",
+   "comment": "Start-up: vapour valve output off. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "vapour_output_init"
+  },
+  {
+   "address": "0x00640A",
+   "kind": "function",
+   "name": "vapour_output_start",
+   "comment": "Start-up: period from 0x0C00A0 (25000 counts, 10 Hz). (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "vapour_output_start"
+  },
+  {
+   "address": "0x0064F8",
+   "kind": "function",
+   "name": "vapour_output_reload",
+   "comment": "Loads the period again. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "vapour_output_reload"
+  },
+  {
+   "address": "0x00652E",
+   "kind": "function",
+   "name": "vapour_output_set_duty",
+   "comment": "Duty 0..1 to on-counts of block [441C]. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "vapour_output_set_duty"
+  },
+  {
+   "address": "0x00ECC2",
+   "kind": "function",
+   "name": "vapour_output_edge",
+   "comment": "The same for the vapour valve. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "vapour_output_edge"
+  },
+  {
+   "address": "0x00EFA4",
+   "kind": "function",
+   "name": "spare_output_edge",
+   "comment": "The same for the third output. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "spare_output_edge"
+  },
+  {
+   "address": "0x00EB42",
+   "kind": "function",
+   "name": "rev_output_edge",
+   "comment": "The same for the rev counter output (item 285). (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "rev_output_edge"
+  },
+  {
+   "address": "0x013830",
+   "kind": "function",
+   "name": "spare_output_set_zero",
+   "comment": "Always asks for duty 0. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "spare_output_set_zero"
+  },
+  {
+   "address": "0x006704",
+   "kind": "function",
+   "name": "memory_chip_port_init",
+   "comment": "Sets up the serial port of the outside memory chip. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "memory_chip_port_init"
+  },
+  {
+   "address": "0x006738",
+   "kind": "function",
+   "name": "memory_chip_port_check",
+   "comment": "Puts the serial port settings back when they changed. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "memory_chip_port_check"
+  },
+  {
+   "address": "0x0067A6",
+   "kind": "function",
+   "name": "memory_chip_read_word",
+   "comment": "Sends two bytes and reads two back. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "memory_chip_read_word"
+  },
+  {
+   "address": "0x0067DC",
+   "kind": "function",
+   "name": "memory_chip_send_2",
+   "comment": "Sends two bytes. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "memory_chip_send_2"
+  },
+  {
+   "address": "0x006856",
+   "kind": "function",
+   "name": "memory_chip_send_4",
+   "comment": "Sends four bytes. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "memory_chip_send_4"
+  },
+  {
+   "address": "0x0068E0",
+   "kind": "function",
+   "name": "memory_chip_select",
+   "comment": "Selects the chip. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "memory_chip_select"
+  },
+  {
+   "address": "0x006984",
+   "kind": "function",
+   "name": "memory_chip_send",
+   "comment": "Sends n bytes, waiting for each. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "memory_chip_send"
+  },
+  {
+   "address": "0x006A48",
+   "kind": "function",
+   "name": "memory_chip_receive_word",
+   "comment": "Reads two bytes, high byte first. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "memory_chip_receive_word"
+  },
+  {
+   "address": "0xFFFF4410",
+   "kind": "ram",
+   "name": "spare_output_block",
+   "comment": "u16: period of the third pulsed output, always at duty 0. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "spare_output_block"
+  },
+  {
+   "address": "0xFFFF441C",
+   "kind": "ram",
+   "name": "vapour_output_block",
+   "comment": "u16: period of the vapour valve output. (item 364)",
+   "trace": "disassembly/analysis/output_duty_drivers_trace.txt",
+   "item": 364,
+   "cluster": "output_duty_drivers",
+   "decoded_name": "vapour_output_block"
   }
  ]
 }

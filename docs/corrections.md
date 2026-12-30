@@ -11194,3 +11194,17 @@ Trace: `disassembly/analysis/rear_trim_codes_trace.txt`. Emulation: `scripts/tra
 * **Inferred:** `[318C]` is the rear sensor's trim. The code numbers mean that, which supports the definition name "AF 3 Correction Limits".
 
 Named 12 functions and 1 cell (cluster `rear_trim_codes`). No lever.
+
+---
+
+## 364. The wastegate duty reaches the valve within 0.01 %; under 1.27 % is fully off, above 98.75 % fully on — **ANSWERS plan row 171; BUILDS ON items 126 and 218; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/output_duty_drivers_trace.txt`. Emulation: `scripts/trace/emu_output_duty_drivers.py` (6 checks, all PASS), three bins.
+
+* **Wastegate:** 25.0 Hz in 20.19c/e, 15.27 Hz in stock. No table step is lost. The code never makes an on or off time under 0.5 ms (126 counts), hence the two ends.
+* **Late interrupts do not matter:** each edge is timed from the last one.
+* **Vapour valve** 10 Hz, same method. **A third output** (20 Hz) is always told 0.
+* `0x006704`..`0x006A48` is the serial port of the outside memory chip.
+* **Inferred, not in the ROM:** the valve's own opening delay takes a bigger share of the period at 25 Hz than at 15 Hz, so a duty table made for one frequency does not carry over to the other.
+
+Named 24 functions and 2 cells (cluster `output_duty_drivers`). No new lever; `0x0C009E` was known.

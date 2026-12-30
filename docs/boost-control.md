@@ -50,6 +50,7 @@ Two periodic scheduler tasks plus a reset:
 
 The wastegate solenoid is driven via PWM at the frequency set by
 `WastegateDutyCycleFreq` (0xC009E): 15.3 Hz stock, 25.0 Hz in 20.19e (16375 / 10000 counts; Hz = 250000/x per `definitions/32BITBASE.xml:93`, count rate confirmed from the timer set-up, item 218).
+The duty reaches the output within 0.01 %; under 1.27 % the valve stays off and above 98.75 % it stays on (item 364).
 
 GBR workspace base for boost: **0xFFFF8B50**.
 

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 14:44",
+ "generated": "2026-12-30 14:46",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 338
+  "disassembly_corpus_files": 339
  },
  "taxonomy": [
   {
@@ -58604,7 +58604,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/rtos_core_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/output_duty_drivers_trace.txt, disassembly/analysis/rtos_core_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58774,7 +58774,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/maps/ram_reference.txt"
+     "detail": "3 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/output_duty_drivers_trace.txt, disassembly/maps/ram_reference.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -58804,7 +58804,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/afl_other_readers_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/output_duty_drivers_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60882,7 +60882,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/cam_angle_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/cam_angle_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -60896,6 +60896,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int16 x3"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/output_duty_drivers_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -60912,7 +60916,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/afl_other_readers_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/output_duty_drivers_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
