@@ -28937,6 +28937,96 @@
    "item": 244,
    "cluster": "kept_memory",
    "decoded_name": "fbkc_active_or_blocked"
+  },
+  {
+   "address": "0x024DC6",
+   "kind": "function",
+   "name": "atm_estimate_run",
+   "comment": "Every 16 ms: backup estimate of atmospheric pressure [2240] from the manifold sensor. (item 245)",
+   "trace": "disassembly/analysis/air_pressure_trace.txt",
+   "item": 245,
+   "cluster": "air_pressure",
+   "decoded_name": "atm_estimate_run"
+  },
+  {
+   "address": "0x024DE8",
+   "kind": "function",
+   "name": "atm_estimate_update",
+   "comment": "[2240] := manifold sensor (engine stopped 10 s), manifold + drop (wide open), +2.5 per 200 m-like units downhill; 570..770; 760 on fault. (item 245)",
+   "trace": "disassembly/analysis/air_pressure_trace.txt",
+   "item": 245,
+   "cluster": "air_pressure",
+   "decoded_name": "atm_estimate_update"
+  },
+  {
+   "address": "0x024EE8",
+   "kind": "function",
+   "name": "atm_estimate_wide_open",
+   "comment": "[68B5] := 1 after 1 s with the plate wide open, 1000..6500 rpm. (item 245)",
+   "trace": "disassembly/analysis/air_pressure_trace.txt",
+   "item": 245,
+   "cluster": "air_pressure",
+   "decoded_name": "atm_estimate_wide_open"
+  },
+  {
+   "address": "0x0250FC",
+   "kind": "function",
+   "name": "atm_estimate_coasting",
+   "comment": "[68B8] := 1 after 3 s of coasting in gear. (item 245)",
+   "trace": "disassembly/analysis/air_pressure_trace.txt",
+   "item": 245,
+   "cluster": "air_pressure",
+   "decoded_name": "atm_estimate_coasting"
+  },
+  {
+   "address": "0x02505C",
+   "kind": "function",
+   "name": "atm_estimate_distance",
+   "comment": "[68B0]: distance since the last good reading. (item 245)",
+   "trace": "disassembly/analysis/air_pressure_trace.txt",
+   "item": 245,
+   "cluster": "air_pressure",
+   "decoded_name": "atm_estimate_distance"
+  },
+  {
+   "address": "0x03E77E",
+   "kind": "function",
+   "name": "atm_estimate_slow_copy",
+   "comment": "[7E68]: slow copy of [2240], read by fault monitors. (item 245)",
+   "trace": "disassembly/analysis/air_pressure_trace.txt",
+   "item": 245,
+   "cluster": "air_pressure",
+   "decoded_name": "atm_estimate_slow_copy"
+  },
+  {
+   "address": "0x027AB8",
+   "kind": "function",
+   "name": "boost_side_valve_output",
+   "comment": "[6A5C] := 1 when manifold pressure is over 50 mmHg above atmospheric; drives one output pin. (item 245)",
+   "trace": "disassembly/analysis/air_pressure_trace.txt",
+   "item": 245,
+   "cluster": "air_pressure",
+   "decoded_name": "boost_side_valve_output"
+  },
+  {
+   "address": "0xFFFF2210",
+   "kind": "ram",
+   "name": "atm_pressure_kept",
+   "comment": "f32 mmHg, kept: atmospheric pressure learned from the secondary-air pressure sensor with the pump off; source of [6898]. (item 245)",
+   "trace": "disassembly/analysis/air_pressure_trace.txt",
+   "item": 245,
+   "cluster": "air_pressure",
+   "decoded_name": "atm_pressure_kept"
+  },
+  {
+   "address": "0xFFFF2240",
+   "kind": "ram",
+   "name": "atm_pressure_estimate",
+   "comment": "f32 mmHg, kept: backup estimate from the manifold sensor; monitors only. (item 245)",
+   "trace": "disassembly/analysis/air_pressure_trace.txt",
+   "item": 245,
+   "cluster": "air_pressure",
+   "decoded_name": "atm_pressure_estimate"
   }
  ]
 }

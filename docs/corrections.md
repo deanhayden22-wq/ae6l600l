@@ -9543,3 +9543,18 @@ Worth a log: byte `0xFFFF3244` and f32 `0xFFFF323C` beside FLKC and IAM. Named 1
 * **`[8233]`** = 1 while FBKC is acting or blocked; IAM learning waits for 0.
 
 Named 6 functions and 2 cells (cluster `kept_memory`). Nothing here needs a log.
+
+---
+
+## 245. Atmospheric pressure `[6898]` comes from the secondary-air pump's pressure sensor; without that sensor the ECU assumes 760 mmHg — **ANSWERS plan row 50; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/air_pressure_trace.txt`; `scripts/trace/emu_air_pressure.py` (7 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `[6898]` = kept `[2210]`, learned by `0x022292` from `[4108]` while the air pump is off: 90 % of a step in 18 s, limits 400..800 mmHg. This is the
+  value item 239 listed as an "offset" of that sensor.
+* **Sensor fault (`[9721]`):** 760 mmHg at once, for boost, throttle and idle air alike. Do not remove that sensor with an air-pump delete.
+* `[2240]`, a second estimate from the manifold sensor, is read only by fault monitors as far as found.
+* Output `[6A5C]` is on above about 1 psi of boost; which valve it drives is not known.
+* 172 logs: logged atmospheric pressure 13.93 to 14.95 psi, so the sensor works on this car.
+
+Named 7 functions and 2 cells (cluster `air_pressure`). Nothing here needs a log.
