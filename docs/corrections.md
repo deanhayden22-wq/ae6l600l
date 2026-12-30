@@ -9943,3 +9943,16 @@ Named 9 functions and 2 cells (cluster `pedal_and_brake_checks`). Only if cruise
 * **So no code means "not very slow", not "fresh".** Nothing here changes fuel.
 
 Named 17 functions and 2 cells (cluster `front_sensor_sharpness`). Optional parked read after a drive: f32 `0xFFFF9398`, `0xFFFF93A0`.
+
+---
+
+## 274. One cell (`0x0C51B0`, 40 km/h) would keep the ±3 % fuel swing from starting; there is no need to — **ANSWERS plan row 79; adds to item 254; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/fuel_swing_control_trace.txt`; `scripts/trace/emu_fuel_swing_control.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* Start settings: speed `0x0C51B0` = 40 km/h, rpm `0x0C51B8`/`BC` = 1000/4000, air flow `0x0C51C0`/`C4` = 10/40 g/s, coolant `0x0C51AC` = 70 °C. None is in the
+  definition file. Raising the speed, rpm, air-flow or coolant floor out of reach each stops the test (emulated on a copy in memory).
+* **No reason to do it:** the swing keeps its average, learning is paused, and a blocked test would likely leave a readiness check open (inferred).
+* `0x069D38` shifts the swing's centre when average lambda is more than 0.025 off target. `[94C8]`, `[94CC]` are copies of air flow and rpm.
+
+Named 8 functions and 3 cells (cluster `fuel_swing_control`). Nothing here needs a log.

@@ -31097,6 +31097,116 @@
    "item": 273,
    "cluster": "front_sensor_sharpness",
    "decoded_name": "o2mon_movement"
+  },
+  {
+   "address": "0x06819E",
+   "kind": "function",
+   "name": "o2mon_average_extremes",
+   "comment": "Side and extremes of the 15-call lambda average [9360]; their distance to [937C]. (item 274)",
+   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
+   "item": 274,
+   "cluster": "fuel_swing_control",
+   "decoded_name": "o2mon_average_extremes"
+  },
+  {
+   "address": "0x068304",
+   "kind": "function",
+   "name": "o2mon_drive_data_conditions",
+   "comment": "Conditions (rpm, air flow, small load change, no cut) for collecting driving data; outline. (item 274)",
+   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
+   "item": 274,
+   "cluster": "fuel_swing_control",
+   "decoded_name": "o2mon_drive_data_conditions"
+  },
+  {
+   "address": "0x0699AC",
+   "kind": "function",
+   "name": "o2test_afc_step_hold",
+   "comment": "Hold timer [9486] after an AFC step; both hold times are 0, no effect. (item 274)",
+   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
+   "item": 274,
+   "cluster": "fuel_swing_control",
+   "decoded_name": "o2test_afc_step_hold"
+  },
+  {
+   "address": "0x069B9C",
+   "kind": "function",
+   "name": "o2test_half_swing_extremes",
+   "comment": "Highest and lowest lambda of each half swing. (item 274)",
+   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
+   "item": 274,
+   "cluster": "fuel_swing_control",
+   "decoded_name": "o2test_half_swing_extremes"
+  },
+  {
+   "address": "0x069C80",
+   "kind": "function",
+   "name": "o2test_middle_and_turn_mark",
+   "comment": "Middle of the half swing [9414]; turn marks [940C], [9410] = 25 % of its height. (item 274)",
+   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
+   "item": 274,
+   "cluster": "fuel_swing_control",
+   "decoded_name": "o2test_middle_and_turn_mark"
+  },
+  {
+   "address": "0x069D38",
+   "kind": "function",
+   "name": "o2test_centre_correction",
+   "comment": "Moves the swing centre [9418] by the full error when average lambda is over 0.025 off target. (item 274)",
+   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
+   "item": 274,
+   "cluster": "fuel_swing_control",
+   "decoded_name": "o2test_centre_correction"
+  },
+  {
+   "address": "0x069EDE",
+   "kind": "function",
+   "name": "o2test_mean_flow_rpm_a",
+   "comment": "Mean air flow and rpm of a half swing until the sensor turns; one direction. (item 274)",
+   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
+   "item": 274,
+   "cluster": "fuel_swing_control",
+   "decoded_name": "o2test_mean_flow_rpm_a"
+  },
+  {
+   "address": "0x06A0B0",
+   "kind": "function",
+   "name": "o2test_mean_flow_rpm_b",
+   "comment": "The same for the other direction. (item 274)",
+   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
+   "item": 274,
+   "cluster": "fuel_swing_control",
+   "decoded_name": "o2test_mean_flow_rpm_b"
+  },
+  {
+   "address": "0xFFFF9418",
+   "kind": "ram",
+   "name": "o2test_swing_centre_shift",
+   "comment": "f32: shift added to the centre of the fuel swing. (item 274)",
+   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
+   "item": 274,
+   "cluster": "fuel_swing_control",
+   "decoded_name": "o2test_swing_centre_shift"
+  },
+  {
+   "address": "0xFFFF94C8",
+   "kind": "ram",
+   "name": "o2test_airflow_copy",
+   "comment": "f32: copy of air flow [63C4]. (item 274)",
+   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
+   "item": 274,
+   "cluster": "fuel_swing_control",
+   "decoded_name": "o2test_airflow_copy"
+  },
+  {
+   "address": "0xFFFF94CC",
+   "kind": "ram",
+   "name": "o2test_rpm_copy",
+   "comment": "f32: copy of rpm [6624]. (item 274)",
+   "trace": "disassembly/analysis/fuel_swing_control_trace.txt",
+   "item": 274,
+   "cluster": "fuel_swing_control",
+   "decoded_name": "o2test_rpm_copy"
   }
  ]
 }
