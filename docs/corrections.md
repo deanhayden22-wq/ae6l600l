@@ -10854,3 +10854,18 @@ Trace: `disassembly/analysis/kept_positions_trace.txt`. Emulation: `scripts/trac
 * **Only the car can tell:** how far the rest position really moves. Parked read of f32 `0xFFFF2150`, `0xFFFF2158`, `0xFFFF625C`.
 
 Named 28 functions and 11 cells (cluster `kept_positions`). No lever.
+
+---
+
+## 339. Fuel use sent to the other units is worked out with its own injector size, 541.5 cc/min at `0x0C14D0`; the injector swap list did not have it — **ANSWERS plan row 145; EXTENDS item 146; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/dash_messages_trace.txt`. Emulation: `scripts/trace/emu_dash_messages.py` (7 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Fuel use (frame 0x600):** injector open time × f32 `0x0C14D0` (9.025 cc/s) × 2 per turn. It does not follow "Injector Flow Scaling". Left alone with 1000 cc/min injectors it reads about 0.55 of the real use. Only the reported number is wrong; fuelling does not read it. That the dash uses it for fuel economy is inferred.
+* **Engine speed:** sent as is, to 1 rpm.
+* **Coolant:** `[6350]` in whole degrees, 255 on a sensor fault. After the engine has been at 70 °C, it reads 70 whenever the sensor reads lower (item 201).
+* **Switched off:** a complete shift-up hint (gear limit `0x0C1495` = 0; nothing sends it).
+* **Stored codes:** up to four go round in frame 0x411.
+* `docs/injector-rescale.md` §6 has the new constant.
+
+Named 31 functions and 6 cells (cluster `dash_messages`). **Lever for the swap:** f32 `0x0C14D0`.

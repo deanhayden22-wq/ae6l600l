@@ -43497,6 +43497,376 @@
    "item": 338,
    "cluster": "kept_positions",
    "decoded_name": "keyoff_rest_outside"
+  },
+  {
+   "address": "0x0153D0",
+   "kind": "function",
+   "name": "msg_stored_codes",
+   "comment": "Puts up to four stored fault codes in [5D20] in turn (sent in 0x411). (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_stored_codes"
+  },
+  {
+   "address": "0x015820",
+   "kind": "function",
+   "name": "shift_hint_rpm",
+   "comment": "Engine speed for a shift-up hint: 1500..3000 by load, minus a drop.  Its result is never used. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "shift_hint_rpm"
+  },
+  {
+   "address": "0x015924",
+   "kind": "function",
+   "name": "shift_hint_state",
+   "comment": "State [5DD1] of the shift-up hint.  Gear limit 0x0C1495 = 0, so it stays 0. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "shift_hint_state"
+  },
+  {
+   "address": "0x0158EC",
+   "kind": "function",
+   "name": "shift_hint_done",
+   "comment": "[5DD0] := 1 when the gear went up after the hint. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "shift_hint_done"
+  },
+  {
+   "address": "0x0156F6",
+   "kind": "function",
+   "name": "shift_hint_time",
+   "comment": "Passes the hint has been on. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "shift_hint_time"
+  },
+  {
+   "address": "0x015736",
+   "kind": "function",
+   "name": "shift_hint_steady_time",
+   "comment": "Passes in one gear with pedal down and brake off. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "shift_hint_steady_time"
+  },
+  {
+   "address": "0x015DB6",
+   "kind": "function",
+   "name": "sidrive_reset_count",
+   "comment": "Counts passes at full pedal with speed falling; needs pedal >= 120, so never counts. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "sidrive_reset_count"
+  },
+  {
+   "address": "0x015EAC",
+   "kind": "function",
+   "name": "speed_change_step",
+   "comment": "[5DE4] lagged speed, [5DE8] its change. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "speed_change_step"
+  },
+  {
+   "address": "0x015D58",
+   "kind": "function",
+   "name": "sidrive_reset_flag",
+   "comment": "[5DEF] := 1 after 20 of those passes; never here. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "sidrive_reset_flag"
+  },
+  {
+   "address": "0x014D20",
+   "kind": "function",
+   "name": "msg_heater_request_5DBC",
+   "comment": "[5DBC] := 1 once when [B018], [B01A], [B01C] ask for it.  Meaning not known. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_heater_request_5DBC"
+  },
+  {
+   "address": "0x014F8E",
+   "kind": "function",
+   "name": "msg_cold_start_5D79",
+   "comment": "[5D78], [5D79]: cold-start flag for automatics; 0 with a manual box. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_cold_start_5D79"
+  },
+  {
+   "address": "0x0150D0",
+   "kind": "function",
+   "name": "msg_very_cold_5D7A",
+   "comment": "[5D7A]: coolant below -40 C and automatic only; always 0 here. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_very_cold_5D7A"
+  },
+  {
+   "address": "0x015672",
+   "kind": "function",
+   "name": "msg_overrun_5DD9",
+   "comment": "[5DD9]: engine speed above the fuel-cut resume range (sent in 0x411). (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_overrun_5DD9"
+  },
+  {
+   "address": "0x014E74",
+   "kind": "function",
+   "name": "msg_pedal_percent",
+   "comment": "[5DAC] := pedal, at most 100. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_pedal_percent"
+  },
+  {
+   "address": "0x014E8A",
+   "kind": "function",
+   "name": "msg_warm_5DD7",
+   "comment": "[5DD7] := 1; always with a manual box. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_warm_5DD7"
+  },
+  {
+   "address": "0x01539C",
+   "kind": "function",
+   "name": "msg_plate_percent",
+   "comment": "[5D68] := plate opening above idle in %. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_plate_percent"
+  },
+  {
+   "address": "0x0155A0",
+   "kind": "function",
+   "name": "msg_throttle_fault",
+   "comment": "[5D7B] := 1 with a throttle sensor fault. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_throttle_fault"
+  },
+  {
+   "address": "0x0155D4",
+   "kind": "function",
+   "name": "msg_gear",
+   "comment": "[5D76] := gear estimate, manual box only. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_gear"
+  },
+  {
+   "address": "0x0156CE",
+   "kind": "function",
+   "name": "msg_5DDC_zero",
+   "comment": "[5DDC] := 0. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_5DDC_zero"
+  },
+  {
+   "address": "0x0159E8",
+   "kind": "function",
+   "name": "msg_5DD6_zero",
+   "comment": "[5DD6] := 0. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_5DD6_zero"
+  },
+  {
+   "address": "0x015C04",
+   "kind": "function",
+   "name": "msg_5DBA_zero",
+   "comment": "[5DBA] := 0. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_5DBA_zero"
+  },
+  {
+   "address": "0x015EDC",
+   "kind": "function",
+   "name": "msg_5DE3_zero",
+   "comment": "[5DE3] := 0. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_5DE3_zero"
+  },
+  {
+   "address": "0x015C3A",
+   "kind": "function",
+   "name": "msg_two_bits_5D7E",
+   "comment": "Number [5DB6] as two bits. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_two_bits_5D7E"
+  },
+  {
+   "address": "0x015C6E",
+   "kind": "function",
+   "name": "msg_two_bits_5D80",
+   "comment": "Number [5DB7] as two bits. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_two_bits_5D80"
+  },
+  {
+   "address": "0x015D30",
+   "kind": "function",
+   "name": "msg_warm_coasting_5D82",
+   "comment": "Coolant >= 56 C with the pedal up; no reader found. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_warm_coasting_5D82"
+  },
+  {
+   "address": "0x015F00",
+   "kind": "function",
+   "name": "msg_torque_share",
+   "comment": "[5D60] := torque divided by (100 - [5E64]) %. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_torque_share"
+  },
+  {
+   "address": "0x015FD8",
+   "kind": "function",
+   "name": "scan_flag_count_a",
+   "comment": "Counts rising edges of [AF3B] in kept [20BC]. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "scan_flag_count_a"
+  },
+  {
+   "address": "0x016022",
+   "kind": "function",
+   "name": "scan_flag_count_b",
+   "comment": "Counts rising edges of [AF3C] in kept [20BE]. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "scan_flag_count_b"
+  },
+  {
+   "address": "0x016078",
+   "kind": "function",
+   "name": "msg_8584_percent",
+   "comment": "[5D77] := [8584] as a byte. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_8584_percent"
+  },
+  {
+   "address": "0x01609C",
+   "kind": "function",
+   "name": "msg_mode_5DBE",
+   "comment": "[5DBE] := 0..4 from [AD4B]. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_mode_5DBE"
+  },
+  {
+   "address": "0x014484",
+   "kind": "function",
+   "name": "msg_128ms_group",
+   "comment": "Every 128 ms: stored codes, speed change, SI-DRIVE count. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_128ms_group"
+  },
+  {
+   "address": "0xFFFF5D1C",
+   "kind": "ram",
+   "name": "msg_fuel_use",
+   "comment": "f32 cc/s: fuel use sent in frame 0x600. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_fuel_use"
+  },
+  {
+   "address": "0xFFFF5D20",
+   "kind": "ram",
+   "name": "msg_stored_code",
+   "comment": "u16: slot number in the top two bits, fault code below. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_stored_code"
+  },
+  {
+   "address": "0xFFFF5D25",
+   "kind": "ram",
+   "name": "msg_coolant",
+   "comment": "u8: coolant + 40; 255 = sensor fault. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "msg_coolant"
+  },
+  {
+   "address": "0xFFFF5DD0",
+   "kind": "ram",
+   "name": "shift_hint_gear_changed",
+   "comment": "u8: 0 here always. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "shift_hint_gear_changed"
+  },
+  {
+   "address": "0xFFFF5DD1",
+   "kind": "ram",
+   "name": "shift_hint_state_byte",
+   "comment": "u8: 0 here always. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "shift_hint_state_byte"
+  },
+  {
+   "address": "0xFFFF5DE8",
+   "kind": "ram",
+   "name": "speed_change",
+   "comment": "f32: change of the lagged speed per pass. (item 339)",
+   "trace": "disassembly/analysis/dash_messages_trace.txt",
+   "item": 339,
+   "cluster": "dash_messages",
+   "decoded_name": "speed_change"
   }
  ]
 }

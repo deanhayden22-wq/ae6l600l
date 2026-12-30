@@ -325,6 +325,12 @@ search and has nothing to do with fuel.
   at 100 % at any flow, so full load is not affected; `new_cc / 60` cc/s would
   keep the steps where they are now (arithmetic, not tried on the car).
   Whether 66.7 % is short below 7.6 psi, the ROM cannot say.
+- **Fuel use sent to the dash** @ `0x0C14D0` = **9.025 cc/s (541.5 cc/min)**, f32,
+  no definition (corrections item 339). The ECU sends injector time × rpm × this
+  number to the other units. Left alone with 1000 cc/min injectors the reported
+  fuel use is about 0.55 of the real one; divide it by k to keep it right
+  (arithmetic, not tried on the car). Fuelling does not read it. That the dash
+  uses it for fuel economy is inferred.
 - **Per-injector trim data** — see the open question in §3.
 - **Nothing in the MAF, AFR, boost or timing layers changes.** If the rescale is
   right, logged AFR before and after should be indistinguishable. That is the
