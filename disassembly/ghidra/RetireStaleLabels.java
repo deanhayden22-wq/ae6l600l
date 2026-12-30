@@ -302,6 +302,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00029A18L, "diag_check_P0222");
         n += drop(0x00029A30L, "diag_check_P0223");
         n += drop(0x00029A40L, "diag_check_P0230");
+        n += drop(0x0002B1DCL, "call_02ACD4_then_02B0D0");
         n += drop(0x0002B220L, "diag_ws_check_A179");
         n += drop(0x0002E7D8L, "check_fuel_7234");
         n += drop(0x0002E7E2L, "check_fuel_7235");
@@ -548,6 +549,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF6118L, "gbr_adc_6118");
         n += drop(0xFFFF612CL, "gbr_adc_612C");
         n += drop(0xFFFF61ACL, "adc_processed_alt");
+        n += drop(0xFFFF61FCL, "adc_processed_extra");
         n += drop(0xFFFF6228L, "maf_voltage");
         n += drop(0xFFFF62AAL, "gbr_adc_62AA");
         n += drop(0xFFFF62D4L, "plate_minus_rec_20F4");
@@ -595,6 +597,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF6A29L, "gbr_adc_6A29");
         n += drop(0xFFFF6A29L, "state_bits_6A29");
         n += drop(0xFFFF6A84L, "gbr_adc_6A84");
+        n += drop(0xFFFF6B30L, "gbr_adc_6B30");
         n += drop(0xFFFF6C48L, "diag_status_code_6C48");
         n += drop(0xFFFF726CL, "transient_state_flag");
         n += drop(0xFFFF726EL, "transient_knock_inhibit");
@@ -787,7 +790,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFAE09L, "diag_enable_B");
         n += drop(0xFFFFAE09L, "diag_monitor_enable_flags");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 723 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 726 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

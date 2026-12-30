@@ -5611,12 +5611,12 @@
   {
    "address": "0x02B1DC",
    "kind": "function",
-   "name": "call_02ACD4_then_02B0D0",
-   "comment": "Shape class 4: call A, then tail-branch to B Member parameters: A=0x02ACD4 B=0x02B0D0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "call_02ACD4_then_02B0D0"
+   "name": "catalyst_heat_task",
+   "comment": "Calls 0x02ACD4 then 0x02B0D0. (item 249)",
+   "trace": "disassembly/analysis/catalyst_heat_estimate_trace.txt",
+   "item": 249,
+   "cluster": "catalyst_heat_estimate",
+   "decoded_name": "catalyst_heat_task"
   },
   {
    "address": "0x02B220",
@@ -29287,6 +29287,56 @@
    "item": 248,
    "cluster": "logged_afr_1470",
    "decoded_name": "front_o2_hot"
+  },
+  {
+   "address": "0x02ACD4",
+   "kind": "function",
+   "name": "catalyst_heat_estimate",
+   "comment": "Every 512 ms: [6B30] := slow estimate from manifold pressure [61FC], 30..800. Catalyst temperature is inferred. (item 249)",
+   "trace": "disassembly/analysis/catalyst_heat_estimate_trace.txt",
+   "item": 249,
+   "cluster": "catalyst_heat_estimate",
+   "decoded_name": "catalyst_heat_estimate"
+  },
+  {
+   "address": "0x02B0D0",
+   "kind": "function",
+   "name": "catalyst_hot_steady_flag",
+   "comment": "[6B62] := 1 when [6B30] was over 450 a while, no fuel cut for ~29 s, pedal not released over 120 s. (item 249)",
+   "trace": "disassembly/analysis/catalyst_heat_estimate_trace.txt",
+   "item": 249,
+   "cluster": "catalyst_heat_estimate",
+   "decoded_name": "catalyst_hot_steady_flag"
+  },
+  {
+   "address": "0x01CF80",
+   "kind": "function",
+   "name": "manifold_pressure_average",
+   "comment": "[61FC] := mean of the last crank samples of [42FC]; [620C] := raw or mean with the last value. (item 249)",
+   "trace": "disassembly/analysis/catalyst_heat_estimate_trace.txt",
+   "item": 249,
+   "cluster": "catalyst_heat_estimate",
+   "decoded_name": "manifold_pressure_average"
+  },
+  {
+   "address": "0xFFFF6B30",
+   "kind": "ram",
+   "name": "catalyst_heat_est",
+   "comment": "f32: slow heat estimate from manifold pressure, 30..800; read by monitors only. (item 249)",
+   "trace": "disassembly/analysis/catalyst_heat_estimate_trace.txt",
+   "item": 249,
+   "cluster": "catalyst_heat_estimate",
+   "decoded_name": "catalyst_heat_est"
+  },
+  {
+   "address": "0xFFFF61FC",
+   "kind": "ram",
+   "name": "manifold_pressure_mean",
+   "comment": "f32 mmHg: manifold pressure, mean of crank samples. (item 249)",
+   "trace": "disassembly/analysis/catalyst_heat_estimate_trace.txt",
+   "item": 249,
+   "cluster": "catalyst_heat_estimate",
+   "decoded_name": "manifold_pressure_mean"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 03:07",
+ "generated": "2026-12-30 03:11",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 223
+  "disassembly_corpus_files": 224
  },
  "taxonomy": [
   {
@@ -9128,7 +9128,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "57 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
+     "detail": "58 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9154,7 +9154,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "111 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "112 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -30610,7 +30610,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fn_077FA0_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/timing_monitor_group_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/catalyst_heat_estimate_trace.txt, disassembly/analysis/fn_077FA0_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31254,7 +31254,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "36 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
+     "detail": "37 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32464,7 +32464,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "51 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
+     "detail": "52 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/base_timing_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -59968,7 +59968,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/front_afr_path_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/catalyst_heat_estimate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -66116,6 +66116,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/catalyst_heat_estimate_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -68989,7 +68993,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "29 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
+     "detail": "30 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -69473,7 +69477,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/cam_correlation_monitor_trace.txt, disassembly/analysis/injector_path_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/cam_correlation_monitor_trace.txt, disassembly/analysis/catalyst_heat_estimate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -71176,7 +71180,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/maps/gbr_registry.txt"
+     "detail": "2 file(s): disassembly/analysis/catalyst_heat_estimate_trace.txt, disassembly/maps/gbr_registry.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -71193,7 +71197,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/misfire_signal_writer_trace.txt, disassembly/maps/gbr_registry.txt"
+     "detail": "3 file(s): disassembly/analysis/catalyst_heat_estimate_trace.txt, disassembly/analysis/misfire_signal_writer_trace.txt, disassembly/maps/gbr_registry.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -71210,7 +71214,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/misfire_signal_writer_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/catalyst_heat_estimate_trace.txt, disassembly/analysis/misfire_signal_writer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"

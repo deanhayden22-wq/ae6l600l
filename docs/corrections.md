@@ -9606,3 +9606,18 @@ the open point of item 239.
 * `[40C8]` is the front sensor's resistance in ohms: hot at 35 or less, cold above 40. This names the axis of the tables in items 111 and 112.
 
 Named 3 functions and 3 cells (cluster `logged_afr_1470`). Nothing here needs a log. The heater control `0x012B16` was not read.
+
+---
+
+## 249. `[6B20]`..`[6BB4]` is a slow catalyst heat estimate from manifold pressure, read only by monitors — **ANSWERS plan row 54; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/catalyst_heat_estimate_trace.txt`; `scripts/trace/emu_catalyst_heat_estimate.py` (5 checks PASS). Same in stock, 20.19c and
+20.19e. The row's own title ("engine speed and firing statistics") was wrong.
+
+* `0x02ACD4` turns manifold pressure `[61FC]` into `[6B30]`: 30 with the engine stopped, 480 at 400 mmHg, 764 at 760, 800 under boost. It rises in
+  tens of seconds and falls over minutes. That it is the catalyst temperature in °C is **inferred**.
+* `[6B62]` = hot for a while, no recent fuel cut, pedal not released for over two minutes.
+* Readers found: four monitor functions, one of them the enable of P0420, which is off in the tune. No fuel, spark, boost or throttle code.
+* **So it is not an exhaust-temperature protection.** `[61FC]` is manifold pressure (mean of crank samples), not a spare A/D input.
+
+Named 4 functions and 2 cells (cluster `catalyst_heat_estimate`). Nothing here needs a log.
