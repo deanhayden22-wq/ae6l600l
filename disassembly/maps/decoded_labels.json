@@ -38557,6 +38557,216 @@
    "item": 319,
    "cluster": "last_leftovers_047000",
    "decoded_name": "throttle_proven_pair"
+  },
+  {
+   "address": "0x006FF0",
+   "kind": "function",
+   "name": "cam_ignore_flag_set",
+   "comment": "[4170] := r4 (1 = do not use the cam signals). (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "cam_ignore_flag_set"
+  },
+  {
+   "address": "0x0076C2",
+   "kind": "function",
+   "name": "cam_seen_clear",
+   "comment": "[4194], [4195], [4196] := 0: no cam pulse seen. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "cam_seen_clear"
+  },
+  {
+   "address": "0x0076D2",
+   "kind": "function",
+   "name": "cam_seen_timeout",
+   "comment": "Before the position is known: forgets cam pulses after 5 crank teeth. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "cam_seen_timeout"
+  },
+  {
+   "address": "0x007704",
+   "kind": "function",
+   "name": "cam_pulse_seen",
+   "comment": "[4194 + r4] := 1, [4196] := 5 teeth. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "cam_pulse_seen"
+  },
+  {
+   "address": "0x007886",
+   "kind": "function",
+   "name": "turn_from_cams",
+   "comment": "Chooses step 0/12 or 6/18 as the next step [4198] from the cams, or from the last turn when they say nothing. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "turn_from_cams"
+  },
+  {
+   "address": "0x007950",
+   "kind": "function",
+   "name": "cam_count_to_turn",
+   "comment": "Slot 0: two cams = turn 0, one = turn 1. Slot 18: one = turn 0, two = turn 1. None = 255. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "cam_count_to_turn"
+  },
+  {
+   "address": "0x0071CC",
+   "kind": "function",
+   "name": "crank_timer_setup",
+   "comment": "Start values of the crank and cam timer channel. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "crank_timer_setup"
+  },
+  {
+   "address": "0x007086",
+   "kind": "function",
+   "name": "crank_timer_check",
+   "comment": "Repeats the timer set-up in the background. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "crank_timer_check"
+  },
+  {
+   "address": "0x007A6E",
+   "kind": "function",
+   "name": "cam_pulse_timeout_clear",
+   "comment": "[419A] := 0; the rest is off (limit 0 at 0x0C00A8). (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "cam_pulse_timeout_clear"
+  },
+  {
+   "address": "0x007A98",
+   "kind": "function",
+   "name": "tooth_speed_clear",
+   "comment": "Clears tooth period and speed cells. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "tooth_speed_clear"
+  },
+  {
+   "address": "0x007AB8",
+   "kind": "function",
+   "name": "position_found_note",
+   "comment": "Stores how far the crank turned before the position was found. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "position_found_note"
+  },
+  {
+   "address": "0x007BB2",
+   "kind": "function",
+   "name": "tooth_ratio_start",
+   "comment": "Start values of the tooth-ratio extremes. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "tooth_ratio_start"
+  },
+  {
+   "address": "0x007C24",
+   "kind": "function",
+   "name": "tooth_ratio_extremes",
+   "comment": "Records largest and smallest tooth ratios; never runs (option byte 0x0C00AA is 0, needs 90). (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "tooth_ratio_extremes"
+  },
+  {
+   "address": "0x022F56",
+   "kind": "function",
+   "name": "cam_fault_to_decoder",
+   "comment": "[65F8] and [4170] := 1 while the cam-sensor fault is stored. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "cam_fault_to_decoder"
+  },
+  {
+   "address": "0xFFFF4170",
+   "kind": "ram",
+   "name": "cam_ignore_flag",
+   "comment": "1 = cam fault stored: turn is not read from the cams. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "cam_ignore_flag"
+  },
+  {
+   "address": "0xFFFF4194",
+   "kind": "ram",
+   "name": "cam0_pulse_seen",
+   "comment": "Cam signal 0 pulsed since the last clear. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "cam0_pulse_seen"
+  },
+  {
+   "address": "0xFFFF4195",
+   "kind": "ram",
+   "name": "cam1_pulse_seen",
+   "comment": "Cam signal 1 pulsed since the last clear. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "cam1_pulse_seen"
+  },
+  {
+   "address": "0xFFFF4196",
+   "kind": "ram",
+   "name": "cam_seen_teeth_left",
+   "comment": "Crank teeth until the pulses are forgotten. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "cam_seen_teeth_left"
+  },
+  {
+   "address": "0xFFFF4197",
+   "kind": "ram",
+   "name": "engine_turn",
+   "comment": "0 / 1: which turn of the cycle. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "engine_turn"
+  },
+  {
+   "address": "0xFFFF4199",
+   "kind": "ram",
+   "name": "turn_known_from_cams",
+   "comment": "1 = the last check got an answer from the cams. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "turn_known_from_cams"
+  },
+  {
+   "address": "0xFFFF4188",
+   "kind": "ram",
+   "name": "degrees_since_search",
+   "comment": "Crank degrees turned since the search began. (item 320)",
+   "trace": "disassembly/analysis/cam_signal_input_trace.txt",
+   "item": 320,
+   "cluster": "cam_signal_input",
+   "decoded_name": "degrees_since_search"
   }
  ]
 }

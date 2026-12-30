@@ -10376,7 +10376,7 @@ Trace: `disassembly/analysis/crank_decoder_cold_trace.txt`. Emulation: `scripts/
 * **Slowest cranking:** the search needs more than about 30 rpm as the gap passes (167 ms limit); below that the position is not found.
 * No tuning lever. Above -10 °C the flag is always 0.
 
-Named 4 functions and 6 cells (cluster `crank_decoder_cold`). Nothing here needs a log. The wheel pattern is inferred from the slot table; the cam-signal part of the chain was not followed.
+Named 4 functions and 6 cells (cluster `crank_decoder_cold`). Nothing here needs a log. The wheel pattern is inferred from the slot table; the cam-signal part is item 320.
 
 ---
 
@@ -10592,3 +10592,16 @@ Trace: `disassembly/analysis/last_leftovers_047000_trace.txt`. Emulation: `scrip
 * **`[3474]`** = 1 after four throttle self-tests have passed.
 
 Named 33 functions and 5 cells (cluster `last_leftovers_047000`). No lever, no log needed. Left: the fuel-pump control `0x04B970`..`0x04BD92`, added to the plan as row 129.
+
+---
+
+## 320. The cam signals pick the engine turn by counting; one lost or extra pulse puts the position a full turn out for half a turn — **ANSWERS plan row 125; closes the open point of item 303; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/cam_signal_input_trace.txt`. Emulation: `scripts/trace/emu_cam_signal_input.py` (10 checks on a modelled wheel, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **Rule (`0x007950`):** twice per crank turn the ECU counts how many of the two cam signals pulsed. Slot 0: both = first turn, one = second. Slot 18: the other way round. None = keep going.
+* **Start:** position known after 70 to 240 degrees of cranking in the model. Without cam pulses it is never found until the cam-sensor fault is stored; then the turn is guessed and the coils fire in pairs.
+* **Running with a bad pulse:** the count is believed at once. One lost pulse of a pair, or one extra from the other cam, puts the 24-step counter 12 steps out for 180 crank degrees; it then corrects itself. Losing all pulses does nothing.
+* `0x007C24` (tooth ratios) never runs: option byte `0x0C00AA` is 0, it needs 90.
+
+Named 15 functions and 7 cells (cluster `cam_signal_input`). No lever, no log needed for the tune. The pulse pattern is inferred from the code; where the real pulses lie is not known from the ROM.
