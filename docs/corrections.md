@@ -11642,3 +11642,15 @@ Trace: `disassembly/analysis/key_on_checks_trace.txt`. Emulation: `scripts/trace
 * **P0230** needs 2.5 s with the pump on, from 3 minutes after the start. **P0113 / P0112:** 0.58 s at 4.71 V or more / under 0.39 V.
 
 Named 64 functions (cluster `key_on_checks`). No lever. Nothing here needs a log. Inferred: that the pin read for P0230 is the pump relay line.
+
+---
+
+## 397. "Clear codes" leaves only the code mode and the last key-off snapshot; an unused live-tuning tool sits at `0x0BF6E4` — **ANSWERS plan row 207; ADDS to items 140 and 389; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/code_memory_leftovers_trace.txt`. Emulation: `scripts/trace/emu_code_memory_leftovers.py` (6 checks, all PASS). Same in stock, 20.19c and 20.19e.
+
+* **"Clear codes"** writes the same 1348 bytes as lost memory, except the code mode `[36F4]`, the last key-off snapshot and a save marker. Readiness starts again.
+* **Conditions stored with a misfire, rear lambda or P219A code** are forgotten after 80 good drives under other conditions, or when the code has healed.
+* **`0x0BF6E4`** is a small command routine (TRNS, ESTR, EEND) that lays 16 KB pages over ROM tables, as a development tool does (inferred). Nothing calls it, and it needs memory at `0xFFFB0000` that is not known on this chip. Not a way to tune live.
+
+Named 22 functions and 1 cell (cluster `code_memory_leftovers`). No lever. Nothing here needs a log.

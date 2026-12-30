@@ -52691,12 +52691,12 @@
   {
    "address": "0xFFFFBFC0",
    "kind": "ram",
-   "name": "boot_loader_store_address",
-   "comment": "u32: running store address. (item 378)",
-   "trace": "disassembly/analysis/boot_loader_commands_trace.txt",
-   "item": 378,
-   "cluster": "boot_loader_commands",
-   "decoded_name": "boot_loader_store_address"
+   "name": "overlay_tool_command",
+   "comment": "Command word of the unused tool at 0x0BF6E4; the boot code uses the same cell for its own purpose (item 397). (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "overlay_tool_command"
   },
   {
    "address": "0xFFFFBFA4",
@@ -56407,6 +56407,226 @@
    "item": 396,
    "cluster": "key_on_checks",
    "decoded_name": "scan_kept_bad"
+  },
+  {
+   "address": "0x09DDDC",
+   "kind": "function",
+   "name": "kept_36EC_bad",
+   "comment": "1 when [36EC] is damaged. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "kept_36EC_bad"
+  },
+  {
+   "address": "0x09E178",
+   "kind": "function",
+   "name": "parked_results_copy",
+   "comment": "Start-up: copies 13 stored leak, tank pressure, P1400 and P1420 results to [AF61]..[AF6D]. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "parked_results_copy"
+  },
+  {
+   "address": "0x09E754",
+   "kind": "function",
+   "name": "code_memory_lost_defaults",
+   "comment": "Lost memory: whole code memory to start values, code mode [36F4] = 0. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "code_memory_lost_defaults"
+  },
+  {
+   "address": "0x09E96C",
+   "kind": "function",
+   "name": "code_memory_clear_codes",
+   "comment": "\"Clear codes\": the same, but keeps [36F4], [3800]..[3835] and [3C70]..[3C7F]; marks all tests as still to do. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "code_memory_clear_codes"
+  },
+  {
+   "address": "0x09ECD0",
+   "kind": "function",
+   "name": "keyoff_messages",
+   "comment": "Sends message 5 at the start of a key-off and message 4 near its end; [AF3D] := 1. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "keyoff_messages"
+  },
+  {
+   "address": "0x0A6464",
+   "kind": "function",
+   "name": "lean_rich_b_forget",
+   "comment": "After 80 other good drives or a healed code: empty on this ROM. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "lean_rich_b_forget"
+  },
+  {
+   "address": "0x0A64C6",
+   "kind": "function",
+   "name": "misfire200_forget",
+   "comment": "Same rule: clears the stored conditions of the 200-turn misfire code. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "misfire200_forget"
+  },
+  {
+   "address": "0x0A650E",
+   "kind": "function",
+   "name": "misfire1000_forget",
+   "comment": "Same rule, 1000-turn misfire code. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "misfire1000_forget"
+  },
+  {
+   "address": "0x0A6556",
+   "kind": "function",
+   "name": "rear_lambda_forget",
+   "comment": "Same rule: clears [3060], [3068], [3070]. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "rear_lambda_forget"
+  },
+  {
+   "address": "0x0A65C4",
+   "kind": "function",
+   "name": "rear_lambda_b_forget",
+   "comment": "Same rule: empty on this ROM. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "rear_lambda_b_forget"
+  },
+  {
+   "address": "0x0A6626",
+   "kind": "function",
+   "name": "p219a_forget",
+   "comment": "Same rule: clears the P219A values. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "p219a_forget"
+  },
+  {
+   "address": "0x0A666E",
+   "kind": "function",
+   "name": "p219a_b_forget",
+   "comment": "Same rule: empty on this ROM. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "p219a_b_forget"
+  },
+  {
+   "address": "0x0A66B6",
+   "kind": "function",
+   "name": "session_flags_clear",
+   "comment": "[AD50], [AD51] := 0. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "session_flags_clear"
+  },
+  {
+   "address": "0x0A96D4",
+   "kind": "function",
+   "name": "clear_codes_all",
+   "comment": "\"Clear codes\": scan-tool values, code memory, test results. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "clear_codes_all"
+  },
+  {
+   "address": "0x0A98D8",
+   "kind": "function",
+   "name": "check_number_kept_bad",
+   "comment": "1 when [3CFC] or [3D00] is damaged. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "check_number_kept_bad"
+  },
+  {
+   "address": "0x0A9AC0",
+   "kind": "function",
+   "name": "scan_answer_tail",
+   "comment": "End of an answer: two ROM bytes and ten zeros. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "scan_answer_tail"
+  },
+  {
+   "address": "0x0BDAE8",
+   "kind": "function",
+   "name": "read_two_words_or_default",
+   "comment": "Two words guarded by one of two check words, else r5. Not used. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "read_two_words_or_default"
+  },
+  {
+   "address": "0x0BF6E4",
+   "kind": "function",
+   "name": "overlay_tool_commands",
+   "comment": "Command word [BFC0]: TRNS, ESTR, EEND, RMOD, IMOD; answers CRDY. Not used. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "overlay_tool_commands"
+  },
+  {
+   "address": "0x0BF744",
+   "kind": "function",
+   "name": "overlay_copy_page",
+   "comment": "TRNS: copies 16 KB to 0xFFFB0000 + 16 KB x page. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "overlay_copy_page"
+  },
+  {
+   "address": "0x0BF772",
+   "kind": "function",
+   "name": "overlay_page_on",
+   "comment": "ESTR: sets the ROM address of a page and switches it on. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "overlay_page_on"
+  },
+  {
+   "address": "0x0BF7DA",
+   "kind": "function",
+   "name": "overlay_page_off",
+   "comment": "EEND: switches a page off. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "overlay_page_off"
+  },
+  {
+   "address": "0x0BF808",
+   "kind": "function",
+   "name": "overlay_page_bit",
+   "comment": "1 << r4. (item 397)",
+   "trace": "disassembly/analysis/code_memory_leftovers_trace.txt",
+   "item": 397,
+   "cluster": "code_memory_leftovers",
+   "decoded_name": "overlay_page_bit"
   }
  ]
 }
