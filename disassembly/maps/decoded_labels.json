@@ -30627,6 +30627,116 @@
    "item": 269,
    "cluster": "wake_and_key",
    "decoded_name": "outputs_off_during_wakeup_all"
+  },
+  {
+   "address": "0x014DA8",
+   "kind": "function",
+   "name": "own_torque_total",
+   "comment": "[5D98] := [5D50] + friction [5D90]; [5DA8] := the same x cut index / 8, 0 while any fuel cut is on. (item 270)",
+   "trace": "disassembly/analysis/torque_not_able_trace.txt",
+   "item": 270,
+   "cluster": "torque_not_able",
+   "decoded_name": "own_torque_total"
+  },
+  {
+   "address": "0x01511C",
+   "kind": "function",
+   "name": "torque_cap_not_able",
+   "comment": "[5DDF] := 1 while cranking, battery < 8 V, throttle fault, coolant >= 140 C or another listed condition holds. (item 270)",
+   "trace": "disassembly/analysis/torque_not_able_trace.txt",
+   "item": 270,
+   "cluster": "torque_not_able",
+   "decoded_name": "torque_cap_not_able"
+  },
+  {
+   "address": "0x0152A4",
+   "kind": "function",
+   "name": "cylinder_cut_not_able",
+   "comment": "[5DE0] := 1; its coolant conditions (> -39 C or < -5 C) are true at every temperature. (item 270)",
+   "trace": "disassembly/analysis/torque_not_able_trace.txt",
+   "item": 270,
+   "cluster": "torque_not_able",
+   "decoded_name": "cylinder_cut_not_able"
+  },
+  {
+   "address": "0x01628A",
+   "kind": "function",
+   "name": "torque_not_able_start_values",
+   "comment": "Start-up: [5DDF], [5DE0], [5DB4] := 1. (item 270)",
+   "trace": "disassembly/analysis/torque_not_able_trace.txt",
+   "item": 270,
+   "cluster": "torque_not_able",
+   "decoded_name": "torque_not_able_start_values"
+  },
+  {
+   "address": "0x0163A6",
+   "kind": "function",
+   "name": "post_65C2_hold",
+   "comment": "[5E23] := 1 for up to 377 passes after [65C2] falls. (item 270)",
+   "trace": "disassembly/analysis/torque_not_able_trace.txt",
+   "item": 270,
+   "cluster": "torque_not_able",
+   "decoded_name": "post_65C2_hold"
+  },
+  {
+   "address": "0x0164BA",
+   "kind": "function",
+   "name": "coolant_very_cold_5DA4",
+   "comment": "[5DA4]: coolant < -40 C, off at -39. (item 270)",
+   "trace": "disassembly/analysis/torque_not_able_trace.txt",
+   "item": 270,
+   "cluster": "torque_not_able",
+   "decoded_name": "coolant_very_cold_5DA4"
+  },
+  {
+   "address": "0x0164DC",
+   "kind": "function",
+   "name": "rpm_too_low_5D9F",
+   "comment": "[5D9F]: rpm < 1350, off at 1375. (item 270)",
+   "trace": "disassembly/analysis/torque_not_able_trace.txt",
+   "item": 270,
+   "cluster": "torque_not_able",
+   "decoded_name": "rpm_too_low_5D9F"
+  },
+  {
+   "address": "0x0164FE",
+   "kind": "function",
+   "name": "coolant_cold_5DA1",
+   "comment": "[5DA1]: coolant < -5 C, off at 0. (item 270)",
+   "trace": "disassembly/analysis/torque_not_able_trace.txt",
+   "item": 270,
+   "cluster": "torque_not_able",
+   "decoded_name": "coolant_cold_5DA1"
+  },
+  {
+   "address": "0xFFFF5DDF",
+   "kind": "ram",
+   "name": "torque_cap_not_able",
+   "comment": "byte: 1 = a torque request may not close the throttle now; sent to the other units. (item 270)",
+   "trace": "disassembly/analysis/torque_not_able_trace.txt",
+   "item": 270,
+   "cluster": "torque_not_able",
+   "decoded_name": "torque_cap_not_able"
+  },
+  {
+   "address": "0xFFFF5DE0",
+   "kind": "ram",
+   "name": "cylinder_cut_not_able",
+   "comment": "byte: 1 = a torque request may not cut cylinders; always 1 in every bin. (item 270)",
+   "trace": "disassembly/analysis/torque_not_able_trace.txt",
+   "item": 270,
+   "cluster": "torque_not_able",
+   "decoded_name": "cylinder_cut_not_able"
+  },
+  {
+   "address": "0xFFFF5D98",
+   "kind": "ram",
+   "name": "own_torque_total",
+   "comment": "f32: the engine torque estimate including friction. (item 270)",
+   "trace": "disassembly/analysis/torque_not_able_trace.txt",
+   "item": 270,
+   "cluster": "torque_not_able",
+   "decoded_name": "own_torque_total"
   }
  ]
 }

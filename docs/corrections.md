@@ -9163,7 +9163,8 @@ Not established: what `[7D10]` / `[7D11]` and bit 3 of `[61F4]` are; who sets `[
   correction is table `0x0AE83C` on target − own torque `[5D98]`, plus an integral of ±0.6 a pass. Emulated: the pedal asks 316, the
   frame asks 160, logged `[8558]` = 122. A lost frame means target 408 and no request.
 * **Cylinder cut:** `0x03C440` cuts when 100 × target / own torque is ≤ 0. Its three thresholds are all 0.0, so only a target of exactly 0
-  cuts, and then two firings of eight keep fuel. This is the cut source `[7D11]` that also holds closed loop off (item 220).
+  cuts, and then two firings of eight keep fuel. This is the cut source `[7D11]` that also holds closed loop off (item 220). **Item 270: this
+  cut never happens; `[5DE0]` is always 1.**
 * **On the car:** nothing in the ECU itself holds the request down here. A drop of RQTQ under the pedal map at steady pedal means this
   path. The sender is by its content the stability / traction control unit (inferred; the ROM only knows the number).
 
@@ -9508,7 +9509,7 @@ Named 4 functions and 2 cells (cluster `start_hold`). Not established: whether `
 `disassembly/analysis/gearbox_cylinder_cut_trace.txt`; `scripts/trace/emu_gearbox_cylinder_cut.py` (5 checks PASS). Same in stock, 20.19c and 20.19e.
 
 * **`[7D18]`** is 1 while the cut `[7D11]` of item 221 (frame 0x501, stability control inferred) is on and for 250 calls after it. Fuel learning,
-  closed loop and knock learning pause meanwhile. Without such a cut it is always 0.
+  closed loop and knock learning pause meanwhile. Without such a cut it is always 0. **Item 270: that cut never happens, so `[7D18]` stays 0.**
 * **`[7D2C]`** = firings of eight that keep fuel, from a torque reduction a gearbox unit sends (50 % asked: 4 of 8). Its receive function does
   nothing when `[65C5]` = 1, always so on this car: 400 random message states gave no cut.
 
@@ -9888,3 +9889,17 @@ Named 8 functions and 1 cell (cluster `tuned_code_leftovers`). Nothing here need
 * So the rev limiter, launch control included, works on every start with the key.
 
 Named 4 functions (cluster `wake_and_key`). Nothing here needs a log. Not established: how long the restart takes.
+
+---
+
+## 270. Traction control cannot cut cylinders on this car: the "not able" byte `[5DE0]` is always 1 — **ANSWERS plan row 75; CORRECTS the cylinder cut of item 221 and `[7D18]` of item 242; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/torque_not_able_trace.txt`; `scripts/trace/emu_torque_not_able.py` (all PASS). Same in stock, 20.19c and 20.19e.
+
+* `[5DE0]` (`0x0152A4`) is 1 with coolant above −39 °C (`0x0C1554`) and also below −5 °C, so at every temperature. `0x03C440` tests it first and never cuts.
+  `[7D10]` stays 8 and the learning pause of item 242 does not come from here.
+* `[5DDF]` (`0x01511C`), the same answer for the throttle cap, is 0 in normal driving. It is 1 while cranking, below 8 V, with a throttle fault and in a few
+  more cases. The throttle cap of item 221 stays live.
+* The engine's own torque `[5D98]` is `[5D50]` + friction `[5D90]`.
+
+Named 8 functions and 3 cells (cluster `torque_not_able`). Nothing here needs a log. Not established: what `[7E76]`, `[5DE1]` and `[5F95]` are.
