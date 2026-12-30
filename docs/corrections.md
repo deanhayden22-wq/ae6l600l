@@ -9757,3 +9757,16 @@ Named 5 functions and 1 cell (cluster `memory_chip_id`). Nothing here needs a lo
 * `[2278]` in the hard-stop record (item 250) is this distance at the time of the stop.
 
 Named 4 functions and 2 cells (cluster `distance_counter`). Optional parked read: u16 `0xFFFF3140` × 2 km against the dash.
+
+---
+
+## 260. The front-sensor test ends after three usable swings each way; a "delayed" code needs 432 ms in both directions — **ANSWERS plan row 65; closes the open points of item 254; 2026-12-30; SINGLE READER**
+
+`disassembly/analysis/front_sensor_limits_trace.txt`; `scripts/trace/emu_front_sensor_limits.py` (5 checks PASS). Same in stock, 20.19c and 20.19e.
+
+* `0x06A568` ends the test at 3 usable swings each way. `0x06A61C` then judges, once 90 s of driving data are in.
+* P015A and P015B: average delay of 54 passes of 8 ms in both directions. P014C and P014D: response below its minimum. All four codes are on.
+* **No such code means the ECU finds the sensor quick enough. It says nothing about accuracy when rich** (item 239).
+
+Named 4 functions and 3 cells (cluster `front_sensor_limits`). Optional parked read after a cruise: u16 `0xFFFF9498`, `0xFFFF94A0` (× 8 ms). Not
+established: how `[9398]` and `[93A0]` are built.

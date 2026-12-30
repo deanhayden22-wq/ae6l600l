@@ -30027,6 +30027,76 @@
    "item": 259,
    "cluster": "distance_counter",
    "decoded_name": "odometer_part"
+  },
+  {
+   "address": "0x067D18",
+   "kind": "function",
+   "name": "front_o2_data_conditions",
+   "comment": "Two flags: driving conditions fit for collecting front-sensor data (closed loop, warm sensor, pressure, no related code). (item 260)",
+   "trace": "disassembly/analysis/front_sensor_limits_trace.txt",
+   "item": 260,
+   "cluster": "front_sensor_limits",
+   "decoded_name": "front_o2_data_conditions"
+  },
+  {
+   "address": "0x06A2E0",
+   "kind": "function",
+   "name": "front_o2_test_delay_average",
+   "comment": "For each usable swing: delay in 8 ms passes less table 0x0ABED0 joins [9498] (one way) or [94A0] (other way). (item 260)",
+   "trace": "disassembly/analysis/front_sensor_limits_trace.txt",
+   "item": 260,
+   "cluster": "front_sensor_limits",
+   "decoded_name": "front_o2_test_delay_average"
+  },
+  {
+   "address": "0x06A568",
+   "kind": "function",
+   "name": "front_o2_test_done",
+   "comment": "[94B9] := 1 when [94A6] and [94A7] both reach 3. (item 260)",
+   "trace": "disassembly/analysis/front_sensor_limits_trace.txt",
+   "item": 260,
+   "cluster": "front_sensor_limits",
+   "decoded_name": "front_o2_test_done"
+  },
+  {
+   "address": "0x06A61C",
+   "kind": "function",
+   "name": "front_o2_verdict",
+   "comment": "Sets or clears P014C, P014D, P015A, P015B once the test is done and 90 s of data are in. (item 260)",
+   "trace": "disassembly/analysis/front_sensor_limits_trace.txt",
+   "item": 260,
+   "cluster": "front_sensor_limits",
+   "decoded_name": "front_o2_verdict"
+  },
+  {
+   "address": "0xFFFF94B9",
+   "kind": "ram",
+   "name": "front_o2_test_finished",
+   "comment": "byte: 1 = front-sensor test finished for this drive. (item 260)",
+   "trace": "disassembly/analysis/front_sensor_limits_trace.txt",
+   "item": 260,
+   "cluster": "front_sensor_limits",
+   "decoded_name": "front_o2_test_finished"
+  },
+  {
+   "address": "0xFFFF9498",
+   "kind": "ram",
+   "name": "front_o2_delay_a",
+   "comment": "u16: average sensor delay, one direction, in 8 ms passes; limit 53. (item 260)",
+   "trace": "disassembly/analysis/front_sensor_limits_trace.txt",
+   "item": 260,
+   "cluster": "front_sensor_limits",
+   "decoded_name": "front_o2_delay_a"
+  },
+  {
+   "address": "0xFFFF94A0",
+   "kind": "ram",
+   "name": "front_o2_delay_b",
+   "comment": "u16: average sensor delay, other direction, in 8 ms passes; limit 53. (item 260)",
+   "trace": "disassembly/analysis/front_sensor_limits_trace.txt",
+   "item": 260,
+   "cluster": "front_sensor_limits",
+   "decoded_name": "front_o2_delay_b"
   }
  ]
 }
