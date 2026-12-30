@@ -48417,6 +48417,206 @@
    "item": 356,
    "cluster": "catalyst_test_start",
    "decoded_name": "catalyst_measuring_passes"
+  },
+  {
+   "address": "0x08522C",
+   "kind": "function",
+   "name": "p0441_start_values",
+   "comment": "Start-up: test timers of P0441. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_start_values"
+  },
+  {
+   "address": "0x08523E",
+   "kind": "function",
+   "name": "p0441_clear",
+   "comment": "After clear codes: test state back to start. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_clear"
+  },
+  {
+   "address": "0x085256",
+   "kind": "function",
+   "name": "p0441_kept_check",
+   "comment": "Key-on check of the kept test values: 1 = damaged. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_kept_check"
+  },
+  {
+   "address": "0x0852BE",
+   "kind": "function",
+   "name": "p0441_kept_copy_check",
+   "comment": "Check of the second copies. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_kept_copy_check"
+  },
+  {
+   "address": "0x085326",
+   "kind": "function",
+   "name": "p0441_kept_restore",
+   "comment": "Restore from the second copies. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_kept_restore"
+  },
+  {
+   "address": "0x08536E",
+   "kind": "function",
+   "name": "p0441_kept_save",
+   "comment": "Save to the second copies. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_kept_save"
+  },
+  {
+   "address": "0x0853B6",
+   "kind": "function",
+   "name": "p0441_passive_task",
+   "comment": "32 ms: does the tank reading move with normal purging? (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_passive_task"
+  },
+  {
+   "address": "0x0853D6",
+   "kind": "function",
+   "name": "p0441_active_task",
+   "comment": "128 ms: the test that opens the vapour valve itself. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_active_task"
+  },
+  {
+   "address": "0x0853FE",
+   "kind": "function",
+   "name": "p0441_passive_allowed",
+   "comment": "[A569] = 1 when P0441 is still to test and the running conditions hold. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_passive_allowed"
+  },
+  {
+   "address": "0x085500",
+   "kind": "function",
+   "name": "p0441_passive_test",
+   "comment": "Compares the mean tank reading without and with purging; a move passes, else asks for the active test ([A568] = 1). (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_passive_test"
+  },
+  {
+   "address": "0x08578C",
+   "kind": "function",
+   "name": "p0441_active_allowed",
+   "comment": "[A56A] = 1 when the active test may run: warm steady cruise with 100 mmHg vacuum. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_active_allowed"
+  },
+  {
+   "address": "0x085938",
+   "kind": "function",
+   "name": "p0441_wait_count",
+   "comment": "Counts passes since start or since the last try. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_wait_count"
+  },
+  {
+   "address": "0x085A10",
+   "kind": "function",
+   "name": "p0441_active_test",
+   "comment": "Valve shut 3 s, mean pressure 3 s, then opens the vapour valve slowly for up to 30 s; 5 mmHg of fall passes, else P0441. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_active_test"
+  },
+  {
+   "address": "0x085D14",
+   "kind": "function",
+   "name": "p0441_kept_defaults",
+   "comment": "Memory-lost defaults of the kept test values. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_kept_defaults"
+  },
+  {
+   "address": "0xFFFFA568",
+   "kind": "ram",
+   "name": "p0441_active_wanted",
+   "comment": "byte: 1 = the passive test saw nothing, active test wanted. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_active_wanted"
+  },
+  {
+   "address": "0xFFFFA569",
+   "kind": "ram",
+   "name": "p0441_passive_on",
+   "comment": "byte: passive test may run. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_passive_on"
+  },
+  {
+   "address": "0xFFFFA56A",
+   "kind": "ram",
+   "name": "p0441_active_on",
+   "comment": "byte: active vapour flow test runs; holds A/F learning. Always 0 in the tune. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_active_on"
+  },
+  {
+   "address": "0xFFFFA56B",
+   "kind": "ram",
+   "name": "p0441_valve_by_test",
+   "comment": "byte: the test sets the vapour valve itself. Always 0 in the tune. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_valve_by_test"
+  },
+  {
+   "address": "0xFFFFA56C",
+   "kind": "ram",
+   "name": "p0441_vent_line_request",
+   "comment": "byte: request for the vent valve line at 0xFFFFF74E bit 15. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_vent_line_request"
+  },
+  {
+   "address": "0xFFFFA53C",
+   "kind": "ram",
+   "name": "p0441_valve_wanted",
+   "comment": "f32: vapour valve opening asked by the test. (item 357)",
+   "trace": "disassembly/analysis/vapour_flow_test_trace.txt",
+   "item": 357,
+   "cluster": "vapour_flow_test",
+   "decoded_name": "p0441_valve_wanted"
   }
  ]
 }

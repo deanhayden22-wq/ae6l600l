@@ -11106,3 +11106,15 @@ Trace: `disassembly/analysis/catalyst_test_start_trace.txt`. Emulation: `scripts
 * `[93E0]` is written by the front sensor test at `0x06AF8C`; its table `0x0AB5A8` is 1.0 everywhere, so it has no effect.
 
 Not proven: a write to the list through a passed pointer would have been missed. Named 14 functions and 3 cells (cluster `catalyst_test_start`).
+
+---
+
+## 357. The vapour flow test P0441 does nothing in the tune: no valve movement, no hold on A/F learning — **ANSWERS plan row 164 and the open point `[A56A]` of an earlier item; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/vapour_flow_test_trace.txt`. Emulation: `scripts/trace/emu_vapour_flow_test.py` (6 checks, all PASS), run for stock and 20.19c; the list check also for 20.19e.
+
+* **Tune:** bytes `0xFFFFA56A` and `0xFFFFA56B` stay 0, because P0441 is off and never gets on the list of tests to do.
+* **Stock:** the ECU first watches whether the tank reading moves with normal purging. If not, it shuts the purge for 6 s in warm cruise, then opens the vapour valve itself for up to 30 s and wants to see 5 mmHg of fall. A/F learning is held meanwhile.
+* **For reading logs:** in 20.19c and 20.19e an odd fuel trim in cruise is not this test.
+
+Named 14 functions and 6 cells (cluster `vapour_flow_test`). No lever. Nothing here needs a log.
