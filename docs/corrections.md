@@ -13115,3 +13115,14 @@ Trace: `disassembly/analysis/low_gear_limit_trace.txt`. Check: `scripts/trace/em
 * **Boost target:** unchanged 18.3 psi with 300 from 4000 rpm; 15.5 with 250; 15.3 with 200.
 * **Into 3rd:** full request again within 50 ms of the pedal, no ramp. **Gear read as 2nd at full pedal:** the plate drops within 10 ms.
 * **For less boost in low gears** the target compensation by gear is the direct way (0 in 1st today, item 499). Limit A is the way for less torque. Tried only in memory.
+
+---
+
+## 505. A 3.5 % change of fuel need is learned away in 10 s in closed loop, but full pedal gets it only once the cell over 40 g/s has learned it — **ANSWERS plan row 318; 2026-12-30; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/alcohol_fuel_trace.txt`. Check: `scripts/trace/emu_alcohol_fuel.py` (2 checks, all PASS).
+
+* **Closed loop:** all corrected within 10 s in all four airflow cells; 2.3 to 3.4 % learned.
+* **Full pedal:** 3.4 % leaner until the cell over 40 g/s has learned, then 1 %. The cell for 23 to 40 g/s does not help.
+* **After a fill-up with other fuel:** a few minutes over 40 g/s in closed loop (steady, light boost at most) before a pull. Log AFL to see it.
+* **Not run:** cold start (the full 3.5 % is missing until closed loop starts, inferred).
