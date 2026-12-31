@@ -231,6 +231,7 @@ not looked for in a log.
 | held about 70 s with the pedal down, coolant from 60 °C | all fuel off until the pedal is released or rpm is under 1250 | parked limit, starts counting at 4000 rpm (item 223) |
 
 * **Fuel only.** The cut stops all four injectors. Spark timing is not changed by the patch, so this is not an ignition-cut launch.
+* **Only fuel is cut** (whole program run, item 466): timing, throttle request, boost target and wastegate duty stay as at full pedal.
 * **Boost while waiting** is held down by the fuel rule: above 9.67 psi each cut lasts until boost has fallen.
 * **The 70 s** also run when the engine swings around the limit (3850 to 4010 rpm). A steady 3990 rpm does not start them; from 2600 rpm the longer 300 s limit counts.
 * **Misfires** are not counted during the cut or for about 1 s after it (item 323).

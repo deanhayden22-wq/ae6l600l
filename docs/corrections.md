@@ -12548,3 +12548,15 @@ Page: `docs/full-pedal-limits.md`. Trace: `disassembly/analysis/full_pedal_limit
 * **20.19c lets go early:** request 360 at 6000 rpm, 215 at 6200, 70 at 6400. 20.19e holds 350 to 6400.
 
 Limit: boost and airflow are put in. This is what the ECU asks for. No log here has a full-pedal pull on 20.19e above about 3400 rpm.
+
+---
+
+## 466. The launch limiter in the whole program: 4000 / 3975 rpm at a standstill, no release above 9.67 psi, and nothing but fuel is cut — **ANSWERS plan row 279; CONFIRMS item 454 by a second way; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/launch_whole_program_trace.txt`. Check: `scripts/trace/emu_launch_whole_program.py` (8 checks, all PASS).
+
+* Pedal down, standing: cut at 4000 rpm, fuel back at 3975, with the clutch switch on or off. At 12 km/h the next cut is at 6700.
+* **With boost held at 12 psi the cut does not let go,** down to 1000 rpm. Back under 9.67 psi, fuel returns within 50 ms.
+* **All four injectors or none.** Timing (19 degrees), throttle request, boost target and wastegate duty (74 %) stay as at full pedal.
+
+Limit: how fast the engine speeds up and slows down is made up, and boost is put in by hand.
