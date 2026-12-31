@@ -32,5 +32,8 @@ Middle / 90 % difference between log and program, pedal down:
 * It can say what another ROM would have **commanded** in the same moment: give it the edited `.bin` and compare the two runs.
 * It cannot say how the engine answers. Airflow, boost and knock stay as logged, so a higher boost target gives no more boost here.
 * Knock correction is taken off the logged timing; IAM is 1.0 in the program.
+* Lift-off and coasting fit too (item 462): 56 of 57 fuel cuts of the logs also happen in the program, most of them in the same log row.
+* Clutch, neutral and power steering are not in the log. The replay assumes in gear, clutch up, no steering load. At a gear change the log then
+  shows 7 to 20 degrees less timing than the program: the clutch-lift pull of item 226, not knock.
 * Idle timing is off by 0.5 to 3 degrees: it follows engine speed faster than the log shows.
 * In the log of 2026-11-20 the closed-loop mixture is 0.4 to 0.9 AFR leaner than the program says. Likely the fuel taken out for tank vapour, `0xFFFF7A44` (item 229): not simulated and not logged.

@@ -10,7 +10,8 @@ Gear is worked out by the program from speed and rpm."""
 import csv, os, struct, sys
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')]
 import fast_emu as Q, emu_editor_limits as M
-NORMAL = {0x65BD: 1, 0x65C0: 0, 0x65F6: 0, 0x415C: 0, 0x726C: 0, 0x65C1: 0, 0x65AD: 0, 0x8E98: 0, 0x7CF4: 0, 0x7CF9: 0, 0x7CFA: 0, 0x7CFB: 0, 0x7CFC: 0, 0x7CFD: 0}
+# switches: ignition on; not neutral, clutch up, no power steering load (item 462)
+NORMAL = {0x65BD: 1, 0x65BF: 0, 0x65B4: 0, 0x65D0: 0, 0x65C0: 0, 0x65F6: 0, 0x415C: 0, 0x726C: 0, 0x65C1: 0, 0x65AD: 0, 0x8E98: 0, 0x7CF4: 0, 0x7CF9: 0, 0x7CFA: 0, 0x7CFB: 0, 0x7CFC: 0, 0x7CFD: 0}
 PSI = 51.71493
 
 

@@ -12494,3 +12494,16 @@ Trace: `disassembly/analysis/log_replay_boost_trace.txt`. Checks: `scripts/trace
 * New tool: `scripts/trace/fast_emu.py` runs the whole program about 1000 times faster than before; it was compared with `scripts/sh2e_emu.py` over 1.57 million instructions without a difference.
 
 Limits: AFC and AFL come from the log; IAM is 1.0; knock correction is taken off the logged timing.
+
+---
+
+## 462. Lift-off in the log and in the whole program: the same fuel cuts, the same 20 degree level, the same clutch-lift pull — **ANSWERS plan row 275; 2026-12-30; SINGLE READER; confirms items 113, 122 and 226 on the car's own data**
+
+Trace: `disassembly/analysis/log_replay_liftoff_trace.txt`. Check: `scripts/trace/emu_log_replay_liftoff.py` (6 checks, all PASS). How to use the replay: `docs/replay-a-log.md`.
+
+* **Fuel cut:** 56 of the 57 cuts in 44,550 log rows also happen in the program, 80 % starting within one log row. During the cut timing is within 1 degree in 92 % of the rows. The 20 degree level is "Base Timing Idle Minimum" (item 122).
+* **The 7 to 20 degrees missing at a gear change are the clutch-lift pull of item 226, not knock.** With the clutch put in by hand the program follows the log within 0.4 degrees for 0.7 s. FBKC and FLKC are 0 there.
+* **The one-row dip to 9 degrees when the pedal comes back** is the cut-exit retard `[8028]` (log 9.0, program 9.08).
+* **Power steering load raises the cut and resume rpm by 300.** With the switch on there would be no cut at 2,030 rpm in 5th gear.
+
+Limits: clutch and power steering are not logged. I chose the moment the clutch pull starts; its size and length come from the program. Cuts end up to half a second later in the program in some cases.
