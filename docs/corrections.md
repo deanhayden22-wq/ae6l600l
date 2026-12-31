@@ -12780,3 +12780,15 @@ Trace: `disassembly/analysis/thin_air_trace.txt`. Check: `scripts/trace/emu_thin
 * **Codes:** none new. P0108 in 20.19c comes at 14.0 psi outside and more, not at 13.5.
 * **Idle and cruise:** only the throttle opens about a degree more.
 * The logs so far lie between 13.93 and 14.80 psi outside, so none of this has been driven yet. Before pulls in the mountains, look at the "Target Boost Compensation (Atm. Pressure)" row for 4000 rpm and below.
+
+---
+
+## 483. Editing one table: only the MAF curve reaches fuel, load, timing and cams at once; almost every other table moves its own output alone — **ANSWERS plan row 296; ADDS to items 299 and 465; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/edit_side_effects_trace.txt`. Check: `scripts/trace/emu_edit_side_effects.py` (4 checks, all PASS). Table for use: `docs/edit-side-effects.md`.
+
+* **Tested:** the 130 tables that 20.19e changed against stock, each 4 % up, in seven driving states. 27 move something there, 103 do not.
+* **MAF curve +4 %:** load and fuel +4 %, timing 0.2 to 0.6 degrees less, cams up to 0.75 degrees. After a MAF edit, compare timing at the new load.
+* **Sport pedal map +4 %:** throttle +5 degrees at cruise, and 0.4 to 0.6 psi more boost target at part pedal.
+* **Boost target:** moves duty only where duty is under its limit of 80; at 3000 rpm it does not.
+* **No code and no fuel cut** from any of them, provided the checksum is repaired. Without the repair an edit of a torque or throttle table gives P0605 and no fuel, while other edits show nothing.

@@ -35,6 +35,7 @@ before making a decision.
   its trace, how well it rebuilds, what is missing. **Start here when a logged
   value does not match its table.**
 - [after-a-flash.md](after-a-flash.md) — what the ECU learns again after a flash, when, and what is off until then
+- [edit-side-effects.md](edit-side-effects.md) — which outputs move when one table is edited
 - [workflow.md](workflow.md) — the drive→log→ingest→diff→propose→flash
   iteration loop. Read this before running any analysis script.
 
