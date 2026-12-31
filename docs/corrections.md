@@ -12402,3 +12402,16 @@ Trace: `disassembly/analysis/launch_limiter_all_trace.txt`. Emulation: `scripts/
 * **20.9 and 20.10** also had flat-foot shifting: 4700 rpm with the clutch in while moving. It is off since 20.12.
 
 Optional log: `0xFFFF7CB8` with rpm, boost and speed during a launch.
+
+---
+
+## 455. The last 688 unread functions outside the lock code: getters, setters, interrupt entries and empty stubs; the network chip's start-up test is switched off — **ANSWERS plan rows 269 and 270; 2026-12-30; SINGLE READER; EMULATED**
+
+Trace: `disassembly/analysis/small_functions_trace.txt`. Emulation: `scripts/trace/emu_small_functions.py` (3 checks) and `scripts/trace/emu_can_setup_leftovers.py` (4 checks), all PASS.
+
+* **`0x005C84`** sets up the network chip and its 19 message slots. Its slot test runs byte `0x0C00F4` times, and that byte is 0, so `[413C]` can never show a fault.
+* **685 functions of up to 12 instructions** were each run. None makes a decision beyond "is this byte 1". Every name that states an address agrees with the run.
+* **`0x0038F4`, `0x003B2A`:** kernel helpers. Only start mode 0 has tasks, all 13.
+* **Coverage:** outside the lock and key code, every function the census finds is now listed in a trace.
+
+Named 52 functions (cluster `small_functions`). No lever. Nothing here needs a log.

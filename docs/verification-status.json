@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 20:48",
+ "generated": "2026-12-30 21:03",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 429
+  "disassembly_corpus_files": 430
  },
  "taxonomy": [
   {
@@ -52193,7 +52193,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/lost_passes_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/rtos_core_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/lost_passes_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/rtos_core_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -55363,7 +55363,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/inspection_drive_counts_trace.txt, disassembly/analysis/key_on_checks_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/inspection_drive_counts_trace.txt, disassembly/analysis/key_on_checks_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -55380,7 +55380,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/inspection_drive_counts_trace.txt, disassembly/analysis/key_on_checks_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/inspection_drive_counts_trace.txt, disassembly/analysis/key_on_checks_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -58832,6 +58832,10 @@
     {
      "source": "D1 literal-pool dereference (re-derived from ROM bytes)",
      "detail": "int8 x1"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "1 file(s): disassembly/analysis/small_functions_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -91090,7 +91094,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/small_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -91141,7 +91145,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/small_functions_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -91158,7 +91162,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/mystery_subs_raw.txt, disassembly/analysis/small_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -91243,7 +91247,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/small_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -91260,7 +91264,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt, disassembly/analysis/throttle_servo_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/small_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -91294,7 +91298,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/small_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_fault_bytes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95276,7 +95280,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cylinder_test_output_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cylinder_test_output_trace.txt, disassembly/analysis/small_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95293,7 +95297,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cylinder_test_output_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cylinder_test_output_trace.txt, disassembly/analysis/small_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95310,7 +95314,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cylinder_test_output_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cylinder_test_output_trace.txt, disassembly/analysis/small_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -95327,7 +95331,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/cylinder_test_output_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/cylinder_test_output_trace.txt, disassembly/analysis/small_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96534,7 +96538,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/switch_codes_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/small_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/switch_codes_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -96551,7 +96555,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/small_functions_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -98336,7 +98340,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/second_chip_answers_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/second_chip_answers_trace.txt, disassembly/analysis/small_functions_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -98353,7 +98357,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/second_chip_answers_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/second_chip_answers_trace.txt, disassembly/analysis/small_functions_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

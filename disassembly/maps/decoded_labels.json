@@ -1340,10 +1340,10 @@
    "address": "0x003B2A",
    "kind": "function",
    "name": "copy_longs_unrolled",
-   "comment": "Block copy in long words. (item 398)",
-   "trace": "disassembly/analysis/lost_passes_trace.txt",
-   "item": 398,
-   "cluster": "lost_passes",
+   "comment": "Copies up to 64 bytes from r2 to r1 in long words, last word first; 0x003B14 enters it at the right place for the length. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
    "decoded_name": "copy_longs_unrolled"
   },
   {
@@ -23492,10 +23492,10 @@
    "address": "0x005C84",
    "kind": "function",
    "name": "hcan_setup_from_table",
-   "comment": "Sets up every mailbox from the 16-byte record table r5 (0x063690, 19 records).",
-   "trace": "disassembly/analysis/can_transmit_set_trace.txt",
-   "item": 146,
-   "cluster": "can_transmit_set",
+   "comment": "Sets up one network unit (r4) from a table of 16-byte records (r5, count r6): bit timing, then every slot with direction, identifier and mask. A write/read test of the slots runs only when byte 0x0C00F4 is not 0; it is 0 in every ROM here, so [413C] stays 0. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
    "decoded_name": "hcan_setup_from_table"
   },
   {
@@ -54632,10 +54632,10 @@
    "address": "0xFFFF413C",
    "kind": "ram",
    "name": "can_slot_test_failed",
-   "comment": "1 = a network slot failed the start-up test.  No reader found. (item 388)",
-   "trace": "disassembly/analysis/lost_network_trace.txt",
-   "item": 388,
-   "cluster": "lost_network",
+   "comment": "u8 per network unit: 1 = a slot failed the start-up test. The test is switched off by byte 0x0C00F4 = 0, so always 0; no reader. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
    "decoded_name": "can_slot_test_failed"
   },
   {
@@ -56702,10 +56702,10 @@
    "address": "0x0038F4",
    "kind": "function",
    "name": "os_task_in_mode",
-   "comment": "3 when the task does not belong to the start mode. (item 398)",
-   "trace": "disassembly/analysis/lost_passes_trace.txt",
-   "item": 398,
-   "cluster": "lost_passes",
+   "comment": "r0 = 0 when task r4 belongs to the start mode in byte [1289], 3 when not or when the number is too high. Only mode 0 has tasks: all 13. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
    "decoded_name": "os_task_in_mode"
   },
   {
@@ -128907,6 +128907,536 @@
    "item": 449,
    "cluster": "small_open_questions",
    "decoded_name": "ring_read_bytes_elem_B6B6"
+  },
+  {
+   "address": "0x0020DC",
+   "kind": "function",
+   "name": "isr_entry_to_00E908",
+   "comment": "Interrupt entry: saves the registers; goes to 0x00E908 (irq_v68_ack_halt). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "isr_entry_to_00E908"
+  },
+  {
+   "address": "0x0020F4",
+   "kind": "function",
+   "name": "isr_entry_to_00E914",
+   "comment": "Interrupt entry: saves the registers; goes to 0x00E914 (irq_v69_ack_halt). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "isr_entry_to_00E914"
+  },
+  {
+   "address": "0x00210C",
+   "kind": "function",
+   "name": "isr_entry_to_00E920",
+   "comment": "Interrupt entry: saves the registers; goes to 0x00E920 (irq_v70_ack_halt). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "isr_entry_to_00E920"
+  },
+  {
+   "address": "0x002124",
+   "kind": "function",
+   "name": "isr_entry_to_00E92C",
+   "comment": "Interrupt entry: saves the registers; goes to 0x00E92C (irq_v71_ack_halt). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "isr_entry_to_00E92C"
+  },
+  {
+   "address": "0x00219C",
+   "kind": "function",
+   "name": "isr_entry_to_00E970",
+   "comment": "Interrupt entry: saves the registers; goes to 0x00E970 (trap_vector80). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "isr_entry_to_00E970"
+  },
+  {
+   "address": "0x0027E4",
+   "kind": "function",
+   "name": "isr_entry_to_00F2F6",
+   "comment": "Interrupt entry: saves the registers; goes to 0x00F2F6 (irq_v172_ack_halt). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "isr_entry_to_00F2F6"
+  },
+  {
+   "address": "0x002814",
+   "kind": "function",
+   "name": "isr_entry_to_00F312",
+   "comment": "Interrupt entry: saves the registers; goes to 0x00F312 (adc0_unexpected_halt). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "isr_entry_to_00F312"
+  },
+  {
+   "address": "0x002904",
+   "kind": "function",
+   "name": "isr_entry_to_00F576",
+   "comment": "Interrupt entry: saves the registers; goes to 0x00F576 (irq_byte_rmw_then_trap). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "isr_entry_to_00F576"
+  },
+  {
+   "address": "0x00E852",
+   "kind": "function",
+   "name": "thunk_to_00E774_00E852",
+   "comment": "Only passes on: goes to 0x00E774 (fatal_trap_log_and_halt) (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "thunk_to_00E774_00E852"
+  },
+  {
+   "address": "0x014278",
+   "kind": "function",
+   "name": "bits_r5_set_in_r4",
+   "comment": "1 when any bit of r5 is set in r4. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "bits_r5_set_in_r4"
+  },
+  {
+   "address": "0x021DAE",
+   "kind": "function",
+   "name": "ret0_021DAE",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_021DAE"
+  },
+  {
+   "address": "0x0281C8",
+   "kind": "function",
+   "name": "ret0_0281C8",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_0281C8"
+  },
+  {
+   "address": "0x0281FC",
+   "kind": "function",
+   "name": "ret0_0281FC",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_0281FC"
+  },
+  {
+   "address": "0x0297F0",
+   "kind": "function",
+   "name": "ret0_0297F0",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_0297F0"
+  },
+  {
+   "address": "0x029804",
+   "kind": "function",
+   "name": "ret0_029804",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_029804"
+  },
+  {
+   "address": "0x029818",
+   "kind": "function",
+   "name": "ret0_029818",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_029818"
+  },
+  {
+   "address": "0x029824",
+   "kind": "function",
+   "name": "ret0_029824",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_029824"
+  },
+  {
+   "address": "0x029898",
+   "kind": "function",
+   "name": "ret0_029898",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_029898"
+  },
+  {
+   "address": "0x0298AC",
+   "kind": "function",
+   "name": "ret0_0298AC",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_0298AC"
+  },
+  {
+   "address": "0x0298C4",
+   "kind": "function",
+   "name": "ret0_0298C4",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_0298C4"
+  },
+  {
+   "address": "0x0299EC",
+   "kind": "function",
+   "name": "ret0_0299EC",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_0299EC"
+  },
+  {
+   "address": "0x029A10",
+   "kind": "function",
+   "name": "ret0_029A10",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_029A10"
+  },
+  {
+   "address": "0x029A28",
+   "kind": "function",
+   "name": "ret0_029A28",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_029A28"
+  },
+  {
+   "address": "0x029A50",
+   "kind": "function",
+   "name": "ret0_029A50",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_029A50"
+  },
+  {
+   "address": "0x029AE0",
+   "kind": "function",
+   "name": "get2_dtcflag_9735",
+   "comment": "2 when byte [9735] is not 0, else 0 (fault flag byte). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "get2_dtcflag_9735"
+  },
+  {
+   "address": "0x029AF0",
+   "kind": "function",
+   "name": "get2_dtcflag_9736",
+   "comment": "2 when byte [9736] is not 0, else 0 (fault flag byte). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "get2_dtcflag_9736"
+  },
+  {
+   "address": "0x029B00",
+   "kind": "function",
+   "name": "get2_dtcflag_973B",
+   "comment": "2 when byte [973B] is not 0, else 0 (fault flag byte). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "get2_dtcflag_973B"
+  },
+  {
+   "address": "0x029B10",
+   "kind": "function",
+   "name": "get2_dtcflag_973C",
+   "comment": "2 when byte [973C] is not 0, else 0 (fault flag byte). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "get2_dtcflag_973C"
+  },
+  {
+   "address": "0x029B30",
+   "kind": "function",
+   "name": "get2_dtcflag_973E",
+   "comment": "2 when byte [973E] is not 0, else 0 (fault flag byte). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "get2_dtcflag_973E"
+  },
+  {
+   "address": "0x029B50",
+   "kind": "function",
+   "name": "get2_dtcflag_972F",
+   "comment": "2 when byte [972F] is not 0, else 0 (fault flag byte). (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "get2_dtcflag_972F"
+  },
+  {
+   "address": "0x029BA4",
+   "kind": "function",
+   "name": "ret0_029BA4",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_029BA4"
+  },
+  {
+   "address": "0x02B25C",
+   "kind": "function",
+   "name": "test_A182_m01",
+   "comment": "1 when bit 0 of byte [A182] is set. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "test_A182_m01"
+  },
+  {
+   "address": "0x02B268",
+   "kind": "function",
+   "name": "test_A183_m01",
+   "comment": "1 when bit 0 of byte [A183] is set. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "test_A183_m01"
+  },
+  {
+   "address": "0x02B274",
+   "kind": "function",
+   "name": "test_A184_m01",
+   "comment": "1 when bit 0 of byte [A184] is set. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "test_A184_m01"
+  },
+  {
+   "address": "0x02B280",
+   "kind": "function",
+   "name": "test_A185_m01",
+   "comment": "1 when bit 0 of byte [A185] is set. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "test_A185_m01"
+  },
+  {
+   "address": "0x02BE10",
+   "kind": "function",
+   "name": "is_A39E_eq1",
+   "comment": "1 when byte [A39E] is 1. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "is_A39E_eq1"
+  },
+  {
+   "address": "0x02BE1A",
+   "kind": "function",
+   "name": "is_A39D_eq1",
+   "comment": "1 when byte [A39D] is 1. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "is_A39D_eq1"
+  },
+  {
+   "address": "0x02BE38",
+   "kind": "function",
+   "name": "ret0_02BE38",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_02BE38"
+  },
+  {
+   "address": "0x02BE40",
+   "kind": "function",
+   "name": "is_2F44_eq1",
+   "comment": "1 when byte [2F44] is 1. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "is_2F44_eq1"
+  },
+  {
+   "address": "0x02BE4A",
+   "kind": "function",
+   "name": "is_A5B4_eq1",
+   "comment": "1 when byte [A5B4] is 1. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "is_A5B4_eq1"
+  },
+  {
+   "address": "0x02BE54",
+   "kind": "function",
+   "name": "is_2F46_eq1",
+   "comment": "1 when byte [2F46] is 1. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "is_2F46_eq1"
+  },
+  {
+   "address": "0x02BE5E",
+   "kind": "function",
+   "name": "is_A5B5_eq1",
+   "comment": "1 when byte [A5B5] is 1. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "is_A5B5_eq1"
+  },
+  {
+   "address": "0x05D436",
+   "kind": "function",
+   "name": "ret0_05D436",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_05D436"
+  },
+  {
+   "address": "0x05DCAA",
+   "kind": "function",
+   "name": "ret0_05DCAA",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_05DCAA"
+  },
+  {
+   "address": "0x05DEBE",
+   "kind": "function",
+   "name": "ret0_05DEBE",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_05DEBE"
+  },
+  {
+   "address": "0x05DFE4",
+   "kind": "function",
+   "name": "ret0_05DFE4",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_05DFE4"
+  },
+  {
+   "address": "0x05E2E6",
+   "kind": "function",
+   "name": "ret0_05E2E6",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_05E2E6"
+  },
+  {
+   "address": "0x05E4CC",
+   "kind": "function",
+   "name": "ret0_05E4CC",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_05E4CC"
+  },
+  {
+   "address": "0x05E638",
+   "kind": "function",
+   "name": "ret0_05E638",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_05E638"
+  },
+  {
+   "address": "0x05E71E",
+   "kind": "function",
+   "name": "ret0_05E71E",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_05E71E"
+  },
+  {
+   "address": "0x05E73A",
+   "kind": "function",
+   "name": "ret0_05E73A",
+   "comment": "Returns 0 and touches nothing. (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "ret0_05E73A"
+  },
+  {
+   "address": "0x0A9D78",
+   "kind": "function",
+   "name": "thunk_to_0A98D8_0A9D78",
+   "comment": "Only passes on: goes to 0x0A98D8 (check_number_kept_bad) (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "thunk_to_0A98D8_0A9D78"
+  },
+  {
+   "address": "0x0A9F5C",
+   "kind": "function",
+   "name": "thunk_to_0A9AC0_0A9F5C",
+   "comment": "Only passes on: goes to 0x0A9AC0 (scan_answer_tail) (item 455)",
+   "trace": "disassembly/analysis/small_functions_trace.txt",
+   "item": 455,
+   "cluster": "small_functions",
+   "decoded_name": "thunk_to_0A9AC0_0A9F5C"
   }
  ]
 }
