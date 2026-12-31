@@ -25,8 +25,8 @@ gates that are directly loggable — RPM and MAF g/s:
 | City (5–50 mph) time above the ceiling | 8.6% |
 
 The true figure sits below the upper bound by an unknown amount, because the
-third gate is a torque-domain value (`0xFFFF85E4`) that is **not a logged
-channel**. Do not quote a single number for cruise residency — quote the
+third gate is a torque-domain value (`0xFFFF85E4`, a float the logging patch can read) that is **not a logged
+channel** so far. Do not quote a single number for cruise residency — quote the
 bound and say what is missing.
 
 Per-RPM-band, the torque ceiling the gate applies (descriptor units):
@@ -60,8 +60,9 @@ identified via the workspace loader at `0x060592`): set below **45 g/s**
 (`0xD9B34`), cleared at **50 g/s** (`0xD9B38`). That one IS loggable.
 
 On top of that: a **250-count dwell** (`0xD9AD8`) that any transient resets to
-zero, and a **375-count re-entry lockout** (`0xD9ADA`) after every dropout. The
-scheduler rate is not established, so these cannot be converted to seconds.
+zero, and a **375-count re-entry lockout** (`0xD9ADA`) after every dropout. The code runs every 8 ms, so that is
+**2.0 s** and **3.0 s**, and the change from one map to the other takes 1.0 s (item 151). Only the listed conditions reset the
+dwell, not "any transient".
 
 Curve data: `0xD9BE4` (enter) / `0xD9C44` (exit), uint16 ×16; axes `0xD9BA4` /
 `0xD9C04`, float RPM ×16. **None of this has an ECUFlash definition** — it is
@@ -70,6 +71,8 @@ raw-byte territory. It is byte-identical to stock in 20.19c.
 ### 2. In 20.19c most pairs are already identical
 
 Cells differing between the Cruise and Non-Cruise side (via `scripts/defs.py`):
+
+20.19e has the same counts as 20.19c (item 456).
 
 | Pair | 20.19c | stock |
 |---|---|---|
@@ -82,7 +85,7 @@ Cells differing between the Cruise and Non-Cruise side (via `scripts/defs.py`):
 | Timing Compensation Imm. A / B | 0/16 each | 0 |
 | CL Fueling Target Comp (ECT) | 18/48 | 18 |
 | Cranking Fuel IPW Comp (RPM) | 17/35 | 17 |
-| Min Primary Base Enrichment 1 | 63/144 | 63 |
+| Min Primary Base Enrichment 1 | 63/128 | 63 |
 
 Where the count is 0 the blend cannot change anything — editing only the Cruise
 copy of those is a no-op unless you also intend the Non-Cruise copy to diverge.

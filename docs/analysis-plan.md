@@ -647,8 +647,8 @@ the journal on another model. About 3 hours.
 | 268 | ✓ **Everything that touches the launch limiter** — done 2026-12-30 (batch 40) | `0x0F1000`, `0x03B668`, `0x03B8E6` | item 454: works under 5 mph with the clutch in or out; above 9.67 psi the cut holds until boost falls; 70 s limit; no launch control with a lost speed signal |
 | 269 | ✓ **The last long unread function and the two partly read ones** — done 2026-12-30 (batch 40) | `0x005C84`, `0x0038F4`, `0x003B2A` | item 455: network chip set-up with a slot test that is switched off; two kernel helpers |
 | 270 | ✓ **The small functions that no trace lists** — done 2026-12-30 (batch 40) | 685 functions of up to 12 instructions | item 455: getters, setters, interrupt entries, pass-ons and empty stubs; all names agree with what they do |
-| 271 | **`tune-state.md` and `boost-control.md` line by line** (batch 40) | the ROM statements in both pages | item 442 did not check them line by line: which statements are out of date |
-| 272 | **`cruise-tables.md`, `injector-rescale.md` and `open-issues.md` line by line** (batch 40) | the ROM statements in the three pages | the same |
+| 271 | ✓ **`tune-state.md` and `boost-control.md` line by line** — done 2026-12-30 (batch 40) | the ROM statements in both pages | item 456: boost page corrected in four places; the knock switch-off counts cells, it is no delay; tune-state left alone |
+| 272 | ✓ **`cruise-tables.md`, `injector-rescale.md` and `open-issues.md` line by line** — done 2026-12-30 (batch 40) | the ROM statements in the three pages | item 456: cruise waits are 2.0 and 3.0 s; one answered question closed; injector page is up to date |
 | 273 | **How long the slow things take** (batch 40) | one background round (`0x0486EE`, `0x00E1B0`), a full memory-chip save (`0x02D17E`, item 267), a restart (item 269), one count of the crank turn (item 227) | the durations that items 227, 267, 269, 365 and 372 left open; instruction counts give a lower and upper bound |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

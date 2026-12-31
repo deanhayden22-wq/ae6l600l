@@ -20,6 +20,10 @@ differs. Identities come from the definition XMLs. Corrections items 98 and 99.
 
 ## Architecture
 
+> **Read this first (item 456).** The two "tasks" described in this section are idle air, not boost (items 142, 154, 412).
+> The real chain: target `0x0139F0` and law `0x013D58`, both run by `0x01383C` every 64 ms; result `0xFFFF5C98` (item 126).
+> The text below is kept as history.
+
 Two periodic scheduler tasks plus a reset:
 
 - **Task 51 — target calculation** (`task51_boost_wg_calc @ 0x054852`):
@@ -133,9 +137,9 @@ display units.
 | `0xC0BF0` | −90, **5** % | −90, 15 % | TD Integral Cumulative Range (WGDC Correction) | same |
 
 `0xC0BD4` and `0xC0BDC` have held these values since at least 20.10
-(corrections item 98). What each constant does is the definition's description,
-not a decode; the code that reads them (literal at `0x013D18` for `0xC0BD4`)
-was not traced.
+(corrections item 98). Read in the code since (item 126): the correction is off while target minus outside pressure
+is under 12 psi, with a hold band up to 13. The integral steps down for any error under +0.1 psi, because the negative
+side is tested first.
 
 ## Knock-related boost disable
 
@@ -145,12 +149,9 @@ was not traced.
 | `0xC0BF8` | **−2.0** | −1.0 | Boost Control Disable (Fine Correction) |
 | `0xC0BAD` | 2 | 2 | Boost Control Disable Delay (Fine Correction) |
 
-Per the definition's description (not decoded here): wastegate duty is set to
-zero when IAM drops below the first `0xC0BFC` value **and** fine knock
-correction has been below `0xC0BF8` for the `0xC0BAD` delay; it re-enables when
-IAM reaches the second value. The reading code sits by the literal pool at
-`0x013AB0`–`0x013AC4`, which also holds `0xFFFF3234` (IAM, corrections item 81)
-at `0x013AC0`. Not traced.
+Read in the code (item 126): wastegate duty goes to zero when IAM is under the first `0xC0BFC` value **and** at least
+two cells of the learned knock table (FLKC, `0xFFFF3248` + 8k) are under `0xC0BF8`. `0xC0BAD` = 2 is that number of
+cells, not a delay as its name says. One of the 35 cells is looked at per pass. Duty comes back when IAM reaches the second value.
 
 ## Fault disables of the duty (items 126, 141)
 
@@ -170,8 +171,7 @@ link only by the first two). Log `0xFFFF97F9` beside `0xFFFF5C98` to see whether
 
 This replaces the old "Enable hysteresis" section and ramp table, which had the
 compared value (load → actually vehicle speed) and the flag direction wrong,
-and named inputs from labels since corrected. Whether this is boost control is
-the open question in the Architecture note above.
+and named inputs from labels since corrected. It is not boost control but idle air when pulling away (items 142, 412).
 
 **Enable flag `byte[gbr+128]`** (`0x05488C`–`0x0548A6`), compared value
 `[0xFFFF65FC]` = vehicle speed (km/h):

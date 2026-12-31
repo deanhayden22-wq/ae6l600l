@@ -12415,3 +12415,16 @@ Trace: `disassembly/analysis/small_functions_trace.txt`. Emulation: `scripts/tra
 * **Coverage:** outside the lock and key code, every function the census finds is now listed in a trace.
 
 Named 52 functions (cluster `small_functions`). No lever. Nothing here needs a log.
+
+---
+
+## 456. Five notes checked against the findings: duty is cut by two learned knock cells under −2.0 with IAM under 0.5, not after a "delay" — **ANSWERS plan rows 271 and 272; CORRECTS `docs/boost-control.md`, `docs/cruise-tables.md`, `docs/open-issues.md`; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/notes_boost_cruise_trace.txt`. Check: `scripts/trace/emu_notes_boost_cruise.py` (4 checks, all PASS).
+
+* **Knock switch-off of boost:** needs IAM under 0.5 and at least two cells of the learned knock table (FLKC) under −2.0. `0x0C0BAD` = 2 is that count; its name in ECUFlash says "Delay". Same as item 126; the page still had the old text.
+* **Cruise maps:** 2.0 s to enter, 3.0 s lockout. 20.19e has the same Cruise / Non-Cruise counts as 20.19c.
+* **`docs/open-issues.md`:** the start order of the timing integrator is no longer open (item 120). Whether it ever leaves 0 on the car still needs a log of `0xFFFF7FBC`.
+* **No change:** `docs/injector-rescale.md` is up to date. `docs/tune-state.md` is the owner's history and was left alone.
+
+Limit: `docs/tune-state.md` was searched, not read line by line.

@@ -1,0 +1,36 @@
+====================================================================================================================
+FIVE NOTES AGAINST THE FINDINGS, LINE BY LINE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 40 row 271, corrections item 456)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_notes_boost_cruise.py (all PASS); fn_dump listings.
+Builds on      : items 126, 151, 412, 414, 416, 433, 436 and 442.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (rows 271 and 272): which ROM statements in tune-state, boost-control, cruise-tables, injector-rescale and
+open-issues are out of date?
+
+  Every address in the five pages was looked up in all later items, and the lines that say "not traced", "not decoded"
+  or "not established" were read.
+    boost-control.md   four places.  The one that could mislead: "Boost Control Disable Delay (Fine Correction)" (0x0C0BAD = 2)
+                       is not a delay.  It is how many cells of the LEARNED knock table must be under -2.0 before duty is cut,
+                       together with IAM under 0.5 [P4].  The "tasks" in its first section are idle air.
+    cruise-tables.md   the waiting times are known: 2.0 s to enter, 3.0 s lockout (every 8 ms) [P3].  One count was 144
+                       instead of 128 cells [P2].  20.19e has the same pair counts as 20.19c [P2].
+    open-issues.md     one open question (start order of the timing integrator) was answered by item 120.
+    injector-rescale.md   nothing: it already has the numbers of items 414 and 416.
+    tune-state.md      left as it is.  It is the owner's history, with no wrong address in it.  Which of the listed edits
+                       do nothing is in docs/tune-edits.md.
+  Constants on the boost page agree with the ROM [P1].
+
+LIMITS
+  Statements about drives, logs and plans were not judged.  A sentence that names no address can only have been caught
+  by reading, and tune-state.md (1017 lines) was searched by word, not read in full.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
