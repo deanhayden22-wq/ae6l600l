@@ -12388,3 +12388,17 @@ Trace: `disassembly/analysis/claude_md_trace.txt`. Check: `scripts/trace/emu_cla
 * **Left alone:** the working rules, the flash-safety text and everything the owner wrote.
 
 Not tried: what the file says about Ghidra, Windows and the ECUFlash sync.
+
+---
+
+## 454. The launch limiter on one page: above 9.67 psi boost the cut does not let go, whatever the rpm — **ANSWERS plan row 268; BRINGS TOGETHER items 108, 216, 223, 282, 300, 323, 388, 435; 2026-12-30; SINGLE READER; EMULATED ON ALL ROMS WITH THE PATCH**
+
+Trace: `disassembly/analysis/launch_limiter_all_trace.txt`. Emulation: `scripts/trace/emu_launch_limiter_all.py` (4 checks, all PASS). Table: `docs/rev-limit-patch.md`.
+
+* **Works** under 8.05 km/h, clutch in or out: cut at 4000 rpm, fuel back under 3980.
+* **Boost over 9.67 psi:** once cut, fuel stays off at any rpm until boost has fallen.
+* **Does not work** when a speed or network fault has fixed the speed at 10 km/h: then 6700.
+* **70 s limit:** also counts when rpm swings around 4000. A steady 3990 does not start it, but 2600 to 4000 rpm is cut after 300 s.
+* **20.9 and 20.10** also had flat-foot shifting: 4700 rpm with the clutch in while moving. It is off since 20.12.
+
+Optional log: `0xFFFF7CB8` with rpm, boost and speed during a launch.

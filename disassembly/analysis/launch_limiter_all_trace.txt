@@ -1,0 +1,33 @@
+====================================================================================================================
+THE LAUNCH LIMITER WITH EVERYTHING AROUND IT
+====================================================================================================================
+Date           : 2026-12-30 (Batch 40 row 268, corrections item 454)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_launch_limiter_all.py (all PASS); fn_dump listings.
+Builds on      : items 108, 216, 223, 282, 300, 323, 388 and 435.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 268): when does the launch limiter work, when not, and what else happens during it?
+
+  The host 0x03B668 with the patch 0x0F1000 was run over rpm, speed, clutch and boost in all ROMs that carry the patch,
+  and the parked limit 0x03B8E6 (called every 64 ms) over time.
+    - under 8.05 km/h: cut at 4000 rpm, fuel back under 3980, clutch in or out [L1].
+    - over it: 6700.  20.9 and 20.10 only: 4700 with the clutch in while moving (flat-foot shift, 2000 rpm) [L1].
+    - boost over 9.67 psi: once cut, fuel does not come back at any rpm until boost has fallen [L2] (0x0CC518 = 1260 mmHg).
+    - speed fixed at 10 km/h by a fault: 6700, so no launch control [L3].
+    - parked limit: 70 s, also when rpm swings between 3850 and 4010; a steady 3990 does not start it, a steady 3900 is
+      cut after 300 s by the slower limit; not with the pedal released, coolant 50, or at 7 km/h [L4].
+  So the parked limit is off from 6 km/h, the launch limit from 8.05.
+  The patch and its host write only the cut bytes; nothing in them touches spark (observed in the bytes, item 108).
+
+LIMITS
+  Emulation only.  How far boost really rises on the limiter, and how rpm swings there, only the car can show:
+  0xFFFF7CB8 with rpm, boost and speed.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
