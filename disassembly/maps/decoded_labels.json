@@ -70197,6 +70197,4156 @@
    "item": 437,
    "cluster": "cells_without_writer",
    "decoded_name": "ol_enrich_bench_offset"
+  },
+  {
+   "address": "0xFFFF3164",
+   "kind": "ram",
+   "name": "fuel_pump_command_count",
+   "comment": "u16 kept: fuel pump requests counted, test-mode connector only. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "fuel_pump_command_count"
+  },
+  {
+   "address": "0xFFFF31B4",
+   "kind": "ram",
+   "name": "kept_31B4_never_changed",
+   "comment": "f32 kept: only ever put back to 0 (0x037F94). (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "kept_31B4_never_changed"
+  },
+  {
+   "address": "0xFFFF31E0",
+   "kind": "ram",
+   "name": "vapour_step_kept_second",
+   "comment": "f32 kept, second of the pair at [31DC]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_step_kept_second"
+  },
+  {
+   "address": "0xFFFF31F8",
+   "kind": "ram",
+   "name": "tank_pressure_check_kept_raw",
+   "comment": "f32 kept copy of [7E64]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tank_pressure_check_kept_raw"
+  },
+  {
+   "address": "0xFFFF4158",
+   "kind": "ram",
+   "name": "half_turn_time",
+   "comment": "Time of the last half turn of the crank. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "half_turn_time"
+  },
+  {
+   "address": "0xFFFF5D5C",
+   "kind": "ram",
+   "name": "own_torque_by_iam_b",
+   "comment": "f32 engine torque estimate, second of [5D58] / [5D5C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "own_torque_by_iam_b"
+  },
+  {
+   "address": "0xFFFF5E64",
+   "kind": "ram",
+   "name": "gearbox_torque_cut_pct",
+   "comment": "f32 percent, automatic gearbox message; a manual car never sends it. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "gearbox_torque_cut_pct"
+  },
+  {
+   "address": "0xFFFF5E68",
+   "kind": "ram",
+   "name": "gearbox_message_value",
+   "comment": "f32, value of the gearbox message; a manual car never sends it. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "gearbox_message_value"
+  },
+  {
+   "address": "0xFFFF62FC",
+   "kind": "ram",
+   "name": "plate_change_62FC",
+   "comment": "f32 plate change, used by 0x03F00C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "plate_change_62FC"
+  },
+  {
+   "address": "0xFFFF6400",
+   "kind": "ram",
+   "name": "load_limit_for_hot_fuel",
+   "comment": "f32 compared with the hot enrichment table in 0x036F76. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "load_limit_for_hot_fuel"
+  },
+  {
+   "address": "0xFFFF64F4",
+   "kind": "ram",
+   "name": "pedal_released_64F4",
+   "comment": "u8 pedal released, compared in 0x021416 and 0x041EEE. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "pedal_released_64F4"
+  },
+  {
+   "address": "0xFFFF6650",
+   "kind": "ram",
+   "name": "rpm_change_per_64ms",
+   "comment": "f32 [6794] minus its last value. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rpm_change_per_64ms"
+  },
+  {
+   "address": "0xFFFF68A0",
+   "kind": "ram",
+   "name": "atm_kept_passes",
+   "comment": "u16 +1 per pass of 0x024CF8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "atm_kept_passes"
+  },
+  {
+   "address": "0xFFFF69F4",
+   "kind": "ram",
+   "name": "vapour_flow_gps",
+   "comment": "f32 fuel tank vapour flow. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_flow_gps"
+  },
+  {
+   "address": "0xFFFF7248",
+   "kind": "ram",
+   "name": "cam_angle_kept_copy_1",
+   "comment": "f32 copy of the learned cam rest angle [24EC] for the chip write. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cam_angle_kept_copy_1"
+  },
+  {
+   "address": "0xFFFF7258",
+   "kind": "ram",
+   "name": "eeprom_session_flag_7258",
+   "comment": "u8 phase flag of the chip write session. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "eeprom_session_flag_7258"
+  },
+  {
+   "address": "0xFFFF725A",
+   "kind": "ram",
+   "name": "eeprom_session_marker",
+   "comment": "u8 0x5A while a chip write session is open. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "eeprom_session_marker"
+  },
+  {
+   "address": "0xFFFF725B",
+   "kind": "ram",
+   "name": "eeprom_session_first_block",
+   "comment": "u8 index of the first block marked for writing. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "eeprom_session_first_block"
+  },
+  {
+   "address": "0xFFFF725C",
+   "kind": "ram",
+   "name": "eeprom_session_flag_725C",
+   "comment": "u8 phase flag of the chip write session. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "eeprom_session_flag_725C"
+  },
+  {
+   "address": "0xFFFF7263",
+   "kind": "ram",
+   "name": "eeprom_phase_1_result",
+   "comment": "u8, set by 0x02E968. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "eeprom_phase_1_result"
+  },
+  {
+   "address": "0xFFFF7264",
+   "kind": "ram",
+   "name": "eeprom_phase_2_result",
+   "comment": "u8, set by 0x02EB02. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "eeprom_phase_2_result"
+  },
+  {
+   "address": "0xFFFF7265",
+   "kind": "ram",
+   "name": "eeprom_phase_3_result",
+   "comment": "u8, set by 0x02ED88. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "eeprom_phase_3_result"
+  },
+  {
+   "address": "0xFFFF7266",
+   "kind": "ram",
+   "name": "eeprom_phases_done",
+   "comment": "u8, set by 0x02E8C0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "eeprom_phases_done"
+  },
+  {
+   "address": "0xFFFF7290",
+   "kind": "ram",
+   "name": "injector_time_cyl_slot_0",
+   "comment": "f32 final injector time units: max of [7328] and the after-start floor, or the cranking pulse. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "injector_time_cyl_slot_0"
+  },
+  {
+   "address": "0xFFFF7294",
+   "kind": "ram",
+   "name": "injector_time_cyl_slot_1",
+   "comment": "As [7290] for slot 1, from [732C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "injector_time_cyl_slot_1"
+  },
+  {
+   "address": "0xFFFF7298",
+   "kind": "ram",
+   "name": "injector_time_cyl_slot_2",
+   "comment": "As [7290] for slot 2, from [7330]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "injector_time_cyl_slot_2"
+  },
+  {
+   "address": "0xFFFF729C",
+   "kind": "ram",
+   "name": "injector_time_cyl_slot_3",
+   "comment": "As [7290] for slot 3, from [7334]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "injector_time_cyl_slot_3"
+  },
+  {
+   "address": "0xFFFF72A8",
+   "kind": "ram",
+   "name": "crank_end_rpm",
+   "comment": "f32 rpm that ends cranking, table 0x0AC804 (500 everywhere). (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "crank_end_rpm"
+  },
+  {
+   "address": "0xFFFF72B8",
+   "kind": "ram",
+   "name": "injection_angle_step_2",
+   "comment": "f32, used up to count [72D4] after the start. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "injection_angle_step_2"
+  },
+  {
+   "address": "0xFFFF72BC",
+   "kind": "ram",
+   "name": "injection_angle_step_3",
+   "comment": "f32, used up to count [72D5]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "injection_angle_step_3"
+  },
+  {
+   "address": "0xFFFF72C0",
+   "kind": "ram",
+   "name": "injection_angle_step_4",
+   "comment": "f32, used after count [72D5]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "injection_angle_step_4"
+  },
+  {
+   "address": "0xFFFF72C4",
+   "kind": "ram",
+   "name": "start_history_passes_a",
+   "comment": "u16 +1 per pass while the start history is judged. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "start_history_passes_a"
+  },
+  {
+   "address": "0xFFFF72C6",
+   "kind": "ram",
+   "name": "cranking_passes",
+   "comment": "u16 +1 per pass while cranking; 500 ends the restart mark. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cranking_passes"
+  },
+  {
+   "address": "0xFFFF72C8",
+   "kind": "ram",
+   "name": "crank_flag_hold",
+   "comment": "u8 0 lets [726C] be cleared. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "crank_flag_hold"
+  },
+  {
+   "address": "0xFFFF72CF",
+   "kind": "ram",
+   "name": "crank_request_last",
+   "comment": "u8 last value of [65C2]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "crank_request_last"
+  },
+  {
+   "address": "0xFFFF72D4",
+   "kind": "ram",
+   "name": "injection_angle_count_2",
+   "comment": "u8 injections up to which [72B8] applies. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "injection_angle_count_2"
+  },
+  {
+   "address": "0xFFFF72D5",
+   "kind": "ram",
+   "name": "injection_angle_count_3",
+   "comment": "u8 injections up to which [72BC] applies. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "injection_angle_count_3"
+  },
+  {
+   "address": "0xFFFF72E4",
+   "kind": "ram",
+   "name": "crank_factor_volts_or_time",
+   "comment": "f32 cranking fuel factor, table 0x0AC360. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "crank_factor_volts_or_time"
+  },
+  {
+   "address": "0xFFFF72F0",
+   "kind": "ram",
+   "name": "crank_factor_rpm_coolant",
+   "comment": "f32 cranking fuel factor, tables 0x0AD524 / 0x0AD540 / 0x0AD578. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "crank_factor_rpm_coolant"
+  },
+  {
+   "address": "0xFFFF72F8",
+   "kind": "ram",
+   "name": "long_crank_count",
+   "comment": "u8 +1 per pass while cranking. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "long_crank_count"
+  },
+  {
+   "address": "0xFFFF7304",
+   "kind": "ram",
+   "name": "test_pulse_cycle_count",
+   "comment": "u16, only with the test-mode connector. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "test_pulse_cycle_count"
+  },
+  {
+   "address": "0xFFFF7306",
+   "kind": "ram",
+   "name": "test_pulse_on",
+   "comment": "u8, only with the test-mode connector. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "test_pulse_on"
+  },
+  {
+   "address": "0xFFFF7307",
+   "kind": "ram",
+   "name": "ignition_switch_last_7307",
+   "comment": "u8 last value of [65BD]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ignition_switch_last_7307"
+  },
+  {
+   "address": "0xFFFF7308",
+   "kind": "ram",
+   "name": "fuel_pump_step_a_last",
+   "comment": "u8 last value of [8368]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "fuel_pump_step_a_last"
+  },
+  {
+   "address": "0xFFFF7309",
+   "kind": "ram",
+   "name": "fuel_pump_step_b_last",
+   "comment": "u8 last value of [8369]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "fuel_pump_step_b_last"
+  },
+  {
+   "address": "0xFFFF7318",
+   "kind": "ram",
+   "name": "ffb_cyl_slot_2",
+   "comment": "f32 final fuel base multiplier of cylinder slot 2, clamp 0 to 32. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ffb_cyl_slot_2"
+  },
+  {
+   "address": "0xFFFF731C",
+   "kind": "ram",
+   "name": "ffb_cyl_slot_3",
+   "comment": "f32 final fuel base multiplier of cylinder slot 3. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ffb_cyl_slot_3"
+  },
+  {
+   "address": "0xFFFF7320",
+   "kind": "ram",
+   "name": "fuel_factor_without_cyl",
+   "comment": "f32 fuel factor before the per-cylinder part; read by 0x037D74. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "fuel_factor_without_cyl"
+  },
+  {
+   "address": "0xFFFF7328",
+   "kind": "ram",
+   "name": "pulse_cyl_slot_0",
+   "comment": "f32 pulse units of slot 0 before the after-start floor. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "pulse_cyl_slot_0"
+  },
+  {
+   "address": "0xFFFF732C",
+   "kind": "ram",
+   "name": "pulse_cyl_slot_1",
+   "comment": "As [7328], slot 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "pulse_cyl_slot_1"
+  },
+  {
+   "address": "0xFFFF7330",
+   "kind": "ram",
+   "name": "pulse_cyl_slot_2",
+   "comment": "As [7328], slot 2. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "pulse_cyl_slot_2"
+  },
+  {
+   "address": "0xFFFF7334",
+   "kind": "ram",
+   "name": "pulse_cyl_slot_3",
+   "comment": "As [7328], slot 3. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "pulse_cyl_slot_3"
+  },
+  {
+   "address": "0xFFFF7338",
+   "kind": "ram",
+   "name": "pulse_basic",
+   "comment": "f32 pulse without closed-loop correction, read by 0x03D0B8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "pulse_basic"
+  },
+  {
+   "address": "0xFFFF7340",
+   "kind": "ram",
+   "name": "ffb_scale",
+   "comment": "f32 last factor of the per-cylinder fuel base. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ffb_scale"
+  },
+  {
+   "address": "0xFFFF734C",
+   "kind": "ram",
+   "name": "injector_dead_time_copy",
+   "comment": "f32 injector latency term added to asynchronous pulses. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "injector_dead_time_copy"
+  },
+  {
+   "address": "0xFFFF735C",
+   "kind": "ram",
+   "name": "post_start_a_work_735C",
+   "comment": "f32 work cell of the after-start term A. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_a_work_735C"
+  },
+  {
+   "address": "0xFFFF7360",
+   "kind": "ram",
+   "name": "post_start_a_factor_2",
+   "comment": "f32 table 0x0AD5B0, used while [7369] is 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_a_factor_2"
+  },
+  {
+   "address": "0xFFFF7364",
+   "kind": "ram",
+   "name": "post_start_a_ramp",
+   "comment": "f32 factor of the after-start term A. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_a_ramp"
+  },
+  {
+   "address": "0xFFFF7368",
+   "kind": "ram",
+   "name": "post_start_a_start_kind",
+   "comment": "u8 which kind of start chose the tables. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_a_start_kind"
+  },
+  {
+   "address": "0xFFFF7369",
+   "kind": "ram",
+   "name": "post_start_a_factor_2_on",
+   "comment": "u8 1: [7360] is used. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_a_factor_2_on"
+  },
+  {
+   "address": "0xFFFF736A",
+   "kind": "ram",
+   "name": "post_start_a_count",
+   "comment": "u16 passes of the after-start term A. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_a_count"
+  },
+  {
+   "address": "0xFFFF736C",
+   "kind": "ram",
+   "name": "post_start_a_step_count",
+   "comment": "u16 passes since the last step. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_a_step_count"
+  },
+  {
+   "address": "0xFFFF736E",
+   "kind": "ram",
+   "name": "post_start_a_hold",
+   "comment": "u16 length of the hold, tables 0x0AC3A0 / 0x0AC3AC. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_a_hold"
+  },
+  {
+   "address": "0xFFFF7370",
+   "kind": "ram",
+   "name": "crank_flag_last_7370",
+   "comment": "u8 last value of [726C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "crank_flag_last_7370"
+  },
+  {
+   "address": "0xFFFF737C",
+   "kind": "ram",
+   "name": "post_start_b_part_1",
+   "comment": "f32 part of the after-start term B. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_b_part_1"
+  },
+  {
+   "address": "0xFFFF7384",
+   "kind": "ram",
+   "name": "post_start_b_part_2",
+   "comment": "f32 part of the after-start term B. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_b_part_2"
+  },
+  {
+   "address": "0xFFFF7388",
+   "kind": "ram",
+   "name": "post_start_b_value_1",
+   "comment": "f32 start value of [737C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_b_value_1"
+  },
+  {
+   "address": "0xFFFF738C",
+   "kind": "ram",
+   "name": "post_start_b_value_2",
+   "comment": "f32 start value of [7384]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_b_value_2"
+  },
+  {
+   "address": "0xFFFF7390",
+   "kind": "ram",
+   "name": "post_start_b_table",
+   "comment": "f32 table 0x0ACAF0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_b_table"
+  },
+  {
+   "address": "0xFFFF7394",
+   "kind": "ram",
+   "name": "post_start_b_factor",
+   "comment": "f32 1.0 or 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_b_factor"
+  },
+  {
+   "address": "0xFFFF7398",
+   "kind": "ram",
+   "name": "post_start_b_step_1",
+   "comment": "f32 table 0x0ACB18 at the start (0). (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_b_step_1"
+  },
+  {
+   "address": "0xFFFF739C",
+   "kind": "ram",
+   "name": "post_start_b_step_2",
+   "comment": "f32 table 0x0ACB2C at the start (0). (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_b_step_2"
+  },
+  {
+   "address": "0xFFFF73A8",
+   "kind": "ram",
+   "name": "warmup_enrichment_map",
+   "comment": "f32 warm-up enrichment map, blended by the Cruise weight. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "warmup_enrichment_map"
+  },
+  {
+   "address": "0xFFFF73B4",
+   "kind": "ram",
+   "name": "transient_fuel_total",
+   "comment": "f32 (T1 + T2 + T3) times the load fall multiplier; 0 when gated. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_fuel_total"
+  },
+  {
+   "address": "0xFFFF73B8",
+   "kind": "ram",
+   "name": "transient_t1_coolant",
+   "comment": "f32 tables 0x0ACB54 / 0x0ACB7C / 0x0ACB90 / 0x0ACB68. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t1_coolant"
+  },
+  {
+   "address": "0xFFFF73BC",
+   "kind": "ram",
+   "name": "transient_t2_coolant",
+   "comment": "f32 tables 0x0AD810 / 0x0AD7F4 / 0x0AD82C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t2_coolant"
+  },
+  {
+   "address": "0xFFFF73C0",
+   "kind": "ram",
+   "name": "transient_t3_coolant",
+   "comment": "f32, 1.0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t3_coolant"
+  },
+  {
+   "address": "0xFFFF73C4",
+   "kind": "ram",
+   "name": "transient_t1_rpm",
+   "comment": "f32 rpm factor of term 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t1_rpm"
+  },
+  {
+   "address": "0xFFFF73C8",
+   "kind": "ram",
+   "name": "transient_t2_rpm",
+   "comment": "f32 rpm factor of term 2. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t2_rpm"
+  },
+  {
+   "address": "0xFFFF73CC",
+   "kind": "ram",
+   "name": "transient_t3_rpm",
+   "comment": "f32 rpm factor of term 3, 1.0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t3_rpm"
+  },
+  {
+   "address": "0xFFFF73D4",
+   "kind": "ram",
+   "name": "wall_load_slow",
+   "comment": "f32 slow lag (0.015) of the load input [73B0]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "wall_load_slow"
+  },
+  {
+   "address": "0xFFFF73D8",
+   "kind": "ram",
+   "name": "load_change_fast",
+   "comment": "f32 load change that drives transient term 2. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "load_change_fast"
+  },
+  {
+   "address": "0xFFFF73DC",
+   "kind": "ram",
+   "name": "load_change_slow",
+   "comment": "f32 load change that drives transient term 3. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "load_change_slow"
+  },
+  {
+   "address": "0xFFFF73E4",
+   "kind": "ram",
+   "name": "transient_mult_part_b",
+   "comment": "f32 second part of the load fall multiplier. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_mult_part_b"
+  },
+  {
+   "address": "0xFFFF73E8",
+   "kind": "ram",
+   "name": "transient_airpressure_factor",
+   "comment": "f32 table 0x0AC41C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_airpressure_factor"
+  },
+  {
+   "address": "0xFFFF73EC",
+   "kind": "ram",
+   "name": "load_change_two_passes",
+   "comment": "f32 load change that drives transient term 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "load_change_two_passes"
+  },
+  {
+   "address": "0xFFFF73F0",
+   "kind": "ram",
+   "name": "transient_t1",
+   "comment": "f32 term 1 before its rpm and coolant factors. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t1"
+  },
+  {
+   "address": "0xFFFF73F4",
+   "kind": "ram",
+   "name": "transient_t2",
+   "comment": "f32 term 2 before its rpm and coolant factors. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t2"
+  },
+  {
+   "address": "0xFFFF73F8",
+   "kind": "ram",
+   "name": "transient_t3",
+   "comment": "f32 term 3 before its rpm and coolant factors. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t3"
+  },
+  {
+   "address": "0xFFFF73FC",
+   "kind": "ram",
+   "name": "transient_mult_decay",
+   "comment": "f32 decay factor of the load fall multiplier. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_mult_decay"
+  },
+  {
+   "address": "0xFFFF7404",
+   "kind": "ram",
+   "name": "transient_hold_limit",
+   "comment": "u16 25 or 625 passes. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_hold_limit"
+  },
+  {
+   "address": "0xFFFF7408",
+   "kind": "ram",
+   "name": "load_history_1",
+   "comment": "f32 last load input [73B0]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "load_history_1"
+  },
+  {
+   "address": "0xFFFF740C",
+   "kind": "ram",
+   "name": "load_history_2",
+   "comment": "f32 load input two passes ago. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "load_history_2"
+  },
+  {
+   "address": "0xFFFF7410",
+   "kind": "ram",
+   "name": "load_history_3",
+   "comment": "f32 load input three passes ago. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "load_history_3"
+  },
+  {
+   "address": "0xFFFF7414",
+   "kind": "ram",
+   "name": "rpm_for_transient",
+   "comment": "f32 copy of [6624]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rpm_for_transient"
+  },
+  {
+   "address": "0xFFFF7418",
+   "kind": "ram",
+   "name": "transient_t1_gain",
+   "comment": "f32 table 0x0ACCA8 (rising) or 0x0ACC94. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t1_gain"
+  },
+  {
+   "address": "0xFFFF741C",
+   "kind": "ram",
+   "name": "transient_t1_lift_factor",
+   "comment": "f32 table 0x0AC3F4, while [641C] is 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t1_lift_factor"
+  },
+  {
+   "address": "0xFFFF7420",
+   "kind": "ram",
+   "name": "transient_t1_rise",
+   "comment": "f32 table 0x0ACCBC. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t1_rise"
+  },
+  {
+   "address": "0xFFFF7424",
+   "kind": "ram",
+   "name": "transient_t1_fall",
+   "comment": "f32 table 0x0ACCD0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t1_fall"
+  },
+  {
+   "address": "0xFFFF7428",
+   "kind": "ram",
+   "name": "transient_t2_lift_factor",
+   "comment": "f32 table 0x0AC408, while [641C] is 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t2_lift_factor"
+  },
+  {
+   "address": "0xFFFF742C",
+   "kind": "ram",
+   "name": "transient_t2_rise",
+   "comment": "f32 table 0x0ACCE4. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t2_rise"
+  },
+  {
+   "address": "0xFFFF7430",
+   "kind": "ram",
+   "name": "transient_t2_fall",
+   "comment": "f32 table 0x0ACCF8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_t2_fall"
+  },
+  {
+   "address": "0xFFFF7434",
+   "kind": "ram",
+   "name": "transient_mult_airpressure",
+   "comment": "f32 table 0x0AC43C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_mult_airpressure"
+  },
+  {
+   "address": "0xFFFF7438",
+   "kind": "ram",
+   "name": "transient_mult_step_a",
+   "comment": "f32 table 0x0ACD54. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_mult_step_a"
+  },
+  {
+   "address": "0xFFFF743C",
+   "kind": "ram",
+   "name": "transient_mult_step_b",
+   "comment": "f32 table 0x0ACD68. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_mult_step_b"
+  },
+  {
+   "address": "0xFFFF7440",
+   "kind": "ram",
+   "name": "transient_mult_hold",
+   "comment": "u8 passes before the multiplier decays. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_mult_hold"
+  },
+  {
+   "address": "0xFFFF7446",
+   "kind": "ram",
+   "name": "transient_after_start_latch",
+   "comment": "u8 0 while cranking, 1 after the first qualifying pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "transient_after_start_latch"
+  },
+  {
+   "address": "0xFFFF7468",
+   "kind": "ram",
+   "name": "cut_tier_passes",
+   "comment": "u8 +1 per pass while the overrun cut tier is 1 or more. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cut_tier_passes"
+  },
+  {
+   "address": "0xFFFF76D8",
+   "kind": "ram",
+   "name": "afc_model_out_a",
+   "comment": "f32 closed loop model output, read by 0x067A00. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afc_model_out_a"
+  },
+  {
+   "address": "0xFFFF76DC",
+   "kind": "ram",
+   "name": "afc_model_out_b",
+   "comment": "f32 closed loop model output, read by 0x067A00. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afc_model_out_b"
+  },
+  {
+   "address": "0xFFFF7718",
+   "kind": "ram",
+   "name": "afc_lo_bound_start",
+   "comment": "f32 0.75 at the reset. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afc_lo_bound_start"
+  },
+  {
+   "address": "0xFFFF772C",
+   "kind": "ram",
+   "name": "afc_bound_cap_table",
+   "comment": "f32 table 0x0ACE40. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afc_bound_cap_table"
+  },
+  {
+   "address": "0xFFFF77A8",
+   "kind": "ram",
+   "name": "post_cut_fuel_term_last",
+   "comment": "f32 last value of [7BCC]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_cut_fuel_term_last"
+  },
+  {
+   "address": "0xFFFF77AC",
+   "kind": "ram",
+   "name": "afc_bound_width",
+   "comment": "f32 table 0x0AC4D4. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afc_bound_width"
+  },
+  {
+   "address": "0xFFFF77B0",
+   "kind": "ram",
+   "name": "afc_hi_bound_timer",
+   "comment": "u16 counts down. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afc_hi_bound_timer"
+  },
+  {
+   "address": "0xFFFF77B2",
+   "kind": "ram",
+   "name": "afc_lo_bound_timer",
+   "comment": "u16 counts down; its start value is 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afc_lo_bound_timer"
+  },
+  {
+   "address": "0xFFFF77B4",
+   "kind": "ram",
+   "name": "afc_bound_hold_timer",
+   "comment": "u16 counts down. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afc_bound_hold_timer"
+  },
+  {
+   "address": "0xFFFF77C4",
+   "kind": "ram",
+   "name": "cl_lambda_target_limited",
+   "comment": "f32 target after its limits. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cl_lambda_target_limited"
+  },
+  {
+   "address": "0xFFFF77CC",
+   "kind": "ram",
+   "name": "cl_target_entry_error",
+   "comment": "f32 [6540] minus the target, taken when closed loop starts. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cl_target_entry_error"
+  },
+  {
+   "address": "0xFFFF77D0",
+   "kind": "ram",
+   "name": "cl_target_cold_map",
+   "comment": "f32 table 0x0AD89C or 0x0AD880, coolant and load. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cl_target_cold_map"
+  },
+  {
+   "address": "0xFFFF77D4",
+   "kind": "ram",
+   "name": "cl_target_cold_term",
+   "comment": "f32 [77D0] while [6354] is low, else 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cl_target_cold_term"
+  },
+  {
+   "address": "0xFFFF77E8",
+   "kind": "ram",
+   "name": "cl_target_const_77E8",
+   "comment": "f32 constant 0x0CBFB8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cl_target_const_77E8"
+  },
+  {
+   "address": "0xFFFF77EC",
+   "kind": "ram",
+   "name": "cl_target_const_77EC",
+   "comment": "f32 constant 0x0CBFC0 or table 0x0ACE6C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cl_target_const_77EC"
+  },
+  {
+   "address": "0xFFFF77F0",
+   "kind": "ram",
+   "name": "cl_target_const_77F0",
+   "comment": "f32 constant 0x0CBFC8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cl_target_const_77F0"
+  },
+  {
+   "address": "0xFFFF77F8",
+   "kind": "ram",
+   "name": "cl_target_term_77F8_zero",
+   "comment": "f32 always written 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cl_target_term_77F8_zero"
+  },
+  {
+   "address": "0xFFFF77FC",
+   "kind": "ram",
+   "name": "warmup_target_limit_raw",
+   "comment": "f32 warm-up limit before its copy to [7800]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "warmup_target_limit_raw"
+  },
+  {
+   "address": "0xFFFF7834",
+   "kind": "ram",
+   "name": "rear_o2_volts_at_pass",
+   "comment": "f32 copy of [43FC]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_o2_volts_at_pass"
+  },
+  {
+   "address": "0xFFFF7854",
+   "kind": "ram",
+   "name": "front_lean_length_copy",
+   "comment": "u16 copy of [6550]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "front_lean_length_copy"
+  },
+  {
+   "address": "0xFFFF7856",
+   "kind": "ram",
+   "name": "post_lean_wait_7856",
+   "comment": "u16, stays 0 because its limit is 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_lean_wait_7856"
+  },
+  {
+   "address": "0xFFFF785C",
+   "kind": "ram",
+   "name": "cl_target_dead_count_a",
+   "comment": "u16, dead: needs an input below 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cl_target_dead_count_a"
+  },
+  {
+   "address": "0xFFFF785E",
+   "kind": "ram",
+   "name": "cl_target_dead_count_b",
+   "comment": "u16, dead: needs an input below 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cl_target_dead_count_b"
+  },
+  {
+   "address": "0xFFFF7860",
+   "kind": "ram",
+   "name": "write_77F4_passes",
+   "comment": "u16 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "write_77F4_passes"
+  },
+  {
+   "address": "0xFFFF787C",
+   "kind": "ram",
+   "name": "afl_vote_window",
+   "comment": "u16 votes needed, table 0x0ACEF0 or constant. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_vote_window"
+  },
+  {
+   "address": "0xFFFF788C",
+   "kind": "ram",
+   "name": "afl_gate_air_temp",
+   "comment": "f32 copy of [6364]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_gate_air_temp"
+  },
+  {
+   "address": "0xFFFF7894",
+   "kind": "ram",
+   "name": "afl_gate_vapour",
+   "comment": "f32 copy of [69FC]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_gate_vapour"
+  },
+  {
+   "address": "0xFFFF7898",
+   "kind": "ram",
+   "name": "afl_gate_vapour_state",
+   "comment": "u16 copy of [6A22]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_gate_vapour_state"
+  },
+  {
+   "address": "0xFFFF789A",
+   "kind": "ram",
+   "name": "afl_vote_window_last",
+   "comment": "u16 last value of [787C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_vote_window_last"
+  },
+  {
+   "address": "0xFFFF789C",
+   "kind": "ram",
+   "name": "afl_vote_passes",
+   "comment": "u8 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_vote_passes"
+  },
+  {
+   "address": "0xFFFF789D",
+   "kind": "ram",
+   "name": "afl_window_countdown_last",
+   "comment": "u8 last value of [787E]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_window_countdown_last"
+  },
+  {
+   "address": "0xFFFF789E",
+   "kind": "ram",
+   "name": "afl_window_passes",
+   "comment": "u8 +1 while [787E] runs, up to 20. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_window_passes"
+  },
+  {
+   "address": "0xFFFF789F",
+   "kind": "ram",
+   "name": "afl_gate_last",
+   "comment": "u8 last value of [7880]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_gate_last"
+  },
+  {
+   "address": "0xFFFF78A4",
+   "kind": "ram",
+   "name": "afl_gate_load_steady",
+   "comment": "u8 load change under 0.012. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_gate_load_steady"
+  },
+  {
+   "address": "0xFFFF78A5",
+   "kind": "ram",
+   "name": "afl_gate_airflow_ok",
+   "comment": "u8, one condition of [7884]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_gate_airflow_ok"
+  },
+  {
+   "address": "0xFFFF78A6",
+   "kind": "ram",
+   "name": "afl_throttle_closed_last",
+   "comment": "u8 last value of [78A1]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "afl_throttle_closed_last"
+  },
+  {
+   "address": "0xFFFF78B4",
+   "kind": "ram",
+   "name": "rear_o2_volts_lag_for_side",
+   "comment": "f32 lag of [43FC] for the rich / lean side flag. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_o2_volts_lag_for_side"
+  },
+  {
+   "address": "0xFFFF78B8",
+   "kind": "ram",
+   "name": "rear_o2_target_smoothed",
+   "comment": "f32 volts, lag 0.1 of [7924]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_o2_target_smoothed"
+  },
+  {
+   "address": "0xFFFF7914",
+   "kind": "ram",
+   "name": "rear_trim_gate_rpm",
+   "comment": "f32 copy of [6624]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_trim_gate_rpm"
+  },
+  {
+   "address": "0xFFFF7918",
+   "kind": "ram",
+   "name": "rear_trim_gate_load",
+   "comment": "f32 copy of [63F8]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_trim_gate_load"
+  },
+  {
+   "address": "0xFFFF791C",
+   "kind": "ram",
+   "name": "rear_trim_gate_coolant",
+   "comment": "f32 copy of [6350]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_trim_gate_coolant"
+  },
+  {
+   "address": "0xFFFF7920",
+   "kind": "ram",
+   "name": "rear_trim_airflow",
+   "comment": "f32 copy of [63CC]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_trim_airflow"
+  },
+  {
+   "address": "0xFFFF7924",
+   "kind": "ram",
+   "name": "rear_o2_target_raw",
+   "comment": "f32 volts, table 0x0AC530. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_o2_target_raw"
+  },
+  {
+   "address": "0xFFFF7928",
+   "kind": "ram",
+   "name": "rear_trim_gate_vapour",
+   "comment": "u8 copy of [6A28]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_trim_gate_vapour"
+  },
+  {
+   "address": "0xFFFF792C",
+   "kind": "ram",
+   "name": "rear_o2_volts_lag_last",
+   "comment": "f32 last value of [78B4]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_o2_volts_lag_last"
+  },
+  {
+   "address": "0xFFFF7938",
+   "kind": "ram",
+   "name": "rear_trim_gate_air_mass",
+   "comment": "f32 copy of [63D4]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_trim_gate_air_mass"
+  },
+  {
+   "address": "0xFFFF793C",
+   "kind": "ram",
+   "name": "rear_trim_air_mass_needed",
+   "comment": "f32 table 0x0AD944. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_trim_air_mass_needed"
+  },
+  {
+   "address": "0xFFFF7940",
+   "kind": "ram",
+   "name": "rear_trim_p_off",
+   "comment": "u8 1: proportional part [78AC] is 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_trim_p_off"
+  },
+  {
+   "address": "0xFFFF7941",
+   "kind": "ram",
+   "name": "catalyst_test_running_copy",
+   "comment": "u8 copy of [984D]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "catalyst_test_running_copy"
+  },
+  {
+   "address": "0xFFFF7944",
+   "kind": "ram",
+   "name": "rear_trim_kept_copy",
+   "comment": "f32 copy of [790C] on entry. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_trim_kept_copy"
+  },
+  {
+   "address": "0xFFFF7948",
+   "kind": "ram",
+   "name": "rear_trim_far_off_passes",
+   "comment": "u16 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_trim_far_off_passes"
+  },
+  {
+   "address": "0xFFFF7958",
+   "kind": "ram",
+   "name": "rear_learn_airflow",
+   "comment": "f32 copy of [63CC]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_learn_airflow"
+  },
+  {
+   "address": "0xFFFF7960",
+   "kind": "ram",
+   "name": "rear_learn_load_change",
+   "comment": "f32 absolute value of [63FC]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_learn_load_change"
+  },
+  {
+   "address": "0xFFFF7964",
+   "kind": "ram",
+   "name": "rear_learn_rpm",
+   "comment": "f32 copy of [6624]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_learn_rpm"
+  },
+  {
+   "address": "0xFFFF796C",
+   "kind": "ram",
+   "name": "rear_learn_load",
+   "comment": "f32 copy of [63F8]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_learn_load"
+  },
+  {
+   "address": "0xFFFF7970",
+   "kind": "ram",
+   "name": "rear_learn_maf",
+   "comment": "f32 copy of [63C4]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_learn_maf"
+  },
+  {
+   "address": "0xFFFF7974",
+   "kind": "ram",
+   "name": "rear_learn_step_up",
+   "comment": "f32 table 0x0AD068. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_learn_step_up"
+  },
+  {
+   "address": "0xFFFF7978",
+   "kind": "ram",
+   "name": "rear_learn_step_down",
+   "comment": "f32 table 0x0AD07C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_learn_step_down"
+  },
+  {
+   "address": "0xFFFF797C",
+   "kind": "ram",
+   "name": "rear_learn_band_low",
+   "comment": "f32 table 0x0ADA5C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_learn_band_low"
+  },
+  {
+   "address": "0xFFFF7980",
+   "kind": "ram",
+   "name": "rear_learn_band_high",
+   "comment": "f32 table 0x0ADA70. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_learn_band_high"
+  },
+  {
+   "address": "0xFFFF7984",
+   "kind": "ram",
+   "name": "rear_learn_vapour_state",
+   "comment": "u16 copy of [6A22]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_learn_vapour_state"
+  },
+  {
+   "address": "0xFFFF7994",
+   "kind": "ram",
+   "name": "ol_enrich_map_a",
+   "comment": "f32 open loop fuel map result, tables 0x0AD674 and others. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ol_enrich_map_a"
+  },
+  {
+   "address": "0xFFFF7998",
+   "kind": "ram",
+   "name": "ol_enrich_floor_b",
+   "comment": "f32 floor, table 0x0AC5D0 or 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ol_enrich_floor_b"
+  },
+  {
+   "address": "0xFFFF799C",
+   "kind": "ram",
+   "name": "ol_enrich_floor_c",
+   "comment": "f32 floor, 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ol_enrich_floor_c"
+  },
+  {
+   "address": "0xFFFF79B0",
+   "kind": "ram",
+   "name": "exhaust_temp_map_a",
+   "comment": "f32 table 0x0AD998 or 0x0AD9B4. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "exhaust_temp_map_a"
+  },
+  {
+   "address": "0xFFFF79D0",
+   "kind": "ram",
+   "name": "ol_entry_pulse_limit",
+   "comment": "f32 table 0x0AD0A4, compared with [7348]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ol_entry_pulse_limit"
+  },
+  {
+   "address": "0xFFFF79D4",
+   "kind": "ram",
+   "name": "exhaust_temp_map_b",
+   "comment": "f32 table 0x0AD960 or 0x0AD97C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "exhaust_temp_map_b"
+  },
+  {
+   "address": "0xFFFF79D8",
+   "kind": "ram",
+   "name": "exhaust_temp_factor",
+   "comment": "f32 table 0x0AC5F8 or 0x0AC60C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "exhaust_temp_factor"
+  },
+  {
+   "address": "0xFFFF79DC",
+   "kind": "ram",
+   "name": "exhaust_temp_map_c",
+   "comment": "f32 table 0x0AD9D0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "exhaust_temp_map_c"
+  },
+  {
+   "address": "0xFFFF79E4",
+   "kind": "ram",
+   "name": "ol_enrich_low_iam_map",
+   "comment": "f32 low knock multiplier map before it is weighted. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ol_enrich_low_iam_map"
+  },
+  {
+   "address": "0xFFFF79E8",
+   "kind": "ram",
+   "name": "ol_delay_word_a",
+   "comment": "u16 work word of the open loop delay. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ol_delay_word_a"
+  },
+  {
+   "address": "0xFFFF79EA",
+   "kind": "ram",
+   "name": "ol_delay_word_b",
+   "comment": "u16 work word of the open loop delay. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ol_delay_word_b"
+  },
+  {
+   "address": "0xFFFF79EC",
+   "kind": "ram",
+   "name": "ol_delay_word_c",
+   "comment": "u16 work word of the open loop delay. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ol_delay_word_c"
+  },
+  {
+   "address": "0xFFFF79EE",
+   "kind": "ram",
+   "name": "ol_delay_passes",
+   "comment": "u16 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "ol_delay_passes"
+  },
+  {
+   "address": "0xFFFF7A10",
+   "kind": "ram",
+   "name": "drive_off_trigger_last",
+   "comment": "u8 last value of [7A0C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "drive_off_trigger_last"
+  },
+  {
+   "address": "0xFFFF7A11",
+   "kind": "ram",
+   "name": "neutral_switch_last_7A11",
+   "comment": "u8 last value of [65C0]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "neutral_switch_last_7A11"
+  },
+  {
+   "address": "0xFFFF7A12",
+   "kind": "ram",
+   "name": "neutral_switch_older_7A12",
+   "comment": "u8 last value of [7A11]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "neutral_switch_older_7A12"
+  },
+  {
+   "address": "0xFFFF7A14",
+   "kind": "ram",
+   "name": "post_start_target_term",
+   "comment": "f32 copy of [7A18], limited later in the run. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "post_start_target_term"
+  },
+  {
+   "address": "0xFFFF7A28",
+   "kind": "ram",
+   "name": "hot_enrich_load_gate",
+   "comment": "u8 load above the hot enrichment limit. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "hot_enrich_load_gate"
+  },
+  {
+   "address": "0xFFFF7A30",
+   "kind": "ram",
+   "name": "hot_enrich_plate",
+   "comment": "f32 copy of [62F8]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "hot_enrich_plate"
+  },
+  {
+   "address": "0xFFFF7A34",
+   "kind": "ram",
+   "name": "hot_enrich_rpm",
+   "comment": "f32 copy of [6624]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "hot_enrich_rpm"
+  },
+  {
+   "address": "0xFFFF7A38",
+   "kind": "ram",
+   "name": "hot_enrich_step",
+   "comment": "f32 0, 0.1 or 0.2 by coolant. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "hot_enrich_step"
+  },
+  {
+   "address": "0xFFFF7A3C",
+   "kind": "ram",
+   "name": "hot_enrich_plate_gate",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "hot_enrich_plate_gate"
+  },
+  {
+   "address": "0xFFFF7A3D",
+   "kind": "ram",
+   "name": "hot_enrich_coolant_gate",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "hot_enrich_coolant_gate"
+  },
+  {
+   "address": "0xFFFF7A3E",
+   "kind": "ram",
+   "name": "hot_enrich_rpm_gate",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "hot_enrich_rpm_gate"
+  },
+  {
+   "address": "0xFFFF7A3F",
+   "kind": "ram",
+   "name": "hot_enrich_load_passes_a",
+   "comment": "u8 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "hot_enrich_load_passes_a"
+  },
+  {
+   "address": "0xFFFF7A40",
+   "kind": "ram",
+   "name": "hot_enrich_load_passes_b",
+   "comment": "u8 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "hot_enrich_load_passes_b"
+  },
+  {
+   "address": "0xFFFF7A48",
+   "kind": "ram",
+   "name": "vapour_fuel_share_lagged",
+   "comment": "f32 share of the fuel that comes from tank vapour. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_fuel_share_lagged"
+  },
+  {
+   "address": "0xFFFF7A4C",
+   "kind": "ram",
+   "name": "vapour_fuel_share_raw",
+   "comment": "f32 before the lag, limit 0.125. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_fuel_share_raw"
+  },
+  {
+   "address": "0xFFFF7A50",
+   "kind": "ram",
+   "name": "vapour_fuel_start_passes",
+   "comment": "u8 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_fuel_start_passes"
+  },
+  {
+   "address": "0xFFFF7A51",
+   "kind": "ram",
+   "name": "vapour_lag_passes_a",
+   "comment": "u8 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_lag_passes_a"
+  },
+  {
+   "address": "0xFFFF7A52",
+   "kind": "ram",
+   "name": "vapour_lag_passes_b",
+   "comment": "u8 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_lag_passes_b"
+  },
+  {
+   "address": "0xFFFF7A54",
+   "kind": "ram",
+   "name": "vapour_flow_lagged",
+   "comment": "f32 g/s, lag of [69F4]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_flow_lagged"
+  },
+  {
+   "address": "0xFFFF7A58",
+   "kind": "ram",
+   "name": "vapour_flow_lag_factor",
+   "comment": "f32 0.5 or 0.25. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_flow_lag_factor"
+  },
+  {
+   "address": "0xFFFF7A5C",
+   "kind": "ram",
+   "name": "vapour_fuel_on",
+   "comment": "u8 bit 6 of [6A29]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_fuel_on"
+  },
+  {
+   "address": "0xFFFF7A64",
+   "kind": "ram",
+   "name": "vapour_flow_copy",
+   "comment": "f32 copy of [69F4]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_flow_copy"
+  },
+  {
+   "address": "0xFFFF7A68",
+   "kind": "ram",
+   "name": "vapour_fuel_coolant",
+   "comment": "f32 copy of [6350]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_fuel_coolant"
+  },
+  {
+   "address": "0xFFFF7A70",
+   "kind": "ram",
+   "name": "vapour_share_lag_factor",
+   "comment": "f32 table 0x0AD104 (1.0). (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_share_lag_factor"
+  },
+  {
+   "address": "0xFFFF7A7C",
+   "kind": "ram",
+   "name": "per_cyl_addend_1",
+   "comment": "f32 rough-running fuel for slot 1, 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "per_cyl_addend_1"
+  },
+  {
+   "address": "0xFFFF7A80",
+   "kind": "ram",
+   "name": "per_cyl_addend_2",
+   "comment": "f32 rough-running fuel for slot 2, up to 0.6. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "per_cyl_addend_2"
+  },
+  {
+   "address": "0xFFFF7A84",
+   "kind": "ram",
+   "name": "per_cyl_addend_3",
+   "comment": "f32 rough-running fuel for slot 3, 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "per_cyl_addend_3"
+  },
+  {
+   "address": "0xFFFF7A8C",
+   "kind": "ram",
+   "name": "per_cyl_addend_cap_1",
+   "comment": "f32 constant. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "per_cyl_addend_cap_1"
+  },
+  {
+   "address": "0xFFFF7A90",
+   "kind": "ram",
+   "name": "per_cyl_addend_cap_2",
+   "comment": "f32 constant. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "per_cyl_addend_cap_2"
+  },
+  {
+   "address": "0xFFFF7A94",
+   "kind": "ram",
+   "name": "per_cyl_addend_cap_3",
+   "comment": "f32 constant. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "per_cyl_addend_cap_3"
+  },
+  {
+   "address": "0xFFFF7A98",
+   "kind": "ram",
+   "name": "per_cyl_rough_count",
+   "comment": "u8 x 4: rough firings per slot. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "per_cyl_rough_count"
+  },
+  {
+   "address": "0xFFFF7A9C",
+   "kind": "ram",
+   "name": "per_cyl_smooth_count",
+   "comment": "u8 x 4: smooth firings per slot. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "per_cyl_smooth_count"
+  },
+  {
+   "address": "0xFFFF7AA4",
+   "kind": "ram",
+   "name": "per_cyl_rough_limit",
+   "comment": "f32 table 0x0AB51C or 0x0AB880. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "per_cyl_rough_limit"
+  },
+  {
+   "address": "0xFFFF7AA8",
+   "kind": "ram",
+   "name": "per_cyl_rough_limit_factor",
+   "comment": "f32 table 0x0AD464. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "per_cyl_rough_limit_factor"
+  },
+  {
+   "address": "0xFFFF7AEC",
+   "kind": "ram",
+   "name": "passes_since_67EE_copy",
+   "comment": "u16 copy of [67EE]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "passes_since_67EE_copy"
+  },
+  {
+   "address": "0xFFFF7AEF",
+   "kind": "ram",
+   "name": "crank_seen_for_trip",
+   "comment": "u8 edge memory of the trip count. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "crank_seen_for_trip"
+  },
+  {
+   "address": "0xFFFF7AF0",
+   "kind": "ram",
+   "name": "crank_flag_last_7AF0",
+   "comment": "u8 last value of [726C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "crank_flag_last_7AF0"
+  },
+  {
+   "address": "0xFFFF7B08",
+   "kind": "ram",
+   "name": "dual_acc_a_part_1",
+   "comment": "f32 first group of 0x0382C2, 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "dual_acc_a_part_1"
+  },
+  {
+   "address": "0xFFFF7B0C",
+   "kind": "ram",
+   "name": "dual_acc_a_part_2",
+   "comment": "f32 first group of 0x0382C2, 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "dual_acc_a_part_2"
+  },
+  {
+   "address": "0xFFFF7B10",
+   "kind": "ram",
+   "name": "dual_acc_a_limited",
+   "comment": "f32 first group of 0x0382C2, clamped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "dual_acc_a_limited"
+  },
+  {
+   "address": "0xFFFF7B18",
+   "kind": "ram",
+   "name": "dual_acc_b_part_1",
+   "comment": "f32 second group of 0x0382C2, 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "dual_acc_b_part_1"
+  },
+  {
+   "address": "0xFFFF7B1C",
+   "kind": "ram",
+   "name": "dual_acc_b_part_2",
+   "comment": "f32 second group of 0x0382C2, 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "dual_acc_b_part_2"
+  },
+  {
+   "address": "0xFFFF7B20",
+   "kind": "ram",
+   "name": "dual_acc_b_limited",
+   "comment": "f32 second group of 0x0382C2, clamped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "dual_acc_b_limited"
+  },
+  {
+   "address": "0xFFFF7B44",
+   "kind": "ram",
+   "name": "idle_balance_fuel_0",
+   "comment": "f32 idle fuel trim of slot 0; 0 away from idle. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_fuel_0"
+  },
+  {
+   "address": "0xFFFF7B48",
+   "kind": "ram",
+   "name": "idle_balance_fuel_1",
+   "comment": "f32 idle fuel trim of slot 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_fuel_1"
+  },
+  {
+   "address": "0xFFFF7B4C",
+   "kind": "ram",
+   "name": "idle_balance_fuel_2",
+   "comment": "f32 idle fuel trim of slot 2. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_fuel_2"
+  },
+  {
+   "address": "0xFFFF7B50",
+   "kind": "ram",
+   "name": "idle_balance_fuel_3",
+   "comment": "f32 idle fuel trim of slot 3. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_fuel_3"
+  },
+  {
+   "address": "0xFFFF7B54",
+   "kind": "ram",
+   "name": "idle_balance_fuel_step_now",
+   "comment": "f32 smallest of [7B58], [7B5C] and constant 0x0CC3B0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_fuel_step_now"
+  },
+  {
+   "address": "0xFFFF7B58",
+   "kind": "ram",
+   "name": "idle_balance_step_a",
+   "comment": "f32 constant at key-on. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_step_a"
+  },
+  {
+   "address": "0xFFFF7B5C",
+   "kind": "ram",
+   "name": "idle_balance_step_b",
+   "comment": "f32 constant at key-on. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_step_b"
+  },
+  {
+   "address": "0xFFFF7B64",
+   "kind": "ram",
+   "name": "idle_balance_slot",
+   "comment": "u8 cylinder slot being trimmed. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_slot"
+  },
+  {
+   "address": "0xFFFF7B68",
+   "kind": "ram",
+   "name": "idle_balance_limit",
+   "comment": "f32 table 0x0AC6FC. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_limit"
+  },
+  {
+   "address": "0xFFFF7BC8",
+   "kind": "ram",
+   "name": "low_pulse_factor_now",
+   "comment": "f32 low pulse multiplier, table 0x0AC760. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "low_pulse_factor_now"
+  },
+  {
+   "address": "0xFFFF7BD4",
+   "kind": "ram",
+   "name": "speed_change_limit_by_air",
+   "comment": "f32 table 0x0AD2E4 or 0x0AD280. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "speed_change_limit_by_air"
+  },
+  {
+   "address": "0xFFFF7BD8",
+   "kind": "ram",
+   "name": "cl_target_max_now",
+   "comment": "f32 leanest closed loop target, 1.05 at most. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cl_target_max_now"
+  },
+  {
+   "address": "0xFFFF7BE0",
+   "kind": "ram",
+   "name": "plate_window_by_air",
+   "comment": "u8 plate opening above table 0x0AD26C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "plate_window_by_air"
+  },
+  {
+   "address": "0xFFFF7BE8",
+   "kind": "ram",
+   "name": "addend_7BE4_goal",
+   "comment": "f32 value [7BE4] ramps to, 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "addend_7BE4_goal"
+  },
+  {
+   "address": "0xFFFF7BF0",
+   "kind": "ram",
+   "name": "addend_7BE4_map",
+   "comment": "f32 table 0x0AD7A8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "addend_7BE4_map"
+  },
+  {
+   "address": "0xFFFF7BF4",
+   "kind": "ram",
+   "name": "addend_7BE4_factor_1",
+   "comment": "f32 table 0x0AC774. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "addend_7BE4_factor_1"
+  },
+  {
+   "address": "0xFFFF7BF8",
+   "kind": "ram",
+   "name": "addend_7BE4_factor_2",
+   "comment": "f32 table 0x0AC788. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "addend_7BE4_factor_2"
+  },
+  {
+   "address": "0xFFFF7BFC",
+   "kind": "ram",
+   "name": "addend_7BE4_factor_3",
+   "comment": "f32 table 0x0AC79C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "addend_7BE4_factor_3"
+  },
+  {
+   "address": "0xFFFF7C02",
+   "kind": "ram",
+   "name": "addend_7BE4_on_passes",
+   "comment": "u16 calls while [7C04] is 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "addend_7BE4_on_passes"
+  },
+  {
+   "address": "0xFFFF7C04",
+   "kind": "ram",
+   "name": "addend_7BE4_on",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "addend_7BE4_on"
+  },
+  {
+   "address": "0xFFFF7C08",
+   "kind": "ram",
+   "name": "misfire_flag_rpm",
+   "comment": "f32 table 0x0ADA40 (4000). (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "misfire_flag_rpm"
+  },
+  {
+   "address": "0xFFFF7C0C",
+   "kind": "ram",
+   "name": "misfire_flag_rpm_now",
+   "comment": "f32 last [7C08], 8000 at key-on. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "misfire_flag_rpm_now"
+  },
+  {
+   "address": "0xFFFF7C18",
+   "kind": "ram",
+   "name": "misfire_flag_jump",
+   "comment": "u8 stops the rough-running fuel steps. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "misfire_flag_jump"
+  },
+  {
+   "address": "0xFFFF7C20",
+   "kind": "ram",
+   "name": "flag_7C20_never_set",
+   "comment": "u8, not set on the road. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "flag_7C20_never_set"
+  },
+  {
+   "address": "0xFFFF7C28",
+   "kind": "ram",
+   "name": "tipin_early_pulse",
+   "comment": "f32 asynchronous pulse, 1400. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_early_pulse"
+  },
+  {
+   "address": "0xFFFF7C2C",
+   "kind": "ram",
+   "name": "tipin_early_pulse_total",
+   "comment": "f32 [7C28] plus injector latency. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_early_pulse_total"
+  },
+  {
+   "address": "0xFFFF7C38",
+   "kind": "ram",
+   "name": "tipin_factor_d",
+   "comment": "f32 coolant factor of tip-in, table 0x0AD3C4, decays. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_factor_d"
+  },
+  {
+   "address": "0xFFFF7C3C",
+   "kind": "ram",
+   "name": "tipin_pulse_sent",
+   "comment": "f32 tip-in amount handed to the driver. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_pulse_sent"
+  },
+  {
+   "address": "0xFFFF7C40",
+   "kind": "ram",
+   "name": "tipin_pulse_sent_total",
+   "comment": "f32 [7C3C] plus injector latency. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_pulse_sent_total"
+  },
+  {
+   "address": "0xFFFF7C44",
+   "kind": "ram",
+   "name": "tipin_repeat_factor",
+   "comment": "f32 last factor of the tip-in amount. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_repeat_factor"
+  },
+  {
+   "address": "0xFFFF7C48",
+   "kind": "ram",
+   "name": "tipin_plate_change_sum",
+   "comment": "f32 sum of the plate changes [62E4] of the pulses sent; 0 after the engine stops. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_plate_change_sum"
+  },
+  {
+   "address": "0xFFFF7C4C",
+   "kind": "ram",
+   "name": "tipin_plate_change_needed",
+   "comment": "f32 table 0x0AD3EC or 0x0AD3D8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_plate_change_needed"
+  },
+  {
+   "address": "0xFFFF7C50",
+   "kind": "ram",
+   "name": "tipin_boost_error_now",
+   "comment": "f32 max(atmosphere, boost target) minus manifold pressure. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_boost_error_now"
+  },
+  {
+   "address": "0xFFFF7C54",
+   "kind": "ram",
+   "name": "tipin_table_a",
+   "comment": "f32 table 0x0AD37C or 0x0AD368. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_table_a"
+  },
+  {
+   "address": "0xFFFF7C58",
+   "kind": "ram",
+   "name": "tipin_table_b",
+   "comment": "f32 table 0x0AD3A4 or 0x0AD390. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_table_b"
+  },
+  {
+   "address": "0xFFFF7C5C",
+   "kind": "ram",
+   "name": "tipin_applied_count",
+   "comment": "u8 pulses applied. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_applied_count"
+  },
+  {
+   "address": "0xFFFF7C5D",
+   "kind": "ram",
+   "name": "tipin_applied_limit",
+   "comment": "u8 count that disables tip-in. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_applied_limit"
+  },
+  {
+   "address": "0xFFFF7C5E",
+   "kind": "ram",
+   "name": "tipin_state_bits",
+   "comment": "u8 bit 7 read by 0x03AA24. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_state_bits"
+  },
+  {
+   "address": "0xFFFF7C60",
+   "kind": "ram",
+   "name": "tipin_factor_d_delay",
+   "comment": "u16 passes, table 0x0AD3B8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_factor_d_delay"
+  },
+  {
+   "address": "0xFFFF7C62",
+   "kind": "ram",
+   "name": "tipin_factor_d_countdown",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_factor_d_countdown"
+  },
+  {
+   "address": "0xFFFF7C63",
+   "kind": "ram",
+   "name": "overrun_cut_last_7C63",
+   "comment": "u8 last value of [7C9D]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "overrun_cut_last_7C63"
+  },
+  {
+   "address": "0xFFFF7C64",
+   "kind": "ram",
+   "name": "tipin_pulse_age",
+   "comment": "u8 passes since the last pulse. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_pulse_age"
+  },
+  {
+   "address": "0xFFFF7C88",
+   "kind": "ram",
+   "name": "overrun_delay_add_a",
+   "comment": "u16 added to the overrun cut count. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "overrun_delay_add_a"
+  },
+  {
+   "address": "0xFFFF7C8A",
+   "kind": "ram",
+   "name": "overrun_delay_add_b",
+   "comment": "u16 added to the overrun cut count. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "overrun_delay_add_b"
+  },
+  {
+   "address": "0xFFFF7CA6",
+   "kind": "ram",
+   "name": "overrun_exit_flag",
+   "comment": "u8, one output of 0x03AE6C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "overrun_exit_flag"
+  },
+  {
+   "address": "0xFFFF7CAE",
+   "kind": "ram",
+   "name": "overrun_count_7CAE",
+   "comment": "u16 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "overrun_count_7CAE"
+  },
+  {
+   "address": "0xFFFF7CC0",
+   "kind": "ram",
+   "name": "rev_limit_rpm_copy",
+   "comment": "f32 copy of [6624]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rev_limit_rpm_copy"
+  },
+  {
+   "address": "0xFFFF7CC4",
+   "kind": "ram",
+   "name": "rev_limit_speed_copy",
+   "comment": "f32 copy of [65FC]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rev_limit_speed_copy"
+  },
+  {
+   "address": "0xFFFF7CCE",
+   "kind": "ram",
+   "name": "parked_limit_timer_a",
+   "comment": "u16. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "parked_limit_timer_a"
+  },
+  {
+   "address": "0xFFFF7CD0",
+   "kind": "ram",
+   "name": "parked_limit_timer_b",
+   "comment": "u16. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "parked_limit_timer_b"
+  },
+  {
+   "address": "0xFFFF7CD2",
+   "kind": "ram",
+   "name": "parked_limit_armed",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "parked_limit_armed"
+  },
+  {
+   "address": "0xFFFF7CE0",
+   "kind": "ram",
+   "name": "speed_limit_passes",
+   "comment": "u8 counts down. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "speed_limit_passes"
+  },
+  {
+   "address": "0xFFFF7CE1",
+   "kind": "ram",
+   "name": "speed_limit_cut",
+   "comment": "u8 x 4: speed limiter cut bytes; it cannot act (510 km/h). (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "speed_limit_cut"
+  },
+  {
+   "address": "0xFFFF7CE5",
+   "kind": "ram",
+   "name": "speed_limit_cut_any",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "speed_limit_cut_any"
+  },
+  {
+   "address": "0xFFFF7CE6",
+   "kind": "ram",
+   "name": "speed_limit_quiet_passes",
+   "comment": "u8 +1 per pass, 255 at key-on. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "speed_limit_quiet_passes"
+  },
+  {
+   "address": "0xFFFF7CF8",
+   "kind": "ram",
+   "name": "throttle_cut_state",
+   "comment": "u8 cut state of the pedal and rpm zone. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "throttle_cut_state"
+  },
+  {
+   "address": "0xFFFF7CF9",
+   "kind": "ram",
+   "name": "throttle_cut_any",
+   "comment": "u8, one of the eleven cut bytes behind [7C68]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "throttle_cut_any"
+  },
+  {
+   "address": "0xFFFF7CFA",
+   "kind": "ram",
+   "name": "throttle_cut_cyl",
+   "comment": "u8 x 4: cut byte per slot. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "throttle_cut_cyl"
+  },
+  {
+   "address": "0xFFFF7CFE",
+   "kind": "ram",
+   "name": "throttle_cut_zone",
+   "comment": "u8 0 to 11, pedal and rpm zone. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "throttle_cut_zone"
+  },
+  {
+   "address": "0xFFFF7D0C",
+   "kind": "ram",
+   "name": "no_cut_hold",
+   "comment": "u16 counts down. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "no_cut_hold"
+  },
+  {
+   "address": "0xFFFF7D0E",
+   "kind": "ram",
+   "name": "torque_cut_passes",
+   "comment": "u16 +1 per pass while a cut is on. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "torque_cut_passes"
+  },
+  {
+   "address": "0xFFFF7D15",
+   "kind": "ram",
+   "name": "torque_cut_cyl",
+   "comment": "u8 x 3: cut byte per slot. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "torque_cut_cyl"
+  },
+  {
+   "address": "0xFFFF7D1C",
+   "kind": "ram",
+   "name": "torque_cut_message_age",
+   "comment": "u16 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "torque_cut_message_age"
+  },
+  {
+   "address": "0xFFFF7D1E",
+   "kind": "ram",
+   "name": "torque_cut_step_count",
+   "comment": "u8 +1 per firing. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "torque_cut_step_count"
+  },
+  {
+   "address": "0xFFFF7D20",
+   "kind": "ram",
+   "name": "torque_cut_starting",
+   "comment": "u8 1 on the first pass of a cut. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "torque_cut_starting"
+  },
+  {
+   "address": "0xFFFF7D21",
+   "kind": "ram",
+   "name": "torque_cut_wanted_last",
+   "comment": "u8 last value of [7D12]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "torque_cut_wanted_last"
+  },
+  {
+   "address": "0xFFFF7D22",
+   "kind": "ram",
+   "name": "torque_cut_message_ended",
+   "comment": "u8 1 after [7D11] went from 1 to 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "torque_cut_message_ended"
+  },
+  {
+   "address": "0xFFFF7D23",
+   "kind": "ram",
+   "name": "torque_cut_message_last",
+   "comment": "u8 last value of [7D11]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "torque_cut_message_last"
+  },
+  {
+   "address": "0xFFFF7D24",
+   "kind": "ram",
+   "name": "gearbox_cut_share",
+   "comment": "f32 firings of eight to keep, automatic only. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "gearbox_cut_share"
+  },
+  {
+   "address": "0xFFFF7D30",
+   "kind": "ram",
+   "name": "gearbox_cut_cyl",
+   "comment": "u8 x 3: cut byte per slot, automatic only. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "gearbox_cut_cyl"
+  },
+  {
+   "address": "0xFFFF7D34",
+   "kind": "ram",
+   "name": "gearbox_cut_rpm_limit",
+   "comment": "f32 table 0x0AD420, automatic only. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "gearbox_cut_rpm_limit"
+  },
+  {
+   "address": "0xFFFF7D38",
+   "kind": "ram",
+   "name": "gearbox_cut_factor",
+   "comment": "f32 table 0x0AD7C4, automatic only. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "gearbox_cut_factor"
+  },
+  {
+   "address": "0xFFFF7D3C",
+   "kind": "ram",
+   "name": "gearbox_cut_pattern_now",
+   "comment": "u16 [7D28] or [7D2A], automatic only. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "gearbox_cut_pattern_now"
+  },
+  {
+   "address": "0xFFFF7D44",
+   "kind": "ram",
+   "name": "gearbox_cut_firings_last",
+   "comment": "u8 last value of [7D2D], automatic only. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "gearbox_cut_firings_last"
+  },
+  {
+   "address": "0xFFFF7D4C",
+   "kind": "ram",
+   "name": "scan_tool_injector_cut_on",
+   "comment": "u8 one injector cut on scan-tool order; logger id 0x193. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "scan_tool_injector_cut_on"
+  },
+  {
+   "address": "0xFFFF7D4D",
+   "kind": "ram",
+   "name": "scan_tool_injector_cut_cyl",
+   "comment": "u8 x 4: cut byte per slot, scan-tool order. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "scan_tool_injector_cut_cyl"
+  },
+  {
+   "address": "0xFFFF7D54",
+   "kind": "ram",
+   "name": "unused_request_copy",
+   "comment": "u8 copy of [69D2]; no reader found. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "unused_request_copy"
+  },
+  {
+   "address": "0xFFFF7D74",
+   "kind": "ram",
+   "name": "vapour_step_wait",
+   "comment": "u16 passes since the last step of [7D68]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_step_wait"
+  },
+  {
+   "address": "0xFFFF7D76",
+   "kind": "ram",
+   "name": "vapour_step_gate_a",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_step_gate_a"
+  },
+  {
+   "address": "0xFFFF7D77",
+   "kind": "ram",
+   "name": "vapour_step_gate_b",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_step_gate_b"
+  },
+  {
+   "address": "0xFFFF7D78",
+   "kind": "ram",
+   "name": "vapour_step_count",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_step_count"
+  },
+  {
+   "address": "0xFFFF7D79",
+   "kind": "ram",
+   "name": "any_cut_last_7D79",
+   "comment": "u8 last value of [7C68]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "any_cut_last_7D79"
+  },
+  {
+   "address": "0xFFFF7D7A",
+   "kind": "ram",
+   "name": "vapour_step_passes",
+   "comment": "u8 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "vapour_step_passes"
+  },
+  {
+   "address": "0xFFFF7E60",
+   "kind": "ram",
+   "name": "output_F75E_bit1",
+   "comment": "u8 output state of register F75E bit 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "output_F75E_bit1"
+  },
+  {
+   "address": "0xFFFF7E64",
+   "kind": "ram",
+   "name": "tank_pressure_test_value",
+   "comment": "f32 copy of [4328]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tank_pressure_test_value"
+  },
+  {
+   "address": "0xFFFF7E6C",
+   "kind": "ram",
+   "name": "tank_adc_copy",
+   "comment": "u16 copy of [4032]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tank_adc_copy"
+  },
+  {
+   "address": "0xFFFF7E6E",
+   "kind": "ram",
+   "name": "tank_counts_copy",
+   "comment": "u16 copy of [432C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tank_counts_copy"
+  },
+  {
+   "address": "0xFFFF7E70",
+   "kind": "ram",
+   "name": "tank_pressure_test_wait",
+   "comment": "u16 0xFFFF at key-on. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tank_pressure_test_wait"
+  },
+  {
+   "address": "0xFFFF7E74",
+   "kind": "ram",
+   "name": "no_spark_counts_allowed",
+   "comment": "u8 by coolant. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "no_spark_counts_allowed"
+  },
+  {
+   "address": "0xFFFF7E75",
+   "kind": "ram",
+   "name": "cold_start_double_spark_ok",
+   "comment": "u8 1 only under 119 C with the engine stopped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cold_start_double_spark_ok"
+  },
+  {
+   "address": "0xFFFF7E7C",
+   "kind": "ram",
+   "name": "spark_mode_rpm_a",
+   "comment": "f32 table 0x0AE140. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "spark_mode_rpm_a"
+  },
+  {
+   "address": "0xFFFF7E80",
+   "kind": "ram",
+   "name": "spark_mode_rpm_b",
+   "comment": "f32 table 0x0AE140. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "spark_mode_rpm_b"
+  },
+  {
+   "address": "0xFFFF7E84",
+   "kind": "ram",
+   "name": "spark_mode_limit_c",
+   "comment": "f32 table 0x0AE14C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "spark_mode_limit_c"
+  },
+  {
+   "address": "0xFFFF7EA4",
+   "kind": "ram",
+   "name": "timing_reference_slot_1",
+   "comment": "f32 timing without corrections, slot 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_reference_slot_1"
+  },
+  {
+   "address": "0xFFFF7EA8",
+   "kind": "ram",
+   "name": "timing_reference_slot_2",
+   "comment": "As [7EA4], slot 2. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_reference_slot_2"
+  },
+  {
+   "address": "0xFFFF7EAC",
+   "kind": "ram",
+   "name": "timing_reference_slot_3",
+   "comment": "As [7EA4], slot 3. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_reference_slot_3"
+  },
+  {
+   "address": "0xFFFF7EB4",
+   "kind": "ram",
+   "name": "timing_no_idle_slot_1",
+   "comment": "f32 second reference sum, slot 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_no_idle_slot_1"
+  },
+  {
+   "address": "0xFFFF7EB8",
+   "kind": "ram",
+   "name": "timing_no_idle_slot_2",
+   "comment": "As [7EB4], slot 2. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_no_idle_slot_2"
+  },
+  {
+   "address": "0xFFFF7EBC",
+   "kind": "ram",
+   "name": "timing_no_idle_slot_3",
+   "comment": "As [7EB4], slot 3. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_no_idle_slot_3"
+  },
+  {
+   "address": "0xFFFF7EC4",
+   "kind": "ram",
+   "name": "timing_cap_b",
+   "comment": "f32 second upper limit of the timing sum. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_cap_b"
+  },
+  {
+   "address": "0xFFFF7ED0",
+   "kind": "ram",
+   "name": "timing_cap_by_gear",
+   "comment": "f32 69.65 when off, else by gear, down to -2.07. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_cap_by_gear"
+  },
+  {
+   "address": "0xFFFF7EDC",
+   "kind": "ram",
+   "name": "timing_sum_const_7EDC",
+   "comment": "f32 12.0, set once. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_sum_const_7EDC"
+  },
+  {
+   "address": "0xFFFF7EE8",
+   "kind": "ram",
+   "name": "cut_passes_for_timing",
+   "comment": "u8 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cut_passes_for_timing"
+  },
+  {
+   "address": "0xFFFF7EEB",
+   "kind": "ram",
+   "name": "timing_cap_high_input",
+   "comment": "u8 set only with an input of 12000 or more. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_cap_high_input"
+  },
+  {
+   "address": "0xFFFF7EF0",
+   "kind": "ram",
+   "name": "timing_term_805C_last",
+   "comment": "f32 last value of [805C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_term_805C_last"
+  },
+  {
+   "address": "0xFFFF7EF4",
+   "kind": "ram",
+   "name": "timing_floor_step_a",
+   "comment": "f32 table 0x0ADA84. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_floor_step_a"
+  },
+  {
+   "address": "0xFFFF7EF8",
+   "kind": "ram",
+   "name": "timing_floor_step_b",
+   "comment": "f32 table 0x0ADA98. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_floor_step_b"
+  },
+  {
+   "address": "0xFFFF7EFC",
+   "kind": "ram",
+   "name": "press_cap_passes",
+   "comment": "u16 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "press_cap_passes"
+  },
+  {
+   "address": "0xFFFF7EFE",
+   "kind": "ram",
+   "name": "throttle_closed_passes",
+   "comment": "u16 +1 while [6254] is 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "throttle_closed_passes"
+  },
+  {
+   "address": "0xFFFF7F00",
+   "kind": "ram",
+   "name": "press_cap_step_passes",
+   "comment": "u8 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "press_cap_step_passes"
+  },
+  {
+   "address": "0xFFFF7F07",
+   "kind": "ram",
+   "name": "clutch_lift_rpm_band",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "clutch_lift_rpm_band"
+  },
+  {
+   "address": "0xFFFF7F14",
+   "kind": "ram",
+   "name": "coast_timing_table_part",
+   "comment": "f32 min of table 0x0ADB24 and its limit, or 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "coast_timing_table_part"
+  },
+  {
+   "address": "0xFFFF7F18",
+   "kind": "ram",
+   "name": "closed_throttle_timing",
+   "comment": "f32 base timing used with the pedal released. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "closed_throttle_timing"
+  },
+  {
+   "address": "0xFFFF7F1C",
+   "kind": "ram",
+   "name": "coast_timing_limited",
+   "comment": "f32. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "coast_timing_limited"
+  },
+  {
+   "address": "0xFFFF7F20",
+   "kind": "ram",
+   "name": "coast_timing_unused_part",
+   "comment": "f32, no effect as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "coast_timing_unused_part"
+  },
+  {
+   "address": "0xFFFF7F24",
+   "kind": "ram",
+   "name": "coast_timing_floor",
+   "comment": "f32 max of [7F28] and \"Base Timing Idle Minimum\". (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "coast_timing_floor"
+  },
+  {
+   "address": "0xFFFF7F28",
+   "kind": "ram",
+   "name": "coast_timing_stepped",
+   "comment": "f32 follows [7F2C] in steps. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "coast_timing_stepped"
+  },
+  {
+   "address": "0xFFFF7F2C",
+   "kind": "ram",
+   "name": "coast_timing_goal",
+   "comment": "f32 table 0x0ADB60 / 0x0ADB74 / 0x0ADB88. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "coast_timing_goal"
+  },
+  {
+   "address": "0xFFFF7F30",
+   "kind": "ram",
+   "name": "coast_timing_after_floor",
+   "comment": "f32. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "coast_timing_after_floor"
+  },
+  {
+   "address": "0xFFFF7F40",
+   "kind": "ram",
+   "name": "base_timing_cruise_part",
+   "comment": "f32 Cruise map moved toward its reference map by [7F3C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "base_timing_cruise_part"
+  },
+  {
+   "address": "0xFFFF7F44",
+   "kind": "ram",
+   "name": "base_timing_noncruise_part",
+   "comment": "f32 Non-Cruise map moved toward its reference map by [7F3C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "base_timing_noncruise_part"
+  },
+  {
+   "address": "0xFFFF7F50",
+   "kind": "ram",
+   "name": "coast_timing_rpm_table",
+   "comment": "f32 table 0x0ADB24. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "coast_timing_rpm_table"
+  },
+  {
+   "address": "0xFFFF7F54",
+   "kind": "ram",
+   "name": "coast_timing_map",
+   "comment": "f32 table 0x0AE2E4. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "coast_timing_map"
+  },
+  {
+   "address": "0xFFFF7F70",
+   "kind": "ram",
+   "name": "iat_timing_map",
+   "comment": "f32 table 0x0AE38C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "iat_timing_map"
+  },
+  {
+   "address": "0xFFFF7F90",
+   "kind": "ram",
+   "name": "idle_rpm_error_abs",
+   "comment": "f32 distance from [7F8C]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_rpm_error_abs"
+  },
+  {
+   "address": "0xFFFF7F94",
+   "kind": "ram",
+   "name": "idle_timing_map_a",
+   "comment": "f32 table 0x0AE3A8 or 0x0AE3C4. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_timing_map_a"
+  },
+  {
+   "address": "0xFFFF7F98",
+   "kind": "ram",
+   "name": "idle_timing_map_b",
+   "comment": "f32, times [7FA0]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_timing_map_b"
+  },
+  {
+   "address": "0xFFFF7F9C",
+   "kind": "ram",
+   "name": "idle_timing_map_c",
+   "comment": "f32 table 0x0AE418 or 0x0AE434. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_timing_map_c"
+  },
+  {
+   "address": "0xFFFF7FA0",
+   "kind": "ram",
+   "name": "idle_timing_weight",
+   "comment": "f32 table 0x0ADC28. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_timing_weight"
+  },
+  {
+   "address": "0xFFFF7FAB",
+   "kind": "ram",
+   "name": "lights_on_last",
+   "comment": "u8 last value of [65C6]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "lights_on_last"
+  },
+  {
+   "address": "0xFFFF7FAC",
+   "kind": "ram",
+   "name": "blower_on_last",
+   "comment": "u8 last value of [65C7]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "blower_on_last"
+  },
+  {
+   "address": "0xFFFF7FAD",
+   "kind": "ram",
+   "name": "rear_defogger_last",
+   "comment": "u8 last value of [65C8]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rear_defogger_last"
+  },
+  {
+   "address": "0xFFFF7FAE",
+   "kind": "ram",
+   "name": "steering_air_last",
+   "comment": "u8 last value of [8A74]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "steering_air_last"
+  },
+  {
+   "address": "0xFFFF7FC4",
+   "kind": "ram",
+   "name": "timing_int_bound_1",
+   "comment": "f32 table 0x0ADDB8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_int_bound_1"
+  },
+  {
+   "address": "0xFFFF7FC8",
+   "kind": "ram",
+   "name": "timing_int_bound_2",
+   "comment": "f32. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_int_bound_2"
+  },
+  {
+   "address": "0xFFFF7FCC",
+   "kind": "ram",
+   "name": "timing_int_bound_2_last",
+   "comment": "f32 last value of [7FC8]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_int_bound_2_last"
+  },
+  {
+   "address": "0xFFFF7FD0",
+   "kind": "ram",
+   "name": "timing_int_bound_3",
+   "comment": "f32 tables 0x0ADDB8 / 0x0ADDCC or 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_int_bound_3"
+  },
+  {
+   "address": "0xFFFF7FD8",
+   "kind": "ram",
+   "name": "timing_int_delay_a",
+   "comment": "u16 table 0x0AE034. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_int_delay_a"
+  },
+  {
+   "address": "0xFFFF7FE0",
+   "kind": "ram",
+   "name": "timing_floor_copy",
+   "comment": "f32 copy of [7EE4]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_floor_copy"
+  },
+  {
+   "address": "0xFFFF7FE4",
+   "kind": "ram",
+   "name": "timing_int_lag_passes",
+   "comment": "u16. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_int_lag_passes"
+  },
+  {
+   "address": "0xFFFF7FF8",
+   "kind": "ram",
+   "name": "timing_int_since_cruise",
+   "comment": "u16 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_int_since_cruise"
+  },
+  {
+   "address": "0xFFFF7FFA",
+   "kind": "ram",
+   "name": "cruise_request_older",
+   "comment": "u8 last value of [7FFB]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cruise_request_older"
+  },
+  {
+   "address": "0xFFFF7FFB",
+   "kind": "ram",
+   "name": "cruise_request_last_7FFB",
+   "comment": "u8 last value of [90BE]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "cruise_request_last_7FFB"
+  },
+  {
+   "address": "0xFFFF7FFC",
+   "kind": "ram",
+   "name": "timing_int_since_sai",
+   "comment": "u16 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_int_since_sai"
+  },
+  {
+   "address": "0xFFFF7FFE",
+   "kind": "ram",
+   "name": "sai_valve_state_older",
+   "comment": "u8 last value of [7FFF]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "sai_valve_state_older"
+  },
+  {
+   "address": "0xFFFF7FFF",
+   "kind": "ram",
+   "name": "sai_valve_state_last",
+   "comment": "u8 last value of [8E7E]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "sai_valve_state_last"
+  },
+  {
+   "address": "0xFFFF800C",
+   "kind": "ram",
+   "name": "enrichment_for_timing_held",
+   "comment": "f32 max of itself and [8010]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "enrichment_for_timing_held"
+  },
+  {
+   "address": "0xFFFF8014",
+   "kind": "ram",
+   "name": "timing_801x_rpm_limit",
+   "comment": "f32 table 0x0AE0D8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_801x_rpm_limit"
+  },
+  {
+   "address": "0xFFFF8018",
+   "kind": "ram",
+   "name": "timing_801x_map",
+   "comment": "f32 table 0x0AE46C or 0x0AE450. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_801x_map"
+  },
+  {
+   "address": "0xFFFF802E",
+   "kind": "ram",
+   "name": "knock_adv_wait_a",
+   "comment": "u16 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "knock_adv_wait_a"
+  },
+  {
+   "address": "0xFFFF8030",
+   "kind": "ram",
+   "name": "knock_adv_wait_b",
+   "comment": "u16 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "knock_adv_wait_b"
+  },
+  {
+   "address": "0xFFFF803C",
+   "kind": "ram",
+   "name": "gearbox_timing_retard",
+   "comment": "f32 degrees, 0 or less, automatic only. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "gearbox_timing_retard"
+  },
+  {
+   "address": "0xFFFF8044",
+   "kind": "ram",
+   "name": "gearbox_retard_table",
+   "comment": "f32 table 0x0ADE1C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "gearbox_retard_table"
+  },
+  {
+   "address": "0xFFFF8048",
+   "kind": "ram",
+   "name": "gearbox_retard_passes",
+   "comment": "u16 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "gearbox_retard_passes"
+  },
+  {
+   "address": "0xFFFF8050",
+   "kind": "ram",
+   "name": "rpm_for_pull_lag",
+   "comment": "f32 copy of [6624]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rpm_for_pull_lag"
+  },
+  {
+   "address": "0xFFFF8054",
+   "kind": "ram",
+   "name": "pull_lag_band",
+   "comment": "f32 constant. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "pull_lag_band"
+  },
+  {
+   "address": "0xFFFF8058",
+   "kind": "ram",
+   "name": "pull_lag_step",
+   "comment": "f32 constant. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "pull_lag_step"
+  },
+  {
+   "address": "0xFFFF8060",
+   "kind": "ram",
+   "name": "tipin_pull_gain",
+   "comment": "f32 table 0x0ADEBC or 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_pull_gain"
+  },
+  {
+   "address": "0xFFFF8064",
+   "kind": "ram",
+   "name": "tipin_pull_limit",
+   "comment": "f32 constant. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_pull_limit"
+  },
+  {
+   "address": "0xFFFF806C",
+   "kind": "ram",
+   "name": "tipin_pull_step",
+   "comment": "f32 table 0x0ADF34 or 0x0ADF48. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_pull_step"
+  },
+  {
+   "address": "0xFFFF8070",
+   "kind": "ram",
+   "name": "tipin_pull_value",
+   "comment": "f32 0 or more. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_pull_value"
+  },
+  {
+   "address": "0xFFFF8074",
+   "kind": "ram",
+   "name": "tipin_pull_running",
+   "comment": "u8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_pull_running"
+  },
+  {
+   "address": "0xFFFF8075",
+   "kind": "ram",
+   "name": "tipin_window_bits",
+   "comment": "u8 bit 0 pull window, bit 1 base timing filter reset. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_window_bits"
+  },
+  {
+   "address": "0xFFFF807A",
+   "kind": "ram",
+   "name": "tipin_window_passes_a",
+   "comment": "u16 +1 per pass, 0xFFFF at key-on. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_window_passes_a"
+  },
+  {
+   "address": "0xFFFF807C",
+   "kind": "ram",
+   "name": "tipin_window_passes_b",
+   "comment": "u16 +1 per pass, 0xFFFF at key-on. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "tipin_window_passes_b"
+  },
+  {
+   "address": "0xFFFF8084",
+   "kind": "ram",
+   "name": "timing_pull_high_input",
+   "comment": "f32 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_pull_high_input"
+  },
+  {
+   "address": "0xFFFF8088",
+   "kind": "ram",
+   "name": "idle_balance_timing_0",
+   "comment": "f32 idle timing trim, slot 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_timing_0"
+  },
+  {
+   "address": "0xFFFF808C",
+   "kind": "ram",
+   "name": "idle_balance_timing_1",
+   "comment": "f32 idle timing trim, slot 1. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_timing_1"
+  },
+  {
+   "address": "0xFFFF8090",
+   "kind": "ram",
+   "name": "idle_balance_timing_2",
+   "comment": "f32 idle timing trim, slot 2. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_timing_2"
+  },
+  {
+   "address": "0xFFFF8094",
+   "kind": "ram",
+   "name": "idle_balance_timing_3",
+   "comment": "f32 idle timing trim, slot 3. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "idle_balance_timing_3"
+  },
+  {
+   "address": "0xFFFF80D0",
+   "kind": "ram",
+   "name": "start_timing_rpm_table",
+   "comment": "f32 table 0x0ADFC0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "start_timing_rpm_table"
+  },
+  {
+   "address": "0xFFFF80D4",
+   "kind": "ram",
+   "name": "start_timing_temp_table",
+   "comment": "f32 table 0x0AE530, coolant and air. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "start_timing_temp_table"
+  },
+  {
+   "address": "0xFFFF80DA",
+   "kind": "ram",
+   "name": "arm_byte_80C9_last",
+   "comment": "u8 last value of [80C9]. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "arm_byte_80C9_last"
+  },
+  {
+   "address": "0xFFFF80E8",
+   "kind": "ram",
+   "name": "timing_pull_80E8",
+   "comment": "f32 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_pull_80E8"
+  },
+  {
+   "address": "0xFFFF80F4",
+   "kind": "ram",
+   "name": "timing_term_80F0_goal",
+   "comment": "f32. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "timing_term_80F0_goal"
+  },
+  {
+   "address": "0xFFFF8110",
+   "kind": "ram",
+   "name": "rpm_history_1",
+   "comment": "f32 rpm 64 ms ago. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rpm_history_1"
+  },
+  {
+   "address": "0xFFFF8114",
+   "kind": "ram",
+   "name": "rpm_history_2",
+   "comment": "f32 rpm 128 ms ago. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rpm_history_2"
+  },
+  {
+   "address": "0xFFFF8118",
+   "kind": "ram",
+   "name": "rpm_history_3",
+   "comment": "f32 rpm 192 ms ago. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rpm_history_3"
+  },
+  {
+   "address": "0xFFFF811C",
+   "kind": "ram",
+   "name": "rpm_history_4",
+   "comment": "f32 rpm 256 ms ago. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rpm_history_4"
+  },
+  {
+   "address": "0xFFFF8120",
+   "kind": "ram",
+   "name": "rpm_history_5",
+   "comment": "f32 rpm 320 ms ago. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "rpm_history_5"
+  },
+  {
+   "address": "0xFFFF814C",
+   "kind": "ram",
+   "name": "knock_table_0AE29C_now",
+   "comment": "f32 table 0x0AE29C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "knock_table_0AE29C_now"
+  },
+  {
+   "address": "0xFFFF81C0",
+   "kind": "ram",
+   "name": "knock_spread_gain_steady",
+   "comment": "f32 table 0x0AE0F8. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "knock_spread_gain_steady"
+  },
+  {
+   "address": "0xFFFF81C4",
+   "kind": "ram",
+   "name": "knock_spread_gain_rpm_change",
+   "comment": "f32 table 0x0AE10C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "knock_spread_gain_rpm_change"
+  },
+  {
+   "address": "0xFFFF81C8",
+   "kind": "ram",
+   "name": "knock_table_0AE00C_now",
+   "comment": "f32 table 0x0AE00C. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "knock_table_0AE00C_now"
+  },
+  {
+   "address": "0xFFFF81CC",
+   "kind": "ram",
+   "name": "knock_table_0AE020_now",
+   "comment": "f32 table 0x0AE020. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "knock_table_0AE020_now"
+  },
+  {
+   "address": "0xFFFF8248",
+   "kind": "ram",
+   "name": "fbkc_rpm_steady_passes",
+   "comment": "u8 +1 per pass. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "fbkc_rpm_steady_passes"
+  },
+  {
+   "address": "0xFFFF8260",
+   "kind": "ram",
+   "name": "knock_advance_applied",
+   "comment": "f32 knock advance times the learned advance. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "knock_advance_applied"
+  },
+  {
+   "address": "0xFFFF8264",
+   "kind": "ram",
+   "name": "knock_advance_extra_table",
+   "comment": "f32 table 0x0AE6B8, all 0. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "knock_advance_extra_table"
+  },
+  {
+   "address": "0xFFFF8268",
+   "kind": "ram",
+   "name": "knock_advance_extra",
+   "comment": "f32 [8264] times [8200], 0 as shipped. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "knock_advance_extra"
+  },
+  {
+   "address": "0xFFFF828C",
+   "kind": "ram",
+   "name": "flkc_correction_now",
+   "comment": "f32 degrees, fine knock learning in use. (item 439)",
+   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
+   "item": 439,
+   "cluster": "cells_fuel_timing_names",
+   "decoded_name": "flkc_correction_now"
   }
  ]
 }

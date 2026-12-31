@@ -625,7 +625,7 @@ the journal on another model. About 3 hours.
 | 246 | ✓ **Every table changed by the tune: does the change reach the engine** — done 2026-12-30 (batch 37) | 123 tables; `docs/tune-edits.md` | item 436: 98 edits work, 25 do nothing; in 4th gear and up the 350 torque limit keeps the last boost column out of use (20.0 against 22.0 psi in 20.19c) |
 | 247 | ✓ **Cells that are read but have no known writer** — done 2026-12-30 (batch 37) | whole RAM; `scripts/trace/ram_writers.py` | item 437: nine of the eleven cells have a writer; six hidden factory switches (`[5D00]`, `[5D03]`, `[6A27]`, `[72A3]`, `[844C]`, `[79C6]`) are never set |
 | 248 | ✓ **Older notes that still use names since proved wrong** — done 2026-12-30 (batch 37) | 55 notes in `disassembly/analysis/`, `docs/*.md` | item 438: 46 notes used 614 replaced names; each now lists them at the top, and 333 were replaced in `docs/` |
-| 249 | **Cells of the fuel and timing code without a name** (batch 37) | RAM read or written in `0x02E000`..`0x046FFF` with no label | what each of them holds; completes the names of the tuned code |
+| 249 | ✓ **Cells of the fuel and timing code without a name** — done 2026-12-30 (batch 37) | RAM used in `0x02E000`..`0x046FFF` | item 439: 415 of 502 cells named from what the code stores in them; the rest are work bytes or left out on purpose |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

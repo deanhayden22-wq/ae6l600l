@@ -12191,3 +12191,15 @@ Trace: `disassembly/analysis/old_names_in_notes_trace.txt`. Check: `scripts/trac
 * **After a new batch of labels:** run `python3 scripts/mapping/old_names_in_notes.py --apply`.
 
 Wrong reasoning that does not print an old name beside its address is not found by this.
+
+---
+
+## 439. 415 unnamed cells of the fuel and timing code now have names — **ANSWERS plan row 249; FOLLOWS items 419 to 423; 2026-12-30; SINGLE READER; STORES EMULATED**
+
+Trace: `disassembly/analysis/cells_fuel_timing_names_trace.txt`. Emulation: `scripts/trace/emu_cells_fuel_timing_names.py`. New tool: `scripts/trace/cell_origin.py` (says whether a stored value is a copy, a table result, a constant or a count).
+
+* **Done:** 415 of 502 cells or small groups in `0x02E000`..`0x046FFF`. Most are work cells of functions already traced; their names say which table or cell they come from.
+* **New channels worth knowing (all optional):** f32 `0xFFFF73B4` = total transient fuel, f32 `0xFFFF7C50` = boost error used by tip-in, f32 `0xFFFF78B8` = rear O2 target in volts, f32 `0xFFFF7B44`..`7B50` and `0xFFFF8088`..`8094` = idle fuel and timing trims per firing slot.
+* **Not named:** anti-theft cells, on purpose, and about 60 work bytes whose stores do not show a purpose.
+
+A name here describes the store. The runs use random states, so a rare path can be missed.
