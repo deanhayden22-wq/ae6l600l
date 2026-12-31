@@ -12654,3 +12654,17 @@ Trace: `disassembly/analysis/knock_whole_program_trace.txt`. Check: `scripts/tra
 * **Reading logs:** FLKC at 0 after a pull does not mean there was no knock. Look at FBKC, and at 6100 rpm and more at neither.
 
 Worth a log: bytes `0xFFFF7BE2`, `0xFFFF8234` and `0xFFFF81BA` beside FBKC in one third-gear pull.
+
+---
+
+## 474. After a MAF edit: AFC + AFL shows the error after a few seconds; AFL needs 20 to 32 s of steady driving in each of its four airflow ranges — **ANSWERS plan row 287; SECOND PROOF of items 111 and 116; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/fuel_learning_maf_trace.txt`. Check: `scripts/trace/emu_fuel_learning_maf.py` (5 checks, all PASS).
+
+* **MAF 5 % wrong, 20.19e:** AFC corrects it within 0.2 to 4.5 s. AFL takes it over at about 0.18 % a second, per airflow range (limits 6, 23 and 40 g/s).
+* **Up to 1 % stays in AFC for good.** So read AFC + AFL together, never AFL alone.
+* **Full pedal:** AFC is off, the learned value of the range above 40 g/s stays. It is learned only at a steady 40 to 80 g/s in closed loop. After a flash it is 0, so the first full-pedal log
+  shows the bare MAF curve; later logs show curve plus that cell.
+* **A stored code with byte `0xFFFF9709` = 1 stops all fuel learning;** AFC goes on.
+
+To test a MAF edit: hold each range for 30 s, then read AFC + AFL; note AFL at the start of every full-pedal run.
