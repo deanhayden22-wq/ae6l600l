@@ -1,0 +1,115 @@
+====================================================================================================================
+WHICH LEARNED KNOCK CELLS THE DRIVING VISITS
+====================================================================================================================
+Date           : 2026-12-30 (Batch 45 row 313, corrections item 500)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_knock_cells_visited.py (all PASS); fn_dump listings.
+Builds on      : items 41 (cells, no interpolation), 243 (wipe), 411 (0x0461D2), 473 (knock in a pull).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 313): how much time falls in each of the 35 cells, which cells does full pedal use, and which one knock step spreads to conditions it was not heard in?
+
+METHOD
+  scripts/trace/learned_knock_cells_in_logs.py: every row of the 20.19c / 20.19e logs put in its cell, with the limits of its own ROM and the hysteresis of the ECU.
+  scripts/trace/emu_knock_cells_visited.py: that cell picker against the ROM routine 0x0461D2, 4000 steps on three ROMs: no difference.
+
+THE LIMITS
+     stock rpm limits [3200, 4400, 5600, 10000, 11000, 12000] load limits [1.3, 1.64, 2.0, 5.0] hysteresis 50 rpm, 0.02 load
+     20.19c rpm limits [1600, 2200, 2800, 3400, 4000, 4600] load limits [0.75, 1.1, 1.5, 2.0] hysteresis 50 rpm, 0.02 load
+     20.19e rpm limits [1600, 2200, 2800, 3400, 4000, 4600] load limits [1.2, 1.7, 2.2, 2.8] hysteresis 50 rpm, 0.02 load
+
+OBSERVED IN THE LOGS
+  20.19c 877856 samples = 9.8 h
+    share of all driving, %
+     rpm \ load     under 0.75  0.75..1.10  1.10..1.50  1.50..2.00   over 2.00
+     under 1600          29.72        0.49        0.11        0.02        0.01
+     1600..2200          13.15        2.72        0.47        0.01        0.00
+     2200..2800          23.61        4.37        0.92        0.03           -
+     2800..3400          12.48        5.14        0.83        0.23        0.02
+     3400..4000           2.66        1.30        0.55        0.10        0.05
+     4000..4600           0.49        0.09        0.10        0.08        0.07
+     over 4600            0.07        0.02        0.01        0.02        0.06
+    seconds with torque request over 335
+     rpm \ load     under 0.75  0.75..1.10  1.10..1.50  1.50..2.00   over 2.00
+     under 1600              -           -           -           -           -
+     1600..2200              -           -           -           -           -
+     2200..2800            0.0           -         0.5         1.2           -
+     2800..3400              -         0.0         1.2         2.0         0.0
+     3400..4000              -           -         0.4         0.5         1.3
+     4000..4600              -           -         0.1         0.4         2.4
+     over 4600               -         0.0         0.0         0.0         3.7
+    times the logged FLKC went down while in the cell
+     rpm \ load     under 0.75  0.75..1.10  1.10..1.50  1.50..2.00   over 2.00
+     under 1600              -           -           -           -           -
+     1600..2200              -           -           -           -           -
+     2200..2800              -           -           -           -           -
+     2800..3400              -           1           5          17           -
+     3400..4000              -           -           -           -           1
+     4000..4600              -           -           -           3          34
+     over 4600               -           -           -           -           -
+    samples (25 a second) with FLKC below 0 in the log
+     rpm \ load     under 0.75  0.75..1.10  1.10..1.50  1.50..2.00   over 2.00
+     under 1600              -           -           -           -           -
+     1600..2200              -           -           -           -           -
+     2200..2800              -           -           -           -           -
+     2800..3400              -           2          47         129          15
+     3400..4000              -           -           3          19           2
+     4000..4600              -           3           4          31         413
+     over 4600               -           -           -           -           1
+  20.19e 694591 samples = 7.7 h
+    share of all driving, %
+     rpm \ load     under 1.20  1.20..1.70  1.70..2.20  2.20..2.80   over 2.80
+     under 1600          29.03        0.04        0.01        0.00        0.00
+     1600..2200           8.31        0.13        0.00           -           -
+     2200..2800          19.27        0.44        0.01           -           -
+     2800..3400          29.57        1.68        0.05        0.02        0.00
+     3400..4000           9.91        0.90        0.06        0.03        0.01
+     4000..4600           0.26        0.05        0.03        0.02        0.00
+     over 4600            0.10        0.03        0.02        0.01           -
+    seconds with torque request over 335
+     rpm \ load     under 1.20  1.20..1.70  1.70..2.20  2.20..2.80   over 2.80
+     under 1600              -           -           -           -           -
+     1600..2200              -         0.1           -           -           -
+     2200..2800              -         0.0         0.1           -           -
+     2800..3400            0.0         0.1         0.2         0.0           -
+     3400..4000              -         0.1         0.0         0.0           -
+     4000..4600              -           -           -           -           -
+     over 4600               -           -           -           -           -
+    times the logged FLKC went down while in the cell
+     rpm \ load     under 1.20  1.20..1.70  1.70..2.20  2.20..2.80   over 2.80
+     under 1600              -           -           -           -           -
+     1600..2200              -           -           -           -           -
+     2200..2800              -           1           -           -           -
+     2800..3400             13          25           -           -           -
+     3400..4000              -           -           -           -           -
+     4000..4600              -           -           -           -           -
+     over 4600               -           -           -           -           -
+    samples (25 a second) with FLKC below 0 in the log
+     rpm \ load     under 1.20  1.20..1.70  1.70..2.20  2.20..2.80   over 2.80
+     under 1600              -           -           -           -           -
+     1600..2200              -           -           -           -           -
+     2200..2800              -           2           -           -           -
+     2800..3400            233         669           7           -           -
+     3400..4000              6           5           -           -           -
+     4000..4600              -           -           -           -           -
+     over 4600               -           -           -           -           -
+
+
+READING IT
+  1  Four or five cells hold nearly all driving, all in the first column.  Eight or more cells see under a second in ten hours: what they hold is old and is hardly ever checked again.
+  2  At full pedal everything over 4600 rpm is one cell: load over 2.0 in 20.19c, over 2.8 in 20.19e.  Learned knock heard at 4700 rpm also takes timing off at 6500, and the other way round.  Stock has a
+     limit at 5600 rpm.
+  3  20.19c learned most in 4000 to 4600 rpm, load over 2.0 (34 steps down) and in 2800 to 3400 rpm, load 1.5 to 2.0 (17).  20.19e learned in 2800 to 3400 rpm, load under 1.7 (38 steps): the highway roll-on.
+  4  In 20.19e the first column goes up to load 1.2.  A step learned at load 1.1 to 1.2 there also acts at every lower load of 2800 to 3400 rpm for which knock correction is in use.
+  5  Steps down are counted from the logged column while the cell stays the same, so a cell that was entered with a lower value is not counted as learning.
+
+LIMITS
+  Load is worked out from logged MAF and rpm, not the ECU value.  The logs hold little full pedal in 20.19e (under 1 s).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

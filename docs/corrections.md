@@ -13054,3 +13054,15 @@ Trace: `disassembly/analysis/low_gears_trace.txt`. Check: `scripts/trace/emu_low
 * **The P0108 limit of item 418** can be met in 2nd gear as well as in 3rd: the target is the same.
 * **If less torque is wanted in the low gears,** rows 1 to 3 of "Requested Torque Limit A" (and B) are the place that acts.
 * 20.19e has nearly no full-pedal rows in the logs, so its numbers are from the program only.
+
+---
+
+## 500. All full-pedal driving above 4600 rpm shares one learned knock cell; a handful of cells hold nearly all driving — **ANSWERS plan row 313; EXTENDS items 41, 473; 2026-12-30; SINGLE READER; LOGS, CELL PICKER CHECKED AGAINST THE ROM**
+
+Trace: `disassembly/analysis/knock_cells_visited_trace.txt`. Check: `scripts/trace/emu_knock_cells_visited.py` (3 checks, all PASS); logs: `scripts/trace/learned_knock_cells_in_logs.py`.
+
+* **One cell for the top end:** over 4600 rpm at full pedal there is a single FLKC cell in 20.19c (load over 2.0) and in 20.19e (over 2.8). Knock learned at 4700 rpm also takes timing off at 6500. Stock splits at 5600 rpm.
+* **Where learning happened, 20.19c:** 34 steps down at 4000 to 4600 rpm, load over 2.0; 17 at 2800 to 3400 rpm, load 1.5 to 2.0.
+* **20.19e:** 38 of 39 steps down at 2800 to 3400 rpm, load under 1.7. That is rolling on at highway speed, not a pull.
+* **Rarely visited cells** (under a second in 8 to 10 hours) keep an old value for a long time. A read-out of the 35 cells (`0xFFFF3248 + 8 i`) shows them; the FLKC column does not.
+* **The limits are tables** (`0x0D2F0C` rpm, `0x0D2F28` load). Moving one gives old cell values a new meaning, so the learned table should be cleared together with such a change.

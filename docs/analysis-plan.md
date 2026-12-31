@@ -689,7 +689,7 @@ the journal on another model. About 3 hours.
 | 310 | ✓ **Into the rev limiter at full pedal** — done 2026-12-30 (batch 45) | `0x0CC500`..`518`, `[7D80]`, `[8558]` | item 497: the pedal map closes the plate to 32 % and drops boost first; then short full cuts, 4 to 5 a second; two real hits in the logs |
 | 311 | ✓ **An ageing front oxygen sensor** — done 2026-12-30 (batch 45) | `[653C]`, `[7904]`, `0x0357C8`, `[76D4]`, `[7878]` | item 498: the error goes 1:1 into closed-loop fuel because the rear trim is off in the tune; logs: 1 % from the wideband, no drift |
 | 312 | ✓ **Full pedal in 1st and 2nd gear** — done 2026-12-30 (batch 45) | `[6810]`, `[8558]`, `[5CA8]`, `0x0C0C0C`, `0x0F9788` | item 499: the same as 3rd in every number; the 1st-gear boost table is 0; logs: 2nd reaches 22.3 psi, 1st about 11 |
-| 313 | **Which learned knock cells the driving visits** (batch 45) | 35 cells at `0x3248 + 8 i`, `0x046A4A`, rpm and load of all logs | how much time falls in each cell, which cells full pedal uses, and which one knock step spreads to conditions it was not heard in |
+| 313 | ✓ **Which learned knock cells the driving visits** — done 2026-12-30 (batch 45) | `0x0461D2`, `0x0D2F0C`, `0x0D2F28`, `0x3248` | item 500: one cell for all full pedal above 4600 rpm; 20.19e learned at 2800 to 3400 rpm, load under 1.7 |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
