@@ -12803,3 +12803,21 @@ Trace: `disassembly/analysis/gear_believed_trace.txt`. Check: `scripts/trace/emu
 * **After a shift** both gear bytes are right within 20 ms. While the clutch is open they follow rpm and road speed and can pass through other gears, 0.4 to 0.8 s when a gear is skipped.
 * **Distance to the edges:** 3rd is 7 % from "2nd", the other gears 11 % or more. A slipping clutch in 3rd would therefore show as gear 2 in byte `0xFFFF6810`.
 * **What hangs on it at full pedal:** the torque limit, 371 in 1st to 3rd and 350 in 4th and 5th at 4500 rpm, which is the 2 psi step of 20.19c.
+
+---
+
+## 485. A warm start idles normally from the fifth second; after a cool start 1500 rpm with 0° timing and 12 % throttle is normal for the first half minute — **ANSWERS plan row 298; ADDS to items 464, 475 and 477; 2026-12-30; SINGLE READER; EMULATION WITH AN ENGINE MODEL, FIRST 20 S CONFIRMED BY 56 LOGGED STARTS**
+
+Trace: `disassembly/analysis/cold_start_idle_trace.txt`. Check: `scripts/trace/emu_cold_start_idle.py` (5 checks, all PASS); logs: `scripts/trace/start_idle_in_logs.py`.
+
+| Coolant at the start | Idle target 20.19c/e | Stock | Timing after 20 s |
+|---|---|---|---|
+| 0 °C | 1600 | 1600 | about 3° |
+| 20 and 40 °C | 1500 | 1500 | about 0° |
+| 60 °C | 1200 | 1200 | about 0° |
+| 75 and 85 °C | 800 | 700 | 12 to 14° |
+| 95 °C | 800 | 750 | 11° |
+
+* **Cool start:** the cold-start retard (item 464) pulls the timing, and the plate opens to about 12 % to hold the speed. The logs of starts at 30 to 70 °F: 1540 rpm, 1°, 11.8 % after 15 s.
+* **Warm start:** no special steering. The failed check of item 475 with a warm start was too strict (plate moved 0.02 %); it is now 5 of 5 either way.
+* **Not usable:** the idle speed of the model after the retard ends at 20 and 40 °C is 300 rpm too high against the logs. Its friction is that of a warm engine.

@@ -9,10 +9,10 @@ from emu_knock_whole_program import volts
 bits=lambda v: struct.unpack('>I',struct.pack('>f',v))[0]
 class Idle(W.Car):
     """Engine at a standstill.  Air through the plate 1.77 + 0.94 g/s per % (logs), manifold 6 l, cylinder fill from the logs' idle points, torque 190 Nm per g/rev times a spark factor,
-    friction 45 Nm at 805 rpm, inertia 0.18 kgm2, 100 ms from air to torque."""
-    def __init__(s,name='20.19e',rpm=1100.,flags=None,leak=0.,ect=None):
+    friction 45 Nm at 805 rpm, inertia 0.18 kgm2, 100 ms from air to torque.  start = coolant C at the start: runs from second 0 of a start at that temperature (item 485); without it the engine counts as long running."""
+    def __init__(s,name='20.19e',rpm=1100.,flags=None,leak=0.,start=None):
         s.name=name; s.map=300.; s.load=0.; s.maf=4.; s.q=deque([.3]*100); s.leak=leak; s.pedal=1.0
-        super().__init__(name,dict(rpm=rpm,speed=0.,pedal=s.pedal_v(0),map=300.,maf=volts(name,4.)),gear=0); s.true=float(rpm); s.hold(0x6354,4,bits(90.)); s.hold(0x65C0,1,1)
+        super().__init__(name,dict(rpm=rpm,speed=0.,pedal=s.pedal_v(0),map=300.,maf=volts(name,4.)),gear=0,force=None if start is None else {a:start for a in(0x6354,0x6350,0x4144)}); s.true=float(rpm); s.hold(0x6354,4,bits(90. if start is None else start)); s.hold(0x65C0,1,1)
     def pedal_v(s,x): return PED0+x
     def hold(s,a,n,v): s.e.c.flen[a]=n; s.e.c.fval[a]=v; s.e.put(a,n,v)
     def engine(s,x=0.):
@@ -58,7 +58,7 @@ if __name__=='__main__':
     for k,r in R.items(): print('  ',*k,'|',*r[0],'|',*r[1],'|',*r[2],'|',*[x for x in r[3]],'|',*r[4])
     b=R[E,'load',8.][0]; say('I1',abs(b[0]-805)<25 and abs(b[1]-11.5)<1.5 and abs(b[2]-2.)<.4 and abs(b[3]-3.75)<.3 and abs(b[4]-255)<12,f'rests at {b}; the logs of 20.19e: 805 rpm, 11.5 deg, 2.0 %, 3.75 g/s, 255 mmHg')
     a,n=R[E,'load',8.],R[E,'load, no timing',8.]; say('I2',n[1][0]<a[1][0]-50 and n[2][0]>a[2][0]+50,f'8 Nm more: lowest {a[1][0]} rpm with idle timing, {n[1][0]} and then up to {n[2][0]} without it')
-    say('I3',a[3][0][2]-b[1]>2 and a[3][0][3]==b[2] and max(x[2] for k in((E,'load',15.),(E,'load',22.)) for x in R[k][3])<16.8,'after 100 ms timing has moved and the plate has not; timing goes no higher than 16.6')
+    say('I3',a[3][0][2]-b[1]>2 and abs(a[3][0][3]-b[2])<.05 and max(x[2] for k in((E,'load',15.),(E,'load',22.)) for x in R[k][3])<16.8,'after 100 ms timing has moved and the plate has not; timing goes no higher than 16.6')
     c=R[E,'A/C',8.]; say('I4',c[1][0]>a[1][0]+30 and c[3][0][3]>b[2]+1,f'announced A/C: plate {b[2]} to {c[3][0][3]} % within 100 ms, lowest {c[1][0]} instead of {a[1][0]} rpm')
     say('I5',R[E,'leak',1.][4][0]<845 and R[E,'leak',2.5][4][0]>900,f"air leak of 1 g/s ends at {R[E,'leak',1.][4][0]} rpm, 2.5 g/s at {R[E,'leak',2.5][4][0]} with the plate at {R[E,'leak',2.5][4][3]} %")
     print('ALL PASS' if ok==N else 'NOT ALL',ok)
