@@ -35,5 +35,16 @@ From the whole program run in the emulator with 20.19e, one sensor wire at 0 V o
 * **MAF:** load and fuel fall, timing rises by 2° (20 ms) to 15° (400 ms).
 * No log of the car shows either: `python3 scripts/trace/drop_out_search.py logs` looks for them.
 
+**A sensor that reads a little wrong (item 470)** sets no code. At full pedal, before any oxygen sensor correction:
+
+| Off by | Fuel | Timing | Boost |
+|---|---|---|---|
+| MAF volts ±1.5 % (0.04 V) | ±3.5 % | ∓0.4° | |
+| MAF volts −5 / +5 % | −18 / +17 % | +2.6 / −1.7° | |
+| MAP reads 2 % high / low | none | none | duty 63 to 47 / to 74 |
+| Intake air 8 °C hot / cold | none | −0.5 / +0.7° | |
+| Coolant 95 °C instead of 90 °C | none | −1.0° | |
+| Battery reads 5 % low | +0.6 % (cruise +4 %) | none | |
+
 **Limits.** A sensor that drifts but stays between its limits sets none of these. How the car
 slows down is not part of the run.

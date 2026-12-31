@@ -12602,3 +12602,16 @@ Trace: `disassembly/analysis/loose_plug_trace.txt`. Check: `scripts/trace/emu_lo
 * **In the logs:** none. 9.7 million samples, lowest MAF voltage with the engine running 1.08 V, no MAP drop-out.
 
 Limit: speed, airflow and pressure are held in the run. A drop-out under 40 ms can fall between two log samples.
+
+---
+
+## 470. A sensor that reads a little wrong sets no code; only the MAF voltage changes fuel by much (5 % of voltage is about 17 % of airflow at full pedal), and a wrong MAP reading changes only the boost — **ANSWERS plan row 283; ADDS to item 467; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/sensor_a_little_wrong_trace.txt`. Check: `scripts/trace/emu_sensor_a_little_wrong.py` (7 checks, all PASS).
+
+* **MAF:** ±1.5 % of voltage (0.04 V) is ±3.5 % airflow and fuel at full pedal; ±5 % is −18 / +17 %, with +2.6° / −1.7° timing.
+* **MAP:** fuel the same. With the true pressure at the target, a reading 2 % high takes wastegate duty from 63 to 47, 5 % high to 15, 2 % low to 74. So boost ends off by about the error (inferred).
+* **Intake air and coolant a few degrees off:** timing only, 1° or less; no fuel at all.
+* **Battery reading 5 % low:** 4 % more injector time at cruise, 0.6 % at full pedal.
+
+Limit: errors before the oxygen sensor correction; speed and airflow were held.
