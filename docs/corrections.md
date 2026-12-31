@@ -12882,3 +12882,15 @@ Trace: `disassembly/analysis/battery_voltage_trace.txt`. Check: `scripts/trace/e
 * **Both correction tables are stock.** For other injectors "Injector Latency_" must be replaced with their data.
 * **At the injector limit it matters a little:** 14 to 12 V costs 1.4 % of the available time at 6500 rpm, and the logs already reach about 100 % there.
 * **To log it:** battery volts are SSM id `0x01C` (1 byte).
+
+---
+
+## 489. After a coasting fuel cut the engine is rich, not lean: 15 % extra fuel for 0.6 to 0.9 s, then normal — **ANSWERS plan row 302; SECOND PROOF of item 220 (`[7BCC]`, hold `[7464]`), now with 1545 logged returns; 2026-12-30; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/fuel_after_cut_trace.txt`. Check: `scripts/trace/emu_fuel_after_cut.py` (5 checks, all PASS); logs: `scripts/trace/fuel_after_cut_in_logs.py`.
+
+* **On the wideband:** still "air" for 0.3 to 0.5 s, then 13.2 to 13.7, about 14 from 1.5 s on. Between 1.0 and 1.5 s only 17 of 1545 returns are leaner than 15.5.
+* **Cause:** the extra 15 % of item 220 (commanded 12.67). It ends when the front sensor reads rich again. If that never happened it would end after about 2.5 s with the pedal up, 1.1 s with the pedal down.
+* **Not the cause:** fuel film (pulse changes under 2 %) and trim (AFC is 0 then).
+* **Same in stock, 20.19c and 20.19e.** The amount is four words, `0x0CC410`..`0x0CC41C`, 0.15 each, with no definition. At 0 the fuel comes back at 14.56, and closed loop returns no sooner. The condition on the rear sensor suggests it is there for the catalyst (inferred).
+* **Reading a log:** a high wideband value in the first 0.5 s after a coast is old exhaust, not a lean engine.
