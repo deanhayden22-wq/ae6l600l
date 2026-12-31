@@ -12257,3 +12257,18 @@ List: `docs/car-log-list.md`. Paste-ready channels: `logs/logcfg_car_groups.txt`
 * Left out: questions that change nothing for the tune, such as switch wiring and stalk voltages.
 
 None of these channels has been tried on the car. Check that the first values are plausible before trusting a group.
+
+---
+
+## 444. 1231 more RAM cells of the sensor and message code have a name: who writes it and what kind of value — **ANSWERS plan row 254; METHOD OF item 439, by one rule; 2026-12-30; SINGLE READER; MECHANICAL**
+
+Trace: `disassembly/analysis/cells_sensor_messages_trace.txt`. Rule: `scripts/trace/cell_names.py`. Check on fresh random states: `scripts/trace/emu_cells_sensor_messages.py`.
+
+* **What a name says:** `<writer>_<kind>_<address>`. Kinds here: 548 work, 325 out, 166 copy, 57 table, 56 count, 26 clear, 15 flag, 15 limit, 13 timer, 10 lag.
+* **What it does not say:** no physical meaning. It is a signpost to the writer. If an older trace states what is stored, the comment quotes it.
+* **404 cells are read by another function,** the rest are scratch or memory of their own writer.
+* 24 cells of the anti-theft and access-lock code stay without a name on purpose.
+
+* **Ghidra import script:** with these labels it would have needed about 68,000 constants in one Java class; the limit is 65,535 and it would not have compiled. The labels now sit in nested classes, and `sync_decoded_labels.py` stops if a class gets too large. There is no Java compiler here, so the script was **not** compiled; look at Ghidra's console at the next import.
+
+Readers that use a pointer or a table are not seen. No lever.

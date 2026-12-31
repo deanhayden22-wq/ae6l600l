@@ -51,7 +51,7 @@ def job(a):
             elif 0xC0000 <= ad < 0xE0000 and n == 4:
                 s.con.add(v)
             return v
-    for seed in range(seeds):
+    for seed in (seeds if isinstance(seeds, range) else range(seeds)):
         for rg in regs or [None]:
             m = W(C)
             m.init[:] = b'\1' * len(m.init)
