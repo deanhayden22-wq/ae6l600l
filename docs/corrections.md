@@ -12339,3 +12339,16 @@ Trace: `disassembly/analysis/small_open_questions_trace.txt`. Check: `scripts/tr
 * **What stays open** needs the car (`docs/car-log-list.md`), a wiring diagram, or a chip's data sheet.
 
 No lever.
+
+---
+
+## 450. 42 tables have declared limits that are too narrow; nothing was clamped so far — **ANSWERS plan row 261; ADDS to docs/verification-status.md section 5; 2026-12-30; SINGLE READER; DATA ONLY**
+
+Trace: `disassembly/analysis/editor_limits_trace.txt`. Check: `scripts/trace/emu_editor_limits.py` (5 checks, all PASS). List: `docs/editor-limits.md`.
+
+* **No damage found:** in none of the 20 ROMs does a cell sit on a limit where stock was outside it.
+* **The limits did not stop earlier edits.** 14 tables hold tune values outside them, such as Target Boost 22.0 psi with a declared 19.34. The statement that the editor clamps on write (`docs/verification-status.md`) is therefore unproven.
+* **Until the limits are fixed,** read a cell once more after editing one of these tables: Rev Limit (declared 0 to 2000 rpm), Target Boost, the CL/OL delays, the knock correction ranges, Idle Speed Stability.
+* **Proposed limits** for each scaling are in the list. The definitions belong to ECUFlash and were not changed.
+
+What ECUFlash does with such a cell was not tried.
