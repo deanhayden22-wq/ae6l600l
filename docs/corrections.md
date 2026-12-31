@@ -12298,3 +12298,16 @@ Trace: `disassembly/analysis/cells_self_tests_first_trace.txt`. Rule: `scripts/t
 * 4 cells of the anti-theft and access-lock code stay without a name on purpose.
 
 Readers that use a pointer or a table are not seen. No lever.
+
+---
+
+## 447. 1292 more RAM cells of the self-tests from 0x084000 and the driver code have a name: who writes it and what kind of value — **ANSWERS plan row 257; METHOD OF item 439, by one rule; 2026-12-30; SINGLE READER; MECHANICAL**
+
+Trace: `disassembly/analysis/cells_self_tests_second_trace.txt`. Rule: `scripts/trace/cell_names.py`. Check on fresh random states: `scripts/trace/emu_cells_self_tests_second.py`.
+
+* **What a name says:** `<writer>_<kind>_<address>`. Kinds here: 557 out, 504 work, 121 copy, 45 count, 22 clear, 22 table, 12 timer, 4 limit, 3 flag, 2 lag.
+* **What it does not say:** no physical meaning. It is a signpost to the writer. If an older trace states what is stored, the comment quotes it.
+* **592 cells are read by another function,** the rest are scratch or memory of their own writer.
+* 75 cells of the anti-theft and access-lock code stay without a name on purpose.
+
+Readers that use a pointer or a table are not seen. No lever.

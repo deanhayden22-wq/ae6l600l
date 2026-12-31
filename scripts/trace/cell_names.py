@@ -131,7 +131,7 @@ def propose(ranges, old=None):
                 x = (o + '_' + {'lag': 'lag'}.get(fx[0][1], 'limit'), f'result of {fx[0][1]}()')
             elif g('0') > .97:
                 x = (o + '_clear', 'only 0 was stored in the runs')
-            elif z < 4 and g('0') + g('1') > .97:
+            elif z < 4 and n >= 8 and g('0') + g('1') > .97:
                 x = (o + '_flag', '0 or 1 (or a step from 0 to 1)')
             elif z < 4 and g('+1') > .25:
                 x = (o + '_count', 'steps up by 1')
