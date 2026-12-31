@@ -13066,3 +13066,16 @@ Trace: `disassembly/analysis/knock_cells_visited_trace.txt`. Check: `scripts/tra
 * **20.19e:** 38 of 39 steps down at 2800 to 3400 rpm, load under 1.7. That is rolling on at highway speed, not a pull.
 * **Rarely visited cells** (under a second in 8 to 10 hours) keep an old value for a long time. A read-out of the 35 cells (`0xFFFF3248 + 8 i`) shows them; the FLKC column does not.
 * **The limits are tables** (`0x0D2F0C` rpm, `0x0D2F28` load). Moving one gives old cell values a new meaning, so the learned table should be cleared together with such a change.
+
+---
+
+## 501. The logged low-speed stutter is 5 Hz rocking in 2nd gear with the foot moving along; the ECU neither starts nor damps it, but the tune adds tip-in pulses to it — **ANSWERS plan row 314; 2026-12-30; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/logged_stutter_trace.txt`. Check: `scripts/trace/emu_logged_stutter.py` (4 checks, all PASS); logs: `scripts/trace/steady_pedal_swings_in_logs.py`.
+
+* **Pedal really still:** 188 windows of 4 s, rpm swings by 7 to 10 rpm, never over 17.5. No stutter, and no number that goes with it.
+* **Strongest swings:** 2nd gear, 15 to 25 mph, 5 a second, with the pedal moving about 1 % in the same rhythm. The car rocks, the foot rocks with it (inferred).
+* **The program:** rpm swinging alone moves neither plate, timing nor fuel. A pedal swing of ±1.3 % gives ±15 % torque request 10 ms later.
+* **Tip-in joins in:** the same foot sets off 89 tip-in pulses in 6 s in 20.19c / 20.19e and none in stock (activation 250 against 330, 5 pulses in a row against 3). That is fuel no logged column shows (item 495).
+* **What could be tried:** a flatter pedal map around 10 to 15 % pedal, or the stock tip-in activation. Both are ideas from the program, not tested on the car.
+* **`stutter_events.csv`:** many of its events have the pedal at 0 (coasting, idle, shifts) and say nothing about stutter.
