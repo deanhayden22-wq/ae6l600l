@@ -12628,3 +12628,15 @@ Trace: `disassembly/analysis/processor_time_left_trace.txt`. Check: `scripts/tra
 * **Do not put one long job in the 8 ms list:** half-turn, 4 ms and 8 ms lists have the same priority and wait for each other (inferred from the task records).
 
 Limit: interrupts and task switches are not counted. The live launch patch adds almost nothing: stock and 20.19e differ by less than 1 %.
+
+---
+
+## 472. 2,016 bytes of RAM are free for patches: `0xFFFFB720`..`0xFFFFBEFF` — **ANSWERS plan row 285 and the open note in `docs/allocation.json`; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/free_ram_trace.txt`. Check: `scripts/trace/emu_free_ram.py` (3 checks, all PASS). `fast_emu.py` can now show every byte a run touched (`E.c.seen`).
+
+* **From the bytes, all 20 ROMs:** nothing names an address in the block.
+* **By running:** six drives and all 5,095 functions one by one never touch it, except scan-tool routines given a record number that does not exist.
+* **It is 0 at every start** and is lost at a restart. Only boot and reflash code uses it, before and instead of the main program.
+* **Other gaps are not proven.** `B520`..`B6B3` looks free but is the end of the scan-tool buffer.
+* **Before the first patch uses it:** log long `0xFFFFB740`, `0xFFFFB900`, `0xFFFFBC00`, `0xFFFFBEF0` once; all must stay 0.

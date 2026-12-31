@@ -16,7 +16,7 @@ ERR = ('', 'misaligned access', 'unmapped address', 'write to ROM', 'undecodable
 class Cpu(ctypes.Structure):
     _fields_ = [('R', U * 16), ('FR', U * 16)] + [(n, U) for n in 'pc pr gbr vbr mach macl fpul fpscr T S Q M steps err erra nlog'.split()] + [
         ('log', U * 256), ('rom', ctypes.c_uint8 * 0x100000), ('ram', ctypes.c_uint8 * 0xC000), ('hw', U * 0x4000), ('stub', ctypes.c_uint8 * 0x80000),
-        ('stubv', U * 0x80000), ('flen', ctypes.c_uint8 * 0xC000), ('fval', U * 0xC000), ('lo', ctypes.c_uint64), ('hi', ctypes.c_uint64)]
+        ('stubv', U * 0x80000), ('flen', ctypes.c_uint8 * 0xC000), ('fval', U * 0xC000), ('lo', ctypes.c_uint64), ('hi', ctypes.c_uint64), ('seen', ctypes.c_uint8 * 0xC000), ('sp', U)]
 
 
 def lib():
@@ -32,7 +32,7 @@ class Fast:
     def __init__(self, rom, force=None, raw=None, codes=None, kept=None, fine=False, start=True, sensors=False):
         self.L = lib(); self.c = c = Cpu(); w = W.Ecu(rom, force, raw, codes, kept, start)
         self.slow, self.force, self.said, self.bad, self.t, self.rom = w, w.force, list(w.said), dict(w.bad), 0, w.rom
-        c.fpscr = 0x00040001; self.copy(w.e)
+        c.fpscr = 0x00040001; c.sp = 0xFFFFBF00; self.copy(w.e)
         for a, (r0, fr0, fn) in dict.items(w.e.stubs):
             assert fr0 is None and fn is None
             c.stub[a >> 1] = 1 if r0 is None else 2; c.stubv[a >> 1] = (r0 or 0) & 0xFFFFFFFF

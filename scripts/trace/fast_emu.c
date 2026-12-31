@@ -18,6 +18,8 @@ typedef struct {
   u32 stubv[ROM_END / 2];
   u8 flen[RAM_SZ]; u32 fval[RAM_SZ];/* cells held at a value */
   u64 lo, hi;                       /* clocks since the caller cleared them, SH-2E pipeline: lo without waits, hi with every possible wait */
+  u8 seen[RAM_SZ];                  /* 1: read, 2: written by a program instruction */
+  u32 sp;                           /* stack pointer at the start of every function */
 } cpu;
 enum { OK, MISALIGNED = 1, UNMAPPED, ROMWRITE, UNDECODABLE, LIMIT, SLOT, SRWRITE, FETCH };
 int cpu_size(void) { return sizeof(cpu); }
@@ -29,7 +31,7 @@ static u32 rd(cpu *c, u32 a, int n) {
   if (a & (n - 1)) FAIL(MISALIGNED, a);
   const u8 *p;
   if (a + n <= ROM_END) p = c->rom + a;
-  else if (a >= RAM_LO && a - RAM_LO + n <= RAM_SZ) p = c->ram + (a - RAM_LO);
+  else if (a >= RAM_LO && a - RAM_LO + n <= RAM_SZ) { p = c->ram + (a - RAM_LO); for (int i = 0; i < n; i++) c->seen[a - RAM_LO + i] |= 1; }
   else FAIL(UNMAPPED, a);
   return n == 1 ? p[0] : n == 2 ? (u32)(p[0] << 8 | p[1]) : (u32)p[0] << 24 | (u32)p[1] << 16 | (u32)p[2] << 8 | p[3];
 }
@@ -39,7 +41,7 @@ static int wr(cpu *c, u32 a, int n, u32 v) {
   if (a < ROM_END) FAIL(ROMWRITE, a);
   if (!(a >= RAM_LO && a - RAM_LO + n <= RAM_SZ)) FAIL(UNMAPPED, a);
   u32 o = a - RAM_LO; if (c->flen[o] == n) v = c->fval[o];
-  u8 *p = c->ram + o;
+  u8 *p = c->ram + o; for (int i = 0; i < n; i++) c->seen[o + i] |= 2;
   if (n == 1) p[0] = v; else if (n == 2) { p[0] = v >> 8; p[1] = v; } else { p[0] = v >> 24; p[1] = v >> 16; p[2] = v >> 8; p[3] = v; }
   return 0;
 }
@@ -174,7 +176,7 @@ static inline void clocks(cpu *c, u32 w, int k) {
 /* run from entry until it returns; 0 = returned */
 int run(cpu *c, u32 entry, u32 limit) {
   unsigned old = _mm_getcsr(); _mm_setcsr(0x1F80 | 0x6000 | 0x8040);     /* toward zero, flush denormals, no traps */
-  c->R[15] = 0xFFFFBF00u; c->pr = MAGIC; c->pc = entry; c->steps = 0; c->err = 0;
+  c->R[15] = c->sp; c->pr = MAGIC; c->pc = entry; c->steps = 0; c->err = 0;
   while (c->pc != MAGIC) {
     if (c->pc < ROM_END && c->stub[c->pc >> 1]) {
       u8 s = c->stub[c->pc >> 1];
