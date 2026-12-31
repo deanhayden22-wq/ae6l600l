@@ -13016,3 +13016,15 @@ Trace: `disassembly/analysis/hard_frost_start_trace.txt`. Check: `scripts/trace/
 * **Closed loop** is not allowed at −17 °C and colder in the first 40 s; at −10 °C from 18 s.
 * **Coldest start in the logs:** 2 °C, command 8.9 at 8 s and over 13 from 48 s, 1490 to 1635 rpm.
 * **Not answered:** whether the real engine starts and runs well at −20 °C. No log is colder than 2 °C.
+
+---
+
+## 497. At full pedal into 6700 rpm the pedal map has closed the throttle to a third and let boost go before the fuel cut comes — **ANSWERS plan row 310; CONFIRMS items 435, 465; 2026-12-30; SINGLE READER; EMULATION WITH A MADE-UP CAR, TWO REAL HITS IN THE LOGS**
+
+Trace: `disassembly/analysis/rev_limiter_full_pedal_trace.txt`. Check: `scripts/trace/emu_rev_limiter_full_pedal.py` (5 checks, all PASS).
+
+* **Before the cut (20.19e, 6400 to 6690 rpm):** torque request 350 to 79, plate 96 to 32 %, boost target 15.3 to 1.3 psi. 20.19c lets go 200 to 300 rpm earlier.
+* **The cut:** all four injectors at 6700; fuel back under 6680 and under 24.4 psi absolute. First cut 0.1 to 0.3 s, then about four to five a second while the pedal is held.
+* **Everything else stays calm:** timing 19 to 24°, mixture 11.2 to 12, duty 30 %, no code, no extra fuel afterwards.
+* **Logs:** nobody held it there. Two hits (6744 and 6681 rpm, 20.17a and 20.18), both in an upshift with the clutch down, one logged row without fuel each.
+* **For tuning:** a higher rev limit alone gives nothing in 20.19e or 20.19c. The torque request by pedal and rpm has to be raised above 6400 rpm as well.
