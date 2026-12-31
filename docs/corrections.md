@@ -12933,3 +12933,21 @@ Trace: `disassembly/analysis/open_loop_edge_trace.txt`. Check: `scripts/trace/em
 * **Levers:** the map cells at load 0.8 to 1.1 from 2000 to 3500 rpm. At 14.5 or leaner there, closed loop goes on to a higher load. Whether knock allows that is not established here.
 * **Not a lever:** a delay word above 0 stops the hops, but then the enrichment at load 1.2 never comes (3000 rpm, 8 s tried).
 * **Not established:** that the hops cause the cruise pedal hunting in `docs/open-issues.md`. Rpm range is the same, nothing more.
+
+---
+
+## 492. IAM under 1.0 takes timing only; under 0.5 fuel goes 1.3 to 2.0 AFR richer; boost is cut only once IAM is no longer being learned — **ANSWERS plan row 305; ADDS a third condition to items 126 and 456; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/iam_steps_trace.txt`. Check: `scripts/trace/emu_iam_steps.py` (6 checks, all PASS).
+
+| IAM (20.19c and 20.19e) | What changes |
+|---|---|
+| 1.0 down to 0.5 | timing at load 1.6 and over: −0.53° for every 0.1. Nothing at cruise (load 0.5). |
+| under 0.5 | also the richer open loop map, in one step: 12.5 → 11.2 at half pedal, 11.0 → 9.67 at 4400 rpm full pedal. Stock does this under 0.35. |
+| under 0.5, with two learned knock cells under −2.0 | also wastegate duty 0, **but only while bit 0 of `[3244]` is set** (mode 5, learning the cells). In mode 6 (learning IAM) boost is not cut. |
+| 0 | timing −5.3°. Without knock the learned cells then grow to about +2.5 to +3.0 and give part of it back. |
+
+* **The third condition** is `0x01398E`: with bit 0 of `[3244]` clear it sets the count of bad cells to 0. So during heavy knock that is still moving IAM, the boost cut waits.
+* **Never touched by IAM:** boost target, torque request, throttle.
+* **In the logs:** IAM is 1.0 in all 4.7 million samples of 123 logs, except seven single samples of 0.0 that look like read errors.
+* **To see it on the car:** byte `0xFFFF3244` beside IAM and FLKC.

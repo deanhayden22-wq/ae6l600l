@@ -152,6 +152,7 @@ side is tested first.
 Read in the code (item 126): wastegate duty goes to zero when IAM is under the first `0xC0BFC` value **and** at least
 two cells of the learned knock table (FLKC, `0xFFFF3248` + 8k) are under `0xC0BF8`. `0xC0BAD` = 2 is that number of
 cells, not a delay as its name says. One of the 35 cells is looked at per pass. Duty comes back when IAM reaches the second value.
+Third condition (item 492): bit 0 of byte `0xFFFF3244` must be set. While the ECU is still learning IAM (mode 6) boost is not cut.
 
 ## Fault disables of the duty (items 126, 141)
 

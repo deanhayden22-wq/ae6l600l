@@ -681,7 +681,7 @@ the journal on another model. About 3 hours.
 | 302 | ✓ **Fuel coming back after a coasting cut** — done 2026-12-30 (batch 44) | `[7BCC]`, `[7464]`, `0x0CC410`.. | item 489: rich, not lean: 15 % extra for 0.6 to 0.9 s until the front sensor reads rich; 1545 logged returns agree |
 | 303 | ✓ **The first second after an upshift at full pedal** — done 2026-12-30 (batch 44) | `[5C98]`, `[5CB0]`, `[7E90]`, `[6810]` | item 490: boost back in about 1 s, overshoot 2 psi at most; 20.19c into 3rd reached 36.54 psi absolute on the car, P0108 limit 36.48 |
 | 304 | ✓ **Cruise at the edge of open loop** — done 2026-12-30 (batch 44) | `[7448]`, `[798C]`, `0x0CC170`, `0x0CBC62` | item 491: 30 % of steady driving is open loop, up to 14 hops a minute at load 0.9; edge = map cell against `0x0CC170`, no hysteresis |
-| 305 | **IAM falling from 1.0 to 0** (batch 44) | `[3234]` at 1.0, 0.8, 0.65, 0.5, 0.3, 0; `[7E90]`, `[5CA8]`, `[5C98]`, `[7310]` at cruise and full pedal | what the driver loses at each step of IAM (degrees, boost, fuel map) and in which order the protections start |
+| 305 | ✓ **IAM falling from 1.0 to 0** — done 2026-12-30 (batch 44) | `[3234]`, `[3244]`, `0x01398E`, `0x0CC16C` | item 492: −0.53° per 0.1; richer map under 0.5; duty cut only while `[3244]` bit 0 is set, not while IAM is being learned |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
