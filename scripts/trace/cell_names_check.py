@@ -37,7 +37,7 @@ def main(item):
             t += n; s += n * sum(q for x, q in r if x in keys)
         return s / t if t else None
     with Pool(8) as p:
-        jobs = [(f, a, size(mine[a]), b, range(500, 620)) for a, b in cp.items() for f in acc[a, size(mine[a])][1]]
+        jobs = [(f, a, size(mine[a]), b, range(500, 620)) for a, b in cp.items() for f in ([int(q, 16) for q in re.findall(r'of the runs of 0x(\w{6})', mine[a]['comment'])] or acc[a, size(mine[a])][1])]
         s = {}
         for k, h, n in p.imap_unordered(N.follows, jobs, chunksize=4):
             s[k[1]] = max(s.get(k[1], 0), h / n if n else 0)

@@ -631,7 +631,7 @@ the journal on another model. About 3 hours.
 | 252 | ✓ **Notes in `docs/` against the settled findings** — done 2026-12-30 (batch 38) | eight notes in `docs/` | item 442: 39 statements no longer true, listed in each note; the 5th gear timing of 20.17 never acted, and only one of the three open loop maps is read |
 | 253 | ✓ **What only a car log can settle, in one list** — done 2026-12-30 (batch 38) | items 106 to 442 | item 443: `docs/car-log-list.md`, six drives and eight parked reads, with paste-ready channels in `logs/logcfg_car_groups.txt` |
 | 254 | ✓ **Cells of the sensor and message code without a name** — done 2026-12-30 (batch 38) | RAM used in `0x010000`..`0x02DFFF` | item 444: 1231 cells named by one rule, writer and kind of value; no physical meaning claimed |
-| 255 | **Cells of the throttle, idle, boost and cam code without a name** (batch 38) | RAM used in `0x047000`..`0x06FFFF` and `0x0BB000`..`0x0BDFFF` | the same; anti-theft cells stay out |
+| 255 | ✓ **Cells of the throttle, idle, boost and cam code without a name** — done 2026-12-30 (batch 38) | RAM used in `0x047000`..`0x06FFFF` and `0x0BB000`..`0x0BDFFF` | item 445: 1340 cells named by one rule, writer and kind of value; no physical meaning claimed |
 | 256 | **Cells of the self-tests and trouble codes without a name, first half** (batch 38) | RAM used in `0x070000`..`0x083FFF` | the same |
 | 257 | **Cells of the self-tests and trouble codes without a name, second half, and of the driver code** (batch 38) | RAM used in `0x084000`..`0x0A9FFF` and `0x000000`..`0x00FFFF` | the same |
 

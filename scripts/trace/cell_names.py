@@ -115,14 +115,14 @@ def propose(ranges, old=None):
                     rel[x] += q * k
             sh = {x: q / n for x, q in rel.items()} if n else {}
             main = sorted((f for f in w if f in fn), key=lambda f: (bool(INIT.search(fn[f])), -sum(k for g, k, _ in org.get((a, z), ()) if g == f), f))[0]
-            src = [(h / n, b) for (f, c, y, b), (h, n) in proved.items() if (c, y) == (a, z) and n >= 8 and h >= .6 * n]
-            named = sorted(((q, s) for q, s in src if s in nm or s in names), reverse=True)
+            src = [(h / n, b, f) for (f, c, y, b), (h, n) in proved.items() if (c, y) == (a, z) and n >= 8 and h >= .6 * n]
+            named = sorted(((q, s, f) for q, s, f in src if s in nm or s in names), reverse=True)
             o, tab = fn[main], sorted(((q, x) for x, q in sh.items() if x.startswith('table')), reverse=True)
             fx = sorted(((q, x) for x, q in sh.items() if x in ('lag', 'max', 'min', 'clamp')), reverse=True)
             g = lambda k: sh.get(k, 0)
             if named and named[0][0] >= .5 and not (tab and tab[0][0] >= named[0][0]):
                 s = named[0][1]; b = nm.get(s) or names[s][0]
-                x = (re.sub(r'(_copy)?(_[0-9A-F]{4})?$', '', b) + '_copy', f'copy of [{s:04X}] (follows it in {named[0][0]:.0%} of the runs)')
+                x = (re.sub(r'(_copy)?(_[0-9A-F]{4})?$', '', b) + '_copy', f'copy of [{s:04X}] (follows it in {named[0][0]:.0%} of the runs of 0x{named[0][2]:06X})')
             elif not n:
                 x = (o + '_val', 'the store was not reached in the runs')
             elif tab and tab[0][0] >= .4:

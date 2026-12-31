@@ -12272,3 +12272,16 @@ Trace: `disassembly/analysis/cells_sensor_messages_trace.txt`. Rule: `scripts/tr
 * **Ghidra import script:** with these labels it would have needed about 68,000 constants in one Java class; the limit is 65,535 and it would not have compiled. The labels now sit in nested classes, and `sync_decoded_labels.py` stops if a class gets too large. There is no Java compiler here, so the script was **not** compiled; look at Ghidra's console at the next import.
 
 Readers that use a pointer or a table are not seen. No lever.
+
+---
+
+## 445. 1340 more RAM cells of the throttle, idle, boost and cam code have a name: who writes it and what kind of value — **ANSWERS plan row 255; METHOD OF item 439, by one rule; 2026-12-30; SINGLE READER; MECHANICAL**
+
+Trace: `disassembly/analysis/cells_throttle_boost_cams_trace.txt`. Rule: `scripts/trace/cell_names.py`. Check on fresh random states: `scripts/trace/emu_cells_throttle_boost_cams.py`.
+
+* **What a name says:** `<writer>_<kind>_<address>`. Kinds here: 466 work, 421 out, 157 copy, 101 table, 62 count, 59 limit, 36 clear, 18 flag, 15 timer, 5 lag.
+* **What it does not say:** no physical meaning. It is a signpost to the writer. If an older trace states what is stored, the comment quotes it.
+* **532 cells are read by another function,** the rest are scratch or memory of their own writer.
+* 226 cells of the anti-theft and access-lock code stay without a name on purpose.
+
+Readers that use a pointer or a table are not seen. No lever.

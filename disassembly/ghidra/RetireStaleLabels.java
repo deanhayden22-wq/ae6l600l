@@ -1814,14 +1814,22 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF82B0L, "flkc_gate_load_hi");
         n += drop(0xFFFF82B4L, "alt_fuel_cut_gate");
         n += drop(0xFFFF82B8L, "fuel_cut_bitmask");
+        n += drop(0xFFFF8318L, "knock_state_var");
         n += drop(0xFFFF8320L, "r04907C_pass_counter_8320");
         n += drop(0xFFFF8336L, "gbr_idle_8336");
         n += drop(0xFFFF8354L, "gbr_idle_8354");
         n += drop(0xFFFF8434L, "gbr_eng_8434");
+        n += drop(0xFFFF8558L, "requested_torque");
+        n += drop(0xFFFF8560L, "gbr_eng_8560");
+        n += drop(0xFFFF8564L, "gbr_eng_8564");
+        n += drop(0xFFFF8570L, "knock_flkc_event_flag");
+        n += drop(0xFFFF8584L, "gbr_eng_8584");
+        n += drop(0xFFFF85C4L, "gbr_eng_85C4");
         n += drop(0xFFFF85D4L, "gbr_eng_85D4");
         n += drop(0xFFFF85D7L, "fuel_system_state");
         n += drop(0xFFFF85DCL, "knock_fuel_interlock");
         n += drop(0xFFFF85E4L, "fuel_knock_state_var");
+        n += drop(0xFFFF8634L, "gbr_eng_8634");
         n += drop(0xFFFF8680L, "gbr_eng_8680");
         n += drop(0xFFFF8694L, "gbr_eng_8694");
         n += drop(0xFFFF87A8L, "gbr_ign_87A8");
@@ -2120,7 +2128,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2056 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2064 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
