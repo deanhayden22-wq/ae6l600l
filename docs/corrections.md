@@ -13126,3 +13126,14 @@ Trace: `disassembly/analysis/alcohol_fuel_trace.txt`. Check: `scripts/trace/emu_
 * **Full pedal:** 3.4 % leaner until the cell over 40 g/s has learned, then 1 %. The cell for 23 to 40 g/s does not help.
 * **After a fill-up with other fuel:** a few minutes over 40 g/s in closed loop (steady, light boost at most) before a pull. Log AFL to see it.
 * **Not run:** cold start (the full 3.5 % is missing until closed loop starts, inferred).
+
+---
+
+## 506. After a hot stop only full-pedal timing is taken off, 0.7° per 10 °C, and only for the minute or two the sensor stays hot — **ANSWERS plan row 319; 2026-12-30; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/heat_soak_trace.txt`. Check: `scripts/trace/emu_heat_soak.py` (6 checks, all PASS).
+
+* **Tune (20.19c / 20.19e):** full-pedal timing 14.6° at 25 °C, 12.2° at 60 °C, 10.7° at 80 °C (4000 rpm, load 2.4). Fuel, torque request, boost target and duty stay the same to 90 °C. Cruise timing stays the same.
+* **Logs:** the hottest intake air is 165 °F (74 °C), leaving a stop. One to two minutes of driving bring 140-165 °F down to about 100-125 °F.
+* **No waiting in the program:** the timing is back within a second of cooler air.
+* **Boost is not held back by hot intake air** in the tune at all; the only protection is timing and knock control.
