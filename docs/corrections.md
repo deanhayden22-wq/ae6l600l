@@ -12244,3 +12244,16 @@ Trace: `disassembly/analysis/docs_against_findings_trace.txt`. Emulation: `scrip
 * **Speed:** the logged speed is the measured one. The ECU uses 10 km/h instead with a stored speed sensor code or a network fault.
 
 Not checked: statements about the drives, and `tune-state`, `boost-control`, `cruise-tables`, `injector-rescale` line by line.
+
+---
+
+## 443. One list of what only a car log can settle: six drives and eight parked reads — **ANSWERS plan row 253; COLLECTS items 106 to 442; 2026-12-30; SINGLE READER; TYPES CHECKED AGAINST THE CODE**
+
+List: `docs/car-log-list.md`. Paste-ready channels: `logs/logcfg_car_groups.txt`. Both come from `scripts/trace/car_log_groups.py`. Trace: `disassembly/analysis/car_log_list_trace.txt`. Check: `scripts/trace/emu_car_log_list.py`.
+
+* **Do drive A first,** two full-throttle pulls in 3rd and 4th. Byte `0xFFFF9707` turning 1 while the wastegate duty drops to 0 would prove items 358 and 418 on the car.
+* **Each group fits in one request** beside today's `logcfg.txt`: 34 bytes at most, 38 are free.
+* **Each row says what the answer means,** so a log can be read without looking the item up.
+* Left out: questions that change nothing for the tune, such as switch wiring and stalk voltages.
+
+None of these channels has been tried on the car. Check that the first values are plausible before trusting a group.
