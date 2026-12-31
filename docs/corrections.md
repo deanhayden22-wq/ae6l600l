@@ -13103,3 +13103,15 @@ Trace: `disassembly/analysis/higher_rev_limit_trace.txt`. Check: `scripts/trace/
 * **Injectors:** 101 to 107 % open from 6600 rpm on, with the filling of 6000 rpm. No fuel in hand, and the ECU gives no warning (item 493).
 * **Untested cells:** timing goes on to 19.4° from cells no pull has visited, and knock heard over 6100 rpm is not learned (item 473).
 * **Not advice:** valve train, turbo and gearbox are outside the ROM.
+
+---
+
+## 504. "Requested Torque Limit A" in 1st and 2nd gear works by closing the throttle; boost comes down only under about 300 — **ANSWERS plan row 317; 2026-12-30; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/low_gear_limit_trace.txt`. Check: `scripts/trace/emu_low_gear_limit.py` (4 checks, all PASS).
+
+* **Copies in memory** with 1st and 2nd at 300, 250, 200 (500 today, which does nothing: item 499).
+* **Request** follows the limit exactly. **Plate:** 44 to 50 % with 300, 33 to 41 % with 250 (3000 to 5000 rpm).
+* **Boost target:** unchanged 18.3 psi with 300 from 4000 rpm; 15.5 with 250; 15.3 with 200.
+* **Into 3rd:** full request again within 50 ms of the pedal, no ramp. **Gear read as 2nd at full pedal:** the plate drops within 10 ms.
+* **For less boost in low gears** the target compensation by gear is the direct way (0 in 1st today, item 499). Limit A is the way for less torque. Tried only in memory.
