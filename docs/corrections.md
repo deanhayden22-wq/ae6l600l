@@ -13184,3 +13184,26 @@ Trace: `disassembly/analysis/pedal_map_rocking_trace.txt`. Check: `scripts/trace
 * **Tip-in pulses:** 89 in the tune, 0 with the straight line, 0 in stock. A threshold effect: a larger swing can start them again (inferred).
 * **Price of the straight line:** less torque asked for at 20 to 31 % pedal, and a steeper plate near 30 %.
 * **Not a recommendation;** tried only in memory.
+
+---
+
+## 511. Boost does not care about air temperature above 50 °F in the tune; below that the duty limit shrinks first and the target only from 32 °F — **ANSWERS plan row 324; ADDS to items 126, 481 and 506; 2026-12-31; SINGLE READER; EMULATION, DUTY PROVEN IN THE LOGS**
+
+Trace: `disassembly/analysis/cold_air_boost_trace.txt`. Check: `scripts/trace/emu_cold_air_boost.py` (7 checks, all PASS).
+
+| Intake air | 20.19e target / duty at 4000 rpm | stock target / duty at 4000 rpm |
+|---|---|---|
+| 14 °F (−10 °C) | 16.7 psi / 54 % | 10.8 psi / 30 % |
+| 32 °F (0 °C) | 18.3 / 64 | 11.7 / 46 |
+| 41 °F (5 °C) | 18.3 / 68 | 12.2 / 52 |
+| 50 °F (10 °C) | 18.3 / 72 | 12.7 / 58 |
+| 68 °F (20 °C) | 18.3 / 72 | 13.6 / 63 |
+| 140 °F (60 °C) | 18.3 / 73 | 13.6 / 73 |
+
+(Full pedal, 3rd gear, boost 6 psi short of the target. 20.19c has the same two tables as 20.19e.)
+
+* **The cold cut is on the duty limit too,** so the boost feedback cannot make up for it. At 32 to 50 °F the tune asks for the full target with less duty to get there.
+* **Seen on the car:** in four cold stretches (36 to 50 °F) the program's duty is within 0.25 % of the log. Told 68 °F instead, it gives 2.6 to 7.6 % too much.
+* **Hot air:** stock adds up to 11.7 % duty, the tune nothing. Neither lowers the target.
+* **For log reviews:** 65 to 75 % duty instead of 80 in cold air is this table, not a fault. Compare spool only between pulls at the same air temperature, or above 50 °F.
+* **Not shown:** whether this costs spool on the car. None of the cold logged pulls got to its target. A full pull in air under 45 °F would settle it; the usual channels are enough.

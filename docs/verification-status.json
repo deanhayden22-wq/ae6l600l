@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-31 05:23",
+ "generated": "2026-12-31 09:01",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 485
+  "disassembly_corpus_files": 486
  },
  "taxonomy": [
   {
@@ -9763,7 +9763,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/maps/cal_crossref.txt ..."
+     "detail": "7 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/cold_air_boost_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -9939,7 +9939,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/tipin_enrichment_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/cold_air_boost_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -26183,7 +26183,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/maps/cal_crossref.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
+     "detail": "5 file(s): disassembly/analysis/cold_air_boost_trace.txt, disassembly/maps/cal_crossref.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
@@ -26223,7 +26223,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/maps/cal_crossref.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
+     "detail": "5 file(s): disassembly/analysis/cold_air_boost_trace.txt, disassembly/maps/cal_crossref.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
@@ -26263,7 +26263,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/maps/cal_crossref.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
+     "detail": "5 file(s): disassembly/analysis/cold_air_boost_trace.txt, disassembly/maps/cal_crossref.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",

@@ -69,11 +69,11 @@ GBR workspace base for boost: **0xFFFF8B50**.
 | Initial Wastegate Duty | 0xC1150 | RPM × RQTQ (3D) |
 | Max Wastegate Duty | 0xC0F58 | RPM × RQTQ (3D) |
 | Target Boost Comp ECT | 0xC0CF4 | ECT compensation |
-| Target Boost Comp IAT | 0xC0E3C | IAT compensation |
+| Target Boost Comp IAT | 0xC0E3C | acts only below 32 °F in the tune (stock: below 68 °F), item 511 |
 | Target Boost Comp Atm | 0xC0EC4 | altitude compensation |
 | Target Boost Comp 1st Gear | 0xC0C0C | (currently 1.0 = no comp) |
 | Init Max WG Duty Comp ECT | 0xC0CB4 | ECT compensation on WG duty |
-| Init Max WG Duty Comp IAT | 0xC0C94 | IAT compensation on WG duty |
+| Init Max WG Duty Comp IAT | 0xC0C94 | start value and limit; acts only below 50 °F in the tune: −13 % at 32 °F, −28 % at 14 °F (item 511) |
 | Init Max WG Duty Comp Atm | 0xC0E7C | altitude compensation on WG duty |
 | Boost Limit Fuel Cut | 0xD2560 | boost-pressure overpressure cut. **Cannot act in 20.19c/e:** P0108 comes first (36.48 psi absolute, 0.58 s) and holds its counter at 0 (item 418) |
 | Wastegate Duty Cycle Freq | 0xC009E | 15.3 Hz stock, 25.0 Hz in 20.19e |
