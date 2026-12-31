@@ -13172,3 +13172,15 @@ Trace: `disassembly/analysis/stock_tip_in_trace.txt`. Check: `scripts/trace/emu_
 * **Real stabs with that copy:** 14 of 17 still get pulses, 1.43 ms in place of 2.82 ms in the middle.
 * **Stock count (3 in place of 5):** only cuts long runs short.
 * **Not settled:** if the pulses are felt, and if the stabs can do without the extra. The logged stabs are rich (item 495).
+
+---
+
+## 510. Where the car rocks in 2nd gear the tune has a flatter pedal than stock; a straighter line there also stops the tip-in pulses — **ANSWERS plan row 323; 2026-12-30; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/pedal_map_rocking_trace.txt`. Check: `scripts/trace/emu_pedal_map_rocking.py` (4 checks, all PASS).
+
+* **11 to 18 % pedal, 1600 to 2800 rpm:** 8 to 11 torque units per 1 % pedal in the tune, 12 to 18 in stock. Under 8 % pedal the tune is about twice as steep.
+* **Same foot swing (±1.3 %, 5 Hz, 2400 rpm):** ±24 units in the tune, ±31 in stock, ±20 with a straight line from 8 to 31 % pedal.
+* **Tip-in pulses:** 89 in the tune, 0 with the straight line, 0 in stock. A threshold effect: a larger swing can start them again (inferred).
+* **Price of the straight line:** less torque asked for at 20 to 31 % pedal, and a steeper plate near 30 %.
+* **Not a recommendation;** tried only in memory.
