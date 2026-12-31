@@ -31,7 +31,7 @@ From the whole program run in the emulator with 20.19e, one sensor wire at 0 V o
 
 **A plug that drops out for a moment (item 469)** sets no code below about 0.5 s (throttle plate: 28 ms, pedal: 0.1 s), but at full pedal:
 
-* **MAP:** no fuel for some 20 ms, then up to 2.7 times the fuel, rich for 1 to 2 s with MAF and load steady.
+* **MAP:** no fuel for some 30 ms, then up to 1.9 times the fuel, rich for 1 to 1.5 s with MAF and load steady.
 * **MAF:** load and fuel fall, timing rises by 2° (20 ms) to 15° (400 ms).
 * No log of the car shows either: `python3 scripts/trace/drop_out_search.py logs` looks for them.
 

@@ -15,11 +15,11 @@ THE QUESTION (row 282): what does a short drop-out do when no code comes, and wh
 
   20.19e, 4th gear, full pedal at 3500 rpm and 1500 mmHg.  The sensor wire goes to 0 V, then is good again.  OBSERVED in the emulator:
 
-     MAP    20 ms   no code.  No fuel for 17 ms, then up to 2.7 times the normal fuel, back within 5 % after 1.5 s [L1]
-           400 ms   no code.  The same, 34 ms and 1.9 times, back after 1.9 s [L1]
-     MAF    20 ms   no code.  Injector time 13.9 -> 11.6 ms, timing 14.4 -> 16.7 [L2]
-           100 ms   no code.  5.4 ms, timing 21.6 [L2]
-           400 ms   no code.  1.2 ms (no fuel), timing 29.4 [L2]
+     MAP    20 ms   no code.  No fuel for 26 ms, then up to 1.9 times the normal fuel, back within 5 % after 1.1 s [L1]
+           400 ms   no code.  The same, 35 ms and 1.4 times, back after 1.5 s [L1]
+     MAF    20 ms   no code.  Injector time 13.9 -> 10.7 ms, timing 14.4 -> 17.9 [L2]
+           100 ms   no code.  5.0 ms, timing 22.9 [L2]
+           400 ms   no code.  1.1 ms (no fuel), timing 29.4 [L2]
      throttle plate sensor   20 ms nothing; 28 ms = code, motor off, and it stays off after the wire is good again [L3]
      pedal sensor 1          100 ms = torque dip, no code; 400 ms = code, stays [L4]
      coolant, intake air     20 ms nothing; 400 ms only timing, up to 4 degrees less, for about 1.5 s [L5]
@@ -30,7 +30,7 @@ THE QUESTION (row 282): what does a short drop-out do when no code comes, and wh
   like a huge lift-off (factor [730C] to 0), the return looks like a huge stab at the pedal.
 
 WHAT A LOG SHOWS
-  MAP: one odd MAP sample or none at all (samples are 40 ms apart), then IPW far above normal and rich for 1 to 2 s with MAF and load steady.
+  MAP: one odd MAP sample or none at all (samples are 40 ms apart), then IPW far above normal and rich for 1 to 1.5 s with MAF and load steady.
   MAF: MAF(V) far down for some samples, load down with it, timing up, lean.
 
 THE CAR'S LOGS (scripts/trace/drop_out_search.py, 172 files, 9.7 million samples, about 0.04 s apart; some files hold the same drive twice)
@@ -43,3 +43,5 @@ LIMITS
 ====================================================================================================================
 FUNCTIONS
 ====================================================================================================================
+
+NOTE (item 477): first run only 7 s after a start with coolant at start 0, when the start fuel is still large (2.7 times, 1.5 s).  Now a warm engine, 65 s after the start.

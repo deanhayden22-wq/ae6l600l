@@ -12596,8 +12596,8 @@ Limit: where a real valve rests without its motor is not known. **To see it on t
 
 Trace: `disassembly/analysis/loose_plug_trace.txt`. Check: `scripts/trace/emu_loose_plug.py` (7 checks, all PASS). Tools: `scripts/trace/whole_car.py` (the program with a simple car around it), `scripts/trace/drop_out_search.py` (search in logs).
 
-* **MAP, 20 ms at full pedal:** no fuel for 17 ms, then up to 2.7 times the fuel, normal again after 1.5 s. Reason: the fuel-film model uses manifold pressure (`[73B0]`, item 408), although load comes from MAF.
-* **MAF, 0.1 to 0.4 s at full pedal:** fuel down to 5.4 ms and then to nothing, timing up from 14.4° to 21.6° and 29.4°.
+* **MAP, 20 ms at full pedal:** no fuel for 26 ms, then up to 1.9 times the fuel, normal again after 1.1 s (corrected by item 477; first written as 2.7 times and 1.5 s). Reason: the fuel-film model uses manifold pressure (`[73B0]`, item 408), although load comes from MAF.
+* **MAF, 0.1 to 0.4 s at full pedal:** fuel down to 5.0 ms and then to nothing, timing up from 14.4° to 22.9° and 29.4°.
 * **Throttle plate sensor:** 28 ms is enough for a code; the motor stays off for the rest of the run. **Pedal sensor:** 0.1 s is a torque dip, 0.4 s a code.
 * **In the logs:** none. 9.7 million samples, lowest MAF voltage with the engine running 1.08 V, no MAP drop-out.
 
@@ -12694,4 +12694,27 @@ Trace: `disassembly/analysis/cam_whole_program_trace.txt`. Checks: `scripts/trac
 * **Pulling away:** the cam starts from 0. Mostly on its map in 0.3 to 0.6 s; 8 of 94 starts took 1 to 3 s. The program drives the valve within 0.05 s, so the delay is in the cam or in a wrong learned hold duty. Log f32 `0xFFFF9288` to tell which.
 * **No correction:** with the cam short, the program uses the same timing, fuel and boost duty. Base timing assumes the cam is on its map.
 * **After a warm start** the base fuel is richer for 45 to 60 s: about 10.4 AFR at 3 s, 12.2 at 15 s, 14.55 from 40 to 60 s (logs; the program gives 11.1 at 5 s, 12.4 at 15 s). Do not judge fuel in the first minute.
-* **Correction:** the runs of items 464 to 475 had coolant at start `[6354]` at 0, not 90 °C as 474 and 475 say. Both give the same result from 60 s after the start, so the findings stand for an engine running more than a minute. The lowest speed with A/C in item 475 is 734 rpm, not 723.
+* **Correction:** the runs of items 464 to 475 had coolant at start `[6354]` at 0, not 90 °C as 474 and 475 say. Both give the same result from 60 s after the start, so the steady findings stand for an engine running more than a minute. (Item 477: the short transients of item 469 did not, and are corrected there.) The lowest speed with A/C in item 475 is 734 rpm, not 723.
+
+---
+
+## 477. After a start the base fuel is rich for 40 s, and a hot restart (79 °C and up) is richer than a 50 °C start: that is a fixed +30 % in the program, the same as stock — **ANSWERS plan row 290; CORRECTS item 469 (fuel after a MAP drop-out) and one line of 476; ADDS to items 409 and 464; 2026-12-30; SINGLE READER; EMULATION, MATCHES THE MEDIANS OF 33 LOGGED STARTS within 0.9 AFR**
+
+Trace: `disassembly/analysis/after_start_fuel_trace.txt`. Check: `scripts/trace/emu_after_start_fuel.py` (5 checks, all PASS).
+
+| Coolant at the start | 5 s | 15 s | 25 s | 40 s | 60 s |
+|---|---|---|---|---|---|
+| 0 °C | 7.8 | 9.6 | 10.7 | 12.0 | 12.3 |
+| 20 °C | 9.5 | 11.9 | 13.3 | 13.3 | 13.3 |
+| 35 °C | 11.6 | 14.2 | 14.3 | 14.4 | 14.3 |
+| 65 °C | 13.0 | 13.7 | 14.3 | 14.3 | 14.3 |
+| 80 and 90 °C | 10.0 to 10.4 | 11.5 | 12.7 | 14.3 | 14.3 |
+
+(Base fuel in AFR at idle, from the first turn of the starter.)
+
+* **Hot restart:** coolant from 79 °C (`0x0CC234`) and intake air from 0 °C give `0xFFFF7A14` = 0.30 (`0x0CC244`), full for about 10 s, gone before 40 s, at most 0.15 with the pedal pressed a little later. The logs show the jump between 76 and 83 °C.
+* **So a rich mixture in the first half minute after a hot restart is asked for by the program.** It says nothing about the injectors or the MAF table.
+* **When to judge fuel from a log:** 40 s after a start from 35 °C or more; from colder, only when the engine is warm.
+* **Correction of item 469:** a MAP drop-out of 20 ms at full pedal gives up to 1.9 times the fuel for 1.1 s, not 2.7 times. That run was made seconds after a start. Items 467, 470 and 474 were run again: same results, except that a coolant sensor fault costs no timing at cruise.
+
+Not explained: two hot restarts in the logs that are leaner or colder-looking. Not on the car: starts below 0 °C.

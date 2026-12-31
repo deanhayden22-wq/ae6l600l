@@ -91,3 +91,6 @@ LEFT OUT OR NOT REAL HERE
 ====================================================================================================================
 FUNCTIONS
 ====================================================================================================================
+
+NOTE (item 477): run again with a warm engine 65 s after the start (20.19e).  Same codes, times and values, except: a coolant sensor fault at cruise costs no timing (28.7 -> 26.2 above is an effect of
+the cold start value), and FBKC at the end of a tumble valve sensor fault is -3.2, not -2.9.

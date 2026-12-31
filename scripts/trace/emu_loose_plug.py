@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Row 282: a sensor that drops out for a moment and comes back.  Whole program, 20.19e, 7 s of steady driving, drop-out, 3 s after.  About 1 minute."""
+"""Row 282: a sensor that drops out for a moment and comes back.  Whole program, 20.19e, warm engine, 65 s of steady driving, drop-out, 3 s after.  About 3 minutes."""
 import os, sys
 from multiprocessing import Pool
 sys.path[:0] = ['scripts/trace', 'scripts']
@@ -9,7 +9,7 @@ F = {'plate': 0x62DC, 'load': 0x63F8, 'timing': 0x7E90, 'FBKC': 0x81F0, 'duty': 
 
 
 def job(k):
-    st, sn, ms, v = k; c = W.Car('20.19e', st); c.drive(7000); b = {n: c.f(a) for n, a in F.items()}; lo = dict(b); hi = dict(b); back = {}
+    st, sn, ms, v = k; c = W.Car('20.19e', st, force={0x6354: 90.}); c.drive(65000); b = {n: c.f(a) for n, a in F.items()}; lo = dict(b); hi = dict(b); back = {}
     t0 = c.t; n = {'no fuel': 0, 'motor off': 0}; c.fault({SENS[sn]: v})
 
     def each(c, t):
@@ -35,7 +35,7 @@ if __name__ == '__main__':
     g = lambda s, ms, v=0, st=fp: R[(st, s, ms, v)]
     report('L0', not any(r[3] for r in R.values()), 'every function ran')
     m = [g('MAP', x) for x in (20, 100, 400)]
-    report('L1', all(not r[2] and r[1]['no fuel'] >= 15 and r[0]['inj us'][2] > 1.8 * r[0]['inj us'][0] and r[0]['inj us'][3] > 1000 for r in m),
+    report('L1', all(not r[2] and r[1]['no fuel'] >= 15 and r[0]['inj us'][2] > 1.4 * r[0]['inj us'][0] and r[0]['inj us'][3] > 1000 for r in m),
            f"MAP drop-out, no code: no fuel for {[r[1]['no fuel'] for r in m]} ms, then up to {[round(r[0]['inj us'][2] / r[0]['inj us'][0], 2) for r in m]} times the fuel, back within 5 % after {[r[0]['inj us'][3] for r in m]} ms")
     m = [g('MAF', x) for x in (20, 100, 400)]
     report('L2', all(not r[2] and r[0]['inj us'][1] < .9 * r[0]['inj us'][0] and r[0]['timing'][2] > r[0]['timing'][0] + 2 for r in m),
