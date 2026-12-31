@@ -1,5 +1,14 @@
 # Pedal-to-throttle architecture
 
+## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
+
+| This page says | What the ROM does | Item |
+|---|---|---|
+| "Requested Torque Limit A/B are 500 everywhere" | Limit A is **350 in gears 4 to 6** in 20.19c and 20.19e (stock 500). That keeps the last boost and wastegate column (360) out of use there. B is never used. | 436 |
+| Three-table chain gives the plate | Add the idle-air plate, about 7 to 13 logged points. | 130 |
+| Rows 6400, 6450 and 6500 are all the soft cut | 20.19e raised the 6400 row to 350 at full pedal (20.19c: 70). Only 6450 and 6500 still cut. | 442 |
+| "Boost 80 to 100 % pedal: +28 to +37 psi" | Those are absolute pressures. Take off 14.7 for boost. | 442 |
+
 Captured 2026-05-04. Verify table addresses against
 `definitions/AE5L600L 2013 USDM Impreza WRX MT.xml` before acting on
 them. Bins are overwritten in place; table contents drift.
@@ -178,7 +187,7 @@ Fingerprinted across every saved bin (`Requested Torque (Accelerator Pedal) SI-D
 changed in garn (88 cells vs stock), 20.8 (215), 20.9 (87, axis tail 78.6/86.7 -> 75/80),
 20.14 (24), 20.16 (16), 20.19e (8, top-end only). Identical 20.9-20.13, 20.14-20.15, 20.16-20.19d.
 `Requested Torque Base` and both Target Throttle tables were rewritten in 20.8 and are unchanged since.
-Per-gear `Requested Torque Limit A/B` are 500 everywhere (no limiting).
+Per-gear `Requested Torque Limit A` is 500 in gears 1 to 3 and 350 in gears 4 to 6 (item 436; this line said 500 everywhere).
 
 Light pedal has been raised three times (20.8, 20.9, 20.16): at 8% pedal RQTQ is 56-92 vs stock 28-48.
 16.5-25% is back near stock after the 20.9 hunting cut and the 20.14 partial restore.

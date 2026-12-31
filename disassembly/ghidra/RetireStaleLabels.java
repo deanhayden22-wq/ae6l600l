@@ -979,6 +979,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000AEFE4L, "desc_boost_base_wg_duty");
         n += drop(0x000AEFF0L, "desc_boost_rpm_scale");
         n += drop(0x000AEFFCL, "desc_boost_error_corr");
+        n += drop(0x000AF6D8L, "desc_1D_ECT_u8_16_AF6D8");
         n += drop(0x000BDB92L, "peripheral_io_init");
         n += drop(0x000BDBCCL, "desc_read_float_safe");
         n += drop(0x000BDC6AL, "peripheral_io_config");
@@ -2119,7 +2120,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2055 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2056 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

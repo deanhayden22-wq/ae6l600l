@@ -1,5 +1,17 @@
 # Knock and FLKC
 
+## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
+
+| This page says | What the ROM does | Item |
+|---|---|---|
+| The detector runs "on every 4th firing, cylinders 0, 6, 12, 18" | 0, 6, 12, 18 are crank steps of 30 degrees: it runs once per half turn, for every cylinder. Knock slot 0, 1, 2, 3 = cylinder 1, 3, 2, 4. | 156, 441 |
+| `[6624]` is rpm x 16/9, gate at 7200 rpm | `[6624]` is plain rpm. The gate is at 12,800 rpm, so it never acts. | 156 |
+| `0x043D68` holds four "retard amount" tables | They set how fast the knock baseline follows the signal. No table there retards timing. | 148 |
+| `0x045BFE` is the fast retard path | It moves **IAM**. The fast retard (FBKC, `[81F0]`) is `0x04438C`. | 114, 426 |
+| `[93E0]` is the logged FLKC, `0x73600` commits it | `[93E0]` is a factor of the catalyst test. There is no commit step. | 356 |
+| Fine correction works down to -15 | True only outside the IAM window. Inside it, a cell at -3.8 (and 40 % of the knock advance) clears the **whole** learned table and restarts IAM at 1.0. FLKC back at 0 does not prove the knock is gone. | 243 |
+| Boost disable by IAM and fine correction "is not traced" | Traced: IAM under 0.5 **and** enough learned cells below -2.0 set duty to 0. | 126, 141 |
+
 Captured 2026-05-04. Full disassembly is in
 `disassembly/analysis/knock_flkc_analysis.txt` (2,748 lines) with a
 shorter summary in `knock_flkc_report.txt` (605 lines). This page is
@@ -12,8 +24,7 @@ items 98 and 99.
 
 ## Pipeline
 
-Event-driven, executes on every 4th cylinder firing event (cylinders
-0, 6, 12, 18 in internal indexing = one full engine cycle):
+Runs once per half turn of the crank, at crank steps 0, 6, 12 and 18 (30 degrees each), once for each cylinder:
 
 ```
 knock_wrapper (0x43750)        — cylinder gate + status guard
@@ -95,9 +106,7 @@ Knock-intensity thresholds (input to level code 0/2/4/5/6/7):
 
 ## RPM gate
 
-`rpm_current @ 0xFFFF6624` stores RPM × 16/9 ≈ RPM × 1.7778. The knock
-RPM gate fires above 12799.8 raw → ~7200 RPM. Above this, knock
-detection enters the high-RPM gated path.
+`[0xFFFF6624]` is plain rpm. The gate is at 12,800 rpm, so it never acts (item 156).
 
 ## Sign convention
 

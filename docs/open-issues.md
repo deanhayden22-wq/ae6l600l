@@ -796,3 +796,16 @@ KCA separately.
   state; not a calibration issue.
 - **Status:** Closed. If pattern reappears in a log without a recent
   restart event, reopen.
+
+---
+
+## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
+
+| This page says | What the ROM does | Item |
+|---|---|---|
+| 20.17: "per-gear 5th timing comp populated", "verify that it arms" | It cannot act: the result is multiplied by 0 (`0x0D2D48`). No 5th gear timing was ever taken out in 20.17 to 20.19e. | 417 |
+| 20.15: Applied Counter A and tip-in table A as levers | Only the B tables and Compensation C are read. The other 20.15 edits work. | 121, 417 |
+| "No calibration lever gates AVCS by coolant" | There is one: the cams stay parked under 60 C (record `0x0AF6D8`; no definition). | 127 |
+| "Extending AFC decay keeps fuel cooling active" | AFC is the oxygen sensor correction, not acceleration fuel. | 111 |
+| Ghost zone: knock clean when FLKC is back at 0 | A cell at -3.8 clears the whole learned table. See knock.md. | 243 |
+| Combined timing = base + knock advance x IAM | Right, but the Cruise and Non-Cruise knock tables sit on different rpm axes, so the blend moves timing by up to 0.79 degrees. | 128 |

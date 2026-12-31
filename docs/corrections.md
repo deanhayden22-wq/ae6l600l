@@ -12229,3 +12229,18 @@ Trace: `disassembly/analysis/fourth_firing_slot_trace.txt`. Emulation: `scripts/
 * **Optional log:** f32 `0xFFFF7E9C` beside the normal timing shows cylinder 4.
 
 Rests on an invented speed trace in which a misfire slows the crank during its own power stroke. The coil wiring is not in the ROM.
+
+---
+
+## 442. 39 statements in the tuning notes were no longer true; the 5th gear timing filled in for 20.17 never did anything — **ANSWERS plan row 252; ADDS to items 417, 436 and 438; 2026-12-30; SINGLE READER; KEY POINTS EMULATED**
+
+Trace: `disassembly/analysis/docs_against_findings_trace.txt`. Emulation: `scripts/trace/emu_docs_against_findings.py`.
+
+* **Where:** a table "No longer true" in `ol-fueling`, `transient-fuel`, `knock`, `avcs`, `pedal-throttle`, `turbo-character`, `channel-index` (top) and `open-issues` (end).
+* **5th gear timing:** `open-issues.md` counts it as part of the 20.17 fix against knock at 17 psi. It is multiplied by 0, so that pull runs without it. The base map is the table that would take timing out there, in every gear.
+* **Open loop fuel:** the rule "change all three maps" is now "change KCA Alternate Mode"; the other two are never read.
+* **Torque limit A** is 350 in gears 4 to 6, not 500 everywhere.
+* **6400 rpm row of the pedal map:** 350 at full pedal in 20.19e. Two notes still called it part of the soft rev cut.
+* **Speed:** the logged speed is the measured one. The ECU uses 10 km/h instead with a stored speed sensor code or a network fault.
+
+Not checked: statements about the drives, and `tune-state`, `boost-control`, `cruise-tables`, `injector-rescale` line by line.

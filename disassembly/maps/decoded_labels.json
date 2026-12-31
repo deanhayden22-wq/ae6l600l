@@ -77707,6 +77707,16 @@
    "item": 441,
    "cluster": "fourth_firing_slot",
    "decoded_name": "desc_percyl_corr_D"
+  },
+  {
+   "address": "0x0AF6D8",
+   "kind": "rom",
+   "name": "desc_cam_coolant_gate",
+   "comment": "cams stay parked below this coolant temperature: 60 C at every rpm; no definition (item 442)",
+   "trace": "disassembly/analysis/docs_against_findings_trace.txt",
+   "item": 442,
+   "cluster": "docs_against_findings",
+   "decoded_name": "desc_cam_coolant_gate"
   }
  ]
 }
