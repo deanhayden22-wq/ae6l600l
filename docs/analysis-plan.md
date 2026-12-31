@@ -640,7 +640,7 @@ the journal on another model. About 3 hours.
 | 261 | ✓ **Editor limits that would clamp a real value** — done 2026-12-30 (batch 39) | 524 tables and axes in 20 ROMs | item 450: 42 too narrow, listed with proposed limits in `docs/editor-limits.md`; no cell was clamped so far |
 | 262 | ✓ **Axis names against the cells that feed them** — done 2026-12-30 (batch 39) | 211 axes of 147 tables | item 451: name, unit and range fit everywhere except the known "Engine Load" axis of `0x0CD6E6` |
 | 263 | **All emulation checks once more on the final state** (batch 39) | the 313 scripts `scripts/trace/emu_*.py` | do the checks of items 106 to 447 still pass after all later renames and tool changes |
-| 264 | **One page with the findings that matter for the tune** (batch 39) | items 106 to 447 | 340 items are too many to read: what to change, what not to touch, what does nothing, each with its item number |
+| 264 | ✓ **One page with the findings that matter for the tune** — done 2026-12-30 (batch 39) | items 106 to 451 | item 452: `docs/findings-for-the-tune.md`, 46 items cited |
 | 265 | **`CLAUDE.md` against the settled findings** (batch 39) | `CLAUDE.md`: the bullet lists, the numbers and the tool table | which statements in the file every session reads first are no longer true |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

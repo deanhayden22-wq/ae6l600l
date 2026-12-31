@@ -1,0 +1,75 @@
+# What the ROM work means for the tune
+
+One page out of about 345 items (corrections items 106 to 451, 2026-12-30). All of it comes from the ROM code; what was also
+seen in a log says so. Numbers in brackets are item numbers in `corrections.md`. "The tune" is 20.19c and 20.19e.
+
+## Look at these first
+
+1. **The boost-limit fuel cut cannot act in the tune.** Its limit (`0x0D2560`) is 25.6 psi of boost for 2.02 s. The code for a high
+   pressure sensor, P0108, comes at 22.1 psi for 0.58 s and then blocks the cut. What is left is wastegate duty 0. In stock the cut
+   comes first. It can act again only with a limit under 36.48 psi absolute (358, 418).
+2. **20.19c asks for boost right at that P0108 limit.** Its highest target is 12 mmHg above it. Peaks in the logs touched it, the longest for
+   0.08 s. 20.19e asks for 18.3 psi and is clear of it. The sign on the car would be wastegate duty 0 while boost stands above 22 psi (418).
+3. **In 4th gear and up 20.19c asks for 20 psi, not 22.** "Requested Torque Limit A" (`0x0F9788`) is 350 there, so the last boost and duty
+   column is never used. Stock has 500. Seen in a log (436).
+4. **25 of the 123 edits in the tune do nothing.** List: `tune-edits.md` (436). Tables that do nothing at all: `tables-without-effect.md` (417).
+
+## Before you edit
+
+| Table or subject | What to know |
+|---|---|
+| Max Wastegate Duty | cells above 80 act as 80 (`0x014004`) (126) |
+| Target Boost | Turbo Dynamics acts only from a 12 to 13 psi target (126) |
+| Boost near a rev cut | after any rev cut, launch included, fuel waits for boost under 9.67 psi (`0x0CC518`) (435) |
+| Rev limit | edit `0x0CC500` / `0x0CC504` and the second stage `0x0CC510` / `0x0CC514` together (108) |
+| Base timing | edit Primary and its "Reference (AVCS related)" twin together (127) |
+| Timing under load | "Knock Correction Advance Max" x IAM is added on top of the base map; 5th gear timing is multiplied by 0 (128, 297) |
+| Cylinder 4 | gets up to 1.05° more timing than the log shows, at 1600 rpm / load 1.0 and 4000 rpm / load 1.8; factory setting (441) |
+| FLKC | one cell at −3.8° inside the IAM window clears the whole learned table and restarts IAM (243) |
+| "Tau Input A Rising Load Activation" (`0x0CD6E6`) | no load axis: row 2 is normal driving, row 3 is with both tumble valves shut, row 1 is never used (433) |
+| "CL Fueling Target Compensation" | table A (`0x0D14D0`) works, table B (`0x0D1740`) does nothing (345, 356) |
+| Tip-in | the B tables are used, never the A tables (121) |
+| Requested torque | the Sport map and Limit A are used; keep the three SI-DRIVE maps and both limits equal (120). No zeros beyond the first pedal column (385) |
+| Cam maps | a cam that lags its target by 2.6 to 4.6° for long loses its control for 1.5 s without a code (140) |
+| MAF | the MAF limit of 475 g/s does nothing; the curve ends at 440.6 (114) |
+| Declared limits in ECUFlash | too narrow for 42 tables, Rev Limit and Target Boost among them; read a cell again after the edit (450) |
+
+## Injector swap
+
+Six numbers have no definition, so ECUFlash cannot show them: `0x0CC400`, `0x0CD058`, `0x0CBE08`, `0x0D6028`, `0x0C14D0`, `0x0C7360`.
+Cranking fuel is six tables of plain time and does not follow "Injector Flow Scaling". `injector-rescale.md` has the full list
+(230, 324, 339, 414, 416).
+
+## Reading a log
+
+| You see | It is |
+|---|---|
+| AFR stuck at 11.14 | the end of the sensor table; the mixture may be richer (239) |
+| AFR exactly 14.70 after a start | a stand-in until the sensor is hot, up to 47 s (248) |
+| about 15 % richer for a while after a fuel cut | on purpose, while the catalyst recovers (220) |
+| fuel swinging ±3 % once a second at cruise | the front sensor test (254) |
+| timing drops about 15° for one to three rows just after the pedal goes down, FBKC 0 | an anti-shunt term, not knock (224) |
+| timing drops 7 to 20° with the clutch in and rpm rising | the same kind of term, about 0.9 s (226) |
+| plate stays open half a second after a lift in gear | torque request running down (385) |
+| logged pressure stops at 18.4 psi of boost | SSM id `0x024` ends there; log f32 `0xFFFF620C` instead (418) |
+| FLKC jumps from −3 to 0 | can be the wipe of item 243 |
+
+What to log next, with ready channel groups: `car-log-list.md` (443).
+
+## If something goes wrong on the car
+
+| Sign | First thing to know |
+|---|---|
+| Fuel or knock learning gone | "clear codes" wipes AFR learning, IAM and FLKC at the next start (124); so does one damaged kept value (244) |
+| Wastegate duty 0 | a MAP, wastegate, P2257 or tumble valve code does this (300) |
+| Timing 5° lower everywhere | knock sensor code (300) |
+| Launch limiter does not work | speed signal lost: the ECU then uses 10 km/h until restart or "clear codes" (300, 388) |
+| Cruise refuses | check-engine lamp on, whatever the code (393); reason in byte `0xFFFF20DA` (287) |
+| A fault but no code on the scan tool | 34 codes are off in the tune and never show (344, 368) |
+| Tumble valve delete | all 12 of its codes are on in the tune (348) |
+
+## Flashing
+
+The running ECU refuses a flash request at 14.0 V or more, under 10 V, from 100 rpm, or while rolling (380). A cut-off flash leaves
+it reachable as long as the first 4 KB are intact (377). A wrong checksum switches the throttle motor off at key-on (299); all bins here pass.
+The flash itself wipes learned values and codes (379).

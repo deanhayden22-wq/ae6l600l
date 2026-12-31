@@ -12364,3 +12364,14 @@ Trace: `disassembly/analysis/axis_units_trace.txt`. Check: `scripts/trace/emu_ax
 * **12 axes have no RAM cell** at the lookup, each for a known reason (never read, sensor voltage passed directly, row = gear).
 
 No lever.
+
+---
+
+## 452. One page now says what the ROM work means for the tune: `docs/findings-for-the-tune.md` — **ANSWERS plan row 264; SUMMARY of items 106 to 451; 2026-12-30; SINGLE READER; NO NEW FINDING**
+
+Trace: `disassembly/analysis/findings_page_trace.txt`. Check: `scripts/trace/emu_findings_page.py` (4 checks, all PASS).
+
+* **First on the page:** the boost-limit fuel cut cannot act (items 358, 418); 20.19c asks for boost right at the P0108 limit; 4th gear and up asks for 20 psi, not 22 (436); 25 edits do nothing (436).
+* **Then** what to know before an edit, the injector swap numbers, odd log values and what they are, signs on the car, flashing.
+
+Every line carries its item number. Linked from `docs/README.md`.

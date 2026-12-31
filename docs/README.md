@@ -13,6 +13,8 @@ before making a decision.
 
 **Tune state**
 
+- [findings-for-the-tune.md](findings-for-the-tune.md) — **one page: what the ROM work means for the tune.**
+  What to look at first, what to know before an edit, how to read odd log values.
 - [tune-state.md](tune-state.md) — what each 20.x rev changed, what's
   baselined where, the 4-25 baseline log, what's been verified vs
   pending.
