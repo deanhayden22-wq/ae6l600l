@@ -17,6 +17,7 @@ typedef struct {
   u8 stub[ROM_END / 2];             /* 1: return at once; 2: also r0 = value; 4: watched */
   u32 stubv[ROM_END / 2];
   u8 flen[RAM_SZ]; u32 fval[RAM_SZ];/* cells held at a value */
+  u64 lo, hi;                       /* clocks since the caller cleared them, SH-2E pipeline: lo without waits, hi with every possible wait */
 } cpu;
 enum { OK, MISALIGNED = 1, UNMAPPED, ROMWRITE, UNDECODABLE, LIMIT, SLOT, SRWRITE, FETCH };
 int cpu_size(void) { return sizeof(cpu); }
@@ -24,7 +25,7 @@ static inline u32 sx8(u32 v) { return (u32)(s32)(s8)v; }
 static inline u32 sx16(u32 v) { return (u32)(s32)(s16)v; }
 #define FAIL(e, a) do { c->err = (e); c->erra = (a); return 0; } while (0)
 static u32 rd(cpu *c, u32 a, int n) {
-  if (a >= 0xFFFFC000u) return c->hw[a - 0xFFFFC000u];
+  if (a >= 0xFFFFC000u) { c->lo += 8; c->hi += 16; return c->hw[a - 0xFFFFC000u]; }
   if (a & (n - 1)) FAIL(MISALIGNED, a);
   const u8 *p;
   if (a + n <= ROM_END) p = c->rom + a;
@@ -33,7 +34,7 @@ static u32 rd(cpu *c, u32 a, int n) {
   return n == 1 ? p[0] : n == 2 ? (u32)(p[0] << 8 | p[1]) : (u32)p[0] << 24 | (u32)p[1] << 16 | (u32)p[2] << 8 | p[3];
 }
 static int wr(cpu *c, u32 a, int n, u32 v) {
-  if (a >= 0xFFFFC000u) { c->hw[a - 0xFFFFC000u] = v; return 0; }
+  if (a >= 0xFFFFC000u) { c->lo += 8; c->hi += 16; c->hw[a - 0xFFFFC000u] = v; return 0; }
   if (a & (n - 1)) FAIL(MISALIGNED, a);
   if (a < ROM_END) FAIL(ROMWRITE, a);
   if (!(a >= RAM_LO && a - RAM_LO + n <= RAM_SZ)) FAIL(UNMAPPED, a);
@@ -158,6 +159,18 @@ static int ex(cpu *c, u32 w, u32 pc, u32 *t) {
   BAD;
 }
 static inline u32 fetch(cpu *c, u32 pc) { if (pc >= ROM_END || pc & 1) { c->err = FETCH; c->erra = pc; return 9; } return c->rom[pc] << 8 | c->rom[pc + 1]; }
+/* clocks of one instruction; k = 1 jump taken without slot (3 clocks), 2 jump with slot (2 clocks, the slot counts by itself) */
+static inline void clocks(cpu *c, u32 w, int k) {
+  u32 h = w >> 12, l = w & 15, lo = 1, hi = 1;
+  if (k == 1) lo = hi = 3; else if (k == 2) lo = hi = 2;
+  else if (h == 15) { if (l == 3) lo = hi = 13; else hi = 2; }                        /* fdiv 13; other float: result one clock late */
+  else if (h == 0 && l == 7) { lo = 2; hi = 4; }                                      /* mul.l */
+  else if (l == 15 && (h == 0 || h == 4)) { lo = 3; hi = 4; }                         /* mac */
+  else if (h == 5 || h == 9 || h == 13 || (h == 6 && l < 7 && l != 3) || (h == 0 && l > 11) || (h == 8 && (w >> 8 & 15) >= 4 && (w >> 8 & 15) < 8)) hi = 2;   /* load: used at once */
+  else if (h == 2 && l > 13) hi = 3;                                                  /* muls, mulu */
+  else if (h == 12 && (w >> 8 & 15) > 11) lo = hi = 3;                                /* logic on @(r0,gbr) */
+  c->lo += lo; c->hi += hi;
+}
 /* run from entry until it returns; 0 = returned */
 int run(cpu *c, u32 entry, u32 limit) {
   unsigned old = _mm_getcsr(); _mm_setcsr(0x1F80 | 0x6000 | 0x8040);     /* toward zero, flush denormals, no traps */
@@ -171,12 +184,13 @@ int run(cpu *c, u32 entry, u32 limit) {
     if (c->steps >= limit) { c->err = LIMIT; c->erra = c->pc; break; }
     u32 pc = c->pc, t = 0, t2 = 0, w = fetch(c, pc); if (c->err) break;
     int k = ex(c, w, pc, &t); c->steps++; if (c->err) break;
+    clocks(c, w, k);
     if (!k) { c->pc = pc + 2; continue; }
     if (k == 1) { c->pc = t; continue; }
     w = fetch(c, pc + 2); if (c->err) break;
     if (ex(c, w, pc + 2, &t2)) { c->err = SLOT; c->erra = pc + 2; }
     c->steps++; if (c->err) break;
-    c->pc = t;
+    clocks(c, w, 0); c->pc = t;
   }
   _mm_setcsr(old); return c->err;
 }

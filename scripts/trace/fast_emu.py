@@ -16,7 +16,7 @@ ERR = ('', 'misaligned access', 'unmapped address', 'write to ROM', 'undecodable
 class Cpu(ctypes.Structure):
     _fields_ = [('R', U * 16), ('FR', U * 16)] + [(n, U) for n in 'pc pr gbr vbr mach macl fpul fpscr T S Q M steps err erra nlog'.split()] + [
         ('log', U * 256), ('rom', ctypes.c_uint8 * 0x100000), ('ram', ctypes.c_uint8 * 0xC000), ('hw', U * 0x4000), ('stub', ctypes.c_uint8 * 0x80000),
-        ('stubv', U * 0x80000), ('flen', ctypes.c_uint8 * 0xC000), ('fval', U * 0xC000)]
+        ('stubv', U * 0x80000), ('flen', ctypes.c_uint8 * 0xC000), ('fval', U * 0xC000), ('lo', ctypes.c_uint64), ('hi', ctypes.c_uint64)]
 
 
 def lib():

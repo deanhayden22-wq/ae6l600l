@@ -1,0 +1,67 @@
+====================================================================================================================
+HOW MUCH PROCESSOR TIME IS LEFT, AND WHAT A PATCH COSTS
+====================================================================================================================
+Date           : 2026-12-30 (Batch 42 row 284, corrections item 471)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_processor_time_left.py (all PASS); fn_dump listings.
+Builds on      : items 218 (20 MHz), 403 (start order), 457; rtos_core_trace.txt (priorities); fast_emu.c now counts clocks.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 284): how full is the processor today, and how many instructions can a patch in each list cost?
+
+  20.19e in the whole program at full pedal (800 rpm: idle), 4 s per speed.  Two figures: "lo" without any wait, "hi" with every possible wait.
+  80 MHz = four times the proven 20 MHz (item 218); the factor and the clocks per instruction are from chip knowledge, not from the ROM.
+
+per cent of the processor, lo..hi
+list            800 rpm    2000 rpm    3500 rpm    5000 rpm    6700 rpm    7500 rpm
+30 degrees     0.7..0.9    1.6..2.0    2.9..3.8    4.1..5.3    5.2..6.6    5.8..7.4
+half turn      1.1..1.5    2.3..3.1    4.4..5.9    5.9..7.9   7.5..10.1   8.0..10.8
+converter      1.2..1.5    0.8..1.1    0.8..1.1    0.8..1.1    0.8..1.1    0.8..1.1
+1 ms           2.0..2.7    2.0..2.7    2.0..2.7    2.0..2.7    2.0..2.7    2.0..2.7
+4 ms           1.8..2.3    1.8..2.3    1.8..2.3    1.8..2.3    1.8..2.3    1.8..2.3
+8 ms         15.8..20.5  15.4..19.9  15.5..20.1  15.4..19.9  15.0..19.5  14.9..19.3
+16 ms          1.0..1.3    1.0..1.3    1.0..1.3    1.0..1.3    1.0..1.3    1.0..1.3
+32 ms          2.2..2.9    2.1..2.8    2.1..2.8    2.1..2.8    2.1..2.7    2.1..2.7
+64 ms          1.0..1.2    1.0..1.2    1.0..1.2    1.0..1.2    0.9..1.2    0.9..1.2
+128 ms         0.2..0.3    0.2..0.3    0.2..0.3    0.2..0.3    0.2..0.3    0.2..0.3
+256 ms         0.0..0.1    0.0..0.1    0.0..0.1    0.0..0.1    0.0..0.1    0.0..0.1
+512 ms         0.0..0.0    0.0..0.0    0.0..0.0    0.0..0.0    0.0..0.0    0.0..0.0
+1024 ms        0.0..0.1    0.0..0.1    0.0..0.1    0.0..0.1    0.0..0.1    0.0..0.1
+all          27.1..35.1  28.4..36.8  32.0..41.6  34.4..44.9  36.7..47.8  37.8..49.2
+one run at 7500 rpm, microseconds: mean lo, worst hi
+30 degrees  39.0 197.0
+half turn   319.0 448.0
+converter   8.0 15.0
+1 ms        20.0 97.0
+4 ms        72.0 97.0
+8 ms        1191.0 1615.0
+16 ms       160.0 206.0
+32 ms       670.0 887.0
+64 ms       38.0 817.0
+128 ms      311.0 402.0
+256 ms      99.0 141.0
+512 ms      40.0 52.0
+1024 ms     459.0 591.0
+
+  FILL.  27 to 35 % at idle, 38 to 49 % at 7500 rpm [T1].  The rest goes to the background round (checksums, item 457), which can wait.
+  FULLEST 8 ms.  See T3 in the script output: under 6 of the 8 ms with every wait counted.
+
+  WHAT A PATCH COSTS.  100 more instructions of two clocks each, share of the processor at 7500 rpm:
+     30-degree list 0.38 %    1 ms 0.25 %    half-turn list and 4 ms 0.06 %    8 ms 0.03 %    64 ms 0.004 %
+     So a few hundred instructions fit anywhere.  The tightest place is the 30-degree list: at 7500 rpm it has 667 us per step and takes at most 197 [T2].
+
+  WHO WAITS FOR WHOM (priorities from the task records 0x003F84, INFERRED for the lists): 30-degree list first (4), 1 ms (3), then half-turn, 4 ms, 8 ms and
+     slow lists all at 2: they do not interrupt each other.  A long job in the 8 ms list therefore holds up the half-turn list (base timing, limiter): today
+     by up to 1.6 ms, or 2.5 ms with the longest slow list.  Put long work in small pieces.
+
+LIMITS
+  Not counted: interrupts of converter, timers and CAN, and the task switches themselves (a few per cent, not measured).  Closed loop, codes and
+  self-tests that did not run here would add a little.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

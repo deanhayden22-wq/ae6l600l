@@ -12615,3 +12615,16 @@ Trace: `disassembly/analysis/sensor_a_little_wrong_trace.txt`. Check: `scripts/t
 * **Battery reading 5 % low:** 4 % more injector time at cruise, 0.6 % at full pedal.
 
 Limit: errors before the oxygen sensor correction; speed and airflow were held.
+
+---
+
+## 471. The processor is 27 to 35 % full at idle and 38 to 49 % at 7500 rpm; a patch of a few hundred instructions fits in any list — **ANSWERS plan row 284; ADDS to items 403 and 457; 2026-12-30; SINGLE READER; EMULATION, clock counts from chip knowledge**
+
+Trace: `disassembly/analysis/processor_time_left_trace.txt`. Check: `scripts/trace/emu_processor_time_left.py` (4 checks, all PASS). `fast_emu.py` now also counts clocks (`E.c.lo`, `E.c.hi`).
+
+* **Largest user:** the 8 ms lists, 15 to 20 % at any speed. The half-turn list grows from 1 % to 11 %.
+* **100 more instructions at 7500 rpm:** 0.4 % in the 30° list, 0.25 % in the 1 ms list, 0.06 % in the half-turn list, 0.03 % in the 8 ms list.
+* **Tightest place:** the 30° list has 667 µs per step at 7500 rpm and takes at most about 200.
+* **Do not put one long job in the 8 ms list:** half-turn, 4 ms and 8 ms lists have the same priority and wait for each other (inferred from the task records).
+
+Limit: interrupts and task switches are not counted. The live launch patch adds almost nothing: stock and 20.19e differ by less than 1 %.
