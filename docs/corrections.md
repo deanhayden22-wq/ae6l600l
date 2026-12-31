@@ -12862,3 +12862,23 @@ Trace: `disassembly/analysis/hot_engine_trace.txt`. Check: `scripts/trace/emu_ho
 * **Correction of item 229:** the extra fuel has no load limit on this car. The limit of 0.9 to 1.6 is for the automatic gearbox; the manual uses table `0x0ADA08`, which is all zeros. What it needs is about 2800 rpm with the throttle some 12° open. So a hot engine runs 13.4 to 12.3 AFR at highway cruise too.
 * **On the car:** the coolant never went over 99 °C in 1.57 million logged samples. Between 90 and 98 °C the logged timing follows the table within 0.3°. The fuel part was never seen.
 * **Reading a log:** at 97 °C coolant 1.3° less timing is normal.
+
+---
+
+## 488. Battery voltage: injector dead time and coil time are corrected, nothing else; no code from 7 to 16.5 V — **ANSWERS plan row 301; COLLECTS the voltage limits of items 208, 248, 310, 324, 380 and 427; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/battery_voltage_trace.txt`. Check: `scripts/trace/emu_battery_voltage.py` (6 checks, all PASS).
+
+| Voltage | What happens | Item |
+|---|---|---|
+| 14 → 12 → 10 V | injector dead time 0.81 → 1.06 → 1.48 ms; coil time at 3000 rpm 3.6 → 4.4 → 5.6 ms | this one |
+| under 12.5 V | idle at least 800 rpm; no change in the tune | 427 |
+| under 10.9 V | cam, wastegate and other monitors stop testing | 208 |
+| under 9 or over 16 V | front oxygen sensor not used, logged AFR reads 14.70 | 248 |
+| 8 V or less | fuel pump at 100 % | 324 |
+| under 6 V | throttle motor off | 310 |
+
+* **Unchanged by voltage:** fuel part of the pulse, timing, boost target, wastegate duty, cam valve duty, throttle target. No code and no fuel cut at any voltage tried.
+* **Both correction tables are stock.** For other injectors "Injector Latency_" must be replaced with their data.
+* **At the injector limit it matters a little:** 14 to 12 V costs 1.4 % of the available time at 6500 rpm, and the logs already reach about 100 % there.
+* **To log it:** battery volts are SSM id `0x01C` (1 byte).

@@ -1,0 +1,65 @@
+====================================================================================================================
+LOW AND HIGH BATTERY VOLTAGE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 44 row 301, corrections item 488)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_battery_voltage.py (all PASS); fn_dump listings.
+Builds on      : items 233 (dwell), 248 (front O2 permit), 310 (throttle motor permit), 324 (fuel pump), 344, 427 (idle at low voltage), 463 (injector time).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 301): a weak alternator or battery: what is corrected for it, what is not, and at which voltage does something stop working?
+
+METHOD
+  scripts/trace/emu_battery_voltage.py: the battery reading as sensor counts, 7 to 16.5 V, in the whole program at idle, cruise and full pedal; everything else held.
+
+OBSERVED IN THE EMULATOR (rows that change)
+  volts                                        7.0    8.0    8.9    9.1   10.0   11.0   12.0   13.0   14.0   15.0   15.9   16.1   16.5
+  20.19e idle             dead time ms           2.86   2.29   1.77   1.69   1.48   1.24   1.06   0.93   0.81   0.75   0.70   0.69   0.67
+  20.19e idle             injector open %        2.77   2.39   2.05   1.99   1.85   1.70   1.57   1.49   1.40   1.37   1.34   1.33   1.32
+  20.19e cruise           dead time ms           2.86   2.29   1.77   1.69   1.48   1.24   1.06   0.93   0.81   0.75   0.70   0.69   0.67
+  20.19e cruise           injector open %       13.52  12.18  10.98  10.79  10.30   9.75   9.32   9.03   8.73   8.60   8.49   8.47   8.42
+  20.19e full pedal 5000  dead time ms           2.86   2.29   1.77   1.69   1.48   1.24   1.06   0.93   0.81   0.75   0.70   0.69   0.67
+  20.19e full pedal 5000  injector open %       66.70  64.31  62.16  61.83  60.94  59.96  59.20  58.67  58.14  57.92  57.72  57.68  57.59
+  20.19e full pedal 6500  dead time ms           2.86   2.29   1.77   1.69   1.48   1.24   1.06   0.93   0.81   0.75   0.70   0.69   0.67
+  20.19e full pedal 6500  injector open %       85.32  82.22  79.42  78.98  77.83  76.56  75.57  74.88  74.19  73.91  73.64  73.59  73.47
+  stock  idle             timing                11.99  11.99  11.99  11.99  11.99  11.99  10.43  10.43  10.43  10.43  10.43  10.43  10.43
+  stock  idle             plate                 11.57  11.57  11.57  11.57  11.57  11.57  10.66  10.66  10.66  10.66  10.66  10.66  10.66
+  stock  idle             idle target          800.00 800.00 800.00 800.00 800.00 800.00 700.00 700.00 700.00 700.00 700.00 700.00 700.00
+  stock  idle             dead time ms           2.86   2.29   1.77   1.69   1.48   1.24   1.06   0.93   0.81   0.75   0.70   0.69   0.67
+  stock  idle             injector open %        2.80   2.42   2.07   2.02   1.88   1.72   1.60   1.51   1.43   1.39   1.36   1.36   1.34
+  stock  cruise           idle target          800.00 800.00 800.00 800.00 800.00 800.00 700.00 700.00 700.00 700.00 700.00 700.00 700.00
+  stock  cruise           dead time ms           2.86   2.29   1.77   1.69   1.48   1.24   1.06   0.93   0.81   0.75   0.70   0.69   0.67
+  stock  cruise           injector open %       13.58  12.24  11.04  10.85  10.35   9.80   9.38   9.08   8.79   8.66   8.55   8.52   8.48
+  stock  full pedal 5000  idle target          800.00 800.00 800.00 800.00 800.00 800.00 700.00 700.00 700.00 700.00 700.00 700.00 700.00
+  stock  full pedal 5000  dead time ms           2.86   2.29   1.77   1.69   1.48   1.24   1.06   0.93   0.81   0.75   0.70   0.69   0.67
+  stock  full pedal 5000  injector open %       71.31  68.93  66.77  66.44  65.55  64.57  63.82  63.28  62.75  62.53  62.33  62.29  62.20
+  stock  full pedal 6500  idle target          800.00 800.00 800.00 800.00 800.00 800.00 700.00 700.00 700.00 700.00 700.00 700.00 700.00
+  stock  full pedal 6500  dead time ms           2.86   2.29   1.77   1.69   1.48   1.24   1.06   0.93   0.81   0.75   0.70   0.69   0.67
+  stock  full pedal 6500  injector open %       89.84  86.73  83.94  83.50  82.35  81.07  80.09  79.40  78.71  78.42  78.16  78.11  77.99
+    "Ignition Dwell" ms at 1000, 3000, 6500 rpm: {8: [10.9, 7.4, 4.5], 10: [9.5, 5.6, 3.8], 12: [8.1, 4.4, 3.1], 14: [4.6, 3.6, 2.6], 16: [3.1, 3.0, 2.2]} same in stock: True
+
+
+READING IT
+  1  Corrected: the injector dead time ("Injector Latency_", 0.81 ms at 14 V, 1.06 at 12, 1.48 at 10) and the coil time ("Ignition Dwell").  Both tables are stock in the tune.
+  2  Not corrected, does not change: fuel part of the pulse, timing, boost target, wastegate duty, cam valve duty, throttle target.  A wastegate or cam valve moves less with less voltage at the
+     same duty (physics, not in this run); the boost and cam loops have to make up for it.
+  3  Limits found in earlier items, not run again here:
+        under 12.5 V   idle to at least 800 rpm (427); no change in the tune, which idles at 800 anyway
+        under 10.9 V   cam, wastegate and other monitors stop testing (208)
+        9 to 16 V      front O2 sensor is used only in here; outside, logged AFR reads 14.70 and closed loop has no signal (248)
+        8.0 V and less fuel pump at 100 % (324)
+        under 6.0 V    throttle motor off (310), about 6.2 V to come back
+        14.0 V up      the ECU refuses a flash request (380)
+  4  Injector time at the limit: from 14 to 12 V the pulse gets 0.25 ms longer, 1.4 % of the time of one engine cycle at 6500 rpm.  The logs already reach about 100 % open time over 4800 rpm
+     (docs/open-issues.md), so a weak alternator takes from fuel there.
+
+LIMITS
+  The front O2 sensor is not powered in the whole-program run, so its 9 to 16 V window is cited, not shown.  Battery voltage is not in the logs; it is SSM id 0x01C.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
