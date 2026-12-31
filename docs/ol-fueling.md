@@ -89,3 +89,9 @@ So the actual variants on this ROM are 2, not 5.
 +0.40 AFR in 3700–5500 RPM × 0.73–1.36 cells, mostly +0.32 to +0.40 in
 column 1.36 across 2200–6000 RPM. This produced a knock spike in
 3500–5500 RPM × 0.7–1.6 OL — see [open-issues.md](open-issues.md).
+
+## Rolling into load (item 479)
+
+Closed loop ends as soon as the open loop map gives any enrichment (load 0.83 to 0.95 at 3000 rpm). The enrichment then climbs by "AFL Ramp Rate" (`0x0CE5A4`, a wrong
+name): 0.305 per second to 4000 rpm, half from 5000 rpm. A fast stab leaves it 0.3 s behind, a gear change 0.5 s; the load-change fuel covers that. On a log, compare the wideband with
+FFB from 0.5 s earlier (30 to 60 g/s) or 0.3 s earlier (60 to 120 g/s).

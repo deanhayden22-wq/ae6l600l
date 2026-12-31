@@ -12731,3 +12731,18 @@ Trace: `disassembly/analysis/boost_loop_whole_program_trace.txt`. Check: `script
 * **Speed sensor code (`0xFFFF9704` = 1) or network code (`0xFFFF971C` = 1):** the program reads a full pedal as 54 % at 5400 rpm and 20 % from 5800 rpm, in every gear, stock too. A car that suddenly stops pulling above 5200 rpm may have one of these codes.
 
 Limit: how fast boost comes is put in from the logs. So this does not say what the 80 % cap costs in spool.
+
+---
+
+## 479. Rolling into full pedal: closed loop ends at load 0.9, the enrichment takes up to 0.7 s, and the load-change fuel covers the gap, so the tune asks for no lean moment — **ANSWERS plan row 292; CONFIRMS items 123 and 220 with the whole program; 2026-12-30; SINGLE READER; EMULATION, PROVEN ON 12 REPLAYED ROLL-INS**
+
+Trace: `disassembly/analysis/into_open_loop_trace.txt`. Check: `scripts/trace/emu_into_open_loop.py` (6 checks, all PASS).
+
+* **Closed loop ends** as soon as the open loop map gives any enrichment: load 0.83 to 0.95 at 3000 rpm.
+* **Then the enrichment climbs at a fixed speed:** 0.305 per second to 4000 rpm, half of that from 5000 rpm (table `0x0CE5A4`, "AFL Ramp Rate"). With load rising in 0.3 s it is 0.31 s behind, after a gear change at 5500 rpm 0.47 s. With a rise in 1 s or more it is not behind at all.
+* **No lean moment is asked for:** the load-change fuel fills the gap. The worst is 0.35 AFR leaner than at the end, after a gear change.
+* **In the logs:** 12 of 105 roll-ins replayed, FFB within 0.03 AFR in the middle.
+* **How to read the wideband:** it shows what was asked about 0.5 s earlier at 30 to 60 g/s and 0.3 s earlier at 60 to 120 g/s. Compare it with FFB shifted by that much. A lean sample right after the pedal goes down belongs to the time before.
+* **Stock** stays in closed loop for 4 to 5 s at load 2.2 (delay word 750, `0x0CBC62`). The tune has 0.
+
+Not needed by the logs, but possible: a ramp twice as fast closes the gap on a fast stab and halves it after a gear change.
