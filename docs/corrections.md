@@ -7921,7 +7921,7 @@ Tracer, adversarial review, then settled by a third decode.
 
 Not established: what position this car's cam reaches, and whether the latch has ever tripped on it (needs the log);
 whether the first or second P0011 detection parks the cams; which engine side channel 0 is; what `[AE09]`, `[65BD]`,
-`[65BF]`, `[65C0]`, `[67EE]` and `[8E98]` are; what sets `[36F4]` = 0xA5 (tighter 6.40° limit); the 1 ms tick behind all times.
+`[65BF]`, `[65C0]`, `[67EE]` and `[8E98]` are; what sets `[36F4]` = 0xA5 (tighter 6.40° limit); the 1 ms tick behind all times. **Answered later:** `[67EE]` counts 1.024 s steps since the start (item 449); the switches are in item 216.
 
 ---
 
@@ -9325,7 +9325,7 @@ Named 12 functions and 4 cells (cluster `throttle_fault_bytes`). What `[2504]` c
   It is added to open-loop enrichment and keeps closed loop off. No definition covers it. The logs never pass 99 C (210 F).
 * The old names "fuel_transient_comp" (`0x037186`) and "o2_sensor2_output" (`[7A20]`) were wrong.
 
-Named 8 functions and 2 cells (cluster `vapour_fuel_hot_enrichment`). Not established: what the kept flow sum `[3194]` is for.
+Named 8 functions and 2 cells (cluster `vapour_fuel_hot_enrichment`). Not established: what the kept flow sum `[3194]` is for. **Answered later:** vapour drawn since the last long stop (item 402).
 
 ---
 
@@ -9416,7 +9416,7 @@ Named 14 functions and 5 cells (cluster `purge_permission`). `[682C]` is not a f
   fans up to 0.3 (electric loads capped at 0.6). It is in the off-idle floor too, so these loads open the throttle slightly more at light pedal.
 * The in-gear air `[8A8C]` is for automatics and is 0 on this car.
 
-Named 11 functions and 3 cells (cluster `idle_load_air`). Not established: `[8E46]`, `[8E0A]` / `[8E0B]` (radiator fans likely).
+Named 11 functions and 3 cells (cluster `idle_load_air`). Not established: `[8E46]`, `[8E0A]` / `[8E0B]` (radiator fans likely). **Answered later:** `[8E46]` is the air pump (item 238), `[8E0A]`/`[8E0B]` the fans (item 236).
 
 ---
 
@@ -9443,7 +9443,7 @@ Named 12 functions and 4 cells (cluster `ac_and_fans`). Not established: that th
 * **`[2270]`** (C, kept) = outside air: intake air less the heat `[2260]` it picks up at a standstill. Limit 35 for the calm-cruise fan rule (item 236).
 * Old label "adc_processed_misc" of `[682C]` was wrong.
 
-Named 7 functions and 3 cells (cluster `outside_air_estimate`). Not established: `[637C]`, an average of `[6374]` with the key on.
+Named 7 functions and 3 cells (cluster `outside_air_estimate`). Not established: `[637C]`, an average of `[6374]` with the key on. **Answered later:** `[637C]` is the fuel level in litres, 12 s average (item 257).
 
 ---
 
@@ -9639,7 +9639,7 @@ Named 4 functions and 2 cells (cluster `catalyst_heat_estimate`). Nothing here n
 * It can be read parked with the extended logger: 15 values each from `0xFFFF227C` (rpm / 27.34), `0xFFFF229A`, `0xFFFF22B8`, `0xFFFF22D6`,
   `0xFFFF22F4` (km/h) and `0xFFFF2312`, every second byte, newest first.
 
-Named 4 functions and 3 cells (cluster `hard_stop_recorder`). Not established: what the word `[2278]` (copy of `[3140]`) counts.
+Named 4 functions and 3 cells (cluster `hard_stop_recorder`). Not established: what the word `[2278]` (copy of `[3140]`) counts. **Answered later:** it is the distance counter in 2 km steps, copied at a hard stop (item 259).
 
 ---
 
@@ -9787,7 +9787,7 @@ established: how `[9398]` and `[93A0]` are built.
 * A dropped closed-stop value goes to `[2E2C]`, code P2109.
 * **The throttle noise for about 4 s after switching off is this test, not a fault.**
 
-Named 7 functions and 1 cell (cluster `throttle_spring_test`). Nothing here needs a log. Not established: what `[6AD5]` is for.
+Named 7 functions and 1 cell (cluster `throttle_spring_test`). Nothing here needs a log. Not established: what `[6AD5]` is for. **Answered later:** the throttle cut-off test at the end of key-off is running (item 265).
 
 ---
 
@@ -9816,7 +9816,7 @@ Named 3 functions (cluster `injector_slots`). Nothing here needs a log. Not esta
 * **Corrected: the block is already in use on the car.** The logged FFB channel is id `0xFF6852`, 16 bits, inside it. Other values can be added the same way, e.g.
   `0xFF684C` = the air pressure the ECU uses (mmHg). Only FFB is proven on the car; the 4-byte form for the whole block is not.
 
-Named 2 functions and 1 cell (cluster `value_snapshot`). Nothing here needs a log. Not established: the logger's request size limit.
+Named 2 functions and 1 cell (cluster `value_snapshot`). Nothing here needs a log. Not established: the logger's request size limit. **Answered later:** 84 single bytes (item 386).
 
 ---
 
@@ -9842,7 +9842,7 @@ the equipment bits.
 * At the end of the key-off sequence the plate is told to open with the motor cut. If it moves 2 units, the cut-off does not work.
 * **P060A is a fault inside the ECU or its supply, not in the throttle body or the tune.**
 
-Named 7 functions and 2 cells (cluster `ecu_self_tests`). Nothing here needs a log. Not established: what the second chip is, and `0x02A7CC`.
+Named 7 functions and 2 cells (cluster `ecu_self_tests`). Nothing here needs a log. Not established: what the second chip is, and `0x02A7CC`. **Answered later:** `0x02A7CC` is a memory check (item 277).
 
 ---
 
@@ -9867,7 +9867,7 @@ Named 4 functions and 2 cells (cluster `wake_timer`). Nothing here needs a log. 
 * Saved: the four tables of 78 cells at `[25CC]` and their states at `[2AB4]`. No fuel trim, knock learning or idle learning is in this block.
 * Below 6 V nothing is written. After an early battery cut the older copy stays (inferred) and the monitor learns again.
 
-Named 6 functions and 1 cell (cluster `misfire_table_save`). Nothing here needs a log. Not established: how long a full save takes, and when `0x02D17E` loads the tables back.
+Named 6 functions and 1 cell (cluster `misfire_table_save`). Nothing here needs a log. Not established: how long a full save takes, and when `0x02D17E` loads the tables back. **Answered later:** `0x02D17E` runs only after "clear codes" (item 294).
 
 ---
 
@@ -9880,7 +9880,7 @@ Named 6 functions and 1 cell (cluster `misfire_table_save`). Nothing here needs 
 * `0x038CDA`, `0x042DEC`, `0x03CCC2` are damage checks of kept values (item 244 says what follows).
 * Six functions of 30 or more instructions there are still unread or read in part: `0x02E45C`, `0x02E67C` (the VIN store, named in item 258 without a listing), `0x030ACC`, `0x03817C`, `0x03CBB4`, `0x045F9A` (64 to 77 % read).
 
-Named 8 functions and 1 cell (cluster `tuned_code_leftovers`). Nothing here needs a log. Not established: the kept values `[24E8]`..`[24F0]`.
+Named 8 functions and 1 cell (cluster `tuned_code_leftovers`). Nothing here needs a log. Not established: the kept values `[24E8]`..`[24F0]`. **Answered later:** the learned rest angles of the two cams and their mark (item 140).
 
 ---
 
@@ -9907,7 +9907,7 @@ Named 4 functions (cluster `wake_and_key`). Nothing here needs a log. Not establ
   more cases. The throttle cap of item 221 stays live.
 * The engine's own torque `[5D98]` is `[5D50]` + friction `[5D90]`.
 
-Named 8 functions and 3 cells (cluster `torque_not_able`). Nothing here needs a log. Not established: what `[7E76]`, `[5DE1]` and `[5F95]` are.
+Named 8 functions and 3 cells (cluster `torque_not_able`). Nothing here needs a log. Not established: what `[7E76]`, `[5DE1]` and `[5F95]` are. **Answered later:** engine not started, engine fault lamp, sender of frame 0x512 fine (item 292).
 
 ---
 
@@ -9921,7 +9921,7 @@ Named 8 functions and 3 cells (cluster `torque_not_able`). Nothing here needs a 
 * **A larger intake tube lowers the voltage.** After such a change check MAF(V) at 2500 rpm and light load.
 * `0x06C00A` is the front sensor's pin check (P0131 / P0132): a wiring fault, not a mixture.
 
-Named 5 functions and 1 cell (cluster `maf_voltage_check`). Nothing here needs a log. Not established: how many seconds 79 calls are.
+Named 5 functions and 1 cell (cluster `maf_voltage_check`). Nothing here needs a log. Not established: how many seconds 79 calls are. **Answered later:** 5.1 s (item 305).
 
 ---
 
@@ -10142,7 +10142,7 @@ Named 6 functions (cluster `small_flags`). Nothing here needs a log.
 * It only records. No fuel, timing or throttle value is written.
 
 Named 7 functions and 3 cells (cluster `cruise_off_reasons`). Only if cruise control misbehaves: read bytes `0xFFFF61CC`..`0xFFFF61D0` and `0xFFFF20DA` before switching off.
-Not established: what sets `[6167]` and `[6168]`.
+Not established: what sets `[6167]` and `[6168]`. **Answered later:** item 292.
 
 ---
 
@@ -10155,7 +10155,7 @@ Not established: what sets `[6167]` and `[6168]`.
 * **P1449** (`0x06F6E2`): tank pressure jumps by 5.9 to 11.6 mmHg, by speed.
 * **P0451** (`0x06FA10`): tank pressure 49 mmHg from its reference. **Switched off in 20.19c and 20.19e** (byte `0x09A80C`), on in stock.
 
-Named 4 functions (cluster `sensor_check_leftovers`). Nothing here needs a log. Not established: what writes `[97F5]`; what the ECU does after each code.
+Named 4 functions (cluster `sensor_check_leftovers`). Nothing here needs a log. Not established: what writes `[97F5]`; what the ECU does after each code. **Answered later:** `0x072F5E`, a copy of the output chip status (item 391).
 
 ---
 
@@ -10168,7 +10168,7 @@ Named 4 functions (cluster `sensor_check_leftovers`). Nothing here needs a log. 
 * The code is asked for at once, or at the second bad result in a row when a kept bit in `[399E]` is set. Switched on in the tune.
 * It is a check of the ECU's clock. Run here it wrote only its own results; no fuel, timing or throttle.
 
-Named 1 function (cluster `wake_timer_limits`). Nothing here needs a log. Not established: what sets the kept bit in `[399E]`.
+Named 1 function (cluster `wake_timer_limits`). Nothing here needs a log. Not established: what sets the kept bit in `[399E]`. **Answered later:** the word holds one stored-mark bit per code, set when a code is stored (item 423).
 
 ---
 
@@ -10181,7 +10181,7 @@ Named 1 function (cluster `wake_timer_limits`). Nothing here needs a log. Not es
   start or by `0x016776`. The readers then use fixed values, such as the 10 km/h of item 282.
 * No fuel, timing or boost lever.
 
-Named 5 functions and 2 cells (cluster `can_bus_state`). Nothing here needs a log. Not established: when `0x016776` runs.
+Named 5 functions and 2 cells (cluster `can_bus_state`). Nothing here needs a log. Not established: when `0x016776` runs. **Answered later:** only when "clear codes" runs: its one caller is `0x04AFFC` (item 449).
 
 ---
 
@@ -10315,7 +10315,7 @@ Labelled in cluster `last_tuned_code`; existing labels kept. Nothing here needs 
   maps and the torque limits. The other tables are only in the whole-ROM sum, so an edit there without a new checksum shows at the next key-on. All three bins pass. `scripts/rom_checksum.py` tests the same rule.
 * `[8CFC]` is "restart command sent to the second chip". It has nothing to do with knock.
 
-Named 21 functions and 6 cells (cluster `second_chip_answers`). Nothing here needs a log. Not established: whether a table edit can upset one of the 26 comparisons behind pair 5 (`0x07E31C`).
+Named 21 functions and 6 cells (cluster `second_chip_answers`). Nothing here needs a log. Not established: whether a table edit can upset one of the 26 comparisons behind pair 5 (`0x07E31C`). **Answered later:** no table edit does (item 382).
 
 ---
 
@@ -11340,7 +11340,7 @@ Trace: `disassembly/analysis/passed_test_report_trace.txt`. Emulation: `scripts/
 * **Lamp in that mode, engine running:** quick flicker = nothing failed; steady or slow blink = something failed in this run.
 * `0x0A50A0` and `0x0A5D40` are the same for SSM setting 0x0E8 = 0xA5.
 
-Named 15 functions and 2 cells (cluster `passed_test_report`). Not established: what makes the lamp blink slowly instead of staying on.
+Named 15 functions and 2 cells (cluster `passed_test_report`). Not established: what makes the lamp blink slowly instead of staying on. **Answered later:** byte `[AE0F]`: slow blink when something failed while the test-mode connector is joined (item 374 trace).
 
 ---
 
@@ -12314,7 +12314,7 @@ Readers that use a pointer or a table are not seen. No lever.
 
 ---
 
-## 448. Every RAM cell the code uses now has a name; the last 275 are kept values, table elements and message bytes — **ANSWERS plan row 258; COMPLETES items 439 and 444 to 447; 2026-12-30; SINGLE READER; MECHANICAL**
+## 448. The RAM cells without a direct store have a name now: 275 kept values, table elements and message bytes — **ANSWERS plan row 258; COMPLETES items 439 and 444 to 447; 2026-12-30; SINGLE READER; MECHANICAL**
 
 Trace: `disassembly/analysis/cells_without_store_trace.txt`. Emulation: `scripts/trace/emu_cells_without_store.py` (5 checks, all PASS).
 
@@ -12322,6 +12322,20 @@ Trace: `disassembly/analysis/cells_without_store_trace.txt`. Emulation: `scripts
 * **92 table elements** and **40 bytes of received messages,** both stored through a pointer. The receive table `0x063690` gives frame and byte number, so the names say `can_501_byte_3_5F7C`.
 * **85 cells with a known writer** that the earlier items missed, 22 of them converter channels `[4024]`..`[4062]`.
 * **17 cells with no store found.** Two are dead copies, the rest are filled by hardware or through pointers (inferred).
+* **Corrected by item 449:** this item missed 311 cells that sit right behind a named one.
 * **Exception:** cells of the anti-theft and access-lock code stay without a name on purpose.
 
 Names state the writer and the kind of value, not a meaning. No lever.
+
+---
+
+## 449. Small open questions are answered in place; item 448 had missed 311 cells — **ANSWERS plan rows 259 and 260; CORRECTS item 448; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/small_open_questions_trace.txt`. Check: `scripts/trace/emu_cells_without_store.py` (5 checks, all PASS).
+
+* **18 earlier items** now carry the answer next to their "not established" line. Nearly all had been answered later without a note.
+* **New:** `0x016776`, which clears the network fault byte `[5E40]`, runs only for "clear codes". `[67EE]` counts 1.024 s steps since cranking ended.
+* **Correction to item 448:** it took cells right after a named cell for a part of it, and left out cells that the fuel pump code reads because that code lies between lock functions. 311 more cells have a name now, and 17 cells changed from "work" to "out" because another function reads them.
+* **What stays open** needs the car (`docs/car-log-list.md`), a wiring diagram, or a chip's data sheet.
+
+No lever.

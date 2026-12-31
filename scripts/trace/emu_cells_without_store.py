@@ -17,7 +17,7 @@ def store(rec, a):
 
 def main():
     d = json.load(open(os.path.join(N.R_, 'disassembly', 'maps', 'decoded_labels.json')))['records']
-    mine = {int(x['address'], 16) & 0xFFFF: x for x in d if str(x.get('item')) == '448' and int(x['address'], 16) >> 16 == 0xFFFF}
+    mine = {int(x['address'], 16) & 0xFFFF: x for x in d if str(x.get('item')) in ('448', '449') and int(x['address'], 16) >> 16 == 0xFFFF}
     bad = 0
 
     def report(k, wrong, text):
@@ -68,7 +68,7 @@ def main():
     w = {f'{a:04X}' for a, x in mine.items() if 'no store was found' in x['comment'] and (run.get(a) or any(acc[a, z][1] for z in (1, 2, 4)))}
     report('R4', w, f"{sum('no store was found' in x['comment'] for x in mine.values())} cells without a store")
     nm = {int(x['address'], 16) & 0xFFFF for x in d if int(x['address'], 16) >> 16 == 0xFFFF}
-    left = {a for a, z in list(acc) if (acc[a, z][0] or acc[a, z][1]) and not any(a - i in nm for i in range(4))}
+    left = {a for a, z in list(acc) if (acc[a, z][0] or acc[a, z][1]) and a not in nm and not N.inside(a, nm, acc)}
     lock = {a for a in left if a in N.LOCKCELL or any(N.locked(f) for z in (1, 2, 4) for f in acc[a, z][0] | acc[a, z][1])}
     report('R5', {f'{a:04X}' for a in left - lock}, f'{len({a for a, z in acc})} cells used, {len(lock)} left to the lock code')
     print('ALL PASS 5' if not bad else 'FAIL')

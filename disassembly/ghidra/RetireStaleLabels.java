@@ -1226,6 +1226,9 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF2F84L, "desc_table_mirror");
         n += drop(0xFFFF30E4L, "desc_partial_copy_30E4");
         n += drop(0xFFFF3158L, "afl_diagnostic_flag");
+        n += drop(0xFFFF315EL, "kept_3158_bytes_clear_work_315E");
+        n += drop(0xFFFF3160L, "kept_3158_bytes_clear_work_3160");
+        n += drop(0xFFFF3168L, "kept_3164_3168_reset_work_3168");
         n += drop(0xFFFF316CL, "afl_range0_value");
         n += drop(0xFFFF316CL, "afl_table_base");
         n += drop(0xFFFF3174L, "afl_range1_value");
@@ -1234,6 +1237,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF318CL, "evap_pressure_baseline");
         n += drop(0xFFFF31A4L, "iat_filtered_31A4");
         n += drop(0xFFFF31ACL, "ect_filtered_31AC");
+        n += drop(0xFFFF31DCL, "kept_31DC_31E0_31E8_reset_work_31DC");
         n += drop(0xFFFF322CL, "FLKC_slow_learning_value");
         n += drop(0xFFFF3234L, "ram_IAM");
         n += drop(0xFFFF323CL, "FLKC_BASE_STEP");
@@ -1504,6 +1508,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF72A0L, "gbr_fuel_72A0");
         n += drop(0xFFFF72B4L, "gbr_fuel_72B4");
         n += drop(0xFFFF72D0L, "coolant_decay_bank_base");
+        n += drop(0xFFFF72D9L, "at_02F494_work_72D9");
         n += drop(0xFFFF72DCL, "coolant_decay_charge_value");
         n += drop(0xFFFF72E8L, "transient_correction_out");
         n += drop(0xFFFF72F4L, "transient_correction_fr9");
@@ -1709,12 +1714,14 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7D18L, "sched_status_R1");
         n += drop(0xFFFF7D28L, "gbr_tim_7D28");
         n += drop(0xFFFF7D2AL, "gbr_tim_7D2A");
+        n += drop(0xFFFF7D42L, "gearbox_cut_pattern_work_7D42");
         n += drop(0xFFFF7D5CL, "afl_ratio_lag_fast");
         n += drop(0xFFFF7D5CL, "gbr_tim_7D5C");
         n += drop(0xFFFF7D68L, "throttle_delta_pos");
         n += drop(0xFFFF7D84L, "sched_active_duration_plus_734C");
         n += drop(0xFFFF7D94L, "sched_active_duration_export");
         n += drop(0xFFFF7E4CL, "transient_accum_ptr");
+        n += drop(0xFFFF7E59L, "at_03E352_work_7E59");
         n += drop(0xFFFF7E68L, "fuel_timing_corr");
         n += drop(0xFFFF7E74L, "gbr_tim_7E74");
         n += drop(0xFFFF7E8CL, "overrun_state");
@@ -1747,14 +1754,18 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7FB0L, "gbr_tim_7FB0");
         n += drop(0xFFFF7FBCL, "timing_final_advance");
         n += drop(0xFFFF7FD4L, "gbr_base_corr_init_ws");
+        n += drop(0xFFFF7FEEL, "edge_counters_7FE6_7FEA_work_7FEE");
         n += drop(0xFFFF8000L, "gbr_base_percond_ws");
         n += drop(0xFFFF8020L, "gbr_kflk_8020");
         n += drop(0xFFFF8024L, "gbr_kflk_8024");
         n += drop(0xFFFF8028L, "kflk_retard_arbitrated");
+        n += drop(0xFFFF802CL, "reset_8020_block_work_802C");
+        n += drop(0xFFFF802DL, "reset_8020_block_work_802D");
         n += drop(0xFFFF8032L, "task37_counter_A");
         n += drop(0xFFFF8033L, "task37_counter_B");
         n += drop(0xFFFF8034L, "task37_prev_tier_latch");
         n += drop(0xFFFF8036L, "task37_prev_precond_latch");
+        n += drop(0xFFFF8040L, "write_803C_requested_retard_work_8040");
         n += drop(0xFFFF804CL, "engine_speed_lagged_804C");
         n += drop(0xFFFF804CL, "gbr_kflk_804C");
         n += drop(0xFFFF805CL, "gbr_kflk_805C");
@@ -1785,6 +1796,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF81BAL, "KNOCK_FLAG");
         n += drop(0xFFFF81BBL, "KNOCK_BANK_FLAG");
         n += drop(0xFFFF81D9L, "fn_043d68_output");
+        n += drop(0xFFFF81E0L, "write_81DC_per_cylinder_terms_work_81E0");
+        n += drop(0xFFFF81E4L, "write_81DC_per_cylinder_terms_work_81E4");
         n += drop(0xFFFF81E8L, "per_cyl_timing_corr");
         n += drop(0xFFFF81ECL, "fbkc_timing_term");
         n += drop(0xFFFF81F0L, "knock_state_base");
@@ -1796,9 +1809,13 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8258L, "flkc_fg_limit_FR15");
         n += drop(0xFFFF8258L, "flkc_retard");
         n += drop(0xFFFF8258L, "knock_metric_accum");
+        n += drop(0xFFFF825CL, "kc_adv_max_blend_work_825C");
         n += drop(0xFFFF826CL, "knock_metric_gain");
         n += drop(0xFFFF8277L, "roughness_detection");
+        n += drop(0xFFFF827CL, "knock_learning_wipe_work_827C");
+        n += drop(0xFFFF827DL, "knock_probe_iam_trigger_work_827D");
         n += drop(0xFFFF8286L, "flkc_post_state");
+        n += drop(0xFFFF828AL, "iam_range_flags_start_work_828A");
         n += drop(0xFFFF8290L, "flkc_fg_GBR_base");
         n += drop(0xFFFF8294L, "flkc_fg_counter");
         n += drop(0xFFFF8298L, "flkc_grid_cell_index");
@@ -1817,13 +1834,20 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF82B8L, "fuel_cut_bitmask");
         n += drop(0xFFFF8318L, "knock_state_var");
         n += drop(0xFFFF8320L, "r04907C_pass_counter_8320");
+        n += drop(0xFFFF8330L, "gbr_idle_8330");
+        n += drop(0xFFFF8333L, "gbr_idle_8333");
         n += drop(0xFFFF8336L, "gbr_idle_8336");
         n += drop(0xFFFF8354L, "gbr_idle_8354");
+        n += drop(0xFFFF8358L, "gbr_idle_8358");
+        n += drop(0xFFFF8364L, "gbr_idle_8364");
+        n += drop(0xFFFF8366L, "fuel_pump_workspace");
         n += drop(0xFFFF8434L, "gbr_eng_8434");
+        n += drop(0xFFFF8550L, "gbr_eng_8550");
         n += drop(0xFFFF8558L, "requested_torque");
         n += drop(0xFFFF8560L, "gbr_eng_8560");
         n += drop(0xFFFF8564L, "gbr_eng_8564");
         n += drop(0xFFFF8570L, "knock_flkc_event_flag");
+        n += drop(0xFFFF8574L, "gbr_eng_8574");
         n += drop(0xFFFF8584L, "gbr_eng_8584");
         n += drop(0xFFFF85C4L, "gbr_eng_85C4");
         n += drop(0xFFFF85D4L, "gbr_eng_85D4");
@@ -2129,7 +2153,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2065 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2089 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

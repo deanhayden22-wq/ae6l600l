@@ -17,7 +17,10 @@ import cell_origin, ram_writers as RW, table_probe as TP
 LOCK = ((0x4B000, 0x4F400), (0x57A88, 0x57FA0), (0x5CD7C, 0x5CE20), (0x99E64, 0x9A100), (0x261B2, 0x2639B), (0x8F60, 0x982B), (0x8990, 0x8EC7),
         (0x11D64, 0x11E1F), (0x1D7C, 0x1E90), (0x3CB90, 0x3CB91), (0x5E7FA, 0x5E7FB), (0x5DF04, 0x5DF05), (0x3BDF8, 0x3BE70))
 LOCKCELL = {0x426B, 0x4276, 0x834E, 0x838B, 0x8D6A, 0x840C, 0x69A8, 0x7CF4, 0x7D48, 0x425F, 0x4254, 0x69AC, 0x33F4, 0x341A, 0x341C, 0x3420} | set(range(0x8F40, 0x8F50))
-locked = lambda f: any(a <= f < b for a, b in LOCK)
+# ordinary functions that sit between them (fuel pump, message interrupts, second chip, plate target, torque request), traced by these items
+ORDINARY = {int(x['address'], 16) for x in json.load(open(os.path.join(R_, 'disassembly', 'maps', 'decoded_labels.json')))['records']
+            if x['kind'] == 'function' and x['item'] in (125, 218, 246, 299, 319, 324, 372, 379, 380, 384, 385, 387)}
+locked = lambda f: f not in ORDINARY and any(a <= f < b for a, b in LOCK)
 INIT = re.compile(r'init|start|clear|reset|zero|default')
 WORD = {1: 'u8', 2: 'u16', 4: '32 bit'}
 
@@ -172,6 +175,11 @@ def _calls(e):
         return e, []
 
 
+def inside(a, nm, acc):
+    """is a one of the later bytes of a named cell that some code uses with that width?"""
+    return any(a - i in nm and any(q > i and (a - i, q) in acc for q in (2, 4)) for i in (1, 2, 3))
+
+
 def rest(old=None):
     """cells that code uses but no store with a known address writes: [(address, size, kind, name, statement, evidence, readers)]"""
     lab = {a: x for a, x in labels().items() if old is None or a not in old}
@@ -193,7 +201,7 @@ def rest(old=None):
     f3 = lambda l: ', '.join(f'0x{q:06X}' for q in l[:3]) + (f' and {len(l) - 3} more' if len(l) > 3 else '')
     short = lambda f: re.sub(r'^(thunk_to|call|chain\d*|store|fn|sub)_', 'at_', fn.get(f, f'fn_{f:06X}'))[:34].rstrip('_')
     for a, z in sorted(acc, key=lambda k: (k[0], -k[1])):
-        if a in nm or a in seen or any(a - i in nm for i in (1, 2, 3)) and not keep.get(a):
+        if a in nm or a in seen or inside(a, nm, acc) and not keep.get(a):
             continue
         seen |= set(range(a, a + z))
         r, w = sorted({f for q in (1, 2, 4) for f in acc.get((a, q), ((), ()))[0]}), sorted({f for q in (1, 2, 4) for f in acc.get((a, q), ((), ()))[1]})
@@ -205,7 +213,8 @@ def rest(old=None):
             k = sorted(keep[a]); q = min(k, key=lambda x: (bool(INIT.search(fn.get(x[0], ''))), x))
             out.append((a, 4, 'kept', f'{short(q[0])}_kept_{a:04X}', f'{KEEP[q[1]]}: guarded value, its check word at +4. Stored through 0x{q[1]:06X} by {f3([x[0] for x in k])}{used}.', k, r))
         elif w:
-            out.append((a, z, 'work', f'{short(w[0])}_work_{a:04X}', f'{WORD[z]}: worked out in the writer. Written by {f3(w)}{used}.', w, r))
+            k = 'out' if set(r) - set(w) else 'work'
+            out.append((a, z, k, f'{short(w[0])}_{k}_{a:04X}', f'{WORD[z]}: worked out in the writer. Written by {f3(w)}{used}.', w, r))
         elif ran:
             q = ran.most_common(1)[0][0]
             out.append((a, z, 'elem', f'{short(q)}_elem_{a:04X}', f'{WORD[z]}: element of a table or record. Stored through a pointer or index in 0x{q:06X}{used}.', q, r))
