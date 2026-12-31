@@ -12375,3 +12375,16 @@ Trace: `disassembly/analysis/findings_page_trace.txt`. Check: `scripts/trace/emu
 * **Then** what to know before an edit, the injector swap numbers, odd log values and what they are, signs on the car, flashing.
 
 Every line carries its item number. Linked from `docs/README.md`.
+
+---
+
+## 453. `CLAUDE.md` brought up to date: about 25 statements were behind the findings — **ANSWERS plan row 265; CORRECTS `CLAUDE.md`; 2026-12-30; SINGLE READER; NO NEW FINDING**
+
+Trace: `disassembly/analysis/claude_md_trace.txt`. Check: `scripts/trace/emu_claude_md.py` (4 checks, all PASS).
+
+* **Could mislead before:** the boost-limit cut (it cannot come in 20.19c/e, items 358 and 418), the "hold controller" (it is cruise control), `[68F4]`, `[7AE4]`, `0x0357C8`, `[8EDC]`, and the "Map Switching" numbers.
+* **Coverage:** 95.7 % of the code is read, not 26 %. The text now says that read is not the same as proven on the car.
+* **Added:** a pointer to `docs/findings-for-the-tune.md` and six newer tools.
+* **Left alone:** the working rules, the flash-safety text and everything the owner wrote.
+
+Not tried: what the file says about Ghidra, Windows and the ECUFlash sync.

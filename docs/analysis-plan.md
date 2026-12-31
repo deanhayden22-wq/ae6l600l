@@ -641,7 +641,7 @@ the journal on another model. About 3 hours.
 | 262 | ✓ **Axis names against the cells that feed them** — done 2026-12-30 (batch 39) | 211 axes of 147 tables | item 451: name, unit and range fit everywhere except the known "Engine Load" axis of `0x0CD6E6` |
 | 263 | **All emulation checks once more on the final state** (batch 39) | the 313 scripts `scripts/trace/emu_*.py` | do the checks of items 106 to 447 still pass after all later renames and tool changes |
 | 264 | ✓ **One page with the findings that matter for the tune** — done 2026-12-30 (batch 39) | items 106 to 451 | item 452: `docs/findings-for-the-tune.md`, 46 items cited |
-| 265 | **`CLAUDE.md` against the settled findings** (batch 39) | `CLAUDE.md`: the bullet lists, the numbers and the tool table | which statements in the file every session reads first are no longer true |
+| 265 | ✓ **`CLAUDE.md` against the settled findings** — done 2026-12-30 (batch 39) | `CLAUDE.md` | item 453: about 25 places corrected, among them the boost-limit cut that cannot come and the coverage numbers |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
