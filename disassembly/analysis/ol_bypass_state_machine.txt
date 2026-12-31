@@ -1,3 +1,18 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x00DCE4   desc_table_walk                          now message_send_by_table
+  0x00FBA4   watchdog_fault_reset                     now halt_forever
+  0x022F92   check_cl_active                          now get_65F6_is_1
+  0x05AB44   cl_monitor_state_machine                 now device_bit_off_sequence
+  0x05AE18   check_convergence_count                  now keyoff_count_ge_6
+  0x05AE60   post_convergence_handler                 now keyoff_finish_calls
+  0x05CA32   cl_reentry_handler                       now setpair_3692_1
+  0x05CA42   cl_entry_init_B                          now wake_timer_recheck_at_keyoff
+  0x05CC9A   sensor_diag_helper                       now read_validated_byte_8ECC
+  [65A9]     engine_state_extended                    now ignition_switch_gated_copy
+  [8E98]     cl_state_struct                          now bit_off_sequence_state
+[END OF REPLACED NAMES]
+
 ================================================================================
 OL BYPASS / CL TRANSITION STATE MACHINE — ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

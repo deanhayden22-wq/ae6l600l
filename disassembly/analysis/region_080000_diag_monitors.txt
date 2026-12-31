@@ -1,3 +1,14 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x088BD2   diag_sensor_threshold_multi              now air_pump_result_copies_bad
+  0x088E54   diag_desc_unpack_18field                 now air_pump_results_restore
+  0x08C0F8   diag_desc_unpack_30field                 now air_pump_results_defaults
+  0x0BE990   uint16_unpack                            now check_u16_complement_pair
+  [2F84]     desc_table_mirror                        now air_pump_results
+  [399E]     dtc_maturation_timer                     now code_status_words
+  [AD52]     diag_session_state                       now dtc_status_bits_base
+[END OF REPLACED NAMES]
+
 ================================================================================
 REGION 0x080000 — DIAGNOSTIC MONITOR FUNCTION CLUSTER
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

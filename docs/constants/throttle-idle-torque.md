@@ -659,7 +659,7 @@ The access lock code (service 27) is left out of this page on purpose.
 | `[8D32]` |  |
 | `[8D36]` |  |
 | `[8D3A]` | servo_output |
-| `[8D3C]` | servo_command_count |
+| `[8D3C]` | throttle_target_ticks |
 | `[8D3E]` |  |
 | `[8D40]` |  |
 | `[8D44]` |  |

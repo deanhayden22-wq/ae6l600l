@@ -12178,3 +12178,16 @@ Trace: `disassembly/analysis/cells_without_writer_trace.txt`. Emulation: `script
 * **For a patch:** these are ready-made entry points in stock code. Fixing the throttle plate or the wastegate this way skips the normal limits after the map; not a recommendation.
 
 The other 145 bytes are buffers and indexed tables, sorted by reader and place only. A search like this is a lower bound.
+
+---
+
+## 438. 46 older notes use 614 names that later traces replaced; each now says so at the top — **ANSWERS plan row 248; FOLLOWS items 406, 419 to 423, 430 and 431; 2026-12-30; TEXT CHECK, NO ROM CLAIM**
+
+Trace: `disassembly/analysis/old_names_in_notes_trace.txt`. Check: `scripts/trace/emu_old_names_in_notes.py`. Tool: `scripts/mapping/old_names_in_notes.py`.
+
+* **Notes:** the 55 older notes in `disassembly/analysis/` now open with a list of address, old name and settled name, plus the main cells they mention. Their own text is unchanged.
+* **Reference docs:** 333 old names next to their address in `docs/undefined-tables.md`, `docs/ssm-ids.md` and `docs/constants/` were replaced in place.
+* **The usual misreadings:** `[63F8]` is engine load, not air temperature; `[65FC]` is speed, not load; `[620C]` is manifold pressure, not airflow; `[69F0]` and `[69FC]` are the vapour valve, not temperatures; `[65F6]` means engine stopped, not closed loop.
+* **After a new batch of labels:** run `python3 scripts/mapping/old_names_in_notes.py --apply`.
+
+Wrong reasoning that does not print an old name beside its address is not found by this.

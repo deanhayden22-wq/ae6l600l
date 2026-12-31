@@ -1,3 +1,27 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x03AB20   check_engine_status                      now get_any_cut_byte
+  0x0582AC   check_diag_state                         now classify_byte_36F4
+  0x081A64   percyl_interp_gate                       now rear_ratio_start_outside_test_mode
+  0x081E14   percyl_interp_pipeline                   now p0140_ratio_pair
+  0x082A9C   percyl_pack_workspace_A                  now rear_fall_start
+  0x08396E   percyl_pack_sub_A                        now rear_falling_kept_defaults
+  0x0839F8   percyl_pack_workspace_B                  now rear_rise_start
+  0x084326   percyl_pack_sub_B                        now rear_rising_kept_defaults
+  0x0843AC   percyl_state_capture                     now rear_stuck_rich_start
+  0x084A28   percyl_engine_status_gate                now rear_stuck_lean_start
+  0x08C31E   percyl_completion_flag                   now byte_A827_set_2
+  0x08E3E4   percyl_precalc_ect_gate                  now p0128_counts_start
+  0x08E474   percyl_ect_threshold_calc                now p0128_coolant_start
+  0x0BE598   fmac_interp_uint16                       now u16_to_float_scale_offset
+  0x0BE5D8   axis_frac_to_uint16                      now float_to_u16_scale_offset_round_clamp
+  [4144]     ect_output_fmac                          now coolant_temp_from_adc
+  [43FC]     sensor_misc_state                        now rear_o2_volts_raw
+  [7C9D]     fuel_state_byte                          now overrun_cut_on
+Main cells this note mentions, as settled now (the note may read them differently):
+  [43FC] rear_o2_volts_raw
+[END OF REPLACED NAMES]
+
 ================================================================================
 PER-CYLINDER INJECTION OUTPUT — ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

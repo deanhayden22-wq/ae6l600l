@@ -1,3 +1,24 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x0582AC   check_diag_state                         now classify_byte_36F4
+  0x0584BE   check_diag_preconditions                 now checks_allowed_AE08
+  0x0584C8   check_monitor_enable                     now checks_allowed_AE09
+  0x0602DC   task53_diag_monitor                      now rev_output_crank_step
+  0x066580   task56_evap_purge                        now front_stuck_minmax_in_test_mode
+  0x06F0B8   task58_maf_diag                          now crank_count_p0336_task
+  0x0900B4   task55_mps_diag                          now cam_missing_running_task
+  [36F4]     dtc_enable_flag                          now dtc_mode_36F4
+  [6624]     rpm_current                              now rpm
+  [B71C]     dtc_master_enable                        now codes_blocked
+Main cells this note mentions, as settled now (the note may read them differently):
+  [4130] battery_voltage
+  [6354] coolant_temp_70_on_fault
+  [65C0] neutral_switch
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+[END OF REPLACED NAMES]
+
 ================================================================================
 DTC / DIAGNOSTIC SYSTEM -- COMPLETE ANALYSIS
 AE5L600L (2013 Subaru WRX MT) -- Renesas SH7058 (SH-2)

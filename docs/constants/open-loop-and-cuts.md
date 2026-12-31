@@ -552,7 +552,7 @@
 | `[7D0E]` |  |
 | `[7D1C]` |  |
 | `[7D58]` | ratio_7D58 |
-| `[7D5C]` | afl_ratio_lag_fast |
+| `[7D5C]` | fuel_ratio_lag_fast |
 | `[7D60]` |  |
 | `[7D64]` |  |
 | `[7D68]` | fn_03CD4A_out |

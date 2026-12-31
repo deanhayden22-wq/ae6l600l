@@ -1,3 +1,42 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x0301E4   fuel_pulse_width_calc                    now fuel_product_ffb_afc_load
+  0x033460   fuel_aggregator_tail                     now cl_lambda_target_and_reference
+  0x037ABA   injector_trim_application                now iat_ect_soak_filter_start
+  0x037B74   afl_application                          now injector_factor_7AB4
+  0x037F00   afl_multiplier_computation               now iat_ect_soak_blend_7AB8
+  0x0BDBCC   desc_read_float_safe                     now rec8_write_float
+  0x0D106C   InjectorLatency                          now cal_Injector_Latency
+  [4024]     ATU_primary_ctrl                         now adc_results_32
+  [6350]     ect_current                              now coolant_temp
+  [7344]     fuel_per_cyl_struct                      now base_pulse_small_check
+  [7348]     fuel_base_factor                         now load_x_injector_scaling
+  [73A4]     fuel_correction_A                        now min_warmup_enrichment_total
+  [76D4]     fuel_enrichment_A                        now afc_factor_76D4
+  [77BC]     fuel_pipeline_base                       now cl_lambda_target
+  [7878]     fuel_enrichment_B                        now afl_applied_7878
+  [7A08]     fuel_correction_B                        now drive_off_enrich
+  [7AB4]     afl_multiplier_output                    now injector_factor_7AB4
+  [7AD8]     afl_working_struct                       now ect_copy_7AD8
+  [7AE4]     fuel_enrichment_C                        now trip_trim_off
+  [7B6C]     fuel_blend_A                             now injector_trim_cyl_a
+  [7B70]     fuel_blend_B                             now injector_trim_cyl_b
+  [7B74]     fuel_blend_C                             now injector_trim_cyl_c
+  [7B78]     fuel_blend_D                             now injector_trim_cyl_d
+  [7BC4]     fuel_correction_C                        now small_pulse_factor
+  [7C68]     engine_status_flag                       now any_cut_byte
+  [80E4]     timing_comp_mps                          now history_index_byte
+  [895C]     injector_data                            now idle_speed_target_final
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [6364] intake_air_temp
+  [6624] rpm
+  [726C] crank_stall_flag
+  [76D4] afc_factor_76D4
+  [77BC] cl_lambda_target
+  [40C8] front_o2_resistance_ohms
+[END OF REPLACED NAMES]
+
 ================================================================================
 FUEL INJECTION TIMING — END-TO-END ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

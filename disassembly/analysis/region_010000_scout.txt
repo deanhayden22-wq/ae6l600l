@@ -1,3 +1,37 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x010124   isr_handler_25                           now warm_cold_start_decision
+  0x0101BA   rom_integrity_check                      now rom_sum_background_unused
+  0x01076A   charge_workspace_init                    now trap_log_clear
+  0x01076A   isr_handler_23                           now trap_log_clear
+  0x010800   event_notify                             now trap_log_write
+  0x010A46   isr_handler_0                            now task_pass_gate
+  0x010A46   rtos_task_gate                           now task_pass_gate
+  0x010A78   rom_size_validator                       now stack_margin_check
+  0x010CE2   scheduler_state_update                   now tick_timer_refresh
+  0x010D58   isr_handler_20                           now slow_list_picker
+  0x0117E8   hw_register_set                          now hcan_register_address
+  0x0117FC   hw_register_get                          now slot_data_address
+  0x011A7C   intake_channel_table                     now injector_register_table
+  0x011BA4   rtos_secondary_subtask_table             now message_queue_table
+  0x013D58   ssm_fuel_state_evaluator                 now wastegate_duty
+  0x015400   dtc_readout_loop                         now mid_msg_stored_codes
+  0x01CF16   engine_state_helper                      now option_bit_7_61F4
+  0x01FE54   frontO2_comp_atm                         now mid_airflow_cap_entry
+  0x03AB20   check_engine_status                      now get_any_cut_byte
+  0x0582AC   check_diag_state                         now classify_byte_36F4
+  0x0BE990   uint16_unpack                            now check_u16_complement_pair
+  [5E40]     sensor_data_misc                         now can_bus_fault
+  [61F4]     engine_mode_bits                         now option_byte_61F4
+  [6350]     ect_current                              now coolant_temp
+  [65BD]     engine_state_byte                        now ignition_switch
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [6254] throttle_closed_override
+  [65F6] pos_irq_absent_copy_65F6
+  [6624] rpm
+[END OF REPLACED NAMES]
+
 ================================================================================
 REGION 0x010000-0x01FFFF — SCOUT ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

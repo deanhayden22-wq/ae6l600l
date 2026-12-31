@@ -440,7 +440,7 @@
 | `[7880]` |  |
 | `[7881]` | afl_window_samples |
 | `[7882]` | afl_window_votes |
-| `[7888]` | afl_copy_ect |
+| `[7888]` | afl_gate_coolant |
 | `[788C]` |  |
 | `[7890]` |  |
 | `[7898]` |  |

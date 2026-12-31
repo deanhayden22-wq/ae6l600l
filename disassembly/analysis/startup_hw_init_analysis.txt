@@ -1,3 +1,25 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x005980   isr_handler_39                           now intake_air_adc
+  0x00658C   isr_handler_38                           now coolant_temp_from_adc_4144
+  0x007D12   isr_handler_52                           now crank_pulse_check_stop
+  0x00812C   isr_handler_35                           now adc7_lag_unused
+  0x0081C8   isr_handler_40                           now fuel_temp_adc
+  0x0084D8   isr_handler_49                           now coil_requests_clear
+  0x008528   isr_handler_14                           now coil_step_all
+  0x0099E4   isr_handler_47                           now injector_cancel_waiting_all
+  0x00A694   isr_handler_50                           now knock_window_stop
+  0x00A844   isr_handler_29                           now knock_line_voltage_state
+  0x00ACFC   isr_handler_36                           now tank_pressure_filter
+  0x00BB32   isr_handler_51                           now crank_window_stop
+  0x00C36C   isr_handler_28                           now jump_00C374
+  0x00C370   isr_handler_31                           now jump_00C3DA
+  0x00D1F4   isr_handler_48                           now rev_output_period_clear
+  0x00D4FC   isr_handler_34                           now tumble_volts_filter
+  0x00D658   isr_handler_3                            now throttle_position_range_check
+  0x00D8D0   isr_handler_45                           now cam_angle_clear
+[END OF REPLACED NAMES]
+
 ================================================================================
 STARTUP / HARDWARE INITIALIZATION — ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

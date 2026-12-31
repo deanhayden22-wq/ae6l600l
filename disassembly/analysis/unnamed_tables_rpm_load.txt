@@ -1,3 +1,11 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  [798C]     ol_enrichment_accum                      now ol_enrichment
+Main cells this note mentions, as settled now (the note may read them differently):
+  [63F8] engine_load
+  [6624] rpm
+[END OF REPLACED NAMES]
+
 ================================================================================
 UNNAMED ROM TABLES, SLICE 1: every 2-D descriptor on RPM x ENGINE LOAD
 Traced 2026-08-19. First slice of the undefined-ROM programme.

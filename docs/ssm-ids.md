@@ -12,32 +12,32 @@ Cell names are project labels: a lead, not proof. The cell, step and offset are 
 | Id | RAM cell | Project label | Step | Offset |
 |---|---|---|---|---|
 | `0x000` | `[8F0B]` |  | raw byte | |
-| `0x007` | `[AF73]` | diag_fault_history_byte | raw byte | |
+| `0x007` | `[AF73]` | scan_load | raw byte | |
 | `0x008` | `[4144]` | coolant_temp_from_adc | 1 | -40 |
 | `0x009` | `[76D4]` | afc_factor_76D4 | 0.0078125 | -1 |
-| `0x00A` | `[7878]` | fuel_enrichment_B | 0.0078125 | -1 |
-| `0x00D` | `[620C]` | manifold_pressure_map | 7.50063 | 0 |
-| `0x00E` | `[6624]` (high byte) | rpm_current | 0.25 | 0 |
-| `0x00F` | `[6624]` (low byte) | rpm_current | 0.25 | 0 |
+| `0x00A` | `[7878]` | afl_applied_7878 | 0.0078125 | -1 |
+| `0x00D` | `[620C]` | manifold_pressure | 7.50063 | 0 |
+| `0x00E` | `[6624]` (high byte) | rpm | 0.25 | 0 |
+| `0x00F` | `[6624]` (low byte) | rpm | 0.25 | 0 |
 | `0x010` | `[6600]` |  | 1 | 0 |
 | `0x011` | `[7E90]` | timing_final_slot0 | 0.5 | -64 |
 | `0x012` | `[4128]` |  | 1 | -40 |
 | `0x013` | `[63C4]` (high byte) | mass_airflow_gps | 0.01 | 0 |
 | `0x014` | `[63C4]` (low byte) | mass_airflow_gps | 0.01 | 0 |
 | `0x015` | `[62D4]` | throttle_plate_measured_P13 | 0.313725 | 0 |
-| `0x018` | `[43FC]` (high byte) | sensor_misc_state | 0.005 | 0 |
-| `0x019` | `[43FC]` (low byte) | sensor_misc_state | 0.005 | 0 |
+| `0x018` | `[43FC]` (high byte) | rear_o2_volts_raw | 0.005 | 0 |
+| `0x019` | `[43FC]` (low byte) | rear_o2_volts_raw | 0.005 | 0 |
 | `0x01C` | `[4130]` | battery_voltage | 0.08 | 0 |
-| `0x01D` | `[4042]` | maf_sensor_adc_counts | 0.02 | 0 |
-| `0x020` | `[7D84]` | sched_active_duration_plus_734C | 256 | 0 |
+| `0x01D` | `[4042]` | maf_sensor_counts | 0.02 | 0 |
+| `0x020` | `[7D84]` | injection_time_with_dead_time | 256 | 0 |
 | `0x021` | `[7D88]` |  | 256 | 0 |
 | `0x023` | `[689C]` |  | 7.50063 | 0 |
-| `0x024` | `[689C]` and `[620C]` | manifold_pressure_map | 7.50063 | -960.081 |
+| `0x024` | `[689C]` and `[620C]` | manifold_pressure | 7.50063 | -960.081 |
 | `0x028` | `[8260]` and `[828C]` |  | 0.5 | -64 |
-| `0x029` | `[64D8]` | accel_pedal_angle | 0.392157 | 0 |
+| `0x029` | `[64D8]` | accel_pedal | 0.392157 | 0 |
 | `0x02E` | `[6388]` |  | 0.02 | 0 |
 | `0x030` | `[5C98]` | wastegate_duty_pct | 0.392 | 0 |
-| `0x032` | `[69F0]` | ratio_0to1_69F0 | 0.392157 | 0 |
+| `0x032` | `[69F0]` | vapour_valve_share | 0.392157 | 0 |
 | `0x033` | `[403A]` |  | 0.02 | 0 |
 | `0x034` | `[4046]` |  | 0.02 | 0 |
 | `0x03B` | `[8354]` | fuel_pump_duty_pct | 0.391389 | 0 |
@@ -45,7 +45,7 @@ Cell names are project labels: a lead, not proof. The cell, step and offset are 
 | `0x03D` | `[9168]` | cam_position_ch1_f32 | 1 | -50 |
 | `0x03E` | `[91C4]` | cam_duty_ch0_f32 | 0.392157 | 0 |
 | `0x03F` | `[91C8]` | cam_duty_ch1_f32 | 0.392157 | 0 |
-| `0x040` | `[643C]` | gbr_adc_643C | 0.032 | 0 |
+| `0x040` | `[643C]` | avcs_valve_1_current | 0.032 | 0 |
 | `0x041` | `[6448]` |  | 0.032 | 0 |
 | `0x042` | `[40E0]` | front_o2_sensor_ma | 0.125 | -16 |
 | `0x044` | `[40C8]` | front_o2_resistance_ohms | 1 | 0 |
@@ -75,11 +75,11 @@ Cell names are project labels: a lead, not proof. The cell, step and offset are 
 | `0x0E6` | `[8379]` |  | raw byte | |
 | `0x0E7` | `[837A]` |  | raw byte | |
 | `0x0E8` | `[36B8]` |  | raw byte | |
-| `0x0F9` | `[3234]` | ram_IAM | 0.0625 | 0 |
+| `0x0F9` | `[3234]` | iam | 0.0625 | 0 |
 | `0x0FA` | `[8D4C]` | servo_duty_percent | 0.78125 | -100 |
 | `0x0FB` | `[6598]` | supply_volts_4034 | 0.08 | 0 |
 | `0x100` | `[4028]` |  | 0.02 | 0 |
-| `0x101` | `[4024]` | ATU_primary_ctrl | 0.02 | 0 |
+| `0x101` | `[4024]` | adc_results_32 | 0.02 | 0 |
 | `0x102` | `[4038]` |  | 0.02 | 0 |
 | `0x103` | `[4036]` |  | 0.02 | 0 |
 | `0x108` | `[4108]` | pressure_mmhg_4108 | 7.50063 | 0 |
@@ -94,7 +94,7 @@ Cell names are project labels: a lead, not proof. The cell, step and offset are 
 | `0x134` | `[61CD]` | cruise_off_reason_driving | raw byte | |
 | `0x135` | `[61CE]` |  | raw byte | |
 | `0x136` | `[61CF]` |  | raw byte | |
-| `0x137` | `[20D4]` | system_init_flags_B | raw byte | |
+| `0x137` | `[20D4]` | cruise_off_reason_newest | raw byte | |
 | `0x138` | `[20D6]` |  | raw byte | |
 | `0x139` | `[20D8]` |  | raw byte | |
 | `0x13A` | `[20DA]` | cruise_main_refused_reasons | raw byte | |
@@ -109,7 +109,7 @@ Cell names are project labels: a lead, not proof. The cell, step and offset are 
 | `0x18D` | `[8F21]` |  | raw byte | |
 | `0x18F` | `[8F20]` |  | raw byte | |
 | `0x190` | `[8F23]` |  | raw byte | |
-| `0x191` | `[8F08]` | cl_readiness_A_input | raw byte | |
+| `0x191` | `[8F08]` | scan_tool_fuel_percent | raw byte | |
 | `0x192` | `[8F09]` |  | raw byte | |
 | `0x194` | `[8F13]` |  | raw byte | |
 | `0x198` | `[8E94]` |  | raw byte | |
@@ -133,9 +133,9 @@ Cell names are project labels: a lead, not proof. The cell, step and offset are 
 |---|---|
 | `0x061` | bit 0x22: `[65AD]` test_mode_connector_raw, bit 2: `[8F24]` ssm_18B_keepalive_flag, bit 3: `[68EE]`, bit 6: `[65B1]` (inverted), bit 7: `[AE0F]` service_lamp_blink |
 | `0x062` | bit 1: `[65C4]` ac_switch, bit 2: `[65AB]` power_steering_switch, bit 3: `[65A9]` ignition_switch_gated_copy, bit 4: `[65BA]`, bit 5: `[65CE]`, bit 6: `[85D7]` accel_released_flag_85D7, bit 7: `[65AC]` neutral_switch_raw |
-| `0x063` | bit 2: `[81BA]` KNOCK_FLAG, bit 4: `[7913]`, bit 6: `[65CF]` starter_switch, bit 7: `[65B3]` handle_strap_raw |
+| `0x063` | bit 2: `[81BA]` knock_flag, bit 4: `[7913]`, bit 6: `[65CF]` starter_switch, bit 7: `[65B3]` handle_strap_raw |
 | `0x064` | bit 0: `[65C3]` ac_mid_pressure_switch, bit 2: `[65C9]` wiper_rx, bit 3: `[65C6]` lights_on_rx, bit 4: `[65C7]` blower_on_rx, bit 5: `[65C8]` rear_defogger_rx, bit 6: `[8F17]` scan_tool_status_bits |
-| `0x065` | bit 0: `[65B5]`, bit 4: `[8E0B]` fan_2_on, bit 5: `[8E0A]` fan_1_on, bit 7: `[5BE2]` engine_condition_flags |
+| `0x065` | bit 0: `[65B5]`, bit 4: `[8E0B]` fan_2_on, bit 5: `[8E0A]` fan_1_on, bit 7: `[5BE2]` ac_compressor_output |
 | `0x066` | bit 5: `[90BB]` tgv_direction_open, bit 6: `[9094]` tgv_motor_duty, bit 7: `[6A54]` |
 | `0x068` | bit 0: `[5F94]` rx_torque_down_bit, bit 1: `[5DDF]` torque_cap_not_able, bit 2: `[7D2E]`, bit 3: `[8040]`, bit 4: `[6A5C]`, bit 5: `[65B7]` (inverted), bit 6: `[65B6]` (inverted) |
 | `0x069` | bit 5: `[5DD7]` (inverted) |
@@ -144,7 +144,7 @@ Cell names are project labels: a lead, not proof. The cell, step and offset are 
 | `0x0D5` | bit 7: `[B019]` obd_access_passed |
 | `0x0D6` | bit 0: `[5DBC]` |
 | `0x0D7` | bit 0: `[5FD6]`, bit 1: `[5FD7]`, bit 2: `[8E7F]`, bit 3: `[8E46]` sai_pump_on, bit 4: `[8E80]`, bit 5: `[B01A]`, bit 6: `[5EBE]` body_unit_counter_stuck, bit 7: `[5EBC]` body_unit_lost |
-| `0x120` | bit 0: `[7234]`, bit 1: `[7235]`, bit 2: `[5DBA]` gbr_io_5DBA, bit 3: `[6310]`, bit 4: `[64F3]`, bit 6: `[8CA8]` |
+| `0x120` | bit 0: `[7234]`, bit 1: `[7235]`, bit 2: `[5DBA]` msg_5DBA_zero_cell, bit 3: `[6310]`, bit 4: `[64F3]`, bit 6: `[8CA8]` |
 | `0x121` | bit 0: `[5FC8]`, bit 1: `[5FC1]` cruise_main_raw, bit 3: `[5FC4]` brake_switch_raw, bit 4: `[5FC3]` cruise_resume_raw, bit 5: `[5FC2]` cruise_set_raw, bit 6: `[5FC5]`, bit 7: `[65D0]` clutch_switch |
 | `0x193` | bit 7: `[7D4C]` |
 | `0x196` | bit 1: `[7E60]`, bit 2: `[7E58]`, bit 5: `[65D4]`, bit 7: `[AD44]` engine_lamp_on |

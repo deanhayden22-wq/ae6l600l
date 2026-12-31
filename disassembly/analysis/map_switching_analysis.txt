@@ -1,3 +1,28 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x022CF4   check_engine_running                     now test_65C5_eq1
+  0x0ADB4C   desc_timing_blend_0                      now base_timing_idle_a_in_gear
+  0x0ADB60   desc_timing_blend_1                      now base_timing_idle_b_in_gear
+  0x0ADB74   desc_timing_blend_2                      now base_timing_idle_a_neutral
+  0x0ADB88   desc_timing_blend_3                      now base_timing_idle_b_neutral
+  0x0BE830   table_desc_1d_float                      now table_lookup_1D
+  0x0BE8E4   table_desc_2d_typed                      now table_lookup_2D
+  [5DB5]     cl_ol_gate_flag                          now si_drive_selector_5DB5
+  [6350]     ect_current                              now coolant_temp
+  [65BF]     accel_state                              now power_steering_switch_running
+  [6624]     rpm_current                              now rpm
+  [7F4C]     rpm_current_timing_copy                  now base_map_speed_input
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [6364] intake_air_temp
+  [63F8] engine_load
+  [65C0] neutral_switch
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [7F60] calls_since_8075_bit1_rose
+  [90A8] cruise_blend_weight_90A8
+[END OF REPLACED NAMES]
+
 ================================================================================
 MAP SWITCHING & TIMING BLEND — ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)
