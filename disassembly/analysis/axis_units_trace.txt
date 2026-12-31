@@ -1,0 +1,29 @@
+====================================================================================================================
+AXES OF THE DEFINED TABLES AGAINST THE RAM CELLS THAT FEED THEM
+====================================================================================================================
+Date           : 2026-12-30 (Batch 39 row 262, corrections item 451)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_axis_units.py (all PASS); fn_dump listings.
+Builds on      : items 432-435 (names of all 147 tables with axes, docs/definition-names-checked.md).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 262): do the axis names and units shown in ECUFlash fit the cell that the code really looks up with?
+
+  Names were checked in items 432 to 435.  This adds the units, the conversion and the range of values.
+  198 axes were measured in the emulator: the cell that arrives at the lookup.  All fit in name, unit and range [A1..A4].
+  One axis is wrong: "Engine Load" of 0x0CD6E6 ("Tau Input A Rising Load Activation").  Its three rows are three separate coolant
+  tables picked by driving mode, not by load (item 433).
+  12 more axes have no RAM cell at the lookup: three tables that are never read, three sensor scalings that get the voltage as an
+  argument, two torque limits whose row is the gear, and 0x0D39A8 (item 36).
+  In 6 tables the axis is a worked-out value (a difference or a ratio); the names say so correctly.
+
+LIMITS
+  Only axes with an address.  A fixed label axis (gear, cylinder) has nothing to measure.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

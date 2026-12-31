@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 20:19",
+ "generated": "2026-12-30 20:22",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 425
+  "disassembly_corpus_files": 426
  },
  "taxonomy": [
   {
@@ -2362,7 +2362,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/tables_without_effect_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/axis_units_trace.txt, disassembly/analysis/helpers_wrap_trace.txt ..."
     }
    ],
    "notes": [
@@ -27315,7 +27315,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/definition_fuel_tables_trace.txt, disassembly/analysis/ffb_residual_trace.txt, disassembly/analysis/startup_enrichment_analysis.txt ..."
+     "detail": "9 file(s): disassembly/analysis/axis_units_trace.txt, disassembly/analysis/definition_fuel_tables_trace.txt, disassembly/analysis/ffb_residual_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",

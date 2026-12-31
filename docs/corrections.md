@@ -12352,3 +12352,15 @@ Trace: `disassembly/analysis/editor_limits_trace.txt`. Check: `scripts/trace/emu
 * **Proposed limits** for each scaling are in the list. The definitions belong to ECUFlash and were not changed.
 
 What ECUFlash does with such a cell was not tried.
+
+---
+
+## 451. All axis names and units fit the cells that feed them, except the one "Engine Load" axis already known — **ANSWERS plan row 262; COMPLETES items 432 to 435; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/axis_units_trace.txt`. Check: `scripts/trace/emu_axis_units.py` (4 checks, all PASS).
+
+* **198 axes measured:** name, unit, conversion and range fit the RAM cell that arrives at the lookup.
+* **One wrong axis:** "Engine Load" on "Tau Input A Rising Load Activation" (`0x0CD6E6`). Its rows are three coolant tables picked by driving mode (item 433).
+* **12 axes have no RAM cell** at the lookup, each for a known reason (never read, sensor voltage passed directly, row = gear).
+
+No lever.
