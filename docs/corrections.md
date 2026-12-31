@@ -12480,3 +12480,17 @@ Trace: `disassembly/analysis/all_checks_once_more_trace.txt`. Check: `scripts/tr
 * **10 left alone:** they name the 20.19e build of 2026-11-22. With the build in the repo 9 pass; `emu_timing_sum.py` does not, because the knock-advance axes it calls different are equal in that build. **2 more** need an older `stub_classes.json`. The owner chose not to fix these (`docs/exploration/SESSION_2026-12-18.md`).
 
 Limit: a passing check shows agreement with the ROM bytes, not completeness.
+
+---
+
+## 461. The whole program, fed with the car's logs, commands what the car logged — **ANSWERS plan row 274; 2026-12-30; SINGLE READER; confirms items 95, 111, 115, 126, 128 on the car's own data**
+
+Trace: `disassembly/analysis/log_replay_boost_trace.txt`. Checks: `scripts/trace/emu_log_replay_boost.py` (7 log stretches, all PASS), `scripts/trace/emu_fast_emu.py` (4, all PASS). How to use it: **`docs/replay-a-log.md`**.
+
+* **It fits.** 44,550 rows from the logs of 2026-11-20 (20.19c) and 2026-12-09 (20.19e). Middle difference with the pedal down: boost target 0.06 to 0.14 psi, wastegate duty 0.1 to 0.2 %, timing 0.13 to 0.24 degrees, injector time 0.07 to 0.11 ms (the log stores steps of 0.256), commanded mixture 0.01 to 0.05 AFR in 20.19e.
+* **Use:** give it an edited `.bin` and it shows what that ROM would have commanded in the same drive. It does not show how the engine would answer: airflow, boost and knock stay as logged.
+* **Does not fit:** closed-loop mixture on 2026-11-20 (log 0.4 to 0.9 AFR leaner; probably fuel taken out for tank vapour, `[7A44]`, item 229, inferred), idle timing (0.5 to 3 degrees), lift-off (row 275).
+* **After a start** the program adds fuel by `[7A14]`: 0.30 at first, 0 after about 33 s with a warm engine. A replay must run that long first.
+* New tool: `scripts/trace/fast_emu.py` runs the whole program about 1000 times faster than before; it was compared with `scripts/sh2e_emu.py` over 1.57 million instructions without a difference.
+
+Limits: AFC and AFL come from the log; IAM is 1.0; knock correction is taken off the logged timing.

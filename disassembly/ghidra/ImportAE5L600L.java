@@ -4070,154 +4070,154 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] All output port words to a fixed idle pattern before the command loop starts from a "
             + "power-up. (item 377) Trace: boot_decision_trace.txt (corrections item 377).");
         count += labelComment(0x000020DCL, "isr_entry_to_00E908",
-            "[TRACED] Interrupt entry: saves the registers; goes to 0x00E908 (irq_v68_ack_halt). (item 455) "
+            "[DECODED] Interrupt entry: saves the registers; goes to 0x00E908 (irq_v68_ack_halt). (item 455) "
             + "Trace: small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x000020F4L, "isr_entry_to_00E914",
-            "[TRACED] Interrupt entry: saves the registers; goes to 0x00E914 (irq_v69_ack_halt). (item 455) "
+            "[DECODED] Interrupt entry: saves the registers; goes to 0x00E914 (irq_v69_ack_halt). (item 455) "
             + "Trace: small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x0000210CL, "isr_entry_to_00E920",
-            "[TRACED] Interrupt entry: saves the registers; goes to 0x00E920 (irq_v70_ack_halt). (item 455) "
+            "[DECODED] Interrupt entry: saves the registers; goes to 0x00E920 (irq_v70_ack_halt). (item 455) "
             + "Trace: small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x00002124L, "isr_entry_to_00E92C",
-            "[TRACED] Interrupt entry: saves the registers; goes to 0x00E92C (irq_v71_ack_halt). (item 455) "
+            "[DECODED] Interrupt entry: saves the registers; goes to 0x00E92C (irq_v71_ack_halt). (item 455) "
             + "Trace: small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x0000213CL, "isr_entry_v72",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00E938 vec=72. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002154L, "isr_entry_v74",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00E946 vec=74. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000216CL, "isr_entry_v76",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00E954 vec=76. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002184L, "isr_entry_v78",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00E962 vec=78. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000219CL, "isr_entry_to_00E970",
-            "[TRACED] Interrupt entry: saves the registers; goes to 0x00E970 (trap_vector80). (item 455) "
+            "[DECODED] Interrupt entry: saves the registers; goes to 0x00E970 (trap_vector80). (item 455) "
             + "Trace: small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x000021B4L, "isr_entry_v84",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00E97A vec=84. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000021CCL, "isr_entry_v86",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00E986 vec=86. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000021E4L, "isr_entry_v88",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00E99C vec=88. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000021FCL, "isr_entry_v90",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00E9B2 vec=90. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002214L, "isr_entry_v92",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00E9BE vec=92. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000222CL, "isr_entry_v96",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00E9F4 vec=96. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002244L, "isr_entry_v97",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EA08 vec=97. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000225CL, "isr_entry_v98",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EA14 vec=98. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002274L, "isr_entry_v99",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EA20 vec=99. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000228CL, "isr_entry_v100",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EA2C vec=100. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000022A4L, "isr_entry_v101",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EA38 vec=101. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000022BCL, "isr_entry_v102",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EA44 vec=102. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000022D4L, "isr_entry_v103",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EA50 vec=103. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000022ECL, "isr_entry_v104",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EA5C vec=104. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002304L, "isr_entry_v108",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EA70 vec=108. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000231CL, "isr_entry_v109",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EA82 vec=109. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002334L, "isr_entry_v110",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EA94 vec=110. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000234CL, "isr_entry_v111",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EAA6 vec=111. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002364L, "isr_entry_v112",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EAB8 vec=112. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000237CL, "isr_entry_v113",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EACA vec=113. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002394L, "isr_entry_v114",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EADC vec=114. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000023ACL, "isr_entry_v115",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EAEE vec=115. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000023C4L, "isr_entry_v116",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EB18 vec=116. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000023DCL, "isr_entry_v120",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EB2A vec=120. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000023F4L, "isr_entry_v121",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EB36 vec=121. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000240CL, "isr_entry_v122",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EB42 vec=122. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002424L, "isr_entry_v123",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EC9E vec=123. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000243CL, "isr_entry_v124",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00ECAA vec=124. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002454L, "isr_entry_v128",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00ECB6 vec=128. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000246CL, "isr_entry_v129",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00ECC2 vec=129. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002484L, "irq_entry_stub",
@@ -4225,11 +4225,11 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x002B8C, r1 = member long at stub+16, jmp @r1 with lds r0,pr in the slot (PR = 0x002BD4). "
             + "Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000249CL, "isr_entry_v131",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EE22 vec=131. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000024B4L, "isr_entry_v132",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EE30 vec=132. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000024CCL, "isr_entry_v136",
@@ -4237,280 +4237,280 @@ public class ImportAE5L600L extends GhidraScript {
             + "with PR = r0 Member parameters: H=0x00EE5C vec=136. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000024E4L, "isr_entry_v137",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00EFA4 vec=137. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000024FCL, "isr_entry_v138",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F0F8 vec=138. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002514L, "isr_entry_v139",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F106 vec=139. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000252CL, "isr_entry_v140",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F114 vec=140. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002544L, "isr_entry_v144",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F122 vec=144. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000255CL, "isr_entry_v145",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F130 vec=145. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002574L, "isr_entry_v146",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F13E vec=146. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000258CL, "isr_entry_v147",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F14C vec=147. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000025A4L, "isr_entry_v148",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F15A vec=148. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000025BCL, "isr_entry_v149",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F168 vec=149. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000025D4L, "isr_entry_v150",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F176 vec=150. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000025ECL, "isr_entry_v151",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F184 vec=151. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002604L, "isr_entry_v152",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F192 vec=152. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000261CL, "isr_entry_v153",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F1A0 vec=153. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002634L, "isr_entry_v154",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F1AE vec=154. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000264CL, "isr_entry_v155",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F1BC vec=155. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002664L, "isr_entry_v156",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F1CA vec=156. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000267CL, "isr_entry_v157",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F1D8 vec=157. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002694L, "isr_entry_v158",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F1E6 vec=158. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000026ACL, "isr_entry_v159",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F240 vec=159. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000026C4L, "isr_entry_v160",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F24E vec=160. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000026DCL, "isr_entry_v161",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F25C vec=161. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000026F4L, "isr_entry_v162",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F26A vec=162. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000270CL, "isr_entry_v163",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F278 vec=163. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002724L, "isr_entry_v164",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F286 vec=164. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000273CL, "isr_entry_v165",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F294 vec=165. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002754L, "isr_entry_v166",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F2A2 vec=166. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000276CL, "isr_entry_v167",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F2B0 vec=167. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002784L, "isr_entry_v168",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F2BE vec=168. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000279CL, "isr_entry_v169",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F2CC vec=169. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000027B4L, "isr_entry_v170",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F2DA vec=170. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000027CCL, "isr_entry_v171",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F2E8 vec=171. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000027E4L, "isr_entry_to_00F2F6",
-            "[TRACED] Interrupt entry: saves the registers; goes to 0x00F2F6 (irq_v172_ack_halt). (item 455) "
+            "[DECODED] Interrupt entry: saves the registers; goes to 0x00F2F6 (irq_v172_ack_halt). (item 455) "
             + "Trace: small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x000027FCL, "isr_entry_v174",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F304 vec=174. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002814L, "isr_entry_to_00F312",
-            "[TRACED] Interrupt entry: saves the registers; goes to 0x00F312 (adc0_unexpected_halt). (item "
+            "[DECODED] Interrupt entry: saves the registers; goes to 0x00F312 (adc0_unexpected_halt). (item "
             + "455) Trace: small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x0000282CL, "isr_entry_v178",
             "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F320 vec=178. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002844L, "isr_entry_v180",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F390 vec=180. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000285CL, "isr_entry_v187",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F4CE vec=187. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002874L, "isr_entry_v188",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F4DC vec=188. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000288CL, "isr_entry_v192",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F518 vec=192. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000028A4L, "isr_entry_v190",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F4EC vec=190. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000028BCL, "isr_entry_v194",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F536 vec=194. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000028D4L, "isr_entry_v196",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F542 vec=196. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000028ECL, "isr_entry_v200",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F54E vec=200. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002904L, "isr_entry_to_00F576",
-            "[TRACED] Interrupt entry: saves the registers; goes to 0x00F576 (irq_byte_rmw_then_trap). (item "
+            "[DECODED] Interrupt entry: saves the registers; goes to 0x00F576 (irq_byte_rmw_then_trap). (item "
             + "455) Trace: small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x0000291CL, "isr_entry_v208",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F5A2 vec=208. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002934L, "isr_entry_v212",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F5CE vec=212. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000294CL, "isr_entry_v216",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F5FA vec=216. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002964L, "isr_entry_v201",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F55C vec=201. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000297CL, "isr_entry_v205",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F586 vec=205. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002994L, "isr_entry_v209",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F5B2 vec=209. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000029ACL, "isr_entry_v213",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F5DE vec=213. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000029C4L, "isr_entry_v217",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F608 vec=217. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000029DCL, "isr_entry_v202",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F56A vec=202. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000029F4L, "isr_entry_v206",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F596 vec=206. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002A0CL, "isr_entry_v210",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F5C2 vec=210. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002A24L, "isr_entry_v214",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F5EE vec=214. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002A3CL, "isr_entry_v218",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F616 vec=218. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002A54L, "isr_entry_v203",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F570 vec=203. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002A6CL, "isr_entry_v207",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F59C vec=207. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002A84L, "isr_entry_v211",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F5C8 vec=211. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002A9CL, "isr_entry_v215",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F5F4 vec=215. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002AB4L, "isr_entry_v219",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F61C vec=219. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002ACCL, "isr_entry_v220",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F67C vec=220. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002AE4L, "isr_entry_v228",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F75C vec=228. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002AFCL, "isr_entry_v221",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F688 vec=221. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002B14L, "isr_entry_v229",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F766 vec=229. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002B2CL, "isr_entry_v222",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F694 vec=222. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002B44L, "isr_entry_v230",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F772 vec=230. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002B5CL, "isr_entry_v223",
-            "[TRACED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
+            "[DECODED] Shape class 1: interrupt entry stub: push r0/PR/r1, call 0x002B8C, jump to handler H "
             + "with PR = r0 Member parameters: H=0x00F69A vec=223. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00002B74L, "isr_entry_v231",
@@ -4617,22 +4617,22 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] installs every pointer of the kernel record, then starts. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x00003774L, "empty_fn_003774",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00003778L, "empty_fn_003778",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000377CL, "byte_clear",
             "[DECODED] Class 46 (4): u8[A] = 0. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00003788L, "set_12B4_0",
-            "[TRACED] Shape class 46: u8[A] = V (V = 0 in every member). Member parameters: A=0xffff12b4 "
+            "[DECODED] Shape class 46: u8[A] = V (V = 0 in every member). Member parameters: A=0xffff12b4 "
             + "V=0. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x00003794L, "empty_fn_003794",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00003798L, "empty_fn_003798",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000379CL, "os_resume_full_frame_from_r4",
             "[DECODED] SP := r4, then the restore with fr12..fr15. (item 440) Trace: "
@@ -4842,7 +4842,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Inside 0x0040D4, fourth instruction. (item 431) Trace: code_names_trace.txt "
             + "(corrections item 431).");
         count += labelComment(0x00004210L, "empty_fn_004210",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00004214L, "return_constant",
             "[DECODED] Class 6 (56 members): r0 = I (0 in 54 members, 1 at 0x09EF10, 2 at 0x0A9858). Nothing "
@@ -4855,13 +4855,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1 ms: copies the finished words of all 32 inputs from [4064].. to [4024]... (item 376) "
             + "Trace: converter_readings_trace.txt (corrections item 376).");
         count += labelComment(0x000042ECL, "empty_fn_0042EC",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000042F0L, "adc_pending_flag_clear_40A9",
             "[DECODED] byte [40A9] := 0 when it is set. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x00004302L, "empty_fn_004302",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00004306L, "adc_group0_copy",
             "[DECODED] Inputs 0..11: [4064].. to [4024]... (item 376) Trace: converter_readings_trace.txt "
@@ -4953,7 +4953,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Counts 128 ms periods and switches the heater line on for [40EC] of them. (item 376) "
             + "Trace: converter_readings_trace.txt (corrections item 376).");
         count += labelComment(0x00004EEAL, "empty_fn_004EEA",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00004EEEL, "front_sensor_driver_step",
             "[DECODED] driver step kept in [40F2]. (item 440) Trace: names_for_traced_functions_trace.txt "
@@ -4999,7 +4999,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 2 when word [410C] is under 0.57 V, 1 when over 4.92 V, else 0. (item 278) Trace: "
             + "fault_fallbacks_in_tune_trace.txt (corrections item 278).");
         count += labelComment(0x00005790L, "copyw_405C_4114_fallthru",
-            "[TRACED] Shape class 26: word [B] = word [A], then FALL THROUGH into the next function Member "
+            "[DECODED] Shape class 26: word [B] = word [A], then FALL THROUGH into the next function Member "
             + "parameters: A=0xFFFF405C -> B=0xFFFF4114 falls through to 0x005798. Shape-matched and emulated "
             + "per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00005798L, "adc28_lag_unused",
@@ -5019,7 +5019,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 := 1 word at or above the high limit, 2 below the low limit, 0 inside.  r4 = pedal "
             + "sensor 0 or 1. (item 340) Trace: sensor_filters_trace.txt (corrections item 340).");
         count += labelComment(0x00005978L, "copyw_4060_412C_fallthru",
-            "[TRACED] Shape class 26: word [B] = word [A], then FALL THROUGH into the next function Member "
+            "[DECODED] Shape class 26: word [B] = word [A], then FALL THROUGH into the next function Member "
             + "parameters: A=0xFFFF4060 -> B=0xFFFF412C falls through to 0x005980. Shape-matched and emulated "
             + "per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00005980L, "intake_air_adc",
@@ -5029,7 +5029,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 := 1/2/0 for the intake air word against 4.71 V / 0.40 V. (item 340) Trace: "
             + "sensor_filters_trace.txt (corrections item 340).");
         count += labelComment(0x00005A18L, "copyw_402C_4134_fallthru",
-            "[TRACED] Shape class 26: word [B] = word [A], then FALL THROUGH into the next function Member "
+            "[DECODED] Shape class 26: word [B] = word [A], then FALL THROUGH into the next function Member "
             + "parameters: A=0xFFFF402C -> B=0xFFFF4134 falls through to 0x005A20. Shape-matched and emulated "
             + "per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00005A20L, "battery_adc",
@@ -5049,7 +5049,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "(0x0BE9C0). Callers found: 0x01383C (tail jump 013932) and 0x05AEB8 (05B038, fr4 = 0.0). Trace: "
             + "boost_control_trace.txt (corrections item 125).");
         count += labelComment(0x00005C84L, "hcan_setup_from_table",
-            "[TRACED] Sets up one network unit (r4) from a table of 16-byte records (r5, count r6): bit "
+            "[DECODED] Sets up one network unit (r4) from a table of 16-byte records (r5, count r6): bit "
             + "timing, then every slot with direction, identifier and mask. A write/read test of the slots runs "
             + "only when byte 0x0C00F4 is not 0; it is 0 in every ROM here, so [413C] stays 0. (item 455) "
             + "Trace: small_functions_trace.txt (corrections item 455).");
@@ -5123,7 +5123,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1 = coolant sensor reading at or above 4.70 V, 2 = under 0.46 V, 0 = good. (item 358) "
             + "Trace: sensor_range_codes_trace.txt (corrections item 358).");
         count += labelComment(0x00006624L, "empty_fn_006624",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00006628L, "critical_section_empty",
             "[DECODED] enters and leaves the critical section, nothing between. (item 440) Trace: "
@@ -5183,7 +5183,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] runs the chip register test, result in [414C], writes the start word. (item 440) "
             + "Trace: names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x00006CE2L, "empty_fn_006CE2",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00006CFCL, "ext_bus_address_phase",
             "[DECODED] Puts r4 on port H pins 0-7 with pin 8 low and pulses the write strobe. (item 217) "
@@ -5367,7 +5367,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] fr4 = duty 0..1: [41DC] and the timer word. (item 340) Trace: sensor_filters_trace.txt "
             + "(corrections item 340).");
         count += labelComment(0x00008124L, "copyw_4032_41E4_fallthru",
-            "[TRACED] Shape class 26: word [B] = word [A], then FALL THROUGH into the next function Member "
+            "[DECODED] Shape class 26: word [B] = word [A], then FALL THROUGH into the next function Member "
             + "parameters: A=0xFFFF4032 -> B=0xFFFF41E4 falls through to 0x00812C. Shape-matched and emulated "
             + "per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000812CL, "adc7_lag_unused",
@@ -5377,7 +5377,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Window for [41E0]; no caller. (item 340) Trace: sensor_filters_trace.txt (corrections "
             + "item 340).");
         count += labelComment(0x000081C0L, "copyw_4058_41EC_fallthru",
-            "[TRACED] Shape class 26: word [B] = word [A], then FALL THROUGH into the next function Member "
+            "[DECODED] Shape class 26: word [B] = word [A], then FALL THROUGH into the next function Member "
             + "parameters: A=0xFFFF4058 -> B=0xFFFF41EC falls through to 0x0081C8. Shape-matched and emulated "
             + "per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000081C8L, "fuel_temp_adc",
@@ -5466,7 +5466,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 0x009EA0 for all four. (item 336) Trace: injector_place_trace.txt (corrections item "
             + "336).");
         count += labelComment(0x00009A54L, "thunk_to_00A1A6",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x00A1A6. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00009A58L, "injector_refill_every_16",
@@ -5480,7 +5480,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "length; armed within 35 degrees of it.  r6 = 1: not placed when the start is already past. (item "
             + "336) Trace: injector_place_trace.txt (corrections item 336).");
         count += labelComment(0x00009BFCL, "empty_fn_009BFC",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00009C00L, "thunk_to_00A280",
             "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
@@ -5554,7 +5554,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "for the four slots, [4311] := 0. (item 156) Trace: knock_acquisition_trace.txt (corrections item "
             + "156).");
         count += labelComment(0x0000A690L, "empty_fn_00A690",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000A694L, "knock_window_stop",
             "[DECODED] Interrupt off, compare TCNT+3 in mode 2 (window closed), waits for the flag, state "
@@ -5622,7 +5622,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] The same, checked. (item 365) Trace: chip_register_recheck_trace.txt (corrections item "
             + "365).");
         count += labelComment(0x0000B072L, "empty_fn_00B072",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000B076L, "dma_enable",
             "[DECODED] DMA master enable. (item 365) Trace: chip_register_recheck_trace.txt (corrections item "
@@ -5638,10 +5638,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Background check of the registers of 0x00B0E4 through 0x00B99C. (item 218) Trace: "
             + "scheduler_time_base_trace.txt (corrections item 218).");
         count += labelComment(0x0000B2A2L, "empty_fn_00B2A2",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000B2A6L, "empty_fn_00B2A6",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000B2AAL, "wdt_stop",
             "[DECODED] TCSR := 0xA500|(TCSR&0xDF) (TME 0); RSTCSR := 0x5A1F; TCSR := 0xA518. Trace: "
@@ -5650,16 +5650,16 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Watchdog control byte. (item 365) Trace: chip_register_recheck_trace.txt (corrections "
             + "item 365).");
         count += labelComment(0x0000B2E6L, "empty_fn_00B2E6",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000B2EAL, "empty_fn_00B2EA",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000B34CL, "serial_ports_reset",
             "[DECODED] Serial ports to a safe state. (item 365) Trace: chip_register_recheck_trace.txt "
             + "(corrections item 365).");
         count += labelComment(0x0000B364L, "empty_fn_00B364",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000B368L, "network_chip_reset",
             "[DECODED] Clears the 2 x 31 mailboxes of the network chip and waits until it is ready. (item "
@@ -5668,16 +5668,16 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Fixed bits of the network mailboxes. (item 365) Trace: chip_register_recheck_trace.txt "
             + "(corrections item 365).");
         count += labelComment(0x0000B470L, "empty_fn_00B470",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000B474L, "empty_fn_00B474",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000B4A0L, "port_start_levels",
             "[DECODED] First output levels. (item 365) Trace: chip_register_recheck_trace.txt (corrections "
             + "item 365).");
         count += labelComment(0x0000B4DEL, "empty_fn_00B4DE",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000B4E2L, "port_setup_directions",
             "[DECODED] Start-up port set-up: directions D 0x0100, F 0xF800, H 0x0F00 and the others, plus "
@@ -5830,10 +5830,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Writes the timer control bits only, reads them back; r0 = 1 on a mismatch. (item 407) "
             + "Trace: last_sensor_pieces_trace.txt (corrections item 407).");
         count += labelComment(0x0000C9CCL, "empty_fn_00C9CC",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000C9D0L, "empty_fn_00C9D0",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000C9E8L, "drv_status_fetch",
             "[DECODED] r0 = byte [4452 + 20*chip + ch]; that byte := 0xFF. Under the interrupt mask. Trace: "
@@ -5999,7 +5999,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Task 12: calls the picker of the slow lists 0x010D58. (item 431) Trace: "
             + "code_names_trace.txt (corrections item 431).");
         count += labelComment(0x0000E4FAL, "empty_fn_00E4FA",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000E4FEL, "event15_handler_noop",
             "[DECODED] rts / nop: the event-15 handler (row 0 of 0x011C10). Trace: "
@@ -6008,7 +6008,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x04793C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000E508L, "event17_handler",
-            "[TRACED] Event-17 handler (row 2 of table 0x011C10): tail jmp 0x048732 through pool long "
+            "[DECODED] Event-17 handler (row 2 of table 0x011C10): tail jmp 0x048732 through pool long "
             + "0x00E644. Trace: startup_order_trace.txt (corrections item 120).");
         count += labelComment(0x0000E50EL, "fault_log_clear_event_18",
             "[DECODED] Empties the fault log; event 18, when the mark at [2000] is gone. (item 372) Trace: "
@@ -6017,10 +6017,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] calls the warm or cold start decision. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x0000E52AL, "empty_fn_00E52A",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000E52EL, "jmp_to_049A7A",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x049A7A. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x049A7A. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000E534L, "message_6_16ms",
             "[DECODED] Knock line voltage, then the 16 ms list. (item 399) Trace: program_errors_trace.txt "
@@ -6035,13 +6035,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Coolant, intake air and fuel temperature inputs, then the 128 ms list. (item 399) "
             + "Trace: program_errors_trace.txt (corrections item 399).");
         count += labelComment(0x0000E590L, "jmp_to_04A674",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x04A674. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x04A674. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000E596L, "jmp_to_04A6C6",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x04A6C6. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x04A6C6. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000E59CL, "jmp_to_04A6FA",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x04A6FA. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x04A6FA. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000E5A2L, "engine_stopped_outputs",
             "[DECODED] Clears cam angle, injector and rev output values. (item 399) Trace: "
@@ -6050,10 +6050,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Stops knock and crank windows; checks the crank pulse. (item 399) Trace: "
             + "program_errors_trace.txt (corrections item 399).");
         count += labelComment(0x0000E5E4L, "empty_fn_00E5E4",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000E5E8L, "empty_fn_00E5E8",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000E6C4L, "byte_bits_set_clear_at_mask_E0",
             "[DECODED] Byte-wide twin of 0x00E6E4: sets or clears (by r6) bits of a byte register inside an "
@@ -6090,7 +6090,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] NMI pin: short pulse = log 0x8000 and go on; still low = stop without a log entry. "
             + "(item 399) Trace: program_errors_trace.txt (corrections item 399).");
         count += labelComment(0x0000E852L, "thunk_to_00E774_00E852",
-            "[TRACED] Only passes on: goes to 0x00E774 (fatal_trap_log_and_halt) (item 455) Trace: "
+            "[DECODED] Only passes on: goes to 0x00E774 (fatal_trap_log_and_halt) (item 455) Trace: "
             + "small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x0000E858L, "vector_trap_code_then_spin",
             "[DECODED] Class 30 (8 members): r4 = W (0x1000 + 0x100k), bsr 0x00E794, then bra to self "
@@ -6098,37 +6098,37 @@ public class ImportAE5L600L extends GhidraScript {
             + "32-bit search of the whole ROM; not in the address-0 table). Trace: stub_shapes_b_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000E862L, "exc_trap_1100_halt",
-            "[TRACED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
+            "[DECODED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
             + "numbers). r4 = W (0x1000 + 0x100*k by Member parameters: W=0x1100 F=0xe794 LOOP=0xe868 vectors "
             + "[6]. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000E86CL, "exc_trap_1200_halt",
-            "[TRACED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
+            "[DECODED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
             + "numbers). r4 = W (0x1000 + 0x100*k by Member parameters: W=0x1200 F=0xe794 LOOP=0xe872 vectors "
             + "[9]. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000E876L, "exc_trap_1300_halt",
-            "[TRACED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
+            "[DECODED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
             + "numbers). r4 = W (0x1000 + 0x100*k by Member parameters: W=0x1300 F=0xe794 LOOP=0xe87c vectors "
             + "[10]. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000E880L, "exc_trap_1400_halt",
-            "[TRACED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
+            "[DECODED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
             + "numbers). r4 = W (0x1000 + 0x100*k by Member parameters: W=0x1400 F=0xe794 LOOP=0xe886 vectors "
             + "[12]. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000E88AL, "exc_trap_1500_halt",
-            "[TRACED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
+            "[DECODED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
             + "numbers). r4 = W (0x1000 + 0x100*k by Member parameters: W=0x1500 F=0xe794 LOOP=0xe890 vectors "
             + "[13]. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000E8C4L, "exc_trap_1600_halt",
-            "[TRACED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
+            "[DECODED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
             + "numbers). r4 = W (0x1000 + 0x100*k by Member parameters: W=0x1600 F=0xe794 LOOP=0xe8ca vectors "
             + "[14]. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000E8CEL, "exc_trap_1700_halt",
-            "[TRACED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
+            "[DECODED] Shape class 30: no caller: each member's address is a vector-table entry (MAP: vector "
             + "numbers). r4 = W (0x1000 + 0x100*k by Member parameters: W=0x1700 F=0xe794 LOOP=0xe8d4 vectors "
             + "[32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, "
             + "56, 57, 58, 59, 60, 61, 62, 63]. Shape-matched and emulated per member. Trace: "
@@ -6151,22 +6151,22 @@ public class ImportAE5L600L extends GhidraScript {
             + "67. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000E908L, "irq_v68_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFED1A V=0x00F7 N=68 T=0x00E774 via stub 0x0020DC = vector "
             + "68. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000E914L, "irq_v69_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFED1A V=0x00FB N=69 T=0x00E774 via stub 0x0020F4 = vector "
             + "69. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000E920L, "irq_v70_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFED1A V=0x00FD N=70 T=0x00E774 via stub 0x00210C = vector "
             + "70. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000E92CL, "irq_v71_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFED1A V=0x00FE N=71 T=0x00E774 via stub 0x002124 = vector "
             + "71. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
@@ -6177,12 +6177,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Class 84 (2, v74 78): as class 83, first two instructions swapped. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000E954L, "irq_v76_ack_halt",
-            "[TRACED] Shape class 83: u32[P] = u32[P] & 0xFFFFFFFD (bit 1 cleared), P in register space; "
+            "[DECODED] Shape class 83: u32[P] = u32[P] & 0xFFFFFFFD (bit 1 cleared), P in register space; "
             + "tail-call G = 0x00E774 with r4 = C. Member parameters: P=0xffffecec M=-3 G=0xe774 C=76 irq "
             + "vector 76 via stub 00216C. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000E962L, "irq_v78_ack_halt",
-            "[TRACED] Shape class 84: as class 83 (u32[P] &= 0xFFFFFFFD; tail-call 0x00E774 with r4 = C); "
+            "[DECODED] Shape class 84: as class 83 (u32[P] &= 0xFFFFFFFD; tail-call 0x00E774 with r4 = C); "
             + "only the order of the first two Member parameters: M=-3 P=0xffffecfc G=0xe774 C=78 irq vector 78 "
             + "via stub 002184. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt "
             + "(corrections item 108).");
@@ -6206,12 +6206,12 @@ public class ImportAE5L600L extends GhidraScript {
             + "G=0xdbf4 irq vector 88 via stub 0021E4. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000E9B2L, "irq_v90_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF42C V=0x00F7 N=90 T=0x00E774 via stub 0x0021FC = vector "
             + "90. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000E9BEL, "irq_v92_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF42C V=0x00EF N=92 T=0x00E774 via stub 0x002214 = vector "
             + "92. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
@@ -6219,37 +6219,37 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] logs the interrupt as a program error. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x0000EA08L, "irq_v97_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF45E V=0x01FD N=97 T=0x00E774 via stub 0x002244 = vector "
             + "97. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000EA14L, "irq_v98_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF45E V=0x01FB N=98 T=0x00E774 via stub 0x00225C = vector "
             + "98. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000EA20L, "irq_v99_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF45E V=0x01F7 N=99 T=0x00E774 via stub 0x002274 = vector "
             + "99. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000EA2CL, "irq_v100_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF45E V=0x01EF N=100 T=0x00E774 via stub 0x00228C = vector "
             + "100. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000EA38L, "irq_v101_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF45E V=0x01DF N=101 T=0x00E774 via stub 0x0022A4 = vector "
             + "101. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000EA44L, "irq_v102_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF45E V=0x01BF N=102 T=0x00E774 via stub 0x0022BC = vector "
             + "102. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000EA50L, "irq_v103_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF45E V=0x017F N=103 T=0x00E774 via stub 0x0022D4 = vector "
             + "103. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
@@ -6261,42 +6261,42 @@ public class ImportAE5L600L extends GhidraScript {
             + "0xFFFFF62C), then bra 0x00E774 with r4 = N, which equals the vector slot in 9 of 9. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000EA82L, "irq_v109_ack_halt",
-            "[TRACED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
+            "[DECODED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF62C P+2=0xFFFFF62E V=0x01FD N=109 T=0x00E774 via stub "
             + "0x00231C = vector 109. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000EA94L, "irq_v110_ack_halt",
-            "[TRACED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
+            "[DECODED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF62C P+2=0xFFFFF62E V=0x01FB N=110 T=0x00E774 via stub "
             + "0x002334 = vector 110. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000EAA6L, "irq_v111_ack_halt",
-            "[TRACED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
+            "[DECODED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF62C P+2=0xFFFFF62E V=0x01F7 N=111 T=0x00E774 via stub "
             + "0x00234C = vector 111. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000EAB8L, "irq_v112_ack_halt",
-            "[TRACED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
+            "[DECODED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF62C P+2=0xFFFFF62E V=0x01EF N=112 T=0x00E774 via stub "
             + "0x002364 = vector 112. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000EACAL, "irq_v113_ack_halt",
-            "[TRACED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
+            "[DECODED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF62C P+2=0xFFFFF62E V=0x01DF N=113 T=0x00E774 via stub "
             + "0x00237C = vector 113. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000EADCL, "irq_v114_ack_halt",
-            "[TRACED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
+            "[DECODED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF62C P+2=0xFFFFF62E V=0x01BF N=114 T=0x00E774 via stub "
             + "0x002394 = vector 114. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000EAEEL, "irq_v115_ack_halt",
-            "[TRACED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
+            "[DECODED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF62C P+2=0xFFFFF62E V=0x017F N=115 T=0x00E774 via stub "
             + "0x0023AC = vector 115. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000EB18L, "irq_v116_ack_halt",
-            "[TRACED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
+            "[DECODED] Shape class 27: interrupt handler: write V to word [P] and word [P+2], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF62C P+2=0xFFFFF62E V=0x00FF N=116 T=0x00E774 via stub "
             + "0x0023C4 = vector 116. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
@@ -6304,7 +6304,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Class 57 (3, interrupt handlers v120 121 128): s16 read of P (discarded), u16[P] = K "
             + "in the jmp slot, tail-call G with r4 = P. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000EB36L, "irq_v121_ack_to_00DC58",
-            "[TRACED] Shape class 57: r3 = s16[P] (read, value not used by the member), u16[P] = K, "
+            "[DECODED] Shape class 57: r3 = s16[P] (read, value not used by the member), u16[P] = K, "
             + "tail-call G with r4 = P (and r2 = K, r3 = G). Member parameters: P=0xfffff480 K=0x7ffd G=0xdc58 "
             + "irq vector 121 via stub 0023F4. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
@@ -6312,17 +6312,17 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] The same for the rev counter output (item 285). (item 364) Trace: "
             + "output_duty_drivers_trace.txt (corrections item 364).");
         count += labelComment(0x0000EC9EL, "irq_v123_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF480 V=0x7FF7 N=123 T=0x00E774 via stub 0x002424 = vector "
             + "123. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000ECAAL, "irq_v124_ack_halt",
-            "[TRACED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
+            "[DECODED] Shape class 13: interrupt handler: read word [P], write word V to [P], goto 0x00E774 "
             + "with r4 = N Member parameters: P=0xFFFFF480 V=0x7FEF N=124 T=0x00E774 via stub 0x00243C = vector "
             + "124. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000ECB6L, "irq_v128_ack_to_00A70E",
-            "[TRACED] Shape class 57: r3 = s16[P] (read, value not used by the member), u16[P] = K, "
+            "[DECODED] Shape class 57: r3 = s16[P] (read, value not used by the member), u16[P] = K, "
             + "tail-call G with r4 = P (and r2 = K, r3 = G). Member parameters: P=0xfffff480 K=0x7fdf G=0xa70e "
             + "irq vector 128 via stub 002454. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
@@ -6334,12 +6334,12 @@ public class ImportAE5L600L extends GhidraScript {
             + "tail-call 0x00E774 with r4 = C = own vector number; entered with PR = 0x002BD4 so 0x00E774 "
             + "returns there. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000EE22L, "irq_v131_ack_halt",
-            "[TRACED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
+            "[DECODED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
             + "never uses the value, it is left in r3); Member parameters: P=0xfffff480 K=0x7eff C=0x83 "
             + "G=0xe774 irq vector 131 via stub 00249C. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000EE30L, "irq_v132_ack_halt",
-            "[TRACED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
+            "[DECODED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
             + "never uses the value, it is left in r3); Member parameters: P=0xfffff480 K=0x7dff C=0x84 "
             + "G=0xe774 irq vector 132 via stub 0024B4. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
@@ -6352,17 +6352,17 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] The same for the third output. (item 364) Trace: output_duty_drivers_trace.txt "
             + "(corrections item 364).");
         count += labelComment(0x0000F0F8L, "irq_v138_ack_halt",
-            "[TRACED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
+            "[DECODED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
             + "never uses the value, it is left in r3); Member parameters: P=0xfffff480 K=0x6fff C=0x8a "
             + "G=0xe774 irq vector 138 via stub 0024FC. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F106L, "irq_v139_ack_halt",
-            "[TRACED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
+            "[DECODED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
             + "never uses the value, it is left in r3); Member parameters: P=0xfffff480 K=0x5fff C=0x8b "
             + "G=0xe774 irq vector 139 via stub 002514. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F114L, "irq_v140_ack_halt",
-            "[TRACED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
+            "[DECODED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
             + "never uses the value, it is left in r3); Member parameters: P=0xfffff480 K=0x3fff C=0x8c "
             + "G=0xe774 irq vector 140 via stub 00252C. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
@@ -6371,31 +6371,31 @@ public class ImportAE5L600L extends GhidraScript {
             + "and N from a word literal. N equals the vector slot in 16 of 16. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000F130L, "irq_v145_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF522 V=0x000D N=145 T=0x00E774 via stub 0x00255C = vector 145. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F13EL, "irq_v146_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF522 V=0x000B N=146 T=0x00E774 via stub 0x002574 = vector 146. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F14CL, "irq_v147_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF522 V=0x0007 N=147 T=0x00E774 via stub 0x00258C = vector 147. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F15AL, "irq_v148_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF5A2 V=0x000E N=148 T=0x00E774 via stub 0x0025A4 = vector 148. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F168L, "irq_v149_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF5A2 V=0x000D N=149 T=0x00E774 via stub 0x0025BC = vector 149. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F176L, "irq_v150_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF5A2 V=0x000B N=150 T=0x00E774 via stub 0x0025D4 = vector 150. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F184L, "irq_v151_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF5A2 V=0x0007 N=151 T=0x00E774 via stub 0x0025EC = vector 151. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F192L, "irq_v152_ack_to_injector",
@@ -6405,12 +6405,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Class 58 (3, v153..155): s16 read of 0xFFFFF66A, u16 write K, tail-call 0x009A54 with "
             + "r4 = 1/2/3. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F1AEL, "irq_v154_ack_to_009A54",
-            "[TRACED] Shape class 58: r3 = s16[P] (unused), u16[P] = K & 0xFFFF with K = 0xFFFD / 0xFFFB / "
+            "[DECODED] Shape class 58: r3 = s16[P] (unused), u16[P] = K & 0xFFFF with K = 0xFFFD / 0xFFFB / "
             + "0xFFF7, tail-call G = 0x009A54 with Member parameters: P=0xfffff66a K=0xfffb G=0x9a54 V=2 irq "
             + "vector 154 via stub 002634. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F1BCL, "irq_v155_ack_to_009A54",
-            "[TRACED] Shape class 58: r3 = s16[P] (unused), u16[P] = K & 0xFFFF with K = 0xFFFD / 0xFFFB / "
+            "[DECODED] Shape class 58: r3 = s16[P] (unused), u16[P] = K & 0xFFFF with K = 0xFFFD / 0xFFFB / "
             + "0xFFF7, tail-call G = 0x009A54 with Member parameters: P=0xfffff66a K=0xfff7 G=0x9a54 V=3 irq "
             + "vector 155 via stub 00264C. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
@@ -6419,74 +6419,74 @@ public class ImportAE5L600L extends GhidraScript {
             + "bits stored) and N from a word literal. P = 0xFFFFF66A in all members, and N equals the vector "
             + "slot in 11 of 11. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F1D8L, "irq_v157_ack_halt",
-            "[TRACED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
+            "[DECODED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
             + "literal Member parameters: P=0xFFFFF66A V=0xFFDF N=157 T=0x00E774 via stub 0x00267C = vector "
             + "157. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F1E6L, "irq_v158_ack_halt",
-            "[TRACED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
+            "[DECODED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
             + "literal Member parameters: P=0xFFFFF66A V=0xFFBF N=158 T=0x00E774 via stub 0x002694 = vector "
             + "158. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F240L, "irq_v159_ack_halt",
-            "[TRACED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
+            "[DECODED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
             + "literal Member parameters: P=0xFFFFF66A V=0xFF7F N=159 T=0x00E774 via stub 0x0026AC = vector "
             + "159. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F24EL, "irq_v160_ack_halt",
-            "[TRACED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
+            "[DECODED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
             + "literal Member parameters: P=0xFFFFF66A V=0xFEFF N=160 T=0x00E774 via stub 0x0026C4 = vector "
             + "160. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F25CL, "irq_v161_ack_halt",
-            "[TRACED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
+            "[DECODED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
             + "literal Member parameters: P=0xFFFFF66A V=0xFDFF N=161 T=0x00E774 via stub 0x0026DC = vector "
             + "161. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F26AL, "irq_v162_ack_halt",
-            "[TRACED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
+            "[DECODED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
             + "literal Member parameters: P=0xFFFFF66A V=0xFBFF N=162 T=0x00E774 via stub 0x0026F4 = vector "
             + "162. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F278L, "irq_v163_ack_halt",
-            "[TRACED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
+            "[DECODED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
             + "literal Member parameters: P=0xFFFFF66A V=0xF7FF N=163 T=0x00E774 via stub 0x00270C = vector "
             + "163. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F286L, "irq_v164_ack_halt",
-            "[TRACED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
+            "[DECODED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
             + "literal Member parameters: P=0xFFFFF66A V=0xEFFF N=164 T=0x00E774 via stub 0x002724 = vector "
             + "164. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F294L, "irq_v165_ack_halt",
-            "[TRACED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
+            "[DECODED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
             + "literal Member parameters: P=0xFFFFF66A V=0xDFFF N=165 T=0x00E774 via stub 0x00273C = vector "
             + "165. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F2A2L, "irq_v166_ack_halt",
-            "[TRACED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
+            "[DECODED] Shape class 22: interrupt handler: as class 13, V from a long literal, N from a word "
             + "literal Member parameters: P=0xFFFFF66A V=0xBFFF N=166 T=0x00E774 via stub 0x002754 = vector "
             + "166. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F2B0L, "irq_v167_ack_halt",
-            "[TRACED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
+            "[DECODED] Shape class 32: r3 = s16[P] (a 16-bit READ of register-space address P; the member "
             + "never uses the value, it is left in r3); Member parameters: P=0xfffff66a K=0x7fff C=0xa7 "
             + "G=0xe774 irq vector 167 via stub 00276C. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F2BEL, "irq_v168_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF69E V=0x003E N=168 T=0x00E774 via stub 0x002784 = vector 168. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F2CCL, "irq_v169_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF69E V=0x003D N=169 T=0x00E774 via stub 0x00279C = vector 169. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F2DAL, "irq_v170_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF69E V=0x003B N=170 T=0x00E774 via stub 0x0027B4 = vector 170. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F2E8L, "irq_v171_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF69E V=0x0037 N=171 T=0x00E774 via stub 0x0027CC = vector 171. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F2F6L, "irq_v172_ack_halt",
@@ -6494,7 +6494,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "Member parameters: P=0xFFFFF69E V=0x002F N=172 T=0x00E774 via stub 0x0027E4 = vector 172. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F304L, "irq_v174_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF69E V=0x001F N=174 T=0x00E774 via stub 0x0027FC = vector 174. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F312L, "adc0_unexpected_halt",
@@ -6513,7 +6513,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Logs 0x4000 with 0xBA, stops. (item 399) Trace: program_errors_trace.txt (corrections "
             + "item 399).");
         count += labelComment(0x0000F4CEL, "irq_v187_ack_halt",
-            "[TRACED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
+            "[DECODED] Shape class 15: interrupt handler: as class 13, V from mov #imm, N from a word literal "
             + "Member parameters: P=0xFFFFF5CA V=0x0003 N=187 T=0x00E774 via stub 0x00285C = vector 187. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F4DCL, "irq_v188_logged",
@@ -6526,12 +6526,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] clears the flag, steps the converter list, copies the pulse counters. (item 440) "
             + "Trace: names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x0000F536L, "irq_v194_ack_to_0042F0",
-            "[TRACED] Shape class 59: u8[P] = u8[P] & 0x7F (bit 7 cleared), then tail-call G with r3 = P. "
+            "[DECODED] Shape class 59: u8[P] = u8[P] & 0x7F (bit 7 cleared), then tail-call G with r3 = P. "
             + "Interrupt handlers for vectors 190 194 196. Member parameters: P=0xfffff838 M=0x7f G=0x42f0 irq "
             + "vector 194 via stub 0028BC. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F542L, "irq_v196_ack_to_004302",
-            "[TRACED] Shape class 59: u8[P] = u8[P] & 0x7F (bit 7 cleared), then tail-call G with r3 = P. "
+            "[DECODED] Shape class 59: u8[P] = u8[P] & 0x7F (bit 7 cleared), then tail-call G with r3 = P. "
             + "Interrupt handlers for vectors 190 194 196. Member parameters: P=0xfffff858 M=0x7f G=0x4302 irq "
             + "vector 196 via stub 0028D4. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
@@ -6550,7 +6550,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "access. N equals the vector slot in 9 of 9. Trace: stub_shapes_a_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F570L, "irq_v203_halt",
-            "[TRACED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
+            "[DECODED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
             + "parameters: N=203 T=0x00E774 via stub 0x002A54 = vector 203. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F576L, "irq_byte_rmw_then_trap",
@@ -6558,70 +6558,70 @@ public class ImportAE5L600L extends GhidraScript {
             + "tail-call 0x00E774 with r4 = own vector number. Trace: stub_shapes_b_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0000F586L, "irq_v205_ack_halt",
-            "[TRACED] Shape class 33: u8[P] = (u8[P] & M) | K with M = 0x07 and K = 0xC0 or 0xB8, P in "
+            "[DECODED] Shape class 33: u8[P] = (u8[P] & M) | K with M = 0x07 and K = 0xC0 or 0xB8, P in "
             + "register space; then tail-call Member parameters: P=0xfffff00c M=0x07 K=0xb8 C=0xcd G=0xe774 irq "
             + "vector 205 via stub 00297C. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F596L, "irq_v206_halt",
-            "[TRACED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
+            "[DECODED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
             + "parameters: N=206 T=0x00E774 via stub 0x0029F4 = vector 206. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F59CL, "irq_v207_halt",
-            "[TRACED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
+            "[DECODED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
             + "parameters: N=207 T=0x00E774 via stub 0x002A6C = vector 207. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F5A2L, "irq_v208_ack_halt",
-            "[TRACED] Shape class 33: u8[P] = (u8[P] & M) | K with M = 0x07 and K = 0xC0 or 0xB8, P in "
+            "[DECODED] Shape class 33: u8[P] = (u8[P] & M) | K with M = 0x07 and K = 0xC0 or 0xB8, P in "
             + "register space; then tail-call Member parameters: P=0xfffff014 M=0x07 K=0xc0 C=0xd0 G=0xe774 irq "
             + "vector 208 via stub 00291C. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F5B2L, "irq_v209_ack_halt",
-            "[TRACED] Shape class 33: u8[P] = (u8[P] & M) | K with M = 0x07 and K = 0xC0 or 0xB8, P in "
+            "[DECODED] Shape class 33: u8[P] = (u8[P] & M) | K with M = 0x07 and K = 0xC0 or 0xB8, P in "
             + "register space; then tail-call Member parameters: P=0xfffff014 M=0x07 K=0xb8 C=0xd1 G=0xe774 irq "
             + "vector 209 via stub 002994. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F5C2L, "irq_v210_halt",
-            "[TRACED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
+            "[DECODED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
             + "parameters: N=210 T=0x00E774 via stub 0x002A0C = vector 210. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F5C8L, "irq_v211_halt",
-            "[TRACED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
+            "[DECODED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
             + "parameters: N=211 T=0x00E774 via stub 0x002A84 = vector 211. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F5CEL, "irq_v212_ack_halt",
-            "[TRACED] Shape class 33: u8[P] = (u8[P] & M) | K with M = 0x07 and K = 0xC0 or 0xB8, P in "
+            "[DECODED] Shape class 33: u8[P] = (u8[P] & M) | K with M = 0x07 and K = 0xC0 or 0xB8, P in "
             + "register space; then tail-call Member parameters: P=0xfffff01c M=0x07 K=0xc0 C=0xd4 G=0xe774 irq "
             + "vector 212 via stub 002934. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F5DEL, "irq_v213_ack_halt",
-            "[TRACED] Shape class 33: u8[P] = (u8[P] & M) | K with M = 0x07 and K = 0xC0 or 0xB8, P in "
+            "[DECODED] Shape class 33: u8[P] = (u8[P] & M) | K with M = 0x07 and K = 0xC0 or 0xB8, P in "
             + "register space; then tail-call Member parameters: P=0xfffff01c M=0x07 K=0xb8 C=0xd5 G=0xe774 irq "
             + "vector 213 via stub 0029AC. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F5EEL, "irq_v214_halt",
-            "[TRACED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
+            "[DECODED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
             + "parameters: N=214 T=0x00E774 via stub 0x002A24 = vector 214. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F5F4L, "irq_v215_halt",
-            "[TRACED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
+            "[DECODED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
             + "parameters: N=215 T=0x00E774 via stub 0x002A9C = vector 215. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F5FAL, "irq_v216_ack_to_008DD8",
-            "[TRACED] Shape class 86: u8[P] = (u8[P] & 0x07) | 0xC0; tail-call G with r4 = P. Interrupt "
+            "[DECODED] Shape class 86: u8[P] = (u8[P] & 0x07) | 0xC0; tail-call G with r4 = P. Interrupt "
             + "handlers for vectors 200 and 216. Member parameters: P=0xfffff024 M=0x07 G=0x8dd8 K=0xc0 irq "
             + "vector 216 via stub 00294C. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0000F608L, "irq_v217_ack_to_008D28",
-            "[TRACED] Shape class 87: u8[P] = (u8[P] & 0x07) | 0xB8; tail-call G with r4 = P. (Class 86 with "
+            "[DECODED] Shape class 87: u8[P] = (u8[P] & 0x07) | 0xB8; tail-call G with r4 = P. (Class 86 with "
             + "K = 0xB8 and the or before the Member parameters: P=0xfffff024 M=0x07 K=0xb8 G=0x8d28 irq vector "
             + "217 via stub 0029C4. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000F616L, "irq_v218_halt",
-            "[TRACED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
+            "[DECODED] Shape class 28: interrupt handler: goto 0x00E774 with r4 = N, nothing else Member "
             + "parameters: N=218 T=0x00E774 via stub 0x002A3C = vector 218. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F61CL, "jmp_to_008CBC",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x008CBC. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x008CBC. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F67CL, "irq_v220_logged",
             "[DECODED] logs the interrupt as a program error. (item 440) Trace: "
@@ -6632,7 +6632,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "221 via stub 002AFC. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000F694L, "jmp_to_006316_00F694",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x006316. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x006316. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F69AL, "can_interrupt_a",
             "[DECODED] Network controller A: answers its sent/received bits, then the common part. (item 398) "
@@ -6648,12 +6648,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] logs the interrupt as a program error. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x0000F766L, "irq_v229_ack_halt",
-            "[TRACED] Shape class 88: u16[P] = 0xFC81 with P = 0xFFFFD008 or 0xFFFFD808 (no read); tail-call "
+            "[DECODED] Shape class 88: u16[P] = 0xFC81 with P = 0xFFFFD008 or 0xFFFFD808 (no read); tail-call "
             + "G = 0x00E774 with r4 = C. Member parameters: K=0xfc81 P=0xffffd808 C=0xe5 G=0xe774 irq vector "
             + "229 via stub 002B14. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0000F772L, "jmp_to_006316_00F772",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x006316. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x006316. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F778L, "can_interrupt_b",
             "[DECODED] The same for controller B. (item 398) Trace: lost_passes_trace.txt (corrections item "
@@ -6662,7 +6662,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] class of the debug port's identification byte. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x0000F86CL, "empty_fn_00F86C",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000F870L, "message_put",
             "[DECODED] Puts a five-word message in a queue. 0 = done, 2 = full, the message is dropped. "
@@ -6731,7 +6731,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "This is a two-slot mailbox read alternately. Trace: ffb_cl_side_trace.txt (corrections item "
             + "114).");
         count += labelComment(0x0000FE58L, "empty_fn_00FE58",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0000FE5CL, "request_task7",
             "[DECODED] Requests the 1 ms task; counts a lost pass when it is still busy. (item 398) Trace: "
@@ -6845,7 +6845,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "argument set-up: A gets the caller's state and B gets exactly what A left in r0-r14, fr0-fr15 "
             + "and T. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0001096CL, "thunk_to_010950",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x010950. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000109B8L, "task_limit_check_1ms",
@@ -7010,7 +7010,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Start-up of the air conditioning cells. (item 392) Trace: "
             + "start_up_pieces_below_020000_trace.txt (corrections item 392).");
         count += labelComment(0x00011EEAL, "initpair_20AC",
-            "[TRACED] Shape class 34: r0 = F(r4 = V) with F = 0x0BE9B0 and V = 0 in every member; u32[A] = "
+            "[DECODED] Shape class 34: r0 = F(r4 = V) with F = 0x0BE9B0 and V = 0 in every member; u32[A] = "
             + "r0; return r0. By the 0x0BE9B0 Member parameters: F=0xbe9b0 V=0 A=0xffff20ac. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00011EFAL, "start_counter_check",
@@ -7064,7 +7064,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [5BEB] := state held for its time (both times are 0). (item 392) Trace: "
             + "start_up_pieces_below_020000_trace.txt (corrections item 392).");
         count += labelComment(0x000128BEL, "empty_fn_0128BE",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000128D8L, "front_o2_kept_bad_call",
             "[DECODED] Key-on check, calls the next one. (item 392) Trace: "
@@ -7110,11 +7110,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Start-up state of the tumble motor driver. (item 348) Trace: "
             + "intake_flap_codes_trace.txt (corrections item 348).");
         count += labelComment(0x000133CEL, "thunk_to_013422",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x013422. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000133D2L, "put_5C74",
-            "[TRACED] Shape class 18: byte [K] = r4 (via r6) Member parameters: K=0xFFFF5C74. Shape-matched "
+            "[DECODED] Shape class 18: byte [K] = r4 (via r6) Member parameters: K=0xFFFF5C74. Shape-matched "
             + "and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000133D8L, "tgv_motor_output",
             "[DECODED] [5C8A] := duty in counts of 24; [5C87] := 0 off, 1 open, 2 close. (item 222) Trace: "
@@ -7135,7 +7135,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] +1 on state 2, 0 on state 1. (item 348) Trace: intake_flap_codes_trace.txt "
             + "(corrections item 348).");
         count += labelComment(0x0001382CL, "ret0_01382C",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00013830L, "spare_output_set_zero",
             "[DECODED] Always asks for duty 0. (item 364) Trace: output_duty_drivers_trace.txt (corrections "
@@ -7192,10 +7192,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x0C0BD0 = 12800.0 in all three images the set branch is dead. Trace: boost_control_trace.txt "
             + "(corrections item 125).");
         count += labelComment(0x00014274L, "ret0_014274",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00014278L, "bits_r5_set_in_r4",
-            "[TRACED] 1 when any bit of r5 is set in r4. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] 1 when any bit of r5 is set in r4. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00014282L, "test_bit_bool_shifted",
             "[DECODED] (r4 & r5) >> 1. (item 440) Trace: names_for_traced_functions_trace.txt (corrections "
@@ -7537,7 +7537,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [5F07] := [5F05] = 1 and [5F06] = 1 and bit 0 of [61E4]. (item 392) Trace: "
             + "start_up_pieces_below_020000_trace.txt (corrections item 392).");
         count += labelComment(0x0001774AL, "chain3_017A46_017A7C",
-            "[TRACED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x017A46 "
+            "[DECODED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x017A46 "
             + "B=0x017A72 C=0x017A7C. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x00017758L, "can514_620_init",
@@ -7589,7 +7589,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "[5F4C] = 1 counter still for 63; both only with [5F00] = 1. (item 292) Trace: "
             + "cruise_unit_messages_trace.txt (corrections item 292).");
         count += labelComment(0x00017D32L, "call_017DEA_then_017DF4",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x017DEA B=0x017DF4. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x017DEA B=0x017DF4. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00017D3CL, "can515_520_init",
             "[DECODED] Start-up: clears [5F4A], [5F4C] and puts all outputs on 0. (item 292) Trace: "
@@ -7601,7 +7601,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Fixed values when lost: speeds, strength and all bits 0. (item 292) Trace: "
             + "cruise_unit_messages_trace.txt (corrections item 292).");
         count += labelComment(0x00017DDCL, "set4_5F50_0",
-            "[TRACED] Shape class 35: u8[A] = u8[A+D1] = u8[A+D2] = u8[A+D3] = V; r0 = V. V = 0 except "
+            "[DECODED] Shape class 35: u8[A] = u8[A+D1] = u8[A+D2] = u8[A+D3] = V; r0 = V. V = 0 except "
             + "0x026634 (V = 1). Member parameters: V=0 A=0xffff5f50 D1=+1 D2=+2 D3=+4. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00017DEAL, "rx515_strength_copy",
@@ -7912,7 +7912,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [61C0] := one of three fault bytes, unless [AE0F] = 1. (item 392) Trace: "
             + "start_up_pieces_below_020000_trace.txt (corrections item 392).");
         count += labelComment(0x0001BC34L, "thunk_to_01BBF0",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x01BBF0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0001BC4CL, "cruise_unit_fault_61C4",
@@ -7953,7 +7953,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 := 1 when any of 16 kept blocks fails its check; part of the key-on check. (item "
             + "337) Trace: sensor_pass_trace.txt (corrections item 337).");
         count += labelComment(0x0001CB1CL, "set_61E0_1",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF61E0 I=1 (byte 0x01). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF61E0 I=1 (byte 0x01). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0001CB68L, "equipment_bits_unpack",
             "[DECODED] Turns ROM bytes 0x0C3037..39 into ten flag bytes [61E7]..[61F0].  Nothing reads the "
@@ -7979,11 +7979,11 @@ public class ImportAE5L600L extends GhidraScript {
             + "K=0xFFFF61F4 M=0x20 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0001CF3AL, "test_61F4_m10",
-            "[TRACED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
+            "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFF61F4 M=0x10 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0001CF46L, "test_61F4_m08",
-            "[TRACED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
+            "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFF61F4 M=0x08 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0001CF52L, "test_61F4_m04",
@@ -7995,7 +7995,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "K=0xFFFF61F4 M=0x02 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0001CF6AL, "test_61F4_m01",
-            "[TRACED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
+            "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFF61F4 M=0x01 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0001CF80L, "manifold_pressure_average",
@@ -8094,7 +8094,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [2104] := 0 when the last key-off was completed. (item 338) Trace: "
             + "kept_positions_trace.txt (corrections item 338).");
         count += labelComment(0x0001DEB8L, "zero_rec_2104",
-            "[TRACED] Shape class 31: tail-call F = 0x0BDBCC with r4 = A (a RAM address) and fr4 = 0.0. By "
+            "[DECODED] Shape class 31: tail-call F = 0x0BDBCC with r4 = A (a RAM address) and fr4 = 0.0. By "
             + "the 0x0BDBCC contract Member parameters: A=0xffff2104 F=0xbdbcc. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0001DEC0L, "idle_trim_damaged_raw",
@@ -8150,7 +8150,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Default stub: guarded record 0xFFFF2138 = cal 0x0C3384 (105.616) through 0x0BDBCC "
             + "(tail jmp). Listing only. Trace: throttle_plate_trace.txt (corrections item 125).");
         count += labelComment(0x0001E786L, "zero_rec2_2140",
-            "[TRACED] Shape class 47: call F = 0x0BDBCC with r4 = A1, fr4 = 0.0; then tail-call F2 = "
+            "[DECODED] Shape class 47: call F = 0x0BDBCC with r4 = A1, fr4 = 0.0; then tail-call F2 = "
             + "0x0BDBCC with r4 = A2 = A1 + 8, fr4 = 0.0: Member parameters: A1=0xffff2140 F=0xbdbcc "
             + "A2=0xffff2148 F2=0xbdbcc. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt "
             + "(corrections item 108).");
@@ -8243,30 +8243,30 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] First values of [6300], [6304]. (item 338) Trace: kept_positions_trace.txt "
             + "(corrections item 338).");
         count += labelComment(0x0001F3B4L, "thunk_to_01F478",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x01F478. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0001F3B8L, "thunk_to_01F492",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x01F492. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0001F3BCL, "empty_fn_01F3BC",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0001F3C0L, "empty_fn_01F3C0",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0001F3C4L, "empty_fn_01F3C4",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0001F3C8L, "empty_fn_01F3C8",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0001F3CCL, "empty_fn_01F3CC",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0001F3D0L, "set_6310_1",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF6310 I=1 (byte 0x01). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF6310 I=1 (byte 0x01). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0001F3D8L, "throttle_sensor_lag_6308",
             "[DECODED] [6308] follows [44B4] by 0.25 per call. (item 429) Trace: "
@@ -8323,7 +8323,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Start values of the same cells. (item 340) Trace: sensor_filters_trace.txt "
             + "(corrections item 340).");
         count += labelComment(0x0001FA78L, "zero_rec_219C",
-            "[TRACED] Shape class 31: tail-call F = 0x0BDBCC with r4 = A (a RAM address) and fr4 = 0.0. By "
+            "[DECODED] Shape class 31: tail-call F = 0x0BDBCC with r4 = A (a RAM address) and fr4 = 0.0. By "
             + "the 0x0BDBCC contract Member parameters: A=0xffff219c F=0xbdbcc. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0001FA80L, "fuel_level_kept_damaged",
@@ -8349,7 +8349,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [639C] := rear O2 value on the first pass with [7C9D] on, 0 when off. (item 392) "
             + "Trace: start_up_pieces_below_020000_trace.txt (corrections item 392).");
         count += labelComment(0x0001FD16L, "copyf_43FC_63A0",
-            "[TRACED] Shape class 36: f32[B] = f32[A] (a 32-bit copy through fr8; fr8 is left holding the "
+            "[DECODED] Shape class 36: f32[B] = f32[A] (a 32-bit copy through fr8; fr8 is left holding the "
             + "value). Member parameters: A=0xffff43fc B=0xffff63a0. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0001FD20L, "rear_o2_at_state_stop",
@@ -8365,18 +8365,18 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Class 41 (5): r0 = (u8[A] == 1) ? V1 : V0 (0x01FD7C: 2 : 0; others 0 : 2). Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0001FD8CL, "ret0_01FD8C",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0001FDD4L, "lag_ffff4130_into_ffff63b0",
             "[DECODED] f32[0xFFFF63B0] = 0x0BEA40(A = f32[0xFFFF4130], B = f32[0xFFFF63B0], k = 0.5, eps = "
             + "10*2^-15): halfway lag toward 0xFFFF4130, snapped to A within eps, A if B non-finite. Emulated "
             + "REAL, 7 exact cases. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0001FDF2L, "copyf_4130_63B0",
-            "[TRACED] Shape class 36: f32[B] = f32[A] (a 32-bit copy through fr8; fr8 is left holding the "
+            "[DECODED] Shape class 36: f32[B] = f32[A] (a 32-bit copy through fr8; fr8 is left holding the "
             + "value). Member parameters: A=0xffff4130 B=0xffff63b0. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0001FE10L, "zero_rec_21A4",
-            "[TRACED] Shape class 31: tail-call F = 0x0BDBCC with r4 = A (a RAM address) and fr4 = 0.0. By "
+            "[DECODED] Shape class 31: tail-call F = 0x0BDBCC with r4 = A (a RAM address) and fr4 = 0.0. By "
             + "the 0x0BDBCC contract Member parameters: A=0xffff21a4 F=0xbdbcc. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0001FE18L, "kept_21A4_bad",
@@ -8387,7 +8387,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "B=0x0204F8 C=0x02053E. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0001FE42L, "thunk_to_0204BA",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0204BA. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0001FE46L, "airflow_cap_load_and_lift_latch",
@@ -8534,7 +8534,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 2 when byte [6552] is 1, else 1 when [6553] is 1, else 0. (item 406) Trace: "
             + "two_names_trace.txt (corrections item 406).");
         count += labelComment(0x00021DAEL, "ret0_021DAE",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00021DC8L, "kept_2200_block_damaged",
             "[DECODED] Kept-value check: 1 when a copy does not match. (item 307) Trace: "
@@ -8551,14 +8551,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Slow value [655C] of the air pump pressure, its highest [658C] and lowest [6590]. "
             + "(item 421) Trace: sensor_area_cells_trace.txt (corrections item 421).");
         count += labelComment(0x00021F34L, "chain5_021F70_022292",
-            "[TRACED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x021F70 "
+            "[DECODED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x021F70 "
             + "B=0x021F90 C=0x021FE0 D=0x022230 E=0x022292. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00021F4AL, "pressure_offset_load",
             "[DECODED] [6580] from the kept word [2218]. (item 307) Trace: small_leftovers_020000_trace.txt "
             + "(corrections item 307).");
         count += labelComment(0x00021F66L, "call_022210_then_0224DA",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x022210 B=0x0224DA. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x022210 B=0x0224DA. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00021F70L, "atm_group_start",
             "[DECODED] start-up of the pressure group. (item 440) Trace: names_for_traced_functions_trace.txt "
@@ -8609,19 +8609,19 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [65A2] changes after two equal passes (16 ms). (item 307) Trace: "
             + "small_leftovers_020000_trace.txt (corrections item 307).");
         count += labelComment(0x0002271CL, "thunk_to_022CB6_02271C",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x022CB6. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00022720L, "thunk_to_022CB6_022720",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x022CB6. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00022724L, "thunk_to_022CB6_022724",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x022CB6. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00022728L, "thunk_to_022CB6_022728",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x022CB6. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0002272CL, "chain3_022746_022B9E",
@@ -8707,7 +8707,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [65FC] = [6600]; 10 km/h with a speed or network fault, 0 with bit 7 of [61F4]. (item "
             + "282) Trace: start_and_sensor_leftovers_trace.txt (corrections item 282).");
         count += labelComment(0x000230F4L, "initpair_2220",
-            "[TRACED] Shape class 34: r0 = F(r4 = V) with F = 0x0BE9B0 and V = 0 in every member; u32[A] = "
+            "[DECODED] Shape class 34: r0 = F(r4 = V) with F = 0x0BE9B0 and V = 0 in every member; u32[A] = "
             + "r0; return r0. By the 0x0BE9B0 Member parameters: F=0xbe9b0 V=0 A=0xffff2220. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00023104L, "kept_2220_damaged",
@@ -8720,11 +8720,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [6620] := 1 after a remembered throttle fault, unlearned closed position or unfinished "
             + "key-off routine. (item 241) Trace: start_hold_6620_trace.txt (corrections item 241).");
         count += labelComment(0x00023270L, "thunk_to_0238EA_023270",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0238EA. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00023274L, "thunk_to_0238EA_023274",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0238EA. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00023278L, "call_0235F8_then_0238B2",
@@ -8740,7 +8740,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "once per 180 degrees of crank, never while byte [8EDC] != 0. Trace: rpm_679C_trace.txt "
             + "(corrections item 125).");
         count += labelComment(0x000232A2L, "thunk_to_023458",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x023458. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000232A6L, "copy_speed_4150_to_6624_and_lags",
@@ -8820,7 +8820,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] No inputs; stores 6 to 0xFFFF6810, 1 to 0xFFFF6812 and threshold set B (0x0C3488..) to "
             + "0xFFFF6814..6824. Caller 0x047C40. Trace: fn_042506_trace.txt (corrections item 107).");
         count += labelComment(0x000240C8L, "call_023EB8_then_024024",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x023EB8 B=0x024024. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x023EB8 B=0x024024. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00024150L, "coldest_temp_since_start",
             "[DECODED] [682C], [6830] := lowest of coolant and intake air since the start; at a warm restart "
@@ -8839,7 +8839,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Kept-value check: 1 when a copy does not match. (item 307) Trace: "
             + "small_leftovers_020000_trace.txt (corrections item 307).");
         count += labelComment(0x000243ACL, "call_0243B6_then_02487C",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0243B6 B=0x02487C. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0243B6 B=0x02487C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         return count;
         }
@@ -8858,11 +8858,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Kept [223C] += 1 below 2000 rpm with the crank position known. (item 307) Trace: "
             + "small_leftovers_020000_trace.txt (corrections item 307).");
         count += labelComment(0x00024CA0L, "initpair_223C_024CA0",
-            "[TRACED] Shape class 34: r0 = F(r4 = V) with F = 0x0BE9B0 and V = 0 in every member; u32[A] = "
+            "[DECODED] Shape class 34: r0 = F(r4 = V) with F = 0x0BE9B0 and V = 0 in every member; u32[A] = "
             + "r0; return r0. By the 0x0BE9B0 Member parameters: F=0xbe9b0 V=0 A=0xffff223c. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00024CB0L, "initpair_223C_024CB0",
-            "[TRACED] Shape class 34: r0 = F(r4 = V) with F = 0x0BE9B0 and V = 0 in every member; u32[A] = "
+            "[DECODED] Shape class 34: r0 = F(r4 = V) with F = 0x0BE9B0 and V = 0 in every member; u32[A] = "
             + "r0; return r0. By the 0x0BE9B0 Member parameters: F=0xbe9b0 V=0 A=0xffff223c. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00024CC0L, "kept_223C_damaged",
@@ -8884,7 +8884,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Every 16 ms: backup estimate of atmospheric pressure [2240] from the manifold sensor. "
             + "(item 245) Trace: air_pressure_trace.txt (corrections item 245).");
         count += labelComment(0x00024DE4L, "thunk_to_024ED8",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x024ED8. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00024DE8L, "atm_estimate_update",
@@ -8895,7 +8895,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [68B4] = 1 when the engine has stood for 625 passes or [2248] is 1; clears [2248]. "
             + "(item 429) Trace: undefined_numbers_sensors_trace.txt (corrections item 429).");
         count += labelComment(0x00024ED8L, "setpair_2248_1",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2248 I=1 stored word 0x01FE. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00024EE8L, "atm_estimate_wide_open",
@@ -8953,14 +8953,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Kept-value check: 1 when a copy does not match. (item 307) Trace: "
             + "small_leftovers_020000_trace.txt (corrections item 307).");
         count += labelComment(0x000258C6L, "call_025BA8_then_025978",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x025BA8 B=0x025978. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x025BA8 B=0x025978. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000258D0L, "thunk_to_0258DE",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0258DE. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000258D4L, "call_0259E0_then_025B28",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0259E0 B=0x025B28. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0259E0 B=0x025B28. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000258DEL, "outside_air_driving_gate",
             "[DECODED] [691C] counts standing time, down while driving; [691E] := 1 when it is 0 and 60 s "
@@ -8997,32 +8997,32 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Every 256 ms: [2330] := 1 if a wheel speed fell 10 km/h or more to under 20 km/h; := 0 "
             + "at 40 km/h. (item 250) Trace: hard_stop_recorder_trace.txt (corrections item 250).");
         count += labelComment(0x00026100L, "thunk_to_026104",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x026104. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00026104L, "equipment_bits_set",
             "[DECODED] [69A8] = bit 0 of [61E4], [69A9] = 0, [69AA] = 1 on this ROM (byte 0x0C3036 = 0x5A). "
             + "(item 282) Trace: start_and_sensor_leftovers_trace.txt (corrections item 282).");
         count += labelComment(0x000261A8L, "call_0261B2_then_02627E",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0261B2 B=0x02627E. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0261B2 B=0x02627E. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000263DCL, "chain5_026406_0264A0",
-            "[TRACED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x026406 "
+            "[DECODED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x026406 "
             + "B=0x0265AE C=0x026410 D=0x026470 E=0x0264A0. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000263F2L, "thunk_to_026512",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x026512. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000263F6L, "thunk_to_026584",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x026584. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000263FAL, "unused_block_start_values",
             "[DECODED] [69D1], [69D5], [69D6] := 1 at start. (item 304) Trace: unused_block_69ac_trace.txt "
             + "(corrections item 304).");
         count += labelComment(0x00026406L, "copyb_65F6_69D1",
-            "[TRACED] Shape class 40: u8[B] = u8[A]; r2 = s8[A] (sign-extended copy left in r2). Member "
+            "[DECODED] Shape class 40: u8[B] = u8[A]; r2 = s8[A] (sign-extended copy left in r2). Member "
             + "parameters: A=0xffff65f6 B=0xffff69d1. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00026410L, "unused_block_conditions",
@@ -9062,7 +9062,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [69E8] := 1 once air since start [63D4] is over table 0x0AAF70 (coolant). (item 234) "
             + "Trace: purge_permission_trace.txt (corrections item 234).");
         count += labelComment(0x00026754L, "initpair_2334",
-            "[TRACED] Shape class 34: r0 = F(r4 = V) with F = 0x0BE9B0 and V = 0 in every member; u32[A] = "
+            "[DECODED] Shape class 34: r0 = F(r4 = V) with F = 0x0BE9B0 and V = 0 in every member; u32[A] = "
             + "r0; return r0. By the 0x0BE9B0 Member parameters: F=0xbe9b0 V=0 A=0xffff2334. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00026764L, "starts_since_2334_over_0",
@@ -9072,7 +9072,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Kept [2334] + 1 per task-9 pass while byte [8E98] is 0. (item 234) Trace: "
             + "purge_permission_trace.txt (corrections item 234).");
         count += labelComment(0x000267D4L, "thunk_to_0272B8",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0272B8. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000267D8L, "purge_control_32ms",
@@ -9224,7 +9224,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [233C] := 1 (P060B) on either fault, readings saved once; [6A87] := 1 when both tests "
             + "passed. (item 251) Trace: adc_self_test_trace.txt (corrections item 251).");
         count += labelComment(0x000281C8L, "ret0_0281C8",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x000281CCL, "byte_96A0_is_1",
             "[DECODED] r0 = ([96A0] == 1). (item 431) Trace: code_names_trace.txt (corrections item 431).");
@@ -9232,7 +9232,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Returns 1, 2 or 0 from [96A8] / [96A9]. (item 315) Trace: "
             + "crank_and_valve_line_tests_trace.txt (corrections item 315).");
         count += labelComment(0x000281FCL, "ret0_0281FC",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00028200L, "jmp_to_029750_028200",
             "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x029750. "
@@ -9264,31 +9264,31 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 = 2 if byte [9707] != 0 else 0. [9707] is the manifold-pressure-sensor DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x000297E0L, "get2_dtcflag_front_o2_5_9708",
-            "[TRACED] r0 = 2 if byte [9708] != 0 else 0. [9708] is the front-O2 (5 records) DTC flag of "
+            "[DECODED] r0 = 2 if byte [9708] != 0 else 0. [9708] is the front-O2 (5 records) DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x000297F0L, "ret0_0297F0",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x000297F4L, "get2_dtcflag_front_o2_a_9709",
             "[DECODED] r0 = 2 if byte [9709] != 0 else 0. [9709] is the front-O2 (13 records, array A) DTC "
             + "flag of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029804L, "ret0_029804",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00029808L, "get2_dtcflag_front_o2_b_970A",
-            "[TRACED] r0 = 2 if byte [970A] != 0 else 0. [970A] is the front-O2 (13 records, array B) DTC "
+            "[DECODED] r0 = 2 if byte [970A] != 0 else 0. [970A] is the front-O2 (13 records, array B) DTC "
             + "flag of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029818L, "ret0_029818",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00029824L, "ret0_029824",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00029828L, "get2_dtcflag_rich_970B",
-            "[TRACED] r0 = 2 if byte [970B] != 0 else 0. [970B] is the system-too-rich DTC flag of 0x028210 "
+            "[DECODED] r0 = 2 if byte [970B] != 0 else 0. [970B] is the system-too-rich DTC flag of 0x028210 "
             + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029838L, "get2_dtcflag_lean_970C",
-            "[TRACED] r0 = 2 if byte [970C] != 0 else 0. [970C] is the system-too-lean DTC flag of 0x028210 "
+            "[DECODED] r0 = 2 if byte [970C] != 0 else 0. [970C] is the system-too-lean DTC flag of 0x028210 "
             + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029848L, "get2_dtcflag_idle_970D",
             "[DECODED] r0 = 2 if byte [970D] != 0 else 0. [970D] is the idle-control DTC flag of 0x028210 "
@@ -9300,49 +9300,49 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 = 2 if byte [970F] != 0 else 0. [970F] is the crankshaft-position-sensor DTC flag "
             + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029878L, "get2_dtcflag_passcode_39_40_9710",
-            "[TRACED] r0 = 2 if byte [9710] != 0 else 0. [9710] is the records 39 / 40 (code 0000) DTC flag "
+            "[DECODED] r0 = 2 if byte [9710] != 0 else 0. [9710] is the records 39 / 40 (code 0000) DTC flag "
             + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029888L, "get2_dtcflag_rear_o2_a_9711",
             "[DECODED] r0 = 2 if byte [9711] != 0 else 0. [9711] is the rear-O2 (array A) DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029898L, "ret0_029898",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0002989CL, "get2_dtcflag_rear_o2_b_9712",
-            "[TRACED] r0 = 2 if byte [9712] != 0 else 0. [9712] is the rear-O2 (array B) DTC flag of "
+            "[DECODED] r0 = 2 if byte [9712] != 0 else 0. [9712] is the rear-O2 (array B) DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x000298ACL, "ret0_0298AC",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x000298B0L, "ret0_0298B0",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000298B4L, "get2_dtcflag_sai_5_9713",
-            "[TRACED] r0 = 2 if byte [9713] != 0 else 0. [9713] is the secondary-air (5 records) DTC flag of "
+            "[DECODED] r0 = 2 if byte [9713] != 0 else 0. [9713] is the secondary-air (5 records) DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x000298C4L, "ret0_0298C4",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x000298C8L, "get2_dtcflag_maf_9714",
             "[DECODED] r0 = 2 if byte [9714] != 0 else 0. [9714] is the mass-airflow-sensor DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x000298D8L, "get2_dtcflag_tgv_circuit_9715",
-            "[TRACED] r0 = 2 if byte [9715] != 0 else 0. [9715] is the tumble-valve circuit DTC flag of "
+            "[DECODED] r0 = 2 if byte [9715] != 0 else 0. [9715] is the tumble-valve circuit DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x000298E8L, "get2_dtcflag_tgv_stuck_closed_9716",
-            "[TRACED] r0 = 2 if byte [9716] != 0 else 0. [9716] is the tumble-valve stuck-closed DTC flag of "
+            "[DECODED] r0 = 2 if byte [9716] != 0 else 0. [9716] is the tumble-valve stuck-closed DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x0002995CL, "get2_dtcflag_tgv_stuck_open_9717",
-            "[TRACED] r0 = 2 if byte [9717] != 0 else 0. [9717] is the tumble-valve stuck-open DTC flag of "
+            "[DECODED] r0 = 2 if byte [9717] != 0 else 0. [9717] is the tumble-valve stuck-open DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x0002996CL, "get2_dtcflag_tgv_pos_sensor_9719",
-            "[TRACED] r0 = 2 if byte [9719] != 0 else 0. [9719] is the tumble-valve position-sensor DTC flag "
+            "[DECODED] r0 = 2 if byte [9719] != 0 else 0. [9719] is the tumble-valve position-sensor DTC flag "
             + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x0002997CL, "get2_dtcflag_tgv_gated_9718",
             "[DECODED] r0 = 2 if byte [9718] != 0 else 0. [9718] is the derived tumble-valve DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x0002998CL, "get2_dtcflag_wastegate_971A",
-            "[TRACED] r0 = 2 if byte [971A] != 0 else 0. [971A] is the wastegate-solenoid DTC flag of "
+            "[DECODED] r0 = 2 if byte [971A] != 0 else 0. [971A] is the wastegate-solenoid DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x0002999CL, "get2_dtcflag_cam_avcs_971B",
             "[DECODED] r0 = 2 if byte [971B] != 0 else 0. [971B] is the camshaft-position / AVCS DTC flag of "
@@ -9354,55 +9354,55 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 = 2 if byte [971C] != 0 else 0. [971C] is the network (U-code) DTC flag of 0x028210 "
             + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x000299CCL, "get2_dtcflag_starter_971E",
-            "[TRACED] r0 = 2 if byte [971E] != 0 else 0. [971E] is the starter (P0617) DTC flag of 0x028210 "
+            "[DECODED] r0 = 2 if byte [971E] != 0 else 0. [971E] is the starter (P0617) DTC flag of 0x028210 "
             + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x000299DCL, "get2_dtcflag_cam_sensor_971F",
-            "[TRACED] r0 = 2 if byte [971F] != 0 else 0. [971F] is the camshaft-position-sensor DTC flag of "
+            "[DECODED] r0 = 2 if byte [971F] != 0 else 0. [971F] is the camshaft-position-sensor DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x000299ECL, "ret0_0299EC",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x000299F0L, "get2_dtcflag_sai_17_9720",
             "[DECODED] r0 = 2 if byte [9720] != 0 else 0. [9720] is the secondary-air (17 records) DTC flag "
             + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029A00L, "get2_dtcflag_sai_5b_9721",
-            "[TRACED] r0 = 2 if byte [9721] != 0 else 0. [9721] is the secondary-air (the 5 of [9713]) DTC "
+            "[DECODED] r0 = 2 if byte [9721] != 0 else 0. [9721] is the secondary-air (the 5 of [9713]) DTC "
             + "flag of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029A10L, "ret0_029A10",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00029A14L, "ret0_029A14",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00029A18L, "get2_dtcflag_neutral_sw_low_9722",
-            "[TRACED] r0 = 2 if byte [9722] != 0 else 0. [9722] is the neutral-switch-low (P0851) DTC flag "
+            "[DECODED] r0 = 2 if byte [9722] != 0 else 0. [9722] is the neutral-switch-low (P0851) DTC flag "
             + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029A28L, "ret0_029A28",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00029A2CL, "ret0_029A2C",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00029A30L, "get2_dtcflag_evap_pressure_9723",
-            "[TRACED] r0 = 2 if byte [9723] != 0 else 0. [9723] is the EVAP-pressure-sensor DTC flag of "
+            "[DECODED] r0 = 2 if byte [9723] != 0 else 0. [9723] is the EVAP-pressure-sensor DTC flag of "
             + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029A40L, "get2_dtcflag_evap_4_9724",
-            "[TRACED] r0 = 2 if byte [9724] != 0 else 0. [9724] is the EVAP (4 records) DTC flag of 0x028210 "
+            "[DECODED] r0 = 2 if byte [9724] != 0 else 0. [9724] is the EVAP (4 records) DTC flag of 0x028210 "
             + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
         count += labelComment(0x00029A50L, "ret0_029A50",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00029A54L, "ret0_029A54",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00029A58L, "ret0_029A58",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00029A5CL, "ret0_029A5C",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00029A60L, "ret0_029A60",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00029A64L, "ret0_029A64",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
@@ -9411,43 +9411,43 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 = 2 when byte [9737] is not 0, else 0. No writer of [9737] found; nothing ties it "
             + "to a fault code. (item 431) Trace: code_names_trace.txt (corrections item 431).");
         count += labelComment(0x00029AE0L, "get2_dtcflag_9735",
-            "[TRACED] 2 when byte [9735] is not 0, else 0 (fault flag byte). (item 455) Trace: "
+            "[DECODED] 2 when byte [9735] is not 0, else 0 (fault flag byte). (item 455) Trace: "
             + "small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x00029AF0L, "get2_dtcflag_9736",
-            "[TRACED] 2 when byte [9736] is not 0, else 0 (fault flag byte). (item 455) Trace: "
+            "[DECODED] 2 when byte [9736] is not 0, else 0 (fault flag byte). (item 455) Trace: "
             + "small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x00029B00L, "get2_dtcflag_973B",
-            "[TRACED] 2 when byte [973B] is not 0, else 0 (fault flag byte). (item 455) Trace: "
+            "[DECODED] 2 when byte [973B] is not 0, else 0 (fault flag byte). (item 455) Trace: "
             + "small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x00029B10L, "get2_dtcflag_973C",
-            "[TRACED] 2 when byte [973C] is not 0, else 0 (fault flag byte). (item 455) Trace: "
+            "[DECODED] 2 when byte [973C] is not 0, else 0 (fault flag byte). (item 455) Trace: "
             + "small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x00029B20L, "pedal_fault_action_code",
             "[DECODED] 2 when [973D] is set, else 0. (item 310) Trace: throttle_idle_leftovers_trace.txt "
             + "(corrections item 310).");
         count += labelComment(0x00029B30L, "get2_dtcflag_973E",
-            "[TRACED] 2 when byte [973E] is not 0, else 0 (fault flag byte). (item 455) Trace: "
+            "[DECODED] 2 when byte [973E] is not 0, else 0 (fault flag byte). (item 455) Trace: "
             + "small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x00029B40L, "throttle_cut_fault_get2",
             "[DECODED] Returns 2 when [9741] is not 0, else 0. (item 393) Trace: engine_lamp_state_trace.txt "
             + "(corrections item 393).");
         count += labelComment(0x00029B50L, "get2_dtcflag_972F",
-            "[TRACED] 2 when byte [972F] is not 0, else 0 (fault flag byte). (item 455) Trace: "
+            "[DECODED] 2 when byte [972F] is not 0, else 0 (fault flag byte). (item 455) Trace: "
             + "small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x00029B60L, "throttle_fault_level_get2",
             "[DECODED] Returns 2 when [9742] is not 0, else 0. (item 394) Trace: "
             + "idle_and_vapour_with_codes_trace.txt (corrections item 394).");
         count += labelComment(0x00029BA4L, "ret0_029BA4",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00029BA8L, "get_s8_979E",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF979E. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF979E. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00029BB4L, "p2101_kept_start",
             "[DECODED] Key-on: [2560] := 0 after a complete key-off; [6ABC] := [2560]. (item 297) Trace: "
             + "sensor_leftovers_trace.txt (corrections item 297).");
         count += labelComment(0x00029BD4L, "setpair_2560_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2560 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00029BE4L, "kept_2560_check_masked",
@@ -9542,35 +9542,35 @@ public class ImportAE5L600L extends GhidraScript {
             + "K=0xFFFFA17E M=0x01 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0002B238L, "test_A17F_m01",
-            "[TRACED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
+            "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFFA17F M=0x01 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0002B244L, "test_A180_m01",
-            "[TRACED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
+            "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFFA180 M=0x01 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0002B250L, "test_A181_m01",
-            "[TRACED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
+            "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFFA181 M=0x01 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0002B25CL, "test_A182_m01",
-            "[TRACED] 1 when bit 0 of byte [A182] is set. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] 1 when bit 0 of byte [A182] is set. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0002B268L, "test_A183_m01",
-            "[TRACED] 1 when bit 0 of byte [A183] is set. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] 1 when bit 0 of byte [A183] is set. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0002B274L, "test_A184_m01",
-            "[TRACED] 1 when bit 0 of byte [A184] is set. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] 1 when bit 0 of byte [A184] is set. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0002B280L, "test_A185_m01",
-            "[TRACED] 1 when bit 0 of byte [A185] is set. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] 1 when bit 0 of byte [A185] is set. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0002B28CL, "test_A176_m01",
             "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFFA176 M=0x01 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0002B298L, "test_A16C_m01",
-            "[TRACED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
+            "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFFA16C M=0x01 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0002B2D0L, "cold_start_condition_6BE4",
@@ -9608,29 +9608,29 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x02B7C0, 0x02B940, 0x02BB10, 0x02BC6E, 0x02BCD0, 0x02BD32. Trace: "
             + "timing_monitor_group_trace.txt (corrections item 144).");
         count += labelComment(0x0002BE10L, "is_A39E_eq1",
-            "[TRACED] 1 when byte [A39E] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
+            "[DECODED] 1 when byte [A39E] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
             + "455).");
         count += labelComment(0x0002BE1AL, "is_A39D_eq1",
-            "[TRACED] 1 when byte [A39D] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
+            "[DECODED] 1 when byte [A39D] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
             + "455).");
         count += labelComment(0x0002BE2CL, "test_A3AE_m10",
-            "[TRACED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
+            "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFFA3AE M=0x10 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0002BE38L, "ret0_02BE38",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0002BE40L, "is_2F44_eq1",
-            "[TRACED] 1 when byte [2F44] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
+            "[DECODED] 1 when byte [2F44] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
             + "455).");
         count += labelComment(0x0002BE4AL, "is_A5B4_eq1",
-            "[TRACED] 1 when byte [A5B4] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
+            "[DECODED] 1 when byte [A5B4] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
             + "455).");
         count += labelComment(0x0002BE54L, "is_2F46_eq1",
-            "[TRACED] 1 when byte [2F46] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
+            "[DECODED] 1 when byte [2F46] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
             + "455).");
         count += labelComment(0x0002BE5EL, "is_A5B5_eq1",
-            "[TRACED] 1 when byte [A5B5] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
+            "[DECODED] 1 when byte [A5B5] is 1. (item 455) Trace: small_functions_trace.txt (corrections item "
             + "455).");
         count += labelComment(0x0002BE78L, "second_chip_fault_start",
             "[DECODED] Loads the kept fault count [307C]. (item 307) Trace: small_leftovers_020000_trace.txt "
@@ -9645,7 +9645,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Kept-value check: 1 when a copy does not match. (item 307) Trace: "
             + "small_leftovers_020000_trace.txt (corrections item 307).");
         count += labelComment(0x0002BEF6L, "call_02BF00_then_02BF54",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x02BF00 B=0x02BF54. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x02BF00 B=0x02BF54. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0002BF00L, "p0606_count_enable",
             "[DECODED] [6C45] := 1 when the motor is on, 3 calls after the last restart command, outside "
@@ -9737,7 +9737,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "= V2 (= 0); return r0 (0x00FF). Member parameters: F=0xbe9a0 V=0 A=0xffff3150 V2=0 B=0xffff7231. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0002D790L, "setpair_3150_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF3150 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0002D7A0L, "kept_3150_damaged",
@@ -12262,10 +12262,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Body of event 24: works on cam 0 or 1 by the message value, unless [8EDC] is set. "
             + "(item 401) Trace: messages_trace.txt (corrections item 401).");
         count += labelComment(0x0004AF7CL, "jmp_to_05AB14",
-            "[TRACED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05AB14. "
+            "[DECODED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05AB14. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0004AF82L, "jmp_to_05AB2C",
-            "[TRACED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05AB2C. "
+            "[DECODED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05AB2C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0004AF88L, "event22_injectors_all",
             "[DECODED] Body of event 22: schedules all four injectors with the time in the message, unless "
@@ -12497,7 +12497,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x051400, 0x05149A, 0x051558, 0x0518FC, 0x0513BA, 0x0516B0, then tail bra 0x0517A0 with pr "
             + "popped. No RAM access of its own. Trace: idle_speed_trace.txt (corrections item 120).");
         count += labelComment(0x00050E08L, "thunk_to_051A50",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x051A50. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00050E0CL, "idle_target_state_table_floors",
@@ -12596,7 +12596,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Class 50 (4): u8[B] = u8[A]; r6 = s8[A]. Trace: stub_shapes_b_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000530B8L, "call_0530C2_then_0530E4",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0530C2 B=0x0530E4. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0530C2 B=0x0530E4. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000530C2L, "sum5_to_8A4C",
             "[DECODED] [8A4C] = [8A54] + [8A5C] + [8A68] + [8A8C] + [8AC4] (listing only). Trace: "
@@ -12615,7 +12615,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "B=0x05336A C=0x0533DE D=0x053498 E=0x053546. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005323EL, "copyb_65BF_8A80",
-            "[TRACED] Shape class 50: u8[B] = u8[A]; r6 = s8[A]. (Same effect as class 40 with r6 and r2 "
+            "[DECODED] Shape class 50: u8[B] = u8[A]; r6 = s8[A]. (Same effect as class 40 with r6 and r2 "
             + "exchanged.) Member parameters: A=0xffff65bf B=0xffff8a80. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00053248L, "steering_air_request",
@@ -12634,7 +12634,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [8A68] := max([8A60], [8A64]) + [8A6C]. (item 235) Trace: idle_load_air_trace.txt "
             + "(corrections item 235).");
         count += labelComment(0x000535A0L, "chain5_05390A_0536BC",
-            "[TRACED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x05390A "
+            "[DECODED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x05390A "
             + "B=0x0535CA C=0x053610 D=0x05363A E=0x0536BC. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000535B6L, "idle_block_8A9C_start",
@@ -12656,11 +12656,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [8A98] = 0 on a manual car. (item 427) Trace: "
             + "undefined_numbers_throttle_idle_trace.txt (corrections item 427).");
         count += labelComment(0x000539B0L, "chain3_053AF8_0539C8",
-            "[TRACED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x053AF8 "
+            "[DECODED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x053AF8 "
             + "B=0x053A76 C=0x0539C8. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x000539BEL, "copyb_8E46_8AE1",
-            "[TRACED] Shape class 50: u8[B] = u8[A]; r6 = s8[A]. (Same effect as class 40 with r6 and r2 "
+            "[DECODED] Shape class 50: u8[B] = u8[A]; r6 = s8[A]. (Same effect as class 40 with r6 and r2 "
             + "exchanged.) Member parameters: A=0xffff8e46 B=0xffff8ae1. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x000539C8L, "idle_air_electric_load",
@@ -12676,11 +12676,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] loads the three after-start values, word [8AF4] := 0xFFFF. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x00053C16L, "chain4_053D78_053C2C",
-            "[TRACED] Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x053D78 "
+            "[DECODED] Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x053D78 "
             + "B=0x053C44 C=0x053C7E D=0x053C2C. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00053C28L, "thunk_to_053CEA",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x053CEA. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00053C2CL, "after_start_air_max",
@@ -12803,7 +12803,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0555A0 B=0x055896. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00055572L, "chain5_0558AC_055856",
-            "[TRACED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x0558AC "
+            "[DECODED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x0558AC "
             + "B=0x055716 C=0x0556F0 D=0x0556A0 E=0x055856. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00055588L, "torque_cap_flags_start",
@@ -12841,7 +12841,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Class 66 (3): u8[B] = (u8[A] == 1). Trace: stub_shapes_b_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x000559F8L, "copyb_5F94_8C79",
-            "[TRACED] Shape class 40: u8[B] = u8[A]; r2 = s8[A] (sign-extended copy left in r2). Member "
+            "[DECODED] Shape class 40: u8[B] = u8[A]; r2 = s8[A] (sign-extended copy left in r2). Member "
             + "parameters: A=0xffff5f94 B=0xffff8c79. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00055A02L, "torque_cap_value_8C58",
@@ -12864,7 +12864,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [8C74] := target, [8C70] := its fall since the last pass. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x00055BD4L, "empty_fn_055BD4",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00055BD8L, "throttle_press_shut_target",
             "[DECODED] [8C7C] := position wanted in phase [8CA3]: from the plate down by 0.4 per pass to 0. "
@@ -12879,7 +12879,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Clears [8CA8] and output bit 0x0200 of 0xFFFFF75E. (item 310) Trace: "
             + "throttle_idle_leftovers_trace.txt (corrections item 310).");
         count += labelComment(0x00055F58L, "copyb_65A9_8CD0",
-            "[TRACED] Shape class 50: u8[B] = u8[A]; r6 = s8[A]. (Same effect as class 40 with r6 and r2 "
+            "[DECODED] Shape class 50: u8[B] = u8[A]; r6 = s8[A]. (Same effect as class 40 with r6 and r2 "
             + "exchanged.) Member parameters: A=0xffff65a9 B=0xffff8cd0. Shape-matched and emulated per member. "
             + "Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00055F62L, "count_passes_65A9",
@@ -13076,7 +13076,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF8D75 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00057FC8L, "empty_fn_057FC8",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00057FCCL, "rear_o2_heater_duty",
             "[DECODED] [8D7C] := duty 0..100 % every 256 ms, very likely the rear oxygen sensor heater "
@@ -13115,16 +13115,16 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0A I=1. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000584DCL, "is_AE0B_eq1",
-            "[TRACED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0B I=1. "
+            "[DECODED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0B I=1. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000584E6L, "is_AE0C_eq1",
-            "[TRACED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0C I=1. "
+            "[DECODED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0C I=1. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000584F0L, "is_AE0D_eq1",
-            "[TRACED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0D I=1. "
+            "[DECODED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0D I=1. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000584FAL, "is_AE0E_eq1",
-            "[TRACED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0E I=1. "
+            "[DECODED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0E I=1. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00058504L, "is_AE0F_eq1",
             "[DECODED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAE0F I=1. "
@@ -13139,13 +13139,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Returns [AD44]: 1 = check-engine lamp on. (item 393) Trace: "
             + "engine_lamp_state_trace.txt (corrections item 393).");
         count += labelComment(0x0005852AL, "get_s8_AD45",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFFAD45. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFFAD45. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00058530L, "is_AF34_eq1",
-            "[TRACED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAF34 I=1. "
+            "[DECODED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAF34 I=1. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005853AL, "is_AF33_eq1",
-            "[TRACED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAF33 I=1. "
+            "[DECODED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAF33 I=1. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00058594L, "cpu_self_test",
             "[DECODED] Saves registers, then runs the CPU and FPU self-test 0x0585B0. 0x55555555 = good. "
@@ -13154,35 +13154,35 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Whole-number, float and FPU status tests; any failure answers 0xAAAAAAAA. (item 306) "
             + "Trace: wake_timer_kept_values_trace.txt (corrections item 306).");
         count += labelComment(0x000587FCL, "empty_fn_0587FC",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00058800L, "knock_cal_copy",
             "[DECODED] Copies calibration into [8DA8..8DCF] and floats at [8DA0..8DDC]; knock range bytes "
             + "[8DB0..8DB7] = 0x0D298C..0x0D2993 = 1,1,1,1,2,2,2,2. (item 156) Trace: "
             + "knock_acquisition_trace.txt (corrections item 156).");
         count += labelComment(0x000588F0L, "call_058944_then_058992",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x058944 B=0x058992. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x058944 B=0x058992. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000588FAL, "thunk_to_058964_0588FA",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x058964. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000588FEL, "thunk_to_058964_0588FE",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x058964. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00058902L, "front_o2_lambda_from_current",
             "[DECODED] [8DE4] from table 0x0AF468 by [40E0]. (item 431) Trace: code_names_trace.txt "
             + "(corrections item 431).");
         count += labelComment(0x00058918L, "empty_fn_058918",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005891CL, "thunk_to_058992",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x058992. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00058920L, "call_05892A_then_058944",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x05892A B=0x058944. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x05892A B=0x058944. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005892AL, "input_edges_take",
             "[DECODED] [8DEC], [8DED] := edge flags of inputs 0 and 1 (read and clear). (item 319) Trace: "
@@ -13197,16 +13197,16 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [8DE8] := A/D word 0xFFFF402A in volts. (item 251) Trace: adc_self_test_trace.txt "
             + "(corrections item 251).");
         count += labelComment(0x00058A84L, "set_B018_1",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFB018 I=1 (byte 0x01). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFB018 I=1 (byte 0x01). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00058A8CL, "jmp_to_0983E4",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0983E4. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0983E4. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00058A9CL, "ret0_058A9C",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00058AA0L, "set_8E17_1",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E17 I=1 (byte 0x01). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E17 I=1 (byte 0x01). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00058AA8L, "fan_group_32ms",
             "[DECODED] runs the fan group. (item 440) Trace: names_for_traced_functions_trace.txt "
@@ -13236,7 +13236,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] the same as 0 or 1 for the start-up check. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x0005940AL, "set_8E30_1",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E30 I=1 (byte 0x01). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E30 I=1 (byte 0x01). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005941CL, "air_pump_kept_bad_check",
             "[DECODED] 1 when one of the kept values from [364C] to [365C] and after fails its check. (item "
@@ -13322,10 +13322,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [8E94] == 90: BRR 59 (10,417 baud), address 0xF2; else BRR 129 (4,808 baud), 0xF0. At "
             + "20 MHz. (item 218) Trace: scheduler_time_base_trace.txt (corrections item 218).");
         count += labelComment(0x0005AA24L, "jmp_to_05EC76",
-            "[TRACED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05EC76. "
+            "[DECODED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05EC76. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005AA2AL, "jmp_to_05ED02",
-            "[TRACED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05ED02. "
+            "[DECODED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05ED02. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005AA30L, "byte_8E94_store_locked",
             "[DECODED] [8E94] := r4 with interrupts held off. (item 440) Trace: "
@@ -13368,10 +13368,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 = 1 if 0x05B470 reports damage. (item 318) Trace: engine_off_time_trace.txt "
             + "(corrections item 318).");
         count += labelComment(0x0005AE92L, "jmp_to_05B510",
-            "[TRACED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05B510. "
+            "[DECODED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05B510. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005AE98L, "jmp_to_05B574",
-            "[TRACED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05B574. "
+            "[DECODED] Shape class 20: jmp T via r2 -- tail-jump thunk Member parameters: T=0x05B574. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005AE9EL, "wake_values_check",
             "[DECODED] r0 = 1 if 0x05B2E4 reports damage. (item 318) Trace: engine_off_time_trace.txt "
@@ -13608,7 +13608,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] SSM getter table 0x06423C entry 0x11: r0 = clamp(trunc(([7E90] + 64)/0.5 + 0.5), 0, "
             + "255). Trace: overrun_timing_trace.txt (corrections item 114).");
         count += labelComment(0x0005D396L, "f2u8_4128",
-            "[TRACED] Shape class 51: r0 = sat8(f32[X] - OFF) & 0xFF (scale 1.0): (x + 40) or (x + 50) "
+            "[DECODED] Shape class 51: r0 = sat8(f32[X] - OFF) & 0xFF (scale 1.0): (x + 40) or (x + 50) "
             + "rounded half-up and clamped to 0..255. Member parameters: X=0xffff4128 F=0xbe5a8 OFF=@05D5B4:-40 "
             + "(C2200000). Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections "
             + "item 108).");
@@ -13616,7 +13616,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x013: sends [63C4]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005D3CCL, "f2u16_63C4",
-            "[TRACED] Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, "
+            "[DECODED] Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, "
             + "x/0.005, x/0.01 by member. Member parameters: X=0xffff63c4 F=0xbe5d8 SC=@05D5BC:0.00999999978 "
             + "(3C23D70A). Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections "
             + "item 108).");
@@ -13625,24 +13625,24 @@ public class ImportAE5L600L extends GhidraScript {
             + "Logged Throttle %: the measured plate, not the target (item 139). Trace: "
             + "throttle_plate_trace.txt (corrections item 125).");
         count += labelComment(0x0005D3FCL, "ret0_05D3FC",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005D400L, "ssm_id_018",
             "[DECODED] Standard logger id 0x018: sends [43FC]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005D420L, "f2u16_43FC",
-            "[TRACED] Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, "
+            "[DECODED] Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, "
             + "x/0.005, x/0.01 by member. Member parameters: X=0xffff43fc F=0xbe5d8 SC=@05D5CC:0.00499999989 "
             + "(3BA3D70A). Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0005D436L, "ret0_05D436",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005D43AL, "ret0_05D43A",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005D43EL, "f2u8_4130",
-            "[TRACED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
+            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF4130 C=0.07999999821186066 (0x3DA3D70A @ 0x05D5D4). Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005D454L, "ssm_id_01D",
@@ -13656,7 +13656,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x021: sends [7D88]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005D4A6L, "f2u8_689C",
-            "[TRACED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
+            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF689C C=7.500634670257568 (0x40F00533 @ 0x05D590). Shape-matched and emulated "
             + "per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005D4BCL, "ssm_id_024",
@@ -13666,14 +13666,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x028: sends [8260] [828C]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005D4F8L, "f2u8_64D8",
-            "[TRACED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
+            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF64D8 C=0.39215683937072754 (0x3EC8C8C8 @ 0x05D604). Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005D50EL, "const_via_sat8_5D50E",
             "[DECODED] Class 38 (6): 0x0BE5A8 with fr4 = 0.0: constant 40 40 50 50 128 40 by member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005D522L, "f2u8_6388",
-            "[TRACED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
+            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF6388 C=0.019999999552965164 (0x3CA3D70A @ 0x05D5E4). Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005D538L, "const_zero_via_sat8",
@@ -13692,15 +13692,15 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x034: sends [4046]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005D668L, "ret0_05D668",
-            "[TRACED] Shape class 53: returns the CONSTANT 0: 0x0BE5A8(fr4 = 0.0, fr6 = 0.0, fr5 = 1.0) = "
+            "[DECODED] Shape class 53: returns the CONSTANT 0: 0x0BE5A8(fr4 = 0.0, fr6 = 0.0, fr5 = 1.0) = "
             + "trunc(0.5) = 0. Member parameters: F=0xbe5a8. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005D67AL, "ret0_05D67A",
-            "[TRACED] Shape class 53: returns the CONSTANT 0: 0x0BE5A8(fr4 = 0.0, fr6 = 0.0, fr5 = 1.0) = "
+            "[DECODED] Shape class 53: returns the CONSTANT 0: 0x0BE5A8(fr4 = 0.0, fr6 = 0.0, fr5 = 1.0) = "
             + "trunc(0.5) = 0. Member parameters: F=0xbe5a8. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005D68CL, "f2u8_8354",
-            "[TRACED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
+            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF8354 C=0.3913894295692444 (0x3EC86432 @ 0x05D850). Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005D6A2L, "f2u8_9164",
@@ -13730,7 +13730,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "parameters: K=0xFFFF6448 C=0.03199999779462814 (0x3D03126E @ 0x05D870). Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005D726L, "f2u8_40E0",
-            "[TRACED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
+            "[DECODED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
             + "= f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff40e0 F=0xbe5a8 OFF=@05D87C:-16 "
             + "(C1800000) SC=@05D880:0.125 (3E000000). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
@@ -13741,11 +13741,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x044: sends [40C8]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005D768L, "ret0_05D768",
-            "[TRACED] Shape class 53: returns the CONSTANT 0: 0x0BE5A8(fr4 = 0.0, fr6 = 0.0, fr5 = 1.0) = "
+            "[DECODED] Shape class 53: returns the CONSTANT 0: 0x0BE5A8(fr4 = 0.0, fr6 = 0.0, fr5 = 1.0) = "
             + "trunc(0.5) = 0. Member parameters: F=0xbe5a8. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005D77AL, "f2u8_653C",
-            "[TRACED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
+            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF653C C=0.0078125 (0x3C000000 @ 0x05D88C). Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005D790L, "return_0_via_f2u8",
@@ -13787,15 +13787,15 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x06A: sends [5DDC]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005DC32L, "ret0_05DC32",
-            "[TRACED] Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 "
+            "[DECODED] Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 "
             + "-- below the stack pointer, in a frame Member parameters: S1=-4 V=0 S2=4. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005DC3CL, "ret0_05DC3C",
-            "[TRACED] Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 "
+            "[DECODED] Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 "
             + "-- below the stack pointer, in a frame Member parameters: S1=-4 V=0 S2=4. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005DC46L, "ret0_05DC46",
-            "[TRACED] Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 "
+            "[DECODED] Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 "
             + "-- below the stack pointer, in a frame Member parameters: S1=-4 V=0 S2=4. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005DC50L, "ssm_id_06E",
@@ -13805,37 +13805,37 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x06F: sends [8F04]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005DC82L, "get_s8_36BA",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36BA. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36BA. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DC88L, "get_s8_36BC",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36BC. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36BC. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DC8EL, "get_s8_8F11",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F11. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F11. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DC94L, "read_u8_byte",
             "[DECODED] Class 19 (13 members): r0 = zero-extended byte[K], r2 = sign-extended byte, r6 = K. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DC9CL, "get_u8_8F1E",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F1E. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F1E. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DCA4L, "get_s8_837C",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837C. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DCAAL, "ret0_05DCAA",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005DCAEL, "read_FFFFAD52_rom_remapped",
             "[DECODED] Not a class member. k = ROM byte[0x065C2E + (r4 & 0xFFFF)], then r0 = 0x05850E(r4 = k) "
             + "= byte[0xFFFFAD52 + k]. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DCC8L, "get_s8_837D",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837D. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837D. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DCCEL, "ssm_id_0AE",
             "[DECODED] Standard logger id 0x0AE: sends [3B06]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005DCE8L, "get_s8_340E",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF340E. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF340E. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DCEEL, "get_s8_9FD1",
             "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9FD1. "
@@ -13852,7 +13852,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x0D1: sends [318C]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005DD2AL, "ret0_05DD2A",
-            "[TRACED] Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 "
+            "[DECODED] Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 "
             + "-- below the stack pointer, in a frame Member parameters: S1=-4 V=0 S2=4. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005DD34L, "ssm_id_0D5",
@@ -13880,10 +13880,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x0DC: always the same byte. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005DEBEL, "ret0_05DEBE",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005DEC2L, "ret0_05DEC2",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DEC6L, "ssm_id_0DF",
             "[DECODED] Standard logger id 0x0DF: always the same byte. (item 400) Trace: ssm_ids_trace.txt "
@@ -13895,43 +13895,43 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x0E1: sends [83AC]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005DFBAL, "get_s8_8F0E",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F0E. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F0E. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DFC0L, "get_s8_8F0F",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F0F. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F0F. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DFC6L, "get_s8_8F10",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F10. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F10. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DFCCL, "get_s8_8378",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8378. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8378. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DFD2L, "get_s8_8379",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8379. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8379. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DFD8L, "get_s8_837A",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837A. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837A. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DFDEL, "get_s8_36B8",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36B8. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36B8. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DFE4L, "ret0_05DFE4",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005DFE8L, "ret0_05DFE8",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005DFECL, "f2u8_3234",
             "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF3234 C=0.0625 (0x3D800000 @ 0x05E0CC). Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E002L, "f2u8_8D4C",
-            "[TRACED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
+            "[DECODED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
             + "= f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff8d4c F=0xbe5a8 OFF=@05E0D4:-100 "
             + "(C2C80000) SC=@05E0D8:0.78125 (3F480000). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005E01AL, "f2u8_6598",
-            "[TRACED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
+            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF6598 C=0.07999999821186066 (0x3DA3D70A @ 0x05E0E0). Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E030L, "ssm_id_100",
@@ -13954,11 +13954,11 @@ public class ImportAE5L600L extends GhidraScript {
         int apply() {
         int count = 0;
         count += labelComment(0x0005E160L, "ret0_05E160",
-            "[TRACED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
+            "[DECODED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
             + "C=7.500634670257568 (0x40F00533 @ 0x05E390). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E174L, "f2u8_4108",
-            "[TRACED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
+            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF4108 C=7.500634670257568 (0x40F00533 @ 0x05E390). Shape-matched and emulated "
             + "per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E18AL, "get_u8_rec_20CC",
@@ -13971,7 +13971,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x10C: always the same byte. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005E1CAL, "f2u8_5EC0",
-            "[TRACED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
+            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
             + "parameters: K=0xFFFF5EC0 C=0.7999999523162842 (0x3F4CCCCC @ 0x05E3AC). Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E1E0L, "ssm_id_10E",
@@ -13981,60 +13981,60 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x10F: sends [3140]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005E1F8L, "get_s8_250C",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF250C. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF250C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E1FEL, "get_s8_250E",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF250E. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF250E. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E204L, "get_s8_2510",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2510. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2510. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E20AL, "ret_const_05E20A",
-            "[TRACED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
+            "[DECODED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
             + "clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E3C0:-40 (C2200000). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005E21EL, "ret0_05E21E",
-            "[TRACED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
+            "[DECODED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
             + "C=0.39215683937072754 (0x3EC8C8C8 @ 0x05E3C4). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E232L, "ret0_05E232",
-            "[TRACED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
+            "[DECODED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
             + "C=0.39215683937072754 (0x3EC8C8C8 @ 0x05E3C4). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E246L, "ret0_05E246",
-            "[TRACED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
+            "[DECODED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
             + "C=0.03199999779462814 (0x3D03126E @ 0x05E3C8). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E25AL, "ret0_05E25A",
-            "[TRACED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
+            "[DECODED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
             + "C=0.03199999779462814 (0x3D03126E @ 0x05E3C8). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E26EL, "ret_const_05E26E",
-            "[TRACED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
+            "[DECODED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
             + "clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E3CC:-50 (C2480000). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005E282L, "ret_const_05E282",
-            "[TRACED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
+            "[DECODED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
             + "clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E3CC:-50 (C2480000). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005E296L, "ret0_05E296",
-            "[TRACED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
+            "[DECODED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
             + "C=0.39215683937072754 (0x3EC8C8C8 @ 0x05E3C4). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E2AAL, "ret0_05E2AA",
-            "[TRACED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
+            "[DECODED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
             + "C=0.39215683937072754 (0x3EC8C8C8 @ 0x05E3C4). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E2BEL, "ret0_05E2BE",
-            "[TRACED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
+            "[DECODED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
             + "C=0.03199999779462814 (0x3D03126E @ 0x05E3C8). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E2D2L, "ret0_05E2D2",
-            "[TRACED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
+            "[DECODED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
             + "C=0.03199999779462814 (0x3D03126E @ 0x05E3C8). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E2E6L, "ret0_05E2E6",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005E2EAL, "ssm_id_120",
             "[DECODED] Standard logger id 0x120: sends [8CA8] [64F3] [6310] [5DBA] [7235] [7234]. (item 400) "
@@ -14043,93 +14043,93 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x121: sends [65D0] [5FC5] [5FC2] [5FC3] [5FC4] [5FC8] [5FC1]. "
             + "(item 400) Trace: ssm_ids_trace.txt (corrections item 400).");
         count += labelComment(0x0005E47EL, "ret0_05E47E",
-            "[TRACED] Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 "
+            "[DECODED] Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 "
             + "-- below the stack pointer, in a frame Member parameters: S1=-4 V=0 S2=4. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005E488L, "get_u8_61CC",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CC. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CC. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E490L, "get_u8_61CD",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CD. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CD. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E498L, "get_u8_61CE",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CE. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CE. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E4A0L, "get_u8_61CF",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CF. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CF. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E4A8L, "get_s8_20D4",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D4. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D4. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E4AEL, "get_s8_20D6",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D6. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D6. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E4B4L, "get_s8_20D8",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D8. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D8. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E4BAL, "get_s8_20DA",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20DA. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20DA. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E4C0L, "get_s8_B018",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFFB018. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFFB018. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E4C6L, "get_s8_5DB6",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF5DB6. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF5DB6. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E4CCL, "ret0_05E4CC",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005E4D0L, "ret0_05E4D0",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E4D4L, "ssm_id_182",
             "[DECODED] Standard logger id 0x182: sends [68D8]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005E4F4L, "f2u16_68D8",
-            "[TRACED] Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, "
+            "[DECODED] Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, "
             + "x/0.005, x/0.01 by member. Member parameters: X=0xffff68d8 F=0xbe5d8 SC=@05E69C:0.00999999978 "
             + "(3C23D70A). Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0005E50AL, "get_u8_8F1F",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F1F. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F1F. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E512L, "get_u8_8F22",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F22. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F22. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E51AL, "get_s8_8F12",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F12. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F12. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E520L, "f2u8_5D70",
-            "[TRACED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
+            "[DECODED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
             + "= f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff5d70 F=0xbe5a8 "
             + "OFF=@05E6B4:-12.7999992 (C14CCCCC) SC=@05E6B8:0.099999994 (3DCCCCCC). Shape-matched and emulated "
             + "per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005E538L, "get_u8_8F21",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F21. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F21. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E540L, "get_u8_8F20",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F20. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F20. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E548L, "get_u8_8F23",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F23. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F23. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E550L, "get_s8_8F08",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F08. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F08. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E556L, "get_s8_8F09",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F09. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F09. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E55CL, "ssm_id_193",
             "[DECODED] Standard logger id 0x193: sends [7D4C]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005E57AL, "get_s8_8F13",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F13. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F13. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E580L, "ssm_id_196",
             "[DECODED] Standard logger id 0x196: sends [AD44] [65D4] [7E58] [7E60]. (item 400) Trace: "
             + "ssm_ids_trace.txt (corrections item 400).");
         count += labelComment(0x0005E5EEL, "get_s8_8E94",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8E94. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8E94. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E5F4L, "f2u8_828C",
             "[DECODED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
@@ -14140,16 +14140,16 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Standard logger id 0x19A: always the same byte. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005E622L, "get_u8_840D",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF840D. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF840D. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E62AL, "get_u8_61D0",
-            "[TRACED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61D0. "
+            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61D0. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E632L, "get_s8_20DC",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20DC. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20DC. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E638L, "ret0_05E638",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005E63CL, "ssm_id_200",
             "[DECODED] Standard logger id 0x200: sends [69B0]. (item 400) Trace: ssm_ids_trace.txt "
@@ -14164,30 +14164,30 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 106: r0 = u32[A]. Member parameters: A=0xffff69b0. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005E71EL, "ret0_05E71E",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005E722L, "ret0_05E722",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E726L, "ret_const_05E726",
-            "[TRACED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
+            "[DECODED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
             + "clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E8E0:-128 (C3000000). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005E73AL, "ret0_05E73A",
-            "[TRACED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
+            "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005E73EL, "ret_const_05E73E",
-            "[TRACED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
+            "[DECODED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
             + "clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E8E4:-40 (C2200000). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0005E752L, "get_s8_8F14",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F14. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F14. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E758L, "get_s8_8F15",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F15. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F15. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E75EL, "get_s8_8F16",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F16. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F16. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005E764L, "put_8F0B",
             "[DECODED] Shape class 18: byte [K] = r4 (via r6) Member parameters: K=0xFFFF8F0B. Shape-matched "
@@ -14458,7 +14458,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1 when bit 8 of [904A] is set. (item 440) Trace: names_for_traced_functions_trace.txt "
             + "(corrections item 440).");
         count += labelComment(0x0005F7E2L, "ret0_05F7E2",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005F810L, "starter_kept_check",
             "[DECODED] r0 = 1 if a kept starter pair is damaged. (item 317) Trace: "
@@ -14470,7 +14470,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Calls 0x05FFEE, 0x05FE7C, then 0x05F954. (item 317) Trace: "
             + "starter_key_on_leftovers_trace.txt (corrections item 317).");
         count += labelComment(0x0005F87AL, "thunk_to_05FE08",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x05FE08. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0005F87EL, "starter_kept_defaults",
@@ -14493,10 +14493,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [905D] := 1 after 63 passes of 32 ms of cranking without crank or cam pulse. (item "
             + "317) Trace: starter_key_on_leftovers_trace.txt (corrections item 317).");
         count += labelComment(0x0005FE74L, "empty_fn_05FE74",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005FE78L, "empty_fn_05FE78",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0005FE7CL, "starter_engine_runs",
             "[DECODED] [905B] := 1 at 650 rpm for 6 passes or 1000 rpm; 0 with the engine stopped. (item 264) "
@@ -14505,7 +14505,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [905C] := 1 after [9071] has been 1 for 63 passes of 8 ms. (item 317) Trace: "
             + "starter_key_on_leftovers_trace.txt (corrections item 317).");
         count += labelComment(0x00060026L, "empty_fn_060026",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00060044L, "starter_second_output",
             "[DECODED] [9070] on port F bit 12, beside the starter output. (item 264) Trace: "
@@ -14619,14 +14619,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1 when coolant < -40 or >= 120, else 0. (item 222) Trace: "
             + "tumble_valve_control_trace.txt (corrections item 222).");
         count += labelComment(0x00061486L, "sel_90BC_eq1",
-            "[TRACED] Shape class 41: r0 = V1 if u8[A] == K else V0, with K = 1. 0x01FD7C: (== 1) ? 2 : 0. "
+            "[DECODED] Shape class 41: r0 = V1 if u8[A] == K else V0, with K = 1. 0x01FD7C: (== 1) ? 2 : 0. "
             + "The other four: (== 1) ? 0 : 2. Member parameters: A=0xffff90bc K=1 V0=2 V1=0. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x00061496L, "is_90BB_eq1",
             "[DECODED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFF90BB I=1. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000614E4L, "ret0_0614E4",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000614E8L, "ret0_0614E8",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
@@ -14659,7 +14659,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF9128 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000616ECL, "empty_fn_0616EC",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000616F0L, "cam_enable_limits",
             "[DECODED] Limit flags [9134].. for the cam control: engine speed 200 / 300 and 8500 / 8600, "
@@ -14853,7 +14853,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "limits. Read from 0x0640F8 by the fan level routine 0x058AC2. (item 431) Trace: "
             + "code_names_trace.txt (corrections item 431).");
         count += labelComment(0x000662C4L, "set_61E0_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF61E0 I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF61E0 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000662D0L, "front_stuck_kept_start_jump",
             "[DECODED] Jump to 0x0665C0. (item 431) Trace: code_names_trace.txt (corrections item 431).");
@@ -14889,7 +14889,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Calls the front-sensor stuck counters outside test mode. (item 319) Trace: "
             + "last_leftovers_047000_trace.txt (corrections item 319).");
         count += labelComment(0x000665BCL, "thunk_to_066F94",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x066F94. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000665C0L, "front_stuck_kept_start",
@@ -14990,7 +14990,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Front-sensor test counters, then averages. (item 319) Trace: "
             + "last_leftovers_047000_trace.txt (corrections item 319).");
         count += labelComment(0x00067B32L, "jmp_to_06B1D8",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x06B1D8. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x06B1D8. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00067B38L, "front_o2_conditions_pack",
             "[DECODED] Collects warm / rpm / delay flags and calls 0x067D18. (item 286) Trace: "
@@ -15128,7 +15128,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1 when [2474] or [247C] is damaged. (item 313) Trace: kept_test_counters_trace.txt "
             + "(corrections item 313).");
         count += labelComment(0x0006B450L, "thunk_to_06B716",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x06B716. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0006B454L, "kept_2474_copy_bad",
@@ -15156,14 +15156,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Defaults of [2474] and [247C]. (item 313) Trace: kept_test_counters_trace.txt "
             + "(corrections item 313).");
         count += labelComment(0x0006B754L, "thunk_to_06BA6A_06B754",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x06BA6A. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0006B758L, "kept_2480_bad",
             "[DECODED] 1 when one of four kept heater values is damaged. (item 313) Trace: "
             + "kept_test_counters_trace.txt (corrections item 313).");
         count += labelComment(0x0006B7A4L, "thunk_to_06BA6A_06B7A4",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x06BA6A. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0006B7A8L, "kept_2480_copy_bad",
@@ -15349,7 +15349,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "calls = one bad event. (item 272) Trace: pedal_and_brake_checks_trace.txt (corrections item "
             + "272).");
         count += labelComment(0x0006D20CL, "chain5_06D222_06D4C0",
-            "[TRACED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x06D222 "
+            "[DECODED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x06D222 "
             + "B=0x06D27A C=0x06D2DE D=0x06D3A8 E=0x06D4C0. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0006D222L, "network_codes_allowed",
@@ -15459,7 +15459,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [24E4] = 1 when one of five cruise inputs stays on for 16,251 calls (130 s). (item "
             + "280) Trace: cruise_button_check_trace.txt (corrections item 280).");
         count += labelComment(0x0006E47CL, "call_06E486_then_06E50E",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x06E486 B=0x06E50E. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x06E486 B=0x06E50E. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0006E486L, "valve_line_p04ac",
             "[DECODED] P04AC: line low with status 2 or 3, 21 passes. (item 314) Trace: "
@@ -15654,7 +15654,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "parameters: K=0xFFFF2504 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0006FC14L, "call_06FC70_then_06FC56",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x06FC70 B=0x06FC56. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x06FC70 B=0x06FC56. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0006FC1EL, "self_test_4ms_list",
             "[DECODED] 4 ms list. (item 440) Trace: names_for_traced_functions_trace.txt (corrections item "
@@ -15712,70 +15712,70 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] check of [2504]. (item 440) Trace: names_for_traced_functions_trace.txt (corrections "
             + "item 440).");
         count += labelComment(0x0007042EL, "get_s8_2508",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2508. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2508. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00070434L, "get_s8_2E38",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E38. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E38. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007043AL, "get_s8_2560",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2560. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2560. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00070440L, "get_s8_2E3E",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E3E. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E3E. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00070446L, "get_s8_2E3C",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E3C. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E3C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007044CL, "get_s8_2F48",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2F48. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2F48. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00070452L, "get_s8_2EB8",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2EB8. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2EB8. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00070458L, "get_s8_2E2C",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E2C. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E2C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007045EL, "get_s8_9746",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9746. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9746. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00070464L, "get_s8_9747",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9747. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9747. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007046AL, "get_s8_9748",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9748. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9748. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00070470L, "get_s8_9749",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9749. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9749. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00070476L, "get_s8_974A",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF974A. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF974A. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007047CL, "get_s8_974B",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF974B. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF974B. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00070482L, "get_s8_9743",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9743. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9743. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00070488L, "get_s8_9744",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9744. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9744. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007048EL, "get_s8_9745",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9745. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9745. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00070494L, "get_s8_30BC",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF30BC. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF30BC. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007049AL, "get_s8_233C",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF233C. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF233C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000704A0L, "get_s8_2570",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2570. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2570. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000704A6L, "get_s8_307C",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF307C. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF307C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000704ACL, "get_s8_9733",
-            "[TRACED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9733. "
+            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9733. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007052CL, "throttle_follow_test_start",
             "[DECODED] Start: clears [9768] and writes the inverted copies. (item 301) Trace: "
@@ -15802,7 +15802,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 = 1 if any of the eight kept map bytes [250C]..[251A] is damaged. (item 321) Trace: "
             + "throttle_safety_report_trace.txt (corrections item 321).");
         count += labelComment(0x00070768L, "thunk_to_0707A8",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0707A8. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0007076CL, "fault_map_update",
@@ -15815,7 +15815,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] One bit per fault in [250C]..[251A]; the first two self-test faults get a number for "
             + "the memory chip. (item 321) Trace: throttle_safety_report_trace.txt (corrections item 321).");
         count += labelComment(0x000710C8L, "call_0710D2_then_071152",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0710D2 B=0x071152. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0710D2 B=0x071152. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000710D2L, "p0463_check",
             "[DECODED] Sender signal at or above 7.212 V for 9 calls reports P0463. (item 344) Trace: "
@@ -15836,7 +15836,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1 = a kept value of the P0461 test is damaged. (item 344) Trace: "
             + "fuel_level_codes_trace.txt (corrections item 344).");
         count += labelComment(0x000712C2L, "call_0714A4_then_07132C",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0714A4 B=0x07132C. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0714A4 B=0x07132C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000712CCL, "fuel_check_sums_task",
             "[DECODED] 1024 ms: air sum; distance in the service modes only. (item 344) Trace: "
@@ -15845,7 +15845,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1024 ms: test counters of P0461 for the scan tool. (item 344) Trace: "
             + "fuel_level_codes_trace.txt (corrections item 344).");
         count += labelComment(0x00071328L, "thunk_to_071672",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x071672. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0007132CL, "p0461_check",
@@ -15878,7 +15878,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [2540] := 0 after a finished key-off; working copy [979C]. (item 396) Trace: "
             + "key_on_checks_trace.txt (corrections item 396).");
         count += labelComment(0x000717A8L, "call_0717DA_then_0717EC",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0717DA B=0x0717EC. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0717DA B=0x0717EC. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         return count;
         }
@@ -15909,7 +15909,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Memory-lost defaults of the kept conditions [2544] [254C] [2554] and pass marks [255C] "
             + "[255E]. (item 328) Trace: lean_rich_codes_trace.txt (corrections item 328).");
         count += labelComment(0x00071A66L, "setpair_255C_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF255C I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00071A76L, "empty_fn_071A76",
@@ -15917,20 +15917,20 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00071A7AL, "rich_good_in_similar_clear",
             "[DECODED] Kept byte [255E] = 0. (item 431) Trace: code_names_trace.txt (corrections item 431).");
         count += labelComment(0x00071A8AL, "empty_fn_071A8A",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00071A8EL, "lean_rich_kept_conditions_clear",
             "[DECODED] Kept rpm 0, load 0, coolant -40. (item 328) Trace: lean_rich_codes_trace.txt "
             + "(corrections item 328).");
         count += labelComment(0x00071AAEL, "empty_fn_071AAE",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00071AB2L, "thunk_to_071AFA",
             "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x071AFA. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00071AB6L, "thunk_to_071CE0",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x071CE0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00071ABAL, "lean_rich_code_task",
@@ -16061,7 +16061,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1024 ms: drive counts and their ratio, normal mode only. (item 356) Trace: "
             + "catalyst_test_start_trace.txt (corrections item 356).");
         count += labelComment(0x000734E0L, "jmp_to_07494E",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x07494E. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x07494E. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000734E6L, "catalyst_test_normal",
             "[DECODED] Copies inputs, runs the steps, forms the number [2574] and hands over to the verdict. "
@@ -16149,27 +16149,27 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Checks 508 kept values and 312 state bytes [2AB4..2BEB] (each must be 1 or 2) of the "
             + "misfire monitor. (item 277) Trace: monitor_memory_check_trace.txt (corrections item 277).");
         count += labelComment(0x000757C6L, "setpair_2BEC_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2BEC I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000757D6L, "setpair_2BEE_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2BEE I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000757E6L, "setpair_2BF0_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2BF0 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000757F6L, "setpair_2BF2_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2BF2 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00075806L, "setpair_2BF4_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2BF4 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00075816L, "setpair_2BF6_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2BF6 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00075826L, "misfire200_snapshot_clear",
@@ -16188,7 +16188,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Four misfire monitor calls, 64 ms. (item 396) Trace: key_on_checks_trace.txt "
             + "(corrections item 396).");
         count += labelComment(0x000758BEL, "jmp_to_07ADD8",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x07ADD8. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x07ADD8. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000758C4L, "misfire_test_coil_step",
             "[DECODED] calls 0x07C1D0 with the crank step. (item 440) Trace: "
@@ -16524,7 +16524,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Sets bits 0..5 of every mark byte [2C00], [2C9C], so all are saved again. (item 294) "
             + "Trace: misfire_table_load_trace.txt (corrections item 294).");
         count += labelComment(0x0007C9E8L, "call_07C9F2_then_07CA4C",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x07C9F2 B=0x07CA4C. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x07C9F2 B=0x07CA4C. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007C9F2L, "p0617_report",
             "[DECODED] Record 172 from [A83C] / [A854] (fail) or [A83D] / [A855] (pass). (item 330) Trace: "
@@ -16539,11 +16539,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Wipes the eight bytes from 0xFFFFA229. (item 389) Trace: kept_test_results_trace.txt "
             + "(corrections item 389).");
         count += labelComment(0x0007CB16L, "thunk_to_07CDCE",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x07CDCE. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0007CB1AL, "chain3_07CB30_07CCD0",
-            "[TRACED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x07CB30 "
+            "[DECODED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x07CB30 "
             + "B=0x07CC30 C=0x07CCD0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0007CB28L, "set_A232_1",
@@ -16568,11 +16568,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] After clear codes: coil counters 0, latches 0xFF. (item 327) Trace: "
             + "knock_coil_codes_trace.txt (corrections item 327).");
         count += labelComment(0x0007CE6EL, "thunk_to_07D070",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x07D070. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0007CE72L, "chain3_07CE80_07CF94",
-            "[TRACED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x07CE80 "
+            "[DECODED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x07CE80 "
             + "B=0x07CEF4 C=0x07CF94. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0007CE80L, "coil_code_conditions",
@@ -16610,7 +16610,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] counts, then the ratio [A240], unless the code mode is on. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x0007D1CCL, "thunk_to_07D312",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x07D312. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0007D1D0L, "cold_start_group_iumpr",
@@ -16626,14 +16626,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] After \"clear codes\": three kept values to 0, 0, -40. (item 396) Trace: "
             + "key_on_checks_trace.txt (corrections item 396).");
         count += labelComment(0x0007D3E8L, "empty_fn_07D3E8",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007D3ECL, "setpair_2E20_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2E20 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007D3FCL, "empty_fn_07D3FC",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007D400L, "kept_2E08_test_counts_clear",
             "[DECODED] Wipes the counts at 0xFFFFA26C. (item 389) Trace: kept_test_results_trace.txt "
@@ -16648,11 +16648,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Kept values after memory loss: 0, 0, -40, not passed. (item 343) Trace: "
             + "cylinder_mixture_gate_trace.txt (corrections item 343).");
         count += labelComment(0x0007D506L, "thunk_to_07D554",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x07D554. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0007D50AL, "thunk_to_07D620",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x07D620. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0007D50EL, "p219a_snapshot_task",
@@ -16701,7 +16701,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [A295] := now within 375 rpm and 20 % load of the kept point, coolant on the same side "
             + "of 71 C. (item 343) Trace: cylinder_mixture_gate_trace.txt (corrections item 343).");
         count += labelComment(0x0007E268L, "empty_fn_07E268",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007E26CL, "torque_self_test_key_on",
             "[DECODED] Key-on: clears [2E24] when the last key-off was completed ([366C] = 1); copies it to "
@@ -16864,7 +16864,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] P0507: set at 3 steps (1 when byte [36F4] is 0xFF or 0xA5), cleared when good. (item "
             + "326) Trace: idle_speed_codes_trace.txt (corrections item 326).");
         count += labelComment(0x0007F584L, "call_07F58E_then_07F5EE",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x07F58E B=0x07F5EE. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x07F58E B=0x07F5EE. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007F58EL, "knock_line_high_code",
             "[DECODED] P0328: [4311] = 1 for 125 calls (8 ms each, 1 s) without a break. (item 327) Trace: "
@@ -16873,13 +16873,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] P0327: [4311] = 2 for 125 calls (1 s) without a break. (item 327) Trace: "
             + "knock_coil_codes_trace.txt (corrections item 327).");
         count += labelComment(0x0007F678L, "set_A36C_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA36C I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA36C I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007F680L, "p2109_start_up",
             "[DECODED] [2E2C] := 0 after a finished key-off. (item 396) Trace: key_on_checks_trace.txt "
             + "(corrections item 396).");
         count += labelComment(0x0007F69AL, "setpair_2E2C_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2E2C I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007F6AAL, "p2109_kept_bad",
@@ -16898,7 +16898,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [A36E] := closed-stop learning dropped its value ([212E] or [2130]), unless [2E2C] "
             + "already says so. (item 261) Trace: throttle_spring_test_trace.txt (corrections item 261).");
         count += labelComment(0x0007F8C8L, "set_A374_1",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA374 I=1 (byte 0x01). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA374 I=1 (byte 0x01). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007F8D0L, "monitor_flags_after_clear",
             "[DECODED] After clear codes: everything waits for a test again. (item 344) Trace: "
@@ -16909,11 +16909,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1 when one of [2E30]..[2E34] is damaged. (item 396) Trace: key_on_checks_trace.txt "
             + "(corrections item 396).");
         count += labelComment(0x0007F95AL, "thunk_to_07F962",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x07F962. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0007F95EL, "thunk_to_07FA08",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x07FA08. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0007F962L, "monitor_flags_update",
@@ -16924,13 +16924,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [A374] := 0 when no enabled code still waits for its test. (item 344) Trace: "
             + "fuel_level_codes_trace.txt (corrections item 344).");
         count += labelComment(0x0007FADCL, "set_A37E_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA37E I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA37E I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007FAE4L, "p2119_duty_start_up",
             "[DECODED] [2E38] := 0 after a finished key-off. (item 396) Trace: key_on_checks_trace.txt "
             + "(corrections item 396).");
         count += labelComment(0x0007FAFEL, "setpair_2E38_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2E38 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007FB0EL, "p2119_duty_kept_bad",
@@ -16946,20 +16946,20 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Motor duty 95 % or more for 2 s (5 s under 500 rpm) sets [2E38]. (item 344) Trace: "
             + "fuel_level_codes_trace.txt (corrections item 344).");
         count += labelComment(0x0007FC80L, "set_A38C_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA38C I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA38C I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007FC88L, "set_A38D_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA38D I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA38D I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007FC90L, "throttle_supply_key_on",
             "[DECODED] Clears [2E3C] at key-on after a completed key-off. (item 344) Trace: "
             + "fuel_level_codes_trace.txt (corrections item 344).");
         count += labelComment(0x0007FCAAL, "setpair_2E3C_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2E3C I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007FCBAL, "setpair_2E3E_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2E3E I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0007FCCAL, "throttle_supply_kept_bad",
@@ -16987,11 +16987,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] After \"clear codes\": trip counters 0, then 0x07FF40. (item 330) Trace: "
             + "switch_codes_trace.txt (corrections item 330).");
         count += labelComment(0x0007FF90L, "thunk_to_07FF98",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x07FF98. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0007FF94L, "thunk_to_07FFC6",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x07FFC6. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0007FF98L, "neutral_code_8ms",
@@ -17030,7 +17030,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [A3B4] := 0xFFFF. (item 440) Trace: names_for_traced_functions_trace.txt (corrections "
             + "item 440).");
         count += labelComment(0x00080538L, "chain4_08054A_08070E",
-            "[TRACED] Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x08054A "
+            "[DECODED] Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x08054A "
             + "B=0x0806AC C=0x0806BC D=0x08070E. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008054AL, "rear_o2_enable_A3AE",
@@ -17083,22 +17083,22 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Stores the copies. (item 361) Trace: heater_check_kept_trace.txt (corrections item "
             + "361).");
         count += labelComment(0x00080C50L, "thunk_to_08189E",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08189E. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00080C54L, "thunk_to_0818B0",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0818B0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00080C58L, "thunk_to_080E44",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x080E44. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00080C5CL, "p0140_counters_1024ms",
             "[DECODED] 1024 ms: done counters and ratio. (item 361) Trace: heater_check_kept_trace.txt "
             + "(corrections item 361).");
         count += labelComment(0x00080C78L, "thunk_to_080D9C",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x080D9C. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00080C7CL, "p0140_done_counters",
@@ -17175,14 +17175,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Boot check of [2E74]..[2E88]: 1 = damaged. (item 329) Trace: "
             + "rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00081B22L, "thunk_to_081B4A",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x081B4A. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00081B26L, "rear_response_ratio_task",
             "[DECODED] 1024 ms: counts and ratio of the response tests. (item 329) Trace: "
             + "rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00081B46L, "thunk_to_081D86",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x081D86. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00081B4AL, "rear_response_report",
@@ -17201,14 +17201,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Reports the pair with the lower ratio. (item 329) Trace: "
             + "rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00081F70L, "thunk_to_08211E_081F70",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08211E. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00081F74L, "p0141_kept_check",
             "[DECODED] Key-on check of the kept result, 1 = damaged. (item 361) Trace: "
             + "heater_check_kept_trace.txt (corrections item 361).");
         count += labelComment(0x00081FA4L, "thunk_to_08211E_081FA4",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08211E. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00081FA8L, "p0141_copy_check",
@@ -17234,14 +17234,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0008211EL, "p0141_defaults",
             "[DECODED] Default results. (item 361) Trace: heater_check_kept_trace.txt (corrections item 361).");
         count += labelComment(0x000821C0L, "thunk_to_08250C_0821C0",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08250C. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000821C4L, "rear_heater_line_kept_check",
             "[DECODED] Key-on check of the P0037 / P0038 results. (item 361) Trace: "
             + "heater_check_kept_trace.txt (corrections item 361).");
         count += labelComment(0x00082210L, "thunk_to_08250C_082210",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08250C. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00082214L, "rear_heater_line_copy_check",
@@ -17254,7 +17254,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Stores the copies. (item 361) Trace: heater_check_kept_trace.txt (corrections item "
             + "361).");
         count += labelComment(0x000822D0L, "chain3_0822DE_0823C4",
-            "[TRACED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x0822DE "
+            "[DECODED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x0822DE "
             + "B=0x08232E C=0x0823C4. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x000822DEL, "rear_heater_codes_allowed",
@@ -17279,11 +17279,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1 = a kept value is damaged. (item 347) Trace: driver_chip_codes_trace.txt "
             + "(corrections item 347).");
         count += labelComment(0x000825E0L, "thunk_to_0825E8",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0825E8. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000825E4L, "thunk_to_082702",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x082702. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000825E8L, "output_chip_silent_check",
@@ -17293,13 +17293,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Same in the service mode: result only to [2EB2] / [2EB4], used at key-off. (item 347) "
             + "Trace: driver_chip_codes_trace.txt (corrections item 347).");
         count += labelComment(0x000827FCL, "set_A44A_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA44A I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA44A I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00082804L, "bytes_A448_start",
             "[DECODED] [A448] [A44B] [A44C] := 0. (item 440) Trace: names_for_traced_functions_trace.txt "
             + "(corrections item 440).");
         count += labelComment(0x00082810L, "setpair_2EB8_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2EB8 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00082820L, "open_spring_kept_bad",
@@ -17318,7 +17318,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [2EB8] := 0; limits are 0, so this test always passes. (item 261) Trace: "
             + "throttle_spring_test_trace.txt (corrections item 261).");
         count += labelComment(0x00082A68L, "thunk_to_08396E",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08396E. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00082A6CL, "rear_fall_kept_check",
@@ -17406,7 +17406,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0008396EL, "rear_falling_kept_defaults",
             "[DECODED] [2EBC].. defaults. (item 396) Trace: key_on_checks_trace.txt (corrections item 396).");
         count += labelComment(0x000839C4L, "thunk_to_084326",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x084326. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000839C8L, "rear_rise_kept_check",
@@ -17434,7 +17434,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Zone, time and steadiness of the rise. (item 329) Trace: "
             + "rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00083AC6L, "chain5_083ADC_084028",
-            "[TRACED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x083ADC "
+            "[DECODED] Shape class 23: call A, B, C, D, then tail-branch to E Member parameters: A=0x083ADC "
             + "B=0x083EC0 C=0x083F48 D=0x083F8E E=0x084028. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00083ADCL, "rear_rise_allowed",
@@ -17470,7 +17470,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00084326L, "rear_rising_kept_defaults",
             "[DECODED] [2EC8].. defaults. (item 396) Trace: key_on_checks_trace.txt (corrections item 396).");
         count += labelComment(0x00084378L, "thunk_to_084978",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x084978. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0008437CL, "rear_stuck_rich_kept_check",
@@ -17509,14 +17509,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] P013E at the end of a cut of 156 passes (5 s): still over 0.5 V = fail. (item 329) "
             + "Trace: rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x0008496EL, "set2_A511_0",
-            "[TRACED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFA511 "
+            "[DECODED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFA511 "
             + "K+1=0xFFFFA512 I=0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x00084978L, "rear_stuck_rich_defaults",
             "[DECODED] Memory-lost defaults. (item 329) Trace: rear_sensor_response_trace.txt (corrections "
             + "item 329).");
         count += labelComment(0x000849F4L, "thunk_to_084D8C_0849F4",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x084D8C. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000849F8L, "rear_stuck_lean_kept_check",
@@ -17525,7 +17525,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00084A28L, "rear_stuck_lean_start",
             "[DECODED] Start values. (item 329) Trace: rear_sensor_response_trace.txt (corrections item 329).");
         count += labelComment(0x00084A3EL, "thunk_to_084D8C_084A3E",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x084D8C. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00084A42L, "rear_stuck_lean_copy_check",
@@ -17562,10 +17562,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1 when one of [2EEC]..[2EF2] is damaged. (item 396) Trace: key_on_checks_trace.txt "
             + "(corrections item 396).");
         count += labelComment(0x00084E6CL, "call_084E80_then_085068",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x084E80 B=0x085068. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x084E80 B=0x085068. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00084E76L, "call_084F86_then_085164",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x084F86 B=0x085164. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x084F86 B=0x085164. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00084E80L, "p1400_check",
             "[DECODED] Pressure valve line off: status 2 or 3 for 20 calls reports P1400. (item 347) Trace: "
@@ -17586,7 +17586,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] After clear codes: test state back to start. (item 357) Trace: "
             + "vapour_flow_test_trace.txt (corrections item 357).");
         count += labelComment(0x00085252L, "thunk_to_085D14",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x085D14. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00085256L, "p0441_kept_check",
@@ -17628,7 +17628,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Memory-lost defaults of the kept test values. (item 357) Trace: "
             + "vapour_flow_test_trace.txt (corrections item 357).");
         count += labelComment(0x00085D88L, "chain4_085D9A_085EE2",
-            "[TRACED] Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x085D9A "
+            "[DECODED] Shape class 17: call A, B, C, then tail-branch to D Member parameters: A=0x085D9A "
             + "B=0x085DE8 C=0x085E5C D=0x085EE2. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00085D9AL, "p0068_allowed",
@@ -17698,10 +17698,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00086500L, "mid_double_values_sum",
             "[TRACED] Inside 0x08641C. (item 431) Trace: code_names_trace.txt (corrections item 431).");
         count += labelComment(0x00087074L, "set_A59C_1",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA59C I=1 (byte 0x01). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA59C I=1 (byte 0x01). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008707CL, "set_A59C_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA59C I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA59C I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00087084L, "setpair_2F40_0",
             "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
@@ -17720,7 +17720,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1024 ms: picks which sensor of a pair is reported. (item 359) Trace: "
             + "inspection_drive_counts_trace.txt (corrections item 359).");
         count += labelComment(0x00087604L, "thunk_to_087B2E",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x087B2E. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00087608L, "drive_counts_kept_check",
@@ -17781,13 +17781,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 = 1 when checksum record r4 does not add up to 0x5AA5A55A. (item 299) Trace: "
             + "second_chip_answers_trace.txt (corrections item 299).");
         count += labelComment(0x00087EF0L, "set_A5DE_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA5DE I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA5DE I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00087EF8L, "throttle_spring_test_start",
             "[DECODED] start values of the return spring test. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x00087F0CL, "setpair_2F48_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF2F48 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00087F1CL, "return_spring_kept_bad",
@@ -17810,11 +17810,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Plate fell 2 units for 3 passes: [A5DF] := 1, kept [2F48] := 0; not by pass 424: "
             + "[2F48] := 1 (P1160). (item 261) Trace: throttle_spring_test_trace.txt (corrections item 261).");
         count += labelComment(0x00088160L, "thunk_to_0884A4_088160",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0884A4. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00088164L, "thunk_to_0884A4_088164",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0884A4. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x00088168L, "air_pump_counts_bad",
@@ -17830,7 +17830,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Originals to copies, same four values. (item 389) Trace: kept_test_results_trace.txt "
             + "(corrections item 389).");
         count += labelComment(0x00088270L, "call_08827A_then_088350",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x08827A B=0x088350. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x08827A B=0x088350. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008827AL, "sai_pressure_sensor_low_p2432",
             "[DECODED] Sets code index 112 (P2432) while 0x005736 = 2; off in the tune. (item 278) Trace: "
@@ -18031,24 +18031,24 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0008C374L, "kept_3060_defaults",
             "[DECODED] [3060].. defaults. (item 396) Trace: key_on_checks_trace.txt (corrections item 396).");
         count += labelComment(0x0008C3A8L, "setpair_307A_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF307A I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008C3B8L, "empty_fn_08C3B8",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008C3BCL, "setpair_3078_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF3078 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008C3CCL, "empty_fn_08C3CC",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008C3D0L, "kept_3060_clear",
             "[DECODED] [3060], [3068], [3070] after \"clear codes\". (item 396) Trace: key_on_checks_trace.txt "
             + "(corrections item 396).");
         count += labelComment(0x0008C3F0L, "empty_fn_08C3F0",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008C3F4L, "p2096_p2097_task",
             "[DECODED] 256 ms: copies [8E98], the trim centre [318C] and [7950], then the steps in order. "
@@ -18085,7 +18085,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Compares the present running state with that snapshot. (item 363) Trace: "
             + "rear_trim_codes_trace.txt (corrections item 363).");
         count += labelComment(0x0008CD40L, "set4_A83C_0",
-            "[TRACED] Shape class 35: u8[A] = u8[A+D1] = u8[A+D2] = u8[A+D3] = V; r0 = V. V = 0 except "
+            "[DECODED] Shape class 35: u8[A] = u8[A+D1] = u8[A+D2] = u8[A+D3] = V; r0 = V. V = 0 except "
             + "0x026634 (V = 1). Member parameters: V=0 A=0xffffa83c D1=+1 D2=+4 D3=+5. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0008CD4EL, "starter_relay_tests",
@@ -18098,22 +18098,22 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Not run on this ROM: 13 passes of cranking with [65D6] never on. (item 330) Trace: "
             + "switch_codes_trace.txt (corrections item 330).");
         count += labelComment(0x0008CEC2L, "set_A83C_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA83C I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA83C I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008CECAL, "set_A83D_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA83D I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA83D I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008CED2L, "set_A840_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA840 I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA840 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008CEDAL, "set_A841_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA841 I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA841 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008CF38L, "set_A84A_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA84A I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA84A I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008CF40L, "set_A849_FF",
-            "[TRACED] Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFFA849 I=-1 (byte 0xFF). "
+            "[DECODED] Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFFA849 I=-1 (byte 0xFF). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008CF48L, "clutch_interlock_8ms",
             "[DECODED] Calls 0x08CF84 with both equipment bits set (not on this ROM). (item 330) Trace: "
@@ -18128,20 +18128,20 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] P081A (record 177) after a crank of 13 passes, from [A848]; never on this ROM. (item "
             + "330) Trace: switch_codes_trace.txt (corrections item 330).");
         count += labelComment(0x0008D094L, "set2_A84C_0",
-            "[TRACED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFA84C "
+            "[DECODED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFA84C "
             + "K+1=0xFFFFA84D I=0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0008D09EL, "starter_signal_low_test",
             "[DECODED] P0616: a crank of 13 passes (0.83 s) ended at under 1 km/h, 8 V or more, start signal "
             + "[65CF] never on -> [A84C]. (item 330) Trace: switch_codes_trace.txt (corrections item 330).");
         count += labelComment(0x0008D186L, "set_A84C_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA84C I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA84C I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008D18EL, "set_A84D_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA84D I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA84D I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008D1D4L, "set2_A854_0",
-            "[TRACED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFA854 "
+            "[DECODED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFA854 "
             + "K+1=0xFFFFA855 I=0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0008D1DEL, "starter_signal_high_test",
@@ -18149,10 +18149,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "[69A9] = 0, record 170 (P0512) with [69A9] = 1. (item 330) Trace: switch_codes_trace.txt "
             + "(corrections item 330).");
         count += labelComment(0x0008D2D8L, "set_A854_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA854 I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA854 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008D2E0L, "set_A855_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA855 I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFA855 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008D324L, "p0111_counts_defaults",
             "[DECODED] Both counts 0 after lost memory. (item 390) Trace: drive_counts_p0111_p0128_trace.txt "
@@ -18164,7 +18164,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Start-up: timer 5.0 and the ratio. (item 390) Trace: "
             + "drive_counts_p0111_p0128_trace.txt (corrections item 390).");
         count += labelComment(0x0008D398L, "thunk_to_08D6F4",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08D6F4. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0008D39CL, "p0111_step",
@@ -18174,7 +18174,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Once a second, normal mode: counts, then the ratio. (item 390) Trace: "
             + "drive_counts_p0111_p0128_trace.txt (corrections item 390).");
         count += labelComment(0x0008D3D2L, "thunk_to_08D8B8",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08D8B8. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0008D3D6L, "p0111_stop_count",
@@ -18210,7 +18210,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Key-off: halves both when one has reached 65535. (item 390) Trace: "
             + "drive_counts_p0111_p0128_trace.txt (corrections item 390).");
         count += labelComment(0x0008D908L, "call_08D912_then_08D982",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x08D912 B=0x08D982. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x08D912 B=0x08D982. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008D912L, "intake_air_high_p0113",
             "[DECODED] P0113: 9 passes of 64 ms at 4.71 V or more. (item 396) Trace: key_on_checks_trace.txt "
@@ -18219,10 +18219,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] P0112: 9 passes of 64 ms under 0.39 V. (item 396) Trace: key_on_checks_trace.txt "
             + "(corrections item 396).");
         count += labelComment(0x0008DA1CL, "set_A882_FF_08DA1C",
-            "[TRACED] Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFFA882 I=-1 (byte 0xFF). "
+            "[DECODED] Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFFA882 I=-1 (byte 0xFF). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008DA24L, "set_A882_FF_08DA24",
-            "[TRACED] Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFFA882 I=-1 (byte 0xFF). "
+            "[DECODED] Shape class 24: byte [K] = 0xFF Member parameters: K=0xFFFFA882 I=-1 (byte 0xFF). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008DA2CL, "wg_duty_monitor_runner",
             "[DECODED] Called by 0x04907C at 04973C on every 16th pass (128 ticks; item 141). Sets "
@@ -18251,11 +18251,11 @@ public class ImportAE5L600L extends GhidraScript {
             + "[AE08]==1 and 0x0582D2(71)==1: tail 0x09ED90(57) when byte [7CE8]==1, else tail 0x09EDEC(57). "
             + "Trace: boost_control_trace.txt (corrections item 125).");
         count += labelComment(0x0008DC2CL, "thunk_to_08DC3E",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08DC3E. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0008DC30L, "chain3_08DC80_08DD1A",
-            "[TRACED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x08DC80 "
+            "[DECODED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x08DC80 "
             + "B=0x08DCE4 C=0x08DD1A. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0008DC3EL, "tumble_motor_codes_allowed",
@@ -18292,7 +18292,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Every 1024 ms: scan-tool statistics of the stuck-valve and P0068 records. (item 348) "
             + "Trace: intake_flap_codes_trace.txt (corrections item 348).");
         count += labelComment(0x0008DE90L, "thunk_to_08E1F6",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08E1F6. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0008DE94L, "tumble_position_codes_allowed",
@@ -18319,14 +18319,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Counts passes of [90A4] outside the window 0 +- 0.39. (item 348) Trace: "
             + "intake_flap_codes_trace.txt (corrections item 348).");
         count += labelComment(0x0008E1F6L, "call_08E202_twice_08E1F6",
-            "[TRACED] Shape class 54: call F(r4 = R1), then FALL THROUGH into F with r4 = R2: F is the "
+            "[DECODED] Shape class 54: call F(r4 = R1), then FALL THROUGH into F with r4 = R2: F is the "
             + "function that starts at the member's end Member parameters: R1=0x9827c F=0x8e202 R2=0x98288. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x0008E202L, "tumble_statistics_halve",
             "[DECODED] Both counters halved when one is full. (item 348) Trace: intake_flap_codes_trace.txt "
             + "(corrections item 348).");
         count += labelComment(0x0008E2A0L, "chain3_08E2AE_08E346",
-            "[TRACED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x08E2AE "
+            "[DECODED] Shape class 12: call A, call B, then tail-branch to C Member parameters: A=0x08E2AE "
             + "B=0x08E2DE C=0x08E346. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0008E2AEL, "tumble_sensor_codes_allowed",
@@ -18366,7 +18366,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] The same for P0128. (item 390) Trace: drive_counts_p0111_p0128_trace.txt (corrections "
             + "item 390).");
         count += labelComment(0x0008E588L, "thunk_to_08EF62",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08EF62. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0008E58CL, "p0128_start_temp",
@@ -18416,7 +18416,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [30B0] := 0 after a finished key-off. (item 396) Trace: key_on_checks_trace.txt "
             + "(corrections item 396).");
         count += labelComment(0x0008EFE2L, "setpair_30B0_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF30B0 I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008EFF2L, "p2135_kept_bad",
@@ -18468,7 +18468,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [30BC] := 0 after a finished key-off. (item 396) Trace: key_on_checks_trace.txt "
             + "(corrections item 396).");
         count += labelComment(0x0008F826L, "setpair_30BC_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF30BC I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008F836L, "p060b_kept_bad",
@@ -18485,7 +18485,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "B=0x08FA78 C=0x08FAA4 D=0x08FAEC E=0x08FB58. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0008FA50L, "thunk_to_08FB88",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x08FB88. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0008FA54L, "p0125_time_limit",
@@ -18516,7 +18516,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] P0117 after 9 checks in a row under 0.46 V. (item 358) Trace: "
             + "sensor_range_codes_trace.txt (corrections item 358).");
         count += labelComment(0x0008FD24L, "set2_ABD2_0",
-            "[TRACED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFABD2 "
+            "[DECODED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFABD2 "
             + "K+1=0xFFFFABD3 I=0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x0008FD2EL, "p0116_kept_defaults",
@@ -18547,11 +18547,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] start values from the two pulse counters. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
         count += labelComment(0x000900A6L, "thunk_to_0900B8",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0900B8. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000900AAL, "call_09021A_then_090334",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x09021A B=0x090334. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x09021A B=0x090334. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000900B4L, "cam_missing_running_task",
             "[DECODED] Crank task: cam signal missing while running. (item 346) Trace: "
@@ -18575,15 +18575,15 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Reports or clears P0340 (cam 0) and P0345 (cam 1). (item 346) Trace: "
             + "coolant_cam_supply_checks_trace.txt (corrections item 346).");
         count += labelComment(0x000903DCL, "set2_ABFC_0",
-            "[TRACED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFABFC "
+            "[DECODED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFABFC "
             + "K+1=0xFFFFABFD I=0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x000903E6L, "thunk_to_0903EE",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x0903EE. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000903EAL, "thunk_to_090408",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x090408. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000903EEL, "test_count_abfe_stop_clear",
@@ -18686,7 +18686,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Sixteen kept value words := 0, their eight blank bytes := 1. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
         count += labelComment(0x0009123CL, "call_091246_then_091292",
-            "[TRACED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x091246 B=0x091292. "
+            "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x091246 B=0x091292. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00091246L, "p0500_allowed",
             "[DECODED] Gate: tests allowed, 2 s after cranking, bit 7 of [61F4] clear. (item 353) Trace: "
@@ -18918,7 +18918,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1024 ms: counters, then the ratio. (item 366) Trace: tank_sensor_codes_trace.txt "
             + "(corrections item 366).");
         count += labelComment(0x000965BCL, "thunk_to_096690",
-            "[TRACED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
+            "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x096690. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x000965C0L, "leak_test_counts_step",
@@ -18934,7 +18934,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] After clear codes: results of P2610 to 0. (item 366) Trace: "
             + "tank_sensor_codes_trace.txt (corrections item 366).");
         count += labelComment(0x000967C8L, "set2_AD34_0",
-            "[TRACED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFAD34 "
+            "[DECODED] Shape class 29: byte [K] = I and byte [K+D] = I Member parameters: K=0xFFFFAD34 "
             + "K+12=0xFFFFAD40 I=0. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x000967D2L, "p2610_results_defaults",
@@ -18964,7 +18964,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] One copy of the timer values when a fault count reaches 2. (item 366) Trace: "
             + "tank_sensor_codes_trace.txt (corrections item 366).");
         count += labelComment(0x00097514L, "set_8E30_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E30 I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF8E30 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000982A4L, "cam_check_pointers_cam_1",
             "[TRACED] Ten RAM pointers (counts and flags) of one cam for 0x090156 and 0x090272. No pressure "
@@ -19012,10 +19012,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Reply [B040] = refused, with service r4 and reason r5. No monitor. (item 431) Trace: "
             + "code_names_trace.txt (corrections item 431).");
         count += labelComment(0x00098864L, "empty_fn_098864",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00098868L, "ret0_098868",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009886CL, "obd_mask_bit_test",
             "[DECODED] 0 when the bit of id r4 is set in mask byte r5. (item 375) Trace: "
@@ -19030,7 +19030,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [B048] := r4, [B049] := r5. (item 440) Trace: names_for_traced_functions_trace.txt "
             + "(corrections item 440).");
         count += labelComment(0x0009894AL, "put_B04A",
-            "[TRACED] Shape class 18: byte [K] = r4 (via r6) Member parameters: K=0xFFFFB04A. Shape-matched "
+            "[DECODED] Shape class 18: byte [K] = r4 (via r6) Member parameters: K=0xFFFFB04A. Shape-matched "
             + "and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00098950L, "bytes_B04D_store",
             "[DECODED] [B04D] := r4, [B04E] := r5. (item 440) Trace: names_for_traced_functions_trace.txt "
@@ -19187,7 +19187,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "immediate 1 at 0x09A712, which is also the not-found result. Trace: stub_tables_trace.txt "
             + "(corrections item 107).");
         count += labelComment(0x0009CA10L, "set_B450_0",
-            "[TRACED] Shape class 46: u8[A] = V (V = 0 in every member). Member parameters: A=0xffffb450 "
+            "[DECODED] Shape class 46: u8[A] = V (V = 0 in every member). Member parameters: A=0xffffb450 "
             + "V=0. Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item "
             + "108).");
         count += labelComment(0x0009CA18L, "diag_service_dispatch",
@@ -19198,19 +19198,19 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Sends table 2, row 1 with the longs at r4. No stored picture. (item 431) Trace: "
             + "code_names_trace.txt (corrections item 431).");
         count += labelComment(0x0009CACCL, "jmp_to_098940",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x098940. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x098940. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009CAD2L, "jmp_to_09894A",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x09894A. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x09894A. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009CAD8L, "jmp_to_098950",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x098950. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x098950. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009CADEL, "jmp_to_09895A",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x09895A. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x09895A. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009CAE4L, "jmp_to_098982",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x098982. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x098982. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009CAEAL, "service_record_dispatch",
             "[DECODED] r4 = service id, r5 = 16-bit value passed to the handler as r4, r6 low byte selects "
@@ -19263,7 +19263,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] From the CAN interrupt after each own frame. (item 387) Trace: "
             + "scan_tool_message_layer_trace.txt (corrections item 387).");
         count += labelComment(0x0009CFEAL, "empty_fn_09CFEA",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009CFEEL, "ring_append_if_bound",
             "[DECODED] r4 = id, r5 = source, r6 = count. If u8[0xFFFFB6DF] == id, calls 0x09CCF8(0, r5, r6). "
@@ -19360,7 +19360,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Flow message 30 00 00: go on, no block limit, no pause. (item 387) Trace: "
             + "scan_tool_message_layer_trace.txt (corrections item 387).");
         count += labelComment(0x0009D92CL, "ret0_09D92C",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009D930L, "scan_answer_done",
             "[DECODED] Ends an answer. (item 387) Trace: scan_tool_message_layer_trace.txt (corrections item "
@@ -19432,7 +19432,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] 1 when [36EC] is damaged. (item 397) Trace: code_memory_leftovers_trace.txt "
             + "(corrections item 397).");
         count += labelComment(0x0009DDF8L, "setpair_36EC_0",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF36EC I=0 stored word 0x00FF. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009DE08L, "engine_lamp_start",
@@ -19452,10 +19452,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Pattern [AD4B]: 0 off, 1 on, 2 fast blink (misfire), 3 flicker, 4 slow blink. (item "
             + "374) Trace: passed_test_report_trace.txt (corrections item 374).");
         count += labelComment(0x0009E034L, "empty_fn_09E034",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009E038L, "empty_fn_09E038",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009E03CL, "lamp_pattern_15_0",
             "[DECODED] [AD48] := 15, [AD4A] := 0. (item 440) Trace: names_for_traced_functions_trace.txt "
@@ -19494,7 +19494,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0A6122. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009E1D0L, "jmp_to_0A3BEC",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0A3BEC. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0A3BEC. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009E218L, "code_memory_check",
             "[DECODED] Every kept byte of the code memory against its complement, 1 = damaged. (item 368) "
@@ -19544,7 +19544,7 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x0A60DE, 0x0A6102 -> the gate bytes [AE08]..[AE0D]. Trace: boost_disable_inputs_trace.txt "
             + "(corrections item 141).");
         count += labelComment(0x0009EF10L, "ret1_09EF10",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=1. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=1. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0009EF14L, "dtc_disabled_codes_wipe",
             "[DECODED] Every 1.024 s: clears all bits of codes whose enable byte is not 1. (item 373) Trace: "
@@ -19874,14 +19874,14 @@ public class ImportAE5L600L extends GhidraScript {
             + "whose bit is set in the kept DTC array, else 1. Trace: avcs_monitors_trace.txt (corrections item "
             + "140).");
         count += labelComment(0x000A67CCL, "copyb_34DC_AFBF",
-            "[TRACED] Shape class 40: u8[B] = u8[A]; r2 = s8[A] (sign-extended copy left in r2). Member "
+            "[DECODED] Shape class 40: u8[B] = u8[A]; r2 = s8[A] (sign-extended copy left in r2). Member "
             + "parameters: A=0xffff34dc B=0xffffafbf. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
         count += labelComment(0x000A67D6L, "jmp_to_0A84A4",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0A84A4. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0A84A4. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000A67DCL, "jmp_to_0A8482",
-            "[TRACED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0A8482. "
+            "[DECODED] Shape class 11: jmp T via r3 -- tail-jump thunk Member parameters: T=0x0A8482. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000A67E2L, "scan_values_step",
             "[DECODED] Every 64 ms: builds the scan-tool values [AF71].. . (item 351) Trace: "
@@ -19917,7 +19917,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [AF70], [AF91]: bit 7 lamp, bits 0-6 number of stored codes (in test mode those of "
             + "this drive). (item 371) Trace: code_snapshot_values_trace.txt (corrections item 371).");
         count += labelComment(0x000A7108L, "setpair_3C9C_7",
-            "[TRACED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
+            "[DECODED] Shape class 9: word [K] = value:~value pair of the constant I (via 0x0BE9A0) Member "
             + "parameters: K=0xFFFF3C9C I=7 stored word 0x07F8. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000A7118L, "readiness_update",
@@ -19958,7 +19958,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Id 03: 1 open loop cold, 2 closed, 4 open by demand, 8 open by fault. (item 371) "
             + "Trace: code_snapshot_values_trace.txt (corrections item 371).");
         count += labelComment(0x000A85FCL, "set_AF72_0",
-            "[TRACED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFAF72 I=0 (byte 0x00). "
+            "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFFAF72 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000A8604L, "scan_load_percent",
             "[DECODED] [AF73]: calculated load. (item 351) Trace: code_snapshots_trace.txt (corrections item "
@@ -19987,7 +19987,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A8782L, "scan_intake_air",
             "[DECODED] [AF7C] from [4128]. (item 351) Trace: code_snapshots_trace.txt (corrections item 351).");
         count += labelComment(0x000A879AL, "f2u16_63B4_to_AF7E",
-            "[TRACED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
+            "[DECODED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
             + "= f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff63b4 F=0xbe5d8 "
             + "SC=@0A8890:0.00999999978 (3C23D70A) O=0xffffaf7e. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
@@ -20009,7 +20009,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Id 21: km driven with the lamp on. (item 371) Trace: code_snapshot_values_trace.txt "
             + "(corrections item 371).");
         count += labelComment(0x000A8A2AL, "f2u16_653C_to_AF88",
-            "[TRACED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
+            "[DECODED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
             + "= f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff653c F=0xbe5d8 "
             + "SC=@0A8B80:3.05175781e-05 (38000000) O=0xffffaf88. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
@@ -20030,7 +20030,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A8CACL, "scan_outside_pressure",
             "[DECODED] Id 33 in kPa. (item 371) Trace: code_snapshot_values_trace.txt (corrections item 371).");
         count += labelComment(0x000A8CC8L, "f2u16_653C_to_AF92",
-            "[TRACED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
+            "[DECODED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
             + "= f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff653c F=0xbe5d8 "
             + "SC=@0A8E24:3.05175781e-05 (38000000) O=0xffffaf92. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
@@ -20053,7 +20053,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] PID 41 byte D: groups not finished in this drive. (item 355) Trace: "
             + "inspection_readiness_trace.txt (corrections item 355).");
         count += labelComment(0x000A9224L, "f2u16_4130_to_AF98",
-            "[TRACED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
+            "[DECODED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
             + "= f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff4130 F=0xbe5d8 "
             + "SC=@0A93C8:0.000999999931 (3A83126E) O=0xffffaf98. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
@@ -20110,7 +20110,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [B004] := 0 while the test is not at step 20. (item 384) Trace: "
             + "remaining_scan_services_trace.txt (corrections item 384).");
         count += labelComment(0x000A9858L, "ret2_0A9858",
-            "[TRACED] Shape class 6: r0 = constant I Member parameters: I=2. Shape-matched and emulated per "
+            "[DECODED] Shape class 6: r0 = constant I Member parameters: I=2. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000A98A0L, "check_number_defaults",
             "[DECODED] All three kept values to 0, not ready. (item 381) Trace: "
@@ -20146,10 +20146,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Fixed text. (item 381) Trace: calibration_check_number_trace.txt (corrections item "
             + "381).");
         count += labelComment(0x000A9D78L, "thunk_to_0A98D8_0A9D78",
-            "[TRACED] Only passes on: goes to 0x0A98D8 (check_number_kept_bad) (item 455) Trace: "
+            "[DECODED] Only passes on: goes to 0x0A98D8 (check_number_kept_bad) (item 455) Trace: "
             + "small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x000A9F5CL, "thunk_to_0A9AC0_0A9F5C",
-            "[TRACED] Only passes on: goes to 0x0A9AC0 (scan_answer_tail) (item 455) Trace: "
+            "[DECODED] Only passes on: goes to 0x0A9AC0 (scan_answer_tail) (item 455) Trace: "
             + "small_functions_trace.txt (corrections item 455).");
         count += labelComment(0x000AAA64L, "engine_torque_a_cruise",
             "[TRACED] Record of Calculated Engine Torque A: Cruise side of [5D50]. (item 435) Trace: "
@@ -20620,7 +20620,7 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] r0 = sat32(floor((s64)r4*(s64)r5 / 65536)); MACH/MACL preserved. Trace: "
             + "helpers_wrap_trace.txt (corrections item 107).");
         count += labelComment(0x000BEA3CL, "empty_fn_0BEA3C",
-            "[TRACED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
+            "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000BEA40L, "float_lag_filter",
             "[DECODED] fr4 = A, fr5 = B, fr6 = k, fr7 = eps. r = A + (1-k)*(B-A). Returns A when B is Inf/NaN "
