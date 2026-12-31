@@ -688,7 +688,7 @@ the journal on another model. About 3 hours.
 | 309 | ✓ **A start in hard frost** — done 2026-12-30 (batch 45) | `0x0AD604`, `0x0AD880`, `[7452]`, `[895C]` | item 496: tune = stock from -20 to 20 °C; factory fuel is richest at 0 °C; closed loop not allowed at -17 °C and colder in the first 40 s |
 | 310 | ✓ **Into the rev limiter at full pedal** — done 2026-12-30 (batch 45) | `0x0CC500`..`518`, `[7D80]`, `[8558]` | item 497: the pedal map closes the plate to 32 % and drops boost first; then short full cuts, 4 to 5 a second; two real hits in the logs |
 | 311 | ✓ **An ageing front oxygen sensor** — done 2026-12-30 (batch 45) | `[653C]`, `[7904]`, `0x0357C8`, `[76D4]`, `[7878]` | item 498: the error goes 1:1 into closed-loop fuel because the rear trim is off in the tune; logs: 1 % from the wideband, no drift |
-| 312 | **Full pedal in 1st and 2nd gear** (batch 45) | `[6810]` = 1 and 2; `[8558]`, `[5CA8]`, `[5C98]`, `[7E90]`; logs | which boost, torque and timing limits act in the low gears, are they other than in 3rd, and what do the logs reach |
+| 312 | ✓ **Full pedal in 1st and 2nd gear** — done 2026-12-30 (batch 45) | `[6810]`, `[8558]`, `[5CA8]`, `0x0C0C0C`, `0x0F9788` | item 499: the same as 3rd in every number; the 1st-gear boost table is 0; logs: 2nd reaches 22.3 psi, 1st about 11 |
 | 313 | **Which learned knock cells the driving visits** (batch 45) | 35 cells at `0x3248 + 8 i`, `0x046A4A`, rpm and load of all logs | how much time falls in each cell, which cells full pedal uses, and which one knock step spreads to conditions it was not heard in |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

@@ -13041,3 +13041,16 @@ Trace: `disassembly/analysis/ageing_front_sensor_trace.txt`. Check: `scripts/tra
 * **Full pedal:** not touched, unless AFL above 40 g/s has learned the error.
 * **This car, 1226 steady windows, August to December:** wideband 0.4 to 1.5 % leaner than the command, the same in every drive. The front sensor has not moved.
 * **Useful habit:** compare wideband and command in steady closed loop once per log. It takes the place of the missing rear trim.
+
+---
+
+## 499. Full pedal in 1st and 2nd gear asks for exactly what 3rd gear asks; no low-gear limit is in use — **ANSWERS plan row 312; EXTENDS items 436, 465; 2026-12-30; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/low_gears_trace.txt`. Check: `scripts/trace/emu_low_gears.py` (3 checks, all PASS); logs: `scripts/trace/full_pedal_by_gear_in_logs.py`.
+
+* **Program:** torque request, boost target, duty limits, timing and mixture are the same in 1st, 2nd and 3rd gear, 20.19c and 20.19e. From 4th gear up the request is held at 350 (item 436).
+* **Low-gear tables that do nothing now:** "Target Boost Compensation (1st Gear)" and its speed limit are 0, "Timing Compensation Per Gear" 1st to 4th are 0, "Requested Torque Limit A" is 500 in gears 1 to 3.
+* **Logs, 20.19c:** 2nd gear is on target from about 4500 rpm (22.3 psi at most). 1st gear reaches about 11 psi by 5000 rpm, because the pull is over too soon.
+* **The P0108 limit of item 418** can be met in 2nd gear as well as in 3rd: the target is the same.
+* **If less torque is wanted in the low gears,** rows 1 to 3 of "Requested Torque Limit A" (and B) are the place that acts.
+* 20.19e has nearly no full-pedal rows in the logs, so its numbers are from the program only.
