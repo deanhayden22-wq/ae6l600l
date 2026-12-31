@@ -12990,3 +12990,16 @@ Tried in a copy in memory: the map in use, "Primary Open Loop Fueling (KCA Alter
 * **Into full pedal:** the end value is the same. A slow roll-in (1.5 s) is at most 0.38 AFR leaner for a moment around load 1.0.
 * **What this cannot say:** whether the engine knocks more or the exhaust gets hotter at 14.5 instead of 13.5 at load 0.85 to 1.05. That needs a drive with FBKC, FLKC and EGT in view. Stock does run closed loop there.
 * The failsafe map (`0x0CFEF0`, IAM under 0.5) was left as it is.
+
+---
+
+## 495. A throttle stab at part load ends up rich, not lean; much of its extra fuel comes in tip-in pulses that no logged column shows — **ANSWERS plan row 308; SECOND PROOF of items 121 and 129 (tip-in is live, inferred from the replay); 2026-12-30; SINGLE READER; 47 LOGGED STABS REPLAYED**
+
+Trace: `disassembly/analysis/throttle_stabs_trace.txt`. Check: `scripts/trace/emu_throttle_stabs.py` (4 checks, all PASS); logs: `scripts/trace/throttle_stabs_in_logs.py`.
+
+* **On the wideband:** a short lean reading first (15.2 in the middle, over 16 in 9 of 47), then rich (12.3 in the middle of the richest). AFC takes 3 to 5 % off for about a second.
+* **What covers a stab:** the load-change term `[73B4]`, +17 to +41 % for a moment, visible in FFB; and the tip-in pulses.
+* **Tip-in in the replay:** 28 of 47 stabs, usually 5 pulses with 2.75 ms together per cylinder. The normal pulse before the stab is 2.05 ms. Neither FFB nor IPW shows this fuel.
+* **Program against log:** commanded mixture 0.01 AFR apart in the middle.
+* **For tuning:** if stabs are to be less rich, look at the tip-in amount first ("Throttle Tip-in Enrichment B"), because FFB looks right without it. Nothing here says that they must be.
+* **Not established:** the number of tip-in pulses on the car. Log byte `0xFFFF7C5C` (pulses) and f32 `0xFFFF7C3C` (amount) with byte `0xFFFF6254`.
