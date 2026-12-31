@@ -76,3 +76,7 @@ What to log next, with ready channel groups: `car-log-list.md` (443).
 The running ECU refuses a flash request at 14.0 V or more, under 10 V, from 100 rpm, or while rolling (380). A cut-off flash leaves
 it reachable as long as the first 4 KB are intact (377). A wrong checksum switches the throttle motor off at key-on (299); all bins here pass.
 The flash itself wipes learned values and codes (379). Idle once warm before the first pull: until then the cams are parked (480, [after-a-flash.md](after-a-flash.md)).
+
+## Reading timing in a log
+
+Hot intake air takes 0.39 degrees per 10 F above 50 F and nothing else (481). At 100 F that is 2.3 degrees. Compare pulls at the same intake air temperature.

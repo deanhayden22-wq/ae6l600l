@@ -12757,3 +12757,14 @@ Trace: `disassembly/analysis/after_a_flash_trace.txt`. Check: `scripts/trace/emu
 * **Seen on the car:** of 20 cold starts only the first after 20.19c and the first after 20.19e read 3 to 4 degrees of cam while cold; both fall to 0 as rpm first goes under 1100. So `avcs` above 0 at a cold idle means the learned values were wiped (inferred, two cases).
 * **Fuel trim above 40 g/s**, the cell full pedal uses: still 0 after 107 minutes and 54 km on 20.19e. Compare full-pedal fuel between drives only with that cell in view.
 * **IAM** is 1.0 and the fine knock table 0 from the first start in the tune.
+
+---
+
+## 481. Hot intake air takes timing only: 0.39 degrees per 10 °F above 50 °F, seen in the logs; cold air takes wastegate duty — **ANSWERS plan row 294; ADDS to items 126 and 128; 2026-12-30; SINGLE READER; EMULATION, PROVEN IN THE LOGS**
+
+Trace: `disassembly/analysis/hot_intake_air_trace.txt`. Check: `scripts/trace/emu_hot_intake_air.py` (5 checks, all PASS); logs: `scripts/trace/intake_air_in_logs.py`.
+
+* **Hot:** 0.39 degrees less timing per 10 °F above about 50 °F ("Timing Compensation A (IAT)"), nothing up to load 0.4 and all of it from load 0.6. The logs of 20.19c and 20.19e give 0.40 and 0.38 at the same rpm and load. Fuel, boost target, duty, throttle, cams and idle do not change.
+* **In real pulls:** intake air at the start is 82 °F in the middle (1.6 degrees off), 102 °F at 90 % (2.4 off), 153 °F at most (4.3 off).
+* **For log reviews:** compare timing between pulls only at the same intake air temperature, or add 0.39 degrees per 10 °F. A pull soon after a stand is 2 to 4 degrees short without any knock.
+* **Cold:** wastegate duty is reduced under 50 °F (80 to 75 % at 41 °F and 3000 rpm), the target only under 32 °F.

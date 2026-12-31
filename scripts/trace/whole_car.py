@@ -15,7 +15,7 @@ class Car:
     """Coolant at start [6354] stays 0 unless given: no after-start extras, as on a car running for more than a minute.  force={0x6354: 90.} is a warm start (item 476)."""
     def __init__(s, name='20.19e', state='cruise', rom=None, force=None, fine=True, gear=4, raw=None):
         s.rom = rom or M.ROMS[name]; g = lambda a: struct.unpack('>f', s.rom[a:a + 4])[0]
-        s.o, s.k = g(0xD8ADC), g(0xD8AD8); st = STATE[state] if isinstance(state, str) else state
+        s.o, s.k = g(0xD8ADC), g(0xD8AD8); st = {k: float(v) for k, v in (STATE[state] if isinstance(state, str) else state).items()}      # floats: an int would be stored as raw bits
         s.good = {**HEALTHY, **s.inputs(st), **(raw or {})}; s.bad = {}; s.rpm = st['rpm']
         s.e = Q.Fast(s.rom, force={**P.NORMAL, **s.cells(st), 0x6810: gear, 0x5FC0: gear, 0x6898: 745., 0x689C: 745., 0x65A9: 1, 0x65A2: 0, **(force or {})},
                      raw=dict(s.good), codes=None, sensors=True, fine=fine)
