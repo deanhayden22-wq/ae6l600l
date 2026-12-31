@@ -12668,3 +12668,17 @@ Trace: `disassembly/analysis/fuel_learning_maf_trace.txt`. Check: `scripts/trace
 * **A stored code with byte `0xFFFF9709` = 1 stops all fuel learning;** AFC goes on.
 
 To test a MAF edit: hold each range for 30 s, then read AFC + AFL; note AFL at the start of every full-pedal run.
+
+---
+
+## 475. Idle: timing catches the speed within 0.1 s, the plate follows in seconds; the program settles by itself at the car's 800 rpm, 12° and 2 % throttle — **ANSWERS plan row 288; SECOND PROOF of items 120, 130 and 309; 2026-12-30; SINGLE READER; EMULATION WITH AN ENGINE MODEL, REST POINT AND TIMING CONFIRMED BY LOGS**
+
+Trace: `disassembly/analysis/idle_whole_program_trace.txt`. Check: `scripts/trace/emu_idle_whole_program.py` (5 checks, all PASS).
+
+* **Rest point:** 796 rpm, 12.1°, 2.0 % throttle, 3.7 g/s in the program; 805, 11.5°, 2.0 %, 3.75 g/s in the logs. Speed and timing were not put in.
+* **Timing is quick and limited:** +2.6° at 35 rpm under target, at most 16.6°, down to about 4° when too fast. **The plate is slow:** 2 to 10 s, then timing is back at 12°.
+* **A/C is announced:** the plate opens 1.26 % at once and makes the dip a third smaller.
+* **Air leaks:** about 1 g/s is taken up, 2.5 g/s is not (about 940 rpm with the plate nearly shut).
+* **Tune against stock:** the target is 100 rpm higher; the way it is held is the same.
+
+**Reading logs:** timing steadily away from about 12° at warm idle, or throttle under 1 %, means the idle air is off: leak, dirty plate or wrong MAF.

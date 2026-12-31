@@ -664,7 +664,7 @@ the journal on another model. About 3 hours.
 | 285 | ✓ **RAM that nothing reads or writes** — done 2026-12-30 (batch 42) | `0xFFFFB720`..`0xFFFFBEFF`, `docs/allocation.json` | item 472: 2,016 bytes free by two proofs; one read on the car still to do |
 | 286 | ✓ **Knock heard in the whole program** — done 2026-12-30 (batch 42) | `[81BA]`, `[81F0]`, `[828C]`, `[3234]`, `[7BE2]`, `0x0448F4` | item 473: answers within half a turn, returns by time (560 / 720 ms); in a pull below 4400 rpm knock is not learned; nothing new above 6100 rpm |
 | 287 | ✓ **Fuel learning with a wrong MAF curve** — done 2026-12-30 (batch 42) | `[76D4]`, `[7878]`, `[316C]`.., `[653C]`, `[9709]` | item 474: AFC + AFL is right after seconds; AFL needs 20 to 32 s per airflow range and leaves up to 1 % in AFC |
-| 288 | **Idle in the whole program** (batch 42) | `[895C]`, `[8798]`, `[7E90]`, `[5BE3]`, `[65BF]`; simple engine speed model; A/C, power steering, fan and lift-off to idle | which part holds the idle, plate or timing, by how much, and what the tune's idle edits change against stock |
+| 288 | ✓ **Idle in the whole program** — done 2026-12-30 (batch 42) | `[895C]`, `[8798]`, `[7E90]`, `[7F74]`, `[5BE3]` | item 475: timing holds the first second, the plate the rest; settles at the logs' idle point; the tune only moves the target |
 | 289 | **Cam timing in the whole program** (batch 42) | `[90A8]`, cam targets and duties, cam sensor counts from a simple cam model; 2000 to 6500 rpm | do the cams reach their maps, how fast, and what a slow cam does to timing and fuel; the runs so far had no cam signal |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
