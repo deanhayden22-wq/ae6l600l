@@ -12640,3 +12640,17 @@ Trace: `disassembly/analysis/free_ram_trace.txt`. Check: `scripts/trace/emu_free
 * **It is 0 at every start** and is lost at a restart. Only boot and reflash code uses it, before and instead of the main program.
 * **Other gaps are not proven.** `B520`..`B6B3` looks free but is the end of the scan-tool buffer.
 * **Before the first patch uses it:** log long `0xFFFFB740`, `0xFFFFB900`, `0xFFFFBC00`, `0xFFFFBEF0` once; all must stay 0.
+
+---
+
+## 473. Knock in the whole program: FBKC and FLKC come back by the clock (560 and 720 ms), most knock in a pull is not learned, and above 6100 rpm nothing new is taken off — **ANSWERS plan row 286; ADDS to items 114, 243 and 410; 2026-12-30; SINGLE READER; EMULATION, FBKC TIMES CONFIRMED BY LOGS**
+
+Trace: `disassembly/analysis/knock_whole_program_trace.txt`. Check: `scripts/trace/emu_knock_whole_program.py` (7 checks, all PASS). Page: `docs/knock.md`, "How knock is answered".
+
+* **Answer within one half turn:** FBKC −1.4°, FLKC −1.01° per knock. **Return by time:** +0.35° every 560 ms and +0.25° every 720 ms; the "Advance Delay" numbers count 8 ms passes. The logs show the same 560 ms.
+* **A pull is mostly not learned.** From 1700 to 4400 rpm at load 1.2 to 2.8, while the engine gains more than about 620 rpm/s, byte `0xFFFF7BE2` sends knock to FBKC only. Learned cells are still used.
+* **Above 6100 rpm** neither answers in 20.19e (stock: above 6400). A correction already there stays.
+* **Four knocks in a row in one cell** wipe the learned table; four more bring IAM from 1.0 to 0. All in a quarter of a second.
+* **Reading logs:** FLKC at 0 after a pull does not mean there was no knock. Look at FBKC, and at 6100 rpm and more at neither.
+
+Worth a log: bytes `0xFFFF7BE2`, `0xFFFF8234` and `0xFFFF81BA` beside FBKC in one third-gear pull.

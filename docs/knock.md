@@ -108,6 +108,25 @@ Knock-intensity thresholds (input to level code 0/2/4/5/6/7):
 
 `[0xFFFF6624]` is plain rpm. The gate is at 12,800 rpm, so it never acts (item 156).
 
+## How knock is answered, whole program (item 473, 2026-12-30)
+
+Knock was put into the whole 20.19e program one half turn at a time. The FBKC times also match the logs.
+
+| | FBKC | FLKC |
+|---|---|---|
+| Answer | -1.4° at the next half turn, floor -11.8° | -1.01° at the next half turn |
+| Way back | +0.35° every 560 ms (70 passes of 8 ms) | +0.25° every 720 ms (90 passes of 8 ms) |
+
+* The two "Advance Delay" numbers are **time**, 8 ms each, not crank turns. Stock 125 is 1.0 s.
+* When learning opens again, FBKC comes back 0.35° every half turn, so even -4° is gone in 0.1 s. A fast return does not prove the knock has stopped.
+* **Who answers (steady running, 20.19e):** load under 0.95: nobody. Up to about load 1.25, or while learning is held off: FBKC. Load 1.3 and more, 1600 to 6000 rpm: FLKC.
+* **Above 6100 rpm nothing new is taken off** in 20.19e and 20.18 ("Feedback Correction Range (RPM)" ends at 6000/6100; stock 6300/6400). FLKC may
+  learn up to 6300 by its own range, but did not at 6200. What was taken off before stays as it is.
+* **In a pull most knock is not learned.** Between 1700 and 4400 rpm at load 1.2 to 2.8, once the engine gains more than about 620 rpm/s with the plate over
+  about 18°, byte `0xFFFF7BE2` = 1 and holds learning off until about 0.5 s (warm air) or 2 s (under 10 °C) after leaving that range. A moving load (0.1 from its
+  short average) holds it off too. The learned cells are still used, only not changed.
+* **The fourth knock in a row in one cell** passes -3.8, wipes the learned table and restarts IAM at 1.0; each further knock takes 0.25 off IAM. Eight knocks in 0.25 s end at IAM 0.
+
 ## Sign convention
 
 Internal FLKC working values: **positive = advance, negative = retard**,
