@@ -21,7 +21,7 @@ class Knock(W.Car):
             if l is E.crank: s.half+=1; E.put(0x81BA,1,1 if s.half in s.knock else 0)
             Q.Fast.go(E,l,r4)
         E.go=go
-    def hold(s,a,n,v): s.e.c.flen[a]=n; s.e.c.fval[a]=v
+    def hold(s,a,n,v): s.e.c.flen[a]=n; s.e.c.fval[a]=v; s.e.put(a,n,v)
     def at(s,rpm,load): s.state(state(s.name,rpm,load))
     def hits(s,n,gap=4): s.knock={s.half+1+gap*i for i in range(n)}
     def terms(s): return round(s.f(0x81F0),2),round(s.f(0x828C),2),round(s.f(0x3234),3)

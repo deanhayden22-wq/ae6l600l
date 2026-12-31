@@ -8,9 +8,9 @@ import whole_car as W
 from emu_knock_whole_program import volts
 bits=lambda v: struct.unpack('>I',struct.pack('>f',v))[0]
 class Fuel(W.Car):
-    """MAF reads err x the true airflow.  Front sensor hot ([6552] = 1), engine started warm ([6354] = 90 C).  slow = factor on the exhaust delay."""
+    """MAF reads err x the true airflow.  Front sensor hot ([6552] = 1), coolant at start [6354] is left at 0: that is a car more than a minute after its start (item 476).  slow = factor on the exhaust delay."""
     def __init__(s,name,rpm,load,err=1.,slow=1.,flex=1.):
-        s.name=name; s.err=err; s.slow=slow; s.flex=flex; s.true=load; s.lam=1.; s.pipe=deque(); super().__init__(name,s.where(rpm,load)); s.hold(0x6552,1,1); s.hold(0x6354,4,bits(90.)); s.hold(0x653C,4,bits(1.)); s.hold(0x9709,1,0)
+        s.name=name; s.err=err; s.slow=slow; s.flex=flex; s.true=load; s.lam=1.; s.pipe=deque(); super().__init__(name,s.where(rpm,load)); s.hold(0x6552,1,1); s.hold(0x653C,4,bits(1.)); s.hold(0x9709,1,0)
     def hold(s,a,n,v): s.e.c.flen[a]=n; s.e.c.fval[a]=v
     def where(s,rpm,load): s.true=load; return {'rpm':float(rpm),'speed':rpm/35.,'pedal':1.2+min(2.6,load*1.3),'map':min(1700.,150+load*600),'maf':volts(s.name,load*s.err*rpm/60)}
     def go(s,rpm,load): s.state(s.where(rpm,load))

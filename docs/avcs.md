@@ -201,3 +201,9 @@ Sessions queued, not yet built:
   (item 207). Byte `0xFFFFAE09`, which all three cam monitors need, is the general gate described above (item 208).
 - Beside the monitors the ECU keeps an in-use ratio for the P0011 / P0021 monitor (verdicts reached over qualifying
   runs, kept words `0xFFFF30DC` / `0xFFFF30E0` and `0xFFFF310C` / `0xFFFF3110`). Bookkeeping only (item 207).
+
+## Does the cam reach the map? (item 476)
+
+Yes, in the logs of 20.19c and 20.19e: steady, the median error is within 1 degree and 95 % of the samples are within 2 degrees. While the target moves the cam is about 0.24 s
+behind. Pulling away it is sometimes 1 to 3 s late. The program does not correct timing or fuel for a late cam. Check a new cam map with
+`python3 scripts/trace/cam_following_in_logs.py`.

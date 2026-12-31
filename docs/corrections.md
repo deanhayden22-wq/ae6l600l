@@ -12677,8 +12677,21 @@ Trace: `disassembly/analysis/idle_whole_program_trace.txt`. Check: `scripts/trac
 
 * **Rest point:** 796 rpm, 12.1°, 2.0 % throttle, 3.7 g/s in the program; 805, 11.5°, 2.0 %, 3.75 g/s in the logs. Speed and timing were not put in.
 * **Timing is quick and limited:** +2.6° at 35 rpm under target, at most 16.6°, down to about 4° when too fast. **The plate is slow:** 2 to 10 s, then timing is back at 12°.
-* **A/C is announced:** the plate opens 1.26 % at once and makes the dip a third smaller.
+* **A/C is announced:** the plate opens 1.26 % at once and makes the dip a third to a half smaller (item 476).
 * **Air leaks:** about 1 g/s is taken up, 2.5 g/s is not (about 940 rpm with the plate nearly shut).
 * **Tune against stock:** the target is 100 rpm higher; the way it is held is the same.
 
 **Reading logs:** timing steadily away from about 12° at warm idle, or throttle under 1 %, means the idle air is off: leak, dirty plate or wrong MAF.
+
+---
+
+## 476. This car's cam reaches its map: within 1° when steady, 0.24 s behind while moving; timing and fuel do not notice a cam that is short — **ANSWERS plan row 289; CLOSES the log question of items 140 and 413 for steady driving; CORRECTS the start condition named in items 474 and 475; 2026-12-30; SINGLE READER; EMULATION WITH A CAM MODEL, PROVEN ON 17 LOG FILES**
+
+Trace: `disassembly/analysis/cam_whole_program_trace.txt`. Checks: `scripts/trace/emu_cam_whole_program.py` (4 checks, all PASS), `scripts/trace/cam_following_in_logs.py` (logs).
+
+* **Steady:** the logged cam (column `avcs`) is within 1° of the map in the median and within 2° for 95 % of the samples, for every target from 8 to 30°. 2 of 534,000 steady samples are more than 4° short.
+* **Moving:** about 0.24 s behind the target.
+* **Pulling away:** the cam starts from 0. Mostly on its map in 0.3 to 0.6 s; 8 of 94 starts took 1 to 3 s. The program drives the valve within 0.05 s, so the delay is in the cam or in a wrong learned hold duty. Log f32 `0xFFFF9288` to tell which.
+* **No correction:** with the cam short, the program uses the same timing, fuel and boost duty. Base timing assumes the cam is on its map.
+* **After a warm start** the base fuel is richer for 45 to 60 s: about 10.4 AFR at 3 s, 12.2 at 15 s, 14.55 from 40 to 60 s (logs; the program gives 11.1 at 5 s, 12.4 at 15 s). Do not judge fuel in the first minute.
+* **Correction:** the runs of items 464 to 475 had coolant at start `[6354]` at 0, not 90 °C as 474 and 475 say. Both give the same result from 60 s after the start, so the findings stand for an engine running more than a minute. The lowest speed with A/C in item 475 is 734 rpm, not 723.

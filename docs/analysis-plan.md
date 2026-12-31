@@ -665,7 +665,7 @@ the journal on another model. About 3 hours.
 | 286 | ✓ **Knock heard in the whole program** — done 2026-12-30 (batch 42) | `[81BA]`, `[81F0]`, `[828C]`, `[3234]`, `[7BE2]`, `0x0448F4` | item 473: answers within half a turn, returns by time (560 / 720 ms); in a pull below 4400 rpm knock is not learned; nothing new above 6100 rpm |
 | 287 | ✓ **Fuel learning with a wrong MAF curve** — done 2026-12-30 (batch 42) | `[76D4]`, `[7878]`, `[316C]`.., `[653C]`, `[9709]` | item 474: AFC + AFL is right after seconds; AFL needs 20 to 32 s per airflow range and leaves up to 1 % in AFC |
 | 288 | ✓ **Idle in the whole program** — done 2026-12-30 (batch 42) | `[895C]`, `[8798]`, `[7E90]`, `[7F74]`, `[5BE3]` | item 475: timing holds the first second, the plate the rest; settles at the logs' idle point; the tune only moves the target |
-| 289 | **Cam timing in the whole program** (batch 42) | `[90A8]`, cam targets and duties, cam sensor counts from a simple cam model; 2000 to 6500 rpm | do the cams reach their maps, how fast, and what a slow cam does to timing and fuel; the runs so far had no cam signal |
+| 289 | ✓ **Cam timing in the whole program** — done 2026-12-30 (batch 42) | `[9244]`, `[9164]`, `[91C4]`, `[9288]`, `[9128]` | item 476: the car's cam is on its map when steady (logs), 0.24 s behind when moving, sometimes 1 to 3 s late pulling away; timing and fuel do not notice |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

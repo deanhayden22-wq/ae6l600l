@@ -12,6 +12,7 @@ MAP, MAF, IAT, ECT, BATT, PLATE1, PLATE2, PEDAL1, PEDAL2, KNOCK = 0x4040, 0x4042
 
 
 class Car:
+    """Coolant at start [6354] stays 0 unless given: no after-start extras, as on a car running for more than a minute.  force={0x6354: 90.} is a warm start (item 476)."""
     def __init__(s, name='20.19e', state='cruise', rom=None, force=None, fine=True, gear=4, raw=None):
         s.rom = rom or M.ROMS[name]; g = lambda a: struct.unpack('>f', s.rom[a:a + 4])[0]
         s.o, s.k = g(0xD8ADC), g(0xD8AD8); st = STATE[state] if isinstance(state, str) else state
