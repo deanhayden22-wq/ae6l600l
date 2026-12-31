@@ -1,0 +1,45 @@
+====================================================================================================================
+A LOOSE PLUG: ONE SENSOR DROPS OUT FOR A MOMENT
+====================================================================================================================
+Date           : 2026-12-30 (Batch 42 row 282, corrections item 469)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_loose_plug.py (all PASS); fn_dump listings.
+Builds on      : items 408 (wall model), 121, 228, 467; scripts/trace/whole_car.py (new).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 282): what does a short drop-out do when no code comes, and what would a log show?
+
+  20.19e, 4th gear, full pedal at 3500 rpm and 1500 mmHg.  The sensor wire goes to 0 V, then is good again.  OBSERVED in the emulator:
+
+     MAP    20 ms   no code.  No fuel for 17 ms, then up to 2.7 times the normal fuel, back within 5 % after 1.5 s [L1]
+           400 ms   no code.  The same, 34 ms and 1.9 times, back after 1.9 s [L1]
+     MAF    20 ms   no code.  Injector time 13.9 -> 11.6 ms, timing 14.4 -> 16.7 [L2]
+           100 ms   no code.  5.4 ms, timing 21.6 [L2]
+           400 ms   no code.  1.2 ms (no fuel), timing 29.4 [L2]
+     throttle plate sensor   20 ms nothing; 28 ms = code, motor off, and it stays off after the wire is good again [L3]
+     pedal sensor 1          100 ms = torque dip, no code; 400 ms = code, stays [L4]
+     coolant, intake air     20 ms nothing; 400 ms only timing, up to 4 degrees less, for about 1.5 s [L5]
+     battery reading         only the injector dead time, while it lasts [L6]
+     knock sensor            nothing under 0.4 s [L5]
+
+  WHY MAP REACHES THE FUEL.  The car takes load from MAF, but the fuel-film model takes manifold pressure x 0.01 ([73B0], 0x0312BC, item 408).  A drop to 0 looks
+  like a huge lift-off (factor [730C] to 0), the return looks like a huge stab at the pedal.
+
+WHAT A LOG SHOWS
+  MAP: one odd MAP sample or none at all (samples are 40 ms apart), then IPW far above normal and rich for 1 to 2 s with MAF and load steady.
+  MAF: MAF(V) far down for some samples, load down with it, timing up, lean.
+
+THE CAR'S LOGS (scripts/trace/drop_out_search.py, 172 files, 9.7 million samples, about 0.04 s apart; some files hold the same drive twice)
+  Lowest MAF voltage with the engine running 1.08 V, lowest MAP 1.74 psi: no drop-out to 0 V in any log.
+  One-sample steps: MAP over 2 psi once, MAF over 0.4 V three times; all small and in normal range.  So a loose plug is not what the logs show.
+
+LIMITS
+  Engine speed, airflow and pressure stay as they were in the run; a real engine would stumble.  A drop-out shorter than 40 ms can hide between two samples.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

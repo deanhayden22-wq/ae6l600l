@@ -12589,3 +12589,16 @@ Trace: `disassembly/analysis/tumble_valve_boost_trace.txt`. Check: `scripts/trac
 * **Codes off and the sensor wire at 0 V:** the program believes the valves are always shut and uses those fuel and idle timing tables (item 247).
 
 Limit: where a real valve rests without its motor is not known. **To see it on the car:** bytes `0xFFFF9718` (1 = boost off by this) and `0xFFFF647C` (1 = read as shut) at full pedal.
+
+---
+
+## 469. A sensor plug that drops out for less than half a second sets no code, but the engine feels it: MAP stops the fuel and then doubles it, MAF makes it lean with more timing — **ANSWERS plan row 282; ADDS to items 408 and 467; 2026-12-30; SINGLE READER; EMULATION plus log search**
+
+Trace: `disassembly/analysis/loose_plug_trace.txt`. Check: `scripts/trace/emu_loose_plug.py` (7 checks, all PASS). Tools: `scripts/trace/whole_car.py` (the program with a simple car around it), `scripts/trace/drop_out_search.py` (search in logs).
+
+* **MAP, 20 ms at full pedal:** no fuel for 17 ms, then up to 2.7 times the fuel, normal again after 1.5 s. Reason: the fuel-film model uses manifold pressure (`[73B0]`, item 408), although load comes from MAF.
+* **MAF, 0.1 to 0.4 s at full pedal:** fuel down to 5.4 ms and then to nothing, timing up from 14.4° to 21.6° and 29.4°.
+* **Throttle plate sensor:** 28 ms is enough for a code; the motor stays off for the rest of the run. **Pedal sensor:** 0.1 s is a torque dip, 0.4 s a code.
+* **In the logs:** none. 9.7 million samples, lowest MAF voltage with the engine running 1.08 V, no MAP drop-out.
+
+Limit: speed, airflow and pressure are held in the run. A drop-out under 40 ms can fall between two log samples.

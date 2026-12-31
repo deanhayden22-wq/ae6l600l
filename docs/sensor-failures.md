@@ -29,5 +29,11 @@ From the whole program run in the emulator with 20.19e, one sensor wire at 0 V o
 * Wastegate duty 0 with the pedal down: look for a MAP or tumble valve code first.
 * Load that no longer follows MAF: MAF code.
 
-**Limits.** A sensor that drifts but stays between its limits sets none of these. A loose plug that comes and goes was not tried. How the car
+**A plug that drops out for a moment (item 469)** sets no code below about 0.5 s (throttle plate: 28 ms, pedal: 0.1 s), but at full pedal:
+
+* **MAP:** no fuel for some 20 ms, then up to 2.7 times the fuel, rich for 1 to 2 s with MAF and load steady.
+* **MAF:** load and fuel fall, timing rises by 2° (20 ms) to 15° (400 ms).
+* No log of the car shows either: `python3 scripts/trace/drop_out_search.py logs` looks for them.
+
+**Limits.** A sensor that drifts but stays between its limits sets none of these. How the car
 slows down is not part of the run.
