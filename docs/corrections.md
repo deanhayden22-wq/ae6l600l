@@ -13148,3 +13148,15 @@ Trace: `disassembly/analysis/spool_duty_trace.txt`. Check: `scripts/trace/emu_sp
 * **What holds it:** the cap `Max Wastegate Duty Limit Post-Compensation` (80) up to 3200 rpm, `Max Wastegate Duty` from 3400 rpm.
 * **To get more duty while spooling** both have to go up: 5 to 10 more in the copy. The initial duty table does nothing there.
 * **Only a log can say** if more than 80 % shuts the wastegate any further. More duty also means more overshoot, and 20.19c already touched the P0108 limit (items 478, 490).
+
+---
+
+## 508. The learned knock limits can be moved: learning and use follow the table, but kept values stay by row number — **ANSWERS plan row 321; 2026-12-30; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_limits_moved_trace.txt`. Check: `scripts/trace/emu_knock_limits_moved.py` (5 checks, all PASS).
+
+* **Copies in memory** of 20.19e with other limits at `0x0D2F0C`. With 4600 and 5600 as the last two, three knocks at 4800 rpm take timing off at 5300 (−2.0°) and nothing at 5900 or 6400. As it is now they take 1.5° off there.
+* **Kept values go by row, not by rpm.** Last two limits moved: only row 5 changes meaning (learned at 4000 to 4600, used at 4600 to 5600). All six moved: every value is used one row off.
+* **So clear codes once after such a flash** (it empties the table, item 124).
+* **The price:** six limits only. A split at 5600 makes 3400 to 4600 one row, where 20.19c learned most (item 500).
+* **Tried only in memory.**

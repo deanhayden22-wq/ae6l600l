@@ -1,0 +1,47 @@
+====================================================================================================================
+LEARNED KNOCK LIMITS MOVED TO ANOTHER RPM, IN COPIES
+====================================================================================================================
+Date           : 2026-12-30 (Batch 46 row 321, corrections item 508)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_knock_limits_moved.py (all PASS); fn_dump listings.
+Builds on      : items 500 (one cell over 4600 rpm), 41 (cells), 286 (knock in the whole program), 473.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 321): does everything that uses the cells follow the table, and what do old cell values do after such a flash?
+
+METHOD
+  Two copies of 20.19e in memory with other rpm limits at 0x0D2F0C; knock put in at 4800 rpm, load 2.6; and the kept table filled with a different number in each row, to see which one is used.
+
+OBSERVED
+  three knocks at 4800 rpm, load 2.6: grid | learned timing, cell at each rpm
+    20.19e    {33: -2.78} | {4300: (0.0, 28), 4800: (-2.53, 33), 5300: (-2.03, 33), 5900: (-1.53, 33), 6400: (-1.53, 33)}
+    last two  {28: -2.78} | {4300: (0.0, 23), 4800: (-2.53, 28), 5300: (-2.03, 28), 5900: (0.0, 33), 6400: (0.0, 33)}
+    all up    {28: -2.78} | {4300: (0.0, 23), 4800: (-2.53, 28), 5300: (-2.03, 28), 5900: (0.0, 33), 6400: (0.0, 33)}
+  cells filled as learned under the old limits (row 0 -1.0, row 1 -1.1 ... row 6 -1.6): what is used, row, at each rpm
+    20.19e    mode 5 {1300: (-1.0, 0), 1900: (-1.1, 1), 2500: (-1.2, 2), 3100: (-1.3, 3), 3700: (-1.4, 4), 4300: (-1.5, 5), 5000: (-1.35, 6), 6000: (-0.85, 6)}
+    last two  mode 5 {1300: (-1.0, 0), 1900: (-1.1, 1), 2500: (-1.2, 2), 3100: (-1.3, 3), 3700: (-1.4, 4), 4300: (-1.4, 4), 5000: (-1.25, 5), 6000: (-1.1, 6)}
+    all up    mode 5 {1300: (-1.0, 0), 1900: (-1.0, 0), 2500: (-1.1, 1), 3100: (-1.2, 2), 3700: (-1.3, 3), 4300: (-1.4, 4), 5000: (-1.25, 5), 6000: (-1.1, 6)}
+  L0 PASS every function ran
+  L1 PASS as is: knock at 4800 also takes -1.53 off at 5900 and -1.53 at 6400 rpm (it comes back by 0.25 at a time while no knock is heard)
+  L2 PASS limit at 5600: -2.03 at 5300 and 0 at 5900 rpm; learning and use follow the table
+  L3 PASS "last two": old values keep their place up to 4000 rpm; 4600 to 5600 takes over what was learned at 4000 to 4600
+  L4 PASS "all up": from 1600 to 5600 rpm the value learned one row lower is used
+
+READING IT
+  1  Learning and use both follow the table.  With a limit at 5600 rpm, knock at 4800 no longer takes timing off at 5900 or 6400.
+  2  The kept table holds values by row number, not by rpm.  With only the last two limits moved (4000, 4600 -> 4600, 5600) rows 0 to 4 keep their place, and row 5 (learned at 4000 to 4600) is used at 4600 to 5600.
+  3  With all six moved up, every value from 1600 to 5600 rpm is used one step higher than it was learned.
+  4  A row that takes over an old value works it off by itself at 0.25 per step while no knock is heard, where learning is allowed.
+  5  Clearing codes empties the table (item 124), and so does the first run after a flash that blanks the kept RAM: in this run the ROM emptied it once when learning began.
+
+LIMITS
+  Whether the flash tool keeps the kept RAM is not known from the ROM.  One load column was tested.  The copy is not a recommendation: with a wider row 4 (3400 to 4600), knock at 3500 rpm would
+  take timing off up to 4600.  There are only six limits, so a finer top end costs detail lower down.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

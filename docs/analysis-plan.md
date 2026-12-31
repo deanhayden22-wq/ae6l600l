@@ -697,7 +697,7 @@ the journal on another model. About 3 hours.
 | 318 | ✓ **Fuel with 10 % alcohol** — done 2026-12-30 (batch 46) | `[76D4]`, `[7878]`, `[317C]`, `[3184]` | item 505: closed loop learns it in 10 s; full pedal is 3.4 % leaner until the cell over 40 g/s has learned it, then 1 % |
 | 319 | ✓ **A heat-soaked restart in summer** — done 2026-12-30 (batch 46) | `[6364]`, `[7E90]`, `[7310]`, `[5CA8]` | item 506: only full-pedal timing falls, 0.7 deg per 10 C, and it is back as soon as the sensor cools (1 to 2 minutes in the logs); fuel and boost do not change |
 | 320 | ✓ **Which limit holds the turbo while it spools** — done 2026-12-30 (batch 46) | `[5C98]`, `[5CC4]`, `[5CB0]` | item 507: the cap of 80 up to 3200 rpm, the max duty table above; the initial table does nothing; logs show the same duty |
-| 321 | **Learned knock limits moved to another rpm** (batch 46) | `0x0D2F0C` with a limit at 5400 in a copy; 35 kept cells, `[8298]`, read and learn paths | item 500: does everything that uses the cells follow the table, and what do old cell values do after such a flash |
+| 321 | ✓ **Learned knock limits moved to another rpm** — done 2026-12-30 (batch 46) | `0x0D2F0C`, `0x3248 + 8 i`, `[8298]` | item 508: learning and use follow the table; kept values stay by row number, so clear codes after such a flash; a split at 5600 costs one lower down |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
