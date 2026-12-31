@@ -632,7 +632,7 @@ the journal on another model. About 3 hours.
 | 253 | ✓ **What only a car log can settle, in one list** — done 2026-12-30 (batch 38) | items 106 to 442 | item 443: `docs/car-log-list.md`, six drives and eight parked reads, with paste-ready channels in `logs/logcfg_car_groups.txt` |
 | 254 | ✓ **Cells of the sensor and message code without a name** — done 2026-12-30 (batch 38) | RAM used in `0x010000`..`0x02DFFF` | item 444: 1231 cells named by one rule, writer and kind of value; no physical meaning claimed |
 | 255 | ✓ **Cells of the throttle, idle, boost and cam code without a name** — done 2026-12-30 (batch 38) | RAM used in `0x047000`..`0x06FFFF` and `0x0BB000`..`0x0BDFFF` | item 445: 1340 cells named by one rule, writer and kind of value; no physical meaning claimed |
-| 256 | **Cells of the self-tests and trouble codes without a name, first half** (batch 38) | RAM used in `0x070000`..`0x083FFF` | the same |
+| 256 | ✓ **Cells of the self-tests and trouble codes without a name, first half** — done 2026-12-30 (batch 38) | RAM used in `0x070000`..`0x083FFF` | item 446: 669 cells named by one rule, writer and kind of value; no physical meaning claimed |
 | 257 | **Cells of the self-tests and trouble codes without a name, second half, and of the driver code** (batch 38) | RAM used in `0x084000`..`0x0A9FFF` and `0x000000`..`0x00FFFF` | the same |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
