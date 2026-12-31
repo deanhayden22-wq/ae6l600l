@@ -12507,3 +12507,16 @@ Trace: `disassembly/analysis/log_replay_liftoff_trace.txt`. Check: `scripts/trac
 * **Power steering load raises the cut and resume rpm by 300.** With the switch on there would be no cut at 2,030 rpm in 5th gear.
 
 Limits: clutch and power steering are not logged. I chose the moment the clutch pull starts; its size and length come from the program. Cuts end up to half a second later in the program in some cases.
+
+---
+
+## 463. Logged injector time is load x fuel x 4.916 + 0.81 ms, on 550,000 log rows — **ANSWERS plan row 276; 2026-12-30; SINGLE READER; confirms item 115 on the car's own data**
+
+Trace: `disassembly/analysis/injector_time_replay_trace.txt`. Check: `scripts/trace/emu_injector_time_replay.py` (4 checks, all PASS).
+
+* **IPW [ms] = 14.7 / FFB x (1 + (AFC + AFL)/100) x load x 4.916 + 0.806** (dead time at 14 V). A straight line through the logs alone gives 4.86 to 5.06 and 0.79 to 0.85 in four logs.
+* The program is within 5 % of this in 96 % of the rows; the rest is the per-injector table (-10 to +9 %).
+* **IDC is IPW x rpm / 1200**, worked out by the logger, dead time included. Highest on 2026-12-09: 73 %.
+* **The low-pulse factor does nothing in normal driving:** it needs a load under 0.12. One row in 534,171.
+
+Limit: battery voltage is not logged. This shows that the ROM uses its dead time, not that the number suits the injectors.
