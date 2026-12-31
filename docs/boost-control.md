@@ -264,3 +264,8 @@ With a turbo model set from the logs the loop reaches the target, overshoots 0 t
 close to the target, so it does not wind up in spool; it can add at most 5 % duty. In 20.19c in 3rd gear the 22.3 psi target is above the P0108 limit
 (36.48 psi absolute for 0.58 s): when boost holds the target, duty is taken away. 20.19e (18.3 psi) is clear of it. To try other turbo or target
 numbers: `scripts/trace/emu_boost_loop_whole_program.py`.
+
+## At height (item 482)
+
+"Target Boost" is an absolute pressure, and "Target Boost Compensation (Atm. Pressure)" is 0 up to 4000 rpm until 13.0 psi outside. At 1000 m the car therefore asks for
+1.7 psi more boost at 4000 rpm than at sea level, and 2.7 psi less at 6000 rpm (the table takes 14 % there). The logs so far are all between 13.93 and 14.80 psi outside.

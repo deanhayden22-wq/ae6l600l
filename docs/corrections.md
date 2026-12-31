@@ -12768,3 +12768,15 @@ Trace: `disassembly/analysis/hot_intake_air_trace.txt`. Check: `scripts/trace/em
 * **In real pulls:** intake air at the start is 82 °F in the middle (1.6 degrees off), 102 °F at 90 % (2.4 off), 153 °F at most (4.3 off).
 * **For log reviews:** compare timing between pulls only at the same intake air temperature, or add 0.39 degrees per 10 °F. A pull soon after a stand is 2 to 4 degrees short without any knock.
 * **Cold:** wastegate duty is reduced under 50 °F (80 to 75 % at 41 °F and 3000 rpm), the target only under 32 °F.
+
+---
+
+## 482. At 1000 m the same map asks for 1.7 psi more boost at 4000 rpm and 2.7 psi less at 6000 rpm, because the target is an absolute pressure — **ANSWERS plan row 295; ADDS to items 126 and 478; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/thin_air_trace.txt`. Check: `scripts/trace/emu_thin_air.py` (5 checks, all PASS).
+
+* **"Target Boost" is absolute pressure.** Up to 4000 rpm nothing is taken off until 13.0 psi outside (about 1000 m), so the boost over outside pressure rises by what the air loses. In 20.19c the turbo works at 2.8 times the outside pressure there, against 2.5 at sea level.
+* **From 5000 rpm** the target falls quickly under 13.9 psi outside: 14 % at 13.0 psi, and wastegate duty with it. The pull is strong in the middle and weak on top. Stock has the same shape.
+* **Codes:** none new. P0108 in 20.19c comes at 14.0 psi outside and more, not at 13.5.
+* **Idle and cruise:** only the throttle opens about a degree more.
+* The logs so far lie between 13.93 and 14.80 psi outside, so none of this has been driven yet. Before pulls in the mountains, look at the "Target Boost Compensation (Atm. Pressure)" row for 4000 rpm and below.
