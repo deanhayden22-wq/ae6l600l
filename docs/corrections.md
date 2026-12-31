@@ -12520,3 +12520,18 @@ Trace: `disassembly/analysis/injector_time_replay_trace.txt`. Check: `scripts/tr
 * **The low-pulse factor does nothing in normal driving:** it needs a load under 0.12. One row in 534,171.
 
 Limit: battery voltage is not logged. This shows that the ROM uses its dead time, not that the number suits the injectors.
+
+---
+
+## 464. After a cold start the ECU takes up to 20 degrees of timing out for 23 to 61 seconds, until enough air has passed; the program and the log agree — **ANSWERS plan row 277; ANSWERS "is `[7FBC]` ever non-zero on the car" (items 111, 120): yes; CORRECTS the runner of items 461-463; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/cold_start_replay_trace.txt`. Check: `scripts/trace/emu_cold_start_replay.py` (9 checks, all PASS).
+
+* **Three starts of the car (2, 15, 35 C) run through the whole program from the first turn of the starter:** timing within 0.2 degrees (middle), mixture 0.02 AFR, injector time 0.08 ms.
+* **`0xFFFF7FBC` is the cold-start retard:** full after 7 to 12 s (20.0 degrees; 19.0 at 35 C). Logged timing is then 0 to 4 degrees. It is not knock.
+* **It ends by air, not by time:** grams since the start `[63D4]` above table `0x0AAF5C` at the start coolant (980 g at 0 C, 570 at 10, 280 at 20, 210 from 50). Then timing comes back in 20 to 25 s. A start above 70 C has none. Same in stock.
+* `[7FBC]` itself is not in the logs. It is inferred: without it the program is 20 degrees off.
+* **`[6354]` is the coolant at the start,** on the car too: twelve starts fit the table with that value, none with the running coolant.
+* **Runner corrected:** crank step numbers, injector busy bytes, idle adjustment default, start coolant. Checks of 461 to 463 pass again.
+
+Not tested: closed loop and learning permission (AFC and AFL are fed in from the log).

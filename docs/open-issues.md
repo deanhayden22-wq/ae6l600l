@@ -189,7 +189,10 @@ unverified (~8 ms family → 438 ≈ 3.5 s). Either sign is engine-safe to A/B.
 > reset, so `[FFFF69E6]` and `[FFFF7FBC]` are 0 at every kernel start and the latch `[FFFF7FF4]` starts
 > clear. If the integrator's update `0x0410D4` runs once before init `0x026634` sets `[69E6]`, the latch
 > trips at once and `FFFF7FBC` is 0 for the whole drive. *(Item 120: the order is fine, `[69E6]` is set first, so the
-> start does not trip it. Whether the value ever leaves 0 on the car still needs the log above.)*
+> start does not trip it.)*
+>
+> **Update 2026-12-30 (corrections item 464): it does leave 0.** `[7FBC]` is the cold-start retard, about 20 degrees, seen in the timing of
+> twelve logged starts. Window B needs the pedal pressed and released while that retard is on; its effect on the car is still not shown.
 
 **Plan (Dean to schedule):**
 1. 20.18 candidate = single-variable: arm window B 0 → 438 (factory STI value,

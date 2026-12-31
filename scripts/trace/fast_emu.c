@@ -182,3 +182,5 @@ int run(cpu *c, u32 entry, u32 limit) {
 }
 /* several functions one after the other; bad[i] = error of function i; returns all steps */
 u64 run_list(cpu *c, const u32 *f, int n, u32 limit, u32 *bad) { u64 s = 0; for (int i = 0; i < n; i++) { u32 e = run(c, f[i], limit); if (e && !bad[i]) bad[i] = e; s += c->steps; } return s; }
+/* the same with r4 set before every function: the crank lists hand on their step (0..23) or quarter (0..3) */
+u64 run_list_r4(cpu *c, const u32 *f, int n, u32 limit, u32 *bad, u32 r4) { u64 s = 0; for (int i = 0; i < n; i++) { c->R[4] = r4; u32 e = run(c, f[i], limit); if (e && !bad[i]) bad[i] = e; s += c->steps; } return s; }

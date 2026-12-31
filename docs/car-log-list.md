@@ -98,7 +98,7 @@ Overnight cold engine; start the logger at key-on. 14 bytes.
 | Address | Type | Channel | Question | What the answer means | Item |
 |---|---|---|---|---|---|
 | `0xFFFF8E7E` | byte | AirValve | When do the cold-start air valves close? | 0 = shut; expect 20 s after the start, or when the car moves | 415 |
-| `0xFFFF7FBC` | float | ColdTim | Is the slow cold timing term ever used? | 0 the whole time: never | 111 |
+| `0xFFFF7FBC` | float | ColdTim | Direct proof of the cold-start retard (already seen in the timing) | expect about 20 within 12 s, then 0 | 464 |
 | `0xFFFF6458` | float | Tumble1 | Do both tumble valves move? | 0 shut, 100 open | 222 |
 | `0xFFFF645C` | float | Tumble2 | same | one stuck: that valve | 222 |
 | `0xFFFF90BE` | byte | CruiseReq2 | same | 1 = asked to open or shut | 222 |

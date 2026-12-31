@@ -129437,6 +129437,36 @@
    "item": 455,
    "cluster": "small_functions",
    "decoded_name": "thunk_to_0A9AC0_0A9F5C"
+  },
+  {
+   "address": "0xFFFFFFFF6354",
+   "kind": "ram",
+   "name": "coolant_at_start",
+   "comment": "f32 coolant latched when the starter is first asked for, C; 70 with a coolant sensor code. Holds for the whole run. (item 464)",
+   "trace": "disassembly/analysis/cold_start_replay_trace.txt",
+   "item": 464,
+   "cluster": "cold_start_replay",
+   "decoded_name": "coolant_at_start"
+  },
+  {
+   "address": "0xFFFFFFFF7FBC",
+   "kind": "ram",
+   "name": "cold_start_retard",
+   "comment": "f32 degrees taken off timing after a cold start: 0 to about 20, builds in 7-12 s, ends by grams of air since the start. Written by 0x0410D4. (item 464)",
+   "trace": "disassembly/analysis/cold_start_replay_trace.txt",
+   "item": 464,
+   "cluster": "cold_start_replay",
+   "decoded_name": "cold_start_retard"
+  },
+  {
+   "address": "0xFFFFFFFF69E6",
+   "kind": "ram",
+   "name": "cold_start_retard_allowed",
+   "comment": "u8 1 = the cold-start retard may build; cleared above 70 C or once [63D4] passes 0x0AAF5C(start coolant). (item 464)",
+   "trace": "disassembly/analysis/cold_start_replay_trace.txt",
+   "item": 464,
+   "cluster": "cold_start_replay",
+   "decoded_name": "cold_start_retard_allowed"
   }
  ]
 }

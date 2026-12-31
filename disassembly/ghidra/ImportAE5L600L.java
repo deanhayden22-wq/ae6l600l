@@ -46590,6 +46590,17 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFBFFCL, "boot_marker_BFFC",
             "[TRACED] long 0x5AA5A55A written by 0x000756 on every boot-block exit; gates only the message "
             + "window Trace: poweron_state_trace.txt (corrections item 114).");
+        count += labelComment(0xFFFFFFFF6354L, "coolant_at_start",
+            "[UNVERIFIED] f32 coolant latched when the starter is first asked for, C; 70 with a coolant sensor "
+            + "code. Holds for the whole run. (item 464) Trace: cold_start_replay_trace.txt (corrections item "
+            + "464).");
+        count += labelComment(0xFFFFFFFF69E6L, "cold_start_retard_allowed",
+            "[UNVERIFIED] u8 1 = the cold-start retard may build; cleared above 70 C or once [63D4] passes "
+            + "0x0AAF5C(start coolant). (item 464) Trace: cold_start_replay_trace.txt (corrections item 464).");
+        count += labelComment(0xFFFFFFFF7FBCL, "cold_start_retard",
+            "[UNVERIFIED] f32 degrees taken off timing after a cold start: 0 to about 20, builds in 7-12 s, ends "
+            + "by grams of air since the start. Written by 0x0410D4. (item 464) Trace: "
+            + "cold_start_replay_trace.txt (corrections item 464).");
         return count;
         }
     }

@@ -35,5 +35,6 @@ Middle / 90 % difference between log and program, pedal down:
 * Lift-off and coasting fit too (item 462): 56 of 57 fuel cuts of the logs also happen in the program, most of them in the same log row.
 * Clutch, neutral and power steering are not in the log. The replay assumes in gear, clutch up, no steering load. At a gear change the log then
   shows 7 to 20 degrees less timing than the program: the clutch-lift pull of item 226, not knock.
-* Idle timing is off by 0.5 to 3 degrees: it follows engine speed faster than the log shows.
+* A cold start fits as well (item 464): class `ColdStart` in `log_replay.py`, first row = the starter turning, and check that its coolant value is not left over from the last drive.
+* Idle timing: 0.2 to 0.35 degrees apart in the middle, up to about 1 in 90 % of the rows. (An earlier "0.5 to 3" came from an idle setting left at -100 rpm in the program.)
 * In the log of 2026-11-20 the closed-loop mixture is 0.4 to 0.9 AFR leaner than the program says. Likely the fuel taken out for tank vapour, `0xFFFF7A44` (item 229): not simulated and not logged.

@@ -365,9 +365,9 @@ its status. Two worth carrying in your head:
 - **`0x04AA58` and `0x04A94C` are crank-synchronous tasks** (one step per 30° of crank), `0x04907C`
   runs every 8 timer ticks, `0x049CF0` every 32, `0x04A03E` every 64 (item 120). **One tick is 1.000 ms** (peripheral
   clock 20 MHz, item 218), so pass counts are times.
-- **The timing integrator `0xFFFF7FBC` has a one-way latch that pins it at 0** (item
-  111). Start-up order does not trip it (`[69E6]` is set before the first call, item 120). Whether it is ever non-zero on the car, and so whether 20.19c's window B
-  (`0xD29C4` = 438) does anything, is not established — log before crediting it.
+- **`0xFFFF7FBC` is the cold-start retard, and it is real on the car** (item 464): up to 20 degrees within 7 to 12 s of a start, held until
+  the grams of air since the start `[63D4]` pass table `0x0AAF5C` at the START coolant `[6354]` (23 to 61 s in the logs), then gone in 20 to 25 s. None above
+  70 C. Logged timing of 0 to 4 degrees there is not knock. Whether 20.19c's window B (`0xD29C4` = 438) ever acts is still open.
 - **The cruise/non-cruise blend ratio is `0xFFFF90A8`, not `0xFFFF7F60`**
   (item 38). The decision is the `0x60ECC`–`0x6114E` chain calibrated at
   `0xD9AC4`–`0xD9E26`, **not** tasks 50/32/31/33 and **not** the `0xD29AC` /

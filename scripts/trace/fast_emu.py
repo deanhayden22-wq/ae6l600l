@@ -23,7 +23,7 @@ def lib():
     if not os.path.exists(SO) or os.path.getmtime(SO) < os.path.getmtime(SRC):
         os.makedirs(OUT, exist_ok=True); tmp = f'{SO}.{os.getpid()}'
         subprocess.run(['gcc', '-O2', '-mfma', '-frounding-math', '-ffp-contract=off', '-shared', '-fPIC', '-o', tmp, SRC], check=True); os.replace(tmp, SO)
-    L = ctypes.CDLL(SO); L.run_list.restype = ctypes.c_uint64
+    L = ctypes.CDLL(SO); L.run_list.restype = L.run_list_r4.restype = ctypes.c_uint64
     assert L.cpu_size() == ctypes.sizeof(Cpu)
     return L
 
@@ -75,8 +75,9 @@ class Fast:
         if r: self.bad.setdefault(fn, f'{ERR[r]} {self.c.erra:06X}')
         return r
 
-    def go(self, l):
-        bad = (U * len(l))(); self.instructions += self.L.run_list(ctypes.byref(self.c), l, len(l), 80_000, bad)
+    def go(self, l, r4=None):
+        bad = (U * len(l))(); a = (ctypes.byref(self.c), l, len(l), 80_000, bad)
+        self.instructions += self.L.run_list(*a) if r4 is None else self.L.run_list_r4(*a, r4)
         for i, x in enumerate(bad):
             if x: self.bad.setdefault(l[i], ERR[x])
         for i in range(self.c.nlog):
@@ -92,9 +93,11 @@ class Fast:
                 r = rpm() if callable(rpm) else rpm
                 if r <= 0: self.next30 = self.t + 1; break
                 self.next30 = max(self.next30, self.t - 5) + 5000. / r
-                self.step30 = (self.step30 + 1) % 6
-                if self.fine: self.go(self.fine)
-                if self.step30 == 0: self.go(self.crank)
+                self.step30 = (self.step30 + 1) % 24
+                if self.fine:
+                    for i in range(4): self.put(0x429B + 28 * i, 1, 0)                             # stands in for the injector timers: last pulse finished
+                    self.go(self.fine, self.step30)                                      # r4 = crank step 0..23
+                if self.step30 % 6 == 0: self.go(self.crank, self.step30 // 6)                     # r4 = quarter 0..3
             self.go(self.sensor)
             k = tuple(r for r, _ in self.lists if self.t % r == 0)
             if k not in self.cache: self.cache[k] = self.fns([f for *_, r, f in self.order if r in k])

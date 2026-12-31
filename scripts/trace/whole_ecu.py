@@ -57,6 +57,7 @@ class Ecu:
         if start:
             w0(A(0x36BE), 2, 0x4055)                 # kept memory lost: first the learned-value reset, as after a battery change
             e.stub(0x48732, r0=0)                    # its body hangs without the memory chip; the parts that matter are called by the caller
+            self.call(0x5CFC8)                       # ... here the scan tool's idle speed adjustment = 128 (none); 0 would mean -100 rpm
             for f in SL.calls(kept=0xFFFF)[0]:
                 self.call(f, 400_000)
             for c, v in (kept or {0x3234: 1.0}).items():  # kept values with their check word: IAM 1.0 as in the tune
@@ -96,10 +97,10 @@ class Ecu:
     f = lambda s, a: T.b2f(s.e.read(A(a), 4))
     b = lambda s, a: s.e.read(A(a), 1)
 
-    def call(self, fn, steps=80_000):
+    def call(self, fn, steps=80_000, r4=None):
         self.e.steps = 0
         try:
-            self.e.call(fn, max_steps=steps)
+            self.e.call(fn, max_steps=steps, **({} if r4 is None else {'regs': {4: r4}}))
         except Exception as x:
             self.bad.setdefault(fn, f'{type(x).__name__} {x}'[:80])
 
@@ -111,8 +112,9 @@ class Ecu:
             self.t += 1
             if crank and self.t >= nxt:
                 nxt += half
+                self.quarter = (getattr(self, 'quarter', 3) + 1) % 4          # the list hands on the quarter 0..3 of the two turns
                 for f in self.crank:
-                    self.call(f)
+                    self.call(f, r4=self.quarter)
             for f in (0x4A2C, 0xA59C, 0x4CCE):           # the sensor steps of the 1 ms task 0x00E2FC: airflow, pressure, front oxygen sensor
                 self.call(f)
             due = sorted(x for r, l in self.lists.items() if self.t % r == 0 for x in l)

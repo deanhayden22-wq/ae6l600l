@@ -38,7 +38,7 @@ class Replay:
     def cells(self, r):
         c = lambda f: (f - 32) / 1.8; atm = r['ATM(psi)'] * PSI; ect = c(r['ECT'])
         x = {0x6624: r['RPM'], 0x679C: r['RPM'], 0x6350: ect, 0x6354: ect, 0x4144: ect, 0x6364: c(r['IAT']), 0x65FC: r['MPH'] * 1.609344, 0x6600: r['MPH'] * 1.609344, 0x64D8: r['Accelerator'],
-             0x62DC: r['Throttle'] * .8, 0x63C4: r['MAF'], 0x63B4: r['MAF'], 0x6898: atm, 0x689C: atm, 0x4130: 14.}
+             0x62DC: r['Throttle'] * .8, 0x63C4: r['MAF'], 0x63B4: r['MAF'], 0x63CC: r['MAF'], 0x6898: atm, 0x689C: atm, 0x4130: 14.}
         if self.trims: x.update({0x76D4: 1 + r['AFC'] / 100, 0x7878: r['AFL'] / 100})
         return x, r['mrp'] * PSI + atm
 
@@ -50,6 +50,21 @@ class Replay:
         self.x, self.p = x1, p1; e = self.e
         q = e.u16(0x6852) * .0004882812
         return {'RQTQ': e.f(0x8558), 'Trgt_Boost': e.f(0x5CA4) / PSI, 'wgdc': e.f(0x5C98), 'FFB': 14.7 / q if q > .3 else 0., 'Timing': e.f(0x7E90), 'load': e.f(0x63F8), 'gear': e.b(0x6810), 'IPW': e.f(0x7D84) / 1000}
+
+
+class ColdStart(Replay):
+    """from the first turn of the starter: coolant kept from the start ([6354]), key-off coolant and air pump values as given"""
+    def __init__(self, name, row, stop_ect=90., pump_rise=188., force=None, **k):
+        r = {**row, 'RPM': 0., 'mrp': 0., 'MAF': 0.}; self.start = None
+        super().__init__(name, r, force={0x65F6: 1, 0x415C: 1, 0x726C: 1, 0x65C0: 1, 0x65D0: 1, 0x65B4: 1, **(force or {})}, warm=600, trims=True, **k)
+        e = self.e; e.set({0x65F6: 0, 0x415C: 0, 0x4166: 1}); e.free(0x726C)
+        for cell, v in ((0x3654, stop_ect), (0x224C, pump_rise)): e.call(0xBDBCC, regs={4: 0xFFFF0000 | cell}, fregs={4: v})
+        e.put(0x225C, 2, 0x01FE); e.call(0x594F8)
+
+    def cells(self, r):
+        x, p = super().cells(r)
+        if self.start is None: self.start = x[0x6354]
+        return {**x, 0x6354: self.start}, p
 
 
 def logged(r): return {**{k: r[k] for k in ('RQTQ', 'Trgt_Boost', 'wgdc', 'FFB', 'load', 'IPW')}, 'Timing': r['Timing'] - r['FBKC'] - r['FLKC']}
