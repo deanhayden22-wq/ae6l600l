@@ -12746,3 +12746,14 @@ Trace: `disassembly/analysis/into_open_loop_trace.txt`. Check: `scripts/trace/em
 * **Stock** stays in closed loop for 4 to 5 s at load 2.2 (delay word 750, `0x0CBC62`). The tune has 0.
 
 Not needed by the logs, but possible: a ramp twice as fast closes the gap on a fast stab and halves it after a gear change.
+
+---
+
+## 480. After a flash the cams stay parked until one warm idle under 1100 rpm, and the fuel trim for full pedal can stay at 0 for days — **ANSWERS plan row 293; ADDS to items 127, 379 and 474; 2026-12-30; SINGLE READER; EMULATION, SEEN IN TWO LOGS**
+
+Trace: `disassembly/analysis/after_a_flash_trace.txt`. Check: `scripts/trace/emu_after_a_flash.py` (4 checks, all PASS); logs: `scripts/trace/after_flash_in_logs.py`. Table for use: `docs/after-a-flash.md`.
+
+* **Cam zero** `[36D8]`, `[36E0]`: needs 10 s above 50 °C coolant, then about 2 s of idle under 1100 rpm at a standstill, at 50 to 100 °C. Until then both cams stay parked, for a whole drive if need be. Same in stock.
+* **Seen on the car:** of 20 cold starts only the first after 20.19c and the first after 20.19e read 3 to 4 degrees of cam while cold; both fall to 0 as rpm first goes under 1100. So `avcs` above 0 at a cold idle means the learned values were wiped (inferred, two cases).
+* **Fuel trim above 40 g/s**, the cell full pedal uses: still 0 after 107 minutes and 54 km on 20.19e. Compare full-pedal fuel between drives only with that cell in view.
+* **IAM** is 1.0 and the fine knock table 0 from the first start in the tune.

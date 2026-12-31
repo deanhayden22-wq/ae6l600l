@@ -34,6 +34,7 @@ before making a decision.
 - [channel-index.md](channel-index.md) — every logged channel: what makes it,
   its trace, how well it rebuilds, what is missing. **Start here when a logged
   value does not match its table.**
+- [after-a-flash.md](after-a-flash.md) — what the ECU learns again after a flash, when, and what is off until then
 - [workflow.md](workflow.md) — the drive→log→ingest→diff→propose→flash
   iteration loop. Read this before running any analysis script.
 
