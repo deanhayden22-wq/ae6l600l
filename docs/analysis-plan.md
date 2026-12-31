@@ -673,7 +673,7 @@ the journal on another model. About 3 hours.
 | 294 | ✓ **Hot intake air and heat soak** — done 2026-12-30 (batch 43) | `[6364]`, `[7E90]`, `[5CA8]`, `[5C98]` | item 481: 0.39 deg less timing per 10 F above 50 F, the same in the logs; nothing else moves; cold air under 50 F takes duty |
 | 295 | ✓ **Boost, load and torque in thin air** — done 2026-12-30 (batch 43) | `[6898]`, `[5CA8]`, `[5CA4]`, `[5C98]` | item 482: the target is absolute, so at 1000 m 1.7 psi more boost at 4000 rpm and 2.7 psi less at 6000; no new code |
 | 296 | ✓ **Side effects of a table edit** — done 2026-12-30 (batch 43) | 130 changed tables, seven states | item 483: only the MAF curve reaches fuel, load, timing and cams at once; the rest stay with their own output; `docs/edit-side-effects.md` |
-| 297 | **The gear the ECU believes, with the changed gearbox** (batch 43) | `[6810]`, `[5FC0]`, its limits; rpm and speed of all 20.19c and 20.19e logs | 3rd and 4th gear are not stock: is the right gear found in every gear, how long does it take after a shift, and which tables use a wrong gear meanwhile |
+| 297 | ✓ **The gear the ECU believes, with the changed gearbox** — done 2026-12-30 (batch 43) | `[6810]`, `[5FC0]`, `0x0C3474` | item 484: right in every one of a million logged samples; stock thresholds would read 3rd and 4th one too low; 7 % clutch slip in 3rd reads as 2nd |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

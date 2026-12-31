@@ -12792,3 +12792,14 @@ Trace: `disassembly/analysis/edit_side_effects_trace.txt`. Check: `scripts/trace
 * **Sport pedal map +4 %:** throttle +5 degrees at cruise, and 0.4 to 0.6 psi more boost target at part pedal.
 * **Boost target:** moves duty only where duty is under its limit of 80; at 3000 rpm it does not.
 * **No code and no fuel cut** from any of them, provided the checksum is repaired. Without the repair an edit of a torque or throttle table gives P0605 and no fuel, while other edits show nothing.
+
+---
+
+## 484. The gear is read right in all five gears of the changed gearbox, without delay; only 7 % clutch slip in 3rd would read as 2nd — **ANSWERS plan row 297; CONFIRMS the thresholds of 20.7; ADDS to items 120, 153, 458; 2026-12-30; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/gear_believed_trace.txt`. Check: `scripts/trace/emu_gear_believed.py` (4 checks, all PASS); logs: `scripts/trace/gear_in_logs.py`.
+
+* **In the logs of 20.19c and 20.19e:** over a million samples with a gear engaged, none with a wrong gear. With the stock thresholds 3rd would be read as 2nd and 4th as 3rd.
+* **After a shift** both gear bytes are right within 20 ms. While the clutch is open they follow rpm and road speed and can pass through other gears, 0.4 to 0.8 s when a gear is skipped.
+* **Distance to the edges:** 3rd is 7 % from "2nd", the other gears 11 % or more. A slipping clutch in 3rd would therefore show as gear 2 in byte `0xFFFF6810`.
+* **What hangs on it at full pedal:** the torque limit, 371 in 1st to 3rd and 350 in 4th and 5th at 4500 rpm, which is the 2 psi step of 20.19c.
