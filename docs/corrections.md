@@ -12311,3 +12311,17 @@ Trace: `disassembly/analysis/cells_self_tests_second_trace.txt`. Rule: `scripts/
 * 75 cells of the anti-theft and access-lock code stay without a name on purpose.
 
 Readers that use a pointer or a table are not seen. No lever.
+
+---
+
+## 448. Every RAM cell the code uses now has a name; the last 275 are kept values, table elements and message bytes — **ANSWERS plan row 258; COMPLETES items 439 and 444 to 447; 2026-12-30; SINGLE READER; MECHANICAL**
+
+Trace: `disassembly/analysis/cells_without_store_trace.txt`. Emulation: `scripts/trace/emu_cells_without_store.py` (5 checks, all PASS).
+
+* **41 kept values:** stored through the guarded write `0x0BDBCC`. The value is at the address, its check word at +4.
+* **92 table elements** and **40 bytes of received messages,** both stored through a pointer. The receive table `0x063690` gives frame and byte number, so the names say `can_501_byte_3_5F7C`.
+* **85 cells with a known writer** that the earlier items missed, 22 of them converter channels `[4024]`..`[4062]`.
+* **17 cells with no store found.** Two are dead copies, the rest are filled by hardware or through pointers (inferred).
+* **Exception:** cells of the anti-theft and access-lock code stay without a name on purpose.
+
+Names state the writer and the kind of value, not a meaning. No lever.

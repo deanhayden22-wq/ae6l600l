@@ -151,6 +151,72 @@ def propose(ranges, old=None):
     return out, left
 
 
+KEEP = {0xBDBCC: 'float', 0xBDB92: '32 bit'}                # guarded write: value at r4, its check word at r4 + 4
+STUBS = (0x317C, 0x3190)
+
+
+def frames(rom=TP.C):
+    """the message table 0x063690: 16 bytes each, id, channel word (third byte = length), buffer -> {cell: (id, byte number)}"""
+    out, a = {}, 0x63690
+    while 0 < int.from_bytes(rom[a:a + 4], 'big') < 0x800 and rom[a + 8:a + 10] == b'\xff\xff':
+        for i in range(rom[a + 6]):
+            out[int.from_bytes(rom[a + 10:a + 12], 'big') + i] = (int.from_bytes(rom[a:a + 4], 'big'), i)
+        a += 16
+    return out
+
+
+def _calls(e):
+    try:
+        return e, [q for q in RW.static(e)[2] if q[0] == 'to']
+    except Exception:
+        return e, []
+
+
+def rest(old=None):
+    """cells that code uses but no store with a known address writes: [(address, size, kind, name, statement, evidence, readers)]"""
+    lab = {a: x for a, x in labels().items() if old is None or a not in old}
+    nm = {a & 0xFFFF for a in lab if a >> 16 == 0xFFFF}
+    fn = {a: x['name'] for a, x in lab.items() if a < 0x100000}
+    ext = sorted((int(f['entry'], 16), int(f['end'], 16)) for f in RW.FUN)
+    home = lambda pc: max((e for e, x in ext if e <= pc < x), default=None)
+    rd, wr, run = RW.collect()
+    acc, keep = collections.defaultdict(lambda: ([], [])), collections.defaultdict(set)
+    with Pool(8) as p:
+        for e, l in p.imap_unordered(_static, RW.ENTRY, chunksize=40):
+            for c, z, k in l:
+                acc[c, z][k == 'W'].append(e)
+        for e, l in p.imap_unordered(_calls, RW.ENTRY, chunksize=40):
+            for _, t, r in l:
+                if t in KEEP and r[0] is not None and r[0] >> 16 == 0xFFFF:
+                    keep[r[0] & 0xFFFF].add((e, t))
+    out, seen, FR = [], set(), frames()
+    f3 = lambda l: ', '.join(f'0x{q:06X}' for q in l[:3]) + (f' and {len(l) - 3} more' if len(l) > 3 else '')
+    short = lambda f: re.sub(r'^(thunk_to|call|chain\d*|store|fn|sub)_', 'at_', fn.get(f, f'fn_{f:06X}'))[:34].rstrip('_')
+    for a, z in sorted(acc, key=lambda k: (k[0], -k[1])):
+        if a in nm or a in seen or any(a - i in nm for i in (1, 2, 3)) and not keep.get(a):
+            continue
+        seen |= set(range(a, a + z))
+        r, w = sorted({f for q in (1, 2, 4) for f in acc.get((a, q), ((), ()))[0]}), sorted({f for q in (1, 2, 4) for f in acc.get((a, q), ((), ()))[1]})
+        if a in LOCKCELL or any(locked(f) for f in r + w):
+            continue
+        ran = collections.Counter(home(pc) for e, pc, *_ in run.get(a, ()) if home(pc) and not 0xBD000 <= pc < 0xBF000)
+        used = f'; used by {f3(r)}' if r else '; no reader with a known address'
+        if keep.get(a):
+            k = sorted(keep[a]); q = min(k, key=lambda x: (bool(INIT.search(fn.get(x[0], ''))), x))
+            out.append((a, 4, 'kept', f'{short(q[0])}_kept_{a:04X}', f'{KEEP[q[1]]}: guarded value, its check word at +4. Stored through 0x{q[1]:06X} by {f3([x[0] for x in k])}{used}.', k, r))
+        elif w:
+            out.append((a, z, 'work', f'{short(w[0])}_work_{a:04X}', f'{WORD[z]}: worked out in the writer. Written by {f3(w)}{used}.', w, r))
+        elif ran:
+            q = ran.most_common(1)[0][0]
+            out.append((a, z, 'elem', f'{short(q)}_elem_{a:04X}', f'{WORD[z]}: element of a table or record. Stored through a pointer or index in 0x{q:06X}{used}.', q, r))
+        elif a in FR:
+            i, n = FR[a]
+            out.append((a, z, 'rxbyte', f'can_{i:03X}_byte_{n}_{a:04X}', f'u8: byte {n} (from 0) of message 0x{i:03X}, put there by the receive routine 0x005EA4 (table 0x063690){used}.', (i, n), r))
+        elif r:
+            out.append((a, z, 'in', f'{short(r[0])}_in_{a:04X}', f'{WORD[z]}: no store was found{used}.', None, r))
+    return out
+
+
 if __name__ == '__main__':
     rg = [tuple(int(x, 16) for x in p.split('-')) for p in sys.argv[1].split(',')]
     o, left = propose(rg)

@@ -123037,6 +123037,2766 @@
    "item": 447,
    "cluster": "cells_self_tests_second",
    "decoded_name": "floor_float_work_B718"
+  },
+  {
+   "address": "0x0040D4",
+   "kind": "function",
+   "name": "adc_read_32_channels",
+   "comment": "Start-up read: starts the three converters, waits for each, copies 32 results to [4024]..[4062]. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_read_32_channels"
+  },
+  {
+   "address": "0xFFFF203A",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_203A",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_203A"
+  },
+  {
+   "address": "0xFFFF203B",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_203B",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_203B"
+  },
+  {
+   "address": "0xFFFF203C",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_203C",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_203C"
+  },
+  {
+   "address": "0xFFFF203D",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_203D",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_203D"
+  },
+  {
+   "address": "0xFFFF203E",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_203E",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_203E"
+  },
+  {
+   "address": "0xFFFF203F",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_203F",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_203F"
+  },
+  {
+   "address": "0xFFFF2040",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_2040",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_2040"
+  },
+  {
+   "address": "0xFFFF2041",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_2041",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_2041"
+  },
+  {
+   "address": "0xFFFF2042",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_2042",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_2042"
+  },
+  {
+   "address": "0xFFFF2043",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_2043",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_2043"
+  },
+  {
+   "address": "0xFFFF2044",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_2044",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_2044"
+  },
+  {
+   "address": "0xFFFF2045",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_2045",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_2045"
+  },
+  {
+   "address": "0xFFFF2046",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_2046",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_2046"
+  },
+  {
+   "address": "0xFFFF2047",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_2047",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_2047"
+  },
+  {
+   "address": "0xFFFF2048",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_2048",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_2048"
+  },
+  {
+   "address": "0xFFFF2049",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_2049",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_2049"
+  },
+  {
+   "address": "0xFFFF204A",
+   "kind": "ram",
+   "name": "vin_agreed_copy_elem_204A",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x02E394; used by 0x0A9A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_agreed_copy_elem_204A"
+  },
+  {
+   "address": "0xFFFF20EC",
+   "kind": "ram",
+   "name": "plate_heat_correction_kept_20EC",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01D540; used by 0x01D540, 0x01DC9E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "plate_heat_correction_kept_20EC"
+  },
+  {
+   "address": "0xFFFF2114",
+   "kind": "ram",
+   "name": "stop_learn_defaults_kept_2114",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E0FA; used by 0x01DC9E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "stop_learn_defaults_kept_2114"
+  },
+  {
+   "address": "0xFFFF2124",
+   "kind": "ram",
+   "name": "stop_learn_defaults_kept_2124",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E0FA; used by 0x01DC9E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "stop_learn_defaults_kept_2124"
+  },
+  {
+   "address": "0xFFFF2140",
+   "kind": "ram",
+   "name": "stuck_trim_start_kept_2140",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E74A, 0x01E786, 0x01E9F0; used by 0x01DC9E, 0x01E9F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "stuck_trim_start_kept_2140"
+  },
+  {
+   "address": "0xFFFF2148",
+   "kind": "ram",
+   "name": "throttle_zero_stuck_trim_kept_2148",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01E9F0; used by 0x01DC9E, 0x01E9F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "throttle_zero_stuck_trim_kept_2148"
+  },
+  {
+   "address": "0xFFFF21A4",
+   "kind": "ram",
+   "name": "at_020468_02053E_kept_21A4",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x01FE34, 0x02053E; used by 0x08E774. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "at_020468_02053E_kept_21A4"
+  },
+  {
+   "address": "0xFFFF21B4",
+   "kind": "ram",
+   "name": "tumble_valve_positions_kept_21B4",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x0209DC, 0x020E6A, 0x020F32; used by 0x0209DC, 0x020E6A, 0x060912 and 1 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "tumble_valve_positions_kept_21B4"
+  },
+  {
+   "address": "0xFFFF21C4",
+   "kind": "ram",
+   "name": "tumble_valve_positions_kept_21C4",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x0209DC, 0x020E6A, 0x020F32; used by 0x0209DC, 0x020E6A, 0x060912. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "tumble_valve_positions_kept_21C4"
+  },
+  {
+   "address": "0xFFFF21E4",
+   "kind": "ram",
+   "name": "pedal_zeros_reset_kept_21E4",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021150, 0x021416; used by 0x021416, 0x06C414, 0x06C4A2. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "pedal_zeros_reset_kept_21E4"
+  },
+  {
+   "address": "0xFFFF21EC",
+   "kind": "ram",
+   "name": "pedal_zeros_reset_kept_21EC",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021150, 0x021416; used by 0x021416, 0x06C414, 0x06C4A2. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "pedal_zeros_reset_kept_21EC"
+  },
+  {
+   "address": "0xFFFF21F4",
+   "kind": "ram",
+   "name": "pedal_zeros_reset_kept_21F4",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021150, 0x021416; used by 0x021416, 0x06C488. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "pedal_zeros_reset_kept_21F4"
+  },
+  {
+   "address": "0xFFFF2208",
+   "kind": "ram",
+   "name": "air_pump_pressure_rise_kept_2208",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x021E22, 0x021FE0; used by 0x021FE0, 0x022210, 0x024CF8 and 1 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "air_pump_pressure_rise_kept_2208"
+  },
+  {
+   "address": "0xFFFF2224",
+   "kind": "ram",
+   "name": "coldest_temp_since_start_kept_2224",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x024150, 0x0242DE; used by 0x024150. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "coldest_temp_since_start_kept_2224"
+  },
+  {
+   "address": "0xFFFF222C",
+   "kind": "ram",
+   "name": "coldest_temp_since_start_kept_222C",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x024150, 0x0242DE; used by 0x024150. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "coldest_temp_since_start_kept_222C"
+  },
+  {
+   "address": "0xFFFF2234",
+   "kind": "ram",
+   "name": "coldest_temp_keep_kept_2234",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x02423E, 0x0242DE; used by 0x08E58C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "coldest_temp_keep_kept_2234"
+  },
+  {
+   "address": "0xFFFF2268",
+   "kind": "ram",
+   "name": "intake_air_keep_kept_2268",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x025866, 0x025BA8; used by 0x0258C6, 0x025978. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "intake_air_keep_kept_2268"
+  },
+  {
+   "address": "0xFFFF24F8",
+   "kind": "ram",
+   "name": "key_on_pressure_jump_kept_24F8",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x06F852, 0x06F8B2, 0x06F968; used by 0x06F8B2, 0x06F968. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "key_on_pressure_jump_kept_24F8"
+  },
+  {
+   "address": "0xFFFF25B4",
+   "kind": "ram",
+   "name": "misfire1000_snapshot_store_kept_25B4",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x075846, 0x07B8C2; used by 0x07B8C2, 0x07BCC0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire1000_snapshot_store_kept_25B4"
+  },
+  {
+   "address": "0xFFFF25BC",
+   "kind": "ram",
+   "name": "misfire1000_snapshot_store_kept_25BC",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x075846, 0x07B8C2; used by 0x07B8C2, 0x07BCC0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire1000_snapshot_store_kept_25BC"
+  },
+  {
+   "address": "0xFFFF25C4",
+   "kind": "ram",
+   "name": "misfire1000_snapshot_store_kept_25C4",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x075846, 0x07B8C2; used by 0x07B8C2, 0x07BCC0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire1000_snapshot_store_kept_25C4"
+  },
+  {
+   "address": "0xFFFF2D48",
+   "kind": "ram",
+   "name": "misfire_kept_counters_restore_kept_2D48",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, 0x074E30, 0x07515E; used by 0x0752D4. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_kept_counters_restore_kept_2D48"
+  },
+  {
+   "address": "0xFFFF2D50",
+   "kind": "ram",
+   "name": "misfire_kept_counters_save_kept_2D50",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, 0x074E30, 0x0752D4; used by 0x07515E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_kept_counters_save_kept_2D50"
+  },
+  {
+   "address": "0xFFFF2D58",
+   "kind": "ram",
+   "name": "misfire_kept_counters_restore_kept_2D58",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, 0x074E30, 0x07515E; used by 0x0752D4. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_kept_counters_restore_kept_2D58"
+  },
+  {
+   "address": "0xFFFF2D60",
+   "kind": "ram",
+   "name": "misfire_kept_counters_save_kept_2D60",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, 0x074E30, 0x0752D4; used by 0x07515E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_kept_counters_save_kept_2D60"
+  },
+  {
+   "address": "0xFFFF2D68",
+   "kind": "ram",
+   "name": "misfire_kept_counters_restore_kept_2D68",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, 0x074E30, 0x07515E; used by 0x0752D4. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_kept_counters_restore_kept_2D68"
+  },
+  {
+   "address": "0xFFFF2D70",
+   "kind": "ram",
+   "name": "misfire_kept_counters_save_kept_2D70",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, 0x074E30, 0x0752D4; used by 0x07515E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_kept_counters_save_kept_2D70"
+  },
+  {
+   "address": "0xFFFF2D78",
+   "kind": "ram",
+   "name": "misfire_kept_counters_restore_kept_2D78",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, 0x074E30, 0x07515E; used by 0x0752D4. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_kept_counters_restore_kept_2D78"
+  },
+  {
+   "address": "0xFFFF2D80",
+   "kind": "ram",
+   "name": "misfire_kept_counters_save_kept_2D80",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x074C7E, 0x074E30, 0x0752D4; used by 0x07515E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_kept_counters_save_kept_2D80"
+  },
+  {
+   "address": "0xFFFF315C",
+   "kind": "ram",
+   "name": "kept_3158_bytes_clear_work_315C",
+   "comment": "u16: worked out in the writer. Written by 0x02EE78, 0x02EF26, 0x02F57E and 1 more; used by 0x02F57E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "kept_3158_bytes_clear_work_315C"
+  },
+  {
+   "address": "0xFFFF315E",
+   "kind": "ram",
+   "name": "kept_3158_bytes_clear_work_315E",
+   "comment": "u16: worked out in the writer. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more; used by 0x02EF0C, 0x02F6E0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "kept_3158_bytes_clear_work_315E"
+  },
+  {
+   "address": "0xFFFF3160",
+   "kind": "ram",
+   "name": "kept_3158_bytes_clear_work_3160",
+   "comment": "u16: worked out in the writer. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more; used by 0x02EF0C, 0x02F6E0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "kept_3158_bytes_clear_work_3160"
+  },
+  {
+   "address": "0xFFFF3168",
+   "kind": "ram",
+   "name": "kept_3164_3168_reset_work_3168",
+   "comment": "u16: worked out in the writer. Written by 0x02FCF0, 0x02FD3A, 0x02FD8C; used by 0x02FD3A, 0x02FD42, 0x02FD8C and 1 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "kept_3164_3168_reset_work_3168"
+  },
+  {
+   "address": "0xFFFF31DC",
+   "kind": "ram",
+   "name": "kept_31DC_31E0_31E8_reset_work_31DC",
+   "comment": "u16: worked out in the writer. Written by 0x03CCA4, 0x03CD4A; used by 0x03CD4A, 0x09155E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "kept_31DC_31E0_31E8_reset_work_31DC"
+  },
+  {
+   "address": "0xFFFF3204",
+   "kind": "ram",
+   "name": "write_8038_stored_retard_kept_3204",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x041DA8; used by 0x041DA8, 0x05D032. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "write_8038_stored_retard_kept_3204"
+  },
+  {
+   "address": "0xFFFF344C",
+   "kind": "ram",
+   "name": "idle_air_drift_reference_kept_344C",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x054194, 0x05456E; used by 0x054260. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "idle_air_drift_reference_kept_344C"
+  },
+  {
+   "address": "0xFFFF3454",
+   "kind": "ram",
+   "name": "idle_air_drift_reference_kept_3454",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x054194, 0x05456E; used by 0x054260. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "idle_air_drift_reference_kept_3454"
+  },
+  {
+   "address": "0xFFFF364C",
+   "kind": "ram",
+   "name": "sai_valve_time_left_kept_364C",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x0594A0, 0x0599FE; used by 0x0599FE, 0x06291A, 0x062A8E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "sai_valve_time_left_kept_364C"
+  },
+  {
+   "address": "0xFFFF3CB0",
+   "kind": "ram",
+   "name": "scan_values_memory_lost_kept_3CB0",
+   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6EAC, 0x0A8C34; used by 0x0A6F3C, 0x0A8C34. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "scan_values_memory_lost_kept_3CB0"
+  },
+  {
+   "address": "0xFFFF3CB8",
+   "kind": "ram",
+   "name": "scan_values_memory_lost_kept_3CB8",
+   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6C68, 0x0A6F3C; used by 0x0A6EAC. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "scan_values_memory_lost_kept_3CB8"
+  },
+  {
+   "address": "0xFFFF3CC8",
+   "kind": "ram",
+   "name": "scan_values_memory_lost_kept_3CC8",
+   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6C68, 0x0A6EAC and 1 more; used by 0x0A6F3C, 0x0A937C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "scan_values_memory_lost_kept_3CC8"
+  },
+  {
+   "address": "0xFFFF3CD0",
+   "kind": "ram",
+   "name": "scan_values_memory_lost_kept_3CD0",
+   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6C68, 0x0A6F3C; used by 0x0A6EAC. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "scan_values_memory_lost_kept_3CD0"
+  },
+  {
+   "address": "0xFFFF3CE0",
+   "kind": "ram",
+   "name": "scan_values_memory_lost_kept_3CE0",
+   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6EAC, 0x0A94B0; used by 0x0A6F3C, 0x0A94B0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "scan_values_memory_lost_kept_3CE0"
+  },
+  {
+   "address": "0xFFFF3CE8",
+   "kind": "ram",
+   "name": "scan_values_memory_lost_kept_3CE8",
+   "comment": "32 bit: guarded value, its check word at +4. Stored through 0x0BDB92 by 0x0A6908, 0x0A6C68, 0x0A6F3C; used by 0x0A6EAC. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "scan_values_memory_lost_kept_3CE8"
+  },
+  {
+   "address": "0xFFFF4028",
+   "kind": "ram",
+   "name": "adc_result_02_4028",
+   "comment": "u16: converter channel 2 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x00D64C, 0x00D658, 0x00D718 and 3 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_02_4028"
+  },
+  {
+   "address": "0xFFFF402A",
+   "kind": "ram",
+   "name": "adc_result_03_402A",
+   "comment": "u16: converter channel 3 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x0588F0, 0x05891C, 0x058992. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_03_402A"
+  },
+  {
+   "address": "0xFFFF402C",
+   "kind": "ram",
+   "name": "adc_result_04_402C",
+   "comment": "u16: converter channel 4 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x004CF8, 0x004F5E, 0x00515C and 2 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_04_402C"
+  },
+  {
+   "address": "0xFFFF402E",
+   "kind": "ram",
+   "name": "adc_result_05_402E",
+   "comment": "u16: converter channel 5 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x0056EC, 0x0056F4, 0x021F34 and 9 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_05_402E"
+  },
+  {
+   "address": "0xFFFF4030",
+   "kind": "ram",
+   "name": "adc_result_06_4030",
+   "comment": "u16: converter channel 6 of 32, copied by 0x0040D4 and the converter interrupts; no reader with a known address. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_06_4030"
+  },
+  {
+   "address": "0xFFFF4036",
+   "kind": "ram",
+   "name": "adc_result_09_4036",
+   "comment": "u16: converter channel 9 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x005834, 0x005840, 0x005900 and 4 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_09_4036"
+  },
+  {
+   "address": "0xFFFF4038",
+   "kind": "ram",
+   "name": "adc_result_10_4038",
+   "comment": "u16: converter channel 10 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x005834, 0x005840, 0x005900 and 3 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_10_4038"
+  },
+  {
+   "address": "0xFFFF403A",
+   "kind": "ram",
+   "name": "adc_result_11_403A",
+   "comment": "u16: converter channel 11 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x00D4EC, 0x00D4FC, 0x00D592 and 2 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_11_403A"
+  },
+  {
+   "address": "0xFFFF403C",
+   "kind": "ram",
+   "name": "adc_result_12_403C",
+   "comment": "u16: converter channel 12 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x005376. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_12_403C"
+  },
+  {
+   "address": "0xFFFF403E",
+   "kind": "ram",
+   "name": "adc_result_13_403E",
+   "comment": "u16: converter channel 13 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x06C00A. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_13_403E"
+  },
+  {
+   "address": "0xFFFF4046",
+   "kind": "ram",
+   "name": "adc_result_17_4046",
+   "comment": "u16: converter channel 17 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x00D4EC, 0x00D4FC, 0x00D592 and 2 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_17_4046"
+  },
+  {
+   "address": "0xFFFF4048",
+   "kind": "ram",
+   "name": "adc_result_18_4048",
+   "comment": "u16: converter channel 18 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x00C36C, 0x00C374, 0x0207D0 and 1 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_18_4048"
+  },
+  {
+   "address": "0xFFFF404A",
+   "kind": "ram",
+   "name": "adc_result_19_404A",
+   "comment": "u16: converter channel 19 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x00C36C, 0x00C374, 0x0207D0 and 1 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_19_404A"
+  },
+  {
+   "address": "0xFFFF404C",
+   "kind": "ram",
+   "name": "adc_result_20_404C",
+   "comment": "u16: converter channel 20 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x00C36C, 0x00C374. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_20_404C"
+  },
+  {
+   "address": "0xFFFF404E",
+   "kind": "ram",
+   "name": "adc_result_21_404E",
+   "comment": "u16: converter channel 21 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x00C36C, 0x00C374. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_21_404E"
+  },
+  {
+   "address": "0xFFFF4050",
+   "kind": "ram",
+   "name": "adc_result_22_4050",
+   "comment": "u16: converter channel 22 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x00C5FC, 0x00C612. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_22_4050"
+  },
+  {
+   "address": "0xFFFF4052",
+   "kind": "ram",
+   "name": "adc_result_23_4052",
+   "comment": "u16: converter channel 23 of 32, copied by 0x0040D4 and the converter interrupts; no reader with a known address. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_23_4052"
+  },
+  {
+   "address": "0xFFFF4054",
+   "kind": "ram",
+   "name": "adc_result_24_4054",
+   "comment": "u16: converter channel 24 of 32, copied by 0x0040D4 and the converter interrupts; no reader with a known address. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_24_4054"
+  },
+  {
+   "address": "0xFFFF4056",
+   "kind": "ram",
+   "name": "adc_result_25_4056",
+   "comment": "u16: converter channel 25 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x004CF8, 0x004F5E, 0x00515C and 1 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_25_4056"
+  },
+  {
+   "address": "0xFFFF4058",
+   "kind": "ram",
+   "name": "adc_result_26_4058",
+   "comment": "u16: converter channel 26 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x0081C0, 0x0081C8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_26_4058"
+  },
+  {
+   "address": "0xFFFF405E",
+   "kind": "ram",
+   "name": "adc_result_29_405E",
+   "comment": "u16: converter channel 29 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x006584, 0x00658C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_29_405E"
+  },
+  {
+   "address": "0xFFFF4060",
+   "kind": "ram",
+   "name": "adc_result_30_4060",
+   "comment": "u16: converter channel 30 of 32, copied by 0x0040D4 and the converter interrupts; used by 0x005978, 0x005980, 0x01F97C and 1 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "adc_result_30_4060"
+  },
+  {
+   "address": "0xFFFF40D0",
+   "kind": "ram",
+   "name": "front_o2_resistance_elem_40D0",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x005004; used by 0x06C00A. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "front_o2_resistance_elem_40D0"
+  },
+  {
+   "address": "0xFFFF4334",
+   "kind": "ram",
+   "name": "misfire_mon_chain_caller_ch0_in_4334",
+   "comment": "32 bit: no store was found; used by 0x0758DE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_chain_caller_ch0_in_4334"
+  },
+  {
+   "address": "0xFFFF4338",
+   "kind": "ram",
+   "name": "misfire_mon_chain_caller_ch0_in_4338",
+   "comment": "32 bit: no store was found; used by 0x0758DE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_chain_caller_ch0_in_4338"
+  },
+  {
+   "address": "0xFFFF433C",
+   "kind": "ram",
+   "name": "misfire_mon_chain_caller_ch0_in_433C",
+   "comment": "32 bit: no store was found; used by 0x0758DE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_chain_caller_ch0_in_433C"
+  },
+  {
+   "address": "0xFFFF4340",
+   "kind": "ram",
+   "name": "misfire_mon_chain_caller_ch0_in_4340",
+   "comment": "32 bit: no store was found; used by 0x0758DE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_chain_caller_ch0_in_4340"
+  },
+  {
+   "address": "0xFFFF4344",
+   "kind": "ram",
+   "name": "misfire_mon_chain_caller_ch0_in_4344",
+   "comment": "32 bit: no store was found; used by 0x0758DE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_chain_caller_ch0_in_4344"
+  },
+  {
+   "address": "0xFFFF436C",
+   "kind": "ram",
+   "name": "crank_window_init_elem_436C",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00BADC; used by 0x00BB6C, 0x0758DE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "crank_window_init_elem_436C"
+  },
+  {
+   "address": "0xFFFF436D",
+   "kind": "ram",
+   "name": "crank_window_init_elem_436D",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00BADC; used by 0x0758DE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "crank_window_init_elem_436D"
+  },
+  {
+   "address": "0xFFFF4374",
+   "kind": "ram",
+   "name": "misfire_mon_chain_caller_ch1_in_4374",
+   "comment": "32 bit: no store was found; used by 0x075C4A. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_chain_caller_ch1_in_4374"
+  },
+  {
+   "address": "0xFFFF4378",
+   "kind": "ram",
+   "name": "misfire_mon_chain_caller_ch1_in_4378",
+   "comment": "32 bit: no store was found; used by 0x075C4A. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_chain_caller_ch1_in_4378"
+  },
+  {
+   "address": "0xFFFF437C",
+   "kind": "ram",
+   "name": "misfire_mon_chain_caller_ch1_in_437C",
+   "comment": "32 bit: no store was found; used by 0x075C4A. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_chain_caller_ch1_in_437C"
+  },
+  {
+   "address": "0xFFFF4380",
+   "kind": "ram",
+   "name": "misfire_mon_chain_caller_ch1_in_4380",
+   "comment": "32 bit: no store was found; used by 0x075C4A. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_chain_caller_ch1_in_4380"
+  },
+  {
+   "address": "0xFFFF4384",
+   "kind": "ram",
+   "name": "misfire_mon_chain_caller_ch1_in_4384",
+   "comment": "32 bit: no store was found; used by 0x075C4A. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_chain_caller_ch1_in_4384"
+  },
+  {
+   "address": "0xFFFF43AC",
+   "kind": "ram",
+   "name": "crank_window_init_elem_43AC",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00BADC; used by 0x00BB6C, 0x075C4A. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "crank_window_init_elem_43AC"
+  },
+  {
+   "address": "0xFFFF43AD",
+   "kind": "ram",
+   "name": "crank_window_init_elem_43AD",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00BADC; used by 0x075C4A. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "crank_window_init_elem_43AD"
+  },
+  {
+   "address": "0xFFFF43DC",
+   "kind": "ram",
+   "name": "pwm_channel_duty_store_elem_43DC",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00BE74; used by 0x00C148. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "pwm_channel_duty_store_elem_43DC"
+  },
+  {
+   "address": "0xFFFF43E0",
+   "kind": "ram",
+   "name": "pwm_channel_duty_store_elem_43E0",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00BE74; used by 0x00C148. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "pwm_channel_duty_store_elem_43E0"
+  },
+  {
+   "address": "0xFFFF43E4",
+   "kind": "ram",
+   "name": "cam_valve_pwm_init_elem_43E4",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00BF80; used by 0x00C148. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_valve_pwm_init_elem_43E4"
+  },
+  {
+   "address": "0xFFFF43E8",
+   "kind": "ram",
+   "name": "cam_valve_pwm_init_elem_43E8",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00BF80; used by 0x00C148. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_valve_pwm_init_elem_43E8"
+  },
+  {
+   "address": "0xFFFF444C",
+   "kind": "ram",
+   "name": "p0141_heater_task_in_444C",
+   "comment": "u8: no store was found; used by 0x082018, 0x0822D0, 0x08232E and 1 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "p0141_heater_task_in_444C"
+  },
+  {
+   "address": "0xFFFF44AC",
+   "kind": "ram",
+   "name": "tumble_volts_filter_elem_44AC",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00D4FC; used by 0x0209DC. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "tumble_volts_filter_elem_44AC"
+  },
+  {
+   "address": "0xFFFF44B8",
+   "kind": "ram",
+   "name": "throttle_position_range_check_elem_44B8",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00D658; used by 0x01F396, 0x01F3B8, 0x01F3F6 and 2 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "throttle_position_range_check_elem_44B8"
+  },
+  {
+   "address": "0xFFFF44C8",
+   "kind": "ram",
+   "name": "cam_angle_measure_elem_44C8",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00D940; used by 0x0618A8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_measure_elem_44C8"
+  },
+  {
+   "address": "0xFFFF44D8",
+   "kind": "ram",
+   "name": "cam_angle_clear_elem_44D8",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x00D8D0; used by 0x0618A8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_clear_elem_44D8"
+  },
+  {
+   "address": "0xFFFF4572",
+   "kind": "ram",
+   "name": "message_take_elem_4572",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00F97C; used by 0x00DD52. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "message_take_elem_4572"
+  },
+  {
+   "address": "0xFFFF4575",
+   "kind": "ram",
+   "name": "message_take_elem_4575",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00F97C; used by 0x00DDAC. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "message_take_elem_4575"
+  },
+  {
+   "address": "0xFFFF4578",
+   "kind": "ram",
+   "name": "message_take_elem_4578",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00F97C; used by 0x00DE38. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "message_take_elem_4578"
+  },
+  {
+   "address": "0xFFFF457B",
+   "kind": "ram",
+   "name": "message_put_elem_457B",
+   "comment": "u8: element of a table or record. Stored through a pointer or index in 0x00F870; used by 0x00DE92. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "message_put_elem_457B"
+  },
+  {
+   "address": "0xFFFF5C28",
+   "kind": "ram",
+   "name": "front_o2_heater_pedal_stop_elem_5C28",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x013108; used by 0x08204C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "front_o2_heater_pedal_stop_elem_5C28"
+  },
+  {
+   "address": "0xFFFF5E7A",
+   "kind": "ram",
+   "name": "can_420_byte_2_5E7A",
+   "comment": "u8: byte 2 (from 0) of message 0x420, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_420_byte_2_5E7A"
+  },
+  {
+   "address": "0xFFFF5E7C",
+   "kind": "ram",
+   "name": "can_420_byte_4_5E7C",
+   "comment": "u8: byte 4 (from 0) of message 0x420, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_420_byte_4_5E7C"
+  },
+  {
+   "address": "0xFFFF5E7E",
+   "kind": "ram",
+   "name": "can_420_byte_6_5E7E",
+   "comment": "u8: byte 6 (from 0) of message 0x420, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_420_byte_6_5E7E"
+  },
+  {
+   "address": "0xFFFF5E80",
+   "kind": "ram",
+   "name": "can_421_byte_0_5E80",
+   "comment": "u8: byte 0 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_421_byte_0_5E80"
+  },
+  {
+   "address": "0xFFFF5E81",
+   "kind": "ram",
+   "name": "can_421_byte_1_5E81",
+   "comment": "u8: byte 1 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_421_byte_1_5E81"
+  },
+  {
+   "address": "0xFFFF5E83",
+   "kind": "ram",
+   "name": "can_421_byte_3_5E83",
+   "comment": "u8: byte 3 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_421_byte_3_5E83"
+  },
+  {
+   "address": "0xFFFF5E85",
+   "kind": "ram",
+   "name": "can_421_byte_5_5E85",
+   "comment": "u8: byte 5 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_421_byte_5_5E85"
+  },
+  {
+   "address": "0xFFFF5E86",
+   "kind": "ram",
+   "name": "can_421_byte_6_5E86",
+   "comment": "u8: byte 6 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_421_byte_6_5E86"
+  },
+  {
+   "address": "0xFFFF5E87",
+   "kind": "ram",
+   "name": "can_421_byte_7_5E87",
+   "comment": "u8: byte 7 (from 0) of message 0x421, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_421_byte_7_5E87"
+  },
+  {
+   "address": "0xFFFF5E88",
+   "kind": "ram",
+   "name": "can_422_byte_0_5E88",
+   "comment": "u8: byte 0 (from 0) of message 0x422, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_422_byte_0_5E88"
+  },
+  {
+   "address": "0xFFFF5E89",
+   "kind": "ram",
+   "name": "can_422_byte_1_5E89",
+   "comment": "u8: byte 1 (from 0) of message 0x422, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_422_byte_1_5E89"
+  },
+  {
+   "address": "0xFFFF5E8A",
+   "kind": "ram",
+   "name": "can_422_byte_2_5E8A",
+   "comment": "u8: byte 2 (from 0) of message 0x422, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_422_byte_2_5E8A"
+  },
+  {
+   "address": "0xFFFF5E8D",
+   "kind": "ram",
+   "name": "can_422_byte_5_5E8D",
+   "comment": "u8: byte 5 (from 0) of message 0x422, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_422_byte_5_5E8D"
+  },
+  {
+   "address": "0xFFFF5E8F",
+   "kind": "ram",
+   "name": "can_422_byte_7_5E8F",
+   "comment": "u8: byte 7 (from 0) of message 0x422, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x0167F0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_422_byte_7_5E8F"
+  },
+  {
+   "address": "0xFFFF5ECC",
+   "kind": "ram",
+   "name": "can_514_byte_3_5ECC",
+   "comment": "u8: byte 3 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x016FAA. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_514_byte_3_5ECC"
+  },
+  {
+   "address": "0xFFFF5ECD",
+   "kind": "ram",
+   "name": "can_514_byte_4_5ECD",
+   "comment": "u8: byte 4 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x016FAA. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_514_byte_4_5ECD"
+  },
+  {
+   "address": "0xFFFF5ECE",
+   "kind": "ram",
+   "name": "can_514_byte_5_5ECE",
+   "comment": "u8: byte 5 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x016FAA. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_514_byte_5_5ECE"
+  },
+  {
+   "address": "0xFFFF5ECF",
+   "kind": "ram",
+   "name": "can_514_byte_6_5ECF",
+   "comment": "u8: byte 6 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x016FAA. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_514_byte_6_5ECF"
+  },
+  {
+   "address": "0xFFFF5ED0",
+   "kind": "ram",
+   "name": "can_514_byte_7_5ED0",
+   "comment": "u8: byte 7 (from 0) of message 0x514, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x016FAA. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_514_byte_7_5ED0"
+  },
+  {
+   "address": "0xFFFF5ED1",
+   "kind": "ram",
+   "name": "can_620_byte_0_5ED1",
+   "comment": "u8: byte 0 (from 0) of message 0x620, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x016FAA. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_620_byte_0_5ED1"
+  },
+  {
+   "address": "0xFFFF5F21",
+   "kind": "ram",
+   "name": "can_515_byte_5_5F21",
+   "comment": "u8: byte 5 (from 0) of message 0x515, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017AB8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_515_byte_5_5F21"
+  },
+  {
+   "address": "0xFFFF5F24",
+   "kind": "ram",
+   "name": "can_520_byte_0_5F24",
+   "comment": "u8: byte 0 (from 0) of message 0x520, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017AB8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_520_byte_0_5F24"
+  },
+  {
+   "address": "0xFFFF5F25",
+   "kind": "ram",
+   "name": "can_520_byte_1_5F25",
+   "comment": "u8: byte 1 (from 0) of message 0x520, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017AB8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_520_byte_1_5F25"
+  },
+  {
+   "address": "0xFFFF5F26",
+   "kind": "ram",
+   "name": "can_520_byte_2_5F26",
+   "comment": "u8: byte 2 (from 0) of message 0x520, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017AB8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_520_byte_2_5F26"
+  },
+  {
+   "address": "0xFFFF5F28",
+   "kind": "ram",
+   "name": "can_520_byte_4_5F28",
+   "comment": "u8: byte 4 (from 0) of message 0x520, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017AB8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_520_byte_4_5F28"
+  },
+  {
+   "address": "0xFFFF5F7C",
+   "kind": "ram",
+   "name": "can_501_byte_3_5F7C",
+   "comment": "u8: byte 3 (from 0) of message 0x501, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_501_byte_3_5F7C"
+  },
+  {
+   "address": "0xFFFF5F7D",
+   "kind": "ram",
+   "name": "can_501_byte_4_5F7D",
+   "comment": "u8: byte 4 (from 0) of message 0x501, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_501_byte_4_5F7D"
+  },
+  {
+   "address": "0xFFFF5F7E",
+   "kind": "ram",
+   "name": "can_501_byte_5_5F7E",
+   "comment": "u8: byte 5 (from 0) of message 0x501, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_501_byte_5_5F7E"
+  },
+  {
+   "address": "0xFFFF5F82",
+   "kind": "ram",
+   "name": "can_512_byte_1_5F82",
+   "comment": "u8: byte 1 (from 0) of message 0x512, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_512_byte_1_5F82"
+  },
+  {
+   "address": "0xFFFF5F83",
+   "kind": "ram",
+   "name": "can_512_byte_2_5F83",
+   "comment": "u8: byte 2 (from 0) of message 0x512, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_512_byte_2_5F83"
+  },
+  {
+   "address": "0xFFFF5F84",
+   "kind": "ram",
+   "name": "can_512_byte_3_5F84",
+   "comment": "u8: byte 3 (from 0) of message 0x512, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_512_byte_3_5F84"
+  },
+  {
+   "address": "0xFFFF5F85",
+   "kind": "ram",
+   "name": "can_512_byte_4_5F85",
+   "comment": "u8: byte 4 (from 0) of message 0x512, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_512_byte_4_5F85"
+  },
+  {
+   "address": "0xFFFF5F89",
+   "kind": "ram",
+   "name": "can_513_byte_0_5F89",
+   "comment": "u8: byte 0 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_513_byte_0_5F89"
+  },
+  {
+   "address": "0xFFFF5F8A",
+   "kind": "ram",
+   "name": "can_513_byte_1_5F8A",
+   "comment": "u8: byte 1 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_513_byte_1_5F8A"
+  },
+  {
+   "address": "0xFFFF5F8B",
+   "kind": "ram",
+   "name": "can_513_byte_2_5F8B",
+   "comment": "u8: byte 2 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_513_byte_2_5F8B"
+  },
+  {
+   "address": "0xFFFF5F8C",
+   "kind": "ram",
+   "name": "can_513_byte_3_5F8C",
+   "comment": "u8: byte 3 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_513_byte_3_5F8C"
+  },
+  {
+   "address": "0xFFFF5F8D",
+   "kind": "ram",
+   "name": "can_513_byte_4_5F8D",
+   "comment": "u8: byte 4 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_513_byte_4_5F8D"
+  },
+  {
+   "address": "0xFFFF5F8E",
+   "kind": "ram",
+   "name": "can_513_byte_5_5F8E",
+   "comment": "u8: byte 5 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_513_byte_5_5F8E"
+  },
+  {
+   "address": "0xFFFF5F8F",
+   "kind": "ram",
+   "name": "can_513_byte_6_5F8F",
+   "comment": "u8: byte 6 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_513_byte_6_5F8F"
+  },
+  {
+   "address": "0xFFFF5F90",
+   "kind": "ram",
+   "name": "can_513_byte_7_5F90",
+   "comment": "u8: byte 7 (from 0) of message 0x513, put there by the receive routine 0x005EA4 (table 0x063690); used by 0x017F1C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "can_513_byte_7_5F90"
+  },
+  {
+   "address": "0xFFFF6000",
+   "kind": "ram",
+   "name": "cruise_speed_and_error_elem_6000",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x018DC0; used by 0x018DC0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cruise_speed_and_error_elem_6000"
+  },
+  {
+   "address": "0xFFFF631C",
+   "kind": "ram",
+   "name": "plate_change_update_elem_631C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x01F588; used by 0x01F588. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "plate_change_update_elem_631C"
+  },
+  {
+   "address": "0xFFFF6324",
+   "kind": "ram",
+   "name": "plate_change_update_elem_6324",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x01F588; used by 0x01F588. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "plate_change_update_elem_6324"
+  },
+  {
+   "address": "0xFFFF6334",
+   "kind": "ram",
+   "name": "plate_change_update_elem_6334",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x01F588; used by 0x01F588. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "plate_change_update_elem_6334"
+  },
+  {
+   "address": "0xFFFF6604",
+   "kind": "ram",
+   "name": "speed_history_shift_in_6604",
+   "comment": "32 bit: no store was found; used by 0x023016. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "speed_history_shift_in_6604"
+  },
+  {
+   "address": "0xFFFF7237",
+   "kind": "ram",
+   "name": "vin_write_dispatch_work_7237",
+   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_write_dispatch_work_7237"
+  },
+  {
+   "address": "0xFFFF7238",
+   "kind": "ram",
+   "name": "vin_write_dispatch_work_7238",
+   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_write_dispatch_work_7238"
+  },
+  {
+   "address": "0xFFFF7239",
+   "kind": "ram",
+   "name": "vin_write_dispatch_work_7239",
+   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_write_dispatch_work_7239"
+  },
+  {
+   "address": "0xFFFF723A",
+   "kind": "ram",
+   "name": "vin_write_dispatch_work_723A",
+   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_write_dispatch_work_723A"
+  },
+  {
+   "address": "0xFFFF723B",
+   "kind": "ram",
+   "name": "vin_write_dispatch_work_723B",
+   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_write_dispatch_work_723B"
+  },
+  {
+   "address": "0xFFFF723C",
+   "kind": "ram",
+   "name": "vin_write_dispatch_work_723C",
+   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E45C; used by 0x02E36C, 0x02E45C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_write_dispatch_work_723C"
+  },
+  {
+   "address": "0xFFFF723D",
+   "kind": "ram",
+   "name": "vin_write_dispatch_work_723D",
+   "comment": "u8: worked out in the writer. Written by 0x02E36C, 0x02E67C; used by 0x02E36C, 0x02E67C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_write_dispatch_work_723D"
+  },
+  {
+   "address": "0xFFFF723E",
+   "kind": "ram",
+   "name": "vin_copies_load_work_723E",
+   "comment": "u8: worked out in the writer. Written by 0x02E050, 0x02E1A2, 0x02E36C and 1 more; used by 0x02E36C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_copies_load_work_723E"
+  },
+  {
+   "address": "0xFFFF7240",
+   "kind": "ram",
+   "name": "vin_write_dispatch_work_7240",
+   "comment": "u16: worked out in the writer. Written by 0x02E36C, 0x02E45C, 0x02E67C; used by 0x02E36C, 0x02E45C, 0x02E67C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vin_write_dispatch_work_7240"
+  },
+  {
+   "address": "0xFFFF724C",
+   "kind": "ram",
+   "name": "eeprom_cam_angles_pack_work_724C",
+   "comment": "u16: worked out in the writer. Written by 0x02EA98; no reader with a known address. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "eeprom_cam_angles_pack_work_724C"
+  },
+  {
+   "address": "0xFFFF724E",
+   "kind": "ram",
+   "name": "eeprom_cam_angles_pack_work_724E",
+   "comment": "u16: worked out in the writer. Written by 0x02EA98; no reader with a known address. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "eeprom_cam_angles_pack_work_724E"
+  },
+  {
+   "address": "0xFFFF7250",
+   "kind": "ram",
+   "name": "eeprom_cam_angles_pack_work_7250",
+   "comment": "u16: worked out in the writer. Written by 0x02EA98; no reader with a known address. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "eeprom_cam_angles_pack_work_7250"
+  },
+  {
+   "address": "0xFFFF7252",
+   "kind": "ram",
+   "name": "eeprom_writeback_pass_work_7252",
+   "comment": "u16: worked out in the writer. Written by 0x02EB02; used by 0x02EB02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "eeprom_writeback_pass_work_7252"
+  },
+  {
+   "address": "0xFFFF7254",
+   "kind": "ram",
+   "name": "eeprom_writeback_pass_work_7254",
+   "comment": "u16: worked out in the writer. Written by 0x02EB02; used by 0x02EB02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "eeprom_writeback_pass_work_7254"
+  },
+  {
+   "address": "0xFFFF7256",
+   "kind": "ram",
+   "name": "eeprom_writeback_pass_work_7256",
+   "comment": "u16: worked out in the writer. Written by 0x02EB02; used by 0x02EB02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "eeprom_writeback_pass_work_7256"
+  },
+  {
+   "address": "0xFFFF72D9",
+   "kind": "ram",
+   "name": "at_02F494_work_72D9",
+   "comment": "u8: worked out in the writer. Written by 0x02EF30, 0x02F494; used by 0x02F22A. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "at_02F494_work_72D9"
+  },
+  {
+   "address": "0xFFFF7864",
+   "kind": "ram",
+   "name": "cl_target_reset_engine_stopped_work_7864",
+   "comment": "u8: worked out in the writer. Written by 0x0332A2; no reader with a known address. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cl_target_reset_engine_stopped_work_7864"
+  },
+  {
+   "address": "0xFFFF786F",
+   "kind": "ram",
+   "name": "write_77F4_always_0_work_786F",
+   "comment": "u8: worked out in the writer. Written by 0x033DBE; used by 0x033DBE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "write_77F4_always_0_work_786F"
+  },
+  {
+   "address": "0xFFFF7A6C",
+   "kind": "ram",
+   "name": "vapour_fuel_chain_work_7A6C",
+   "comment": "u8: worked out in the writer. Written by 0x037186; no reader with a known address. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "vapour_fuel_chain_work_7A6C"
+  },
+  {
+   "address": "0xFFFF7ACC",
+   "kind": "ram",
+   "name": "s4_factor_7ABC_work_7ACC",
+   "comment": "32 bit: worked out in the writer. Written by 0x037D74; used by 0x037D74. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "s4_factor_7ABC_work_7ACC"
+  },
+  {
+   "address": "0xFFFF7B28",
+   "kind": "ram",
+   "name": "at_0382C2_work_7B28",
+   "comment": "32 bit: worked out in the writer. Written by 0x038178, 0x0382C2; used by 0x038178, 0x0382C2. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "at_0382C2_work_7B28"
+  },
+  {
+   "address": "0xFFFF7B2C",
+   "kind": "ram",
+   "name": "at_0382C2_work_7B2C",
+   "comment": "32 bit: worked out in the writer. Written by 0x038178, 0x0382C2; used by 0x038178, 0x0382C2. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "at_0382C2_work_7B2C"
+  },
+  {
+   "address": "0xFFFF7B30",
+   "kind": "ram",
+   "name": "at_0382C2_work_7B30",
+   "comment": "32 bit: worked out in the writer. Written by 0x038178, 0x0382C2; used by 0x038178, 0x0382C2. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "at_0382C2_work_7B30"
+  },
+  {
+   "address": "0xFFFF7BA4",
+   "kind": "ram",
+   "name": "at_03952C_work_7BA4",
+   "comment": "32 bit: worked out in the writer. Written by 0x039524, 0x03952C; no reader with a known address. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "at_03952C_work_7BA4"
+  },
+  {
+   "address": "0xFFFF7C00",
+   "kind": "ram",
+   "name": "cl_limit_flags_off_work_7C00",
+   "comment": "u16: worked out in the writer. Written by 0x039E6E; used by 0x039E6E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cl_limit_flags_off_work_7C00"
+  },
+  {
+   "address": "0xFFFF7C24",
+   "kind": "ram",
+   "name": "high_load_flag_7C20_work_7C24",
+   "comment": "u16: worked out in the writer. Written by 0x03A4FE; used by 0x03A4FE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "high_load_flag_7C20_work_7C24"
+  },
+  {
+   "address": "0xFFFF7CD9",
+   "kind": "ram",
+   "name": "cut_parked_rev_limit_7CD5_work_7CD9",
+   "comment": "u8: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cut_parked_rev_limit_7CD5_work_7CD9"
+  },
+  {
+   "address": "0xFFFF7CDA",
+   "kind": "ram",
+   "name": "cut_parked_rev_limit_7CD5_work_7CDA",
+   "comment": "u8: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cut_parked_rev_limit_7CD5_work_7CDA"
+  },
+  {
+   "address": "0xFFFF7CDB",
+   "kind": "ram",
+   "name": "cut_parked_rev_limit_7CD5_work_7CDB",
+   "comment": "u8: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cut_parked_rev_limit_7CD5_work_7CDB"
+  },
+  {
+   "address": "0xFFFF7CDC",
+   "kind": "ram",
+   "name": "cut_parked_rev_limit_7CD5_work_7CDC",
+   "comment": "u8: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cut_parked_rev_limit_7CD5_work_7CDC"
+  },
+  {
+   "address": "0xFFFF7D40",
+   "kind": "ram",
+   "name": "gearbox_cut_pattern_work_7D40",
+   "comment": "u8: worked out in the writer. Written by 0x03C972; used by 0x03C972. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "gearbox_cut_pattern_work_7D40"
+  },
+  {
+   "address": "0xFFFF7D42",
+   "kind": "ram",
+   "name": "gearbox_cut_pattern_work_7D42",
+   "comment": "u16: worked out in the writer. Written by 0x03C972; used by 0x03CABE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "gearbox_cut_pattern_work_7D42"
+  },
+  {
+   "address": "0xFFFF7D88",
+   "kind": "ram",
+   "name": "injection_durations_export_elem_7D88",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; used by 0x05D48E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "injection_durations_export_elem_7D88"
+  },
+  {
+   "address": "0xFFFF7D98",
+   "kind": "ram",
+   "name": "injection_durations_export_elem_7D98",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; used by 0x0243B6, 0x07CB30. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "injection_durations_export_elem_7D98"
+  },
+  {
+   "address": "0xFFFF7D9C",
+   "kind": "ram",
+   "name": "injection_durations_export_elem_7D9C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; used by 0x07CB30. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "injection_durations_export_elem_7D9C"
+  },
+  {
+   "address": "0xFFFF7DA0",
+   "kind": "ram",
+   "name": "injection_durations_export_elem_7DA0",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x03D648; used by 0x07CB30. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "injection_durations_export_elem_7DA0"
+  },
+  {
+   "address": "0xFFFF7E59",
+   "kind": "ram",
+   "name": "at_03E352_work_7E59",
+   "comment": "u8: worked out in the writer. Written by 0x03E2B8, 0x03E352; used by 0x03E2B8, 0x03E352, 0x094542. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "at_03E352_work_7E59"
+  },
+  {
+   "address": "0xFFFF7E5A",
+   "kind": "ram",
+   "name": "at_03E352_work_7E5A",
+   "comment": "u8: worked out in the writer. Written by 0x03E2B8, 0x03E352; used by 0x03E2B8, 0x03E352. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "at_03E352_work_7E5A"
+  },
+  {
+   "address": "0xFFFF7E5B",
+   "kind": "ram",
+   "name": "at_03E352_work_7E5B",
+   "comment": "u8: worked out in the writer. Written by 0x03E2B8, 0x03E352; used by 0x03E2B8, 0x03E352. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "at_03E352_work_7E5B"
+  },
+  {
+   "address": "0xFFFF7E5C",
+   "kind": "ram",
+   "name": "at_03E2BC_work_7E5C",
+   "comment": "u8: worked out in the writer. Written by 0x03E2B4, 0x03E2B8, 0x03E2BC and 1 more; used by 0x03E2B4, 0x03E2B8, 0x03E2BC and 1 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "at_03E2BC_work_7E5C"
+  },
+  {
+   "address": "0xFFFF7EE0",
+   "kind": "ram",
+   "name": "ignition_timing_sum_and_clamp_in_7EE0",
+   "comment": "32 bit: no store was found; used by 0x03F368. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "ignition_timing_sum_and_clamp_in_7EE0"
+  },
+  {
+   "address": "0xFFFF7FEE",
+   "kind": "ram",
+   "name": "edge_counters_7FE6_7FEA_work_7FEE",
+   "comment": "u8: worked out in the writer. Written by 0x0409C0; used by 0x040A9C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "edge_counters_7FE6_7FEA_work_7FEE"
+  },
+  {
+   "address": "0xFFFF801C",
+   "kind": "ram",
+   "name": "ramp_state_machine_8000_work_801C",
+   "comment": "u16: worked out in the writer. Written by 0x0415B8; used by 0x0415B8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "ramp_state_machine_8000_work_801C"
+  },
+  {
+   "address": "0xFFFF802C",
+   "kind": "ram",
+   "name": "reset_8020_block_work_802C",
+   "comment": "u8: worked out in the writer. Written by 0x041954, 0x041A02; used by 0x041A7E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "reset_8020_block_work_802C"
+  },
+  {
+   "address": "0xFFFF802D",
+   "kind": "ram",
+   "name": "reset_8020_block_work_802D",
+   "comment": "u8: worked out in the writer. Written by 0x041954, 0x041A48; used by 0x041A7E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "reset_8020_block_work_802D"
+  },
+  {
+   "address": "0xFFFF8040",
+   "kind": "ram",
+   "name": "write_803C_requested_retard_work_8040",
+   "comment": "u8: worked out in the writer. Written by 0x041E00; used by 0x05DB60. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "write_803C_requested_retard_work_8040"
+  },
+  {
+   "address": "0xFFFF80BC",
+   "kind": "ram",
+   "name": "write_80B8_learned_advance_work_80BC",
+   "comment": "32 bit: worked out in the writer. Written by 0x042F48; used by 0x042F48. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "write_80B8_learned_advance_work_80BC"
+  },
+  {
+   "address": "0xFFFF80D8",
+   "kind": "ram",
+   "name": "timing_80C4_request_reset_work_80D8",
+   "comment": "u16: worked out in the writer. Written by 0x04322A; used by 0x04322A. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "timing_80C4_request_reset_work_80D8"
+  },
+  {
+   "address": "0xFFFF81B1",
+   "kind": "ram",
+   "name": "knock_step_by_crank_work_81B1",
+   "comment": "u8: worked out in the writer. Written by 0x043750, 0x043B7C, 0x043FE0; used by 0x043750, 0x043B7C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "knock_step_by_crank_work_81B1"
+  },
+  {
+   "address": "0xFFFF81D8",
+   "kind": "ram",
+   "name": "knock_step_by_crank_work_81D8",
+   "comment": "u8: worked out in the writer. Written by 0x043750, 0x043B7C, 0x043FE0; used by 0x043750, 0x043B7C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "knock_step_by_crank_work_81D8"
+  },
+  {
+   "address": "0xFFFF81E0",
+   "kind": "ram",
+   "name": "write_81DC_per_cylinder_terms_work_81E0",
+   "comment": "32 bit: worked out in the writer. Written by 0x044188, 0x04421E; used by 0x03F368. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "write_81DC_per_cylinder_terms_work_81E0"
+  },
+  {
+   "address": "0xFFFF81E4",
+   "kind": "ram",
+   "name": "write_81DC_per_cylinder_terms_work_81E4",
+   "comment": "32 bit: worked out in the writer. Written by 0x044188, 0x04421E; used by 0x03F368. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "write_81DC_per_cylinder_terms_work_81E4"
+  },
+  {
+   "address": "0xFFFF8244",
+   "kind": "ram",
+   "name": "knock_probe_ramp_8214_work_8244",
+   "comment": "u16: worked out in the writer. Written by 0x0450AE; used by 0x0450AE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "knock_probe_ramp_8214_work_8244"
+  },
+  {
+   "address": "0xFFFF8246",
+   "kind": "ram",
+   "name": "knock_probe_ramp_8208_work_8246",
+   "comment": "u16: worked out in the writer. Written by 0x045354; used by 0x045354. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "knock_probe_ramp_8208_work_8246"
+  },
+  {
+   "address": "0xFFFF825C",
+   "kind": "ram",
+   "name": "kc_adv_max_blend_work_825C",
+   "comment": "32 bit: worked out in the writer. Written by 0x045970; used by 0x0450AE, 0x045970. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "kc_adv_max_blend_work_825C"
+  },
+  {
+   "address": "0xFFFF8270",
+   "kind": "ram",
+   "name": "iam_step_work_8270",
+   "comment": "32 bit: worked out in the writer. Written by 0x045BFE; used by 0x045BFE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "iam_step_work_8270"
+  },
+  {
+   "address": "0xFFFF8274",
+   "kind": "ram",
+   "name": "iam_state_save_at_stop_work_8274",
+   "comment": "u16: worked out in the writer. Written by 0x04592E, 0x045B44, 0x045BFE and 1 more; used by 0x045BFE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "iam_state_save_at_stop_work_8274"
+  },
+  {
+   "address": "0xFFFF827C",
+   "kind": "ram",
+   "name": "knock_learning_wipe_work_827C",
+   "comment": "u8: worked out in the writer. Written by 0x045B44; used by 0x045B44, 0x0469A4. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "knock_learning_wipe_work_827C"
+  },
+  {
+   "address": "0xFFFF827D",
+   "kind": "ram",
+   "name": "knock_probe_iam_trigger_work_827D",
+   "comment": "u8: worked out in the writer. Written by 0x045BBC; used by 0x045B44, 0x045BBC. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "knock_probe_iam_trigger_work_827D"
+  },
+  {
+   "address": "0xFFFF827E",
+   "kind": "ram",
+   "name": "knock_probe_iam_trigger_work_827E",
+   "comment": "u8: worked out in the writer. Written by 0x045BBC; used by 0x045BBC. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "knock_probe_iam_trigger_work_827E"
+  },
+  {
+   "address": "0xFFFF8280",
+   "kind": "ram",
+   "name": "iam_step_work_8280",
+   "comment": "32 bit: worked out in the writer. Written by 0x045BFE; used by 0x045BFE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "iam_step_work_8280"
+  },
+  {
+   "address": "0xFFFF8284",
+   "kind": "ram",
+   "name": "iam_step_work_8284",
+   "comment": "u16: worked out in the writer. Written by 0x045BFE; used by 0x045BFE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "iam_step_work_8284"
+  },
+  {
+   "address": "0xFFFF828A",
+   "kind": "ram",
+   "name": "iam_range_flags_start_work_828A",
+   "comment": "u8: worked out in the writer. Written by 0x04590A, 0x045F9A; used by 0x045A3E. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "iam_range_flags_start_work_828A"
+  },
+  {
+   "address": "0xFFFF85EC",
+   "kind": "ram",
+   "name": "requested_torque_from_pedal_kept_85EC",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x04F574, 0x0BCEA4; used by 0x04F574, 0x08641C, 0x0BCEA4. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "requested_torque_from_pedal_kept_85EC"
+  },
+  {
+   "address": "0xFFFF85F4",
+   "kind": "ram",
+   "name": "requested_torque_from_pedal_kept_85F4",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x04F574, 0x0BCEA4; used by 0x04F574, 0x08641C, 0x0BCEA4. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "requested_torque_from_pedal_kept_85F4"
+  },
+  {
+   "address": "0xFFFF85FC",
+   "kind": "ram",
+   "name": "requested_torque_from_pedal_kept_85FC",
+   "comment": "float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x04F574, 0x0BCEA4; used by 0x04F574, 0x08641C, 0x0BCEA4. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "requested_torque_from_pedal_kept_85FC"
+  },
+  {
+   "address": "0xFFFF87F8",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_87F8",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_87F8"
+  },
+  {
+   "address": "0xFFFF8800",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8800",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8800"
+  },
+  {
+   "address": "0xFFFF8804",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8804",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8804"
+  },
+  {
+   "address": "0xFFFF8808",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8808",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8808"
+  },
+  {
+   "address": "0xFFFF880C",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_880C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_880C"
+  },
+  {
+   "address": "0xFFFF8810",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8810",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8810"
+  },
+  {
+   "address": "0xFFFF8814",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8814",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8814"
+  },
+  {
+   "address": "0xFFFF8818",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8818",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8818"
+  },
+  {
+   "address": "0xFFFF881C",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_881C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_881C"
+  },
+  {
+   "address": "0xFFFF8820",
+   "kind": "ram",
+   "name": "base_idle_air_cells_seed_elem_8820",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x0500E8; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_cells_seed_elem_8820"
+  },
+  {
+   "address": "0xFFFF8848",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8848",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8848"
+  },
+  {
+   "address": "0xFFFF884C",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_884C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_884C"
+  },
+  {
+   "address": "0xFFFF8850",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8850",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8850"
+  },
+  {
+   "address": "0xFFFF8854",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8854",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8854"
+  },
+  {
+   "address": "0xFFFF8858",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8858",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8858"
+  },
+  {
+   "address": "0xFFFF885C",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_885C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_885C"
+  },
+  {
+   "address": "0xFFFF8860",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8860",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8860"
+  },
+  {
+   "address": "0xFFFF8864",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8864",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8864"
+  },
+  {
+   "address": "0xFFFF8868",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_8868",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_8868"
+  },
+  {
+   "address": "0xFFFF886C",
+   "kind": "ram",
+   "name": "base_idle_air_by_coolant_87E8_elem_886C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x050222. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "base_idle_air_by_coolant_87E8_elem_886C"
+  },
+  {
+   "address": "0xFFFF8EE2",
+   "kind": "ram",
+   "name": "wake_timer_first_setting_in_8EE2",
+   "comment": "u16: no store was found; used by 0x05B82E, 0x05BB38, 0x05BE18 and 5 more. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "wake_timer_first_setting_in_8EE2"
+  },
+  {
+   "address": "0xFFFF904A",
+   "kind": "ram",
+   "name": "kline_bit8_of_904A_in_904A",
+   "comment": "u16: no store was found; used by 0x05F7D2. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "kline_bit8_of_904A_in_904A"
+  },
+  {
+   "address": "0xFFFF914C",
+   "kind": "ram",
+   "name": "cam_angle_cells_clear_elem_914C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x061C20. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_cells_clear_elem_914C"
+  },
+  {
+   "address": "0xFFFF9150",
+   "kind": "ram",
+   "name": "cam_angle_cells_clear_elem_9150",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x061C20. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_cells_clear_elem_9150"
+  },
+  {
+   "address": "0xFFFF915C",
+   "kind": "ram",
+   "name": "cam_angle_cells_clear_elem_915C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x061DA0, 0x06EA58. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_cells_clear_elem_915C"
+  },
+  {
+   "address": "0xFFFF9160",
+   "kind": "ram",
+   "name": "cam_angle_cells_clear_elem_9160",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x061DA0, 0x06EA58. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_cells_clear_elem_9160"
+  },
+  {
+   "address": "0xFFFF916C",
+   "kind": "ram",
+   "name": "cam_angle_cells_clear_elem_916C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x062F08. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_cells_clear_elem_916C"
+  },
+  {
+   "address": "0xFFFF9170",
+   "kind": "ram",
+   "name": "cam_angle_cells_clear_elem_9170",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x062F08. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_cells_clear_elem_9170"
+  },
+  {
+   "address": "0xFFFF9184",
+   "kind": "ram",
+   "name": "cam_angle_cells_clear_elem_9184",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x0623FE, 0x063150, 0x0632A8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_cells_clear_elem_9184"
+  },
+  {
+   "address": "0xFFFF9188",
+   "kind": "ram",
+   "name": "cam_angle_cells_clear_elem_9188",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x0623FE, 0x0631FC, 0x063312. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_cells_clear_elem_9188"
+  },
+  {
+   "address": "0xFFFF919C",
+   "kind": "ram",
+   "name": "cam_angle_cells_clear_elem_919C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x0623FE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_cells_clear_elem_919C"
+  },
+  {
+   "address": "0xFFFF91A0",
+   "kind": "ram",
+   "name": "cam_angle_cells_clear_elem_91A0",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x061A90; used by 0x0623FE. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_angle_cells_clear_elem_91A0"
+  },
+  {
+   "address": "0xFFFF931C",
+   "kind": "ram",
+   "name": "front_stuck_run_ratio_elem_931C",
+   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x066EBC; used by 0x087A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "front_stuck_run_ratio_elem_931C"
+  },
+  {
+   "address": "0xFFFF931E",
+   "kind": "ram",
+   "name": "front_stuck_run_ratio_elem_931E",
+   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x066EBC; used by 0x087A02. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "front_stuck_run_ratio_elem_931E"
+  },
+  {
+   "address": "0xFFFF96E4",
+   "kind": "ram",
+   "name": "tank_pressure_history_shift_elem_96E4",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x06F6B4; used by 0x06F6B4. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "tank_pressure_history_shift_elem_96E4"
+  },
+  {
+   "address": "0xFFFF9900",
+   "kind": "ram",
+   "name": "misfire_signal_writer_elem_9900",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; used by 0x078446, 0x0789C0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_signal_writer_elem_9900"
+  },
+  {
+   "address": "0xFFFF9904",
+   "kind": "ram",
+   "name": "misfire_signal_writer_elem_9904",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; used by 0x078446, 0x0789C0. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_signal_writer_elem_9904"
+  },
+  {
+   "address": "0xFFFF9964",
+   "kind": "ram",
+   "name": "misfire_signal_writer_elem_9964",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; used by 0x078AC2. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_signal_writer_elem_9964"
+  },
+  {
+   "address": "0xFFFF9968",
+   "kind": "ram",
+   "name": "misfire_signal_writer_elem_9968",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; used by 0x078AC2. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_signal_writer_elem_9968"
+  },
+  {
+   "address": "0xFFFF9984",
+   "kind": "ram",
+   "name": "misfire_signal_writer_elem_9984",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; used by 0x078DEC. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_signal_writer_elem_9984"
+  },
+  {
+   "address": "0xFFFF9988",
+   "kind": "ram",
+   "name": "misfire_signal_writer_elem_9988",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x0764EE; used by 0x078DEC. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_signal_writer_elem_9988"
+  },
+  {
+   "address": "0xFFFF99CC",
+   "kind": "ram",
+   "name": "misfire_mon_thresholds_load_elem_99CC",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; used by 0x078446. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_thresholds_load_elem_99CC"
+  },
+  {
+   "address": "0xFFFF99D0",
+   "kind": "ram",
+   "name": "misfire_mon_thresholds_load_elem_99D0",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; used by 0x078446. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_thresholds_load_elem_99D0"
+  },
+  {
+   "address": "0xFFFF99EC",
+   "kind": "ram",
+   "name": "misfire_mon_thresholds_load_elem_99EC",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; used by 0x078446. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_thresholds_load_elem_99EC"
+  },
+  {
+   "address": "0xFFFF99F0",
+   "kind": "ram",
+   "name": "misfire_mon_thresholds_load_elem_99F0",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; used by 0x078446. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_thresholds_load_elem_99F0"
+  },
+  {
+   "address": "0xFFFF9A04",
+   "kind": "ram",
+   "name": "misfire_mon_thresholds_load_elem_9A04",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; used by 0x0782B4, 0x078692, 0x07A7E8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_thresholds_load_elem_9A04"
+  },
+  {
+   "address": "0xFFFF9A08",
+   "kind": "ram",
+   "name": "misfire_mon_thresholds_load_elem_9A08",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; used by 0x0782B4, 0x078692, 0x07A7E8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_thresholds_load_elem_9A08"
+  },
+  {
+   "address": "0xFFFF9A1C",
+   "kind": "ram",
+   "name": "misfire_mon_thresholds_load_elem_9A1C",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; used by 0x078800, 0x07A7E8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_thresholds_load_elem_9A1C"
+  },
+  {
+   "address": "0xFFFF9A20",
+   "kind": "ram",
+   "name": "misfire_mon_thresholds_load_elem_9A20",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x077BC4; used by 0x078800, 0x07A7E8. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "misfire_mon_thresholds_load_elem_9A20"
+  },
+  {
+   "address": "0xFFFFA50F",
+   "kind": "ram",
+   "name": "rear_response_done_counters_in_A50F",
+   "comment": "u8: no store was found; used by 0x081C84. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "rear_response_done_counters_in_A50F"
+  },
+  {
+   "address": "0xFFFFA510",
+   "kind": "ram",
+   "name": "rear_response_done_counters_in_A510",
+   "comment": "u8: no store was found; used by 0x081C84. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "rear_response_done_counters_in_A510"
+  },
+  {
+   "address": "0xFFFFA7D8",
+   "kind": "ram",
+   "name": "air_line_volts_history_elem_A7D8",
+   "comment": "u16: element of a table or record. Stored through a pointer or index in 0x08922C; used by 0x08922C. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "air_line_volts_history_elem_A7D8"
+  },
+  {
+   "address": "0xFFFFAC24",
+   "kind": "ram",
+   "name": "cam_mon_target_change_elem_AC24",
+   "comment": "32 bit: element of a table or record. Stored through a pointer or index in 0x091128; used by 0x090966. (item 448)",
+   "trace": "disassembly/analysis/cells_without_store_trace.txt",
+   "item": 448,
+   "cluster": "cells_without_store",
+   "decoded_name": "cam_mon_target_change_elem_AC24"
   }
  ]
 }
