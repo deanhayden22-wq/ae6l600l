@@ -12894,3 +12894,22 @@ Trace: `disassembly/analysis/fuel_after_cut_trace.txt`. Check: `scripts/trace/em
 * **Not the cause:** fuel film (pulse changes under 2 %) and trim (AFC is 0 then).
 * **Same in stock, 20.19c and 20.19e.** The amount is four words, `0x0CC410`..`0x0CC41C`, 0.15 each, with no definition. At 0 the fuel comes back at 14.56, and closed loop returns no sooner. The condition on the rear sensor suggests it is there for the catalyst (inferred).
 * **Reading a log:** a high wideband value in the first 0.5 s after a coast is old exhaust, not a lean engine.
+
+---
+
+## 490. After a full-pedal upshift boost is back in about a second with little overshoot; in 20.19c a shift into 3rd reaches the P0108 limit — **ANSWERS plan row 303; ADDS to items 436 and 478; 2026-12-30; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/upshift_full_pedal_trace.txt`. Check: `scripts/trace/emu_upshift_full_pedal.py` (5 checks, all PASS); logs: `scripts/trace/upshifts_in_logs.py` (6 shifts, all 20.19c).
+
+* **Boost loop:** the integral starts again from 0, duty is back at its start value within 0.2 s. Overshoot is 1.8 psi at most in the program and 2.2 psi in the logs.
+* **Timing** follows load: about 20 degrees while boost builds, 10 to 12 at full boost. Program and logs agree.
+* **Highest pressure, psi absolute (P0108 limit 36.48):**
+
+| Shift | Program | Logs |
+|---|---|---|
+| 20.19c, target 22.3 psi (into 3rd) | 37.3 to 38.3 | 36.54, 36.54 |
+| 20.19c, target 20.3 psi (into 4th) | 34.4 to 35.7 | 34.5, 35.2, 35.5 |
+| 20.19e, into 4th | 32.5 to 34.5 | no such shift logged |
+
+* The sixth logged shift was at low rpm and boost did not get back to the target in 2.4 s.
+* **So** the shift into 3rd is where 20.19c comes closest to P0108 on the car. The code needs 0.58 s over the limit.
