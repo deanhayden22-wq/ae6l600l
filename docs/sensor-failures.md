@@ -13,6 +13,7 @@ From the whole program run in the emulator with 20.19e, one sensor wire at 0 V o
 | Pedal, either one | P2122 / P2123, P2127 / P2128 | 0.03 to 0.1 s | pedal held at 15 % at most, throttle motor stays on, fuel cut at 3500 rpm |
 | Knock | P0327 / P0328 | 1.0 s | FBKC fixed at −5.0; timing 14.4° to 4.1° |
 | Tumble valve position, either side | P2016 / P2017, P2021 / P2022 | 0.5 s | duty 0 for 0.06 s and FBKC to −5.0 for a moment (0 V only), then normal. With a motor code as well: see below |
+| Speed sensor, or no data from the network (item 478) | flags `0xFFFF9704`, `0xFFFF971C` | | below 5080 rpm nothing here; above it the pedal is cut: 54 % at 5400 rpm, 20 % from 5800, in every gear |
 | Air pump pressure | P2432 / P2433 (off in the tune) | 0.6 s | nothing in the tune; in stock wastegate duty 0 |
 
 **Tumble valve codes at full pedal (item 468)**

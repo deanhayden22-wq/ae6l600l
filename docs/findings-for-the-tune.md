@@ -10,6 +10,7 @@ seen in a log says so. Numbers in brackets are item numbers in `corrections.md`.
    comes first below 22.1 psi. It can act again only with a limit under 36.48 psi absolute (358, 418; whole program run: 459).
 2. **20.19c asks for boost right at that P0108 limit.** Its highest target is 12 mmHg above it. Peaks in the logs touched it, the longest for
    0.08 s. 20.19e asks for 18.3 psi and is clear of it. The sign on the car would be wastegate duty 0 while boost stands above 22 psi (418).
+   With a turbo model in the loop the code comes 0.6 s after boost reaches the target in 3rd; a target 4 % lower avoids it (478).
 3. **In 4th gear and up 20.19c asks for 20 psi, not 22.** "Requested Torque Limit A" (`0x0F9788`) is 350 there, so the last boost and duty
    column is never used. Stock has 500. Seen in a log (436).
 4. **25 of the 123 edits in the tune do nothing.** List: `tune-edits.md` (436). Tables that do nothing at all: `tables-without-effect.md` (417).

@@ -31,7 +31,7 @@ class Car:
 
     def state(s, st):
         """another driving state: a name of STATE or a dict with rpm, pedal (V), map (mmHg), maf (V), speed (km/h)"""
-        st = STATE[st] if isinstance(st, str) else st
+        st = {k: float(v) for k, v in (STATE[st] if isinstance(st, str) else st).items()}      # an int would be stored as raw bits
         s.rpm = st['rpm']; s.e.set(s.cells(st)); s.good.update(s.inputs(st))
 
     def counts(s, d): s.good.update(d)

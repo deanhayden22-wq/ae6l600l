@@ -12718,3 +12718,16 @@ Trace: `disassembly/analysis/after_start_fuel_trace.txt`. Check: `scripts/trace/
 * **Correction of item 469:** a MAP drop-out of 20 ms at full pedal gives up to 1.9 times the fuel for 1.1 s, not 2.7 times. That run was made seconds after a start. Items 467, 470 and 474 were run again: same results, except that a coolant sensor fault costs no timing at cruise.
 
 Not explained: two hot restarts in the logs that are leaner or colder-looking. Not on the car: starts below 0 °C.
+
+---
+
+## 478. With a turbo that answers, the boost loop reaches its target and overshoots 0 to 2 psi; in 20.19c in 3rd gear it holds boost above the P0108 limit and loses it — **ANSWERS plan row 291; CONFIRMS items 126 and 418 with a closed loop; ADDS to item 240: a speed sensor or network code cuts the pedal above 5100 rpm; 2026-12-30; SINGLE READER; EMULATION WITH A TURBO MODEL SET FROM LOGS**
+
+Trace: `disassembly/analysis/boost_loop_whole_program_trace.txt`. Check: `scripts/trace/emu_boost_loop_whole_program.py` (6 checks, all PASS).
+
+* **The loop is sound.** 20.19e in 3rd and 5th and 20.19c in 5th reach the target and stay within 0.5 psi of it with six different turbos. Overshoot 0 to 2.2 psi; the logs show mostly 0.4 to 1.5.
+* **The integral does not wind up while the turbo spools.** It starts close to the target and then takes up −5 to +4 % duty. Its upper limit is +5.
+* **20.19c, 3rd gear:** the target of 22.3 psi at 4000 to 4800 rpm is above 36.48 psi absolute. If boost holds it for 0.58 s, P0108 comes and duty goes to 0, again and again: with 4 of 6 turbos in the run. Not at 13.5 psi outside, not with the target 4 % lower, never in 20.19e. On the car the longest time over 36.0 psi was 0.28 s, the highest reading 36.54.
+* **Speed sensor code (`0xFFFF9704` = 1) or network code (`0xFFFF971C` = 1):** the program reads a full pedal as 54 % at 5400 rpm and 20 % from 5800 rpm, in every gear, stock too. A car that suddenly stops pulling above 5200 rpm may have one of these codes.
+
+Limit: how fast boost comes is put in from the logs. So this does not say what the 80 % cap costs in spool.

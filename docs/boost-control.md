@@ -257,3 +257,10 @@ tables is 360. At full pedal in 20.19c the target is therefore 20.0 psi in 4th a
 4000 to 4800 rpm (seen in the 2026-08-08 log), with 7 to 11 points less first duty. In 20.19e the targets are equal
 from 3200 rpm; the first duty is still 5 points lower from 4400 rpm. A pull in 3rd does not test the 4th gear cells.
 See [tune-edits.md](tune-edits.md).
+
+## The loop with a turbo in it (item 478)
+
+With a turbo model set from the logs the loop reaches the target, overshoots 0 to 2.2 psi and stays within 0.5 psi. The integral waits until boost is
+close to the target, so it does not wind up in spool; it can add at most 5 % duty. In 20.19c in 3rd gear the 22.3 psi target is above the P0108 limit
+(36.48 psi absolute for 0.58 s): when boost holds the target, duty is taken away. 20.19e (18.3 psi) is clear of it. To try other turbo or target
+numbers: `scripts/trace/emu_boost_loop_whole_program.py`.
