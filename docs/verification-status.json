@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-31 04:48",
+ "generated": "2026-12-31 04:55",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 477
+  "disassembly_corpus_files": 478
  },
  "taxonomy": [
   {
@@ -1950,7 +1950,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/higher_rev_limit_trace.txt ..."
     }
    ],
    "notes": [
@@ -11512,7 +11512,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/launch_closure_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/higher_rev_limit_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",

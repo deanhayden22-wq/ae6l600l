@@ -13091,3 +13091,15 @@ Trace: `disassembly/analysis/rear_trim_copy_trace.txt`. Check: `scripts/trace/em
 * **Front sensor 5 % lean:** 0.947 with, 0.940 without. Slow in this direction, as in stock.
 * **Good sensor:** cruise moves by half a percent. Full pedal: nothing changes.
 * **Not a recommendation:** the model has a healthy converter. Which exhaust the car has, and why the numbers were zeroed (open-holes #9), is not known here.
+
+---
+
+## 503. A higher rev limit alone gives nothing: the pedal maps close the throttle first, and past 6600 rpm the injectors are at their end — **ANSWERS plan row 316; 2026-12-30; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/higher_rev_limit_trace.txt`. Check: `scripts/trace/emu_higher_rev_limit.py` (4 checks, all PASS).
+
+* **Limit alone at 7000 rpm (copy):** at 6800 rpm the plate is at 32 % and the target at 1.3 psi, because all three pedal maps fall to 70 between 6400 and 6700 rpm.
+* **Limit and pedal maps:** request, 15.3 psi target and 11.0 fuel hold to 7000 rpm, no code.
+* **Injectors:** 101 to 107 % open from 6600 rpm on, with the filling of 6000 rpm. No fuel in hand, and the ECU gives no warning (item 493).
+* **Untested cells:** timing goes on to 19.4° from cells no pull has visited, and knock heard over 6100 rpm is not learned (item 473).
+* **Not advice:** valve train, turbo and gearbox are outside the ROM.
