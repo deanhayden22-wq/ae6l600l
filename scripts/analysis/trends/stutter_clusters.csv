@@ -1847,6 +1847,426 @@ old_2023_base,logs/Older/3-31 black.csv,47100.0,2,2,ffb_wbo2_divergence+timing_o
 20.14,logs/5-23 20.14/log0003.csv,15143.36,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2638.5,0.176489037518822,0.0,7.84
 20.14,logs/5-23 20.14/log0003.csv,15146.12,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2437.0,0.228482546397336,1.7650000000000001,8.63
 20.14,logs/5-23 20.14/log0003.csv,15194.36,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,1326.5,0.28566114756211647,0.0,6.074999999999999
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2.92,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1455.875,0.46714491652428314,0.0,9.80392
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,3.92,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1475.75,0.4511240018018192,0.0,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,391.0,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2037.0,0.2483064674868761,0.0,7.05882
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,392.04,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1877.5,0.25725706365969236,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,409.4,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2460.75,0.2387131515725558,0.0,8.23529
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,413.84,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2383.0,0.2538994142737576,0.522876,8.75817
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,414.84,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2391.25,0.28139410743967797,1.764705,9.411764999999999
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,420.8,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2080.0,0.24873822200303203,0.0,7.2549
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,421.72,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,1948.25,0.2617549095265298,0.0,7.05882
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,423.56,2,2,avcs_oscillation+timing_osc,avcs_oscillation,1745.75,0.3406013905654885,0.392157,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,435.36,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2243.25,0.24620927102569717,0.0,7.64706
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,470.36,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2210.625,0.2514742543320371,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,480.56,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1781.0,0.2729249368805745,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,481.56,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1675.25,0.28401458297366733,0.0,6.47059
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,488.68,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,1646.375,0.28371278759286667,0.0,6.27451
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,530.0,2,2,ffb_wbo2_divergence+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,1066.875,0.24852775703261135,0.0,3.33333
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,687.32,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2837.75,0.2539873931939416,1.960785,10.39216
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,693.24,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2856.3333333333335,0.23170137640848723,0.0,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,700.56,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2690.1666666666665,0.23366762985495124,0.130719,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,701.56,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2641.375,0.2513529116807193,0.0,8.82353
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,729.84,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1829.75,0.2647934221255776,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,780.16,2,2,avcs_oscillation+timing_osc,timing_osc,1635.0,0.3486238532110092,1.17647,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,852.2,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2634.125,0.23363186122690727,0.0,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,859.6,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1713.0,0.28429982817869415,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,880.52,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2143.875,0.2480805311629899,0.0,7.05882
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,882.48,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2107.25,0.25682850023849063,0.0,7.2549
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,889.12,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,1780.625,0.2712531795297558,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,945.64,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2530.25,0.23831716888136134,0.0,8.23529
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,974.24,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2604.75,0.23947476621945246,0.0,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,984.28,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1755.875,0.278483779436535,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1015.88,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,1807.0,0.2652892996241343,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1039.48,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2598.375,0.3043776836430153,1.9607835,10.392175
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1042.24,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,timing_osc,2517.8333333333335,0.2363918890384492,0.0,8.23529
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1049.0,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2021.875,0.25668801631726934,0.0,7.05882
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1050.96,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1772.125,0.27474097223059885,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1108.12,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2073.5,0.2601563924202446,0.0,7.05882
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1142.44,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2232.125,0.24974024737473105,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1144.96,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2146.0,0.2643619491510733,0.3921569999999999,7.5817000000000005
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1145.96,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2120.75,0.2754643653644824,0.9150323333333331,8.235293333333333
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1176.04,2,2,avcs_oscillation+throttle_hunt_at_steady_app,avcs_oscillation,1880.875,0.2641370558538725,0.0,6.27451
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1414.64,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,3317.5,0.3156425991765386,3.7254899999999997,13.33335
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1534.12,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,3376.375,0.2121806210048534,0.0,9.80392
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1685.08,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,3098.0,0.22156408406302686,0.0,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1741.44,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2663.75,0.2469804531936471,0.392157,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1742.4,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2695.25,0.24743535226214325,0.392157,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1743.28,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2685.6666666666665,0.24986329285820208,0.6535946666666667,9.15033
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1746.08,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2725.5,0.24327296331760995,0.0,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1748.8,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2688.9166666666665,0.25505032371091,0.9150326666666665,9.542486666666667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1750.96,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2708.8333333333335,0.24054909746797662,0.0,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1752.92,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2656.125,0.2469013724009044,0.0,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1754.8,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2596.0,0.26973266311704325,1.17647,9.80392
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1756.08,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2663.6666666666665,0.24349718392295436,0.3921569999999999,8.88889
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1757.08,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2665.625,0.2514302720568743,0.5882354999999999,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1760.32,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2680.3333333333335,0.25885276202550844,1.4379066666666667,9.673203333333333
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1766.56,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2664.875,0.2488065615877589,0.392157,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1767.36,2,2,avcs_oscillation+timing_osc,timing_osc,2683.0,0.2482295958935756,0.392157,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1772.28,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2655.9166666666665,0.2486119690022952,0.261438,8.88889
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1774.16,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2664.125,0.333204796238483,2.7451,11.3725
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1813.4,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2793.875,0.2920786741761823,2.5490199999999996,11.176449999999999
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1815.0,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2779.0,0.24808729796166978,1.37255,9.999985
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1815.8,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2782.0,0.2987248062488457,2.745095,10.9804
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1819.64,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2683.9166666666665,0.3068645611964704,2.35294,10.718933333333334
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1865.56,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,3067.6666666666665,0.22395032855608468,0.0,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1868.72,2,2,avcs_oscillation+timing_osc,avcs_oscillation,3031.25,0.23139032028825585,0.392157,9.80392
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1870.64,2,2,afr_osc+avcs_oscillation,afr_osc,3014.625,0.23316675290279387,0.392157,9.80392
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1873.08,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,3053.375,0.2268691753218641,0.0,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1874.84,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,3037.375,0.22993630117581249,0.392157,9.80392
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1877.48,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,3031.5,0.2285043583403618,0.0,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1878.96,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,3038.0,0.23364653336865976,0.7843134999999999,10.00001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1910.52,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2215.875,0.2575050579342549,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1913.12,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2141.0,0.2659516653074594,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1914.64,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2115.0833333333335,0.3219415411363164,2.48366,9.542486666666667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1934.8,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2075.6666666666665,0.26981789977949205,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1936.36,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2059.125,0.3776512020369833,4.1176449999999996,10.78431
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,1980.84,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2075.25,0.34585171760001576,3.333335,9.803905
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2000.52,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2129.375,0.26375953899200477,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2004.4,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2041.125,0.33658016238095684,2.7451,9.607845000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2021.28,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2006.75,0.28130885785313964,0.588235,7.647055
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2022.48,2,2,afr_osc+avcs_oscillation,avcs_oscillation,1945.0,0.30616982604392673,0.9803919999999999,8.039215
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2037.28,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2021.0,0.28174255702220286,0.5882354999999999,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2038.2,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2016.3333333333333,0.318865535986997,2.0915,8.88889
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2041.36,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2027.125,0.27735372820750465,0.1960785,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2042.76,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2023.5,0.3010929083778743,1.5686285,8.431375000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2058.8,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2059.375,0.2689183728507828,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2060.96,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2086.875,0.332562300976444,2.941175,10.000005
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2095.92,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2012.875,0.28568284093917196,0.392157,8.039215
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2096.68,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2004.375,0.26169881941067774,0.1960785,7.05882
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2097.32,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2004.75,0.3314600122766216,2.35294,9.21569
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2098.84,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,1950.375,0.27272215320910975,0.0,7.05882
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2101.0,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1808.75,0.27448993072222255,0.0,6.862745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2139.56,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2806.875,0.2372787960763003,0.0,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2142.56,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,timing_osc,2717.25,0.24856549754037602,0.130719,9.411766666666667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2143.56,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2669.25,0.24412588425842158,0.0,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2144.68,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2622.75,0.26905463779645183,1.96078,9.80392
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2182.76,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2284.5,0.2502954694681549,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2183.76,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2322.9166666666665,0.2451519912187056,0.0,7.843140000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2184.76,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2291.75,0.252121741027599,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2213.8,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,2157.5,0.30151456592446685,2.745095,9.01962
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2310.04,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,2219.0,0.32918815423979236,3.333335,10.39216
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2347.48,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2079.75,0.2693109728431596,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2357.4,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,1785.875,0.28121284782944395,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2401.12,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2055.25,0.49627607554406045,6.666665,12.549
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2561.72,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2200.1666666666665,0.25472856025073504,0.0,7.843140000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2587.6,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2080.4166666666665,0.3388182406765832,2.48366,9.80392
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2590.52,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2232.0,0.2533576439837783,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2612.52,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2338.75,0.24615666058461616,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2613.68,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2282.75,0.2573216699825037,0.392157,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2619.84,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2152.0,0.2811942831441516,1.17647,8.431370000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2622.16,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2215.75,0.2569820851062383,0.1960785,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2623.48,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2231.4166666666665,0.2611806926878371,0.0,7.843140000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2624.48,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2271.625,0.2534560137395853,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2626.12,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2301.625,0.2570385993552365,0.392157,8.431370000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2629.04,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2288.5,0.2535740965649992,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2644.96,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2585.125,0.24046264132662076,0.0,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2651.44,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1760.0,0.27791679029240257,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2682.2,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2306.0833333333335,0.2557608458731824,0.3921569999999999,8.23529
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2683.2,2,2,avcs_oscillation+timing_osc,timing_osc,2285.5,0.3126668125136732,1.96078,10.1961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2695.72,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2620.25,0.241260810835356,0.0,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2696.4,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2533.25,0.245375213649309,0.0,8.431370000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2700.36,2,2,afr_osc+avcs_oscillation,avcs_oscillation,2169.125,0.40910153609602085,4.70588,11.7647
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2703.8,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2244.0833333333335,0.2854604667858569,1.0457533333333333,8.75817
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2704.8,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2206.875,0.2561105661085739,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2706.88,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2023.5,0.31203248701682473,1.6993466666666668,8.88889
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2710.84,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2090.25,0.26312305557083365,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2734.6,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1984.5,0.2728088742194142,0.0,7.2549
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2777.92,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2354.0,0.24259073300772666,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2780.6,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,1894.375,0.26796060928167675,0.0,7.05882
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,2787.28,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,228.75,1.1121311475409836,0.0,2.35294
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13217.76,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2801.5,0.2495091915045511,0.0,9.80392
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13222.16,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2224.25,0.26511801210113295,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13354.04,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1984.75,0.2829597242220851,0.0,7.2549
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13356.84,2,2,avcs_oscillation+timing_osc,timing_osc,1974.25,0.3314229742622161,1.764705,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13367.52,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,1994.25,0.268672433245581,0.0,7.05882
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13369.72,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,1737.125,0.2858199827974869,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13375.2,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,2743.375,0.24418946056249968,0.0,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13446.64,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2100.25,0.2707501109631602,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13447.72,2,2,ffb_wbo2_divergence+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,1703.5,0.26949765829006683,0.0,6.274509999999999
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13458.2,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2142.875,0.2652983022012519,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13511.2,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2230.75,0.2562001724221086,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13512.24,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2195.875,0.27600539019286335,0.7843134999999999,8.235295
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13513.68,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,afr_osc,2178.3333333333335,0.25955930214236034,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13514.84,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2166.875,0.2916937214008498,2.54902,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13562.2,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2436.0833333333335,0.24547557175762844,0.0,7.843140000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13587.92,2,2,afr_osc+avcs_oscillation,avcs_oscillation,2122.25,0.26633912722016656,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13594.24,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2196.25,0.2827663224556677,1.37255,8.431375000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13632.12,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2048.6666666666665,0.34227409718185076,3.1372533333333332,9.542483333333335
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13660.8,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2109.5,0.32254366201360996,1.56863,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13703.12,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2145.25,0.26249139924049303,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13708.64,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2120.9166666666665,0.26688506622719815,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13723.4,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2192.5,0.25881290802619356,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13772.88,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2298.5,0.25555047220864624,0.0,7.64706
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13773.88,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2285.125,0.2546887531627098,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13774.88,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2246.25,0.28377077939394046,1.176472,8.235295
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13805.0,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2233.625,0.25922731999619664,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13812.48,3,3,afr_osc+avcs_oscillation+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,2283.0833333333335,0.26236306526835723,0.7843133333333333,8.104573333333333
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13838.16,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,3061.625,0.22811840861696694,0.0,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13839.48,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2986.5,0.24904443325050554,0.0,9.803935
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13840.16,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2980.0,0.23154318276688435,0.0,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13845.56,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2883.0,0.2387096774193548,0.0,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13846.4,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2893.75,0.23813435676508388,0.0,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13849.48,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2827.4166666666665,0.2647669744437104,1.30719,10.1961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13858.0,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2752.25,0.24645458698582515,0.0,8.82353
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13869.12,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2404.875,0.32946304404788374,3.92157,11.1765
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,13907.68,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2033.75,0.2847391446123958,0.392157,7.843135
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14258.4,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,3017.375,0.23046617189837754,0.0,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14278.08,2,2,afr_osc+avcs_oscillation,afr_osc,3058.5,0.24618958590482795,1.1764685,10.19606
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14294.0,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2911.1666666666665,0.25261016019399934,0.0,9.673213333333333
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14319.76,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2984.0,0.23213797183637655,0.0,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14337.6,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,3047.625,0.2287681916843882,0.1960785,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14340.24,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2991.0,0.230692076228686,0.0,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14346.76,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2967.625,0.23786896038432553,0.392157,9.607845000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14351.0,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2902.6666666666665,0.24115485891082658,0.261438,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14391.76,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,timing_osc,2622.6666666666665,0.25028476467598076,0.0,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14401.12,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2605.5,0.2467463246793869,0.0,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14402.48,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2573.3333333333335,0.2470005818639697,0.5228756666666666,8.366010000000001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14434.4,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2772.25,0.24894317903176622,0.392157,9.41177
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14435.28,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2746.875,0.24759263730706638,0.1960785,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14436.4,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2708.4166666666665,0.27720869036099277,1.17647,10.065336666666667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14452.0,2,2,afr_osc+rpm_swing_steady_tps,afr_osc,2209.375,0.2744826361216275,0.0,7.647055
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14495.44,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2323.375,0.37069637910099684,3.7254899999999997,11.176449999999999
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14498.16,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2272.75,0.2575259912593183,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14502.48,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2161.375,0.32787055225327005,2.5490199999999996,10.00001
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14512.76,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2090.0,0.27204186324045176,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14544.8,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2209.375,0.25827349551856593,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14564.04,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,timing_osc,2028.75,0.30840784859317577,1.6993479999999999,8.366013333333333
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14566.0,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,1934.25,0.2571121457811873,0.0,6.274509999999999
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14576.68,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2147.25,0.28624778557225494,0.1960785,8.039215
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14577.28,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2131.0,0.27586917699478125,1.17647,8.039215
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14577.92,2,2,avcs_oscillation+timing_osc,timing_osc,2123.5,0.2991170152052717,0.588235,8.235295
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14581.04,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2084.75,0.2721292349340899,0.5882354999999999,7.64706
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14587.76,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2169.3333333333335,0.26026787656609335,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14588.8,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2118.6666666666665,0.2750644107612715,0.3921569999999999,7.712419999999999
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14590.12,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2076.3333333333335,0.2695166444172265,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14591.64,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2046.875,0.3115994306542436,1.960785,8.82353
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14598.04,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2189.25,0.26063712268252515,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14606.36,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2212.125,0.2588958158795842,0.0,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14608.0,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,timing_osc,2130.9166666666665,0.3170510267474575,1.96078,9.01961
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14613.64,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2172.5,0.2608466976421048,0.1960785,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14614.64,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2132.4166666666665,0.26804534358572,0.0,7.5817000000000005
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14615.96,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2087.4166666666665,0.2977879324935842,0.3921569999999999,8.104573333333335
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14619.0,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2129.375,0.2655750959308545,0.1960785,7.45098
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14619.64,2,2,avcs_oscillation+timing_osc,timing_osc,2087.0,0.2833120924565966,0.392157,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14620.36,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2107.125,0.32617867338577244,2.15686,9.21569
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14672.48,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2363.875,0.2479829059198117,0.0,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14673.76,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2232.625,0.2593365980107972,0.0,7.64706
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14692.04,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2773.875,0.24485356139032094,0.392157,9.21569
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14692.6,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2757.5,0.27363936386773213,1.3725485,9.803905
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14773.6,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2659.25,0.2520259471655542,0.0,8.62745
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14791.88,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2885.9166666666665,0.2447777814515459,0.0,9.28105
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14794.92,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2803.8333333333335,0.3172469616735987,2.7450966666666665,11.2418
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14833.0,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2439.25,0.24841644486893338,0.1960785,7.84314
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14841.64,2,2,rpm_swing_steady_tps+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,1273.125,0.25776283421832635,0.0,3.92157
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,14938.0,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,1772.125,0.2938862519570009,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,15128.16,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1789.75,0.28579577339597606,0.0,6.66667
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,15159.04,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2485.9166666666665,0.247239557697481,0.0,8.23529
+20.19c,logs/11-20 20.19c/1120 20.19c.csv,15160.36,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2396.3333333333335,0.27777617388743575,0.3921569999999999,9.019610000000002
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,4.04,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,2045.5,0.4068442923490589,0.0,10.9804
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,27.4,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1567.0,0.5173085317474206,0.0,10.5882
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,33.08,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1549.875,0.5059783454308939,0.0,10.5882
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,423.0,2,2,avcs_oscillation+timing_osc,timing_osc,1808.25,0.32045611462275003,0.392157,7.4509799999999995
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,447.72,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,517.0,0.6266924564796905,0.0,3.92157
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,505.28,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2737.75,0.21565408197735358,0.0,7.843140000000001
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,506.28,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2747.0,0.21754947295604296,0.0,7.84314
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,521.72,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2047.125,0.2352090802163509,0.0,6.27451
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,530.04,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2879.75,0.2143936105564719,0.0,8.62745
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,561.36,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2700.75,0.2209436173953815,0.0,7.84314
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,572.64,3,3,ffb_wbo2_divergence+rpm_swing_steady_tps+timing_osc,rpm_swing_steady_tps,3606.8333333333335,0.19457514502447185,0.0,9.542486666666667
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,580.84,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,3222.0,0.2108035574228705,0.0,9.01961
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,626.68,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,3547.0,0.1963075239020344,0.0,9.41177
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,631.2,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,3363.0,0.20356946772713896,0.0,9.41177
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,640.68,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2741.375,0.22214240305149396,0.0,7.84314
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,655.92,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2819.75,0.21969885386149862,0.0,8.23529
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,669.0,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,3612.625,0.19382548545200629,0.0,9.607845000000001
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,677.64,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,3080.5,0.24530017153743183,1.960785,9.999985
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,681.28,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,3098.75,0.21715208758462284,0.0,8.62745
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,684.48,2,2,afr_osc+avcs_oscillation,avcs_oscillation,2967.125,0.23962595421310515,1.37255,9.607845000000001
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,688.2,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,2846.5,0.2242755660896099,0.0,8.23529
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,754.0,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2907.0833333333335,0.2191982697603878,0.0,8.366010000000001
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,755.28,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2782.875,0.22186093240958155,0.0,8.23529
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,757.24,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2604.5,0.27920362040181196,2.745095,9.607825
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,791.28,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2869.625,0.22027127635268895,0.0,8.23529
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,792.88,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2740.125,0.2207434602081459,0.0,7.84314
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,793.88,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2660.125,0.2231882781492786,0.0,7.84314
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,794.64,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2618.875,0.23803694386733598,0.9803919999999999,8.235295
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,798.28,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2533.625,0.22605186828285984,0.0,7.45098
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,800.48,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2364.875,0.23037171060888145,0.392157,7.05882
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,801.24,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2348.1666666666665,0.23431264783930783,0.3921569999999999,7.05882
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,805.48,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2211.0,0.2261682751555163,0.0,6.66667
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,830.52,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2615.1666666666665,0.22285831944140047,0.0,7.843140000000001
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,831.92,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2598.3333333333335,0.2616276956164016,1.96078,9.01961
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,839.96,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2276.5,0.2305402432599848,0.0,6.862745
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,841.32,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2205.75,0.2855897929339521,1.764705,8.431370000000001
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,845.4,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2146.75,0.23508266043646606,0.0,6.66667
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,884.12,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2997.0,0.2116188269534972,0.0,8.62745
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,885.16,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2893.0,0.22212331975970118,0.0,8.23529
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,917.08,2,2,rpm_swing_steady_tps+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,1388.0,0.23260598836006824,0.0,3.7254899999999997
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,1391.76,2,2,ffb_wbo2_divergence+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,2064.875,0.18926947963893104,0.0,5.09804
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,1415.36,3,3,ffb_wbo2_divergence+throttle_hunt_at_steady_app+timing_osc,ffb_wbo2_divergence,745.8333333333334,0.4821679982205871,0.0,4.31373
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,1439.16,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,1864.5,0.24987986153371794,0.0,6.07843
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,1511.64,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2727.0833333333335,0.2182808183471261,0.0,8.23529
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,1569.64,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2866.6666666666665,0.2388207875055409,1.0457513333333333,9.28105
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,1571.2,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2740.125,0.22115075390061623,0.0,8.039215
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,1895.52,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,169.75,0.7387334315169366,0.0,4.90196
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,1919.32,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2633.5,0.26313907815020104,1.96078,9.41177
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,1971.96,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2723.0,0.2194782177429374,0.0,8.039215
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,1983.44,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,3629.625,0.19349161367213435,0.0,9.41177
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2017.24,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,3237.5,0.2106265627719108,0.0,9.01961
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2025.0,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2690.75,0.22555770303600448,0.0,8.23529
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2028.56,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,timing_osc,2529.3333333333335,0.22519661080341136,0.0,7.45098
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2030.92,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,afr_osc,2241.3333333333335,0.22469060235191152,0.0,6.66667
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2031.92,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2174.75,0.2282971068884514,0.0,6.66667
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2035.6,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,timing_osc,1770.4166666666667,0.3584445317128541,3.13725,8.49673
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2045.36,2,2,rpm_swing_steady_tps+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,2170.375,0.2405876010353309,0.0,6.666665
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2046.52,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,2266.75,0.22313688271829635,0.0,6.66667
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2053.48,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2326.875,0.26644695709305155,1.960785,8.039215
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2061.52,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2612.5,0.22438011925649076,0.0,7.45098
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2075.44,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2875.875,0.22429650298250475,0.0,8.23529
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2093.32,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2750.25,0.219904975980814,0.0,8.039215
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2094.84,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2634.5,0.24654236511545474,1.9607835,9.21567
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2118.4,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,3164.125,0.2849206331370025,2.941175,11.3725
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2121.4,2,2,afr_osc+avcs_oscillation,avcs_oscillation,3161.375,0.213420046336703,0.0,8.62745
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2148.28,2,2,ffb_wbo2_divergence+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,2521.25,0.2283385651062158,0.0,7.45098
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2181.64,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,3056.5,0.2217003343283805,0.0,8.82353
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2202.48,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2897.625,0.2265064847115589,0.7843134999999999,8.62745
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2233.36,2,2,avcs_oscillation+timing_osc,avcs_oscillation,1433.875,0.34417466186044043,0.0,5.4902
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,2244.32,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,339.25,0.80825350036846,0.0,2.7451
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,3849.96,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,1008.625,0.3336163547914774,0.0,4.509805
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,3863.08,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,1480.0,0.34771137888648435,1.960785,7.058825000000001
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,3885.48,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2747.0,0.2133978490283878,0.0,8.23529
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,3886.96,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2712.875,0.23454769529550157,1.37255,8.62745
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,3899.64,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2321.5,0.27637085263691263,1.5686285,9.215695
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,3942.76,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,2124.625,0.2616343796192358,0.0,7.2549
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,3950.8,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,1789.75,0.25210411181230813,0.0,5.4902
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,3955.12,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,3575.75,0.188940604640369,0.0,9.41177
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,3986.56,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2822.375,0.22793836231500275,0.98039,8.62745
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,4067.52,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2753.25,0.21411632756512305,0.0,7.84314
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,4074.48,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2574.0,0.21936843363770864,0.0,7.45098
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,4089.48,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2645.625,0.21840048768002163,0.0,7.45098
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,4125.48,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,532.5,0.5341215152681101,0.0,2.5490199999999996
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7600.68,2,2,rpm_swing_steady_tps+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,2130.5,0.25238135621940133,0.0,7.45098
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7705.88,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,1154.125,0.33670119930277687,0.0,4.901965
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7722.04,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2391.375,0.22707435693548084,0.0,7.45098
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7727.0,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2177.625,0.27539371048041333,1.764705,8.23529
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7729.56,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2254.875,0.22777315885729285,0.0,7.05882
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7805.72,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2719.75,0.23901371084818535,0.3921569999999999,8.496730000000001
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7806.84,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2711.375,0.2911080503779955,2.5490199999999996,10.1961
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7890.56,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2385.25,0.24136019267858294,0.0,7.45098
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7912.0,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2223.125,0.23349516081188204,0.0,6.66667
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7913.12,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2053.4166666666665,0.2654527667805047,0.5228756666666666,7.058823333333334
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7959.6,2,2,throttle_hunt_at_steady_app+timing_osc,throttle_hunt_at_steady_app,851.875,0.2671764399345714,0.0,1.96078
+20.19e,logs/11-24 20.19e/11-24 20.19e.csv,7966.4,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,1043.125,0.27786094406242734,0.0,3.7254899999999997
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,4.36,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,1751.0,0.4567675613934894,0.0,10.5882
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,30.84,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,1559.5,0.5028565771941488,0.0,10.5882
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,690.56,2,2,avcs_oscillation+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,1705.0,0.2794067559910529,0.392157,6.07843
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,692.6,2,2,avcs_oscillation+timing_osc,timing_osc,1515.25,0.2680632004034242,0.0,5.09804
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,732.28,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2261.25,0.21520639975465589,0.0,6.66667
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,733.32,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,timing_osc,2129.0833333333335,0.26020080771949045,0.6535949999999999,7.45098
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,734.56,2,2,avcs_oscillation+timing_osc,timing_osc,2024.125,0.2931927684368968,1.37255,8.039215
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,739.16,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2077.875,0.281150689371872,0.0,8.23529
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,748.56,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2226.25,0.21690405512115107,0.0,6.66667
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,752.92,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,1550.5,0.2602319504435851,0.0,5.09804
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,780.96,2,2,afr_osc+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,3116.25,0.2090976074992216,0.0,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,804.56,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,3113.0,0.2132841196420336,0.0,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,815.76,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,3006.5,0.2183389402272994,0.0,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,817.12,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2981.875,0.23632410595265096,1.96078,9.80392
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,862.64,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2543.0,0.22521157584643386,0.0,7.45098
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,901.32,2,2,avcs_oscillation+timing_osc,avcs_oscillation,3364.375,0.20402614915880435,0.0,9.01961
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,916.36,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,3604.875,0.1942570396755538,0.0,9.607845000000001
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,939.32,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2590.875,0.2238233456710331,0.0,7.64706
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,6024.68,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,1344.0,0.478125,0.0,9.01961
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,6158.64,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,861.25,0.4367637741269512,0.0,5.098039999999999
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,6328.84,2,2,rpm_swing_steady_tps+throttle_hunt_at_steady_app,rpm_swing_steady_tps,1692.0,0.2467435157746239,0.0,4.509805
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,6340.12,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1974.5,0.2543549301536945,0.1960785,6.27451
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,6403.56,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,984.25,0.3092859436329919,0.0,3.5294099999999995
+20.19e,logs/11-28 20.19e/11-28 20.19e day1.csv,6499.6,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2180.25,0.23212295024632018,0.0,6.66667
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,233870.52,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,2204.5,0.4003628940802903,0.0,11.3725
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234136.64,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2777.5,0.2192542514079153,0.0,8.23529
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234190.72,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2724.875,0.2189857836852114,0.0,8.039215
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234193.4,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2650.0,0.2177071604528297,0.0,7.84314
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234194.4,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2576.125,0.22265906309125105,0.0,7.84314
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234196.04,2,2,avcs_oscillation+timing_osc,timing_osc,2519.0,0.2696308058753474,3.13725,10.1961
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234242.84,2,2,ffb_wbo2_divergence+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,2031.375,0.23739951329299996,0.0,6.27451
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234244.92,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,3069.0,0.20870043679861366,0.0,9.01961
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234250.16,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,3002.5,0.21192421554637086,0.0,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234253.68,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2877.5,0.22493025618485385,0.261438,8.627450000000001
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234254.68,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2859.375,0.217397454249527,0.1960785,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234262.56,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2520.5,0.22757679568233996,0.392157,7.84314
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234267.88,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2116.5,0.23664433403444016,5.88235,6.666665
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234281.68,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2172.75,0.22948270859634207,0.0,6.66667
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234299.44,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2973.875,0.21468667862872645,0.0,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234300.92,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2950.3333333333335,0.2703817770473208,3.2679733333333325,11.2418
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234305.8,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2964.25,0.2198249588106745,0.0,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234307.88,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2962.875,0.21839616137166212,0.0,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234309.08,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2893.375,0.22220168653166228,0.1960785,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234309.72,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2906.25,0.2735195966376784,2.35294,10.392135
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234317.16,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2923.0833333333335,0.23372892227093792,1.0457533333333333,9.411763333333333
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234318.16,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2912.0,0.21273754938066225,0.0,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234372.68,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2201.75,0.2263203624479469,0.0,6.66667
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234407.24,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2385.125,0.22614984062411375,0.0,7.05882
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234412.84,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,2493.75,0.23577996958544828,0.0,7.647055
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234415.08,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,3124.0,0.21319977657196593,0.0,9.01961
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234440.4,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2982.75,0.21904626599127655,0.0,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234459.6,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,1106.875,0.3100386979285227,0.0,4.509805
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234767.48,2,2,rpm_swing_steady_tps+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,1282.0,0.2430636957912904,0.0,3.333335
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234773.68,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2144.375,0.2266395260923208,0.0,6.66667
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234776.12,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1975.375,0.2396578641980351,0.0,6.27451
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234784.76,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,1475.5,0.26952283420622936,0.0,5.09804
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234804.72,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2887.5,0.2189091310941578,0.0,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234806.56,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2777.4166666666665,0.24072921686852958,0.7843139999999998,9.01961
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234825.44,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2466.75,0.2270949514813406,0.0,7.45098
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234848.68,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2147.625,0.22608126653711447,0.0,6.27451
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234850.8,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,1388.25,0.2621219438449029,0.0,4.70588
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234895.2,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2702.25,0.2200388565084651,0.0,8.23529
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234938.0,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,3256.5,0.2080147397512667,0.0,9.01961
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234940.24,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,2534.75,0.226875427230665,0.0,7.64706
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,234942.52,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,1094.375,0.31004076397940855,0.0,4.117649999999999
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,235172.32,2,2,avcs_oscillation+timing_osc,avcs_oscillation,1434.75,0.3117892770654146,0.0,5.686275
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,235292.76,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,1180.0,0.2742169282384994,0.0,3.7254899999999997
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,235447.68,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2506.5,0.2288455152275431,0.0,7.45098
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,235449.64,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2408.5,0.23255053341690918,0.1960785,7.2549
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,235450.28,2,2,avcs_oscillation+timing_osc,timing_osc,2398.0,0.2256847912653688,0.0,7.05882
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,235451.16,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2399.625,0.22704530468344747,0.0,7.05882
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,235464.6,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2170.25,0.2322318953337389,0.0,6.66667
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,235465.6,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2105.375,0.2385067359744224,0.0,6.66667
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,235477.56,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,timing_osc,2257.4166666666665,0.2588083960156929,0.5228766666666667,7.712420000000001
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,235478.6,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,timing_osc,2200.25,0.22825553463133966,0.0,6.66667
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,235483.76,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,1660.75,0.2662652476414389,0.0,5.09804
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236090.32,2,2,ffb_wbo2_divergence+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,1772.25,0.19776215000915004,0.0,5.2941199999999995
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236114.4,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1993.375,0.33515982881737766,3.7254899999999997,9.41177
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236132.56,2,2,ffb_wbo2_divergence+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,1035.625,0.30039845447959423,0.0,4.31373
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236144.52,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,333.375,0.7871155427198178,0.0,2.5490199999999996
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236493.64,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2002.5,0.24884923549953963,0.0,7.05882
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236495.96,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1806.125,0.26859373356470395,1.17647,7.058825000000001
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236502.28,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1883.5,0.2526164191953617,0.0,6.47059
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236503.44,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1785.0,0.2605149545092025,0.0,6.27451
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236569.48,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2391.75,0.224028880590946,0.0,7.45098
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236576.8,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2229.25,0.2960636985533251,2.35294,9.41177
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236581.76,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2274.75,0.2289523971490855,0.0,7.05882
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236582.72,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2290.625,0.25408016270049893,1.17647,8.23529
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236587.2,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2454.5,0.2278262391618582,0.0,7.64706
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236588.4,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2452.125,0.22902634544444628,0.0,7.45098
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236615.4,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2081.25,0.26463056267514073,0.9803919999999999,7.64706
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236631.44,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2570.0,0.22320174528171188,0.0,7.84314
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236642.0,2,2,afr_osc+avcs_oscillation,avcs_oscillation,2313.375,0.2438385312892716,0.784314,7.64706
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236646.32,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2316.125,0.2297816996284325,0.0,7.05882
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236649.12,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2973.125,0.22057373172271683,0.0,8.62745
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236654.52,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,3219.625,0.2101153226061437,0.0,9.21569
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236793.48,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2646.25,0.22437472700238065,0.0,7.84314
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236796.8,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2536.0,0.2512683046475743,0.784314,8.431370000000001
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236967.52,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,4451.25,0.2193091828138163,0.0,12.549
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236973.92,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,2201.125,0.23617242448599754,0.0,6.862745
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236986.32,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2451.4166666666665,0.22554029049152338,0.0,7.45098
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,236997.24,2,2,afr_osc+avcs_oscillation,avcs_oscillation,2456.625,0.22934443171853458,0.0,7.45098
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,237133.52,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2273.375,0.2259198103025371,0.0,7.05882
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,237155.12,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2217.25,0.2249029008811925,0.0,7.05882
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,237156.12,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2249.5,0.25640787280931304,1.1764685,8.235295
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,237156.8,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2241.375,0.2675547047764906,1.56863,8.431375
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,237160.0,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2293.125,0.22793845242657407,0.0,7.05882
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,237164.68,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2747.0,0.2164543137968693,0.0,8.23529
+20.19e,logs/11-28 20.19e/11-28 20.19e day2.csv,237217.44,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,303.0,0.9305551857275995,0.0,2.5490199999999996
 20.15,logs/5-25 20.15/log0001.csv,12.36,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,2249.0,0.270787016451756,0.0,9.8
 20.15,logs/5-25 20.15/log0001.csv,38.12,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,1240.5,0.338706635635755,0.0,7.06
 20.15,logs/5-25 20.15/log0001.csv,66.12,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2721.0,0.181388485903884,0.0,8.04
@@ -5608,6 +6028,78 @@ old_2023_base,logs/Older/3-31 black.csv,47100.0,2,2,ffb_wbo2_divergence+timing_o
 20.19c,logs/8-2 20.19c/8-2 20.19c.csv,194060.92,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2403.0,0.21525713961832224,0.0,8.62745
 20.19c,logs/8-2 20.19c/8-2 20.19c.csv,194073.8,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2528.9166666666665,0.21234176536373686,0.0,9.01961
 20.19c,logs/8-2 20.19c/8-2 20.19c.csv,194075.48,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2485.75,0.2324865335377735,0.5882354999999999,9.411764999999999
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,109.88,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,2353.5,0.2987890376035692,0.0,10.9804
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,133.4,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1353.125,0.6208018433179723,0.0,12.1569
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,304.48,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2126.5,0.22236262411316637,0.0,7.84314
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,364.44,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2582.0,0.20739681166480006,0.0,8.82353
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,424.08,2,2,afr_osc+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,2604.75,0.2106520575369849,0.0,8.82353
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,444.28,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,4026.5,0.1934662393735841,0.0,11.7647
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,454.32,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,3430.75,0.20007424724988415,0.0,10.1961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,480.92,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2533.625,0.20697903250169325,0.0,8.62745
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,490.64,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,3277.875,0.20410340990010106,0.0,10.1961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,519.8,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,timing_osc,2807.0,0.20912513569286192,0.0,9.41177
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,526.84,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2557.625,0.2094946712177923,0.0,8.62745
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,551.28,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2804.375,0.20304044527191828,0.0,9.41177
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,552.08,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2743.5,0.2076552791977717,0.0,9.21569
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,561.28,2,2,afr_osc+avcs_oscillation,avcs_oscillation,2290.125,0.20778519608089455,0.0,7.84314
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,570.44,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2077.125,0.22820170965755998,0.392157,7.84314
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,614.44,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,1079.125,0.2784439393667065,0.0,4.90196
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,666.36,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,2970.875,0.20852757036514347,0.0,9.41177
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,669.28,2,2,afr_osc+avcs_oscillation,afr_osc,2831.25,0.253454217889873,2.15686,10.7843
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,688.32,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,1573.875,0.2685047950285957,0.0,6.47059
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,721.8,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2738.0,0.21179744699259623,0.0,9.01961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,730.96,2,2,afr_osc+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,3427.125,0.201080256712528,0.0,10.1961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,747.6,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,3473.25,0.19840235662922295,0.0,10.1961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,760.56,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,3453.5,0.196930581538354,0.0,10.1961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,777.4,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,1705.0,0.26518201435086686,0.0,6.66667
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,790.4,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2360.125,0.2038877124242409,0.0,7.84314
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,872.48,2,2,avcs_oscillation+timing_osc,timing_osc,3040.875,0.2057941992283103,0.0,9.80392
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,887.88,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2570.9166666666665,0.22396384283748816,0.130719,9.15033
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,891.0,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,3231.625,0.3478280166435507,4.509805,14.117650000000001
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,905.12,3,3,afr_osc+avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2864.5,0.23585467828963394,0.9150326666666665,10.1961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,914.12,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2670.875,0.2789684190381655,1.372547,10.9804
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,928.24,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2823.25,0.20807119882004488,0.0,9.41177
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,929.48,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2692.625,0.20957334289035934,0.0,9.01961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,935.28,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2815.3333333333335,0.24935300552407605,1.307188,10.849666666666666
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,937.24,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2861.375,0.20486840285231223,0.0,9.41177
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,939.32,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2907.375,0.21767871357640134,0.98039,9.999985
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,942.8,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,3114.25,0.2027519598032659,0.0,9.80392
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,958.16,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2625.75,0.2120536989431591,0.0,9.01961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,963.68,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,2974.0,0.23852165563118313,2.156865,11.176485
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,968.16,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2910.75,0.20211276441838488,0.0,9.41177
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,969.04,2,2,afr_osc+avcs_oscillation,avcs_oscillation,2832.75,0.22488301291947121,0.0,9.803935
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,977.16,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2710.25,0.2113091161669283,0.0,9.01961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1018.68,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2259.125,0.2087529129607511,0.0,7.84314
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1021.24,2,2,ffb_wbo2_divergence+throttle_hunt_at_steady_app,ffb_wbo2_divergence,1674.5,0.19433580588024124,0.0,4.90196
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1083.68,2,2,ffb_wbo2_divergence+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,351.0,0.48497479561147117,0.0,2.7451
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1233.44,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1513.125,0.4236858550837379,3.92157,9.999985
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1289.48,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2618.5,0.2009662019305824,0.0,9.01961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1299.48,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2540.0,0.20209549391385356,0.0,8.62745
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1349.32,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2949.0,0.20192938299995775,0.0,9.607845000000001
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1363.08,2,2,avcs_oscillation+timing_osc,avcs_oscillation,2974.375,0.1981928232774589,0.0,9.80392
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1365.2,2,2,afr_osc+ffb_wbo2_divergence,afr_osc,2829.125,0.20614217285776582,0.0,9.41177
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1378.68,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2891.25,0.20275028210528195,0.0,9.41177
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1382.16,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,avcs_oscillation,2752.0,0.2732526368850488,2.35294,11.372533333333335
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1442.24,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2077.625,0.2262610595136099,0.392157,7.64706
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1465.32,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,3807.625,0.18932913633029547,0.0,10.9804
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1496.96,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,3459.5,0.19660140425997746,0.0,10.1961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1528.6,2,2,ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,3734.0,0.23390776566242275,2.35294,12.549050000000001
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1546.28,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2747.75,0.25821457492666944,2.15686,11.176449999999999
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1547.84,2,2,avcs_oscillation+ffb_wbo2_divergence,ffb_wbo2_divergence,2640.5,0.20428213678707424,0.0,9.01961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1551.28,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,1538.25,0.27470628199254354,0.0,6.66667
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1573.28,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,3557.375,0.1948123598903456,0.0,10.5882
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1579.44,3,3,avcs_oscillation+ffb_wbo2_divergence+timing_osc,ffb_wbo2_divergence,1858.75,0.2516810762674166,0.261438,7.45098
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1601.96,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,2497.375,0.19558186719986553,0.0,8.62745
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1603.76,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2396.625,0.3508636090229392,4.313725,12.35295
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1608.08,2,2,rpm_swing_steady_tps+throttle_hunt_at_steady_app,rpm_swing_steady_tps,1735.25,0.18601739283785418,0.0,5.098039999999999
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1722.64,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,3103.75,0.202979776156207,0.0,9.80392
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1737.68,2,2,rpm_swing_steady_tps+throttle_hunt_at_steady_app,rpm_swing_steady_tps,2403.375,0.2730054380758837,0.0,9.803935
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1782.96,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,2075.625,0.22518783867169528,0.0,7.45098
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1785.52,2,2,avcs_oscillation+ffb_wbo2_divergence,avcs_oscillation,1991.5,0.2800280991093712,1.568625,9.01961
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1786.4,2,2,avcs_oscillation+timing_osc,timing_osc,1965.625,0.23473909916704766,0.1960785,7.45098
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1855.32,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,rpm_swing_steady_tps,4378.75,0.2138706466307092,0.0,12.7451
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1893.04,2,2,ffb_wbo2_divergence+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,2865.75,0.20606328194587184,0.0,9.41177
+20.19c,logs/8-22 20.19c/8-22 20.19c.csv,1919.96,2,2,rpm_swing_steady_tps+throttle_hunt_at_steady_app,throttle_hunt_at_steady_app,1007.875,0.23265066990822195,0.0,4.117649999999999
 20.19c,logs/8-4 2 20.19c/8-4 2 20.19c.csv,7.76,2,2,ffb_wbo2_divergence+rpm_swing_steady_tps,ffb_wbo2_divergence,2055.5,0.3348090488932133,0.0,10.9804
 20.19c,logs/8-4 2 20.19c/8-4 2 20.19c.csv,32.16,2,2,afr_osc+ffb_wbo2_divergence,ffb_wbo2_divergence,1400.625,0.6639739714397737,0.0,13.92155
 20.19c,logs/8-4 2 20.19c/8-4 2 20.19c.csv,238.2,2,2,ffb_wbo2_divergence+timing_osc,timing_osc,2565.125,0.2314559145397222,0.0,10.1961
