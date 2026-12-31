@@ -13079,3 +13079,15 @@ Trace: `disassembly/analysis/logged_stutter_trace.txt`. Check: `scripts/trace/em
 * **Tip-in joins in:** the same foot sets off 89 tip-in pulses in 6 s in 20.19c / 20.19e and none in stock (activation 250 against 330, 5 pulses in a row against 3). That is fuel no logged column shows (item 495).
 * **What could be tried:** a flatter pedal map around 10 to 15 % pedal, or the stock tip-in activation. Both are ideas from the program, not tested on the car.
 * **`stutter_events.csv`:** many of its events have the pedal at 0 (coasting, idle, shifts) and say nothing about stutter.
+
+---
+
+## 502. The stock rear oxygen trim works with the tuned tables in a copy; it repairs a rich-reading front sensor and brings P2096 back — **ANSWERS plan row 315; 2026-12-30; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/rear_trim_copy_trace.txt`. Check: `scripts/trace/emu_rear_trim_copy.py` (6 checks, all PASS).
+
+* **Copy in memory:** 20.19e with `0x0357C8`/`CC` and `0x035FFC`/`0x036000` as in stock.
+* **Front sensor 5 % rich:** true lambda after 5 minutes 0.998 with the trim, 1.040 without. P2096 is stored with the trim on; without it nothing is stored.
+* **Front sensor 5 % lean:** 0.947 with, 0.940 without. Slow in this direction, as in stock.
+* **Good sensor:** cruise moves by half a percent. Full pedal: nothing changes.
+* **Not a recommendation:** the model has a healthy converter. Which exhaust the car has, and why the numbers were zeroed (open-holes #9), is not known here.
