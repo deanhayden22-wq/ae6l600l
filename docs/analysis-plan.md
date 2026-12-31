@@ -696,7 +696,7 @@ the journal on another model. About 3 hours.
 | 317 | ✓ **Less torque in the low gears by Limit A** — done 2026-12-30 (batch 46) | `0x0F9788`, `[8558]`, `[8CE0]`, `[5CA8]` | item 504: acts by throttle at once (plate 33 to 50 %), boost target falls only under a request of about 300; full request within 50 ms in 3rd; no code |
 | 318 | ✓ **Fuel with 10 % alcohol** — done 2026-12-30 (batch 46) | `[76D4]`, `[7878]`, `[317C]`, `[3184]` | item 505: closed loop learns it in 10 s; full pedal is 3.4 % leaner until the cell over 40 g/s has learned it, then 1 % |
 | 319 | ✓ **A heat-soaked restart in summer** — done 2026-12-30 (batch 46) | `[6364]`, `[7E90]`, `[7310]`, `[5CA8]` | item 506: only full-pedal timing falls, 0.7 deg per 10 C, and it is back as soon as the sensor cools (1 to 2 minutes in the logs); fuel and boost do not change |
-| 320 | **Which limit holds the turbo while it spools** (batch 46) | 2500 to 3500 rpm at full pedal in the logs; `[5C98]`, `[5CC4]`, `[5CB0]`, 12 psi rule, cap of 80 | is duty at its highest from the first moment, which table sets it, and does the log show the same duty |
+| 320 | ✓ **Which limit holds the turbo while it spools** — done 2026-12-30 (batch 46) | `[5C98]`, `[5CC4]`, `[5CB0]` | item 507: the cap of 80 up to 3200 rpm, the max duty table above; the initial table does nothing; logs show the same duty |
 | 321 | **Learned knock limits moved to another rpm** (batch 46) | `0x0D2F0C` with a limit at 5400 in a copy; 35 kept cells, `[8298]`, read and learn paths | item 500: does everything that uses the cells follow the table, and what do old cell values do after such a flash |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

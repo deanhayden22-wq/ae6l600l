@@ -13137,3 +13137,14 @@ Trace: `disassembly/analysis/heat_soak_trace.txt`. Check: `scripts/trace/emu_hea
 * **Logs:** the hottest intake air is 165 °F (74 °C), leaving a stop. One to two minutes of driving bring 140-165 °F down to about 100-125 °F.
 * **No waiting in the program:** the timing is back within a second of cooler air.
 * **Boost is not held back by hot intake air** in the tune at all; the only protection is timing and knock control.
+
+---
+
+## 507. While the turbo spools, duty stands at its cap of 80 up to 3200 rpm and at "Max Wastegate Duty" above — **ANSWERS plan row 320; 2026-12-30; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/spool_duty_trace.txt`. Check: `scripts/trace/emu_spool_duty.py` (5 checks, all PASS).
+
+* **Program and logs agree:** 80, 80, 78, 76 at 2800, 3000, 3200, 3400 rpm at full pedal (program 80, 80, 80, 78). I stays 0; P asks for more than allowed.
+* **What holds it:** the cap `Max Wastegate Duty Limit Post-Compensation` (80) up to 3200 rpm, `Max Wastegate Duty` from 3400 rpm.
+* **To get more duty while spooling** both have to go up: 5 to 10 more in the copy. The initial duty table does nothing there.
+* **Only a log can say** if more than 80 % shuts the wastegate any further. More duty also means more overshoot, and 20.19c already touched the P0108 limit (items 478, 490).
