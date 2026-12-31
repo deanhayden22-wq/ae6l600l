@@ -649,7 +649,7 @@ the journal on another model. About 3 hours.
 | 270 | ✓ **The small functions that no trace lists** — done 2026-12-30 (batch 40) | 685 functions of up to 12 instructions | item 455: getters, setters, interrupt entries, pass-ons and empty stubs; all names agree with what they do |
 | 271 | ✓ **`tune-state.md` and `boost-control.md` line by line** — done 2026-12-30 (batch 40) | the ROM statements in both pages | item 456: boost page corrected in four places; the knock switch-off counts cells, it is no delay; tune-state left alone |
 | 272 | ✓ **`cruise-tables.md`, `injector-rescale.md` and `open-issues.md` line by line** — done 2026-12-30 (batch 40) | the ROM statements in the three pages | item 456: cruise waits are 2.0 and 3.0 s; one answered question closed; injector page is up to date |
-| 273 | **How long the slow things take** (batch 40) | one background round (`0x0486EE`, `0x00E1B0`), a full memory-chip save (`0x02D17E`, item 267), a restart (item 269), one count of the crank turn (item 227) | the durations that items 227, 267, 269, 365 and 372 left open; instruction counts give a lower and upper bound |
+| 273 | ✓ **How long the slow things take** — done 2026-12-30 (batch 40) | `0x00E1B0`, `0x02C7C0`, `0x03E8DC`, start-up list | item 457: full save 1.3 to 2.5 s; background round about 1 ms; one crank count = half a turn; load at least 44 % at 7000 rpm |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

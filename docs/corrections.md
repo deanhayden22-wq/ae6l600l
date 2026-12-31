@@ -12428,3 +12428,15 @@ Trace: `disassembly/analysis/notes_boost_cruise_trace.txt`. Check: `scripts/trac
 * **No change:** `docs/injector-rescale.md` is up to date. `docs/tune-state.md` is the owner's history and was left alone.
 
 Limit: `docs/tune-state.md` was searched, not read line by line.
+
+---
+
+## 457. How long the slow things take: a full key-off save 1.3 to 2.5 s, a background round about 1 ms, one crank count is half a turn — **ANSWERS plan row 273; CLOSES open points of items 227, 267 and 365, part of 269 and 372; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/slow_things_trace.txt`. Emulation: `scripts/trace/emu_slow_things.py` (4 checks, all PASS), on the new `scripts/trace/whole_ecu.py`, which runs all task lists in order and at their rates.
+
+* **Save of the misfire tables at key-off:** one cell every 8 ms. All 156 cells take 1.3 s, or 2.5 s if the chip is slow. Pulling the battery sooner only loses cells not yet written.
+* **Cold restart without spark (item 227):** the count is half a crank turn, so 2 turns below −15 °C and 1.5 turns up to −3 °C.
+* **Background round:** 18,709 instructions, 0.3 ms at best, about 4 ms at 7000 rpm if an instruction takes two clocks.
+* **Processor load** is at least 22 % at idle and 44 % at 7000 rpm. The 80 MHz clock is from the data sheet, not from the ROM.
+* **Not established:** the wait of the outside watchdog before a restart. The start-up list itself is 1 to 2 ms.
