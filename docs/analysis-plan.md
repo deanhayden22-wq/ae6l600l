@@ -626,6 +626,14 @@ the journal on another model. About 3 hours.
 | 247 | ✓ **Cells that are read but have no known writer** — done 2026-12-30 (batch 37) | whole RAM; `scripts/trace/ram_writers.py` | item 437: nine of the eleven cells have a writer; six hidden factory switches (`[5D00]`, `[5D03]`, `[6A27]`, `[72A3]`, `[844C]`, `[79C6]`) are never set |
 | 248 | ✓ **Older notes that still use names since proved wrong** — done 2026-12-30 (batch 37) | 55 notes in `disassembly/analysis/`, `docs/*.md` | item 438: 46 notes used 614 replaced names; each now lists them at the top, and 333 were replaced in `docs/` |
 | 249 | ✓ **Cells of the fuel and timing code without a name** — done 2026-12-30 (batch 37) | RAM used in `0x02E000`..`0x046FFF` | item 439: 415 of 502 cells named from what the code stores in them; the rest are work bytes or left out on purpose |
+| 250 | **Functions that are traced but carry no name** (batch 38) | about 400 entries of the census with a finished trace and no label, among them `0x077BC4`, `0x07DC88`, `0x03D2FC`, `0x03DE6E`, `0x027032` | one short name each from the trace that covers them, so that a listing reads without looking the address up |
+| 251 | **Which cylinder is the fourth firing slot** (batch 38) | slot tables of coil and injector, misfire codes P0301 to P0304, `0x0AE62C` | open point of item 411: the fourth slot runs up to 1.05 degrees more timing; which cylinder number that is |
+| 252 | **Notes in `docs/` against the settled findings** (batch 38) | `docs/ol-fueling.md`, `docs/transient-fuel.md`, `docs/knock.md`, `docs/avcs.md`, `docs/pedal-throttle.md`, `docs/turbo-character.md`, `docs/channel-index.md`, `docs/open-issues.md` | item 438 checked names only: which statements in the notes used for tuning are no longer true |
+| 253 | **What only a car log can settle, in one list** (batch 38) | items 106 to 439: every "optional log" and "not established" that needs the car | one table with address, type, when to log and what the answer decides |
+| 254 | **Cells of the sensor and message code without a name** (batch 38) | RAM used in `0x010000`..`0x02DFFF`, about 900 cells or small groups | what each of them holds, by the method of item 439 |
+| 255 | **Cells of the throttle, idle, boost and cam code without a name** (batch 38) | RAM used in `0x047000`..`0x06FFFF` and `0x0BB000`..`0x0BDFFF` | the same; anti-theft cells stay out |
+| 256 | **Cells of the self-tests and trouble codes without a name, first half** (batch 38) | RAM used in `0x070000`..`0x083FFF` | the same |
+| 257 | **Cells of the self-tests and trouble codes without a name, second half, and of the driver code** (batch 38) | RAM used in `0x084000`..`0x0A9FFF` and `0x000000`..`0x00FFFF` | the same |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
