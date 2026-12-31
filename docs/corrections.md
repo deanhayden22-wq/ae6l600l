@@ -12951,3 +12951,22 @@ Trace: `disassembly/analysis/iam_steps_trace.txt`. Check: `scripts/trace/emu_iam
 * **Never touched by IAM:** boost target, torque request, throttle.
 * **In the logs:** IAM is 1.0 in all 4.7 million samples of 123 logs, except seven single samples of 0.0 that look like read errors.
 * **To see it on the car:** byte `0xFFFF3244` beside IAM and FLKC.
+
+---
+
+## 493. A pulse longer than one engine cycle just leaves the injector open; the excess is lost and nothing warns — **ANSWERS plan row 306; EXTENDS items 336 and 463; 2026-12-30; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/injectors_open_trace.txt`. Check: `scripts/trace/emu_injectors_open.py` (5 checks, all PASS); logs: `scripts/trace/injector_duty_in_logs.py`.
+
+| Engine speed | Load at which 100 % is reached (20.19c and 20.19e, 14 V) |
+|---|---|
+| 5000 rpm | just over 3.6 (97 % at 3.6) |
+| 5500 rpm | 3.4 |
+| 6000 rpm | about 3.05 |
+| 6500 rpm | about 2.8 |
+
+* **Up to 100 %** every pulse is delivered in full. **Over 100 %** the injector stays open and the part over one cycle is lost. It is not made up later.
+* **No warning:** no code, no fuel cut, no change of boost, torque or timing, tried up to 126 %.
+* **A little room:** an injector that never closes has no dead time, so fuel gets short only 3 to 4 % after the logged duty says 100 % (inferred).
+* **On the car, no leaning seen:** full pedal over 4000 rpm, the wideband reads 2 to 3 % leaner than commanded at every duty from 50 to 99 %, also in the top group.
+* **So** more load than in the table has no fuel behind it with these injectors, and the only sign is the wideband going lean at high rpm.
