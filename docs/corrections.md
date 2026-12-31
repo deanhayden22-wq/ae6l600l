@@ -12821,3 +12821,24 @@ Trace: `disassembly/analysis/cold_start_idle_trace.txt`. Check: `scripts/trace/e
 * **Cool start:** the cold-start retard (item 464) pulls the timing, and the plate opens to about 12 % to hold the speed. The logs of starts at 30 to 70 °F: 1540 rpm, 1°, 11.8 % after 15 s.
 * **Warm start:** no special steering. The failed check of item 475 with a warm start was too strict (plate moved 0.02 %); it is now 5 of 5 either way.
 * **Not usable:** the idle speed of the model after the retard ends at 20 and 40 °C is 300 rpm too high against the logs. Its friction is that of a warm engine.
+
+---
+
+## 486. A cold engine is hardly held back: full wastegate duty from 20 °C coolant, and up to 3.9° more timing at full pedal below 50 °C; as warm from 60 °C — **ANSWERS plan row 299; SECOND PROOF of item 113 (`[8000]`); ADDS to items 126, 127 and 464; 2026-12-30; SINGLE READER; EMULATION, TIMING CONFIRMED BY LOGS**
+
+Trace: `disassembly/analysis/cold_engine_pull_trace.txt`. Check: `scripts/trace/emu_cold_engine_pull.py` (6 checks, all PASS); logs: `scripts/trace/cold_timing_in_logs.py`.
+
+| Coolant | Wastegate duty | Timing at full pedal against warm | Cams |
+|---|---|---|---|
+| to 10 °C (50 °F) | 0 | +5.6° at 10 °C | parked |
+| 15 °C | half | +4.7° | parked |
+| 20 °C (68 °F) | full | +3.9° | parked |
+| 40 °C (104 °F) | full | +2.1° | parked |
+| 50 °C (122 °F) | full | 0 | parked |
+| 60 °C (140 °F) and up | full | 0 | on the map |
+
+* **The duty limit is the tune's own:** `0x0C0CB4` "Initial/Max Wastegate Duty Compensation (ECT)" is all zeros in stock.
+* **The added timing is stock:** `0x0D3216` "Timing Compensation Imm. Non-Cruise B (ECT)". Seen on the car: cold samples of the logs are warm timing plus this table, middle difference 0.0°.
+* **Part load after a cool start:** 4.9° less for up to 105 s or about 1400 g of air (start at 20 °C). In the logs: −4.4° in the first 45 s, 0.0° after 80 s. It is not knock.
+* **Boost target, torque request and throttle** do not look at coolant.
+* **On the car:** nothing in the logs below 60 °C goes past half pedal, so this is about what the program would allow. Whether the extra timing matters for a cold engine is not judged.

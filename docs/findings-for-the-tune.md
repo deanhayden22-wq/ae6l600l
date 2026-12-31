@@ -80,3 +80,6 @@ The flash itself wipes learned values and codes (379). Idle once warm before the
 ## Reading timing in a log
 
 Hot intake air takes 0.39 degrees per 10 F above 50 F and nothing else (481). At 100 F that is 2.3 degrees. Compare pulls at the same intake air temperature.
+
+Cold coolant adds timing at full pedal: 2.1 degrees at 104 F, 3.9 at 68 F, 0 from 122 F (486). In the first 100 s after a cool start 4.9 degrees are missing at part load; that is not knock (486).
+Full wastegate duty is allowed from 68 F coolant. From 140 F the program treats the engine as warm.

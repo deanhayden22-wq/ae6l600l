@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-31 02:30",
+ "generated": "2026-12-31 02:43",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 460
+  "disassembly_corpus_files": 461
  },
  "taxonomy": [
   {
@@ -26143,7 +26143,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/maps/cal_crossref.txt ..."
+     "detail": "6 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/cold_engine_pull_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
@@ -28171,7 +28171,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/startup_enrichment_analysis.txt, disassembly/maps/cal_crossref.txt ..."
+     "detail": "6 file(s): disassembly/analysis/cold_engine_pull_trace.txt, disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/startup_enrichment_analysis.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
