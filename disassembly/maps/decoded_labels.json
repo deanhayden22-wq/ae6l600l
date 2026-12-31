@@ -74347,6 +74347,3316 @@
    "item": 439,
    "cluster": "cells_fuel_timing_names",
    "decoded_name": "flkc_correction_now"
+  },
+  {
+   "address": "0x00004C",
+   "kind": "function",
+   "name": "boot_sp_set_and_start",
+   "comment": "sets the boot stack pointer 0xFFFFBFA0 and goes on with the boot start. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "boot_sp_set_and_start"
+  },
+  {
+   "address": "0x000084",
+   "kind": "function",
+   "name": "boot_send_every_8th_pass",
+   "comment": "(byte [r4+1] & 7) == 0: goes on to 0x0004C2. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "boot_send_every_8th_pass"
+  },
+  {
+   "address": "0x0004C2",
+   "kind": "function",
+   "name": "boot_send_can_or_ram",
+   "comment": "goes to the CAN sender or the RAM reply by byte [BFA8]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "boot_send_can_or_ram"
+  },
+  {
+   "address": "0x0004D6",
+   "kind": "function",
+   "name": "boot_ring_put_message",
+   "comment": "one received message into ring 0xFFFFB4E0, write index [BFB8]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "boot_ring_put_message"
+  },
+  {
+   "address": "0x000524",
+   "kind": "function",
+   "name": "boot_ring_take_slot",
+   "comment": "address of the slot at [BFBA], and the index moves on. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "boot_ring_take_slot"
+  },
+  {
+   "address": "0x00054A",
+   "kind": "function",
+   "name": "boot_ring_indexes_clear",
+   "comment": "words [BFB8] [BFBA] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "boot_ring_indexes_clear"
+  },
+  {
+   "address": "0x000598",
+   "kind": "function",
+   "name": "boot_marker_bytes_set",
+   "comment": "writes the 24 boot marker bytes from 0xFFFFBFE4 and 0xFFFFBFF0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "boot_marker_bytes_set"
+  },
+  {
+   "address": "0x00088C",
+   "kind": "function",
+   "name": "boot_marker_is_55",
+   "comment": "1 when byte [BFEC] is 0x55. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "boot_marker_is_55"
+  },
+  {
+   "address": "0x001008",
+   "kind": "function",
+   "name": "boot2_sp_set_and_jump_app",
+   "comment": "SP := 0xFFFFBF7C, jumps to the program start 0x00FA34. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "boot2_sp_set_and_jump_app"
+  },
+  {
+   "address": "0x0018F4",
+   "kind": "function",
+   "name": "boot2_message_low_nibble",
+   "comment": "u8[queue slot + 1] & 0x0F. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "boot2_message_low_nibble"
+  },
+  {
+   "address": "0x0019F0",
+   "kind": "function",
+   "name": "boot2_download_state_clear",
+   "comment": "[80A4] := -1; [80A0] [80A8] [809C] := 0; [80AC] := r4. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "boot2_download_state_clear"
+  },
+  {
+   "address": "0x0031B0",
+   "kind": "function",
+   "name": "os_ready_map_start",
+   "comment": "start values of the ready map and the kernel record. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "os_ready_map_start"
+  },
+  {
+   "address": "0x003274",
+   "kind": "function",
+   "name": "os_ring_head_remove",
+   "comment": "takes the head id off the ring of index r5. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "os_ring_head_remove"
+  },
+  {
+   "address": "0x00330C",
+   "kind": "function",
+   "name": "os_task_stack_long_load",
+   "comment": "long [12C8] := table 0x003F40[id]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "os_task_stack_long_load"
+  },
+  {
+   "address": "0x003354",
+   "kind": "function",
+   "name": "os_restore_stack_and_rte",
+   "comment": "SP := saved value at 0xFFFF12B0, rte. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "os_restore_stack_and_rte"
+  },
+  {
+   "address": "0x003476",
+   "kind": "function",
+   "name": "os_dispatch_or_idle",
+   "comment": "starts the chosen task, or idles with bit 31 of [KCB+8] set. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "os_dispatch_or_idle"
+  },
+  {
+   "address": "0x0034B4",
+   "kind": "function",
+   "name": "os_switch_away",
+   "comment": "leaves the current task; does not return by rts. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "os_switch_away"
+  },
+  {
+   "address": "0x0034CC",
+   "kind": "function",
+   "name": "os_find_highest_ready",
+   "comment": "recomputes priority byte and task id from the ready map. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "os_find_highest_ready"
+  },
+  {
+   "address": "0x0036C4",
+   "kind": "function",
+   "name": "os_kernel_start",
+   "comment": "installs every pointer of the kernel record, then starts. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "os_kernel_start"
+  },
+  {
+   "address": "0x00379C",
+   "kind": "function",
+   "name": "os_resume_full_frame_from_r4",
+   "comment": "SP := r4, then the restore with fr12..fr15. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "os_resume_full_frame_from_r4"
+  },
+  {
+   "address": "0x0037F0",
+   "kind": "function",
+   "name": "os_resume_short_frame_from_r4",
+   "comment": "SP := r4, then the restore without fr12..fr15. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "os_resume_short_frame_from_r4"
+  },
+  {
+   "address": "0x003820",
+   "kind": "function",
+   "name": "os_task_first_start",
+   "comment": "SP := r5, SR 0, PC r4, rte. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "os_task_first_start"
+  },
+  {
+   "address": "0x003944",
+   "kind": "function",
+   "name": "divide_unsigned_r1_by_r0_entry",
+   "comment": "loads the address of 0x00394C and enters it. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "divide_unsigned_r1_by_r0_entry"
+  },
+  {
+   "address": "0x003A20",
+   "kind": "function",
+   "name": "remainder_unsigned_r1_by_r0_entry",
+   "comment": "r1 % r0, through the unsigned remainder routine. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "remainder_unsigned_r1_by_r0_entry"
+  },
+  {
+   "address": "0x003B14",
+   "kind": "function",
+   "name": "copy_block_short",
+   "comment": "copies r0 bytes; up to 64 through the jump table 0x003B70. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "copy_block_short"
+  },
+  {
+   "address": "0x003C30",
+   "kind": "function",
+   "name": "shift_left_tail_15",
+   "comment": "interior entry: r0 << 15, takes r2 back from the stack. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_left_tail_15"
+  },
+  {
+   "address": "0x003C44",
+   "kind": "function",
+   "name": "shift_left_tail_23",
+   "comment": "interior entry: r0 << 23. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_left_tail_23"
+  },
+  {
+   "address": "0x003C58",
+   "kind": "function",
+   "name": "shift_left_tail_27",
+   "comment": "interior entry: r0 << 27. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_left_tail_27"
+  },
+  {
+   "address": "0x003C66",
+   "kind": "function",
+   "name": "shift_left_tail_28",
+   "comment": "interior entry: r0 << 28. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_left_tail_28"
+  },
+  {
+   "address": "0x003C74",
+   "kind": "function",
+   "name": "shift_left_tail_29",
+   "comment": "interior entry: r0 << 29. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_left_tail_29"
+  },
+  {
+   "address": "0x003C80",
+   "kind": "function",
+   "name": "shift_left_tail_30",
+   "comment": "interior entry: r0 << 30. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_left_tail_30"
+  },
+  {
+   "address": "0x003C8A",
+   "kind": "function",
+   "name": "shift_left_tail_31",
+   "comment": "interior entry: r0 << 31. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_left_tail_31"
+  },
+  {
+   "address": "0x003D32",
+   "kind": "function",
+   "name": "shift_right_negative_tail_24",
+   "comment": "interior entry, negative r0: r0 >> 24 signed. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_negative_tail_24"
+  },
+  {
+   "address": "0x003D3E",
+   "kind": "function",
+   "name": "shift_right_negative_tail_25",
+   "comment": "interior entry, negative r0: r0 >> 25 signed. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_negative_tail_25"
+  },
+  {
+   "address": "0x003D54",
+   "kind": "function",
+   "name": "shift_right_negative_tail_26",
+   "comment": "interior entry, negative r0: r0 >> 26 signed. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_negative_tail_26"
+  },
+  {
+   "address": "0x003D68",
+   "kind": "function",
+   "name": "shift_right_negative_tail_27",
+   "comment": "interior entry, negative r0: r0 >> 27 signed. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_negative_tail_27"
+  },
+  {
+   "address": "0x003D7A",
+   "kind": "function",
+   "name": "shift_right_negative_tail_28",
+   "comment": "interior entry, negative r0: r0 >> 28 signed. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_negative_tail_28"
+  },
+  {
+   "address": "0x003D8A",
+   "kind": "function",
+   "name": "shift_right_negative_tail_29",
+   "comment": "interior entry, negative r0: r0 >> 29 signed. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_negative_tail_29"
+  },
+  {
+   "address": "0x003D98",
+   "kind": "function",
+   "name": "shift_right_negative_tail_30",
+   "comment": "interior entry, negative r0: r0 >> 30 signed. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_negative_tail_30"
+  },
+  {
+   "address": "0x003DA4",
+   "kind": "function",
+   "name": "shift_right_negative_tail_31",
+   "comment": "interior entry, negative r0: -1. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_negative_tail_31"
+  },
+  {
+   "address": "0x003E20",
+   "kind": "function",
+   "name": "shift_right_logical_after_push",
+   "comment": "r0 >> r1 for r1 under 32, entered after r2 was pushed. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_logical_after_push"
+  },
+  {
+   "address": "0x003E38",
+   "kind": "function",
+   "name": "shift_right_logical_tail_32",
+   "comment": "interior entry: 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_logical_tail_32"
+  },
+  {
+   "address": "0x003E3E",
+   "kind": "function",
+   "name": "shift_right_logical_tail_7",
+   "comment": "interior entry: r0 >> 7. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_logical_tail_7"
+  },
+  {
+   "address": "0x003E50",
+   "kind": "function",
+   "name": "shift_right_logical_tail_15",
+   "comment": "interior entry: r0 >> 15. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_logical_tail_15"
+  },
+  {
+   "address": "0x003E64",
+   "kind": "function",
+   "name": "shift_right_logical_tail_23",
+   "comment": "interior entry: r0 >> 23. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_logical_tail_23"
+  },
+  {
+   "address": "0x003E78",
+   "kind": "function",
+   "name": "shift_right_logical_tail_27",
+   "comment": "interior entry: r0 >> 27. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_logical_tail_27"
+  },
+  {
+   "address": "0x003E86",
+   "kind": "function",
+   "name": "shift_right_logical_tail_28",
+   "comment": "interior entry: r0 >> 28. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_logical_tail_28"
+  },
+  {
+   "address": "0x003E94",
+   "kind": "function",
+   "name": "shift_right_logical_tail_29",
+   "comment": "interior entry: r0 >> 29. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_logical_tail_29"
+  },
+  {
+   "address": "0x003EA0",
+   "kind": "function",
+   "name": "shift_right_logical_tail_30",
+   "comment": "interior entry: r0 >> 30. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_logical_tail_30"
+  },
+  {
+   "address": "0x003EAA",
+   "kind": "function",
+   "name": "shift_right_logical_tail_31",
+   "comment": "interior entry: r0 >> 31. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "shift_right_logical_tail_31"
+  },
+  {
+   "address": "0x0040C0",
+   "kind": "function",
+   "name": "stack_switch_to_r4",
+   "comment": "long [r4-4] := SP; SP := r4 - 4. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "stack_switch_to_r4"
+  },
+  {
+   "address": "0x0040C6",
+   "kind": "function",
+   "name": "stack_switch_back",
+   "comment": "SP := [SP]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "stack_switch_back"
+  },
+  {
+   "address": "0x0042F0",
+   "kind": "function",
+   "name": "adc_pending_flag_clear_40A9",
+   "comment": "byte [40A9] := 0 when it is set. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "adc_pending_flag_clear_40A9"
+  },
+  {
+   "address": "0x004B62",
+   "kind": "function",
+   "name": "front_zero_value_read",
+   "comment": "guarded float at [2050] + 8*r4, default from 0x0C0064. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_zero_value_read"
+  },
+  {
+   "address": "0x004B7C",
+   "kind": "function",
+   "name": "front_zero_state_read",
+   "comment": "guarded byte at [2058] + 2*r4, default 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_zero_state_read"
+  },
+  {
+   "address": "0x004BEC",
+   "kind": "function",
+   "name": "front_zero_kept_bad",
+   "comment": "1 when the float at [2050] or the byte pair at [2058] fails its check. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_zero_kept_bad"
+  },
+  {
+   "address": "0x004C68",
+   "kind": "function",
+   "name": "front_sensor_driver_start",
+   "comment": "start values of the front sensor driver. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_sensor_driver_start"
+  },
+  {
+   "address": "0x004CE6",
+   "kind": "function",
+   "name": "front_heater_two_calls",
+   "comment": "calls two routines with the same channel byte. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_heater_two_calls"
+  },
+  {
+   "address": "0x004CF8",
+   "kind": "function",
+   "name": "front_sensor_zero_reading_start",
+   "comment": "starts a zero reading. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_sensor_zero_reading_start"
+  },
+  {
+   "address": "0x004EEE",
+   "kind": "function",
+   "name": "front_sensor_driver_step",
+   "comment": "driver step kept in [40F2]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_sensor_driver_step"
+  },
+  {
+   "address": "0x004F5E",
+   "kind": "function",
+   "name": "front_sensor_next_step_start",
+   "comment": "starts the next driver step. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_sensor_next_step_start"
+  },
+  {
+   "address": "0x004FBE",
+   "kind": "function",
+   "name": "front_sensor_zero_steps_8",
+   "comment": "bytes at [40F6] + r4 := 1 and [40F7] + r4 := 8. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_sensor_zero_steps_8"
+  },
+  {
+   "address": "0x0062EA",
+   "kind": "function",
+   "name": "can_slot_length_via_011548",
+   "comment": "asks 0x011548 for the message length. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "can_slot_length_via_011548"
+  },
+  {
+   "address": "0x006628",
+   "kind": "function",
+   "name": "critical_section_empty",
+   "comment": "enters and leaves the critical section, nothing between. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "critical_section_empty"
+  },
+  {
+   "address": "0x006CD0",
+   "kind": "function",
+   "name": "power_chip_test_and_start",
+   "comment": "runs the chip register test, result in [414C], writes the start word. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "power_chip_test_and_start"
+  },
+  {
+   "address": "0x006FFC",
+   "kind": "function",
+   "name": "pos_gate_4172_set",
+   "comment": "writes byte [4172], the gate of both crank interrupt bodies. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "pos_gate_4172_set"
+  },
+  {
+   "address": "0x0070BA",
+   "kind": "function",
+   "name": "crank_stop_poll_locked",
+   "comment": "polls for engine stop with interrupts held off. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "crank_stop_poll_locked"
+  },
+  {
+   "address": "0x00713C",
+   "kind": "function",
+   "name": "crank_edge_if_gate_open",
+   "comment": "works only while byte [4172] is 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "crank_edge_if_gate_open"
+  },
+  {
+   "address": "0x008260",
+   "kind": "function",
+   "name": "coil_direct_one_shot",
+   "comment": "direct one-shot of 10.9 ms. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "coil_direct_one_shot"
+  },
+  {
+   "address": "0x009F72",
+   "kind": "function",
+   "name": "injector_open_compare_write",
+   "comment": "sets the compare register of injector r4 for the opening. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "injector_open_compare_write"
+  },
+  {
+   "address": "0x00A280",
+   "kind": "function",
+   "name": "injector_pulse_start_or_extend",
+   "comment": "r4 = injector: starts a pulse, or lengthens the running one. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "injector_pulse_start_or_extend"
+  },
+  {
+   "address": "0x00B080",
+   "kind": "function",
+   "name": "dma_register_recheck_tail",
+   "comment": "goes to 0x00B9E0 with a register address and value. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "dma_register_recheck_tail"
+  },
+  {
+   "address": "0x00BE74",
+   "kind": "function",
+   "name": "pwm_channel_duty_store",
+   "comment": "f32 [43DC + 4 ch] := duty; sent at once unless byte [43F8 + ch] is set. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "pwm_channel_duty_store"
+  },
+  {
+   "address": "0x00BEB4",
+   "kind": "function",
+   "name": "pwm_channel_block",
+   "comment": "byte [43F8 + ch] := 1 and one 95 % word; no caller found. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "pwm_channel_block"
+  },
+  {
+   "address": "0x00BF04",
+   "kind": "function",
+   "name": "pwm_channel_unblock",
+   "comment": "byte [43F8 + ch] := 0 and the last duty is sent; no caller found. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "pwm_channel_unblock"
+  },
+  {
+   "address": "0x00C3DA",
+   "kind": "function",
+   "name": "pwm_blocked_channels_step",
+   "comment": "cycle count of the blocked channels. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "pwm_blocked_channels_step"
+  },
+  {
+   "address": "0x00C76C",
+   "kind": "function",
+   "name": "pwm_words_443E_start",
+   "comment": "word [443E] := 0, byte [4448] := 1. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "pwm_words_443E_start"
+  },
+  {
+   "address": "0x00C8E8",
+   "kind": "function",
+   "name": "wake_timer_read_words",
+   "comment": "fills the count, the setting and a flag from the wake timer. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "wake_timer_read_words"
+  },
+  {
+   "address": "0x00DC58",
+   "kind": "function",
+   "name": "cam_timer_wrap_counts",
+   "comment": "[450F] and [4517] := 1, [450A] := timer value, [44EB] and [451B] count on. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_timer_wrap_counts"
+  },
+  {
+   "address": "0x00E51C",
+   "kind": "function",
+   "name": "start_decision_wrapper",
+   "comment": "calls the warm or cold start decision. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "start_decision_wrapper"
+  },
+  {
+   "address": "0x00E55C",
+   "kind": "function",
+   "name": "event_8_filters",
+   "comment": "tumble, tank pressure and one unused sensor filter, then the 64 ms list. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "event_8_filters"
+  },
+  {
+   "address": "0x00E704",
+   "kind": "function",
+   "name": "byte_bits_set_clear_unlocked",
+   "comment": "bits r5 of the byte set or cleared by r6, interrupts not held off. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "byte_bits_set_clear_unlocked"
+  },
+  {
+   "address": "0x00E71C",
+   "kind": "function",
+   "name": "word_bits_set_clear_unlocked",
+   "comment": "the same for a word. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "word_bits_set_clear_unlocked"
+  },
+  {
+   "address": "0x00E734",
+   "kind": "function",
+   "name": "byte_bits_toggle_locked",
+   "comment": "bits r5 of the byte toggled with interrupts held off. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "byte_bits_toggle_locked"
+  },
+  {
+   "address": "0x00E744",
+   "kind": "function",
+   "name": "word_bits_toggle_locked",
+   "comment": "the same for a word. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "word_bits_toggle_locked"
+  },
+  {
+   "address": "0x00E8D8",
+   "kind": "function",
+   "name": "irq0_unused_logged",
+   "comment": "logs the interrupt as a program error. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "irq0_unused_logged"
+  },
+  {
+   "address": "0x00E9F4",
+   "kind": "function",
+   "name": "irq_v96_logged",
+   "comment": "logs the interrupt as a program error. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "irq_v96_logged"
+  },
+  {
+   "address": "0x00EA5C",
+   "kind": "function",
+   "name": "irq_v104_logged",
+   "comment": "logs the interrupt as a program error. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "irq_v104_logged"
+  },
+  {
+   "address": "0x00F192",
+   "kind": "function",
+   "name": "irq_v152_ack_to_injector",
+   "comment": "clears the timer flag, goes to 0x009A54 with channel 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "irq_v152_ack_to_injector"
+  },
+  {
+   "address": "0x00F4DC",
+   "kind": "function",
+   "name": "irq_v188_logged",
+   "comment": "logs the interrupt as a program error. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "irq_v188_logged"
+  },
+  {
+   "address": "0x00F518",
+   "kind": "function",
+   "name": "irq_v192_adc_and_pulse_counters",
+   "comment": "clears the flag, steps the converter list, copies the pulse counters. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "irq_v192_adc_and_pulse_counters"
+  },
+  {
+   "address": "0x00F67C",
+   "kind": "function",
+   "name": "irq_v220_logged",
+   "comment": "logs the interrupt as a program error. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "irq_v220_logged"
+  },
+  {
+   "address": "0x00F75C",
+   "kind": "function",
+   "name": "irq_v228_logged",
+   "comment": "logs the interrupt as a program error. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "irq_v228_logged"
+  },
+  {
+   "address": "0x00F7FC",
+   "kind": "function",
+   "name": "debug_port_reset_class",
+   "comment": "class of the debug port's identification byte. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "debug_port_reset_class"
+  },
+  {
+   "address": "0x00FC7E",
+   "kind": "function",
+   "name": "dma_start_from_table",
+   "comment": "goes to 0x005C84 with a ROM table. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "dma_start_from_table"
+  },
+  {
+   "address": "0x01001C",
+   "kind": "function",
+   "name": "startup_status_5B8D_set",
+   "comment": "byte [5B8D] := r4. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "startup_status_5B8D_set"
+  },
+  {
+   "address": "0x010022",
+   "kind": "function",
+   "name": "keepblock_marker_spoil",
+   "comment": "[2000] := 0x55AA; no caller found. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "keepblock_marker_spoil"
+  },
+  {
+   "address": "0x01068E",
+   "kind": "function",
+   "name": "ram_error_log_with_address",
+   "comment": "code 0x7000 inside RAM, else 0x7010, logged with the address. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "ram_error_log_with_address"
+  },
+  {
+   "address": "0x010708",
+   "kind": "function",
+   "name": "trap_log_bad",
+   "comment": "1 when the count, the last code or any record of the kept log fails. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "trap_log_bad"
+  },
+  {
+   "address": "0x010828",
+   "kind": "function",
+   "name": "trap_log_last_code_read",
+   "comment": "the guarded word at [20A0], or 0 when damaged; no caller found. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "trap_log_last_code_read"
+  },
+  {
+   "address": "0x010870",
+   "kind": "function",
+   "name": "trap_log_last_code_clear",
+   "comment": "the guarded word at [20A0] := 0; no caller found. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "trap_log_last_code_clear"
+  },
+  {
+   "address": "0x010950",
+   "kind": "function",
+   "name": "watchdog_stop_write",
+   "comment": "writes 0xA5 and the control byte with bit 5 cleared to 0xFFFFEC10. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "watchdog_stop_write"
+  },
+  {
+   "address": "0x010C1E",
+   "kind": "function",
+   "name": "byte_5BAA_set",
+   "comment": "byte [5BAA] := r4. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "byte_5BAA_set"
+  },
+  {
+   "address": "0x01126C",
+   "kind": "function",
+   "name": "can_controller_wait_ready",
+   "comment": "r4 = controller: waits for its set-up bit. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "can_controller_wait_ready"
+  },
+  {
+   "address": "0x011548",
+   "kind": "function",
+   "name": "can_slot_length",
+   "comment": "low four bits of byte 1 of the slot data. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "can_slot_length"
+  },
+  {
+   "address": "0x01328E",
+   "kind": "function",
+   "name": "front_heater_start_values",
+   "comment": "start values of the heater control. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_heater_start_values"
+  },
+  {
+   "address": "0x014282",
+   "kind": "function",
+   "name": "test_bit_bool_shifted",
+   "comment": "(r4 & r5) >> 1. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "test_bit_bool_shifted"
+  },
+  {
+   "address": "0x01428C",
+   "kind": "function",
+   "name": "word_from_two_bytes_low_first",
+   "comment": "u8[r4] + 256 * u8[r5]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "word_from_two_bytes_low_first"
+  },
+  {
+   "address": "0x01436E",
+   "kind": "function",
+   "name": "torque_message_values_8ms",
+   "comment": "builds the torque and state values sent on the network. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "torque_message_values_8ms"
+  },
+  {
+   "address": "0x014EB6",
+   "kind": "function",
+   "name": "gearbox_torque_permit_5DD8",
+   "comment": "byte [5DD8], permission for gearbox torque requests; nothing on a manual car. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "gearbox_torque_permit_5DD8"
+  },
+  {
+   "address": "0x015624",
+   "kind": "function",
+   "name": "cut_cylinders_count_send",
+   "comment": "counts the cut channels of [7D80] into [5DDD] and [5DDE]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cut_cylinders_count_send"
+  },
+  {
+   "address": "0x0156EE",
+   "kind": "function",
+   "name": "value_5D70_zero_32ms",
+   "comment": "f32 [5D70] := 0.0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "value_5D70_zero_32ms"
+  },
+  {
+   "address": "0x015C28",
+   "kind": "function",
+   "name": "frame_600_byte_zero",
+   "comment": "byte of frame 0x600 := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "frame_600_byte_zero"
+  },
+  {
+   "address": "0x015EEE",
+   "kind": "function",
+   "name": "frame_600_byte_5D26_zero",
+   "comment": "byte [5D26] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "frame_600_byte_5D26_zero"
+  },
+  {
+   "address": "0x016102",
+   "kind": "function",
+   "name": "msg_engine_ok_flag",
+   "comment": "1 only with no lamp, no fault and rpm under the limit constant 0x0CC504. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "msg_engine_ok_flag"
+  },
+  {
+   "address": "0x016E86",
+   "kind": "function",
+   "name": "gearbox_msg_flag_5EA7",
+   "comment": "[5EA7] := bit 6 of [5E9F]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "gearbox_msg_flag_5EA7"
+  },
+  {
+   "address": "0x016ED2",
+   "kind": "function",
+   "name": "gearbox_msg_byte_5E96_zero",
+   "comment": "[5E96] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "gearbox_msg_byte_5E96_zero"
+  },
+  {
+   "address": "0x018FFE",
+   "kind": "function",
+   "name": "hold_ctl_word_start_FFFF",
+   "comment": "u16 := 0xFFFF. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "hold_ctl_word_start_FFFF"
+  },
+  {
+   "address": "0x01D2FC",
+   "kind": "function",
+   "name": "throttle_position_chain",
+   "comment": "volts, counts, sensor match, choice of sensor, feedback count. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "throttle_position_chain"
+  },
+  {
+   "address": "0x01D968",
+   "kind": "function",
+   "name": "throttle_feedback_count_pick",
+   "comment": "[624A] := count of the first or second sensor. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "throttle_feedback_count_pick"
+  },
+  {
+   "address": "0x01E14C",
+   "kind": "function",
+   "name": "throttle_learn_records_bad",
+   "comment": "1 when one of the nine learned records is damaged. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "throttle_learn_records_bad"
+  },
+  {
+   "address": "0x01E236",
+   "kind": "function",
+   "name": "throttle_stop_steady_count",
+   "comment": "[6278]: passes with the plate steady on its stop. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "throttle_stop_steady_count"
+  },
+  {
+   "address": "0x01E6E4",
+   "kind": "function",
+   "name": "throttle_stop_keyoff_count",
+   "comment": "[627A]: passes after key-off with the stop learned. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "throttle_stop_keyoff_count"
+  },
+  {
+   "address": "0x01E738",
+   "kind": "function",
+   "name": "throttle_volts_history_shift",
+   "comment": "previous := present, present := new value. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "throttle_volts_history_shift"
+  },
+  {
+   "address": "0x01F588",
+   "kind": "function",
+   "name": "plate_change_update",
+   "comment": "plate history [6314].. and the changes [62E4] [62E8] [62EC]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "plate_change_update"
+  },
+  {
+   "address": "0x01F5F2",
+   "kind": "function",
+   "name": "plate_airflow_step_update",
+   "comment": "[62FC] and [62F4], the airflow step of the plate. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "plate_airflow_step_update"
+  },
+  {
+   "address": "0x01F6E0",
+   "kind": "function",
+   "name": "coolant_temp_update",
+   "comment": "coolant [6354], [6358], [6350] from [4144]; the value held at start. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "coolant_temp_update"
+  },
+  {
+   "address": "0x01FBF2",
+   "kind": "function",
+   "name": "fuel_level_start",
+   "comment": "start values of the fuel level average. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "fuel_level_start"
+  },
+  {
+   "address": "0x0204F8",
+   "kind": "function",
+   "name": "air_mass_since_start_add",
+   "comment": "[63D4] adds the smoothed airflow each pass, with a limit. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "air_mass_since_start_add"
+  },
+  {
+   "address": "0x020E4E",
+   "kind": "function",
+   "name": "tumble_position_raw_copy",
+   "comment": "[6468] and [646C], raw readings. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "tumble_position_raw_copy"
+  },
+  {
+   "address": "0x020F80",
+   "kind": "function",
+   "name": "tumble_kept_values_bad",
+   "comment": "1 when one of the seven kept values is damaged. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "tumble_kept_values_bad"
+  },
+  {
+   "address": "0x0218C4",
+   "kind": "function",
+   "name": "pedal_change_two_passes",
+   "comment": "pedal change over two passes. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "pedal_change_two_passes"
+  },
+  {
+   "address": "0x02198C",
+   "kind": "function",
+   "name": "pedal_limits_flag_6538",
+   "comment": "[6538] by two pedal limits. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "pedal_limits_flag_6538"
+  },
+  {
+   "address": "0x021D7C",
+   "kind": "function",
+   "name": "front_o2_lambda_start",
+   "comment": "[653C]..[654C] := 1.0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_o2_lambda_start"
+  },
+  {
+   "address": "0x021F70",
+   "kind": "function",
+   "name": "atm_group_start",
+   "comment": "start-up of the pressure group. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "atm_group_start"
+  },
+  {
+   "address": "0x021F90",
+   "kind": "function",
+   "name": "atm_average_at_keyoff",
+   "comment": "averages the pressure at key-off. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "atm_average_at_keyoff"
+  },
+  {
+   "address": "0x022210",
+   "kind": "function",
+   "name": "atm_kept_2208_while_running",
+   "comment": "kept [2208] while the engine runs. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "atm_kept_2208_while_running"
+  },
+  {
+   "address": "0x022DB0",
+   "kind": "function",
+   "name": "crank_step_accept",
+   "comment": "[65F6] := 0, step number [65F0], its parts [65F1] [65F2]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "crank_step_accept"
+  },
+  {
+   "address": "0x022E36",
+   "kind": "function",
+   "name": "crank_quarter_65F3",
+   "comment": "[65F3] := 1 / 3 / 2 / 4 for task argument 0 / 1 / 2 / 3. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "crank_quarter_65F3"
+  },
+  {
+   "address": "0x022F50",
+   "kind": "function",
+   "name": "cam_ignore_flag_start",
+   "comment": "clears the cam-ignore flag. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_ignore_flag_start"
+  },
+  {
+   "address": "0x022F8A",
+   "kind": "function",
+   "name": "crank_step_copy_65F4",
+   "comment": "[65F4] := [65F0]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "crank_step_copy_65F4"
+  },
+  {
+   "address": "0x0242C2",
+   "kind": "function",
+   "name": "value_682C_start_120",
+   "comment": "[682C] := 120.0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "value_682C_start_120"
+  },
+  {
+   "address": "0x024CF8",
+   "kind": "function",
+   "name": "atm_from_kept_or_zero",
+   "comment": "[6898], [689C] from the kept values, or 0 with option bit 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "atm_from_kept_or_zero"
+  },
+  {
+   "address": "0x024D30",
+   "kind": "function",
+   "name": "atm_from_kept_on_wakeup",
+   "comment": "the same when the wake-up byte says so. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "atm_from_kept_on_wakeup"
+  },
+  {
+   "address": "0x024D7C",
+   "kind": "function",
+   "name": "atm_estimate_start_760",
+   "comment": "start of the estimate: 760. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "atm_estimate_start_760"
+  },
+  {
+   "address": "0x026764",
+   "kind": "function",
+   "name": "starts_since_2334_over_0",
+   "comment": "is the kept count [2334] over 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "starts_since_2334_over_0"
+  },
+  {
+   "address": "0x026FFC",
+   "kind": "function",
+   "name": "purge_airflow_lagged_69F8",
+   "comment": "a factor and the lagged airflow [69F8]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "purge_airflow_lagged_69F8"
+  },
+  {
+   "address": "0x027032",
+   "kind": "function",
+   "name": "purge_fuel_share_6A08",
+   "comment": "vapour share [6A08], at most 0.07, 0 with the plate closed. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "purge_fuel_share_6A08"
+  },
+  {
+   "address": "0x02796C",
+   "kind": "function",
+   "name": "drive_data_frame_6A54",
+   "comment": "output [6A54], test requests. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "drive_data_frame_6A54"
+  },
+  {
+   "address": "0x027CCE",
+   "kind": "function",
+   "name": "kept_faults_rewrite",
+   "comment": "kept faults rewritten from their copies. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "kept_faults_rewrite"
+  },
+  {
+   "address": "0x02E34E",
+   "kind": "function",
+   "name": "eeprom_request_7234_set",
+   "comment": "[7234] := 1, [7236] := 0xAA. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "eeprom_request_7234_set"
+  },
+  {
+   "address": "0x02E968",
+   "kind": "function",
+   "name": "eeprom_kept_block_write_step",
+   "comment": "writes the kept block step by step while the chip is free. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "eeprom_kept_block_write_step"
+  },
+  {
+   "address": "0x02EA98",
+   "kind": "function",
+   "name": "eeprom_cam_angles_pack",
+   "comment": "packs the two learned cam angles for writing. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "eeprom_cam_angles_pack"
+  },
+  {
+   "address": "0x02EF3C",
+   "kind": "function",
+   "name": "cranking_rpm_flags_72C8",
+   "comment": "[72C8] and [726C] by rpm against table 0x0AC804, once per 180 degrees. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cranking_rpm_flags_72C8"
+  },
+  {
+   "address": "0x02F83E",
+   "kind": "function",
+   "name": "cranking_flags_set",
+   "comment": "[72C8] [726C] [726F]..[7272] := 1. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cranking_flags_set"
+  },
+  {
+   "address": "0x02F8A6",
+   "kind": "function",
+   "name": "injection_angle_of_count",
+   "comment": "angle for injection count r4 from [72B4]..[72C0]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "injection_angle_of_count"
+  },
+  {
+   "address": "0x02FA94",
+   "kind": "function",
+   "name": "crank_factor_last_start",
+   "comment": "[72EC] := the new factor [72F0]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "crank_factor_last_start"
+  },
+  {
+   "address": "0x02FB88",
+   "kind": "function",
+   "name": "long_crank_factor_reset",
+   "comment": "long-crank factor and its count back to start. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "long_crank_factor_reset"
+  },
+  {
+   "address": "0x02FD0A",
+   "kind": "function",
+   "name": "kept_3168_3164_bad",
+   "comment": "1 when the pair [3168] or the pair [3164] fails its check. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "kept_3168_3164_bad"
+  },
+  {
+   "address": "0x02FD5A",
+   "kind": "function",
+   "name": "test_mode_count_7304",
+   "comment": "test-mode count [7304]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "test_mode_count_7304"
+  },
+  {
+   "address": "0x02FD8C",
+   "kind": "function",
+   "name": "test_mode_key_count_3168",
+   "comment": "test-mode key count [3168]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "test_mode_key_count_3168"
+  },
+  {
+   "address": "0x02FF74",
+   "kind": "function",
+   "name": "ffb_scale_start",
+   "comment": "[7340] := start value. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "ffb_scale_start"
+  },
+  {
+   "address": "0x030BCA",
+   "kind": "function",
+   "name": "wall_model_reset_at_stop",
+   "comment": "wall model cells reset while the engine is stopped. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "wall_model_reset_at_stop"
+  },
+  {
+   "address": "0x037FA4",
+   "kind": "function",
+   "name": "trip_trim_runner_128ms",
+   "comment": "runs the trip trim. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "trip_trim_runner_128ms"
+  },
+  {
+   "address": "0x038C50",
+   "kind": "function",
+   "name": "idle_balance_limit_update",
+   "comment": "[7B68] from two constants and table 0x0AC6FC by rpm and load. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "idle_balance_limit_update"
+  },
+  {
+   "address": "0x038D4C",
+   "kind": "function",
+   "name": "idle_balance_fuel_clear",
+   "comment": "four trims from [7B44] := 0.0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "idle_balance_fuel_clear"
+  },
+  {
+   "address": "0x03A32E",
+   "kind": "function",
+   "name": "misfire_flag_rpm_update",
+   "comment": "[7C0C] := the last [7C08], [7C08] := table 0x0ADA40 (4000 everywhere). (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "misfire_flag_rpm_update"
+  },
+  {
+   "address": "0x03C6D8",
+   "kind": "function",
+   "name": "torque_cap_7D12_keep",
+   "comment": "keeps the last [7D12]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "torque_cap_7D12_keep"
+  },
+  {
+   "address": "0x03C6E0",
+   "kind": "function",
+   "name": "torque_cap_count_under_8",
+   "comment": "[7D11] := 1 while [7D10] is under 8. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "torque_cap_count_under_8"
+  },
+  {
+   "address": "0x03C7D8",
+   "kind": "function",
+   "name": "gearbox_cut_start",
+   "comment": "start-up: no cut. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "gearbox_cut_start"
+  },
+  {
+   "address": "0x03CAAE",
+   "kind": "function",
+   "name": "gearbox_cut_any_7D2E",
+   "comment": "[7D2E] := 1 while any firing is cut. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "gearbox_cut_any_7D2E"
+  },
+  {
+   "address": "0x03CF96",
+   "kind": "function",
+   "name": "kept_31E8_save_at_keyoff",
+   "comment": "[31E0] into the guarded record [31E8], once after key-off. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "kept_31E8_save_at_keyoff"
+  },
+  {
+   "address": "0x03D2FC",
+   "kind": "function",
+   "name": "fuel_cut_mask_collect",
+   "comment": "gathers about thirty cut flags into the injector mask [7D80]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "fuel_cut_mask_collect"
+  },
+  {
+   "address": "0x03D4F6",
+   "kind": "function",
+   "name": "injection_mode_from_cranking",
+   "comment": "0 or 2, by the cranking flag. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "injection_mode_from_cranking"
+  },
+  {
+   "address": "0x03D68C",
+   "kind": "function",
+   "name": "factor_7DA4_one",
+   "comment": "[7DA4] := 1.0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "factor_7DA4_one"
+  },
+  {
+   "address": "0x03D698",
+   "kind": "function",
+   "name": "sched_records_flag6_set",
+   "comment": "byte +6 of the four records := 1. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "sched_records_flag6_set"
+  },
+  {
+   "address": "0x03DC46",
+   "kind": "function",
+   "name": "injector_pulses_all",
+   "comment": "the pulse of each of the four injectors that is due. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "injector_pulses_all"
+  },
+  {
+   "address": "0x03DCB6",
+   "kind": "function",
+   "name": "injector_pulse_one",
+   "comment": "one injector; returns at once when its cut bit is set. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "injector_pulse_one"
+  },
+  {
+   "address": "0x03DD32",
+   "kind": "function",
+   "name": "sched_fire_count_add",
+   "comment": "[7E4C] adds one, with a limit. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "sched_fire_count_add"
+  },
+  {
+   "address": "0x03DD80",
+   "kind": "function",
+   "name": "sched_angle_to_go",
+   "comment": "r5 - r4, plus 720 degrees when not positive. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "sched_angle_to_go"
+  },
+  {
+   "address": "0x03DD8E",
+   "kind": "function",
+   "name": "sched_mode_change",
+   "comment": "r4 = angle, r5 = new mode: rebuilds the pending records. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "sched_mode_change"
+  },
+  {
+   "address": "0x03DE6E",
+   "kind": "function",
+   "name": "sched_mask_change",
+   "comment": "r4 = angle, r5 = new cut mask: updates the pending records. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "sched_mask_change"
+  },
+  {
+   "address": "0x03E26E",
+   "kind": "function",
+   "name": "sched_slot_find",
+   "comment": "which of the slots holds the angle. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "sched_slot_find"
+  },
+  {
+   "address": "0x03E6A4",
+   "kind": "function",
+   "name": "tank_pressure_test_wait_start",
+   "comment": "two copies, then word [7E70] := 0xFFFF. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "tank_pressure_test_wait_start"
+  },
+  {
+   "address": "0x03EAC4",
+   "kind": "function",
+   "name": "ignition_kept_3200_clear",
+   "comment": "both kept values := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "ignition_kept_3200_clear"
+  },
+  {
+   "address": "0x03EADE",
+   "kind": "function",
+   "name": "ignition_kept_3200_bad",
+   "comment": "check of [3200] and [3202]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "ignition_kept_3200_bad"
+  },
+  {
+   "address": "0x0402D6",
+   "kind": "function",
+   "name": "coast_timing_start",
+   "comment": "[7F60] := 0xFFFF, [7F20] := 10.0, then 0x0402E4. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "coast_timing_start"
+  },
+  {
+   "address": "0x0402E4",
+   "kind": "function",
+   "name": "coast_timing_reset_at_stop",
+   "comment": "start values while the engine is stopped. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "coast_timing_reset_at_stop"
+  },
+  {
+   "address": "0x040970",
+   "kind": "function",
+   "name": "timing_integrator_reset_at_stop",
+   "comment": "[7FBC] and its flags := start values while the engine is stopped. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "timing_integrator_reset_at_stop"
+  },
+  {
+   "address": "0x0418FC",
+   "kind": "function",
+   "name": "ol_timing_ramp_reset_at_stop",
+   "comment": "[8000] [8004] and the ramp counters := 0 while the engine is stopped. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "ol_timing_ramp_reset_at_stop"
+  },
+  {
+   "address": "0x0429D2",
+   "kind": "function",
+   "name": "tipin_pull_step_by_coolant",
+   "comment": "[806C] from the table for this gearbox type. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "tipin_pull_step_by_coolant"
+  },
+  {
+   "address": "0x042B5A",
+   "kind": "function",
+   "name": "timer_80AC_5s",
+   "comment": "5 s counter [80AC], restarted when bit 7 of [6A29] changes. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "timer_80AC_5s"
+  },
+  {
+   "address": "0x042E6A",
+   "kind": "function",
+   "name": "idle_balance_timing_clear",
+   "comment": "four trims from [8088] := 0.0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "idle_balance_timing_clear"
+  },
+  {
+   "address": "0x044300",
+   "kind": "function",
+   "name": "knock_counters_start",
+   "comment": "[8210] := air temperature, [822C] := 255, [8248] := 2, [8253] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "knock_counters_start"
+  },
+  {
+   "address": "0x044CEA",
+   "kind": "function",
+   "name": "passes_since_gate_79C8",
+   "comment": "[822C]: passes since [79C8] was 1. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "passes_since_gate_79C8"
+  },
+  {
+   "address": "0x044D12",
+   "kind": "function",
+   "name": "passes_ac_and_enrichment",
+   "comment": "[8240]: passes with A/C on; [8249]: passes with enrichment. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "passes_ac_and_enrichment"
+  },
+  {
+   "address": "0x0456E0",
+   "kind": "function",
+   "name": "fbkc_load_flag_824A",
+   "comment": "load against 0x0D2DA4 and 0x0D2DA8. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "fbkc_load_flag_824A"
+  },
+  {
+   "address": "0x04578C",
+   "kind": "function",
+   "name": "fbkc_rpm_flags_824B_824C",
+   "comment": "rpm against two pairs of limits. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "fbkc_rpm_flags_824B_824C"
+  },
+  {
+   "address": "0x04581A",
+   "kind": "function",
+   "name": "fbkc_rpm_flag_and_value_save",
+   "comment": "saves [824C] and FBKC for the next call. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "fbkc_rpm_flag_and_value_save"
+  },
+  {
+   "address": "0x04590A",
+   "kind": "function",
+   "name": "iam_range_flags_start",
+   "comment": "start of the rpm and load flags [8287]..[828A]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "iam_range_flags_start"
+  },
+  {
+   "address": "0x04592E",
+   "kind": "function",
+   "name": "iam_state_save_at_stop",
+   "comment": "state copies while the engine is stopped. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "iam_state_save_at_stop"
+  },
+  {
+   "address": "0x045EF2",
+   "kind": "function",
+   "name": "knock_kept_bits_low_10",
+   "comment": "bits 1..0 of [3244] set to binary 10. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "knock_kept_bits_low_10"
+  },
+  {
+   "address": "0x045EFE",
+   "kind": "function",
+   "name": "knock_kept_bits_high_10",
+   "comment": "bits 3..2 of [3244] set to binary 10. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "knock_kept_bits_high_10"
+  },
+  {
+   "address": "0x045F12",
+   "kind": "function",
+   "name": "iam_steps_at_end_count",
+   "comment": "[8276]: steps that ended at IAM 0 or 1. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "iam_steps_at_end_count"
+  },
+  {
+   "address": "0x046ACC",
+   "kind": "function",
+   "name": "flkc_cell_read_limited",
+   "comment": "cell r4 (at most 34) of the learned grid. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "flkc_cell_read_limited"
+  },
+  {
+   "address": "0x046C88",
+   "kind": "function",
+   "name": "spark_pair_mask_pick",
+   "comment": "[82BC] := 0 with the paired-spark fault byte [65F8], else 0x0FC0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "spark_pair_mask_pick"
+  },
+  {
+   "address": "0x046CB6",
+   "kind": "function",
+   "name": "spark_mode_pick",
+   "comment": "spark mode to use. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "spark_mode_pick"
+  },
+  {
+   "address": "0x046CD0",
+   "kind": "function",
+   "name": "spark_groups_arm",
+   "comment": "arms both groups for the next event. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "spark_groups_arm"
+  },
+  {
+   "address": "0x046DBE",
+   "kind": "function",
+   "name": "spark_dwell_ticks",
+   "comment": "dwell [4220] in 0.25 us. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "spark_dwell_ticks"
+  },
+  {
+   "address": "0x046DCE",
+   "kind": "function",
+   "name": "spark_extra_dwell_clear",
+   "comment": "extra dwell [4210 + 4i] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "spark_extra_dwell_clear"
+  },
+  {
+   "address": "0x046ECE",
+   "kind": "function",
+   "name": "spark_crank_room_over_30deg",
+   "comment": "cranking: more than 30 degrees left. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "spark_crank_room_over_30deg"
+  },
+  {
+   "address": "0x047650",
+   "kind": "function",
+   "name": "spark_step_to_angle",
+   "comment": "step to angle, wrapped to 0..720. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "spark_step_to_angle"
+  },
+  {
+   "address": "0x04789C",
+   "kind": "function",
+   "name": "spark_direct_one_shot",
+   "comment": "only with byte [7E75] = 1: direct one-shot of a coil. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "spark_direct_one_shot"
+  },
+  {
+   "address": "0x050A24",
+   "kind": "function",
+   "name": "idle_air_words_8906_start",
+   "comment": "[8906] [8908] := 0xFFFF, [890B] := neutral switch. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "idle_air_words_8906_start"
+  },
+  {
+   "address": "0x050A48",
+   "kind": "function",
+   "name": "idle_air_counts_8912_start",
+   "comment": "[8912] := 8, three counters := 0xFFFF. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "idle_air_counts_8912_start"
+  },
+  {
+   "address": "0x050DCC",
+   "kind": "function",
+   "name": "idle_target_state_start",
+   "comment": "[8970] [8971] := 1, three counters := 0xFFFF. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "idle_target_state_start"
+  },
+  {
+   "address": "0x051AF4",
+   "kind": "function",
+   "name": "idle_words_8A02_start",
+   "comment": "six words from [8A02] := 0xFFFF. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "idle_words_8A02_start"
+  },
+  {
+   "address": "0x053610",
+   "kind": "function",
+   "name": "idle_rpm_low_in_gear_8A88",
+   "comment": "[8A88] and the lowest value [8A84] in gear. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "idle_rpm_low_in_gear_8A88"
+  },
+  {
+   "address": "0x053BFC",
+   "kind": "function",
+   "name": "after_start_air_start",
+   "comment": "loads the three after-start values, word [8AF4] := 0xFFFF. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "after_start_air_start"
+  },
+  {
+   "address": "0x054804",
+   "kind": "function",
+   "name": "anti_stall_air_step_8ms",
+   "comment": "battery drop, enable, target ramp and the added air [8B60]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "anti_stall_air_step_8ms"
+  },
+  {
+   "address": "0x054FC4",
+   "kind": "function",
+   "name": "learned_idle_air_start",
+   "comment": "[8BDC] := constant 0x0D6328, [8BED] := kept byte [3470]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "learned_idle_air_start"
+  },
+  {
+   "address": "0x05504C",
+   "kind": "function",
+   "name": "learned_idle_air_repair",
+   "comment": "writes the defaults when the kept record is damaged. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "learned_idle_air_repair"
+  },
+  {
+   "address": "0x055588",
+   "kind": "function",
+   "name": "torque_cap_flags_start",
+   "comment": "[8C42] [8C4D] [8C4E] := 1, copies of two states. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "torque_cap_flags_start"
+  },
+  {
+   "address": "0x055896",
+   "kind": "function",
+   "name": "torque_cap_flag_8C44",
+   "comment": "1 when [8C41] == 1 or [8C42] == 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "torque_cap_flag_8C44"
+  },
+  {
+   "address": "0x055B48",
+   "kind": "function",
+   "name": "torque_cap_target_fall",
+   "comment": "[8C74] := target, [8C70] := its fall since the last pass. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "torque_cap_target_fall"
+  },
+  {
+   "address": "0x056EB4",
+   "kind": "function",
+   "name": "servo_enable_8D54",
+   "comment": "[8D54] from the permission and the motor-off byte. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "servo_enable_8D54"
+  },
+  {
+   "address": "0x0570C0",
+   "kind": "function",
+   "name": "servo_lead_filter_round",
+   "comment": "rounds the sum of the two filter parts. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "servo_lead_filter_round"
+  },
+  {
+   "address": "0x0570E4",
+   "kind": "function",
+   "name": "servo_lead_filter_store",
+   "comment": "limits and stores [8D16]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "servo_lead_filter_store"
+  },
+  {
+   "address": "0x057194",
+   "kind": "function",
+   "name": "servo_lead_filter",
+   "comment": "filtered plate position from [624A]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "servo_lead_filter"
+  },
+  {
+   "address": "0x05735A",
+   "kind": "function",
+   "name": "servo_ff_size_and_reversal",
+   "comment": "feed-forward size [8D2E] and the reversal flag [8D51]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "servo_ff_size_and_reversal"
+  },
+  {
+   "address": "0x0573A2",
+   "kind": "function",
+   "name": "servo_ff_on_reversal",
+   "comment": "[8D30] := plus or minus [8D2E]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "servo_ff_on_reversal"
+  },
+  {
+   "address": "0x057430",
+   "kind": "function",
+   "name": "servo_ff_from_rest",
+   "comment": "[8D30] := [8D2E] scaled by [8D3E]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "servo_ff_from_rest"
+  },
+  {
+   "address": "0x05782C",
+   "kind": "function",
+   "name": "servo_output_negative_8D53",
+   "comment": "[8D53] := 1 when the output [8D3A] is negative. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "servo_output_negative_8D53"
+  },
+  {
+   "address": "0x0579A0",
+   "kind": "function",
+   "name": "servo_duty_percent_update",
+   "comment": "[8D4C] := [8D3A] * 0.0488. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "servo_duty_percent_update"
+  },
+  {
+   "address": "0x058AA8",
+   "kind": "function",
+   "name": "fan_group_32ms",
+   "comment": "runs the fan group. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "fan_group_32ms"
+  },
+  {
+   "address": "0x0593F0",
+   "kind": "function",
+   "name": "air_pump_kept_bad",
+   "comment": "the same as 0 or 1 for the start-up check. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "air_pump_kept_bad"
+  },
+  {
+   "address": "0x05941C",
+   "kind": "function",
+   "name": "air_pump_kept_bad_check",
+   "comment": "1 when one of the kept values from [364C] to [365C] and after fails its check. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "air_pump_kept_bad_check"
+  },
+  {
+   "address": "0x05AA30",
+   "kind": "function",
+   "name": "byte_8E94_store_locked",
+   "comment": "[8E94] := r4 with interrupts held off. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "byte_8E94_store_locked"
+  },
+  {
+   "address": "0x05CBF6",
+   "kind": "function",
+   "name": "wake_time_seconds_8EB0",
+   "comment": "[8EB0] = wake timer count in seconds (60 each, or 0.002 in the fast test mode). (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "wake_time_seconds_8EB0"
+  },
+  {
+   "address": "0x05D070",
+   "kind": "function",
+   "name": "startup_reinit_request_36BE_set",
+   "comment": "writes the request word [36BE]; from the clear-codes service. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "startup_reinit_request_36BE_set"
+  },
+  {
+   "address": "0x05E7C2",
+   "kind": "function",
+   "name": "setter_0DF_no_write",
+   "comment": "setting 0x0DF: takes a value and stores nothing. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "setter_0DF_no_write"
+  },
+  {
+   "address": "0x05E844",
+   "kind": "function",
+   "name": "setter_eeprom_request_120",
+   "comment": "bit 1 sets byte [7235]; bit 0 goes to 0x02E34E. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "setter_eeprom_request_120"
+  },
+  {
+   "address": "0x05E8A2",
+   "kind": "function",
+   "name": "setter_8E94",
+   "comment": "setting 0x198, goes to 0x05AA30. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "setter_8E94"
+  },
+  {
+   "address": "0x05E8A8",
+   "kind": "function",
+   "name": "setter_840D",
+   "comment": "setting write to [840D]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "setter_840D"
+  },
+  {
+   "address": "0x05F7BE",
+   "kind": "function",
+   "name": "kline_address_F0",
+   "comment": "bytes [904E] and [904F] := 0xF0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "kline_address_F0"
+  },
+  {
+   "address": "0x05F7C8",
+   "kind": "function",
+   "name": "kline_address_F2",
+   "comment": "bytes [904E] and [904F] := 0xF2. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "kline_address_F2"
+  },
+  {
+   "address": "0x05F7D2",
+   "kind": "function",
+   "name": "kline_bit8_of_904A",
+   "comment": "1 when bit 8 of [904A] is set. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "kline_bit8_of_904A"
+  },
+  {
+   "address": "0x0614F4",
+   "kind": "function",
+   "name": "cam_kept_records_bad",
+   "comment": "check of the kept cam records. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_kept_records_bad"
+  },
+  {
+   "address": "0x061514",
+   "kind": "function",
+   "name": "cam_enable_limits_start",
+   "comment": "[912C] := coolant, then 0x0616F0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_enable_limits_start"
+  },
+  {
+   "address": "0x061850",
+   "kind": "function",
+   "name": "cam_edge_angle_and_error",
+   "comment": "cam b: angle from the edge, smoothed, and error from the target. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_edge_angle_and_error"
+  },
+  {
+   "address": "0x061A6A",
+   "kind": "function",
+   "name": "cam_angles_reset_at_stop",
+   "comment": "both cams, while the engine is stopped. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_angles_reset_at_stop"
+  },
+  {
+   "address": "0x061A90",
+   "kind": "function",
+   "name": "cam_angle_cells_clear",
+   "comment": "the f32 cells of one cam := 0.0, through its pointer list. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_angle_cells_clear"
+  },
+  {
+   "address": "0x061B60",
+   "kind": "function",
+   "name": "cam_zero_learn_defaults",
+   "comment": "[36D8] and [36E0] := constants 0x0D9FFC and 0x0DA000, learned flag [36E8] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_zero_learn_defaults"
+  },
+  {
+   "address": "0x061B8A",
+   "kind": "function",
+   "name": "cam_zero_records_bad",
+   "comment": "1 when [36D8], [36E0] or [36E8] fails its check. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_zero_records_bad"
+  },
+  {
+   "address": "0x061BC8",
+   "kind": "function",
+   "name": "cam_learn_inputs_start",
+   "comment": "start values of [91BC]..[91BF]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_learn_inputs_start"
+  },
+  {
+   "address": "0x061C04",
+   "kind": "function",
+   "name": "cam_learn_counts_reset_at_stop",
+   "comment": "[91B8] [91BA] := 0 while the engine is stopped. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_learn_counts_reset_at_stop"
+  },
+  {
+   "address": "0x062104",
+   "kind": "function",
+   "name": "cam_latch_block_clear_on_release",
+   "comment": "[91D6] := 0 when the pedal is released. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_latch_block_clear_on_release"
+  },
+  {
+   "address": "0x0621DA",
+   "kind": "function",
+   "name": "cam_ready_passes_91D4",
+   "comment": "[91D4]: passes with [9127] set. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_ready_passes_91D4"
+  },
+  {
+   "address": "0x0622A0",
+   "kind": "function",
+   "name": "cam_clean_pulse_sequence",
+   "comment": "the cleaning pulse sequence of the two cam valves. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_clean_pulse_sequence"
+  },
+  {
+   "address": "0x0623EC",
+   "kind": "function",
+   "name": "cam_target_conditions_start",
+   "comment": "start call of 0x06273A. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_target_conditions_start"
+  },
+  {
+   "address": "0x062B10",
+   "kind": "function",
+   "name": "cam_target_cells_zero",
+   "comment": "[9230]..[9248] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_target_cells_zero"
+  },
+  {
+   "address": "0x0633EC",
+   "kind": "function",
+   "name": "factors_92E0_92E4_start",
+   "comment": "[92E0] and [92E4] := 1.0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "factors_92E0_92E4_start"
+  },
+  {
+   "address": "0x067B04",
+   "kind": "function",
+   "name": "front_o2_test_32ms",
+   "comment": "load change, then the test conditions. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "front_o2_test_32ms"
+  },
+  {
+   "address": "0x06847E",
+   "kind": "function",
+   "name": "o2mon_flag_94AD_conditions",
+   "comment": "conditions of a rear-sensor monitor flag. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "o2mon_flag_94AD_conditions"
+  },
+  {
+   "address": "0x06FC1E",
+   "kind": "function",
+   "name": "self_test_4ms_list",
+   "comment": "4 ms list. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "self_test_4ms_list"
+  },
+  {
+   "address": "0x06FC3C",
+   "kind": "function",
+   "name": "self_test_8ms_list",
+   "comment": "8 ms list. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "self_test_8ms_list"
+  },
+  {
+   "address": "0x06FC56",
+   "kind": "function",
+   "name": "self_test_kept_2504_clear",
+   "comment": "[2504] := 0 when [973F] is 1. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "self_test_kept_2504_clear"
+  },
+  {
+   "address": "0x06FC70",
+   "kind": "function",
+   "name": "self_test_973F_from_kept",
+   "comment": "[973F] := 1 when [2504] was kept as 1. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "self_test_973F_from_kept"
+  },
+  {
+   "address": "0x06FEB8",
+   "kind": "function",
+   "name": "self_test_groups_ram_rom_cpu",
+   "comment": "groups [9749] RAM, [974A] ROM, [974B] processor. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "self_test_groups_ram_rom_cpu"
+  },
+  {
+   "address": "0x070006",
+   "kind": "function",
+   "name": "self_test_973F_release",
+   "comment": "clears [973F] once every test passed or after 5 s. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "self_test_973F_release"
+  },
+  {
+   "address": "0x070252",
+   "kind": "function",
+   "name": "self_test_effects_9756",
+   "comment": "OR of the effect byte of the active rows. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "self_test_effects_9756"
+  },
+  {
+   "address": "0x070400",
+   "kind": "function",
+   "name": "self_test_kept_2504_bad",
+   "comment": "check of [2504]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "self_test_kept_2504_bad"
+  },
+  {
+   "address": "0x0719DC",
+   "kind": "function",
+   "name": "values_97B0_97B4_start",
+   "comment": "[97B0] and [97B4] := 1.0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "values_97B0_97B4_start"
+  },
+  {
+   "address": "0x0758C4",
+   "kind": "function",
+   "name": "misfire_test_coil_step",
+   "comment": "calls 0x07C1D0 with the crank step. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "misfire_test_coil_step"
+  },
+  {
+   "address": "0x077A82",
+   "kind": "function",
+   "name": "misfire_mon_coolant_factors_9A38",
+   "comment": "three factors by coolant. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "misfire_mon_coolant_factors_9A38"
+  },
+  {
+   "address": "0x077ADE",
+   "kind": "function",
+   "name": "misfire_mon_offset_9A4C",
+   "comment": "[9A4C] from the timing difference. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "misfire_mon_offset_9A4C"
+  },
+  {
+   "address": "0x077BC4",
+   "kind": "function",
+   "name": "misfire_mon_thresholds_load",
+   "comment": "loads the thresholds of one monitor from its 16 records. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "misfire_mon_thresholds_load"
+  },
+  {
+   "address": "0x078142",
+   "kind": "function",
+   "name": "misfire_mon_level_9A34",
+   "comment": "[9A34], one of eight tables. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "misfire_mon_level_9A34"
+  },
+  {
+   "address": "0x07CAF0",
+   "kind": "function",
+   "name": "bytes_A22D_start_FF",
+   "comment": "four bytes from [A22D] := 0xFF. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "bytes_A22D_start_FF"
+  },
+  {
+   "address": "0x07D1B0",
+   "kind": "function",
+   "name": "cold_start_ratio_1s",
+   "comment": "counts, then the ratio [A240], unless the code mode is on. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cold_start_ratio_1s"
+  },
+  {
+   "address": "0x07D9F8",
+   "kind": "function",
+   "name": "rec159_coast_flag_A291",
+   "comment": "[A291]: pedal released and speed not over 2.0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "rec159_coast_flag_A291"
+  },
+  {
+   "address": "0x07DA1C",
+   "kind": "function",
+   "name": "rec159_window_count_coast",
+   "comment": "[A26C], window of 900 passes. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "rec159_window_count_coast"
+  },
+  {
+   "address": "0x07DAB4",
+   "kind": "function",
+   "name": "rec159_window_count_drive",
+   "comment": "[A26E], window of 2000 passes. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "rec159_window_count_drive"
+  },
+  {
+   "address": "0x07DAE8",
+   "kind": "function",
+   "name": "rec159_signal_history",
+   "comment": "[A250] [A24C] [A248] shift, new value from [99B4]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "rec159_signal_history"
+  },
+  {
+   "address": "0x07DB0E",
+   "kind": "function",
+   "name": "rec159_thresholds_load",
+   "comment": "thresholds with two passes of history. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "rec159_thresholds_load"
+  },
+  {
+   "address": "0x07DB80",
+   "kind": "function",
+   "name": "rec159_detector_1",
+   "comment": "counts a peak over [A25C]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "rec159_detector_1"
+  },
+  {
+   "address": "0x07DC04",
+   "kind": "function",
+   "name": "rec159_detector_2",
+   "comment": "counts a peak over [A268]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "rec159_detector_2"
+  },
+  {
+   "address": "0x07DC88",
+   "kind": "function",
+   "name": "rec159_window_decide",
+   "comment": "end of a window: pass or fail report. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "rec159_window_decide"
+  },
+  {
+   "address": "0x07DF6C",
+   "kind": "function",
+   "name": "rec159_window_counts_clear",
+   "comment": "the four count words := 0 at the end of a window. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "rec159_window_counts_clear"
+  },
+  {
+   "address": "0x080530",
+   "kind": "function",
+   "name": "rear_o2_word_A3B4_start",
+   "comment": "[A3B4] := 0xFFFF. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "rear_o2_word_A3B4_start"
+  },
+  {
+   "address": "0x0806BC",
+   "kind": "function",
+   "name": "p0138_report",
+   "comment": "reports the P0138 result. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "p0138_report"
+  },
+  {
+   "address": "0x082804",
+   "kind": "function",
+   "name": "bytes_A448_start",
+   "comment": "[A448] [A44B] [A44C] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "bytes_A448_start"
+  },
+  {
+   "address": "0x087EF8",
+   "kind": "function",
+   "name": "throttle_spring_test_start",
+   "comment": "start values of the return spring test. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "throttle_spring_test_start"
+  },
+  {
+   "address": "0x08DA52",
+   "kind": "function",
+   "name": "wg_duty_monitor_enable",
+   "comment": "[A880], enable of the wastegate duty monitor. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "wg_duty_monitor_enable"
+  },
+  {
+   "address": "0x08EA4C",
+   "kind": "function",
+   "name": "p0128_limit_start",
+   "comment": "[A8B0] := constant 0x0C545C. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "p0128_limit_start"
+  },
+  {
+   "address": "0x08F41C",
+   "kind": "function",
+   "name": "main_sensor_low_check",
+   "comment": "main sensor too low. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "main_sensor_low_check"
+  },
+  {
+   "address": "0x08FA30",
+   "kind": "function",
+   "name": "coolant_max_ABB0_start",
+   "comment": "[ABB0] := coolant reading. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "coolant_max_ABB0_start"
+  },
+  {
+   "address": "0x090090",
+   "kind": "function",
+   "name": "cam_pulse_monitor_start",
+   "comment": "start values from the two pulse counters. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_pulse_monitor_start"
+  },
+  {
+   "address": "0x090942",
+   "kind": "function",
+   "name": "cam_monitor_ratio_1s",
+   "comment": "how often the cam monitor reached a result, once a second. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_monitor_ratio_1s"
+  },
+  {
+   "address": "0x090E8A",
+   "kind": "function",
+   "name": "cam_monitor_ratio_both",
+   "comment": "both cams, through 0x090EF2. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_monitor_ratio_both"
+  },
+  {
+   "address": "0x090EF2",
+   "kind": "function",
+   "name": "cam_monitor_ratio_count",
+   "comment": "adds to the count and the possible count of one cam. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_monitor_ratio_count"
+  },
+  {
+   "address": "0x090F9E",
+   "kind": "function",
+   "name": "cam_monitor_ratio_word",
+   "comment": "ratio word; 0xFFFF when the possible count is 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_monitor_ratio_word"
+  },
+  {
+   "address": "0x091008",
+   "kind": "function",
+   "name": "cam_monitor_ratio_publish",
+   "comment": "packs the two words for the scan tool. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_monitor_ratio_publish"
+  },
+  {
+   "address": "0x0910D4",
+   "kind": "function",
+   "name": "cam_feedback_active_counts",
+   "comment": "[AC04], [AC02], [AC03]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cam_feedback_active_counts"
+  },
+  {
+   "address": "0x0951F8",
+   "kind": "function",
+   "name": "code_mode_ACF6_set",
+   "comment": "goes to 0x09148E when the code mode check gives 0 or 1. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "code_mode_ACF6_set"
+  },
+  {
+   "address": "0x0988A6",
+   "kind": "function",
+   "name": "obd_id_not_multiple_of_32",
+   "comment": "0 when the low five bits of the number are 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "obd_id_not_multiple_of_32"
+  },
+  {
+   "address": "0x098940",
+   "kind": "function",
+   "name": "bytes_B048_store",
+   "comment": "[B048] := r4, [B049] := r5. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "bytes_B048_store"
+  },
+  {
+   "address": "0x098950",
+   "kind": "function",
+   "name": "bytes_B04D_store",
+   "comment": "[B04D] := r4, [B04E] := r5. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "bytes_B04D_store"
+  },
+  {
+   "address": "0x098982",
+   "kind": "function",
+   "name": "bytes_B04F_store",
+   "comment": "[B04F] := r4, [B050] := r5. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "bytes_B04F_store"
+  },
+  {
+   "address": "0x09CB88",
+   "kind": "function",
+   "name": "scan_negative_reply_build",
+   "comment": "puts 0x7F, the service and the reason into the reply ring. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "scan_negative_reply_build"
+  },
+  {
+   "address": "0x09CC1C",
+   "kind": "function",
+   "name": "scan_message_layer_start",
+   "comment": "start of the message layer. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "scan_message_layer_start"
+  },
+  {
+   "address": "0x09DB70",
+   "kind": "function",
+   "name": "scan_timeout_done",
+   "comment": "[B6E3] := 0, then 0x09D930. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "scan_timeout_done"
+  },
+  {
+   "address": "0x09DC4E",
+   "kind": "function",
+   "name": "scan_buffer_release",
+   "comment": "[B6DF + 2 i] := r5, count 4, buffer start. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "scan_buffer_release"
+  },
+  {
+   "address": "0x09DCA4",
+   "kind": "function",
+   "name": "scan_buffer_flag_clear",
+   "comment": "[B6E0 + 2 i] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "scan_buffer_flag_clear"
+  },
+  {
+   "address": "0x09DD82",
+   "kind": "function",
+   "name": "scan_timers_all_off",
+   "comment": "nine bytes from [B6E8] := 0; no caller found. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "scan_timers_all_off"
+  },
+  {
+   "address": "0x09DE08",
+   "kind": "function",
+   "name": "engine_lamp_start",
+   "comment": "[AD48] [AD4A] [AD4B] [AD4C] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "engine_lamp_start"
+  },
+  {
+   "address": "0x09E03C",
+   "kind": "function",
+   "name": "lamp_pattern_15_0",
+   "comment": "[AD48] := 15, [AD4A] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "lamp_pattern_15_0"
+  },
+  {
+   "address": "0x09E048",
+   "kind": "function",
+   "name": "lamp_pattern_7_0",
+   "comment": "[AD48] := 7, [AD4A] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "lamp_pattern_7_0"
+  },
+  {
+   "address": "0x09E054",
+   "kind": "function",
+   "name": "lamp_pattern_blink_setting",
+   "comment": "[AD48] from the constant 0x0D88EC. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "lamp_pattern_blink_setting"
+  },
+  {
+   "address": "0x09E062",
+   "kind": "function",
+   "name": "lamp_pattern_0_0",
+   "comment": "[AD48] := 0, [AD4A] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "lamp_pattern_0_0"
+  },
+  {
+   "address": "0x09E06C",
+   "kind": "function",
+   "name": "lamp_pattern_0_1",
+   "comment": "[AD48] := 0, [AD4A] := 1. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "lamp_pattern_0_1"
+  },
+  {
+   "address": "0x09E0E0",
+   "kind": "function",
+   "name": "engine_lamp_pin_write",
+   "comment": "sets or clears the lamp pin by [AD4A]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "engine_lamp_pin_write"
+  },
+  {
+   "address": "0x09EB42",
+   "kind": "function",
+   "name": "clear_codes_marker_write",
+   "comment": "[3C78] := 0xA5A5A5A5, [3C70] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "clear_codes_marker_write"
+  },
+  {
+   "address": "0x0A6122",
+   "kind": "function",
+   "name": "battery_over_10_9_AE0E",
+   "comment": "[AE0E] := battery not under 10.9 V. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "battery_over_10_9_AE0E"
+  },
+  {
+   "address": "0x0BB52C",
+   "kind": "function",
+   "name": "cruise_request_combine",
+   "comment": "[6155] and the cancel flags [6171]..[6173]. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "cruise_request_combine"
+  },
+  {
+   "address": "0x0BC468",
+   "kind": "function",
+   "name": "requested_torque_pedal_base",
+   "comment": "requested torque from pedal and rpm tables, with cruise weight. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "requested_torque_pedal_base"
+  },
+  {
+   "address": "0x0BDA70",
+   "kind": "function",
+   "name": "guarded_u8_read_or_default",
+   "comment": "the byte when its check byte fits, else r5; interrupts held off. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "guarded_u8_read_or_default"
+  },
+  {
+   "address": "0x0BDAAC",
+   "kind": "function",
+   "name": "guarded_u16_read_or_default",
+   "comment": "the word when its check word fits, else r5; interrupts held off. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "guarded_u16_read_or_default"
+  },
+  {
+   "address": "0x0BF6DC",
+   "kind": "function",
+   "name": "overlay_marker_CRDY_write",
+   "comment": "[BFC0] := 0x43524459. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "overlay_marker_CRDY_write"
+  },
+  {
+   "address": "0x0BF7F8",
+   "kind": "function",
+   "name": "overlay_marker_5AA5A55A_write",
+   "comment": "[BFC8] := 0x5AA5A55A. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "overlay_marker_5AA5A55A_write"
+  },
+  {
+   "address": "0x0BF800",
+   "kind": "function",
+   "name": "overlay_marker_clear",
+   "comment": "[BFC8] := 0. (item 440)",
+   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
+   "item": 440,
+   "cluster": "names_for_traced_functions",
+   "decoded_name": "overlay_marker_clear"
   }
  ]
 }

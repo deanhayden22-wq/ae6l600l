@@ -12203,3 +12203,16 @@ Trace: `disassembly/analysis/cells_fuel_timing_names_trace.txt`. Emulation: `scr
 * **Not named:** anti-theft cells, on purpose, and about 60 work bytes whose stores do not show a purpose.
 
 A name here describes the store. The runs use random states, so a rare path can be missed.
+
+---
+
+## 440. 331 functions that had a trace but no name now have one — **ANSWERS plan row 250; FOLLOWS items 107 to 439; 2026-12-30; SINGLE READER; STORES RUN**
+
+Trace: `disassembly/analysis/names_for_traced_functions_trace.txt`. Emulation: `scripts/trace/emu_names_for_traced_functions.py`.
+
+* **Done:** 331 short names, from the start values of nearly every block to the inner entries of the shift routines. A listing now reads without looking addresses up.
+* **Left without a name:** about 100 functions of the anti-theft and access-lock code (on purpose), two stack-pointer helpers, and 62 with an older name that was not judged here.
+* **Two census entries are not code:** `0x0A9D78` and `0x0A9F5C` are bytes of the lists before `0x0AA3E4`.
+* No lever for the tune. Nothing here needs a log.
+
+A name is a summary. Where it matters, read the trace of the function.
