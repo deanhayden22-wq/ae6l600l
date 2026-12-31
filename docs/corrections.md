@@ -13003,3 +13003,16 @@ Trace: `disassembly/analysis/throttle_stabs_trace.txt`. Check: `scripts/trace/em
 * **Program against log:** commanded mixture 0.01 AFR apart in the middle.
 * **For tuning:** if stabs are to be less rich, look at the tip-in amount first ("Throttle Tip-in Enrichment B"), because FFB looks right without it. Nothing here says that they must be.
 * **Not established:** the number of tip-in pulses on the car. Log byte `0xFFFF7C5C` (pulses) and f32 `0xFFFF7C3C` (amount) with byte `0xFFFF6254`.
+
+---
+
+## 496. In hard frost the tune starts and idles like stock; the factory fuel is richest at 0 °C, not at −20 °C — **ANSWERS plan row 309; 2026-12-30; SINGLE READER; EMULATION WITH AN ENGINE MODEL FITTED TO A WARM ENGINE**
+
+Trace: `disassembly/analysis/hard_frost_start_trace.txt`. Check: `scripts/trace/emu_hard_frost_start.py` (6 checks, all PASS).
+
+* **Tune against stock, −20 to 20 °C, first two minutes:** same idle target, held from 10 s on; mixture within 0.3 AFR; no codes.
+* **What the tune changed for the cold:** idle target +200 rpm later on, wastegate duty 0 (item 486), the rpm at which fuel returns after a coasting cut, and up to 5 tip-in pulses instead of 3. Nothing there looks wrong.
+* **Odd but factory:** commanded mixture at idle after 20 s is 11.5 at −20 °C, 13.1 at −10 °C, 11.2 at 0 °C and 13.2 at 20 °C. The tables `0x0AD604` and `0x0AD880` have a bump at 0 °C, the same in stock.
+* **Closed loop** is not allowed at −17 °C and colder in the first 40 s; at −10 °C from 18 s.
+* **Coldest start in the logs:** 2 °C, command 8.9 at 8 s and over 13 from 48 s, 1490 to 1635 rpm.
+* **Not answered:** whether the real engine starts and runs well at −20 °C. No log is colder than 2 °C.
