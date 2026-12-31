@@ -12535,3 +12535,16 @@ Trace: `disassembly/analysis/cold_start_replay_trace.txt`. Check: `scripts/trace
 * **Runner corrected:** crank step numbers, injector busy bytes, idle adjustment default, start coolant. Checks of 461 to 463 pass again.
 
 Not tested: closed loop and learning permission (AFC and AFL are fed in from the log).
+
+---
+
+## 465. Full pedal on one page: which table is in charge at each engine speed and gear — **ANSWERS plan row 278; CONFIRMS items 126, 436 and 442 with the whole program; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Page: `docs/full-pedal-limits.md`. Trace: `disassembly/analysis/full_pedal_limits_trace.txt`. Check: `scripts/trace/emu_full_pedal_limits.py` (6 checks, all PASS).
+
+* **Torque request:** the Sport map in 2nd and 3rd; "Requested Torque Limit A" (350) from 4th up, to about 6000 rpm.
+* **Boost target, mixture, timing:** always "Target Boost_", "Primary Open Loop Fueling (KCA Alternate Mode)", and base timing + "Knock Correction Advance Max".
+* **Duty with boost 5 psi short:** 80 (the cap) at 2400 to 3200 rpm in 3rd. Above that "Max Wastegate Duty_" in 20.19c in 3rd (73 to 75 %) and in 20.19e in 4th (65 %).
+* **20.19c lets go early:** request 360 at 6000 rpm, 215 at 6200, 70 at 6400. 20.19e holds 350 to 6400.
+
+Limit: boost and airflow are put in. This is what the ECU asks for. No log here has a full-pedal pull on 20.19e above about 3400 rpm.

@@ -1,6 +1,6 @@
 # What the ROM work means for the tune
 
-One page out of about 345 items (corrections items 106 to 451, 2026-12-30). All of it comes from the ROM code; what was also
+One page out of about 360 items (corrections items 106 to 465, 2026-12-30). All of it comes from the ROM code; what was also
 seen in a log says so. Numbers in brackets are item numbers in `corrections.md`. "The tune" is 20.19c and 20.19e.
 
 ## Look at these first
@@ -18,6 +18,7 @@ seen in a log says so. Numbers in brackets are item numbers in `corrections.md`.
 
 | Table or subject | What to know |
 |---|---|
+| Anything at full pedal | which table is in charge at each rpm and gear: `full-pedal-limits.md` (465) |
 | Max Wastegate Duty | cells above 80 act as 80 (`0x014004`) (126) |
 | Target Boost | Turbo Dynamics acts only from a 12 to 13 psi target (126) |
 | Boost near a rev cut | after any rev cut, launch included, fuel waits for boost under 9.67 psi (`0x0CC518`) (435) |
@@ -45,6 +46,7 @@ Cranking fuel is six tables of plain time and does not follow "Injector Flow Sca
 | You see | It is |
 |---|---|
 | AFR stuck at 11.14 | the end of the sensor table; the mixture may be richer (239) |
+| timing 0 to 4° for 20 to 60 s after a cold start, FBKC 0 | the cold-start retard; it ends by air used, not by time (464) |
 | AFR exactly 14.70 after a start | a stand-in until the sensor is hot, up to 47 s (248) |
 | about 15 % richer for a while after a fuel cut | on purpose, while the catalyst recovers (220) |
 | fuel swinging ±3 % once a second at cruise | the front sensor test (254) |

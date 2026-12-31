@@ -1,0 +1,37 @@
+====================================================================================================================
+FULL PEDAL: WHICH NUMBER IS IN CHARGE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 41 row 278, corrections item 465)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_full_pedal_limits.py (all PASS); fn_dump listings.
+Builds on      : items 120, 123, 126, 128, 436, 442, 458.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 278): at full pedal, by rpm and gear, which number sets torque request, boost target, duty, fuel and timing?
+
+  Table for 20.19c and 20.19e: docs/full-pedal-limits.md, made by the emulation script.
+  Method: whole program, pedal 100 %, boost at the target or 5 psi short of it, 15 engine speeds, gears 2 to 5;
+  one table at a time is moved in a copy of the ROM; the outputs that move are the ones it sets.  OBSERVED in the emulator.
+
+  Torque request   2nd, 3rd: SI-DRIVE Sport map.  4th, 5th: "Requested Torque Limit A" = 350, to 6000 rpm (20.19c) and 6200 (20.19e) [F3]
+  Boost target     "Target Boost_" at that request, everywhere [F6]
+  Mixture          "Primary Open Loop Fueling (KCA Alternate Mode)", everywhere [F6]
+  Timing           base timing + "Knock Correction Advance Max", everywhere [F6]
+  Duty at target   "Initial Wastegate Duty_" + the learned part
+  Duty when short  20.19c: cap 80 at 2400 to 3200 in 3rd, then "Max Wastegate Duty_".  4th from 4400: neither is reached at 5 psi short.
+                   20.19e: in 4th from 3200 to 6000 "Max Wastegate Duty_" holds it, 65 % from 4400 up; in 3rd it stays just under it.
+  Top end          20.19c: request 360 at 6000, 215 at 6200, 70 at 6400; target 18.6, 15.1, 1.1 psi; duty 0 from 6400.
+                   20.19e: 350 and 15.1 psi at 6400 [F5].  Fuel cut at 6700 in both [F4: off at 6600, on at 6800].
+
+LIMITS
+  Boost and airflow are put in, not worked out: load = 0.095 per psi absolute, from the pulls of the 8-8 log (0.093 to 0.103 there).
+  No knock correction, IAM 1.0, no codes, 30 C intake air, sea level.  P0108 (items 418, 459) is not in play: codes are off in these runs.
+  On the car boost was seldom at its target at full pedal in the logs looked at; 20.19e has no full-pedal pull above 3400 rpm in the logs here.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
