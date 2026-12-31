@@ -13028,3 +13028,16 @@ Trace: `disassembly/analysis/rev_limiter_full_pedal_trace.txt`. Check: `scripts/
 * **Everything else stays calm:** timing 19 to 24°, mixture 11.2 to 12, duty 30 %, no code, no extra fuel afterwards.
 * **Logs:** nobody held it there. Two hits (6744 and 6681 rpm, 20.17a and 20.18), both in an upshift with the clutch down, one logged row without fuel each.
 * **For tuning:** a higher rev limit alone gives nothing in 20.19e or 20.19c. The torque request by pedal and rpm has to be raised above 6400 rpm as well.
+
+---
+
+## 498. With the rear trim off, a wrong front oxygen sensor goes 1:1 into the mixture and nothing warns; on this car it is 1 % from the wideband and steady — **ANSWERS plan row 311; SHOWS THE EFFECT of open-holes 9; 2026-12-30; SINGLE READER; EMULATION WITH A SIMPLE ENGINE, AND LOGS**
+
+Trace: `disassembly/analysis/ageing_front_sensor_trace.txt`. Check: `scripts/trace/emu_ageing_front_sensor.py` (6 checks, all PASS); logs: `scripts/trace/front_sensor_in_logs.py`.
+
+* **20.19e / 20.19c:** a sensor that reads 2 or 5 % wrong makes the engine run 2 or 5 % wrong in closed loop, without end and without a code.
+* **Stock:** the rear sensor moves the target. A front sensor reading 5 % rich is put right in about 3 minutes; one reading lean only slowly. In every flashed ROM that term is held at 0 (`0x0357C8`, `0x0357CC` and the pair at `0x035FFC`).
+* **Codes only for big errors:** 15 % for P2195 / P2196, 27 to 40 % for P0171 / P0172, 432 ms delay both ways for P015A / P015B.
+* **Full pedal:** not touched, unless AFL above 40 g/s has learned the error.
+* **This car, 1226 steady windows, August to December:** wideband 0.4 to 1.5 % leaner than the command, the same in every drive. The front sensor has not moved.
+* **Useful habit:** compare wideband and command in steady closed loop once per log. It takes the place of the missing rear trim.
