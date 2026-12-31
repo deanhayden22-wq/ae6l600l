@@ -657,7 +657,7 @@ the journal on another model. About 3 hours.
 | 278 | ✓ **Which limit acts at full pedal, by rpm and gear** — done 2026-12-30 (batch 41) | `[8558]`, `[5CA8]`, `[5C98]`; 2000 to 6800 rpm, gears 2 to 5 | item 465: one page, `docs/full-pedal-limits.md` |
 | 279 | ✓ **The launch limiter in the whole program** — done 2026-12-30 (batch 41) | `0x03B668`, `0x0F1000`, `[7CB8]`, `[7D80]`, `0x0CC518` | item 466: as item 454 found; only fuel is cut, timing and duty stay as at full pedal |
 | 280 | ✓ **One sensor fails at a time, in the whole program** — done 2026-12-30 (batch 41) | `[4024]`..`[4062]`, `[8CE0]`, `[973A]`, `[5C98]` | item 467: table in `docs/sensor-failures.md`; knock sensor fault = 10 degrees less timing, not 5 |
-| 281 | **Tumble valve codes and boost** (batch 41) | `[9715]`, `[9716]`, `[9719]`, `[9718]`, `[647E]`, `[6480]`, `0x028210`, P2004 to P2022 | in the runs of item 459 a made-up tumble valve voltage set P2009 and P2012 and wastegate duty went to 0: which of the 12 codes does that, when, and what a car without the valves must have |
+| 281 | ✓ **Tumble valve codes and boost** — done 2026-12-30 (batch 41) | `[9715]`..`[9719]`, `[647C]`, `0x028210` | item 468: P2006, P2007, P2008, P2009, P2011 and P2012 give duty 0 while a valve reads shut; P2004, P2005 and the sensor codes do not |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

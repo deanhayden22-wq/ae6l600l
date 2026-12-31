@@ -12576,3 +12576,16 @@ Page: `docs/sensor-failures.md`. Trace: `disassembly/analysis/sensor_failures_tr
 * **Tool:** `fast_emu.py` can now be fed sensor voltages (`sensors=True`).
 
 Limit: cams, network and heater are not fed. A drifting sensor sets none of these codes.
+
+---
+
+## 468. Six of the 12 tumble valve codes take the boost away: stuck shut (P2006, P2007) and motor line (P2008, P2009, P2011, P2012); the other six do not — **ANSWERS plan row 281; NARROWS items 300 and 348; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/tumble_valve_boost_trace.txt`. Check: `scripts/trace/emu_tumble_valve_boost.py` (7 checks, all PASS; 20.19e, 20.19c, stock).
+
+* **Stuck shut or motor line code:** wastegate duty 0 and FBKC −5.0 for the whole pull, because the valves then stay where cruise left them: shut.
+* **Stuck open or sensor code alone:** boost normal. Motor and sensor code together: boost lost.
+* **Valve delete:** with the plates out and everything plugged in, nothing changes. With motors unplugged and the codes on (as in the tune) boost can be lost. With the 12 codes off boost was normal in all nine cases.
+* **Codes off and the sensor wire at 0 V:** the program believes the valves are always shut and uses those fuel and idle timing tables (item 247).
+
+Limit: where a real valve rests without its motor is not known. **To see it on the car:** bytes `0xFFFF9718` (1 = boost off by this) and `0xFFFF647C` (1 = read as shut) at full pedal.

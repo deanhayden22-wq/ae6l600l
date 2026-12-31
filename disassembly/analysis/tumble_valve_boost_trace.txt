@@ -1,0 +1,42 @@
+====================================================================================================================
+TUMBLE VALVE CODES AND BOOST
+====================================================================================================================
+Date           : 2026-12-30 (Batch 41 row 281, corrections item 468)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_tumble_valve_boost.py (all PASS); fn_dump listings.
+Builds on      : items 222, 247, 300, 348, 467.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 281): which of the 12 tumble valve codes takes the boost away, when, and what must a car without the valves have?
+
+  4 s of cruise after the valves have found their stops, then full pedal in 4th at 3500 rpm.  OBSERVED in the emulator, 20.19e, 20.19c and stock alike:
+
+     code stored                              at full pedal
+     P2006 P2007   stuck shut                 wastegate duty 0, FBKC -5.0, as long as the pedal is down [V1]
+     P2008 P2009 P2011 P2012   motor line     the same [V1]
+     P2004 P2005   stuck open                 normal [V2]
+     P2016 P2017 P2021 P2022   sensor         normal [V2]
+
+  WHY.  Byte [9718] = 1 needs a code of the first two groups or a sensor code, AND a valve that reads under 20 % (0x028210, items 138 and 300).
+     Motor code: the motor is switched off (item 222), so valves that were shut at cruise stay shut.  With the valves reading open boost is normal [V3].
+     Stuck shut code: the motor is parked toward shut.
+     Sensor code: the motor still works and the program goes on with the commanded position, which is open at full pedal.
+     Motor AND sensor code together: read as shut for ever, boost lost [V4].
+
+  A CAR WITHOUT THE VALVES
+     Only the plates removed, motors and sensors plugged in: nothing changes.
+     Motors or sensors unplugged with the codes on (as in the tune): boost is lost with motor codes, unless the sensor wires read open.
+     The 12 codes switched off: boost normal in all nine cases tried [V5].  But a sensor wire at 0 V then reads "shut" for ever ([647C] = 1) [V6] and the
+     program uses the shut-valve tables of item 247 (transient fuel, idle timing A).  At 2.5 or 5 V it reads open.
+
+LIMITS
+  Codes were stored by hand in the first table, so how each test finds its fault is item 348, not this one.  Where a real valve rests with its motor
+  unplugged, and whether an open sensor wire reads 0 or 5 V, is not known here.  The repo does not say whether the car still has the valves (item 222).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
