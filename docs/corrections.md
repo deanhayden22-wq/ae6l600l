@@ -9321,7 +9321,7 @@ Named 12 functions and 4 cells (cluster `throttle_fault_bytes`). What `[2504]` c
 * **`[7A44]`** = 100 x vapour strength `[7D68]` x (valve flow / engine airflow). It is a fraction of the basic fuel. Steady limit by manifold
   pressure: 0 up to 192 mmHg, 0.22 at 300, 0.35 from 400. The flow is 0 without a pressure drop, so it is 0 in boost.
 * It follows the valve in 0.3 to 1 s. That it is the canister purge is a strong inference; the output pin is not proven.
-* **`[7A20]` hot-coolant enrichment:** +0.10 from 101 C, +0.20 from 105 C, off under 100 C, with load over about 0.95 and the throttle open.
+* **`[7A20]` hot-coolant enrichment:** +0.10 from 101 C, +0.20 from 105 C, off under 100 C, with the throttle open. **Corrected by item 487:** no load limit on this manual car (the 0.95 here was the automatic's table).
   It is added to open-loop enrichment and keeps closed loop off. No definition covers it. The logs never pass 99 C (210 F).
 * The old names "fuel_transient_comp" (`0x037186`) and "o2_sensor2_output" (`[7A20]`) were wrong.
 
@@ -12842,3 +12842,23 @@ Trace: `disassembly/analysis/cold_engine_pull_trace.txt`. Check: `scripts/trace/
 * **Part load after a cool start:** 4.9° less for up to 105 s or about 1400 g of air (start at 20 °C). In the logs: −4.4° in the first 45 s, 0.0° after 80 s. It is not knock.
 * **Boost target, torque request and throttle** do not look at coolant.
 * **On the car:** nothing in the logs below 60 °C goes past half pedal, so this is about what the program would allow. Whether the extra timing matters for a cold engine is not judged.
+
+---
+
+## 487. Hot engine: timing falls from 90 °C, extra fuel from 101 °C at any load, cams off at 115 °C, but boost is never reduced and no code is set — **ANSWERS plan row 300; CORRECTS item 229 (load limit of the hot-coolant enrichment); ADDS to items 127 and 236; 2026-12-30; SINGLE READER; EMULATION, TIMING CONFIRMED BY LOGS TO 98 °C**
+
+Trace: `disassembly/analysis/hot_engine_trace.txt`. Check: `scripts/trace/emu_hot_engine.py` (6 checks, all PASS); logs: `scripts/trace/hot_coolant_in_logs.py`.
+
+| Coolant | What starts |
+|---|---|
+| 90 °C (194 °F) | timing falls: −2.1° at 100 °C, −3.9° from 110 °C on |
+| 95 and 97 °C | radiator fans (item 236) |
+| 101 °C (214 °F) | +10 % fuel, closed loop ends |
+| 105 °C (221 °F) | +20 % fuel |
+| 112 °C (234 °F) | air conditioning off (item 236) |
+| 115 °C (239 °F) | cams parked (112 °C: not yet) |
+
+* **Not protected:** boost target, wastegate duty, torque request and throttle stay the same up to 125 °C, and there is no code. Same tables in stock and tune.
+* **Correction of item 229:** the extra fuel has no load limit on this car. The limit of 0.9 to 1.6 is for the automatic gearbox; the manual uses table `0x0ADA08`, which is all zeros. What it needs is about 2800 rpm with the throttle some 12° open. So a hot engine runs 13.4 to 12.3 AFR at highway cruise too.
+* **On the car:** the coolant never went over 99 °C in 1.57 million logged samples. Between 90 and 98 °C the logged timing follows the table within 0.3°. The fuel part was never seen.
+* **Reading a log:** at 97 °C coolant 1.3° less timing is normal.

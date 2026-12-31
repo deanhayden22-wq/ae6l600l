@@ -10652,8 +10652,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "throttle gates. Added to open-loop enrichment. (item 229) Trace: "
             + "vapour_fuel_hot_enrichment_trace.txt (corrections item 229).");
         count += labelComment(0x00036F76L, "hot_enrichment_load_gate_7A28",
-            "[DECODED] [7A28] := 1 with load [6400] over record 0x0AD9EC(speed, rpm). (item 229) Trace: "
-            + "vapour_fuel_hot_enrichment_trace.txt (corrections item 229).");
+            "[DECODED] [7A28] := 1 once smoothed load [6400] is at or over the limit for 6 passes; limit = "
+            + "record 0x0ADA08 (all 0) with manual gearbox [65C5] = 1, as on this car, else 0x0AD9EC(speed, "
+            + "rpm). So no load limit here. (items 229, 487) (item 487) Trace: hot_engine_trace.txt "
+            + "(corrections item 487).");
         count += labelComment(0x0003700AL, "hot_enrichment_gates",
             "[DECODED] [7A3D] coolant 101 on / 100 off, [7A3C] throttle opening over record 0x0AD0F0(rpm), "
             + "[7A3E] rpm. (item 229) Trace: vapour_fuel_hot_enrichment_trace.txt (corrections item 229).");

@@ -35,7 +35,8 @@ THE QUESTION (row 34): how large does the slow fuel addend get, and when?
   4. THE NEIGHBOUR: HOT-COOLANT ENRICHMENT [7A20] [H1] [H2]
      0x036F76 and 0x03700A are not part of the vapour chain.  They open the gate of [7A20], which is added to open-loop enrichment:
          +0.10 from 101 C coolant, +0.20 from 105 C; coming down, back to +0.10 under 102 C and to 0 under 100 C.
-     It needs load over about 0.95 (1.25 at 180 km/h), throttle opening over 12 from 2800 rpm (30 at 2400, 50 at 2000), 1250 passes since cranking.
+     CORRECTED (item 487): no load limit on a manual car ([65C5] = 1 takes table 0x0ADA08, all 0); load over about 0.95 (1.25 at 180 km/h) is the automatic only.
+     It needs throttle opening over 12 from 2800 rpm (30 at 2400, 50 at 2000), 1250 passes since cranking.
      A coolant-sensor or throttle-sensor code opens its own gate.  With [798C] it is capped at 0.52.
      While it is on, closed loop is not allowed (item 220 tests [7A20]).
      So on a very hot engine the mixture goes richer than the map by about 7 to 8 % per step at full load.  That is stock and has no definition.
