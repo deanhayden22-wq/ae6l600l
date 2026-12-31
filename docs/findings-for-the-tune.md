@@ -7,7 +7,7 @@ seen in a log says so. Numbers in brackets are item numbers in `corrections.md`.
 
 1. **The boost-limit fuel cut cannot act in the tune.** Its limit (`0x0D2560`) is 25.6 psi of boost for 2.02 s. The code for a high
    pressure sensor, P0108, comes at 22.1 psi for 0.58 s and then blocks the cut. What is left is wastegate duty 0. In stock the cut
-   comes first. It can act again only with a limit under 36.48 psi absolute (358, 418).
+   comes first below 22.1 psi. It can act again only with a limit under 36.48 psi absolute (358, 418; whole program run: 459).
 2. **20.19c asks for boost right at that P0108 limit.** Its highest target is 12 mmHg above it. Peaks in the logs touched it, the longest for
    0.08 s. 20.19e asks for 18.3 psi and is clear of it. The sign on the car would be wastegate duty 0 while boost stands above 22 psi (418).
 3. **In 4th gear and up 20.19c asks for 20 psi, not 22.** "Requested Torque Limit A" (`0x0F9788`) is 350 there, so the last boost and duty

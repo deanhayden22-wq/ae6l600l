@@ -1,0 +1,40 @@
+====================================================================================================================
+P0108 AGAINST THE BOOST-LIMIT FUEL CUT, SECOND PROOF
+====================================================================================================================
+Date           : 2026-12-30 (Batch 40 row 266, corrections item 459)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_p0108_second_proof.py (all PASS); fn_dump listings.
+Builds on      : items 126, 300, 358, 418 and 457.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 266): item 418 compared limits and waiting times.  Does the whole program, fed with a converter count of the
+pressure sensor, give the same order?
+
+  METHOD.  scripts/trace/whole_ecu.py: start-up list, then every task list at its rate; 4400 rpm, 3rd gear, full pedal.  The
+  sensor count [4040] steps from 1500 mmHg absolute to the value given.  Times are ms after the step.
+                                     P0108      fuel cut     injectors off    wastegate duty 0
+      20.19c, 2100 mmHg               576        never          never              576           [H1]
+      20.19e, 2100 mmHg               576        never          never              576           [H1]
+      20.19c, 2100, P0108 off        never       2016           2016              2048           [H2]
+      20.19c, 1892                    576         -              -                 576           [H5]
+      20.19c, 1880                   never        -              -                never          [H5]
+      stock, 2100                    2048        2016           2016              2048           [H3]
+      stock, 1700                    never       2016           2016              2048           [H4]
+  THE SAME AS ITEM 418.  In the tune P0108 comes first and the cut never does.  Switching P0108 off in a copy brings the cut back,
+  so P0108 is the cause.
+  NEW: STOCK ALSO LOSES THE CUT above the P0108 limit.  There P0108 comes 32 ms after the cut, the MAP code zeroes the cut's
+  counter (0x03BD9A) and the fuel is back [H3].  The stock cut lasts only between 1650 and 1886 mmHg (17.5 to 22.1 psi) [H4].
+  AFTER P0108 the program no longer uses the sensor: [620C] is a stand-in value, 1729 mmHg here [H1].
+
+LIMITS
+  Made-up constant values for every other sensor; all codes except P0108 and P0244 are off in the copy; the flags for the test
+  connector, the anti-theft release and the throttle-fault cut are held at "normal"; the 30-degree list does not run.
+  Not seen on the car.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

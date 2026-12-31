@@ -12454,3 +12454,17 @@ Trace: `disassembly/analysis/torque_limit_350_trace.txt`. Emulation: `scripts/tr
 * **Fixed on the way:** `whole_ecu.py` switched off only the first 90 of 196 code slots in its ROM copy; now all.
 
 Limit: made-up constant sensor values, so the boost feedback does not settle.
+
+---
+
+## 459. The whole program confirms it: in the tune P0108 comes 0.58 s after overboost and the fuel cut never does; in stock P0108 also ends the cut, 32 ms after it began — **ANSWERS plan row 266; CONFIRMS item 418 by a second way and ADDS the stock case; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/p0108_second_proof_trace.txt`. Emulation: `scripts/trace/emu_p0108_second_proof.py` (7 checks, all PASS), every task list running (`scripts/trace/whole_ecu.py`), the pressure given as a converter count.
+
+* **20.19c and 20.19e, step to 25.9 psi of boost:** P0108 and wastegate duty 0 after 0.58 s; no fuel cut in 2.15 s.
+* **P0108 is the cause:** with only P0108 switched off in a copy, the cut comes after 2.02 s.
+* **The edge** is between 1880 and 1892 mmHg, as item 418 says (1886).
+* **New, stock:** above the P0108 limit the cut comes after 2.02 s, P0108 32 ms later, and that ends the cut. So the stock cut holds only between 17.5 and 22.1 psi of boost.
+* **After P0108** the ECU uses a stand-in pressure (1729 mmHg here), not the sensor.
+
+Limit: made-up values for the other sensors; never seen on the car. The log that would show it is drive A in `docs/car-log-list.md`.
