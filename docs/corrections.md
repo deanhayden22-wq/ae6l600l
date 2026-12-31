@@ -12560,3 +12560,19 @@ Trace: `disassembly/analysis/launch_whole_program_trace.txt`. Check: `scripts/tr
 * **All four injectors or none.** Timing (19 degrees), throttle request, boost target and wastegate duty (74 %) stay as at full pedal.
 
 Limit: how fast the engine speeds up and slows down is made up, and boost is put in by hand.
+
+---
+
+## 467. One sensor fails at a time, in the whole program: the code, the time and what the engine does — **ANSWERS plan row 280; CONFIRMS items 228 and 300 by a second way, NARROWS item 300 for the tumble valve sensors; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Page: `docs/sensor-failures.md`. Trace: `disassembly/analysis/sensor_failures_trace.txt`. Check: `scripts/trace/emu_sensor_failures.py` (10 checks, all PASS; 20.19e, 20.19c, stock).
+
+* **Throttle plate sensor, either one:** motor off and fuel cut after 24 ms. **Pedal sensor, either one:** pedal held at 15 %, motor stays on.
+* **MAP sensor:** wastegate duty 0 after 0.6 s, and it stays 0.
+* **Tumble valve position sensor:** at full pedal at most 0.06 s of duty 0, then normal, because the program goes on with the commanded position. This narrows item 300. A motor code on top is item 468.
+* **Knock sensor:** FBKC −5.0 and 10.3 degrees less timing at full pedal, not 5: `0x044296` then adds only FBKC. **Knock advance and FLKC are left out of the timing** while their logged values stay as they were.
+* **MAF:** load comes from the MAP sensor; at 14.6 psi fuel rises from 13.9 to 16.1 ms.
+* **Air pump pressure sensor:** nothing in the tune (codes off); in stock wastegate duty 0.
+* **Tool:** `fast_emu.py` can now be fed sensor voltages (`sensors=True`).
+
+Limit: cams, network and heater are not fed. A drifting sensor sets none of these codes.

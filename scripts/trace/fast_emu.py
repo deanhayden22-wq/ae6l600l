@@ -29,7 +29,7 @@ def lib():
 
 
 class Fast:
-    def __init__(self, rom, force=None, raw=None, codes=None, kept=None, fine=False, start=True):
+    def __init__(self, rom, force=None, raw=None, codes=None, kept=None, fine=False, start=True, sensors=False):
         self.L = lib(); self.c = c = Cpu(); w = W.Ecu(rom, force, raw, codes, kept, start)
         self.slow, self.force, self.said, self.bad, self.t, self.rom = w, w.force, list(w.said), dict(w.bad), 0, w.rom
         c.fpscr = 0x00040001; self.copy(w.e)
@@ -42,6 +42,11 @@ class Fast:
         self.sensor = fns([0x4A2C, 0xA59C, 0x4CCE]); self.lists = sorted((r, fns([f for *_, f in sorted(l)])) for r, l in w.lists.items())
         # lists that are due together run in the order of whole_ecu.py: by list, then by place in the list
         self.order = sorted((x[0], x[1], r, x[2]) for r, l in w.lists.items() for x in l); self.cache = {}
+        if sensors:                                    # what the task bodies do themselves before their list: converter words to volts, degrees, per cent
+            H = {0x48E16: (4, (0x5A20, 0xC5FC, 0x56F4)), 0x4907C: (8, (0x5840, 0xD658)), 0x49BA4: (16, (0xC36C, 0xA844)), 0x49CF0: (32, (0x5798,)),
+                 0x4A03E: (64, (0xD4FC, 0x812C, 0xACFC)), 0x4A420: (128, (0x658C, 0x5980, 0x81C8))}
+            self.order = sorted(self.order + [(W.ORDER.index(f'0x{t:06X}'), n - 99, r, f) for t, (r, l) in H.items() for n, f in enumerate(l)])
+            for f in (0x47B66, 0x5A18, 0x5978, 0x5790, 0x5834, 0x6584, 0xC5FC, 0xD64C, 0xD4EC, 0x81C0, 0x8124, 0x56EC, 0xACF4): self.call(f)
         self.crank = fns(w.crank); self.fine = fns([int(x['function'], 16) for x in sorted((x for x in W.CALLS if x['task'] == '0x04A94C'), key=lambda x: x['order'])]) if fine else None
         self.next30 = 0.; self.step30 = 0; self.instructions = 0; self.fns = fns
 

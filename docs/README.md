@@ -16,6 +16,7 @@ before making a decision.
 - [findings-for-the-tune.md](findings-for-the-tune.md) — **one page: what the ROM work means for the tune.**
   What to look at first, what to know before an edit, how to read odd log values.
 - [full-pedal-limits.md](full-pedal-limits.md) — at full pedal, by rpm and gear: which table is in charge (item 465)
+- [`sensor-failures.md`](sensor-failures.md): one sensor fails: the code, how fast, and what the engine does (item 467)
 - [replay-a-log.md](replay-a-log.md) — run a car log through any ROM in the emulator (items 461-464)
 - [tune-state.md](tune-state.md) — what each 20.x rev changed, what's
   baselined where, the 4-25 baseline log, what's been verified vs

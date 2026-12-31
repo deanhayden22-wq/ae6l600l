@@ -1,0 +1,26 @@
+# When one sensor fails: which code, how fast, and what the engine does
+
+From the whole program run in the emulator with 20.19e, one sensor wire at 0 V or 5 V at a time (item 467, `scripts/trace/emu_sensor_failures.py`).
+20.19c gives the same. Not tried on the car.
+
+| Sensor | Code at 0 V / 5 V | After about | At full pedal in 4th, 3500 rpm, 14.6 psi |
+|---|---|---|---|
+| MAP | P0107 / P0108 | 0.6 s | wastegate duty 0; pressure is estimated |
+| MAF | P0102 / P0103 | 0.6 s | load comes from the MAP sensor; injector time 13.9 to 16.1 ms (richer), timing −1.5° |
+| Coolant | P0117 / P0118 | 1 / 2 s | the program uses 70 °C |
+| Intake air | P0112 / P0113 | 1.5 s | the program uses 20 °C |
+| Throttle plate, either one | P0122 / P0123, P0222 / P0223 | 0.02 s | throttle motor off, plate goes to its spring position, fuel cut |
+| Pedal, either one | P2122 / P2123, P2127 / P2128 | 0.03 to 0.1 s | pedal held at 15 % at most, throttle motor stays on, fuel cut at 3500 rpm |
+| Knock | P0327 / P0328 | 1.0 s | FBKC fixed at −5.0; timing 14.4° to 4.1° |
+| Tumble valve position, either side | P2016 / P2017, P2021 / P2022 | 0.5 s | duty 0 for 0.06 s and FBKC to −5.0 for a moment (0 V only), then normal. With a motor code as well: item 468 |
+| Air pump pressure | P2432 / P2433 (off in the tune) | 0.6 s | nothing in the tune; in stock wastegate duty 0 |
+
+**How to use it on a log**
+
+* FBKC stuck at exactly −5.0 under load: knock sensor (or tumble valve) code, not knock.
+* In that state the timing has no knock advance and no FLKC either (`0x044296`), although the log still shows their usual values.
+* Wastegate duty 0 with the pedal down: look for a MAP or tumble valve code first.
+* Load that no longer follows MAF: MAF code.
+
+**Limits.** A sensor that drifts but stays between its limits sets none of these. A loose plug that comes and goes was not tried. How the car
+slows down is not part of the run.
