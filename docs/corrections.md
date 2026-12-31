@@ -12970,3 +12970,23 @@ Trace: `disassembly/analysis/injectors_open_trace.txt`. Check: `scripts/trace/em
 * **A little room:** an injector that never closes has no dead time, so fuel gets short only 3 to 4 % after the logged duty says 100 % (inferred).
 * **On the car, no leaning seen:** full pedal over 4000 rpm, the wideband reads 2 to 3 % leaner than commanded at every duty from 50 to 99 %, also in the top group.
 * **So** more load than in the table has no fuel behind it with these injectors, and the only sign is the wideband going lean at high rpm.
+
+---
+
+## 494. With the open loop map at 14.7 up to load 1.0 the highway hops are gone and nothing else moves; full-pedal fuel is the same — **ANSWERS plan row 307; FOLLOWS item 491; 2026-12-30; SINGLE READER; EMULATION WITH LOG REPLAY, NOT TRIED ON THE CAR**
+
+Trace: `disassembly/analysis/open_loop_edge_moved_trace.txt`. Check: `scripts/trace/emu_open_loop_edge_moved.py` (5 checks, all PASS).
+
+Tried in a copy in memory: the map in use, "Primary Open Loop Fueling (KCA Alternate Mode)" (`0x0CFD30`), with its cells at load 1.0 and under, up to 4000 rpm, at 14.7.
+
+| Three 100 s highway pieces from the log | 20.19e as is | Copy |
+|---|---|---|
+| Time in open loop | 36, 61, 43 % | 12, 10, 10 % |
+| Hops to open loop | 31, 28, 22 | 11, 1, 2 |
+| Fuel | | 2.0, 3.8, 2.6 % less |
+| Timing, wastegate duty, torque request | | no difference |
+
+* **Edge:** load 1.06 to 1.08 at 2500 to 3500 rpm, before 0.85 to 1.0.
+* **Into full pedal:** the end value is the same. A slow roll-in (1.5 s) is at most 0.38 AFR leaner for a moment around load 1.0.
+* **What this cannot say:** whether the engine knocks more or the exhaust gets hotter at 14.5 instead of 13.5 at load 0.85 to 1.05. That needs a drive with FBKC, FLKC and EGT in view. Stock does run closed loop there.
+* The failsafe map (`0x0CFEF0`, IAM under 0.5) was left as it is.
