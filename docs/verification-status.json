@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-31 05:10",
+ "generated": "2026-12-31 05:14",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 483
+  "disassembly_corpus_files": 484
  },
  "taxonomy": [
   {
@@ -11388,7 +11388,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/definition_fuel_tables_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/definition_fuel_tables_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt, disassembly/analysis/stock_tip_in_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -26559,7 +26559,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "6 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/stock_tip_in_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
@@ -26595,7 +26595,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "6 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/stock_tip_in_trace.txt, disassembly/analysis/tipin_enrichment_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",

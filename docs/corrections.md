@@ -13076,8 +13076,8 @@ Trace: `disassembly/analysis/logged_stutter_trace.txt`. Check: `scripts/trace/em
 * **Pedal really still:** 188 windows of 4 s, rpm swings by 7 to 10 rpm, never over 17.5. No stutter, and no number that goes with it.
 * **Strongest swings:** 2nd gear, 15 to 25 mph, 5 a second, with the pedal moving about 1 % in the same rhythm. The car rocks, the foot rocks with it (inferred).
 * **The program:** rpm swinging alone moves neither plate, timing nor fuel. A pedal swing of ±1.3 % gives ±15 % torque request 10 ms later.
-* **Tip-in joins in:** the same foot sets off 89 tip-in pulses in 6 s in 20.19c / 20.19e and none in stock (activation 250 against 330, 5 pulses in a row against 3). That is fuel no logged column shows (item 495).
-* **What could be tried:** a flatter pedal map around 10 to 15 % pedal, or the stock tip-in activation. Both are ideas from the program, not tested on the car.
+* **Tip-in joins in:** the same foot sets off 89 tip-in pulses in 6 s in 20.19c / 20.19e and none in stock (start value and amount of fuel together; **corrected by item 509**, this item first named the start value alone). That is fuel no logged column shows (item 495).
+* **What could be tried:** a flatter pedal map around 10 to 15 % pedal, or stock tip-in start value and amount together (item 509). Both are ideas from the program, not tested on the car.
 * **`stutter_events.csv`:** many of its events have the pedal at 0 (coasting, idle, shifts) and say nothing about stutter.
 
 ---
@@ -13160,3 +13160,15 @@ Trace: `disassembly/analysis/knock_limits_moved_trace.txt`. Check: `scripts/trac
 * **So clear codes once after such a flash** (it empties the table, item 124).
 * **The price:** six limits only. A split at 5600 makes 3400 to 4600 one row, where 20.19c learned most (item 500).
 * **Tried only in memory.**
+
+---
+
+## 509. The tip-in pulses while the car rocks come from start value and amount together; the start value alone does nothing — **ANSWERS plan row 322; 2026-12-30; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/stock_tip_in_trace.txt`. Check: `scripts/trace/emu_stock_tip_in.py` (5 checks, all PASS).
+
+* **CORRECTS item 501:** it named the lower start value as the reason. The start value alone (stock 1.32 in place of 1.0) leaves all 89 pulses.
+* **Start value and stock amount together:** 4 pulses in place of 89 (±1.3 %, 5 Hz, 6 s), 12 in place of 119 (±2 %).
+* **Real stabs with that copy:** 14 of 17 still get pulses, 1.43 ms in place of 2.82 ms in the middle.
+* **Stock count (3 in place of 5):** only cuts long runs short.
+* **Not settled:** if the pulses are felt, and if the stabs can do without the extra. The logged stabs are rich (item 495).
