@@ -3,6 +3,7 @@ The text below is older than these names.  Where they disagree, the settled name
   0x00DF14   rtos_task10_sensors                      now task10_startup_sequence
   0x022F92   check_cl_active                          now get_65F6_is_1
   0x0BE8E4   table_desc_2d_typed                      now table_lookup_2D
+  [8366]     fuel_pump_workspace                      now fuel_pump_step_select_work_8366
 Main cells this note mentions, as settled now (the note may read them differently):
   [4130] battery_voltage
   [67EC] passes_since_crank_67EC

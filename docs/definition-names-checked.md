@@ -169,7 +169,7 @@ something the code does not do. "No effect today" comes from `tables-without-eff
 | `0x0CC074` | A/F Learning #1 Airflow Ranges | `[63C4]` airflow | yes |  |
 | `0x0C3100` | MAF Limit (Maximum) | limits `[63C4]` airflow | yes | above the end of the MAF curve (440.6), so it clips nothing |
 | `0x0D8C9C` | MAF Sensor Scaling | `[4000]` MAF voltage | yes |  |
-| `0x0C3BB0` | MAF Compensation (IAT) | `[6364]` intake air temp x `[6420]` airflow | yes |  |
+| `0x0C3BB0` | MAF Compensation (IAT) | `[6364]` intake air temp x `[6420]` airflow | yes | no effect today |
 | `0x020384` | Engine Load Limit A (Maximum) | a number in the code | yes |  |
 | `0x0C3608` | Engine Load Limit B Maximum (RPM) | `[6624]` engine speed | yes |  |
 | `0x0C3C3C` | Engine Load Compensation Cruise (MP) | `[620C]` manifold pressure x `[6624]` engine speed | yes |  |

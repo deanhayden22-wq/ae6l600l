@@ -333,9 +333,9 @@ How to use it:
 | `0x0AEF3C` | x8 | -0.7 to 3 | `[65FC]` vehicle_speed_kmh | `0x0552CE` speed_warmth_term | `[8BDC]`, `[8BD8]` |
 | `0x0AEF48` | x6 | -0.2 to 0.2 | `[9000]` | `0x0552CE` speed_warmth_term | `[8BD8]` |
 | `0x0AEF60` | x8 | 0.5 to 10 | `[6624]` rpm | `0x04F6E8`  | `[86C8]`, `[8590]` |
-| `0x0AEF6C` | x5 | 1 to 3 | `[8584]` gbr_eng_8584 | `0x04F6E8`  | `[8590]`, `[86D8]` |
+| `0x0AEF6C` | x5 | 1 to 3 | `[8584]` request_as_pedal_sport_map_out_8584 | `0x04F6E8`  | `[8590]`, `[86D8]` |
 | `0x0AEF84` | x8 | 1 to 10 | `[6624]` rpm | `0x04F6E8`  | `[86CC]`, `[8594]` |
-| `0x0AEF90` | x5 | 1 to 5 | `[8584]` gbr_eng_8584 | `0x04F6E8`  | `[8594]`, `[86DC]` |
+| `0x0AEF90` | x5 | 1 to 5 | `[8584]` request_as_pedal_sport_map_out_8584 | `0x04F6E8`  | `[8594]`, `[86DC]` |
 | `0x0AEF9C` | x9 | 0.93 to 1 | `[895C]` idle_speed_target_final and `[89AC]` rpm_or_fast_lag_89AC | `0x051BCE` idle_speed_aim_path | `[89B4]`, `[89B0]` idle_speed_aim |
 | `0x0AEFA8` | x10 | 0 to 2 | `[6624]` rpm | `0x052084` idle_feedback_term_limiter_8998 | a limit or count: compared, not added |
 | `0x0AEFC0` | x16 | 0 to 180 | `[6350]` coolant_temp | `0x0536BC` idle_air_in_gear_at | `[8AB0]`, `[8ABD]` |

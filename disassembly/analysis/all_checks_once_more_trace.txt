@@ -1,0 +1,38 @@
+====================================================================================================================
+ALL EMULATION CHECKS ONCE MORE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 39 row 263, corrections item 460)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_all_checks_once_more.py (all PASS); fn_dump listings.
+Builds on      : items 106 to 453.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 263): do the checks of the earlier items still pass after all later renames and tool changes?
+
+  All 316 scripts scripts/trace/emu_*.py were run on the state of item 453 (four at a time, four hours of computer time).
+    297 passed.
+     10 stop at once because they name the 20.19e build of 2026-11-22; the repo has the build of 2026-11-29.  With the new build
+        9 of the 10 pass.  The tenth, emu_timing_sum.py, says that the Cruise and Non-Cruise knock-advance axes differ in every rev;
+        the owner has since made them equal in 20.19e.  Left as they are: the owner skipped this fix (SESSION_2026-12-18.md).
+      2 (emu_stub_shapes_a, _b) need the stub_classes.json of batch 2; same decision.
+      7 needed work.  None of them was an error in a finding:
+        emu_rtos_core            the census now finds 91 more call targets (131 unresolved before, 40 now)
+        emu_helpers_interp       two false function entries it expected are gone since item 119
+        emu_launch_closure       expected the old mistake in patch_emulate.py, which has been corrected
+        emu_ssm_ids              docs/ssm-ids.md lacked newer names: written again
+        emu_old_names_in_notes   three name lists written again
+        emu_definition_fuel_tables   one line in docs/definition-names-checked.md
+        emu_special_exit_gate    passes, but needs 15 minutes; my limit was 15
+  From now on: scripts/trace/run_all_emulations.py runs them all and knows the 12 [A1-A3].
+
+LIMITS
+  Scripts written after item 453 were run only when they were written.  A check that passes shows that the finding still agrees
+  with the ROM bytes, not that it was complete.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

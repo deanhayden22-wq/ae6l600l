@@ -1841,7 +1841,8 @@ def test_sites(rom):
             unres[how] += 1
     # 53 since the item-106 census: the 54th was the jsr @r1 (r1 = 0xFFFFFFD2) inside
     # 0x011954, a data seed the corrected census rejects (data_signature).
-    ok(dict(unres) == {'loaded from memory': 74, 'literal (not a target)': 53, 'computed': 3, 'no write found': 1},
+    # 2026-12-30: the later census finds the targets of 91 more (constants followed through registers, item 119 on), so 40 are left.
+    ok(dict(unres) == {'loaded from memory': 36, 'computed': 3, 'no write found': 1},
        f'unresolved indirect transfers: {dict(unres)}')
     print(f"   completeness: {n_long['317C']} / {n_long['3190']} / {n_long['E6E4']} / {n_long['BE81C']} / {n_long['BE82C']} "
           'pool longs, each read by code that has a counted site;')

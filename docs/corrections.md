@@ -12468,3 +12468,15 @@ Trace: `disassembly/analysis/p0108_second_proof_trace.txt`. Emulation: `scripts/
 * **After P0108** the ECU uses a stand-in pressure (1729 mmHg here), not the sensor.
 
 Limit: made-up values for the other sensors; never seen on the car. The log that would show it is drive A in `docs/car-log-list.md`.
+
+---
+
+## 460. All 316 emulation checks run again: no finding fell; 7 scripts or lists were out of date and are repaired, 12 stay as they are for known reasons — **ANSWERS plan row 263; 2026-12-30; SINGLE READER**
+
+Trace: `disassembly/analysis/all_checks_once_more_trace.txt`. Check: `scripts/trace/emu_all_checks_once_more.py` (3 checks, all PASS). New: `scripts/trace/run_all_emulations.py` runs every emulation script and lists what does not pass (about an hour).
+
+* **297 passed** on the state of item 453.
+* **7 repaired:** four scripts and lists expected an older census or an old mistake, two pages lacked newer names, one script only needed more than 15 minutes.
+* **10 left alone:** they name the 20.19e build of 2026-11-22. With the build in the repo 9 pass; `emu_timing_sum.py` does not, because the knock-advance axes it calls different are equal in that build. **2 more** need an older `stub_classes.json`. The owner chose not to fix these (`docs/exploration/SESSION_2026-12-18.md`).
+
+Limit: a passing check shows agreement with the ROM bytes, not completeness.

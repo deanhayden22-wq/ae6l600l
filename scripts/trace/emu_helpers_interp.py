@@ -1318,10 +1318,16 @@ def find_records():
     say('  continuations not reset: ' + ' '.join(f'{e:06X}({v})' for e, v in sorted(cont.items())))
     # the split that cost six call sites (trace E9): both continuations are recognised, and the six
     # sites with their records are exactly what not resetting them adds
-    ok('textbook', cont.get(0x020000) == 'ptr' and cont.get(0x020012) == 'tailbra', 'E9 continuations', cont)
-    ok('textbook', gained[W_2D] == [0x020116, 0x020120] and gained[W_1D] == [0x020188, 0x020198, 0x0201A6, 0x020310]
-       and not any(gained[w] for w in WRAPPERS if w not in (W_1D, W_2D)), 'E9 sites', gained)
-    e9 = {pc: r4 for pc, r4, _ in strict.calls_of(W_2D) + strict.calls_of(W_1D) if pc in gained[W_1D] + gained[W_2D]}
+    # 2026-12-30: the census has no entries at 0x020000 / 0x020012 any more (item 119 removed false entries), so nothing is split there and
+    # both passes must find the six sites themselves.
+    six = [0x020116, 0x020120, 0x020188, 0x020198, 0x0201A6, 0x020310]
+    if 0x020000 in entries or 0x020012 in entries:
+        ok('textbook', cont.get(0x020000) == 'ptr' and cont.get(0x020012) == 'tailbra', 'E9 continuations', cont)
+        ok('textbook', gained[W_2D] == six[:2] and gained[W_1D] == six[2:]
+           and not any(gained[w] for w in WRAPPERS if w not in (W_1D, W_2D)), 'E9 sites', gained)
+    else:
+        ok('textbook', not any(gained.values()), 'E9 sites without the split', gained)
+    e9 = {pc: r4 for pc, r4, _ in strict.calls_of(W_2D) + strict.calls_of(W_1D) if pc in six}
     ok('textbook', e9 == {0x020116: {0x0AB004}, 0x020120: {0x0AB020}, 0x020188: {0x0AAE14}, 0x020198: {0x0AAE28},
                           0x0201A6: {0x0AAE3C}, 0x020310: {0x0AAE50}}, 'E9 records', e9)
     ok('textbook', not strict.braf_unresolved and len(strict.braf) == 2, 'braf')
