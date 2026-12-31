@@ -27,7 +27,7 @@ class Ecu:
     def __init__(self, rom, force=None, raw=None, codes=None, kept=None, start=True):
         if codes is not None:                            # every other code is switched off the way the tune does it: enable byte 0
             rom = bytearray(rom)
-            for i in range(90):
+            for i in range(196):            # the enable bytes run from 0x09A770 up to the code table
                 if code_name(rom, i) not in codes:
                     rom[0x9A770 + i] = 0
             rom = bytes(rom)

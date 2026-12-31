@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-30 21:14",
+ "generated": "2026-12-30 21:25",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 432
+  "disassembly_corpus_files": 433
  },
  "taxonomy": [
   {
@@ -2602,7 +2602,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_management_analysis.txt ..."
+     "detail": "7 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/requested_torque_trace.txt, disassembly/analysis/torque_limit_350_trace.txt ..."
     }
    ],
    "notes": [

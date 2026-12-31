@@ -12440,3 +12440,17 @@ Trace: `disassembly/analysis/slow_things_trace.txt`. Emulation: `scripts/trace/e
 * **Background round:** 18,709 instructions, 0.3 ms at best, about 4 ms at 7000 rpm if an instruction takes two clocks.
 * **Processor load** is at least 22 % at idle and 44 % at 7000 rpm. The 80 MHz clock is from the data sheet, not from the ROM.
 * **Not established:** the wait of the outside watchdog before a restart. The start-up list itself is 1 to 2 ms.
+
+---
+
+## 458. The 350 torque limit is the only reason 4th gear and up ask for less boost: the whole program run from pedal to duty — **ANSWERS plan row 267; CONFIRMS item 436 by a second way; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/torque_limit_350_trace.txt`. Emulation: `scripts/trace/emu_torque_limit_350.py` (6 checks, all PASS), with every task list running (`scripts/trace/whole_ecu.py`).
+
+* **20.19c, full pedal, 4400 rpm:** 3rd gear asks for 22.3 psi with 73 % duty, 4th to 6th for 20.3 psi with 71 % (at 745 mmHg outside).
+* **Proof of the cause:** the same ROM with "Requested Torque Limit A" (`0x0F9788`) at 500 in all gears gives 4th exactly the numbers of 3rd. No other limit is involved.
+* **20.19e:** the target is the same in all gears (18.3 psi); 4th starts with about 5 points less duty.
+* **Half pedal and stock:** no difference between gears.
+* **Fixed on the way:** `whole_ecu.py` switched off only the first 90 of 196 code slots in its ROM copy; now all.
+
+Limit: made-up constant sensor values, so the boost feedback does not settle.
