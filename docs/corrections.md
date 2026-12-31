@@ -12913,3 +12913,23 @@ Trace: `disassembly/analysis/upshift_full_pedal_trace.txt`. Check: `scripts/trac
 
 * The sixth logged shift was at low rpm and boost did not get back to the target in 2.4 s.
 * **So** the shift into 3rd is where 20.19c comes closest to P0108 on the car. The code needs 0.58 s over the limit.
+
+---
+
+## 491. At 73 to 90 mph the car cruises on the edge of open loop: up to 14 hops a minute between 14.5 and 13.8, and there is no hysteresis — **ANSWERS plan row 304; ADDS to items 123, 220 and 479; 2026-12-30; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/open_loop_edge_trace.txt`. Check: `scripts/trace/emu_open_loop_edge.py` (5 checks, all PASS); logs: `scripts/trace/open_loop_hops_in_logs.py`.
+
+| Engine speed | Edge in the program (load) | Middle load of the logged hops |
+|---|---|---|
+| 2000 rpm | 1.15 | 1.11 |
+| 2500 rpm | 1.00 | 1.00 |
+| 3000 rpm | 0.93 | 0.89 |
+| 3500 rpm | 0.85 | 0.82 |
+
+* **What sets it:** the open loop map cell against word `0x0CC170` (0.0637 = 13.8 AFR). Under it: closed loop. Over it: open loop at once, because the delay word `0x0CBC62` is 0 in the tune (750 in stock).
+* **In the logs:** 1436 hops in 4.9 h of steady driving. 30 % of that time is open loop; at load 0.9 it is 64 %, with 14 hops a minute.
+* **Cost:** about 4.7 % of the fuel burnt in steady driving is this enrichment (estimate). AFR trims do not learn in open loop.
+* **Levers:** the map cells at load 0.8 to 1.1 from 2000 to 3500 rpm. At 14.5 or leaner there, closed loop goes on to a higher load. Whether knock allows that is not established here.
+* **Not a lever:** a delay word above 0 stops the hops, but then the enrichment at load 1.2 never comes (3000 rpm, 8 s tried).
+* **Not established:** that the hops cause the cruise pedal hunting in `docs/open-issues.md`. Rpm range is the same, nothing more.
