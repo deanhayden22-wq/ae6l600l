@@ -8400,7 +8400,7 @@ reads and the records `0x0AE26C` / `0x0AE278` / `0x0AE284` are identical in stoc
 
 Inferred, not proved: that the gated input is an external knock-interface chip's integrator, and that `0x006BF0`
 slots 18/19 set it up. Not established: the step-edge angle from TDC, the chip's real gain per code, what bit 0
-of `[414D]` does, and which cylinder each slot is. Log bytes `0xFFFF81D0`..`81D3`, `0xFFFF81B6`..`81B9` and
+of `[414D]` does, and which cylinder each slot is (now settled: knock slot 0..3 = cylinder 1, 3, 2, 4, item 441). Log bytes `0xFFFF81D0`..`81D3`, `0xFFFF81B6`..`81B9` and
 `0xFFFF81AC`, f32 `0xFFFF4304` and `0xFFFF8138`, and `0xFFFF81BA`, through a repeat of the 3151 rpm × 1.49 roll-on. A
 flag on the first event after `[81D0+c]` or `[81B6+c]` changed points at the gain switch.
 
@@ -9254,7 +9254,7 @@ and 20.19e; no definition.
 Named 8 functions and 4 cells (cluster `idle_cylinder_balance`).
 
 **Log to settle how even the cylinders are** (warm idle, f32): timing trims `0xFFFF320C`, `3214`, `321C`, `3224`; fuel trims `0xFFFF31BC`, `31C4`,
-`31CC`, `31D4`. A trim at its limit points to a weak or rough cylinder. Not established: which slot is which cylinder.
+`31CC`, `31D4`. A trim at its limit points to a weak or rough cylinder. In address order these are cylinder 1, 2, 3, 4 (item 441).
 
 ---
 
@@ -11845,7 +11845,7 @@ Trace: `disassembly/analysis/names_knock_timing_trace.txt`. Emulation: `scripts/
 * **To see the result, log** f32 `0xFFFF81F0` (feedback correction), byte `0xFFFF8298` (cell of the learned table, 0 to 34) and byte `0xFFFF829E` (learning allowed).
 * **One firing slot has its own timing trim.** The fourth slot gets up to +1.05° from table `0x0AE62C` (record address): 1.05° at 1600 rpm and load 1.0 and at 4000 rpm and load 1.8, 0.70° at 6000 rpm and load 1.8 to 2.3. The logged timing is the first slot, which gets none. Factory setting, also in stock.
 * **Wrong old names:** `[7E94]` `[7E98]` `[7E9C]` were "warm-up corrections" and are the final timing of the other three slots. `[81BB]` was a "bank" flag and is a second knock level that cannot be reached (1000 against a signal of 304 at most).
-* **Not established:** which cylinder number the fourth slot is.
+* **The fourth slot is cylinder 4** (settled in item 441; it was open here).
 
 Named 14 functions and 49 cells (cluster `names_knock_timing`). No lever.
 
@@ -12135,7 +12135,7 @@ Trace: `disassembly/analysis/definition_timing_tables_trace.txt`. Emulation: `sc
 
 * **"Base Timing Idle A" is for closed tumble valves, "B" for open ones** (warm engine). "In-Gear" and "Neutral" are right.
 * **"Timing Compensation Imm. ... A (ECT)" is for a closed throttle, "B" for an open one.** "Cruise" and "Non-Cruise" are right.
-* **"Per Cylinder A" to "D" are the four firing slots in order.** Which cylinder a slot is stays open (item 411).
+* **"Per Cylinder A" to "D" are the four firing slots in order.** Slot 0..3 = cylinder 1..4 (item 441).
 * **Numbers shown are right**, except 5th gear timing (`0x0D5454`), which has no effect because the code multiplies it by 0 (item 297).
 
 The "Map Switching" and "Timing Blend" single numbers are item 432. Nothing here needs a log.
@@ -12216,3 +12216,16 @@ Trace: `disassembly/analysis/names_for_traced_functions_trace.txt`. Emulation: `
 * No lever for the tune. Nothing here needs a log.
 
 A name is a summary. Where it matters, read the trace of the function.
+
+---
+
+## 441. The slot with up to 1.05° more timing than the log shows is cylinder 4 — **ANSWERS plan row 251; CLOSES the open point of items 411, 225 and 156; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/fourth_firing_slot_trace.txt`. Emulation: `scripts/trace/emu_fourth_firing_slot.py`.
+
+* **Slot 0, 1, 2, 3 = cylinder 1, 2, 3, 4** for final timing (`0xFFFF7E90`, `7E94`, `7E98`, `7E9C`), coils, injectors and the idle trims. Found by letting one coil fail and reading which misfire counter (P0301 to P0304) the ROM raises.
+* **Cylinder 4 gets the extra timing:** 1.05° at 1600 rpm and load 1.0 and at 4000 rpm and load 1.8. The log shows cylinder 1. Factory setting, unchanged in the tune.
+* **Knock cells count differently:** byte `0xFFFF81AC` and the groups at `0xFFFF81D0` and `0xFFFF81B6` are in firing order, 0, 1, 2, 3 = cylinder 1, 3, 2, 4.
+* **Optional log:** f32 `0xFFFF7E9C` beside the normal timing shows cylinder 4.
+
+Rests on an invented speed trace in which a misfire slows the crank during its own power stroke. The coil wiring is not in the ROM.

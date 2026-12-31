@@ -18846,10 +18846,10 @@
    "address": "0xFFFF7E90",
    "kind": "ram",
    "name": "timing_final_slot0",
-   "comment": "f32, written by 0x03F368 every call; the cell SSM address 0x11 (Ignition Total Timing) packs. [7E94] [7E98] [7E9C] are slots 1..3.",
-   "trace": "disassembly/analysis/timing_sum_trace.txt",
-   "item": 125,
-   "cluster": "timing_sum",
+   "comment": "f32 final timing of cylinder 1 (firing slot 0); the logged timing (item 441)",
+   "trace": "disassembly/analysis/fourth_firing_slot_trace.txt",
+   "item": 441,
+   "cluster": "fourth_firing_slot",
    "decoded_name": "timing_final_slot0"
   },
   {
@@ -61312,30 +61312,30 @@
    "address": "0xFFFF7E94",
    "kind": "ram",
    "name": "timing_final_slot1",
-   "comment": "f32 final timing of the second firing slot, degrees. No warm-up term. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
+   "comment": "f32 final timing of cylinder 2 (firing slot 1) (item 441)",
+   "trace": "disassembly/analysis/fourth_firing_slot_trace.txt",
+   "item": 441,
+   "cluster": "fourth_firing_slot",
    "decoded_name": "timing_final_slot1"
   },
   {
    "address": "0xFFFF7E98",
    "kind": "ram",
    "name": "timing_final_slot2",
-   "comment": "f32 final timing of the third firing slot. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
+   "comment": "f32 final timing of cylinder 3 (firing slot 2) (item 441)",
+   "trace": "disassembly/analysis/fourth_firing_slot_trace.txt",
+   "item": 441,
+   "cluster": "fourth_firing_slot",
    "decoded_name": "timing_final_slot2"
   },
   {
    "address": "0xFFFF7E9C",
    "kind": "ram",
    "name": "timing_final_slot3",
-   "comment": "f32 final timing of the fourth firing slot; up to 1.05 above the logged slot 0. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
+   "comment": "f32 final timing of cylinder 4 (firing slot 3); up to 1.05 above the logged cylinder 1 (item 441)",
+   "trace": "disassembly/analysis/fourth_firing_slot_trace.txt",
+   "item": 441,
+   "cluster": "fourth_firing_slot",
    "decoded_name": "timing_final_slot3"
   },
   {
@@ -61572,10 +61572,10 @@
    "address": "0xFFFF81AC",
    "kind": "ram",
    "name": "knock_slot",
-   "comment": "u8 firing slot of the knock sample. (item 411)",
-   "trace": "disassembly/analysis/names_knock_timing_trace.txt",
-   "item": 411,
-   "cluster": "names_knock_timing",
+   "comment": "u8 slot of the knock sample in firing order: 0, 1, 2, 3 = cylinder 1, 3, 2, 4 (item 441)",
+   "trace": "disassembly/analysis/fourth_firing_slot_trace.txt",
+   "item": 441,
+   "cluster": "fourth_firing_slot",
    "decoded_name": "knock_slot"
   },
   {
@@ -77657,6 +77657,56 @@
    "item": 440,
    "cluster": "names_for_traced_functions",
    "decoded_name": "overlay_marker_clear"
+  },
+  {
+   "address": "0x063818",
+   "kind": "rom",
+   "name": "window_to_slot_list",
+   "comment": "u8[4] = 0, 2, 1, 3: misfire window index to firing slot (item 441)",
+   "trace": "disassembly/analysis/fourth_firing_slot_trace.txt",
+   "item": 441,
+   "cluster": "fourth_firing_slot",
+   "decoded_name": "window_to_slot_list"
+  },
+  {
+   "address": "0x0AE5D8",
+   "kind": "rom",
+   "name": "desc_percyl_corr_A",
+   "comment": "timing trim of cylinder 1 (all 0) (item 441)",
+   "trace": "disassembly/analysis/fourth_firing_slot_trace.txt",
+   "item": 441,
+   "cluster": "fourth_firing_slot",
+   "decoded_name": "desc_percyl_corr_A"
+  },
+  {
+   "address": "0x0AE5F4",
+   "kind": "rom",
+   "name": "desc_percyl_corr_B",
+   "comment": "timing trim of cylinder 2 (all 0) (item 441)",
+   "trace": "disassembly/analysis/fourth_firing_slot_trace.txt",
+   "item": 441,
+   "cluster": "fourth_firing_slot",
+   "decoded_name": "desc_percyl_corr_B"
+  },
+  {
+   "address": "0x0AE610",
+   "kind": "rom",
+   "name": "desc_percyl_corr_C",
+   "comment": "timing trim of cylinder 3 (all 0) (item 441)",
+   "trace": "disassembly/analysis/fourth_firing_slot_trace.txt",
+   "item": 441,
+   "cluster": "fourth_firing_slot",
+   "decoded_name": "desc_percyl_corr_C"
+  },
+  {
+   "address": "0x0AE62C",
+   "kind": "rom",
+   "name": "desc_percyl_corr_D",
+   "comment": "timing trim of cylinder 4, up to 1.05 degrees (item 441)",
+   "trace": "disassembly/analysis/fourth_firing_slot_trace.txt",
+   "item": 441,
+   "cluster": "fourth_firing_slot",
+   "decoded_name": "desc_percyl_corr_D"
   }
  ]
 }
