@@ -855,8 +855,8 @@ A clean single-variable test. Five logs:
   VE cost nil. Total CL trim −1.56.
 - **7-16** (18.1 min, cool IAT 77): 2 trivial −1.4 fires, 0 deep, FLKC 0. Pooled
   carve rect **1 onset / 1.54 min vs 1.97–3.41 baseline** (P .19/.03).
-  **Pedal cost confirmed: carved cells +2–4 APP points at matched RPM × MAF**,
-  control cells flat.
+  Pedal cost read as +2–4 APP points at matched RPM × MAF. *(2027-01-01, item 611: too high. It came from 7-15 and
+  7-16, 57 steady seconds in these cells. All five 20.18a drives give about 0.3 points.)*
 - **7-17** (98.7 min highway): backstop clean. One −4.2 deep **traced to 2nd-gear
   tip-in on the AVCS 0→12° ramp** (lean tip-in + cam transit) — *not* carve knock.
 - **7-17 #2** (warm, IAT med 93 / max 138): 5 carve-rect fires all −1.4, zero deep,
@@ -869,7 +869,7 @@ A clean single-variable test. Five logs:
   −1.56 at 77 °F on 7-16 = real AFL relaxation, not heat.**
 
 **Verdict: the AVCS carve is validated.** Knock-neutral to knock-better, no VE
-cost, at the price of 2–4 APP points in the carved cells.
+cost, at the price of about 0.3 APP points in the carved cells (item 611; this said 2–4 until 2027-01-01).
 
 ### 20.18a → 20.19 (flashed & driven 7-19) — timing give-back + A(IAT) rollback
 
