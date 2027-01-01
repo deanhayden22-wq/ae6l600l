@@ -14444,3 +14444,13 @@ In the copy: the six of item 540 (stutter, boost cut, target for the injectors, 
 * **New about the hot edit (559):** at light load (to 1.1) it gives **0.6° more** timing at 80 °F, because the lower share counts for the whole table, not only for the hot end. That is where the logs knock. The share goes by rpm and load only, so it cannot be limited to hot air. Without the change of the share, light load would lose timing in hot air instead.
 * **The airflow curve and the hot edit touch** at 3300 rpm and load 1.3: the curve takes the ECU load to 1.22, over the border of the edit, which then takes 1.1° less off at 140 °F.
 * **Not a proposal;** tried only in memory.
+
+---
+
+## 579. The three advice pages (injectors, full pedal, findings) agree with the ROM and the later items except for four places, now corrected — **ANSWERS plan row 393; CONFIRMS item 465; 2026-12-31; SINGLE READER; BYTES AND EMULATION**
+
+Trace: `disassembly/analysis/injector_pages_checked_trace.txt`. Check: `scripts/trace/advice_pages_check.py` (6 checks, all PASS).
+
+* **Corrected:** the tip-in start value on the injector page is 0.25 ms, not 1.0 (ECUFlash shows four times too much, item 509; scaling by k is still right). "37 tables ahead of ECUFlash" was withdrawn long ago (item 85). "680 cc is enough for 22 psi" holds to 5600 rpm only; at 6400 they are 97 % open. Tip-in A is never read.
+* **No contradiction:** today's injectors feed 23 / 19 / 15.5 psi at 100 % open (519) and 19 / 16 / 12 at 90 % (562).
+* **The full-pedal page** comes out the same in all 60 rows, and now says what it leaves out: injector room, fuel for rising load, air temperature, boost that lags its target.

@@ -1,0 +1,52 @@
+====================================================================================================================
+THE INJECTOR AND FULL-PEDAL PAGES AGAINST THE LATER ITEMS
+====================================================================================================================
+Date           : 2026-12-31 (Batch 55 row 393, corrections item 579)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_injector_pages_checked.py (all PASS); fn_dump listings.
+Builds on      : items 121, 465, 509, 518, 519, 535, 543, 546, 556, 562, 564, 577, 578
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 393): do the numbers on the three pages still agree with the later items and with each other?
+
+SHORT ANSWER: the numbers agree with the ROM and with each other, except four places that are corrected. No advice turns round.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The three pages read line by line against items 510 to 578. Numbers that stand in the ROM compared with the bytes; the 60 rows of the full-pedal page made again with its own script.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    P0 PASS 12 rows of section 2 agree with 20.19e 
+    P1 PASS single numbers named in the pages are what 20.19e holds 
+    P2 PASS per-injector tables are stock, the three dead time rows are equal
+    P3 PASS fuel back after a rev cut under 9.67 psi
+       highest boost limit 40.01 psi absolute, 25.3 of boost at 14.7
+    P4 PASS boost limit 25.6 psi
+    P5 PASS 60 of 60 rows of full-pedal-limits.md come out the same today
+    ALL PASS 6
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WRONG: the tip-in start value (page 1.0 ms, the program compares with 0.25 ms; the editor shows four times too much, item 509); "the repo is 37 tables ahead of ECUFlash" (withdrawn in item 85).
+2. TOO SHORT: "680 cc would be enough" for 22 psi: 85 % open at 5600 rpm but 97 % at 6400 (543, 562).
+3. LOOKED LIKE A CONTRADICTION: 23 / 19 / 15.5 psi (519) and 19 / 16 / 12 (562) for today's injectors. The first is at 100 % open, the second at 90 %.
+4. ADDED: injectors, rising load fuel and air temperature on the full-pedal page; FLKC falls, after-start fuel and the 5th gear number on the findings page.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Only numbers in the ROM can be checked by the script. Numbers out of other items were compared by reading.
+- The full-pedal page assumes boost at the target; it is not a pull.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

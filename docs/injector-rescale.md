@@ -10,6 +10,8 @@ Corrections this sweep produced: `docs/corrections.md` items 36–38.
 **Checked 2026-12-31 (item 518):** the whole worksheet in a copy of 20.19e gives today's fuel within 0.04 % from cranking to 6500 rpm. Group 4 (no
 definition) is needed for that. Dead time stays the one thing to get from the data sheet: 0.1 ms wrong is 14 % at idle.
 
+**Numbers checked again 2026-12-31 (item 579):** `scripts/trace/advice_pages_check.py`. Two lines below were wrong: the tip-in start value and "~37 tables ahead".
+
 **Size (item 562):** pressure stops at about 20 psi with the stock sensor code. 680 cc feeds that up to 5600 rpm, 850 cc to 6400 with room left, 1000 cc is only needed
 for E85. Smaller is easier at idle: 1.02, 0.82, 0.70 ms of fuel pulse.
 
@@ -92,13 +94,13 @@ Two things decide what `new_cc` should be, and neither is on the ROM side:
 | `0xCD386` | Cranking Fuel IPW **F** (ECT) | 33.55 → 4.5 ms | " |
 | `0xCED50` | Throttle Tip-in Enrichment **A** | 0.424 → 1.568 ms | additive on-time |
 | `0xCEDBC` | Throttle Tip-in Enrichment **B** | 0.424 → 1.568 ms | " |
-| `0xCC4A4` | Minimum Tip-in Enrichment Activation | 1.0 ms | ms threshold on the adder |
+| `0xCC4A4` | Minimum Tip-in Enrichment Activation | 0.25 ms (ECUFlash shows 1.0, four times too much, item 509) | ms threshold on the adder; × k on what ECUFlash shows gives the right number |
 | `0xCC49C` | Overrun initial injector enrichment | 1.4 ms | additive on-time |
 | `0xCE5F8` | CL→OL Transition with Delay (BPW) | 5.3 → 0.0 ms vs RPM | ms threshold vs computed BPW |
 | `0xCC174` | CL→OL with Delay BPW Hysteresis | 0.756 ms | " |
 
 Cranking IPW A–F are all at stock values; nothing in the 20.x series has touched
-them. Tip-in A/B are **not** stock — they were raised from 0.352–1.352 ms.
+them. Tip-in A is never read (item 121); scale it with B to keep them equal. Tip-in A/B are **not** stock — they were raised from 0.352–1.352 ms.
 Rescale what is there now, not the stock numbers.
 
 ### The last two are currently inert — scale them anyway
@@ -307,8 +309,7 @@ injector swap. It is none of those things:
 
 Full derivation in `docs/corrections.md` item 36. The definition XMLs still
 carry the wrong names — ECUFlash owns those files, so fixing them means editing
-in its UI and pulling with `.\scripts\sync_defs.ps1 -Pull`, and the repo is
-already ~37 tables ahead of ECUFlash so that pull needs checking first.
+in its UI. Run `.\scripts\sync_defs.ps1` alone first: it shows whether the two copies differ (on 2026-08-19 they were equal).
 
 ### Correctly named, but dimensionless — no rescale
 
@@ -415,4 +416,5 @@ go to full pedal. A label flow given at 43.5 psi and the real rail pressure can 
 4. **Tip-in** — `0xCED50` / `0xCEDBC`. Given the open cusp-knock work
    (`docs/tune-state.md`), do not change tip-in shape in the same rev as the
    rescale, or the two variables will be inseparable.
-5. **Open loop under boost** — last, and only after 1–4 are clean.
+5. **Open loop under boost** — last, and only after 1–4 are clean, and 40 s or more after a start: until then
+   after-start fuel makes it about 1 AFR richer (item 564).

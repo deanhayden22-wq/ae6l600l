@@ -6,6 +6,14 @@ the whole ECU program runs with the pedal at 100 %, and one table at a time is m
 **What is assumed:** warm engine, 14.6 psi atmosphere, 30 C intake air, IAM 1.0, no knock correction, no codes. Boost is put at its target, or 5 psi short of
 it for one second. Airflow is 0.095 load per psi absolute, as in the pulls of the 8-8 log. So these are the numbers the ECU **asks for**, not what the engine does.
 
+**Run again 2026-12-31 (item 579):** all 60 rows come out the same. What the tables leave out:
+
+* **Injectors.** In 20.19e at 80 °F they feed 19 psi at 5600 rpm and 15.5 at 6000 to 6400 when 100 % open. The target is 18.1 and 17.1 to 15.1, so at 6000 and 6200 rpm the ECU asks for more than they give (519, 525).
+  At 30 °F it is 2.0, 4.4 and 2.6 psi too much at 5600, 6000 and 6400 (546).
+* **Mixture in a real pull** is 10.3 to 10.9: rising load adds fuel, gone after 2 s (556).
+* **Air temperature.** Cold air under 50 °F takes duty away (511). Hot air does not lower timing from 4000 rpm up (551).
+* **Real boost** follows a falling target 0.8 to 1.9 psi late (525).
+
 **Read it like this**
 
 * Torque request: 2nd and 3rd gear follow the Sport map. From 4th up "Requested Torque Limit A" (350) holds it, up to 6000 rpm in 20.19c and 6200 in 20.19e.

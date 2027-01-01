@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 04:00",
+ "generated": "2027-01-01 04:04",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 553
+  "disassembly_corpus_files": 554
  },
  "taxonomy": [
   {
