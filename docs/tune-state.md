@@ -1006,7 +1006,7 @@ about a third, not half. One -1.0 FLKC. Top end not driven. Full entry in `logs/
 **Checked 2027-01-01 against `rom/` (bytes):** none of the edits below is in the 20.19f bin. The four base timing maps, both
 intake cam maps and Initial Wastegate Duty are byte-identical in 20.19e and 20.19f. "19f" in this section means the plan.
 The last bullet is already done: in the current 20.19e and 20.19f bins `0xD5A7C` equals the Cruise axis (item 219).
-Whether to build the rest is open. 20.19f changed the open-loop cells next to the knock cells, so score 20.19f first.
+The cam part was built into 20.19g on 2027-01-01, and the wastegate cell already reads 30 in 20.19f. Whether to build the timing part is open. 20.19f changed the open-loop cells next to the knock cells, so score 20.19f first.
 
 Chosen by Dean from the 12-9 review (REVIEW_LOG 2026-12-06 .. 2026-12-09). Dean applies it in the editor.
 
@@ -1045,6 +1045,21 @@ minute and nothing deeper than -1.4 (19e: 0.43, one -4.2). Not worked: >= 0.4. B
   the 19e bin in `rom/` (2026-11-22, built before item 128) still has the stock axis 800/1200/../7600 on Non-Cruise
   against 800/1200/1600/1900/2200/2600/3000/3300/3700/4000/4400/4800/5200/5550/5900/6200/6600/7000 on Cruise, with
   identical data. Not fixed yet; goes in 19f.
+
+### 20.19f -> 20.19g — BUILT 2027-01-01, NOT FLASHED
+
+Three edits Dean chose together on 2027-01-01. Reasons and evidence: [20.19g tune proposal](https://claude.ai/artifact/Ldpd2xqkKdXZZRE2xgoT4t).
+98 bytes differ from 20.19f: 94 in the cells below and 4 of checksum (17/17 records valid).
+
+- **MAF Sensor Scaling**, 4 points (g/s): 2.827 V 71.11 -> 69.40, 3.151 V 106.72 -> 104.60, 3.260 V 122.41 -> 120.20,
+  3.520 V 163.45 -> 158.50 (thin evidence).
+- **Intake cam, Cruise and Non-Cruise**, 11 cells each, back to 20.19c: 1600 rpm x load 1.1 / 1.2 / 1.3 = 11.92 / 12.29 / 12.79;
+  1900 x 1.0 to 1.3 = 12.73 / 10.00 / 10.75 / 11.75; 2200 x 1.0 to 1.3 = 12.50 / 10.00 / 10.75 / 11.75.
+- **Base timing, all four maps**, 10 cells: 4000 rpm x load 1.67 / 1.90 = 16.21 / 14.10; 4400 x 1.44 / 1.67 / 1.90 = 16.91 / 16.91 / 15.16;
+  4800 x 1.44 / 1.67 / 1.90 = 17.62 / 17.62 / 15.86; 5200 x 1.67 / 1.90 = 17.62 / 16.21.
+
+**The timing cells and three of the MAF points share airflow (3.14 to 3.48 V).** If mid boost knocks, undo the timing first. Score it on FBKC and FLKC.
+Not built from the plan of 2026-12-11: the timing cut at 3000 to 3700 rpm, which waits for 15 minutes of highway.
 
 ### Owner notes after batch 6 (2026-11-29)
 

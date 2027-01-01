@@ -20,7 +20,8 @@
     "20.19c",
     "20.19d",
     "20.19e",
-    "20.19f"
+    "20.19f",
+    "20.19g"
   ],
   "transitions": [
     {
@@ -1291,6 +1292,72 @@
           "n_bytes": 30,
           "addr_min": 851353,
           "addr_max": 853171
+        }
+      ]
+    },
+    {
+      "before_rev": "20.19f",
+      "after_rev": "20.19g",
+      "before_bin": "AE5L600L 20g rev 20.19f.bin",
+      "after_bin": "AE5L600L 20g rev 20.19g.bin",
+      "n_diff_bytes": 98,
+      "n_runs": 26,
+      "tables": [
+        {
+          "name": "AVCS Intake Cruise",
+          "n_runs": 3,
+          "n_bytes": 21,
+          "addr_min": 895464,
+          "addr_max": 895542
+        },
+        {
+          "name": "AVCS Intake Non-Cruise",
+          "n_runs": 3,
+          "n_bytes": 21,
+          "addr_min": 896176,
+          "addr_max": 896254
+        },
+        {
+          "name": "MAF Sensor Scaling",
+          "n_runs": 3,
+          "n_bytes": 13,
+          "addr_min": 888105,
+          "addr_max": 888136
+        },
+        {
+          "name": "Base Timing Primary Cruise",
+          "n_runs": 4,
+          "n_bytes": 10,
+          "addr_min": 870323,
+          "addr_max": 870376
+        },
+        {
+          "name": "Base Timing Primary Non-Cruise",
+          "n_runs": 4,
+          "n_bytes": 10,
+          "addr_min": 870771,
+          "addr_max": 870824
+        },
+        {
+          "name": "Base Timing Reference Cruise",
+          "n_runs": 4,
+          "n_bytes": 10,
+          "addr_min": 871219,
+          "addr_max": 871272
+        },
+        {
+          "name": "Base Timing Reference Non-Cruise",
+          "n_runs": 4,
+          "n_bytes": 10,
+          "addr_min": 871667,
+          "addr_max": 871720
+        },
+        {
+          "name": "Firmware checksum (auto)",
+          "n_runs": 1,
+          "n_bytes": 4,
+          "addr_min": 1047432,
+          "addr_max": 1047436
         }
       ]
     }
