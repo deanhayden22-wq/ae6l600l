@@ -70,6 +70,8 @@ before making a decision.
   a scan tool can write. Over CAN only "reset ECU" (0x60) is accepted. Over
   K-line all 32 are, including idle adjust, timing retard and the dealer
   test mode.
+- [drive-routes.md](drive-routes.md) — which logs are the same road, and the
+  20.19c/e/f numbers on it. Read before comparing two revisions.
 - [logs.md](logs.md) — log file inventory, schema notes, logger column
   meanings (FFB vs AFR vs wbo2, EGT in ohms, CL/OL state codes, AFC
   sign convention — all the non-obvious things).
