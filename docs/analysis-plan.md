@@ -738,7 +738,7 @@ the journal on another model. About 3 hours.
 | 359 | ✓ **Boost and injectors in freezing air** — done 2026-12-31 (batch 51) | `[7D94]`, `[5CA4]`, `0x0C0E3C`, `0x0C0C94`, `[6364]` | item 546: worst at 30 °F, where the target is 2.0 psi too high at 5600 rpm, 4.4 at 6000 and 2.6 at 6400; 5200 is fine. The ECU's temperature table takes only 1 % off there |
 | 360 | ✓ **A checker for a new tune file** — done 2026-12-31 (batch 51) | findings of items 106 to 540 that are traps for an edit | item 547: `scripts/check_tune.py NEW.bin` names 21 traps with the item that explains each; all seen in test copies, harmless edits stay quiet. On 20.19e it names two: the dead boost cut and the 6000 rpm target |
 | 361 | ✓ **The airflow curve first, then what?** — done 2026-12-31 (batch 51) | `0x0D8C9C`, `[63F8]`, `[7E90]`, `[798C]`, `[8298]` | item 548: same pedal and road give 4 to 7 % less load at four voltages, up to 0.9° more timing and up to 0.4 AFR on the command at single points, 0.05° in everyday driving; no cliff, no map needs to follow |
-| 362 | **The five "open threads" of this plan** (batch 52) | `[79FC]`, `[7F48]`, `[7E90]`, `[80FC]`, `[8100]`, `[8104]`, `[2060]` | section "Open threads worth picking up" below is from August: which of the five are answered by now, what is the answer, and does one still need a trace? |
+| 362 | ✓ **The five "open threads" of this plan** — done 2026-12-31 (batch 52) | `[79FC]`, `[7F48]`, `[7E90]`, `[80FC]`, `[8100]`, `[8104]`, `[2060]` | item 549: all five are answered, none needs a trace. `[7F48]` is the base timing map alone, `[7E90]` the final timing |
 | 363 | **Five small cells nobody followed up** (batch 52) | `[5C4B]`, `[6A29]` bit 5, `0x0C3037`..`39`, `[A56A]`, `[ACE6]`, `[AF71]`..`[AFB5]` | items 308 to 350 left them as "what writes it" or "no reader found": who writes or reads them, and can one of them reach fuel, timing or boost? |
 | 364 | **Full pedal in hot air** (batch 52) | `[6364]`, `[5CA4]`, `[7E90]`, `[7D94]`, `[8258]` | open-issues item 4: no hot full-pedal log exists. What does the whole program do in the same pull at 80, 110 and 140 °F (boost, duty, timing, fuel), and what in a log would show trouble? |
 | 365 | **Light-load knock in hot air** (batch 52) | `0x0D4714`, `0x0D48D4`, "Timing Compensation (IAT)", `[7E90]` | open-issues item 3: knock at 1779 rpm and 2735 rpm, load 1.0, at 127 and 106 °F. How much timing do stock and tune run there by air temperature, and do all logs show more knock steps when hot? |
@@ -1002,6 +1002,8 @@ against a quantity that maxes at 1138). It is the same rule that caught
   flat *and* feed multipliers separately clamped to zero.
 
 ## Open threads worth picking up, in order
+
+> **All five are answered (item 549, 2026-12-31); kept for the record.** 1: items 95 and 409. 2: items 86 to 89, 369, 370. 3: `[7F48]` is the base timing map alone, `[7E90]` the final timing. 4: item 148. 5: item 372, the fault log; nothing in the ECU reads it.
 
 1. **`byte[0xFFFF79FC]`** — the 930.0 trip flag's consumer. One trace converts
    the thermal-lag model from a strong inference into an identification, and it

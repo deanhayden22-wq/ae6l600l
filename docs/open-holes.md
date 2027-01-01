@@ -269,8 +269,8 @@ monitor, 8 already-identified knock tables, 3 CL-fuelling siblings, 1 artefact.
    filters** with separate rise/fall coefficients, tripping a flag at **930.0**.
    **Consumer traced (item 95): it drives a DTC maturation counter, NOT
    enrichment.** A modelled temperature with a 930.0 over-temperature monitor;
-   no fuel-path consumer exists anywhere in the image. Still open:
-   `[0xFFFF7F48]` and `[0xFFFF7E90]`, and whether the counter sets a named DTC.
+   no fuel-path consumer exists anywhere in the image. Closed
+   (items 409, 549): `[7F48]` is the base timing map alone, `[7E90]` the final timing; at 930 the open-loop delay goes to 0, which it is already.
 2. ~~Triage out the diagnostic-monitor rows~~ — **DONE, item 136 (single reader
    plus emulation; no second reader yet).** All 11 are thresholds or count
    limits of two crank-window monitors and none is a lever: nine belong to the

@@ -13895,3 +13895,20 @@ Trace: `disassembly/analysis/after_the_airflow_curve_trace.txt`. Check: `scripts
 * **Learned knock cell:** another one at 8 of 128 points. The grid need not be wiped by hand; a flash does that anyway (item 379).
 * **No cliff found** between the points the curve moves. Steepest: 1.5° per 0.1 load at 4800 rpm under load 1.0.
 * **Not a proposal.**
+
+---
+
+## 549. The five "open threads" of the plan are all answered: `[7F48]` is the base timing map alone, and the 930 °C trip changes nothing — **ANSWERS plan row 362; CLOSES the open point of items 86 and 89; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/open_threads_trace.txt`. Check: `scripts/trace/emu_open_threads.py` (6 checks, all PASS).
+
+| Thread (August) | Answer | Item |
+|---|---|---|
+| Who uses the 930 °C trip `[79FC]` | the open-loop delay, already 0; trip on or off gives the same command, timing and injector time | 95, 409, here |
+| The unnamed tables | listed with their measured input and target | 369, 370 |
+| `[7F48]`, `[7E90]` in the exhaust estimate | base map alone, and final timing | here |
+| Knock follower gains `[80FC]`, `[8100]`, `[8104]` | 0.0625, 0.05, 0.02 in steady running | 148 |
+| Who empties the log `[2060]` | nobody; it is the ECU's own fault log | 372 |
+
+* **New for the exhaust estimate:** its third input is map + full knock advance − final timing. That is all timing held back: by knock, by hot intake air, by IAM. Cold coolant adds timing and makes it negative.
+* **First guess corrected:** `[7F48]` was expected to include the coolant and air terms. It does not.
