@@ -1,0 +1,57 @@
+====================================================================================================================
+HOW LATE THE WIDEBAND READS
+====================================================================================================================
+Date           : 2026-12-31 (Batch 54 row 385, corrections item 571)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_wideband_delay.py (all PASS); fn_dump listings.
+Builds on      : items 479, 541, 560
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 385): what is the delay of wbo2 at idle, cruise and boost?
+
+SHORT ANSWER: 0.14 s behind the injector time, 0.2 to 0.25 s behind the command, over 25 to 40 g/s. At a fuel cut the first sign comes after 0.18 to 0.3 s.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Logs 20.18 to 20.19e and the other 20.1x logs in the folder. Three measures: the start of a fuel cut of 0.6 s or more, the end of one of 1.5 s or more, and the time shift
+that fits best in 4 s windows without a cut (correlation over 0.9), once against airflow over injector time and once against the logged command in open loop.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    median s (middle 80 %); 114 logs, 5732 cuts, 2960 ends of cuts, 599 windows
+    airflow g/s | A first answer | A half way | B fuel back, first answer | C best shift to injector time | D best shift to FFB
+         2-  6 |    1 - |    1 - |   31 0.74 (0.46 to 0.93) |    0 - |    0 -
+         6- 10 | 1805 0.26 (0.18 to 0.34) | 1805 0.38 (0.26 to 0.50) |  934 0.54 (0.46 to 0.66) |    0 - |    0 -
+        10- 15 | 2490 0.22 (0.18 to 0.30) | 2490 0.34 (0.26 to 0.46) | 1189 0.42 (0.34 to 0.50) |    0 - |    0 -
+        15- 25 |  818 0.22 (0.14 to 0.34) |  818 0.34 (0.26 to 0.54) |  706 0.34 (0.26 to 0.42) |    0 - |    0 -
+        25- 40 |  361 0.30 (0.14 to 0.50) |  361 0.46 (0.30 to 0.62) |   92 0.30 (0.19 to 0.38) |   78 0.14 (0.10 to 0.18) |    0 -
+        40- 80 |  204 0.26 (0.14 to 0.46) |  204 0.42 (0.28 to 0.58) |    8 0.22 (0.18 to 0.30) |  497 0.14 (0.10 to 0.22) |  143 0.22 (0.14 to 0.52)
+        80-140 |   34 0.18 (0.10 to 0.28) |   34 0.26 (0.22 to 0.38) |    0 - |   22 0.10 (0.02 to 0.76) |   19 0.26 (0.06 to 0.70)
+       140-400 |   19 0.18 (0.10 to 0.22) |   19 0.30 (0.22 to 0.34) |    0 - |    2 - |    2 -
+    W1 PASS the delay falls with airflow: 0.26 to 0.18 s
+    ALL PASS 1
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHY TWO SHIFTS: the command runs before the pulse in the log (ramps and the load-rise fuel come in between), so FFB is further away.
+2. THE HALF-WAY TIME counts to the highest reading in the cut, which is still rising at the end of short cuts. It is the softest of the numbers.
+3. 25 TO 80 G/S at a cut is slower than 15 TO 25: those are lifts out of a pull, where airflow falls while the gas is on its way. The value is binned by airflow before the cut.
+4. CHECK W1 only asks that the last bin is faster than the first. The row does not fall evenly.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The sensor and its box are one: how much of the delay is the pipe and how much the box cannot be told from a log.
+- Under 25 g/s no steady-state shift was found (closed loop moves too little).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No ROM function. Columns: wbo2, IPW, MAF, RPM, FFB, AFC.

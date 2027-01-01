@@ -12742,7 +12742,7 @@ Trace: `disassembly/analysis/into_open_loop_trace.txt`. Check: `scripts/trace/em
 * **Then the enrichment climbs at a fixed speed:** 0.305 per second to 4000 rpm, half of that from 5000 rpm (table `0x0CE5A4`, "AFL Ramp Rate"). With load rising in 0.3 s it is 0.31 s behind, after a gear change at 5500 rpm 0.47 s. With a rise in 1 s or more it is not behind at all.
 * **No lean moment is asked for:** the load-change fuel fills the gap. The worst is 0.35 AFR leaner than at the end, after a gear change.
 * **In the logs:** 12 of 105 roll-ins replayed, FFB within 0.03 AFR in the middle.
-* **How to read the wideband:** it shows what was asked about 0.5 s earlier at 30 to 60 g/s and 0.3 s earlier at 60 to 120 g/s. Compare it with FFB shifted by that much. A lean sample right after the pedal goes down belongs to the time before.
+* **How to read the wideband:** it shows what was asked about 0.5 s earlier at 30 to 60 g/s and 0.3 s earlier at 60 to 120 g/s. Compare it with FFB shifted by that much. (Item 571, many more windows: 0.2 to 0.25 s over 40 g/s against FFB, 0.14 s against the injector time. Use those.) A lean sample right after the pedal goes down belongs to the time before.
 * **Stock** stays in closed loop for 4 to 5 s at load 2.2 (delay word 750, `0x0CBC62`). The tune has 0.
 
 Not needed by the logs, but possible: a ramp twice as fast closes the gap on a fast stab and halves it after a gear change.
@@ -14331,3 +14331,23 @@ Eleven cases in the whole program, 1000 cc/min worksheet in copies of 20.19e, ag
 * **Axes in ms left unscaled:** +10 % at 10 g/s, almost nothing at idle and 28 g/s. New: this pattern looks like an airflow fault and is not one.
 * **Tables in ms left unscaled:** no trim shows it; the stab fuel is 1.8 times too much.
 * **The four numbers without a definition** show in none of these steps. `check_tune.py` finds them.
+
+---
+
+## 571. The wideband is about 0.14 s behind the injector time and 0.2 to 0.25 s behind the logged command; a fuel cut shows first after 0.18 to 0.3 s — **ANSWERS plan row 385; REPLACES the delay numbers of item 479; CHECKS items 541 and 560; 2026-12-31; SINGLE READER; LOGS ONLY**
+
+Trace: `disassembly/analysis/wideband_delay_trace.txt`. Tool: `scripts/trace/wideband_delay_in_logs.py` (114 logs, 15 s).
+
+| Airflow g/s | Fuel cut: first answer (1 AFR) | Half of the step | Fuel back: first answer | Best fit to injector time | Best fit to FFB |
+|---|---|---|---|---|---|
+| 6 to 10 | 0.26 s | 0.38 | 0.54 | – | – |
+| 10 to 15 | 0.22 | 0.34 | 0.42 | – | – |
+| 15 to 25 | 0.22 | 0.34 | 0.34 | – | – |
+| 25 to 40 | 0.30 | 0.46 | 0.30 | 0.14 | – |
+| 40 to 80 | 0.26 | 0.42 | 0.22 | 0.14 | 0.22 |
+| Over 80 | 0.18 | 0.26 to 0.30 | – | 0.10 (few) | 0.26 (few) |
+
+* **To compare `wbo2` with FFB** shift FFB by 0.2 to 0.25 s over 40 g/s. With the injector time and airflow use 0.14 s.
+* **After a fuel cut** the wideband answers later than that, because one AFR of change has to build up. At idle airflow it needs half a second to show fuel again.
+* **Earlier items hold:** item 560 was run again with 0.15 instead of 0.25 s; shares change by one point, conclusions not. Item 541 compared levels over longer stretches.
+* **The logger writes a row every 0.04 s,** so differences under that mean nothing.
