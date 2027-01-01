@@ -42,10 +42,30 @@ Date confirmed by Dean. IAT 25-72 F, ECT max 187. AVCS p95 20, no lockout. IAM 1
 1.3 psi, steady, not a shift. FLKC 0 -> -1.0, in-cell learning (cell 16), back to 0 by t 11116.16. FBKC 0 on every row.
 - Same spot on 19e: 12-9 log0001 t 1141.56, 3265 rpm x 1.39, 83 mph, 1.3 psi, -1.0. Not caused by the 19f OL edit
   (inferred: that changed the 1.00 and 1.17 load columns, not 1.36).
-- Why FBKC stayed 0 (inferred): FBKC steps only while byte `0xFFFF8234` is 1 (`fn_0448F4_trace.txt`, item 114). One thing
-  that sets it is load moving about 0.1 from its own lag; steady cruise does not. So FLKC can step alone there. Not
-  confirmed for this event: the byte is not logged. (Corrected 2026-12-31: this line first listed `0xFFFF74AA`.. from
-  `fbkc_path_trace.txt`; item 108 had already corrected those to `824A` `8234` `8235` `824B` `824C`.)
+- Why FBKC stayed 0 (corrected 2026-12-31; the first version called this open and listed retracted addresses, item 108): FBKC
+  can step only while its enable byte `0xFFFF8234` is 1, and that byte is set by 23 conditions such as load moving fast
+  (`fn_0448F4_trace.txt`). In steady driving inside the FLKC window it can be 0, and FLKC then takes the step alone. Fits this
+  event (steady), but **inferred**: `0xFFFF8234` was not logged. Logs 20.17a on separate the two only partly: load moved
+  > 0.1 in the prior 8 rows on 3 of 10 FLKC-only steps and 44 of 81 FBKC steps.
+
+**FLKC history, all logs (observed; 61 logs read: 60 mapped + 12-9 20.19e; `3-31 black` unusable).** Single -1.0 in-cell steps from 0:
+25 found. Load below is logged load.
+
+| Spot | Steps | Revs | Now |
+|---|---|---|---|
+| Light boost: 3135-3380 rpm x 1.2-1.6, 7 of 8 at 79-85 mph, 0-4 psi | 8 | 20.17a (2), 20.18, 20.19, 20.19c, 20.19e (2), 20.19f | still happening |
+| High boost: 3390-3620 rpm x about 3, 86-91 mph, 17-19 psi | 8 | 20.12 (3), 20.14, 20.15 (2), 20.19 (2) | none since 7-19, but under 2 min at load 1.6+ / 2800-3600 rpm on 19c/e/f: not proven fixed |
+| Scattered | 9 | 20.8 to 20.19c | no clear pattern |
+
+- Light-boost spot, pedal-on minutes at 2800-3600 x 1.2-1.6: 0 steps in about 34 min before 20.17a, 8 in about 65 min since.
+  Small counts; cause not found. The FLKC rpm/load window is the same from 20.8 to 20.19f, so it does not explain the start.
+- Less timing did not stop it: 20.19 took out about 0.7 deg there (base + knock advance at 3300 x 1.4: 20.6 -> 19.8; stock 25.4).
+  3 steps in 39 min before, 5 in 26 min after. Happened with IAT from 34 to 90 F, so heat is not required.
+- **Not settled:** real knock or noise. **Why:** logs show only that the flag tripped; the ECU also switches knock gain per
+  cylinder (item 156). **Missing:** `0xFFFF81B6`-`81B9` (signal), `0xFFFF81D0`-`81D3` (gain), `0xFFFF81BA` (flag), plus
+  `0xFFFF8234`, on a normal 80-85 mph drive; about one event per 5-8 min in that spot. **Reads as:** a trip at a gain switch =
+  likely false; a jump at steady gain, same cylinder = real knock or mechanical noise. No timing change until then.
+
 **WOT:** none. Peak 8.0 psi vs target 16.8 at 43% pedal (log0004 t 26517.5-26521.8, 3316-4409 rpm), wb 11.56 vs cmd 11.73.
 No overshoot; wgdc within 1.5% of its map on 99.4% of rows. IDC max 48.7%.
 **OL entry (the 19f OL edit) — works (observed):** 2800-3200 rpm x load 0.9-1.0 is 3% OL (19e 12-9: 80%); above 70 mph 22%
@@ -95,11 +115,12 @@ out the first 22 s of log0003: wideband above 23, probably not warm.
 - Held WOT / 18 psi target / top-end WGDC / MAF above about 3.1 V: still not driven.
 
 **New issues:**
-- Repeat single -1.0 FLKC at about 3265-3316 rpm x 1.36-1.39, 82-84 mph, on 19e and 19f. Watch item.
+- Repeat single -1.0 FLKC at about 3265-3316 rpm x 1.36-1.39, 82-84 mph, on 19e and 19f. Not new: see FLKC history above.
 
 **Staged for next session:**
 - Candidates, not decided: another cut near 2.83 V (thin evidence); drop the 2.73 V raise at 3000-3600 rpm.
 - Held pull 3000 -> 6400 in 3rd/4th; steady light throttle at 3600-4200 rpm.
+- Add the knock channels listed under FLKC history to the next highway log.
 
 ## 2026-11-25 + 2026-11-28 — logs: logs/11-28 20.19e/11-28 20.19e day1.csv, … day2.csv — rom: 20.19e
 
