@@ -13651,3 +13651,23 @@ Trace: `disassembly/analysis/small_pulses_after_swap_trace.txt`. Check: `scripts
 * **It can be used:** with gate and axis doubled (1.2 ms) it added 10 % at idle and 30 % at light load in the copy, and nothing at cruise. The factors at `0x0CD078` would then come from the data sheet. No definition exists for any of the three.
 * **Left at today's 0.6 ms** it does little: 5 % more fuel while coasting, nothing at idle.
 * **Not known:** how the new injectors behave under 1 ms.
+
+---
+
+## 537. Timing in boost is best taken out of "Base Timing Primary Non-Cruise"; taken out of "Knock Correction Advance Max" it switches IAM off where that table falls under 3.8° — **ANSWERS plan row 350; FOLLOWS item 526; ADDS to items 127 and 243; 2026-12-31; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/less_timing_in_boost_trace.txt`. Check: `scripts/trace/emu_less_timing_in_boost.py` (6 checks, all PASS).
+
+Two degrees less at load 2.13 and more, 2600 to 4400 rpm, tried in copies of 20.19e:
+
+| Edit | Cells | Timing there | After thirty knocks in a row |
+|---|---|---|---|
+| Primary, Non-Cruise only | 54 | −2.1° | IAM 0, grid learned, as before |
+| Primary and "Reference" twins, both modes | 216 | −2.1° | the same |
+| **"Knock Correction Advance Max", both modes** | 108 | −2.1° | **IAM stays 1.0** |
+
+* **The border is 3.8° of knock advance** (`0x0D2EDC`, "Rough Correction Minimum KC Advance Map Value"). The tune has 5.27° there, so up to 1.4° can come out of that table without harm.
+* **Under 3.8° after a flash or a wipe** not even the learned grid works there until the ECU has confirmed IAM somewhere else (bit 0 of byte `0xFFFF3244`). Only FBKC answers.
+* **The smallest edit is enough:** under load the program is in Non-Cruise, and the "Reference" twin is only an upper limit (item 127). Lowering Primary needs no twin; raising it does.
+* **Nothing else moves:** cam target, duty, mixture, torque request and the neighbours at load 1.9 and under, 2200 and 4800 rpm.
+* **Not a proposal.** Item 526 rests on nine knocks in two minutes above load 2.0. More log time there comes first.

@@ -141,6 +141,12 @@ Read which byte goes up when FBKC or FLKC steps down. The totals say nothing: se
   about every 20 s. Nothing answers under load 0.95, rising 1.0 ("Feedback Correction Minimum Load").
 * A flag at a logged load over 1.0 without a step: the plate was just opening, and the load the ECU uses was still under 1.0.
 
+## Where to take timing out (item 537, 2026-12-31)
+
+Use "Base Timing Primary Non-Cruise". Under load the ECU reads that one; its "Reference" twin need not follow when timing goes down.
+Keep "Knock Correction Advance Max" at 3.8 or more wherever the car makes boost. Under 3.8 IAM cannot fall there any more, and after a flash the
+learned grid does not work there either.
+
 ## Where the 20.19c and 20.19e logs knock (item 526, 2026-12-31)
 
 59 events in 11 hours with the injectors on. They follow load: 0.3 a minute at load 0.9 to 1.2, 0.9 at 1.5 to 2.0, about 5 over 2.0.
