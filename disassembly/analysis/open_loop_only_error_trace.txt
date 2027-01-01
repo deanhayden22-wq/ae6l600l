@@ -1,0 +1,78 @@
+====================================================================================================================
+AN ERROR THAT SHOWS IN OPEN LOOP ONLY
+====================================================================================================================
+Date           : 2026-12-31 (Batch 56 row 398, corrections item 584)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_open_loop_only_error.py (all PASS); fn_dump listings.
+Builds on      : items 324, 476, 528, 555, 583
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 398): which causes give a mixture error in open loop but no change in the closed loop trims?
+
+SHORT ANSWER: only faults tied to what differs between open and closed loop: the pump step, the airflow range, or the distance of the mixture from 14.7. Everything else is seen and learned in
+closed loop. The cause at Concord is not found.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The closed loop engine model of item 476/538. A fault comes on in closed loop, a minute passes, then open loop. Rows are changes against a run without fault. Then the log by fuel flow.
+
+====================================================================================================================
+OBSERVED: MADE-UP FAULTS
+====================================================================================================================
+    closed loop at start and open loop at end, by program: [(1, 0)] | pump % in open loop [100]
+    fault | change of AFC + AFL in closed loop % (learned part) | open loop: wideband over command, change % | real mixture, change %
+      no fault                                             |  +0.0 (+0.0) |  +0.0 |  +0.0
+      all injectors give 5 % less (pressure, fuel)         |  +5.4 (+4.5) |  +1.6 |  +1.6
+      5 % less only while the pump is asked for 100 %      |  +0.0 (+0.0) |  +5.3 |  +5.3
+      injectors open 0.29 ms later than the table says     |  +7.6 (+6.7) |  -0.6 |  -0.6
+      airflow signal 5 % low everywhere                    |  +5.1 (+4.3) |  +1.5 |  +1.5
+      airflow signal 5 % low above 50 g/s only             |  +0.0 (+0.0) |  +5.0 |  +5.0
+      oil or fuel vapour that used to come along is gone   |  +7.6 (+6.7) |  -0.6 |  -0.6
+      both sensors show only 60 % of the distance from 14.7 |  +1.1 (+0.2) |  +3.3 |  -0.2
+      both sensors read 5 % lean                           |  +5.5 (+4.6) |  +1.9 |  -3.6
+    E0 PASS closed loop, then open loop in every run; every function ran
+    E1 PASS these look like the log (open loop over 2.5 % leaner, trims within 1.5 %): ['5 % less only while the pump is asked for 100 %', 'airflow signal 5 % low above 50 g/s only', 'both sensors show only 60 % of the distance from 14.7']
+    E2 PASS all the others move the closed loop trims by more than 2.5 %
+    ALL PASS 3
+    
+    real	1m13.516s
+    user	0m0.227s
+    sys	0m0.060s
+
+====================================================================================================================
+OBSERVED: THE LOG BY FUEL FLOW
+====================================================================================================================
+    fuel flow up to l/h | before: rows, wideband / command, rpm, load, airflow g/s, MAP psi per load | after
+       14 | 1023 1.262 2905 0.39  19 14.98     |  504 1.375 2601 0.34  15 15.39
+       18 |  645 0.988 3216 0.84  45 12.53     |  640 1.005 3237 0.84  45 12.59
+       20 | 1172 1.003 3343 0.89  49 12.66     | 1173 1.014 3252 0.90  49 12.76
+       22 |  942 1.010 3339 0.95  52 12.79     | 1243 1.035 3280 0.95  52 12.88
+       24 |  544 1.023 3378 1.01  56 12.80     |  734 1.048 3267 1.03  56 12.86
+       27 |  250 0.981 3395 1.14  64 12.11     |  357 1.001 3302 1.16  64 12.16
+       31 |  380 0.949 3357 1.32  73 11.48     |  462 0.974 3323 1.34  74 11.48
+       40 |    6 1.005 2984 1.60  80 11.56     |   27 1.005 3182 1.57  83 11.67
+      120 |   16 0.962 3741 2.21 135 10.20     |    -
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHY LEARNING MATTERS: at 40 g/s and up the learned value of closed loop is used in open loop too. A general fault is so mostly gone in open loop after a minute.
+2. THE FIRST ROW of the log table (under 14 l/h) is mostly lifts; it says nothing.
+3. SENSORS: with a loss of sensitivity the step would be larger at 12 than at 13.3 commanded. It is the same (rows 22 and 31), which speaks against it, weakly.
+4. FIRST TRY: "reads 1.4 times too far" gave a richer reading; the case was turned round to 0.6.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Faults are idealised and of one size. Two small ones together were not tried.
+- The pump's real output at 67 and 100 % is unknown. That the closed loop runs at 67 % is from the program (item 583), not logged.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

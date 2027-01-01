@@ -14498,3 +14498,27 @@ Trace: `disassembly/analysis/concord_pump_trace.txt`. Check: `scripts/trace/emu_
 * **Battery:** 1.5 V less gives 0.19 ms more dead time and leaves the fuel part alone. The 0.04 ms longer pulse seen in the log is 0.3 V. If the injectors did not follow the table at all, that would be 0.7 % of a 5.8 ms pulse.
 * **The step, over all rows at load 0.85 to 1.25:** wideband over command 1.00 before the stop, 1.03 after; the day before 0.97. The closed loop trims go from +0.5 to −1 %: no change in the same direction.
 * **To log it anyway:** pump duty f32 `0xFFFF8354`, battery SSM id `0x01C`.
+
+---
+
+## 584. Nearly every fault shows in the closed loop trims too; an error in open loop only leaves three kinds, and the Concord step is 2.5 % at every fuel flow, so no pump or filter that runs out — **ANSWERS plan row 398; FOLLOWS item 583; 2026-12-31; SINGLE READER; EMULATION WITH AN ENGINE MODEL, AND LOG**
+
+Trace: `disassembly/analysis/open_loop_only_error_trace.txt`. Check: `scripts/trace/emu_open_loop_only_error.py` (3 checks, all PASS); log: `scripts/trace/concord_by_fuel_flow.py`.
+
+Cruise at 3350 rpm, one minute in closed loop (load 0.72) with the fault, then open loop (load 1.0):
+
+| Made-up fault | Closed loop trims | Open loop, wideband over command |
+|---|---|---|
+| All injectors 5 % less (pressure, fuel, one clogged line) | +5.4 % | +1.6 % (the rest is learned) |
+| Injectors open 0.29 ms late (voltage) | +7.6 | −0.6 |
+| Airflow signal 5 % low everywhere | +5.1 | +1.5 |
+| Oil or fuel vapour that used to come along is gone (catch can) | +7.6 | −0.6 |
+| Both sensors read 5 % lean | +5.5 | +1.9 |
+| **5 % less only while the pump is at 100 %** | **0** | **+5.3** |
+| **Airflow signal 5 % low above 50 g/s only** | **0** | **+5.0** |
+| **Both sensors show only 60 % of the distance from 14.7** | **+1.1** | **+3.3** |
+
+* **So the catch can, the battery and the fuel are out** as the single cause: each would have moved the trims by more than the open loop.
+* **The step in the log, by fuel flow:** +1 % at 18 to 20 l/h, +2.5 % from 20 to 31 l/h, the same at 21 and at 29. A pump or filter at its end would get worse with flow.
+* **Airflow signal:** manifold pressure at the same logged load rises by 0.4 to 0.7 % across the stop. That is the most the airflow signal can explain.
+* **Not found.** Left are a small loss of pressure while the pump runs at 100 %, or the sensors. Only a fuel pressure gauge or sender tells. The size, 2.5 %, is within the ±3 % the notes give for one day's wideband.
