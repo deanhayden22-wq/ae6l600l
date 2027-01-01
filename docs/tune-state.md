@@ -980,6 +980,14 @@ Verified diff 19c -> 19e: **457 bytes / 65 runs**, checksum valid, every changed
 - One shift-class FBKC -1.4. IAM 1.0. FLKC and AFL reset by the flash.
 - **Untested: 18 psi target, WGDC, 6400 limit removal, FLKC axis.**
 
+### 20.19e -> 20.19f — FLASHED, first log 2026-12-31
+
+301 bytes: MAF 13 points 2.25-3.26 V (-3.8% at 2.83 V, +2.6% at 2.73 V); load comp, both maps, reworked 2400-4000 rpm
+(1200 row dropped, 4300 row of zeros added); open-loop fuel, all three maps, 1.00 and 1.17 load leaned at 3000-4400 rpm.
+
+**12-31 log:** open loop now starts near load 1.0; MAF and load comp changes landed as predicted; the 2.83 V error fell by
+about a third, not half. One -1.0 FLKC. Top end not driven. Full entry in `logs/REVIEW_LOG.md`.
+
 ### Owner notes after batch 6 (2026-11-29)
 
 - **The 80 % wastegate duty cap is intentional.** "Max Wastegate Duty Limit Post-Compensation" (`0x014004`,
