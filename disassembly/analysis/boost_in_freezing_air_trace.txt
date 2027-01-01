@@ -1,0 +1,77 @@
+====================================================================================================================
+BOOST AND INJECTORS IN FREEZING AIR
+====================================================================================================================
+Date           : 2026-12-31 (Batch 51 row 359, corrections item 546)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_boost_in_freezing_air.py (all PASS); fn_dump listings.
+Builds on      : items 511, 519, 525
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 359): at 10 to 30 F, how far over what the injectors feed is the 18 psi target, and does a temperature table of the ECU take it down?
+
+SHORT ANSWER: at 30 F the 18 psi target of 20.19e is 2.0 psi over what the injectors feed at 5600 rpm, 4.4 at 6000 and 2.6 at 6400. 5200 rpm has room at every
+temperature. A temperature table does lower the target, but only from about 30 F down and by far too little.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Feed limit: logged injector time per psi, as in item 519, way A, scaled by absolute air temperature. Target and duty limit: the whole program of 20.19e at
+full pedal with [6364] set. The temperature rule is checked on the logs: cold against warm rows at the same engine speed.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    1  load per psi absolute, boost 4 to 18 psi: rpm | cold rows (under 50 F), middle air F | warm rows (75 to 110 F), middle air F | cold over warm in the log | by the rule
+       2800 | 142, 43 | 83, 82 | 1.017 | 1.079
+       3200 | 305, 41 | 881, 88 | 1.159 | 1.094
+       3600 | 282, 41 | 484, 91 | 1.029 | 1.101
+       4000 | 75, 45 | 507, 88 | 1.095 | 1.086
+       4400 | 38, 44 | 385, 91 | 1.090 | 1.095
+       4800 | 26, 43 | 238, 91 | 1.089 | 1.097
+    2, 3  rpm | per air temperature F: boost psi the injectors feed / target of 20.19e / duty limit
+       5200 | 10F 18.3 / 15.9 / 50 | 20F 19.0 / 17.2 / 55 | 30F 19.7 / 18.1 / 61 | 40F 20.4 / 18.3 / 66 | 50F 21.1 / 18.3 / 72 | 80F 23.1 / 18.3 / 72 | 110F 25.2 / 18.3 / 72
+       5600 | 10F 14.8 / 15.9 / 49 | 20F 15.5 / 17.2 / 55 | 30F 16.1 / 18.1 / 60 | 40F 16.7 / 18.3 / 66 | 50F 17.3 / 18.3 / 71 | 80F 19.2 / 18.3 / 71 | 110F 21.1 / 18.3 / 71
+       6000 | 10F 11.6 / 15.0 / 48 | 20F 12.2 / 16.2 / 54 | 30F 12.7 / 17.1 / 60 | 40F 13.3 / 17.3 / 65 | 50F 13.8 / 17.3 / 70 | 80F 15.5 / 17.3 / 70 | 110F 17.2 / 17.3 / 70
+       6400 | 10F 11.4 / 13.1 / 31 | 20F 12.0 / 14.3 / 35 | 30F 12.5 / 15.1 / 38 | 40F 13.1 / 15.3 / 42 | 50F 13.6 / 15.3 / 45 | 80F 15.3 / 15.3 / 45 | 110F 16.9 / 15.3 / 45
+       over what they feed, psi (+ = too much):
+       5200 | 10F -2.4 | 20F -1.8 | 30F -1.6 | 40F -2.1 | 50F -2.8 | 80F -4.8 | 110F -6.9
+       5600 | 10F +1.1 | 20F +1.7 | 30F +2.0 | 40F +1.6 | 50F +1.0 | 80F -0.9 | 110F -2.8
+       6000 | 10F +3.4 | 20F +4.1 | 30F +4.4 | 40F +4.0 | 50F +3.5 | 80F +1.8 | 110F +0.1
+       6400 | 10F +1.7 | 20F +2.3 | 30F +2.6 | 40F +2.2 | 50F +1.7 | 80F +0.0 | 110F -1.6
+    4  target x this, to stay at what they feed; now in the table
+       10F | needed at 5600 0.81, 6000 0.67, 6400 0.75 | table 0.93
+       20F | needed at 5600 0.84, 6000 0.70, 6400 0.78 | table 0.97
+       30F | needed at 5600 0.88, 6000 0.74, 6400 0.82 | table 0.99
+       40F | needed at 5600 0.91, 6000 0.77, 6400 0.85 | table 1.00
+       50F | needed at 5600 0.95, 6000 0.80, 6400 0.89 | table 1.00
+       80F | needed at 5600 1.05, 6000 0.90, 6400 1.00 | table 1.00
+       110F | needed at 5600 1.15, 6000 0.99, 6400 1.11 | table 1.00
+    F0 PASS every function ran
+    F1 PASS the log follows the temperature rule within 0.6 % (middle of 6 engine speeds; -5.7 +6.0 -6.5 +0.8 -0.5 -0.7)
+    F2 PASS at 6000 rpm the target is 1.8 psi too high at 80 F, 4.4 at 30 F, 3.4 at 10 F
+    F3 PASS 5200 rpm has room at every temperature; from 5600 rpm the worst temperature is 30 F: +2.0, +4.4, +2.6 psi
+    F4 PASS the target itself: 17.3 psi at 80 F, 17.1 at 30 F, 15.0 at 10 F
+    ALL PASS 5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHY 30 F IS THE WORST: from 80 down to 30 F the air gets 10 % denser and the target stays. Below that the target falls faster than the air gets denser.
+2. FIRST GUESS CORRECTED: the check first expected the injectors to be short from 5200 rpm at 30 F. They are not, 1.6 psi is left.
+3. THE RULE CHECK scatters by 6 % at single engine speeds. Cams and throttle differ between the rows; only the middle means something.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Air temperature is what the sensor in the airflow meter reads, before turbo and intercooler.
+- The factor needed at 110 F and over 1.0 at 80 F is no advice to raise boost.
+- Whether the turbo reaches the target in the cold is not known; no cold logged pull did (item 511).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x0C0E3C, 0x0C0C94, [5CA4], [5C98], [5CC4], [6364], [7D94]..[7DA0].

@@ -1,6 +1,6 @@
 # What only the car can tell
 
-One list of every open question that needs a log or a parked read (items 106 to 532). Made by `scripts/trace/car_log_groups.py`; edit the list there.
+One list of every open question that needs a log or a parked read (items 106 to 545). Made by `scripts/trace/car_log_groups.py`; edit the list there.
 
 **How to use it.** One group per drive. Each group fits in one log request beside today's `logs/logcfg.txt` (38 bytes are left of 84, item 386). Ready-to-paste channels: `logs/logcfg_car_groups.txt`. None of these channels has been tried on the car.
 

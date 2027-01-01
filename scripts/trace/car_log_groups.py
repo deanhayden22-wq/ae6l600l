@@ -112,19 +112,35 @@ PARKED = [
 ]
 
 
+# text printed under a drive's table
+AFTER = {'H': '''**First pull, to test the edits of 20.19e** (item 545): 3rd gear, full pedal from 2500 rpm, off the pedal at 5200. Beside the channels above log
+FBKC, FLKC, wideband and injector time. In the program with a turbo model, 14.4 psi outside:
+
+| rpm | Target psi | Boost psi | Duty % | Timing | Injectors open % |
+|---|---|---|---|---|---|
+| 3200 | 18.3 | 5 | 80 | 16.6 | 34 |
+| 3600 | 18.3 | 11 | 75 | 14.7 | 47 |
+| 4000 | 18.3 | 18 to 20 | 55 to 64 | 11.2 | 75 |
+| 4400 | 18.3 | 18 to 19 | 56 to 65 | 11.4 | 80 |
+| 4800 | 18.3 | 18 to 19 | 55 to 64 | 11.5 | 86 |
+| 5200 | 18.3 | 18 to 19 | 54 to 64 | 12.5 | 92 |
+
+Boost clearly under target with duty at 65: the max duty table holds it. Over 20 psi for longer than half a second: stop.'''}
+
+
 def size(g):
     return sum(SIZE[r[1]] for r in g[3])
 
 
 def doc():
     o = ['# What only the car can tell', '',
-         'One list of every open question that needs a log or a parked read (items 106 to 532). Made by `scripts/trace/car_log_groups.py`; edit the list there.', '',
+         'One list of every open question that needs a log or a parked read (items 106 to 545). Made by `scripts/trace/car_log_groups.py`; edit the list there.', '',
          '**How to use it.** One group per drive. Each group fits in one log request beside today\'s `logs/logcfg.txt` '
          f'({BUDGET} bytes are left of 84, item 386). Ready-to-paste channels: `logs/logcfg_car_groups.txt`. None of these channels has been tried on the car.', '',
          '**Start with A.** It checks whether code P0108 cuts the boost in a pull (items 358 and 418), the one finding that can cost power.', '']
     for k, name, how, rows in G:
         o += [f'## {k}. {name}', '', f'{how} {size((k, name, how, rows))} bytes.', '', '| Address | Type | Channel | Question | What the answer means | Item |', '|---|---|---|---|---|---|']
-        o += [f'| `0xFFFF{a:04X}` | {({"f4": "float", "u2": "16 bit", "u1": "byte"})[t]} | {c} | {q} | {m} | {i} |' for a, t, c, q, m, i in rows] + ['']
+        o += [f'| `0xFFFF{a:04X}` | {({"f4": "float", "u2": "16 bit", "u1": "byte"})[t]} | {c} | {q} | {m} | {i} |' for a, t, c, q, m, i in rows] + [''] + ([AFTER[k], ''] if k in AFTER else [])
     o += ['## Drives that need no extra channel', '', '| Drive | Question | Item |', '|---|---|---|'] + [f'| {a} | {q} | {i} |' for a, q, i in PLAIN] + ['']
     o += ['## Parked reads', '', '| When | Address | Type | Question | What the answer means | Item |', '|---|---|---|---|---|---|']
     o += [f'| {w} | `0xFFFF{a:04X}` | {({"f4": "float", "u1": "byte"})[t]} | {q} | {m} | {i} |' for w, a, t, q, m, i in PARKED]

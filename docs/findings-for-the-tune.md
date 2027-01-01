@@ -47,6 +47,7 @@ seen in a log says so. Numbers in brackets are item numbers in `corrections.md`.
 Six numbers have no definition, so ECUFlash cannot show them: `0x0CC400`, `0x0CD058`, `0x0CBE08`, `0x0D6028`, `0x0C14D0`, `0x0C7360`.
 Cranking fuel is six tables of plain time and does not follow "Injector Flow Scaling". `injector-rescale.md` has the full list
 (230, 324, 339, 414, 416).
+Cold air makes it worse: at 30 °F 20.19e asks for 2 psi more than the injectors feed at 5600 rpm and 4.4 more at 6000; the ECU takes only 1 % off the target there (546).
 After the swap the next limit is P0108 at 22.1 psi, at every engine speed; about 680 cc would be enough to get there (535).
 For a target near 22 psi three numbers go together: P0108 to 4.7 V, boost cut to 23.5 psi, its wait byte `0x0CBC0D` to 5; P0108 alone leaves no boost cut (544).
 680 cc against 1000: idle pulse 1.0 ms against 0.7, and dead time errors cost a third less; 85 % open at 22 psi and 5600 rpm against 58 %. Worksheet ready for both (543).

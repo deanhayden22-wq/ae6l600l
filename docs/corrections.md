@@ -13834,3 +13834,24 @@ Trace: `disassembly/analysis/pull_that_tests_19e_trace.txt`. Check: `scripts/tra
 * **The 6400 row:** start duty 30 and limit 45 let boost fall from 17 to about 11 psi between 6000 and 6400 rpm. The full torque put in there gives little.
 * **The upper knock grid columns** (load 2.2 and 2.8) are used from about 3700 rpm in any of these pulls.
 * **Table to hold beside the log:** `docs/car-log-list.md`, drive H.
+
+---
+
+## 546. In freezing air 20.19e asks for 2 to 4.4 psi more than the injectors feed from 5600 rpm up; the worst is 30 °F, because the ECU lowers the target only below that — **ANSWERS plan row 359; ADDS to items 511, 519 and 525; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/boost_in_freezing_air_trace.txt`. Check: `scripts/trace/emu_boost_in_freezing_air.py` (5 checks, all PASS; needs the raw logs).
+
+Target minus what the injectors feed, psi (+ = too much):
+
+| rpm | 10 °F | 30 °F | 50 °F | 80 °F | 110 °F |
+|---|---|---|---|---|---|
+| 5200 | −2.4 | −1.6 | −2.8 | −4.8 | −6.9 |
+| 5600 | +1.1 | **+2.0** | +1.0 | −0.9 | −2.8 |
+| 6000 | +3.4 | **+4.4** | +3.5 | +1.8 | +0.1 |
+| 6400 | +1.7 | **+2.6** | +1.7 | 0 | −1.6 |
+
+* **"Target Boost Compensation (IAT)"** gives 0.99 at 30 °F and 0.93 at 10. To stay at what the injectors feed, 0.88 (5600 rpm), 0.74 (6000) and 0.82 (6400) would be needed at 30 °F. One factor for all speeds would take too much at 4000 rpm, so the target table by rpm is the better place (item 525).
+* **The duty limit** falls too in the cold (72 to 61 % at 5200 rpm), so the car may not reach the target. That is no protection to count on.
+* **Until then, in air under 50 °F:** off the pedal by about 5300 rpm.
+* **Check of the air temperature rule:** in the logs load per psi is 1.6 to 15.9 % higher in cold air (41 to 45 °F against 82 to 91), the rule says 8 to 10; the middle is within 1 %. No logged boost was colder than that range shows, so 10 to 30 °F is the rule carried on.
+* **Thin data:** the feed limit at 6000 and 6400 rpm rests on a handful of log rows (item 519), 1 to 2 psi either way.
