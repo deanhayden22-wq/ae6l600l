@@ -14934,11 +14934,23 @@ Pages corrected: `docs/staged-20.19f.md`, `docs/next-steps-with-the-car.md`, `do
 
 ## 608. The logger file got a knock block of 18 bytes on 2027-01-01, so it asked for 64 of 84 bytes, not 46: most groups of the car log list no longer fitted beside it — **CORRECTS the room named in items 386 and 443; 2027-01-01; FILE COUNT**
 
-* The block: `0xFFFF8138`, `0xFFFF8154`, `0xFFFF81AC`, `0xFFFF81D0` to `81D3`, `0xFFFF81B6` to `81B9`, `0xFFFF8234`. Left: 20 bytes, where items 386 and 443 say 38. Item 609 settles it.
+* The block: `0xFFFF8138`, `0xFFFF8154`, `0xFFFF81AC`, `0xFFFF81D0` to `81D3`, `0xFFFF81B6` to `81B9`, `0xFFFF8234`. Left: 20 bytes, where items 386 and 443 say 38. Item 610 settles it.
 
 ---
 
-## 609. One log for every drive: 75 of 84 bytes, and one block to swap for a special test; 69 to 75 bytes all take the ECU the same time — **EXTENDS items 386, 387, 443 and 532; 2027-01-01; SINGLE READER; EMULATION AND LOGS, NOT YET TRIED ON THE CAR**
+## 609. A −1.0 in FLKC has one cause in the program: the knock flag came up for one firing. The same flag comes up with all injectors off, so a single −1.0 does not prove knock — **ADDS to items 148, 156 and 473; bears on the 12-31 entry of `logs/REVIEW_LOG.md`; 2027-01-01; SINGLE READER; BYTES, EMULATION AND 32 LOGS**
+
+Trace: `disassembly/analysis/flkc_minus_one_trace.txt`. Check: `scripts/trace/emu_flkc_one_step.py` (5 checks, all PASS). Logs: `scripts/trace/knock_trips_without_fuel_in_logs.py` (needs the raw logs).
+
+* **Only way down:** learn routine `0x0463BA` with `[81BA]` = 1 and every gate open. 1,500 random states with the flag at 0 never lowered a cell. The step is 1.01 also when the upper threshold is passed, so its size does not tell how hard it knocked.
+* **Not new, not 20.19f:** five fresh steps at 3183 to 3316 rpm, load 1.36 to 1.57, from 20.18 in June to 12-31. One was at 53 mph, so road speed and 5th gear are not needed. The knock code is the same in 20.19c, e and f.
+* **False trips exist:** 11 flagged rows in 118 minutes with injector 1 off for 1.5 s and the wideband at 19 or leaner. None in 22 minutes on 20.19e/f, where about 2 would be expected.
+* **Rate:** at the light-load rate about 3.5 trips would be expected in the 5.1 minutes 20.19e/f spent in that spot; 3 steps were seen. So background alone can explain them (inferred). Real light knock is not excluded.
+* **Settles it:** the knock channels in `logs/logcfg.txt` plus the per-cylinder counters `0xFFFF81AD`..`81B0`, on a normal highway drive. No timing change until then.
+
+---
+
+## 610. One log for every drive: 71 of 84 bytes, and one block to swap for a special test; 69 to 75 bytes all take the ECU the same time — **EXTENDS items 386, 387, 443 and 532; 2027-01-01; SINGLE READER; EMULATION AND LOGS, NOT YET TRIED ON THE CAR**
 
 Files: `logs/logcfg.txt`, `logs/logcfg_car_groups.txt`, `docs/car-log-list.md`. Checks: `scripts/trace/emu_car_log_list.py` (4 checks, all PASS; L2 reads the bytes from `logcfg.txt`, L4 finds cells asked for twice), `scripts/trace/log_request_time.py`.
 
@@ -14947,8 +14959,11 @@ Files: `logs/logcfg.txt`, `logs/logcfg_car_groups.txt`, `docs/car-log-list.md`. 
 | ms of the 40 between two rows | 23.7 | 31.7 | 34.7 | 37.7 | 39.7 |
 
 * **The steps are 7 bytes wide** because the ECU answers in frames of 7. The logger's own delay is not in these numbers.
-* **In every log now:** the 46 bytes of before; the knock counters `0xFFFF81AD` to `81B0` and `0xFFFF7BE2`; and, at no cost in time, `0xFFFF3244` (learned table wiped), `0xFFFF9707` (P0108), `0xFFFF5D07` (boost off),
-  `0xFFFF7CB8` (rev cut), `0xFFFF7C9A` (fuel cut), `0xFFFF7C5C` (tip-in pulses). Nothing was taken out.
+* **In every log now:** the 46 bytes of before; the knock counters `0xFFFF81AD` to `81B0` and `0xFFFF7BE2`; and, at no cost in time, `0xFFFF3244` (learned table wiped), `0xFFFF7C9A` (fuel cut), `0xFFFF7C5C` (tip-in pulses).
+* **Taken out by the owner's choice:** KNOCK_FLAG (`0xFFFF81BA`; the counters miss nothing, item 532). Not wanted: flags for P0108, boost off and rev cut. P0108 shows as wgdc 0 with MAP high. 4 more bytes fit at the same speed.
+* **EGT is not a temperature, only a change of it.** It is the front sensor's resistance, and `0x012B16` changes the heater to hold it at 31 ohm (`0x0C0388`; item 252). In 644,000 warm rows of 12-9 and 12-31 it is 31 in 77 % and 30 to 32 in 97 %,
+  with a median of 31 at idle and above 65 mph. After a hard pull it falls by about 1 and then comes back: lower is hotter, as the owner says, but one number cannot stand for one temperature.
+  The heater duty should follow the exhaust heat better, lower = hotter: f32 `0xFFFF5C14` (inferred from the code, never logged).
 * **The SWAP block** is the knock block of item 608. Every test group is 18 bytes or less, so the time stays the same. Groups B, D and E are split in two for that; G is gone, it is in every log.
 * **"Every Nth row" does not help the limit:** in four logs the channels read every 20th and every 60th row fall on the same rows, so the largest request holds all of them.
 * **Asked for twice until now:** `0xFFFF5CA4`, `0xFFFF5CAC`, `0xFFFF5CB0` (group H) and `0xFFFF8558` (group B) are the columns Trgt_Boost, Tdp, tdi and RQTQ.

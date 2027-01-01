@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 10:55",
+ "generated": "2027-01-01 12:21",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 581
+  "disassembly_corpus_files": 582
  },
  "taxonomy": [
   {
@@ -16255,7 +16255,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/knock_flkc_analysis.txt ..."
+     "detail": "9 file(s): disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt, disassembly/analysis/flkc_minus_one_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -16335,7 +16335,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt ..."
     }
    ],
    "notes": [
@@ -16378,7 +16378,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flags_415C_36BE_trace.txt, disassembly/analysis/flkc_grid_interpolation_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -79025,7 +79025,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "23 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/fn_0448F4_trace.txt ..."
+     "detail": "24 file(s): disassembly/analysis/code_names_trace.txt, disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/flkc_minus_one_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

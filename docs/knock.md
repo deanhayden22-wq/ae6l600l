@@ -130,7 +130,7 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
 ## Log the knock counters (item 532, 2026-12-31)
 
 Bytes `0xFFFF81AD`, `81AE`, `81AF`, `81B0` count the knocks of cylinder 1, 2, 3, 4 since the ECU started. They miss nothing between two log rows and also count
-above 6100 rpm and at light load, where FBKC and FLKC stay 0. They are in `logs/logcfg.txt`, so in every log, since 2027-01-01 (item 609).
+above 6100 rpm and at light load, where FBKC and FLKC stay 0. They are in `logs/logcfg.txt`, so in every log, since 2027-01-01 (item 610).
 Read which byte goes up when FBKC or FLKC steps down. The totals say nothing: see below.
 
 ## Knock in a log: count the steps, not the flag (item 533, 2026-12-31)
@@ -152,6 +152,11 @@ learned grid does not work there either.
 59 events in 11 hours with the injectors on. They follow load: 0.3 a minute at load 0.9 to 1.2, 0.9 at 1.5 to 2.0, about 5 over 2.0.
 Below load 1.5 the tune has 5 to 17 degrees less timing than stock at those spots, over 2.0 it has 2 to 5 more. Compare with stock's
 Non-Cruise map: that is the one in use under load.
+
+## One -1.0 in FLKC (item 609, 2027-01-01)
+
+It means the knock flag came up for one firing in steady running. Nothing else in the program lowers a learned cell. The step is always 1.01, so it does not
+tell how hard it knocked. The flag also comes up about once in ten logged minutes with all injectors off, so a single -1.0 is a question, not proof of knock.
 
 ## Sign convention
 

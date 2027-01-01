@@ -122,7 +122,7 @@ the normal answer at first.** It is stricter than the table above, because it al
 Pull-aways: 0 in 1 minute, 3 in 2, 5 in 3, 10 in 5.
 
 **More on this (item 596):** counted per firing, the steps at load 1.0 to 1.3 are no more frequent than the knock flag at load 0.3 to 0.9 and the same rpm, where real knock is unlikely. So all of the highway steps could be the detector
-going off by itself. Look at the knock cells first; every log has them since item 609 (`next-steps-with-the-car.md`).
+going off by itself. Look at the knock cells first; every log has them since item 610 (`next-steps-with-the-car.md`).
 
 ## Both halves in one flash? Yes (item 599)
 

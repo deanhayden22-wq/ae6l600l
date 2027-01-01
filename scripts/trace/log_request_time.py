@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How long the ECU needs for one log row, for a few request sizes (item 609).  Model bus of item 387, real ROM code; the logger's own delay is not in it."""
+"""How long the ECU needs for one log row, for a few request sizes (item 610).  Model bus of item 387, real ROM code; the logger's own delay is not in it."""
 import os, sys
 from concurrent.futures import ProcessPoolExecutor
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')]

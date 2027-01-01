@@ -70,8 +70,8 @@ uses warm open-loop rows, with no pedal filter. No 20.19c or 20.19e log was avai
 | **CL/OL** | 8 = closed loop, 10 = open loop. 7 = engine stopped, held until closed loop first starts. 14 = open loop with the front O2 fault flag set; never seen in the three logs. Writer `0x0A85B2` | `0x022F92` tests `[65F6]` (item 124); `0x029808` reads `[970A]` (`dtc_flag_bytes_trace`); `[7449]`: `closed_loop_gate_bytes_trace` | **Traced** | Nothing |
 | **IAM** | `[3234]`. Scales knock advance; below 0.5 selects the Failsafe fuel map | items 81, 123, 128 | **Partly** | Its writer uses a computed address and was not found: a trace, not a log |
 | **FBKC** | Steps on the knock flag, recovers over time | `fbkc_path_trace`, `fn_0448F4_trace`, items 114, 137, 147 | **Traced** | Why a step fired: knock signal against threshold, next row |
-| **FLKC** | Learned per-cell value; an rpm x load grid, so it changes as the car crosses cells | `flkc_grid_interpolation_trace`, items 50, 99 | **Traced** | Nothing for reading it; use the ECU's load to pick the cell |
-| **KNOCK_FLAG** | 1 when the knock signal passes baseline + K x spread for that cylinder | `knock_threshold_trace`, `knock_baseline_tracking_trace`, items 44, 82, 148 | **Partly** | How close it ran: log `[8138]` signal, `[8154]` threshold, `[81AC]` cylinder. 25 Hz sees only some firings |
+| **FLKC** | Learned per-cell value; an rpm x load grid, so it changes as the car crosses cells. A fall to -1.0 inside one cell is one tripped knock reading, nothing else | `flkc_grid_interpolation_trace`, `flkc_minus_one_trace`, items 50, 99, 609 | **Traced** | Nothing for reading it; use the ECU's load to pick the cell. Real knock or noise: next row |
+| **KNOCK_FLAG** | 1 when the knock signal passes baseline + K x spread for that cylinder | `knock_threshold_trace`, `knock_baseline_tracking_trace`, items 44, 82, 148 | **Partly** | How close it ran: log `[8138]` signal, `[8154]` threshold, `[81AC]` cylinder. 25 Hz sees only some firings; the counters `[81AD]`..`[81B0]` miss none. It also comes up with the fuel cut (item 609), so a flag is not proof of knock |
 
 ## Sensor channels: is the logged number the one the tables read?
 
@@ -90,7 +90,7 @@ Source cells were read from the logger's own routines in the 20.19c bytes on 202
 | **Accelerator** | `[64D8]` | same | None found |
 | **MPH** | `[6600]` | `[65FC]` | Same, but 10 km/h with a speed sensor or network fault (items 388, 442) |
 | **AFR** | `[653C]` front sensor lambda, atmosphere-corrected | same | Not the wideband. Cannot read richer than 11.15; moves at most about 11 AFR/s (item 239) |
-| **EGT** | `[40C8]` | same | **Not exhaust temperature.** `logcfg.txt` reads P56, front A/F sensor resistance in ohms |
+| **EGT** | `[40C8]` | same | **Not exhaust temperature.** `logcfg.txt` reads P56, front A/F sensor resistance in ohms. Lower = hotter, but the ECU heats the sensor to hold 31, so it only shows changes for some seconds (item 610) |
 | **wbo2** | logger's analog input | none | Outside the ECU. Lags FFB by about 8 samples |
 
 ## What to add to the log
@@ -103,7 +103,7 @@ have a one-byte id, against four bytes for a RAM float.
 `logs/logcfg_trace_channels.txt` has these ready to paste. Addresses come from the traces; **none has been confirmed on
 the car yet.** Each channel costs sample rate, so add only the group being worked on,
 and **keep the existing channels**: `explain_channel.py` needs them and `combine_logs.py` needs matching columns in a batch.
-What each one costs: item 609. `logs/logcfg.txt` is at 75 of 84 bytes, so a new channel goes in place of its SWAP block.
+What each one costs: item 610. `logs/logcfg.txt` is at 71 of 84 bytes, so a new channel goes in place of its SWAP block.
 
 | Priority | Channel | Settles |
 |---|---|---|

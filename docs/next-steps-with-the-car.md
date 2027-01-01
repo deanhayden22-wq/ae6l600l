@@ -14,7 +14,7 @@ the owner's list of 2026-12-11, here "the December plan"; this page used to call
 7 of 10 or 9 of 15 knocks. The counters also run at light load: 10 to 15 minutes of calm 5th gear at 2400 to 3100 rpm give as many. If light load and highway point at the same cylinder, they have the same source.
 
 **First 20.19f highway log, 2026-12-31:** no FBKC step in 3.3 minutes of the zone (3100 to 3600 rpm, load 0.90 to 1.15, 5th gear); about one was to be expected at the old pace. 4.4 more minutes without an incident would read FEWER.
-The knock cells were not logged. `logs/logcfg.txt` has them all now (item 609). If FEWER comes, the fuel and load edits did it, not timing, and the timing half of the plan may not be needed.
+The knock cells were not logged. `logs/logcfg.txt` has them all now (item 610). If FEWER comes, the fuel and load edits did it, not timing, and the timing half of the plan may not be needed.
 
 ## 2. Build the December plan, if it is still wanted (needs a new rev name)
 
@@ -44,7 +44,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 | Pull-aways: FEWER | the cam was it; leave it there |
 | Pull-aways: not enough yet after 5 minutes in the zone | the gain is small; fuel and load rise are next (541) |
 | Highway: FEWER | real knock, and timing is the lever. A next small step down is justified |
-| Highway: not enough yet after 60 minutes in the zone | 0.7° does little. Do not take more out before the knock cells have been logged (every log has them since item 609) |
+| Highway: not enough yet after 60 minutes in the zone | 0.7° does little. Do not take more out before the knock cells have been logged (every log has them since item 610) |
 | Mixture follows the defrost | electrical. Do not touch fuel tables |
 
 ## 5. Not now

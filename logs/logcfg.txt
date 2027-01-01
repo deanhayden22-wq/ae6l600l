@@ -17,7 +17,8 @@ paramid = 0xFF6852
 databits = 16
 scalingrpn = 14.7,x,.0004882812,*,/
 
-;P56 - A/F Sensor #1 Resistance(ohm)
+;P56 - A/F Sensor #1 Resistance(ohm), not a temperature.  Lower = hotter, higher = cooler, but the ECU changes the sensor
+; heater to hold it at 31, so it shows a change for some seconds and then goes back (item 610)
 paramname = EGT
 paramid = 0x000044
 scalingrpn = x
@@ -150,11 +151,6 @@ paramname = IPW
 paramid = 0x000020
 scalingrpn = x,256,*,1000,/
 
-;E?? - Knock Event Flag (byte: 1=knock detected this cycle, 0=clean)
-paramname = KNOCK_FLAG
-paramid = 0xFF81BA
-scalingrpn = x
-
 ;P2 - Coolant Temperature(F)
 paramname = ECT
 paramid = 0x000008
@@ -162,11 +158,11 @@ scalingrpn = 32,9,x,40,-,*,5,/,+
 sampinterval = 20
 
 
-;=============== ALWAYS, part 2: knock counters and switches (11 bytes) ===============
-; Leave these in every log.  One byte each.  The whole file asks for 75 of 84 bytes.  The ECU answers in packets of
-; 7 bytes, so 69 to 75 bytes all take the same time, about 35 of the 40 ms between two rows (items 608, 609).
+;=============== ALWAYS, part 2: knock counters, fuel cut, tip-in (8 bytes) ===============
+; Leave these in every log.  One byte each.  The whole file asks for 71 of 84 bytes.  The ECU answers in packets of
+; 7 bytes, so 69 to 75 bytes all take the same time, about 35 of the 40 ms between two rows (items 608, 610).
 
-; Knocks counted on cylinder 1 since the ECU started (254, then 0 again).  Look at which one goes up when FBKC or FLKC steps
+; Knocks counted on cylinder 1 since the ECU started (254, then 0 again).  Look at which one goes up when FBKC or FLKC steps, not at the totals
 paramname = KnkCnt1
 paramid = 0xFF81AD
 scalingrpn = x
@@ -194,21 +190,6 @@ scalingrpn = x
 ; Low four bits at 10 = the learned knock table was wiped
 paramname = KnkMode
 paramid = 0xFF3244
-scalingrpn = x
-
-; 1 = P0108, boost over about 22 psi too long; the wastegate duty goes to 0
-paramname = MapCode
-paramid = 0xFF9707
-scalingrpn = x
-
-; 1 = low IAM or learned knock switched the boost off
-paramname = BoostOff
-paramid = 0xFF5D07
-scalingrpn = x
-
-; 1 = rev cut active
-paramname = RevCut
-paramid = 0xFF7CB8
 scalingrpn = x
 
 ; Overrun fuel cut: 0 none, 1 or 2 part, 4 all injectors
