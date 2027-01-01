@@ -14605,3 +14605,14 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/check_tune_19f_trace
 * **Quiet on the right file:** the staged 20.19f adds no line to those of 20.19e.
 * **A cell only counts** if the maps were equal there before. Maps that differ on purpose do not set it off.
 * **One test sample of item 547 was changed:** "2° less timing above load 2" was made in one of four maps and called harmless. It now edits all four. One map alone gives the new line, which is right: the other maps rule at other moments (item 127).
+
+---
+
+## 591. With the defrost on, the program switches the compressor and both fans and opens the plate 0.6 % more; mixture, pulse, timing, cam and pump duty stay — **ANSWERS plan row 405; FOLLOWS items 235, 236, 583 and 584; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/defrost_on_the_highway_trace.txt`. Check: `scripts/trace/emu_defrost_on_the_highway.py` (3 checks, all PASS).
+
+* **5th gear, 3100 to 3350 rpm, load 0.72 to 1.2, 20.19e and stock:** `[65C4]` = 1 gives the compressor output `[5BE2]` after 0.4 s and both fans `[8E0A]`, `[8E0B]`. At the same load nothing in fuel or timing differs.
+* **Indirectly:** the compressor takes power, so at the same speed load goes up. A load 0.05 higher means 0.17 AFR richer command at 3100 rpm, load 1.0. That is in the logged command too, so it cannot make a gap between command and wideband.
+* **Battery:** 0.5 V less adds 0.056 ms of injector time, which is the dead time table doing its job.
+* **For the on / off test at steady 5th gear, load about 1.0:** compare wideband over command, not the wideband alone. Log battery (id `0x01C`), pump duty `0xFFFF8354` and byte `0xFFFF5BE2`. If the gap follows the compressor, the cause is hardware: pump voltage under load or the grounds. If not, the defrost is out.
