@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 17:57",
+ "generated": "2027-01-01 16:30",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -47217,7 +47217,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/names_knock_timing_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/names_knock_timing_trace.txt, disassembly/analysis/tipin_timing_pull_trace.txt ..."
     }
    ],
    "notes": [
