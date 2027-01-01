@@ -15326,3 +15326,15 @@ Trace: `disassembly/analysis/throttle_cells_trace.txt`. Emulation: `scripts/trac
 * **Closed from item 316:** inputs `[8DEC]` and `[8DED]` are the two cam signals.
 
 No new lever. Nothing here needs a log.
+
+---
+
+## 804. 53 cells of idle speed, idle air, the torque cap and the key-on / key-off throttle tests have a meaning now — **ANSWERS plan row 604; REPLACES names of items 445 and 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/idle_cells_trace.txt`. Emulation: `scripts/trace/emu_idle_cells.py` (43 checks, all PASS).
+
+* **Idle floors:** electrical load 750 rpm, steering 750, A/C 750 or 800, cranking 650. After a weak battery with the A/C on the floor is 800 for an hour. The tune's warm idle table is 800 (stock 700), so none of them shows on this car.
+* **Fixed on a manual car, do not log:** `[8904]` `[8A9D]` `[8A9C]` `[8A88]` `[8C44]` `[8C42]` `[8C43]` `[8C28]` `[8C2C]` `[8C30]`, and `[8A75]` and `[8954]`, which are switched off.
+* **Throttle tests:** after key-off the ECU holds the plate, learns the closed stop and tests the spring. At key-on it learns the stop only when none is stored. The stop is found when the motor pushes at 95 % or more and the plate stands still for 10 passes.
+
+No new lever. Nothing here needs a log.
