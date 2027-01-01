@@ -12991,6 +12991,7 @@ Tried in a copy in memory: the map in use, "Primary Open Loop Fueling (KCA Alter
 * **Into full pedal:** the end value is the same. A slow roll-in (1.5 s) is at most 0.38 AFR leaner for a moment around load 1.0.
 * **What this cannot say:** whether the engine knocks more or the exhaust gets hotter at 14.5 instead of 13.5 at load 0.85 to 1.05. That needs a drive with FBKC, FLKC and EGT in view. Stock does run closed loop there.
 * The failsafe map (`0x0CFEF0`, IAM under 0.5) was left as it is.
+* *(2026-12-31, item 541: knock steps in the logs come more often within 1 s of going to open loop, while load rises. Reason for care with this edit.)*
 
 ---
 
@@ -13734,3 +13735,25 @@ Trace: `disassembly/analysis/small_edits_together_trace.txt`. Check: `scripts/tr
 * **Normal pull with all six:** 18.9 psi at most, no cut, no code.
 * **Not in the copy:** the low-boost map of item 530, which wants the opposite of the boost edit here.
 * **Not a proposal.** On the car one edit at a time still tells more.
+
+---
+
+## 541. The December knock steps come while load is rising, not with more timing or more cam than calm driving at the same spot — **ANSWERS plan row 354; ADDS to items 494 and 539; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/knock_bunches_trace.txt`. Check: `scripts/trace/emu_knock_bunches.py` (5 checks, all PASS); logs: `scripts/trace/knock_bunches_in_logs.py`.
+
+| 23 knock steps of 20.19e over 2600 rpm, load 0.9 to 1.5 | At the knock | Calm seconds, same rpm and load |
+|---|---|---|
+| Timing | 19.8° | 19.9° |
+| Cam | 13.7° | 14.0° |
+| Intake air | 54 °F | 54 °F |
+| Wideband | 12.6 | 12.4 |
+| Pressure over atmosphere | −0.7 psi | −0.2 psi |
+| Within 1 s of going to open loop | **22 %** | **6 %** |
+
+* **Pressure behind airflow and a leaner wideband** both say: load was just going up. The program is not late there: mixture command and timing follow the held values (checked for 0.3, 1 and 3 s).
+* **The cam edit does not add timing:** 20.19c and 20.19e give the same timing to 0.1° with 3.1° more cam.
+* **Cold air does:** 18.6° at 30 °C, 20.1° at 12, 20.3° at 4 (3200 rpm, load 1.2). That is the 53 against 86 °F of item 539: about 1.5° more in the 20.19e logs.
+* **So the higher rate of item 539** has a likely cause other than the cam (inferred).
+* **Before the open loop edge is moved (item 494):** the command at load 0.98 becomes 14.5 in place of 13.1, and knock steps come just at this change-over. 5 of the 23 were under load 1.06. Move it in two steps, and look at FBKC and FLKC between.
+* **Limits:** 23 events, 18 columns compared; one or two differ by chance. The wideband is 0.3 s late.

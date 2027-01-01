@@ -38,7 +38,7 @@ seen in a log says so. Numbers in brackets are item numbers in `corrections.md`.
 | Requested torque | the Sport map and Limit A are used; keep the three SI-DRIVE maps and both limits equal (120). No zeros beyond the first pedal column (385) |
 | Cam maps | a cam that lags its target by 2.6 to 4.6° for long loses its control for 1.5 s without a code (140) |
 | MAF | the MAF limit of 475 g/s does nothing; the curve ends at 440.6 (114) |
-| Highway mixture | 30 % of steady driving is open loop at 13.8 or richer, switching up to 14 times a minute near load 0.9. The cells are `0x0CFD30` at load 1.0 and under; tried in a copy only (491, 494) |
+| Highway mixture | 30 % of steady driving is open loop at 13.8 or richer, switching up to 14 times a minute near load 0.9. The cells are `0x0CFD30` at load 1.0 and under; tried in a copy only (491, 494). Knock steps on the highway come just at this change-over while load rises, so move it in two steps and watch FBKC and FLKC (541) |
 | Injectors | 100 % open at load 3.4 at 5500 rpm, 3.05 at 6000, 2.8 at 6500; above that fuel is lost without a code. Logs show no leaning up to 99 % (493). The log shows cylinder 1; cylinders 2 to 4 are 3 to 4 % wider from 5600 rpm up, so 96 % in the log is the end (514). In boost at 80 F air: about 23 psi at 5200 rpm, 19 at 5600, 15.5 at 6000 and 6400, 2 psi less at 50 F (519); boost follows a falling target 0.8 to 1.9 psi late, so start the fall 400 rpm early (525) |
 | Declared limits in ECUFlash | too narrow for 42 tables, Rev Limit and Target Boost among them; read a cell again after the edit (450) |
 
