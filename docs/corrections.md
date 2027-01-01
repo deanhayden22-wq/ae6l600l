@@ -13115,7 +13115,7 @@ Trace: `disassembly/analysis/low_gear_limit_trace.txt`. Check: `scripts/trace/em
 * **Request** follows the limit exactly. **Plate:** 44 to 50 % with 300, 33 to 41 % with 250 (3000 to 5000 rpm).
 * **Boost target:** unchanged 18.3 psi with 300 from 4000 rpm; 15.5 with 250; 15.3 with 200.
 * **Into 3rd:** full request again within 50 ms of the pedal, no ramp. **Gear read as 2nd at full pedal:** the plate drops within 10 ms.
-* **For less boost in low gears** the target compensation by gear is the direct way (0 in 1st today, item 499). Limit A is the way for less torque. Tried only in memory.
+* **For less boost in 1st gear** there is a target compensation (0 today, item 499); it does not exist for 2nd, and it must not bring the target under 12 psi (item 515, correcting this line). Limit A is the way for less torque. Tried only in memory.
 
 ---
 
@@ -13255,3 +13255,23 @@ Trace: `disassembly/analysis/injector_time_per_cylinder_trace.txt`. Check: `scri
 * **Logged pulse** = `0xFFFF7D84`, cylinder 1 with dead time. **Rule: from 5600 rpm up add 3 to 4 % to the logged duty; 96 % in the log is the end.**
 * **On the car:** in 15 of 55 rows from 5000 rpm at full pedal cylinders 2 to 4 were at 100 % or more, mostly 102 to 103 % (20.19c). The log showed it once. That is within what an always-open injector gains, so no leaning is expected, and none was seen.
 * **Optional log:** f32 `0xFFFF7D8C` (cylinder 3 with dead time) instead of the normal pulse.
+
+---
+
+## 515. The boost compensation by gear exists for 1st gear only, and in the tune a cut that brings the target under 12 psi gives MORE boost, not less — **ANSWERS plan row 328; CORRECTS the last line of item 504; ADDS to item 126; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/gear_boost_compensation_trace.txt`. Check: `scripts/trace/emu_gear_boost_compensation.py` (5 checks, all PASS).
+
+| Factor in 2nd (copy with one code byte changed) | Target at 6000 rpm | Duty | Boost |
+|---|---|---|---|
+| 1 | 17.4 psi | 58 % | 17.7 psi |
+| 0.90 | 14.2 | 53 % | 15.0 |
+| 0.84 | 12.3 | 50 % | 13.5 |
+| 0.82 | 11.7 | **60 %** | **18.5** |
+| 0.60 | 4.7 | 60 % | 18.5 |
+
+* **The code asks for gear 1** (`0x013B36`), so no table gives 2nd gear its own boost. Only "Requested Torque Limit A" acts per gear (item 504).
+* **The factor is on absolute pressure:** 0.9 takes about 3 psi off.
+* **The trap, for any low target:** under 12 psi (`0x0C0BD4`; 4 psi in stock) the correction stops, and the start duty does not follow the target. **A "Target Boost" cell under 12 to 13 psi lowers boost only if the duty tables are lowered too.**
+* **After the shift** the full target is back within 50 ms, boost about 0.1 to 0.2 s later than without a cut. No codes.
+* Not a proposal: 2nd gear would need a code patch.
