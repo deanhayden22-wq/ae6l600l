@@ -353,6 +353,10 @@ search and has nothing to do with fuel.
   car). The data
   `0x0CD078` describes the stock injector; whether it suits the new one, the ROM
   cannot say.
+  **Pulses to expect at 1000 cc/min** (item 536, from the logs): idle 0.70 to 0.85 ms,
+  coasting 0.4 to 0.75 ms. If the data sheet shows uneven flow there, set gate, axis and
+  factors to the new injector instead of scaling them: with gate and axis at 1.2 ms they
+  reached idle in a copy.
 - **Rear oxygen sensor test** @ `0x0C7360`, 8 × f32, no definition (corrections item
   416): a fuel flow axis in ms × rpm / 60. Scale by k. Left alone the test works with
   too little exhaust heat; engine running is not affected.

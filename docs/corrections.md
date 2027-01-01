@@ -13631,3 +13631,23 @@ Trace: `disassembly/analysis/limits_after_swap_trace.txt`. Check: `scripts/trace
 * **Mixture asked and timing do not change with the swap.** At 21.5 psi the maps give 9.4° at 4000 rpm and 16.2° at 6400.
 * **Not in here:** knock, exhaust heat, fuel pump, and whether the turbo makes 21 psi at 6400 rpm. Load per psi above 5600 rpm rests on 23 log rows.
 * **Not a proposal.**
+
+---
+
+## 536. With 1000 cc injectors the idle pulse is 0.7 to 0.85 ms and coasting goes down to 0.4 ms; the program's own small-pulse factor reaches that only if its gate and axis are moved up — **ANSWERS plan row 349; ADDS to items 414 and 518; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/small_pulses_after_swap_trace.txt`. Check: `scripts/trace/emu_small_pulses_after_swap.py` (4 checks, all PASS); logs: `scripts/trace/small_pulses_in_logs.py`.
+
+| Fuel pulse without dead time, warm, from the logs: middle (shortest 1 %) | Today 550.7 cc | 680 cc | 1000 cc |
+|---|---|---|---|
+| Idle, standing | 1.50 (1.28) ms | 1.21 (1.04) | 0.83 (0.70) |
+| Coasting with fuel on | 1.37 (0.95) | 1.11 (0.77) | 0.75 (0.52) |
+| Last second before a coasting cut | 1.21 (0.77) | 0.98 (0.62) | 0.67 (0.42) |
+| Pedal, load under 0.3 | 1.36 (0.99) | 1.10 (0.80) | 0.75 (0.55) |
+| Pedal, load 0.3 and more | 3.43 (1.52) | 2.78 (1.23) | 1.89 (0.84) |
+
+* **For choosing injectors:** the data sheet should show an even flow from about 0.7 ms up for 1000 cc, without dead time. Under that the trims have to cover it at idle.
+* **The program's own factor** (record `0x0AC760`, gate `0x0CC400`, axis `0x0CD058`) adds fuel to short pulses. With the worksheet numbers it starts at 0.33 ms, where the engine never is.
+* **It can be used:** with gate and axis doubled (1.2 ms) it added 10 % at idle and 30 % at light load in the copy, and nothing at cruise. The factors at `0x0CD078` would then come from the data sheet. No definition exists for any of the three.
+* **Left at today's 0.6 ms** it does little: 5 % more fuel while coasting, nothing at idle.
+* **Not known:** how the new injectors behave under 1 ms.

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 00:41",
+ "generated": "2027-01-01 00:43",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 510
+  "disassembly_corpus_files": 511
  },
  "taxonomy": [
   {
@@ -43080,7 +43080,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/injector_path_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/injector_path_trace.txt, disassembly/analysis/small_pulses_after_swap_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
