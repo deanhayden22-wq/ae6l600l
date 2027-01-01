@@ -95,3 +95,8 @@ Zone 1600 to 2400 rpm, log load 1.0 to 1.3, warm engine, same timing (17.4 to 17
 
 Less cam went with much less knock, in both groups of gears. **If only one half of 20.19f is wanted, this is the half with evidence**; for the highway timing there is none yet (item 588). After 20.19f expect about 2 a minute here
 in low gears, not zero. Because this zone fills by a few seconds per pull-away, it takes about 3 minutes in it, some weeks of driving, to tell.
+
+## Before flashing the built file (item 590)
+
+`python scripts/check_tune.py "rom/<the new file>.bin"` now also says when one of the four timing maps or one of the two cam maps was forgotten, when the gear tables A, B, C differ, and when the file was started from the 20.19e of
+22 November. For a right 20.19f it prints nothing that it does not print for 20.19e itself: duty, cut, feed, gear4.

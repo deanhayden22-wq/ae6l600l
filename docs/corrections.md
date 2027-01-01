@@ -14594,3 +14594,14 @@ Zone 1600 to 2400 rpm, log load 1.0 to 1.3, warm. Base timing plus knock advance
 * **20.19e against the revs before it alone:** 6 incidents, 11 % by chance. Its air was also 40 °F colder, which should have made knock rarer.
 * **For 20.19f:** the cam part goes back to 10. It has this history behind it; the highway timing part has none (item 588).
 * **Not separated:** the revs with cam 21 were also driven in May to July with the PCV and boost leak repairs in between (6-13, 6-21).
+
+---
+
+## 590. The tune file checker now notices a half-built 20.19f: a forgotten timing or cam map, one gear table alone, or the 22 November file as the base — **ANSWERS plan row 404; ADDS to items 547, 580 and 585; 2026-12-31; SINGLE READER; FILE CHECKS**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/check_tune_19f_trace.txt`. Check: `scripts/trace/emu_check_tune_19f.py` (12 cases, all PASS); the older `emu_check_tune.py` (6 checks) still passes.
+
+* **Four new lines**, all "LOOK": `fourmaps`, `twocams`, `gears`, `oldbase`. Until now none of these slips was named.
+* **Quiet on the right file:** the staged 20.19f adds no line to those of 20.19e.
+* **A cell only counts** if the maps were equal there before. Maps that differ on purpose do not set it off.
+* **One test sample of item 547 was changed:** "2° less timing above load 2" was made in one of four maps and called harmless. It now edits all four. One map alone gives the new line, which is right: the other maps rule at other moments (item 127).

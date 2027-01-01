@@ -1,0 +1,87 @@
+====================================================================================================================
+A HALF-BUILT 20.19f AND THE CHECKER
+====================================================================================================================
+Date           : 2026-12-31 (Batch 57 row 404, corrections item 590)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_check_tune_19f.py (all PASS); fn_dump listings.
+Builds on      : items 127, 128, 153, 547, 580, 585
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 404): does scripts/check_tune.py notice a forgotten map, a wrong base file or one gear table alone?
+
+SHORT ANSWER: it did not notice before, it does now.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Twelve copies of the staged 20.19f, eleven of them with one slip or one extra edit, checked against 20.19e. Then each rev in rom/ against the one before it.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    20.19e against itself says: ['cut', 'duty', 'feed', 'gear4']
+    PASS 20.19f as staged | new lines: none
+    PASS timing map Primary Cruise forgotten | new lines: ['fourmaps']
+           LOOK 8 cells were the same in the four base timing maps and are not any more; changed: Primary Cruise 0, Primary Non-Cruise 8, Reference Cruise (AVCS related) 8, Reference Non-Cruise (AVCS related) 8 (127, 590)
+    PASS timing map Primary Non-Cruise forgotten | new lines: ['fourmaps']
+           LOOK 8 cells were the same in the four base timing maps and are not any more; changed: Primary Cruise 8, Primary Non-Cruise 0, Reference Cruise (AVCS related) 8, Reference Non-Cruise (AVCS related) 8 (127, 590)
+    PASS timing map Reference Cruise (AVCS related) forgotten | new lines: ['fourmaps']
+           LOOK 8 cells were the same in the four base timing maps and are not any more; changed: Primary Cruise 8, Primary Non-Cruise 8, Reference Cruise (AVCS related) 0, Reference Non-Cruise (AVCS related) 8 (127, 590)
+    PASS timing map Reference Non-Cruise (AVCS related) forgotten | new lines: ['fourmaps']
+           LOOK 8 cells were the same in the four base timing maps and are not any more; changed: Primary Cruise 8, Primary Non-Cruise 8, Reference Cruise (AVCS related) 8, Reference Non-Cruise (AVCS related) 0 (127, 590)
+    PASS only the two Primary maps edited | new lines: ['fourmaps']
+           LOOK 8 cells were the same in the four base timing maps and are not any more; changed: Primary Cruise 8, Primary Non-Cruise 8, Reference Cruise (AVCS related) 0, Reference Non-Cruise (AVCS related) 0 (127, 590)
+    PASS cam map Cruise forgotten | new lines: ['twocams']
+           LOOK 11 cells were the same in the Cruise and Non-Cruise cam maps and are not any more (127, 590)
+    PASS cam map Non-Cruise forgotten | new lines: ['twocams']
+           LOOK 11 cells were the same in the Cruise and Non-Cruise cam maps and are not any more (127, 590)
+    PASS built on 20.19e of 22 November | new lines: ['oldbase']
+           LOOK Knock Correction Advance Max has two different rpm axes again: this file was built on the 20.19e of 22 November or older, not on the one in rom/ (128, 580)
+    PASS gear thresholds: only A | new lines: ['gears']
+           LOOK Gear Determination Thresholds A, B and C differ; keep them alike (153, 585)
+    PASS gear thresholds: all three | new lines: none
+    PASS checksum not redone | new lines: ['checksum']
+           TRAP checksum wrong; the throttle motor stays off at key-on (299): record 0 @0xffb80: 0x02000-0xffaf7 stored 0x17a5449c, needs 0x05a5449c
+    every rev in rom/ against the one before it, new lines only:
+       20.16 ['oldbase']
+       20.17 ['oldbase']
+       20.17a ['oldbase']
+       20.18 ['oldbase']
+       20.18a ['oldbase']
+       20.19 ['oldbase']
+       20.19a ['oldbase']
+       20.19b ['oldbase']
+       20.19c ['oldbase']
+       20.19d ['oldbase']
+       20.19e -
+    ALL PASS 12
+
+====================================================================================================================
+OBSERVED: THE OLDER TEST OF THE CHECKER
+====================================================================================================================
+    C1 PASS 25 bad edits, each seen; missed: []
+    C2 PASS no other trap named for them: {}
+    C3 PASS 6 harmless edits stay quiet {}
+    C4 PASS repaired setups lose their trap: {'boost cut 21 psi, wait 5 (517)': (True, False), 'target the injectors can feed (519)': (True, False)}
+    C5 PASS whole 1000 cc worksheet: nothing forgotten, only the dead time is asked for, target within reach
+    C6 PASS 19 tune files read, no checksum, axis or airflow curve trap in any
+    ALL PASS 6
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+"oldbase" comes up for every rev up to 20.19d: all of them have the different rpm axis of item 128. That is right, and only matters for new files.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The checker cannot know which numbers were meant. A wrong value typed alike into all four maps passes.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

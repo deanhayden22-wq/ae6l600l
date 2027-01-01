@@ -90,6 +90,14 @@ def check(new,old):
     for c in('Cruise','Non-Cruise'):
         a,z,ao=[flat(D.get(n).read(r)) for n,r in((P%c,new),(R%c,new),(P%c,old))]; up=sum(x>q+.05 and x>y+.05 for x,y,q in zip(a,z,ao))
         if up: T('twin','"%s" raised in %d cells above its "Reference" twin; the twin is the upper limit (127, 537)'%(P%c,up))
+    pr=[(n,flat(D.get(n).read(new)),flat(D.get(n).read(old))) for n in(P%'Cruise',P%'Non-Cruise',R%'Cruise',R%'Non-Cruise')]; odd=[i for i in range(len(pr[0][1])) if max(v[i] for _,v,_ in pr)-min(v[i] for _,v,_ in pr)>.05 and max(o[i] for _,_,o in pr)-min(o[i] for _,_,o in pr)<=.05]
+    if odd: L('fourmaps','%d cells were the same in the four base timing maps and are not any more; changed: %s (127, 590)'%(len(odd),', '.join('%s %d'%(n.replace('Base Timing ',''),sum(abs(x-y)>.05 for x,y in zip(v,o))) for n,v,o in pr)))
+    ca=[D.get('Intake Cam Advance Angle %s (AVCS)'%c) for c in('Cruise','Non-Cruise')]; cn,co=[[flat(t.read(r)) for t in ca] for r in(new,old)]; odd=sum(abs(x-y)>.1 and abs(u-v)<=.1 for x,y,u,v in zip(*cn,*co))
+    if odd: L('twocams','%d cells were the same in the Cruise and Non-Cruise cam maps and are not any more (127, 590)'%odd)
+    ge=[flat(D.get('Gear Determination Thresholds '+c).read(new)) for c in 'ABC']
+    if ge[0]!=ge[1] or ge[0]!=ge[2]: L('gears','Gear Determination Thresholds A, B and C differ; keep them alike (153, 585)')
+    ck,nk=[D.get('Knock Correction Advance Max '+c) for c in('Cruise','Non-Cruise')]
+    if flat(ck.read(new))==flat(nk.read(new)) and flat(ck.y_axis.read(new))!=flat(nk.y_axis.read(new)): L('oldbase','Knock Correction Advance Max has two different rpm axes again: this file was built on the 20.19e of 22 November or older, not on the one in rom/ (128, 580)')
     LD,RP,ka=grid(new,'Knock Correction Advance Max Non-Cruise'); kb=f4(new,0xD2EDC); kb=kb if 0<kb<20 else 3.8; n=sum(ka[j][i]<kb for j,y in enumerate(RP) for i,x in enumerate(LD) if x>=1.19 and 2000<=y<=6000)
     if n: T('iam','%d cells of Knock Correction Advance Max at load 1.2 and up are under %.1f deg; IAM does not work there (537)'%(n,kb))
     gf=f4(new,0xD2D48)

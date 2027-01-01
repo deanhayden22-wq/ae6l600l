@@ -62,8 +62,13 @@ def three(r):
     for n in('Sport','Sport Sharp','Intelligent'):
         t=D.get('Requested Torque (Accelerator Pedal) SI-DRIVE '+n); w=t.byte_length//t.n_cells; r[t.address+w*(15*3+9):t.address+w*(15*3+10)]=bytes(w)
 BAD['zero']=ed(three)
-ALSO={'injectors':{'deadtime','feed'},'p0108':{'dutywith','feed'},'lowtarget':{'dutywith'},'column':{'dutywith'},'deadsize':{'deadbig'},'deadshape':{'deadbig'}}
-GOOD={'2 deg less base timing over load 2':tab('Base Timing Primary Non-Cruise',lambda x,y,v:v-2 if x>2 else v),
+ALSO={'twin':{'fourmaps'},'injectors':{'deadtime','feed'},'p0108':{'dutywith','feed'},'lowtarget':{'dutywith'},'column':{'dutywith'},'deadsize':{'deadbig'},'deadshape':{'deadbig'}}
+def four(r=None):
+    a=bytearray(BASE)
+    for n in('Primary Cruise','Primary Non-Cruise','Reference Cruise (AVCS related)','Reference Non-Cruise (AVCS related)'):
+        b=tab('Base Timing '+n,lambda x,y,v:v-2 if x>2 else v); t=D.get('Base Timing '+n); a[t.address:t.address+t.byte_length]=b[t.address:t.address+t.byte_length]
+    return fix(a)
+GOOD={'2 deg less base timing over load 2, all four maps':four(),
  '1 deg less knock advance':tab('Knock Correction Advance Max Non-Cruise',lambda x,y,v:v-1 if x>2 else v),
  'rev limit 6500 in both stages':num((0xCC500,6500.),(0xCC504,6480.),(0xCC510,6500.),(0xCC514,6480.)),
  '0.05 ms on the dead time':ed(lambda r:lat(r,lambda v,i,j:v+.05)),
