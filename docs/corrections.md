@@ -10837,7 +10837,7 @@ Trace: `disassembly/analysis/sensor_pass_trace.txt`. Emulation: `scripts/trace/e
 * **`0x01D31C`:** 22 calls in a fixed order. The last, `0x01DAAE`, is the only one that writes `[6254]`. Items 120 and 129 are unchanged.
 * **Never runs:** `0x01D540` would correct the closed plate position (`[20EC]`), but only with coolant at 200 °C or more. The sensor table ends at 120 °C.
 * **Throttle reading:** a finer reading is used near closed, a coarse one further open; both are matched just after key-on.
-* **Equipment bytes** `0x0C3037`..`39` (03 02 02) set one flag that no code was found to read. Their meaning is not known.
+* **Equipment bytes** `0x0C3037`..`39` (03 02 02) set one flag that no code was found to read. Their meaning is not known. **Corrected:** the first byte is read, by the anti-theft area; the other two do nothing (item 550).
 
 Named 19 functions and 5 cells (cluster `sensor_pass`). No lever.
 
@@ -13912,3 +13912,20 @@ Trace: `disassembly/analysis/open_threads_trace.txt`. Check: `scripts/trace/emu_
 
 * **New for the exhaust estimate:** its third input is map + full knock advance − final timing. That is all timing held back: by knock, by hot intake air, by IAM. Cold coolant adds timing and makes it negative.
 * **First guess corrected:** `[7F48]` was expected to include the coolant and air terms. It does not.
+
+---
+
+## 550. The last small open cells: none is a lever; equipment bytes `0x0C3038` and `39` change nothing, `0x0C3037` belongs to the anti-theft area — **ANSWERS plan row 363; CORRECTS item 337's "set one flag that no code was found to read" for the first byte; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/equipment_bytes_trace.txt`. Check: `scripts/trace/emu_equipment_bytes.py` (4 checks, all PASS).
+
+| Cell | Answer | Item |
+|---|---|---|
+| `[5C4B]` | 1 only at 100 % front heater duty | 308 |
+| `[6A29]` bit 5 | vapour valve half open in open-loop enrichment; its flow is not counted in the fuel | 308 |
+| `[A56A]`, `[ACE6]` | P0441 test, never runs in the tune; leak test, only from a scan tool | 357, 354 |
+| `[AF71]`..`[AFB5]` | the live values a scan tool reads | 371 |
+| `0x0C3038`, `0x0C3039` | other values change ten flag bytes that nothing reads, and no other byte of RAM in idle, cruise, pull and lift | here |
+| `0x0C3037` | its copy `[61E4]` is read by the starter and anti-theft area; not followed (item 241). Do not change it | here |
+
+* **Four of the five had been answered** without a note at the row's source.

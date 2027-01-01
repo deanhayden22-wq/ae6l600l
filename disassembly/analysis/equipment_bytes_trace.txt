@@ -1,0 +1,58 @@
+====================================================================================================================
+FIVE SMALL CELLS AND THE EQUIPMENT BYTES
+====================================================================================================================
+Date           : 2026-12-31 (Batch 52 row 363, corrections item 550)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_equipment_bytes.py (all PASS); fn_dump listings.
+Builds on      : items 308, 337, 354, 357, 371
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 363): who writes or reads them, and can one of them reach fuel, timing or boost?
+
+SHORT ANSWER: none of the small cells is a lever. Four were answered by later items. Of the three equipment bytes two do nothing; the first belongs to the
+anti-theft area and is left alone.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Search of corrections.md for each cell. Equipment bytes: whole program of copies of 20.19e with other values in 0x0C3038 and 0x0C3039, start to lift, all
+48 KB of RAM compared with the untouched file.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    values of 0x0C3037, 38, 39 | the ten flags [61E7]..[61F0] | RAM bytes that differ from the untouched file, flags left out: idle, cruise, pull, lift | codes
+       3 2 2 | 00 40 00 00 00 00 00 00 00 00 | 0 0 0 0 | ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']  
+       3 2 2 | 00 40 00 00 00 00 00 00 00 00 | 0 0 0 0 | ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']  
+       3 0 0 | 00 00 00 00 00 00 00 00 00 00 | 0 0 0 0 | ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']  
+       3 1 1 | 80 00 00 00 00 00 00 00 00 00 | 0 0 0 0 | ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']  
+       3 3 3 | 80 00 00 00 00 00 00 00 00 00 | 0 0 0 0 | ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']  
+       3 4 4 | 00 00 00 10 00 00 00 00 00 00 | 0 0 0 0 | ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']  
+       3 255 255 | 80 00 00 00 00 00 00 00 00 00 | 0 0 0 0 | ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']  
+    B0 PASS every function ran
+    B1 PASS the same file twice gives the same RAM
+    B2 PASS the values do reach the flags
+    B3 PASS no other byte of RAM changes for any of 5 other settings
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. 0x01CB68 copies the three bytes to [61E4], [61E5], [61E6] and spreads them over ten flags. [61E6] has one reader, 0x01CEBE, and nothing calls that.
+2. [61E4] has readers in the starter and anti-theft area (0x017722, 0x026104). Item 337 had said "no reader"; that was true of the ten flags only.
+   The anti-theft area is not traced in this project (items 241, 336, 440).
+3. THE CODES in the list come from the model, which feeds no heaters, cam signals or network; they are the same in every run.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Four driving states, warm. "Nothing calls 0x01CEBE" is a search of the code and its pointers, a lower bound.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x01CB68, 0x01CEBE.
