@@ -62,8 +62,8 @@ Date confirmed by Dean. IAT 25-72 F, ECT max 187. AVCS p95 20, no lockout. IAM 1
 - Less timing did not stop it: 20.19 took out about 0.7 deg there (base + knock advance at 3300 x 1.4: 20.6 -> 19.8; stock 25.4).
   3 steps in 39 min before, 5 in 26 min after. Happened with IAT from 34 to 90 F, so heat is not required.
 - **Not settled:** real knock or noise. **Why:** logs show only that the flag tripped; the ECU also switches knock gain per
-  cylinder (item 156). **Missing:** `0xFFFF81B6`-`81B9` (signal), `0xFFFF81D0`-`81D3` (gain), `0xFFFF81BA` (flag), plus
-  `0xFFFF8234`, on a normal 80-85 mph drive; about one event per 5-8 min in that spot. **Reads as:** a trip at a gain switch =
+  cylinder (item 156). **Missing:** `0xFFFF8138` (signal), `0xFFFF8154` (threshold), `0xFFFF81AC` (cylinder slot), `0xFFFF81D0`-`81D3` (gain step),
+  `0xFFFF81B6`-`81B9` (gain range offset), `0xFFFF81BA` (flag), plus `0xFFFF8234`; all in `logs/logcfg.txt`, on a normal 80-85 mph drive; about one event per 5-8 min in that spot. **Reads as:** a trip at a gain switch =
   likely false; a jump at steady gain, same cylinder = real knock or mechanical noise. No timing change until then.
 
 **WOT:** none. Peak 8.0 psi vs target 16.8 at 43% pedal (log0004 t 26517.5-26521.8, 3316-4409 rpm), wb 11.56 vs cmd 11.73.
