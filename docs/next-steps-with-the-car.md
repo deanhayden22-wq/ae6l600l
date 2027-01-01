@@ -65,6 +65,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **Cold air (630):** at 30 to 50 °F the injectors are over 100 % open from 5600 rpm, as with 20.19e. Off the pedal by 5200 rpm in winter.
 * **Cold day, part pedal (631):** up to 23.1° in the added zone, about the most ever logged there. Warm air takes 1.5 to 3° off, so test it in cool air.
 * **Knock in the added zone (632)** shows as FLKC −1.0 for about 3 s; FBKC stays 0.
+* **Timing low by 2 to 5° with FBKC and FLKC at 0 (638):** look at byte `0xFFFF6254`; at 1 with the pedal down it switches the knock advance off.
 
 ## 5. Not now
 

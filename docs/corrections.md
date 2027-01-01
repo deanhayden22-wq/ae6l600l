@@ -15298,3 +15298,14 @@ Trace: `disassembly/analysis/undefined_numbers_lever_trace.txt`. Script: `script
 
 * **None is a lever worth a definition.** Leave them as they are.
 * **Not covered:** delays, counts and slow steps, limits further than a tenth away, faults, starts and a pedal press.
+
+---
+
+## 638. The plate-closed flag `[6254]` also switches off the knock advance, 1.8 to 5.3 degrees; it is back 12 ms after the pedal goes down — **ANSWERS plan row 444; ADDS to items 121, 128 and 129; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/plate_gate_and_timing_trace.txt`. Check: `scripts/trace/emu_plate_gate_and_timing.py` (2 checks, all PASS).
+
+* **While `[6254]` is 1 the knock sum `[81EC]` is 0** (`0x044296`). That sum carries the advance "Knock Correction Advance Max" × IAM as well as FBKC and FLKC.
+* **Size:** 1.8° at 2800 rpm / load 1.0, 5.3° at 4400 rpm / load 2.4, warm or cold. No other timing term moves.
+* **In driving** the flag is 1 only with the throttle closed and 0 again 12 ms after the press.
+* **If it ever stuck at 1:** timing low by the whole knock advance with FBKC and FLKC at 0, and no tip-in fuel. Log byte `0xFFFF6254` to see.
