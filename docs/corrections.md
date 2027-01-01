@@ -13421,3 +13421,20 @@ Trace: `disassembly/analysis/fifth_gear_timing_trace.txt`. Check: `scripts/trace
 * **The activation pairs** in the tune are the wrong way round and do no harm: on from 1000 rpm and load 0.95.
 * **It would not have touched** the two −4.2 events of item 522: they were at load 1.49 and 0.96, the table acts above 2.0.
 * **Not a proposal.**
+
+---
+
+## 525. A boost target that falls with engine speed is followed 0.8 to 1.9 psi late; 20.19e as it is asks up to 2 psi more than the injectors feed at 80 °F — **ANSWERS plan row 338; ADDS to item 519; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/boost_target_for_injectors_trace.txt`. Check: `scripts/trace/emu_boost_target_for_injectors.py` (5 checks, all PASS).
+
+| "Target Boost" at 5200 / 5600 / 6000 / 6400 rpm | Most over what the injectors feed, 80 °F | 50 °F |
+|---|---|---|
+| 20.19e: 18 / 18 / 17 / 15 | 1.8 to 2.3 psi | 3.5 to 4.0 |
+| 18 / 17 / 14 / 13.5 | up to 0.5 | 1.3 to 2.2 |
+| 17 / 15.5 / 12.8 / 12.8 | under it | 0.1 to 1.2 |
+
+* **Start the fall about 400 rpm early:** the turbo needs 0.3 to 0.8 s to follow.
+* **It matters only from 5400 to 6200 rpm,** about a second per pull in 3rd. Above that the pedal map shuts the plate (item 497).
+* **No code and no hump,** and the target stays over the 12 psi the correction needs (item 515).
+* **Not a proposal,** tried only in memory.
