@@ -15476,3 +15476,23 @@ Trace: `disassembly/analysis/undefined_levers_start_trace.txt`. Scripts: `script
 * **Self-test tables (item 644):** a changed one gives P0606 during the start and the fuel is gone within 3 s.
 * **Idle air:** `0x0AF1CC`, `0x0AF194`, `0x0AF398` turn air into throttle plate. Leave them.
 * **Not tried:** single numbers during a start.
+
+---
+
+## 651. Six of the 947 undefined tables are worth a definition; the page with addresses and values is ready — **ANSWERS plan row 456; 2027-01-01; SINGLE READER; CHECKED WITH THE ROM'S OWN LOOKUP**
+
+Trace: `disassembly/analysis/tables_worth_a_definition_trace.txt`. Checks: `scripts/trace/emu_tables_worth_a_definition.py` (2, all PASS). Page: `docs/tables-worth-a-definition.md`.
+
+| Record | Data | What |
+|---|---|---|
+| `0x0AC760` | `0x0CD078` | factor on very small injector pulses (item 414), first place to look with new injectors |
+| `0x0ACCA8` | `0x0CDB0C` | fuel when manifold pressure changes |
+| `0x0AD810` | `0x0D1104` | cold factor of that fuel; rows are 500, 700 and 1000 mmHg |
+| `0x0ADEA8` | `0x0D3598` | size of the timing pull after a press (item 224) |
+| `0x0AF764` | `0x0DA240` | cam target factor by coolant |
+| `0x0AAF5C` | `0x0C3994` | air needed to end the cold start retard (item 464) |
+
+* **None is needed for more power.** All are as in stock.
+* **Byte `0x0CBBD4`** (item 646) makes this fuel follow load in place of pressure / 100. The sudden step is the likely reason the fuel went away. Leave it at 0.
+* **Left out:** the 18 self-test tables (item 644), idle air, the cut patterns.
+* **Definition files not touched.**
