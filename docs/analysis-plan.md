@@ -844,7 +844,7 @@ the journal on another model. About 3 hours.
 | 462 | ✓ **Label comments that still say "not decoded"** — done 2027-01-01 (batch 64) | `decoded_labels.json`, about fifteen functions and cells | item 656: fifteen comments completed from later items; new: bit 1 of frame 0x600 is an economy lamp: light driving under 107 km/h for 20 calls |
 | 463 | ✓ **`check_tune.py` and the self-test tables** — done 2027-01-01 (batch 64) | `scripts/check_tune.py`, items 634 and 644 | item 657: `check_tune.py` now names any of the 18 self-test tables as a trap, and the false alarm for 0xD29C4, 0xD2C9C, 0xD2CA4 is gone |
 | 464 | ✓ **Are the tables listed as without effect really without effect?** — done 2027-01-01 (batch 64) | `docs/tables-without-effect.md` (item 417), 45 tables | item 658: yes: 45 tables changed four ways in seven situations move nothing, six working tables are all seen |
-| 465 | **The front pages against items 620 to 660** (batch 64) | `CLAUDE.md`, `docs/channel-index.md`, `docs/findings-for-the-tune.md`, `docs/open-holes.md` item 7 | the pages people read first must carry what this night settled |
+| 465 | ✓ **The front pages against items 620 to 660** — done 2027-01-01 (batch 64) | `CLAUDE.md`, `docs/channel-index.md`, `docs/findings-for-the-tune.md`, `docs/open-holes.md` item 7 | item 660: four pages updated: one-page result, next steps, open holes item 7, channel index; one line for `CLAUDE.md` is proposed, not applied |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

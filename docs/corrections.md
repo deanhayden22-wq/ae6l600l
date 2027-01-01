@@ -15571,3 +15571,13 @@ Trace: `disassembly/analysis/undefined_levers_slow_trace.txt`. Script: `scripts/
 * **Idle:** `0x0D617F`, `0x0D6181`, `0x0D6182`, `0x0D62F0`, `0x0D6308`, all 0. The idle control works without them.
 * **Dangerous below 0:** `0x0D2D10` and `0x0D2D30` take 45° of timing out within 5 s; `0x0D668C` and `0x0D67C4` open the plate. Leave them at 0.
 * **Not in it:** learning over minutes and knock.
+
+---
+
+## 660. The front pages now carry the results of items 620 to 659 — **ANSWERS plan row 465; 2027-01-01; DOCUMENTS ONLY**
+
+Trace: `disassembly/analysis/front_pages_trace.txt`.
+
+* **Updated:** `docs/findings-for-the-tune.md`, `docs/next-steps-with-the-car.md`, `docs/open-holes.md` (item 7), `docs/channel-index.md`.
+* **Hole 7, the 947 undefined tables:** no lever for power is left in it; what is missing is names.
+* **Left to Dean:** one line for `CLAUDE.md` about the 18 self-test tables (item 644).

@@ -299,6 +299,9 @@ monitor, 8 already-identified knock tables, 3 CL-fuelling siblings, 1 artefact.
 in [`undefined-tables.md`](undefined-tables.md): 635 table and region pairs, 307 flat, 328 with content. Tool: `scripts/trace/table_probe.py`.
 Not listed: tables read only by the trouble code tests (`0x070000` up).
 
+**Update 2027-01-01 (items 636, 637, 644 to 659):** every undefined table (823 tried) and single number (2517) was changed in the whole running program, steady, cold, hot, in a press, a pull, a lift, a start and with a
+sensor lost. Those that act are known and described; none is a missing lever for power. What is left of this hole is names, not levers.
+
 ### Rules for this programme
 
 * **Do not name a table from its subsystem hint.** The hint comes from RAM
