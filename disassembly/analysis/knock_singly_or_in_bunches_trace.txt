@@ -1,0 +1,53 @@
+====================================================================================================================
+KNOCK INCIDENTS: SINGLY OR IN BUNCHES?
+====================================================================================================================
+Date           : 2026-12-31 (Batch 58 row 411, corrections item 597)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the raw logs, scripts/trace/knock_singly_or_in_bunches.py (statistics, no checks).
+Builds on      : items 541, 582, 592, 596
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 411): the verdicts assume single incidents; how wrong are they if knock comes in bunches?
+
+SHORT ANSWER: singly. The chances worked out in items 582 and 592 can stand.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The seconds in the zone of each log are joined end to end. The incidents on this time line are compared with 4000 sets of as many incidents thrown in by dice, over everything and within each day.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    35 incidents in 146 minutes, 18 days with time in the zone; most on one day: 12-9 20.19e 9 in 27 min, 7-18 20.18a 5 in 7 min, 7-19 20.19 5 in 16 min, 5-17 20.12 4 in 31 min, 5-22 20.13 3 in 12 min, 8-14 weekend 20.19c 3 in 3 min
+    measure | logs | dice over all: mean, chance of so much or more | dice within each day: mean, chance
+       spread in windows of 2 min    0.87 |  1.00  81.8 % |  1.07  94.3 %
+       spread in windows of 5 min    1.03 |  1.00  45.3 % |  1.15  72.0 %
+       spread in windows of 10 min   1.03 |  1.00  42.6 % |  1.22  75.7 %
+       gaps under 20 s               3.00 |  2.65  51.2 % |  3.12  63.8 %
+       gaps under 60 s               8.00 |  7.25  44.0 % |  8.37  66.8 %
+    score_log.py with nothing changed, 30 new minutes, when the rate itself wanders so that 10 minutes spread 1.03 times as wide as dice:
+       spread 1.00: wrong FEWER 7.1 %, wrong MORE 7.4 %
+       spread 1.03: wrong FEWER 7.6 %, wrong MORE 7.3 %
+       spread 2.00: wrong FEWER 14.8 %, wrong MORE 13.2 %
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. SPREAD = variance over mean of the counts; 1 for dice, more for bunches.
+2. THE BUNCHES OF ITEM 541 were two stretches of one trip, picked because they stood out. Over all logs they are what chance gives.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 35 incidents. Bunches up to about 1.6 times dice would not have been noticed for certain.
+- Steps within 3 s count as one incident by definition.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

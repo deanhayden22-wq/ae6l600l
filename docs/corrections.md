@@ -14696,3 +14696,14 @@ Trace: `disassembly/analysis/where_the_detector_is_sensitive_trace.txt`. Script 
 * **What it means (inferred):** the detector goes off by itself about once in 3,000 to 15,000 firings in calm light-load driving, where real knock is unlikely. The steps on the highway are about that many. They can all be of this kind. That does not prove that they are: real knock at load could be there with less noise around it.
 * **The cam still counts (item 589).** Whether by knock or by valve noise cannot be told from these logs.
 * **So** log group G before taking more timing out.
+
+---
+
+## 597. Highway knock incidents come singly, as if by dice; the verdicts of `score_log.py` hold — **ANSWERS plan row 411; CONFIRMS the assumption of items 582 and 592; 2026-12-31; SINGLE READER; LOGS**
+
+Trace: `disassembly/analysis/knock_singly_or_in_bunches_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/knock_singly_or_in_bunches.py`.
+
+* **35 incidents in 146 minutes on 18 days:** the spread of counts in windows of 2, 5 and 10 minutes is 0.87, 1.03 and 1.03 times that of dice. Gaps under 20 s: 3, dice give 2.7. Under 60 s: 8, dice 7.3.
+* **No day stands out** more than chance allows, with five tunes and 40 to 100 °F in the set.
+* **`score_log.py`** is wrong about 7 times in 100 each way after 30 minutes with nothing changed, as promised. If knock did come in bunches twice as wide as dice, it would be 13 to 15.
+* **It fits a detector that goes off by itself (item 596),** but knock from a steady cause would look the same (inferred).
