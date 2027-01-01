@@ -15365,3 +15365,16 @@ Trace: `disassembly/analysis/sensor_cells_trace.txt`. Emulation: `scripts/trace/
 * **Correction:** `[6388]` is the fuel sender voltage, not litres (`[6374]` is).
 
 No new lever and no log needed. The other half of the row (fault tests, purge, memory chip, permanent codes) is row 608.
+
+---
+
+## 807. 126 cells of the torque answers, the network messages and cruise control have a meaning now — **ANSWERS plan row 607; REPLACES names of item 444; CORRECTS items 291 and 339; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/torque_cruise_cells_trace.txt`. Emulation: `scripts/trace/emu_torque_cruise_cells.py` (73 checks, all PASS).
+
+* **Fixed on this car:** the 19 gearbox cells (`[5E60]`, `[5E92]`..`[5EA3]`, `[5EAE]`, `[5EB0]`), the SI-DRIVE cells and several sent bits never move. Logging them tells nothing.
+* **Torque answers:** `[5DB4]` = a brake-unit request for more idle air or no overrun cut cannot be met now.
+* **Cruise:** over 144 km/h a held resume button waits and then sets 144 km/h. Of the kept reason bytes only `[20DA]` ever holds a reason.
+* **Corrections:** `0x0C21B9` is 2, not 10, so `[5F02]` is always 1 (item 291; no effect). `[5DD9]` is 1 under the overrun resume speed plus a band, not above it, and `[5D60]` is multiplied, not divided, by the gearbox share (item 339).
+
+No lever. Byte `0xFFFF5F48` in any log tells whether the car has a distance-keeping cruise unit.

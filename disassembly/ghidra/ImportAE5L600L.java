@@ -7307,9 +7307,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00015624L, "cut_cylinders_count_send",
             "[DECODED] counts the cut channels of [7D80] into [5DDD] and [5DDE]. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
-        count += labelComment(0x00015672L, "msg_overrun_5DD9",
-            "[DECODED] [5DD9]: engine speed above the fuel-cut resume range (sent in 0x411). (item 339) "
-            + "Trace: dash_messages_trace.txt (corrections item 339).");
+        count += labelComment(0x00015672L, "msg_rpm_near_resume_5DD9",
+            "[DECODED] [5DD9] := 1 when rpm is under the overrun resume speed plus a band (sent in 0x411). "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0x000156CEL, "msg_5DDC_zero",
             "[DECODED] [5DDC] := 0. (item 339) Trace: dash_messages_trace.txt (corrections item 339).");
         count += labelComment(0x000156EEL, "value_5D70_zero_32ms",
@@ -7376,9 +7376,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00015EEEL, "frame_600_byte_5D26_zero",
             "[DECODED] byte [5D26] := 0. (item 440) Trace: names_for_traced_functions_trace.txt (corrections "
             + "item 440).");
-        count += labelComment(0x00015F00L, "msg_torque_share",
-            "[DECODED] [5D60] := torque divided by (100 - [5E64]) %. (item 339) Trace: "
-            + "dash_messages_trace.txt (corrections item 339).");
+        count += labelComment(0x00015F00L, "msg_torque_less_gearbox_cut",
+            "[DECODED] [5D60] := [5D5C] x (100 - [5E64]) %. The divide is by 100. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0x00015FD8L, "scan_flag_count_a",
             "[DECODED] Counts rising edges of [AF3B] in kept [20BC]. (item 339) Trace: "
             + "dash_messages_trace.txt (corrections item 339).");
@@ -7578,12 +7578,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00017A46L, "rx620_blower_select",
             "[DECODED] 0x0C1499 == 0: [5EF9] = [5EFA] (blower on), [5EF6] = min([5EF7], 7) (level); else the "
             + "pair [5EFB] / [5EF8]. Trace: switch_status_block_trace.txt (corrections item 216).");
-        count += labelComment(0x00017A72L, "const_0A_to_5EDA",
-            "[DECODED] [5EDA] = ROM byte 0x0C21B9 (10). (item 291) Trace: unit_messages_trace.txt "
-            + "(corrections item 291).");
-        count += labelComment(0x00017A7CL, "option_5F02_set",
-            "[DECODED] [5F02] = 1 when [5EDA] is 2 or 7; always 0 here ([5EDA] = 10). (item 291) Trace: "
-            + "unit_messages_trace.txt (corrections item 291).");
+        count += labelComment(0x00017A72L, "const_2_to_5EDA",
+            "[DECODED] [5EDA] = ROM byte 0x0C21B9 = 2 in all builds (not 10). (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0x00017A7CL, "option_5F02_always_1",
+            "[DECODED] [5F02] = 1 when [5EDA] is 2 or 7; always 1 here ([5EDA] = 2). Nothing else reads it. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0x00017AB8L, "can515_520_read",
             "[DECODED] Reads frames 0x515 and 0x520 into [5F2C]..[5F54]; [5F4A] = 1 lost for 63 passes, "
             + "[5F4C] = 1 counter still for 63; both only with [5F00] = 1. (item 292) Trace: "
@@ -21430,16 +21430,17 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF20BCL, "engine_runs_count",
             "[TRACED] u8 pair, counts drives in which the engine ran for 1 s; sent on the car network. (item "
             + "423) Trace: kept_cells_named_trace.txt (corrections item 423).");
-        count += labelComment(0xFFFF20BEL, "scan_flag_count_b_out_20BE",
-            "[TRACED] u16: worked out in the writer. Written by 0x016022, 0x016240; read by 0x01497C. Trace "
-            + "start_pieces_trace.txt: \"CONTRACT   Lost memory: kept counts [20BC] and [20BE] := 0 with good "
-            + "check bytes.\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF20BEL, "msg_warm_up_count",
+            "[TRACED] u8 pair: Kept: warm-ups counted, +1 when [AF3C] turns 1 without a network fault; 0 "
+            + "after lost memory. Sent in 0x412. Written by 0x016022, 0x016240. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF20C0L, "network_equipment_known",
             "[TRACED] u8 pair, 0xA5 = equipment on the car network has been learned; [20C2] what it is. (item "
             + "423) Trace: kept_cells_named_trace.txt (corrections item 423).");
-        count += labelComment(0xFFFF20C2L, "can514_equipment_forget_out_20C2",
-            "[TRACED] u16: worked out in the writer. Written by 0x016F60, 0x016FAA; read by 0x026100, "
-            + "0x026104. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF20C2L, "body_equipment_learned",
+            "[TRACED] u8 pair: Kept: 0xA5 = both equipment bits of 0x514 byte 4 seen 30 times, 0x5A = not "
+            + "both, 0 = not learned yet. Written by 0x016F60, 0x016FAA. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF20C4L, "hold_ctl_target_B_rec",
             "[TRACED] Guarded float record: working target B = clamp(., 0, 230.0), written by 0x01AF24 "
             + "(01B604). Trace: fns_01AF24_01991A_trace.txt (corrections item 125).");
@@ -21450,18 +21451,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF20D4L, "cruise_off_reason_newest",
             "[TRACED] u8 pair, first of the kept cruise-off reasons [20D4]..[20E8]. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
-        count += labelComment(0xFFFF20D6L, "cruise_off_reason_record_out_20D6",
-            "[TRACED] u16: worked out in the writer. Written by 0x01BD34, 0x01C036; read by 0x05E4AE. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF20D8L, "cruise_off_reason_record_out_20D8",
-            "[TRACED] u16: worked out in the writer. Written by 0x01BD34, 0x01C036; read by 0x05E4B4. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF20D6L, "cruise_reason_kept_b_zero",
+            "[TRACED] u8 pair: Kept reason byte that only ever gets 0. Written by 0x01BD34, 0x01C036. (item "
+            + "807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF20D8L, "cruise_reason_kept_c_zero",
+            "[TRACED] u8 pair: Kept reason byte that only ever gets 0. Written by 0x01BD34, 0x01C036. (item "
+            + "807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF20DAL, "cruise_main_refused_reasons",
             "[TRACED] kept u8: 0x80 brake contacts, 0x04 stuck button, 0x40 neutral switch code. (item 287) "
             + "(item 287) Trace: cruise_off_reasons_trace.txt (corrections item 287).");
-        count += labelComment(0xFFFF20DCL, "cruise_off_reason_record_out_20DC",
-            "[TRACED] u16: worked out in the writer. Written by 0x01BD34, 0x01C036; read by 0x05E632. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF20DCL, "cruise_reason_kept_e_zero",
+            "[TRACED] u8 pair: Kept reason byte that only ever gets 0. Only [20DA] holds reasons. Written by "
+            + "0x01BD34, 0x01C036. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF20DEL, "cruise_reason_faults_work_20DE",
             "[TRACED] u16: worked out in the writer. Written by 0x01BD34, 0x01C036, 0x01C13E; used only "
             + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
@@ -26200,19 +26201,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5D22L, "can_tx_0x600_pack_clear_5D22",
             "[TRACED] u8: only 0 was stored in the runs. Written by 0x014A18; used only there. (item 444) "
             + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5D23L, "can_pack_const_42_out_5D23",
-            "[TRACED] u8: worked out in the writer. Written by 0x015A06; read by 0x014A18. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5D23L, "msg600_constant_42",
+            "[TRACED] u8: Always 42, for both gearboxes. Sent in 0x600. Written by 0x015A06. (item 807) "
+            + "Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5D24L, "can_600_indicator_hold",
             "[TRACED] u8 passes the frame 0x600 indicator bit stays on. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
         count += labelComment(0xFFFF5D25L, "msg_coolant",
             "[TRACED] u8: coolant + 40; 255 = sensor fault. (item 339) Trace: dash_messages_trace.txt "
             + "(corrections item 339).");
-        count += labelComment(0xFFFF5D26L, "frame_600_byte_5D26_zero_out_5D26",
-            "[TRACED] u8: worked out in the writer. Written by 0x015EEE; read by 0x014A18. Trace "
-            + "names_for_traced_functions_trace.txt: \"CONTRACT   byte [5D26] := 0.\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5D26L, "msg600_byte7_zero",
+            "[TRACED] u8: Always 0. Last byte of 0x600. Written by 0x015EEE. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5D27L, "buffer8_of_record_0636C0",
             "[TRACED] 8 bytes [5D27..5D2E] filled by 0x014540 (or 0x0BF66E) and copied to mailbox slot 4 by "
             + "0x005FD8; byte 1 = [5D28] = [5D8C]/1.6, bytes 5-6 = [6624]. Trace: rpm_679C_trace.txt "
@@ -26353,10 +26353,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5D5CL, "own_torque_by_iam_b",
             "[TRACED] f32 engine torque estimate, second of [5D58] / [5D5C]. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        count += labelComment(0xFFFF5D60L, "msg_torque_share_out_5D60",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x015F00; read by 0x01497C. Trace "
-            + "dash_messages_trace.txt: \"CONTRACT   [5D60] := torque divided by (100 - [5E64]) %.\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5D60L, "own_torque_less_gearbox_cut",
+            "[TRACED] f32: Own torque [5D5C] x (100 - [5E64]) %. [5E64] is 0 on a manual car, so equal to "
+            + "[5D5C]. Sent in 0x412. Written by 0x015F00. (item 807) Trace: torque_cruise_cells_trace.txt "
+            + "(corrections item 807).");
         count += labelComment(0xFFFF5D64L, "msg_plate_percent_work_5D64",
             "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x01539C; used only there. (item 444) "
             + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
@@ -26374,14 +26374,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5D74L, "msg_cold_start_5D79_count_5D74",
             "[TRACED] u16: steps up by 1. Written by 0x014F8E; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5D76L, "msg_gear_out_5D76",
-            "[TRACED] u8: worked out in the writer. Written by 0x0155D4; read by 0x01469A. Trace "
-            + "dash_messages_trace.txt: \"CONTRACT   [5D76] := gear estimate, manual box only.\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5D77L, "msg_8584_percent_out_5D77",
-            "[TRACED] u8: worked out in the writer. Written by 0x016078; read by 0x01497C. Trace "
-            + "dash_messages_trace.txt: \"CONTRACT   [5D77] := [8584] as a byte.\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5D76L, "msg_gear_manual",
+            "[TRACED] u8: Gear [6810], sent in 0x411; 0 on an automatic. Written by 0x0155D4. (item 807) "
+            + "Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5D77L, "msg_8584_percent_byte",
+            "[TRACED] u8: [8584] in percent, 255 = 100 %. Sent in 0x412. Written by 0x016078. (item 807) "
+            + "Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5D78L, "msg_cold_start_5D79_flag_5D78",
             "[UNVERIFIED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x014F8E; used only there. (item 444) "
             + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
@@ -26391,56 +26389,55 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5D7AL, "msg_very_cold",
             "[TRACED] u8 coolant under -40 C on an automatic; always 0 on this car. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF5D7BL, "msg_throttle_fault_out_5D7B",
-            "[TRACED] u8: worked out in the writer. Written by 0x0155A0; read by 0x01469A. Trace "
-            + "dash_messages_trace.txt: \"CONTRACT   [5D7B] := 1 with a throttle sensor fault.\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5D7CL, "float_ge_flag_out_5D7C",
-            "[TRACED] u8: worked out in the writer. Written by 0x0154FA; read by 0x01469A. Trace "
-            + "can_transmit_set_trace.txt: \"0  flags: b7 [5DDD]==1, b6 [5DDE]==1, b5 [5D7B]==1, b4 [5D7C]==1, "
-            + "b3 [5DE0]!=1 (inverted), b2 [5DB4]==1,\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+        count += labelComment(0xFFFF5D7BL, "msg_throttle_sensor_fault",
+            "[TRACED] u8: 1 = throttle sensor fault flag [972C] or [972D] is set. Sent in 0x411. Written by "
+            + "0x0155A0. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5D7CL, "msg_throttle_half_open",
+            "[TRACED] u8: 1 = throttle 50 % or more. Sent in 0x411. Written by 0x0154FA. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5D7DL, "can_600_bit_zero",
             "[TRACED] u8 always 0, sent in frame 0x600. (item 420) Trace: network_input_cells_trace.txt "
             + "(corrections item 420).");
         count += labelComment(0xFFFF5D7EL, "can_411_sidrive_bits",
             "[TRACED] u8 [5DB6] as two bits, with [5D7F]; always 0. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF5D7FL, "msg_two_bits_5D7E_out_5D7F",
-            "[TRACED] u8: worked out in the writer. Written by 0x015C3A; read by 0x01469A. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5D7FL, "msg411_sidrive_low_bit",
+            "[TRACED] u8: Low bit of [5DB6], so always 0. Written by 0x015C3A. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5D80L, "can_600_sidrive_bits",
             "[TRACED] u8 [5DB7] as two bits, with [5D81]; always 0. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF5D81L, "msg_two_bits_5D80_out_5D81",
-            "[TRACED] u8: worked out in the writer. Written by 0x015C6E; read by 0x014A18. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5D81L, "msg600_sidrive_low_bit",
+            "[TRACED] u8: Low bit of [5DB7], so always 0. Written by 0x015C6E. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5D82L, "msg_warm_coasting_5D82_work_5D82",
             "[TRACED] u8: worked out in the writer. Written by 0x015D30; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5D83L, "msg_warm_coasting_5D82_out_5D83",
-            "[TRACED] u8: worked out in the writer. Written by 0x015D30; read by 0x01469A. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5D84L, "can_0x600_bit1_indicator_out_5D84",
-            "[TRACED] u8: worked out in the writer. Written by 0x015AD2; read by 0x014A18. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5D85L, "msg_engine_ok_flag_out_5D85",
-            "[TRACED] u8: worked out in the writer. Written by 0x016102; read by 0x014BEE, 0x03B3DA, 0x03C82E "
-            + "and 1 more. Trace overrun_ladder_trace.txt: \"IMMEDIATE  G and [5E96] == 1 and [5D85] == 1 and "
-            + "[5D86] == 0 and W == 0\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
+        count += labelComment(0xFFFF5D83L, "msg_warmed_up_56C",
+            "[TRACED] u8: 1 = coolant has reached 56 C since the restart; not cleared when it cools. Sent in "
+            + "0x411. Written by 0x015D30. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item "
+            + "807).");
+        count += labelComment(0xFFFF5D84L, "msg_light_driving",
+            "[TRACED] u8: 1 = light load for 20 passes (under 107 km/h, under an rpm and a load line) or "
+            + "engine stopped; needs ignition on, cruise main off and [5EDE] = 1. Sent in 0x600; an economy "
+            + "lamp would fit, inferred. Written by 0x015AD2. (item 807) Trace: torque_cruise_cells_trace.txt "
+            + "(corrections item 807).");
+        count += labelComment(0xFFFF5D85L, "msg_engine_all_well",
+            "[TRACED] u8: 1 = no fault lamp, no misfire, rpm under 6680 and cruise not pulling. Sent in "
+            + "0x601. Written by 0x016102. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item "
+            + "807).");
         count += labelComment(0xFFFF5D86L, "gearbox_request_ignored",
             "[TRACED] u8 1 = the gearbox request for less torque is ignored. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF5D87L, "zero_5D87_5D88_5D89_out_5D87",
-            "[TRACED] u8: worked out in the writer. Written by 0x0161A4; read by 0x014BEE. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5D88L, "zero_5D87_5D88_5D89_out_5D88",
-            "[TRACED] u8: worked out in the writer. Written by 0x0161A4; read by 0x014BEE. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5D89L, "zero_5D87_5D88_5D89_out_5D89",
-            "[TRACED] u8: worked out in the writer. Written by 0x0161A4; read by 0x014BEE. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5D87L, "msg601_bit_a_zero",
+            "[TRACED] u8: Always 0. Meant for 0x601. Written by 0x0161A4. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5D88L, "msg601_bit_b_zero",
+            "[TRACED] u8: Always 0. Meant for 0x601. Written by 0x0161A4. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5D89L, "msg601_bit_c_zero",
+            "[TRACED] u8: Always 0. Meant for 0x601. Written by 0x0161A4. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5D8AL, "can_0x600_bit1_indicator_work_5D8A",
             "[TRACED] u8: worked out in the writer. Written by 0x015AD2; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
@@ -26479,20 +26476,18 @@ public class ImportAE5L600L extends GhidraScript {
     private class DecodedLabels23 {
         int apply() {
         int count = 0;
-        count += labelComment(0xFFFF5DA1L, "coolant_cold_5DA1_out_5DA1",
-            "[TRACED] u8: worked out in the writer. Written by 0x0164FE; read by 0x0152A4. Trace "
-            + "torque_not_able_trace.txt: \"CONTRACT   [5DA1]: coolant below -5\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5DA1L, "coolant_under_minus_5",
+            "[TRACED] u8: 1 under -5 C, 0 from 0 C. Written by 0x0164FE. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5DA2L, "cylinder_cut_not_able_flag_5DA2",
             "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x0152A4, 0x01628A; used only there. "
             + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF5DA3L, "cylinder_cut_not_able_flag_5DA3",
             "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x0152A4, 0x01628A; used only there. "
             + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DA4L, "coolant_very_cold_5DA4_out_5DA4",
-            "[TRACED] u8: worked out in the writer. Written by 0x01628A, 0x0164BA; read by 0x01511C. Trace "
-            + "torque_not_able_trace.txt: \"CONTRACT   [5DA4]: very cold\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5DA4L, "coolant_very_cold",
+            "[TRACED] u8: 1 under -40 C, 0 from -39 C. Written by 0x01628A, 0x0164BA. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5DA8L, "own_torque_after_cuts_5DA8",
             "[TRACED] f32: Engine torque [5D50] + [5D90], times the firings kept of 8 under a torque message; "
             + "0 during any other fuel cut. Written by 0x014DA8. (item 801) Trace: boost_ac_cells_trace.txt "
@@ -26504,28 +26499,26 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5DB0L, "can_0x600_bit1_indicator_table_5DB0",
             "[UNVERIFIED] 32 bit: result of table 0x0AAAD4. Written by 0x015AD2; used only there. (item 444) "
             + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DB4L, "torque_cap_not_able_out_5DB4",
-            "[TRACED] u8: worked out in the writer. Written by 0x01511C, 0x01628A; read by 0x01469A, "
-            + "0x0184FC, 0x018534. Trace can_transmit_set_trace.txt: \"0  flags: b7 [5DDD]==1, b6 [5DDE]==1, b5 "
-            + "[5D7B]==1, b4 [5D7C]==1, b3 [5DE0]!=1 (inverted), b2 [5DB4]==1,\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5DB4L, "idle_air_request_not_able",
+            "[TRACED] u8: 1 = a request of the brake unit for more idle air or for no overrun cut cannot be "
+            + "met: cranking, engine not started, start request, 377 passes after it, battery under 8 V or "
+            + "network fault. Sent in 0x411. Written by 0x01511C, 0x01628A. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5DB5L, "si_drive_selector_5DB5",
             "[TRACED] SI-DRIVE selector byte; only ever written 0 (item 120). (item 406) Trace: "
             + "two_names_trace.txt (corrections item 406).");
-        count += labelComment(0xFFFF5DB6L, "sidrive_numbers_zero_out_5DB6",
-            "[TRACED] u8: worked out in the writer. Written by 0x015C14; read by 0x015C3A, 0x05E4C6. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DB7L, "sidrive_numbers_zero_out_5DB7",
-            "[TRACED] u8: worked out in the writer. Written by 0x015C14; read by 0x015C6E. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DB8L, "clear_two_bytes_out_5DB8",
-            "[TRACED] u8: worked out in the writer. Written by 0x015BFA; read by 0x0243AC, 0x02487C, 0x03AB94 "
-            + "and 4 more. Trace fns_03AF88_03AB94_trace.txt: \"side = 0 if s8 [5DB8] == 0 else 1\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DB9L, "clear_two_bytes_out_5DB9",
-            "[TRACED] u8: worked out in the writer. Written by 0x015BFA; read by 0x0518BE. Trace "
-            + "requested_torque_trace.txt: \"CONTRACT and EVIDENCE: in the 0x015C14 section above (bytes [5DB8], "
-            + "[5DB9] = 0).\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5DB6L, "sidrive_display_a_zero",
+            "[TRACED] u8: SI-DRIVE number sent in 0x411: always 0. Written by 0x015C14. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5DB7L, "sidrive_display_b_zero",
+            "[TRACED] u8: SI-DRIVE number sent in 0x600: always 0. Written by 0x015C14. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5DB8L, "sidrive_mode_a_zero",
+            "[TRACED] u8: SI-DRIVE mode used by the pedal and boost tables: always 0. Written by 0x015BFA. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5DB9L, "sidrive_mode_b_zero",
+            "[TRACED] u8: Second copy of the SI-DRIVE mode: always 0. Written by 0x015BFA. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5DBAL, "msg_5DBA_zero_cell",
             "[TRACED] u8 always 0; SSM id 0x120. (item 420) Trace: network_input_cells_trace.txt (corrections "
             + "item 420).");
@@ -26546,9 +26539,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5DC4L, "shift_hint_rpm_table_5DC4",
             "[UNVERIFIED] 32 bit: result of table 0x0AAA4C. Written by 0x015820; read by 0x015924. (item 444) "
             + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DC8L, "shift_hint_rpm_out_5DC8",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x015820; read by 0x015924. (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5DC8L, "shift_hint_off_rpm",
+            "[UNVERIFIED] f32: Engine speed where the shift hint would go off again: [5DC4] less a drop by gear. "
+            + "The hint is switched off. Written by 0x015820. (item 807) Trace: torque_cruise_cells_trace.txt "
+            + "(corrections item 807).");
         count += labelComment(0xFFFF5DCCL, "shift_hint_rpm_work_5DCC",
             "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x015820; used only there. (item 444) "
             + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
@@ -26556,21 +26550,21 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 0 here always. (item 339) Trace: dash_messages_trace.txt (corrections item 339).");
         count += labelComment(0xFFFF5DD1L, "shift_hint_state_byte",
             "[TRACED] u8: 0 here always. (item 339) Trace: dash_messages_trace.txt (corrections item 339).");
-        count += labelComment(0xFFFF5DD2L, "can_pack_atm_pressure_out_5DD2",
-            "[TRACED] u8: worked out in the writer. Written by 0x0161B0; read by 0x014BEE. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5DD2L, "msg_outside_pressure",
+            "[TRACED] u8: ([6898] - 100) / 3, mmHg. Sent in 0x601. Written by 0x0161B0. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5DD3L, "at_byte_immediate_work_5DD3",
             "[TRACED] u8: worked out in the writer. Written by 0x0161CA; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DD4L, "can_pack_manifold_pressure_out_5DD4",
-            "[TRACED] u8: worked out in the writer. Written by 0x0161D2; read by 0x014BEE. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5DD4L, "msg_manifold_pressure",
+            "[TRACED] u8: ([620C] - 100) / 3, mmHg. Sent in 0x601. Written by 0x0161D2. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5DD5L, "msg601_request_pedal",
             "[TRACED] Byte of message 0x601: [85D0] / 0.392. (item 319) Trace: "
             + "last_leftovers_047000_trace.txt (corrections item 319).");
-        count += labelComment(0xFFFF5DD6L, "msg_5DD6_zero_out_5DD6",
-            "[TRACED] u8: worked out in the writer. Written by 0x0159E8; read by 0x01469A. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5DD6L, "msg411_bit6_zero",
+            "[TRACED] u8: Always 0. Sent in 0x411. Written by 0x0159E8. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5DD7L, "cold_or_manual_5DD7",
             "[TRACED] u8: 1 = coolant under 10 C. Always 1 on a manual car. The logger's 0x069 bit 5 shows it "
             + "inverted. Written by 0x014E8A. (item 801) Trace: boost_ac_cells_trace.txt (corrections item "
@@ -26578,29 +26572,24 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5DD8L, "gearbox_requests_allowed_5DD8",
             "[TRACED] u8: 1 = gearbox torque requests are allowed. Always 0 on a manual car. Written by "
             + "0x014EB6. (item 801) Trace: boost_ac_cells_trace.txt (corrections item 801).");
-        count += labelComment(0xFFFF5DD9L, "msg_overrun_5DD9_out_5DD9",
-            "[TRACED] u8: worked out in the writer. Written by 0x015672; read by 0x01469A. Trace "
-            + "dash_messages_trace.txt: \"CONTRACT   [5DD9]: engine speed above the fuel-cut resume range (sent "
-            + "in 0x411).\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5DD9L, "msg_rpm_near_overrun_resume",
+            "[TRACED] u8: 1 = engine speed is under the overrun resume speed plus a band. Sent in 0x411. "
+            + "Written by 0x015672. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5DDAL, "engine_has_run_copy_5DDA",
             "[TRACED] u8: copy of [AF3B] (follows it in 60% of the runs). Written by 0x015FD8, 0x016352; used "
             + "only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF5DDBL, "scan_flag_count_b_work_5DDB",
             "[TRACED] u8: worked out in the writer. Written by 0x016022, 0x016352; used only there. (item "
             + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DDCL, "msg_5DDC_zero_out_5DDC",
-            "[TRACED] u8: worked out in the writer. Written by 0x0156CE; read by 0x01469A, 0x05DC14. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DDDL, "cut_cylinders_count_send_out_5DDD",
-            "[TRACED] u8: worked out in the writer. Written by 0x015624; read by 0x01469A. Trace "
-            + "can_transmit_set_trace.txt: \"0  flags: b7 [5DDD]==1, b6 [5DDE]==1, b5 [5D7B]==1, b4 [5D7C]==1, "
-            + "b3 [5DE0]!=1 (inverted), b2 [5DB4]==1,\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
-        count += labelComment(0xFFFF5DDEL, "cut_cylinders_count_send_out_5DDE",
-            "[TRACED] u8: worked out in the writer. Written by 0x015624; read by 0x01469A. Trace "
-            + "can_transmit_set_trace.txt: \"0  flags: b7 [5DDD]==1, b6 [5DDE]==1, b5 [5D7B]==1, b4 [5D7C]==1, "
-            + "b3 [5DE0]!=1 (inverted), b2 [5DB4]==1,\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+        count += labelComment(0xFFFF5DDCL, "msg411_bit7_zero",
+            "[TRACED] u8: Always 0. Sent in 0x411. Written by 0x0156CE. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5DDDL, "msg_all_injectors_cut",
+            "[TRACED] u8: 1 = four injectors cut. Sent in 0x411. Written by 0x015624. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5DDEL, "msg_some_injectors_cut",
+            "[TRACED] u8: 1 = two or three injectors cut. One alone is not reported. Sent in 0x411. Written "
+            + "by 0x015624. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5DDFL, "torque_cap_not_able",
             "[TRACED] byte: 1 = a torque request may not close the throttle now; sent to the other units. "
             + "(item 270) Trace: torque_not_able_trace.txt (corrections item 270).");
@@ -26613,9 +26602,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5DE2L, "frame_600_byte_zero_work_5DE2",
             "[TRACED] u8: worked out in the writer. Written by 0x015C28; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DE3L, "msg_5DE3_zero_out_5DE3",
-            "[TRACED] u8: worked out in the writer. Written by 0x015EDC; read by 0x014A18. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5DE3L, "msg600_bit7_zero",
+            "[TRACED] u8: Always 0. Sent in 0x600. Written by 0x015EDC. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5DE4L, "vehicle_speed_kmh_copy_5DE4",
             "[UNVERIFIED] 32 bit: copy of [65FC] (follows it in 100% of the runs). Written by 0x015EAC; used only "
             + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
@@ -26628,10 +26617,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5DEEL, "can_tx_0x601_pack_work_5DEE",
             "[TRACED] u8: worked out in the writer. Written by 0x014BEE, 0x016352; used only there. (item "
             + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DEFL, "sidrive_reset_flag_out_5DEF",
-            "[TRACED] u8: worked out in the writer. Written by 0x015D58; read by 0x0BCD46. Trace "
-            + "dash_messages_trace.txt: \"CONTRACT   [5DEF] := 1 after 20 of those passes; never here.\" (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5DEFL, "sidrive_reset_request",
+            "[TRACED] u8: Would be 1 after a long press with [5ED9] = 3; [5ED9] is always 0, so 0. Written by "
+            + "0x015D58. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5DF0L, "processor_test_gearbox_ignored_1",
             "[TRACED] u8: Processor test 1 of the routine for the gearbox request flag [5D86]: always 1. Not "
             + "a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB400. (item "
@@ -26708,9 +26696,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5E22L, "post_65C2_hold_work_5E22",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x0163A6; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E23L, "post_65C2_hold_out_5E23",
-            "[TRACED] u8: worked out in the writer. Written by 0x0163A6; read by 0x01511C. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5E23L, "after_start_request_hold",
+            "[TRACED] u8: 1 for up to 377 passes after the start request [65C2] drops. Written by 0x0163A6. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5E24L, "crank_request_not_running_copy_5E24",
             "[TRACED] u8: copy of [65C2] (follows it in 60% of the runs). Written by 0x01628A, 0x0163A6; used "
             + "only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
@@ -26777,9 +26765,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5E4AL, "can_bus_fault_watch_work_5E4A",
             "[UNVERIFIED] u16: worked out in the writer. Written by 0x016580, 0x016776; used only there. (item "
             + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E4CL, "can_bus_fault_watch_out_5E4C",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x016580; read by 0x016708. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5E4CL, "network_hardware_off",
+            "[TRACED] u8: Status bit 0 of the network hardware (bus off, inferred). 1 = no frames are sent. "
+            + "Written by 0x016580. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5E4DL, "can_restarted_after_keyoff",
             "[TRACED] 1 = network set up again once after key-off. (item 388) Trace: lost_network_trace.txt "
             + "(corrections item 388).");
@@ -26806,9 +26794,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5E5CL, "gearbox_messages_read_clear_5E5C",
             "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by "
             + "0x0535CA, 0x05363A. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E60L, "gearbox_messages_read_out_5E60",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by "
-            + "0x0BCBBA. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5E60L, "gearbox_torque_limit",
+            "[TRACED] f32: Automatic: byte 0 of 0x421 x 2. Manual: fixed 510, which limits nothing. Written "
+            + "by 0x0167F0, 0x016BE4, 0x016C1E. (item 807) Trace: torque_cruise_cells_trace.txt (corrections "
+            + "item 807).");
         count += labelComment(0xFFFF5E64L, "gearbox_torque_cut_pct",
             "[TRACED] f32 percent, automatic gearbox message; a manual car never sends it. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -26902,74 +26891,61 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016C94; used only there. "
             + "Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5E91] := lever code to bit.\" (item "
             + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E92L, "gearbox_gear_unpack_out_5E92",
-            "[TRACED] u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016CFE; read by "
-            + "0x0124F0, 0x019460, 0x01991A and 3 more. Trace fns_01AF24_01991A_trace.txt: \"elif byte 0xC21AF "
-            + "== 1 and byte [65C5] != 1 and byte [5E93] > byte [5E92]:   toward 1.0   (dead: the byte is 0)\" "
-            + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E93L, "gearbox_gear_unpack_out_5E93",
-            "[TRACED] u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016CFE; read by "
-            + "0x018672, 0x018CB6, 0x019460 and 5 more. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT "
-            + "[5E92], [5E93] := two gear numbers.\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+        count += labelComment(0xFFFF5E92L, "gearbox_gear_high",
+            "[TRACED] u8: High half of [5E9E]: 0..7, 8 reads as 0. 0 on a manual car. Written by 0x016BE4, "
+            + "0x016C1E, 0x016CFE. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5E93L, "gearbox_gear_low",
+            "[TRACED] u8: Low half of [5E9E]: 0..7, 8 reads as 0. 0 on a manual car. Written by 0x016BE4, "
+            + "0x016C1E, 0x016CFE. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5E94L, "gearbox_torque_request",
             "[TRACED] u8 0, 2 or 4: automatic gearbox asks for less torque; 0 on a manual car. (item 420) "
             + "Trace: network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF5E95L, "gearbox_unpack_5E95_out_5E95",
-            "[TRACED] u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016E60; read by "
-            + "0x03B668, 0x0800BC. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   Default bytes: "
-            + "[5E94] = 0, [5E95] = 8, the rest 0.\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
-        count += labelComment(0xFFFF5E96L, "gearbox_messages_start_out_5E96",
-            "[TRACED] u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016ED2; read by "
-            + "0x01F4E0, 0x03B3DA, 0x03C82E and 3 more. Trace overrun_ladder_trace.txt: \"IMMEDIATE  G and "
-            + "[5E96] == 1 and [5D85] == 1 and [5D86] == 0 and W == 0\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E97L, "gearbox_messages_unpack_out_5E97",
-            "[TRACED] u8: worked out in the writer. Written by 0x016BAE, 0x016EF8; read by 0x01BC4C, "
-            + "0x01C2A0. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5E97] := two bits as 0..3.\" "
-            + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E98L, "gearbox_overrun_bit_out_5E98",
-            "[TRACED] u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016D42; read by "
-            + "0x014EB6, 0x03B3DA. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5E98] := message "
-            + "bit AND pedal released AND not a manual gearbox.\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E99L, "gearbox_unpack_5E95_out_5E99",
-            "[TRACED] u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016E60; read by "
-            + "0x05F860, 0x05F954. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E9AL, "gearbox_unpack_5E95_out_5E9A",
-            "[TRACED] u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016E60; read by "
-            + "0x05F860, 0x05F954. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5E95L, "gearbox_range",
+            "[TRACED] u8: Low half of [5EA0], at most 8. 8 on a manual car. Written by 0x016BE4, 0x016C1E, "
+            + "0x016E60. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5E96L, "gearbox_byte_5E96_zero",
+            "[TRACED] u8: Always 0. Written by 0x016BE4, 0x016C1E, 0x016ED2. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5E97L, "gearbox_cruise_state",
+            "[TRACED] u8: Bits 2 and 3 of [5EA2]; 2 stops cruise control. 0 on a manual car. Written by "
+            + "0x016BAE, 0x016EF8. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5E98L, "gearbox_coasting_bit",
+            "[TRACED] u8: 1 = bit 7 of [5E9D] with the pedal released, automatic only. Written by 0x016BE4, "
+            + "0x016C1E, 0x016D42. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5E99L, "gearbox_range_is_5",
+            "[TRACED] u8: 1 = [5E95] is 5. Written by 0x016BE4, 0x016C1E, 0x016E60. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5E9AL, "gearbox_range_is_7",
+            "[TRACED] u8: 1 = [5E95] is 7. Written by 0x016BE4, 0x016C1E, 0x016E60. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5E9BL, "gearbox_unpack_5E9B_work_5E9B",
             "[TRACED] u8: worked out in the writer. Written by 0x016EDC; used only there. Trace "
             + "start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5E9B] := upper nibble 4 or 9.\" (item 444) "
             + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E9CL, "gearbox_messages_read_out_5E9C",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x0167F0; read by 0x0983E4. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E9DL, "gearbox_messages_read_out_5E9D",
-            "[TRACED] u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by "
-            + "0x016C94, 0x016D42. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E9EL, "gearbox_messages_read_out_5E9E",
-            "[TRACED] u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by "
-            + "0x016CFE. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5E9FL, "gearbox_messages_read_out_5E9F",
-            "[TRACED] u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by "
-            + "0x016DBC, 0x016DCA, 0x016E86. (item 444) Trace: cells_sensor_messages_trace.txt (corrections "
-            + "item 444).");
-        count += labelComment(0xFFFF5EA0L, "gearbox_messages_read_out_5EA0",
-            "[TRACED] u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by "
-            + "0x016E60. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EA1L, "gearbox_messages_read_out_5EA1",
-            "[TRACED] u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by "
-            + "0x016ED2, 0x016EDC. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EA2L, "gearbox_messages_read_out_5EA2",
-            "[TRACED] u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by "
-            + "0x016BAE, 0x016E94, 0x016EF8. (item 444) Trace: cells_sensor_messages_trace.txt (corrections "
-            + "item 444).");
-        count += labelComment(0xFFFF5EA3L, "gearbox_messages_read_out_5EA3",
-            "[TRACED] u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by "
-            + "0x016EAE. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5E9CL, "gearbox_frame_seen",
+            "[TRACED] u8: 1 = a gearbox frame has come. Stays 0 on a manual car. Written by 0x0167F0. (item "
+            + "807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5E9DL, "gearbox_420_byte0",
+            "[TRACED] u8: Byte 0 of frame 0x420, automatic only. Written by 0x0167F0, 0x016BE4, 0x016C1E. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5E9EL, "gearbox_420_byte1",
+            "[TRACED] u8: Byte 1 of frame 0x420: gear in two halves, automatic only. Written by 0x0167F0, "
+            + "0x016BE4, 0x016C1E. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5E9FL, "gearbox_420_byte2",
+            "[TRACED] u8: Byte 2 of frame 0x420, automatic only. Written by 0x0167F0, 0x016BE4, 0x016C1E. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5EA0L, "gearbox_422_byte2",
+            "[TRACED] u8: Byte 2 of frame 0x422; fixed 8 on a manual car. Written by 0x0167F0, 0x016BE4, "
+            + "0x016C1E. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5EA1L, "gearbox_421_byte5",
+            "[TRACED] u8: Byte 5 of frame 0x421, automatic only. Written by 0x0167F0, 0x016BE4, 0x016C1E. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5EA2L, "gearbox_422_byte0",
+            "[TRACED] u8: Byte 0 of frame 0x422, automatic only. Written by 0x0167F0, 0x016BE4, 0x016C1E. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5EA3L, "gearbox_422_byte1",
+            "[TRACED] u8: Byte 1 of frame 0x422, automatic only. Written by 0x0167F0, 0x016BE4, 0x016C1E. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5EA4L, "gearbox_overrun_bit_work_5EA4",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x016D42; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
@@ -26998,12 +26974,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5EACL, "gearbox_unpack_5EA3_work_5EAC",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x016EAE; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EAEL, "gearbox_messages_read_out_5EAE",
-            "[TRACED] u16: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C04; read by "
-            + "0x06D3A8, 0x08011A. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EB0L, "gearbox_messages_read_out_5EB0",
-            "[TRACED] u16: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C04; read by "
-            + "0x06D3A8. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5EAEL, "gearbox_unit_lost",
+            "[TRACED] u8 pair: 1 = a gearbox frame missing for 63 passes, or network fault. Leads to U0101; a "
+            + "manual car never counts. Written by 0x0167F0, 0x016BE4, 0x016C04. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5EB0L, "gearbox_counter_stuck",
+            "[TRACED] u8 pair: 1 = the counter in 0x421 stood still for 250 passes, or network fault. Leads "
+            + "to U0402. Written by 0x0167F0, 0x016BE4, 0x016C04. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5EB2L, "gearbox_messages_read_work_5EB2",
             "[TRACED] u8: worked out in the writer. Written by 0x0167F0, 0x016C04, 0x016C84; used only there. "
             + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
@@ -27076,26 +27054,24 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: byte 0 (from 0) of message 0x620, put there by the receive routine 0x005EA4 (table "
             + "0x063690); used by 0x016FAA. (item 448) Trace: cells_without_store_trace.txt (corrections item "
             + "448).");
-        count += labelComment(0xFFFF5ED9L, "can514_620_fixed_values_out_5ED9",
-            "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by "
-            + "0x0159E8, 0x015AD2, 0x015C04 and 1 more. (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
-        count += labelComment(0xFFFF5EDAL, "const_0A_to_5EDA_out_5EDA",
-            "[TRACED] u8: worked out in the writer. Written by 0x017A72; read by 0x01774A, 0x017A7C. Trace "
-            + "unit_messages_trace.txt: \"CONTRACT   a fixed option value: [5EDA] = ROM byte 0x0C21B9 (10).\" "
-            + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5ED9L, "sidrive_switch_zero",
+            "[TRACED] u8: Always 0: no SI-DRIVE switch is read. Written by 0x016FAA, 0x017758, 0x017798. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5EDAL, "option_number_2",
+            "[TRACED] u8: Always 2, from 0x0C21B9. Written by 0x017A72. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5EDBL, "rx_514_byte7_bit5",
             "[TRACED] u8 bit 5 of frame 0x514 byte 7, before its debounce. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF5EDCL, "rx514_byte0_unpack_out_5EDC",
-            "[TRACED] u8: worked out in the writer. Written by 0x017848; read by 0x016FAA. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5EDCL, "rx514_cruise_unit_bit",
+            "[TRACED] u8: 0x514 byte 0 bit 7: cruise unit fitted, raw. Written by 0x017848. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5EDDL, "rx514_byte0_unpack_work_5EDD",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x017848; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EDEL, "rx514_byte0_unpack_out_5EDE",
-            "[TRACED] u8: worked out in the writer. Written by 0x017848; read by 0x015AD2, 0x015C04, "
-            + "0x05DC50. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5EDEL, "rx514_light_driving_enable",
+            "[TRACED] u8: 0x514 byte 0 bit 1: must be 1 for the light-driving bit [5D84]. Written by "
+            + "0x017848. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5EDFL, "rx514_byte1_unpack_work_5EDF",
             "[TRACED] u8: worked out in the writer. Written by 0x01786C; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
@@ -27105,12 +27081,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5EE1L, "rx514_byte1_unpack_work_5EE1",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x01786C; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EE2L, "rx514_byte1_unpack_out_5EE2",
-            "[TRACED] u8: worked out in the writer. Written by 0x01786C; read by 0x01BC4C, 0x01C2A0. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EE3L, "rx514_byte1_unpack_out_5EE3",
-            "[TRACED] u8: worked out in the writer. Written by 0x01786C; read by 0x01BC4C, 0x01C2A0. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5EE2L, "rx514_cruise_stop_a",
+            "[TRACED] u8: 0x514 byte 1 bit 1: 1 for 125 passes is a cruise fault. Written by 0x01786C. (item "
+            + "807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5EE3L, "rx514_cruise_stop_b",
+            "[TRACED] u8: 0x514 byte 1 bit 0: 1 for 125 passes is a cruise fault. Written by 0x01786C. (item "
+            + "807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5EE4L, "rx514_b6_wiper",
             "[TRACED] Bit 6 of byte 3 of received frame 0x514. Trace: switch_status_block_trace.txt "
             + "(corrections item 216).");
@@ -27150,18 +27126,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5EF0L, "rx514_byte6_unpack_work_5EF0",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x01790C; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EF1L, "rx514_byte6_unpack_out_5EF1",
-            "[TRACED] u8: worked out in the writer. Written by 0x01790C; read by 0x016FAA. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EF2L, "rx514_byte6_unpack_out_5EF2",
-            "[TRACED] u8: worked out in the writer. Written by 0x01790C; read by 0x016FAA. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EF3L, "rx620_byte0_unpack_out_5EF3",
-            "[TRACED] u8: worked out in the writer. Written by 0x01799C; read by 0x016FAA. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EF4L, "can514_620_read_out_5EF4",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x016FAA; read by 0x0983E4. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5EF1L, "rx514_start_bit",
+            "[TRACED] u8: 0x514 byte 6 bit 5: start request, raw. Written by 0x01790C. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5EF2L, "rx514_gear_set_bit",
+            "[TRACED] u8: 0x514 byte 6 bit 4: gear table choice, raw. Written by 0x01790C. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5EF3L, "rx620_start_bit",
+            "[TRACED] u8: 0x620 byte 0 bit 0: start request, raw. Written by 0x01799C. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5EF4L, "body_frame_seen",
+            "[TRACED] u8: 1 = a frame 0x514 or 0x620 has come. Written by 0x016FAA. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5EF5L, "can514_620_init_timer_5EF5",
             "[TRACED] u8: steps down by 1. Written by 0x017704, 0x017758; read by 0x016FAA. Trace "
             + "unit_messages_trace.txt: \"CONTRACT   countdown for the start-up condition: [5EF5] counts down by "
@@ -27172,21 +27148,23 @@ public class ImportAE5L600L extends GhidraScript {
             + "switch_status_block_trace.txt: \"CONTRACT   blower: 0x0C1499 == 0 -> [5EF9] := [5EFA] and [5EF6] "
             + ":= min([5EF7], 7); else the [5EFB] / [5EF8] pair [C2].\" (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EF7L, "can514_620_fixed_values_out_5EF7",
-            "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by "
-            + "0x017A46. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EF8L, "can514_620_fixed_values_out_5EF8",
-            "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by "
-            + "0x017A46. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5EF7L, "blower_level_0_7",
+            "[TRACED] u8: Blower level 0..7, bits 1 to 3 of 0x620 byte 0. This one is used. Written by "
+            + "0x016FAA, 0x017758, 0x017798. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item "
+            + "807).");
+        count += labelComment(0xFFFF5EF8L, "blower_level_from_514",
+            "[TRACED] u8: Blower level 0, 1 or 3 from 0x514 byte 4; not used here (0x0C1499 = 0). Written by "
+            + "0x016FAA, 0x017758, 0x017798. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item "
+            + "807).");
         count += labelComment(0xFFFF5EF9L, "rx620_blower_on",
             "[TRACED] 1 = blower level not 0, received frame 0x620. Trace: switch_status_block_trace.txt "
             + "(corrections item 216).");
-        count += labelComment(0xFFFF5EFAL, "can514_620_fixed_values_out_5EFA",
-            "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by "
-            + "0x017A46. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5EFBL, "can514_620_fixed_values_out_5EFB",
-            "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by "
-            + "0x017A46. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5EFAL, "blower_on_from_620",
+            "[TRACED] u8: 1 = [5EF7] is not 0. This one is used. Written by 0x016FAA, 0x017758, 0x017798. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5EFBL, "blower_on_from_514",
+            "[TRACED] u8: 1 = blower on by 0x514 byte 4; not used here. Written by 0x016FAA, 0x017758, "
+            + "0x017798. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5EFCL, "can514_620_fixed_values_work_5EFC",
             "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; used only there. "
             + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
@@ -27199,11 +27177,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5EFFL, "can514_620_fixed_values_work_5EFF",
             "[TRACED] u8: worked out in the writer. Written by 0x017758, 0x017798, 0x0179C8; used only there. "
             + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5F00L, "can514_620_fixed_values_out_5F00",
-            "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by "
-            + "0x017AB8, 0x018DC0, 0x01A0E0 and 13 more. Trace cruise_unit_messages_trace.txt: \"CONTRACT   "
-            + "[616C] = 1 while [5F00] = 1 and [5F38] is over 0.02, and for u16 0x0C21FC passes after.\" (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5F00L, "cruise_unit_fitted",
+            "[TRACED] u8: 1 = the body unit reports a distance-keeping cruise unit: [5EDC] after 10 equal "
+            + "passes; the first frame counts at once. Written by 0x016FAA, 0x017758, 0x017798. (item 807) "
+            + "Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5F01L, "can514_620_fixed_values_work_5F01",
             "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; used only there. "
             + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
@@ -27212,24 +27189,21 @@ public class ImportAE5L600L extends GhidraScript {
             + "unit_messages_trace.txt: \"CONTRACT   an option that is off: [5F02] = 1 when [5EDA] is 2 or 7; "
             + "always 0 here ([5EDA] = 10).\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections "
             + "item 444).");
-        count += labelComment(0xFFFF5F03L, "can514_620_fixed_values_out_5F03",
-            "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by "
-            + "0x01846A, 0x018DC0, 0x023EB8. Trace unit_messages_trace.txt: \"CONTRACT   five speeds times 1.0 "
-            + "or 1.039: Five speeds [5F64].. -> [5FA0]..[5FB0], x 1.039 when [5F03] = 1, else x 1.0.\" (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5F03L, "gear_set_bit",
+            "[TRACED] u8: [5EF2] after 10 equal passes. Chooses between equal gear tables, so no effect. "
+            + "Written by 0x016FAA, 0x017758, 0x017798. (item 807) Trace: torque_cruise_cells_trace.txt "
+            + "(corrections item 807).");
         count += labelComment(0xFFFF5F04L, "can514_620_fixed_values_work_5F04",
             "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; used only there. "
             + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5F05L, "can514_620_fixed_values_out_5F05",
-            "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by "
-            + "0x017722. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5F07] := [5F05] = 1 and "
-            + "[5F06] = 1 and bit 0 of [61E4].\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections "
-            + "item 444).");
-        count += labelComment(0xFFFF5F06L, "can514_620_fixed_values_out_5F06",
-            "[TRACED] u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by "
-            + "0x017722. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5F07] := [5F05] = 1 and "
-            + "[5F06] = 1 and bit 0 of [61E4].\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections "
-            + "item 444).");
+        count += labelComment(0xFFFF5F05L, "start_request_514",
+            "[TRACED] u8: 1 = start request bit [5EF1] in two frames running, soon after key-on. Written by "
+            + "0x016FAA, 0x017758, 0x017798. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item "
+            + "807).");
+        count += labelComment(0xFFFF5F06L, "start_request_620",
+            "[TRACED] u8: 1 = start request bit [5EF3] in two frames running, soon after key-on. Written by "
+            + "0x016FAA, 0x017758, 0x017798. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item "
+            + "807).");
         count += labelComment(0xFFFF5F07L, "starter_request_can",
             "[TRACED] Starter request from two message bits and [61E4]. (item 392) Trace: "
             + "start_up_pieces_below_020000_trace.txt (corrections item 392).");
@@ -27331,43 +27305,43 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5F3CL, "can515_520_read_work_5F3C",
             "[TRACED] u8: the store was not reached in the runs. Written by 0x017AB8; used only there. (item "
             + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5F3DL, "rx515_byte5_unpack_out_5F3D",
-            "[TRACED] u8: worked out in the writer. Written by 0x017E84; read by 0x017D32, 0x017DF4. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5F3DL, "rx515_speed_request_bit",
+            "[TRACED] u8: 0x515 byte 5 bit 0: the same request, other frame. Written by 0x017E84. (item 807) "
+            + "Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5F3EL, "rx515_byte5_unpack_work_5F3E",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x017E84; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF5F3FL, "rx515_byte5_unpack_work_5F3F",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x017E84; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5F40L, "rx515_byte5_unpack_out_5F40",
-            "[TRACED] u8: worked out in the writer. Written by 0x017E84; read by 0x017D32, 0x017DF4, 0x01A7A4 "
-            + "and 3 more. Trace hold_controller_permit_trace.txt: \"[5F00] == 0 or [5F40] == 0;\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5F41L, "can515_520_fixed_values_out_5F41",
-            "[TRACED] u8: worked out in the writer. Written by 0x017D3C, 0x017DBE, 0x017EBE; read by "
-            + "0x017D32, 0x017DF4. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5F40L, "rx515_cruise_stop_bit",
+            "[TRACED] u8: 0x515 byte 5 bit 3: the same stop, other frame. Written by 0x017E84. (item 807) "
+            + "Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5F41L, "rx520_speed_request_bit",
+            "[TRACED] u8: 0x520 byte 4 bit 0: the cruise unit asks for a speed. Written by 0x017D3C, "
+            + "0x017DBE, 0x017EBE. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5F42L, "can515_520_fixed_values_work_5F42",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x017D3C, 0x017DBE, 0x017EBE; used only there. "
             + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF5F43L, "can515_520_fixed_values_work_5F43",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x017D3C, 0x017DBE, 0x017EBE; used only there. "
             + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5F44L, "can515_520_fixed_values_out_5F44",
-            "[TRACED] u8: worked out in the writer. Written by 0x017D3C, 0x017DBE, 0x017EBE; read by "
-            + "0x017D32, 0x017DF4. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5F45L, "rx520_byte0_bit0_out_5F45",
-            "[TRACED] u8: worked out in the writer. Written by 0x017EB0; read by 0x01BC4C, 0x01C2A0. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5F44L, "rx520_cruise_stop_bit",
+            "[TRACED] u8: 0x520 byte 4 bit 3: the cruise unit wants cruise off. Written by 0x017D3C, "
+            + "0x017DBE, 0x017EBE. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5F45L, "rx520_unit_fault_bit",
+            "[TRACED] u8: 0x520 byte 0 bit 0: the cruise unit reports a fault. Written by 0x017EB0. (item "
+            + "807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5F46L, "cruise_unit_request",
             "[TRACED] u8: 1 = frames 0x515 and 0x520 agree on a request. (item 292) Trace: "
             + "cruise_unit_messages_trace.txt (corrections item 292).");
         count += labelComment(0xFFFF5F47L, "cruise_unit_mismatch",
             "[TRACED] u8: 1 = the two frames disagreed for 63 passes. (item 292) Trace: "
             + "cruise_unit_messages_trace.txt (corrections item 292).");
-        count += labelComment(0xFFFF5F48L, "can515_520_read_out_5F48",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x017AB8; read by 0x0983E4. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5F48L, "cruise_unit_frame_seen",
+            "[TRACED] u8: 1 = a frame 0x515 or 0x520 has come. Logging it shows whether the car has such a "
+            + "unit. Written by 0x017AB8. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item "
+            + "807).");
         count += labelComment(0xFFFF5F4AL, "cruise_unit_lost",
             "[TRACED] guarded u8: 1 = no 0x515 or 0x520 for 0.5 s. (item 292) Trace: "
             + "cruise_unit_messages_trace.txt (corrections item 292).");
@@ -27397,9 +27371,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5F58L, "rx_501_lost",
             "[TRACED] guarded u8 1 = frame 0x501 lost. (item 420) Trace: network_input_cells_trace.txt "
             + "(corrections item 420).");
-        count += labelComment(0xFFFF5F5AL, "rx_501_512_513_decode_out_5F5A",
-            "[TRACED] u16: worked out in the writer. Written by 0x017F1C, 0x018302, 0x01832E; read by "
-            + "0x02303E, 0x06D2DE. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5F5AL, "brake_unit_counter_stuck",
+            "[TRACED] u8 pair: 1 = the counter in 0x501 stood still for 250 passes. Leads to U0416. Written "
+            + "by 0x017F1C, 0x018302, 0x01832E. (item 807) Trace: torque_cruise_cells_trace.txt (corrections "
+            + "item 807).");
         count += labelComment(0xFFFF5F5CL, "rx_501_torque_request",
             "[TRACED] f32 number from frame 0x501, 1.6 per bit, used by the idle air floor. Meaning inferred "
             + "from its use. (item 420) Trace: network_input_cells_trace.txt (corrections item 420).");
@@ -27497,14 +27472,12 @@ public class ImportAE5L600L extends GhidraScript {
     private class DecodedLabels24 {
         int apply() {
         int count = 0;
-        count += labelComment(0xFFFF5F92L, "rx_501_request_bits_out_5F92",
-            "[TRACED] u8: worked out in the writer. Written by 0x0183BA; read by 0x018534. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5F93L, "rx_501_request_bits_out_5F93",
-            "[TRACED] u8: worked out in the writer. Written by 0x0183BA; read by 0x0184FC. Trace "
-            + "throttle_plate_trace.txt: \"byte [5FB6] = 1  if  s8 [5DB4] != 1  and  u8 [5F93] == 1  and  [5F5C] "
-            + "> 0.0  and  u8 [64F5] == 1;   else 0\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+        count += labelComment(0xFFFF5F92L, "rx501_overrun_cut_hold_bit",
+            "[TRACED] u8: 0x501 byte 4 bit 2: with [5F9A], asks for no overrun fuel cut. Written by 0x0183BA. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5F93L, "rx501_more_idle_air_bit",
+            "[TRACED] u8: 0x501 byte 4 bit 1: asks for more idle air. Written by 0x0183BA. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5F94L, "rx_torque_down_bit",
             "[TRACED] u8: bit 0 of byte 4 of frame 0x501. (item 221) Trace: torque_request_cap_trace.txt "
             + "(corrections item 221).");
@@ -27523,24 +27496,24 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5F99L, "rx_512_cruise_block_3",
             "[TRACED] u8 frame 0x512 byte 1 bit 1; 1 blocks cruise control. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF5F9AL, "rx512_byte1_unpack_out_5F9A",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x018348, 0x0183DC; read by 0x018534. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5F9AL, "rx512_overrun_cut_hold_bit",
+            "[UNVERIFIED] u8: 0x512 byte 1 bit 0: with [5F92], asks for no overrun fuel cut. Written by 0x018348, "
+            + "0x0183DC. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5F9BL, "rx512_byte2_unpack_work_5F9B",
             "[TRACED] u8: worked out in the writer. Written by 0x01841C; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5F9CL, "rx512_byte2_unpack_out_5F9C",
-            "[TRACED] u8: worked out in the writer. Written by 0x01841C; read by 0x017F1C. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5F9CL, "rx512_byte4_bit6",
+            "[TRACED] u8: 0x512 byte 4 bit 6. Its use by the sender is not known. Written by 0x01841C. (item "
+            + "807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5F9DL, "rx_512_byte2_bit4",
             "[TRACED] u8 frame 0x512 byte 2 bit 4; used for the gear set choice [5FB8]. (item 420) Trace: "
             + "network_input_cells_trace.txt (corrections item 420).");
-        count += labelComment(0xFFFF5F9EL, "rx512_byte2_unpack_out_5F9E",
-            "[TRACED] u8: worked out in the writer. Written by 0x01841C; read by 0x0182EC, 0x01856A. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5F9FL, "rx_501_512_513_decode_out_5F9F",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x017F1C; read by 0x0983E4. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5F9EL, "rx512_byte4_bit5",
+            "[TRACED] u8: 0x512 byte 4 bit 5. Its use by the sender is not known. Written by 0x01841C. (item "
+            + "807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5F9FL, "brake_unit_frame_seen",
+            "[TRACED] u8: 1 = a frame 0x501, 0x512 or 0x513 has come. Written by 0x017F1C. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5FA0L, "rx_501_512_513_decode_clear_copy_5FA0",
             "[TRACED] 32 bit: copy of [5F64] (follows it in 80% of the runs). Written by 0x01846A; read by "
             + "0x018DC0, 0x023008. Trace fns_01AF24_01991A_trace.txt: \"N1  What S is physically, and its unit.  "
@@ -27605,18 +27578,18 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] Bit 1 of u16 [447C]; a cancel input of the hold controller (item 153). SSM 0x121 bit 3. "
             + "Name of the switch from the scan-tool answer bit (public FreeSSM table), not from ROM text. "
             + "Trace: switch_status_block_trace.txt (corrections item 216).");
-        count += labelComment(0xFFFF5FC5L, "cruise_switch_bits_447C_out_5FC5",
-            "[TRACED] u8: worked out in the writer. Written by 0x0186C4; read by 0x01895A, 0x05E3E8, 0x06CDDC "
-            + "and 2 more. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5FC6L, "cruise_switch_bits_447C_out_5FC6",
-            "[TRACED] u8: worked out in the writer. Written by 0x0186C4; read by 0x01895A. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5FC5L, "brake_contact_b_raw",
+            "[TRACED] u8: Second brake contact, raw: bit 0 of [4482]. Cancels cruise. Written by 0x0186C4. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5FC6L, "clutch_cancel_raw",
+            "[TRACED] u8: Clutch input for cruise, raw: bit 3 of [447C] low, only while [65B1] = 1. Written "
+            + "by 0x0186C4. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5FC7L, "cruise_main_on",
             "[TRACED] u8 1 = cruise main switch on. (item 420) Trace: network_input_cells_trace.txt "
             + "(corrections item 420).");
-        count += labelComment(0xFFFF5FC8L, "cruise_main_debounce_out_5FC8",
-            "[TRACED] u8: worked out in the writer. Written by 0x0187B0; read by 0x05E3E8. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5FC8L, "cruise_main_ever_pressed",
+            "[TRACED] u8: 1 = the cruise main switch has been pressed for 6 passes since the restart. Written "
+            + "by 0x0187B0. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5FC9L, "cruise_main_debounced",
             "[TRACED] [5FC1] held 6 passes; its rising edge toggles [5FCA] (0x0188A8). Trace: "
             + "gear_byte_cruise_switches_trace.txt (corrections item 153).");
@@ -27635,48 +27608,40 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5FCEL, "cruise_cancel_5FCE",
             "[TRACED] Cancel byte: byte [4482] bit 0 held 2 passes. Trace: "
             + "gear_byte_cruise_switches_trace.txt (corrections item 153).");
-        count += labelComment(0xFFFF5FCFL, "cruise_button_bit_copy_out_5FCF",
-            "[TRACED] u8: worked out in the writer. Written by 0x018BC6; read by 0x018BD2, 0x01A32E, 0x01A7A4 "
-            + "and 3 more. Trace start_pieces_trace.txt: \"CONTRACT   [5FCF] = 1 when [5FD6] = 1.\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5FCFL, "cancel_button",
+            "[TRACED] u8: Copy of [5FD6]. Cancels cruise, no waiting. Written by 0x018BC6. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF5FD0L, "cruise_buttons_released",
             "[TRACED] 1 once every button input has been released 3 passes with [5FD3] = 1 (0x018BD2); gates "
             + "set / resume. Trace: gear_byte_cruise_switches_trace.txt (corrections item 153).");
         count += labelComment(0xFFFF5FD1L, "cruise_cancel_5FD1",
             "[TRACED] Cancel byte: [5FC6] (u16 [447C] bit 3 clear, with [65B1] = 1) held 2 passes. Trace: "
             + "gear_byte_cruise_switches_trace.txt (corrections item 153).");
-        count += labelComment(0xFFFF5FD2L, "cruise_switch_bits_4484_out_5FD2",
-            "[TRACED] u8: worked out in the writer. Written by 0x01871E; read by 0x018660, 0x0188A8, 0x01BAB0 "
-            + "and 2 more. Trace cruise_off_reasons_trace.txt: \"0x40   main permit [5FD2] = 0\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5FD3L, "cruise_switch_bits_4484_out_5FD3",
-            "[TRACED] u8: worked out in the writer. Written by 0x01871E; read by 0x018BD2. Trace "
-            + "gear_byte_cruise_switches_trace.txt: \"[5FD0] = 1, which 0x018BD2 sets when [5FD3] = 1 and none "
-            + "of [5FD6] [5FC2] [5FD5] [5FC3] has been 1\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
-        count += labelComment(0xFFFF5FD4L, "cruise_button_debounce_out_5FD4",
-            "[TRACED] u8: worked out in the writer. Written by 0x01895A; read by 0x01A7A4, 0x01C32C, 0x01C578 "
-            + "and 1 more. Trace gear_byte_cruise_switches_trace.txt: \"[5FD7] = [5FD5] held 3 (with [5FD0]), "
-            + "[5FD4] = byte [65C0] held 6 (0x0C21D0).\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
-        count += labelComment(0xFFFF5FD5L, "cruise_switch_bits_4484_out_5FD5",
-            "[TRACED] u8: worked out in the writer. Written by 0x01871E; read by 0x01895A, 0x018BD2, 0x06E26A "
-            + "and 1 more. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5FD6L, "cruise_switch_bits_4484_out_5FD6",
-            "[TRACED] u8: worked out in the writer. Written by 0x01871E; read by 0x018BC6, 0x018BD2, 0x05DDF4 "
-            + "and 2 more. Trace start_pieces_trace.txt: \"CONTRACT   [5FCF] = 1 when [5FD6] = 1.\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5FD7L, "cruise_button_debounce_out_5FD7",
-            "[TRACED] u8: worked out in the writer. Written by 0x01895A; read by 0x018BD2, 0x018C5E, 0x01A32E "
-            + "and 1 more. Trace gear_byte_cruise_switches_trace.txt: \"[5FD7] = [5FD5] held 3 (with [5FD0]), "
-            + "[5FD4] = byte [65C0] held 6 (0x0C21D0).\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
-        count += labelComment(0xFFFF5FD8L, "cruise_distance_button_steps_out_5FD8",
-            "[TRACED] u8: worked out in the writer. Written by 0x018C5E; read by 0x01469A. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5FD9L, "cruise_distance_button_steps_out_5FD9",
-            "[TRACED] u8: worked out in the writer. Written by 0x018C5E; read by 0x01469A. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF5FD2L, "stalk_in_range",
+            "[TRACED] u8: 1 = [5FD3] held for more than 3 passes; the main switch needs it. Written by "
+            + "0x01871E. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5FD3L, "stalk_in_range_raw",
+            "[TRACED] u8: Bit 4 of [4484]: the button line reads a valid value (inferred). Written by "
+            + "0x01871E. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5FD4L, "neutral_held",
+            "[TRACED] u8: 1 = neutral [65C0] for 6 passes. Cancels cruise. Written by 0x01895A. (item 807) "
+            + "Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5FD5L, "distance_button_raw",
+            "[TRACED] u8: Bit 2 of [4484]: steps the distance setting. Written by 0x01871E. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5FD6L, "cancel_button_raw",
+            "[TRACED] u8: Bit 0 of [4484]: cancel button. Written by 0x01871E. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5FD7L, "distance_button_held",
+            "[TRACED] u8: 1 = distance button for 3 passes. Written by 0x01895A. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5FD8L, "distance_setting_bit_a",
+            "[TRACED] u8: With [5FD9]: distance setting. Each press steps 0,0 - 1,0 - 0,1 - 0,0; 0,0 with the "
+            + "main switch off. Sent in 0x411. Written by 0x018C5E. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF5FD9L, "distance_setting_bit_b",
+            "[TRACED] u8: See [5FD8]. Written by 0x018C5E. (item 807) Trace: torque_cruise_cells_trace.txt "
+            + "(corrections item 807).");
         count += labelComment(0xFFFF5FDAL, "cruise_main_debounce_count_5FDA",
             "[UNVERIFIED] u16: steps up by 1. Written by 0x0187B0; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
@@ -27765,9 +27730,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] 32 bit: result of clamp(). Written by 0x018DC0; read by 0x01912E, 0x019F8E. Trace "
             + "fns_01AF24_01991A_trace.txt: \"emulated: test_review -- [6064] = 0 gives [60BC] = 0.\" (item 444) "
             + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6068L, "cruise_speed_and_error_out_6068",
-            "[TRACED] u8: worked out in the writer. Written by 0x018DC0; read by 0x01BC4C, 0x01C2A0. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6068L, "brake_unit_speed_wrong",
+            "[TRACED] u8: 1 = the speed of the brake unit is 10 km/h or more away from its own wheel speeds, "
+            + "or not usable, 30 looks running. Cruise fault. Written by 0x018DC0. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF606AL, "cruise_speed_and_error_count_606A",
             "[TRACED] u16: steps up by 1. Written by 0x018DC0, 0x018FFE; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
@@ -27863,11 +27829,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] 32 bit: result of table 0x0AAB7C. Written by 0x01991A; read by 0x019FF0. Trace "
             + "fns_01AF24_01991A_trace.txt: \"L7C  = [60E0] = rec 0x0AAB7C([6060])\" (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF60E4L, "hold_ctl_gain_6078_integrator_6080_out_60E4",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x01991A; read by 0x019FF0. Trace "
-            + "fns_01AF24_01991A_trace.txt: \"kf   = [60E4] = f32 [0xC26AC + 4 * (k - 1)],  k = byte [5FC0] "
-            + "limited to 1 .. 6      (all six are 1.0)\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+        count += labelComment(0xFFFF60E4L, "cruise_gear_factor",
+            "[UNVERIFIED] f32: Factor by gear: 1.0 in every gear. Written by 0x01991A. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF60E8L, "hold_ctl_gain_6078_integrator_6080_table_60E8",
             "[UNVERIFIED] 32 bit: result of table 0x0AAB90. Written by 0x01991A; read by 0x019FF0. Trace "
             + "fns_01AF24_01991A_trace.txt: \"L90  = [60E8] = rec 0x0AAB90(S)\" (item 444) Trace: "
@@ -27923,18 +27887,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6118L, "hold_ctl_output_countdown",
             "[TRACED] Word countdown of 0x0193F0, reloaded from word 0xC21E8 (= 1). Trace: "
             + "fns_01AF24_01991A_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF611AL, "hold_ctl_flags_and_16pass_scheduler_out_611A",
-            "[TRACED] u16: worked out in the writer. Written by 0x01912E; read by 0x019460. Trace "
-            + "fns_01AF24_01991A_trace.txt: \"[611A] = min([611A] + 1, 0xFFFF) if 0.05 (0xC226C) > D else 0\" "
-            + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF611CL, "hold_ctl_flags_and_16pass_scheduler_out_611C",
-            "[TRACED] u16: worked out in the writer. Written by 0x01912E; read by 0x01991A. Trace "
-            + "fns_01AF24_01991A_trace.txt: \"[611C] = min([611C] + 1, 0xFFFF) if 0.05 (0xC22B4) > D else 0\" "
-            + "(item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF611EL, "hold_ctl_flags_and_16pass_scheduler_out_611E",
-            "[TRACED] u16: worked out in the writer. Written by 0x01912E; read by 0x01991A. Trace "
-            + "fns_01AF24_01991A_trace.txt: \"else: [611E] = 0 ; byte [6128] = 0\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF611AL, "target_steady_passes_a",
+            "[TRACED] u16: Passes the cruise target speed has moved less than 0.05 km/h. Written by 0x01912E. "
+            + "(item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF611CL, "target_steady_passes_b",
+            "[TRACED] u16: Same count as [611A]. Written by 0x01912E. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF611EL, "cruise_sum_full_passes",
+            "[TRACED] u16: Passes the cruise sum has stood at its limit; 0 in all runs here. Written by "
+            + "0x01912E. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF6120L, "at_0193F0_count_6120",
             "[TRACED] u16: steps up by 1. Written by 0x0190B0, 0x01912A, 0x0193F0; read by 0x019D7A. Trace "
             + "fns_01AF24_01991A_trace.txt: \"MECHANISM  [6120] = 0 if byte [64F5] == 0 and byte [612B] == 1, "
@@ -27984,29 +27945,24 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF613CL, "cruise_set_speed_step",
             "[TRACED] f32 6.8 km/h; [6140] and [6144] 1.6 km/h. (item 421) Trace: sensor_area_cells_trace.txt "
             + "(corrections item 421).");
-        count += labelComment(0xFFFF6140L, "cruise_speed_steps_load_out_6140",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x01A946; read by 0x01A0E0, 0x01AF24. "
-            + "Trace sensor_area_cells_trace.txt: \"CONTRACT   [613C] = 6.8, [6140] = [6144] = 1.6 km/h: set "
-            + "speed steps.\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6144L, "cruise_speed_steps_load_out_6144",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x01A946; read by 0x01A0E0, 0x01AF24. "
-            + "Trace sensor_area_cells_trace.txt: \"CONTRACT   [613C] = 6.8, [6140] = [6144] = 1.6 km/h: set "
-            + "speed steps.\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6148L, "hold_ctl_override_flag_6154_out_6148",
-            "[TRACED] u16: worked out in the writer. Written by 0x01A1B8; read by 0x01A220. Trace "
-            + "fns_01AF24_01991A_trace.txt: \"(shipped: 0), else 0.  [6148] counts the passes of this task with "
-            + "byte [6154] == 1.\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6140L, "cruise_step_up_kmh",
+            "[UNVERIFIED] f32: 1.6 km/h: one tap up. Written by 0x01A946. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF6144L, "cruise_step_down_kmh",
+            "[TRACED] f32: 1.6 km/h: one tap down. Written by 0x01A946. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF6148L, "driver_override_passes",
+            "[TRACED] u16: Passes the driver asks for more torque than cruise control does. Written by "
+            + "0x01A1B8. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF614AL, "hold_ctl_deviation_counter",
             "[TRACED] Word counter of 0x01A2B0: 64-tick passes with S >= 15.0 from T, [620C] >= 400.0, byte "
             + "[6155] == 1. Trace: fns_01AF24_01991A_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF614CL, "cruise_button_time_out_614C",
-            "[TRACED] u16: worked out in the writer. Written by 0x01B6EC; read by 0x01AB1A, 0x01ACCE, "
-            + "0x01AD7E. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF614EL, "cruise_button_time_out_614E",
-            "[TRACED] u16: worked out in the writer. Written by 0x01B6EC; read by 0x01AB1A, 0x01AD2C, "
-            + "0x01ADDC. Trace cruise_set_speed_trace.txt: \"CONTRACT   [614C] / [614E]: passes the set / resume "
-            + "button has been down, 0 when released.\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+        count += labelComment(0xFFFF614CL, "set_button_passes",
+            "[TRACED] u16: Passes the set button is down, while cruise is permitted. 38 = a hold. Written by "
+            + "0x01B6EC. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF614EL, "resume_button_passes",
+            "[TRACED] u16: Passes the resume button is down, while cruise is permitted. 38 = a hold. Written "
+            + "by 0x01B6EC. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF6150L, "cruise_stuck_button_passes",
             "[TRACED] u16 passes a cruise button has been held. (item 421) Trace: sensor_area_cells_trace.txt "
             + "(corrections item 421).");
@@ -28037,11 +27993,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "cruise_set_speed_trace.txt (corrections item 333).");
         count += labelComment(0xFFFF615AL, "cruise_tap_down_event",
             "[TRACED] 1 for one pass. (item 333) Trace: cruise_set_speed_trace.txt (corrections item 333).");
-        count += labelComment(0xFFFF615BL, "cruise_tap_down_out_615B",
-            "[TRACED] u8: worked out in the writer. Written by 0x01ACCE; read by 0x01A0E0, 0x01AF24. Trace "
-            + "cruise_set_speed_trace.txt: \"CONTRACT   [615A] := set button tapped (under 38 passes, 0.3 s) "
-            + "within 6.8 km/h of the set speed; further away [615B] := take the current speed.\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF615BL, "cruise_tap_far_away",
+            "[TRACED] u8: 1 for one pass: set tapped while the car is more than 6.8 km/h from the set speed. "
+            + "Written by 0x01ACCE. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF615CL, "cruise_tap_up_event",
             "[TRACED] 1 for one pass. (item 333) Trace: cruise_set_speed_trace.txt (corrections item 333).");
         count += labelComment(0xFFFF615DL, "hold_set_reject",
@@ -28052,62 +28006,56 @@ public class ImportAE5L600L extends GhidraScript {
             + "(corrections item 145).");
         count += labelComment(0xFFFF615FL, "cruise_hold_down_active",
             "[TRACED] Set button held. (item 333) Trace: cruise_set_speed_trace.txt (corrections item 333).");
-        count += labelComment(0xFFFF6160L, "cruise_hold_down_out_6160",
-            "[TRACED] u8: worked out in the writer. Written by 0x01AD7E; read by 0x01A0E0, 0x01AF24. Trace "
-            + "fns_01AF24_01991A_trace.txt: \"byte [6160] == 1, [6162] == 1     A = B = clamp(S)\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6160L, "cruise_hold_down_release",
+            "[TRACED] u8: 1 for one pass: set let go after a hold, at or under 144 km/h. The speed is taken. "
+            + "Written by 0x01AD7E. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF6161L, "cruise_hold_up_active",
             "[TRACED] Resume button held. (item 333) Trace: cruise_set_speed_trace.txt (corrections item "
             + "333).");
-        count += labelComment(0xFFFF6162L, "cruise_hold_up_out_6162",
-            "[TRACED] u8: worked out in the writer. Written by 0x01ADDC; read by 0x01A0E0, 0x01AF24. Trace "
-            + "fns_01AF24_01991A_trace.txt: \"byte [6160] == 1, [6162] == 1     A = B = clamp(S)\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6163L, "cruise_hold_up_out_6163",
-            "[TRACED] u8: worked out in the writer. Written by 0x01ADDC; read by 0x01A0E0, 0x01AF24. Trace "
-            + "fns_01AF24_01991A_trace.txt: \"byte [6163] == 1                  A = B = [6138]\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6164L, "cruise_hold_up_out_6164",
-            "[TRACED] u8: worked out in the writer. Written by 0x01ADDC; read by 0x01A0E0, 0x01AF24, "
-            + "0x01B828. Trace fns_01AF24_01991A_trace.txt: \"B(*) = S if byte [6164] == 1 else A ; chg\" (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6162L, "cruise_hold_up_release",
+            "[TRACED] u8: 1 for one pass: resume let go after a hold, between 37 and 144 km/h. The speed is "
+            + "taken. Written by 0x01ADDC. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item "
+            + "807).");
+        count += labelComment(0xFFFF6163L, "cruise_take_top_speed",
+            "[TRACED] u8: 1 for one pass: back under 144 km/h after [6164]. The set speed becomes the top "
+            + "one. Written by 0x01ADDC. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item "
+            + "807).");
+        count += labelComment(0xFFFF6164L, "cruise_over_top_speed",
+            "[TRACED] u8: 1 = resume was held past 144 km/h; waits for the car to come back under. Written by "
+            + "0x01ADDC. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF6165L, "hold_ctl_permit_byte",
             "[TRACED] Byte written by 0x01A7A4 (01A8D6): 0 when any of [616F], [6170], [616A], [616D] is set "
             + "(other conditions not decoded); 0 clears latch [6155] in 0x0BB52C. Trace: "
             + "fns_01AF24_01991A_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF6166L, "cruise_forget_set_speed_test_out_6166",
-            "[TRACED] u8: worked out in the writer. Written by 0x01A8F4; read by 0x01A0E0, 0x01AF24. Trace "
-            + "cruise_set_speed_trace.txt: \"CONTRACT   [6166] := main switch off, a torque cap or a message bit "
-            + "from another unit; then the stored set speed is wiped.\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6166L, "forget_set_speed",
+            "[TRACED] u8: 1 = wipe the stored set speed: main switch off, bad speed signal, or a torque limit "
+            + "or stop bit of the brake unit. Written by 0x01A8F4. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF6167L, "cruise_speed_jumps",
             "[TRACED] u8 latch: speed signal jumped 11 looks running. (item 292) Trace: "
             + "cruise_unit_messages_trace.txt (corrections item 292).");
         count += labelComment(0xFFFF6168L, "cruise_button_stuck_keyon",
             "[TRACED] u8 latch: a cruise button was held from key-on. (item 292) Trace: "
             + "cruise_unit_messages_trace.txt (corrections item 292).");
-        count += labelComment(0xFFFF6169L, "cruise_hold_buttons_out_6169",
-            "[TRACED] u8: worked out in the writer. Written by 0x01AB1A; read by 0x01A0E0, 0x01AF24, "
-            + "0x01B74C. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6169L, "cruise_resuming_down",
+            "[TRACED] u8: 1 = a resume is bringing the car down to the set speed; ends within 2.5 km/h. "
+            + "Written by 0x01AB1A. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF616AL, "hold_ctl_rise_flag",
             "[TRACED] Byte = ([6153] > 10), written by 0x01A50C (01A5F6); non-zero forces byte [6165] = 0 in "
             + "0x01A7A4. Trace: fns_01AF24_01991A_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF616BL, "cruise_hold_buttons_out_616B",
-            "[TRACED] u8: worked out in the writer. Written by 0x01AB1A; read by 0x01A0E0, 0x01AF24. Trace "
-            + "fns_01AF24_01991A_trace.txt: \"1 -> 0         B := A        (A := clamp(S) first when byte [616B] "
-            + "== 1)\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF616BL, "cruise_resume_ended_by_hold",
+            "[TRACED] u8: 1 = a button held for 38 passes ended the resume. Written by 0x01AB1A. (item 807) "
+            + "Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF616CL, "cruise_unit_braking",
             "[TRACED] u8: 1 = the other unit is braking, brake lamp switch does not cancel cruise. (item 292) "
             + "Trace: cruise_unit_messages_trace.txt (corrections item 292).");
-        count += labelComment(0xFFFF616DL, "hold_ctl_unit_target_low_616D_out_616D",
-            "[TRACED] u8: worked out in the writer. Written by 0x01A6B8; read by 0x01A7A4, 0x01C32C, 0x01C578 "
-            + "and 1 more. Trace cruise_unit_messages_trace.txt: \"CONTRACT   [616D] = 1 when the asked speed is "
-            + "under 0x0C2360 (0.0) for 63 passes; cannot happen with a real frame.\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF616EL, "cruise_hold_down_out_616E",
-            "[TRACED] u8: worked out in the writer. Written by 0x01AD7E; read by 0x01A0E0, 0x01AF24. Trace "
-            + "fns_01AF24_01991A_trace.txt: \"byte [616E] == 1                  B := A\" (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF616DL, "unit_speed_negative",
+            "[TRACED] u8: 1 = the cruise unit asked for less than 0 km/h for 63 passes. A frame cannot carry "
+            + "that, so 0. Written by 0x01A6B8. (item 807) Trace: torque_cruise_cells_trace.txt (corrections "
+            + "item 807).");
+        count += labelComment(0xFFFF616EL, "cruise_hold_down_release_fast",
+            "[TRACED] u8: 1 for one pass: the same over 144 km/h. Written by 0x01AD7E. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF616FL, "hold_ctl_override_time_flag",
             "[TRACED] Byte = ([6148] >= 9375 and word 0xC21F0 == 0), written by 0x01A220; non-zero forces "
             + "byte [6165] = 0. Trace: fns_01AF24_01991A_trace.txt (corrections item 125).");
@@ -28122,11 +28070,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Processor test 2 of the routine for the cruise request flag [6155]: always 0. Not a "
             + "live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB52C. (item "
             + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
-        count += labelComment(0xFFFF6173L, "cruise_request_combine_out_6173",
-            "[TRACED] u8: worked out in the writer. Written by 0x01A090, 0x0BB52C; read by 0x08641C. Trace "
-            + "requested_torque_trace.txt: \"mode 0: sequence step 24; [6155] = v; [6173] = ~v        mode 1: "
-            + "[6171] = v        other: [6172] = v\" (item 444) Trace: cells_sensor_messages_trace.txt "
-            + "(corrections item 444).");
+        count += labelComment(0xFFFF6173L, "cruise_pulling_inverted",
+            "[TRACED] u8: [6155] with every bit turned over, for the memory check. Written by 0x01A090, "
+            + "0x0BB52C. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF6174L, "hold_ctl_runner_19_calls_tail_01AF24_work_6174",
             "[UNVERIFIED] 32 bit: the store was not reached in the runs. Written by 0x01A0E0, 0x01AF24; used only "
             + "there. Trace fns_01AF24_01991A_trace.txt: \"elif [618C] >= 15: [6174] = rec 0x0AAC34(S) ; B = "
@@ -28279,11 +28225,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF61C0L, "cruise_refused_for_code",
             "[TRACED] 1 = a fault byte refuses cruise control. (item 392) Trace: "
             + "start_up_pieces_below_020000_trace.txt (corrections item 392).");
-        count += labelComment(0xFFFF61C4L, "cruise_unit_fault_61C4_out_61C4",
-            "[TRACED] u8: worked out in the writer. Written by 0x01BC4C; read by 0x018660, 0x0188A8, 0x01BD34 "
-            + "and 1 more. Trace cruise_unit_messages_trace.txt: \"CONTRACT   [61C4] = 1 for a cruise fault: "
-            + "[5F47], [6068], or 125 passes with [5F95] = 0, [5EE3], [5EE2], [5E97] = 2 or [5F45].\" (item 444) "
-            + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF61C4L, "cruise_outside_fault",
+            "[TRACED] u8: 1 = a unit or message cruise control needs is bad: [5F47] or [6068] at once; [5F95] "
+            + "= 0, [5EE2], [5EE3], [5E97] = 2 or [5F45] after 125 passes. Written by 0x01BC4C. (item 807) "
+            + "Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF61C6L, "cruise_unit_fault_61C4_count_61C6",
             "[UNVERIFIED] u16: steps up by 1. Written by 0x01BC4C; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
@@ -28296,15 +28241,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF61CDL, "cruise_off_reason_driving",
             "[TRACED] u8: 0x10 rpm or gear, 0x08 speed, 0x02 pedal 75 s, 0x01 speed away 75 s. (item 287) "
             + "(item 287) Trace: cruise_off_reasons_trace.txt (corrections item 287).");
-        count += labelComment(0xFFFF61CEL, "cruise_reason_switched_off_out_61CE",
-            "[TRACED] u8: worked out in the writer. Written by 0x01BD34, 0x01C2A0, 0x01C32C and 2 more; read "
-            + "by 0x05E498. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF61CFL, "cruise_reason_faults_out_61CF",
-            "[TRACED] u8: worked out in the writer. Written by 0x01BD34, 0x01C13E; read by 0x05E4A0. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF61D0L, "cruise_off_reason_record_out_61D0",
-            "[TRACED] u8: worked out in the writer. Written by 0x01BD34, 0x01C2A0; read by 0x05E62A. (item "
-            + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF61CEL, "cruise_reason_other_units",
+            "[TRACED] u8: Cruise off or refused because of another unit: 0x80 torque limit or stop bit, 0x20 "
+            + "speed or brake unit, 0x10 [5EE3], 8 [5EE2], 4 cruise unit fault, 2 cruise unit stop, 1 [616D]. "
+            + "Written by 0x01BD34, 0x01C2A0, 0x01C32C and 2 more. (item 807) Trace: "
+            + "torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF61CFL, "cruise_reason_fault_bits",
+            "[TRACED] u8: Main switch refused: 4 stuck button, 8 stored code or throttle cut, 0x10 bad speed "
+            + "signal, 0x20 button pressed at key-on, 0x40 neutral code, 0x80 brake contacts. Written by "
+            + "0x01BD34, 0x01C13E. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
+        count += labelComment(0xFFFF61D0L, "cruise_reason_gearbox",
+            "[TRACED] u8: 2 = the gearbox stopped cruise; never on a manual car. Written by 0x01BD34, "
+            + "0x01C2A0. (item 807) Trace: torque_cruise_cells_trace.txt (corrections item 807).");
         count += labelComment(0xFFFF61D1L, "cruise_off_reason_record_work_61D1",
             "[TRACED] u8: worked out in the writer. Written by 0x01BD34; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");

@@ -32391,22 +32391,22 @@
   {
    "address": "0x017A72",
    "kind": "function",
-   "name": "const_0A_to_5EDA",
-   "comment": "[5EDA] = ROM byte 0x0C21B9 (10). (item 291)",
-   "trace": "disassembly/analysis/unit_messages_trace.txt",
-   "item": 291,
-   "cluster": "unit_messages",
-   "decoded_name": "const_0A_to_5EDA"
+   "name": "const_2_to_5EDA",
+   "comment": "[5EDA] = ROM byte 0x0C21B9 = 2 in all builds (not 10). (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "const_2_to_5EDA"
   },
   {
    "address": "0x017A7C",
    "kind": "function",
-   "name": "option_5F02_set",
-   "comment": "[5F02] = 1 when [5EDA] is 2 or 7; always 0 here ([5EDA] = 10). (item 291)",
-   "trace": "disassembly/analysis/unit_messages_trace.txt",
-   "item": 291,
-   "cluster": "unit_messages",
-   "decoded_name": "option_5F02_set"
+   "name": "option_5F02_always_1",
+   "comment": "[5F02] = 1 when [5EDA] is 2 or 7; always 1 here ([5EDA] = 2). Nothing else reads it. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "option_5F02_always_1"
   },
   {
    "address": "0x01846A",
@@ -43621,12 +43621,12 @@
   {
    "address": "0x015672",
    "kind": "function",
-   "name": "msg_overrun_5DD9",
-   "comment": "[5DD9]: engine speed above the fuel-cut resume range (sent in 0x411). (item 339)",
-   "trace": "disassembly/analysis/dash_messages_trace.txt",
-   "item": 339,
-   "cluster": "dash_messages",
-   "decoded_name": "msg_overrun_5DD9"
+   "name": "msg_rpm_near_resume_5DD9",
+   "comment": "[5DD9] := 1 when rpm is under the overrun resume speed plus a band (sent in 0x411). (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_rpm_near_resume_5DD9"
   },
   {
    "address": "0x014E74",
@@ -43751,12 +43751,12 @@
   {
    "address": "0x015F00",
    "kind": "function",
-   "name": "msg_torque_share",
-   "comment": "[5D60] := torque divided by (100 - [5E64]) %. (item 339)",
-   "trace": "disassembly/analysis/dash_messages_trace.txt",
-   "item": 339,
-   "cluster": "dash_messages",
-   "decoded_name": "msg_torque_share"
+   "name": "msg_torque_less_gearbox_cut",
+   "comment": "[5D60] := [5D5C] x (100 - [5E64]) %. The divide is by 100. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_torque_less_gearbox_cut"
   },
   {
    "address": "0x015FD8",
@@ -77741,52 +77741,52 @@
   {
    "address": "0xFFFF20BE",
    "kind": "ram",
-   "name": "scan_flag_count_b_out_20BE",
-   "comment": "u16: worked out in the writer. Written by 0x016022, 0x016240; read by 0x01497C. Trace start_pieces_trace.txt: \"CONTRACT   Lost memory: kept counts [20BC] and [20BE] := 0 with good check bytes.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "scan_flag_count_b_out_20BE"
+   "name": "msg_warm_up_count",
+   "comment": "u8 pair: Kept: warm-ups counted, +1 when [AF3C] turns 1 without a network fault; 0 after lost memory. Sent in 0x412. Written by 0x016022, 0x016240. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_warm_up_count"
   },
   {
    "address": "0xFFFF20C2",
    "kind": "ram",
-   "name": "can514_equipment_forget_out_20C2",
-   "comment": "u16: worked out in the writer. Written by 0x016F60, 0x016FAA; read by 0x026100, 0x026104. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_equipment_forget_out_20C2"
+   "name": "body_equipment_learned",
+   "comment": "u8 pair: Kept: 0xA5 = both equipment bits of 0x514 byte 4 seen 30 times, 0x5A = not both, 0 = not learned yet. Written by 0x016F60, 0x016FAA. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "body_equipment_learned"
   },
   {
    "address": "0xFFFF20D6",
    "kind": "ram",
-   "name": "cruise_off_reason_record_out_20D6",
-   "comment": "u16: worked out in the writer. Written by 0x01BD34, 0x01C036; read by 0x05E4AE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_off_reason_record_out_20D6"
+   "name": "cruise_reason_kept_b_zero",
+   "comment": "u8 pair: Kept reason byte that only ever gets 0. Written by 0x01BD34, 0x01C036. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_reason_kept_b_zero"
   },
   {
    "address": "0xFFFF20D8",
    "kind": "ram",
-   "name": "cruise_off_reason_record_out_20D8",
-   "comment": "u16: worked out in the writer. Written by 0x01BD34, 0x01C036; read by 0x05E4B4. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_off_reason_record_out_20D8"
+   "name": "cruise_reason_kept_c_zero",
+   "comment": "u8 pair: Kept reason byte that only ever gets 0. Written by 0x01BD34, 0x01C036. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_reason_kept_c_zero"
   },
   {
    "address": "0xFFFF20DC",
    "kind": "ram",
-   "name": "cruise_off_reason_record_out_20DC",
-   "comment": "u16: worked out in the writer. Written by 0x01BD34, 0x01C036; read by 0x05E632. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_off_reason_record_out_20DC"
+   "name": "cruise_reason_kept_e_zero",
+   "comment": "u8 pair: Kept reason byte that only ever gets 0. Only [20DA] holds reasons. Written by 0x01BD34, 0x01C036. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_reason_kept_e_zero"
   },
   {
    "address": "0xFFFF20DE",
@@ -79211,22 +79211,22 @@
   {
    "address": "0xFFFF5D23",
    "kind": "ram",
-   "name": "can_pack_const_42_out_5D23",
-   "comment": "u8: worked out in the writer. Written by 0x015A06; read by 0x014A18. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_pack_const_42_out_5D23"
+   "name": "msg600_constant_42",
+   "comment": "u8: Always 42, for both gearboxes. Sent in 0x600. Written by 0x015A06. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg600_constant_42"
   },
   {
    "address": "0xFFFF5D26",
    "kind": "ram",
-   "name": "frame_600_byte_5D26_zero_out_5D26",
-   "comment": "u8: worked out in the writer. Written by 0x015EEE; read by 0x014A18. Trace names_for_traced_functions_trace.txt: \"CONTRACT   byte [5D26] := 0.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "frame_600_byte_5D26_zero_out_5D26"
+   "name": "msg600_byte7_zero",
+   "comment": "u8: Always 0. Last byte of 0x600. Written by 0x015EEE. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg600_byte7_zero"
   },
   {
    "address": "0xFFFF5D28",
@@ -79631,12 +79631,12 @@
   {
    "address": "0xFFFF5D60",
    "kind": "ram",
-   "name": "msg_torque_share_out_5D60",
-   "comment": "32 bit: worked out in the writer. Written by 0x015F00; read by 0x01497C. Trace dash_messages_trace.txt: \"CONTRACT   [5D60] := torque divided by (100 - [5E64]) %.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_torque_share_out_5D60"
+   "name": "own_torque_less_gearbox_cut",
+   "comment": "f32: Own torque [5D5C] x (100 - [5E64]) %. [5E64] is 0 on a manual car, so equal to [5D5C]. Sent in 0x412. Written by 0x015F00. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "own_torque_less_gearbox_cut"
   },
   {
    "address": "0xFFFF5D64",
@@ -79691,22 +79691,22 @@
   {
    "address": "0xFFFF5D76",
    "kind": "ram",
-   "name": "msg_gear_out_5D76",
-   "comment": "u8: worked out in the writer. Written by 0x0155D4; read by 0x01469A. Trace dash_messages_trace.txt: \"CONTRACT   [5D76] := gear estimate, manual box only.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_gear_out_5D76"
+   "name": "msg_gear_manual",
+   "comment": "u8: Gear [6810], sent in 0x411; 0 on an automatic. Written by 0x0155D4. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_gear_manual"
   },
   {
    "address": "0xFFFF5D77",
    "kind": "ram",
-   "name": "msg_8584_percent_out_5D77",
-   "comment": "u8: worked out in the writer. Written by 0x016078; read by 0x01497C. Trace dash_messages_trace.txt: \"CONTRACT   [5D77] := [8584] as a byte.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_8584_percent_out_5D77"
+   "name": "msg_8584_percent_byte",
+   "comment": "u8: [8584] in percent, 255 = 100 %. Sent in 0x412. Written by 0x016078. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_8584_percent_byte"
   },
   {
    "address": "0xFFFF5D78",
@@ -79731,42 +79731,42 @@
   {
    "address": "0xFFFF5D7B",
    "kind": "ram",
-   "name": "msg_throttle_fault_out_5D7B",
-   "comment": "u8: worked out in the writer. Written by 0x0155A0; read by 0x01469A. Trace dash_messages_trace.txt: \"CONTRACT   [5D7B] := 1 with a throttle sensor fault.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_throttle_fault_out_5D7B"
+   "name": "msg_throttle_sensor_fault",
+   "comment": "u8: 1 = throttle sensor fault flag [972C] or [972D] is set. Sent in 0x411. Written by 0x0155A0. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_throttle_sensor_fault"
   },
   {
    "address": "0xFFFF5D7C",
    "kind": "ram",
-   "name": "float_ge_flag_out_5D7C",
-   "comment": "u8: worked out in the writer. Written by 0x0154FA; read by 0x01469A. Trace can_transmit_set_trace.txt: \"0  flags: b7 [5DDD]==1, b6 [5DDE]==1, b5 [5D7B]==1, b4 [5D7C]==1, b3 [5DE0]!=1 (inverted), b2 [5DB4]==1,\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "float_ge_flag_out_5D7C"
+   "name": "msg_throttle_half_open",
+   "comment": "u8: 1 = throttle 50 % or more. Sent in 0x411. Written by 0x0154FA. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_throttle_half_open"
   },
   {
    "address": "0xFFFF5D7F",
    "kind": "ram",
-   "name": "msg_two_bits_5D7E_out_5D7F",
-   "comment": "u8: worked out in the writer. Written by 0x015C3A; read by 0x01469A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_two_bits_5D7E_out_5D7F"
+   "name": "msg411_sidrive_low_bit",
+   "comment": "u8: Low bit of [5DB6], so always 0. Written by 0x015C3A. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg411_sidrive_low_bit"
   },
   {
    "address": "0xFFFF5D81",
    "kind": "ram",
-   "name": "msg_two_bits_5D80_out_5D81",
-   "comment": "u8: worked out in the writer. Written by 0x015C6E; read by 0x014A18. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_two_bits_5D80_out_5D81"
+   "name": "msg600_sidrive_low_bit",
+   "comment": "u8: Low bit of [5DB7], so always 0. Written by 0x015C6E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg600_sidrive_low_bit"
   },
   {
    "address": "0xFFFF5D82",
@@ -79781,62 +79781,62 @@
   {
    "address": "0xFFFF5D83",
    "kind": "ram",
-   "name": "msg_warm_coasting_5D82_out_5D83",
-   "comment": "u8: worked out in the writer. Written by 0x015D30; read by 0x01469A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_warm_coasting_5D82_out_5D83"
+   "name": "msg_warmed_up_56C",
+   "comment": "u8: 1 = coolant has reached 56 C since the restart; not cleared when it cools. Sent in 0x411. Written by 0x015D30. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_warmed_up_56C"
   },
   {
    "address": "0xFFFF5D84",
    "kind": "ram",
-   "name": "can_0x600_bit1_indicator_out_5D84",
-   "comment": "u8: worked out in the writer. Written by 0x015AD2; read by 0x014A18. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_0x600_bit1_indicator_out_5D84"
+   "name": "msg_light_driving",
+   "comment": "u8: 1 = light load for 20 passes (under 107 km/h, under an rpm and a load line) or engine stopped; needs ignition on, cruise main off and [5EDE] = 1. Sent in 0x600; an economy lamp would fit, inferred. Written by 0x015AD2. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_light_driving"
   },
   {
    "address": "0xFFFF5D85",
    "kind": "ram",
-   "name": "msg_engine_ok_flag_out_5D85",
-   "comment": "u8: worked out in the writer. Written by 0x016102; read by 0x014BEE, 0x03B3DA, 0x03C82E and 1 more. Trace overrun_ladder_trace.txt: \"IMMEDIATE  G and [5E96] == 1 and [5D85] == 1 and [5D86] == 0 and W == 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_engine_ok_flag_out_5D85"
+   "name": "msg_engine_all_well",
+   "comment": "u8: 1 = no fault lamp, no misfire, rpm under 6680 and cruise not pulling. Sent in 0x601. Written by 0x016102. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_engine_all_well"
   },
   {
    "address": "0xFFFF5D87",
    "kind": "ram",
-   "name": "zero_5D87_5D88_5D89_out_5D87",
-   "comment": "u8: worked out in the writer. Written by 0x0161A4; read by 0x014BEE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "zero_5D87_5D88_5D89_out_5D87"
+   "name": "msg601_bit_a_zero",
+   "comment": "u8: Always 0. Meant for 0x601. Written by 0x0161A4. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg601_bit_a_zero"
   },
   {
    "address": "0xFFFF5D88",
    "kind": "ram",
-   "name": "zero_5D87_5D88_5D89_out_5D88",
-   "comment": "u8: worked out in the writer. Written by 0x0161A4; read by 0x014BEE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "zero_5D87_5D88_5D89_out_5D88"
+   "name": "msg601_bit_b_zero",
+   "comment": "u8: Always 0. Meant for 0x601. Written by 0x0161A4. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg601_bit_b_zero"
   },
   {
    "address": "0xFFFF5D89",
    "kind": "ram",
-   "name": "zero_5D87_5D88_5D89_out_5D89",
-   "comment": "u8: worked out in the writer. Written by 0x0161A4; read by 0x014BEE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "zero_5D87_5D88_5D89_out_5D89"
+   "name": "msg601_bit_c_zero",
+   "comment": "u8: Always 0. Meant for 0x601. Written by 0x0161A4. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg601_bit_c_zero"
   },
   {
    "address": "0xFFFF5D8A",
@@ -79871,12 +79871,12 @@
   {
    "address": "0xFFFF5DA1",
    "kind": "ram",
-   "name": "coolant_cold_5DA1_out_5DA1",
-   "comment": "u8: worked out in the writer. Written by 0x0164FE; read by 0x0152A4. Trace torque_not_able_trace.txt: \"CONTRACT   [5DA1]: coolant below -5\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "coolant_cold_5DA1_out_5DA1"
+   "name": "coolant_under_minus_5",
+   "comment": "u8: 1 under -5 C, 0 from 0 C. Written by 0x0164FE. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "coolant_under_minus_5"
   },
   {
    "address": "0xFFFF5DA2",
@@ -79901,12 +79901,12 @@
   {
    "address": "0xFFFF5DA4",
    "kind": "ram",
-   "name": "coolant_very_cold_5DA4_out_5DA4",
-   "comment": "u8: worked out in the writer. Written by 0x01628A, 0x0164BA; read by 0x01511C. Trace torque_not_able_trace.txt: \"CONTRACT   [5DA4]: very cold\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "coolant_very_cold_5DA4_out_5DA4"
+   "name": "coolant_very_cold",
+   "comment": "u8: 1 under -40 C, 0 from -39 C. Written by 0x01628A, 0x0164BA. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "coolant_very_cold"
   },
   {
    "address": "0xFFFF5DA8",
@@ -79941,52 +79941,52 @@
   {
    "address": "0xFFFF5DB4",
    "kind": "ram",
-   "name": "torque_cap_not_able_out_5DB4",
-   "comment": "u8: worked out in the writer. Written by 0x01511C, 0x01628A; read by 0x01469A, 0x0184FC, 0x018534. Trace can_transmit_set_trace.txt: \"0  flags: b7 [5DDD]==1, b6 [5DDE]==1, b5 [5D7B]==1, b4 [5D7C]==1, b3 [5DE0]!=1 (inverted), b2 [5DB4]==1,\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "torque_cap_not_able_out_5DB4"
+   "name": "idle_air_request_not_able",
+   "comment": "u8: 1 = a request of the brake unit for more idle air or for no overrun cut cannot be met: cranking, engine not started, start request, 377 passes after it, battery under 8 V or network fault. Sent in 0x411. Written by 0x01511C, 0x01628A. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "idle_air_request_not_able"
   },
   {
    "address": "0xFFFF5DB6",
    "kind": "ram",
-   "name": "sidrive_numbers_zero_out_5DB6",
-   "comment": "u8: worked out in the writer. Written by 0x015C14; read by 0x015C3A, 0x05E4C6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sidrive_numbers_zero_out_5DB6"
+   "name": "sidrive_display_a_zero",
+   "comment": "u8: SI-DRIVE number sent in 0x411: always 0. Written by 0x015C14. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "sidrive_display_a_zero"
   },
   {
    "address": "0xFFFF5DB7",
    "kind": "ram",
-   "name": "sidrive_numbers_zero_out_5DB7",
-   "comment": "u8: worked out in the writer. Written by 0x015C14; read by 0x015C6E. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sidrive_numbers_zero_out_5DB7"
+   "name": "sidrive_display_b_zero",
+   "comment": "u8: SI-DRIVE number sent in 0x600: always 0. Written by 0x015C14. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "sidrive_display_b_zero"
   },
   {
    "address": "0xFFFF5DB8",
    "kind": "ram",
-   "name": "clear_two_bytes_out_5DB8",
-   "comment": "u8: worked out in the writer. Written by 0x015BFA; read by 0x0243AC, 0x02487C, 0x03AB94 and 4 more. Trace fns_03AF88_03AB94_trace.txt: \"side = 0 if s8 [5DB8] == 0 else 1\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "clear_two_bytes_out_5DB8"
+   "name": "sidrive_mode_a_zero",
+   "comment": "u8: SI-DRIVE mode used by the pedal and boost tables: always 0. Written by 0x015BFA. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "sidrive_mode_a_zero"
   },
   {
    "address": "0xFFFF5DB9",
    "kind": "ram",
-   "name": "clear_two_bytes_out_5DB9",
-   "comment": "u8: worked out in the writer. Written by 0x015BFA; read by 0x0518BE. Trace requested_torque_trace.txt: \"CONTRACT and EVIDENCE: in the 0x015C14 section above (bytes [5DB8], [5DB9] = 0).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "clear_two_bytes_out_5DB9"
+   "name": "sidrive_mode_b_zero",
+   "comment": "u8: Second copy of the SI-DRIVE mode: always 0. Written by 0x015BFA. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "sidrive_mode_b_zero"
   },
   {
    "address": "0xFFFF5DBC",
@@ -80031,12 +80031,12 @@
   {
    "address": "0xFFFF5DC8",
    "kind": "ram",
-   "name": "shift_hint_rpm_out_5DC8",
-   "comment": "32 bit: worked out in the writer. Written by 0x015820; read by 0x015924. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "shift_hint_rpm_out_5DC8"
+   "name": "shift_hint_off_rpm",
+   "comment": "f32: Engine speed where the shift hint would go off again: [5DC4] less a drop by gear. The hint is switched off. Written by 0x015820. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "shift_hint_off_rpm"
   },
   {
    "address": "0xFFFF5DCC",
@@ -80051,12 +80051,12 @@
   {
    "address": "0xFFFF5DD2",
    "kind": "ram",
-   "name": "can_pack_atm_pressure_out_5DD2",
-   "comment": "u8: worked out in the writer. Written by 0x0161B0; read by 0x014BEE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_pack_atm_pressure_out_5DD2"
+   "name": "msg_outside_pressure",
+   "comment": "u8: ([6898] - 100) / 3, mmHg. Sent in 0x601. Written by 0x0161B0. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_outside_pressure"
   },
   {
    "address": "0xFFFF5DD3",
@@ -80071,22 +80071,22 @@
   {
    "address": "0xFFFF5DD4",
    "kind": "ram",
-   "name": "can_pack_manifold_pressure_out_5DD4",
-   "comment": "u8: worked out in the writer. Written by 0x0161D2; read by 0x014BEE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_pack_manifold_pressure_out_5DD4"
+   "name": "msg_manifold_pressure",
+   "comment": "u8: ([620C] - 100) / 3, mmHg. Sent in 0x601. Written by 0x0161D2. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_manifold_pressure"
   },
   {
    "address": "0xFFFF5DD6",
    "kind": "ram",
-   "name": "msg_5DD6_zero_out_5DD6",
-   "comment": "u8: worked out in the writer. Written by 0x0159E8; read by 0x01469A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_5DD6_zero_out_5DD6"
+   "name": "msg411_bit6_zero",
+   "comment": "u8: Always 0. Sent in 0x411. Written by 0x0159E8. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg411_bit6_zero"
   },
   {
    "address": "0xFFFF5DD7",
@@ -80111,12 +80111,12 @@
   {
    "address": "0xFFFF5DD9",
    "kind": "ram",
-   "name": "msg_overrun_5DD9_out_5DD9",
-   "comment": "u8: worked out in the writer. Written by 0x015672; read by 0x01469A. Trace dash_messages_trace.txt: \"CONTRACT   [5DD9]: engine speed above the fuel-cut resume range (sent in 0x411).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_overrun_5DD9_out_5DD9"
+   "name": "msg_rpm_near_overrun_resume",
+   "comment": "u8: 1 = engine speed is under the overrun resume speed plus a band. Sent in 0x411. Written by 0x015672. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_rpm_near_overrun_resume"
   },
   {
    "address": "0xFFFF5DDA",
@@ -80141,32 +80141,32 @@
   {
    "address": "0xFFFF5DDC",
    "kind": "ram",
-   "name": "msg_5DDC_zero_out_5DDC",
-   "comment": "u8: worked out in the writer. Written by 0x0156CE; read by 0x01469A, 0x05DC14. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_5DDC_zero_out_5DDC"
+   "name": "msg411_bit7_zero",
+   "comment": "u8: Always 0. Sent in 0x411. Written by 0x0156CE. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg411_bit7_zero"
   },
   {
    "address": "0xFFFF5DDD",
    "kind": "ram",
-   "name": "cut_cylinders_count_send_out_5DDD",
-   "comment": "u8: worked out in the writer. Written by 0x015624; read by 0x01469A. Trace can_transmit_set_trace.txt: \"0  flags: b7 [5DDD]==1, b6 [5DDE]==1, b5 [5D7B]==1, b4 [5D7C]==1, b3 [5DE0]!=1 (inverted), b2 [5DB4]==1,\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cut_cylinders_count_send_out_5DDD"
+   "name": "msg_all_injectors_cut",
+   "comment": "u8: 1 = four injectors cut. Sent in 0x411. Written by 0x015624. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_all_injectors_cut"
   },
   {
    "address": "0xFFFF5DDE",
    "kind": "ram",
-   "name": "cut_cylinders_count_send_out_5DDE",
-   "comment": "u8: worked out in the writer. Written by 0x015624; read by 0x01469A. Trace can_transmit_set_trace.txt: \"0  flags: b7 [5DDD]==1, b6 [5DDE]==1, b5 [5D7B]==1, b4 [5D7C]==1, b3 [5DE0]!=1 (inverted), b2 [5DB4]==1,\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cut_cylinders_count_send_out_5DDE"
+   "name": "msg_some_injectors_cut",
+   "comment": "u8: 1 = two or three injectors cut. One alone is not reported. Sent in 0x411. Written by 0x015624. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg_some_injectors_cut"
   },
   {
    "address": "0xFFFF5DE2",
@@ -80181,12 +80181,12 @@
   {
    "address": "0xFFFF5DE3",
    "kind": "ram",
-   "name": "msg_5DE3_zero_out_5DE3",
-   "comment": "u8: worked out in the writer. Written by 0x015EDC; read by 0x014A18. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_5DE3_zero_out_5DE3"
+   "name": "msg600_bit7_zero",
+   "comment": "u8: Always 0. Sent in 0x600. Written by 0x015EDC. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "msg600_bit7_zero"
   },
   {
    "address": "0xFFFF5DE4",
@@ -80211,12 +80211,12 @@
   {
    "address": "0xFFFF5DEF",
    "kind": "ram",
-   "name": "sidrive_reset_flag_out_5DEF",
-   "comment": "u8: worked out in the writer. Written by 0x015D58; read by 0x0BCD46. Trace dash_messages_trace.txt: \"CONTRACT   [5DEF] := 1 after 20 of those passes; never here.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sidrive_reset_flag_out_5DEF"
+   "name": "sidrive_reset_request",
+   "comment": "u8: Would be 1 after a long press with [5ED9] = 3; [5ED9] is always 0, so 0. Written by 0x015D58. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "sidrive_reset_request"
   },
   {
    "address": "0xFFFF5DF2",
@@ -80421,12 +80421,12 @@
   {
    "address": "0xFFFF5E23",
    "kind": "ram",
-   "name": "post_65C2_hold_out_5E23",
-   "comment": "u8: worked out in the writer. Written by 0x0163A6; read by 0x01511C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "post_65C2_hold_out_5E23"
+   "name": "after_start_request_hold",
+   "comment": "u8: 1 for up to 377 passes after the start request [65C2] drops. Written by 0x0163A6. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "after_start_request_hold"
   },
   {
    "address": "0xFFFF5E24",
@@ -80601,12 +80601,12 @@
   {
    "address": "0xFFFF5E4C",
    "kind": "ram",
-   "name": "can_bus_fault_watch_out_5E4C",
-   "comment": "u8: the store was not reached in the runs. Written by 0x016580; read by 0x016708. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can_bus_fault_watch_out_5E4C"
+   "name": "network_hardware_off",
+   "comment": "u8: Status bit 0 of the network hardware (bus off, inferred). 1 = no frames are sent. Written by 0x016580. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "network_hardware_off"
   },
   {
    "address": "0xFFFF5E4E",
@@ -80661,12 +80661,12 @@
   {
    "address": "0xFFFF5E60",
    "kind": "ram",
-   "name": "gearbox_messages_read_out_5E60",
-   "comment": "32 bit: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by 0x0BCBBA. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_out_5E60"
+   "name": "gearbox_torque_limit",
+   "comment": "f32: Automatic: byte 0 of 0x421 x 2. Manual: fixed 510, which limits nothing. Written by 0x0167F0, 0x016BE4, 0x016C1E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_torque_limit"
   },
   {
    "address": "0xFFFF5E6C",
@@ -80721,82 +80721,82 @@
   {
    "address": "0xFFFF5E92",
    "kind": "ram",
-   "name": "gearbox_gear_unpack_out_5E92",
-   "comment": "u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016CFE; read by 0x0124F0, 0x019460, 0x01991A and 3 more. Trace fns_01AF24_01991A_trace.txt: \"elif byte 0xC21AF == 1 and byte [65C5] != 1 and byte [5E93] > byte [5E92]:   toward 1.0   (dead: the byte is 0)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_gear_unpack_out_5E92"
+   "name": "gearbox_gear_high",
+   "comment": "u8: High half of [5E9E]: 0..7, 8 reads as 0. 0 on a manual car. Written by 0x016BE4, 0x016C1E, 0x016CFE. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_gear_high"
   },
   {
    "address": "0xFFFF5E93",
    "kind": "ram",
-   "name": "gearbox_gear_unpack_out_5E93",
-   "comment": "u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016CFE; read by 0x018672, 0x018CB6, 0x019460 and 5 more. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5E92], [5E93] := two gear numbers.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_gear_unpack_out_5E93"
+   "name": "gearbox_gear_low",
+   "comment": "u8: Low half of [5E9E]: 0..7, 8 reads as 0. 0 on a manual car. Written by 0x016BE4, 0x016C1E, 0x016CFE. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_gear_low"
   },
   {
    "address": "0xFFFF5E95",
    "kind": "ram",
-   "name": "gearbox_unpack_5E95_out_5E95",
-   "comment": "u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016E60; read by 0x03B668, 0x0800BC. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   Default bytes: [5E94] = 0, [5E95] = 8, the rest 0.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_unpack_5E95_out_5E95"
+   "name": "gearbox_range",
+   "comment": "u8: Low half of [5EA0], at most 8. 8 on a manual car. Written by 0x016BE4, 0x016C1E, 0x016E60. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_range"
   },
   {
    "address": "0xFFFF5E96",
    "kind": "ram",
-   "name": "gearbox_messages_start_out_5E96",
-   "comment": "u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016ED2; read by 0x01F4E0, 0x03B3DA, 0x03C82E and 3 more. Trace overrun_ladder_trace.txt: \"IMMEDIATE  G and [5E96] == 1 and [5D85] == 1 and [5D86] == 0 and W == 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_start_out_5E96"
+   "name": "gearbox_byte_5E96_zero",
+   "comment": "u8: Always 0. Written by 0x016BE4, 0x016C1E, 0x016ED2. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_byte_5E96_zero"
   },
   {
    "address": "0xFFFF5E97",
    "kind": "ram",
-   "name": "gearbox_messages_unpack_out_5E97",
-   "comment": "u8: worked out in the writer. Written by 0x016BAE, 0x016EF8; read by 0x01BC4C, 0x01C2A0. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5E97] := two bits as 0..3.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_unpack_out_5E97"
+   "name": "gearbox_cruise_state",
+   "comment": "u8: Bits 2 and 3 of [5EA2]; 2 stops cruise control. 0 on a manual car. Written by 0x016BAE, 0x016EF8. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_cruise_state"
   },
   {
    "address": "0xFFFF5E98",
    "kind": "ram",
-   "name": "gearbox_overrun_bit_out_5E98",
-   "comment": "u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016D42; read by 0x014EB6, 0x03B3DA. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5E98] := message bit AND pedal released AND not a manual gearbox.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_overrun_bit_out_5E98"
+   "name": "gearbox_coasting_bit",
+   "comment": "u8: 1 = bit 7 of [5E9D] with the pedal released, automatic only. Written by 0x016BE4, 0x016C1E, 0x016D42. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_coasting_bit"
   },
   {
    "address": "0xFFFF5E99",
    "kind": "ram",
-   "name": "gearbox_unpack_5E95_out_5E99",
-   "comment": "u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016E60; read by 0x05F860, 0x05F954. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_unpack_5E95_out_5E99"
+   "name": "gearbox_range_is_5",
+   "comment": "u8: 1 = [5E95] is 5. Written by 0x016BE4, 0x016C1E, 0x016E60. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_range_is_5"
   },
   {
    "address": "0xFFFF5E9A",
    "kind": "ram",
-   "name": "gearbox_unpack_5E95_out_5E9A",
-   "comment": "u8: worked out in the writer. Written by 0x016BE4, 0x016C1E, 0x016E60; read by 0x05F860, 0x05F954. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_unpack_5E95_out_5E9A"
+   "name": "gearbox_range_is_7",
+   "comment": "u8: 1 = [5E95] is 7. Written by 0x016BE4, 0x016C1E, 0x016E60. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_range_is_7"
   },
   {
    "address": "0xFFFF5E9B",
@@ -80811,82 +80811,82 @@
   {
    "address": "0xFFFF5E9C",
    "kind": "ram",
-   "name": "gearbox_messages_read_out_5E9C",
-   "comment": "u8: the store was not reached in the runs. Written by 0x0167F0; read by 0x0983E4. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_out_5E9C"
+   "name": "gearbox_frame_seen",
+   "comment": "u8: 1 = a gearbox frame has come. Stays 0 on a manual car. Written by 0x0167F0. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_frame_seen"
   },
   {
    "address": "0xFFFF5E9D",
    "kind": "ram",
-   "name": "gearbox_messages_read_out_5E9D",
-   "comment": "u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by 0x016C94, 0x016D42. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_out_5E9D"
+   "name": "gearbox_420_byte0",
+   "comment": "u8: Byte 0 of frame 0x420, automatic only. Written by 0x0167F0, 0x016BE4, 0x016C1E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_420_byte0"
   },
   {
    "address": "0xFFFF5E9E",
    "kind": "ram",
-   "name": "gearbox_messages_read_out_5E9E",
-   "comment": "u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by 0x016CFE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_out_5E9E"
+   "name": "gearbox_420_byte1",
+   "comment": "u8: Byte 1 of frame 0x420: gear in two halves, automatic only. Written by 0x0167F0, 0x016BE4, 0x016C1E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_420_byte1"
   },
   {
    "address": "0xFFFF5E9F",
    "kind": "ram",
-   "name": "gearbox_messages_read_out_5E9F",
-   "comment": "u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by 0x016DBC, 0x016DCA, 0x016E86. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_out_5E9F"
+   "name": "gearbox_420_byte2",
+   "comment": "u8: Byte 2 of frame 0x420, automatic only. Written by 0x0167F0, 0x016BE4, 0x016C1E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_420_byte2"
   },
   {
    "address": "0xFFFF5EA0",
    "kind": "ram",
-   "name": "gearbox_messages_read_out_5EA0",
-   "comment": "u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by 0x016E60. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_out_5EA0"
+   "name": "gearbox_422_byte2",
+   "comment": "u8: Byte 2 of frame 0x422; fixed 8 on a manual car. Written by 0x0167F0, 0x016BE4, 0x016C1E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_422_byte2"
   },
   {
    "address": "0xFFFF5EA1",
    "kind": "ram",
-   "name": "gearbox_messages_read_out_5EA1",
-   "comment": "u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by 0x016ED2, 0x016EDC. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_out_5EA1"
+   "name": "gearbox_421_byte5",
+   "comment": "u8: Byte 5 of frame 0x421, automatic only. Written by 0x0167F0, 0x016BE4, 0x016C1E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_421_byte5"
   },
   {
    "address": "0xFFFF5EA2",
    "kind": "ram",
-   "name": "gearbox_messages_read_out_5EA2",
-   "comment": "u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by 0x016BAE, 0x016E94, 0x016EF8. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_out_5EA2"
+   "name": "gearbox_422_byte0",
+   "comment": "u8: Byte 0 of frame 0x422, automatic only. Written by 0x0167F0, 0x016BE4, 0x016C1E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_422_byte0"
   },
   {
    "address": "0xFFFF5EA3",
    "kind": "ram",
-   "name": "gearbox_messages_read_out_5EA3",
-   "comment": "u8: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C1E; read by 0x016EAE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_out_5EA3"
+   "name": "gearbox_422_byte1",
+   "comment": "u8: Byte 1 of frame 0x422, automatic only. Written by 0x0167F0, 0x016BE4, 0x016C1E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_422_byte1"
   },
   {
    "address": "0xFFFF5EA4",
@@ -80981,22 +80981,22 @@
   {
    "address": "0xFFFF5EAE",
    "kind": "ram",
-   "name": "gearbox_messages_read_out_5EAE",
-   "comment": "u16: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C04; read by 0x06D3A8, 0x08011A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_out_5EAE"
+   "name": "gearbox_unit_lost",
+   "comment": "u8 pair: 1 = a gearbox frame missing for 63 passes, or network fault. Leads to U0101; a manual car never counts. Written by 0x0167F0, 0x016BE4, 0x016C04. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_unit_lost"
   },
   {
    "address": "0xFFFF5EB0",
    "kind": "ram",
-   "name": "gearbox_messages_read_out_5EB0",
-   "comment": "u16: worked out in the writer. Written by 0x0167F0, 0x016BE4, 0x016C04; read by 0x06D3A8. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_messages_read_out_5EB0"
+   "name": "gearbox_counter_stuck",
+   "comment": "u8 pair: 1 = the counter in 0x421 stood still for 250 passes, or network fault. Leads to U0402. Written by 0x0167F0, 0x016BE4, 0x016C04. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gearbox_counter_stuck"
   },
   {
    "address": "0xFFFF5EB2",
@@ -81081,32 +81081,32 @@
   {
    "address": "0xFFFF5ED9",
    "kind": "ram",
-   "name": "can514_620_fixed_values_out_5ED9",
-   "comment": "u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by 0x0159E8, 0x015AD2, 0x015C04 and 1 more. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_620_fixed_values_out_5ED9"
+   "name": "sidrive_switch_zero",
+   "comment": "u8: Always 0: no SI-DRIVE switch is read. Written by 0x016FAA, 0x017758, 0x017798. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "sidrive_switch_zero"
   },
   {
    "address": "0xFFFF5EDA",
    "kind": "ram",
-   "name": "const_0A_to_5EDA_out_5EDA",
-   "comment": "u8: worked out in the writer. Written by 0x017A72; read by 0x01774A, 0x017A7C. Trace unit_messages_trace.txt: \"CONTRACT   a fixed option value: [5EDA] = ROM byte 0x0C21B9 (10).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "const_0A_to_5EDA_out_5EDA"
+   "name": "option_number_2",
+   "comment": "u8: Always 2, from 0x0C21B9. Written by 0x017A72. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "option_number_2"
   },
   {
    "address": "0xFFFF5EDC",
    "kind": "ram",
-   "name": "rx514_byte0_unpack_out_5EDC",
-   "comment": "u8: worked out in the writer. Written by 0x017848; read by 0x016FAA. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx514_byte0_unpack_out_5EDC"
+   "name": "rx514_cruise_unit_bit",
+   "comment": "u8: 0x514 byte 0 bit 7: cruise unit fitted, raw. Written by 0x017848. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx514_cruise_unit_bit"
   },
   {
    "address": "0xFFFF5EDD",
@@ -81121,12 +81121,12 @@
   {
    "address": "0xFFFF5EDE",
    "kind": "ram",
-   "name": "rx514_byte0_unpack_out_5EDE",
-   "comment": "u8: worked out in the writer. Written by 0x017848; read by 0x015AD2, 0x015C04, 0x05DC50. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx514_byte0_unpack_out_5EDE"
+   "name": "rx514_light_driving_enable",
+   "comment": "u8: 0x514 byte 0 bit 1: must be 1 for the light-driving bit [5D84]. Written by 0x017848. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx514_light_driving_enable"
   },
   {
    "address": "0xFFFF5EDF",
@@ -81161,22 +81161,22 @@
   {
    "address": "0xFFFF5EE2",
    "kind": "ram",
-   "name": "rx514_byte1_unpack_out_5EE2",
-   "comment": "u8: worked out in the writer. Written by 0x01786C; read by 0x01BC4C, 0x01C2A0. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx514_byte1_unpack_out_5EE2"
+   "name": "rx514_cruise_stop_a",
+   "comment": "u8: 0x514 byte 1 bit 1: 1 for 125 passes is a cruise fault. Written by 0x01786C. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx514_cruise_stop_a"
   },
   {
    "address": "0xFFFF5EE3",
    "kind": "ram",
-   "name": "rx514_byte1_unpack_out_5EE3",
-   "comment": "u8: worked out in the writer. Written by 0x01786C; read by 0x01BC4C, 0x01C2A0. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx514_byte1_unpack_out_5EE3"
+   "name": "rx514_cruise_stop_b",
+   "comment": "u8: 0x514 byte 1 bit 0: 1 for 125 passes is a cruise fault. Written by 0x01786C. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx514_cruise_stop_b"
   },
   {
    "address": "0xFFFF5EE8",
@@ -81271,42 +81271,42 @@
   {
    "address": "0xFFFF5EF1",
    "kind": "ram",
-   "name": "rx514_byte6_unpack_out_5EF1",
-   "comment": "u8: worked out in the writer. Written by 0x01790C; read by 0x016FAA. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx514_byte6_unpack_out_5EF1"
+   "name": "rx514_start_bit",
+   "comment": "u8: 0x514 byte 6 bit 5: start request, raw. Written by 0x01790C. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx514_start_bit"
   },
   {
    "address": "0xFFFF5EF2",
    "kind": "ram",
-   "name": "rx514_byte6_unpack_out_5EF2",
-   "comment": "u8: worked out in the writer. Written by 0x01790C; read by 0x016FAA. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx514_byte6_unpack_out_5EF2"
+   "name": "rx514_gear_set_bit",
+   "comment": "u8: 0x514 byte 6 bit 4: gear table choice, raw. Written by 0x01790C. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx514_gear_set_bit"
   },
   {
    "address": "0xFFFF5EF3",
    "kind": "ram",
-   "name": "rx620_byte0_unpack_out_5EF3",
-   "comment": "u8: worked out in the writer. Written by 0x01799C; read by 0x016FAA. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx620_byte0_unpack_out_5EF3"
+   "name": "rx620_start_bit",
+   "comment": "u8: 0x620 byte 0 bit 0: start request, raw. Written by 0x01799C. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx620_start_bit"
   },
   {
    "address": "0xFFFF5EF4",
    "kind": "ram",
-   "name": "can514_620_read_out_5EF4",
-   "comment": "u8: the store was not reached in the runs. Written by 0x016FAA; read by 0x0983E4. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_620_read_out_5EF4"
+   "name": "body_frame_seen",
+   "comment": "u8: 1 = a frame 0x514 or 0x620 has come. Written by 0x016FAA. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "body_frame_seen"
   },
   {
    "address": "0xFFFF5EF5",
@@ -81331,42 +81331,42 @@
   {
    "address": "0xFFFF5EF7",
    "kind": "ram",
-   "name": "can514_620_fixed_values_out_5EF7",
-   "comment": "u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by 0x017A46. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_620_fixed_values_out_5EF7"
+   "name": "blower_level_0_7",
+   "comment": "u8: Blower level 0..7, bits 1 to 3 of 0x620 byte 0. This one is used. Written by 0x016FAA, 0x017758, 0x017798. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "blower_level_0_7"
   },
   {
    "address": "0xFFFF5EF8",
    "kind": "ram",
-   "name": "can514_620_fixed_values_out_5EF8",
-   "comment": "u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by 0x017A46. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_620_fixed_values_out_5EF8"
+   "name": "blower_level_from_514",
+   "comment": "u8: Blower level 0, 1 or 3 from 0x514 byte 4; not used here (0x0C1499 = 0). Written by 0x016FAA, 0x017758, 0x017798. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "blower_level_from_514"
   },
   {
    "address": "0xFFFF5EFA",
    "kind": "ram",
-   "name": "can514_620_fixed_values_out_5EFA",
-   "comment": "u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by 0x017A46. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_620_fixed_values_out_5EFA"
+   "name": "blower_on_from_620",
+   "comment": "u8: 1 = [5EF7] is not 0. This one is used. Written by 0x016FAA, 0x017758, 0x017798. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "blower_on_from_620"
   },
   {
    "address": "0xFFFF5EFB",
    "kind": "ram",
-   "name": "can514_620_fixed_values_out_5EFB",
-   "comment": "u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by 0x017A46. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_620_fixed_values_out_5EFB"
+   "name": "blower_on_from_514",
+   "comment": "u8: 1 = blower on by 0x514 byte 4; not used here. Written by 0x016FAA, 0x017758, 0x017798. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "blower_on_from_514"
   },
   {
    "address": "0xFFFF5EFC",
@@ -81411,12 +81411,12 @@
   {
    "address": "0xFFFF5F00",
    "kind": "ram",
-   "name": "can514_620_fixed_values_out_5F00",
-   "comment": "u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by 0x017AB8, 0x018DC0, 0x01A0E0 and 13 more. Trace cruise_unit_messages_trace.txt: \"CONTRACT   [616C] = 1 while [5F00] = 1 and [5F38] is over 0.02, and for u16 0x0C21FC passes after.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_620_fixed_values_out_5F00"
+   "name": "cruise_unit_fitted",
+   "comment": "u8: 1 = the body unit reports a distance-keeping cruise unit: [5EDC] after 10 equal passes; the first frame counts at once. Written by 0x016FAA, 0x017758, 0x017798. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_unit_fitted"
   },
   {
    "address": "0xFFFF5F01",
@@ -81441,12 +81441,12 @@
   {
    "address": "0xFFFF5F03",
    "kind": "ram",
-   "name": "can514_620_fixed_values_out_5F03",
-   "comment": "u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by 0x01846A, 0x018DC0, 0x023EB8. Trace unit_messages_trace.txt: \"CONTRACT   five speeds times 1.0 or 1.039: Five speeds [5F64].. -> [5FA0]..[5FB0], x 1.039 when [5F03] = 1, else x 1.0.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_620_fixed_values_out_5F03"
+   "name": "gear_set_bit",
+   "comment": "u8: [5EF2] after 10 equal passes. Chooses between equal gear tables, so no effect. Written by 0x016FAA, 0x017758, 0x017798. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "gear_set_bit"
   },
   {
    "address": "0xFFFF5F04",
@@ -81461,22 +81461,22 @@
   {
    "address": "0xFFFF5F05",
    "kind": "ram",
-   "name": "can514_620_fixed_values_out_5F05",
-   "comment": "u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by 0x017722. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5F07] := [5F05] = 1 and [5F06] = 1 and bit 0 of [61E4].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_620_fixed_values_out_5F05"
+   "name": "start_request_514",
+   "comment": "u8: 1 = start request bit [5EF1] in two frames running, soon after key-on. Written by 0x016FAA, 0x017758, 0x017798. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "start_request_514"
   },
   {
    "address": "0xFFFF5F06",
    "kind": "ram",
-   "name": "can514_620_fixed_values_out_5F06",
-   "comment": "u8: worked out in the writer. Written by 0x016FAA, 0x017758, 0x017798; read by 0x017722. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5F07] := [5F05] = 1 and [5F06] = 1 and bit 0 of [61E4].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can514_620_fixed_values_out_5F06"
+   "name": "start_request_620",
+   "comment": "u8: 1 = start request bit [5EF3] in two frames running, soon after key-on. Written by 0x016FAA, 0x017758, 0x017798. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "start_request_620"
   },
   {
    "address": "0xFFFF5F08",
@@ -81691,12 +81691,12 @@
   {
    "address": "0xFFFF5F3D",
    "kind": "ram",
-   "name": "rx515_byte5_unpack_out_5F3D",
-   "comment": "u8: worked out in the writer. Written by 0x017E84; read by 0x017D32, 0x017DF4. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx515_byte5_unpack_out_5F3D"
+   "name": "rx515_speed_request_bit",
+   "comment": "u8: 0x515 byte 5 bit 0: the same request, other frame. Written by 0x017E84. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx515_speed_request_bit"
   },
   {
    "address": "0xFFFF5F3E",
@@ -81721,22 +81721,22 @@
   {
    "address": "0xFFFF5F40",
    "kind": "ram",
-   "name": "rx515_byte5_unpack_out_5F40",
-   "comment": "u8: worked out in the writer. Written by 0x017E84; read by 0x017D32, 0x017DF4, 0x01A7A4 and 3 more. Trace hold_controller_permit_trace.txt: \"[5F00] == 0 or [5F40] == 0;\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx515_byte5_unpack_out_5F40"
+   "name": "rx515_cruise_stop_bit",
+   "comment": "u8: 0x515 byte 5 bit 3: the same stop, other frame. Written by 0x017E84. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx515_cruise_stop_bit"
   },
   {
    "address": "0xFFFF5F41",
    "kind": "ram",
-   "name": "can515_520_fixed_values_out_5F41",
-   "comment": "u8: worked out in the writer. Written by 0x017D3C, 0x017DBE, 0x017EBE; read by 0x017D32, 0x017DF4. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can515_520_fixed_values_out_5F41"
+   "name": "rx520_speed_request_bit",
+   "comment": "u8: 0x520 byte 4 bit 0: the cruise unit asks for a speed. Written by 0x017D3C, 0x017DBE, 0x017EBE. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx520_speed_request_bit"
   },
   {
    "address": "0xFFFF5F42",
@@ -81761,32 +81761,32 @@
   {
    "address": "0xFFFF5F44",
    "kind": "ram",
-   "name": "can515_520_fixed_values_out_5F44",
-   "comment": "u8: worked out in the writer. Written by 0x017D3C, 0x017DBE, 0x017EBE; read by 0x017D32, 0x017DF4. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can515_520_fixed_values_out_5F44"
+   "name": "rx520_cruise_stop_bit",
+   "comment": "u8: 0x520 byte 4 bit 3: the cruise unit wants cruise off. Written by 0x017D3C, 0x017DBE, 0x017EBE. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx520_cruise_stop_bit"
   },
   {
    "address": "0xFFFF5F45",
    "kind": "ram",
-   "name": "rx520_byte0_bit0_out_5F45",
-   "comment": "u8: worked out in the writer. Written by 0x017EB0; read by 0x01BC4C, 0x01C2A0. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx520_byte0_bit0_out_5F45"
+   "name": "rx520_unit_fault_bit",
+   "comment": "u8: 0x520 byte 0 bit 0: the cruise unit reports a fault. Written by 0x017EB0. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx520_unit_fault_bit"
   },
   {
    "address": "0xFFFF5F48",
    "kind": "ram",
-   "name": "can515_520_read_out_5F48",
-   "comment": "u8: the store was not reached in the runs. Written by 0x017AB8; read by 0x0983E4. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "can515_520_read_out_5F48"
+   "name": "cruise_unit_frame_seen",
+   "comment": "u8: 1 = a frame 0x515 or 0x520 has come. Logging it shows whether the car has such a unit. Written by 0x017AB8. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_unit_frame_seen"
   },
   {
    "address": "0xFFFF5F4C",
@@ -81861,12 +81861,12 @@
   {
    "address": "0xFFFF5F5A",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_out_5F5A",
-   "comment": "u16: worked out in the writer. Written by 0x017F1C, 0x018302, 0x01832E; read by 0x02303E, 0x06D2DE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_out_5F5A"
+   "name": "brake_unit_counter_stuck",
+   "comment": "u8 pair: 1 = the counter in 0x501 stood still for 250 passes. Leads to U0416. Written by 0x017F1C, 0x018302, 0x01832E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "brake_unit_counter_stuck"
   },
   {
    "address": "0xFFFF5F64",
@@ -81931,32 +81931,32 @@
   {
    "address": "0xFFFF5F92",
    "kind": "ram",
-   "name": "rx_501_request_bits_out_5F92",
-   "comment": "u8: worked out in the writer. Written by 0x0183BA; read by 0x018534. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_request_bits_out_5F92"
+   "name": "rx501_overrun_cut_hold_bit",
+   "comment": "u8: 0x501 byte 4 bit 2: with [5F9A], asks for no overrun fuel cut. Written by 0x0183BA. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx501_overrun_cut_hold_bit"
   },
   {
    "address": "0xFFFF5F93",
    "kind": "ram",
-   "name": "rx_501_request_bits_out_5F93",
-   "comment": "u8: worked out in the writer. Written by 0x0183BA; read by 0x0184FC. Trace throttle_plate_trace.txt: \"byte [5FB6] = 1  if  s8 [5DB4] != 1  and  u8 [5F93] == 1  and  [5F5C] > 0.0  and  u8 [64F5] == 1;   else 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_request_bits_out_5F93"
+   "name": "rx501_more_idle_air_bit",
+   "comment": "u8: 0x501 byte 4 bit 1: asks for more idle air. Written by 0x0183BA. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx501_more_idle_air_bit"
   },
   {
    "address": "0xFFFF5F9A",
    "kind": "ram",
-   "name": "rx512_byte1_unpack_out_5F9A",
-   "comment": "u8: worked out in the writer. Written by 0x018348, 0x0183DC; read by 0x018534. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx512_byte1_unpack_out_5F9A"
+   "name": "rx512_overrun_cut_hold_bit",
+   "comment": "u8: 0x512 byte 1 bit 0: with [5F92], asks for no overrun fuel cut. Written by 0x018348, 0x0183DC. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx512_overrun_cut_hold_bit"
   },
   {
    "address": "0xFFFF5F9B",
@@ -81971,32 +81971,32 @@
   {
    "address": "0xFFFF5F9C",
    "kind": "ram",
-   "name": "rx512_byte2_unpack_out_5F9C",
-   "comment": "u8: worked out in the writer. Written by 0x01841C; read by 0x017F1C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx512_byte2_unpack_out_5F9C"
+   "name": "rx512_byte4_bit6",
+   "comment": "u8: 0x512 byte 4 bit 6. Its use by the sender is not known. Written by 0x01841C. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx512_byte4_bit6"
   },
   {
    "address": "0xFFFF5F9E",
    "kind": "ram",
-   "name": "rx512_byte2_unpack_out_5F9E",
-   "comment": "u8: worked out in the writer. Written by 0x01841C; read by 0x0182EC, 0x01856A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx512_byte2_unpack_out_5F9E"
+   "name": "rx512_byte4_bit5",
+   "comment": "u8: 0x512 byte 4 bit 5. Its use by the sender is not known. Written by 0x01841C. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "rx512_byte4_bit5"
   },
   {
    "address": "0xFFFF5F9F",
    "kind": "ram",
-   "name": "rx_501_512_513_decode_out_5F9F",
-   "comment": "u8: the store was not reached in the runs. Written by 0x017F1C; read by 0x0983E4. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "rx_501_512_513_decode_out_5F9F"
+   "name": "brake_unit_frame_seen",
+   "comment": "u8: 1 = a frame 0x501, 0x512 or 0x513 has come. Written by 0x017F1C. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "brake_unit_frame_seen"
   },
   {
    "address": "0xFFFF5FA0",
@@ -82091,122 +82091,122 @@
   {
    "address": "0xFFFF5FC5",
    "kind": "ram",
-   "name": "cruise_switch_bits_447C_out_5FC5",
-   "comment": "u8: worked out in the writer. Written by 0x0186C4; read by 0x01895A, 0x05E3E8, 0x06CDDC and 2 more. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_switch_bits_447C_out_5FC5"
+   "name": "brake_contact_b_raw",
+   "comment": "u8: Second brake contact, raw: bit 0 of [4482]. Cancels cruise. Written by 0x0186C4. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "brake_contact_b_raw"
   },
   {
    "address": "0xFFFF5FC6",
    "kind": "ram",
-   "name": "cruise_switch_bits_447C_out_5FC6",
-   "comment": "u8: worked out in the writer. Written by 0x0186C4; read by 0x01895A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_switch_bits_447C_out_5FC6"
+   "name": "clutch_cancel_raw",
+   "comment": "u8: Clutch input for cruise, raw: bit 3 of [447C] low, only while [65B1] = 1. Written by 0x0186C4. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "clutch_cancel_raw"
   },
   {
    "address": "0xFFFF5FC8",
    "kind": "ram",
-   "name": "cruise_main_debounce_out_5FC8",
-   "comment": "u8: worked out in the writer. Written by 0x0187B0; read by 0x05E3E8. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_main_debounce_out_5FC8"
+   "name": "cruise_main_ever_pressed",
+   "comment": "u8: 1 = the cruise main switch has been pressed for 6 passes since the restart. Written by 0x0187B0. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_main_ever_pressed"
   },
   {
    "address": "0xFFFF5FCF",
    "kind": "ram",
-   "name": "cruise_button_bit_copy_out_5FCF",
-   "comment": "u8: worked out in the writer. Written by 0x018BC6; read by 0x018BD2, 0x01A32E, 0x01A7A4 and 3 more. Trace start_pieces_trace.txt: \"CONTRACT   [5FCF] = 1 when [5FD6] = 1.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_button_bit_copy_out_5FCF"
+   "name": "cancel_button",
+   "comment": "u8: Copy of [5FD6]. Cancels cruise, no waiting. Written by 0x018BC6. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cancel_button"
   },
   {
    "address": "0xFFFF5FD2",
    "kind": "ram",
-   "name": "cruise_switch_bits_4484_out_5FD2",
-   "comment": "u8: worked out in the writer. Written by 0x01871E; read by 0x018660, 0x0188A8, 0x01BAB0 and 2 more. Trace cruise_off_reasons_trace.txt: \"0x40   main permit [5FD2] = 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_switch_bits_4484_out_5FD2"
+   "name": "stalk_in_range",
+   "comment": "u8: 1 = [5FD3] held for more than 3 passes; the main switch needs it. Written by 0x01871E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "stalk_in_range"
   },
   {
    "address": "0xFFFF5FD3",
    "kind": "ram",
-   "name": "cruise_switch_bits_4484_out_5FD3",
-   "comment": "u8: worked out in the writer. Written by 0x01871E; read by 0x018BD2. Trace gear_byte_cruise_switches_trace.txt: \"[5FD0] = 1, which 0x018BD2 sets when [5FD3] = 1 and none of [5FD6] [5FC2] [5FD5] [5FC3] has been 1\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_switch_bits_4484_out_5FD3"
+   "name": "stalk_in_range_raw",
+   "comment": "u8: Bit 4 of [4484]: the button line reads a valid value (inferred). Written by 0x01871E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "stalk_in_range_raw"
   },
   {
    "address": "0xFFFF5FD4",
    "kind": "ram",
-   "name": "cruise_button_debounce_out_5FD4",
-   "comment": "u8: worked out in the writer. Written by 0x01895A; read by 0x01A7A4, 0x01C32C, 0x01C578 and 1 more. Trace gear_byte_cruise_switches_trace.txt: \"[5FD7] = [5FD5] held 3 (with [5FD0]), [5FD4] = byte [65C0] held 6 (0x0C21D0).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_button_debounce_out_5FD4"
+   "name": "neutral_held",
+   "comment": "u8: 1 = neutral [65C0] for 6 passes. Cancels cruise. Written by 0x01895A. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "neutral_held"
   },
   {
    "address": "0xFFFF5FD5",
    "kind": "ram",
-   "name": "cruise_switch_bits_4484_out_5FD5",
-   "comment": "u8: worked out in the writer. Written by 0x01871E; read by 0x01895A, 0x018BD2, 0x06E26A and 1 more. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_switch_bits_4484_out_5FD5"
+   "name": "distance_button_raw",
+   "comment": "u8: Bit 2 of [4484]: steps the distance setting. Written by 0x01871E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "distance_button_raw"
   },
   {
    "address": "0xFFFF5FD6",
    "kind": "ram",
-   "name": "cruise_switch_bits_4484_out_5FD6",
-   "comment": "u8: worked out in the writer. Written by 0x01871E; read by 0x018BC6, 0x018BD2, 0x05DDF4 and 2 more. Trace start_pieces_trace.txt: \"CONTRACT   [5FCF] = 1 when [5FD6] = 1.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_switch_bits_4484_out_5FD6"
+   "name": "cancel_button_raw",
+   "comment": "u8: Bit 0 of [4484]: cancel button. Written by 0x01871E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cancel_button_raw"
   },
   {
    "address": "0xFFFF5FD7",
    "kind": "ram",
-   "name": "cruise_button_debounce_out_5FD7",
-   "comment": "u8: worked out in the writer. Written by 0x01895A; read by 0x018BD2, 0x018C5E, 0x01A32E and 1 more. Trace gear_byte_cruise_switches_trace.txt: \"[5FD7] = [5FD5] held 3 (with [5FD0]), [5FD4] = byte [65C0] held 6 (0x0C21D0).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_button_debounce_out_5FD7"
+   "name": "distance_button_held",
+   "comment": "u8: 1 = distance button for 3 passes. Written by 0x01895A. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "distance_button_held"
   },
   {
    "address": "0xFFFF5FD8",
    "kind": "ram",
-   "name": "cruise_distance_button_steps_out_5FD8",
-   "comment": "u8: worked out in the writer. Written by 0x018C5E; read by 0x01469A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_distance_button_steps_out_5FD8"
+   "name": "distance_setting_bit_a",
+   "comment": "u8: With [5FD9]: distance setting. Each press steps 0,0 - 1,0 - 0,1 - 0,0; 0,0 with the main switch off. Sent in 0x411. Written by 0x018C5E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "distance_setting_bit_a"
   },
   {
    "address": "0xFFFF5FD9",
    "kind": "ram",
-   "name": "cruise_distance_button_steps_out_5FD9",
-   "comment": "u8: worked out in the writer. Written by 0x018C5E; read by 0x01469A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_distance_button_steps_out_5FD9"
+   "name": "distance_setting_bit_b",
+   "comment": "u8: See [5FD8]. Written by 0x018C5E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "distance_setting_bit_b"
   },
   {
    "address": "0xFFFF5FDA",
@@ -82431,12 +82431,12 @@
   {
    "address": "0xFFFF6068",
    "kind": "ram",
-   "name": "cruise_speed_and_error_out_6068",
-   "comment": "u8: worked out in the writer. Written by 0x018DC0; read by 0x01BC4C, 0x01C2A0. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_speed_and_error_out_6068"
+   "name": "brake_unit_speed_wrong",
+   "comment": "u8: 1 = the speed of the brake unit is 10 km/h or more away from its own wheel speeds, or not usable, 30 looks running. Cruise fault. Written by 0x018DC0. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "brake_unit_speed_wrong"
   },
   {
    "address": "0xFFFF606A",
@@ -82581,12 +82581,12 @@
   {
    "address": "0xFFFF60E4",
    "kind": "ram",
-   "name": "hold_ctl_gain_6078_integrator_6080_out_60E4",
-   "comment": "32 bit: worked out in the writer. Written by 0x01991A; read by 0x019FF0. Trace fns_01AF24_01991A_trace.txt: \"kf   = [60E4] = f32 [0xC26AC + 4 * (k - 1)],  k = byte [5FC0] limited to 1 .. 6      (all six are 1.0)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_gain_6078_integrator_6080_out_60E4"
+   "name": "cruise_gear_factor",
+   "comment": "f32: Factor by gear: 1.0 in every gear. Written by 0x01991A. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_gear_factor"
   },
   {
    "address": "0xFFFF60E8",
@@ -82711,32 +82711,32 @@
   {
    "address": "0xFFFF611A",
    "kind": "ram",
-   "name": "hold_ctl_flags_and_16pass_scheduler_out_611A",
-   "comment": "u16: worked out in the writer. Written by 0x01912E; read by 0x019460. Trace fns_01AF24_01991A_trace.txt: \"[611A] = min([611A] + 1, 0xFFFF) if 0.05 (0xC226C) > D else 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_flags_and_16pass_scheduler_out_611A"
+   "name": "target_steady_passes_a",
+   "comment": "u16: Passes the cruise target speed has moved less than 0.05 km/h. Written by 0x01912E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "target_steady_passes_a"
   },
   {
    "address": "0xFFFF611C",
    "kind": "ram",
-   "name": "hold_ctl_flags_and_16pass_scheduler_out_611C",
-   "comment": "u16: worked out in the writer. Written by 0x01912E; read by 0x01991A. Trace fns_01AF24_01991A_trace.txt: \"[611C] = min([611C] + 1, 0xFFFF) if 0.05 (0xC22B4) > D else 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_flags_and_16pass_scheduler_out_611C"
+   "name": "target_steady_passes_b",
+   "comment": "u16: Same count as [611A]. Written by 0x01912E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "target_steady_passes_b"
   },
   {
    "address": "0xFFFF611E",
    "kind": "ram",
-   "name": "hold_ctl_flags_and_16pass_scheduler_out_611E",
-   "comment": "u16: worked out in the writer. Written by 0x01912E; read by 0x01991A. Trace fns_01AF24_01991A_trace.txt: \"else: [611E] = 0 ; byte [6128] = 0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_flags_and_16pass_scheduler_out_611E"
+   "name": "cruise_sum_full_passes",
+   "comment": "u16: Passes the cruise sum has stood at its limit; 0 in all runs here. Written by 0x01912E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_sum_full_passes"
   },
   {
    "address": "0xFFFF6120",
@@ -82801,52 +82801,52 @@
   {
    "address": "0xFFFF6140",
    "kind": "ram",
-   "name": "cruise_speed_steps_load_out_6140",
-   "comment": "32 bit: worked out in the writer. Written by 0x01A946; read by 0x01A0E0, 0x01AF24. Trace sensor_area_cells_trace.txt: \"CONTRACT   [613C] = 6.8, [6140] = [6144] = 1.6 km/h: set speed steps.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_speed_steps_load_out_6140"
+   "name": "cruise_step_up_kmh",
+   "comment": "f32: 1.6 km/h: one tap up. Written by 0x01A946. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_step_up_kmh"
   },
   {
    "address": "0xFFFF6144",
    "kind": "ram",
-   "name": "cruise_speed_steps_load_out_6144",
-   "comment": "32 bit: worked out in the writer. Written by 0x01A946; read by 0x01A0E0, 0x01AF24. Trace sensor_area_cells_trace.txt: \"CONTRACT   [613C] = 6.8, [6140] = [6144] = 1.6 km/h: set speed steps.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_speed_steps_load_out_6144"
+   "name": "cruise_step_down_kmh",
+   "comment": "f32: 1.6 km/h: one tap down. Written by 0x01A946. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_step_down_kmh"
   },
   {
    "address": "0xFFFF6148",
    "kind": "ram",
-   "name": "hold_ctl_override_flag_6154_out_6148",
-   "comment": "u16: worked out in the writer. Written by 0x01A1B8; read by 0x01A220. Trace fns_01AF24_01991A_trace.txt: \"(shipped: 0), else 0.  [6148] counts the passes of this task with byte [6154] == 1.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_override_flag_6154_out_6148"
+   "name": "driver_override_passes",
+   "comment": "u16: Passes the driver asks for more torque than cruise control does. Written by 0x01A1B8. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "driver_override_passes"
   },
   {
    "address": "0xFFFF614C",
    "kind": "ram",
-   "name": "cruise_button_time_out_614C",
-   "comment": "u16: worked out in the writer. Written by 0x01B6EC; read by 0x01AB1A, 0x01ACCE, 0x01AD7E. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_button_time_out_614C"
+   "name": "set_button_passes",
+   "comment": "u16: Passes the set button is down, while cruise is permitted. 38 = a hold. Written by 0x01B6EC. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "set_button_passes"
   },
   {
    "address": "0xFFFF614E",
    "kind": "ram",
-   "name": "cruise_button_time_out_614E",
-   "comment": "u16: worked out in the writer. Written by 0x01B6EC; read by 0x01AB1A, 0x01AD2C, 0x01ADDC. Trace cruise_set_speed_trace.txt: \"CONTRACT   [614C] / [614E]: passes the set / resume button has been down, 0 when released.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_button_time_out_614E"
+   "name": "resume_button_passes",
+   "comment": "u16: Passes the resume button is down, while cruise is permitted. 38 = a hold. Written by 0x01B6EC. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "resume_button_passes"
   },
   {
    "address": "0xFFFF6152",
@@ -82861,112 +82861,112 @@
   {
    "address": "0xFFFF615B",
    "kind": "ram",
-   "name": "cruise_tap_down_out_615B",
-   "comment": "u8: worked out in the writer. Written by 0x01ACCE; read by 0x01A0E0, 0x01AF24. Trace cruise_set_speed_trace.txt: \"CONTRACT   [615A] := set button tapped (under 38 passes, 0.3 s) within 6.8 km/h of the set speed; further away [615B] := take the current speed.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_tap_down_out_615B"
+   "name": "cruise_tap_far_away",
+   "comment": "u8: 1 for one pass: set tapped while the car is more than 6.8 km/h from the set speed. Written by 0x01ACCE. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_tap_far_away"
   },
   {
    "address": "0xFFFF6160",
    "kind": "ram",
-   "name": "cruise_hold_down_out_6160",
-   "comment": "u8: worked out in the writer. Written by 0x01AD7E; read by 0x01A0E0, 0x01AF24. Trace fns_01AF24_01991A_trace.txt: \"byte [6160] == 1, [6162] == 1     A = B = clamp(S)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_hold_down_out_6160"
+   "name": "cruise_hold_down_release",
+   "comment": "u8: 1 for one pass: set let go after a hold, at or under 144 km/h. The speed is taken. Written by 0x01AD7E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_hold_down_release"
   },
   {
    "address": "0xFFFF6162",
    "kind": "ram",
-   "name": "cruise_hold_up_out_6162",
-   "comment": "u8: worked out in the writer. Written by 0x01ADDC; read by 0x01A0E0, 0x01AF24. Trace fns_01AF24_01991A_trace.txt: \"byte [6160] == 1, [6162] == 1     A = B = clamp(S)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_hold_up_out_6162"
+   "name": "cruise_hold_up_release",
+   "comment": "u8: 1 for one pass: resume let go after a hold, between 37 and 144 km/h. The speed is taken. Written by 0x01ADDC. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_hold_up_release"
   },
   {
    "address": "0xFFFF6163",
    "kind": "ram",
-   "name": "cruise_hold_up_out_6163",
-   "comment": "u8: worked out in the writer. Written by 0x01ADDC; read by 0x01A0E0, 0x01AF24. Trace fns_01AF24_01991A_trace.txt: \"byte [6163] == 1                  A = B = [6138]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_hold_up_out_6163"
+   "name": "cruise_take_top_speed",
+   "comment": "u8: 1 for one pass: back under 144 km/h after [6164]. The set speed becomes the top one. Written by 0x01ADDC. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_take_top_speed"
   },
   {
    "address": "0xFFFF6164",
    "kind": "ram",
-   "name": "cruise_hold_up_out_6164",
-   "comment": "u8: worked out in the writer. Written by 0x01ADDC; read by 0x01A0E0, 0x01AF24, 0x01B828. Trace fns_01AF24_01991A_trace.txt: \"B(*) = S if byte [6164] == 1 else A ; chg\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_hold_up_out_6164"
+   "name": "cruise_over_top_speed",
+   "comment": "u8: 1 = resume was held past 144 km/h; waits for the car to come back under. Written by 0x01ADDC. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_over_top_speed"
   },
   {
    "address": "0xFFFF6166",
    "kind": "ram",
-   "name": "cruise_forget_set_speed_test_out_6166",
-   "comment": "u8: worked out in the writer. Written by 0x01A8F4; read by 0x01A0E0, 0x01AF24. Trace cruise_set_speed_trace.txt: \"CONTRACT   [6166] := main switch off, a torque cap or a message bit from another unit; then the stored set speed is wiped.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_forget_set_speed_test_out_6166"
+   "name": "forget_set_speed",
+   "comment": "u8: 1 = wipe the stored set speed: main switch off, bad speed signal, or a torque limit or stop bit of the brake unit. Written by 0x01A8F4. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "forget_set_speed"
   },
   {
    "address": "0xFFFF6169",
    "kind": "ram",
-   "name": "cruise_hold_buttons_out_6169",
-   "comment": "u8: worked out in the writer. Written by 0x01AB1A; read by 0x01A0E0, 0x01AF24, 0x01B74C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_hold_buttons_out_6169"
+   "name": "cruise_resuming_down",
+   "comment": "u8: 1 = a resume is bringing the car down to the set speed; ends within 2.5 km/h. Written by 0x01AB1A. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_resuming_down"
   },
   {
    "address": "0xFFFF616B",
    "kind": "ram",
-   "name": "cruise_hold_buttons_out_616B",
-   "comment": "u8: worked out in the writer. Written by 0x01AB1A; read by 0x01A0E0, 0x01AF24. Trace fns_01AF24_01991A_trace.txt: \"1 -> 0         B := A        (A := clamp(S) first when byte [616B] == 1)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_hold_buttons_out_616B"
+   "name": "cruise_resume_ended_by_hold",
+   "comment": "u8: 1 = a button held for 38 passes ended the resume. Written by 0x01AB1A. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_resume_ended_by_hold"
   },
   {
    "address": "0xFFFF616D",
    "kind": "ram",
-   "name": "hold_ctl_unit_target_low_616D_out_616D",
-   "comment": "u8: worked out in the writer. Written by 0x01A6B8; read by 0x01A7A4, 0x01C32C, 0x01C578 and 1 more. Trace cruise_unit_messages_trace.txt: \"CONTRACT   [616D] = 1 when the asked speed is under 0x0C2360 (0.0) for 63 passes; cannot happen with a real frame.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "hold_ctl_unit_target_low_616D_out_616D"
+   "name": "unit_speed_negative",
+   "comment": "u8: 1 = the cruise unit asked for less than 0 km/h for 63 passes. A frame cannot carry that, so 0. Written by 0x01A6B8. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "unit_speed_negative"
   },
   {
    "address": "0xFFFF616E",
    "kind": "ram",
-   "name": "cruise_hold_down_out_616E",
-   "comment": "u8: worked out in the writer. Written by 0x01AD7E; read by 0x01A0E0, 0x01AF24. Trace fns_01AF24_01991A_trace.txt: \"byte [616E] == 1                  B := A\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_hold_down_out_616E"
+   "name": "cruise_hold_down_release_fast",
+   "comment": "u8: 1 for one pass: the same over 144 km/h. Written by 0x01AD7E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_hold_down_release_fast"
   },
   {
    "address": "0xFFFF6173",
    "kind": "ram",
-   "name": "cruise_request_combine_out_6173",
-   "comment": "u8: worked out in the writer. Written by 0x01A090, 0x0BB52C; read by 0x08641C. Trace requested_torque_trace.txt: \"mode 0: sequence step 24; [6155] = v; [6173] = ~v        mode 1: [6171] = v        other: [6172] = v\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_request_combine_out_6173"
+   "name": "cruise_pulling_inverted",
+   "comment": "u8: [6155] with every bit turned over, for the memory check. Written by 0x01A090, 0x0BB52C. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_pulling_inverted"
   },
   {
    "address": "0xFFFF6174",
@@ -83391,12 +83391,12 @@
   {
    "address": "0xFFFF61C4",
    "kind": "ram",
-   "name": "cruise_unit_fault_61C4_out_61C4",
-   "comment": "u8: worked out in the writer. Written by 0x01BC4C; read by 0x018660, 0x0188A8, 0x01BD34 and 1 more. Trace cruise_unit_messages_trace.txt: \"CONTRACT   [61C4] = 1 for a cruise fault: [5F47], [6068], or 125 passes with [5F95] = 0, [5EE3], [5EE2], [5E97] = 2 or [5F45].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_unit_fault_61C4_out_61C4"
+   "name": "cruise_outside_fault",
+   "comment": "u8: 1 = a unit or message cruise control needs is bad: [5F47] or [6068] at once; [5F95] = 0, [5EE2], [5EE3], [5E97] = 2 or [5F45] after 125 passes. Written by 0x01BC4C. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_outside_fault"
   },
   {
    "address": "0xFFFF61C6",
@@ -83421,32 +83421,32 @@
   {
    "address": "0xFFFF61CE",
    "kind": "ram",
-   "name": "cruise_reason_switched_off_out_61CE",
-   "comment": "u8: worked out in the writer. Written by 0x01BD34, 0x01C2A0, 0x01C32C and 2 more; read by 0x05E498. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_reason_switched_off_out_61CE"
+   "name": "cruise_reason_other_units",
+   "comment": "u8: Cruise off or refused because of another unit: 0x80 torque limit or stop bit, 0x20 speed or brake unit, 0x10 [5EE3], 8 [5EE2], 4 cruise unit fault, 2 cruise unit stop, 1 [616D]. Written by 0x01BD34, 0x01C2A0, 0x01C32C and 2 more. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_reason_other_units"
   },
   {
    "address": "0xFFFF61CF",
    "kind": "ram",
-   "name": "cruise_reason_faults_out_61CF",
-   "comment": "u8: worked out in the writer. Written by 0x01BD34, 0x01C13E; read by 0x05E4A0. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_reason_faults_out_61CF"
+   "name": "cruise_reason_fault_bits",
+   "comment": "u8: Main switch refused: 4 stuck button, 8 stored code or throttle cut, 0x10 bad speed signal, 0x20 button pressed at key-on, 0x40 neutral code, 0x80 brake contacts. Written by 0x01BD34, 0x01C13E. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_reason_fault_bits"
   },
   {
    "address": "0xFFFF61D0",
    "kind": "ram",
-   "name": "cruise_off_reason_record_out_61D0",
-   "comment": "u8: worked out in the writer. Written by 0x01BD34, 0x01C2A0; read by 0x05E62A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "cruise_off_reason_record_out_61D0"
+   "name": "cruise_reason_gearbox",
+   "comment": "u8: 2 = the gearbox stopped cruise; never on a manual car. Written by 0x01BD34, 0x01C2A0. (item 807)",
+   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
+   "item": 807,
+   "cluster": "torque_cruise_cells",
+   "decoded_name": "cruise_reason_gearbox"
   },
   {
    "address": "0xFFFF61D1",

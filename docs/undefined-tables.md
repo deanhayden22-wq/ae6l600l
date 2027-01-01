@@ -184,7 +184,7 @@ How to use it:
 | `0x0AAA0C` | x6 | 3500 to 5000 | `[65FC]` vehicle_speed_kmh | `0x015AD2` can_0x600_bit1_indicator | `[5E14]` |
 | `0x0AAA20` | x10 | 0.2031 to 1 | `[6624]` rpm | `0x015AD2` can_0x600_bit1_indicator | `[5E18]`, `[5D24]` can_600_indicator_hold |
 | `0x0AAA34` | x15 | 28 to 54 | `[6624]` rpm | `0x014E58` lookup_0AAA34_at_6624_to_5D90 | `[5D90]` addend_0AAA34_of_rpm, `[5E1C]` |
-| `0x0AAA40` | x12 | 17.5 to 175 | `[6638]` | `0x015672` msg_overrun_5DD9 | `[5E10]` |
+| `0x0AAA40` | x12 | 17.5 to 175 | `[6638]` | `0x015672` msg_rpm_near_resume_5DD9 | `[5E10]` |
 | `0x0AAA4C` | x16 | 1500 to 3000 | `[63F8]` engine_load | `0x015820` shift_hint_rpm | `[5DC4]`, `[5DC8]` |
 | `0x0AAA58` | x6 | 150 to 750 | `[7700]` afc_model_branch_flag | `0x015820` shift_hint_rpm | `[5DC8]`, `[5E38]` |
 | `0x0AAAD4` | 3x3 | 200 to 500 | `[63F8]` engine_load x `[6624]` rpm | `0x015AD2` can_0x600_bit1_indicator | `[5DB0]` |

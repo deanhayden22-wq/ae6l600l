@@ -105,7 +105,7 @@
 | `0x0C0BC4` | f32 | 0 | same | [5CE0] = min(([5CE0] + **it**), [5CDC]) | `0x013D58` wastegate_duty |
 | `0x0C0C04` | f32 | 1260 | same | [5CA8] = **it** or (((([5CE8] * [5CF0]) * [5CEC]) * [5CF4]) * [5CF8]) | `0x0139F0` |
 | `0x0C0C10` | f32 | 1 | same | [5CFC] = max(([5CFC] - **it**), 1)<br>returns max(([5CFC] - **it**), 1) | `0x013B1A` target_boost_gear_factor_13B1A |
-| `0x0C148C` | u8 | 0 | same | **it** = 90<br>returns **it** or [7C9D] or table 0AAA40 | `0x015672` msg_overrun_5DD9 |
+| `0x0C148C` | u8 | 0 | same | **it** = 90<br>returns **it** or [7C9D] or table 0AAA40 | `0x015672` msg_rpm_near_resume_5DD9 |
 | `0x0C148F` | u8 | 90 | same | **it** = 90 | `0x014A18` can_tx_0x600_pack |
 | `0x0C1492` | u8 | 190 | same | ? >= **it** | `0x0166BA` start_delay_counter_189_calls |
 | `0x0C1493` | u8 | 42 | same | [5D23] = **it** or 42 | `0x015A06` can_pack_const_42 |
@@ -184,7 +184,7 @@
 | `0x0C21B5` | u8 | 5 | same | argument r5 of 0x01B7C4: **it** | `0x01AF24` hold_ctl_setpoint_records_20CC_20C4_update |
 | `0x0C21B6` | u8 | 1 | same | **it** = 1 | `0x01BAB0` cruise_lamps |
 | `0x0C21B8` | u8 | 10 | same | [5F0C] >= **it**<br>[5F0D] >= **it**<br>[5F10] >= **it** | `0x016FAA` can514_620_read |
-| `0x0C21B9` | u8 | 2 | same | [5EDA] = **it** | `0x017A72` const_0A_to_5EDA |
+| `0x0C21B9` | u8 | 2 | same | [5EDA] = **it** | `0x017A72` const_2_to_5EDA |
 | `0x0C21C0` | u16 | 4 | same | [606A] >= **it**<br>[6188] >= **it** | `0x018DC0` cruise_speed_and_error<br>`0x01A50C` hold_ctl_rise_monitor_616A |
 | `0x0C21C2` | u16 | 3 | same | [5FEC] >= **it** | `0x01871E` cruise_switch_bits_4484 |
 | `0x0C21C4` | u16 | 6 | same | [5FDA] >= **it** | `0x0187B0` cruise_main_debounce |
