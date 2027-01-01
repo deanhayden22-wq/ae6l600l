@@ -13495,7 +13495,7 @@ Trace: `disassembly/analysis/light_load_tilt_trace.txt`. Check: `scripts/trace/e
 
 * **Inside one day it does not follow intake air,** and the program's trims are the same at 10 and 45 °C.
 * **Ruled out:** load compensation, learned airflow ranges, dead time, fuel blend (would shift all airflows alike), a fixed-size air leak (would be largest at 6 g/s).
-* **Left over (inferred):** the airflow signal itself changes around 1.5 to 1.8 V: the sensor, dirt on it, or the flow past it. A change to the car between 8-22 and 11-20 would look the same.
+* **Left over (inferred):** the airflow signal itself changes around 1.5 to 1.8 V: the sensor, dirt on it, or the flow past it. A change to the car between 8-22 and 11-20 would look the same. **Confirmed, item 594:** it is the airflow signal.
 * **Leave the curve alone there.** It now sits between summer and winter, and closed loop takes the rest.
 
 ---
@@ -14593,7 +14593,7 @@ Zone 1600 to 2400 rpm, log load 1.0 to 1.3, warm. Base timing plus knock advance
 * **21 against 10 is not chance:** under 1 % in low gears, far less in 4th and 5th.
 * **20.19e against the revs before it alone:** 6 incidents, 11 % by chance. Its air was also 40 °F colder, which should have made knock rarer.
 * **For 20.19f:** the cam part goes back to 10. It has this history behind it; the highway timing part has none (item 588).
-* **Not separated:** the revs with cam 21 were also driven in May to July with the PCV and boost leak repairs in between (6-13, 6-21).
+* **Not separated:** the revs with cam 21 were also driven in May to July with the PCV and boost leak repairs in between (6-13, 6-21). **Item 594:** after the repairs alone the cam still counts in 4th and 5th gear (0.4 % by chance); in low gears it is too few to say.
 
 ---
 
@@ -14644,3 +14644,24 @@ Page: `docs/knock.md`. Trace: `disassembly/analysis/learning_the_highway_knock_t
 * **The range is the only switch** once IAM counts as confirmed (byte `0xFFFF3244` = 5, which it is after some seconds in boost). Before that the knock advance must be over 3.8° (item 537), which it is from load 1.15 up.
 * **A cell kept at −1** acts again on the next visit. With the first column border left at 1.2 it also acts at load 0.6.
 * **So** a lasting change there has to be typed into base timing, as 20.19f does.
+
+---
+
+## 594. Two open points settled from old logs: the winter change at 8 to 10 g/s is in the airflow signal itself, and the cam effect on roll-on knock stands without the June repairs — **ANSWERS plan row 408; CLOSES open points of items 528 and 589; 2026-12-31; SINGLE READER; LOGS**
+
+Trace: `disassembly/analysis/open_points_again_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/open_points_in_logs.py`.
+
+* **Airflow signal (528):** at the same rpm, manifold pressure and cam, and corrected for air temperature, the November log (11-20) shows 2 % more airflow than July and August from 1.5 to 1.7 V, and 2 to 4 % less from 1.7 V up. So against the rest of the curve the signal reads about 6 % high just there: the size and place of the rich change. Fuel, injectors and wideband play no part in this comparison.
+* **What it is not:** a cause. Sensor, dirt, or the flow past it. It argues again for leaving the curve alone there until the sensor has been cleaned or changed.
+* **Cam (589):** only logs after the repairs, 20.18 (cam 21) against 20.18a (cam 10), 1600 to 2400 rpm, load 1.0 to 1.3: 4th and 5th gear 13 incidents in 5.3 minutes against 1 in 4.1 (0.4 % by chance). 1st to 3rd gear 6 in 1.1 against 6 in 1.6 (33 %): not settled.
+
+Open points of items 512 to 593 that only the car can settle:
+
+| Needs | Items |
+|---|---|
+| A full pedal pull with 20.19e or 20.19f | 530, 539, 545, 551 |
+| A pull with air above 95 °F | 551, 559 |
+| A highway drive with the four knock cells | 533, 588 |
+| Fuel pressure, or the defrost on / off test | 583, 584, 591 |
+| The new injectors: data sheet, flow, smallest pulse, first start | 518, 536, 543, 554 |
+| Two minutes at a steady 43 g/s, so that the learned cell for full pedal fills | 538 |
