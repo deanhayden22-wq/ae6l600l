@@ -15319,3 +15319,21 @@ Trace: `disassembly/analysis/map_select_byte_5db8_trace.txt`. Check: `scripts/tr
 * **Writer:** `0x015BFA`, value 0, also for `[5DB9]`. Put to 1 by hand, the byte is 0 again within 20 ms.
 * **If it were 1:** the torque request at 4400 rpm would be 362 to 372 instead of 350 in 20.19e. The throttle is wide open there already, so nothing would be gained. In stock nothing changes at the ten points tried.
 * It is a leftover of the SI-DRIVE switch, like `[5DB5]`.
+
+---
+
+## 640. At idle, cold and off the pedal 99 of 2378 cells act, all parts of the known idle control and fault handling — **ANSWERS plan row 446; EXTENDS item 635; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/which_cells_steer_idle_trace.txt`. Script: `scripts/trace/emu_which_cells_steer_elsewhere.py states`.
+
+| Group | Cells |
+|---|---|
+| Idle air sum and its parts | `[88FC]`, `[8A40]`..`[8A68]`, `[8AC4]`..`[8B14]`, `[8BF4]`..`[8C44]` |
+| Idle speed target and feedback | `[8914]`, `[8924]`..`[8964]`, `[89A4]`..`[89FC]` |
+| Fans and switches that idle listens to | `[65B0]`, `[65B2]`, `[8E07]`..`[8E12]` |
+| Choice of the cruise maps | `[5E96]`, `[9118]` |
+| Sensor and self-test fault flags | `[9730]`..`[974B]` |
+
+* **No new path** to timing, fuel, throttle or boost.
+* **`0x0C3041` = 90 (left open in item 637)** is an equipment byte: at 90 the switch `[65B2]` always reads 0 (`0x022AE0`..`0x022AF4`), at any other value it follows its input.
+* **Limits:** 0.4 s, one other value per cell, and a simple engine model at idle.
