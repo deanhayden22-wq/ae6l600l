@@ -14627,3 +14627,20 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/score_log_trace.txt`
 * **The 20.19e logs:** 27.1 min with 9 incidents on the highway, 1.2 min with 6 in pull-aways, as counted before. Of full pedal with boost there are 0.6 s at a stretch.
 * **A trap for any log count:** a folder can hold `day1.csv`, a file for all days and the `log000N.csv` parts with the same rows. Taken together the 12-9 folder counts everything three times. The tool counts each row once.
 * **Stricter than item 582:** the count before (17 in 52 minutes) is uncertain too. "FEWER" needs 4 or fewer in 30 minutes, 11 or fewer in 60.
+
+---
+
+## 593. Letting FLKC learn from load 0.90 would not take timing out of the highway knock zone: a learned step is gone after 3.6 s, and knock comes every three minutes — **ANSWERS plan row 407; ADDS to items 243, 473 and 537; 2026-12-31; SINGLE READER; EMULATION**
+
+Page: `docs/knock.md`. Trace: `disassembly/analysis/learning_the_highway_knock_trace.txt`. Check: `scripts/trace/emu_learning_the_highway_knock.py` (3 checks, all PASS).
+
+| 3300 rpm, load 1.0 | 20.19e | "Fine Correction Range (Load)" from 0.90 |
+|---|---|---|
+| One knock | FBKC −1.40, gone in 2.3 s | FLKC −1.01, gone in 3.6 s |
+| Three at once | −4.20, 6.8 s | −3.03, 9.5 s |
+| Ten minutes at the logged rate, mean | −0.007 to −0.039° | −0.006 to −0.036° |
+| Five at once at load 1.15 | −7.00, IAM stays 1.0 | table wiped, IAM 0.75 |
+
+* **The range is the only switch** once IAM counts as confirmed (byte `0xFFFF3244` = 5, which it is after some seconds in boost). Before that the knock advance must be over 3.8° (item 537), which it is from load 1.15 up.
+* **A cell kept at −1** acts again on the next visit. With the first column border left at 1.2 it also acts at load 0.6.
+* **So** a lasting change there has to be typed into base timing, as 20.19f does.

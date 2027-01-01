@@ -1,0 +1,82 @@
+====================================================================================================================
+LETTING THE PROGRAM LEARN THE HIGHWAY KNOCK
+====================================================================================================================
+Date           : 2026-12-31 (Batch 57 row 407, corrections item 593)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_learning_the_highway_knock.py (all PASS); fn_dump listings.
+Builds on      : items 41, 126, 243, 473, 537, 582
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 407): what would happen if the learned table worked from load 0.9, and what could go wrong?
+
+SHORT ANSWER: possible, useless, and with a risk.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Two copies of 20.19e: load range of FLKC from 0.85 / 0.90 (now 1.25 / 1.30), and the same with column borders 0.9, 1.2, 1.7, 2.2. Knock flag set by hand for single half turns, then by dice at 0.33 incidents a minute for ten
+minutes of cruise, then one knock followed by a minute at light load.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    copy, load, hits | lowest FBKC + FLKC, FBKC, FLKC, IAM | back to 0 after ms | cells not 0 at the end | timing before
+       20.19e 1.0 1 | -1.40 -1.40 0.00 1.00 | 2263 | {} | 19.21
+       20.19e 1.0 3 | -4.20 -4.20 0.00 1.00 | 6817 | {} | 19.21
+       20.19e 1.0 5 | -7.00 -7.00 0.00 1.00 | 11363 | {} | 19.21
+       20.19e 1.15 1 | -1.40 -1.40 0.00 1.00 | 2263 | {} | 19.06
+       20.19e 1.15 3 | -4.20 -4.20 0.00 1.00 | 6817 | {} | 19.06
+       20.19e 1.15 5 | -7.00 -7.00 0.00 1.00 | 11363 | {} | 19.06
+       range 1.0 1 | -1.01 0.00 -1.01 1.00 | 3617 | {} | 19.21
+       range 1.0 3 | -3.03 0.00 -3.03 1.00 | 9463 | {} | 19.21
+       range 1.0 5 | -5.05 0.00 -5.05 1.00 | 15281 | {} | 19.21
+       range 1.15 1 | -1.01 0.00 -1.01 1.00 | 3617 | {} | 19.06
+       range 1.15 3 | -3.03 0.00 -3.03 1.00 | 9463 | {} | 19.06
+       range 1.15 5 | -4.04 0.00 -4.04 0.75 | 154 | {} | 19.06
+       range and columns 1.0 1 | -1.01 0.00 -1.01 1.00 | 3617 | {} | 19.21
+       range and columns 1.0 3 | -3.03 0.00 -3.03 1.00 | 9463 | {} | 19.21
+       range and columns 1.0 5 | -5.05 0.00 -5.05 1.00 | 15281 | {} | 19.21
+       range and columns 1.15 1 | -1.01 0.00 -1.01 1.00 | 3617 | {} | 19.06
+       range and columns 1.15 3 | -3.03 0.00 -3.03 1.00 | 9463 | {} | 19.06
+       range and columns 1.15 5 | -4.04 0.00 -4.04 0.75 | 154 | {} | 19.06
+    ten minutes at the logged rate: copy, dice | incidents | mean FBKC + FLKC | share of time under -0.3 | cells, IAM
+       20.19e 1 | 5 | -0.017 | 1.9 % | {} 1.0
+       range 1 | 5 | -0.015 | 1.8 % | {} 1.0
+       range and columns 1 | 5 | -0.015 | 1.8 % | {} 1.0
+       20.19e 2 | 2 | -0.007 | 0.8 % | {} 1.0
+       range 2 | 2 | -0.006 | 0.7 % | {} 1.0
+       range and columns 2 | 2 | -0.006 | 0.7 % | {} 1.0
+       20.19e 3 | 4 | -0.039 | 2.6 % | {} 1.0
+       range 3 | 4 | -0.036 | 2.9 % | {} 1.0
+       range and columns 3 | 4 | -0.036 | 2.9 % | {} 1.0
+    hit, then a minute at load 0.6, then back: (FBKC, FLKC, IAM) after the hit, at 0.6, back at 1.0
+       20.19e | (-1.4, 0.0, 1.0) (0.0, 0.0, 1.0) (0.0, 0.0, 1.0)
+       range | (0.0, -1.01, 1.0) (0.0, -1.01, 1.0) (0.0, -1.01, 1.0)
+       range and columns | (0.0, -1.01, 1.0) (0.0, 0.0, 1.0) (0.0, -1.01, 1.0)
+    L0 PASS every function ran
+    L1 PASS only the copies learn at load 1.0 and 1.15
+    L2 PASS at the logged rate the mean timing taken off stays under 0.15 degrees in every copy
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. FIRST TRY: at load 1.0 the copies did not learn. The car in the emulation had never been in boost, so IAM was not confirmed (byte [3244] bit 0), and then the program wants 3.8 degrees of knock advance first. At load 1.0
+   there are 1.9. Eight seconds at load 2 before the test put [3244] to 5, as on a driven car.
+2. WHY NOTHING BUILDS UP: +0.25 every 720 ms while the engine is in the cell. One knock in three minutes is undone fifty times over.
+3. BOOST CUT BY LEARNED KNOCK needs cells under -2 and IAM under 0.5 (items 126, 141); not reached here.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A longer "Fine Correction Advance Delay" would hold a step longer, everywhere in the table. Not tried.
+- Dice, three runs of ten minutes.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

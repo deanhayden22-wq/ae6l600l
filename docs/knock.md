@@ -288,3 +288,9 @@ Documented in `knock_flkc_report.txt`, kept here for context:
 
 Just after the pedal is pressed, logged timing can drop by about 15 degrees for one to three rows while FBKC and FLKC stay 0. That is the
 stock tip-in timing pull `[805C]` (corrections item 224), not the knock control. It shows in about 6 of 10 presses from a closed pedal.
+
+## Learning below load 1.25? Not worth it (item 593)
+
+If "Fine Correction Range (Load)" began at 0.85 / 0.90, the highway knock would go into FLKC in place of FBKC: −1.01° for 3.6 s in place of −1.40° for 2.3 s. At the logged rate that is 0.02° less timing on average, as now. FLKC
+comes back by +0.25° every 0.72 s, so nothing builds up at one knock every three minutes. What it would add: a cell left at −1 acts again on the next visit, with the present columns also at load 0.6; and a burst of four or five knocks
+at load 1.15 wipes the whole learned table and takes IAM to 0.75.
