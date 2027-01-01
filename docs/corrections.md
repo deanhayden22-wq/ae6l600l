@@ -13855,3 +13855,24 @@ Target minus what the injectors feed, psi (+ = too much):
 * **Until then, in air under 50 °F:** off the pedal by about 5300 rpm.
 * **Check of the air temperature rule:** in the logs load per psi is 1.6 to 15.9 % higher in cold air (41 to 45 °F against 82 to 91), the rule says 8 to 10; the middle is within 1 %. No logged boost was colder than that range shows, so 10 to 30 °F is the rule carried on.
 * **Thin data:** the feed limit at 6000 and 6400 rpm rests on a handful of log rows (item 519), 1 to 2 psi either way.
+
+---
+
+## 547. A new tune file can be checked for the known traps before the flash: `python scripts/check_tune.py NEW.bin` — **ANSWERS plan row 360; 2026-12-31; SINGLE READER; TOOL, TESTED ON COPIES**
+
+Trace: `disassembly/analysis/check_tune_trace.txt`. Check: `scripts/trace/emu_check_tune.py` (6 checks, all PASS).
+
+It compares a file with 20.19e (or a second file you name), lists the tables changed, and names:
+
+| Group | Traps |
+|---|---|
+| File | checksum, bytes changed that no definition names, an axis that goes down, edits in tables that do nothing |
+| Boost | target within 2 psi of P0108, boost cut that cannot act or waits long, target too low for the correction, duty over 80, target over what the injectors feed, target changed without duty |
+| Timing | Primary above its "Reference" twin, knock advance under the IAM border, gear timing factor above 0 |
+| Pedal and rev limit | SI-DRIVE maps or Limits A and B not equal, zero torque request, 4th gear limit, rev limit stages not equal |
+| Fuel | lean cells in boost, airflow curve that goes down, CL to OL Delay, airflow curve together with timing, injector size without all its numbers, dead time forgotten |
+
+* **On 20.19e:** two traps, both known: the boost cut cannot act (item 418), and the 6000 rpm target is 1.5 psi over the injectors (item 519).
+* **Tested:** 19 bad edits, each seen and nothing else blamed; four harmless edits stay quiet; the repaired setups of items 517, 519 and 518 lose their trap.
+* **Not a safety check.** "No trap found" says nothing about knock, heat, or an edit this project has not looked at.
+* **Two rules are rough:** the feed limit is for 80 °F air (item 546), and lean means over 12.5 AFR from load 2.0 and 2400 rpm, a plain choice.

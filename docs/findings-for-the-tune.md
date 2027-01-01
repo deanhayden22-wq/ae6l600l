@@ -18,6 +18,8 @@ seen in a log says so. Numbers in brackets are item numbers in `corrections.md`.
 
 ## Before you edit
 
+After the edit, before the flash: `python scripts/check_tune.py "rom/NEW.bin"` names the traps below if the file steps into one (547).
+
 | Table or subject | What to know |
 |---|---|
 | Anything at full pedal | which table is in charge at each rpm and gear: `full-pedal-limits.md` (465) |

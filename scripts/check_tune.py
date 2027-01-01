@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Look a new tune file over before it is flashed: does it step into a trap this project already knows?
+
+    python scripts/check_tune.py "rom/NEW.bin"                  against 20.19e
+    python scripts/check_tune.py "rom/NEW.bin" "rom/OLD.bin"    against another file
+
+Reads only.  TRAP = an edit that does not do what the editor shows, or does harm.  LOOK = fine if you meant it.  Numbers in brackets are items
+in docs/corrections.md.  "No trap found" means only that none of THESE traps is in the file; it is not a safety check.  Tests: scripts/trace/emu_check_tune.py (item 547)."""
+import os,re,struct,sys
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,os.path.join(ROOT,'scripts'))
+import defs,injector_rescale as INJ,rom_checksum
+D=defs.load(); PSI=51.71493; ATM=14.4
+FEED=((5200,23.1),(5600,19.2),(6000,15.5),(6400,15.3))                 # psi the present injectors feed at 80 F (item 519)
+NAMED={0xCBC0D:'boost cut wait byte',0xD2D48:'gear timing factor',0xD2EDC:'IAM knock advance border',0xC3BB0:'MAF Compensation (IAT)'}
+f4=lambda r,a:struct.unpack_from('>f',r,a)[0]
+def grid(r,n):
+    t=D.get(n); v=t.read(r); return [float(x) for x in t.x_axis.read(r)],[float(y) for y in t.y_axis.read(r)],v
+def flat(v): return [x for e in v for x in flat(e)] if isinstance(v,(list,tuple)) else [v]
+def line(P,x):
+    for (a,p),(b,q) in zip(P,P[1:]):
+        if x<=b: return p+(q-p)*max(0.,x-a)/(b-a)
+    return P[-1][1]
+def spans():
+    """every byte range a definition names, tables and axes"""
+    o=[]
+    for t in D.tables:
+        if t.address and t.byte_length: o.append((t.address,t.address+t.byte_length,t.name))
+        for a in t.axes:
+            if a.address and a.byte_length: o.append((a.address,a.address+a.byte_length,t.name+' axis'))
+    return o
+def changed(new,old):
+    """names of tables that differ, and changed byte ranges no definition names"""
+    diff={i for i in range(len(new)) if new[i]!=old[i] and not rom_checksum.TABLE<=i<rom_checksum.TERMINATOR_AT+12}; names={}; left=set(diff)
+    for a,b,n in spans():
+        h=diff.intersection(range(a,b))
+        if h: names[n]=len(h); left-=h
+    for a,n,*_ in INJ.UNDEFINED: left-=set(range(a,a+4*n))
+    left-={x for a in NAMED for x in range(a,a+(1 if a==0xCBC0D else 4))}; o=[]
+    for i in sorted(left): 
+        if o and i-o[-1][1]<=4: o[-1][1]=i
+        else: o.append([i,i])
+    return names,o
+def dead():
+    """addresses listed in docs/tables-without-effect.md"""
+    o=set()
+    for l in open(os.path.join(ROOT,'docs','tables-without-effect.md'),encoding='utf-8'):
+        c=l.split('|')
+        if len(c)<5 or '`0x0' not in c[2]: continue
+        o|={int(x,16) for x in re.findall(r'0x0[0-9A-F]{5}',c[2])}
+        for a,b in re.findall(r'`(0x0[0-9A-F]{5})`\.\.`(0x0[0-9A-F]{5})`',c[2]): o|={t.address for t in D.tables if t.address and int(a,16)<=t.address<=int(b,16)}
+    return o
+def check(new,old):
+    """list of (TRAP or LOOK, short key, text)"""
+    o=[]; T=lambda k,t:o.append(('TRAP',k,t)); L=lambda k,t:o.append(('LOOK',k,t))
+    if len(new)!=rom_checksum.ROM_SIZE: return [('TRAP','size','the file is %d bytes, not 1 MB'%len(new))]
+    p=rom_checksum.check(new)[0]
+    if p: T('checksum','checksum wrong; the throttle motor stays off at key-on (299): '+'; '.join(p[:2]))
+    names,left=changed(new,old); has=lambda n:n in names
+    if left: T('unnamed','bytes changed that no definition names: '+', '.join('0x%05X..%05X'%(a,b) for a,b in left[:6])+(' and %d more'%(len(left)-6) if len(left)>6 else ''))
+    for t in D.tables:
+        for a in t.axes if t.address else ():
+            try: v=[float(x) for x in a.read(new)]
+            except Exception: continue
+            if len(v)>2 and v[0]<v[-1] and any(q<p for p,q in zip(v,v[1:])): T('axis','an axis of "%s" goes down somewhere; lookups there are wrong'%t.name); break
+    di=dead(); w=[t.name for t in D.tables if t.address in di and has(t.name) and not t.name.startswith('Requested Torque')]
+    if w: T('dead','edited, but these do nothing in this tune (417, tables-without-effect.md): '+', '.join(w))
+    # boost
+    X,Y,tb=grid(new,'Target Boost_'); atm=ATM; full=[i for i,x in enumerate(X) if x>=340]; hi=max(max(v) for v in tb); lim=D.get('Manifold Pressure Sensor Limits (CEL)').read(new); m=D.get('Manifold Pressure Sensor Scaling_'); mm=lambda v:(v*f4(new,0xD8AD8)+f4(new,0xD8ADC))/PSI-atm
+    p0108=mm(flat(lim)[0]); wait=(new[0xD8A39]+1)*.064; BX,BY,bv=grid(new,'Boost Limit (Fuel Cut)_'); ic=min(range(len(BX)),key=lambda i:abs(BX[i]-atm)); cut=min(v[ic] for y,v in zip(BY,bv) if y>=2400)-atm; cw=new[0xCBC0D]*.032
+    if hi>p0108-2: T('p0108','highest boost target %.1f psi, P0108 comes at %.1f psi after %.2f s and takes the wastegate duty to 0 (358, 478); leave about 2 psi'%(hi,p0108,wait))
+    if cut>p0108 or (cw>wait and cut>p0108-3): T('cut','the boost fuel cut (%.1f psi, %.2f s) cannot act before P0108 (%.1f psi, %.2f s) (418, 517)'%(cut,cw,p0108,wait))
+    elif cw>.3: L('cutwait','the boost fuel cut waits %.2f s; a stuck wastegate makes 13 psi more in half a second (544)'%cw)
+    gate=flat(D.get('TD Activation Thresholds (Target Boost)_').read(new)); g=max(gate) if max(gate)<60 else max(gate)/PSI; low=[(y,tb[j][i]) for j,y in enumerate(Y) for i in full if 2800<=y<=6000 and 5<tb[j][i]<g+.5]
+    if low: T('lowtarget','boost target %.1f psi at %d rpm is under the %.1f psi from which the boost correction works; that gives MORE boost, 18 to 22 psi (515, 530)'%(low[0][1],low[0][0],g))
+    _,_,md=grid(new,'Max Wastegate Duty_'); cap=f4(new,0x14004)
+    if max(flat(md))>cap+.05:
+        n=sum(x>cap+.05 for x in flat(md)); q=sum(x>cap+.05 for x in flat(grid(old,'Max Wastegate Duty_')[2])); (T if n!=q else L)('duty','%d cells of Max Wastegate Duty are over %.0f and act as %.0f (126)%s'%(n,cap,cap,'' if n!=q else '; same as before'))
+    flow=f4(new,0xCBE0C)/4916.; over=[]
+    for r,p in FEED:
+        t=max(line([(y,tb[j][i]) for j,y in enumerate(Y)],r) for i in full); q=(p+ATM)/flow-ATM
+        if t>q+.3: over.append('%d rpm %.1f against %.1f'%(r,t,q))
+    if over: T('feed','boost target over what the injectors feed at 80 F air, colder is worse (519, 546), psi: '+', '.join(over))
+    if has('Target Boost_') and not(has('Max Wastegate Duty_') or has('Initial Wastegate Duty_')): L('dutywith','Target Boost changed, duty tables not; boost follows mostly the duty (515, 530)')
+    # timing
+    P,R='Base Timing Primary %s','Base Timing Reference %s (AVCS related)'
+    for c in('Cruise','Non-Cruise'):
+        a,z,ao=[flat(D.get(n).read(r)) for n,r in((P%c,new),(R%c,new),(P%c,old))]; up=sum(x>q+.05 and x>y+.05 for x,y,q in zip(a,z,ao))
+        if up: T('twin','"%s" raised in %d cells above its "Reference" twin; the twin is the upper limit (127, 537)'%(P%c,up))
+    LD,RP,ka=grid(new,'Knock Correction Advance Max Non-Cruise'); kb=f4(new,0xD2EDC); kb=kb if 0<kb<20 else 3.8; n=sum(ka[j][i]<kb for j,y in enumerate(RP) for i,x in enumerate(LD) if x>=1.19 and 2000<=y<=6000)
+    if n: T('iam','%d cells of Knock Correction Advance Max at load 1.2 and up are under %.1f deg; IAM does not work there (537)'%(n,kb))
+    gf=f4(new,0xD2D48)
+    if gf>0: T('geartiming','factor 0x0D2D48 is %.2f: the per-gear timing tables now ADD timing (297, 524)'%gf)
+    # torque request
+    sp=D.get('Requested Torque (Accelerator Pedal) SI-DRIVE Sport').read(new)
+    if any(D.get('Requested Torque (Accelerator Pedal) SI-DRIVE '+n).read(new)!=sp for n in('Sport Sharp','Intelligent')): T('sidrive','the three SI-DRIVE pedal maps differ; only Sport is used (120)')
+    if D.get('Requested Torque Limit A (Per Gear/Engine Speed)').read(new)!=D.get('Requested Torque Limit B (Per Gear/Engine Speed)').read(new): T('limitab','Requested Torque Limit A and B differ; only A is used (120)')
+    z=[(y,x) for y,v in zip(grid(new,'Requested Torque (Accelerator Pedal) SI-DRIVE Sport')[1],sp) for x in v[2:] if x<=0]
+    if z: T('zero','torque request 0 past the first pedal columns at %d rpm (385)'%z[0][0])
+    la=D.get('Requested Torque Limit A (Per Gear/Engine Speed)').read(new)
+    if min(la[3])<X[-1]: L('gear4','Limit A in 4th gear is %d, so the last boost and duty column (%d) is never used there (436)'%(min(la[3]),X[-1]))
+    # rev limit, fuel
+    a=[f4(new,x) for x in(0xCC500,0xCC504,0xCC510,0xCC514)]
+    if a[0]!=a[2] or a[1]!=a[3]: T('rev','rev limit %g / %g and its second stage %g / %g differ; the lower one counts (108)'%tuple(a))
+    if a[1]>=a[0]: T('revorder','rev limit resume %g is not under the cut %g'%(a[1],a[0]))
+    if new[0xCBC62]!=old[0xCBC62]: L('cldelay','CL to OL Delay changed from %d to %d: above 0 the delay tables, asleep until now, come back to life (417)'%(old[0xCBC62],new[0xCBC62]))
+    mf=[x for x in flat(D.get('MAF Sensor Scaling').read(new))]
+    if any(q<p for p,q in zip(mf,mf[1:])): T('maf','the airflow curve goes down somewhere')
+    if has('MAF Sensor Scaling') and any(has(P%c) for c in('Cruise','Non-Cruise')): L('maftiming','airflow curve and base timing changed together; the curve moves the load at which timing applies (540)')
+    LX,LY,ol=grid(new,'Primary Open Loop Fueling (KCA Alternate Mode)'); w=[(y,x,ol[j][i]) for j,y in enumerate(LY) for i,x in enumerate(LX) if x>=2. and 2400<=y<=6700 and ol[j][i]>12.5]
+    if w: T('lean','open loop mixture %.1f at %d rpm, load %.1f'%(w[0][2],w[0][0],w[0][1]))
+    # injectors: the flow number against everything that must move with it
+    k=f4(new,0xCBE0C)/f4(old,0xCBE0C); late=[]
+    def moved(a,b,want): return all(abs(p-q*want)<=max(.03*abs(q*want),.003) for p,q in zip(a,b))
+    tn=lambda n:D.get(n)
+    for n,_ in INJ.SCALE_DATA:
+        if not moved(flat(tn(n).read(new)),flat(tn(n).read(old)),k): late.append(n)
+    for n,ax in INJ.SCALE_AXIS:
+        if not moved(flat(tn(n).x_axis.read(new)),flat(tn(n).x_axis.read(old)),k): late.append(n+' axis')
+    for a,n,how,_ in INJ.UNDEFINED:
+        if not moved([f4(new,a+4*i) for i in range(n)],[f4(old,a+4*i) for i in range(n)],k if how=='k' else 1/k): late.append('0x%06X'%a)
+    if abs(k-1)>.01:
+        if late: T('injectors','Injector Flow Scaling changed by x%.3f, but these did not move with it (518): '%k+', '.join(late))
+        if not has('Injector Latency_'): T('deadtime','new injector flow, but the dead time table is unchanged (518)')
+    return o
+def main():
+    a=sys.argv[1:]
+    if not a or a[0] in('-h','--help'): print(__doc__); return 2
+    new=open(a[0],'rb').read(); op=a[1] if len(a)>1 else os.path.join(ROOT,'rom','AE5L600L 20g rev 20.19e.bin'); old=open(op,'rb').read(); print('new:',a[0]); print('against:',op)
+    if len(new)==len(old):
+        n,_=changed(new,old); print('tables changed: '+(', '.join(sorted(n)) or 'none'))
+    R=check(new,old)
+    for lv in('TRAP','LOOK'):
+        for l,k,t in R:
+            if l==lv: print('%s  %-11s %s'%(l,k,t))
+    print('%d trap(s), %d to look at'%(sum(l=='TRAP' for l,*_ in R),sum(l=='LOOK' for l,*_ in R)) if R else 'No trap found.'); return 0
+if __name__=='__main__': sys.exit(main())
