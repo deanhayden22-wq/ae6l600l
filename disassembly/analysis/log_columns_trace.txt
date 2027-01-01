@@ -1,0 +1,76 @@
+====================================================================================================================
+THE LOG COLUMNS, EACH AGAINST THE ROM
+====================================================================================================================
+Date           : 2026-12-31 (Batch 55 row 386, corrections item 572)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_log_columns.py (all PASS); fn_dump listings.
+Builds on      : items 111, 116, 139, 400, 533, 571
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 386): what is each column really, its unit, its limits and its traps?
+
+SHORT ANSWER: the formulas in logcfg.txt are right. The page docs/logs.md was not: AFC was described backwards. Throttle shows 1.25 times the plate angle.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+For each id of logs/logcfg.txt the routine from the table 0x06423C was run with a known value in the cell it reads. The byte or word it sends went through the formula of the
+file. Slope = change of the log number over change of the cell. Then the same for all 113 numeric ids, to find routines that change the value before they send it.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    column | id | cell | step | lowest and highest it can show | log number per unit of the cell
+       AFR         | 0x046  | [653C] | 0.115 | 0 to 29.285 | 14.7
+       FFB         | RAM    | [6852] | 16 bit, step 0.007174 | read straight
+       EGT         | 0x044  | [40C8] | 1 | 0 to 255 | 1
+       AFC         | 0x009  | [76D4] | 0.781 | -100 to 99.219 | 100
+       AFL         | 0x00A  | [7878] | 0.781 | -100 to 99.219 | 100
+       RPM         | 0x00E  | [6624] | 0.25 | 0 to 16384 | 1
+       MPH         | 0x010  | [6600] | 0.621 | 0 to 158.45 | 0.62137
+       Timing      | 0x011  | [7E90] | 0.5 | -64 to 63.5 | 1
+       IAT         | 0x012  | [4128] | 1.8 | -40 to 419 | 1.8
+       MAF         | 0x013  | [63C4] | 0.01 | 0 to 655.35 | 1
+       MAF(V)      | 0x01D  | [4042] | 0.02 | 0 to 5.1 | 7.5556e-05
+       Accelerator | 0x029  | [64D8] | 0.392 | 0 to 100 | 1
+       Throttle    | 0x015  | [62D4] | 0.392 | 0 to 100 | 1.25
+       RQTQ        | RAM    | [8558] | float | read straight
+       ATM(psi)    | 0x023  | [689C] | 0.145 | 0 to 37 | 0.019345
+       MAP         | 0x00D  | [620C] | 0.145 | 0 to 36.975 | 0.019332
+       Trgt_Boost  | RAM    | [5CA4] | float | read straight
+       IAM         | 0x0F9  | [3234] | 0.0625 | 0 to 15.938 | 1
+       CL/OL       | RAM    | [AF71] | 8 bit, step 1 | read straight
+       FLKC        | 0x199  | [828C] | 0.25 | -32 to 31.75 | 1
+       FBKC        | RAM    | [81F0] | float | read straight
+       avcs        | 0x03D  | [9168] | 1 | -50 to 205 | 1
+       wgdc        | 0x030  | [5C98] | 0.392 | 0 to 100 | 1.0004
+       tdi         | RAM    | [5CB0] | float | read straight
+       Tdp         | RAM    | [5CAC] | float | read straight
+       IPW         | 0x020  | [7D84] | 0.256 | 0 to 65.28 | 0.001
+       KNOCK_FLAG  | RAM    | [81BA] | 8 bit, step 1 | read straight
+       ECT         | 0x008  | [4144] | 1.8 | -40 to 419 | 1.8
+    C1 PASS these columns show their cell one to one in the unit of the log
+    C2 PASS Throttle shows 1.250 times the plate angle of [62D4]
+    ALL PASS 2
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. TWO IDS CHANGE THE VALUE FIRST: 0x009 takes 1 away, 0x032 multiplies by 100. docs/ssm-ids.md listed only the last conversion; emu_ssm_ids.py now measures it.
+2. PRESSURES: 0.01933 per mmHg is psi, to 0.05 %.
+3. MAF(V): 5 V are 65,536 counts.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- wbo2 comes from the logger and was not examined here.
+- The notes in the column table on behaviour come from the items named there, not from this run.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: table 0x06423C, 0x05D2C0, [76D4], [7878], [62D4], [69F0].

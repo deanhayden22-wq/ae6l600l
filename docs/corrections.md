@@ -14351,3 +14351,17 @@ Trace: `disassembly/analysis/wideband_delay_trace.txt`. Tool: `scripts/trace/wid
 * **After a fuel cut** the wideband answers later than that, because one AFR of change has to build up. At idle airflow it needs half a second to show fuel again.
 * **Earlier items hold:** item 560 was run again with 0.15 instead of 0.25 s; shares change by one point, conclusions not. Item 541 compared levels over longer stretches.
 * **The logger writes a row every 0.04 s,** so differences under that mean nothing.
+
+---
+
+## 572. What each log column is, measured through the ROM's own logger routines: AFC plus means fuel added (the page said the opposite), Throttle is 1.25 times the program's plate angle, MAP stops at 36.98 psi — **ANSWERS plan row 386; CORRECTS `docs/logs.md` and two rows of `docs/ssm-ids.md` (item 400); 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/log_columns_trace.txt`. Check: `scripts/trace/emu_log_columns.py` (2 checks, all PASS).
+
+Each ECU column of `logs/logcfg.txt` was sent by the ROM from a known value and decoded with the formula of that file.
+
+* **`docs/logs.md` was wrong on:** AFC ("accel enrichment, negative = enriching"; it is the closed loop correction and minus takes fuel away), AFL ("not characterized"), KNOCK_FLAG, the wideband delay, and the column list. Rewritten.
+* **The formulas in `logcfg.txt` are right** for all columns but one: Throttle shows 1.25 times the plate angle in `[62D4]` (item 139 had seen it). Keep it for comparison with old logs; multiply by 0.8 to compare with a table in plate angle.
+* **Coarse columns:** IPW 0.256 ms (10 % of an idle pulse), Timing 0.5°, AFC and AFL 0.8 %, avcs 1°.
+* **MAP ends at 36.98 psi absolute**, 22.3 psi of boost at 14.7 outside. P0108 sits just there (item 535), so this column cannot show whether a pull went over it.
+* **`docs/ssm-ids.md`:** id `0x009` has no offset (`[76D4]` is a factor, 1.0 = no correction), id `0x032` is 0 to 1, not 0 to 100. The routine changes both values before sending. All other float ids were tested one by one and are right.
