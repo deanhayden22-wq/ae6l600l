@@ -35,6 +35,8 @@ before making a decision.
   its trace, how well it rebuilds, what is missing. **Start here when a logged
   value does not match its table.**
 - `scripts/check_tune.py NEW.bin` — looks a new tune file over for the traps in findings-for-the-tune.md (item 547)
+- [next-steps-with-the-car.md](next-steps-with-the-car.md) — what to build, log and drive next, in order, and what each result decides (item 595)
+- `scripts/score_log.py "logs/<day>"` — knock of new logs against before: minutes, incidents, verdict per zone (item 592)
 - [first-drives-after-injectors.md](first-drives-after-injectors.md) — one page for the first drives after new injectors: what to do in which order, and what each mistake looks like
 - [after-a-flash.md](after-a-flash.md) — what the ECU learns again after a flash, when, and what is off until then
 - [edit-side-effects.md](edit-side-effects.md) — which outputs move when one table is edited

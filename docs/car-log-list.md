@@ -1,6 +1,6 @@
 # What only the car can tell
 
-One list of every open question that needs a log or a parked read (items 106 to 545). Made by `scripts/trace/car_log_groups.py`; edit the list there.
+One list of every open question that needs a log or a parked read (items 106 to 595). Made by `scripts/trace/car_log_groups.py`; edit the list there.
 
 **How to use it.** One group per drive. Each group fits in one log request beside today's `logs/logcfg.txt` (38 bytes are left of 84, item 386). Ready-to-paste channels: `logs/logcfg_car_groups.txt`. None of these channels has been tried on the car.
 
@@ -167,6 +167,16 @@ Half an hour, warm, with idle and steady 30 to 60 mph. Then run `scripts/trace/i
 | `0xFFFF4130` | float | BattV | Is dead time right at other battery voltages? | trims that move with voltage: that dead time column is off | 529 |
 | `0xFFFF7D8C` | float | PulseC3 | How much wider does cylinder 3 run than the logged cylinder 1? | microseconds with dead time; 3 to 4 % wider from 5600 rpm is normal | 514 |
 | `0xFFFF8360` | float | PumpFlow2 | Is the fuel pump estimate right after the swap? | far from injector duty: 0x0C14D0 was not scaled (item 518) | 324 |
+
+## J. Defrost on and off on the highway
+
+5th gear, steady, load about 1.0: two minutes on, two minutes off, three times. 9 bytes.
+
+| Address | Type | Channel | Question | What the answer means | Item |
+|---|---|---|---|---|---|
+| `0xFFFF5BE2` | byte | ACcomp | Does the mixture follow the air conditioning compressor? | 1 = compressor on; wideband over command moves with it: pump voltage or grounds, not the program | 595 |
+| `0xFFFF8354` | float | PumpDuty2 | same | 100 the whole time at load 1.0; compare only rows with the same duty | 595 |
+| `0xFFFF4130` | float | BattV2 | same | volts; a drop with the compressor on that goes with a leaner wideband: pump voltage | 595 |
 
 ## Drives that need no extra channel
 

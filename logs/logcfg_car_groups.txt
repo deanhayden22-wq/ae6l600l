@@ -378,3 +378,18 @@ paramname = PumpFlow2
 paramid = 0xFF8360
 isfloat = 1
 scalingrpn = x
+
+;---------------- J. Defrost on and off on the highway (9 bytes) ----------------
+paramname = ACcomp
+paramid = 0xFF5BE2
+scalingrpn = x
+
+paramname = PumpDuty2
+paramid = 0xFF8354
+isfloat = 1
+scalingrpn = x
+
+paramname = BattV2
+paramid = 0xFF4130
+isfloat = 1
+scalingrpn = x

@@ -14665,3 +14665,13 @@ Open points of items 512 to 593 that only the car can settle:
 | Fuel pressure, or the defrost on / off test | 583, 584, 591 |
 | The new injectors: data sheet, flow, smallest pulse, first start | 518, 536, 543, 554 |
 | Two minutes at a steady 43 g/s, so that the learned cell for full pedal fills | 538 |
+
+---
+
+## 595. The next steps with the car on one page, in order, with what each result decides; a log group for the defrost test added — **ANSWERS plan row 409; COLLECTS items 545 and 580 to 594; 2026-12-31; SINGLE READER; NO NEW FINDING ABOUT THE ROM**
+
+Page: `docs/next-steps-with-the-car.md`. Trace: `disassembly/analysis/next_steps_with_the_car_trace.txt`. Check: `scripts/trace/emu_car_log_list.py` (4 checks, all PASS).
+
+* **Order:** first one highway drive with the knock cells (group G), because item 588 leaves open whether that knock is real; then build 20.19f; then one pull in 3rd to 5200 rpm; then score as the minutes come in.
+* **New group J** in `docs/car-log-list.md` for the defrost test: byte `0xFFFF5BE2` (compressor), `0xFFFF8354` (pump duty), `0xFFFF4130` (battery), 9 bytes.
+* **The first step can be skipped;** then a failed score cannot be told from noise.
