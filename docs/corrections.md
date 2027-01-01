@@ -13948,7 +13948,7 @@ Trace: `disassembly/analysis/hot_air_full_pedal_trace.txt`. Check: `scripts/trac
 * **What it means (inferred):** hot air at the same boost knocks more easily, and the ECU takes nothing off for it above 4000 rpm. Only FBKC answers. Item 481's 0.39° per 10 °F holds at the same load, not at the same boost.
 * **Good side:** the injectors have 10 points more room at 140 °F.
 * **Corrected by item 553:** injector numbers were 6 to 8 points too high at first.
-* **In the logs** there is no sign of more knock in hot air: over load 1.2, 1.8 steps a minute under 60 °F, 4.7 at 60 to 80, 8.7 at 80 to 95, 3.7 at 95 to 110, none in the one minute over 110. The groups differ in load, and over load 2.0 there is almost nothing above 95 °F.
+* **In the logs** there is no sign of more knock in hot air: over load 1.2, 1.8 steps a minute under 60 °F, 4.7 at 60 to 80, 8.7 at 80 to 95, 3.7 at 95 to 110, none in the one minute over 110. The groups differ in load, and over load 2.0 there is almost nothing above 95 °F. (Matched for rpm, load and load rise the difference between 80 to 95 °F and cooler air is gone: item 563.)
 * **So the missing log stays missing.** One 3rd gear pull to 5200 rpm at 100 °F or more, with FBKC, FLKC and bytes `0xFFFF81AD`..`81B0`; expect the timing of the table above. Lower than that is knock.
 * **Not in the model:** the turbo may make less boost in hot air, and the charge cooler's own heat.
 
@@ -14181,3 +14181,23 @@ Trace: `disassembly/analysis/which_injector_size_trace.txt`. Check: `scripts/tra
 * **Item 535 said 680 cc is enough for 21.5 psi.** That leaves out dead time and uses the other of the two ways of item 519, which reads 1 to 2 psi higher. With dead time and the careful numbers it is 18.4 psi at 6400 rpm and 90 % open.
 * **What decides more than the size:** a data sheet with dead time against voltage at 43.5 psi and an even flow down to the idle pulse above. Without it any size is a guess.
 * **Not a proposal.** Dead time was taken as today's 0.81 ms for all; alcohol factors (1.13, 1.42) are common figures, not from the ROM. Pump and fuel lines are not looked at.
+
+---
+
+## 563. Knock at 80 to 95 °F is not worse than in cooler air once the driving is the same: 23 steps where 21 were to be expected; what counts is load and above all rising load — **ANSWERS plan row 376; SETTLES the open point of item 551; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/warm_knock_trace.txt`. Check: `scripts/trace/emu_warm_knock.py` (4 checks, all PASS; needs the raw logs); logs: `scripts/trace/warm_knock_in_logs.py`.
+
+All logs of 20.19 to 20.19e, load over 1.2; cells of 500 rpm × 0.3 load × load rising or not:
+
+| Comparison in the same cells | Knock steps | Expected if air made no difference |
+|---|---|---|
+| 80 to 95 °F against 60 to 80 | 23 | 21.0 |
+| 80 to 95 °F against under 60 | 23 | 20.9 |
+| 95 to 110 °F against 60 to 80 | 2 | 3.7 |
+
+* **Load rising against steady:** 41 steps in 8 minutes against 46 in 34, almost **4 times** the rate. At load 1.2 to 1.5 3 times, at 2.1 to 2.7 3 to 5 times.
+* **Where the warm steps come from:** 41 of 46 from three drives (7-19, the 8-14 weekend, 8-22). All are single steps of −1.4°.
+* **The program already allows for air:** at the same rpm and load it takes 1.4° off from 70 to 105 °F. In a full pull that is given back by the lower load (item 551).
+* **The 8.7 a minute of item 551** counted every step, also several within a second, on 20.19c and 20.19e only. Counted once a second it is 4.5 for 20.19c and 3.2 for all revs.
+* **What this cannot say:** anything over load 2.4 in warm air (about a minute of it), or over 110 °F.
