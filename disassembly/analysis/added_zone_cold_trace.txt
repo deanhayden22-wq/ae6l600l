@@ -13,7 +13,8 @@ ANSWER
 THE QUESTION (row 437): cold air adds about 1.5 degrees and 20.19g up to 1.05. Does the sum pass what was ever logged there?
 
 SHORT ANSWER: hardly. In cold air 20.19g commands 19.4 to 23.1 degrees in that zone. The most ever logged at the same spots in air under 50 F is
-20.5 to 23.0, so the new file comes up to the old maximum, at one spot 0.2 over it. It stays 3.9 to 10 degrees under stock.
+21.0 to 23.0, so the new file comes up to the old maximum and passes it by 0.1 to 0.4 at six of eleven spots. At 30 F it stays 2.5 to 9
+degrees under stock.
 
 ====================================================================================================================
 METHOD

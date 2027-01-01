@@ -15189,5 +15189,7 @@ Air under 50 °F, degrees:
 | Stock at 30 °F | 29.7 | 26.9 | 25.1 | 30.5 | 28.2 | 32.1 |
 
 * **Cold air adds 1.5° from 80 to 50 °F and nothing more below that.** Stock goes on adding.
+* **Against the logs:** 20.19g passes the most ever logged under 50 °F by 0.1 to 0.4° at six of the eleven spots, and is under it at five.
+* **Against stock at 30 °F:** 2.5 to 9° less.
 * **The two simply add up.** Nothing in the program holds the sum back, short of knock.
 * **Drive the test of item 622 in cool air, not warm, if the whole amount is to be tested.** In warm air the sum is 1.5 to 3° lower.
