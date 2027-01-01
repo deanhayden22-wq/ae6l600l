@@ -736,6 +736,9 @@ verdict and the 3400-3800 WOT FLKC test are STILL pending a clean 3rd-gear pull
 to 6000+.** And at 85.5% IDC from 57% throttle, that pull will exceed 85% —
 injector swap is now blocking, measured not extrapolated.
 
+> **For the swap (item 230):** cranking fuel is a plain injector time. "Injector Flow Scaling" does not reach it, so scale the six
+> "Cranking Fuel Injector Pulse Width" tables by old flow / new flow as well.
+
 **Backstop:** FLKC one transient cluster (139 decrements / 15.9 min, floor −1.0)
 at 2800-3250 × 1.2-1.5 during a 76-93 MPH highway stint; fully recovered, 0 for
 final 5 h — same family as 5-28's 3400-3800 cluster. AFL re-walked from
@@ -996,7 +999,7 @@ about a third, not half. One -1.0 FLKC. Top end not driven. Full entry in `logs/
   not a finding to fix.
 - **The Cruise / Non-Cruise knock-advance RPM axis mismatch (item 128) is fixed by the owner** in the next rev.
   Not yet in a bin in `rom/`: when that bin arrives, confirm the two "Knock Correction Advance Max" records
-  share one RPM axis.
+  share one RPM axis. *(2026-12-29, item 219: in the `rom/` copy of 20.19e the two axes read the same; in 20.19c they differ.)*
 
 ## Baseline log
 

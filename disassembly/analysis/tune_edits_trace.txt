@@ -1,0 +1,25 @@
+====================================================================================================================
+EVERY TABLE CHANGED BY THE TUNE: DOES THE CHANGE REACH THE ENGINE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 37 row 246, corrections item 436)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_tune_edits.py (all PASS); fn_dump listings.
+Builds on      : items 113, 114, 120, 126, 128, 344, 417, 418, 425.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 246): which edits of 20.19c / 20.19e work, which do nothing, which are held back by another limit?
+
+  123 tables and numbers differ from stock, besides 34 code switches and 3 launch values.  Each was put back to stock on its own and
+  its reader run on both images:  98 change a result that is used, 25 do not.  The list is docs/tune-edits.md.
+  Held back: boost and duty in the 360 torque column (350 limit in gears 4-6); Max Wastegate Duty above 80; MAF limit above 440.6;
+  the boost-limit fuel cut (P0108 first).
+  Log check, logs/8-8 20.19c (2026-08-08), pedal 100 %: Trgt_Boost 22.43 at 4000-4800 rpm with rpm/mph 190, 103 and 84,
+  20.41 at 4200-4600 rpm with rpm/mph 62.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

@@ -1,0 +1,42 @@
+====================================================================================================================
+A SENSOR THAT READS A LITTLE WRONG
+====================================================================================================================
+Date           : 2026-12-30 (Batch 42 row 283, corrections item 470)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_sensor_a_little_wrong.py (all PASS); fn_dump listings.
+Builds on      : items 467, 469; scripts/trace/whole_car.py.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 283): with no code, how much do mixture, boost and timing move for each sensor, so that a log can be read back to the sensor?
+
+  20.19e, 4th gear, 9 s of steady driving per case.  OBSERVED in the emulator.  No code comes in any case [W0].
+
+     sensor                       full pedal, 3500 rpm, 1500 mmHg                       cruise, 2800 rpm, 600 mmHg
+     MAF volts -5 % / +5 %        airflow -18 / +17 %, fuel the same, timing +2.6/-1.7  airflow -12 / +26 %, fuel -8 / +16 % (injector time)
+     MAF volts -1.5 / +1.5 %      airflow -3.8 / +3.3 %, fuel the same, +0.4 / -0.3     airflow -4 / +8 %, fuel -2 / +5 %
+     MAP -5 % / +5 %              fuel the same [W3]; duty, see below                   fuel within 0.5 %
+     intake air 8 C hot / cold    timing -0.5 / +0.7, fuel the same [W2]                nothing
+     coolant 95 C / 86 C          timing -1.0 / 0, fuel the same [W2]                   timing -1.0 / 0
+     battery reading -5 / +5 %    injector time +0.6 / -0.3 % [W5]                      +4.2 / -1.8 %
+     outside pressure -5 / +5 %   duty 74.5 -> 79.1 / the same [W6]                     no boost there
+
+  MAP AND BOOST.  With the true pressure exactly at the target, the duty was 63.  MAP reading 2 % high: 47.  5 % high: 15.  2 % low: 74 [W4].
+     INFERRED: the control drives the READING to the target, so the true pressure ends off by the same percent: MAP 5 % low = about 5 % too much boost
+     (absolute), as long as the duty limit allows it.  Fuel and load follow the MAF, so they stay right for the air that is there.
+
+HOW TO READ IT BACK FROM A LOG
+     fuel trims of the same sign everywhere, more at some MAF volts      MAF
+     fuel trims large at idle and cruise, near 0 at full load            battery reading or dead time
+     boost reading right on target, but airflow and load too high        MAP reads low
+     timing 1 degree under the map with warm engine                      coolant over 90 C (this is the tune's own table, not a fault)
+
+LIMITS
+  No front oxygen sensor in the run, so these are the errors before the fuel correction takes them up.  Speed and airflow were held.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

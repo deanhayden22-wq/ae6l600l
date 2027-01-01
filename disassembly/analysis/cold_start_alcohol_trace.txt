@@ -1,0 +1,64 @@
+====================================================================================================================
+A COLD START WITH ALCOHOL FUEL
+====================================================================================================================
+Date           : 2026-12-31 (Batch 47 row 325, corrections item 512)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_cold_start_alcohol.py (all PASS); fn_dump listings.
+Builds on      : items 505 (alcohol fuel, warm), 116 (learned cells), 248 / 252 (when the sensor is hot), 485 / 496 (cold starts).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 325): how lean is it until closed loop starts, and for how long?
+
+METHOD
+  scripts/trace/emu_cold_start_alcohol.py: the first minute after the engine has caught, 20.19e, with the idle engine of item 475 and the exhaust of item 448; 3.5 % more fuel needed for the same air (from general
+  knowledge, as in item 505).  Coolant rises 0.24 C a second, as in the coldest logged start.  The front sensor becomes hot after 12 s, or after 47 s as in the slowest logged start (items 248, 252).
+
+OBSERVED
+  coolant at start C, fuel needed, sensor hot s, cells learned | closed loop from s | at s: lambda (commanded) AFC, AFL %, closed loop target, coolant C, airflow g/s, cell
+     0.0 1.0 12 0 | 17.856 | 5: 0.719 (0.745) +0.0 +0.0 0.867 1 9.1 1 | 10: 0.734 (0.758) +0.0 +0.0 0.873 2 10.2 1 | 15: 0.754 (0.772) +0.0 +0.0 0.879 4 11.3 1 | 20: 0.887 (0.817) -10.3 +0.0 0.885 5 12.4 1 | 30: 0.899 (0.846) -8.5 +0.0 0.897 7 12.4 1 | 40: 0.911 (0.878) -6.1 +0.0 0.909 10 12.4 1 | 50: 0.920 (0.887) -5.9 +0.0 0.921 12 12.3 1 | 60: 0.932 (0.891) -6.5 +0.0 0.933 14 12.3 1
+     0.0 1.0 47 0 | 47.008 | 5: 0.719 (0.745) +0.0 +0.0 0.867 1 9.1 1 | 10: 0.734 (0.758) +0.0 +0.0 0.873 2 10.2 1 | 15: 0.754 (0.772) +0.0 +0.0 0.879 4 11.3 1 | 20: 0.795 (0.817) +0.0 +0.0 0.885 5 12.4 1 | 30: 0.822 (0.846) +0.0 +0.0 0.897 7 12.4 1 | 40: 0.855 (0.878) +0.0 +0.0 0.909 10 12.4 1 | 50: 0.919 (0.887) -5.8 +0.0 0.921 12 12.3 1 | 60: 0.932 (0.891) -6.5 +0.0 0.933 14 12.3 1
+     0.0 1.035 12 0 | 17.856 | 5: 0.744 (0.745) +0.0 +0.0 0.867 1 9.1 1 | 10: 0.760 (0.758) +0.0 +0.0 0.873 2 10.2 1 | 15: 0.781 (0.772) +0.0 +0.0 0.879 4 11.3 1 | 20: 0.889 (0.817) -7.2 +0.0 0.885 5 12.4 1 | 30: 0.899 (0.846) -5.3 +0.0 0.897 7 12.4 1 | 40: 0.911 (0.878) -2.8 +0.0 0.909 10 12.4 1 | 50: 0.920 (0.887) -2.6 +0.0 0.921 12 12.3 1 | 60: 0.932 (0.891) -3.3 +0.0 0.933 14 12.3 1
+     0.0 1.035 47 0 | 47.008 | 5: 0.744 (0.745) +0.0 +0.0 0.867 1 9.1 1 | 10: 0.760 (0.758) +0.0 +0.0 0.873 2 10.2 1 | 15: 0.781 (0.772) +0.0 +0.0 0.879 4 11.3 1 | 20: 0.823 (0.817) +0.0 +0.0 0.885 5 12.4 1 | 30: 0.851 (0.846) +0.0 +0.0 0.897 7 12.4 1 | 40: 0.885 (0.878) +0.0 +0.0 0.909 10 12.4 1 | 50: 0.919 (0.887) -2.5 +0.0 0.921 12 12.3 1 | 60: 0.932 (0.891) -3.3 +0.0 0.933 14 12.3 1
+     20.0 1.0 12 0 | 12.608 | 5: 0.875 (0.886) +0.0 +0.0 0.962 21 8.6 1 | 10: 0.879 (0.892) +0.0 +0.0 0.963 22 9.4 1 | 15: 0.955 (0.884) -8.4 +0.0 0.965 24 10.6 1 | 20: 0.972 (0.887) -9.9 +0.0 0.966 25 12.7 1 | 30: 0.966 (0.919) -7.2 +0.0 0.968 27 13.0 1 | 40: 0.970 (0.925) -7.2 +0.0 0.970 30 11.8 1 | 50: 0.977 (0.938) -5.1 +0.0 0.974 32 10.9 1 | 60: 0.981 (0.953) -3.9 +0.0 0.979 34 10.8 1
+     20.0 1.0 47 0 | 47.008 | 5: 0.875 (0.886) +0.0 +0.0 0.962 21 8.6 1 | 10: 0.879 (0.892) +0.0 +0.0 0.963 22 9.4 1 | 15: 0.875 (0.884) +0.0 +0.0 0.965 24 10.6 1 | 20: 0.872 (0.887) +0.0 +0.0 0.966 25 12.7 1 | 30: 0.897 (0.919) +0.0 +0.0 0.968 27 13.0 1 | 40: 0.902 (0.925) +0.0 +0.0 0.970 30 11.8 1 | 50: 0.976 (0.938) -5.1 +0.0 0.974 32 10.9 1 | 60: 0.981 (0.953) -3.9 +0.0 0.979 34 10.8 1
+     20.0 1.035 12 0 | 12.608 | 5: 0.906 (0.886) +0.0 +0.0 0.962 21 8.6 1 | 10: 0.910 (0.892) +0.0 +0.0 0.963 22 9.4 1 | 15: 0.956 (0.884) -5.4 +0.0 0.965 24 10.6 1 | 20: 0.971 (0.887) -6.8 +0.0 0.966 25 12.7 1 | 30: 0.966 (0.919) -4.0 +0.0 0.968 27 13.0 1 | 40: 0.971 (0.925) -3.9 +0.0 0.970 30 11.8 1 | 50: 0.977 (0.938) -2.2 +0.0 0.974 32 10.9 1 | 60: 0.981 (0.953) -0.9 +0.0 0.979 34 10.8 1
+     20.0 1.035 47 0 | 47.008 | 5: 0.906 (0.886) +0.0 +0.0 0.962 21 8.6 1 | 10: 0.910 (0.892) +0.0 +0.0 0.963 22 9.4 1 | 15: 0.906 (0.884) +0.0 +0.0 0.965 24 10.6 1 | 20: 0.903 (0.887) +0.0 +0.0 0.966 25 12.7 1 | 30: 0.928 (0.919) +0.0 +0.0 0.968 27 13.0 1 | 40: 0.934 (0.925) +0.0 +0.0 0.970 30 11.8 1 | 50: 0.976 (0.938) -2.1 +0.0 0.974 32 10.9 1 | 60: 0.981 (0.953) -0.9 +0.0 0.979 34 10.8 1
+     0.0 1.035 47 1 | None | 5: 0.744 (0.745) +0.0 +0.0 0.867 1 9.1 1 | 10: 0.760 (0.758) +0.0 +0.0 0.873 2 10.2 1 | 15: 0.781 (0.772) +0.0 +0.0 0.879 4 11.3 1 | 20: 0.823 (0.817) +0.0 +0.0 0.885 5 12.4 1 | 30: 0.851 (0.846) +0.0 +0.0 0.897 7 12.4 1
+     20.0 1.035 47 1 | None | 5: 0.906 (0.886) +0.0 +0.0 0.962 21 8.6 1 | 10: 0.910 (0.892) +0.0 +0.0 0.963 22 9.4 1 | 15: 0.906 (0.884) +0.0 +0.0 0.965 24 10.6 1 | 20: 0.903 (0.887) +0.0 +0.0 0.966 25 12.7 1 | 30: 0.928 (0.919) +0.0 +0.0 0.968 27 13.0 1
+     80.0 1.035 47 1 | None | 5: 0.768 (0.740) +0.0 +3.4 0.971 81 3.8 0 | 10: 0.802 (0.773) +0.0 +3.4 0.970 82 3.7 0 | 15: 0.839 (0.806) +0.0 +3.4 0.970 84 3.7 0 | 20: 0.874 (0.840) +0.0 +3.4 0.970 85 3.7 0 | 30: 0.953 (0.917) +0.0 +3.4 0.970 87 3.7 0
+     0.0 1.035 47 2 | None | 5: 0.720 (0.745) +0.0 +3.4 0.867 1 9.1 1 | 10: 0.735 (0.758) +0.0 +3.4 0.873 2 10.2 1 | 15: 0.755 (0.772) +0.0 +3.4 0.879 4 11.3 1 | 20: 0.796 (0.817) +0.0 +3.4 0.885 5 12.4 1 | 30: 0.823 (0.846) +0.0 +3.4 0.897 7 12.4 1
+     20.0 1.035 47 2 | None | 5: 0.872 (0.886) +0.0 +3.4 0.962 21 8.6 1 | 10: 0.880 (0.892) +0.0 +3.4 0.963 22 9.4 1 | 15: 0.876 (0.884) +0.0 +3.4 0.965 24 10.6 1 | 20: 0.873 (0.887) +0.0 +3.4 0.966 25 12.7 1 | 30: 0.897 (0.919) +0.0 +3.4 0.968 27 13.0 1
+     80.0 1.035 47 2 | None | 5: 0.768 (0.740) +0.0 +3.4 0.971 81 3.8 0 | 10: 0.802 (0.773) +0.0 +3.4 0.970 82 3.7 0 | 15: 0.839 (0.806) +0.0 +3.4 0.970 84 3.7 0 | 20: 0.874 (0.840) +0.0 +3.4 0.970 85 3.7 0 | 30: 0.953 (0.917) +0.0 +3.4 0.970 87 3.7 0
+  C0 PASS every function ran
+  C1 PASS until closed loop starts the whole 3.5 % is missing; leaner by % at s: {(0.0, 12): {3: 3.5, 5: 3.5, 10: 3.5, 15: 3.6, 20: 0.2, 25: 0.0, 30: 0.0, 40: 0.0, 50: 0.0, 60: 0.0}, (0.0, 47): {3: 3.5, 5: 3.5, 10: 3.5, 15: 3.6, 20: 3.5, 25: 3.6, 30: 3.5, 40: 3.5, 50: 0.0, 60: 0.0}, (20.0, 12): {3: 3.5, 5: 3.5, 10: 3.5, 15: 0.1, 20: -0.1, 25: 0.0, 30: 0.0, 40: 0.1, 50: 0.0, 60: 0.0}, (20.0, 47): {3: 3.5, 5: 3.5, 10: 3.5, 15: 3.5, 20: 3.6, 25: 3.4, 30: 3.5, 40: 3.5, 50: 0.0, 60: 0.0}}
+  C2 PASS from 4 s after closed loop starts the mixture is the same
+  C3 PASS closed loop starts at the same second; lambda stays under 1 all the time
+  C4 PASS (coolant, cells learned): applied AFL %, leaner by %, airflow at 10 s: {(0.0, 1): (0.0, 3.5, 10.2), (0.0, 2): (3.4, 0.1, 10.2), (20.0, 1): (0.0, 3.5, 9.4), (20.0, 2): (3.4, 0.1, 9.4), (80.0, 1): (3.4, None, 3.7), (80.0, 2): (3.4, None, 3.7)}
+  ALL PASS 5
+
+READING IT
+  1  Until closed loop starts, all of the 3.5 % is missing, at 0 C and at 20 C.  With a sensor hot at 12 s closed loop starts at 18 s (start at 0 C) or 13 s (20 C); with a sensor that needs 47 s, at 47 s.
+     Within 4 s after that the mixture is the one of the other fuel.  The start of closed loop does not move.
+  2  The start is rich anyway: lambda 0.69 to 0.89 at 0 C and 0.86 to 0.93 at 20 C with this fuel.  It stays under 1 the whole time.
+  3  A learned value helps from the first second, without any coolant condition, but only the cell of the present airflow (0x034B1C copies the cell chosen by 0x034D52 from [63C4]).  A cold fast idle draws 8.6 to 13 g/s:
+     that is the SECOND cell (6 to 23 g/s).  The first cell (under 6 g/s, warm idle) does nothing for it.  A warm start at 80 C uses the first cell.
+  4  So after a fill-up with other fuel: once the car has driven warm at 6 to 23 g/s (light cruise), the next cold start has the right fuel.
+
+  The functions, from bytes:
+034B2A: D231  mov.l @(0x034BF0),r2          ; = 0xFFFF787F, the cell number
+034B34: FE66  fmov.s @(r0,r6),fr14          ; the cell; no coolant is read anywhere in 0x034B1C or 0x034D52
+034D52: D245  mov.l @(0x034E68),r2          ; = 0xFFFF63C4, airflow
+034D76: D240  mov.l @(0x034E78),r2          ; = 0x000CC074, first limit (6 g/s in the tune)
+
+LIMITS
+  Lambda here is air over injected fuel.  How much of it evaporates in a cold engine is not in the model, and alcohol evaporates worse in the cold: the real engine may notice more than the 3.5 %.  Cranking is not in the run.
+  During a cold start closed loop is not at lambda 1: its target is 0.86 to 0.97, so AFC shows -2 to -10 % here; that is the start fuel being taken back, not a fault.  Extra air of the secondary air pump is not in the exhaust model.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+  0x034B1C applied learned value, 0x034D52 cell choice (both decoded in afl_learning_trace.txt, item 116); nothing new named.

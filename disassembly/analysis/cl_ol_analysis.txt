@@ -1,3 +1,27 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x0357D0   clol_transition_sub_B                    now ctl7904_start
+  0x03580C   clol_transition_core                     now ctl7904_periodic_learn_gate
+  0x036008   clol_delay_manager_A                     now ol_gate_init
+  0x03606C   ol_enrichment_dispatch                   now ol_enrichment_update
+  0x03643A   ol_condition_checker                     now ol_delay_word_update
+  0x036A98   clol_hysteresis_handler                  now drive_off_enrich_clear
+  0x036BF4   clol_delay_manager_B                     now post_start_7A14_start_value
+  [6350]     ect_current                              now coolant_temp
+  [6624]     rpm_current                              now rpm
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [63F8] engine_load
+  [64D8] accel_pedal
+  [62DC] throttle_plate_angle
+  [6254] throttle_closed_override
+  [65C0] neutral_switch
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+  [69F0] vapour_valve_share
+[END OF REPLACED NAMES]
+
 ================================================================================
 CL/OL STATE MACHINE — COMPLETE ANALYSIS AND PSEUDOCODE
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

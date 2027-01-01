@@ -1,3 +1,29 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x00D118   clamp_filter                             now rev_output_store_pair
+  0x0582AC   check_diag_state                         now classify_byte_36F4
+  0x0584BE   check_diag_preconditions                 now checks_allowed_AE08
+  0x0584C8   check_monitor_enable                     now checks_allowed_AE09
+  0x066C40   evap_test_sequence                       now front_signal_min_max
+  0x06F114   maf_diag_maturation                      now crank_count_p0336
+  0x07C280   egr_output_handler                       now misfire_test_injector_pattern
+  [36F4]     dtc_enable_flag                          now dtc_mode_36F4
+  [6350]     ect_current                              now coolant_temp
+  [6354]     ect_gated_c                              now coolant_temp_70_on_fault
+  [6624]     rpm_current                              now rpm
+  [85D7]     fuel_system_state                        now accel_released_flag_85D7
+  [895C]     injector_data                            now idle_speed_target_final
+  [ABF4]     mps_diag_state                           now cam_missing_count
+Main cells this note mentions, as settled now (the note may read them differently):
+  [4130] battery_voltage
+  [6350] coolant_temp
+  [6354] coolant_temp_70_on_fault
+  [65C0] neutral_switch
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+[END OF REPLACED NAMES]
+
 ================================================================================
 DIAGNOSTIC TASKS — DEEP ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

@@ -1,0 +1,83 @@
+====================================================================================================================
+INTO THE REV LIMITER AT FULL PEDAL
+====================================================================================================================
+Date           : 2026-12-30 (Batch 45 row 310, corrections item 497)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_rev_limiter_full_pedal.py (all PASS); fn_dump listings.
+Builds on      : items 435 (release also needs low boost), 465 (what lets go near the limit), 466 (launch limiter), 478 (boost loop).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 310): held at full pedal into the 6700 rpm limiter, how does the program cut and let go, what do boost, timing and mixture do, and is it like the logs?
+
+METHOD
+  scripts/trace/emu_rev_limiter_full_pedal.py: whole program, full pedal from 5600 rpm in 2nd, 3rd and 4th gear.  How fast rpm rises is from the logs (2nd 1120, 3rd 730 rpm/s near 5700 rpm); the rest of
+  the car (road drag, how fast boost falls without fuel) is made up, so three speeds of boost fall are tried.  The logs were searched for rpm over 6600.
+
+OBSERVED
+  rom, gear, boost time constant s | highest rpm in 8 s, s to 6500 and to the cut from 5600 | first cut: rpm, boost, ms without fuel, rpm and boost when it returns | cuts in the run | duty and integral at the cut -> at the return
+    20.19e 2 0.15 | 6704, 0.8, 1.0 | 6702 13.2 190 ms 6684 1.3 | 29 | 30 0.00 -> 30 0.00
+    20.19e 2 0.40 | 6703, 0.8, 1.0 | 6702 14.0 190 ms 6687 7.2 | 30 | 30 0.00 -> 30 0.00
+    20.19e 2 1.00 | 6706, 0.8, 1.0 | 6702 14.2 290 ms 6675 9.5 | 28 | 30 0.00 -> 30 0.00
+    20.19e 3 0.15 | 6702, 1.2, 1.5 | 6698 11.0 110 ms 6683 3.4 | 30 | 30 0.00 -> 30 0.00
+    20.19e 3 0.40 | 6702, 1.2, 1.5 | 6698 11.6 110 ms 6684 7.9 | 30 | 30 0.00 -> 30 0.00
+    20.19e 3 1.00 | 6704, 1.2, 1.5 | 6698 11.8 140 ms 6679 9.6 | 32 | 30 0.00 -> 30 0.00
+    20.19e 4 0.15 | 6700, 2.3, 2.9 | 6698 5.4 100 ms 6679 1.3 | 15 | 30 0.00 -> 30 0.00
+    20.19e 4 0.40 | 6700, 2.3, 2.9 | 6698 5.8 100 ms 6680 3.5 | 15 | 30 0.00 -> 30 0.00
+    20.19e 4 1.00 | 6700, 2.3, 2.9 | 6698 5.9 100 ms 6680 4.7 | 16 | 30 0.00 -> 30 0.00
+    20.19c 2 0.15 | 6702, 0.8, 1.2 | 6701 0.9 189 ms 6682 -2.1 | 28 | 0 0.00 -> 0 0.00
+    20.19c 2 0.40 | 6702, 0.8, 1.2 | 6701 1.2 189 ms 6683 -0.3 | 29 | 0 0.00 -> 0 0.00
+    20.19c 2 1.00 | 6704, 0.8, 1.2 | 6701 1.2 189 ms 6683 0.8 | 28 | 0 0.00 -> 0 0.00
+    20.19c 3 0.15 | 6702, 1.4, 2.1 | 6698 0.9 120 ms 6680 -1.2 | 27 | 0 0.00 -> 0 0.00
+    20.19c 3 0.40 | 6702, 1.4, 2.1 | 6698 1.2 120 ms 6680 0.3 | 27 | 0 0.00 -> 0 0.00
+    20.19c 3 1.00 | 6702, 1.4, 2.1 | 6698 1.2 120 ms 6681 1.1 | 29 | 0 0.00 -> 0 0.00
+    20.19c 4 0.15 | 6700, 3.3, 5.5 | 6698 0.9 99 ms 6679 -0.9 | 7 | 0 0.00 -> 0 0.00
+    20.19c 4 0.40 | 6700, 3.3, 5.5 | 6698 1.2 99 ms 6679 0.5 | 7 | 0 0.00 -> 0 0.00
+    20.19c 4 1.00 | 6700, 3.3, 5.5 | 6698 1.2 99 ms 6679 1.2 | 8 | 0 0.00 -> 0 0.00
+    stock 2 0.15 | 6702, 0.9, 1.2 | 6699 1.7 409 ms 6652 -3.9 | 11 | 40 0.00 -> 40 0.00
+    stock 2 0.40 | 6702, 0.9, 1.2 | 6699 2.0 409 ms 6653 -2.1 | 11 | 40 0.00 -> 40 0.00
+    stock 2 1.00 | 6702, 0.9, 1.2 | 6699 2.0 409 ms 6654 -0.2 | 11 | 40 0.00 -> 40 0.00
+    stock 3 0.15 | 6700, 1.5, 2.6 | 6698 -4.5 279 ms 6650 -4.4 | 7 | 40 0.00 -> 40 0.00
+    stock 3 0.40 | 6700, 1.5, 2.6 | 6698 -4.5 279 ms 6650 -4.5 | 7 | 40 0.00 -> 40 0.00
+    stock 3 1.00 | 6700, 1.5, 2.6 | 6698 -4.5 279 ms 6650 -4.5 | 7 | 40 0.00 -> 40 0.00
+    stock 4 0.15 | 6507, 3.0, - | no cut
+    stock 4 0.40 | 6507, 3.0, - | no cut
+    stock 4 1.00 | 6507, 3.0, - | no cut
+  course of 20.19e in 3rd, 0.4 s: s, rpm, boost, no fuel, duty, integral, timing, command, plate, target psi, 15 % after a cut, FBKC
+       2.25 6507.45 15.3 False 33.17 3.18 18.52 11.04 54.76 15.3 0.0 0.0
+       2.5 6675.78 13.2 False 30.0 0.0 19.17 11.56 33.79 1.28 0.0 0.0
+       2.75 6693.62 5.4 True 30.0 0.0 21.92 11.85 32.18 1.28 0.0 0.0
+       3.0 6682.98 0.36 True 30.0 0.0 23.58 11.69 32.75 1.28 0.0 0.0
+       3.25 6686.0 1.11 False 30.0 0.0 23.8 11.19 32.84 1.28 0.0 0.0
+       3.5 6694.0 1.28 False 30.0 0.0 23.72 11.29 32.4 1.28 0.0 0.0
+       3.75 6702.06 1.28 False 30.0 0.0 23.67 11.28 31.98 1.28 0.0 0.0
+       4.0 6696.45 0.9 True 30.0 0.0 23.63 11.29 32.03 1.28 0.0 0.0
+       4.25 6690.83 0.55 True 30.0 0.0 23.65 11.34 32.33 1.28 0.0 0.0
+       4.5 6680.77 0.01 True 30.0 0.0 23.75 11.5 32.9 1.28 0.0 0.0
+       4.75 6683.65 0.62 False 30.0 0.0 23.84 11.53 32.99 1.28 0.0 0.0
+       5.0 6691.43 1.28 False 30.0 0.0 23.76 11.19 32.53 1.28 0.0 0.0
+       5.25 6699.49 1.28 False 30.0 0.0 23.67 11.28 32.11 1.28 0.0 0.0
+       5.5 6698.43 1.02 True 30.0 0.0 23.63 11.28 31.94 1.28 0.0 0.0
+       5.75 6692.81 0.66 True 30.0 0.0 23.64 11.32 32.22 1.28 0.0 0.0
+  codes set (all runs): []
+  two real hits, both in an upshift with the clutch down: 6-5 20.17a log0001 at 29413.92 s, 6744 rpm, one row without fuel; 7-12 20.18 log0005 at 166187.40 s, 6681 rpm, 21.6 to 15.7 psi absolute in 40 ms, one row without fuel
+
+
+READING IT
+  1  All four injectors stop at 6700 and return under 6680 AND under 24.4 psi absolute.  In the tune boost is on its way down already, so the first cut lasts 0.1 to 0.3 s.
+  2  Before that the pedal map gives up: between 6400 and 6690 rpm 20.19e lowers the torque request from 350 to 79, the plate from 96 to 32 % and the target from 15.3 to 1.3 psi.  20.19c does the same
+     200 to 300 rpm earlier.  Boost at the first cut is 14 psi at most in 20.19e and 1 psi in 20.19c.
+  3  Held there, fuel cuts and returns about four to five times a second.  Timing stays at 19 to 24 deg, mixture at 11.2 to 12, duty at 30 %, the integral at 0; no code, no knock retard, no extra
+     fuel after the cut (that comes only after a coasting cut, item 489).
+  4  Logs: nobody has held it there.  Two real hits, both with the clutch down in an upshift, and one row (40 ms) without fuel each.  In both the plate was at 38 % just before, as in point 2.
+
+LIMITS
+  The number of cuts a second and the length of the first one depend on the made-up car.  Fuel is cut with the exhaust hot and rich mixture before and after it: what that does to the catalyst or turbo is
+  not something the program knows.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

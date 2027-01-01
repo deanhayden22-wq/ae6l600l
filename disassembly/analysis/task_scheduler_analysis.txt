@@ -1,3 +1,32 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x004BCA   charge_validation_check                  now front_o2_zero_default
+  0x0085AC   struct_accumulator_B_thunk               now coil_dwell_task_jump
+  0x009A58   intake_tick_counter                      now injector_refill_every_16
+  0x00A878   charge_accumulator                       now knock_window_step
+  0x00ADD6   diagnostic_monitor_dispatch              now chip_registers_recheck
+  0x00CBAC   maf_timer_prescaler                      now drv_chip_poll
+  0x00D268   injection_atu_commit_A                   now rev_output_run
+  0x00D3DC   injection_atu_write_B                    now rev_output_period
+  0x00D940   injection_channel_calc                   now cam_angle_measure
+  0x00FC04   fuel_system_init                         now reprogram_request_stop
+  0x00FE22   charge_table_advance                     now mailbox_read_alternate
+  0x0101BA   rom_integrity_check                      now rom_sum_background_unused
+  0x01076A   charge_workspace_init                    now trap_log_clear
+  0x010A78   rom_size_validator                       now stack_margin_check
+  0x03580C   clol_transition_core                     now ctl7904_periodic_learn_gate
+  0x03605E   ol_fuel_map_selector                     now ol_delay_word_jump
+  0x04793C   ol_fuel_learning_update                  now kept_memory_check_all
+  0x0486EE   clol_background_dispatch                 now startup_list_end
+  0x048732   ol_fuel_correction_calc                  now kept_block_reinit
+  0x04AED4   ol_ignition_timing_A                     now event25_misfire_mon_ch0_body
+  0x04AF12   ol_ignition_timing_B                     now event26_misfire_mon_ch1_body
+  0x04AFC4   ol_sensor_processing                     now throttle_servo_task_body
+  0x04B0FC   ol_can_comm_dispatch                     now can_sent_interrupt_scan
+  0x05AB44   cl_monitor_state_machine                 now device_bit_off_sequence
+  [8EDC]     ol_dispatch_gate                         now gate_8EDC
+[END OF REPLACED NAMES]
+
 ================================================================================
 TASK SCHEDULER ARCHITECTURE -- COMPLETE ANALYSIS
 AE5L600L (2013 Subaru WRX MT) -- Renesas SH7058 (SH-2)

@@ -1,3 +1,12 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  [8F08]     cl_readiness_A_input                     now scan_tool_fuel_percent
+  [8F24]     cl_global_enable                         now ssm_18B_keepalive_flag
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [67EC] passes_since_crank_67EC
+[END OF REPLACED NAMES]
+
 ================================================================================
 FFB BELOW THE OL MAP -- RESOLVED. The term is the transient enrichment, and it
 is hard-clamped at +0.09998 phi.

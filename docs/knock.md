@@ -1,5 +1,17 @@
 # Knock and FLKC
 
+## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
+
+| This page says | What the ROM does | Item |
+|---|---|---|
+| The detector runs "on every 4th firing, cylinders 0, 6, 12, 18" | 0, 6, 12, 18 are crank steps of 30 degrees: it runs once per half turn, for every cylinder. Knock slot 0, 1, 2, 3 = cylinder 1, 3, 2, 4. | 156, 441 |
+| `[6624]` is rpm x 16/9, gate at 7200 rpm | `[6624]` is plain rpm. The gate is at 12,800 rpm, so it never acts. | 156 |
+| `0x043D68` holds four "retard amount" tables | They set how fast the knock baseline follows the signal. No table there retards timing. | 148 |
+| `0x045BFE` is the fast retard path | It moves **IAM**. The fast retard (FBKC, `[81F0]`) is `0x04438C`. | 114, 426 |
+| `[93E0]` is the logged FLKC, `0x73600` commits it | `[93E0]` is a factor of the catalyst test. There is no commit step. | 356 |
+| Fine correction works down to -15 | True only outside the IAM window. Inside it, a cell at -3.8 (and 40 % of the knock advance) clears the **whole** learned table and restarts IAM at 1.0. FLKC back at 0 does not prove the knock is gone. | 243 |
+| Boost disable by IAM and fine correction "is not traced" | Traced: IAM under 0.5 **and** enough learned cells below -2.0 set duty to 0. | 126, 141 |
+
 Captured 2026-05-04. Full disassembly is in
 `disassembly/analysis/knock_flkc_analysis.txt` (2,748 lines) with a
 shorter summary in `knock_flkc_report.txt` (605 lines). This page is
@@ -12,8 +24,7 @@ items 98 and 99.
 
 ## Pipeline
 
-Event-driven, executes on every 4th cylinder firing event (cylinders
-0, 6, 12, 18 in internal indexing = one full engine cycle):
+Runs once per half turn of the crank, at crank steps 0, 6, 12 and 18 (30 degrees each), once for each cylinder:
 
 ```
 knock_wrapper (0x43750)        — cylinder gate + status guard
@@ -70,8 +81,9 @@ Rev 20.19c.
 The earlier version called `0xD2F48` the retard step per knock event; the
 retard step is `0xD2F50`. It called `0xD2F40` a gate on retard and
 `0xD2F54`/`0xD2F58` recovery rates; neither holds as written. What reads
-`[0xFFFF8290]` was **not checked**, so no replacement meaning is given for
-`0xD2F54`/`0xD2F58`. `0xFFFF8258` carried three conflicting labels in
+`[0xFFFF8290]` is settled (2026-12-30, corrections item 426): only `0x045BFE`
+reads it and multiplies it by record `0x0AE2CC`, which is all zero. So
+`0xD2F54`/`0xD2F58` (0.35), `0xD2F5C`/`0xD2F60` (1.4) and `0xD2F68` (2.8) have no effect. `0xFFFF8258` carried three conflicting labels in
 `ImportAE5L600L.java` (`flkc_fg_limit_FR15`, `flkc_retard`,
 `knock_metric_accum`). **Settled 2026-11-27 (corrections item 114, `fn_0448F4_trace.txt`):**
 `0x045970` overwrites it every call with (1−w)·"KC Advance Max (Cruise)" + w·"KC Advance Max
@@ -94,9 +106,26 @@ Knock-intensity thresholds (input to level code 0/2/4/5/6/7):
 
 ## RPM gate
 
-`rpm_current @ 0xFFFF6624` stores RPM × 16/9 ≈ RPM × 1.7778. The knock
-RPM gate fires above 12799.8 raw → ~7200 RPM. Above this, knock
-detection enters the high-RPM gated path.
+`[0xFFFF6624]` is plain rpm. The gate is at 12,800 rpm, so it never acts (item 156).
+
+## How knock is answered, whole program (item 473, 2026-12-30)
+
+Knock was put into the whole 20.19e program one half turn at a time. The FBKC times also match the logs.
+
+| | FBKC | FLKC |
+|---|---|---|
+| Answer | -1.4° at the next half turn, floor -11.8° | -1.01° at the next half turn |
+| Way back | +0.35° every 560 ms (70 passes of 8 ms) | +0.25° every 720 ms (90 passes of 8 ms) |
+
+* The two "Advance Delay" numbers are **time**, 8 ms each, not crank turns. Stock 125 is 1.0 s.
+* When learning opens again, FBKC comes back 0.35° every half turn, so even -4° is gone in 0.1 s. A fast return does not prove the knock has stopped.
+* **Who answers (steady running, 20.19e):** load under 0.95: nobody. Up to about load 1.25, or while learning is held off: FBKC. Load 1.3 and more, 1600 to 6000 rpm: FLKC.
+* **Above 6100 rpm nothing new is taken off** in 20.19e and 20.18 ("Feedback Correction Range (RPM)" ends at 6000/6100; stock 6300/6400). FLKC may
+  learn up to 6300 by its own range, but did not at 6200. What was taken off before stays as it is.
+* **In a pull most knock is not learned.** Between 1700 and 4400 rpm at load 1.2 to 2.8, once the engine gains more than about 620 rpm/s with the plate over
+  about 18°, byte `0xFFFF7BE2` = 1 and holds learning off until about 0.5 s (warm air) or 2 s (under 10 °C) after leaving that range. A moving load (0.1 from its
+  short average) holds it off too. The learned cells are still used, only not changed.
+* **The fourth knock in a row in one cell** passes -3.8, wipes the learned table and restarts IAM at 1.0; each further knock takes 0.25 off IAM. Eight knocks in 0.25 s end at IAM 0.
 
 ## Sign convention
 
@@ -229,3 +258,8 @@ Documented in `knock_flkc_report.txt`, kept here for context:
   (`0x44F70`, `0x45AC4`, `0x45D94`, `0x46060`). `0xFFFF9270` has no literal
   reference anywhere in the image. Where IAM is **written** was not
   checked (rev 20.19c, 2026-10-11).
+
+## A timing drop at tip-in that is not knock
+
+Just after the pedal is pressed, logged timing can drop by about 15 degrees for one to three rows while FBKC and FLKC stay 0. That is the
+stock tip-in timing pull `[805C]` (corrections item 224), not the knock control. It shows in about 6 of 10 presses from a closed pedal.

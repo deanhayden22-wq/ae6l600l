@@ -1,0 +1,63 @@
+====================================================================================================================
+A COLD START IN THE WHOLE PROGRAM, AGAINST THE LOG
+====================================================================================================================
+Date           : 2026-12-30 (Batch 41 row 277, corrections item 464)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_cold_start_replay.py (all PASS); fn_dump listings.
+Builds on      : items 111, 120, 158, 201, 284, 461.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 277): what follows what after key-on, and does the program do in the first minute what the car's log shows?
+
+  Yes.  From the first turn of the starter, 20.19e, log of 2026-12-09; middle / 90 % difference [S1]:
+     coolant at the start    mixture, AFR     timing, degrees    injector time, ms
+      2 C                    0.017 / 0.09     0.18 / 0.44        0.066 / 0.14
+     15 C                    0.012 / 0.07     0.21 / 0.55        0.075 / 0.13
+     35 C                    0.020 / 0.09     0.22 / 0.52        0.084 / 0.13
+
+ORDER OF EVENTS (OBSERVED in the emulator; timing, mixture and injector time agree with the log)
+  0 s       starter; the start coolant is latched in [6354] (item 201)
+  0 to 12 s timing falls from about 27 to about 0 to 4 degrees: the cold-start retard [7FBC] builds up to its limit H (20.04 at 2 and 15 C, 19.02 at 35 C)
+            mixture starts rich (6.5 AFR at 2 C, 10 at 35 C) and fades: the after-start terms [7354] [7374] step once per full engine turn
+  then      retard stays full until enough air has gone through the engine: [63D4], grams since the start, above table 0x0AAF5C(start coolant)
+               start coolant C      0     10     20     30     40     50 and above
+               grams              980    570    280    266    250    210
+            observed: 61 s and 898 g (2 C), 31 s and 425 g (15 C), 23 s and 258 g (35 C)
+  then      it goes back to 0 in about 20 to 25 s; timing returns to about 20 degrees
+  Table record and values are the same in stock and 20.19c.
+
+THE COLD-START RETARD IS REAL ON THE CAR (items 111, 120 and docs/open-issues.md left that open)
+  INFERRED, strongly: [7FBC] is not logged, but the program follows the logged timing within half a degree only with it.
+  Counter-proof 1: a start fed with 83 C as start coolant (two stale rows at the head of the log): gate [69E6] is 0, the latch [7FF4] closes, no retard;
+     timing then is 20 degrees above the log for a minute.
+  Counter-proof 2: with 83 C put in as start coolant only after the latch, the retard would go at 15 s; the log keeps it to 61 s [S3].
+     So the car, too, uses the coolant latched at the start.
+  Twelve logged starts (2 to 43 C, 20.19c and 20.19e): timing last under 7 degrees 80 to 130 g after the table value for the start coolant, never near the value for the current one.
+  A start above 70 C has no such retard: gate off at once.
+  Nothing in it reads knock.  Timing of 0 to 4 degrees in the first half to one and a half minutes after a cold start is this term.
+
+THE BUILD-UP DEPENDS ON THE IDLE TARGET
+  It steps up only while engine speed is not far above [895C].  With the scan tool's idle adjustment at -100 rpm the timing is 3.6 degrees off [S4]; at 0 it fits.
+  So the car's idle adjustment bytes [36BA] [36BC] are at 128 (none) or close (INFERRED).
+
+CORRECTIONS TO THE RUNNER OF ITEMS 461 TO 463
+  1. The 30-degree and half-turn lists got r4 = 0.  The real tasks hand over the crank step 0..23 and the quarter 0..3.  Result: after-start fuel faded twice as fast.
+  2. The injector busy bytes [429B + 28 n] were never cleared (no injector timers here), so the pulse froze after cranking when the step number was right.
+  3. The kept idle adjustment was left at 0, which means -100 rpm.  The ROM's own default routine 0x05CFC8 is now run.
+  4. [6354] followed the running coolant; it is the coolant at the start.
+  The checks of 461, 462 and 463 were run again with the corrected runner: all pass, no number in them changed enough to matter.
+
+NOT ESTABLISHED
+  Largest single differences (timing up to 5 degrees, mixture 0.5) are in single rows in the first seconds or at a throttle blip.
+  Closed loop and learning after a start: the log's AFC and AFL are fed in, so their permission is not tested here.
+  Air pump: the program runs it for some seconds at 6 and 15 C, not at 2 C.  Whether the car has the pump cannot be seen in these channels.
+  20.19c's window B (0x0D29C4 = 438) needs the pedal pressed and released while the retard is on; in the 15 C start the pedal was not touched
+     and setting it back to stock changes nothing.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

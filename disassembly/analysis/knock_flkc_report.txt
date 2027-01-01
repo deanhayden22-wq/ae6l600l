@@ -1,3 +1,18 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x043750   knock_wrapper                            now knock_step_by_crank
+  0x043D68   task12_knock_post                        now knock_gain_set
+  0x04438C   task11_knock_flag_read                   now fbkc_update_81F0
+  0x045BFE   flkc_path_J                              now iam_step
+  0x0463BA   flkc_paths_FG                            now flkc_step_up_or_down
+  [6624]     rpm_current                              now rpm
+  [80FC]     knock_det_GBR_base                       now knock_offset_gain
+Main cells this note mentions, as settled now (the note may read them differently):
+  [63F8] engine_load
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+[END OF REPLACED NAMES]
+
 ================================================================================
 KNOCK DETECTION & FLKC — ANALYSIS REPORT
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

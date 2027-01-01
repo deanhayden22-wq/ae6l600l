@@ -6491,7 +6491,7 @@ NOT ESTABLISHED  (and what would settle it)
  N2  That more duty means more advance, and that position is "degrees of advance": the bytes give the sign
      convention of the loop (error positive -> duty up -> the position must rise for the loop to be stable) and
      the definition gives the unit of the target; the mechanical direction is not in the ROM.
- N3  How 0x00D940 forms the edge angle [44D4 + 4b] (a 4-channel loop over RAM-held match bytes [8DC0]..[8DC7]
+ N3  (CLOSED by item 334, 2026-12-30: cam_angle_trace.txt)  How 0x00D940 forms the edge angle [44D4 + 4b] (a 4-channel loop over RAM-held match bytes [8DC0]..[8DC7]
      with offset records 0x0AF498 / 0x0AF4A4 / 0x0AF4D8 / 0x0AF4E4; read in part, not decoded).  Whether its
      channels 2 / 3 ever produce a value on this car, and whether event 24 runs 0x04AF50 inside the posting
      task or queued.  Settle: decode 0x00D940, 0x00DCE4 and the writers of [8DC0]..[8DCF].

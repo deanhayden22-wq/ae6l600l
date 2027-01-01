@@ -1,0 +1,51 @@
+====================================================================================================================
+FUEL WITH 10 % ALCOHOL
+====================================================================================================================
+Date           : 2026-12-30 (Batch 46 row 318, corrections item 505)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_alcohol_fuel.py (all PASS); fn_dump listings.
+Builds on      : items 116 (learned fuel cells), 448 / 449 (learned fuel at full pedal).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 318): how much does closed loop take care of, what is left at full pedal, and what would the log show?
+
+METHOD
+  The simple engine of emu_fuel_learning_maf.py, needing 3.5 % more fuel for the same air (stoichiometric 14.7 against about 14.2; from general knowledge, not from the ROM).
+
+OBSERVED
+  airflow, fuel needed | every 10 s: lambda, AFC, AFL | learned cells | closed loop
+     idle air 3 g/s 1.0 | (0.973, 0.0, 0.0) (0.973, 0.0, 0.0) (0.973, 0.0, 0.0) (0.973, 0.0, 0.0) (0.973, 0.0, 0.0) (0.973, 0.0, 0.0) | [0.0, 0.0, 0.0, 0.0] | 1
+     idle air 3 g/s 1.035 | (0.973, 3.7, 0.0) (0.971, 2.2, 1.7) (0.971, 0.4, 3.4) (0.973, 0.3, 3.4) (0.973, 0.3, 3.4) (0.973, 0.3, 3.4) | [3.4, 0.0, 0.0, 0.0] | 1
+     10 g/s 1.0 | (0.99, 0.0, 0.0) (0.99, 0.0, 0.0) (0.99, 0.0, 0.0) (0.99, 0.0, 0.0) (0.99, 0.0, 0.0) (0.99, 0.0, 0.0) | [0.0, 0.0, 0.0, 0.0] | 1
+     10 g/s 1.035 | (0.989, 2.8, 0.4) (0.989, 0.9, 2.2) (0.99, 0.7, 2.3) (0.99, 0.7, 2.3) (0.99, 0.7, 2.3) (0.99, 0.7, 2.3) | [0.0, 2.3, 0.0, 0.0] | 1
+     28 g/s 1.0 | (0.986, 0.0, 0.0) (0.986, 0.0, 0.0) (0.986, 0.0, 0.0) (0.986, 0.0, 0.0) (0.986, 0.0, 0.0) (0.986, 0.0, 0.0) | [0.0, 0.0, 0.0, 0.0] | 1
+     28 g/s 1.035 | (0.986, 2.7, 0.5) (0.986, 0.9, 2.3) (0.986, 0.8, 2.3) (0.986, 0.8, 2.3) (0.987, 0.8, 2.3) (0.986, 0.8, 2.3) | [0.0, 0.0, 2.3, 0.0] | 1
+     43 g/s 1.0 | (0.985, 0.0, 0.0) (0.985, 0.0, 0.0) (0.985, 0.0, 0.0) (0.985, 0.0, 0.0) (0.985, 0.0, 0.0) (0.985, 0.0, 0.0) | [0.0, 0.0, 0.0, 0.0] | 1
+     43 g/s 1.035 | (0.985, 3.0, 0.5) (0.984, 1.1, 2.4) (0.985, 0.9, 2.6) (0.985, 0.9, 2.6) (0.985, 0.9, 2.6) (0.985, 0.9, 2.6) | [0.0, 0.0, 0.0, 2.6] | 1
+  full pedal at 4500 rpm: learned before (0 nothing, 1 the 23 to 40 g/s cell, 2 that and the cell over 40), fuel needed | lambda, command, AFL, cells
+     0 1.0 | 0.783 11.15 0.0 [0.0, 0.0, 0.0, 0.0]
+     0 1.035 | 0.81 11.15 0.0 [0.0, 0.0, 0.0, 0.0]
+     1 1.0 | 0.783 11.15 0.0 [0.0, 0.0, 0.0, 0.0]
+     1 1.035 | 0.81 11.15 0.0 [0.0, 0.0, 2.3, 0.0]
+     2 1.0 | 0.783 11.15 0.0 [0.0, 0.0, 0.0, 0.0]
+     2 1.035 | 0.79 11.15 2.5 [0.0, 0.0, 2.3, 2.5]
+  E1 PASS closed loop takes care of all of it: {'idle air 3 g/s': (0.973, 0.973), '10 g/s': (0.99, 0.99), '28 g/s': (0.986, 0.986), '43 g/s': (0.985, 0.985)}
+  E2 PASS full pedal: leaner by {0: 0.034, 1: 0.034, 2: 0.009}; only a learned cell over 40 g/s covers it
+
+READING IT
+  1  Closed loop: all of it, within 10 s.  About 2.3 to 3.4 % ends up learned and 0.3 to 0.9 % stays in AFC.
+  2  Full pedal uses the learned cell for over 40 g/s only.  If that cell has learned the fuel (closed loop at over 40 g/s for a while, as in steady highway climbing), full pedal is 1 % leaner.  If not, it is 3.4 % leaner:
+     about 0.3 to 0.4 on a wideband that shows 11.2.
+  3  In a log: AFL up by 2 to 3 in every cell after a fill-up, the last cell (over 40 g/s) later than the others.
+
+LIMITS
+  Cold start was not run: there is no closed loop, so the full 3.5 % is missing until it starts (inferred).  Alcohol fuel also resists knock better; that is not in this.  If the tune was made on 10 % fuel, all of this is already in it,
+  and the reverse holds for fuel without alcohol.  A wideband that shows lambda x 14.7 reads the same number for both fuels.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

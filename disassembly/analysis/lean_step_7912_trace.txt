@@ -62,6 +62,7 @@ closed-loop step into [77D8] ever fires.  Settle when [7912] is 1.
 
   4. THE REST OF THE STEP'S CHAIN (item 152).
        [786B]  latched to 1 by 0x033AD4 the first pass [7912] = 1, cleared only by the reset DMA -> once per drive.
+  (CORRECTED 2026-12-29, item 220: 0x031A6A also writes [7464], through 0x06395C slot 2: 144 in a fuel cut, then down.)
        [7464]  its only store is 0x031A4C (task 0x049CF0): := 0 while the engine is stopped [emulated Z1]; the other
                five literal loads are reads (W1).  So [7464] = 0 always and the step's "[7464] = 0" holds.
        [A4DD]  NO STORE ANYWHERE (two literal loads, both reads) -> 0: the 2188-pass (140 s) branch of the counter is

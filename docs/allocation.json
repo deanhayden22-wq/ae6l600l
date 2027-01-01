@@ -34,7 +34,7 @@
      "note": "uint16 0 -> 438, the candidate edit at transient_knock_window_trace.txt:195. Not in any definition XML."}
   ],
   "ram": {
-    "_note": "No patch on the car writes RAM. A new patch that needs RAM claims it here with the evidence that nothing else reads or writes it (scripts/mapping/find_writers.py + a reader scan, indexed and GBR forms included). There is no proven-free RAM yet. On-chip RAM is 0xFFFF0000-0xFFFFBFFF (CLAUDE.md rule 4).",
+    "_note": "No patch on the car writes RAM. A new patch that needs RAM claims it here with the evidence that nothing else reads or writes it (scripts/mapping/find_writers.py + a reader scan, indexed and GBR forms included). Free by two proofs (item 472, scripts/trace/emu_free_ram.py): 0xFFFFB720..0xFFFFBEFF, 2,016 bytes, zeroed at every start; only boot and reflash code uses it. Not yet confirmed by a read on the car. On-chip RAM is 0xFFFF0000-0xFFFFBFFF (CLAUDE.md rule 4).",
     "claims": []
   }
 }

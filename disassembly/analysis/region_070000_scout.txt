@@ -1,3 +1,19 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x0582AC   check_diag_state                         now classify_byte_36F4
+  0x0717B2   eeprom_read_helper                       now step_counter_979D
+  0x0758CA   task57_egr_emissions                     now misfire_test_outputs
+  0x0758DE   egr_main_setup                           now misfire_mon_chain_caller_ch0
+  0x07BF3C   egr_sub_a_maturation                     now misfire_test_coil_pattern
+  0x07C242   egr_sub_b_completion                     now misfire_test_injector_arm
+  0x07C280   egr_output_handler                       now misfire_test_injector_pattern
+  0x0BE980   uint8_unpack                             now check_u8_complement_pair
+  0x0BE990   uint16_unpack                            now check_u16_complement_pair
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+[END OF REPLACED NAMES]
+
 ================================================================================
 REGION 0x070000-0x07FFFF — SCOUT ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

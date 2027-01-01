@@ -7,6 +7,9 @@ change. Written 2026-07-28 against `rom/AE5L600L 20g rev 20.19c.bin`.
 Tool: `python scripts/injector_rescale.py --new-cc <flow>`
 Corrections this sweep produced: `docs/corrections.md` items 36–38.
 
+**Checked 2026-12-31 (item 518):** the whole worksheet in a copy of 20.19e gives today's fuel within 0.04 % from cranking to 6500 rpm. Group 4 (no
+definition) is needed for that. Dead time stays the one thing to get from the data sheet: 0.1 ms wrong is 14 % at idle.
+
 ## Decisions taken for this swap (2026-07-28)
 
 | | |
@@ -151,6 +154,10 @@ Four parallel channels, and the ATU struct init at `0x9860` loops exactly four
 times over four cylinders. Per-cylinder is the well-supported reading. (What is
 *proven* is four parallel channels in the fuel path; the mapping of A/B/C/D onto
 cylinders 1–4 in that order is not independently confirmed.)
+
+> **Corrected 2026-12-30 (corrections items 115 and 414): the next paragraph is wrong.** A separate
+> small-pulse multiplier exists: record `0x0AC760`, data `0x0CD078`, ×1.266 at 0.3 ms falling to ×1.0 at
+> 0.6 ms, below 4000 rpm. It has no definition. See §6 for what to scale.
 
 **So: no separate low-pulse-width linearisation table exists on this ROM.** The
 `32BITBASE` feature of that name is not present here — the pulse-width-indexed
@@ -317,10 +324,42 @@ search and has nothing to do with fuel.
 
 ## 6. Adjacent, not part of the rescale
 
-- **Fuel Pump Duty High (Running)** @ `0x4BBAC` = **66.7%** (Low/Idle `0x4BBB0`
-  = 33.3%, Prime/Cranking `0x4BBA0` = 100%). Not injector-scaled, but bigger
-  injectors at high IDC raise rail demand. Worth a look if the new setup targets
-  meaningfully more fuel flow than the current ~100% IDC ceiling at ~17 psi.
+- **Fuel pump flow estimate** @ `0x0D6028` = **9.42 cc/s (565 cc/min)**, f32, no
+  definition (corrections item 324). The ECU picks the pump step (33.3 / 66.7 /
+  100 %) from injector time × rpm × this number, so it does **not** follow
+  "Injector Flow Scaling". Left alone with 1000 cc/min injectors, the steps come
+  at about 1.8 times the real fuel flow. From about 7.6 psi of boost the pump is
+  at 100 % at any flow, so full load is not affected; `new_cc / 60` cc/s would
+  keep the steps where they are now (arithmetic, not tried on the car).
+  Whether 66.7 % is short below 7.6 psi, the ROM cannot say.
+- **Fuel use sent to the dash** @ `0x0C14D0` = **9.025 cc/s (541.5 cc/min)**, f32,
+  no definition (corrections item 339). The ECU sends injector time × rpm × this
+  number to the other units. Left alone with 1000 cc/min injectors the reported
+  fuel use is about 0.55 of the real one; divide it by k to keep it right
+  (arithmetic, not tried on the car). Fuelling does not read it. That the dash
+  uses it for fuel economy is inferred.
+- **Small-pulse multiplier, no definition** (corrections item 414). Below 4000 rpm
+  and below a base pulse of 0.6 ms the ECU adds up to 26.6 % fuel. The numbers are
+  absolute times, so they belong to the swap:
+
+  | Address | What | Now | At 1000 cc/min (× k = 0.5507) |
+  |---|---|---|---|
+  | `0x0CC400` f32 | gate | 600 (0.6 ms) | 330.4 |
+  | `0x0CD058` 8 × f32 | axis | 300, 350 … 650 | each × k |
+  | `0x0CBE08` f32 | shortest pulse | 300 (0.3 ms) | 165.2, or the shortest pulse the new injector's data sheet allows |
+
+  Left alone with 1000 cc/min injectors, the same light-load fuel that takes 0.8 ms
+  today would get 6 % too much and 0.6 ms would get 20 % (emulated, not tried on the
+  car). The data
+  `0x0CD078` describes the stock injector; whether it suits the new one, the ROM
+  cannot say.
+- **Rear oxygen sensor test** @ `0x0C7360`, 8 × f32, no definition (corrections item
+  416): a fuel flow axis in ms × rpm / 60. Scale by k. Left alone the test works with
+  too little exhaust heat; engine running is not affected.
+- **The list is complete as far as the code shows** (item 416). Every reader of the
+  injector time cells was checked. The six entries without a definition are group 4
+  of `scripts/injector_rescale.py` and both worksheets. Injection timing needs no
+  change: the angle does not depend on the pulse length.
 - **Per-injector trim data** — see the open question in §3.
 - **Nothing in the MAF, AFR, boost or timing layers changes.** If the rescale is
   right, logged AFR before and after should be indistinguishable. That is the

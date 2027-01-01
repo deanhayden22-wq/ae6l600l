@@ -1,0 +1,421 @@
+====================================================================================================================
+THE CRANK POSITION DECODER, AND WHAT IT DOES DIFFERENTLY WHEN CRANKING BELOW -10 C
+====================================================================================================================
+Date           : 2026-12-30 (Batch 20 row 108, corrections item 303)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_crank_decoder_cold.py (all PASS); fn_dump listings.
+Builds on      : sensor_leftovers_trace.txt (item 297, the flag [4171]), flags_415C_36BE_trace.txt (the position chain after the decoder), item 32 (speed from the tooth period).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 108): what does [4171] = 1 (cranking under -10 C) change in the crank decoder, and does it matter for a slow cold start?
+
+  ANSWER: It makes the ECU hold on to a position it has already confirmed.  Uneven cold cranking then does not turn one odd tooth time into a wrong crank position.  It helps a cold start and never delays it:
+  the first search for the position is the same with 0 and 1 [C3].  Nothing here is a tuning lever.
+
+  1. THE WHEEL.  30 teeth on 36 places: 13 teeth, gap, 16 teeth, gap, 1 tooth, gap.  [Inferred from the slot table 0x011968; the decoder run on such a wheel keeps the right slot for every tooth, A1.]
+  2. FINDING THE POSITION (0x0073F2, once per tooth).
+       state 0   after 3 teeth without a pause of 167 ms, wait for a tooth time over 1.66 times the one before: a gap
+       state 1   the next tooth time tells which gap it was: at least 0.63 of the gap time means a second gap follows (slot 18), less means the single gap (slot 34)
+       state 3   count teeth to slot 10 or 28
+       state 2   the next gap must come within 5 teeth; the slot is then set right by a small table (0x0119B2); no gap: position lost, start again
+     At even speed the position is known after 3 to 18 teeth, so within about two thirds of a turn [A1].
+  3. WITH [4171] = 1.  In state 1, once the position is in use and one gap has agreed with it, the 0.63 test is skipped and the expected gap is taken as right.
+       uneven speed after the position is known (modelled, 48 runs): wrong teeth 28 -> 0 at +-45 %, 84 -> 0 at +-60 %, 123 -> 35 at +-75 % [C1]
+       one tooth missed, in each of the 30 places: position lost 2 times -> 0 times [C2].  In one place there is one more wrong tooth instead of the loss.
+  4. SLOWEST CRANKING.  At even speed the position is found from 31 rpm up in the model [A2].  The limit is the 167 ms pause (0x0A2C28 counts, a number and not an address): a 30 degree gap that takes longer is not accepted during the search.
+  5. WHEN IT IS ON (item 297).  Position known, starter asked for, coolant under -10 C; off after 2 s at or above 1000 rpm.  In warmer weather it is always 0.
+
+OBSERVED: I1, A1, A2, B1, C1, C2, C3 (the code run on a MODELLED wheel).   INFERRED: the wheel pattern; that real cranking is as uneven as the model.
+NEEDS A LOG: nothing.   NOT CHECKED: the later chain that joins the cam signal (0x007886, 0x007950), and how uneven this engine really cranks.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x0073F2 ====
+CONTRACT   Once per tooth: finds the gaps in the crank wheel and keeps the slot number [4165]. [4171] = 1 (cold cranking): a confirmed position is kept without testing the kind of gap again.
+LISTING
+; function 0x0073F2..0x0075DE  213 instructions  rom AE5L600L 20g rev 20.19c.bin
+0073F2: E224  mov #36,r2
+0073F4: 2FE6  mov.l r14,@-r15
+0073F6: 2FD6  mov.l r13,@-r15
+0073F8: 2FC6  mov.l r12,@-r15
+0073FA: 2FB6  mov.l r11,@-r15
+0073FC: 2FA6  mov.l r10,@-r15
+0073FE: 4F22  sts.l pr,@-r15
+007400: DE15  mov.l @(0x007458),r14         ; = 0xFFFF4165 RAM
+007402: 63E0  mov.b @r14,r3
+007404: 633C  extu.b r3,r3
+007406: 3327  cmp/gt r2,r3
+007408: 8F02  bf/s 0x007410
+00740A: 0009  nop
+00740C: BF49  bsr 0x0072A2
+00740E: 0009  nop
+007410: 64E0  mov.b @r14,r4
+007412: 644C  extu.b r4,r4
+007414: D016  mov.l @(0x007470),r0          ; = 0x00011968 ROM
+007416: 4400  shll r4
+007418: D616  mov.l @(0x007474),r6          ; = 0xFFFF4190 RAM
+00741A: 044C  mov.b @(r0,r4),r4
+00741C: D516  mov.l @(0x007478),r5          ; = 0xFFFF4192 RAM
+00741E: 2E40  mov.b r4,@r14
+007420: 6450  mov.b @r5,r4
+007422: 644C  extu.b r4,r4
+007424: 6360  mov.b @r6,r3
+007426: 633C  extu.b r3,r3
+007428: 9C0B  mov.w @(0x007442),r12         ; = 0x00FF (255)
+00742A: 343C  add r3,r4
+00742C: 7401  add #1,r4
+00742E: 624D  extu.w r4,r2
+007430: 32C7  cmp/gt r12,r2
+007432: 8D23  bt/s 0x00747C
+007434: 0009  nop
+007436: A022  bra 0x00747E
+007438: 2540  mov.b r4,@r5
+;   pool 0x00743A: .word 0xF6E8
+;   pool 0x00743C: .long 0xF6EAF434  const
+;   pool 0x00743E: .word 0xF434
+;   pool 0x007440: .long 0xF6D000FF  const
+;   pool 0x007442: .word 0x00FF
+;   pool 0x007444: .long 0xFFFF4191  RAM
+;   pool 0x007446: .word 0x4191
+;   pool 0x007448: .long 0x0000E6E4  ROM
+;   pool 0x00744A: .word 0xE6E4
+;   pool 0x00744C: .long 0xFFFF4184  RAM
+;   pool 0x00744E: .word 0x4184
+;   pool 0x007450: .long 0xFFFF417C  RAM
+;   pool 0x007452: .word 0x417C
+;   pool 0x007454: .long 0xFFFF4180  RAM
+;   pool 0x007456: .word 0x4180
+;   pool 0x007458: .long 0xFFFF4165  RAM
+;   pool 0x00745A: .word 0x4165
+;   pool 0x00745C: .long 0xFFFF418C  RAM
+;   pool 0x00745E: .word 0x418C
+;   pool 0x007460: .long 0x00011969  const
+;   pool 0x007462: .word 0x1969
+;   pool 0x007464: .long 0xFFFF4178  RAM
+;   pool 0x007466: .word 0x4178
+;   pool 0x007468: .long 0xFFFF4174  RAM
+;   pool 0x00746A: .word 0x4174
+;   pool 0x00746C: .long 0xFFFF4170  RAM
+;   pool 0x00746E: .word 0x4170
+;   pool 0x007470: .long 0x00011968  ROM
+;   pool 0x007472: .word 0x1968
+;   pool 0x007474: .long 0xFFFF4190  RAM
+;   pool 0x007476: .word 0x4190
+;   pool 0x007478: .long 0xFFFF4192  RAM
+;   pool 0x00747A: .word 0x4192
+00747C: 25C0  mov.b r12,@r5
+00747E: D477  mov.l @(0x00765C),r4          ; = 0xFFFF4188 RAM
+007480: 6360  mov.b @r6,r3
+007482: 633C  extu.b r3,r3
+007484: C776  mova @(0x007660),r0           ; -> 0x007660: long 0x41200000 f32 10
+007486: 7301  add #1,r3
+007488: F248  fmov.s @r4,fr2
+00748A: 435A  lds r3,fpul
+00748C: F008  fmov.s @r0,fr0
+00748E: F32D  float fpul,fr3
+007490: DD74  mov.l @(0x007664),r13         ; = 0xFFFF418E RAM
+007492: F23E  fmac fr0,fr3,fr2
+007494: F42A  fmov.s fr2,@r4
+007496: 63D0  mov.b @r13,r3
+007498: 633C  extu.b r3,r3
+00749A: 33C3  cmp/ge r12,r3
+00749C: 8D03  bt/s 0x0074A6
+00749E: EA01  mov #1,r10
+0074A0: 63D0  mov.b @r13,r3
+0074A2: 7301  add #1,r3
+0074A4: 2D30  mov.b r3,@r13
+0074A6: DB70  mov.l @(0x007668),r11         ; = 0xFFFF418D RAM
+0074A8: 60B0  mov.b @r11,r0
+0074AA: 600C  extu.b r0,r0
+0074AC: 8803  cmp/eq #3,r0
+0074AE: 8D0B  bt/s 0x0074C8
+0074B0: 0009  nop
+0074B2: 8802  cmp/eq #2,r0
+0074B4: 8D18  bt/s 0x0074E8
+0074B6: 0009  nop
+0074B8: 8801  cmp/eq #1,r0
+0074BA: 8D34  bt/s 0x007526
+0074BC: 0009  nop
+0074BE: 8800  cmp/eq #0,r0
+0074C0: 8D63  bt/s 0x00758A
+0074C2: 0009  nop
+0074C4: A07D  bra 0x0075C2
+0074C6: 0009  nop
+0074C8: 64E0  mov.b @r14,r4
+0074CA: 604C  extu.b r4,r0
+0074CC: 881C  cmp/eq #28,r0
+0074CE: 8D06  bt/s 0x0074DE
+0074D0: 6403  mov r0,r4
+0074D2: 6043  mov r4,r0
+0074D4: 880A  cmp/eq #10,r0
+0074D6: 8D02  bt/s 0x0074DE
+0074D8: 0009  nop
+0074DA: A079  bra 0x0075D0
+0074DC: 0009  nop
+0074DE: E202  mov #2,r2
+0074E0: 2B20  mov.b r2,@r11
+0074E2: E300  mov #0,r3
+0074E4: A074  bra 0x0075D0
+0074E6: 2D30  mov.b r3,@r13
+0074E8: D160  mov.l @(0x00766C),r1          ; = 0x000D8AF8 CAL
+0074EA: B08E  bsr 0x00760A
+0074EC: F418  fmov.s @r1,fr4
+0074EE: 600C  extu.b r0,r0
+0074F0: 8800  cmp/eq #0,r0
+0074F2: 8D09  bt/s 0x007508
+0074F4: 0009  nop
+0074F6: 2BA0  mov.b r10,@r11
+0074F8: 63D0  mov.b @r13,r3
+0074FA: 633C  extu.b r3,r3
+0074FC: D05C  mov.l @(0x007670),r0          ; = 0x000119B2 ROM
+0074FE: 023C  mov.b @(r0,r3),r2
+007500: 61E0  mov.b @r14,r1
+007502: 312C  add r2,r1
+007504: A064  bra 0x0075D0
+007506: 2E10  mov.b r1,@r14
+007508: 62D0  mov.b @r13,r2
+00750A: E305  mov #5,r3
+00750C: 622C  extu.b r2,r2
+00750E: 3233  cmp/ge r3,r2
+007510: 8F5E  bf/s 0x0075D0
+007512: 0009  nop
+007514: D157  mov.l @(0x007674),r1          ; = 0xFFFF4193 RAM
+007516: 21A0  mov.b r10,@r1
+007518: 4F26  lds.l @r15+,pr
+00751A: 6AF6  mov.l @r15+,r10
+00751C: 6BF6  mov.l @r15+,r11
+00751E: 6CF6  mov.l @r15+,r12
+007520: 6DF6  mov.l @r15+,r13
+007522: AEBE  bra 0x0072A2
+007524: 6EF6  mov.l @r15+,r14
+007526: D354  mov.l @(0x007678),r3          ; = 0xFFFF4171 RAM
+007528: 6030  mov.b @r3,r0
+00752A: 600C  extu.b r0,r0
+00752C: 8801  cmp/eq #1,r0
+00752E: 8F0C  bf/s 0x00754A
+007530: 0009  nop
+007532: E001  mov #1,r0
+007534: D251  mov.l @(0x00767C),r2          ; = 0xFFFF418F RAM
+007536: 6120  mov.b @r2,r1
+007538: 611C  extu.b r1,r1
+00753A: 3103  cmp/ge r0,r1
+00753C: 8F05  bf/s 0x00754A
+00753E: 0009  nop
+007540: D34F  mov.l @(0x007680),r3          ; = 0xFFFF418C RAM
+007542: 6130  mov.b @r3,r1
+007544: 2118  tst r1,r1
+007546: 8F1D  bf/s 0x007584
+007548: 0009  nop
+00754A: D04E  mov.l @(0x007684),r0          ; = 0x000D8AFC CAL
+00754C: B05D  bsr 0x00760A
+00754E: F408  fmov.s @r0,fr4
+007550: 600C  extu.b r0,r0
+007552: 8800  cmp/eq #0,r0
+007554: 8D02  bt/s 0x00755C
+007556: 0009  nop
+007558: A001  bra 0x00755E
+00755A: E412  mov #18,r4
+00755C: E422  mov #34,r4
+00755E: 634C  extu.b r4,r3
+007560: D546  mov.l @(0x00767C),r5          ; = 0xFFFF418F RAM
+007562: 62E0  mov.b @r14,r2
+007564: 622C  extu.b r2,r2
+007566: 3230  cmp/eq r3,r2
+007568: 8D04  bt/s 0x007574
+00756A: 0009  nop
+00756C: 2E40  mov.b r4,@r14
+00756E: E300  mov #0,r3
+007570: A008  bra 0x007584
+007572: 2530  mov.b r3,@r5
+007574: 6150  mov.b @r5,r1
+007576: 611C  extu.b r1,r1
+007578: 31C3  cmp/ge r12,r1
+00757A: 8D03  bt/s 0x007584
+00757C: 0009  nop
+00757E: 6250  mov.b @r5,r2
+007580: 7201  add #1,r2
+007582: 2520  mov.b r2,@r5
+007584: E303  mov #3,r3
+007586: A023  bra 0x0075D0
+007588: 2B30  mov.b r3,@r11
+00758A: D13F  mov.l @(0x007688),r1          ; = 0x000A2C28 ROM
+00758C: D03F  mov.l @(0x00768C),r0          ; = 0xFFFF417C RAM
+00758E: 6202  mov.l @r0,r2
+007590: 3212  cmp/hs r1,r2
+007592: 8F01  bf/s 0x007598
+007594: 0009  nop
+007596: 2DA0  mov.b r10,@r13
+007598: 62D0  mov.b @r13,r2
+00759A: E303  mov #3,r3
+00759C: 622C  extu.b r2,r2
+00759E: 3233  cmp/ge r3,r2
+0075A0: 8F16  bf/s 0x0075D0
+0075A2: 0009  nop
+0075A4: D131  mov.l @(0x00766C),r1          ; = 0x000D8AF8 CAL
+0075A6: B030  bsr 0x00760A
+0075A8: F418  fmov.s @r1,fr4
+0075AA: 600C  extu.b r0,r0
+0075AC: 8800  cmp/eq #0,r0
+0075AE: 8D0F  bt/s 0x0075D0
+0075B0: 0009  nop
+0075B2: E221  mov #33,r2
+0075B4: D136  mov.l @(0x007690),r1          ; = 0xFFFF4184 RAM
+0075B6: 2BA0  mov.b r10,@r11
+0075B8: 2E20  mov.b r2,@r14
+0075BA: 6312  mov.l @r1,r3
+0075BC: D035  mov.l @(0x007694),r0          ; = 0xFFFF4178 RAM
+0075BE: A007  bra 0x0075D0
+0075C0: 2032  mov.l r3,@r0
+0075C2: 4F26  lds.l @r15+,pr
+0075C4: 6AF6  mov.l @r15+,r10
+0075C6: 6BF6  mov.l @r15+,r11
+0075C8: 6CF6  mov.l @r15+,r12
+0075CA: 6DF6  mov.l @r15+,r13
+0075CC: AE69  bra 0x0072A2
+0075CE: 6EF6  mov.l @r15+,r14
+0075D0: 4F26  lds.l @r15+,pr
+0075D2: 6AF6  mov.l @r15+,r10
+0075D4: 6BF6  mov.l @r15+,r11
+0075D6: 6CF6  mov.l @r15+,r12
+0075D8: 6DF6  mov.l @r15+,r13
+0075DA: 000B  rts
+0075DC: 6EF6  mov.l @r15+,r14
+;   pool 0x00765C: .long 0xFFFF4188  RAM
+;   pool 0x007664: .long 0xFFFF418E  RAM
+;   pool 0x007668: .long 0xFFFF418D  RAM
+;   pool 0x00766C: .long 0x000D8AF8  CAL
+;   pool 0x007670: .long 0x000119B2  ROM
+;   pool 0x007674: .long 0xFFFF4193  RAM
+;   pool 0x007678: .long 0xFFFF4171  RAM
+;   pool 0x00767C: .long 0xFFFF418F  RAM
+;   pool 0x007680: .long 0xFFFF418C  RAM
+;   pool 0x007684: .long 0x000D8AFC  CAL
+;   pool 0x007688: .long 0x000A2C28  ROM
+;   pool 0x00768C: .long 0xFFFF417C  RAM
+;   pool 0x007690: .long 0xFFFF4184  RAM
+;   pool 0x007694: .long 0xFFFF4178  RAM
+
+==== 0x00760A ====
+CONTRACT   r0 = 1 when this tooth time [417C] is at least fr4 times the one before [4180]: a gap.
+LISTING
+; function 0x00760A..0x00765A  40 instructions  rom AE5L600L 20g rev 20.19c.bin
+00760A: E400  mov #0,r4
+00760C: D223  mov.l @(0x00769C),r2          ; = 0xFFFF4180 RAM
+00760E: 6322  mov.l @r2,r3
+007610: 435A  lds r3,fpul
+007612: 4311  cmp/pz r3
+007614: 8D04  bt/s 0x007620
+007616: F32D  float fpul,fr3
+007618: D221  mov.l @(0x0076A0),r2          ; = 0x4F800000 const
+00761A: 425A  lds r2,fpul
+00761C: F20D  fsts fpul,fr2
+00761E: F320  fadd fr2,fr3
+007620: C720  mova @(0x0076A4),r0           ; -> 0x0076A4: long 0x4F000000
+007622: F53C  fmov fr3,fr5
+007624: F308  fmov.s @r0,fr3
+007626: F542  fmul fr4,fr5
+007628: F535  fcmp/gt fr3,fr5
+00762A: 8F05  bf/s 0x007638
+00762C: 0009  nop
+00762E: F35C  fmov fr5,fr3
+007630: C71D  mova @(0x0076A8),r0           ; -> 0x0076A8: long 0xCF800000
+007632: F208  fmov.s @r0,fr2
+007634: A001  bra 0x00763A
+007636: F320  fadd fr2,fr3
+007638: F35C  fmov fr5,fr3
+00763A: F33D  ftrc fr3,fpul
+00763C: D313  mov.l @(0x00768C),r3          ; = 0xFFFF417C RAM
+00763E: 055A  sts fpul,r5
+007640: 6232  mov.l @r3,r2
+007642: 3252  cmp/hs r5,r2
+007644: 8F07  bf/s 0x007656
+007646: 0009  nop
+007648: D404  mov.l @(0x00765C),r4          ; = 0xFFFF4188 RAM
+00764A: C718  mova @(0x0076AC),r0           ; -> 0x0076AC: long 0x41A00000 f32 20
+00764C: F248  fmov.s @r4,fr2
+00764E: F308  fmov.s @r0,fr3
+007650: F230  fadd fr3,fr2
+007652: F42A  fmov.s fr2,@r4
+007654: E401  mov #1,r4
+007656: 000B  rts
+007658: 6043  mov r4,r0
+;   pool 0x00765C: .long 0xFFFF4188  RAM
+;   pool 0x00768C: .long 0xFFFF417C  RAM
+;   pool 0x00769C: .long 0xFFFF4180  RAM
+;   pool 0x0076A0: .long 0x4F800000  const
+
+==== 0x0072A2 ====
+CONTRACT   Slot 36, state 0: search for the position again; drops the position when it was in use.
+LISTING
+; function 0x0072A2..0x0072F2  40 instructions  rom AE5L600L 20g rev 20.19c.bin
+0072A2: E324  mov #36,r3
+0072A4: D21C  mov.l @(0x007318),r2          ; = 0xFFFF4165 RAM
+0072A6: E1FF  mov #-1,r1
+0072A8: D01D  mov.l @(0x007320),r0          ; = 0xFFFF417C RAM
+0072AA: F38D  fldi0 fr3
+0072AC: 2FE6  mov.l r14,@-r15
+0072AE: EE00  mov #0,r14
+0072B0: 4F22  sts.l pr,@-r15
+0072B2: 2230  mov.b r3,@r2
+0072B4: D319  mov.l @(0x00731C),r3          ; = 0xFFFF418D RAM
+0072B6: 23E0  mov.b r14,@r3
+0072B8: 2012  mov.l r1,@r0
+0072BA: D21A  mov.l @(0x007324),r2          ; = 0xFFFF418E RAM
+0072BC: D31A  mov.l @(0x007328),r3          ; = 0xFFFF4188 RAM
+0072BE: 22E0  mov.b r14,@r2
+0072C0: F33A  fmov.s fr3,@r3
+0072C2: D11A  mov.l @(0x00732C),r1          ; = 0xFFFF4192 RAM
+0072C4: B1F4  bsr 0x0076B0
+0072C6: 21E0  mov.b r14,@r1
+0072C8: D419  mov.l @(0x007330),r4          ; = 0xFFFF418C RAM
+0072CA: 6040  mov.b @r4,r0
+0072CC: 600C  extu.b r0,r0
+0072CE: 8801  cmp/eq #1,r0
+0072D0: 8F0C  bf/s 0x0072EC
+0072D2: 0009  nop
+0072D4: 24E0  mov.b r14,@r4
+0072D6: D317  mov.l @(0x007334),r3          ; = 0xFFFF4170 RAM
+0072D8: 6030  mov.b @r3,r0
+0072DA: 600C  extu.b r0,r0
+0072DC: 8802  cmp/eq #2,r0
+0072DE: 8D02  bt/s 0x0072E6
+0072E0: 0009  nop
+0072E2: B218  bsr 0x007716
+0072E4: 0009  nop
+0072E6: 4F26  lds.l @r15+,pr
+0072E8: A1EB  bra 0x0076C2
+0072EA: 6EF6  mov.l @r15+,r14
+0072EC: 4F26  lds.l @r15+,pr
+0072EE: 000B  rts
+0072F0: 6EF6  mov.l @r15+,r14
+;   pool 0x007318: .long 0xFFFF4165  RAM
+;   pool 0x00731C: .long 0xFFFF418D  RAM
+;   pool 0x007320: .long 0xFFFF417C  RAM
+;   pool 0x007324: .long 0xFFFF418E  RAM
+;   pool 0x007328: .long 0xFFFF4188  RAM
+;   pool 0x00732C: .long 0xFFFF4192  RAM
+;   pool 0x007330: .long 0xFFFF418C  RAM
+;   pool 0x007334: .long 0xFFFF4170  RAM
+
+==== 0x0076B0 ====
+CONTRACT   Clears the hardware count of teeth missed and [4190].
+LISTING
+; function 0x0076B0..0x0076C2  9 instructions  rom AE5L600L 20g rev 20.19c.bin
+0076B0: 937F  mov.w @(0x0077B2),r3          ; = 0xF6D8 (-2344) -> 0xFFFFF6D8 PERIPH
+0076B2: E500  mov #0,r5
+0076B4: 6453  mov r5,r4
+0076B6: 2340  mov.b r4,@r3
+0076B8: 927C  mov.w @(0x0077B4),r2          ; = 0xF6C4 (-2364) -> 0xFFFFF6C4 PERIPH
+0076BA: 2250  mov.b r5,@r2
+0076BC: D13F  mov.l @(0x0077BC),r1          ; = 0xFFFF4190 RAM
+0076BE: 000B  rts
+0076C0: 2140  mov.b r4,@r1
+;   pool 0x0077B0: .long 0x0009F6D8  ROM
+;   pool 0x0077B4: .long 0xF6C400FF  const
+;   pool 0x0077BC: .long 0xFFFF4190  RAM

@@ -1,3 +1,12 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x0500E8   etb_sensor_init                          now base_idle_air_cells_seed
+  0x052E62   etb_pedal_process                        now idle_learn_start
+  0x054228   etb_clutch_process                       now idle_drift_start
+Main cells this note mentions, as settled now (the note may read them differently):
+  [64D8] accel_pedal
+[END OF REPLACED NAMES]
+
 ================================================================================
 ELECTRONIC THROTTLE BODY (ETB/DBW) — CONTROL ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

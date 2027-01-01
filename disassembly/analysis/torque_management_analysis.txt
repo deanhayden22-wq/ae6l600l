@@ -1,3 +1,22 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x046BCC   fuel_cut_gating                          now coil_cut_mask_82B8
+  [6350]     ect_current                              now coolant_temp
+  [65BD]     engine_state_byte                        now ignition_switch
+  [6624]     rpm_current                              now rpm
+  [7E8C]     overrun_state                            now coils_off_after_key_off
+  [7E8E]     overrun_counter                          now coils_off_count
+  [82B4]     alt_fuel_cut_gate                        now anti_theft_spark_stop_flag
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [63F8] engine_load
+  [65C0] neutral_switch
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [7F60] calls_since_8075_bit1_rose
+  [90A8] cruise_blend_weight_90A8
+[END OF REPLACED NAMES]
+
 ================================================================================
 TORQUE MANAGEMENT / TORQUE REQUEST MODEL — COMPLETE ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

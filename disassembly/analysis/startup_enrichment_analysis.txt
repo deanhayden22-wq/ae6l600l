@@ -1,3 +1,50 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x0301E4   fuel_pulse_width_calc                    now fuel_product_ffb_afc_load
+  0x03CD34   fuel_warmup_enrich                       now driver_7D58_to_7D6C
+  0x03CD34   warmup_coldstart_enrichment              now driver_7D58_to_7D6C
+  0x03FA8C   warmup_state_init                        now init_bounds_state
+  0x03FACE   warmup_mode_transition                   now reset_bounds_state
+  0x0AC948   PSE_Desc_LSD_Initial_1A                  now desc_PSE_Low_Speed_Decay_Initial_1A
+  0x0AC95C   PSE_Desc_LSD_Initial_1B                  now desc_PSE_Low_Speed_Decay_Initial_1B
+  0x0AC970   PSE_Desc_LSD_Initial_2A                  now desc_PSE_Low_Speed_Decay_Initial_2A
+  0x0AC984   PSE_Desc_LSD_Initial_2B                  now desc_PSE_Low_Speed_Decay_Initial_2B
+  0x0AC998   PSE_Desc_LSD_Delay_1                     now desc_PSE_Low_Speed_Decay_Delay_1
+  0x0AC9A4   PSE_Desc_HSD_InitStart_1A                now desc_PSE_High_Speed_Decay_Initial_Start_1A
+  0x0AC9E0   PSE_Desc_HSD_InitStart_1B                now desc_PSE_High_Speed_Decay_Initial_Start_1B
+  0x0ACA08   PSE_Desc_HSD_InitStart_2A                now desc_PSE_High_Speed_Decay_Initial_Start_2A
+  0x0ACA44   PSE_Desc_HSD_InitStart_2B                now desc_PSE_High_Speed_Decay_Initial_Start_2B
+  0x0ACA6C   PSE_Desc_LSD_Delay_2                     now desc_PSE_Low_Speed_Decay_Delay_2
+  0x0ACA78   PSE_Desc_HSD_StepValue_1                 now desc_PSE_High_Speed_Decay_Step_Value_1
+  0x0ACAA0   PSE_Desc_HSD_StepValue_2                 now desc_PSE_High_Speed_Decay_Step_Value_2
+  0x0ACAF0   PSE_Desc_LSD_DelayMult                   now desc_PSE_Low_Speed_Decay_Delay_Multiplier
+  [65BF]     accel_state                              now power_steering_switch_running
+  [65F1]     transient_enable_gate                    now crank_step_in_half_turn
+  [6624]     rpm_current                              now rpm
+  [69FC]     ect_input_float                          now vapour_flow_share
+  [726C]     transient_state_flag                     now crank_stall_flag
+  [7878]     fuel_enrichment_B                        now afl_applied_7878
+  [7C68]     engine_status_flag                       now any_cut_byte
+  [7E94]     warmup_corr_cyl1                         now timing_final_slot1
+  [7E98]     warmup_corr_cyl2                         now timing_final_slot2
+  [7E9C]     warmup_corr_cyl3                         now timing_final_slot3
+  [85D7]     fuel_system_state                        now accel_released_flag_85D7
+  [AF3B]     comms_state_byte                         now engine_has_run
+Main cells this note mentions, as settled now (the note may read them differently):
+  [620C] manifold_pressure
+  [6350] coolant_temp
+  [6364] intake_air_temp
+  [64D8] accel_pedal
+  [6254] throttle_closed_override
+  [65C0] neutral_switch
+  [6624] rpm
+  [69F0] vapour_valve_share
+  [69FC] vapour_flow_share
+  [726C] crank_stall_flag
+  [7448] closed_loop_active
+  [90A8] cruise_blend_weight_90A8
+[END OF REPLACED NAMES]
+
 ================================================================================
 STARTUP / CRANKING ENRICHMENT — COMPLETE ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

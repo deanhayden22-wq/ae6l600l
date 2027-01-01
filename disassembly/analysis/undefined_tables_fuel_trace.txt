@@ -1,0 +1,29 @@
+====================================================================================================================
+THE UNDEFINED TABLES OF THE FUEL, IGNITION AND KNOCK CODE: WHERE EACH IS READ AND WHAT IT MOVES
+====================================================================================================================
+Date           : 2026-12-30 (Batch 29 row 178, corrections item 369)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_undefined_tables_fuel.py (all PASS); fn_dump listings.
+Builds on      : items 60, 86, 87 (table census), 106 (lookup wrappers), and the traces of every reader (items 105 to 299).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 178, open-holes 7): which undefined tables steer the engine, on what axes, and which are dead?
+
+METHOD.  scripts/trace/table_probe.py runs each real reader on 9000 random states.  Every RAM float carries its own address in its
+  mantissa, so the axis value at the lookup names the cell it came from.  Then only the lookup result is changed and the RAM cells that
+  move are listed.  Five tables traced by hand before come out the same [U2].
+
+RESULT  343 undefined tables have a reader in this region: 202 flat, 141 with content [U1].  Five of the 141 were never reached [U3]:
+    0x0ADAFC needs 12000 rpm; the four idle timing tables 0x0AE3A8..0x0AE3FC are live by hand trace (timing_040528_trace.txt).
+  20.19c differs from stock in three of them [U4]: the fuel-on-load-rise pair 0x0ACB54 / 0x0ACB68 and an axis of the thermal model.
+  The list is docs/undefined-tables.md.
+
+LIMITS: 'moves first' is the next cell, not the end effect.  A path that needs a history over many calls can be missed.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

@@ -1,0 +1,32 @@
+====================================================================================================================
+A LAUNCH IN THE WHOLE PROGRAM
+====================================================================================================================
+Date           : 2026-12-30 (Batch 41 row 279, corrections item 466)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_launch_whole_program.py (all PASS); fn_dump listings.
+Builds on      : items 435, 454, 461.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 279): does the launch limiter do in the whole program what item 454 found by running single functions?
+
+  Yes.  Pedal at 100 %, standing, 1st gear, engine speed answers the cut: +2500 rpm/s with fuel, -2500 rpm/s without.  OBSERVED in the emulator:
+     3 psi       cut at 4000, fuel back at 3975; engine speed stays between the two [W1]
+     12 psi      once cut, fuel stays off at any speed: from 3975 down to 1000 rpm in 1.2 s [W3].  Limit: 9.67 psi, 0x0CC518 (item 435)
+     back at 5   fuel is there again within 50 ms [W4]
+     12 km/h     no cut at 4000; next cut at 6700 [W5]
+     clutch switch on or off: no difference.  Stock: 6700 standing [W6].
+  The cut is always all four injectors (mask FF) or none [W2].
+  While it bounces nothing else gives way (20.19e, 3 psi): timing 19 degrees, mixture 12.0 AFR, torque request 376, boost target 18.1 psi,
+  wastegate duty 74 % [W7].  So the only thing that holds the engine is the fuel cut: no timing retard, no throttle change.
+
+LIMITS
+  The 2500 rpm/s are made up; a real engine falls more slowly under load and boost falls during a cut.  In W3 boost is held at 12 psi by hand.
+  IAM 1.0, no codes, warm.  The 70 s limit for standing at high rpm (item 454) was not run again: these runs last 7 s.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

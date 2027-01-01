@@ -1,0 +1,37 @@
+====================================================================================================================
+THE 350 TORQUE LIMIT IN 4TH GEAR AND UP, SECOND PROOF
+====================================================================================================================
+Date           : 2026-12-30 (Batch 40 row 267, corrections item 458)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_torque_limit_350.py (all PASS); fn_dump listings.
+Builds on      : items 120, 126, 436 and 457.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 267): item 436 worked the boost loss in 4th gear and up out of the tables.  Does the whole program say the
+same, and is it the gear or another limit?
+
+  THE SAME.  The whole program (scripts/trace/whole_ecu.py: start-up list, then every task list at its rate) was run with
+  4400 rpm, 745 mmHg outside, 1500 mmHg in the manifold and the pedal at 100 %.
+                       torque request     boost target (mmHg abs)     duty
+      20.19c  3rd          372.2              1898 (22.3 psi)         73.1 %      [G1]
+      20.19c  4th, 6th     350.0              1794 (20.3 psi)         71.1 %      [G1]
+      20.19e  3rd          372.2              1691 (18.3 psi)         70 %, still rising   [G4]
+      20.19e  4th          350.0              1691                    65 %        [G4]
+      stock   3rd, 4th     374.0              1450 (13.6 psi)         55 %        [G3]
+  IT IS THE LIMIT.  With "Requested Torque Limit A" (0x0F9788) at 500 in all gears, as in stock, 4th gives exactly the numbers
+  of 3rd [G2].  At half pedal the request is 307 and the gears are equal [G5].
+  Also run once each: 3200 and 5600 rpm.  At 3200 only the duty differs (80 against 77.7 %).  At 5600 in 20.19c the target
+  is 1823 against 1794 and the duty 74.5 against 68.8 %.
+
+LIMITS
+  The sensor values are made up and constant, so the boost feedback does not settle: duty is the start value plus whatever the
+  integral adds in 0.13 s.  psi figures are for 745 mmHg outside.  Whether the lower target in the high gears was wanted
+  is the owner's to say.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

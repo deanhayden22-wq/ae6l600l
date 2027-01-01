@@ -1,0 +1,111 @@
+====================================================================================================================
+A BOOST CUT THAT WORKS, IN A COPY OF 20.19e
+====================================================================================================================
+Date           : 2026-12-31 (Batch 48 row 330, corrections item 517)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_boost_cut_that_works.py (all PASS); fn_dump listings.
+Builds on      : items 126, 358, 418, 459, 478, 516; boost_control_trace.txt
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 330): which limit and time would cut fuel before P0108 blocks the cut, without acting in a normal pull?
+
+SHORT ANSWER: two numbers make the cut work again in a copy of 20.19e: "Boost Limit (Fuel Cut)_" at 21 psi (35.4 psi absolute) and its
+wait, byte 0x0CBC0D, at 5 in place of 63 (0.16 s in place of 2.0 s). With a wastegate that stays shut boost then stops at about 25 psi
+instead of running on. No normal pull is cut. The table alone is not enough: with the wait as it is P0108 still wins.
+NOT A PROPOSAL, tried in memory only.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The pull in 3rd gear of emu_boost_loop_whole_program.py, whole program, 14.4 psi outside. Two cases: six healthy turbos, and a wastegate
+that stays shut whatever the duty. Limits of 20.5, 21 and 21.5 psi, waits of 5, 10, 16 and 63 counts of 32 ms. While all injectors are off
+the model lets boost fall at 15, 30 or 60 psi per second, because the real speed is not known.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+03BDA0: D513  mov.l @(0x03BDF0),r5          ; = 0x0CBC0D, the wait, 63 in stock and in the tune
+03BDA4: 3022  cmp/hs r2,r0                  ; cut when the count reaches it
+03BD82: 2228  tst r2,r2                     ; result of 0x0297D0, pressure sensor code
+03BD84: 8B09  bf 0x03BD9A                   ; code there: the count goes back to 0
+
+    limit psi, wait x 32 ms, wastegate stuck shut, psi/s while cut, turbo | result (cut: s, rpm, boost; top: highest boost; end: last second)
+       0 63 1 30 (0, 0.55, 0.35) | top 45.0, cut None, cuts 0, p0108 2.66, duty_end 0, boost_end 45.0, codes ['P0108']
+       20.5 5 1 30 (0, 0.55, 0.35) | top 24.7, cut (2.18, 4201, 23.3), cuts 7, p0108 None, duty_end 0, boost_end 20.5, codes ['P0244']
+       20.5 10 1 30 (0, 0.55, 0.35) | top 28.6, cut (2.34, 4287, 26.6), cuts 4, p0108 None, duty_end 54, boost_end 21.9, codes ['P0244']
+       20.5 16 1 30 (0, 0.55, 0.35) | top 45.0, cut (2.54, 4393, 31.0), cuts 1, p0108 2.66, duty_end 0, boost_end 45.0, codes ['P0108', 'P0244']
+       20.5 63 1 30 (0, 0.55, 0.35) | top 45.0, cut None, cuts 0, p0108 2.66, duty_end 0, boost_end 45.0, codes ['P0108']
+       21 5 1 30 (0, 0.55, 0.35) | top 25.3, cut (2.22, 4214, 23.9), cuts 6, p0108 None, duty_end 44, boost_end 20.6, codes ['P0244']
+       21 10 1 30 (0, 0.55, 0.35) | top 29.3, cut (2.38, 4307, 27.3), cuts 4, p0108 None, duty_end 55, boost_end 22.6, codes ['P0244']
+       21 16 1 30 (0, 0.55, 0.35) | top 45.0, cut (2.57, 4412, 31.7), cuts 1, p0108 2.66, duty_end 0, boost_end 45.0, codes ['P0108', 'P0244']
+       21 63 1 30 (0, 0.55, 0.35) | top 45.0, cut None, cuts 0, p0108 2.66, duty_end 0, boost_end 45.0, codes ['P0108']
+       21.5 5 1 30 (0, 0.55, 0.35) | top 25.7, cut (2.25, 4234, 24.6), cuts 6, p0108 None, duty_end 42, boost_end 21.1, codes ['P0244']
+       21.5 10 1 30 (0, 0.55, 0.35) | top 45.0, cut (2.41, 4320, 28.0), cuts 2, p0108 3.5, duty_end 0, boost_end 45.0, codes ['P0108', 'P0244']
+       21.5 16 1 30 (0, 0.55, 0.35) | top 45.0, cut (2.6, 4426, 32.5), cuts 1, p0108 2.66, duty_end 0, boost_end 45.0, codes ['P0108', 'P0244']
+       21.5 63 1 30 (0, 0.55, 0.35) | top 45.0, cut None, cuts 0, p0108 2.66, duty_end 0, boost_end 45.0, codes ['P0108']
+       21 5 1 15 (0, 0.55, 0.35) | top 25.1, cut (2.22, 4214, 24.0), cuts 5, p0108 None, duty_end 0, boost_end 21.5, codes ['P0244']
+       21 5 1 60 (0, 0.55, 0.35) | top 25.3, cut (2.22, 4214, 23.8), cuts 8, p0108 None, duty_end 61, boost_end 20.4, codes ['P0244']
+       21 10 1 15 (0, 0.55, 0.35) | top 45.0, cut (2.38, 4307, 27.4), cuts 1, p0108 2.66, duty_end 0, boost_end 45.0, codes ['P0108', 'P0244']
+       21 10 1 60 (0, 0.55, 0.35) | top 29.3, cut (2.38, 4307, 27.2), cuts 5, p0108 None, duty_end 47, boost_end 21.4, codes ['P0244']
+       21 16 1 15 (0, 0.55, 0.35) | top 45.0, cut (2.57, 4412, 31.8), cuts 1, p0108 2.66, duty_end 0, boost_end 45.0, codes ['P0108', 'P0244']
+       21 16 1 60 (0, 0.55, 0.35) | top 45.0, cut (2.57, 4412, 31.6), cuts 1, p0108 2.66, duty_end 0, boost_end 45.0, codes ['P0108', 'P0244']
+       20.5 5 0 30 (0, 0.55, 0.35) | top 18.9, cut None, cuts 0, p0108 None, duty_end 58, boost_end 18.1, codes []
+       20.5 5 0 30 (3, 0.55, 0.35) | top 20.0, cut None, cuts 0, p0108 None, duty_end 53, boost_end 18.5, codes []
+       20.5 5 0 30 (-3, 0.55, 0.35) | top 18.2, cut None, cuts 0, p0108 None, duty_end 63, boost_end 17.9, codes []
+       20.5 5 0 30 (0, 0.55, 0.8) | top 18.7, cut None, cuts 0, p0108 None, duty_end 57, boost_end 18.3, codes []
+       20.5 5 0 30 (0, 0.9, 0.35) | top 19.5, cut None, cuts 0, p0108 None, duty_end 59, boost_end 18.1, codes []
+       20.5 5 0 30 (0, 0.3, 0.35) | top 18.7, cut None, cuts 0, p0108 None, duty_end 57, boost_end 18.3, codes []
+       21 5 0 30 (0, 0.55, 0.35) | top 18.9, cut None, cuts 0, p0108 None, duty_end 58, boost_end 18.1, codes []
+       21 5 0 30 (3, 0.55, 0.35) | top 20.0, cut None, cuts 0, p0108 None, duty_end 53, boost_end 18.5, codes []
+       21 5 0 30 (-3, 0.55, 0.35) | top 18.2, cut None, cuts 0, p0108 None, duty_end 63, boost_end 17.9, codes []
+       21 5 0 30 (0, 0.55, 0.8) | top 18.7, cut None, cuts 0, p0108 None, duty_end 57, boost_end 18.3, codes []
+       21 5 0 30 (0, 0.9, 0.35) | top 19.5, cut None, cuts 0, p0108 None, duty_end 59, boost_end 18.1, codes []
+       21 5 0 30 (0, 0.3, 0.35) | top 18.7, cut None, cuts 0, p0108 None, duty_end 57, boost_end 18.3, codes []
+       21 10 0 30 (0, 0.55, 0.35) | top 18.9, cut None, cuts 0, p0108 None, duty_end 58, boost_end 18.1, codes []
+       21 10 0 30 (3, 0.55, 0.35) | top 20.0, cut None, cuts 0, p0108 None, duty_end 53, boost_end 18.5, codes []
+       21 10 0 30 (-3, 0.55, 0.35) | top 18.2, cut None, cuts 0, p0108 None, duty_end 63, boost_end 17.9, codes []
+       21 10 0 30 (0, 0.55, 0.8) | top 18.7, cut None, cuts 0, p0108 None, duty_end 57, boost_end 18.3, codes []
+       21 10 0 30 (0, 0.9, 0.35) | top 19.5, cut None, cuts 0, p0108 None, duty_end 59, boost_end 18.1, codes []
+       21 10 0 30 (0, 0.3, 0.35) | top 18.7, cut None, cuts 0, p0108 None, duty_end 57, boost_end 18.3, codes []
+    C0 PASS every function ran
+    C1 PASS as it is: no cut, P0108 at 2.66 s, boost goes on up
+    C2 PASS wait 5 (0.16 s): the cut comes first in all 5 runs, highest boost [24.7, 25.1, 25.3, 25.3, 25.7]
+    C3 PASS wait 16 (0.5 s) or 63: P0108 comes in all 6 runs and boost is not held
+    C4 PASS 18 normal pulls: no cut, no code, highest boost 20.0
+    ALL PASS 5
+
+  In the logs:
+
+    20.19c rows 878724 highest boost 22.3 psi, most over the target 2.2 longest time over the limit, s: {20.5: 0.8, 21.0: 0.52}
+    20.19e rows 695201 highest boost 17.8 psi, most over the target 0.5 longest time over the limit, s: never
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHY THE WAIT MATTERS. Boost that runs away rises 15 to 25 psi per second. From 22.1 psi P0108 needs 0.58 s. So the cut has to come,
+   and boost has to be back under 22.1 psi, inside that time. Five counts manage it at every fall speed tried. Ten counts manage it at
+   20.5 and 21 psi if boost falls by 30 or more. Sixteen counts never do.
+2. WHAT THE DRIVER WOULD FEEL. All injectors go off until boost is 3.2 psi under the limit (168 mmHg, 0x0CC534), then fuel comes back and it
+   starts again: 5 to 8 times in about 3 s in the model. That is a hard jerk, and the sign to lift. P0244 is stored; it is switched on
+   in the tune.
+3. NORMAL PULLS. The healthy turbos reach 18.2 to 20.0 psi. The 20.19e logs never passed 17.8 psi. So 21 psi leaves 1 psi over the worst
+   model case and 3.2 over the logs.
+4. ONLY FOR 20.19e. 20.19c asks for 22.3 psi and its logs stood over 21 psi for up to 0.52 s: such a limit would cut good pulls.
+5. WHAT IT DOES NOT DO. It does not shut off anything if the pressure sensor reads low or its hose is off.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- How fast boost falls with the injectors off, and how high it swings before that, is a model. The peak of about 25 psi is a rough figure.
+- What a full cut at 25 psi does to the engine and gearbox is not in the program.
+- The wait byte 0x0CBC0D has no definition, so ECUFlash cannot show it.
+- Tried in 3rd gear only. In higher gears the revs climb more slowly and boost reaches the same target (item 478).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. 0x03BD38: boost_control_trace.txt.

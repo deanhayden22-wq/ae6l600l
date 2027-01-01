@@ -1,0 +1,52 @@
+====================================================================================================================
+HOW MUCH ONE LOG REQUEST MAY ASK FOR
+====================================================================================================================
+Date           : 2026-12-30 (Batch 31 row 195, corrections item 386)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_log_request_limit.py (all PASS); fn_dump listings.
+Builds on      : open-holes 10 and item 107 (the reply buffer has no bound), docs/ssm-read-patch.md.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 195): the logging patch copies the asked bytes into a buffer without checking its size.  What is overwritten, and which requests are safe?
+
+ANSWERED  SAFE: 84 items of one byte, 44 of two bytes (tag F2), or 22 of four bytes (tag F4), that is 88 reply bytes at most.  85 items are refused [L1-L3].
+  The present logcfg.txt asks for 28 channels = 46 one-byte items, all with tag 00 or FF.  It is safe, with room for 38 more bytes (9 float channels) [L5].
+
+WHAT AN OVERSIZED REQUEST DOES (only possible with tags F2 / F4)
+  from 23 x 4 or 45 x 2 bytes    the length cell of another service is overwritten; no effect on logging seen.
+  from 24 x 4 or 47 x 2 bytes    byte [B450] stops being 0.  From then on every scan-tool service is refused (0x09CAEA, flags_415C_36BE_trace.txt) until the next key cycle, because the byte
+                                 is only cleared at start-up.
+  25 x 4 bytes                   the write position of the send buffer is replaced by the logged value.  The next byte goes to 0xFFFFB45A + the top half of that value.  With floats
+                                 from 1 to 3000 that is a register of the chip: a logged 30.0 hits 0xFFFFF64A, inside the injector pulse registers [L4].
+  from 26 x 4 or 51 x 2 bytes    the same header, overwritten with whatever was asked.
+
+THE RULE  Keep logging with single-byte items, as now.  A tool or a hand-made request with F4 tags must stay at 22 items.  If the patch is ever rebuilt, it needs a limit on the reply length.
+
+LIMITS  What a stray byte in a timer register does to the engine was not traced.  The emulator stops there.  Which tools use F2 / F4 tags was not checked.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x098482 ====
+CONTRACT   [B450] := 0, called once from the start of the background loop.
+LISTING
+; function 0x098482..0x098498  11 instructions  rom AE5L600L 20g rev 20.19c.bin
+098482: 4F22  sts.l pr,@-r15
+098484: D297  mov.l @(0x0986E4),r2          ; = 0x0000317C ROM
+098486: 420B  jsr @r2                       ; -> 0x00317C
+098488: E410  mov #16,r4
+09848A: 6403  mov r0,r4
+09848C: E200  mov #0,r2
+09848E: D696  mov.l @(0x0986E8),r6          ; = 0xFFFFB450 RAM
+098490: 2620  mov.b r2,@r6
+098492: D296  mov.l @(0x0986EC),r2          ; = 0x00003190 ROM
+098494: 422B  jmp @r2                       ; -> 0x003190
+098496: 4F26  lds.l @r15+,pr
+;   pool 0x0986E4: .long 0x0000317C  ROM
+;   pool 0x0986E8: .long 0xFFFFB450  RAM
+;   pool 0x0986EC: .long 0x00003190  ROM

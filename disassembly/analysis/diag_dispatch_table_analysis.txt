@@ -1,3 +1,25 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x05D1CA   diag_monitor_status_read_B               now rom_const_byte_064238
+  0x05D1D0   diag_monitor_status_read                 now getter_const_FF
+  0x05D1DA   diag_monitor_cal_read_8F0B               now ram_byte_8F0B_get
+  0x05D1E0   diag_monitor_cal_read_D97F0              now cal_byte_0D97F0_get
+  0x05D1E6   diag_monitor_cal_read_D97F1              now cal_byte_0D97F1_get
+  0x05D1EC   diag_monitor_cal_read_D97F2              now cal_byte_0D97F2_get
+  0x05D1F2   diag_monitor_cal_read_D97F3              now cal_byte_0D97F3_get
+  0x05D1F8   diag_monitor_cal_read_D97F4              now cal_byte_0D97F4_get
+  0x05D1FE   diag_monitor_read_fault_hist             now scan_load_get
+  0x05E76A   diag_monitor_noop                        now null_setter
+  0x05E76E   diag_monitor_write_36BE                  now word_36BE_set_byte
+  0x05E774   diag_monitor_interp_write_8F04           now value_8F04_set
+  0x05E788   diag_monitor_pack_write_36BA             now set_packed_word_36BA
+  0x05E798   diag_monitor_pack_write_36BC             now set_packed_word_36BC
+  0x0640D4   diag_monitor_table_preamble              now table_tail_0640D4
+  0x064100   diag_monitor_dispatch_table              now limit_pointer_table_mid_064100
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+[END OF REPLACED NAMES]
+
 ================================================================================
 DIAGNOSTIC MONITOR DISPATCH TABLE — ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

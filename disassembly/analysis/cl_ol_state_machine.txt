@@ -1,3 +1,21 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [6364] intake_air_temp
+  [63F8] engine_load
+  [64D8] accel_pedal
+  [62DC] throttle_plate_angle
+  [6254] throttle_closed_override
+  [65C0] neutral_switch
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+  [6898] atm_pressure_current
+  [69F0] vapour_valve_share
+  [726C] crank_stall_flag
+[END OF REPLACED NAMES]
+
 ================================================================================
 CL/OL STATE MACHINE — COMPLETE DISASSEMBLY AND TRACE
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

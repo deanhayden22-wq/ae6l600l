@@ -1,0 +1,115 @@
+====================================================================================================================
+FULL PEDAL WITH AN ENGINE THAT IS NOT WARM YET
+====================================================================================================================
+Date           : 2026-12-30 (Batch 44 row 299, corrections item 486)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_cold_engine_pull.py (all PASS); fn_dump listings.
+Builds on      : items 113 (the two cold timing terms, traced), 126 (boost), 127 (cams), 464 (cold-start retard).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 299): what does the program hold back while the engine is cold, and from which coolant temperature is a pull the same as a warm one?
+
+METHOD
+  scripts/trace/emu_cold_engine_pull.py: start at 20 C, 40 s light driving, then full pedal at 3000 and 5000 rpm with the coolant held at one value.  rpm, airflow and pressure are given.
+  scripts/trace/cold_timing_in_logs.py: every cold sample of the 20.19c and 20.19e logs against the warm middle value of the same 200 rpm / 0.1 load cell.
+
+OBSERVED IN THE EMULATOR
+  coolant C                              -10      0     10     15     20     30     40     50     60     70     80     90
+  20.19e cruise           timing        32.5   31.1   29.4   27.7   26.8   26.1   25.1   23.0   23.0   25.4   27.9   27.9
+  20.19e cruise           duty           0.0    0.0    0.0   37.5   75.0   75.0   75.0   75.0   75.0   75.0   75.0   75.0
+  20.19e cruise           fuel          12.1   12.3   12.8   13.4   14.1   14.4   14.4   14.5   14.6   14.6   14.6   14.6
+  20.19e cruise           plate         34.0   33.7   33.2   32.1   32.0   31.8   31.5   30.7   29.9   28.8   28.8   28.8
+  20.19e cruise           cam target     0.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0
+  20.19e cruise           cam duty       9.4    9.4    9.4    9.4    9.4    9.4    9.4    9.4   40.0   40.0   40.0   40.0
+  20.19e full pedal 3000  timing        22.3   21.2   19.8   18.9   18.0   17.3   16.3   14.2   14.2   14.2   14.2   14.2
+  20.19e full pedal 3000  duty           0.0    0.0    0.0   40.0   80.0   80.0   80.0   80.0   80.0   80.0   80.0   80.0
+  20.19e full pedal 3000  fuel           9.7   10.3   11.1   11.7   12.3   12.7   12.5   12.4   12.3   12.3   12.3   12.3
+  20.19e full pedal 3000  cam target     0.0   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5
+  20.19e full pedal 3000  cam duty       9.4    9.4    9.4    9.4    9.4    9.4    9.4    9.4   40.0   40.0   40.0   40.0
+  20.19e full pedal 5000  timing        25.5   24.5   23.1   22.2   21.3   20.6   19.6   17.5   17.5   17.5   17.5   17.5
+  20.19e full pedal 5000  duty           0.0    0.0    0.0   32.5   65.0   65.0   65.0   65.0   65.0   65.0   65.0   65.0
+  20.19e full pedal 5000  fuel           9.7   10.3   11.1   11.7   12.1   12.0   11.8   11.7   11.5   11.5   11.5   11.5
+  20.19e full pedal 5000  cam target     0.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0
+  20.19e full pedal 5000  cam duty       9.4    9.4    9.4    9.4    9.4    9.4    9.4    9.4   40.0   40.0   40.0   40.0
+  20.19c cruise           timing        32.5   31.1   29.4   27.7   26.8   26.1   25.1   23.0   23.0   25.4   27.9   27.9
+  20.19c cruise           duty           0.0    0.0    0.0   37.5   75.0   75.0   75.0   75.0   75.0   75.0   75.0   75.0
+  20.19c cruise           fuel          12.1   12.3   12.8   13.4   14.1   14.4   14.4   14.5   14.6   14.6   14.6   14.6
+  20.19c cruise           plate         34.0   33.7   33.2   32.1   32.0   31.8   31.5   30.7   29.9   28.8   28.8   28.8
+  20.19c cruise           cam target     0.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0   17.0
+  20.19c cruise           cam duty       9.4    9.4    9.4    9.4    9.4    9.4    9.4    9.4   40.0   40.0   40.0   40.0
+  20.19c full pedal 3000  timing        22.3   21.2   19.8   18.9   18.0   17.3   16.3   14.2   14.2   14.2   14.2   14.2
+  20.19c full pedal 3000  duty           0.0    0.0    0.0   40.0   80.0   80.0   80.0   80.0   80.0   80.0   80.0   80.0
+  20.19c full pedal 3000  fuel           9.7   10.3   11.1   11.7   12.3   12.7   12.5   12.4   12.3   12.3   12.3   12.3
+  20.19c full pedal 3000  cam target     0.0   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5
+  20.19c full pedal 3000  cam duty       9.4    9.4    9.4    9.4    9.4    9.4    9.4    9.4   40.0   40.0   40.0   40.0
+  20.19c full pedal 5000  timing        25.5   24.5   23.1   22.2   21.3   20.6   19.6   17.5   17.5   17.5   17.5   17.5
+  20.19c full pedal 5000  duty           0.0    0.0    0.0   36.0   69.7   69.7   69.7   69.7   69.7   69.7   69.7   69.7
+  20.19c full pedal 5000  fuel           9.7   10.3   11.1   11.7   12.1   12.0   11.8   11.7   11.5   11.5   11.5   11.5
+  20.19c full pedal 5000  cam target     0.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0
+  20.19c full pedal 5000  cam duty       9.4    9.4    9.4    9.4    9.4    9.4    9.4    9.4   40.0   40.0   40.0   40.0
+  stock  cruise           timing        50.9   49.8   48.2   46.6   45.6   44.8   43.6   41.9   40.4   42.6   45.0   45.0
+  stock  cruise           fuel          12.1   12.3   12.8   13.4   14.1   14.4   14.4   14.5   14.6   14.6   14.6   14.6
+  stock  cruise           plate         36.5   36.1   35.6   34.4   34.3   34.2   33.9   33.2   32.5   30.6   30.6   30.6
+  stock  cruise           cam target     0.0   19.7   19.7   19.7   19.7   19.7   19.7   19.7   19.7   19.7   19.7   19.7
+  stock  cruise           cam duty       9.4    9.4    9.4    9.4    9.4    9.4    9.4    9.4   40.0   40.0   40.0   40.0
+  stock  full pedal 3000  timing        22.0   21.0   19.6   18.7   17.8   17.1   16.0   15.0   13.9   13.9   13.9   13.9
+  stock  full pedal 3000  fuel           9.6   10.2   11.0   11.5   12.1   13.2   13.8   13.9   14.2   14.5   14.5   14.5
+  stock  full pedal 3000  cam target     0.0   15.0   15.0   15.0   15.0   15.0   15.0   15.0   15.0   15.0   15.0   15.0
+  stock  full pedal 3000  cam duty       9.4    9.4    9.4    9.4    9.4    9.4    9.4    9.4   40.0   40.0   40.0   40.0
+  stock  full pedal 5000  timing        28.3   27.2   25.8   24.9   24.0   23.3   22.3   21.2   20.2   20.2   20.2   20.2
+  stock  full pedal 5000  fuel           9.7   10.3   11.1   11.6   11.3   11.2   11.0   10.8   10.7   10.6   10.6   10.6
+  stock  full pedal 5000  cam target     0.0    4.2    4.2    4.2    4.2    4.2    4.2    4.2    4.2    4.2    4.2    4.2
+  stock  full pedal 5000  cam duty       9.4    9.4    9.4    9.4    9.4    9.4    9.4    9.4   40.0   40.0   40.0   40.0
+  part-load retard [8000]: start C, coolant C, rpm, load | most deg | gone after s | g of air by then
+     20.0 50.0 2000 0.4 | 4.92 | 105.0 | 1400
+     20.0 50.0 2000 0.7 | 4.92 | 61.5 | 1435
+     20.0 50.0 2600 0.8 | 4.92 | 42.0 | 1456
+     40.0 50.0 2000 0.4 | 4.92 | 62.0 | 827
+     60.0 60.0 2000 0.4 | 4.92 | 34.0 | 453
+     75.0 60.0 2000 0.4 | 0 | None | 0
+
+
+OBSERVED IN THE LOGS
+  coolant under 62 C, moving, pedal down, steady rpm, load 0.2 to 1.1, knock terms taken off
+  15 to 45 s after the start | samples 1807 | timing minus warm minus coolant table: median -4.4, quarters -4.9 and -0.6
+  45 to 80 s after the start | samples 1930 | timing minus warm minus coolant table: median -0.5, quarters -4.3 and 0.0
+  80 to 107 s after the start | samples 1780 | timing minus warm minus coolant table: median 0.0, quarters 0.0 and 0.5
+  115 to 160 s after the start | samples 1812 | timing minus warm minus coolant table: median 0.0, quarters -0.2 and 0.5
+  160 to 250 s after the start | samples 2955 | timing minus warm minus coolant table: median 0.0, quarters 0.0 and 1.0
+  250 to 900 s after the start | samples 371 | timing minus warm minus coolant table: median 0.0, quarters 0.0 and 0.5
+  under 107 s and under 1280 g of air | samples 3699 | timing minus warm minus coolant table: median -2.8, quarters -4.8 and -0.1
+  under 107 s but over 1500 g of air | samples 1377 | timing minus warm minus coolant table: median 0.0, quarters 0.0 and 0.5
+
+  Hardest driving by coolant (F, bins of 20; "full pedal" = boost target over 12 psi):
+  ECT F 20 samples 1154 max load 0.61 max target 0.0 max pedal 0 full-pedal samples 0
+  ECT F 40 samples 7983 max load 0.88 max target 0.0 max pedal 16 full-pedal samples 0
+  ECT F 60 samples 11632 max load 1.10 max target 11.3 max pedal 24 full-pedal samples 0
+  ECT F 80 samples 16008 max load 1.31 max target 15.7 max pedal 32 full-pedal samples 45
+  ECT F 100 samples 11841 max load 1.29 max target 15.5 max pedal 33 full-pedal samples 143
+  ECT F 120 samples 13256 max load 1.86 max target 18.5 max pedal 51 full-pedal samples 293
+  ECT F 140 samples 24927 max load 2.56 max target 20.0 max pedal 62 full-pedal samples 1096
+  ECT F 160 samples 672487 max load 3.48 max target 22.4 max pedal 100 full-pedal samples 8015
+  ECT F 180 samples 378147 max load 3.42 max target 20.4 max pedal 100 full-pedal samples 6587
+  ECT F 200 samples 7846 max load 3.02 max target 22.4 max pedal 100 full-pedal samples 84
+
+
+READING IT
+  1  The only thing that holds the turbo back when cold is wastegate duty, from "Initial/Max Wastegate Duty Compensation (ECT)" at 0x0C0CB4: -100 % to 10 C, 0 from 20 C, a straight line
+     between.  Stock has zeros there, so this is an entry of the tune.  Boost target, torque request and throttle ignore the coolant.
+  2  Below 50 C the program gives MORE timing at full pedal, 2.1 deg at 40 C, 3.9 at 20 C: "Timing Compensation Imm. Non-Cruise B (ECT)" 0x0D3216.  The logs show it: timing minus this table
+     is the warm timing, middle difference 0.0.  Values are those of stock, except 50 C (stock 1.05, tune 0).
+  3  At part load 4.9 deg are taken out in the first minutes ([8000], table 0x0AE450, traced in item 113).  It ends after 105 s or about 1400 g of air for a start at 20 C, 827 g at 40, 453 g
+     at 60; no such retard after a start above 70 C.  The logs show it in the first 45 s and no longer after 80 s.
+  4  Cams are parked below 60 C (item 127).
+  5  So the program is the same as warm from 60 C (140 F) coolant on.  Oil temperature is not measured by anything found in this work.
+
+LIMITS
+  Whether more timing is harmful on a cold engine is not judged here: cold intake air and cold metal also lower the knock tendency.  The hardest cold driving in the logs stays far from full pedal.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

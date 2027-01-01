@@ -2985,7 +2985,7 @@ ESTABLISHED
       20.19c / 20.19e takes the POSITIVE step (013C2C bt 013C64, then 013C68 / 013C74).  emu U5.
 
 NOT ESTABLISHED (and what would settle it)
-  N1  The count rate of the timer whose counter is 0xFFFFF4E0, hence the PWM frequency in Hz for a period of 10000
+  N1  [SETTLED 2026-12-29, item 218: 250 kHz.]  The count rate of the timer whose counter is 0xFFFFF4E0, hence the PWM frequency in Hz for a period of 10000
       or 16375 counts.  The base definition's scaling asserts 250000 counts per second (15.27 Hz stock, 25.0 Hz
       for 10000); nothing decoded here supports or refutes it, and the project XML's scaling name "0.01" is
       undefined.  Settle: decode the prescaler setup of that timer channel in the driver init 0x00DF14 (which

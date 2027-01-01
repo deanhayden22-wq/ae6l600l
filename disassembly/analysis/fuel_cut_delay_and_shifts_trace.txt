@@ -1,0 +1,114 @@
+====================================================================================================================
+A FUEL CUT DELAY THAT OUTLASTS A SHIFT
+====================================================================================================================
+Date           : 2026-12-31 (Batch 48 row 333, corrections item 520)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_fuel_cut_delay_and_shifts.py (all PASS); fn_dump listings.
+Builds on      : items 103, 113, 489; overrun_ladder_trace.txt; docs/open-issues.md, 2026-11-24
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 333): which count does a shift need, and what does a longer wait do to a real lift?
+
+SHORT ANSWER: 20.19e's delays (9 to 50 counts, 0.07 to 0.4 s from 2250 rpm up in 1st to 3rd) do not outlast a shift, so nearly every shift
+gets a short cut. 115 counts (0.94 s) cover most shifts, 150 (1.2 s) nearly all. A real lift then loses its fuel cut for about 0.7 to 1 s.
+The logs show no harm from the short cuts: knock retard follows 1.7 % of them. There is little to gain.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Whole program, an upshift and a 4 s lift, with all sixteen cells of "Overrun Fuel Cut Delay" (0x0CBCA0..BF) at the same count in copies.
+In the logs: every time the pedal goes to 0 in gear, in all 20.19c and 20.19e raw logs (not in the repo).
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+03AFD6: C41E  mov.b @(30,gbr),r0            ; [7C9E], lift already running: skip, the count stays as chosen
+03B2FE: C515  mov.w @(42,gbr),r0            ; [7CAA], time since the lift, compared with the rungs
+
+    count (0 as it is), gear, rpm, pedal at 0 s, upshift | ms to the first injector off, to all four off, fuel back | base, rung words at the end
+       0 1 4000 1.08 1 | 296 944 1088 | 38 75 150
+       0 2 3800 0.88 1 | 208 808 888 | 50 56 125
+       0 3 3600 1.0 1 | 240 None 1008 | 88 75 100
+       0 2 5200 0.88 1 | 88 240 888 | 28 50 100
+       0 3 2700 1.0 1 | 416 None 1008 | 88 75 100
+       80 1 4000 1.08 1 | 656 None 1088 | 80 75 150
+       80 2 3800 0.88 1 | 656 None 888 | 80 56 125
+       80 3 3600 1.0 1 | 656 None 1008 | 80 75 100
+       80 2 5200 0.88 1 | 656 808 888 | 80 50 100
+       80 3 2700 1.0 1 | 656 None 1008 | 80 75 100
+       115 1 4000 1.08 1 | 936 None 1088 | 115 75 150
+       115 2 3800 0.88 1 | None None None | 115 56 125
+       115 3 3600 1.0 1 | 936 None 1008 | 115 75 100
+       115 2 5200 0.88 1 | None None None | 115 50 100
+       115 3 2700 1.0 1 | 936 None 1008 | 115 75 100
+       150 1 4000 1.08 1 | None None None | 150 75 150
+       150 2 3800 0.88 1 | None None None | 150 56 125
+       150 3 3600 1.0 1 | None None None | 150 75 100
+       150 2 5200 0.88 1 | None None None | 150 50 100
+       150 3 2700 1.0 1 | None None None | 150 75 100
+       0 2 3800 4.0 0 | 208 808 4008 | 38 75 150
+       0 3 3600 4.0 0 | 240 1040 4008 | 50 56 125
+       0 4 3200 4.0 0 | 392 792 4008 | 88 75 100
+       115 2 3800 4.0 0 | 936 1536 4008 | 115 75 150
+       115 3 3600 4.0 0 | 936 1736 4008 | 115 56 125
+       115 4 3200 4.0 0 | 936 1336 4008 | 115 75 100
+       150 2 3800 4.0 0 | 1216 1816 4008 | 150 75 150
+       150 3 3600 4.0 0 | 1216 2016 4008 | 150 56 125
+       150 4 3200 4.0 0 | 1216 1616 4008 | 150 75 100
+    L0 PASS every function ran
+    L1 PASS the first injector stops count x 8 ms + 16 ms after the lift, in every gear
+    L2 PASS as it is every one of the 5 upshifts gets a cut, with 150 none
+    L3 PASS a plain lift still gets the full cut, all four [1816, 2016, 1616] ms after the lift with 150
+    ALL PASS 4
+
+  In the logs:
+
+    4906 times the pedal went to 0 in gear; 563 upshifts (next gear up, pedal at 0 under 2 s), 2543 without a gear change
+    upshifts: from gear, rpm | n | pedal at 0, s: middle, 90 %, 95 % | injectors stopped in % of them, after s (middle)
+       1 1000 2250 | 9 | 0.92 1.80 1.80 | 44% 0.40
+       1 2250 3000 | 31 | 0.88 1.32 1.44 | 96% 0.40
+       1 3000 4500 | 116 | 0.76 1.08 1.24 | 100% 0.08
+       1 4500 7500 | 42 | 0.64 0.88 0.88 | 100% 0.12
+       2 2250 3000 | 36 | 0.80 1.28 1.44 | 97% 0.20
+       2 3000 4500 | 103 | 0.64 0.88 0.96 | 100% 0.20
+       2 4500 7500 | 9 | 0.52 1.56 1.56 | 100% 0.08
+       3 2250 3000 | 29 | 0.80 1.00 1.20 | 96% 0.24
+       3 3000 4500 | 147 | 0.72 1.00 1.16 | 96% 0.16
+       3 4500 7500 | 12 | 0.58 0.88 0.88 | 100% 0.08
+       4 3000 4500 | 13 | 0.92 1.08 1.08 | 100% 0.40
+       19c upshifts with a fuel stop 374 : FBKC step in the 2.5 s after: 5 (1.3 %), deepest -2.8
+       19c upshifts without 16 : FBKC step in the 2.5 s after: 0 (0.0 %), deepest 0.0
+       19e upshifts with a fuel stop 165 : FBKC step in the 2.5 s after: 4 (2.4 %), deepest -2.8
+       19e upshifts without 8 : FBKC step in the 2.5 s after: 0 (0.0 %), deepest 0.0
+       no gear change, from 1000 to 2250 rpm: 886, pedal at 0 for 0.2 s (middle), total 1225 s; cut in 14 %
+       no gear change, from 2250 to 3000 rpm: 1289, pedal at 0 for 0.6 s (middle), total 2242 s; cut in 44 %
+       no gear change, from 3000 to 4500 rpm: 364, pedal at 0 for 1.8 s (middle), total 1008 s; cut in 73 %
+       no gear change, from 4500 to 7500 rpm: 1, pedal at 0 for 6.1 s (middle), total 6 s; cut in 100 %
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE RULE. First injector off at count x 8 ms + 16 ms after the lift. Two more words per gear and rpm (0x0CBCF2.., 0x0CBD42.., no
+   definition) add the steps to two and to all four injectors: 50 to 150 counts more. So in a shift mostly one or two injectors stop.
+2. THE COUNT IS CHOSEN AT THE LIFT. The neutral switch or the new gear in the middle of the shift does not change it in the run.
+3. HOW LONG THE PEDAL IS UP IN A SHIFT: 0.5 to 0.9 s in the middle, 0.9 to 1.3 s for nine out of ten. A count of 115 covers about nine of ten from
+   2nd gear at 3000 to 4500 rpm and about half to three quarters elsewhere.
+4. WHAT IT WOULD GIVE. After a shift with a cut FBKC steps down in 9 of 539 cases (1.3 % in 20.19c, 2.4 % in 20.19e, two steps at most). Only
+   24 shifts had no cut, none with a step: too few to compare. The best that can be gained is those 9.
+5. WHAT IT WOULD COST. Lifts without a shift are 4 to 5 times as many. Each would burn idle fuel for 0.7 to 1 s longer and brake less at first.
+6. THE 15 % EXTRA FUEL after a cut (item 489) also comes after these short cuts. Without a cut it would not. That is the one visible change.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- What the driver feels (a smoother shift or hanging revs) is not in the program.
+- Gear in the logs is worked out from speed and rpm. Logged rows are 40 ms or more apart.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. 0x03AF88, 0x03AE6C: overrun_ladder_trace.txt.

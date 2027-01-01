@@ -1,0 +1,164 @@
+====================================================================================================================
+TANK VALVE OUTPUTS: ALREADY TRACED.  LEFTOVERS: THE FOUR INJECTOR RECORDS ARE CYLINDERS 1, 2, 3, 4 IN ORDER; THE TORQUE CAP IS CLEARED AT STANDSTILL
+====================================================================================================================
+Date           : 2026-12-30 (Batch 15 row 67, corrections item 262)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : fn_dump listings; scripts/trace/emu_injector_slots.py (3 checks, all PASS).
+Builds on      : tank_pressure_pair_trace.txt (item 253: 0x03E2BC, 0x03E352, 0x03E4C4, 0x03E54C, 0x03E6E0), injector_path_trace.txt, spark_output_trace.txt,
+                 torque_request_cap_trace.txt (item 221).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 67): do these outputs and leftovers have any effect on fuel or timing?
+
+  1. TANK VALVE OUTPUTS.  No.  All five functions were traced in item 253: two outputs of the tank leak test, no fuel or timing term.
+
+  2. INJECTOR RECORDS [7DA8].  0x03D7F0 fills them once at start-up from two ROM tables [A1]:
+         record 0  crank angle   0   channel 0
+         record 1  crank angle 360   channel 1
+         record 2  crank angle 180   channel 2
+         record 3  crank angle 540   channel 3
+     In crank order the records come 0, 2, 1, 3.  The engine fires 1-3-2-4, so record 0..3 = cylinder 1..4 (inferred: it needs angle 0 to be cylinder 1).
+     The four coil cells follow the same order (item 233), which supports it.
+
+  3. TORQUE CAP [7D04].  With the engine stopped 0x03C3A4 sets the cap to 100 and clears its bytes [B1].  It writes nothing while the engine turns.
+
+WHAT IT MEANS
+  * "Per Injector Pulse Width Compensation" cell 1..4 is injector of cylinder 1..4, on the same inference.
+
+NOTHING HERE NEEDS A LOG.
+
+NOT ESTABLISHED
+  * Which connector pin each channel drives (that would prove the numbering).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x03D7F0 ====
+CONTRACT   fills the four injector records at start-up
+LISTING
+; function 0x03D7F0..0x03D856  51 instructions  rom AE5L600L 20g rev 20.19c.bin
+03D7F0: 2FB6  mov.l r11,@-r15
+03D7F2: 2FC6  mov.l r12,@-r15
+03D7F4: 2FD6  mov.l r13,@-r15
+03D7F6: 2FE6  mov.l r14,@-r15
+03D7F8: 7FFC  add #-4,r15
+03D7FA: EE00  mov #0,r14
+03D7FC: 6DE3  mov r14,r13
+03D7FE: EB04  mov #4,r11
+03D800: A01F  bra 0x03D842
+03D802: EC01  mov #1,r12
+03D804: D770  mov.l @(0x03D9C8),r7          ; = 0xFFFF7DA8 RAM
+03D806: 6273  mov r7,r2
+03D808: 720C  add #12,r2
+03D80A: 60D3  mov r13,r0
+03D80C: 02E4  mov.b r14,@(r0,r2)
+03D80E: D56F  mov.l @(0x03D9CC),r5          ; = 0x00063E20 ROM
+03D810: 60E3  mov r14,r0
+03D812: 4008  shll2 r0
+03D814: 065E  mov.l @(r0,r5),r6
+03D816: 6273  mov r7,r2
+03D818: 7208  add #8,r2
+03D81A: 60D3  mov r13,r0
+03D81C: 0266  mov.l r6,@(r0,r2)
+03D81E: E500  mov #0,r5
+03D820: D16B  mov.l @(0x03D9D0),r1          ; = 0x00063E30 ROM
+03D822: 31EC  add r14,r1
+03D824: 6453  mov r5,r4
+03D826: A008  bra 0x03D83A
+03D828: 37DC  add r13,r7
+03D82A: 6053  mov r5,r0
+03D82C: 021C  mov.b @(r0,r1),r2
+03D82E: 6673  mov r7,r6
+03D830: 7610  add #16,r6
+03D832: 6043  mov r4,r0
+03D834: 0624  mov.b r2,@(r0,r6)
+03D836: 7501  add #1,r5
+03D838: 7418  add #24,r4
+03D83A: 35C3  cmp/ge r12,r5
+03D83C: 8BF5  bf 0x03D82A
+03D83E: 7E01  add #1,r14
+03D840: 7D28  add #40,r13
+03D842: 3EB3  cmp/ge r11,r14
+03D844: 8BDE  bf 0x03D804
+03D846: 2F72  mov.l r7,@r15
+03D848: D262  mov.l @(0x03D9D4),r2          ; = 0x0003D640 ROM
+03D84A: 7F04  add #4,r15
+03D84C: 6EF6  mov.l @r15+,r14
+03D84E: 6DF6  mov.l @r15+,r13
+03D850: 6CF6  mov.l @r15+,r12
+03D852: 422B  jmp @r2                       ; -> 0x03D640
+03D854: 6BF6  mov.l @r15+,r11
+;   pool 0x03D9C8: .long 0xFFFF7DA8  RAM
+;   pool 0x03D9CC: .long 0x00063E20  ROM
+;   pool 0x03D9D0: .long 0x00063E30  ROM
+;   pool 0x03D9D4: .long 0x0003D640  ROM
+
+==== 0x03C37C ====
+CONTRACT   torque-cap block: list of its reset routines
+LISTING
+; function 0x03C37C..0x03C392  11 instructions  rom AE5L600L 20g rev 20.19c.bin
+03C37C: 4F22  sts.l pr,@-r15
+03C37E: B011  bsr 0x03C3A4
+03C380: 0009  nop
+03C382: B196  bsr 0x03C6B2
+03C384: 0009  nop
+03C386: B178  bsr 0x03C67A
+03C388: 0009  nop
+03C38A: B1A5  bsr 0x03C6D8
+03C38C: 0009  nop
+03C38E: A1ED  bra 0x03C76C
+03C390: 4F26  lds.l @r15+,pr
+
+==== 0x03C3A4 ====
+CONTRACT   torque-cap block: values with the engine stopped
+LISTING
+; function 0x03C3A4..0x03C3F4  40 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7D04
+03C3A4: 4F22  sts.l pr,@-r15
+03C3A6: 4F13  stc.l gbr,@-r15
+03C3A8: D086  mov.l @(0x03C5C4),r0          ; = 0xFFFF7D04 RAM
+03C3AA: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7D04
+03C3AC: D286  mov.l @(0x03C5C8),r2          ; = 0x00022F92 ROM
+03C3AE: 420B  jsr @r2                       ; -> 0x022F92
+03C3B0: 0009  nop
+03C3B2: 600C  extu.b r0,r0
+03C3B4: 8801  cmp/eq #1,r0
+03C3B6: 8B19  bf 0x03C3EC
+03C3B8: C784  mova @(0x03C5CC),r0           ; -> 0x03C5CC: long 0x42C80000 f32 100
+03C3BA: F808  fmov.s @r0,fr8
+03C3BC: D281  mov.l @(0x03C5C4),r2          ; = 0xFFFF7D04 RAM
+03C3BE: F28A  fmov.s fr8,@r2
+03C3C0: E008  mov #8,r0
+03C3C2: C00C  mov.b r0,@(12,gbr)            ; gbr+12 = 0xFFFF7D10
+03C3C4: E000  mov #0,r0
+03C3C6: C00F  mov.b r0,@(15,gbr)            ; gbr+15 = 0xFFFF7D13
+03C3C8: C00E  mov.b r0,@(14,gbr)            ; gbr+14 = 0xFFFF7D12
+03C3CA: C015  mov.b r0,@(21,gbr)            ; gbr+21 = 0xFFFF7D19
+03C3CC: C016  mov.b r0,@(22,gbr)            ; gbr+22 = 0xFFFF7D1A
+03C3CE: C017  mov.b r0,@(23,gbr)            ; gbr+23 = 0xFFFF7D1B
+03C3D0: E0FF  mov #-1,r0
+03C3D2: 600C  extu.b r0,r0
+03C3D4: C102  mov.w r0,@(4,gbr)             ; gbr+4 = 0xFFFF7D08
+03C3D6: C103  mov.w r0,@(6,gbr)             ; gbr+6 = 0xFFFF7D0A
+03C3D8: E000  mov #0,r0
+03C3DA: C010  mov.b r0,@(16,gbr)            ; gbr+16 = 0xFFFF7D14
+03C3DC: C011  mov.b r0,@(17,gbr)            ; gbr+17 = 0xFFFF7D15
+03C3DE: C012  mov.b r0,@(18,gbr)            ; gbr+18 = 0xFFFF7D16
+03C3E0: C013  mov.b r0,@(19,gbr)            ; gbr+19 = 0xFFFF7D17
+03C3E2: C00D  mov.b r0,@(13,gbr)            ; gbr+13 = 0xFFFF7D11
+03C3E4: D27A  mov.l @(0x03C5D0),r2          ; = 0x0003D2FC ROM
+03C3E6: 4F17  ldc.l @r15+,gbr
+03C3E8: 422B  jmp @r2                       ; -> 0x03D2FC
+03C3EA: 4F26  lds.l @r15+,pr
+03C3EC: 4F17  ldc.l @r15+,gbr
+03C3EE: 4F26  lds.l @r15+,pr
+03C3F0: 000B  rts
+03C3F2: 0009  nop
+;   pool 0x03C5C4: .long 0xFFFF7D04  RAM
+;   pool 0x03C5C8: .long 0x00022F92  ROM
+;   pool 0x03C5D0: .long 0x0003D2FC  ROM

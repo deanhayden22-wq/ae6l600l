@@ -4220,7 +4220,7 @@ LISTING
       the board wiring of the four outputs.  The A/B/C/D -> cylinder 1-4 order is NOT shown by these bytes.
   N2  The SH7058 module and channel names of 0xFFFFF440 / F444..F44A / F640..F646 / F666 / F66A / F66C.  Needs the
       hardware manual's register map (no copy cited here).
-  N3  The time unit.  "PW in us, register LSB = 4 us" rests on two definition scalings ([7324]'s axis x*.001 ms and
+  N3  [SETTLED 2026-12-29, item 218: 4.000 us per count, from the timer set-up.]  The time unit.  "PW in us, register LSB = 4 us" rests on two definition scalings ([7324]'s axis x*.001 ms and
       latency x*.00025 ms), consistent with the bytes (4*PW is added to the latency raw count) but not derived from
       the timer's clock / prescaler, which was not read.  Also what consumes the excess kept in [4294 + 28j] when the
       register saturates (0x00A55E reads it back for 0x009F72, 0x009C38, 0x00A280, 0x00A470; the timer side is not

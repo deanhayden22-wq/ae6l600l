@@ -1,5 +1,15 @@
 # Channel index: what makes each logged number, and where it was traced
 
+## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
+
+| This page says | What the ROM does | Item |
+|---|---|---|
+| IAM: "its writer was not found" | `0x045BFE` moves it, `0x045B44` sets it to 1.0. | 243, 426 |
+| ATM: how `[689C]` and `[6898]` relate is open | `[6898]` takes 760 mmHg when the sensor has a stored fault. `[689C]` does not. | 278 |
+| MPH: relation of `[6600]` and `[65FC]` not traced | `[65FC]` is a copy of `[6600]`, or 10 km/h with a stored speed sensor code or a network fault. | 388, 442 |
+| Timing | The logged timing is cylinder 1. Cylinder 4 runs up to 1.05 degrees more. | 441 |
+| Knock slot `[81AC]` = cylinder | It counts in firing order: 0, 1, 2, 3 = cylinder 1, 3, 2, 4. | 441 |
+
 **Look here first** when a logged value does not match its table, whatever the parameter. The rule is in
 `CLAUDE.md`, "Trace before you guess". Built 2026-12-28.
 
@@ -78,12 +88,17 @@ Source cells were read from the logger's own routines in the 20.19c bytes on 202
 | **IAT** | `[4128]` | `[6364]` | Tables see 20 C if the sensor has a fault, otherwise a copy |
 | **ECT** | `[4144]` | `[6350]` | After reaching 70 C once, tables never see less than 70 C (item 201) |
 | **Accelerator** | `[64D8]` | same | None found |
-| **MPH** | `[6600]` | `[65FC]` | Relation not traced |
-| **AFR** | `[653C]` front sensor lambda, atmosphere-corrected | same | Not the wideband |
+| **MPH** | `[6600]` | `[65FC]` | Same, but 10 km/h with a speed sensor or network fault (items 388, 442) |
+| **AFR** | `[653C]` front sensor lambda, atmosphere-corrected | same | Not the wideband. Cannot read richer than 11.15; moves at most about 11 AFR/s (item 239) |
 | **EGT** | `[40C8]` | same | **Not exhaust temperature.** `logcfg.txt` reads P56, front A/F sensor resistance in ohms |
 | **wbo2** | logger's analog input | none | Outside the ECU. Lags FFB by about 8 samples |
 
 ## What to add to the log
+
+**For open questions, use [`car-log-list.md`](car-log-list.md)** (item 443): one group of channels per drive, with what each answer means.
+
+**Look in [`ssm-ids.md`](ssm-ids.md) first** (item 400): battery volts, throttle motor duty, fuel pump duty, the second cam, the clutch and the misfire counts
+have a one-byte id, against four bytes for a RAM float.
 
 `logs/logcfg_trace_channels.txt` has these ready to paste. Addresses come from the traces; **none has been confirmed on
 the car yet.** Each channel costs sample rate, so add only the group being worked on,

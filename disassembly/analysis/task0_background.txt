@@ -1,3 +1,20 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x004218   adc_prescaler_counters                   now adc_tick_sequencer
+  0x004CCA   tps_multi_stage_calc                     now empty_fn_004CCA
+  0x006738   hw_register_conditioning_B               now memory_chip_port_check
+  0x007086   avcs_solenoid_background                 now crank_timer_check
+  0x008408   hw_timer_init                            now coil_timers_setup
+  0x00ADD6   diagnostic_monitor_dispatch              now chip_registers_recheck
+  0x00C33E   map_sensor_calibration                   now pwm_period_word_refresh
+  0x00CB88   timer_channel_bg_reload                  now driver_chip_restart
+  0x00FC88   hw_port_init_background                  now power_hold_on
+  0x0101BA   rom_integrity_check                      now rom_sum_background_unused
+  0x010A78   rom_size_validator                       now stack_margin_check
+  0x010CE2   scheduler_state_update                   now tick_timer_refresh
+  0x0486EE   clol_background_dispatch                 now startup_list_end
+[END OF REPLACED NAMES]
+
 ================================================================================
 TASK 0 (BACKGROUND) — COMPLETE CALL ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)
