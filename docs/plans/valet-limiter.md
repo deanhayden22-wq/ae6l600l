@@ -43,7 +43,7 @@ What later work settled (emulator runs are on 20.19g, in memory only):
    engine off, key off for 15 minutes or more (the ECU can hold its own power for up to 600 s), then `read`; repeat
    overnight. Do not flash in between. Reading alone proves nothing, because the block reads 0 whether it was kept or
    wiped. Checked against the ROM's own K-line code by `scripts/trace/emu_keep_test.py`; not tried with a cable.
-2. **Which button is CANCEL?** One parked log with `logs/logcfg_button_check.txt`; the steps are at the top of the file.
+2. **Which button is CANCEL?** One parked log with `logs/logcfg_button_check.txt`; the steps are at the top of the file. Or the same steps at the start of a normal drive with `logs/logcfg_all_in_one.txt`: CANCEL is confirmed if `StalkCode` (`0xFFFF4485`) reads 20 while it is held, because `0x01871E` copies that bit to `[5FD5]`; 17 would mean `[5FD6]`.
 
 Everything below is the 2026-11-15 plan as it was written.
 
