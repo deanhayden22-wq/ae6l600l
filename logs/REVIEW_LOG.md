@@ -1522,6 +1522,8 @@ deep, FLKC 0, IAM 1.0.
   (noise-hypothesis-consistent), while depth and steady in-zone fires are so far absent.
   **Verdict unchanged: leans knock-drop, not callable. Decisive log = weekend highway/5th-gear.**
 
+*(2027-01-01: the later 20.18a drives do not repeat this pedal cost; about 0.3 points, corrections item 611.)*
+
 **Pedal cost (Dean's question: "same power but more accelerator?") — YES, measured:** matched
 RPM×MAF cells (same air = same power), steady, 1000–3400 band, n≥30 both sides:
 - **Carved cells (implied L≥1.05): APP +1.5 to +5.9 points** (7-16 vs 7-12: +2.0 wtd, worst
