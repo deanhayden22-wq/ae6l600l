@@ -15351,3 +15351,17 @@ Trace: `disassembly/analysis/cam_cruise_cells_trace.txt`. Emulation: `scripts/tr
 * **No effect:** scan-tool settings 0x083, 0x188 and 0x18F; `[9259]` is always 0.
 
 No new lever. Optional log: `0xFFFF91D7`.
+
+---
+
+## 806. 84 cells of the pressure, throttle, pedal and lambda readings, the switches and the start have a meaning now — **ANSWERS half of plan row 606 (the rest is row 608); REPLACES names of items 444 and 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/sensor_cells_trace.txt`. Emulation: `scripts/trace/emu_sensor_cells.py` (58 checks, all PASS).
+
+* **Throttle closed stop:** learned by pushing the plate shut for 10 passes, normally at key-off. `[627E]` = 1 means the motor did not move the plate and nothing was learned.
+* **Pedal rest position:** learned under 28 km/h with the pedal released and still; `[21FE]` = 1 once learned, cleared by a pedal sensor code.
+* **Crank signal:** not used for 25 passes after key-on (`[2220]`) and 13 passes after the crank request (`[65E9]`).
+* **Inputs this car does not have:** `[65B6]`, `[65B7]` always 1; `[65BA]`, `[65CE]`, `[65D4]` always 0.
+* **Correction:** `[6388]` is the fuel sender voltage, not litres (`[6374]` is).
+
+No new lever and no log needed. The other half of the row (fault tests, purge, memory chip, permanent codes) is row 608.

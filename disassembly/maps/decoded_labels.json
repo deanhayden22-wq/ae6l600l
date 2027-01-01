@@ -77851,22 +77851,22 @@
   {
    "address": "0xFFFF212E",
    "kind": "ram",
-   "name": "stop_learn_defaults_out_212E",
-   "comment": "u16: worked out in the writer. Written by 0x01E0CC, 0x01E0FA; read by 0x01DC9E, 0x01E76C, 0x01EACA and 4 more. Trace tipin_gate_trace.txt: \"elif byte [212E] == 1:                       a = [210C] + A;   b = [2114] + B\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "stop_learn_defaults_out_212E"
+   "name": "throttle_stop_keyon_valid",
+   "comment": "u8 pair: Kept: 1 = the closed stop learned at key-on is the one in use. Dropped after a complete key-off. Written by 0x01E0CC, 0x01E0FA. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_stop_keyon_valid"
   },
   {
    "address": "0xFFFF2130",
    "kind": "ram",
-   "name": "throttle_stop_learn_store_out_2130",
-   "comment": "u16: worked out in the writer. Written by 0x01E0FA, 0x01E360; read by 0x01DC9E, 0x01E76C, 0x01EACA and 4 more. Trace tipin_gate_trace.txt: \"elif byte [2130] == 1 and byte [366E] == 0:  a = [211C] + A;   b = [2124] + B\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_stop_learn_store_out_2130"
+   "name": "throttle_stop_keyoff_valid",
+   "comment": "u8 pair: Kept: 1 = the closed stop learned at key-off may be used. Written by 0x01E0FA, 0x01E360. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_stop_keyoff_valid"
   },
   {
    "address": "0xFFFF2132",
@@ -77891,12 +77891,12 @@
   {
    "address": "0xFFFF21CC",
    "kind": "ram",
-   "name": "tumble_valve_positions_out_21CC",
-   "comment": "u16: worked out in the writer. Written by 0x0209DC, 0x020F32; read by 0x060C04. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_valve_positions_out_21CC"
+   "name": "tgv_closed_ends_learned",
+   "comment": "u8 pair: Kept: 1 = the closed ends of both tumble valves are learned (172 passes held closed). Written by 0x0209DC, 0x020F32. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "tgv_closed_ends_learned"
   },
   {
    "address": "0xFFFF21CE",
@@ -77921,32 +77921,32 @@
   {
    "address": "0xFFFF21FC",
    "kind": "ram",
-   "name": "pedal_zeros_reset_out_21FC",
-   "comment": "u16: worked out in the writer. Written by 0x021150, 0x021416; read by 0x06C414, 0x06C4A2. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_zeros_reset_out_21FC"
+   "name": "pedal_rest_relearn_count",
+   "comment": "u8 pair: Kept: how often the pedal rest position was learned again after the first time. 0 after a pedal sensor code. Written by 0x021150, 0x021416. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal_rest_relearn_count"
   },
   {
    "address": "0xFFFF21FE",
    "kind": "ram",
-   "name": "pedal_zeros_reset_out_21FE",
-   "comment": "u16: worked out in the writer. Written by 0x021150, 0x021416; read by 0x06C414, 0x06C4A2. Trace pedal_zero_and_speed_cut_trace.txt: \"It goes back UP by 0.0322 at most once per start, and only after a full learn has been stored: [21FE] = 1 (0x02150C).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_zeros_reset_out_21FE"
+   "name": "pedal_rest_learned",
+   "comment": "u8 pair: Kept: 1 = the pedal rest position has been learned. 0 after a pedal sensor code. Written by 0x021150, 0x021416. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal_rest_learned"
   },
   {
    "address": "0xFFFF2218",
    "kind": "ram",
-   "name": "at_021F70_022292_out_2218",
-   "comment": "32 bit: worked out in the writer. Written by 0x021E22, 0x021F34, 0x021F66 and 2 more; read by 0x021E96, 0x021F4A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_021F70_022292_out_2218"
+   "name": "pump_pressure_kept_count",
+   "comment": "u16 pair: Kept air pump pressure as a whole number: 300 mmHg + 0.0126 each. Written by 0x021E22, 0x021F34, 0x021F66 and 2 more. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pump_pressure_kept_count"
   },
   {
    "address": "0xFFFF221C",
@@ -77961,12 +77961,12 @@
   {
    "address": "0xFFFF2220",
    "kind": "ram",
-   "name": "initpair_2220_out_2220",
-   "comment": "32 bit: worked out in the writer. Written by 0x0230F4, 0x023120, 0x0231C2; read by 0x02273A, 0x022760, 0x022E8A. Trace start_hold_6620_trace.txt: \"* Word [2220]: set to 25 (0.2 s) at a start when kept [3670] = 1; it holds [65F5] the same way.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "initpair_2220_out_2220"
+   "name": "crank_signal_hold_keyon",
+   "comment": "u16 pair: 25 after a true key-on, counts down to 0: until then the crank signal is not used. Written by 0x0230F4, 0x023120, 0x0231C2. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "crank_signal_hold_keyon"
   },
   {
    "address": "0xFFFF2248",
@@ -83591,12 +83591,12 @@
   {
    "address": "0xFFFF61E4",
    "kind": "ram",
-   "name": "equipment_bits_unpack_out_61E4",
-   "comment": "u8: worked out in the writer. Written by 0x01CB68; read by 0x017722, 0x01CEF6, 0x026100 and 1 more. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "equipment_bits_unpack_out_61E4"
+   "name": "equipment_bits_1",
+   "comment": "u8: Equipment number copied from 0x0C3037, always 3. Bit 0 permits the starter request by CAN message. Written by 0x01CB68. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "equipment_bits_1"
   },
   {
    "address": "0xFFFF61E5",
@@ -83611,12 +83611,12 @@
   {
    "address": "0xFFFF61E6",
    "kind": "ram",
-   "name": "equipment_bits_unpack_out_61E6",
-   "comment": "u8: worked out in the writer. Written by 0x01CB68; read by 0x01CEBE. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "equipment_bits_unpack_out_61E6"
+   "name": "equipment_bits_3",
+   "comment": "u8: Equipment number copied from 0x0C3039, always 2. Its only reader is never called. Written by 0x01CB68. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "equipment_bits_3"
   },
   {
    "address": "0xFFFF61E7",
@@ -83731,12 +83731,12 @@
   {
    "address": "0xFFFF6200",
    "kind": "ram",
-   "name": "manifold_pressure_average_out_6200",
-   "comment": "32 bit: worked out in the writer. Written by 0x01CF80; read by 0x07737E, 0x07AB36. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "manifold_pressure_average_out_6200"
+   "name": "manifold_mean_change",
+   "comment": "f32: Change of the mean manifold pressure [61FC] since the last pass, mmHg. Tells the misfire monitor the load is steady. Written by 0x01CF80. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "manifold_mean_change"
   },
   {
    "address": "0xFFFF6204",
@@ -83821,82 +83821,82 @@
   {
    "address": "0xFFFF623E",
    "kind": "ram",
-   "name": "throttle_volts_out_623E",
-   "comment": "u16: worked out in the writer. Written by 0x01D700; read by 0x01D742. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_volts_out_623E"
+   "name": "throttle_raw_magnified",
+   "comment": "u16: Raw reading of the main throttle sensor through the magnifying amplifier. Written by 0x01D700. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_raw_magnified"
   },
   {
    "address": "0xFFFF6240",
    "kind": "ram",
-   "name": "throttle_volts_out_6240",
-   "comment": "u16: worked out in the writer. Written by 0x01D700; read by 0x01D742. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_volts_out_6240"
+   "name": "throttle_raw_sensor_2",
+   "comment": "u16: Raw reading of throttle sensor 2. Written by 0x01D700. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_raw_sensor_2"
   },
   {
    "address": "0xFFFF6244",
    "kind": "ram",
-   "name": "throttle_position_counts_out_6244",
-   "comment": "u16: worked out in the writer. Written by 0x01D742; read by 0x01D85A, 0x01D8F4, 0x08F864. Trace throttle_servo_trace.txt: \"[6244] = the same count from w1 = [4026], ((w1 & ~63) / 64 - 0): FINE, step 1 count (cal byte 0x0C00E5 = 0 selects this arm).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_position_counts_out_6244"
+   "name": "throttle_counts_magnified",
+   "comment": "u16: Throttle sensor 1, magnified reading, steps of 1. Used at small openings. Written by 0x01D742. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_counts_magnified"
   },
   {
    "address": "0xFFFF6246",
    "kind": "ram",
-   "name": "throttle_main_choose_out_6246",
-   "comment": "u16: worked out in the writer. Written by 0x01D6D0, 0x01D8F4; read by 0x01D968. Trace throttle_servo_trace.txt: \"[624F] != 1 and [9738] != 1: [6246] = clamp([6244] - [6238] + 0x8000, 0, 65535), [624C] = 1 (fine);\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_main_choose_out_6246"
+   "name": "throttle_counts_used",
+   "comment": "u16: Throttle counts the motor control uses: magnified when [624C] = 1, else main. [6228] is the same in display units. Written by 0x01D6D0, 0x01D8F4. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_counts_used"
   },
   {
    "address": "0xFFFF6248",
    "kind": "ram",
-   "name": "throttle_position_counts_out_6248",
-   "comment": "u16: worked out in the writer. Written by 0x01D742; read by 0x01D968. Trace throttle_servo_trace.txt: \"[6248] = clamp(trunc(((w2 & ~63) / 16 - 819) * 5120 / 4096), 0, 65535), w2 = [4028]: SECOND SENSOR; f32 [622C] = [6248] / 32.768.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_position_counts_out_6248"
+   "name": "throttle_counts_sensor_2",
+   "comment": "u16: Throttle sensor 2 in counts. Written by 0x01D742. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_counts_sensor_2"
   },
   {
    "address": "0xFFFF624C",
    "kind": "ram",
-   "name": "throttle_main_choose_out_624C",
-   "comment": "u8: worked out in the writer. Written by 0x01D8F4; read by 0x056F40, 0x0570E4, 0x057194. Trace throttle_servo_second_read_trace.txt: \"CONTRACT   word [8D3C] = T' = [8D5E] if byte [624C] == 1 else (min([8D5E] + 2, 0xFFFF) & 0xFFFC)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_main_choose_out_624C"
+   "name": "throttle_magnified_in_use",
+   "comment": "u8: 1 = the magnified reading is used, 0 = the main one (larger opening or a fault). Written by 0x01D8F4. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_magnified_in_use"
   },
   {
    "address": "0xFFFF624D",
    "kind": "ram",
-   "name": "throttle_reading_ranges_out_624D",
-   "comment": "u8: worked out in the writer. Written by 0x01D9F0; read by 0x01D85A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_reading_ranges_out_624D"
+   "name": "throttle_over_match_range",
+   "comment": "u8: 1 over 904 counts, 0 from 900 down: too far open to match the two readings. Written by 0x01D9F0. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_over_match_range"
   },
   {
    "address": "0xFFFF624E",
    "kind": "ram",
-   "name": "throttle_reading_ranges_out_624E",
-   "comment": "u8: worked out in the writer. Written by 0x01D9F0; read by 0x01D85A. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_reading_ranges_out_624E"
+   "name": "throttle_over_magnified_bottom",
+   "comment": "u8: 1 from 542 counts, 0 below 538: high enough to match the two readings. Written by 0x01D9F0. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_over_magnified_bottom"
   },
   {
    "address": "0xFFFF6250",
@@ -83981,12 +83981,12 @@
   {
    "address": "0xFFFF6264",
    "kind": "ram",
-   "name": "plate_offset_complement_out_6264",
-   "comment": "32 bit: worked out in the writer. Written by 0x01DC14, 0x01DC28, 0x01DC9E; read by 0x08641C. Trace tipin_gate_trace.txt: \"long [6264] = ~(bits of the value handed to record [20F4]), on every path.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "plate_offset_complement_out_6264"
+   "name": "throttle_closed_stop_inverted",
+   "comment": "u32: Closed stop [20F4] with every bit turned over, for the memory check. Written by 0x01DC14, 0x01DC28, 0x01DC9E. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_closed_stop_inverted"
   },
   {
    "address": "0xFFFF6268",
@@ -84031,52 +84031,52 @@
   {
    "address": "0xFFFF6278",
    "kind": "ram",
-   "name": "throttle_stop_steady_count_out_6278",
-   "comment": "u16: worked out in the writer. Written by 0x01E0CC, 0x01E236; read by 0x01E27A, 0x01E360. Trace throttle_zero_trace.txt: \"CONTRACT   [6278]: passes with the plate steady on its stop\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_stop_steady_count_out_6278"
+   "name": "throttle_on_stop_passes",
+   "comment": "u16: Passes the plate has stood on its stop while learning; 10 are enough. 65535 = not there, or already learned. Written by 0x01E0CC, 0x01E236. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_on_stop_passes"
   },
   {
    "address": "0xFFFF627A",
    "kind": "ram",
-   "name": "throttle_stop_learn_pass_out_627A",
-   "comment": "u16: worked out in the writer. Written by 0x01E208, 0x01E6E4; read by 0x01EDD4, 0x01F20E. Trace throttle_zero_trace.txt: \"CONTRACT   [627A]: passes after key-off with the stop learned\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_stop_learn_pass_out_627A"
+   "name": "keyoff_passes_after_stop",
+   "comment": "u16: Passes with the key off after the stop learning is over. Timer for the key-off rest measurement. Written by 0x01E208, 0x01E6E4. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "keyoff_passes_after_stop"
   },
   {
    "address": "0xFFFF627C",
    "kind": "ram",
-   "name": "throttle_stop_wait_flag_out_627C",
-   "comment": "u8: worked out in the writer. Written by 0x01E6C4; read by 0x01E208, 0x01E6E4. Trace undefined_numbers_sensors_trace.txt: \"CONTRACT   [627C] = 1 when [627D] is 1 or [8C9A] has reached 625 passes.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_stop_wait_flag_out_627C"
+   "name": "keyoff_stop_learning_over",
+   "comment": "u8: 1 = stop learning at key-off is done, or 625 passes have gone by. Written by 0x01E6C4. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "keyoff_stop_learning_over"
   },
   {
    "address": "0xFFFF627D",
    "kind": "ram",
-   "name": "throttle_stop_learn_store_out_627D",
-   "comment": "u8: the store was not reached in the runs. Written by 0x01E360; read by 0x01E6C4. Trace undefined_numbers_sensors_trace.txt: \"CONTRACT   [627C] = 1 when [627D] is 1 or [8C9A] has reached 625 passes.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_stop_learn_store_out_627D"
+   "name": "keyoff_stop_learned_now",
+   "comment": "u8: 1 = the closed stop was learned at this key-off. Written by 0x01E360. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "keyoff_stop_learned_now"
   },
   {
    "address": "0xFFFF627E",
    "kind": "ram",
-   "name": "throttle_stop_learn_store_out_627E",
-   "comment": "u8: the store was not reached in the runs. Written by 0x01E360; read by 0x07F71A. Trace throttle_zero_trace.txt: \"within 0.887 of it, the motor did not move the plate: the learned stop is dropped, the default is used and [627E] = 1 [A2].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_stop_learn_store_out_627E"
+   "name": "throttle_motor_did_not_move",
+   "comment": "u8: 1 = at the stop learning the plate was still within 0.887 of its spring position: the motor did not move it, nothing is learned. Written by 0x01E360. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_motor_did_not_move"
   },
   {
    "address": "0xFFFF6280",
@@ -84121,12 +84121,12 @@
   {
    "address": "0xFFFF6288",
    "kind": "ram",
-   "name": "throttle_at_stop_saturated_out_6288",
-   "comment": "u16: worked out in the writer. Written by 0x01E816, 0x01E9F0; read by 0x01DF06. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "throttle_at_stop_saturated_out_6288"
+   "name": "throttle_pushed_shut_passes",
+   "comment": "u16: Passes the motor has pushed shut with over 95 % duty while the plate stands still. Counts toward the stuck trim [2140]. Written by 0x01E816, 0x01E9F0. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_pushed_shut_passes"
   },
   {
    "address": "0xFFFF628A",
@@ -84181,32 +84181,32 @@
   {
    "address": "0xFFFF629C",
    "kind": "ram",
-   "name": "sample_history_and_means_out_629C",
-   "comment": "32 bit: worked out in the writer. Written by 0x01EFAA; read by 0x01ED6C, 0x01F148. Trace tipin_gate_trace.txt: \"[6298] = ([62B0] + [6298]) * 0.5;   [629C] = ([629C] + [622C]) * 0.5\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sample_history_and_means_out_629C"
+   "name": "keyon_rest_mean_sensor_2",
+   "comment": "f32: Throttle sensor 2 with the plate on its springs at key-on, halving mean. [6298] is sensor 1. Written by 0x01EFAA. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "keyon_rest_mean_sensor_2"
   },
   {
    "address": "0xFFFF62A4",
    "kind": "ram",
-   "name": "keyoff_rest_mean_out_62A4",
-   "comment": "32 bit: worked out in the writer. Written by 0x01F08A; read by 0x01EDD4, 0x01F20E. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "keyoff_rest_mean_out_62A4"
+   "name": "keyoff_rest_mean_sensor_2",
+   "comment": "f32: Same at key-off. [62A0] is sensor 1. Written by 0x01F08A. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "keyoff_rest_mean_sensor_2"
   },
   {
    "address": "0xFFFF62AB",
    "kind": "ram",
-   "name": "keyon_first_passes_out_62AB",
-   "comment": "u8: worked out in the writer. Written by 0x01EECC; read by 0x01D85A. Trace kept_positions_trace.txt: \"CONTRACT   [62AB] := 1 in the first 5 passes of the key-on window.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "keyon_first_passes_out_62AB"
+   "name": "keyon_rest_first_passes",
+   "comment": "u8: 1 in the first 5 passes of the key-on measurement; the two throttle readings are matched then. Written by 0x01EECC. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "keyon_rest_first_passes"
   },
   {
    "address": "0xFFFF62B0",
@@ -84281,12 +84281,12 @@
   {
    "address": "0xFFFF62E0",
    "kind": "ram",
-   "name": "plate_percent_and_opening_above_idle_out_62E0",
-   "comment": "32 bit: worked out in the writer. Written by 0x01F4E0; read by 0x01497C, 0x0154FA. Trace throttle_plate_trace.txt: \"CONTRACT   0x01F4E0 (GBR 0xFFFF62DC):  [62E0] = [62DC] / [0x0F8A8C] * 100;\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "plate_percent_and_opening_above_idle_out_62E0"
+   "name": "throttle_percent_of_86",
+   "comment": "f32: Throttle plate [62DC] as a percentage of 86. Sent in CAN frame 0x412. Written by 0x01F4E0. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_percent_of_86"
   },
   {
    "address": "0xFFFF62E8",
@@ -84311,12 +84311,12 @@
   {
    "address": "0xFFFF62F0",
    "kind": "ram",
-   "name": "plate_change_history_out_62F0",
-   "comment": "32 bit: worked out in the writer. Written by 0x01F5D0; read by 0x07757C, 0x07AB36. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "plate_change_history_out_62F0"
+   "name": "throttle_opening_change",
+   "comment": "f32: Change of the throttle opening [62F8] over two passes. For the misfire monitor. Written by 0x01F5D0. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_opening_change"
   },
   {
    "address": "0xFFFF6300",
@@ -84361,12 +84361,12 @@
   {
    "address": "0xFFFF6310",
    "kind": "ram",
-   "name": "set_6310_1_out_6310",
-   "comment": "u8: worked out in the writer. Written by 0x01F3D0, 0x01F6C0; read by 0x05E2EA. Trace kept_positions_trace.txt: \"CONTRACT   [6310] := 0 once the plate has gone past 0x0C32E4.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "set_6310_1_out_6310"
+   "name": "throttle_not_yet_wide_open",
+   "comment": "u8: 1 from the start, 0 once the throttle has passed 70. Scan-tool id 0x120 sends it. Written by 0x01F3D0, 0x01F6C0. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_not_yet_wide_open"
   },
   {
    "address": "0xFFFF6311",
@@ -84511,12 +84511,12 @@
   {
    "address": "0xFFFF6368",
    "kind": "ram",
-   "name": "intake_air_cells_out_6368",
-   "comment": "32 bit: worked out in the writer. Written by 0x01F97C, 0x01FA16; read by 0x012F84, 0x034F94, 0x0623EC and 1 more. Trace avcs_target_trace.txt: \"[6368] := [6364]                    ONLY when 0x02F8EA() == 1 (byte [726C] == 1)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "intake_air_cells_out_6368"
+   "name": "intake_air_temp_at_start",
+   "comment": "f32: Intake air temperature, C, held from cranking until the next start. Written by 0x01F97C, 0x01FA16. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "intake_air_temp_at_start"
   },
   {
    "address": "0xFFFF636C",
@@ -84571,12 +84571,12 @@
   {
    "address": "0xFFFF6388",
    "kind": "ram",
-   "name": "fuel_level_litres_out_6388",
-   "comment": "32 bit: worked out in the writer. Written by 0x01FA9C; read by 0x05D522. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "fuel_level_litres_out_6388"
+   "name": "fuel_sender_volts_unfiltered",
+   "comment": "f32: Voltage on the fuel sender, worked out from its resistance: R/(R + 96) x 14. Not litres; those are [6374]. Written by 0x01FA9C. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "fuel_sender_volts_unfiltered"
   },
   {
    "address": "0xFFFF638C",
@@ -84641,12 +84641,12 @@
   {
    "address": "0xFFFF63C8",
    "kind": "ram",
-   "name": "airflow_8call_delta_out_63C8",
-   "comment": "32 bit: worked out in the writer. Written by 0x020426; read by 0x0685C0. Trace fn_01FE46_trace.txt: \"CONTRACT   byte [6438] = sat([6438] + 1); when it reaches >= 8 (0x0C302D): [63C8] = [63C4] - [6434],\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "airflow_8call_delta_out_63C8"
+   "name": "airflow_change_8_passes",
+   "comment": "f32: Change of air flow [63C4] over 8 passes, g/s. For the front-sensor and rear-sensor tests. Written by 0x020426. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "airflow_change_8_passes"
   },
   {
    "address": "0xFFFF63E4",
@@ -84801,12 +84801,12 @@
   {
    "address": "0xFFFF6448",
    "kind": "ram",
-   "name": "at_0207FA_out_6448",
-   "comment": "32 bit: worked out in the writer. Written by 0x0207D0, 0x0207FA; read by 0x05D710, 0x0634F2. Trace avcs_target_trace.txt: \"else:                 [643C] = [6448] = +0.0\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_0207FA_out_6448"
+   "name": "cam_valve_2_current",
+   "comment": "f32: Measured current of the second cam oil valve. 0 until its zero voltage is known. [643C] is the first valve. Written by 0x0207D0, 0x0207FA. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "cam_valve_2_current"
   },
   {
    "address": "0xFFFF644C",
@@ -84861,42 +84861,42 @@
   {
    "address": "0xFFFF6460",
    "kind": "ram",
-   "name": "tumble_valve_positions_out_6460",
-   "comment": "32 bit: worked out in the writer. Written by 0x0209DC; read by 0x0243B6, 0x08DE2E. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_valve_positions_out_6460"
+   "name": "tgv_sensor_1_reading",
+   "comment": "f32: Filtered reading of tumble valve sensor 1, before it becomes a percentage. Written by 0x0209DC. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "tgv_sensor_1_reading"
   },
   {
    "address": "0xFFFF6464",
    "kind": "ram",
-   "name": "tumble_valve_positions_out_6464",
-   "comment": "32 bit: worked out in the writer. Written by 0x0209DC; read by 0x0243B6, 0x08DE2E. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_valve_positions_out_6464"
+   "name": "tgv_sensor_2_reading",
+   "comment": "f32: Same for valve 2. Written by 0x0209DC. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "tgv_sensor_2_reading"
   },
   {
    "address": "0xFFFF6468",
    "kind": "ram",
-   "name": "tumble_position_raw_copy_out_6468",
-   "comment": "32 bit: worked out in the writer. Written by 0x020E4E; read by 0x060912, 0x0609DA. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_position_raw_copy_out_6468"
+   "name": "tgv_sensor_1_fresh",
+   "comment": "f32: Tumble valve sensor 1 before the filter. Written by 0x020E4E. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "tgv_sensor_1_fresh"
   },
   {
    "address": "0xFFFF646C",
    "kind": "ram",
-   "name": "tumble_position_raw_copy_out_646C",
-   "comment": "32 bit: worked out in the writer. Written by 0x020E4E; read by 0x060912, 0x0609DA. Trace tumble_valve_position_trace.txt: \"CONTRACT   [6468], [646C]: raw readings\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_position_raw_copy_out_646C"
+   "name": "tgv_sensor_2_fresh",
+   "comment": "f32: Tumble valve sensor 2 before the filter. Written by 0x020E4E. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "tgv_sensor_2_fresh"
   },
   {
    "address": "0xFFFF6470",
@@ -84961,12 +84961,12 @@
   {
    "address": "0xFFFF647E",
    "kind": "ram",
-   "name": "tumble_valve_positions_out_647E",
-   "comment": "u8: worked out in the writer. Written by 0x0209DC; read by 0x020FF6. Trace tumble_valve_position_trace.txt: \"CONTRACT   0 if [647E] == 1 (valve 1 closed), else 2\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_valve_positions_out_647E"
+   "name": "tgv_1_under_20_percent",
+   "comment": "u8: 1 = tumble valve 1 is less than 20 % open. Written by 0x0209DC. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "tgv_1_under_20_percent"
   },
   {
    "address": "0xFFFF647F",
@@ -84981,12 +84981,12 @@
   {
    "address": "0xFFFF6480",
    "kind": "ram",
-   "name": "tumble_valve_positions_out_6480",
-   "comment": "u8: worked out in the writer. Written by 0x0209DC; read by 0x021006. Trace tumble_valve_position_trace.txt: \"CONTRACT   0 if [6480] == 1 (valve 2 closed), else 2\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_valve_positions_out_6480"
+   "name": "tgv_2_under_20_percent",
+   "comment": "u8: Same for valve 2. Written by 0x0209DC. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "tgv_2_under_20_percent"
   },
   {
    "address": "0xFFFF6481",
@@ -85051,12 +85051,12 @@
   {
    "address": "0xFFFF6498",
    "kind": "ram",
-   "name": "pedal_sensor_smoothing_out_6498",
-   "comment": "32 bit: worked out in the writer. Written by 0x021338; read by 0x0217C0. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_sensor_smoothing_out_6498"
+   "name": "pedal1_smooth_less_now",
+   "comment": "f32: Smoothed pedal sensor 1 less its present reading: 0 when the pedal is still. Written by 0x021338. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal1_smooth_less_now"
   },
   {
    "address": "0xFFFF649C",
@@ -85131,12 +85131,12 @@
   {
    "address": "0xFFFF64E0",
    "kind": "ram",
-   "name": "pedal_change_two_passes_out_64E0",
-   "comment": "32 bit: worked out in the writer. Written by 0x0218C4; read by 0x0399FE, 0x0430DC. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_change_two_passes_out_64E0"
+   "name": "pedal_percent_change_2_passes",
+   "comment": "f32: Change of the pedal percent over two passes. Written by 0x0218C4. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal_percent_change_2_passes"
   },
   {
    "address": "0xFFFF64E4",
@@ -85181,12 +85181,12 @@
   {
    "address": "0xFFFF64F3",
    "kind": "ram",
-   "name": "pedal_block_start_out_64F3",
-   "comment": "u8: worked out in the writer. Written by 0x02121C, 0x0219B2; read by 0x05E2EA. Trace pedal_zero_and_speed_cut_trace.txt: \"CONTRACT   [64F3] := 0 at pedal 90 % and over\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_block_start_out_64F3"
+   "name": "pedal_not_yet_floored",
+   "comment": "u8: 1 from the start, 0 once the pedal has reached 90 %. Scan-tool id 0x120 sends it. Written by 0x02121C, 0x0219B2. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal_not_yet_floored"
   },
   {
    "address": "0xFFFF64F7",
@@ -85201,72 +85201,72 @@
   {
    "address": "0xFFFF6510",
    "kind": "ram",
-   "name": "pedal_sensor_smoothing_out_6510",
-   "comment": "32 bit: worked out in the writer. Written by 0x02121C, 0x021338; read by 0x08641C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_sensor_smoothing_out_6510"
+   "name": "pedal1_reading_inverted",
+   "comment": "u32: [64C0] with every bit turned over, for the memory check. Written by 0x02121C, 0x021338. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal1_reading_inverted"
   },
   {
    "address": "0xFFFF6514",
    "kind": "ram",
-   "name": "pedal_zeros_reset_out_6514",
-   "comment": "32 bit: worked out in the writer. Written by 0x021150, 0x02121C, 0x021416; read by 0x08641C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_zeros_reset_out_6514"
+   "name": "pedal1_rest_inverted",
+   "comment": "u32: Same for the rest position [21D4]. Written by 0x021150, 0x02121C, 0x021416. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal1_rest_inverted"
   },
   {
    "address": "0xFFFF6518",
    "kind": "ram",
-   "name": "pedal_percent_calc_out_6518",
-   "comment": "32 bit: worked out in the writer. Written by 0x02121C, 0x0BB5C8; read by 0x08641C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_percent_calc_out_6518"
+   "name": "pedal_shaped_inverted",
+   "comment": "u32: Same for [64A8]. Written by 0x02121C, 0x0BB5C8. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal_shaped_inverted"
   },
   {
    "address": "0xFFFF651C",
    "kind": "ram",
-   "name": "pedal_percent_calc_out_651C",
-   "comment": "32 bit: worked out in the writer. Written by 0x02121C, 0x0BB5C8; read by 0x08641C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_percent_calc_out_651C"
+   "name": "pedal_straight_inverted",
+   "comment": "u32: Same for [64B0]. Written by 0x02121C, 0x0BB5C8. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal_straight_inverted"
   },
   {
    "address": "0xFFFF6520",
    "kind": "ram",
-   "name": "pedal_percent_calc_out_6520",
-   "comment": "32 bit: worked out in the writer. Written by 0x02121C, 0x0BB5C8; read by 0x08641C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_percent_calc_out_6520"
+   "name": "pedal_travel_inverted",
+   "comment": "u32: Same for [64B8]. Written by 0x02121C, 0x0BB5C8. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal_travel_inverted"
   },
   {
    "address": "0xFFFF6524",
    "kind": "ram",
-   "name": "pedal_percent_final_out_6524",
-   "comment": "32 bit: worked out in the writer. Written by 0x02121C, 0x0BB90C; read by 0x08641C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_percent_final_out_6524"
+   "name": "pedal_final_inverted",
+   "comment": "u32: Same for the pedal percent used, [64D8]. Written by 0x02121C, 0x0BB90C. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal_final_inverted"
   },
   {
    "address": "0xFFFF6528",
    "kind": "ram",
-   "name": "pedal_speed_limit_factor_out_6528",
-   "comment": "32 bit: worked out in the writer. Written by 0x02121C, 0x0BB9EA; read by 0x08641C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_speed_limit_factor_out_6528"
+   "name": "pedal_factor_inverted",
+   "comment": "u32: Same for the speed limit factor [64DC]. Written by 0x02121C, 0x0BB9EA. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal_factor_inverted"
   },
   {
    "address": "0xFFFF652C",
@@ -85301,12 +85301,12 @@
   {
    "address": "0xFFFF6536",
    "kind": "ram",
-   "name": "pedal_sensor_smoothing_out_6536",
-   "comment": "u8: worked out in the writer. Written by 0x021338; read by 0x021416. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pedal_sensor_smoothing_out_6536"
+   "name": "pedal_still",
+   "comment": "u8: 1 = pedal sensor 1 is still, within 0.002. Needed for learning the rest position. Written by 0x021338. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pedal_still"
   },
   {
    "address": "0xFFFF6537",
@@ -85351,32 +85351,32 @@
   {
    "address": "0xFFFF6544",
    "kind": "ram",
-   "name": "front_lambda_filters_out_6544",
-   "comment": "32 bit: worked out in the writer. Written by 0x021A3C, 0x021D7C; read by 0x067034, 0x067A00. Trace hole9_identity_trace.txt: \"CONTRACT   [653C] = [6540] = [6544] = [6548] = [654C] = 1.0; byte [655A] = byte [6554].  Writes nothing else.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_lambda_filters_out_6544"
+   "name": "front_lambda_smooth_a",
+   "comment": "f32: Front lambda after one halving-type filter (1/4 per pass); 1.0 with the sensor not usable. For the front-sensor monitor. Written by 0x021A3C, 0x021D7C. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "front_lambda_smooth_a"
   },
   {
    "address": "0xFFFF6548",
    "kind": "ram",
-   "name": "front_lambda_filters_out_6548",
-   "comment": "32 bit: worked out in the writer. Written by 0x021A3C, 0x021D7C; read by 0x0731C4, 0x073244, 0x0734E6 and 1 more. Trace hole9_identity_trace.txt: \"CONTRACT   [653C] = [6540] = [6544] = [6548] = [654C] = 1.0; byte [655A] = byte [6554].  Writes nothing else.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_lambda_filters_out_6548"
+   "name": "front_lambda_smooth_b",
+   "comment": "f32: Same value as [6544], for the catalyst test. Written by 0x021A3C, 0x021D7C. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "front_lambda_smooth_b"
   },
   {
    "address": "0xFFFF654C",
    "kind": "ram",
-   "name": "front_lambda_filters_out_654C",
-   "comment": "32 bit: worked out in the writer. Written by 0x021A3C, 0x021D7C; read by 0x068844, 0x068C62. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [653C]..[654C] := 1.0.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_lambda_filters_out_654C"
+   "name": "front_lambda_no_altitude",
+   "comment": "f32: Front lambda without the outside-pressure correction, 0.75 to 2.0. For the rear-sensor monitor. Written by 0x021A3C, 0x021D7C. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "front_lambda_no_altitude"
   },
   {
    "address": "0xFFFF6555",
@@ -85471,22 +85471,22 @@
   {
    "address": "0xFFFF6586",
    "kind": "ram",
-   "name": "atm_group_start_out_6586",
-   "comment": "u8: worked out in the writer. Written by 0x021F70; read by 0x022230. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "atm_group_start_out_6586"
+   "name": "keyoff_pressure_taken",
+   "comment": "u8: 1 = the last key-off left a good outside-pressure reading. Written by 0x021F70. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "keyoff_pressure_taken"
   },
   {
    "address": "0xFFFF6587",
    "kind": "ram",
-   "name": "pressure_agree_flag_6587_out_6587",
-   "comment": "u8: worked out in the writer. Written by 0x022230; read by 0x021F34, 0x022292. Trace front_afr_path_trace.txt: \"CONTRACT   [6587]: key-off reading usable. [bytes]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pressure_agree_flag_6587_out_6587"
+   "name": "keyon_pressures_agree",
+   "comment": "u8: 1 = at this key-on the manifold and air pump sensors agree within 58 mmHg, so the outside pressure may be taken. Written by 0x022230. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "keyon_pressures_agree"
   },
   {
    "address": "0xFFFF6588",
@@ -85561,32 +85561,32 @@
   {
    "address": "0xFFFF659C",
    "kind": "ram",
-   "name": "supply_volts_first_value_out_659C",
-   "comment": "u16: worked out in the writer. Written by 0x02260C, 0x022636; read by 0x01D6D0, 0x01DA36. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "supply_volts_first_value_out_659C"
+   "name": "throttle_motor_supply_raw_mean",
+   "comment": "u16: Halving mean of the throttle motor supply reading. [6598] is the same in volts. Written by 0x02260C, 0x022636. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_motor_supply_raw_mean"
   },
   {
    "address": "0xFFFF659E",
    "kind": "ram",
-   "name": "supply_volts_adc_copy_out_659E",
-   "comment": "u16: worked out in the writer. Written by 0x02262C; read by 0x02260C, 0x022636. Trace small_leftovers_020000_trace.txt: \"CONTRACT   [659E] := ADC word.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "supply_volts_adc_copy_out_659E"
+   "name": "throttle_motor_supply_raw",
+   "comment": "u16: Raw reading of the throttle motor supply voltage. Written by 0x02262C. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_motor_supply_raw"
   },
   {
    "address": "0xFFFF65A0",
    "kind": "ram",
-   "name": "pin_F746_bit7_copy_out_65A0",
-   "comment": "u8: the store was not reached in the runs. Written by 0x022688; read by 0x02269A. Trace small_leftovers_020000_trace.txt: \"CONTRACT   [65A0] := pin bit 7.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "pin_F746_bit7_copy_out_65A0"
+   "name": "pin_F746_bit7_low",
+   "comment": "u8: 1 = chip pin register 0xFFFFF746 bit 7 is low. What is wired there is not known. Written by 0x022688. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pin_F746_bit7_low"
   },
   {
    "address": "0xFFFF65A3",
@@ -85631,12 +85631,12 @@
   {
    "address": "0xFFFF65B1",
    "kind": "ram",
-   "name": "at_022760_out_65B1",
-   "comment": "u8: worked out in the writer. Written by 0x02273A, 0x022760; read by 0x022CEA. Trace crank_monitor_thresholds_trace.txt: \"SW = (byte [65B1] == 1), returned by 0x022CEA\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_out_65B1"
+   "name": "manual_gearbox_setting",
+   "comment": "u8: 1 = manual, from calibration byte 0x0C303F. Always 1 here. Written by 0x02273A, 0x022760. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "manual_gearbox_setting"
   },
   {
    "address": "0xFFFF65B2",
@@ -85651,32 +85651,32 @@
   {
    "address": "0xFFFF65B5",
    "kind": "ram",
-   "name": "at_022760_out_65B5",
-   "comment": "u8: worked out in the writer. Written by 0x02273A, 0x022760; read by 0x05DA28, 0x06CC48. Trace kept_test_counters_trace.txt: \"CONTRACT   P04DB after 40 passes with [65B5] = 0.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_out_65B5"
+   "name": "blowby_hose_contact",
+   "comment": "u8: 1 = bit 9 of [447E] is low. P04DB is set from 0. The name comes from the scan-tool table. Written by 0x02273A, 0x022760. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "blowby_hose_contact"
   },
   {
    "address": "0xFFFF65B6",
    "kind": "ram",
-   "name": "at_022760_out_65B6",
-   "comment": "u8: worked out in the writer. Written by 0x02273A, 0x022760; read by 0x05DB60. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_out_65B6"
+   "name": "switch_fixed_1_65B6",
+   "comment": "u8: Always 1: this car has no such switch. Written by 0x02273A, 0x022760. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "switch_fixed_1_65B6"
   },
   {
    "address": "0xFFFF65B7",
    "kind": "ram",
-   "name": "at_022760_out_65B7",
-   "comment": "u8: worked out in the writer. Written by 0x02273A, 0x022760; read by 0x05DB60. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_out_65B7"
+   "name": "switch_fixed_1_65B7",
+   "comment": "u8: Always 1: this car has no such switch. Written by 0x02273A, 0x022760. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "switch_fixed_1_65B7"
   },
   {
    "address": "0xFFFF65B8",
@@ -85701,12 +85701,12 @@
   {
    "address": "0xFFFF65BA",
    "kind": "ram",
-   "name": "at_022760_out_65BA",
-   "comment": "u8: worked out in the writer. Written by 0x02273A, 0x022760; read by 0x05D8A8. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_out_65BA"
+   "name": "switch_fixed_0_65BA",
+   "comment": "u8: Always 0: this car has no such switch. Written by 0x02273A, 0x022760. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "switch_fixed_0_65BA"
   },
   {
    "address": "0xFFFF65BB",
@@ -85751,22 +85751,22 @@
   {
    "address": "0xFFFF65CE",
    "kind": "ram",
-   "name": "at_022760_out_65CE",
-   "comment": "u8: worked out in the writer. Written by 0x02273A, 0x022760; read by 0x0243AC, 0x02487C, 0x050E0C and 6 more. Trace idle_speed_trace.txt: \"[65CE] = 0, its only store (022876).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_out_65CE"
+   "name": "switch_fixed_0_65CE",
+   "comment": "u8: Always 0. It would raise the idle speed. Written by 0x02273A, 0x022760. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "switch_fixed_0_65CE"
   },
   {
    "address": "0xFFFF65D1",
    "kind": "ram",
-   "name": "at_022760_out_65D1",
-   "comment": "u8: worked out in the writer. Written by 0x02273A, 0x022760; read by 0x0601C2. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_out_65D1"
+   "name": "starter_switch_scan_copy",
+   "comment": "u8: 1 = bit 0 of [447C] set: starter switch on. Written by 0x02273A, 0x022760. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "starter_switch_scan_copy"
   },
   {
    "address": "0xFFFF65D3",
@@ -85781,12 +85781,12 @@
   {
    "address": "0xFFFF65D4",
    "kind": "ram",
-   "name": "at_022760_out_65D4",
-   "comment": "u8: worked out in the writer. Written by 0x02273A, 0x022760; read by 0x05E580. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_out_65D4"
+   "name": "switch_fixed_0_65D4",
+   "comment": "u8: Always 0: this car has no such switch. Written by 0x02273A, 0x022760. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "switch_fixed_0_65D4"
   },
   {
    "address": "0xFFFF65D5",
@@ -85801,12 +85801,12 @@
   {
    "address": "0xFFFF65D6",
    "kind": "ram",
-   "name": "at_022760_out_65D6",
-   "comment": "u8: worked out in the writer. Written by 0x02273A, 0x022760; read by 0x05F860, 0x05F89C, 0x05F954 and 3 more. Trace switch_status_block_trace.txt: \"3. THE CRANK REQUEST.  [65D6] = [65D5] = ([4480] bit 13 set and [69A9] == 1).  [65AE]: if [69A9] == 0 it is 1 when the\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_022760_out_65D6"
+   "name": "crank_request_pin",
+   "comment": "u8: 1 = crank request: pin bit 13 of [4480] while the starter control [69A9] is active. Written by 0x02273A, 0x022760. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "crank_request_pin"
   },
   {
    "address": "0xFFFF65D7",
@@ -85891,12 +85891,12 @@
   {
    "address": "0xFFFF65E5",
    "kind": "ram",
-   "name": "switch_block_init_out_65E5",
-   "comment": "u8: worked out in the writer. Written by 0x022746; read by 0x02273A, 0x022760. Trace switch_status_block_trace.txt: \"CONTRACT   [65DA] := 0xFFFF; byte [3670] == 1 -> [65DC] := 0xFFFF, else [65E5] := 1.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "switch_block_init_out_65E5"
+   "name": "restarted_with_key_on",
+   "comment": "u8: 1 = the unit restarted without having seen the key off. Written by 0x022746. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "restarted_with_key_on"
   },
   {
    "address": "0xFFFF65E8",
@@ -85911,12 +85911,12 @@
   {
    "address": "0xFFFF65E9",
    "kind": "ram",
-   "name": "starter_request_hold_out_65E9",
-   "comment": "u8: worked out in the writer. Written by 0x022D2C; read by 0x022E8A. Trace flags_415C_36BE_trace.txt: \"Byte [4172] is stored only by 0x006FFC (from 0x022E8A: 1 iff byte [65E9] == 1 or byte [6620] == 1 or word\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "starter_request_hold_out_65E9"
+   "name": "crank_signal_hold_starter",
+   "comment": "u8: 1 for 13 passes after the crank request comes, below 1000 rpm: the crank signal is not used while the starter engages. Written by 0x022D2C. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "crank_signal_hold_starter"
   },
   {
    "address": "0xFFFF65EB",
@@ -85941,12 +85941,12 @@
   {
    "address": "0xFFFF65F0",
    "kind": "ram",
-   "name": "crank_step_accept_out_65F0",
-   "comment": "u8: worked out in the writer. Written by 0x022DB0; read by 0x022F8A, 0x031A6A, 0x031D1E and 6 more. Trace closed_loop_permission_trace.txt: \"[65F0] is 0, 6, 12 or 18. [observed K1, K2]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "crank_step_accept_out_65F0"
+   "name": "crank_step_two_turns",
+   "comment": "u8: 30-degree crank step, 0 to 23 over two turns. Only 0, 6, 12, 18 start a cylinder. Written by 0x022DB0. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "crank_step_two_turns"
   },
   {
    "address": "0xFFFF65F2",
@@ -85961,12 +85961,12 @@
   {
    "address": "0xFFFF65F3",
    "kind": "ram",
-   "name": "crank_quarter_65F3_out_65F3",
-   "comment": "u8: worked out in the writer. Written by 0x022E36; read by 0x03C972, 0x0448F4. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [65F3] := 1 / 3 / 2 / 4 for task argument 0 / 1 / 2 / 3.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "crank_quarter_65F3_out_65F3"
+   "name": "cylinder_now",
+   "comment": "u8: Cylinder number in firing order: 1, 3, 2, 4. Written by 0x022E36. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "cylinder_now"
   },
   {
    "address": "0xFFFF65F4",
@@ -86061,22 +86061,22 @@
   {
    "address": "0xFFFF6638",
    "kind": "ram",
-   "name": "copy_speed_4150_to_6624_and_lags_out_6638",
-   "comment": "32 bit: worked out in the writer. Written by 0x023270, 0x023274, 0x0232A6 and 1 more; read by 0x015672. Trace rpm_679C_trace.txt: \"[6638] = 0.5 * (([662C] - [67D4]) + [6638])             [67D4] = previous [662C]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "copy_speed_4150_to_6624_and_lags_out_6638"
+   "name": "rpm_slow_change",
+   "comment": "f32: Change per pass of the slowly filtered rpm [662C], halving mean. Written by 0x023270, 0x023274, 0x0232A6 and 1 more. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "rpm_slow_change"
   },
   {
    "address": "0xFFFF6644",
    "kind": "ram",
-   "name": "copy_speed_4150_to_6624_and_lags_out_6644",
-   "comment": "32 bit: worked out in the writer. Written by 0x023270, 0x023274, 0x0232A6 and 1 more; read by 0x05408C, 0x054852. Trace idle_air_sum_terms_trace.txt: \"[6644] is probably the rate of [6640] (not decoded here).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "copy_speed_4150_to_6624_and_lags_out_6644"
+   "name": "rpm_turn_mean_change",
+   "comment": "f32: Change per pass of the one-turn rpm [6640]. Written by 0x023270, 0x023274, 0x0232A6 and 1 more. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "rpm_turn_mean_change"
   },
   {
    "address": "0xFFFF6648",
@@ -86091,22 +86091,22 @@
   {
    "address": "0xFFFF67B0",
    "kind": "ram",
-   "name": "copy_speed_4150_to_6624_and_lags_out_67B0",
-   "comment": "32 bit: worked out in the writer. Written by 0x023270, 0x023274, 0x0232A6 and 1 more; read by 0x08641C. Trace rpm_679C_trace.txt: \"long [67B0] = ~bits([6794])\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "copy_speed_4150_to_6624_and_lags_out_67B0"
+   "name": "rpm_filtered_inverted",
+   "comment": "u32: [6794] with every bit turned over, for the memory check. Written by 0x023270, 0x023274, 0x0232A6 and 1 more. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "rpm_filtered_inverted"
   },
   {
    "address": "0xFFFF67B8",
    "kind": "ram",
-   "name": "write_rec_679C_lag_or_offset_out_67B8",
-   "comment": "32 bit: worked out in the writer. Written by 0x023270, 0x023274, 0x023286 and 2 more; read by 0x08641C. Trace rpm_679C_trace.txt: \"longs [67AC] [67B0] [67B4] [67B8] = the complements of [6624] [6794] [679C] [67A4]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "write_rec_679C_lag_or_offset_out_67B8"
+   "name": "rpm_map_offset_inverted",
+   "comment": "u32: [67A4] with every bit turned over. Written by 0x023270, 0x023274, 0x023286 and 2 more. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "rpm_map_offset_inverted"
   },
   {
    "address": "0xFFFF67BC",
@@ -86271,12 +86271,12 @@
   {
    "address": "0xFFFF67FE",
    "kind": "ram",
-   "name": "start_stumble_reset_out_67FE",
-   "comment": "u8: worked out in the writer. Written by 0x023D60, 0x023E26; read by 0x023B18. Trace purge_permission_trace.txt: \"The second detector [67FE] is off: its limit tables are 0 [S3].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "start_stumble_reset_out_67FE"
+   "name": "start_stumble_second_off",
+   "comment": "u8: Second detector of a stumbling start. Its tables are 0, so it is always 0. Written by 0x023D60, 0x023E26. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "start_stumble_second_off"
   },
   {
    "address": "0xFFFF6800",
@@ -86321,42 +86321,42 @@
   {
    "address": "0xFFFF6818",
    "kind": "ram",
-   "name": "gear_estimate_writer_out_6818",
-   "comment": "32 bit: worked out in the writer. Written by 0x023EB8, 0x024094; read by 0x018672, 0x018CB6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gear_estimate_writer_out_6818"
+   "name": "gear_2_limit",
+   "comment": "f32: Highest km/h per 1000 rpm still taken as gear 2: 18.05 ([6814], gear 1: 13.42). Written by 0x023EB8, 0x024094. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "gear_2_limit"
   },
   {
    "address": "0xFFFF681C",
    "kind": "ram",
-   "name": "gear_estimate_writer_out_681C",
-   "comment": "32 bit: worked out in the writer. Written by 0x023EB8, 0x024094; read by 0x018672, 0x018CB6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gear_estimate_writer_out_681C"
+   "name": "gear_3_limit",
+   "comment": "f32: Same for gear 3: 23.54. Written by 0x023EB8, 0x024094. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "gear_3_limit"
   },
   {
    "address": "0xFFFF6820",
    "kind": "ram",
-   "name": "gear_estimate_writer_out_6820",
-   "comment": "32 bit: worked out in the writer. Written by 0x023EB8, 0x024094; read by 0x018672, 0x018CB6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gear_estimate_writer_out_6820"
+   "name": "gear_4_limit",
+   "comment": "f32: Same for gear 4: 32.54. Written by 0x023EB8, 0x024094. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "gear_4_limit"
   },
   {
    "address": "0xFFFF6824",
    "kind": "ram",
-   "name": "gear_estimate_writer_out_6824",
-   "comment": "32 bit: worked out in the writer. Written by 0x023EB8, 0x024094; read by 0x018672, 0x018CB6. Trace gear_byte_cruise_switches_trace.txt: \"km/h per 1000 rpm, refreshed while rpm > 0.195; [6814]..[6824] = \"Gear Determination Thresholds A\" 0x0C3474..\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gear_estimate_writer_out_6824"
+   "name": "gear_5_limit",
+   "comment": "f32: Same for gear 5: 200. Written by 0x023EB8, 0x024094. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "gear_5_limit"
   },
   {
    "address": "0xFFFF6828",
@@ -126171,12 +126171,12 @@
   {
    "address": "0xFFFF6242",
    "kind": "ram",
-   "name": "throttle_position_counts_out_6242",
-   "comment": "u16: worked out in the writer. Written by 0x01D742; used by 0x01D6D0, 0x01D85A, 0x01D8F4 and 5 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "throttle_position_counts_out_6242"
+   "name": "throttle_counts_main",
+   "comment": "u16: Throttle sensor 1 in counts, steps of 4. Written by 0x01D742. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "throttle_counts_main"
   },
   {
    "address": "0xFFFF62AF",
@@ -126201,12 +126201,12 @@
   {
    "address": "0xFFFF65A1",
    "kind": "ram",
-   "name": "byte_copy_2269A_out_65A1",
-   "comment": "u8: worked out in the writer. Written by 0x02269A; used by 0x029C2A, 0x029CBA, 0x04B358 and 1 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "byte_copy_2269A_out_65A1"
+   "name": "pin_F746_bit7_low_copy",
+   "comment": "u8: Copy of [65A0], used by the throttle motor fault test (P2101). Written by 0x02269A. (item 806)",
+   "trace": "disassembly/analysis/sensor_cells_trace.txt",
+   "item": 806,
+   "cluster": "sensor_cells",
+   "decoded_name": "pin_F746_bit7_low_copy"
   },
   {
    "address": "0xFFFF67EE",
