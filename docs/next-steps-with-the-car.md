@@ -58,6 +58,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **Mixture (623):** learned fuel starts at 0 after the flash. At 3.1 to 3.5 V the wideband should read 0.1 to 0.4 AFR richer than FFB. Leaner than FFB there: the airflow curve went too far.
 * **The timing half of the December plan (624)** does the same on 20.19g as before and shares no cell with its added timing.
 * **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): `42AA B4AC` is the rebuilt file, `214E B4AC` the first one, `EEB9 B4AC` is 20.19f.
+* **Scoring (626):** in the highway zone compare with 17 incidents in 58.5 minutes, not in 52; the other zones stay as they are.
 
 ## 5. Not now
 

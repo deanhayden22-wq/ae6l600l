@@ -15084,3 +15084,20 @@ Trace: `disassembly/analysis/which_19g_file_trace.txt`. Tool: `scripts/trace/whi
 * **No two different files in `rom/` share a number.**
 * **The two files differ in 58 bytes:** 12 cells in each throttle target map (at most 7.6 points more plate, at torque ratio 0.96 to 0.99), the two tip-in pull steps `0x0D2C9C` and `0x0D2CA4` (1.0 to 0.5), and the checksum.
 * **`check_tune.py` prints the trap "unnamed" for the rebuilt file.** That is those two steps, which have no definition. It is the intended edit, not an error.
+
+---
+
+## 626. A fair "before" for 20.19g: the highway zone of `score_log.py` should read 58.5 minutes, not 52, with the same 17 incidents — **ANSWERS plan row 432; ADDS to items 592, 602 and 606; 2027-01-01; SINGLE READER; LOGS**
+
+Trace: `disassembly/analysis/fair_before_for_19g_trace.txt`. Script: `scripts/trace/fair_before_for_19g_in_logs.py` (counts old logs again with the newer airflow curves).
+
+| Zone | As logged | With the curve of 20.19f | Of 20.19g |
+|---|---|---|---|
+| Highway, 3100 to 3600 rpm | 51.8 min, 17 | 57.3 min, 16 | 58.5 min, 17 |
+| Pull-away, 1st to 3rd | 1.2 min, 6 | 1.2 min, 6 | 1.2 min, 6 |
+| Rolling on, 4th and 5th | 3.3 min, 0 | 3.2 min, 0 | 3.2 min, 0 |
+| Hot days, 2400 to 3000 rpm | 3.9 min, 1 | 3.7 min, 1 | 3.7 min, 1 |
+
+* **The highway rate to beat is 0.29 incidents a minute, not 0.33.** With no incident at all that takes about 8.5 minutes in the zone instead of 7.5.
+* **The other three zones can be used as they are.**
+* **`score_log.py` is unchanged.** Its highway figure flatters a new file by about 11 %. A close verdict there should be checked against 58.5 minutes.
