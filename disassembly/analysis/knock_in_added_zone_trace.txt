@@ -1,0 +1,63 @@
+====================================================================================================================
+WHAT THE ECU LEARNS FROM KNOCK IN THE ADDED ZONE OF 20.19G
+====================================================================================================================
+Date           : 2027-01-01 (Batch 61 row 438, corrections item 632)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : whole program with knock put in, scripts/trace/emu_knock_in_added_zone.py (2 checks, all PASS)
+Builds on      : items 473, 500, 600, 605, 622
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 438): which learned cells cover 4000 to 5200 rpm, load 1.44 to 1.9, and does one knock there take the added timing out again?
+
+SHORT ANSWER: one knock takes 1.0 degree off through FLKC, about as much as 20.19g adds, and it is back after 2.9 s. FBKC stays 0. Four learned
+cells share the zone. Nothing stays learned unless knocks come closer together than about 3 s.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Steady at 4200 and 4800 rpm, load 1.5 and 1.8: one knock, then one every second and one every 3 s for 12 s.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    file, rpm, load | knock | timing before, lowest | lowest FBKC, FLKC | timing back after | learned cells, lowest | FBKC, FLKC, IAM at the end
+       20.19g 4200 1.5 | one | 20.4 19.4 | 0.00 -1.01 | 2.9 s | {26: -1.01} | (0.0, -0.01, 1.0)
+       20.19g 4200 1.5 | every 1 s | 20.4 16.3 | 0.00 -4.05 | - | {26: -3.29} | (0.0, -1.52, 1.0)
+       20.19g 4200 1.5 | every 3 s | 20.4 19.4 | 0.00 -1.04 | - | {26: -1.04} | (0.0, -0.04, 1.0)
+       20.19g 4200 1.8 | one | 19.3 18.3 | 0.00 -1.01 | 2.9 s | {27: -1.01} | (0.0, -0.01, 1.0)
+       20.19g 4200 1.8 | every 1 s | 19.3 15.3 | 0.00 -4.05 | - | {27: -3.29} | (0.0, -1.52, 1.0)
+       20.19g 4200 1.8 | every 3 s | 19.3 18.3 | 0.00 -1.04 | - | {27: -1.04} | (0.0, -0.04, 1.0)
+       20.19g 4800 1.5 | one | 21.4 20.4 | 0.00 -1.01 | 2.9 s | {31: -1.01} | (0.0, -0.01, 1.0)
+       20.19g 4800 1.5 | every 1 s | 21.4 17.4 | 0.00 -4.05 | - | {31: -3.29} | (0.0, -1.52, 1.0)
+       20.19g 4800 1.5 | every 3 s | 21.4 20.4 | 0.00 -1.04 | - | {31: -1.04} | (0.0, -0.04, 1.0)
+       20.19g 4800 1.8 | one | 20.5 19.4 | 0.00 -1.01 | 2.9 s | {32: -1.01} | (0.0, -0.01, 1.0)
+       20.19g 4800 1.8 | every 1 s | 20.5 16.4 | 0.00 -4.05 | - | {32: -3.29} | (0.0, -1.52, 1.0)
+       20.19g 4800 1.8 | every 3 s | 20.5 19.4 | 0.00 -1.04 | - | {32: -1.04} | (0.0, -0.04, 1.0)
+       20.19f 4200 1.5 | one | 20.0 19.0 | 0.00 -1.01 | 2.9 s | {26: -1.01} | (0.0, -0.01, 1.0)
+       20.19f 4200 1.8 | one | 18.6 17.6 | 0.00 -1.01 | 2.9 s | {27: -1.01} | (0.0, -0.01, 1.0)
+    B0 PASS every function ran
+    B1 PASS one knock takes at least 0.9 degrees off everywhere
+    ALL PASS 2
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: the cells are number 26 and 27 (4000 to 4600 rpm, load 1.2 to 1.7 and 1.7 to 2.2) and 31 and 32 (over 4600 rpm, same loads),
+  at 0xFFFF3318, 3320, 3340 and 3348.
+- OBSERVED: a knock every 3 s never adds up. A knock every second goes to -4 and then the table is wiped (item 605); the lowest timing is
+  4 degrees under the start.
+- So for this test FLKC is the channel to watch, not FBKC.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Knock is put in as the detector's flag. Whether the engine knocks there is the open question of item 622.
+- While engine speed moves quickly the zone is left before the value comes back; the cell then keeps its value until it is visited again.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

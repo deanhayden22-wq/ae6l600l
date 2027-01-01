@@ -15193,3 +15193,21 @@ Air under 50 °F, degrees:
 * **Against stock at 30 °F:** 2.5 to 9° less.
 * **The two simply add up.** Nothing in the program holds the sum back, short of knock.
 * **Drive the test of item 622 in cool air, not warm, if the whole amount is to be tested.** In warm air the sum is 1.5 to 3° lower.
+
+---
+
+## 632. A knock in the added zone of 20.19g shows in FLKC, not in FBKC: one degree off for 2.9 seconds, about what the edit adds — **ANSWERS plan row 438; FOLLOWS items 473, 605 and 622; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_in_added_zone_trace.txt`. Check: `scripts/trace/emu_knock_in_added_zone.py` (2 checks, all PASS).
+
+| Learned cell | rpm | Load | Address |
+|---|---|---|---|
+| 26 | 4000 to 4600 | 1.2 to 1.7 | `0xFFFF3318` |
+| 27 | 4000 to 4600 | 1.7 to 2.2 | `0xFFFF3320` |
+| 31 | over 4600 | 1.2 to 1.7 | `0xFFFF3340` |
+| 32 | over 4600 | 1.7 to 2.2 | `0xFFFF3348` |
+
+* **One knock:** FLKC −1.0, back to 0 after 2.9 s in the same spot. FBKC stays 0, so a look at FBKC alone misses it.
+* **A knock every 3 s** never adds up. **One every second** goes to −4, then the table is wiped and the timing comes back (item 605).
+* **In the log of the part pedal drive** look for FLKC falling by 1.0 at once. A fall by 0.25 or 0.75 is another cell being read (item 577).
+* **If you lift right after the knock,** the cell keeps what it learned until that spot is driven again.
