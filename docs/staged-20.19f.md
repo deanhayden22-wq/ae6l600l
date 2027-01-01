@@ -118,3 +118,7 @@ Pull-aways: 0 in 1 minute, 3 in 2, 5 in 3, 10 in 5.
 
 **More on this (item 596):** counted per firing, the steps at load 1.0 to 1.3 are no more frequent than the knock flag at load 0.3 to 0.9 and the same rpm, where real knock is unlikely. So all of the highway steps could be the detector
 going off by itself. Log group G first (`next-steps-with-the-car.md`).
+
+## Both halves in one flash? Yes (item 599)
+
+The cam part does nothing in the highway zone, the timing part nothing in the pull-away zone, and together they are exactly the sum. `score_log.py` scores the two zones apart, so one flash answers both questions.

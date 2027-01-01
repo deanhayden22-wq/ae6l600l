@@ -14724,3 +14724,14 @@ Page: `docs/next-steps-with-the-car.md`. Trace: `disassembly/analysis/one_cylind
 * **To say "not all alike"** (5 % error): 4 of 4, 5 of 6, 6 of 8, 7 of 10, 8 of 12, 9 of 15.
 * **Gain steps** (`0xFFFF81D0` to `81D3`): if the gain steps in 5 % of the firings, 2 of 5 knocks right after a step are already more than chance.
 * **Compare light load with highway.** The same cylinder leading in both points to one source, a sensor, gain or mechanical noise. Different ones, or all alike on the highway, leave knock open.
+
+---
+
+## 599. The cam half and the timing half of 20.19f do not touch each other's zone; one flash can be scored for both — **ANSWERS plan row 413; FOLLOWS items 580, 588, 589 and 592; 2026-12-31; SINGLE READER; EMULATION**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_in_halves_trace.txt`. Check: `scripts/trace/emu_staged_19f_in_halves.py` (4 checks, all PASS).
+
+* **Highway zone, 9 points:** cam part alone 0.00°, timing part alone −0.46 to −0.70°, no cam change.
+* **Pull-away zone, 12 points:** timing part alone 0.00°, cam part alone up to −3.5° of cam.
+* **Together** = the sum, and mixture and injector time stay as they are.
+* **At 1600 rpm and load 1.0** the cam is the same in both: the edit begins just above.
