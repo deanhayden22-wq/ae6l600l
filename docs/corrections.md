@@ -15133,3 +15133,21 @@ More plate than 20.19f, in points:
 * **Torque request, boost target and wastegate duty do not change.**
 * **Steady load hardly changes:** in the logs 10 points more plate near 3000 rpm go with 0.08 more load (1.55 to 1.63).
 * **What a log has to show:** whether load rises faster when the pedal goes down. Knock comes about 4 times as often while load rises (item 563), so look at FBKC in the second after a press at 2400 to 3200 rpm.
+
+---
+
+## 629. The rebuilt 20.19g halves every tip-in timing pull in every gear: 4 to 8 degrees more timing stand for a moment after a quick press — **ANSWERS plan row 435; FOLLOWS items 224 and 625; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/half_tipin_pull_19g_trace.txt`. Check: `scripts/trace/emu_half_tipin_pull_19g.py` (2 checks, all PASS).
+
+First pull after a quick press from 2000 rpm, degrees:
+
+| Gear | 1st | 2nd | 3rd | 4th | 5th |
+|---|---|---|---|---|---|
+| 20.19f | 18.9 | 15.1 | 15.1 | 11.3 | 7.6 |
+| 20.19g, rebuilt | 9.4 | 7.6 | 7.6 | 5.7 | 3.8 |
+
+* **Slow plate:** 29.6 becomes 14.8 in 1st, 23.7 becomes 11.9 in 2nd and 3rd.
+* **`0x0D2C9C` does nearly all of it.** `0x0D2CA4` only reaches the third pull in 1st gear under 3000 rpm.
+* **In a log:** the one to three row timing drop just after the pedal goes down should be about half as deep as before (median 15.5, item 224). Knock there would be new: look at FBKC in the same second.
+* **Both edits of the rebuilt file act in the same second** (more plate, item 628, and less timing pulled). If tip-in knock appears, either can be the cause.

@@ -1,0 +1,67 @@
+====================================================================================================================
+HALF THE TIP-IN TIMING PULL IN THE REBUILT 20.19G
+====================================================================================================================
+Date           : 2027-01-01 (Batch 61 row 435, corrections item 629)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : the ROM's own chain 0x041EEE..0x0429D2, scripts/trace/emu_half_tipin_pull_19g.py (2 checks, all PASS)
+Builds on      : items 224, 625; branch tipin-pull-sizes-2027-01-01
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 435): which timing pulls are halved, in which gears, and how much more timing stands at the moment load rises?
+
+SHORT ANSWER: every pull in every gear is halved. After a quick press the first pull is 7.6 degrees in 2nd and 3rd instead of 15.1, 5.7 instead
+of 11.3 in 4th and 3.8 instead of 7.6 in 5th. So 4 to 8 degrees more timing stand in that moment. 0x0D2C9C does nearly all of it;
+0x0D2CA4 only reaches the third pull in 1st gear.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The machine of emu_tipin_timing_pull.py with the bytes of each file. Engine speed rises, dips and rises again inside one window, so more
+than one pull comes. Each of the two numbers was also changed alone.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    PASS  I1  code, constants and tables identical in 20.19c, stock and 20.19e
+    slow plate, from 2000 rpm | pulls in order, degrees
+       20.19f          gear 1: -29.6 -17.8 -5.9 | gear 2: -23.7 -11.9 | gear 3: -23.7 -11.9 | gear 4: -17.8 -5.9 | gear 5: -11.9 -5.9
+       0xD2C9C alone   gear 1: -14.8 -8.9 -5.9 | gear 2: -11.9 -5.9 | gear 3: -11.9 -5.9 | gear 4: -8.9 -3.0 | gear 5: -5.9 -3.0
+       0xD2CA4 alone   gear 1: -29.6 -17.8 -3.0 | gear 2: -23.7 -11.9 | gear 3: -23.7 -11.9 | gear 4: -17.8 -5.9 | gear 5: -11.9 -5.9
+       20.19g rebuilt  gear 1: -14.8 -8.9 -3.0 | gear 2: -11.9 -5.9 | gear 3: -11.9 -5.9 | gear 4: -8.9 -3.0 | gear 5: -5.9 -3.0
+    quick plate, from 2000 rpm | pulls in order, degrees
+       20.19f          gear 1: -18.9 -11.3 -3.8 | gear 2: -15.1 -7.6 | gear 3: -15.1 -7.6 | gear 4: -11.3 -3.8 | gear 5: -7.6 -3.8
+       0xD2C9C alone   gear 1: -9.4 -5.7 -3.8 | gear 2: -7.6 -3.8 | gear 3: -7.6 -3.8 | gear 4: -5.7 -1.9 | gear 5: -3.8 -1.9
+       0xD2CA4 alone   gear 1: -18.9 -11.3 -1.9 | gear 2: -15.1 -7.6 | gear 3: -15.1 -7.6 | gear 4: -11.3 -3.8 | gear 5: -7.6 -3.8
+       20.19g rebuilt  gear 1: -9.4 -5.7 -1.9 | gear 2: -7.6 -3.8 | gear 3: -7.6 -3.8 | gear 4: -5.7 -1.9 | gear 5: -3.8 -1.9
+    quick plate, from 3500 rpm | pulls in order, degrees
+       20.19f          gear 1: -15.1 -7.6 | gear 2: -15.1 -7.6 | gear 3: -15.1 -7.6 | gear 4: -11.3 -3.8 | gear 5: -7.6 -3.8
+       0xD2C9C alone   gear 1: -7.6 -3.8 | gear 2: -7.6 -3.8 | gear 3: -7.6 -3.8 | gear 4: -5.7 -1.9 | gear 5: -3.8 -1.9
+       0xD2CA4 alone   gear 1: -15.1 -7.6 | gear 2: -15.1 -7.6 | gear 3: -15.1 -7.6 | gear 4: -11.3 -3.8 | gear 5: -7.6 -3.8
+       20.19g rebuilt  gear 1: -7.6 -3.8 | gear 2: -7.6 -3.8 | gear 3: -7.6 -3.8 | gear 4: -5.7 -1.9 | gear 5: -3.8 -1.9
+       first pull halved: [('quick plate, from 2000 rpm', 1), ('quick plate, from 2000 rpm', 2), ('quick plate, from 2000 rpm', 3), ('quick plate, from 2000 rpm', 4), ('quick plate, from 2000 rpm', 5), ('quick plate, from 3500 rpm', 1), ('quick plate, from 3500 rpm', 2), ('quick plate, from 3500 rpm', 3), ('quick plate, from 3500 rpm', 4), ('quick plate, from 3500 rpm', 5), ('slow plate, from 2000 rpm', 1), ('slow plate, from 2000 rpm', 2), ('slow plate, from 2000 rpm', 3), ('slow plate, from 2000 rpm', 4), ('slow plate, from 2000 rpm', 5)]
+       unchanged: []
+    U0 PASS every first pull is either halved or as it was
+    U1 PASS the edit does something
+    ALL PASS 2
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: all 15 combinations of gear, plate speed and engine speed give half.
+- INFERRED: a tip-in timing drop in a log of the rebuilt file should be about half as deep. The median drop was 15.5 degrees (item 224).
+- INFERRED: the pull is there against jerking, so a harder jerk at tip-in is the thing to feel for.
+- Other numbers near this (when it triggers, how long, 0.7 s window) are unchanged.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The program cannot say whether the engine knocks or jerks with the smaller pull.
+- The pull acts for a few hundredths of a second, one to three log rows.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
