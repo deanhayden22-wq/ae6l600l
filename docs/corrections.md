@@ -14466,3 +14466,14 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_trace.txt
 * **Already done:** the wastegate cell at 6400 rpm and the axis of "Knock Correction Advance Max Non-Cruise" are in the file of 29 November, not in that of 22 November.
 * **The wastegate cell** acts only with the pedal nearly closed at 6400 rpm.
 * `check_tune.py` names the same four points as for 20.19e, none new.
+
+---
+
+## 581. The staged 20.19f reaches every knock it is meant for, with 0.69° less timing on the highway and 2.5° less cam in the pull-aways; older revs with nearly that timing still knocked 0.20 times a minute against 0.33 — **ANSWERS plan row 395; FOLLOWS item 580; ADDS to items 541 and 563; 2026-12-31; SINGLE READER; LOGS FED TO THE WHOLE PROGRAM**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_december_trace.txt`. Scripts: `scripts/trace/replay_19f_december.py`, `scripts/trace/highway_knock_by_rev.py` (raw logs needed).
+
+* **34 knock steps in the 12-9 logs:** 12 on the highway (3100 to 3600 rpm, load 0.9 to 1.2), all get 0.62 to 0.70° less; 9 pull-aways (1500 to 2500 rpm), all get 1.8 to 3.5° less cam; 13 others, seven of them not touched.
+* **The replay is sound:** its 20.19e timing is within 0.2° of the log in half of the rows, 0.6° in nine of ten.
+* **The past is a test of the timing edit:** 20.12 to 20.18a had 20.3° at 3350 rpm and load 1.0, 20.19 and later 20.8°; 20.19f goes to 20.1°. Incidents a minute in that zone: 0.20 (18 in 90 min) against 0.33 (17 in 52 min). Chance alone gives that in 10 % of cases. With the same cam map, 20.18a and 20.19/19c do not differ (0.38, 0.32).
+* **Expect fewer, not none.**

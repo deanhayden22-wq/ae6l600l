@@ -20,3 +20,22 @@ The edit list is the owner's (2026-12-11, `docs/tune-state.md`, "20.19e -> 20.19
 Mixture, load, injector time, boost target, throttle, exhaust cam and codes: the same.
 
 **The slope stays.** Timing at 3300 rpm falls by 0.3° from load 0.94 to 1.2 before and after: the edit moves the whole line down and does not make it fall with load.
+
+## At the December knocks (item 581)
+
+Each of the 34 knock steps of the 12-9 drives, with the seconds before it, run again with 20.19f:
+
+| Where | Steps | 20.19f gives |
+|---|---|---|
+| Highway, 3100 to 3600 rpm, load 0.9 to 1.2 | 12 | 0.69° less timing, at all twelve |
+| Pull-away, 1500 to 2500 rpm | 9 | 2.5° less cam, at all nine; timing the same |
+| The rest (boost, 2500 to 3000 rpm, load over 1.25) | 13 | six get a little less timing, seven nothing |
+
+**The edits hit the right cells. Whether 0.7° is enough is doubtful:** 20.12 to 20.18a ran within 0.2° of what 20.19f goes back to.
+
+| Base timing + knock advance at 3350 rpm, load 1.0 | Minutes in the zone | Incidents a minute (95 % range) |
+|---|---|---|
+| 20.3° (20.12 to 20.18a) | 90 | 0.20 (0.12 to 0.32) |
+| 20.8° (20.19 to 20.19e) | 52 | 0.33 (0.19 to 0.53) |
+
+Lower, but chance alone does that one time in ten. With the same cam, 20.18a (20.3°) and 20.19 / 20.19c (20.8°) knocked alike: 0.38 and 0.32.
