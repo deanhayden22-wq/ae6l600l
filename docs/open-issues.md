@@ -2,7 +2,7 @@
 
 ## SCORE, 2026-12-31 (corrections item 576): read this, the rest is history
 
-Numbers from the raw logs with `python3 scripts/trace/open_issues_scores.py`; answers from the items named. 20.19e is on the car.
+Numbers from the raw logs with `python3 scripts/trace/open_issues_scores.py`; answers from the items named. 20.19f is on the car since 2026-12-31 (item 607); the numbers here are from 20.19e and before.
 
 | | 20.18a | 20.19 | 20.19c | 20.19e |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ diverge from this snapshot.
 > treat anything below as history unless it is repeated here.** Rev-by-rev detail
 > is in `tune-state.md` ("20.18 → 20.19d — reconstructed 2026-08-19").
 
-**On car:** 20.19e since 2026-11-24 (was 20.19c). **Built but never driven:** 20.19d (13 bytes of FLKC
+**On car:** 20.19f since 2026-12-31 (20.19e from 2026-11-24, 20.19c before). **Built but never driven:** 20.19d (13 bytes of FLKC
 calibration at `0xD2F29`–`0xD2F36`; re-check its intent against
 `project_flkc_grid_is_bucketed` before flashing — the question it was built to
 answer has since been settled).

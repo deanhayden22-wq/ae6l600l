@@ -375,6 +375,9 @@ the journal on another model. About 3 hours.
 
 ## Batch 7 — next
 
+> **Rows 394 to 421 say "20.19f" for the owner's timing and cam list of 2026-12-11, which was never built (item 607).** The real 20.19f, on the car since 2026-12-31, changes the MAF curve, load compensation and open loop
+> fuel; timing and cam are those of 20.19e. Its file is on `main` (commit aaf246e). Use that file for anything about the car as it is now.
+
 | # | cluster | entries | why |
 |---|---|---|---|
 | 1 | ✓ **Throttle servo** — done 2026-12-22 | `0x057018` and callees | closed loop on the plate; logged Throttle % is measured position (item 139); real tracking needs a log. Second read: item 203 |
@@ -797,7 +800,7 @@ the journal on another model. About 3 hours.
 | 418 | ✓ **The cam edit of 20.19f carried on to 3000 rpm** — done 2026-12-31 (batch 59) | both intake cam maps, 2400 to 3200 rpm, load 0.8 to 1.3; load, timing, torque (items 557, 601) | item 604: 12 cells in each cam map, nothing else moves; it reaches into the highway zone, so keep it for a step of its own |
 | 419 | ✓ **When the learned knock table is wiped with today's tune** — done 2026-12-31 (batch 59) | `0x0D29EE` at 90, wipe of item 243, knock every 0.5 to 3 s | item 605: when one spot knocks every 0.5 to 2 s; 3° come back in half a second with IAM still near 1.0; faster knock takes IAM to 0 |
 | 420 | ✓ **Hot-weather zone for the score** — done 2026-12-31 (batch 59) | `scripts/score_log.py`, 2400 to 3000 rpm, load 1.0 to 1.2, air over 95 °F (items 557, 601) | item 606: added to score_log.py; 1 incident in 3.9 minutes before, 10 in 3.3 with 20.18; a return of that shows after about 1.5 minutes |
-| 421 | **Cam step between 2300 and 2600 rpm in 20.19f** (batch 59) | cam target, cam control, cam codes (items 127, 140) | the target goes from 11 to 14 degrees within 300 rpm. Does that show in load, timing or a cam code in a pull? |
+| 421 | **Cam step between 2300 and 2600 rpm in the December plan** (batch 59; not in the real 20.19f, item 607) | cam target, cam control, cam codes (items 127, 140) | the target goes from 11 to 14 degrees within 300 rpm. Does that show in load, timing or a cam code in a pull? |
 | 422 | **How far learned fuel really moves with the season** (batch 59) | logged AFL by airflow cell, July to December (items 116, 602) | does the local airflow error reach the fuel at 12 to 23 g/s on the car, as item 602 says it can? |
 | 423 | **More fuel than airflow: 6 % in, up to 7.6 % out** (batch 59) | pulse formula of item 115, light load, 8 to 10 g/s | item 602 left open why injector time goes up by more than the signal |
 | 424 | **A less sensitive knock detector** (batch 59) | factor `0x0D5C5C`, floor `0x0AE290`, signal sizes (items 59, 148, 596) | if the log shows noise, what would a higher threshold hide? Which real knocks would be missed? |

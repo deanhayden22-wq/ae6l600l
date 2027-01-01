@@ -1,6 +1,6 @@
 # Boost control
 
-Rewritten 2026-12-31 (corrections item 573) for 20.19e, the rev on the car, with stock beside it. The values are read from the ROMs by
+Rewritten 2026-12-31 (corrections item 573) for 20.19e, the rev on the car until 2026-12-31 (20.19f has the same boost tables), with stock beside it. The values are read from the ROMs by
 `scripts/trace/emu_boost_page.py`, which also works the duty out from the tables and compares it with the program in a full pull: same within 0.8 % at nine of ten steps.
 The older page described two idle air tasks (`0x054852`, `0x0549FA`) as boost control. They are not (items 142, 154, 412); git keeps the old text.
 

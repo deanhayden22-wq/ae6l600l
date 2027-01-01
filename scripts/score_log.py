@@ -5,7 +5,7 @@
 
 Reads only.  A step is a fall of FBKC by more than 0.2 or of FLKC by one full 1.0; steps within 3 s are one incident.  The verdict compares with the
 count before, chance included both ways (one in ten): "not enough yet" is the normal answer for the first hours.  Zones and numbers: items 581, 582,
-588, 589, 592 and 606 in docs/corrections.md; page docs/staged-20.19f.md.  Test: scripts/trace/emu_score_log.py."""
+588, 589, 592 and 606 in docs/corrections.md; page docs/staged-20.19f.md (the December plan, item 607).  Test: scripts/trace/emu_score_log.py."""
 import csv,glob,math,os,sys
 NEED=('time','RPM','MPH','MAF','FBKC','FLKC','Accelerator','ECT','IAT','Trgt_Boost')
 # name, rpm, log load, mph per 1000 rpm, seconds after a closed pedal that do not count, least intake air F, minutes and incidents before, from where

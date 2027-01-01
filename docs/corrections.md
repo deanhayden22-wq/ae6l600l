@@ -14459,6 +14459,8 @@ Trace: `disassembly/analysis/injector_pages_checked_trace.txt`. Check: `scripts/
 
 ## 580. The staged 20.19f does what it says and touches nothing else; two of its four edits are already in the 20.19e file of 29 November, so it must be built from that one — **ANSWERS plan row 394; ADDS to items 128, 568 and 575; 2026-12-31; SINGLE READER; EMULATION**
 
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
 Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_trace.txt`. Check: `scripts/trace/emu_staged_19f.py` (6 checks, all PASS).
 
 * **Timing:** 0.70° less at 3300 to 3500 rpm and load 0.94 to 1.2, fading out to 2600 and 4000 rpm. The fall of timing with load stays at 0.3° from load 0.94 to 1.2: the line moves down, it does not get steeper.
@@ -14471,6 +14473,8 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_trace.txt
 
 ## 581. The staged 20.19f reaches every knock it is meant for, with 0.69° less timing on the highway and 2.5° less cam in the pull-aways; older revs with nearly that timing still knocked 0.20 times a minute against 0.33 — **ANSWERS plan row 395; FOLLOWS item 580; ADDS to items 541 and 563; 2026-12-31; SINGLE READER; LOGS FED TO THE WHOLE PROGRAM**
 
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
 Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_december_trace.txt`. Scripts: `scripts/trace/replay_19f_december.py`, `scripts/trace/highway_knock_by_rev.py` (raw logs needed).
 
 * **34 knock steps in the 12-9 logs:** 12 on the highway (3100 to 3600 rpm, load 0.9 to 1.2), all get 0.62 to 0.70° less; 9 pull-aways (1500 to 2500 rpm), all get 1.8 to 3.5° less cam; 13 others, seven of them not touched.
@@ -14481,6 +14485,8 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_december_
 ---
 
 ## 582. The 15 minute rule for 20.19f sees only a large gain: with nothing changed it says "worked" in one drive of six, with a gain as in the past in less than half — **ANSWERS plan row 396; FOLLOWS item 581; 2026-12-31; SINGLE READER; ARITHMETIC ON LOGGED COUNTS**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
 
 Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/how_long_to_judge_trace.txt`. Check: `scripts/trace/how_long_to_judge.py` (4 checks, all PASS).
 
@@ -14546,6 +14552,8 @@ Slip (wheels slower than the engine says) until the gear is misread, in the whol
 
 ## 586. 20.19f goes together with every edit proposed so far, but three of them act in the same knock zone and would spoil its score — **ANSWERS plan row 400; FOLLOWS items 578, 580 and 582; 2026-12-31; SINGLE READER; EMULATION**
 
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
 Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_with_others_trace.txt`. Check: `scripts/trace/emu_staged_19f_with_others.py` (3 checks, all PASS).
 
 * **No byte is shared** with tip-in and pedal line (531), boost cut (517), boost target (525), less timing in boost (537), open loop edge (494), airflow curve (527), hot pull (559) and gear thresholds (585). With each of them on top 20.19f takes off the same timing (within 0.05°) and cam.
@@ -14556,6 +14564,8 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_with_othe
 ---
 
 ## 587. 20.19f leaves the full pedal pull as it is, so the pull 20.19e still owes can be driven with it — **ANSWERS plan row 401; FOLLOWS items 545, 553 and 580; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
 
 Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_full_pedal_trace.txt`. Check: `scripts/trace/emu_staged_19f_full_pedal.py` (3 checks, all PASS).
 
@@ -14580,6 +14590,8 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/highway_knock_or_noi
 
 ## 589. Pull-away knock follows the cam: at the same timing 7.5 incidents a minute with a cam map of 21, 2.1 with 10, and 20.19e (14) lies between — **ANSWERS plan row 403; FOLLOWS items 557, 568, 580 and 588; 2026-12-31; SINGLE READER; LOGS**
 
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
 Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/pull_away_knock_and_cam_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/pull_away_knock_by_rev.py`.
 
 Zone 1600 to 2400 rpm, log load 1.0 to 1.3, warm. Base timing plus knock advance is 17.4 to 17.5° in every rev listed.
@@ -14598,6 +14610,8 @@ Zone 1600 to 2400 rpm, log load 1.0 to 1.3, warm. Base timing plus knock advance
 ---
 
 ## 590. The tune file checker now notices a half-built 20.19f: a forgotten timing or cam map, one gear table alone, or the 22 November file as the base — **ANSWERS plan row 404; ADDS to items 547, 580 and 585; 2026-12-31; SINGLE READER; FILE CHECKS**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
 
 Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/check_tune_19f_trace.txt`. Check: `scripts/trace/emu_check_tune_19f.py` (12 cases, all PASS); the older `emu_check_tune.py` (6 checks) still passes.
 
@@ -14632,6 +14646,8 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/score_log_trace.txt`
 
 ## 593. Letting FLKC learn from load 0.90 would not take timing out of the highway knock zone: a learned step is gone after 3.6 s, and knock comes every three minutes — **ANSWERS plan row 407; ADDS to items 243, 473 and 537; 2026-12-31; SINGLE READER; EMULATION**
 
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
 Page: `docs/knock.md`. Trace: `disassembly/analysis/learning_the_highway_knock_trace.txt`. Check: `scripts/trace/emu_learning_the_highway_knock.py` (3 checks, all PASS).
 
 | 3300 rpm, load 1.0 | 20.19e | "Fine Correction Range (Load)" from 0.90 |
@@ -14648,6 +14664,8 @@ Page: `docs/knock.md`. Trace: `disassembly/analysis/learning_the_highway_knock_t
 ---
 
 ## 594. Two open points settled from old logs: the winter change at 8 to 10 g/s is in the airflow signal itself, and the cam effect on roll-on knock stands without the June repairs — **ANSWERS plan row 408; CLOSES open points of items 528 and 589; 2026-12-31; SINGLE READER; LOGS**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
 
 Trace: `disassembly/analysis/open_points_again_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/open_points_in_logs.py`.
 
@@ -14669,6 +14687,8 @@ Open points of items 512 to 593 that only the car can settle:
 ---
 
 ## 595. The next steps with the car on one page, in order, with what each result decides; a log group for the defrost test added — **ANSWERS plan row 409; COLLECTS items 545 and 580 to 594; 2026-12-31; SINGLE READER; NO NEW FINDING ABOUT THE ROM**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
 
 Page: `docs/next-steps-with-the-car.md`. Trace: `disassembly/analysis/next_steps_with_the_car_trace.txt`. Check: `scripts/trace/emu_car_log_list.py` (4 checks, all PASS).
 
@@ -14729,6 +14749,8 @@ Page: `docs/next-steps-with-the-car.md`. Trace: `disassembly/analysis/one_cylind
 
 ## 599. The cam half and the timing half of 20.19f do not touch each other's zone; one flash can be scored for both — **ANSWERS plan row 413; FOLLOWS items 580, 588, 589 and 592; 2026-12-31; SINGLE READER; EMULATION**
 
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
 Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_in_halves_trace.txt`. Check: `scripts/trace/emu_staged_19f_in_halves.py` (4 checks, all PASS).
 
 * **Highway zone, 9 points:** cam part alone 0.00°, timing part alone −0.46 to −0.70°, no cam change.
@@ -14760,6 +14782,8 @@ Page: `docs/knock.md`. Trace: `disassembly/analysis/longer_hold_for_learned_knoc
 ---
 
 ## 601. 20.19f takes off the same in any air temperature, but its cam edit ends at 2400 rpm: at 2600 to 2900 rpm, load 1.1, it still holds 4° more cam than 20.19c — **ANSWERS plan row 415; ADDS to items 557, 580 and 589; 2026-12-31; SINGLE READER; EMULATION**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
 
 Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_warm_day_trace.txt`. Check: `scripts/trace/emu_staged_19f_warm_day.py` (3 checks, all PASS).
 
@@ -14800,6 +14824,8 @@ Warm, steady, true airflow 8.3 to 10 g/s, 1500 to 2500 rpm:
 
 ## 603. Roll-on knock in 4th and 5th: 20.19e is clearly better than the cam-21 revs, also in the same kind of driving; but 3.3 minutes in cold air do not show that it is as good as cam 10 — **ANSWERS plan row 417; ADDS to item 589; 2026-12-31; SINGLE READER; LOGS**
 
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
 Trace: `disassembly/analysis/roll_on_knock_by_load_rise_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/roll_on_knock_by_load_rise.py`.
 
 1600 to 2400 rpm, log load 1.0 to 1.3, incidents in minutes:
@@ -14820,6 +14846,8 @@ Trace: `disassembly/analysis/roll_on_knock_by_load_rise_trace.txt`. Script (not 
 ---
 
 ## 604. The cam edit of 20.19f can be carried on to 3000 rpm with 12 cells in each map; nothing else in the program moves, but it reaches into the highway zone — **ANSWERS plan row 418; FOLLOWS items 557, 580 and 601; 2026-12-31; SINGLE READER; EMULATION; A PROPOSAL, NOT BUILT**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
 
 Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/cam_edit_to_3000_trace.txt`. Check: `scripts/trace/emu_cam_edit_to_3000.py` (4 checks, all PASS).
 
@@ -14876,3 +14904,16 @@ Trace: `disassembly/analysis/hot_weather_score_zone_trace.txt`. Checks: `scripts
 
 * **MORE is said in 4 of 5 cases** after 1.5 minutes at the rate of 20.18, after 8 minutes at half of it. A rate of 0.75 a minute may not be told from before at all.
 * **FEWER takes 36 minutes** without an incident. This zone is there to warn, not to praise.
+
+## 607. The "20.19f" of items 580 to 604 is not the 20.19f on the car: it was the owner's timing and cam list of 2026-12-11, while the real 20.19f changes the MAF curve, load compensation and open loop fuel — **CORRECTS the name in items 580, 581, 582, 586, 587, 589, 590, 593, 594, 595, 599, 601, 603, 604; 2027-01-01; FILE COMPARISON AND LOG**
+
+Pages corrected: `docs/staged-20.19f.md`, `docs/next-steps-with-the-car.md`, `docs/open-issues.md`, `docs/boost-control.md`, the note above the table in `docs/analysis-plan.md`.
+
+* **How it came about:** the overnight run took the edit list from the notes as 20.19f and worked on a branch line without the real file, which has been on `main` since 2026-12-28 (commit aaf246e).
+* **The real 20.19f** (md5 `45d10ecbe5f87e04f62bd8796f1bcc1a`) against the 20.19e of 29 November: 301 bytes. MAF Sensor Scaling, 13 cells; Engine Load Compensation, both maps, 88 cells each, and their rpm axes; Primary Open Loop
+  Fueling, three maps, 10 cells each; checksum. No byte of base timing or the cam maps.
+* **The findings stand for what was tried**, the copy with the timing and cam list on top of 20.19e. They say nothing about the car as it is now. The plan has not been tried on top of the real 20.19f.
+* **Scoring:** the real 20.19f moves the open loop edge and the airflow curve, and item 586 found that edits of that kind change the highway knock zone. So a change in highway knock since 2026-12-31 belongs to fuel and load, not timing.
+* **First log, 2026-12-31** (`scripts/score_log.py`): highway zone 3.3 minutes, no incident; 20.19e had 9 in 27.1 minutes. About one was to be expected, so this is not enough yet. Mixture at 3100 to 3600 rpm, load 0.95 to 1.00: 14.2 against 12.8.
+  Timing there is about the same in air under 50 °F (20.6 and 20.7°). Full review: `logs/REVIEW_LOG.md` on `main`.
+* **Not changed:** file names with `staged_19f`, and the text of the traces and check scripts. They mean the plan.
