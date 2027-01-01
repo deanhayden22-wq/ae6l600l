@@ -14201,3 +14201,23 @@ All logs of 20.19 to 20.19e, load over 1.2; cells of 500 rpm × 0.3 load × load
 * **The program already allows for air:** at the same rpm and load it takes 1.4° off from 70 to 105 °F. In a full pull that is given back by the lower load (item 551).
 * **The 8.7 a minute of item 551** counted every step, also several within a second, on 20.19c and 20.19e only. Counted once a second it is 4.5 for 20.19c and 3.2 for all revs.
 * **What this cannot say:** anything over load 2.4 in warm air (about a minute of it), or over 110 °F.
+
+---
+
+## 564. Full pedal within 20 s of a hot start runs about 1 AFR richer and fills the injectors by 5600 rpm; wait half a minute — **ANSWERS plan row 377; ADDS to items 477 and 553; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/full_pedal_after_start_trace.txt`. Check: `scripts/trace/emu_full_pedal_after_start.py` (4 checks, all PASS).
+
+20.19e, 3rd gear from 2500 rpm, coolant 90 °C at the start:
+
+| Pedal down after | Mixture asked at 4000 / 4800 / 5600 rpm | Widest injector at 4800 / 5600 / 6000 |
+|---|---|---|
+| 3 s, 10 s | 9.5 / 9.9 / 9.9 | 88 / 106 / 109 % |
+| 20 s | 10.0 / 10.4 / 10.6 | 83 / 99 / 102 % |
+| 30 s and more | 10.5 / 11.0 / 11.0 | 79 / 95 / 98 % |
+
+* **Boost and timing are the same** whenever the pull begins.
+* **Only after a hot start,** coolant 79 °C and up (item 477). Started at 60 °C the pull is normal from the third second.
+* **While the pedal is down the extra fades slowly:** begun after 3 s it is still 0.36 at 6000 rpm.
+* **Stock does the same:** 95 % open at 5600 rpm instead of 86.
+* **For test pulls and logs:** wait 40 s after any start. No log has such a pull sooner, so nothing logged so far is affected.
