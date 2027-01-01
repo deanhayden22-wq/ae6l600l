@@ -14221,3 +14221,23 @@ Trace: `disassembly/analysis/full_pedal_after_start_trace.txt`. Check: `scripts/
 * **While the pedal is down the extra fades slowly:** begun after 3 s it is still 0.36 at 6000 rpm.
 * **Stock does the same:** 95 % open at 5600 rpm instead of 86.
 * **For test pulls and logs:** wait 40 s after any start. No log has such a pull sooner, so nothing logged so far is affected.
+
+---
+
+## 565. At the knocks the cam is where its map wants it, or behind, not ahead: 8 of 188 steps with more than 3° too much — **ANSWERS plan row 378 (row 381 was answered before, item 482); ADDS to items 476, 541, 557 and 563; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/cam_at_knock_trace.txt`. Check: `scripts/trace/emu_cam_at_knock.py` (4 checks, all PASS; needs the raw logs); logs: `scripts/trace/cam_at_knock_in_logs.py`.
+
+Logged cam minus the map of the file that was on the car, load 0.8 to 3.2, 1500 to 5500 rpm:
+
+| | Knock steps | Cam over map at the knock, middle | Same cells without knock | More than 3° over: knock / calm |
+|---|---|---|---|---|
+| 20.18a to 20.19e, steady load | 125 | −0.2° | −0.2° | 2 / 2 % |
+| 20.18a to 20.19e, load rising | 63 | −0.6° | −0.7° | 10 / 6 % |
+| 20.18, load rising | 75 | **−5.1°** | −1.5° | 0 / 0 % |
+
+* **So neither cam lag nor overshoot explains the knock of a rising load.** In 20.18 the cam was still on its way up when it knocked.
+* **Timing at the knock** is the same as in calm driving in the newer revs (17 to 20°).
+* **The program is not ahead either:** with load going up in half a second its cam target stays within 2° (ahead) and 3° (behind) of the map.
+* **The map itself is bumpy:** at 3000 rpm it goes 18 → 11 to 15 → 30° from load 0.5 over 1.0 to 2.4. The cam has to go down and up in one pedal push.
+* **What is left for a rising load** (not tested here): cylinder filling ahead of the airflow sensor, fuel on the walls, and false knock noise. Six of the 63 steps had the cam over 3° too far; too few to tell from chance.

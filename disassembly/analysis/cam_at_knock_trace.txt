@@ -1,0 +1,62 @@
+====================================================================================================================
+THE CAM AT THE MOMENT OF A KNOCK
+====================================================================================================================
+Date           : 2026-12-31 (Batch 54 row 378, corrections item 565)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_cam_at_knock.py (all PASS); fn_dump listings.
+Builds on      : items 476, 541, 557, 563
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 378): is the cam further advanced than the map wants at the knock, more often than in calm load rises?
+
+SHORT ANSWER: no. At the knock steps of the newer revs the cam is on its map or a little behind, the same as in calm driving. Cam lag is not what makes a rising load knock.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Cam angle (column avcs) 0.15 s before each knock step, minus the map of that rev at the logged rpm and load. Calm samples from the same rev, 500 rpm and 0.3 load cell, and the
+same state (load rising more than 0.15 in 0.5 s or not), weighted as the knocks. Then the program's own target in a fast load rise.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    revs, load rising | knock steps, calm samples | cam over the map at the knock: middle, upper tenth, share over +3 | calm in the same cells (weighted): middle, upper tenth, share over +3 | timing knock, calm
+       20.18             steady  | 104   8208 | -0.1 +0.5  1 % | -0.0 +0.9  0 % | 14.0 15.0
+       20.18             rising  |  75    953 | -5.1 -0.0  0 % | -1.5 -0.0  0 % | 14.5 16.0
+       20.18a to 20.19e  steady  | 125  64246 | -0.2 +1.3  2 % | -0.2 +1.2  2 % | 17.5 18.0
+       20.18a to 20.19e  rising  |  63   5135 | -0.6 +1.9 10 % | -0.7 +2.6  6 % | 17.0 17.0
+       20.19c            steady  |  28  15510 | -0.3 +2.1  0 % | -0.1 +1.6  2 % | 17.0 17.5
+       20.19c            rising  |  23    757 | -2.2 +1.7  4 % | -0.4 +2.6  2 % | 17.0 16.5
+       20.19e            steady  |  40  18352 | -0.5 +0.7  0 % | -0.2 +0.7  0 % | 19.5 20.5
+       20.19e            rising  |  12    630 | -0.2 +0.0  0 % | -0.9 +0.3  2 % | 20.0 20.0
+
+       20.19c, load .5 to 1.5 in 0.5 s: program's cam target minus map at the load of that moment -1.3 to +1.0; target and timing at 0, 0.25, 0.5, 1.4 s: 18.5/27.8 17.5/21.4 11.5/18.2 20.4/17.3
+       20.19c, load .5 to 2.4 in 0.5 s: program's cam target minus map at the load of that moment -2.9 to +1.7; target and timing at 0, 0.25, 0.5, 1.4 s: 18.5/27.8 10.6/18.8 29.1/14.2 30.0/12.6
+       20.19e, load .5 to 1.5 in 0.5 s: program's cam target minus map at the load of that moment -0.8 to +1.0; target and timing at 0, 0.25, 0.5, 1.4 s: 18.5/27.8 17.5/21.4 14.8/18.2 20.4/17.3
+       20.19e, load .5 to 2.4 in 0.5 s: program's cam target minus map at the load of that moment -2.4 to +1.6; target and timing at 0, 0.25, 0.5, 1.4 s: 18.5/27.8 14.2/18.8 29.1/14.2 30.0/12.6
+    C0 PASS every function ran
+    C1 PASS the target never runs more than 1.7 degrees ahead of the map in a load rise
+    C2 PASS 8 of 188 knock steps of 20.18a to 20.19e with the cam more than 3 degrees over its map
+    C3 PASS rising load: cam -0.6 against the map at the knock (20.18: -5.1)
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. 20.18, LOAD RISING, -5 degrees: its map wanted 20 to 23 degrees from load 1.1 up, and the cam was still coming. Less cam than asked, and it knocked all the same.
+2. CAM OVER THE MAP happens where the map goes down with load (1.0 to 1.3); the cam needs about 0.24 s for it (item 476).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The column avcs has whole degrees, and logged load is late by up to one row.
+- 0.15 s before the step is an assumption; the step itself comes at the next burn of that cylinder.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: [9244], [7E90], the intake cam maps.
