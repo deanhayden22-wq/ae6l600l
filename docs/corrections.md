@@ -14735,3 +14735,23 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_in_halves
 * **Pull-away zone, 12 points:** timing part alone 0.00°, cam part alone up to −3.5° of cam.
 * **Together** = the sum, and mixture and injector time stay as they are.
 * **At 1600 rpm and load 1.0** the cam is the same in both: the edit begins just above.
+
+---
+
+## 600. A longer hold for learned knock works up to some seconds; with 60 s or more every fourth knock wipes the table and puts 3° back at once — **ANSWERS plan row 414; CLOSES the untried point of item 593; FOLLOWS item 243; 2026-12-31; SINGLE READER; EMULATION**
+
+Page: `docs/knock.md`. Trace: `disassembly/analysis/longer_hold_for_learned_knock_trace.txt`. Check: `scripts/trace/emu_longer_hold_for_learned_knock.py` (3 checks, all PASS).
+
+3500 rpm, load 2.2, one knock every 20 s, ten times:
+
+| "Fine Correction Advance Delay" `0x0D29EE` | One step of −1.01 is gone after | Learned after knock 1, 2, 3, 4 | Timing |
+|---|---|---|---|
+| 90 (now), 0.72 s | 2.9 s | 0 each time, 20 s later | 14.5 before each knock |
+| 750, 6 s | 24 s | −0.3, −0.5, −0.8, −1.0 | falls slowly to 11.9 |
+| 7500, 60 s | over 4 minutes | −1.0, −2.0, −3.0, **0** | 13.5, 12.5, 11.4, **14.5** |
+| 37500, 300 s | not within the run | the same | the same |
+
+* **Why:** −4 is past −3.8 inside the IAM window (item 243). The table is cleared and IAM starts again at 1.0. IAM shows nothing.
+* **With 6 s** the same would come at a higher rate of knock; the cell stood at −2.6 after ten.
+* **Boost is not switched off** in any of these runs: IAM stays at 1.0.
+* **Not a proposal.** At today's 0.72 s the pull after a knocking pull starts with full timing again; lower base timing is the lasting answer.

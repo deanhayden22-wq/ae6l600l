@@ -1,0 +1,42 @@
+====================================================================================================================
+A LONGER HOLD FOR LEARNED KNOCK
+====================================================================================================================
+Date           : 2026-12-31 (Batch 58 row 414, corrections item 600)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_longer_hold_for_learned_knock.py (all PASS); fn_dump listings.
+Builds on      : items 126, 141, 243, 473, 593
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 414): what does a hold of seconds or minutes do in boost, and where does it become dangerous?
+
+SHORT ANSWER: a few seconds are harmless and bring a little; a minute or more makes every fourth knock give all timing back.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Four copies of 20.19e that differ in 0x0D29EE only. Steady 3500 rpm, load 2.2. Knock flag set by hand for one half turn.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. FIRST GUESS, WRONG: that repeated single knocks would cost IAM. The wipe sets IAM to 1.0 again, so nothing is seen in the IAM column; only FLKC jumps to 0 and timing up by 3 degrees.
+2. THE FOURTH KNOCK shows -2.03 for a moment and then 0: the wipe is a pass or two behind the step.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Steady engine. In a real pull much of the knock goes to FBKC and is not learned at all (item 473).
+- One spot on the map; outside the IAM window there is no wipe and the cell goes on to -15.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

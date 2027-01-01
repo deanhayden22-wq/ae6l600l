@@ -294,3 +294,8 @@ stock tip-in timing pull `[805C]` (corrections item 224), not the knock control.
 If "Fine Correction Range (Load)" began at 0.85 / 0.90, the highway knock would go into FLKC in place of FBKC: −1.01° for 3.6 s in place of −1.40° for 2.3 s. At the logged rate that is 0.02° less timing on average, as now. FLKC
 comes back by +0.25° every 0.72 s, so nothing builds up at one knock every three minutes. What it would add: a cell left at −1 acts again on the next visit, with the present columns also at load 0.6; and a burst of four or five knocks
 at load 1.15 wipes the whole learned table and takes IAM to 0.75.
+
+## A longer hold for learned knock? (item 600)
+
+"Fine Correction Advance Delay" counts 8 ms passes for each +0.25° back: 90 = 0.72 s. A hold of 6 s (750) keeps part of a step between pulls. **From 60 s (7500) up it turns against the engine:** at one knock every 20 s the cell goes to
+−1, −2, −3, and the fourth knock wipes the whole table (item 243), so 3° of timing come back at once, right after a knock. Never hold so long that a cell can reach −3.8.
