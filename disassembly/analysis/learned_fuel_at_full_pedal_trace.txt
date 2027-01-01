@@ -13,6 +13,8 @@ ANSWER
 ====================================================================================================================
 THE QUESTION (row 351): full pedal takes the value learned over 40 g/s at cruise: is that value right for it?
 
+CORRECTED 2026-12-31 by item 542: "2 to 5 % less" below counts rows with load changing. Calm rows want 0 to 3 % less, and the cell ends near -1.5 %.
+
 SHORT ANSWER: full pedal takes the value learned over 40 g/s. In closed loop that is almost only cruise at 40 to 50 g/s, where the engine wants 2 to 5 % less
 fuel than the airflow curve gives. Over 170 g/s it wants 1 % more. So the value is wrong for full pedal. So far the cell is nearly empty. With the limit
 at 50 g/s, as in stock, it stays empty.
