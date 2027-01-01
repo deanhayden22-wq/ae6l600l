@@ -386,6 +386,10 @@ The scaling is right when short-term fuel trim and AFL/AFC land back where they
 were before the swap, across the whole load range — not just at cruise. Check in
 this order, because each stage isolates a different constant:
 
+**Before any full pedal** (item 555): injectors 5 % smaller than their label run 5 % lean there, 10 % smaller 11 % lean, and no code will say so (P0171 needs
+24 %). Closed loop hides it. So drive a minute each at idle, 10 and 28 g/s first, read AFC + AFL, correct "Injector Flow Scaling" by it, flash again, and only then
+go to full pedal. A label flow given at 43.5 psi and the real rail pressure can differ by that much.
+
 1. **Cold crank and idle** — exercises `0xD106C` dead time and the cranking IPW
    tables. Wrong dead time shows here first. Not in the cranking itself (0.3 ms is 2 % of a
    cold crank pulse), but in the 10 to 45 s before closed loop (item 554):

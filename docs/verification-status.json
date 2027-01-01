@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 02:18",
+ "generated": "2027-01-01 02:41",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 529
+  "disassembly_corpus_files": 530
  },
  "taxonomy": [
   {
@@ -10865,7 +10865,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/cl_target_to_fuel_trace.txt, disassembly/analysis/ffb_gap_quantified_2026-08-19.txt, disassembly/analysis/ffb_gap_resolved_2026-08-19.txt ..."
+     "detail": "7 file(s): disassembly/analysis/cl_target_to_fuel_trace.txt, disassembly/analysis/ffb_gap_quantified_2026-08-19.txt, disassembly/analysis/ffb_gap_resolved_2026-08-19.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",

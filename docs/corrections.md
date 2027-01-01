@@ -14017,3 +14017,24 @@ Lambda, 1000 cc/min worksheet in 20.19e; error = table minus real dead time:
 * **The program cannot help before closed loop,** here 12 s hot and 30 s cold. AFC then has 25 % and uses it up at 0.3 ms on a hot engine; after that only slow learning helps.
 * **Would it start?** Within 0.1 ms yes (inferred from lambda 0.67 to 0.97). At −0.2 to −0.3 ms expect it to catch and then stumble; at +0.3 ms and 0 °C wet plugs are possible. The model knows no misfire.
 * **Cold battery:** the error at 9 to 11 V can differ from the one at 14 V. Only the data sheet covers that.
+
+---
+
+## 555. Injectors that are 5 or 10 % off their label: closed loop hides it in seconds, the first full pedal has all of it, and no code comes before 24 % too small or 34 % too big — **ANSWERS plan row 368; ADDS to items 328, 518 and 529; 2026-12-31; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/wrong_injector_size_trace.txt`. Check: `scripts/trace/emu_wrong_injector_size.py` (4 checks, all PASS; about 8 minutes).
+
+| Real flow against the set one | First full pedal after the flash | AFC + AFL in cruise | Full pedal after a minute at 43 g/s |
+|---|---|---|---|
+| −20 % | **25 % lean** | +22 % | 14 % lean |
+| −10 % | **11 % lean** | +10 % | 1 % lean |
+| −5 % | **5 % lean** | +5 % | right |
+| +5 % | 5 % rich | −5 % | 2 % rich |
+| +10 % | 9 % rich | −10 % | 2 % rich |
+| +20 % | 17 % rich | −18 % | 6 % rich |
+
+* **Full pedal uses only the learned value of the cell over 40 g/s** (items 474, 538, 542). On the real car that cell is seldom reached in closed loop, so count on the second column, not on the last one.
+* **Learning takes 0.18 % a second and stops at 25 %;** AFC has another 25 %. Together they hold lambda at target down to about −35 %.
+* **Codes:** the limit is ±27 % from 10 g/s up and ±38 % at 4 g/s, for about 50 s. That is −24 % or +34 % in flow. A silent lamp says nothing about a 10 % error.
+* **Idle** shows more than cruise when small injectors are also slow to open; the tool of item 529 separates the two.
+* **So after a swap:** closed loop first, correct "Injector Flow Scaling", then full pedal. Added to `docs/injector-rescale.md`.
