@@ -53,6 +53,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 ## What the program says about 20.19g
 
 * **Full pedal (620):** the same pull as 20.19e and f. It tests the boost tables, not the added timing.
+* **Everyday driving (621):** timing within 0.3° of 20.19f below 4000 rpm, up to 1.2° more from there; cam 1 to 3.5° lower at 1600 to 2400 rpm.
 
 ## 5. Not now
 

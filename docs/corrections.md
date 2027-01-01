@@ -14989,3 +14989,21 @@ Trace: `disassembly/analysis/full_pedal_19f_19g_trace.txt`. Check: `scripts/trac
 * **The two 20.19g files are the same at full pedal** in every number looked at. The rebuilt one differs at part pedal and tip-in only.
 * **So a full pedal pull tests the boost tables, not the 20.19g timing.** That needs part pedal (item 622).
 * **The injectors are the limit as before:** 95 % open at 5600 rpm and 98 % at 6000, without the dead time. Stop at 5200 rpm (item 545) still holds.
+
+---
+
+## 621. At the same real air 20.19f changes load by up to 4.5 % and timing by up to 0.5° against 20.19e; 20.19g changes only what it was meant to, with up to 1.2° more timing, not 1.05 — **ANSWERS plan row 427; FOLLOWS items 548 and 607; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/everyday_e_f_g_trace.txt`. Check: `scripts/trace/emu_everyday_e_f_g.py` (3 checks, all PASS).
+
+90 steady points, 1600 to 4800 rpm, load 0.5 to 1.9, warm:
+
+| | 20.19e to f | 20.19f to g |
+|---|---|---|
+| Load | −3.4 to +4.5 % higher in e | 0 to −2.2 % |
+| Timing | within 0.5° | within 0.3° below 4000 rpm; up to **+1.2°** at 4400 rpm, load 1.7 |
+| Intake cam | within 0.5° at most points, 2.2° at 2800 rpm and load 1.5 | −1.0 to −3.5° at 1600 to 2400 rpm, load 1.05 to 1.3 |
+
+* **Why 1.2 and not 1.05:** the lower airflow curve of 20.19g also lowers load by 1.5 %, and less load means a little more timing. The two edits add up in the same cells.
+* **No jump anywhere:** neighbouring points change smoothly in all three files.
+* **For reading logs:** the logged load of 20.19e, f and g is not the same number for the same air. Compare revs with a band of 5 % on load.
