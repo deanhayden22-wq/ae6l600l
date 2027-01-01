@@ -1,0 +1,84 @@
+====================================================================================================================
+THE BOOST PAGE, LINE BY LINE
+====================================================================================================================
+Date           : 2026-12-31 (Batch 55 row 387, corrections item 573)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_boost_page.py (all PASS); fn_dump listings.
+Builds on      : items 126, 142, 154, 412, 418, 478, 511, 517, 530
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 387): which statements of docs/boost-control.md are true, and can the page be half as long?
+
+SHORT ANSWER: half of the old page was idle air. The new one lists the law, the tables and the switches, and the law gives the program's duty through a whole pull.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Values read from stock, 20.19c and 20.19e. Then a full pull in 3rd from 1700 to 6300 rpm with the turbo model of item 478; every 0.13 s the duty is worked out from the two
+duty tables (straight line between cells), the P and I cells and the cap, and compared with [5C98].
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+       0xC0E3C Target Boost Compensation (IAT)_ | axis -4.0 14.0 32.0 50.0 68.0 104.0
+           stock: -13.65 -10.24 -6.83 -3.41 0.0 0.0 | 20.19e: -15.05 -5.04 0.0 0.0 0.0 0.0
+       0xC0EC4 Target Boost Compensation (Atm. Pressure)_
+           stock: 36 cells, -39.84 to 0.0 | 20.19e: 36 cells, -39.84 to 0.0
+       0xC0C0C Target Boost Compensation (1st Gear)
+           stock: 0.0 | 20.19e: 0.0
+       0xC0CB4 Initial/Max Wastegate Duty Compensation (ECT) | axis -40.0 -22.0 -4.0 14.0 32.0 50.0 68.0 86.0 104.0 122.0 140.0 158.0 176.0 194.0 212.0 230.0
+           stock: 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 | 20.19e: -100.0 -100.0 -100.0 -100.0 -100.0 -100.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+       0xC0C94 Initial/Max Wastegate Duty Compensation (IAT) | axis -40.0 -27.0 -13.0 16.0 30.0 50.0 68.0 86.0 104.0 122.0 140.0 158.0 176.0 194.0 212.0 230.0
+           stock: -70.31 -70.31 -70.31 -54.69 -29.69 -10.16 -3.12 3.12 3.12 11.72 11.72 11.72 11.72 11.72 11.72 11.72 | 20.19e: -70.31 -60.16 -50.0 -25.78 -14.84 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+       0xC0E7C Initial/Max Wastegate Duty Compensation (Atm. Pressure)
+           stock: 24 cells, -29.69 to 25.0 | 20.19e: 24 cells, -29.69 to 25.0
+       0xD2560 Boost Limit (Fuel Cut)_
+           stock: 36 cells, 15.89 to 31.91 | 20.19e: 36 cells, 15.89 to 40.01
+       0xC0BD4 TD Activation Thresholds (Target Boost)_ | axis Disable Below Enable Above
+           stock: 4.06 5.03 | 20.19e: 12.0 13.0
+       0xC0BDC TD Integral Negative Activation (Boost Error)
+           stock: 0.0 | 20.19e: 0.1
+       0xC0BE0 TD Integral Positive Activation (Boost Error)
+           stock: 0.1 | 20.19e: 0.1
+       0xC0BE4 TD Integral Negative Activation (Wastegate Duty)
+           stock: 5.0 | 20.19e: 5.0
+       0xC0BF0 TD Integral Cumulative Range (WGDC Correction) | axis Integral Cumulative Minimum Integral Cumulative Maximum
+           stock: -90.0 15.0 | 20.19e: -90.0 5.0
+       0xC0BFC Boost Control Disable (IAM) | axis Disable Re-Enable
+           stock: 0.2 0.65 | 20.19e: 0.5 0.65
+       0xC0BF8 Boost Control Disable (Fine Correction)
+           stock: -1.0 | 20.19e: -2.0
+       0xC0BAD Boost Control Disable Delay (Fine Correction)
+           stock: 2.0 | 20.19e: 2.0
+       stock   duty switched off from never
+       stock   duty from the tables against the program, 3rd gear pull: largest difference 1.44 at 2134 rpm, median 0.20
+       20.19c  duty switched off from 4280 rpm (P0108, items 418, 478)
+       20.19c  duty from the tables against the program, 3rd gear pull: largest difference 1.54 at 6067 rpm, median 0.00
+       20.19e  duty switched off from never
+       20.19e  duty from the tables against the program, 3rd gear pull: largest difference 0.92 at 6067 rpm, median 0.00
+    B0 PASS every function ran
+    B1 PASS duty law: 9 of 10 steps within 0.75 %
+    B2 PASS P and I are 0 at all 10 steps with a target under 12 psi
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE COMPENSATIONS are 0 at 14.6 psi, warm engine and 25 C air in the tune, so they drop out. Stock has -3 to +3 % for air temperature; that is its 0.2 % median.
+2. THE LARGEST DIFFERENCES come while rpm moves quickly through a steep part of the map: table and program read rpm a few ms apart.
+3. STEPS WITH THE DUTY SWITCHED OFF are counted as agreement and named in the output.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- One pull, warm, one gear. Compensations are tested in items 482, 486 and 511.
+- The behaviour notes on the page come from the items named there.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x01383C, 0x0139F0, 0x013B98, 0x013D58, [5C98], [5CC4], [5CA4], [5CAC], [5CB0].

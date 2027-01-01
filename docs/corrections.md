@@ -14365,3 +14365,16 @@ Each ECU column of `logs/logcfg.txt` was sent by the ROM from a known value and 
 * **Coarse columns:** IPW 0.256 ms (10 % of an idle pulse), Timing 0.5°, AFC and AFL 0.8 %, avcs 1°.
 * **MAP ends at 36.98 psi absolute**, 22.3 psi of boost at 14.7 outside. P0108 sits just there (item 535), so this column cannot show whether a pull went over it.
 * **`docs/ssm-ids.md`:** id `0x009` has no offset (`[76D4]` is a factor, 1.0 = no correction), id `0x032` is 0 to 1, not 0 to 100. The routine changes both values before sending. All other float ids were tested one by one and are right.
+
+---
+
+## 573. The boost page rewritten: the duty worked out from the tables it lists matches the program through a whole pull; half of the old page was idle air — **ANSWERS plan row 387; CONFIRMS item 126 with the whole program; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Page: `docs/boost-control.md`. Trace: `disassembly/analysis/boost_page_trace.txt`. Check: `scripts/trace/emu_boost_page.py` (3 checks, all PASS).
+
+* **Duty law proven on a pull:** clamp("Initial Wastegate Duty" + P + I, 0, min(80, "Max Wastegate Duty")) gives the program's duty within 0.8 % at nine of ten steps, in stock, 20.19c and 20.19e, 1700 to 6300 rpm in 3rd.
+* **The 12 psi gate:** P and I were 0 at all 10 steps with a lower target.
+* **20.19c in the same pull** lost its duty at 4280 rpm to P0108, as item 478 said. 20.19e and stock did not.
+* **Left out of the old page although it matters:** "Initial/Max Wastegate Duty Compensation (ECT)" is −100 % up to 50 °F coolant in the tune (0 in stock), so there is no boost control at all until 68 °F.
+* **Wrong on the old page:** the 1st gear compensation "1.0" is 0 %; the two "tasks"; the plan for v9 of the pedal map, long done.
+* `docs/knock.md` no longer calls the reader of the boost disable untraced.

@@ -252,8 +252,7 @@ backs off the wastegate when they go bad. See
 - Boost Control Disable (Fine Correction) (`0xC0BF8`) = **−2.0** on 20.19c
   (stock −1.0).
 
-Both conditions plus the delay `0xC0BAD` must hold, per the definition's
-description; the reading code (near `0x013AB0`) is not traced.
+Both must hold, and IAM must not be being learned at that moment. `0xC0BAD` = 2 is the number of learned cells under −2.0, not a delay (items 126, 456, 492).
 
 So sustained knock cuts boost as a side effect; you don't see this
 directly in the knock pipeline but it's the safety interaction.

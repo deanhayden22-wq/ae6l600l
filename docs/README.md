@@ -49,9 +49,7 @@ before making a decision.
 - [turbo-character.md](turbo-character.md) — 20G spool data, boost
   attainment, response-lag findings. The reason most low-RPM under-
   response complaints are not pedal-map fixable.
-- [boost-control.md](boost-control.md) — Task 51 / Task 52 architecture,
-  Target Boost / Initial WG / Max WG tables, PID terms, knock-driven
-  disable conditions.
+- [boost-control.md](boost-control.md) — how target, duty and limit are made, every table with its value, what switches the duty off
 - [avcs.md](avcs.md) — AVCS findings: stock-comparator caveat, AVCS-MAF
   coupling result, available analysis tools.
 - [knock.md](knock.md) — knock detection pipeline, FLKC sign convention,
