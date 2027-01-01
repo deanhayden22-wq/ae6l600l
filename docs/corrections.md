@@ -13125,7 +13125,7 @@ Trace: `disassembly/analysis/alcohol_fuel_trace.txt`. Check: `scripts/trace/emu_
 * **Closed loop:** all corrected within 10 s in all four airflow cells; 2.3 to 3.4 % learned.
 * **Full pedal:** 3.4 % leaner until the cell over 40 g/s has learned, then 1 %. The cell for 23 to 40 g/s does not help.
 * **After a fill-up with other fuel:** a few minutes over 40 g/s in closed loop (steady, light boost at most) before a pull. Log AFL to see it.
-* **Not run:** cold start (the full 3.5 % is missing until closed loop starts, inferred).
+* **Cold start:** the full 3.5 % is missing until closed loop starts (item 512).
 
 ---
 
@@ -13207,3 +13207,15 @@ Trace: `disassembly/analysis/cold_air_boost_trace.txt`. Check: `scripts/trace/em
 * **Hot air:** stock adds up to 11.7 % duty, the tune nothing. Neither lowers the target.
 * **For log reviews:** 65 to 75 % duty instead of 80 in cold air is this table, not a fault. Compare spool only between pulls at the same air temperature, or above 50 °F.
 * **Not shown:** whether this costs spool on the car. None of the cold logged pulls got to its target. A full pull in air under 45 °F would settle it; the usual channels are enough.
+
+---
+
+## 512. A cold start with 10 % alcohol fuel is 3.5 % leaner only until closed loop starts (13 to 47 s), still rich; the learned cell for 6 to 23 g/s removes it — **ANSWERS plan row 325 and the open point of item 505; 2026-12-31; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/cold_start_alcohol_trace.txt`. Check: `scripts/trace/emu_cold_start_alcohol.py` (5 checks, all PASS).
+
+* **Nothing learned yet:** the whole 3.5 % is missing until closed loop starts; 4 s later it is gone. Closed loop starts at 13 s (20 °C) or 18 s (0 °C) with a quick sensor, at 47 s with the slowest one in the logs.
+* **Still rich:** lambda 0.69 to 0.89 at 0 °C and 0.86 to 0.93 at 20 °C, because the start fuel is far richer than that.
+* **Learned fuel works from the first second of a cold start**, but a cold fast idle draws 9 to 13 g/s, so it is the **second** cell (`0xFFFF3174`, 6 to 23 g/s) that counts, not the warm-idle cell.
+* **After a fill-up with other fuel:** some warm light cruising, then the next cold start is right.
+* **Not in the model:** alcohol evaporates worse in the cold, so the real engine may notice more; cranking.
