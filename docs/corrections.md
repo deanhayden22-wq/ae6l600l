@@ -13727,7 +13727,7 @@ Trace: `disassembly/analysis/small_edits_together_trace.txt`. Check: `scripts/tr
 | Boost cut 21 psi, wait 5 | 517 | 25.3 psi with a stuck wastegate, no P0108 | the same |
 | Target Boost 17 / 14 / 13.5 psi from 5600 rpm | 525 | 17.8 / 15.4 / 9.9 psi at 5600 / 6000 / 6400 | the same |
 | Open loop from load 1.06 | 494 | 12 % open, 11 hops, for 36 % and 31 | the same |
-| Smoother airflow curve | 527 | pulse 13.3 to 12.7 ms at 3600 rpm | the same |
+| Smoother airflow curve | 527 | pulse 11.9 to 11.4 ms at 3600 rpm (corrected by 553) | the same |
 | 2° less timing above load 2.13 | 537 | −0.9° at 3600 rpm in a pull | **+0.6°** |
 
 * **Why the last one:** the smoother curve takes the ECU's load at 3600 rpm from 2.00 to 1.91, so the timing edit has not begun yet. From 3800 rpm on both add up.
@@ -13829,7 +13829,7 @@ Trace: `disassembly/analysis/pull_that_tests_19e_trace.txt`. Check: `scripts/tra
 | 4th gear | 9.0 s, 16 | 11.7 s, 22 | 13.7 s, 28 |
 
 * **142 cells of Target Boost and the two duty tables were changed;** one full-pedal pull reaches 31. The others belong to part pedal, or can be reached only on the way.
-* **Injectors:** 92 % open at 5200 rpm, 102 % at 5600, 106 % at 6000 (model, widest cylinder, dead time not in it). So a pull to 6000 tests the injectors as well, and they fail the test on paper (item 525).
+* **Injectors (corrected by item 553; first given 7 points too high):** 85 % open at 5200 rpm, 95 % at 5600, 98 % at 6000 (model, widest cylinder, dead time not in it). So a pull to 6000 tests the injectors as well, and they fail the test on paper (item 525).
 * **All is well if** boost is 18 to 19 psi from about 4000 rpm with a target of 18.3, and duty settles between 54 and 64 %. Duty at 65 (the max table) with boost under target: the limit is too low for this turbo.
 * **The 6400 row:** start duty 30 and limit 45 let boost fall from 17 to about 11 psi between 6000 and 6400 rpm. The full torque put in there gives little.
 * **The upper knock grid columns** (load 2.2 and 2.8) are used from about 3700 rpm in any of these pulls.
@@ -13940,13 +13940,14 @@ Trace: `disassembly/analysis/hot_air_full_pedal_trace.txt`. Check: `scripts/trac
 
 | Intake air | Timing at 3200 / 3600 / 4000 / 4800 / 5600 rpm | Load at 4800 | Boost | Widest injector at 6000 |
 |---|---|---|---|---|
-| 50 °F | 17.3 / 15.5 / 12.3 / 12.6 / 14.9 | 3.32 | 18.7 psi | 112 % |
-| 80 °F | 16.6 / 14.6 / 11.1 / 11.4 / 13.7 | 3.14 | 18.7 | 106 % |
-| 110 °F | 16.1 / 14.0 / 10.7 / 11.3 / 13.7 | 2.97 | 18.7 | 100 % |
-| 140 °F | 15.4 / 13.4 / 10.8 / 11.7 / 13.9 | 2.82 | 18.7 | 94 % |
+| 50 °F | 17.3 / 15.5 / 12.3 / 12.6 / 14.9 | 3.32 | 18.7 psi | 104 % |
+| 80 °F | 16.6 / 14.6 / 11.1 / 11.4 / 13.7 | 3.13 | 18.7 | 98 % |
+| 110 °F | 16.1 / 14.0 / 10.7 / 11.3 / 13.7 | 2.97 | 18.7 | 93 % |
+| 140 °F | 15.4 / 13.4 / 10.8 / 11.7 / 13.9 | 2.82 | 18.7 | 88 % |
 
 * **What it means (inferred):** hot air at the same boost knocks more easily, and the ECU takes nothing off for it above 4000 rpm. Only FBKC answers. Item 481's 0.39° per 10 °F holds at the same load, not at the same boost.
-* **Good side:** the injectors have 12 points more room at 140 °F.
+* **Good side:** the injectors have 10 points more room at 140 °F.
+* **Corrected by item 553:** injector numbers were 6 to 8 points too high at first.
 * **In the logs** there is no sign of more knock in hot air: over load 1.2, 1.8 steps a minute under 60 °F, 4.7 at 60 to 80, 8.7 at 80 to 95, 3.7 at 95 to 110, none in the one minute over 110. The groups differ in load, and over load 2.0 there is almost nothing above 95 °F.
 * **So the missing log stays missing.** One 3rd gear pull to 5200 rpm at 100 °F or more, with FBKC, FLKC and bytes `0xFFFF81AD`..`81B0`; expect the timing of the table above. Lower than that is knock.
 * **Not in the model:** the turbo may make less boost in hot air, and the charge cooler's own heat.
@@ -13971,3 +13972,27 @@ Knock events (steps down of FBKC or FLKC, 1 s apart), load 0.8 to 1.2, 1500 to 3
 * **First wording corrected before it went out:** "the older revs had 3.4 a minute" was true only on paper; one rev made nearly all of it.
 * **Not split here:** which of the edits from 20.18 to 20.18a ended it.
 * **Open issue 3** can stay on "do not chase".
+
+---
+
+## 553. In 4th gear the test pull uses the 350 columns of the three boost tables, in 3rd the 360 columns: no cell is shared, so each gear tests its own 16 edits; and injector room in items 545 and 551 was stated 7 points too low — **ANSWERS plan row 366; CORRECTS numbers in items 540, 545 and 551; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/fourth_gear_pull_trace.txt`. Check: `scripts/trace/emu_fourth_gear_pull.py` (3 checks, all PASS).
+
+20.19e, full pedal from 2500 to 5200 rpm:
+
+| | 3rd | 4th |
+|---|---|---|
+| Torque request, column used | 365 to 383, **360** | 350, **350** |
+| Changed cells used | 16 | 16 others |
+| Full boost from | 4000 rpm | 3600 rpm |
+| Time over 15 psi | 2.5 s | 5.9 s |
+| Duty once boost is there | 54 to 65 % | 53 to 65 % |
+| Timing at 3200 / 3600 / 4000 / 5200 rpm | 16.6 / 14.7 / 11.2 / 12.6 | 14.2 / 10.7 / 11.2 / 12.6 |
+| Widest injector at 4000 / 5200 rpm | 68 / 85 % | 65 / 84 % |
+| Speed at 5200 rpm | 65 mph | 87 mph |
+
+* **The 350 and 360 columns now hold nearly the same numbers** (target 18 in both; max duty 65 against 71 to 74), so a good 3rd gear pull makes a good 4th gear pull likely. A later edit has to be made in **both** columns, or the gears differ.
+* **Under 4000 rpm 4th has 2 to 4° less timing**, because boost comes earlier. That is the map, not knock.
+* **3rd stays the first pull:** shorter and slower. 4th is the better one for the duty question, with more than twice the time at full boost.
+* **The mistake:** the model pulls in items 540, 545 and 551 began 15 s after the start with a hot engine. The program adds fuel for about 33 s then (`[7A14]`, item 477). Boost, duty and timing did not change; fuel was 7 to 10 % too high. All three were run again after 40 s. Of the other scripts that read fuel, five were run with the term held at 0 and gave the same output.

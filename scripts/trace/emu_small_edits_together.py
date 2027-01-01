@@ -23,7 +23,7 @@ M.ROMS.update(ONE); M.ROMS['as is']=BASE; M.ROMS['all']=together()
 for m in(S.M,C.M,C.W.M,O.M,A.M,B.M,LR.M if hasattr(LR,'M') else M): m.ROMS.update({n:M.ROMS[n] for n in V})
 def pull(k):
     n,fault=k; W=C.W; PSI,ATM,at=C.PSI,C.ATM,C.at; hold,slope,tau=C.TURBOS[0]
-    c=W.Car('20.19e',dict(rpm=3000.,pedal=1.15,map=500.,maf=1.75,speed=60.),gear=3,rom=M.ROMS[n],force={**C.HEALTHY_NET,0x6354:90.,0x6898:ATM*PSI,0x689C:ATM*PSI}); [c.e.put(x,1,0) for x in C.HEALTHY_NET]; c.drive(15000)
+    c=W.Car('20.19e',dict(rpm=3000.,pedal=1.15,map=500.,maf=1.75,speed=60.),gear=3,rom=M.ROMS[n],force={**C.HEALTHY_NET,0x6354:90.,0x6898:ATM*PSI,0x689C:ATM*PSI}); [c.e.put(x,1,0) for x in C.HEALTHY_NET]; c.drive(40000)
     s=dict(p=0.,rpm=3000.); d=[75.]; L=[]; t0=c.t; cut=[0,0]
     def f(_,t):
         if t%4: return

@@ -10,7 +10,7 @@ LOGS='/home/dean/personal/ae6l600l/logs/*20.19[ce]*/**/log0*.csv'
 def pull(k):
     n,air=k; s=dict(p=0.,rpm=2500.); d=[75.]; L=[]
     st=lambda ped:dict(rpm=s['rpm'],pedal=ped,map=(s['p']+ATM)*PSI,maf=B.volts(n,min(430.,.095*(s['p']+ATM)*s['rpm']/60*K(80)/K(air))),speed=20*s['rpm']/1000)
-    c=W.Car(n,{**st(1.15),'map':500.,'maf':1.75},gear=3,force={**B.HEALTHY_NET,0x6354:90.,0x6364:(air-32)/1.8,0x6898:ATM*PSI,0x689C:ATM*PSI}); [c.e.put(x,1,0) for x in B.HEALTHY_NET]; c.drive(15000)
+    c=W.Car(n,{**st(1.15),'map':500.,'maf':1.75},gear=3,force={**B.HEALTHY_NET,0x6354:90.,0x6364:(air-32)/1.8,0x6898:ATM*PSI,0x689C:ATM*PSI}); [c.e.put(x,1,0) for x in B.HEALTHY_NET]; c.drive(40000)
     def f(_,t):
         if t%10: return
         d.append(c.f(0x5C98)); d[:]=d[-8:]; s['rpm']=min(6400.,s['rpm']+5.5); goal=at(B.HOLD,s['rpm'])+.55*(d[0]-60)

@@ -13,7 +13,7 @@ CH={n:{(j,i) for j,r in enumerate(b[1]) for i,v in enumerate(r) if abs(v-a[1][j]
 def pull(k):
     g,first,hold=k; v,acc=GEAR[g]; s=dict(p=0.,rpm=float(first)); d=[75.]
     st=lambda ped:dict(rpm=s['rpm'],pedal=ped,map=(s['p']+ATM)*PSI,maf=B.volts('20.19e',min(430.,.095*(s['p']+ATM)*s['rpm']/60)),speed=v*s['rpm']/1000)
-    c=W.Car('20.19e',{**st(1.15),'map':500.,'maf':1.75},gear=g,force={**B.HEALTHY_NET,0x6354:90.,0x6898:ATM*PSI,0x689C:ATM*PSI}); [c.e.put(x,1,0) for x in B.HEALTHY_NET]; c.drive(15000); t0=c.t; L=[]
+    c=W.Car('20.19e',{**st(1.15),'map':500.,'maf':1.75},gear=g,force={**B.HEALTHY_NET,0x6354:90.,0x6898:ATM*PSI,0x689C:ATM*PSI}); [c.e.put(x,1,0) for x in B.HEALTHY_NET]; c.drive(40000); t0=c.t; L=[]
     def f(_,t):
         if t%10: return
         d.append(c.f(0x5C98)); d[:]=d[-8:]; s['rpm']=min(6650.,s['rpm']+acc/100); goal=at(B.HOLD,s['rpm'])+hold+.55*(d[0]-60)

@@ -118,14 +118,17 @@ FBKC, FLKC, wideband and injector time. In the program with a turbo model, 14.4 
 
 | rpm | Target psi | Boost psi | Duty % | Timing | Injectors open % |
 |---|---|---|---|---|---|
-| 3200 | 18.3 | 5 | 80 | 16.6 | 34 |
-| 3600 | 18.3 | 11 | 75 | 14.7 | 47 |
-| 4000 | 18.3 | 18 to 20 | 55 to 64 | 11.2 | 75 |
-| 4400 | 18.3 | 18 to 19 | 56 to 65 | 11.4 | 80 |
-| 4800 | 18.3 | 18 to 19 | 55 to 64 | 11.5 | 86 |
-| 5200 | 18.3 | 18 to 19 | 54 to 64 | 12.5 | 92 |
+| 3200 | 18.3 | 5 | 80 | 16.6 | 30 |
+| 3600 | 18.3 | 11 | 75 | 14.7 | 42 |
+| 4000 | 18.3 | 18 to 20 | 55 to 64 | 11.2 | 68 |
+| 4400 | 18.3 | 18 to 19 | 56 to 65 | 11.4 | 73 |
+| 4800 | 18.3 | 18 to 19 | 55 to 64 | 11.5 | 79 |
+| 5200 | 18.3 | 18 to 19 | 54 to 64 | 12.6 | 85 |
 
-Boost clearly under target with duty at 65: the max duty table holds it. Over 20 psi for longer than half a second: stop.'''}
+Boost clearly under target with duty at 65: the max duty table holds it. Over 20 psi for longer than half a second: stop.
+
+In 4th gear (item 553) the same numbers hold, except that boost is there from 3600 rpm, so timing is 14.2 at 3200 rpm and 10.7 at 3600. It tests other cells
+(the 350 columns) and stays at full boost for 6 s instead of 2.5.'''}
 
 
 def size(g):

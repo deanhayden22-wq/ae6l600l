@@ -34,16 +34,16 @@ OBSERVED
        4 2500 | 9.0 s: 6 5 5, grid [10, 11, 16, 17, 18, 23, 24, 29, 34] | 11.7 s: 8 7 7, grid [10, 11, 16, 17, 18, 23, 24, 29, 34] | 13.7 s: 10 9 9, grid [10, 11, 16, 17, 18, 23, 24, 29, 33, 34] | []
        4 3000 | 7.3 s: 6 5 5, grid [15, 16, 17, 22, 23, 24, 29, 34] | 10.0 s: 8 7 7, grid [15, 16, 17, 22, 23, 24, 29, 34] | 12.0 s: 10 9 9, grid [15, 16, 17, 22, 23, 24, 29, 33, 34] | []
     3rd from 2500 rpm, what the log should show | rpm: target psi | boost with a weak, middle, strong turbo | duty % strong to weak | timing | mixture asked | injectors open % (widest), middle turbo | torque request
-       2800: 17.9 | 1.7 1.7 1.7 | 80 to 80 | 16.8 | 11.1 | 23 | 380
-       3200: 18.3 | 5.3 5.3 5.3 | 80 to 80 | 16.6 | 10.6 | 34 | 383
-       3600: 18.3 | 10.8 10.8 10.8 | 75 to 75 | 14.7 | 10.2 | 47 | 379
-       4000: 18.3 | 18.0 19.2 19.9 | 55 to 64 | 11.2 | 9.6 | 75 | 376
-       4400: 18.3 | 18.0 18.6 19.2 | 56 to 65 | 11.4 | 9.9 | 80 | 372
-       4800: 18.3 | 18.2 18.7 19.2 | 55 to 64 | 11.5 | 10.1 | 86 | 369
-       5200: 18.3 | 18.2 18.6 19.0 | 54 to 64 | 12.5 | 10.2 | 92 | 365
-       5600: 18.3 | 18.2 18.5 18.9 | 54 to 64 | 13.8 | 10.2 | 102 | 360
-       6000: 17.4 | 17.3 17.6 17.8 | 53 to 63 | 15.3 | 10.2 | 106 | 360
-       6400: 15.4 | 10.8 11.2 11.6 | 38 to 46 | 19.7 | 10.7 | 89 | 350
+       2800: 18.1 | 1.7 1.7 1.7 | 80 to 80 | 16.8 | 12.5 | 20 | 380
+       3200: 18.3 | 5.3 5.3 5.3 | 80 to 80 | 16.6 | 11.8 | 30 | 383
+       3600: 18.3 | 10.8 10.8 10.8 | 75 to 75 | 14.7 | 11.4 | 42 | 379
+       4000: 18.3 | 17.9 19.0 19.9 | 57 to 64 | 11.2 | 10.5 | 68 | 376
+       4400: 18.3 | 17.9 18.5 19.2 | 56 to 65 | 11.4 | 10.9 | 73 | 372
+       4800: 18.3 | 18.2 18.6 19.1 | 55 to 64 | 11.5 | 11.0 | 79 | 369
+       5200: 18.3 | 18.2 18.6 19.0 | 54 to 64 | 12.6 | 11.0 | 85 | 365
+       5600: 18.3 | 18.2 18.5 18.8 | 54 to 64 | 13.8 | 11.0 | 95 | 360
+       6000: 17.3 | 17.3 17.5 17.8 | 53 to 63 | 15.4 | 11.0 | 98 | 360
+       6400: 15.5 | 10.8 11.2 11.6 | 38 to 46 | 19.7 | 11.4 | 83 | 350
     R0 PASS every function ran
     R1 PASS 3rd from 2500 to 6600 rpm uses 31 changed cells; others {(2, 2500): 25, (2, 3000): 25, (3, 2500): 31, (3, 3000): 31, (4, 2500): 28, (4, 3000): 28}
     R2 PASS stopping at 5200 rpm still uses 16 of them
@@ -52,7 +52,8 @@ OBSERVED
 ====================================================================================================================
 READING IT
 ====================================================================================================================
-1. MIXTURE ASKED is the whole fuel command with the extra for rising load. The map says 11.0. Logged commands over load 2.8: 10.2 to 11.5.
+0. OUTPUT REPLACED (item 553): the first run began the pull 15 s after the start, with after-start fuel still in it ([7A14], item 477). Fuel was 7 to 10 % too high.
+1. MIXTURE ASKED is the whole fuel command with the extra for rising load. It settles on the map's 11.0 from 4800 rpm. Logged commands over load 2.8: 10.2 to 11.5.
 2. TORQUE REQUEST is 360 to 383 in 3rd, so the 360 column is used up to 6000 rpm. In 4th Limit A gives 350 (item 436) and the 350 column is used.
 3. AT 6400 rpm the duty limit is 45, and the pedal map closes the plate soon after (item 503).
 
