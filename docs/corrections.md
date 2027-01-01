@@ -15309,3 +15309,13 @@ Trace: `disassembly/analysis/plate_gate_and_timing_trace.txt`. Check: `scripts/t
 * **Size:** 1.8° at 2800 rpm / load 1.0, 5.3° at 4400 rpm / load 2.4, warm or cold. No other timing term moves.
 * **In driving** the flag is 1 only with the throttle closed and 0 again 12 ms after the press.
 * **If it ever stuck at 1:** timing low by the whole knock advance with FBKC and FLKC at 0, and no tip-in fuel. Log byte `0xFFFF6254` to see.
+
+---
+
+## 639. Byte `[5DB8]` is always 0: its only writer stores 0 every pass, so the higher torque request behind it is out of reach — **ANSWERS plan row 445; CONFIRMS item 120; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/map_select_byte_5db8_trace.txt`. Check: `scripts/trace/emu_map_select_byte_5db8.py` (2 checks, all PASS).
+
+* **Writer:** `0x015BFA`, value 0, also for `[5DB9]`. Put to 1 by hand, the byte is 0 again within 20 ms.
+* **If it were 1:** the torque request at 4400 rpm would be 362 to 372 instead of 350 in 20.19e. The throttle is wide open there already, so nothing would be gained. In stock nothing changes at the ten points tried.
+* It is a leftover of the SI-DRIVE switch, like `[5DB5]`.

@@ -1,0 +1,59 @@
+====================================================================================================================
+BYTE [5DB8] AND THE TORQUE REQUEST
+====================================================================================================================
+Date           : 2027-01-01 (Batch 62 row 445, corrections item 639)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : whole program, 10 points in stock and 20.19e, scripts/trace/emu_map_select_byte_5db8.py (2 checks, all PASS)
+Builds on      : items 120, 635
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 445): held at 1, [5DB8] raised the torque request at 4400 rpm (item 635). What sets it, and can it be set on this car?
+
+SHORT ANSWER: nothing sets it. The one function that writes it stores 0. It is a leftover of the SI-DRIVE switch (item 120). If it were 1 the request would rise
+by 12 to 22 at 4400 rpm and the throttle would not move, because it is wide open there.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Search for stores, then 5 s of the whole program at ten points with the byte watched, and the byte held at 1.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    columns: timing, torque request, boost target mm, plate, mixture factor
+    ('stock', 2000, 0.6) normal [42.07, 253.73, 289.91, 42.1, 1.01] | [5DB8] held at 1 [42.07, 253.73, 289.91, 42.1, 1.01] | [5DB5] held at 1 [42.07, 253.73, 289.91, 42.1, 1.01]
+    ('stock', 2800, 1.0) normal [34.16, 333.67, 654.34, 51.5, 1.01] | [5DB8] held at 1 [34.16, 333.67, 654.34, 51.5, 1.01] | [5DB5] held at 1 [34.16, 333.67, 654.34, 51.5, 1.01]
+    ('stock', 4400, 1.2) normal [29.73, 351.19, 705.0, 96.38, 1.13] | [5DB8] held at 1 [29.73, 351.19, 705.0, 96.38, 1.13] | [5DB5] held at 1 [29.73, 351.19, 705.0, 96.38, 1.13]
+    ('stock', 4400, 2.4) normal [15.15, 374.0, 705.0, 96.38, 1.41] | [5DB8] held at 1 [15.15, 374.0, 705.0, 96.38, 1.41] | [5DB5] held at 1 [15.15, 374.0, 705.0, 96.38, 1.41]
+    ('stock', 5600, 2.0) normal [21.84, 178.46, 62.42, 35.73, 1.37] | [5DB8] held at 1 [21.84, 178.46, 62.42, 35.73, 1.37] | [5DB5] held at 1 [21.84, 178.46, 62.42, 35.73, 1.37]
+    ('20.19e', 2000, 0.6) normal [23.89, 241.55, 222.43, 41.14, 1.01] | [5DB8] held at 1 [23.89, 241.55, 222.43, 41.14, 1.01] | [5DB5] held at 1 [23.89, 241.55, 222.43, 41.14, 1.01]
+    ('20.19e', 2800, 1.0) normal [18.45, 336.84, 834.8, 96.38, 1.11] | [5DB8] held at 1 [18.45, 336.84, 834.8, 96.38, 1.11] | [5DB5] held at 1 [18.45, 336.84, 834.8, 96.38, 1.11]
+    ('20.19e', 4400, 1.2) normal [20.74, 350.0, 946.0, 96.38, 1.18] | [5DB8] held at 1 [20.74, 361.55, 946.0, 96.38, 1.18] | [5DB5] held at 1 [20.74, 350.0, 946.0, 96.38, 1.18]
+    ('20.19e', 4400, 2.4) normal [15.33, 350.0, 946.0, 96.38, 1.27] | [5DB8] held at 1 [15.33, 372.2, 946.0, 96.38, 1.27] | [5DB5] held at 1 [15.33, 350.0, 946.0, 96.38, 1.27]
+    ('20.19e', 5600, 2.0) normal [19.87, 181.69, 791.0, 36.63, 1.29] | [5DB8] held at 1 [19.87, 181.69, 791.0, 36.63, 1.29] | [5DB5] held at 1 [19.87, 181.69, 791.0, 36.63, 1.29]
+    S0 PASS both bytes stay 0 for 5 s of every run
+    stock put to 1 by hand: after 20 ms 0 ; after one call of the writer 0x015BFA 0
+    20.19e put to 1 by hand: after 20 ms 0 ; after one call of the writer 0x015BFA 0
+    S1 PASS the writer stores 0
+    ALL PASS 2
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: the only store found is 0x015BFE in 0x015BFA, value 0. It also clears [5DB9].
+- OBSERVED: the byte put to 1 by hand is 0 again within 20 ms.
+- OBSERVED: in stock the byte changes nothing at the ten points. In 20.19e the request is no longer limited to 350 at 4400 rpm.
+- INFERRED: RAM is cleared at every reset (item 117), so the byte is always 0.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A store through a pointer could be missed by the search; the run found none.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
