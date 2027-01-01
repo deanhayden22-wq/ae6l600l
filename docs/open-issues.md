@@ -1,5 +1,47 @@
 # Open issues — AE5L600L tuning
 
+## SCORE, 2026-12-31 (corrections item 576): read this, the rest is history
+
+Numbers from the raw logs with `python3 scripts/trace/open_issues_scores.py`; answers from the items named. 20.19e is on the car.
+
+| | 20.18a | 20.19 | 20.19c | 20.19e |
+|---|---|---|---|---|
+| hours logged | 6.5 | 2.6 | 9.8 | 7.7 |
+| knock steps with the pedal down, per hour | 5.7 | 8.5 | 1.8 | 3.9 |
+| deepest step | −4.2 | −2.8 | −4.2 | −4.2 |
+| highway cruise, 3200 to 3550 rpm, load 0.93 to 1.14 | 2 in 9 min | 3 in 9 | 3 in 4 | 9 in 15 |
+| pull-away, 1600 to 2400 rpm, load 1.0 to 1.3 | 4 in 3 min | 3 in 0.6 | 2 in 4 | 7 in 2 |
+| over 95 °F air, load 0.8 to 1.2 | 1 in 5 min | 0 in 0.4 | 3 in 12 | 0 in 0.2 |
+| over 8 psi of boost | 0 in 2 min | 0 in 1 | 0 in 1 | 3 in 0.4 |
+| open loop above 70 mph | 61 % | 65 % | 52 % | 48 % |
+| highest boost / injector share | 22.5 psi / 101 % | 21.9 / 104 | 22.3 / 106 | 17.8 / 76 |
+| longest full pedal in boost | 0.6 s | – | 1.9 s | **none** |
+
+**Open, in order of use**
+
+1. **No full-pedal pull on 20.19e.** One 3rd gear pull from 2500 to 5200 rpm tests the boost edits (item 545). Everything about the top end waits for it.
+2. **Injectors** end at about 23 psi at 5200 rpm, 19 at 5600, 15.5 at 6000 to 6400 (item 519); 20.19e asks for 1.8 psi more than that at 6000 rpm and 80 °F, 4.4 more at 30 °F (546). Swap: `injector-rescale.md`, then
+   `first-drives-after-injectors.md`.
+3. **Knock at pull-away** (gears 1 to 3, load 1.0 to 1.3): 7 steps in 2.3 minutes against 2 in 4.4 on 20.19c. Steps come while load rises (items 541, 563). The cam edit of 20.19e can be taken
+   back alone (568), and nothing else moves. Too few minutes to prove it is the cam (565).
+4. **Knock at highway cruise:** 9 steps in 15 minutes, on all revs alike, 1.4° each, gone in about 2 s. It is never learned under load 1.2. If timing is taken out there, take it from "Base Timing Primary" (item 537).
+5. **Warm weather on 20.19e** has no log: 2000 to 3000 rpm, load 1.0 to 1.2, over 95 °F (items 552, 557).
+6. **Airflow curve** at 2.83 to 3.52 V: bumps, 5 to 8 % rich in light boost (items 527, 534). Smooth it with the next refit, before any timing work (548).
+
+**Closed since the list below was written**
+
+| Issue | Outcome | Item |
+|---|---|---|
+| The −4.20 of 8-14 and "the ECU then learned" | three knocks in 0.1 s of one cylinder; nothing learned | 522 |
+| Hot low-rpm knock since the A(IAT) change | no more than in cool air; the cam maps before 20.18a were the cause of the old one | 552, 557 |
+| Full pedal in hot air | same timing as in cool air from 4000 rpm up, by design of the maps | 551 |
+| Light load lean, mid load rich | 3 % curve error plus the season; leave it | 528 |
+| Rich by 0.45 AFR in open loop | not from the program | 521 |
+| Deceleration fuel cut on every shift | the delay would need 115 to 150 counts | 520 |
+| 35 mph stutter | both edits together: 4 pulses instead of 119, in the program | 531 |
+| Cruise map against Non-Cruise | no difference in 20.19e | 574 |
+| Initial Wastegate Duty 59.96 at 6400 rpm, torque 0 | 30 in the 20.19e file of 29 November; that cell is never used at full pedal | 575 |
+
 Last updated **2026-11-28** (two more 20.19e drives, `logs/11-28 20.19e/` day1/day2: **2 of 3 knock incidents fell in the 19e AVCS +3 zone** (1600-3800 x load 1.0-1.3; 2.1 vs 0.44 steps per zone-minute on 19c, n=2 incidents, watch item); held WOT, >70 mph highway and pedal pull-aways still not driven; gear-threshold recentre proposed 7700/5480/4250/2967, not staged). Before that **2026-11-24** (first 20.19e log; block added below). Before that **2026-11-21** (two more 19c logs). Previously **2026-08-19** (20.19c re-score; see the CURRENT STATE block below).
 The paragraph that follows is the 2026-06-05 header, kept for the trail: — 20.17a driven 6-5 (`logs/6-5 20.17a/log0001.csv`, 32 min, thin cusp data): **the cusp lean/knock is NOT a tip-in fuel deficit** (G1 barely moved despite +2 ms more IPW; deep FBKC is overrun noise) → move to the load/timing/AVCS substrate. See "20.17a watch". Still **part-throttle only — 3rd log running with no real boost** (peak 13.77 psi), so the 20.17 top-end / 17-psi FLKC fix is STILL untested (WOT test pending). 20.15 tip-in fix was a real ~18% gain; tip-in is now ~3× lifted at the cusp via 20.17a BE-comp but the residual lean is wall-wetting, not fuel.
 **On car for 6-5:** 20.17a *as-driven* = BE-comp lift + an accidental `0xCC4EC` decel-tier change (reverted post-drive). **On-disk `rom/AE5L600L 20g rev 20.17a.bin` is now BE-comp-only**, staged for the weekend long drive. (Underlying 20.17 base: target → ~17 to arm Turbo Dynamics + WGDC down + TD-negative up + per-gear 5th timing comp + OL richen; TD-arm confirmed 6-3, high-load knock fix still UNTESTED.)

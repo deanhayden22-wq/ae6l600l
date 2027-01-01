@@ -14401,3 +14401,15 @@ Page: `docs/tune-state.md` (new first section; the history below it is unchanged
 * **The bytes called "undecoded" all have a table:** `0xD7E4C` to `0xD7E74` is "Idle Airflow Min Target Decel Adder", `0xD328D` to `0xD5BED` is "Timing Compensation A (IAT)" and "Knock Correction Advance Max Non-Cruise". Only `0xD29C4` has none (items 103, 111).
 * **Two files were called 20.19e** (22 and 29 November). They give the same timing except above load 3.53 at 3000 to 4400 rpm, by 0.79° at most. The highest load in 577,188 logged rows is 3.41, so it does not matter for any log so far and no log can tell which is on the car.
 * **The "lockout" of the cam on the first drive after a flash** fits a wiped learned base angle (items 127, 244): inferred, not tested.
+
+---
+
+## 576. The open issues scored from the raw logs: six are left, nine are closed; the first is that 20.19e has no full-pedal pull — **ANSWERS plan row 390; COLLECTS items 517 to 575; 2026-12-31; SINGLE READER; LOGS**
+
+Page: `docs/open-issues.md` (new first section). Trace: `disassembly/analysis/open_issues_scored_trace.txt`. Tool: `scripts/trace/open_issues_scores.py` (needs the raw logs; copies of a drive are counted once).
+
+* **Knock steps with the pedal down per hour:** 5.7 in 20.18a, 8.5 in 20.19, 1.8 in 20.19c, 3.9 in 20.19e. The drives differ too much to compare revs by this number.
+* **Pull-away at load 1.0 to 1.3:** 7 steps in 2.3 minutes in 20.19e against 2 in 4.4 in 20.19c, but 4 in 2.7 in 20.18a and 3 in 0.6 in 20.19. It is not new in 20.19e.
+* **Highway cruise at 3200 to 3550 rpm:** 2, 3, 3 and 9 steps in 9, 9, 4 and 15 minutes: the same in every rev.
+* **Open loop above 70 mph:** 52 % in 20.19c, 48 % in 20.19e.
+* **Longest full pedal in boost on 20.19e:** none, in 7.7 hours.
