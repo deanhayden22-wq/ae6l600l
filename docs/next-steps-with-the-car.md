@@ -55,6 +55,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **Full pedal (620):** the same pull as 20.19e and f. It tests the boost tables, not the added timing.
 * **Everyday driving (621):** timing within 0.3° of 20.19f below 4000 rpm, up to 1.2° more from there; cam 1 to 3.5° lower at 1600 to 2400 rpm.
 * **The added timing (622)** acts at part pedal, 3900 to 5300 rpm and load 1.4 to 2.1: 93 seconds in 16 logged hours. It needs a drive of its own: 3rd gear, part pedal, load 1.5 to 1.9 (about 1 to 6 psi), FBKC and FLKC in view.
+* **Mixture (623):** learned fuel starts at 0 after the flash. At 3.1 to 3.5 V the wideband should read 0.1 to 0.4 AFR richer than FFB. Leaner than FFB there: the airflow curve went too far.
 
 ## 5. Not now
 

@@ -15027,3 +15027,24 @@ Trace: `disassembly/analysis/added_timing_zone_trace.txt`. Script (not a check, 
 * **To test it on purpose:** 3rd gear, warm, from 3900 to 5200 rpm at the part pedal that holds load 1.5 to 1.9 (about 1 to 6 psi of boost), on a road where that is allowed. Watch FBKC and FLKC.
   Timing should read about 1° more than in a 20.19f log at 4400 to 4800 rpm and load 1.67.
 * **No knock in 93 s with the old timing** is good to know, but short.
+
+---
+
+## 623. No learned fuel is carried from 20.19f to 20.19g, and its lower airflow curve should bring open loop closer to the command without going lean: 0.8 to 3.9 % rich from 2.8 to 3.5 V — **ANSWERS plan row 429; FOLLOWS items 379, 480 and 607; 2027-01-01; SINGLE READER; LOGS AND CURVES, A FORECAST**
+
+Trace: `disassembly/analysis/mixture_before_19g_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/mixture_before_19g_in_logs.py`.
+
+Open loop, steady, trims taken out; minus = richer than the command:
+
+| Sensor volts | Curve, g against f | From the 20.19f log: now > with 20.19g | Passes | From 20.19e logs, with 20.19g | Passes |
+|---|---|---|---|---|---|
+| 2.8 | −1.8 % | −5.2 > −3.7 % | 20 | −1.4 % | 324 |
+| 2.9 | −0.3 | −2.8 > −2.2 | 3 | −1.2 | 144 |
+| 3.1 | −0.9 | −1.9 > −0.8 | 4 | −1.0 | 24 |
+| 3.2 | −1.9 | −3.6 > −1.8 | 2 | −1.3 | 11 |
+| 3.3 | −1.3 | −3.5 > −2.4 | 4 | −2.1 | 12 |
+| 3.5 | −2.6 | too few | | −3.9 | 5 |
+
+* **Learned fuel:** the flash loader wipes it (item 379), and the cell for 40 g/s and up can stay at 0 for days (item 480). So the first pulls with 20.19g run on the curve alone, and these numbers are what to expect.
+* **Not lean anywhere** in either set. The lowest is 0.8 % rich, about 0.1 AFR.
+* **Thin above 3.0 V:** two to four passes of 20.19f. The first 20.19g log with light boost settles it: wideband less FFB at 3.1 to 3.5 V should be 0.1 to 0.4 AFR on the rich side. Lean there means the curve went too far.
