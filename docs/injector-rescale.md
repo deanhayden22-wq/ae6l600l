@@ -387,7 +387,16 @@ were before the swap, across the whole load range — not just at cruise. Check 
 this order, because each stage isolates a different constant:
 
 1. **Cold crank and idle** — exercises `0xD106C` dead time and the cranking IPW
-   tables. Wrong dead time shows here first.
+   tables. Wrong dead time shows here first. Not in the cranking itself (0.3 ms is 2 % of a
+   cold crank pulse), but in the 10 to 45 s before closed loop (item 554):
+
+   | 1000 cc, lambda before closed loop | table 0.3 ms too short | 0.1 too short | right | 0.1 too long | 0.3 too long |
+   |---|---|---|---|---|---|
+   | start at 20 °C, 5 s | **1.23** | 0.97 | 0.88 | 0.80 | 0.68 |
+   | start at 0 °C, 5 s | 0.94 | 0.78 | 0.72 | 0.67 | 0.58 |
+   | hot restart, 10 s | 1.19 | 0.90 | 0.80 | 0.72 | 0.61 |
+
+   It catches and then stumbles or dies lean: table too short. Black smoke, wet plugs: too long. Within 0.1 ms it should start and idle.
 2. **Warm idle and light cruise** — dead time again, plus the low end of the
    per-injector comp axis.
 3. **Steady cruise, closed loop** — this is where `0xCBE0C` itself is judged.

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 02:12",
+ "generated": "2027-01-01 02:18",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 528
+  "disassembly_corpus_files": 529
  },
  "taxonomy": [
   {
@@ -12988,7 +12988,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/cl_target_to_fuel_trace.txt, disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/fueling_pipeline_analysis.txt ..."
+     "detail": "11 file(s): disassembly/analysis/cl_target_to_fuel_trace.txt, disassembly/analysis/cold_start_dead_time_trace.txt, disassembly/analysis/fns_03D856_02EB02_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",

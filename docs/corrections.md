@@ -13996,3 +13996,24 @@ Trace: `disassembly/analysis/fourth_gear_pull_trace.txt`. Check: `scripts/trace/
 * **Under 4000 rpm 4th has 2 to 4° less timing**, because boost comes earlier. That is the map, not knock.
 * **3rd stays the first pull:** shorter and slower. 4th is the better one for the duty question, with more than twice the time at full boost.
 * **The mistake:** the model pulls in items 540, 545 and 551 began 15 s after the start with a hot engine. The program adds fuel for about 33 s then (`[7A14]`, item 477). Boost, duty and timing did not change; fuel was 7 to 10 % too high. All three were run again after 40 s. Of the other scripts that read fuel, five were run with the term held at 0 and gave the same output.
+
+---
+
+## 554. New injectors with a dead time 0.1 ms off start and idle normally; 0.3 ms too short runs lean (lambda 1.23) for the first half minute of a 20 °C start, and cranking itself hardly notices — **ANSWERS plan row 367; ADDS to items 512, 518 and 529; 2026-12-31; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/cold_start_dead_time_trace.txt`. Check: `scripts/trace/emu_cold_start_dead_time.py` (5 checks, all PASS).
+
+Lambda, 1000 cc/min worksheet in 20.19e; error = table minus real dead time:
+
+| | −0.3 ms | −0.2 | −0.1 | 0 | +0.1 | +0.2 | +0.3 |
+|---|---|---|---|---|---|---|---|
+| Start at 0 °C, 5 s | 0.94 | 0.85 | 0.78 | 0.72 | 0.67 | 0.62 | 0.58 |
+| Start at 20 °C, 5 s | **1.23** | 1.08 | 0.97 | 0.88 | 0.80 | 0.73 | 0.68 |
+| Hot restart, 10 s | **1.19** | 1.02 | 0.90 | 0.80 | 0.72 | 0.66 | 0.61 |
+| Hot, after 60 s | **1.18** | 1.02 | 0.97 | 0.97 | 0.97 | 0.97 | 0.87 |
+
+* **680 cc is about two thirds as sensitive:** −0.3 ms gives 1.09 at 20 °C.
+* **Cranking:** the cold pulses are 13 to 38 ms, so 0.3 ms is 1 to 2 %. On a hot engine the pulse is 2.8 ms and it is 11 %.
+* **The program cannot help before closed loop,** here 12 s hot and 30 s cold. AFC then has 25 % and uses it up at 0.3 ms on a hot engine; after that only slow learning helps.
+* **Would it start?** Within 0.1 ms yes (inferred from lambda 0.67 to 0.97). At −0.2 to −0.3 ms expect it to catch and then stumble; at +0.3 ms and 0 °C wet plugs are possible. The model knows no misfire.
+* **Cold battery:** the error at 9 to 11 V can differ from the one at 14 V. Only the data sheet covers that.
