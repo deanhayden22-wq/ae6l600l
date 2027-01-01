@@ -1,0 +1,81 @@
+====================================================================================================================
+THE CODES THE MADE-UP CAR CARRIES
+====================================================================================================================
+Date           : 2026-12-31 (Batch 53 row 371, corrections item 558)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_codes_of_the_model_car.py (all PASS); fn_dump listings.
+Builds on      : items 339, 478, 527, 555
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 371): which of them change fuel, timing, boost or cams in the whole-program runs, and does any earlier item rest on that?
+
+SHORT ANSWER: two of them. U0122 limits the pedal above about 5000 rpm and P0032 stops closed loop and learning. Timing, knock, cams, boost control and the mixture
+command are the same with and without codes.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+One drive of 20.19e through six states: as is; with [971C] and [9704] held at 0; with the function that stores codes (0x09ED90) returning at once; and with copies
+of the file whose code enable table 0x09A770 allows one code only. 17 readings in each state. Then seven scripts of items 518 to 548 run again without codes.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    switched off in the file, so without effect: P0038 P0138
+    as is   codes P0340 P0345 U0122 P0032 P0038 P0462 P2089 P2093 P0138 | over the six states: [971C] 1 1 1 1 1 1, [9704] 0 0 0 0 0 0
+    net     codes P0340 P0345 U0122 P0032 P0038 P0462 P2089 P2093 P0138 | over the six states: [971C] 0 0 0 0 0 0, [9704] 0 0 0 0 0 0
+    silent  codes P0340 P0345 U0122 U0140 P0032 P0038 P0462 P2089 P2093 P0138 | over the six states: [971C] 0 0 0 0 0 0, [9704] 0 0 0 0 0 0
+    as is against silent: 16 of 102 readings differ
+       idle      | pulse us 1454, silent 1822; AFC 1, silent 1.25; closed loop 0, silent 1; learning stopped 1, silent 0
+       cruise    | pulse us 3202, silent 3934; AFC 1, silent 1.25; closed loop 0, silent 1; learning stopped 1, silent 0
+       load 1.3  | learning stopped 1, silent 0
+       full 4400 | learning stopped 1, silent 0
+       full 5600 | plate target % 36.63, silent 96.38; torque request 181.7, silent 360; boost target 791, silent 946; duty % 29.66, silent 66.01; learning stopped 1, silent 0
+       lift      | learning stopped 1, silent 0
+    net against silent: 12 of 102 readings differ
+       idle      | pulse us 1454, silent 1822; AFC 1, silent 1.25; closed loop 0, silent 1; learning stopped 1, silent 0
+       cruise    | pulse us 3202, silent 3934; AFC 1, silent 1.25; closed loop 0, silent 1; learning stopped 1, silent 0
+       load 1.3  | learning stopped 1, silent 0
+       full 4400 | learning stopped 1, silent 0
+       full 5600 | learning stopped 1, silent 0
+       lift      | learning stopped 1, silent 0
+    one code allowed: what differs from silent
+       none  | nothing | at -
+       P0340 | nothing | at -
+       P0345 | nothing | at -
+       U0122 | boost target, duty %, plate target %, torque request | at full 5600
+       P0032 | AFC, closed loop, learning stopped, pulse us | at idle, cruise, load 1.3, full 4400, full 5600, lift
+       P0462 | nothing | at -
+       P2089 | nothing | at -
+       P2093 | nothing | at -
+    M0 PASS every function ran
+    M1 PASS two ways of having no codes give the same readings
+    M2 PASS timing, knock advance, IAM, cams, mixture command and load do not change with the codes
+    M3 PASS with [971C] and [9704] at 0 boost, duty, throttle and torque are those of a car without codes
+    M4 PASS what is left is closed loop and fuel learning, which the fuel models switch on by hand ([6552] = 1, [9709] = 0)
+    ALL PASS 5
+
+Scripts run again with no code stored: emu_boost_target_for_injectors, emu_lowest_boost, emu_knock_whole_program, emu_injector_swap_whole_program and
+emu_after_the_airflow_curve gave the same output. emu_limits_after_swap differs, as it must: it is about P0108 and P0244. emu_airflow_curve: boost target only.
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. AFC 1.25 IN "silent" is the front sensor of a car without exhaust gas. The fuel scripts feed it, so that number is not used anywhere.
+2. THE CODE LIST IS LONGER when silent (U0140): a code is then reported again and again.
+3. THIS IS A TEST OF THE MODEL, not of the car. It shows that the missing signals do not bend the results, not that the added engine models are right.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Warm engine, 3rd gear, one file. Idle control was not read.
+- The seven scripts were chosen because they go over 5000 rpm or carry a fuel result; not every script was run again.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x09ED90, 0x09A770, [971C], [9704], [9709], [7448].

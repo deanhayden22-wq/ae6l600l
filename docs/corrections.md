@@ -14080,3 +14080,23 @@ Trace: `disassembly/analysis/hot_knock_cam_trace.txt`. Check: `scripts/trace/emu
 * **Cam target at 2400 rpm, load 1.0 / 1.2:** 20.18 20.0 / 21.5, 20.18a to 20.19c 12.5 / 10.8, **20.19e 15.0 / 14.0**, stock 18.3 / 15.0. Stock holds more cam with far more timing there, so cam alone is not the fault; on this engine and fuel the pair of 20.18 was.
 * **For 20.19e:** it has the cam half-way back **and** 2° more timing than 20.18a. Cool air shows nothing unusual (12 events in 25 minutes against 6 in 23; could be chance). **The first warm days are the test:** 2000 to 3000 rpm, load 1.0 to 1.2, intake air over 95 °F. Log FBKC, FLKC and bytes `0xFFFF81AD`..`81B0`.
 * **If it comes back:** the cam maps are the lever that is proven to work.
+
+---
+
+## 558. The whole-program model rests on sound ground: of the codes it always carries only two do anything, U0122 (pedal limited above about 5000 rpm) and P0032 (no closed loop, no learning), and both were already handled by hand — **ANSWERS plan row 371; CORRECTS one column of item 527; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/codes_of_the_model_car_trace.txt`. Check: `scripts/trace/emu_codes_of_the_model_car.py` (5 checks, all PASS).
+
+The same drive of 20.19e with and without stored codes, 102 readings in six states:
+
+| Code (why the model has it) | What it changes |
+|---|---|
+| U0122 (no network) | above about 5000 rpm: torque request 360 → 182, plate 96 → 37 %, boost target and duty down |
+| P0032 (no front O2 heater) | no closed loop, no fuel learning |
+| P0340, P0345, P0462, P2089, P2093 | nothing that was read |
+| P0038, P0138 | switched off in the file |
+
+* **Never changed by any code:** timing, knock advance, IAM, cam target, mixture command, load.
+* **The boost scripts** hold `[971C]` and `[9704]` at 0 and give the boost, duty and throttle of a car without codes. The fuel scripts switch the sensor on by hand.
+* **Seven scripts of this batch series run again** without codes: same output, except codes that they look for on purpose, and the boost target in the three top rows of item 527. There old and new airflow curve still give the same target.
+* **For the car:** a real P0032 (front O2 heater circuit) or U0122 has the same effects. With P0032 stored AFC and AFL stand still, so such a log says nothing about the airflow curve.

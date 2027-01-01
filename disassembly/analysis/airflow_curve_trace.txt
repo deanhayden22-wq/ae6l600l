@@ -109,9 +109,9 @@ OBSERVED
       3.408 |  138.5  136.4 |  138.5  136.4 |  11239  11032 |  -2.0  -1.5 |  17.9  18.1 |  946.0  946.0
       3.520 |  163.5  154.4 |  163.4  154.4 |  11908  11178 |  -6.7  -5.5 |  18.3  19.1 |  946.0  946.0
       3.614 |  172.4  167.8 |  172.4  167.8 |  11673  11313 |  -3.4  -2.7 |  19.5  19.8 |  946.0  946.0
-      3.710 |  177.9  179.1 |  177.9  179.2 |  11323  11410 |  +0.8  +0.7 |  20.4  20.4 |  258.7  258.7
-      3.840 |  207.6  210.7 |  207.6  210.7 |  12676  12858 |  +1.6  +1.5 |  20.5  20.4 |  245.7  245.7
-      3.968 |  232.3  238.2 |  232.3  238.2 |  14141  14533 |  +3.0  +2.5 |  19.6  19.4 |  245.7  245.7
+      3.710 |  177.9  179.1 |  177.9  179.2 |  11323  11410 |  +0.8  +0.7 |  20.4  20.4 |  938.7  938.7
+      3.840 |  207.6  210.7 |  207.6  210.7 |  12676  12858 |  +1.6  +1.5 |  20.5  20.4 |  894.0  894.0
+      3.968 |  232.3  238.2 |  232.3  238.2 |  14141  14533 |  +3.0  +2.5 |  19.6  19.4 |  894.0  894.0
     C0 PASS every function ran
     C1 PASS the program uses the curve as the editor shows it, plus 2.8 % at 2600 rpm ("Engine Load Compensation (MP)", item 521)
     C2 PASS a change of the curve changes the fuel by about the same share, 1.1 points more at most (command taken out)
@@ -121,6 +121,7 @@ OBSERVED
 ====================================================================================================================
 READING IT
 ====================================================================================================================
+0. CORRECTED (item 558): the boost target of the three top rows was first read with the pedal limited by the missing network (246 to 259 mmHg). Same result.
 1. SAME POINTS EVERY DAY. At 2.83 V five log folders from August to December each show +5 to +7 %. An injector or wideband fault would not pick
    single voltages and skip the ones between, so it is the curve (inferred, but strongly).
 2. BUMPS AND ERRORS GO TOGETHER (correlation 0.73 over 16 points). The fitted values halve the bumps, to the size of the stock curve's. Nothing in

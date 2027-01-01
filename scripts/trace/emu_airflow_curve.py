@@ -13,7 +13,7 @@ def copy():
     rom_checksum.fix(r); return bytes(r)
 M.ROMS['fitted']=copy()
 def one(k):
-    n,v=k; g=NEW[v]; rpm=min(6000.,max(2600.,g*60/1.9)); c=W.Car(n,{'rpm':rpm,'speed':rpm/35.,'pedal':3.6,'map':min(1700.,150+g*60/rpm*600),'maf':v}); c.drive(4000); return k,c.f(0x7D94),c.f(0x63F8)*rpm/60,c.f(0x7310),dict(c.e.bad),c.f(0x7E90),c.f(0x5CA4)
+    n,v=k; g=NEW[v]; rpm=min(6000.,max(2600.,g*60/1.9)); c=W.Car(n,{'rpm':rpm,'speed':rpm/35.,'pedal':3.6,'map':min(1700.,150+g*60/rpm*600),'maf':v},force={0x971C:0,0x9704:0}); [c.e.put(x,1,0) for x in(0x971C,0x9704)]; c.drive(4000); return k,c.f(0x7D94),c.f(0x63F8)*rpm/60,c.f(0x7310),dict(c.e.bad),c.f(0x7E90),c.f(0x5CA4)
 if __name__=='__main__':
     X,Y=A.curve(); old={v:Y[min(range(len(X)),key=lambda i:abs(X[i]-v))] for v in NEW}
     with Pool(8) as p: R={k:x for k,*x in p.map(one,[(n,v) for n in('20.19e','fitted') for v in NEW],1)}
