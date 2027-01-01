@@ -59,6 +59,9 @@ KNOWN_TABLES: list[tuple[int, int, str]] = [
     #      A @0xD29C2, B @0xD29C4, each 1 cell uint16). Window B = 0 on WRX
     #      cals, 438 on STI; armed in 20.18. See transient_knock_window_trace.
     (0xD29C2, 0xD29C2 + 0x4,   "Post-Transient Knock Window A/B Length"),
+    (0xD2C98, 0xD2C98 + 0x10,  "Tip-in Timing Pull multipliers (no definition)"),
+    (0xF9004, 0xF9004 + 0x200, "Target Throttle Plate Position Cruise"),
+    (0xF9284, 0xF9284 + 0x200, "Target Throttle Plate Position Non-Cruise"),
     # ---- Base Timing × 4 variants (Primary / Reference × Cruise / NC)
     (0xD4714, 0xD4714 + 0x200, "Base Timing Primary Cruise"),
     (0xD48D4, 0xD48D4 + 0x200, "Base Timing Primary Non-Cruise"),

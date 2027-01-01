@@ -75,11 +75,25 @@
           "addr_max": 871814
         },
         {
+          "name": "Target Throttle Plate Position Non-Cruise",
+          "n_runs": 21,
+          "n_bytes": 404,
+          "addr_min": 1020552,
+          "addr_max": 1021060
+        },
+        {
           "name": "Knock Adv Max Cruise",
           "n_runs": 11,
           "n_bytes": 403,
           "addr_min": 874756,
           "addr_max": 875295
+        },
+        {
+          "name": "Target Throttle Plate Position Cruise",
+          "n_runs": 10,
+          "n_bytes": 349,
+          "addr_min": 1019913,
+          "addr_max": 1020420
         },
         {
           "name": "Max Wastegate Duty",
@@ -139,8 +153,8 @@
         },
         {
           "name": "(unknown region)",
-          "n_runs": 221,
-          "n_bytes": 5138,
+          "n_runs": 190,
+          "n_bytes": 4385,
           "addr_min": 81925,
           "addr_max": 1047544
         }
@@ -162,6 +176,13 @@
           "addr_max": 870918
         },
         {
+          "name": "Target Throttle Plate Position Cruise",
+          "n_runs": 7,
+          "n_bytes": 467,
+          "addr_min": 1019911,
+          "addr_max": 1020420
+        },
+        {
           "name": "AVCS Intake Cruise",
           "n_runs": 15,
           "n_bytes": 444,
@@ -174,6 +195,13 @@
           "n_bytes": 444,
           "addr_min": 896064,
           "addr_max": 896628
+        },
+        {
+          "name": "Target Throttle Plate Position Non-Cruise",
+          "n_runs": 13,
+          "n_bytes": 434,
+          "addr_min": 1020551,
+          "addr_max": 1021058
         },
         {
           "name": "Max Wastegate Duty",
@@ -268,8 +296,8 @@
         },
         {
           "name": "(unknown region)",
-          "n_runs": 205,
-          "n_bytes": 7496,
+          "n_runs": 185,
+          "n_bytes": 6595,
           "addr_min": 81925,
           "addr_max": 1047544
         }
@@ -1300,9 +1328,23 @@
       "after_rev": "20.19g",
       "before_bin": "AE5L600L 20g rev 20.19f.bin",
       "after_bin": "AE5L600L 20g rev 20.19g.bin",
-      "n_diff_bytes": 98,
-      "n_runs": 26,
+      "n_diff_bytes": 152,
+      "n_runs": 35,
       "tables": [
+        {
+          "name": "Target Throttle Plate Position Cruise",
+          "n_runs": 3,
+          "n_bytes": 24,
+          "addr_min": 1020058,
+          "addr_max": 1020130
+        },
+        {
+          "name": "Target Throttle Plate Position Non-Cruise",
+          "n_runs": 3,
+          "n_bytes": 24,
+          "addr_min": 1020698,
+          "addr_max": 1020770
+        },
         {
           "name": "AVCS Intake Cruise",
           "n_runs": 3,
@@ -1358,6 +1400,20 @@
           "n_bytes": 4,
           "addr_min": 1047432,
           "addr_max": 1047436
+        },
+        {
+          "name": "Tip-in Timing Pull multipliers (no definition)",
+          "n_runs": 2,
+          "n_bytes": 2,
+          "addr_min": 863389,
+          "addr_max": 863398
+        },
+        {
+          "name": "(unknown region)",
+          "n_runs": 1,
+          "n_bytes": 4,
+          "addr_min": 1047516,
+          "addr_max": 1047520
         }
       ]
     }
@@ -1412,6 +1468,21 @@
       "name": "Post-Transient Knock Window A/B Length",
       "addr_start": 862658,
       "addr_end": 862662
+    },
+    {
+      "name": "Tip-in Timing Pull multipliers (no definition)",
+      "addr_start": 863384,
+      "addr_end": 863400
+    },
+    {
+      "name": "Target Throttle Plate Position Cruise",
+      "addr_start": 1019908,
+      "addr_end": 1020420
+    },
+    {
+      "name": "Target Throttle Plate Position Non-Cruise",
+      "addr_start": 1020548,
+      "addr_end": 1021060
     },
     {
       "name": "Base Timing Primary Cruise",

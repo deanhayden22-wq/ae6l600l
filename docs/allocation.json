@@ -31,7 +31,13 @@
      "note": "'Wastegate Duty Cycle Frequency' is defined, but its scaling '0.01' does not resolve in scripts/defs.py, so it has no byte extent. Stock 0x3FF7 -> 0x2710 in every rev. Width and unit unverified."},
     {"id": "knock_window_b_length", "start": "0x0D29C4", "end": "0x0D29C5", "kind": "undefined-cal-edit",
      "since": "20.18", "doc": "disassembly/analysis/transient_knock_window_trace.txt",
-     "note": "uint16 0 -> 438, the candidate edit at transient_knock_window_trace.txt:195. Not in any definition XML."}
+     "note": "uint16 0 -> 438, the candidate edit at transient_knock_window_trace.txt:195. Not in any definition XML."},
+    {"id": "tipin_pull_scale_a", "start": "0x0D2C9C", "end": "0x0D2C9F", "kind": "undefined-cal-edit",
+     "since": "20.19g", "doc": "docs/tune-state.md",
+     "note": "float 1.0 -> 0.5. Multiplier of the tip-in timing pull [805C] on a manual car (item 224), loaded at 0x0424C8. Not in any definition XML. Keep equal to tipin_pull_scale_b."},
+    {"id": "tipin_pull_scale_b", "start": "0x0D2CA4", "end": "0x0D2CA7", "kind": "undefined-cal-edit",
+     "since": "20.19g", "doc": "docs/tune-state.md",
+     "note": "float 1.0 -> 0.5. The other multiplier of the pair, loaded at 0x0424CC; byte [807E] against 0x0D2984 picks one of the two."}
   ],
   "ram": {
     "_note": "No patch on the car writes RAM. A new patch that needs RAM claims it here with the evidence that nothing else reads or writes it (scripts/mapping/find_writers.py + a reader scan, indexed and GBR forms included). Free by two proofs (item 472, scripts/trace/emu_free_ram.py): 0xFFFFB720..0xFFFFBEFF, 2,016 bytes, zeroed at every start; only boot and reflash code uses it. Not yet confirmed by a read on the car. On-chip RAM is 0xFFFF0000-0xFFFFBFFF (CLAUDE.md rule 4).",

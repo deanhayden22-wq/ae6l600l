@@ -142,7 +142,8 @@ LEDGER = [
     ("Load-comp lean dead zone", "RESOLVED", "resolved",
      "−0.8% on 7-12 (was +4–8% lean pre-20.18)", "Regression tripwire only"),
     ("AVCS carve pedal/VE cost", "WATCH — PRICED", "watch",
-     "Carved cells need +2-4 APP pts at matched airflow (control cells flat); matched-cell trim "
+     "Carved cells need about +0.3 APP pts at matched airflow (corrections item 611; +2-4 came from "
+     "two short drives); matched-cell trim "
      "-1.95 on both carve logs vs -1.56 pre-carve; power path (L>=1.5/WOT) untouched",
      "Track spool_per_log + total_trim_matched_med; price into keep-vs-revert when knock verdict lands"),
     ("Pedal hunting · cusp stutter · decel-tier overrun knock · 20.16 P0s · boost leak",

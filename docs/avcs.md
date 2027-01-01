@@ -12,6 +12,11 @@ Captured 2026-05-04. AVCS = Active Valve Control System (Subaru's
 intake cam phaser). On AE5L600L there's a Cruise / Non-Cruise pair for
 the Intake Cam Advance Angle table. Both are addressed by RPM × Load.
 
+## What the cam step did on the road (2027-01-01, corrections item 611)
+
+At load 1.0 to 1.3, 3° more cam takes about 0.5 % more air at the same manifold pressure and 9.5° about 1.3 %. No gain in pull shows;
+under about 3 % the logs cannot tell. Less cam costs about 0.3 points of pedal, not 2 to 4. Check: `scripts/analysis/cam_power_compare.py`.
+
 ## Verified addresses
 
 | Table | Address | Notes |
