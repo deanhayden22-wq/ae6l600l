@@ -1,0 +1,285 @@
+; SPECIAL TEST FILE, for one drive.  To use it, copy it to the card under the name logcfg.txt.  Made from logcfg.txt of 2027-01-01.
+type = adc
+
+paramname = wbo2
+paramid = 12
+scalingrpn = x,0.001934,*,10.17,+
+
+type = ssmcan
+
+;P58 - A/F Sensor #1(AFR)
+paramname = AFR
+paramid = 0x000046
+scalingrpn = x,128,/,14.7,*
+
+;E124 - Final Fueling Base (2-byte)*(estimated AFR)
+paramname = FFB
+paramid = 0xFF6852
+databits = 16
+scalingrpn = 14.7,x,.0004882812,*,/
+
+;P56 - A/F Sensor #1 Resistance(ohm), not a temperature.  Lower = hotter, higher = cooler, but the ECU changes the sensor
+; heater to hold it at 31, so it shows a change for some seconds and then goes back (item 610)
+paramname = EGT
+paramid = 0x000044
+scalingrpn = x
+
+;P3 - A/F Correction #1(%)
+paramname = AFC
+paramid = 0x000009
+scalingrpn = x,128,-,100,*,128,/
+
+;P4 - A/F Learning #1(%)
+paramname = AFL
+paramid = 0x00000A
+scalingrpn = x,128,-,100,*,128,/
+
+
+;P8 - Engine Speed(rpm)
+paramname = RPM
+paramid = 0x00000E
+databits = 16
+scalingrpn = x,4,/
+
+;P9 - Vehicle Speed(mph)
+paramname = MPH
+paramid = 0x000010
+scalingrpn = x,0.621371192,*
+
+
+;P10 - Ignition Total Timing(degrees)
+paramname = Timing
+paramid = 0x000011
+scalingrpn = x,128,-,2,/
+
+;P11 - Intake Air Temperature(F)
+paramname = IAT
+paramid = 0x000012
+scalingrpn = 32,9,x,40,-,*,5,/,+
+
+
+;P12 - Mass Airflow(g/s)
+paramname = MAF
+paramid = 0x000013
+databits = 16
+scalingrpn = x,100,/
+
+;P18 - Mass Airflow Sensor Voltage(V)
+paramname = MAF(V)
+paramid = 0x00001D
+scalingrpn = x,50,/
+
+;P30 – Accelerator Pedal Angle (%)
+paramname   = Accelerator
+paramid     = 0x000029        
+scalingrpn  = x,100,*,255,/ 
+
+;P13 - Throttle Opening Angle(%)
+paramname = Throttle
+paramid = 0x000015
+scalingrpn = x,100,*,255,/
+
+;E56 - Requested Torque*(raw ecu value); also shows a slow torque run-down after a lift (item 385)
+paramname = RQTQ
+paramid = 0xFF8558
+isfloat = 1
+scalingrpn = x
+
+;P24 - Atmospheric Pressure(psi)
+paramname = ATM(psi)
+paramid = 0x000023
+scalingrpn = x,37,*,255,/
+sampinterval = 60
+
+;P7 - Manifold Absolute Pressure(PSI)
+paramname = MAP
+paramid = 0x00000D
+scalingrpn = x,0.145,*
+
+;E120 - Target Boost Relative (4-byte)*(psi relative)
+paramname = Trgt_Boost
+paramid = 0xFF5CA4
+isfloat = 1
+scalingrpn = x,0.01933677,*
+
+;P90 - IAM(multiplier)
+paramname = IAM
+paramid = 0x0000F9
+scalingrpn = x,16,/
+sampinterval = 60
+
+;E33 - CL/OL Fueling*(status)
+paramname = CL/OL
+paramid = 0xFFAF71
+scalingrpn = x,6,+
+
+
+;P91 - Fine Learning Knock Correction(degrees)
+paramname = FLKC
+paramid = 0x000199
+scalingrpn = x,0.25,*,32,-
+
+;E39 - Feedback Knock Correction (4-byte)*(degrees)
+paramname = FBKC
+paramid = 0xFF81F0
+isfloat = 1
+scalingrpn = x
+
+;P49 - Intake VVT Advance Angle Left(degrees)
+paramname = avcs
+paramid = 0x00003D
+scalingrpn = x,50,-
+
+;P36 - Primary Wastegate Duty Cycle(%)
+paramname = wgdc
+paramid = 0x000030
+scalingrpn = x,100,*,255,/
+
+;E34 - Turbo Dynamics Integral (4-byte)*(absolute %)
+paramname = tdi
+paramid = 0xFF5CB0
+isfloat = 1
+scalingrpn = x
+
+;E37 - Turbo Dynamics Proportional (4-byte)*(absolute %)
+paramname = Tdp
+paramid = 0xFF5CAC
+isfloat = 1
+scalingrpn = x
+
+;P21 - Fuel Injector #1 Pulse Width(ms)
+paramname = IPW
+paramid = 0x000020
+scalingrpn = x,256,*,1000,/
+
+;P2 - Coolant Temperature(F)
+paramname = ECT
+paramid = 0x000008
+scalingrpn = 32,9,x,40,-,*,5,/,+
+sampinterval = 20
+
+
+;=============== ALWAYS, part 2: knock counters, fuel cut, tip-in (8 bytes) ===============
+; Leave these in every log.  One byte each.  The whole file asks for 71 of 84 bytes.  The ECU answers in packets of
+; 7 bytes, so 69 to 75 bytes all take the same time, about 35 of the 40 ms between two rows (items 608, 610).
+
+; Knocks counted on cylinder 1 since the ECU started (254, then 0 again).  Look at which one goes up when FBKC or FLKC steps, not at the totals
+paramname = KnkCnt1
+paramid = 0xFF81AD
+scalingrpn = x
+
+; cylinder 2
+paramname = KnkCnt2
+paramid = 0xFF81AE
+scalingrpn = x
+
+; cylinder 3
+paramname = KnkCnt3
+paramid = 0xFF81AF
+scalingrpn = x
+
+; cylinder 4
+paramname = KnkCnt4
+paramid = 0xFF81B0
+scalingrpn = x
+
+; 1 while the engine gains speed fast: knock then goes to FBKC only and is not learned
+paramname = KnkTrans
+paramid = 0xFF7BE2
+scalingrpn = x
+
+; Low four bits at 10 = the learned knock table was wiped
+paramname = KnkMode
+paramid = 0xFF3244
+scalingrpn = x
+
+; Overrun fuel cut: 0 none, 1 or 2 part, 4 all injectors
+paramname = CutTier
+paramid = 0xFF7C9A
+scalingrpn = x
+
+; Tip-in pulses, goes up by one each
+paramname = TipCount
+paramid = 0xFF7C5C
+scalingrpn = x
+
+;=============== RAM CHECK: is this memory really unused? (18 bytes) ===============
+; This block stands in place of the SWAP block of logcfg.txt (knock signal and sensor gain).  The rest is the same file.
+; Use it for ONE drive, then put the normal logcfg.txt back on the card.
+;
+; Block 1 (FreeA1 to FreeA4): memory the ECU clears at every start.  Each must read 0 in every row.
+; Block 2 (KeepB1 to KeepB5): memory that should be kept with the key off.  Each may hold any number, but it must never
+; change, also not across the key-off.
+; Any other result: another part of the program uses that memory, so no patch may go there.
+; Whole numbers of 2 bytes, not floats, so that nothing small is rounded to 0.
+
+; block 1, must read 0
+paramname = FreeA1
+paramid = 0xFFB740
+databits = 16
+scalingrpn = x
+
+paramname = FreeA2
+paramid = 0xFFB900
+databits = 16
+scalingrpn = x
+
+paramname = FreeA3
+paramid = 0xFFBC00
+databits = 16
+scalingrpn = x
+
+paramname = FreeA4
+paramid = 0xFFBEF0
+databits = 16
+scalingrpn = x
+
+; block 2, must not change; any number is fine
+paramname = KeepB1
+paramid = 0xFF3D20
+databits = 16
+scalingrpn = x
+
+paramname = KeepB2
+paramid = 0xFF3D60
+databits = 16
+scalingrpn = x
+
+paramname = KeepB3
+paramid = 0xFF3E00
+databits = 16
+scalingrpn = x
+
+paramname = KeepB4
+paramid = 0xFF3F00
+databits = 16
+scalingrpn = x
+
+paramname = KeepB5
+paramid = 0xFF3FE4
+databits = 16
+scalingrpn = x
+
+;=============== END OF RAM CHECK ===============
+
+
+;-------------------------TRIGGER-------------------------;
+; Triggers allow us to start/stop and resume logging to   ;
+; a file.  A default configuration has been setup for     ;
+; you to start with.  This will start logging when the    ;
+; engine starts (RPM > 0).                                ;
+;                                                         ;
+; A second configuration is also available.  It will log  ;
+; when you press the defogger switch and will stop the    ;
+; log when you turn the defogger off.  In order to use    ;
+; that configuration, remove the ";" at the beginning of  ;
+; the "Defogger Switch" lines and add a ";" to the others ;
+;---------------------------------------------------------;
+
+; Start log when RPM > 0
+conditionrpn = RPM,0,>	
+action = start
+
+; Stop log when RPM = 0
+conditionrpn = RPM,0,==
+action = stop
