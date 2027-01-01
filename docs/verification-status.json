@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 603
+  "disassembly_corpus_files": 604
  },
  "taxonomy": [
   {
@@ -52274,7 +52274,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "23 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/background_jobs_trace.txt ..."
+     "detail": "24 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/background_jobs_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

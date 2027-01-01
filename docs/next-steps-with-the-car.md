@@ -66,6 +66,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **Cold day, part pedal (631):** up to 23.1° in the added zone, about the most ever logged there. Warm air takes 1.5 to 3° off, so test it in cool air.
 * **Knock in the added zone (632)** shows as FLKC −1.0 for about 3 s; FBKC stays 0.
 * **Timing low by 2 to 5° with FBKC and FLKC at 0 (638):** look at byte `0xFFFF6254`; at 1 with the pedal down it switches the knock advance off.
+* **Code P0068 (641)** sets wastegate duty to 0 at once. Clear its cause before judging boost.
 
 ## 5. Not now
 

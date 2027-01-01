@@ -15337,3 +15337,15 @@ Trace: `disassembly/analysis/which_cells_steer_idle_trace.txt`. Script: `scripts
 * **No new path** to timing, fuel, throttle or boost.
 * **`0x0C3041` = 90 (left open in item 637)** is an equipment byte: at 90 the switch `[65B2]` always reads 0 (`0x022AE0`..`0x022AF4`), at any other value it follows its input.
 * **Limits:** 0.4 s, one other value per cell, and a simple engine model at idle.
+
+---
+
+## 641. Of the self-test and kept cells 37 reach the engine; code P0068 sets boost duty to 0 at once, and P0111 makes the ECU use 20 °C intake air — **ANSWERS plan row 447; ADDS to items 348 and 352; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/self_test_cells_steer_trace.txt`. Script: `scripts/trace/emu_which_cells_steer_elsewhere.py tests` (2547 cells, five states).
+
+* **P0068** (manifold pressure does not fit the throttle, item 348): wastegate duty goes from 80 to 0 as soon as the code sets. So no boost control with this code: clear the cause first.
+* **P0111** (intake air reading that never moves): the ECU takes 20 °C instead of the sensor. In summer that is too cold, so a little too much timing.
+* **Throttle sensor checks** (`[AB78]`..`[ABAB]`, `[44B4]`): end in the emergency throttle.
+* **Injector stops**, all 0 in driving: `[A17E]` misfire test, `[7CD4]` parked rev limit, `[7D0A]`, `[7D14]`, `[7D2F]`, `[7CA3]`.
+* **Kept over a restart:** only `[3204]`, the service tool's timing retard.

@@ -1,0 +1,84 @@
+====================================================================================================================
+WHICH SELF-TEST AND KEPT CELLS STEER THE ENGINE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 62 row 447, corrections item 641)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : 2547 cells held one at a time in five states, scripts/trace/emu_which_cells_steer_elsewhere.py tests (a list, no pass/fail checks; 80 seconds)
+Builds on      : items 348, 352, 446, 447, 448, 449, 635
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 447): item 635 left out the cells of the self-tests and the kept cells. Which of them reach timing, fuel, throttle or boost?
+
+SHORT ANSWER: 37 of 2547. Most are the double throttle sensor checks, which end in the emergency throttle. Two matter in practice: code P0068 sets wastegate duty to 0 at
+once, and code P0111 makes the ECU use 20 C as intake air. No kept value steers the engine apart from the service tool's timing retard.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The test of item 635 on the cells of items 446 to 449 from 0xFFFF2000 up, at 2800 rpm / 1.0, 4400 rpm / 2.4, warm idle, idle at 20 C and coasting. The codes behind the two practical cases were read from the code list of the run.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    2547 cells tried
+    37 cells change an output; 28 of them are in no item of corrections.md
+      NEW [3204] write_8038_stored_retard_kept_3204 | 2800/1.0: timing -1 ; 4400/2.4: timing -1 | float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x041DA8; used by 0x041DA8, 0x05D032. (
+          [4122] pedal_adc_start_work_4122 | 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -79.63, torque request -293.37, duty -5, boost target mm -1246.8 ; 4400/2.4: pulse us -14298.2, plate -76.54, torque request -318.6, duty +2.16, boost target mm -1332 | u16: worked out in the writer. Written by 0x005834; used only there. (item 447)
+          [4128] copyw_4060_412C_fallthru_table_4128 | 2800/1.0: timing -0.97 ; 4400/2.4: timing -0.97 | 32 bit: result of table 0x0AF480. Written by 0x005978, 0x005980; read by 0x01F97C, 0x01FA16, 0x05D396 and 4 mo
+          [412C] copyw_4060_412C_fallthru_out_412C | 2800/1.0: timing -5.24 ; 4400/2.4: timing -5.24 | u16: worked out in the writer. Written by 0x005978, 0x005980; read by 0x0059C0. (item 447)
+          [4148] copyw_405E_4148_fallthru_out_4148 | 2800/1.0: timing -3.87, cam target -14.7 ; 4400/2.4: timing -3.87, cam target -13.54 ; idle warm: timing -3.87, mixture factor +0.01, pulse us +56.25 ; coasting: timing -3.87 | u16: worked out in the writer. Written by 0x006584, 0x00658C; read by 0x0065CC. Trace throttle_plate_trace.txt
+      NEW [44A8] tumble_volts_filter_elem_44A8 | idle warm: timing +0.44 ; idle 20 C: load +0.05, timing -1.83, mixture factor +0.08, pulse us +477, plate +1.65 | 32 bit: element of a table or record. Stored through a pointer or index in 0x00D4FC; used by 0x0209DC. (item 4
+      NEW [44AC] tumble_volts_filter_elem_44AC | idle warm: timing +0.44 ; idle 20 C: load +0.05, timing -1.83, mixture factor +0.08, pulse us +477, plate +1.65 | 32 bit: element of a table or record. Stored through a pointer or index in 0x00D4FC; used by 0x0209DC. (item 4
+          [44B4] throttle_position_range_check_elem_44B4 | 2800/1.0: pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 ; idle warm: load +0.28, timing -1.42, mixture factor +0.54, pulse us +1601.5, plate -0.69 ; idle 20 C: load +0.27, timing -5.62, mixture factor +1.95, pulse us +4237, boost target mm -29.66 | 32 bit: element of a table or record. Stored through a pointer or index in 0x00D658; used by 0x01E816, 0x01F38
+      NEW [7445] transient_residual_writer_out_7445 | idle 20 C: mixture factor -0.02 | u8: worked out in the writer. Written by 0x030C38; used by 0x030C38, 0x03110C, 0x0312DE. (item 449)
+      NEW [7CA3] overrun_tier_comparator_out_7CA3 | 2800/1.0: pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 ; idle warm: pulse us -1230.75 ; idle 20 C: pulse us -1943.75 ; coasting: pulse us +681.25 | u8: worked out in the writer. Written by 0x03AE6C; used by 0x03D2FC. (item 449)
+      NEW [7CD4] cut_parked_rev_limit_7CD5_work_7CD4 | 2800/1.0: pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 ; idle 20 C: load +0.06, timing +7.14, mixture factor +0.42, pulse us -1943.75 | u8: worked out in the writer. Written by 0x03B8E6; used by 0x03B8E6. (item 449)
+      NEW [7D0A] at_03C3A4_work_7D0A | 2800/1.0: pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 ; idle warm: pulse us -1230.75 ; idle 20 C: pulse us -1943.75 | u16: worked out in the writer. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used by 0x03C392, 0x03C516.
+      NEW [7D14] at_03C3A4_out_7D14 | 2800/1.0: pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 ; idle warm: pulse us -1230.75 ; idle 20 C: pulse us -1943.75 | u8: worked out in the writer. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used by 0x03D2FC. (item 449)
+      NEW [7D2F] gearbox_cut_cylinder_bytes_out_7D2F | 2800/1.0: pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 ; idle warm: pulse us -1230.75 ; idle 20 C: pulse us -1943.75 | u8: worked out in the writer. Written by 0x03CABE, 0x03CB46; used by 0x03D2FC. (item 449)
+          [7EED] trigger_7EED_out_7EED | 2800/1.0: timing -20.04 ; 4400/2.4: timing -20.04 ; idle warm: timing -7.38, mixture factor +0.02, pulse us +117 ; idle 20 C: timing -6.78, mixture factor +0.02, pulse us +71.75 ; coasting: timing -7.38 | u8: worked out in the writer. Written by 0x03EF58; used by 0x03AF88, 0x03EEB2, 0x03F00C and 1 more. (item 449)
+      NEW [7FA8] seed_7F8C_block_prev_state_work_7FA8 | idle 20 C: timing +1.05 | u8: worked out in the writer. Written by 0x040478, 0x0404BA, 0x040516 and 1 more; used by 0x040516, 0x040528. 
+      NEW [7FAA] seed_7F8C_block_prev_state_work_7FAA | idle 20 C: timing +1.05 | u8: worked out in the writer. Written by 0x040478, 0x0404BA, 0x040516 and 1 more; used by 0x040516, 0x040528. 
+      NEW [7FF3] init_7FD4_state_work_7FF3 | idle 20 C: timing +0.64 | u8: worked out in the writer. Written by 0x04092A, 0x0409C0; used by 0x0409C0. (item 449)
+      NEW [7FF5] timing_integrator_chain_work_7FF5 | idle 20 C: timing +0.63 | u8: worked out in the writer. Written by 0x040918, 0x0410D4; used by 0x040918, 0x0410D4. (item 449)
+          [81DC] write_81DC_per_cylinder_terms_out_81DC | 2800/1.0: timing +1 ; 4400/2.4: timing +1 ; idle warm: timing +1 ; idle 20 C: timing +0.97 ; coasting: timing +1 | 32 bit: worked out in the writer. Written by 0x044188, 0x04421E; used by 0x03F368. (item 449)
+      NEW [8550] requested_torque_pedal_base_out_8550 | idle warm: load +0.04, mixture factor +0.05, pulse us +279, plate +0.84 ; idle 20 C: load +0.03, timing -1.33, mixture factor +0.04, pulse us +261.25, plate +0.96 ; coasting: plate +1 | 32 bit: worked out in the writer. Written by 0x0BC468; used by 0x04F2E8, 0x04F574, 0x08641C and 2 more. (item 
+          [8574] request_with_cruise_and_cap_out_8574 | 2800/1.0: torque request +163.16, boost target mm +111.2 ; 4400/2.4: torque request +150, duty +4.99 | 32 bit: worked out in the writer. Written by 0x0BCB2A; used by 0x04F2FC, 0x04F574, 0x04FC54 and 3 more. (item 
+      NEW [87F8] base_idle_air_by_coolant_87E8_elem_87F8 | idle 20 C: load +0.08, timing -2.65, mixture factor +0.26, pulse us +705, plate +2.58 | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x05022
+      NEW [8814] base_idle_air_by_coolant_87E8_elem_8814 | idle warm: load +0.08, mixture factor +0.15, pulse us +545, plate +1.87 | 32 bit: element of a table or record. Stored through a pointer or index in 0x050222; used by 0x0500E4, 0x05022
+          [9756] self_test_effects_9756_out_9756 | 4400/2.4: pulse us -14298.2 | u8: worked out in the writer. Written by 0x070252; read by 0x070242. Trace throttle_fault_bytes_trace.txt: "CO
+      NEW [A17E] misfire_test_injector_pattern_out_A17E | 2800/1.0: pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 ; idle warm: pulse us -1230.75 ; idle 20 C: pulse us -1943.75 | u8: worked out in the writer. Written by 0x07C280; read by 0x02B22C. (item 446)
+      NEW [A1F9] misfire_test_injector_pattern_work_A1F9 | 2800/1.0: pulse us -5676.75 ; 4400/2.4: pulse us -14298.2 ; idle warm: pulse us -1230.75 ; idle 20 C: pulse us -1943.75 | u8: worked out in the writer. Written by 0x07C280; used only there. (item 446)
+      NEW [A575] at_085D9A_085EE2_clear_A575 | 2800/1.0: duty -80 ; 4400/2.4: duty -63.45 ; idle warm: mixture factor +0.05 ; idle 20 C: timing +5.09, mixture factor +1.81, pulse us +3171.25 ; coasting: mixture factor -0.08 | u8: only 0 was stored in the runs. Written by 0x085D88, 0x085DE8, 0x085EE2; used only there. (item 447)
+      NEW [A577] at_085D9A_085EE2_timer_A577 | 2800/1.0: duty -80 ; 4400/2.4: duty -63.45 ; idle warm: mixture factor +0.05 ; idle 20 C: timing +5.09, mixture factor +1.81, pulse us +3171.25 ; coasting: mixture factor -0.08 | u8: steps down by 1. Written by 0x085D88, 0x085E5C, 0x085EE2; used only there. (item 447)
+      NEW [A865] p0111_allowed_out_A865 | 2800/1.0: timing +0.39 ; 4400/2.4: timing +0.39 | u8: worked out in the writer. Written by 0x08D5EE; read by 0x08D39C, 0x08D6BE. (item 447)
+      NEW [AB78] p2135_run_out_AB78 | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 ; idle warm: load +0.4, timing -13.02, mixture factor +0.53, pulse us +2191.75, boost target mm +10.41 ; idle 20 C: load +0.16, timing -4.6, mixture factor +0.91, pulse us +2082.25, boost target mm -11.94 | u8: worked out in the writer. Written by 0x08F020, 0x08F0E2; read by 0x06FC8A. Trace throttle_fault_bytes_trac
+      NEW [AB8A] throttle_sensor_main_high_P0123_out_AB8A | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 ; idle warm: load +0.4, timing -13.02, mixture factor +0.53, pulse us +2191.75, boost target mm +10.41 ; idle 20 C: load +0.16, timing -4.6, mixture factor +0.91, pulse us +2082.25, boost target mm -11.94 | u8: worked out in the writer. Written by 0x08F328; read by 0x06FC8A. (item 447)
+      NEW [AB8B] main_sensor_low_check_out_AB8B | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 ; idle warm: load +0.4, timing -13.02, mixture factor +0.53, pulse us +2191.75, boost target mm +10.41 ; idle 20 C: load +0.16, timing -4.6, mixture factor +0.91, pulse us +2082.25, boost target mm -11.94 | u8: worked out in the writer. Written by 0x08F41C; read by 0x06FC8A. (item 447)
+      NEW [AB9E] p0223_check_out_AB9E | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 ; idle warm: load +0.4, timing -13.02, mixture factor +0.53, pulse us +2191.75, boost target mm +10.41 ; idle 20 C: load +0.16, timing -4.6, mixture factor +0.91, pulse us +2082.25, boost target mm -11.94 | u8: worked out in the writer. Written by 0x08F5B0; read by 0x06FC8A. (item 447)
+      NEW [AB9F] p0222_check_out_AB9F | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 ; idle warm: load +0.4, timing -13.02, mixture factor +0.53, pulse us +2191.75, boost target mm +10.41 ; idle 20 C: load +0.16, timing -4.6, mixture factor +0.91, pulse us +2082.25, boost target mm -11.94 | u8: worked out in the writer. Written by 0x08F6C2; read by 0x06FC8A. (item 447)
+      NEW [ABAB] throttle_reading_pair_check_out_ABAB | 2800/1.0: mixture factor -0.02, pulse us -86.5 ; 4400/2.4: pulse us -14298.2 ; idle warm: load +0.4, timing -13.02, mixture factor +0.53, pulse us +2191.75, boost target mm +10.41 ; idle 20 C: load +0.16, timing -4.6, mixture factor +0.91, pulse us +2082.25, boost target mm -11.94 | u8: worked out in the writer. Written by 0x08F864; read by 0x06FC8A. (item 447)
+      NEW [AF54] dtc_mode_copy_AF54 | idle warm: pulse us +78.75 | u8: copy of [36F4] (follows it in 60% of the runs of 0x0A61C4). Written by 0x09F2A8, 0x0A61C4; read by 0x0A5FA
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: P0068 ([A575], [A577]; the pressure sensor does not fit the throttle, item 348) takes wastegate duty from 80 to 0 as soon as it is set.
+- OBSERVED: P0111 (intake air never moves) makes the ECU use 20 C instead of the sensor. Timing moves by 0.4 degrees at 25 C outside.
+- OBSERVED: [7EED] at 1 takes 20 degrees out: the clutch-lift timing pull (item 226).
+- OBSERVED: [A17E], [A1F9], [7CD4], [7D0A], [7D14], [7D2F], [7CA3] stop injectors: misfire test, parked rev limit, gearbox cut, overrun cut. All 0 in driving.
+- OBSERVED: [3204] is the timing retard of the service tool, kept over a restart. 0 unless a tool has set it.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A stored fault that needs seconds to act is not seen in 0.4 s.
+- One other value per cell.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
