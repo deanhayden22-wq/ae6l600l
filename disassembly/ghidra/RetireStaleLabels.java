@@ -1983,6 +1983,22 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8DBAL, "throttle_sensor_high_limit_copy_8DBA");
         n += drop(0xFFFF8DBCL, "knock_cal_copy_work_8DBC");
         n += drop(0xFFFF8DBEL, "knock_cal_copy_work_8DBE");
+        n += drop(0xFFFF8DC0L, "knock_cal_copy_work_8DC0");
+        n += drop(0xFFFF8DC1L, "knock_cal_copy_work_8DC1");
+        n += drop(0xFFFF8DC2L, "knock_cal_copy_work_8DC2");
+        n += drop(0xFFFF8DC3L, "knock_cal_copy_work_8DC3");
+        n += drop(0xFFFF8DC4L, "knock_cal_copy_work_8DC4");
+        n += drop(0xFFFF8DC5L, "knock_cal_copy_work_8DC5");
+        n += drop(0xFFFF8DC6L, "knock_cal_copy_work_8DC6");
+        n += drop(0xFFFF8DC7L, "knock_cal_copy_work_8DC7");
+        n += drop(0xFFFF8DC8L, "knock_cal_copy_work_8DC8");
+        n += drop(0xFFFF8DC9L, "knock_cal_copy_work_8DC9");
+        n += drop(0xFFFF8DCAL, "knock_cal_copy_work_8DCA");
+        n += drop(0xFFFF8DCBL, "knock_cal_copy_work_8DCB");
+        n += drop(0xFFFF8DCCL, "knock_cal_copy_work_8DCC");
+        n += drop(0xFFFF8DCDL, "knock_cal_copy_work_8DCD");
+        n += drop(0xFFFF8DCEL, "knock_cal_copy_work_8DCE");
+        n += drop(0xFFFF8DCFL, "knock_cal_copy_work_8DCF");
         n += drop(0xFFFF8DD0L, "knock_cal_copy_work_8DD0");
         n += drop(0xFFFF8DD4L, "knock_cal_copy_work_8DD4");
         n += drop(0xFFFF8DD8L, "knock_cal_copy_clear_8DD8");
@@ -2220,7 +2236,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2156 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2172 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

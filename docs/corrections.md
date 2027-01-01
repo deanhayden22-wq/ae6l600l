@@ -15426,3 +15426,18 @@ Trace: `disassembly/analysis/undefined_levers_lost_sensor_trace.txt`. Scripts: `
 * **With an airflow code or the sensor unplugged:** drive gently, stay out of boost. Fuel follows load, so the mixture is leaner by about the same share (inferred).
 * **The numbers are stock.** They could be fitted to this car, but that helps only with a broken sensor.
 * **Byte `0x0CBBD4`** (0) takes the fuel away when set at high load. Leave it.
+
+---
+
+## 647. The last sixteen "knock" bytes of the copied block `[8DC0]`..`[8DCF]` are cam sensor numbers — **ANSWERS plan row 455; COMPLETES item 635; 2027-01-01; SINGLE READER; READ FROM BYTES**
+
+Trace: `disassembly/analysis/copied_sensor_block_trace.txt`. Reader: `0x00D940` (cam angles), through the pointers at `0x011B74`.
+
+| Bytes | What | Values |
+|---|---|---|
+| `[8DC0]`..`[8DC7]` | crank steps at which the angle of cam 0 to 3 is measured, two each | 0, 12; 6, 18; 2, 14; 8, 20 |
+| `[8DC8]`..`[8DCB]` | step at which the pulses of cam 0 to 3 are counted | 1, 1, 3, 3 |
+| `[8DCC]`..`[8DCF]` | pulses expected | 3, 3, 2, 2 |
+
+* **16 names corrected.** Only `[8DB0]`..`[8DB7]` of the block `[8DA0]`..`[8DDF]` belong to the knock sensor.
+* **Not a lever:** a change gives cam sensor codes.

@@ -13161,8 +13161,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00058800L, "knock_cal_copy",
             "[DECODED] Copies calibration into [8DA8..8DCF] and floats at [8DA0..8DDC]; knock range bytes "
             + "[8DB0..8DB7] = 0x0D298C..0x0D2993 = 1,1,1,1,2,2,2,2. Also limits and scales of the pedal, "
-            + "throttle and tumble valve sensors, [8DA0]..[8DAF], [8DB8]..[8DBF], [8DD0]..[8DDF] (item 635). "
-            + "(item 156) Trace: knock_acquisition_trace.txt (corrections item 156).");
+            + "throttle and tumble valve sensors, [8DA0]..[8DAF], [8DB8]..[8DBF], [8DD0]..[8DDF] (item 635), "
+            + "and cam sensor numbers [8DC0]..[8DCF] (item 647). (item 156) Trace: knock_acquisition_trace.txt "
+            + "(corrections item 156).");
         count += labelComment(0x000588F0L, "call_058944_then_058992",
             "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x058944 B=0x058992. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -37836,54 +37837,66 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8DBEL, "throttle_sensor_2_low_limit_copy_8DBE",
             "[TRACED] u16: copy of 0x0D8AC0 (15073 = 1.15 V) made by 0x058800; a reading under it sets "
             + "[9731]. (item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
-        count += labelComment(0xFFFF8DC0L, "knock_cal_copy_work_8DC0",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DC1L, "knock_cal_copy_work_8DC1",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DC2L, "knock_cal_copy_work_8DC2",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DC3L, "knock_cal_copy_work_8DC3",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DC4L, "knock_cal_copy_work_8DC4",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DC5L, "knock_cal_copy_work_8DC5",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DC6L, "knock_cal_copy_work_8DC6",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DC7L, "knock_cal_copy_work_8DC7",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DC8L, "knock_cal_copy_work_8DC8",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DC9L, "knock_cal_copy_work_8DC9",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DCAL, "knock_cal_copy_work_8DCA",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DCBL, "knock_cal_copy_work_8DCB",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DCCL, "knock_cal_copy_work_8DCC",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DCDL, "knock_cal_copy_work_8DCD",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DCEL, "knock_cal_copy_work_8DCE",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DCFL, "knock_cal_copy_work_8DCF",
-            "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8DC0L, "cam_0_angle_step_a_8DC0",
+            "[TRACED] u8: crank step (30 degrees each) at which the angle of cam 0 is measured, copied by "
+            + "0x058800 from 0x0D8A30; read in 0x00D940 through 0x011B74. (item 647) Trace: "
+            + "copied_sensor_block_trace.txt (corrections item 647).");
+        count += labelComment(0xFFFF8DC1L, "cam_0_angle_step_b_8DC1",
+            "[TRACED] u8: crank step (30 degrees each) at which the angle of cam 0 is measured, copied by "
+            + "0x058800 from 0x0D8A32; read in 0x00D940 through 0x011B74. (item 647) Trace: "
+            + "copied_sensor_block_trace.txt (corrections item 647).");
+        count += labelComment(0xFFFF8DC2L, "cam_1_angle_step_a_8DC2",
+            "[TRACED] u8: crank step (30 degrees each) at which the angle of cam 1 is measured, copied by "
+            + "0x058800 from 0x0D8A31; read in 0x00D940 through 0x011B74. (item 647) Trace: "
+            + "copied_sensor_block_trace.txt (corrections item 647).");
+        count += labelComment(0xFFFF8DC3L, "cam_1_angle_step_b_8DC3",
+            "[TRACED] u8: crank step (30 degrees each) at which the angle of cam 1 is measured, copied by "
+            + "0x058800 from 0x0D8A33; read in 0x00D940 through 0x011B74. (item 647) Trace: "
+            + "copied_sensor_block_trace.txt (corrections item 647).");
+        count += labelComment(0xFFFF8DC4L, "cam_2_angle_step_a_8DC4",
+            "[TRACED] u8: crank step (30 degrees each) at which the angle of cam 2 is measured, copied by "
+            + "0x058800 from 0x0C0112; read in 0x00D940 through 0x011B74. (item 647) Trace: "
+            + "copied_sensor_block_trace.txt (corrections item 647).");
+        count += labelComment(0xFFFF8DC5L, "cam_2_angle_step_b_8DC5",
+            "[TRACED] u8: crank step (30 degrees each) at which the angle of cam 2 is measured, copied by "
+            + "0x058800 from 0x0C0114; read in 0x00D940 through 0x011B74. (item 647) Trace: "
+            + "copied_sensor_block_trace.txt (corrections item 647).");
+        count += labelComment(0xFFFF8DC6L, "cam_3_angle_step_a_8DC6",
+            "[TRACED] u8: crank step (30 degrees each) at which the angle of cam 3 is measured, copied by "
+            + "0x058800 from 0x0C0113; read in 0x00D940 through 0x011B74. (item 647) Trace: "
+            + "copied_sensor_block_trace.txt (corrections item 647).");
+        count += labelComment(0xFFFF8DC7L, "cam_3_angle_step_b_8DC7",
+            "[TRACED] u8: crank step (30 degrees each) at which the angle of cam 3 is measured, copied by "
+            + "0x058800 from 0x0C0115; read in 0x00D940 through 0x011B74. (item 647) Trace: "
+            + "copied_sensor_block_trace.txt (corrections item 647).");
+        count += labelComment(0xFFFF8DC8L, "cam_0_count_step_8DC8",
+            "[TRACED] u8: crank step at which the pulses of cam 0 are checked, copied by 0x058800 from "
+            + "0x0D8A50; read in 0x00D940. (item 647) Trace: copied_sensor_block_trace.txt (corrections item "
+            + "647).");
+        count += labelComment(0xFFFF8DC9L, "cam_1_count_step_8DC9",
+            "[TRACED] u8: crank step at which the pulses of cam 1 are checked, copied by 0x058800 from "
+            + "0x0D8A50; read in 0x00D940. (item 647) Trace: copied_sensor_block_trace.txt (corrections item "
+            + "647).");
+        count += labelComment(0xFFFF8DCAL, "cam_2_count_step_8DCA",
+            "[TRACED] u8: crank step at which the pulses of cam 2 are checked, copied by 0x058800 from "
+            + "0x0C0111; read in 0x00D940. (item 647) Trace: copied_sensor_block_trace.txt (corrections item "
+            + "647).");
+        count += labelComment(0xFFFF8DCBL, "cam_3_count_step_8DCB",
+            "[TRACED] u8: crank step at which the pulses of cam 3 are checked, copied by 0x058800 from "
+            + "0x0C0111; read in 0x00D940. (item 647) Trace: copied_sensor_block_trace.txt (corrections item "
+            + "647).");
+        count += labelComment(0xFFFF8DCCL, "cam_0_pulses_expected_8DCC",
+            "[TRACED] u8: number of pulses expected from cam 0, copied by 0x058800 from 0x0D8A4F; read in "
+            + "0x00D940. (item 647) Trace: copied_sensor_block_trace.txt (corrections item 647).");
+        count += labelComment(0xFFFF8DCDL, "cam_1_pulses_expected_8DCD",
+            "[TRACED] u8: number of pulses expected from cam 1, copied by 0x058800 from 0x0D8A4F; read in "
+            + "0x00D940. (item 647) Trace: copied_sensor_block_trace.txt (corrections item 647).");
+        count += labelComment(0xFFFF8DCEL, "cam_2_pulses_expected_8DCE",
+            "[TRACED] u8: number of pulses expected from cam 2, copied by 0x058800 from 0x0C0110; read in "
+            + "0x00D940. (item 647) Trace: copied_sensor_block_trace.txt (corrections item 647).");
+        count += labelComment(0xFFFF8DCFL, "cam_3_pulses_expected_8DCF",
+            "[TRACED] u8: number of pulses expected from cam 3, copied by 0x058800 from 0x0C0110; read in "
+            + "0x00D940. (item 647) Trace: copied_sensor_block_trace.txt (corrections item 647).");
         count += labelComment(0xFFFF8DD0L, "tumble_valve_1_scale_copy_8DD0",
             "[TRACED] f32: copy of 0x0D8AE0 (31.94 per volt) made by 0x058800: scale of [6458]. (item 635) "
             + "Trace: which_cells_steer_trace.txt (corrections item 635).");
