@@ -15260,3 +15260,22 @@ Trace: `disassembly/analysis/which_cells_steer_trace.txt`. Script: `scripts/trac
 * **Names corrected**, each tried by holding it: `[8DA0]`, `[8DA4]` = scale of pedal sensor 1 and 2, 6.6 per volt; `[8DAA]`, `[8DAE]` = pedal limits 4.78 V and 0.30 V; `[8DB8]`, `[8DBA]` = throttle high limits 4.86 V; `[8DBC]`, `[8DBE]` = throttle low limits 0.27 V and 1.15 V; `[8DD0]`, `[8DD4]` = scale of the tumble valve position, 31.94 per volt, with the offsets `[8DD8]`, `[8DDC]`. `0x058800` copies these and the knock constants.
 * **Corrected the same day:** the first run held every cell at 1, 200 or 1.0 without looking at its present value, so flags that already were 1 were not tested. It counted 63.
 * **Not covered:** start, idle, faults, anything slower than 0.4 s, and the cells of the self-tests.
+
+---
+
+## 636. Of 823 tables without a definition only 13 move the running engine: pedal scale, cam target, warm-up fuel and idle, no missing lever for power — **ANSWERS plan row 442; ADDS to items 369 and 370; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/undefined_tables_lever_trace.txt`. Script: `scripts/trace/emu_undefined_tables_lever.py` (each table raised by a tenth of its largest value in the running program; driving at 2800 rpm and 4400 rpm, idle warm and at 20 °C).
+
+| Record | What moves |
+|---|---|
+| `0x0AB134`, `0x0AB0B8` | pedal scale: pedal, torque request, throttle |
+| `0x0AF764` | cam target, 1.4 to 1.5° |
+| `0x0ACCA8` | fuel: 2 % in driving, 6 % at warm idle, far more at 20 °C |
+| `0x0ACB68`, `0x0AD82C` | fuel at warm idle, 1 to 3 % |
+| `0x0AE3A8`, `0x0AE418` | idle timing, 0.6 to 0.9° |
+| `0x0AF074`, `0x0AF194`, `0x0AF1CC`, `0x0AF398` | idle air |
+| `0x0AD440` | which cylinders are cut: bit patterns, do not raise |
+
+* **No undefined table is a missing lever for power.**
+* **Not covered:** faults, starts, a pedal press, slow answers, and the 123 tables that hold only zeros.
