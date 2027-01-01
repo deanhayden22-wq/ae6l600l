@@ -15113,3 +15113,23 @@ Trace: `disassembly/analysis/load_comp_19f_trace.txt`. Script: `scripts/trace/lo
 * **What the 12-31 log asks for,** trims taken out: 1 to 6 % less than the map in nearly every cell from 2850 to 3450 rpm, 1 to 8 % more in most cells at 1950 to 2250 rpm. The mean size of the error is 2.1 %.
 * **20.19g hardly changes that:** its airflow curve moves the need only near 0 psi, by up to 1.7 %.
 * **Not settled:** it is one drive in the cold, and learned fuel moves by about 4 points over the season (item 613, on `batch-60-answers-2027-01-01`). Above 3600 rpm no cell had enough steady rows, so the new 4300 row is untested. A warm log with `MAF(V)`, `mrp`, `wbo2`, `FFB`, AFC and AFL would settle both.
+
+---
+
+## 628. The rebuilt 20.19g opens the throttle up to 5.9 points further between 31 and 72 % pedal from 2100 to 3400 rpm; boost target and duty stay — **ANSWERS plan row 434; ADDS to items 620 and 625; 2027-01-01; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/part_pedal_19g_trace.txt`. Check: `scripts/trace/emu_part_pedal_19g.py` (3 checks, all PASS); logs: `scripts/trace/plate_and_load_in_logs.py`.
+
+More plate than 20.19f, in points:
+
+| Pedal | 31 % | 41 % | 51 % | 62 % | 72 % | 82 % and more |
+|---|---|---|---|---|---|---|
+| 2100 rpm | 0.2 | 0.7 | 0.8 | 0.9 | 1.2 | 0 |
+| 2400 rpm | 0.3 | 2.2 | 2.9 | 3.0 | 5.2 | 0 |
+| 2800 rpm | 0.3 | 2.5 | 3.5 | 4.0 | 5.9 | 0 |
+| 3200 rpm | 0.1 | 1.0 | 1.4 | 1.8 | 3.2 | 0 |
+| 3600 rpm | 0 | 0 | 0 | 0 | 0 | 0 |
+
+* **Torque request, boost target and wastegate duty do not change.**
+* **Steady load hardly changes:** in the logs 10 points more plate near 3000 rpm go with 0.08 more load (1.55 to 1.63).
+* **What a log has to show:** whether load rises faster when the pedal goes down. Knock comes about 4 times as often while load rises (item 563), so look at FBKC in the second after a press at 2400 to 3200 rpm.
