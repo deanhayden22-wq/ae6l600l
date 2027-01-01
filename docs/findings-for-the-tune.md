@@ -48,6 +48,7 @@ Six numbers have no definition, so ECUFlash cannot show them: `0x0CC400`, `0x0CD
 Cranking fuel is six tables of plain time and does not follow "Injector Flow Scaling". `injector-rescale.md` has the full list
 (230, 324, 339, 414, 416).
 After the swap the next limit is P0108 at 22.1 psi, at every engine speed; about 680 cc would be enough to get there (535).
+680 cc against 1000: idle pulse 1.0 ms against 0.7, and dead time errors cost a third less; 85 % open at 22 psi and 5600 rpm against 58 %. Worksheet ready for both (543).
 Run in the whole program with 1000 cc/min, the full worksheet gives today's fuel within 0.04 % everywhere. After the swap 0.1 ms of wrong dead time
 is 14 % at idle and 1.3 % at full pedal: trims that are off only at idle mean dead time (518).
 

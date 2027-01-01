@@ -22,6 +22,7 @@ definition) is needed for that. Dead time stays the one thing to get from the da
 Generated worksheets (group 2 axes included):
 
 - `docs/injector-rescale-worksheet-1000cc.txt` — k = **0.550669**
+- `docs/injector-rescale-worksheet-680cc.txt` — k = **0.809808** (item 543; same numbers for 20.19c and 20.19e)
 - `docs/injector-rescale-worksheet-1050cc.txt` — k = **0.524447**
 
 Neither loses more than 2% on any cell to storage-type rounding. Pick whichever

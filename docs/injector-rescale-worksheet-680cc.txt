@@ -1,0 +1,169 @@
+==============================================================================
+INJECTOR RESCALE -- rom/AE5L600L 20g rev 20.19e.bin
+==============================================================================
+current Injector Flow Scaling @0xCBE0C : raw 4916  =  550.669 cc/min
+target  Injector Flow Scaling @0xCBE0C : raw 3981.01  =  680.000 cc/min
+scale factor k = 0.809808   (all ms-domain values multiply by this)
+
+==============================================================================
+GROUP 1 -- scale the DATA
+==============================================================================
+
+0xCD2E6  Cranking Fuel Injector Pulse Width A (ECT)
+  (cold-start IPW vs ECT)
+  now  (display): [140, 140, 88, 48.504, 39, 34, 24, 16.504, 12, 9, 7, 6, 5, 5, 5, 5]
+  NEW  (display): [113.376, 113.376, 71.264, 39.28, 31.584, 27.536, 19.432, 13.368, 9.72, 7.288, 5.672, 4.856, 4.048, 4.048, 4.048, 4.048]
+  NEW  (raw)    : [14172, 14172, 8908, 4910, 3948, 3442, 2429, 1671, 1215, 911, 709, 607, 506, 506, 506, 506]
+
+0xCD306  Cranking Fuel Injector Pulse Width B (ECT)
+  (cold-start IPW vs ECT)
+  now  (display): [39, 39, 34.504, 26.248, 21, 16.8, 14.4, 9.904, 8.4, 6.304, 6.304, 6, 5, 5, 5, 5]
+  NEW  (display): [31.584, 31.584, 27.944, 21.256, 17.008, 13.608, 11.664, 8.024, 6.8, 5.104, 5.104, 4.856, 4.048, 4.048, 4.048, 4.048]
+  NEW  (raw)    : [3948, 3948, 3493, 2657, 2126, 1701, 1458, 1003, 850, 638, 638, 607, 506, 506, 506, 506]
+
+0xCD326  Cranking Fuel Injector Pulse Width C (ECT)
+  (cold-start IPW vs ECT)
+  now  (display): [33.552, 33.552, 26.848, 23.48, 21, 9.6, 7.2, 6.6, 4.8, 4.504, 4.504, 4.504, 4.504, 4.504, 4.504, 4.504]
+  NEW  (display): [27.168, 27.168, 21.744, 19.016, 17.008, 7.776, 5.832, 5.344, 3.888, 3.648, 3.648, 3.648, 3.648, 3.648, 3.648, 3.648]
+  NEW  (raw)    : [3396, 3396, 2718, 2377, 2126, 972, 729, 668, 486, 456, 456, 456, 456, 456, 456, 456]
+
+0xCD346  Cranking Fuel Injector Pulse Width D (ECT)
+  (cold-start IPW vs ECT)
+  now  (display): [150, 145, 103.504, 47.248, 39, 33, 27, 19, 14, 10.504, 8.248, 6, 5, 5, 5, 5]
+  NEW  (display): [121.472, 117.424, 83.816, 38.264, 31.584, 26.72, 21.864, 15.384, 11.336, 8.504, 6.68, 4.856, 4.048, 4.048, 4.048, 4.048]
+  NEW  (raw)    : [15184, 14678, 10477, 4783, 3948, 3340, 2733, 1923, 1417, 1063, 835, 607, 506, 506, 506, 506]
+
+0xCD366  Cranking Fuel Injector Pulse Width E (ECT)
+  (cold-start IPW vs ECT)
+  now  (display): [39, 39, 34.504, 26.248, 21, 16.8, 14.4, 9.904, 8.4, 6.304, 6.304, 6, 5, 5, 5, 5]
+  NEW  (display): [31.584, 31.584, 27.944, 21.256, 17.008, 13.608, 11.664, 8.024, 6.8, 5.104, 5.104, 4.856, 4.048, 4.048, 4.048, 4.048]
+  NEW  (raw)    : [3948, 3948, 3493, 2657, 2126, 1701, 1458, 1003, 850, 638, 638, 607, 506, 506, 506, 506]
+
+0xCD386  Cranking Fuel Injector Pulse Width F (ECT)
+  (cold-start IPW vs ECT)
+  now  (display): [33.552, 33.552, 26.848, 23.48, 21, 9.6, 7.2, 6.6, 4.8, 4.504, 4.504, 4.504, 4.504, 4.504, 4.504, 4.504]
+  NEW  (display): [27.168, 27.168, 21.744, 19.016, 17.008, 7.776, 5.832, 5.344, 3.888, 3.648, 3.648, 3.648, 3.648, 3.648, 3.648, 3.648]
+  NEW  (raw)    : [3396, 3396, 2718, 2377, 2126, 972, 729, 668, 486, 456, 456, 456, 456, 456, 456, 456]
+
+0xCED50  Throttle Tip-in Enrichment A
+  (additive ms fired on tip-in)
+  now  (display): [0.424, 0.424, 0.552, 0.648, 0.752, 0.848, 0.932, 1.004, 1.084, 1.156, 1.22, 1.276, 1.328, 1.38, 1.428, 1.476, 1.524, 1.568]
+  NEW  (display): [0.344, 0.344, 0.448, 0.524, 0.608, 0.688, 0.756, 0.812, 0.876, 0.936, 0.988, 1.032, 1.076, 1.116, 1.156, 1.196, 1.236, 1.268]
+  NEW  (raw)    : [86, 86, 112, 131, 152, 172, 189, 203, 219, 234, 247, 258, 269, 279, 289, 299, 309, 317]
+
+0xCEDBC  Throttle Tip-in Enrichment B
+  (additive ms fired on tip-in)
+  now  (display): [0.424, 0.424, 0.552, 0.648, 0.752, 0.848, 0.932, 1.004, 1.084, 1.156, 1.22, 1.276, 1.328, 1.38, 1.428, 1.476, 1.524, 1.568]
+  NEW  (display): [0.344, 0.344, 0.448, 0.524, 0.608, 0.688, 0.756, 0.812, 0.876, 0.936, 0.988, 1.032, 1.076, 1.116, 1.156, 1.196, 1.236, 1.268]
+  NEW  (raw)    : [86, 86, 112, 131, 152, 172, 189, 203, 219, 234, 247, 258, 269, 279, 289, 299, 309, 317]
+
+0xCC4A4  Minimum Tip-in Enrichment Activation
+  (min additive ms before tip-in arms)
+  now  (display): [1]
+  NEW  (display): [0.809808]
+  NEW  (raw)    : [202.452]
+
+0xCC49C  Overrun initial injector enrichment (pulsewidth)
+  (additive ms on fuel-cut resume)
+  now  (display): [1.4]
+  NEW  (display): [1.13373]
+  NEW  (raw)    : [1133.73]
+
+0xCE5F8  CL to OL Transition with Delay (Base Pulse Width)
+  (BPW threshold vs RPM -- INERT while 'CL to OL Delay_' == 0)
+  now  (display): [5.3, 5.3, 5.3, 5.7, 6.7, 6.6, 6.6, 6.5, 6.3, 5.6, 4.1, 3.6, 1.8, 0, 0, 0]
+  NEW  (display): [4.292, 4.292, 4.292, 4.616, 5.424, 5.344, 5.344, 5.264, 5.1, 4.536, 3.32, 2.916, 1.456, 0, 0, 0]
+  NEW  (raw)    : [1073, 1073, 1073, 1154, 1356, 1336, 1336, 1316, 1275, 1134, 830, 729, 364, 0, 0, 0]
+
+0xCC174  CL to OL Transition with Delay BPW Hysteresis
+  (INERT while 'CL to OL Delay_' == 0)
+  now  (display): [0.756]
+  NEW  (display): [0.612215]
+  NEW  (raw)    : [612.215]
+
+==============================================================================
+GROUP 2 -- scale the ms AXIS only; the %-data stays as it is
+==============================================================================
+
+0xD0760  Per Injector Pulse Width Compensation A
+  axis 'Last Calculated Base Pulse Width' @0xD0760
+  now : [1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  NEW : [0.809808, 1.21471, 1.61962, 2.42942, 3.23923, 4.04904, 4.85885, 5.66865, 6.47846, 7.28827, 8.09808, 8.90788, 9.71769, 10.5275, 11.3373, 12.1471, 12.9569]
+
+0xD090C  Per Injector Pulse Width Compensation B
+  axis 'Last Calculated Base Pulse Width' @0xD090C
+  now : [1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  NEW : [0.809808, 1.21471, 1.61962, 2.42942, 3.23923, 4.04904, 4.85885, 5.66865, 6.47846, 7.28827, 8.09808, 8.90788, 9.71769, 10.5275, 11.3373, 12.1471, 12.9569]
+
+0xD0AB8  Per Injector Pulse Width Compensation C
+  axis 'Last Calculated Base Pulse Width' @0xD0AB8
+  now : [1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  NEW : [0.809808, 1.21471, 1.61962, 2.42942, 3.23923, 4.04904, 4.85885, 5.66865, 6.47846, 7.28827, 8.09808, 8.90788, 9.71769, 10.5275, 11.3373, 12.1471, 12.9569]
+
+0xD0C64  Per Injector Pulse Width Compensation D
+  axis 'Last Calculated Base Pulse Width' @0xD0C64
+  now : [1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  NEW : [0.809808, 1.21471, 1.61962, 2.42942, 3.23923, 4.04904, 4.85885, 5.66865, 6.47846, 7.28827, 8.09808, 8.90788, 9.71769, 10.5275, 11.3373, 12.1471, 12.9569]
+
+==============================================================================
+GROUP 4 -- NO definition: ECUFlash does not show these
+==============================================================================
+
+0xCC400  float32 x 1, times k
+  (small-pulse multiplier works under this base pulse, us)
+  now : [600]
+  NEW : [485.885]
+
+0xCD058  float32 x 8, times k
+  (small-pulse multiplier, pulse axis, us)
+  now : [300, 350, 400, 450, 500, 550, 600, 650]
+  NEW : [242.942, 283.433, 323.923, 364.413, 404.904, 445.394, 485.885, 526.375]
+
+0xCBE08  float32 x 1, times k
+  (shortest injector pulse without dead time, us; or the shortest the new injector's data sheet allows)
+  now : [300]
+  NEW : [242.942]
+
+0xD6028  float32 x 1, times 1/k
+  (fuel pump step: injector size, cc/s)
+  now : [9.42085]
+  NEW : [11.6334]
+
+0xC14D0  float32 x 1, times 1/k
+  (fuel use sent to the dash: injector size, cc/s)
+  now : [9.025]
+  NEW : [11.1446]
+
+0xC7360  float32 x 8, times k
+  (rear oxygen sensor test only: fuel flow axis, ms x rpm / 60)
+  now : [0, 24.8824, 45.2305, 100.156, 141.271, 190.98, 241.231, 285.72]
+  NEW : [0, 20.15, 36.628, 81.1067, 114.402, 154.657, 195.351, 231.378]
+
+==============================================================================
+DEAD TIME -- replace from the injector's data sheet, do NOT scale by k
+==============================================================================
+0xD106C  Injector Latency_   3 x 5
+  battery axis (V) @0xD104C : [6.5, 9, 11.5, 14, 16.5]
+  current dead time (ms), all 3 MAP rows identical:
+    [3.147, 1.71425, 1.12475, 0.80625, 0.67325]
+  storage uint16, display = raw * 0.00025 ms  (raw 4000 = 1.000 ms)
+
+==============================================================================
+DO NOT TOUCH
+==============================================================================
+0xD39A8                                    Low Pulse Width Fuel Injector Compensation
+    MISIDENTIFIED. Axis @0xD3988 is RPM (700..4500), not ms -- the only consumer is 0x0434C2, which passes fr4 = [0xFFFF6624] (RPM) to the lookup at 0xBE874. Result byte is stored to 0xFFFF80EC (timing_comp_lowpw_state). Gates are the map-switch constants.
+0xD2D28                                    Low pulse width fuel injector compensation maximum RPM
+    Lower bound of an RPM window (continue if RPM >= this). Raw 10000.0.
+0xD2D2C                                    Low pulse width fuel injector compensation maximum IPW
+    MISIDENTIFIED as ms. Upper bound of the same RPM window, compared against fr4 = RPM at 0x0434B6. Raw 10000.0 = 10000 RPM, not 10.0 ms. Window is empty (10000..10000) so the whole branch is dead.
+0xCF704 / 0xCF6B0 / 0xCC868 / 0xCC89C / 0xCC8BC Cranking Fuel IPW Compensation (RPM/MAP/Accel/IAT)
+    Percentage multipliers on the cranking IPW. Dimensionless -- no rescale.
+0xCD118 / 0xCD14C / 0xCD155 / 0xCEDE0 / 0xCEE00 / 0xCEE40 Tip-in Enrichment Compensation (RPM / Boost Error / ECT A-D)
+    Percentage multipliers on the tip-in adder. No rescale.
+0xD8C9C                                    MAF Sensor Scaling
+    Airflow, upstream of fuelling. Unaffected by injector size.
+0xD0244 / 0xD0404 / 0xCFD30 / ...          Primary Open Loop Fueling (all)
+    Target AFR. Unaffected by injector size.
+0xCC830 / 0xCF8B8 / 0xCF95C                Min Primary Base Enrichment 1
+    Lambda-offset additive (raw*0.00390625, currently 0.5). Not ms.

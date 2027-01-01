@@ -13776,3 +13776,22 @@ Trace: `disassembly/analysis/closed_loop_learned_fuel_trace.txt`. Check: `script
 * **Correction to item 538:** it took the middle of all rows, also those with load changing, and got −2 to −5 %. Calm rows give 0 to −3 % at 34 to 60 g/s, and open loop over the same airflow is right within 1 %.
 * **Why the value is small:** the curve errors change sign between 36 and 57 g/s (+2.4 % at 42, −0.7 % at 57), and the cell learns their mean.
 * **The car agrees:** 12-9, the longest highway trip, held −0.8 %.
+
+---
+
+## 543. The worksheet for 680 cc injectors is ready and proven; they keep idle pulses at 1.0 ms and are 85 to 97 % open at 22 psi — **ANSWERS plan row 356; FOLLOWS items 518, 535 and 536; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/injector_swap_680_trace.txt`. Check: `scripts/trace/emu_injector_swap_680.py` (3 checks, all PASS). Worksheet: `docs/injector-rescale-worksheet-680cc.txt`.
+
+| | Today (551) | 680 cc | 1000 cc |
+|---|---|---|---|
+| Fuel against today, cranking to 6500 rpm | | within 0.01 % | within 0.02 % |
+| Pulse at warm idle | 1.26 ms | 1.02 | 0.70 |
+| Pulse when coasting down | 0.57 ms | 0.47 | 0.32 |
+| 0.1 ms of wrong dead time at idle | 8 % | 10 % | 14 % |
+| Open at load 3.47 (22 psi), 5200 / 5600 / 6000 / 6400 rpm | 94 / 106 / 112 / 120 % | 76 / 85 / 91 / 97 % | 52 / 58 / 62 / 66 % |
+
+* **Percent open is without dead time** (about 1 ms more, 4 to 5 points) and at full filling. Above 5600 rpm the engine fills less than that (item 535), so 6000 and 6400 are upper bounds.
+* **What 680 cc leaves no room for:** more than 22 psi above 5600 rpm, or fuel with much alcohol.
+* **The same six numbers without a definition** have to be changed, with k = 0.8098.
+* **Not known here:** dead time and real flow of any such injector at this car's fuel pressure. Dead time comes from the data sheet.
