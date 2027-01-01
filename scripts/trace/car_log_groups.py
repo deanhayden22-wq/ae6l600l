@@ -81,7 +81,7 @@ PARKED = [
  ('With a misfire code, before clearing', 0x259C, 'f4', 'Where did it misfire?', 'rpm; load % at `0xFFFF25A4`, coolant at `0xFFFF25AC`', 342),
  ('When logged speed stands at 6.2 mph', 0x5E40, 'u1', 'Is it the network fault?', '1 = yes; needs a restart', 388),
  ('When the CRUISE lamp blinks', 0x20DA, 'u1', 'Why is cruise refused?', 'reason number, see item 287', 333),
- ('Once, before the first RAM patch', 0xB740, 'f4', 'Is the free RAM really unused?', '0, and `0xFFFFB900`, `0xFFFFBC00`, `0xFFFFBEF0` too', 472),
+ ('Once, before the first RAM patch: one drive with a key-off, `logs/logcfg_ram_check.txt`', 0xB740, 'f4', 'Is the free RAM really unused?', '0, and `0xFFFFB900`, `0xFFFFBC00`, `0xFFFFBEF0` too; the file also reads five cells from `0xFFFF3D20` to `0xFFFF3FE4`, which must never change', 472),
  ('Warm, engine off', 0x2150, 'f4', 'Does the throttle rest position move?', 'compare on two days with `0xFFFF2158`, `0xFFFF625C`', 338),
 ]
 
