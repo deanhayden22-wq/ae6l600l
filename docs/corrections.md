@@ -13182,7 +13182,7 @@ Trace: `disassembly/analysis/knock_limits_moved_trace.txt`. Check: `scripts/trac
 
 Trace: `disassembly/analysis/stock_tip_in_trace.txt`. Check: `scripts/trace/emu_stock_tip_in.py` (5 checks, all PASS).
 
-* **CORRECTS item 501:** it named the lower start value as the reason. The start value alone (stock 1.32 in place of 1.0) leaves all 89 pulses.
+* **CORRECTS item 501:** it named the lower start value as the reason. The start value alone (stock 0.330 ms in place of 0.250; the old display said 1.32 and 1.0) leaves all 89 pulses.
 * **Start value and stock amount together:** 4 pulses in place of 89 (±1.3 %, 5 Hz, 6 s), 12 in place of 119 (±2 %).
 * **Real stabs with that copy:** 14 of 17 still get pulses, 1.43 ms in place of 2.82 ms in the middle.
 * **Stock count (3 in place of 5):** only cuts long runs short.

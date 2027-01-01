@@ -40,7 +40,7 @@ byte-identical in 20.19e and 20.19f.
 | MAF | the MAF limit of 475 g/s does nothing; the curve ends at 440.6 (114) |
 | Highway mixture | 30 % of steady driving is open loop at 13.8 or richer, switching up to 14 times a minute near load 0.9. The cells are `0x0CFD30` at load 1.0 and under; tried in a copy only (491, 494). 20.19f already moves the edge to load 1.0 at 3000 and 3500 rpm (was 0.93 and 0.85); 2000 and 2500 rpm are as before. Its first log agrees: open loop at 2800 to 3200 rpm and load 0.9 to 1.0 fell from 80 to 3 % (note in 491) |
 | Injectors | 100 % open at load 3.4 at 5500 rpm, 3.05 at 6000, 2.8 at 6500; above that fuel is lost without a code. Logs show no leaning up to 99 % (493). The log shows cylinder 1; cylinders 2 to 4 are 3 to 4 % wider from 5600 rpm up, so 96 % in the log is the end (514). In boost at 80 F air: about 23 psi at 5200 rpm, 19 at 5600, 15.5 at 6000 and 6400, 2 psi less at 50 F (519) |
-| Declared limits in ECUFlash | too narrow for 42 tables, Rev Limit and Target Boost among them; read a cell again after the edit (450) |
+| Declared limits in ECUFlash | too narrow for 40 tables, Rev Limit and Target Boost among them; read a cell again after the edit (450) |
 
 ## Injector swap
 

@@ -62,7 +62,7 @@ print_2d("Throttle Tip-in Enrichment B  @ 0xCEDBC  (axis @ 0xCED74)",
 # 3. Activation thresholds (scalars)
 v = read_float(0xCC4A4)
 print_scalar("Minimum Tip-in Enrichment Activation @ 0xCC4A4",
-             f"{sc_ipw(v):.4f}", "ms (raw float {:.3f})".format(v))
+             f"{v * 0.001:.4f}", "ms (raw float {:.3f})".format(v))
 
 v = read_float(0xCC4A0)
 print_scalar("Minimum Tip-in Enrichment Activation (Throttle) @ 0xCC4A0",

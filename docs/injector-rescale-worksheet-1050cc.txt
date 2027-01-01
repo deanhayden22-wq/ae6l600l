@@ -59,8 +59,8 @@ GROUP 1 -- scale the DATA
 
 0xCC4A4  Minimum Tip-in Enrichment Activation
   (min additive ms before tip-in arms)
-  now  (display): [1]
-  NEW  (display): [0.524447]
+  now  (display): [0.25]
+  NEW  (display): [0.131112]
   NEW  (raw)    : [131.112]
 
 0xCC49C  Overrun initial injector enrichment (pulsewidth)

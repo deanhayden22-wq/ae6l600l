@@ -79,7 +79,7 @@ changed any of them, and there is no reason to start: use the timing maps.
 | `0x0CC500`, `0x0CC504` | Rev Limit On, Off | yes; the launch patch adds its offset |
 | `0x0CC508`, `0x0CC50C` | Rev Limit On (2), Off (2) | no effect since the launch patch |
 | `0x0CC510`, `0x0CC514` | Rev Limit On (3), Off (3) | yes, second stage; keep equal to the first |
-| `0x0CCDA0` | CL to OL Enrichment Threshold (MAF) | no: the first cell of the table "Minimum Primary Open Loop Enrichment" at the same address |
+| `0x0CCDA0` | CL to OL Enrichment Threshold (MAF) | no: the first cell of the table "Minimum Primary Open Loop Enrichment" at the same address; removed from the definition 2027-01-01 |
 | `0x0D6214` | Idle Airflow Min Target Decel Initial Idle Activation Max Mode Counter | yes; also the pass count that starts idle speed feedback |
 | `0x0D6480`, `0x0D6484`, `0x0D64A4`, `0x0D64A8` | Idle Airflow Min Target Decel: Active Veh Speed A, Initial Idle Min Airflow A, Ramping Adder | yes |
 | `0x0F104C`, `0x0F1050`, `0x0F1054` | LC disable speed, LC RPM delta, FFS RPM delta | the launch patch; see `rev-limit-patch.md` |
@@ -94,7 +94,7 @@ something the code does not do. "No effect today" comes from `tables-without-eff
 | Address | Name in ECUFlash | Read or compared with | Name fits | Remark |
 |---|---|---|---|---|
 | `0x035FFC` | AF 3 Correction Limits | a number in the code | yes | limits the rear sensor trim; 0 in the tune, 0.5 in stock |
-| `0x0CE5A4` | AFL Ramp Rate (CL to OL Transition Speed) | `[6624]` engine speed | no | step at which open loop enrichment comes in; not fuel learning |
+| `0x0CE5A4` | Primary Open Loop Enrichment Ramp Step (RPM) | `[6624]` engine speed | yes | step at which open loop enrichment comes in; not fuel learning. "AFL Ramp Rate" until 2027-01-01 |
 | `0x0D0244` | Primary Open Loop Fueling (KCA Additive B Low) | never looked up | yes | no effect today |
 | `0x0D0404` | Primary Open Loop Fueling (KCA Additive B High) | never looked up | yes | no effect today |
 | `0x0D05C4` | Primary Open Loop Fueling (Failsafe) | never looked up | yes | no effect today |
@@ -147,7 +147,7 @@ something the code does not do. "No effect today" comes from `tables-without-eff
 | `0x0CC8BC` | Cranking Fuel IPW Compensation (IAT) | `[6364]` intake air temp | yes |  |
 | `0x0CED50` | Throttle Tip-in Enrichment A | `[62E4]` plate change | yes | no effect today |
 | `0x0CEDBC` | Throttle Tip-in Enrichment B | `[62E4]` plate change | yes |  |
-| `0x0CC4A4` | Minimum Tip-in Enrichment Activation | `[7C30]` tip-in amount | yes | ECUFlash shows 4 times the real number: 1.00 ms is 0.25 ms |
+| `0x0CC4A4` | Minimum Tip-in Enrichment Activation | `[7C30]` tip-in amount | yes | 0.250 ms in the tune, 0.330 in stock; shown four times too high (1.00 and 1.32) until 2027-01-01 |
 | `0x0CC4A0` | Minimum Tip-in Enrichment Activation (Throttle) | `[62E4]` plate change | yes | throttle plate, not pedal |
 | `0x0CD14C` | Tip-in Enrichment Compensation (Boost Error) | worked out: larger of target boost `[5CA8]` and outside pressure, minus manifold pressure | yes |  |
 | `0x0CD118` | Tip-in Enrichment Compensation (RPM) | `[6624]` engine speed | yes |  |
@@ -187,6 +187,8 @@ something the code does not do. "No effect today" comes from `tables-without-eff
 | `0x0CD426` | Table_Post_Start_Enrich_Low_Speed_Decay_Delay_1 | `[6350]` coolant | yes |  |
 | `0x0CD586` | Table_Post_Start_Enrich_Low_Speed_Decay_Delay_2 | `[6354]` coolant | yes |  |
 | `0x0CD666` | Table_Post_Start_Enrich_Low_Speed_Decay_Delay_Multiplier | `[6350]` coolant | yes |  |
+| `0x0CFA38` | AFC Model Dead Time (MAF x RPM) | `[63C4]` airflow x `[6624]` engine speed | yes | dead time of the closed loop fuel model. "Intake Duty Correction A" until 2027-01-01 |
+| `0x0D121C` | AFC Model Time Constant (MAF x RPM) | `[63C4]` airflow x `[6624]` engine speed | yes | time constant of the same model. "Exhaust Duty Correction A" until 2027-01-01 |
 | `0x0C1598` | Cluster Display Fuel Consumption Correction | multiplies `[5F64]` fuel use | yes | display only |
 | `0x0D39A8` | Low Pulse Width Fuel Injector Compensation | `[6624]` engine speed | no | nothing to do with injectors; map switching for a pulse of timing; no effect today |
 | `0x0D2D28` | Low pulse width fuel injector compensation maximum RPM | `[6624]` engine speed | no | lower speed limit for the table above; no effect today |
@@ -348,8 +350,6 @@ Same method as above.
 | `0x0C1A80` | Calculated Engine Torque B | `[63F8]` load x `[6624]` engine speed | yes | Non-Cruise |
 | `0x0C1D00` | Calculated Engine Torque C | `[63F8]` load x `[6624]` engine speed | yes | Cruise, used as IAM falls |
 | `0x0C1F80` | Calculated Engine Torque D | `[63F8]` load x `[6624]` engine speed | yes | Non-Cruise, used as IAM falls |
-| `0x0CFA38` | Intake Duty Correction A | `[63C4]` airflow x `[6624]` engine speed | no | dead time of the closed loop fuel model; nothing to do with cams |
-| `0x0D121C` | Exhaust Duty Correction A | `[63C4]` airflow x `[6624]` engine speed | no | time constant of the same model; the number shown is wrong too |
 | `0x0F9788` | Requested Torque Limit A (Per Gear/Engine Speed) | `[679C]` map engine speed x worked out | yes |  |
 | `0x0F98A0` | Requested Torque Limit B (Per Gear/Engine Speed) | `[679C]` map engine speed x worked out | yes | no effect today |
 | `0x0D7E40` | Idle Airflow Min Target Decel Adder (RPM x ECT) | `[6624]` engine speed x `[6350]` coolant | yes |  |

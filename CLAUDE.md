@@ -229,8 +229,8 @@ its status. Two worth carrying in your head:
   is 1/target − 1/front-O2 lambda, and its gains are recomputed every call from a plant model.
   **"Intake Duty Correction A" (`0xCFA38`) and "Exhaust Duty Correction A" (`0xD121C`) are
   that model's dead time and time constant on MAF × RPM, not AVCS tables** (item 112):
-  their only consumer is `0x031DB4`, and the "Exhaust" scaling is wrong for this ROM. Both are
-  `VERIFIED-BOTH` — the flag never covered the name. The rename waits for the owner (open-holes #14).
+  their only consumer is `0x031DB4`. Both were `VERIFIED-BOTH` — the flag never covered the name. Renamed in the
+  definition 2027-01-01: "AFC Model Dead Time (MAF x RPM)" and "AFC Model Time Constant (MAF x RPM)" (open-holes #14).
 - **The overrun retard arm fires at the cut exit, not through the cut** (item 113,
   correcting 103 and 79), and the "Overrun Fuel Cut Delay" cells set the count to tier
   1, which cuts one channel. The full cut is at cell + ext2.
@@ -267,7 +267,8 @@ its status. Two worth carrying in your head:
   (item 120): 1000 + 800 = 1800 rpm warm in 20.19c/e, 300 + 700 in stock.
 - **OL enrichment `0xFFFF798C` never exceeds its map** (item 123); "Primary Open Loop Fueling (KCA
   Additive B Low/High)" and "(Failsafe)" are never read; the CL→OL delay is 0 in the tune; and the
-  definition "AFL Ramp Rate (CL to OL Transition Speed)" is really the OL enrichment ramp step.
+  definition "AFL Ramp Rate (CL to OL Transition Speed)" is really the OL enrichment ramp step
+  (renamed "Primary Open Loop Enrichment Ramp Step (RPM)" 2027-01-01).
 - **A scan-tool "clear codes" (service 0x04) resets AFL, IAM and the FLKC grid at the next start**
   (item 124). `0xFFFF65F6` (copy of `0xFFFF415C`) means "engine stopped", not closed loop.
 - **Boost control is decoded** (item 126): duty `0xFFFF5C98` = clamp(initial × comps + P + I, 0, limit), limit

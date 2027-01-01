@@ -87,7 +87,7 @@ Two things decide what `new_cc` should be, and neither is on the ROM side:
 | `0xCD386` | Cranking Fuel IPW **F** (ECT) | 33.55 → 4.5 ms | " |
 | `0xCED50` | Throttle Tip-in Enrichment **A** | 0.424 → 1.568 ms | additive on-time |
 | `0xCEDBC` | Throttle Tip-in Enrichment **B** | 0.424 → 1.568 ms | " |
-| `0xCC4A4` | Minimum Tip-in Enrichment Activation | 1.0 ms | ms threshold on the adder |
+| `0xCC4A4` | Minimum Tip-in Enrichment Activation | 0.250 ms | ms threshold on the adder |
 | `0xCC49C` | Overrun initial injector enrichment | 1.4 ms | additive on-time |
 | `0xCE5F8` | CL→OL Transition with Delay (BPW) | 5.3 → 0.0 ms vs RPM | ms threshold vs computed BPW |
 | `0xCC174` | CL→OL with Delay BPW Hysteresis | 0.756 ms | " |

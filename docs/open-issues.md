@@ -561,7 +561,7 @@ worked.**
 
 **No 20.15 conclusions and no 20.16 levers are being staged from this log.** Required: Dean restarts to clear AVCS, then a normal 30-60 min drive. Re-score G1-G5 from there.
 
-The pre-drive contingency (drop **Min Tip-in IPW Activation 0xCC4A4** from 1.0 → 0.7 ms) is still in the queue *if* G1/G2 miss on a clean drive. Not staged yet.
+The pre-drive contingency (drop **Min Tip-in IPW Activation 0xCC4A4** from 1.0 → 0.7 ms on the old display, 0.250 → 0.175 ms since 2027-01-01) is still in the queue *if* G1/G2 miss on a clean drive. Not staged yet.
 
 ---
 

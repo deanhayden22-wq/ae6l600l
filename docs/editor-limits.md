@@ -1,6 +1,6 @@
 # Tables whose declared limits are too narrow
 
-524 tables and axes with declared limits were read in every ROM on disk; 42 hold values outside them (item 450). Made by `scripts/trace/emu_editor_limits.py --write`.
+524 tables and axes with declared limits were read in every ROM on disk; 40 hold values outside them (item 450). Made by `scripts/trace/emu_editor_limits.py --write`.
 
 **No sign of damage.** In no rev does a cell sit on a limit where stock was outside it, which is what a silent clamp would leave.
 
@@ -44,8 +44,6 @@
 | Idle Airflow Min Target Decel Adder (RPM x ECT) (Coolant Temp axis) | `0x0D7E38` | 188.60 to 221 | 122 to 140 | -40 to 260 | CoolantTemp(DegreesF) |
 | Tau Input A Falling Load Activation (Coolant Temperature axis, and 16 more tables) | `0x0CC624` | 188.60 to 221 | -40 to 230 | -40 to 260 | CoolantTemp(DegreesF) |
 | Tau Input A Rising Load Activation (Engine Load axis) | `0x0CCDCC` | 0 to 5 | 1.40 to 8 | 0 to 10 | g/rev |
-| Exhaust Duty Correction A (Engine Speed axis) | `0x0D11F8` | 0 to 2000 | 650 to 3600 | 0 to 12000 | EngineSpeed(RPM)1 |
-| Intake Duty Correction A (Engine Speed axis) | `0x0CFA14` | 0 to 2000 | 650 to 3600 | 0 to 12000 | EngineSpeed(RPM)1 |
 | Turbo Dynamics Proportional (Boost Error axis) **edited by the tune** | `0x0C0D04` | -4.64 to 4.83 | -4.00 to 8.00 | -15 to 15 | psi |
 | Idle Speed Stability A (Idle Speed Error axis) | `0x0D7E80` | 0 to 10000 | -150 to 600 | -1000 to 10000 | RPM |
 | Idle Speed Stability A (Engine Speed Delta axis) | `0x0D7EC4` | 0 to 10000 | -50 to 50 | -1000 to 10000 | RPM |

@@ -15,7 +15,7 @@ THE QUESTION (row 243): do the names and axes that ECUFlash shows for the 113 fu
 
   METHOD   75 have a lookup record.  Compared: axis addresses and sizes, shown number against the number the code works out, and the
            RAM cell that arrives at the lookup (scripts/trace/table_probe.py).  38 are lists of numbers: the cell compared with them.
-  RESULT   74 of 75 have the right axes.  Numbers shown are right except 0x0CC830 (half) and, known before, 0x0CC4A4 (4 times).
+  RESULT   74 of 75 have the right axes.  Numbers shown are right except 0x0CC830 (half) and, known before, 0x0CC4A4 (4 times; corrected in the definition 2027-01-01).
   0x0CD6E6 "Tau Input A Rising Load Activation" is shown as coolant x Engine Load.  It is three coolant tables:
            030D2C-030D42  record 0x0ACB68 if [647C] = 1 (both tumble valves shut); else 0x0ACB54; 0x0ACB40 only with [844F] = 1, never set.
            Load is not looked at.  Its "Engine Load" numbers at 0x0CCDCC are points 2..4 of the axis of 0x0AC5F8, the

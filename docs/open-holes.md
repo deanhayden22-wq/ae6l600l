@@ -692,7 +692,8 @@ one list (7 renames / deletions, 2 scaling fixes, 5 never-read notes, 3 stale de
 against the XMLs and three bins. Two things it adds: "CL to OL Enrichment Threshold (MAF)" is a wrong-shaped
 **duplicate** of the correct base entry "Minimum Primary Open Loop Enrichment (Throttle)" at the same address
 (delete, do not rename); and 20.19e edited the two never-read "KCA Additive B" maps along with the live one.
-The XMLs are untouched; the decision is still the owner's.
+**Applied 2027-01-01 with the owner's approval:** A1 to A4, B1 and B2 of that list. Loading the file in ECUFlash and
+A5 to A7, the never-read notes and the stale descriptions are still open.
 
 ---
 
