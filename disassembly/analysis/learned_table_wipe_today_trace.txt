@@ -1,0 +1,55 @@
+====================================================================================================================
+WHEN TODAY'S TUNE WIPES THE LEARNED KNOCK TABLE
+====================================================================================================================
+Date           : 2026-12-31 (Batch 59 row 419, corrections item 605)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_learned_table_wipe_today.py (all PASS); fn_dump listings.
+Builds on      : items 243, 473, 600
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 419): how often must it knock today before 3 degrees come back?
+
+SHORT ANSWER: every 0.5 to 2 s in the same spot. Then about 3 degrees come back in half a second, again and again.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e in the whole program, steady. The knock flag is set by hand for one half turn at a fixed interval, for 20 s.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    a knock every | wipes in 20 s: number, first at, seconds from there to -1 | lowest FLKC, lowest timing (before: as first number) | at the end (FBKC, FLKC, IAM), boost off byte
+       0.25 s |  1, 0.79, 0.21 | -15.00, -5.8 (14.5) | (0.0, -15.0, 0.0) 0
+       0.50 s |  8, 1.54, 0.47 | -4.04, 10.1 (14.5) | (0.0, 0.0, 0.94) 0
+       0.70 s |  7, 2.14, 0.56 | -4.04, 10.4 (14.5) | (0.0, -1.01, 1.0) 0
+       1.00 s |  4, 4.04, 0.56 | -4.05, 10.4 (14.5) | (0.0, -0.39, 1.0) 0
+       1.50 s |  2, 9.04, 0.56 | -4.07, 10.4 (14.5) | (0.0, 0.0, 1.0) 0
+       2.00 s |  1, 12.04, 0.56 | -4.07, 10.4 (14.5) | (0.0, -1.53, 1.0) 0
+       2.50 s |  0, -, None | -2.83, 11.6 (14.5) | (0.0, -2.08, 1.0) 0
+       3.00 s |  0, -, None | -1.07, 13.4 (14.5) | (0.0, -0.07, 1.0) 0
+    G0 PASS every function ran
+    G1 PASS a knock every 3 s never adds up
+    G2 PASS a knock every 0.5 to 2 s wipes the table
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. FIRST TRY: the script looked for a jump of 2.5 degrees in 50 ms and found almost none, though FLKC went from -4 to near 0. The timeline showed a ramp in steps of under 0.1 degree each 8.5 ms. The test was changed to match.
+2. WHY 2 s IS THE EDGE: 0.25 comes back each 0.72 s, so a knock of -1 every 2 s still gains 0.5 on it.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Steady rpm and load, one cell, a 20 s run. At 2.5 s the cell was still going down at the end (-2.83), so a longer run could wipe there too.
+- Single knocks of one half turn. Real knock comes unevenly.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

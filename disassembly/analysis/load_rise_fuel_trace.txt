@@ -1,0 +1,100 @@
+====================================================================================================================
+THE LOAD-RISE FUEL: STOCK AGAINST THE TUNE
+====================================================================================================================
+Date           : 2026-12-31 (Batch 53 row 373, corrections item 560)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_load_rise_fuel.py (all PASS); fn_dump listings.
+Builds on      : items 111, 369, 495, 556
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 373): how much fuel do stock and tune add in the same spool-up and the same pedal steps, and what do the logs say?
+
+SHORT ANSWER: warm and fast, the tune's extra fuel peaks at 60 % of stock's and gives 86 to 89 % of the fuel over 3 s. Slow rises and the spool-up are nearly equal. In the logs
+ordinary rises read 15.4 at the leanest and 12.4 afterwards. Nothing asks for a change.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Whole program, 42 s of running first so that no after-start fuel is left. Five rises of manifold pressure at four coolant temperatures in stock, 20.19e, and 20.19e with
+stock's rows. Then every warm rise of 3 psi or more in half a second in the logs of 20.19 to 20.19e.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    peak / sum over 3 s | rise (mmHg from, to, seconds, rpm), coolant C | stock | 20.19e | 19e+stock rows | tumble valves shut
+       small step (350, 450, 0.15, 2200) 40 | 0.310 / 0.130 | 0.310 / 0.130 | 0.310 / 0.130 | 0
+       small step (350, 450, 0.15, 2200) 60 | 0.221 / 0.103 | 0.214 / 0.102 | 0.221 / 0.103 | 0
+       small step (350, 450, 0.15, 2200) 75 | 0.154 / 0.075 | 0.123 / 0.071 | 0.154 / 0.075 | 0
+       small step (350, 450, 0.15, 2200) 90 | 0.098 / 0.028 | 0.061 / 0.024 | 0.098 / 0.028 | 0
+       stab       (300, 700, 0.2, 2400)  40 | 0.989 / 0.390 | 0.989 / 0.390 | 0.989 / 0.390 | 0
+       stab       (300, 700, 0.2, 2400)  60 | 0.699 / 0.324 | 0.669 / 0.321 | 0.699 / 0.324 | 0
+       stab       (300, 700, 0.2, 2400)  75 | 0.470 / 0.229 | 0.332 / 0.214 | 0.470 / 0.229 | 0
+       stab       (300, 700, 0.2, 2400)  90 | 0.320 / 0.101 | 0.196 / 0.088 | 0.320 / 0.101 | 0
+       big stab   (300, 1000, 0.3, 2800) 40 | 1.032 / 0.317 | 1.032 / 0.317 | 1.032 / 0.317 | 0
+       big stab   (300, 1000, 0.3, 2800) 60 | 0.731 / 0.256 | 0.699 / 0.252 | 0.731 / 0.256 | 0
+       big stab   (300, 1000, 0.3, 2800) 75 | 0.494 / 0.203 | 0.364 / 0.185 | 0.494 / 0.203 | 0
+       big stab   (300, 1000, 0.3, 2800) 90 | 0.333 / 0.142 | 0.205 / 0.127 | 0.333 / 0.142 | 0
+       roll-in    (400, 900, 1.5, 2800)  40 | 0.146 / 0.240 | 0.146 / 0.240 | 0.146 / 0.240 | 0
+       roll-in    (400, 900, 1.5, 2800)  60 | 0.129 / 0.207 | 0.129 / 0.207 | 0.129 / 0.207 | 0
+       roll-in    (400, 900, 1.5, 2800)  75 | 0.093 / 0.156 | 0.093 / 0.156 | 0.093 / 0.156 | 0
+       roll-in    (400, 900, 1.5, 2800)  90 | 0.043 / 0.071 | 0.043 / 0.071 | 0.043 / 0.071 | 0
+       spool-up   (900, 2000, 1.2, 3600) 40 | 0.235 / 0.284 | 0.235 / 0.256 | 0.235 / 0.256 | 0
+       spool-up   (900, 2000, 1.2, 3600) 60 | 0.190 / 0.234 | 0.188 / 0.207 | 0.190 / 0.210 | 0
+       spool-up   (900, 2000, 1.2, 3600) 75 | 0.156 / 0.196 | 0.143 / 0.163 | 0.156 / 0.175 | 0
+       spool-up   (900, 2000, 1.2, 3600) 90 | 0.122 / 0.154 | 0.110 / 0.126 | 0.122 / 0.137 | 0
+    highest fuel command [7310] at 90 C, as AFR:
+       small step 13.3 | 13.7 | 13.2
+       stab       11.0 | 12.2 | 11.0
+       big stab   10.9 | 12.0 | 10.9
+       roll-in    13.9 | 12.2 | 12.2
+       spool-up   9.9 | 10.3 | 10.3
+    L0 PASS every function ran
+    L1 PASS the three rows are the whole difference between stock and tune here
+    L2 PASS warm and fast (0.3 s or less) the tune's peak is 62 % 61 % 62 % of stock's
+    L4 PASS slow rises keep 90 to 100 % of the peak, and the fuel over 3 s of the fast ones is only 86 % 87 % 89 % of stock's
+    L3 PASS at 40 C both are the same
+    ALL PASS 5
+
+    Fuel never cut from 1 s before to 1 s after the start:
+    coolant F, rise psi in 0.5 s | rises | middle of: leanest AFR, richest AFR, richest command | rises that read over 16.5, over 18
+       100-170, 3-4 |   21 |  15.7  12.9  10.5 | 19 %, 0 %
+       170-185, 3-4 |  371 |  15.3  12.4  12.9 | 9 %, 3 %
+       170-185, 4-5 |   24 |  15.4  12.1  12.0 | 12 %, 12 %
+       170-185, 5-30 |   20 |  19.3  11.5   9.9 | 65 %, 50 %
+       185-230, 3-4 |  100 |  15.6  12.5  13.1 | 14 %, 4 %
+       185-230, 4-5 |    5 |  15.9  11.4  10.8 | 40 %, 40 %
+       185-230, 5-30 |    7 |  15.9  12.0  10.7 | 42 %, 42 %
+       warm, fuel never cut                 3-4 |  471 |  15.4  12.4  12.9 | 10 %, 3 % | shortest pulse 2.56 ms
+       warm, fuel never cut                 4-5 |   29 |  15.4  11.9  11.9 | 17 %, 17 % | shortest pulse 2.05 ms
+       warm, fuel never cut                 5-30 |   27 |  17.3  11.6  10.2 | 59 %, 48 % | shortest pulse 2.05 ms
+       warm, fuel cut within 1 s (pulse 0)  3-4 |   32 |  19.1  12.1  12.0 | 84 %, 62 % | shortest pulse 0.00 ms
+       warm, fuel cut within 1 s (pulse 0)  4-5 |   16 |  20.3  11.5  10.1 | 87 %, 81 % | shortest pulse 0.00 ms
+       warm, fuel cut within 1 s (pulse 0)  5-30 |   41 |  20.3  10.8  10.1 | 97 %, 80 % | shortest pulse 0.00 ms
+       warm, fuel never cut, 20.19  |  144 |  15.3  12.2  12.8 | 9 %, 2 %
+       warm, fuel never cut, 20.19b |   11 |  16.0  12.4  11.0 | 36 %, 9 %
+       warm, fuel never cut, 20.19c |  171 |  15.5  12.5  12.8 | 18 %, 10 %
+       warm, fuel never cut, 20.19e |  201 |  15.4  12.4  12.9 | 10 %, 5 %
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. PEAK AND SUM differ because the tail after the rise (T2, item 111) does not use the table that the tune changed.
+2. "HIGHEST FUEL COMMAND" also holds the open loop map, so roll-in and spool-up differ between stock and tune for that reason.
+3. FIRST TRY of the log script compared the sensor with the command and gave +40 % lean everywhere. The command jumps at once and the sensor follows later; that number
+   meant nothing. It now shows the plain reading and leaves out rises near a fuel cut.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Tumble valves open in all runs; the third row (valves shut) was not used here.
+- No log exists with stock's rows, so the logs cannot compare the two.
+- A lean reading of 0.1 to 0.2 s is flattened by the sensor.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x030C38, 0x0ACB54, 0x0ACB68, [73B4], [7310].

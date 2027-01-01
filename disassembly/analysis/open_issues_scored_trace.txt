@@ -1,0 +1,51 @@
+====================================================================================================================
+THE OPEN ISSUES, SCORED AGAIN
+====================================================================================================================
+Date           : 2026-12-31 (Batch 55 row 390, corrections item 576)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_open_issues_scored.py (all PASS); fn_dump listings.
+Builds on      : items 517 to 575
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 390): which issues of docs/open-issues.md are still open, and what would close each?
+
+SHORT ANSWER: six issues are left. The one to do first needs no ROM work: a full-pedal pull on 20.19e.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+One pass over the raw logs of 20.18a, 20.19, 20.19c and 20.19e. Then every issue of the page was looked up in items 517 to 575.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    20.18a    6.5 h | knock steps on the pedal 37 (5.7 an hour), after a lift 12, deepest -4.20 | highway cruise cell 2 in 9.1 min | 95 F and up, load 0.8-1.2 1 in 4.8 min | pull-away cell 4 in 2.7 min | over 8 psi 0 in 2.1 min
+            open loop over 70 mph 61 % of 106 min | highest boost 22.5 psi, injector share 101 %, longest full pedal in boost 0.6 s | learned knock below 0 for 0.0 % of the time
+    20.19     2.6 h | knock steps on the pedal 22 (8.5 an hour), after a lift 2, deepest -2.80 | highway cruise cell 3 in 8.8 min | 95 F and up, load 0.8-1.2 0 in 0.4 min | pull-away cell 3 in 0.6 min | over 8 psi 0 in 0.9 min
+            open loop over 70 mph 65 % of 95 min | highest boost 21.9 psi, injector share 104 %, longest full pedal in boost 0.0 s | learned knock below 0 for 0.3 % of the time
+    20.19c    9.8 h | knock steps on the pedal 18 (1.8 an hour), after a lift 8, deepest -4.20 | highway cruise cell 3 in 3.6 min | 95 F and up, load 0.8-1.2 3 in 12.0 min | pull-away cell 2 in 4.4 min | over 8 psi 0 in 0.8 min
+            open loop over 70 mph 52 % of 40 min | highest boost 22.3 psi, injector share 106 %, longest full pedal in boost 1.9 s | learned knock below 0 for 0.1 % of the time
+    20.19e    7.7 h | knock steps on the pedal 30 (3.9 an hour), after a lift 9, deepest -4.20 | highway cruise cell 9 in 15.0 min | 95 F and up, load 0.8-1.2 0 in 0.2 min | pull-away cell 7 in 2.3 min | over 8 psi 3 in 0.4 min
+            open loop over 70 mph 48 % of 143 min | highest boost 17.8 psi, injector share 76 %, longest full pedal in boost 0.0 s | learned knock below 0 for 0.1 % of the time
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. "AFTER A LIFT" are steps within 1.5 s of a closed pedal: shifts and lifts, the false ones (item 523).
+2. PULL-AWAY KNOCK was there in 20.18a and 20.19 too. 20.19c with 2 steps is the odd one out, or luck: 2 against 7 in such short times proves little.
+3. A STEP OF LEARNED KNOCK is not a knock step and is counted by time only.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Load is airflow x 60 / rpm; the ECU's own is up to 5 % more.
+- Drives differ in weather, road and load, so per-hour numbers do not compare revs.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

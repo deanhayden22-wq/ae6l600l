@@ -1,0 +1,105 @@
+====================================================================================================================
+20.19f ON THE DECEMBER HIGHWAY
+====================================================================================================================
+Date           : 2026-12-31 (Batch 56 row 395, corrections item 581)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/replay_19f_december.py and highway_knock_by_rev.py (log tools, no PASS list).
+Builds on      : items 541, 563, 575, 580
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 395): how much less timing do the December knocks get from 20.19f, and do the changed cells get reached?
+
+SHORT ANSWER: 0.69 degrees less timing at all twelve highway knocks and 2.5 degrees less cam at all nine pull-away knocks. Whether that is enough is doubtful for the timing.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+1. Every fall of FBKC, and of FLKC by a full 1.0, in the 11 logs of 12-9. 100 rows before it go through the whole program, with 20.19e and with the copy of item 580.
+2. All raw logs since 20.12, each file once: minutes and knock incidents in 5th gear, 3100 to 3600 rpm, log load 0.90 to 1.15, by rev, beside the timing of the rev's own file.
+
+====================================================================================================================
+OBSERVED: THE DECEMBER KNOCKS
+====================================================================================================================
+    steps found: 34 | within 1.5 s of a closed pedal: 4
+    log row kind size | rpm, ECU load, gear, intake F | logged timing without knock feedback, 20.19e, 20.19f | less timing, less cam | after a lift
+      0001  25081 FBKC 1.40 | 2505 1.47 5  45 |  17.9  17.9  17.9 | 0.00  0.0 |
+      0001  28189 FBKC 1.40 | 3228 1.09 5  39 |  20.9  20.5  19.9 | 0.62  0.0 |
+      0001  28538 FLKC 1.00 | 3265 1.40 5  39 |  19.5  19.7  19.3 | 0.37  0.0 |
+      0001  33822 FBKC 1.40 | 3219 2.22 5  41 |  14.9  15.6  15.6 | 0.00  0.0 |
+      0001  33864 FBKC 1.40 | 3392 3.21 5  41 |  12.1  11.9  11.9 | 0.00  0.0 |
+      0001  51369 FBKC 1.40 | 3338 1.01 5  39 |  20.9  20.8  20.1 | 0.70  0.0 |
+      0001  51381 FBKC 2.80 | 3326 1.01 5  39 |  20.7  20.7  20.0 | 0.70  0.0 |
+      0001  54332 FBKC 1.40 | 3454 1.01 5  39 |  20.9  21.0  20.2 | 0.70  0.0 |
+      0001  82862 FBKC 1.40 | 3375 2.46 5  43 |  14.4  14.8  14.8 | 0.00  0.0 |
+      0001 110542 FBKC 1.40 | 3530 0.98 5  43 |  20.9  21.1  20.4 | 0.70  0.0 |
+      0001 126089 FBKC 1.40 | 3106 1.25 5  45 |  19.9  19.9  19.5 | 0.39  0.0 |
+      0001 133966 FBKC 1.40 | 2029 1.02 2  50 |   9.4   8.8   8.8 | 0.00  2.2 | lift
+      0002   2887 FBKC 1.40 | 2310 1.03 4  52 |  18.9  19.1  19.1 | 0.00  1.9 |
+      0002   2890 FBKC 1.40 | 2308 1.02 4  52 |  18.8  19.2  19.2 | 0.00  1.8 |
+      0004  42785 FBKC 1.40 | 2681 1.19 4  70 |  17.9  18.4  18.4 | 0.07  0.0 |
+      0004  42863 FLKC 1.00 | 3285 1.39 4  70 |  19.0  19.1  18.7 | 0.39  0.0 |
+      0004  69481 FBKC 1.40 | 3406 1.28 5  70 |  18.9  19.2  18.6 | 0.61  0.0 |
+      0004  75055 FBKC 1.40 | 1918 1.19 1  77 |  15.4  15.6  15.6 | 0.00  3.3 |
+      0004  81416 FBKC 1.40 | 1720 1.19 3  70 |  14.4  15.5  15.5 | 0.00  2.3 |
+      0004  81418 FBKC 1.40 | 1712 1.20 3  70 |  14.3  15.3  15.3 | 0.00  2.2 |
+      0005  16964 FBKC 1.40 | 3428 1.01 5  72 |  19.9  19.7  19.0 | 0.70  0.0 |
+      0005  35163 FBKC 1.40 | 3497 1.10 5  55 |  20.9  20.5  19.8 | 0.70  0.0 |
+      0005  61482 FBKC 1.40 | 1906 1.08 1  84 |  15.4  15.2  15.2 | 0.00  3.5 |
+      0005  72064 FBKC 1.40 | 3260 1.06 5  54 |  20.4  20.4  19.7 | 0.66  0.0 |
+      0005  86511 FBKC 1.40 | 3268 1.15 5  54 |  19.9  20.0  19.3 | 0.67  0.0 |
+      0005  88216 FBKC 1.40 | 3407 1.09 5  54 |  20.9  20.5  19.8 | 0.70  0.0 |
+      0005  88276 FBKC 1.40 | 3372 0.98 5  54 |  20.9  20.6  19.9 | 0.70  0.0 |
+      0005  88277 FBKC 1.40 | 3388 0.98 5  54 |  20.8  20.7  20.0 | 0.70  0.0 |
+      0006   7147 FBKC 1.40 | 1251 1.14 4  52 |  13.4  14.0  14.0 | 0.00  0.0 | lift
+      0008  17775 FBKC 1.40 | 2183 1.02 1  54 |  18.4  18.5  18.5 | 0.00  2.7 |
+      0008  17776 FBKC 1.40 | 2216 1.01 1  54 |  18.3  18.5  18.5 | 0.00  2.6 |
+      0008  19468 FBKC 1.40 | 5205 2.58 3  41 |  17.9  17.7  17.7 | 0.00  0.0 |
+      0011   5538 FBKC 1.40 | 2810 1.03 4  41 |  19.9  19.9  19.7 | 0.18  0.0 | lift
+      0011   5540 FBKC 1.40 | 2833 1.06 4  41 |  19.8  20.2  20.0 | 0.20  0.0 | lift
+    highway, 3100 to 3600 rpm, load .9 to 1.2: 12 steps | less timing 0.69 on average | less cam 0.0 | touched at all 12
+    pull-away, 1500 to 2500 rpm, load .95 to 1.35: 9 steps | less timing 0.00 on average | less cam 2.5 | touched at all 9
+    the rest: 13 steps | less timing 0.17 on average | less cam 0.0 | touched at all 6
+    replay against logged timing: half of the rows within 0.2 degrees, nine in ten within 0.6
+    functions that did not run: none
+
+====================================================================================================================
+OBSERVED: THE SAME ZONE IN OLDER REVS
+====================================================================================================================
+    rev | minutes in the zone, incidents, steps | incidents a minute, 95 % range | intake F | base + knock advance at 3350 rpm, load 1.0, cam map
+      20.12  |  31.4   4   6 | 0.13  0.03 to 0.33 |  86 | 20.3  20.0
+      20.13  |  12.2   3   3 | 0.25  0.05 to 0.72 |  71 | 20.3  20.0
+      20.14  |  16.3   2   2 | 0.12  0.01 to 0.44 |  67 | 20.3  20.0
+      20.15  |  10.4   2   4 | 0.19  0.02 to 0.69 |  74 | 20.3  20.0
+      20.17  |   1.9   0   0 | 0.00  0.00 to 1.99 |  90 | 20.3  20.0
+      20.18  |   1.4   1   1 | 0.69  0.02 to 3.85 |  94 | 20.3  20.0
+      20.18a |  16.0   6   6 | 0.38  0.14 to 0.82 |  82 | 20.3  12.4
+      20.19  |  16.2   5   5 | 0.31  0.10 to 0.72 |  79 | 20.8  12.4
+      20.19c |   8.5   3   3 | 0.35  0.07 to 1.04 |  79 | 20.8  12.4
+      20.19e |  27.1   9  12 | 0.33  0.15 to 0.63 |  51 | 20.8  14.2
+    by timing: degrees | minutes, incidents, a minute, 95 % range
+      20.3 |  89.6  18  0.20  0.12 to 0.32 | 20.12 20.13 20.14 20.15 20.17 20.18 20.18a
+      20.8 |  51.8  17  0.33  0.19 to 0.53 | 20.19 20.19c 20.19e
+    chance of so few or fewer at the lower timing if timing did not matter: 10 %
+    same cam (12.4): 20.18a at 20.3 degrees 0.38 a minute, 20.19 and 20.19c at 20.8 0.32 a minute
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE EDITS SIT RIGHT. Load is the program's own, not the log's MAF x 60 / rpm.
+2. 20.19f ENDS 0.2 DEGREES UNDER 20.12 to 20.18a at load 1.0. Those revs had 0.20 incidents a minute. That is the best guess for 20.19f (inferred).
+3. OTHER THINGS CHANGED TOO between those revs: cam, airflow curve, air temperature, leaks repaired in June. So the two groups are no clean comparison.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A knock can move to another moment when timing changes; the replay cannot show that.
+- Small numbers: 35 incidents in all.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

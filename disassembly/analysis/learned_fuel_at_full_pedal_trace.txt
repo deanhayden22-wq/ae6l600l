@@ -1,0 +1,91 @@
+====================================================================================================================
+THE LEARNED FUEL CELL THAT FULL PEDAL USES
+====================================================================================================================
+Date           : 2026-12-31 (Batch 50 row 351, corrections item 538)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_learned_fuel_at_full_pedal.py (all PASS); fn_dump listings.
+Builds on      : items 116, 480, 498, 505, 527
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 351): full pedal takes the value learned over 40 g/s at cruise: is that value right for it?
+
+CORRECTED 2026-12-31 by item 542: "2 to 5 % less" below counts rows with load changing. Calm rows want 0 to 3 % less, and the cell ends near -1.5 %.
+
+SHORT ANSWER: full pedal takes the value learned over 40 g/s. In closed loop that is almost only cruise at 40 to 50 g/s, where the engine wants 2 to 5 % less
+fuel than the airflow curve gives. Over 170 g/s it wants 1 % more. So the value is wrong for full pedal. So far the cell is nearly empty. With the limit
+at 50 g/s, as in stock, it stays empty.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+1. All 20.19c / 20.19e raw logs: minutes in closed loop in each airflow range, trims there, and the wideband against the command in open loop in calm
+   stretches (0.32 s wideband delay, as in item 527), with the applied AFL and with it taken out.
+2. Whole program with the engine model of item 474. Airflow reading 4 % too high at 43 g/s, right at full pedal. Steady for 0 to 120 s, then 5000 rpm, load
+   2.4. Upper limit at 40, 50 and 60 g/s in copies in memory.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    folder | closed loop minutes in 0-6, 6-23, 23-40, over 40 g/s | AFC+AFL, AFL in each (middle of the logs) | AFL applied over 40 g/s, first and last log
+       11-20 20.19c | 2 15 10 3 | +1.2 +1.2; -3.1 -2.7; -1.2 -3.1; -3.1 +0.8; | +0.8 +0.8
+       11-24 20.19e | 1 6 2 0 | +0.0 +1.6; -1.6 +0.0; -1.6 +0.0; -1.6 +0.0; | +0.0 +0.0
+       11-28 20.19e | 1 9 4 0 | -2.0 +1.6; -2.3 -0.8; -1.6 +0.0; -2.0 +0.0; | +0.0 +0.0
+       12-9 20.19e  | 8 35 34 16 | +0.8 +0.4; -3.1 -3.1; -2.3 -3.1; -4.7 -0.8; | -0.8 -0.8
+       7-29 20.19c  | 0 3 1 0 | +0.0 +3.1; -0.8 +0.0; -3.1 -0.8; - -; | +0.0 +0.0
+       8-14 weekend | 10 31 18 2 | +0.8 +1.6; +0.0 +1.6; -0.8 +0.0; -0.8 +0.8; | +1.6 +0.8
+       8-2 20.19c   | 13 50 19 2 | +0.4 +0.8; -1.2 +0.4; -2.3 -1.6; -3.1 +0.0; | +0.0 +0.0
+       8-22 20.19c  | 0 6 3 0 | +1.6 +3.1; +0.0 +1.6; -2.7 -1.6; -3.5 +0.8; | +0.8 +0.8
+       8-4 2 20.19c | 2 16 5 1 | -3.5 +1.6; +1.2 +2.3; -0.8 -2.3; -0.4 +0.0; | +0.0 +0.0
+       8-4 20.19c   | 0 4 2 0 | +0.8 +2.3; -1.6 +0.8; -2.7 -1.6; -2.3 +0.0; | +0.0 +0.0
+       8-8 20.19c   | 0 3 5 0 | -2.3 +1.6; -2.7 -0.8; -3.1 -0.8; -2.7 +0.0; | +0.0 +0.0
+    closed loop over 45, 50, 60, 70 g/s, all logs: 5.2 0.1 0.0 0.0 minutes of 342
+    boost, open loop: g/s | points | error as driven %, middle (middle half) | with AFL taken out | AFL applied there
+       40-60 | 10433 | -0.0 (-2.7 +3.0) | +0.2 (-2.5 +3.3) | +0.0 (-0.8 +0.0)
+       60-90 | 2990 | +3.5 (+0.6 +6.5) | +3.7 (+0.8 +6.7) | +0.0 (-0.8 +0.0)
+       90-130 | 120 | +4.4 (+2.2 +6.4) | +4.3 (+2.0 +6.4) | +0.0 (-0.8 +0.8)
+       130-170 | 49 | +3.0 (+0.6 +6.0) | +3.3 (+0.8 +6.0) | +0.0 (-0.8 +0.0)
+       170-220 | 19 | -0.8 (-2.9 +1.3) | -1.3 (-2.7 +1.1) | +0.0 (+0.0 +0.8)
+
+    limits g/s, 20.19e (6.0, 23.0, 40.0) stock (5.599999904632568, 10.0, 50.0)
+    upper limit, seconds at the steady point, its g/s | AFC, AFL there % | the four cells % | full pedal at 200 g/s: AFL applied %, lambda over the one asked for, pulse ms
+       40.0 0 43.0 | +0.0 +0.0 | 0.0 0.0 0.0 0.0 | +0.0 1.156 14.43 
+       40.0 15 43.0 | -2.5 -1.4 | 0.0 0.0 0.0 -1.4 | -1.4 1.173 14.23 
+       40.0 40 43.0 | -0.8 -3.0 | 0.0 0.0 0.0 -3.0 | -3.0 1.192 14.00 
+       40.0 120 43.0 | -0.8 -3.0 | 0.0 0.0 0.0 -3.0 | -3.0 1.192 14.00 
+       50.0 0 43.0 | +0.0 +0.0 | 0.0 0.0 0.0 0.0 | +0.0 1.156 14.43 
+       50.0 15 43.0 | -2.5 -1.4 | 0.0 0.0 -1.4 0.0 | +0.0 1.156 14.43 
+       50.0 40 43.0 | -0.8 -3.0 | 0.0 0.0 -3.0 0.0 | +0.0 1.156 14.43 
+       50.0 120 43.0 | -0.8 -3.0 | 0.0 0.0 -3.0 0.0 | +0.0 1.156 14.43 
+       60.0 0 43.0 | +0.0 +0.0 | 0.0 0.0 0.0 0.0 | +0.0 1.156 14.43 
+       60.0 15 43.0 | -2.5 -1.4 | 0.0 0.0 -1.4 0.0 | +0.0 1.156 14.43 
+       60.0 40 43.0 | -0.8 -3.0 | 0.0 0.0 -3.0 0.0 | +0.0 1.156 14.43 
+       60.0 120 43.0 | -0.8 -3.0 | 0.0 0.0 -3.0 0.0 | +0.0 1.156 14.43 
+    A0 PASS every function ran
+    A1 PASS two minutes at 43 g/s: -3.0 % learned, in the cell over the limit of 40
+    A2 PASS full pedal then runs 3.1 % leaner (after 40 s 3.1 %)
+    A3 PASS limit at 50 or 60: the same is learned in the cell below, and full pedal stays as it was (0.0, 0.0 %)
+    A4 PASS at the steady point itself nothing changes
+    ALL PASS 5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. 12-9, 16 MINUTES OVER 40 g/s: trims −4.7 % but the cell only at −0.8 %. AFC carried the rest. Learning needs |load change| under 0.012, 16 or 40 passes
+   in one piece and no change to open loop (item 116); on the highway the loop opens up to 14 times a minute (item 491).
+2. THE LAMBDA COLUMN is not a prediction: the engine model is set right at 43 g/s only. Compare the rows with each other.
+3. STOCK HAS 50 g/s with a smaller airflow curve. The tune lowered it to 40, so the cell gets values it did not get in stock.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 19 calm points over 170 g/s. In a pull the airflow rises all the time, so few rows pass the filter. Plus or minus 2 %.
+- The wideband is taken as right. Front sensor and wideband agree within 1 % on this car (item 498).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x034D52, 0x03452A, 0x034B1C, [787F], [7878], [316C]..[3184], 0x0CC074..0x0CC07C.

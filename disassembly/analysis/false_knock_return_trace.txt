@@ -1,0 +1,79 @@
+====================================================================================================================
+FALSE KNOCK AFTER A SHIFT: WHAT SHORTENS THE TIMING LOSS
+====================================================================================================================
+Date           : 2026-12-31 (Batch 48 row 336, corrections item 523)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_false_knock_return.py (all PASS); fn_dump listings.
+Builds on      : items 473, 520, 522; docs/open-issues.md, 2026-06-07
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 336): how long does timing stay low after one heard knock with the count at 125, 70 and 35, and what does a shorter count cost when knock is real?
+
+SHORT ANSWER: one false knock costs 1.4 degrees for up to 2.3 s with the tune's count of 70. Stock's 125 makes that 4.0 s, 35 would make it 1.2 s. With
+real knock a count of 35 nearly doubles the number of knocks (18 against 10 in 20 s) and gives no timing back on average. In the 20.19c/e logs
+there is little left to win: 15 cases after a fuel cut in 17.5 hours, none under -2.8. Leave it at 70.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Whole 20.19e program at 2600 rpm, load 1.1 (where only FBKC answers), "Feedback Correction Negative Advance Delay" (0x0D29DE) at 125, 70 and 35 in
+copies. False knock: 1, 2 or 6 knocks, then none. Real knock: one knock per engine cycle as long as less than 1 (or 3) degrees are off.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    false knock, 2600 rpm, load 1.1: count, knocks | deepest FBKC | back at 0 after s
+       125 1 | -1.40 | 4.03
+       125 2 | -2.80 | 8.10
+       125 6 | -8.40 | 24.25
+       70 1 | -1.40 | 2.27
+       70 2 | -2.80 | 4.56
+       70 6 | -8.40 | 13.81
+       35 1 | -1.40 | 1.17
+       35 2 | -2.80 | 2.34
+       35 6 | -8.40 | 7.14
+    real knock for 20 s: count, degrees the engine needs | knocks heard | taken off on average | IAM
+       125 1.0 | 6 1.57 1.0
+       125 3.0 | 7 3.67 1.0
+       70 1.0 | 10 1.56 1.0
+       70 3.0 | 11 3.67 1.0
+       35 1.0 | 18 1.55 1.0
+       35 3.0 | 19 3.64 1.0
+    N1 PASS time low = knocks x 4 x count x 8 ms: one knock 4.0 s at 125, 2.3 s at 70, 1.2 s at 35
+    N2 PASS with real knock half the count means nearly twice as many knocks
+    N3 PASS and the average timing taken off is the same
+    ALL PASS 3
+
+  In the logs, every stretch with FBKC under 0:
+
+    after a fuel cut 15
+       deepest -1.5 to 0.0: 12, back at 0 after 1.98 s (middle), 0.24 to 2.28; degrees x seconds in all 18
+       deepest -3.0 to -1.5: 3, back at 0 after 2.92 s (middle), 1.68 to 2.96; degrees x seconds in all 16
+    other 38
+       deepest -1.5 to 0.0: 30, back at 0 after 2.22 s (middle), 0.08 to 2.28; degrees x seconds in all 48
+       deepest -3.0 to -1.5: 6, back at 0 after 2.14 s (middle), 1.32 to 3.56; degrees x seconds in all 28
+       deepest -12.0 to -3.0: 2, back at 0 after 1.18 s (middle), 0.80 to 1.56; degrees x seconds in all 8
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE RULE: time low = knocks x 4 steps x count x 8 ms. "Negative Advance Value" (0.35) works the same way: 0.70 halves the time too.
+2. THE LOGS AGREE: 2.0 to 2.2 s in the middle, 2.28 at most for one knock. It is shorter where learning opens again and FBKC runs back in 0.1 s.
+3. REAL KNOCK. The program feels its way back until it knocks again. The count sets how often it asks. Average timing is the same, so a shorter
+   count buys nothing there and costs knocks.
+4. THE 2026-06 PROBLEM (-8.4 and deeper after shifts) took 13 s to go. It is gone from these logs: the deepest after a cut is -2.8.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The knock model is the simplest one: a fixed limit. Heat building up from repeated knock is not in it and speaks against a short count.
+- "After a fuel cut" means injectors off within the last 2.5 s. Whether such a knock is false is not in the log.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. 0x04438C: knock_whole_program_trace.txt.

@@ -14,7 +14,7 @@ Cell names are project labels: a lead, not proof. The cell, step and offset are 
 | `0x000` | `[8F0B]` | put_8F0B_out_8F0B | raw byte | |
 | `0x007` | `[AF73]` | scan_load | raw byte | |
 | `0x008` | `[4144]` | coolant_temp_from_adc | 1 | -40 |
-| `0x009` | `[76D4]` | afc_factor_76D4 | 0.0078125 | -1 |
+| `0x009` | `[76D4]` | afc_factor_76D4 | 0.0078125 | 0 |
 | `0x00A` | `[7878]` | afl_applied_7878 | 0.0078125 | -1 |
 | `0x00D` | `[620C]` | manifold_pressure | 7.50063 | 0 |
 | `0x00E` | `[6624]` (high byte) | rpm | 0.25 | 0 |
@@ -37,7 +37,7 @@ Cell names are project labels: a lead, not proof. The cell, step and offset are 
 | `0x029` | `[64D8]` | accel_pedal | 0.392157 | 0 |
 | `0x02E` | `[6388]` | fuel_level_litres_out_6388 | 0.02 | 0 |
 | `0x030` | `[5C98]` | wastegate_duty_pct | 0.392 | 0 |
-| `0x032` | `[69F0]` | vapour_valve_share | 0.392157 | 0 |
+| `0x032` | `[69F0]` | vapour_valve_share | 0.0039216 | 0 |
 | `0x033` | `[403A]` | adc_result_11_403A | 0.02 | 0 |
 | `0x034` | `[4046]` | adc_result_17_4046 | 0.02 | 0 |
 | `0x03B` | `[8354]` | fuel_pump_duty_pct | 0.391389 | 0 |

@@ -1,0 +1,65 @@
+====================================================================================================================
+THE INJECTOR WORKSHEET FOR 680 CC
+====================================================================================================================
+Date           : 2026-12-31 (Batch 51 row 356, corrections item 543)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_injector_swap_680.py (all PASS); fn_dump listings.
+Builds on      : items 518, 535, 536
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 356): what changes at 680 cc against 1000, and how much easier are idle and dead time?
+
+SHORT ANSWER: the 680 cc worksheet gives today's fuel within 0.01 % everywhere. Idle and dead time are clearly easier than with 1000 cc. In exchange the
+injectors are 85 to 97 % open at 22 psi from 5600 rpm up, so there is no room beyond that.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+scripts/injector_rescale.py --new-cc 680 writes the numbers. emu_injector_swap_whole_program.py (item 518) puts them into a copy of 20.19e in memory
+and drives cranking, idle, cruise, stab, lift and full pedal. Then load 3.47 held at four engine speeds: what 36.5 psi absolute gives at full filling.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    point | pulse of cylinder 1 without dead time, real ms: today, 680, 1000 | fuel against today %: 680, 1000 | 0.1 ms of dead time is % of it: today, 680, 1000
+       cruise 2000 | 1.47 1.19 0.81 | -0.01 -0.02 | 6.8 8.4 12.4
+       idle        | 1.26 1.02 0.70 | -0.01 -0.02 | 7.9 9.8 14.4
+       light 1600  | 0.69 0.56 0.38 | -0.00 +0.02 | 14.4 17.8 26.2
+       cruise 3000 | 2.99 2.42 1.65 | -0.00 +0.01 | 3.3 4.1 6.1
+       stab        | 7.66 6.21 4.22 | -0.00 -0.00 | 1.3 1.6 2.4
+       lift        | 0.57 0.47 0.32 | +0.01 +0.00 | 17.4 21.5 31.6
+       back on     | 2.49 2.01 1.37 | -0.00 +0.00 | 4.0 5.0 7.3
+       full 4000   | 14.32 11.59 7.88 | +0.00 -0.00 | 0.7 0.9 1.3
+       full 5500   | 15.89 12.87 8.75 | -0.00 -0.00 | 0.6 0.8 1.1
+       full 6500   | 15.41 12.48 8.49 | -0.00 -0.00 | 0.6 0.8 1.2
+    cranking fuel at -10, 20, 80 C against today %: {680: [0.0, -0.0, -0.0], 1000: [0.0, -0.0, -0.0]}
+    load 3.47 (22.1 psi): widest of the four pulses ms, share of the time there is (120/rpm), dead time [7D84] not in it
+       5200 3.47 | today 21.7 ms 94 %, 680 17.6 ms 76 %, 1000 12.0 ms 52 %
+       5600 3.47 | today 22.6 ms 106 %, 680 18.3 ms 85 %, 1000 12.5 ms 58 %
+       6000 3.47 | today 22.4 ms 112 %, 680 18.2 ms 91 %, 1000 12.4 ms 62 %
+       6400 3.47 | today 22.4 ms 120 %, 680 18.2 ms 97 %, 1000 12.4 ms 66 %
+    E0 PASS every function ran
+    E1 PASS 680 cc with the whole worksheet: fuel within 0.01 % of today at every step
+    E2 PASS idle pulse 1.02 ms with 680, 0.70 with 1000, 1.26 today
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE SPLIT: the numbers in groups 1, 2 and 4 of the worksheet scale with k = 0.8098; dead time does not, it belongs to the injector.
+2. THE SHARE OF TIME is pulse over 120/rpm, the widest of the four cylinders (item 514), dead time not in it.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A linear injector. Small pulses of a real one are not in here (item 536).
+- Fuel pump and pressure are not in here.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: [7D94]..[7DA0], [7D84], 0x0CBE0C, 0x0CC400, 0x0CD058, 0x0CBE08, 0x0D6028, 0x0C14D0, 0x0C7360.

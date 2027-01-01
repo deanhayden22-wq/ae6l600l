@@ -11,6 +11,26 @@ Per-log review: `logs/REVIEW_LOG.md` (append-only, dated section per log).
 Sample rate: 25 Hz (40 ms per sample). All "≥1 second sustained" rules =
 ≥25 consecutive samples meeting the condition.
 
+## Checked against the program, 2026-12-31 (corrections item 577)
+
+Rules below that read a channel the wrong way, or a table that is not used. Numbers from 57 logs of 20.19c and 20.19e
+(`scripts/trace/checklist_rules_in_logs.py`).
+
+| Step | Rule | What holds |
+|---|---|---|
+| 1.2 | every fall of FLKC is a learned knock | **No.** FLKC shows the cell the engine is in. Of 108 falls 102 were 0.25 or 0.75: another cell with an older value. Only a fall of **1.0** (the size of one learning step, 6 of 108) can be a knock. `flkc_cell_trace.py` tells them apart. So `flkc_decrements`, `event_count_flkc` and `knock_any` count far too many |
+| 1.1 | rows with FBKC under 0 | They count how long timing stayed off, not knocks: 2,332 rows for 65 steps. Use steps (`event_count_fbkc`) |
+| 1.2 | FBKC steps | A step within 1.5 s of a closed pedal (17 of 65) is a shift or a lift: give it apart |
+| 1 | `KNOCK_FLAG` | Do not use it: 98 % of its rows are idle or light load, where nothing answers (item 533) |
+| 1.4, 2.7.4 | load | The ECU's own load is up to 5 to 7 % over the log's at 3300 to 4000 rpm; `ecu_load.py` gives it |
+| 2, 2.7 | Throttle over 95 % | Fine as a rule. The column is 1.25 x the program's plate angle (item 572) |
+| 2.3 | WGDC pegged at 100 % | The tune stops at **80 %** |
+| 2.3 | MAP | ends at 36.98 psi absolute, 22.3 psi of boost |
+| 4 | Primary OL B Low, B High | never read; only "KCA Alternate Mode" (`0xCFD30`) is. Scan that one |
+| 5.5 | 8 rows of delay for `wbo2` | Keep it. 6 rows fit best for averages (0.481 against 0.487 AFR, no matter), 8 to 10 give the fewest false events, because a fuel cut shows late |
+| all | first 2 s of a log | can show coolant and air temperature of the drive before (13 of 105 logs, item 569) |
+| after a start | fuel under 40 s | after-start fuel still runs; do not judge the mixture (item 564) |
+
 ---
 
 ## Step 0 — Pre-flight

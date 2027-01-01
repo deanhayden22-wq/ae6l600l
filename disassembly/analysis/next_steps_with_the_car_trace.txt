@@ -1,0 +1,47 @@
+====================================================================================================================
+THE NEXT STEPS WITH THE CAR
+====================================================================================================================
+Date           : 2026-12-31 (Batch 57 row 409, corrections item 595)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_car_log_list.py (all PASS); fn_dump listings.
+Builds on      : items 443, 545, 580 to 594
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 409): what to build, what to log, what to drive, in order, and what does each result decide?
+
+SHORT ANSWER: docs/next-steps-with-the-car.md.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The results of items 545 and 580 to 594 put in the order in which they depend on each other. The log list was made again with a group for the defrost test and checked against the ROM's own reads.
+
+====================================================================================================================
+OBSERVED: THE LOG LIST CHECKED
+====================================================================================================================
+    L1 PASS 84 cells; width seen directly for 60; reached only through pointers or record helpers: {'81AD': [], '81AE': [], '81AF': [], '81B0': [], '320C': [], '3214': [], '321C': [], '3224': [], '31BC': [], '31C4': [], '31CC': [], '31D4': [], '81D0': [], '81D1': [], '81D2': [], '81D3': [], '81B6': [], '81B7': [], '81B8': [], '81B9': [], '7D8C': [], '2060': [], '5BAE': [], 'B740': []}
+    L2 PASS bytes per group {'A': 32, 'B': 27, 'C': 15, 'D': 23, 'E': 34, 'F': 14, 'G': 22, 'H': 26, 'I': 12, 'J': 9}, room for 38
+    L3 PASS files match the script: True; cells not named in their item: []
+    L4 PASS 85 channels, names unique and not used in logcfg.txt
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHY THE KNOCK CELLS COME FIRST: item 588 found no link between timing and count, and a flag at light load. If it is noise, the timing half of 20.19f cannot succeed, whatever the score says.
+2. SPEED: 5200 rpm in 3rd gear is 62.6 mph with the gear measured in the logs (4983 rpm per mile).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- None of the extra channels has been tried on the car.
+- Stop limits for FBKC and wideband are judgement.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -1,0 +1,95 @@
+====================================================================================================================
+CLOSED LOOP TO LOAD 1.06 AND THE LEARNED FUEL CELL
+====================================================================================================================
+Date           : 2026-12-31 (Batch 51 row 355, corrections item 542)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_closed_loop_learned_fuel.py (all PASS); fn_dump listings.
+Builds on      : items 116, 474, 491, 494, 521, 538
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 355): with open loop moved out of the cruise range, does the cell full pedal uses fill, and how much leaner does a pull get?
+
+SHORT ANSWER: yes, the cell fills, within a minute in place of five. But it stops at about -1.5 %, with the edge moved or not. Full pedal is then 0.16 AFR
+leaner. The limit at 50 g/s would keep that away but is not needed for the edge edit.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+1. Calm stretches of the raw logs at 34 to 60 g/s, closed and open loop apart.
+2. The three 100 s highway pieces of item 491 driven one after the other in the whole program with a closed loop: the front sensor gets
+   (fuel the engine needs) / (trims) / (command), with the delay and lag of item 474. What the engine needs at each airflow is taken from the calm rows of
+   the logs (table NEED in the script). Then a full pedal point at 4800 rpm, load 2.4.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    12-9 CLOSED load: n, wideband richer than logged command %, richer than 14.7 %, AFC+AFL, AFL
+        0.5 53 0.1 1.6 -1.0 -3.1
+        0.6 355 0.5 2.2 0.7 -2.8
+        0.7 1178 0.0 1.8 -1.0 -2.3
+        0.8 1312 -0.1 1.8 -2.2 -0.8
+        0.9 296 -0.4 1.8 -2.8 -1.3
+        1.0 81 -1.8 1.6 -0.3 -3.1
+    12-9 OPEN load: n, wideband richer than logged command %, richer than 14.7 %, AFC+AFL, AFL
+        0.8 332 -2.5 5.7 -0.8 -0.8
+        0.9 2033 0.4 11.5 -0.8 -0.8
+        1.0 1617 0.4 13.9 -0.8 -0.8
+        1.1 699 0.5 15.4 -0.8 -0.8
+        1.2 198 1.0 17.7 -0.8 -0.8
+        1.3 108 3.3 17.6 -0.8 -0.8
+        1.4 57 2.5 16.4 -0.8 -0.8
+    other CLOSED load: n, wideband richer than logged command %, richer than 14.7 %, AFC+AFL, AFL
+        0.5 58 1.0 1.7 -1.6 -0.8
+        0.6 306 0.3 1.2 -0.3 -0.8
+        0.7 758 0.1 1.2 -0.5 -0.8
+        0.8 794 -0.3 1.3 -1.6 -0.0
+        0.9 762 -0.9 0.6 -1.8 -0.8
+        1.0 483 -1.4 0.5 -1.9 -0.8
+        1.1 65 -2.6 0.8 -2.0 -1.6
+    other OPEN load: n, wideband richer than logged command %, richer than 14.7 %, AFC+AFL, AFL
+        0.2 58 -36.3 -26.1 0.8 0.8
+        0.8 219 -2.8 5.1 0.8 0.8
+        0.9 765 0.9 12.1 0.8 0.8
+        1.0 817 0.5 12.9 0.8 0.8
+        1.1 476 1.7 14.9 0.0 0.0
+        1.2 247 3.5 18.6 0.0 0.0
+        1.3 97 2.8 18.3 0.8 0.8
+        1.4 24 3.2 22.9 0.0 0.0
+
+    300.0 s of highway; over 40 g/s 66 % of it, over 50 23 %, over 60 5 %
+    copy, errors x | seconds in closed loop, of that over 40 g/s | the four learned cells %, every 50 s | full pedal after it: AFL applied %, pulse ms
+       as is      x1 | 139 37 | [0.0, 0.0, -0.1, 0.0] [0.0, 0.1, -0.1, -0.1] [0.0, 0.1, -0.1, -0.4] [0.0, 0.1, -0.7, -0.9] [0.0, 0.1, -0.8, -1.3] [0.0, 1.3, -1.4, -1.4] | -1.4 14.18 
+       only 50    x1 | 139 37 | [0.0, 0.0, -0.1, 0.0] [0.0, 0.1, -0.2, 0.0] [0.0, 0.1, -0.5, 0.0] [0.0, 0.1, -1.0, 0.0] [0.0, 0.1, -1.4, 0.0] [0.0, 1.3, -1.5, 0.0] | +0.0 14.39 
+       edge       x1 | 239 137 | [0.0, 0.0, 0.0, -1.1] [0.0, 0.1, -0.3, -1.7] [0.0, 0.1, -0.3, -1.1] [0.0, 0.1, -0.8, -1.2] [0.0, 0.1, -0.9, -1.5] [0.0, 1.3, -1.3, -1.5] | -1.5 14.17 
+       edge + 50  x1 | 239 137 | [0.0, 0.0, -1.1, 0.0] [0.0, 0.2, -1.4, -0.1] [0.0, 0.2, -1.3, -0.1] [0.0, 0.2, -1.3, -0.1] [0.0, 0.2, -1.5, -0.1] [0.0, 1.4, -1.5, -0.1] | -0.1 14.37 
+       as is      x2 | 139 37 | [0.0, 0.0, -0.3, 0.0] [0.0, -0.1, -0.4, -0.2] [0.0, -0.1, -0.4, -0.5] [0.0, -0.1, -1.6, -1.4] [0.0, -0.1, -2.0, -2.0] [0.0, 1.1, -3.2, -2.1] | -2.1 14.08 
+       edge       x2 | 239 137 | [0.0, 0.0, -0.8, -1.5] [0.0, -0.1, -1.5, -2.3] [0.0, -0.1, -1.6, -1.6] [0.0, -0.1, -2.5, -1.7] [0.0, -0.1, -2.7, -2.3] [0.0, 1.2, -3.4, -2.3] | -2.3 14.06 
+    V0 PASS every function ran
+    V1 PASS with the edge at load 1.06 closed loop over 40 g/s lasts 137 s in place of 37
+    V2 PASS the cell gets there sooner (after 50 s -1.1 against 0.0 %), not deeper (at the end -1.5 against -1.4)
+    V3 PASS full pedal then gets -1.5 % less fuel; with errors twice as large -2.3
+    V4 PASS with the limit at 50 g/s full pedal gets -0.1 %
+    ALL PASS 5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. A FIRST MODEL gave -9.8 %: it took the ECU's own load compensation (0 to 7 %) as an error. In the car that compensation is right on the whole
+   (item 521). The model here takes the error straight from the logs, so it cannot count it twice.
+2. CLOSED LOOP AND OPEN LOOP disagree at the same airflow by 1 to 2 %. Closed loop rows are at higher rpm and lower load. Not resolved further.
+3. THE SECOND CELL jumps by about 1 % at the end: that is the 1.5 s at light load before the pull.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Three pieces of one trip.
+- Learning on the car also waits for coolant at 75 to 95 C and for other gates; here they are all met.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x034D52, 0x03452A, [7448], [76D4], [7878], [3184], 0x0CC07C, 0x0CFD30.

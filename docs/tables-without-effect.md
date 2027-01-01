@@ -29,7 +29,7 @@ again with the switch flipped (table read, or result changed).
 | Table | Address | Why |
 |---|---|---|
 | Requested Torque SI-DRIVE Sport Sharp, Intelligent; Requested Torque Limit B | `0x0F9C60`, `0x0F9EE0`, `0x0F98A0` | byte `[5DB5]` = 1 takes Sport and Limit A. Keep all of them equal anyway |
-| Timing Compensation Per Gear 1st to 5th, and its two Activation tables | `0x0D5394`..`0x0D5454`, `0x0D2D38`, `0x0D2D40` | multiplied by `0x0D2D48` = 0.0. The tune's edit to 5th gear and to the activation limits does nothing |
+| Timing Compensation Per Gear 1st to 5th, and its two Activation tables | `0x0D5394`..`0x0D5454`, `0x0D2D38`, `0x0D2D40` | multiplied by `0x0D2D48` = 0.0. **Never set that to 1: it would add 9 to 13 degrees. Only -0.12 makes the table do what the editor shows (item 524).** The tune's edit to 5th gear and to the activation limits does nothing |
 | CL Delay Minimum (ECT); CL Delay Maximum (Throttle), (Vehicle Speed), (Engine Load), Engine Speed (Per Gear), (Neutral); Engine Load Counter Threshold | `0x0CC17C`, `0x0CC1D8`, `0x0CC1F4`, `0x0CC204`, `0x0CC180`, `0x0CC1A8`, `0x0CBC5A` | they only set the delay to 0, and "CL to OL Delay" is 0 already (750 in stock) |
 | CL to OL Transition with Delay: (Throttle), (Base Pulse Width), both hystereses; Transition Counter Step Value (MAF) | `0x0CCD78`, `0x0CE5F8`, `0x0CC178`, `0x0CC174`, `0x0CE640` | they only run the counter that is compared with that delay |
 

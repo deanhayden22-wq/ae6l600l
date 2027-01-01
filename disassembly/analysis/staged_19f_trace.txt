@@ -1,0 +1,82 @@
+====================================================================================================================
+THE STAGED 20.19f IN A COPY
+====================================================================================================================
+Date           : 2026-12-31 (Batch 56 row 394, corrections item 580)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_staged_19f.py (all PASS); fn_dump listings.
+Builds on      : items 126, 127, 128, 568, 575
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 394): does each edit of the staged 20.19f do what it is meant to, and is anything else touched?
+
+SHORT ANSWER: yes, each edit does its job and nothing else moves. Two of the four are already in the newer 20.19e file.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The numbers of the owner's note written into 20.19e in memory. 80 steady points (1400 to 4300 rpm, load 0.8 to 1.8), warm, 25 C air, and six pedal positions at 6400 rpm. The file of
+22 November comes out of git (51b41f8).
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    bytes changed without the checksum: 76 | written numbers off the staged ones by 0.007 at most
+    timing 20.19f less 20.19e | load 0.8 0.94 1.03 1.12 1.2 1.35 1.5 1.8
+       1400 | +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+       1700 | +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+       2000 | +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+       2300 | +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+       2800 | -0.10 -0.18 -0.18 -0.18 -0.15 -0.04 +0.00 +0.00
+       3100 | -0.27 -0.47 -0.47 -0.47 -0.43 -0.24 -0.08 +0.00
+       3300 | -0.48 -0.70 -0.70 -0.70 -0.69 -0.49 -0.28 +0.00
+       3500 | -0.47 -0.70 -0.70 -0.70 -0.70 -0.60 -0.42 +0.00
+       3900 | -0.14 -0.23 -0.23 -0.23 -0.23 -0.23 -0.17 +0.00
+       4300 | +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+    cam 20.19f less 20.19e | load 0.8 0.94 1.03 1.12 1.2 1.35 1.5 1.8
+       1400 | +0.00 +0.00 -0.12 -0.38 -0.32 -0.22 -0.00 +0.00
+       1700 | +0.00 -0.19 -1.17 -2.52 -2.13 -1.43 +0.00 +0.00
+       2000 | +0.00 -1.03 -2.74 -3.73 -3.20 -2.24 +0.00 +0.00
+       2300 | +0.00 -1.03 -2.15 -2.48 -2.17 -1.33 +0.00 +0.00
+       2800 | +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+       3100 | +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+       3300 | +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+       3500 | +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+       3900 | +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+       4300 | +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+    timing at 3300 rpm, load .94 1.03 1.12 1.2 | 20.19e: 19.31 19.21 19.11 18.99 | 20.19f staged: 18.60 18.50 18.40 18.30 |
+    largest difference: timing 0.703, cam 3.73, exhaust cam 0, mixture 0, load 0, pulse 0, duty 0, boost target 0, plate 0, torque 0, iam 0
+    6400 rpm: pedal V, torque request, duty 19e, 19f, 19e of 22 Nov | 0.95 0 0.0 0.0 0.0; 1.05 2 30.0 30.0 45.0; 1.20 20 30.0 30.0 45.0; 1.30 55 30.0 30.0 36.3; 1.60 181 45.0 45.0 45.0; 2.60 316 45.0 45.0 45.0;
+    check_tune:
+       TRAP cut the boost fuel cut (25.6 psi, 2.02 s) cannot act before P0108 (22.1 psi, 0.58 s) (418, 517)
+       LOOK duty 75 cells of Max Wastegate Duty are over 80 and act as 80 (126); same as before
+       TRAP feed boost target over what the injectors feed at 80 F air, colder is worse (519, 546), psi: 6000 rpm 17.0 against 15.5
+       LOOK gear4 Limit A in 4th gear is 350, so the last boost and duty column (360) is never used there (436)
+    F0 PASS every function ran; each staged number is a value the table can hold, within one step
+    F1 PASS timing goes down by 0.70 at most and nowhere up
+    F2 PASS cam goes down by 3.7 at most, only below 2500 rpm and from load 0.9
+    F3 PASS mixture, load, pulse, boost, throttle, exhaust cam: the same
+    F4 PASS no code more or less
+    F5 PASS the wastegate cell and the knock advance axis are already in the 20.19e file of 29 November, not in the one of 22 November (32 bytes apart)
+    ALL PASS 6
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. TIMING IN THE TABLE IS 1.5 degrees over what the program gives here: coolant and intake air take that (items 128, 481).
+2. SLOPE: base timing at load 0.94 and 1.2 goes down by the same 0.70, so the sum with the knock advance falls as little as before.
+3. DUTY at 6400 rpm and nearly no pedal is held by "Max Wastegate Duty" at 45; the 60 of the old cell never acted in full.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Steady points. What the edits do in the logged drives is row 395.
+- Whether less timing and less cam end the knock only a log can say.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

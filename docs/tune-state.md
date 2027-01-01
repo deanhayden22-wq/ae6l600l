@@ -1,5 +1,44 @@
 # Tune state — AE5L600L 20G
 
+## Read this first: what later findings changed (2026-12-31, corrections item 575)
+
+This page is a history. What was written at the time stays as it was; this list says which statements about the **program** are wrong today and which open points
+have an answer. Which table each rev changed, and whether the program uses it: `python3 scripts/trace/rev_edits_that_work.py` (147 table edits from 20.8 to 20.19e, 28 in tables that are never used).
+
+| This page says | What the program does | Item |
+|---|---|---|
+| The three open loop maps must be changed together | Only "KCA Alternate Mode" (`0xCFD30`) is used. Copies in B Low and B High do nothing. "OL B map crosses 13.82" means this map | 123, 417 |
+| 20.15: throttle and amount gates block tip-in; counter 3 to 5 = 160 to 265 ms | The gate looks at the throttle **plate**, not the pedal. 5 is a number of pulses in a row, then a pause of 22 passes; only Threshold **B** counts. "1.00 ms" is really 0.25 ms | 121, 432 |
+| 20.15 to 20.17a: tip-in tables A and B | Only base table B and "Compensation C (ECT)" are used | 121 |
+| "AFC accel enrichment had expired" | AFC is the closed loop trim. Extra fuel on rising load is a term of its own, `[73B4]` | 111, 560 |
+| `0xCC4EC` is a decel tier boundary | Right: rpm borders that choose the cell of the delay tables | 103, 113 |
+| 20.17: "Timing Comp Per Gear", 5th gear | Multiplied by 0.0: no effect. Setting the factor to 1 would add 9 to 13 degrees | 128, 524 |
+| 20.18: "Post-Transient Knock Window A/B Length" `0xD29C4` | Not a knock window: a length in a timing term that has never been seen to work on the car (`[7FBC]`) | 103, 111 |
+| 20.18: "Tau Input A Rising Load Activation" | The rows are not load. Row 2 works in normal driving, row 3 only with the tumble valves shut, row 1 never | 433 |
+| 20.19b/c: undecoded bytes at `0xD7E4C` to `0xD7E74` | "Idle Airflow Min Target Decel Adder (RPM x ECT)": the air at closed pedal, so the rev hang lever | 130 |
+| 20.19: undecoded bytes `0xD328D` to `0xD5BED` | "Timing Compensation A (IAT)" and "Knock Correction Advance Max Non-Cruise" | |
+| 20.12: `0xF1054` unknown | The rpm number of the launch patch | 108 |
+| No calibration lever holds the cam by coolant | The program parks the cam valve until 60 °C coolant, about 10 s of running and a learned base angle. None of these has a name in ECUFlash. A flash wipes learned values, which would explain the "lockout" on the first drive (inferred) | 127, 244 |
+| 20.19d: FLKC change | It moved the load borders (`0xD2F28`) | |
+| Knock advance axis fix "not yet in a bin in `rom/`" | It is, in the file called 20.19e since 29 November. See below | 128 |
+
+| Open point on this page | Answer | Item |
+|---|---|---|
+| −4.20 at 3151 rpm on 8-14, "the ECU then learned" | Three knocks in 0.1 s of one cylinder; nothing was learned from it | 522 |
+| Ghost zone knock, load 1.0 to 1.4 | It follows **rising** load, not a cell, not heat, not the cam | 526, 541, 563, 565 |
+| Hot light-load knock until 20.18 | Ended with the cam maps of 20.18a | 552, 557 |
+| A(IAT) roll-back in hot full-pedal air | Nothing is taken off from 4000 rpm up at 140 °F; a steeper table gives −3.5° | 551, 559 |
+| Lean at 1.5 to 1.6 V, rich at 2.1 to 2.4 V | A curve error of 3 % plus the season; leave it | 528 |
+| Rich by 0.45 AFR in open loop | The airflow curve has bumps at 2.83 to 3.52 V; the program adds nothing of that size | 521, 527 |
+| IDC over 100 % | The injectors feed about 23 psi at 5200 rpm, 19 at 5600, 15.5 at 6000 | 519 |
+| Fuel cut still fires on 39 of 40 lifts | The delay needs 115 to 150 counts to outlast a shift | 520 |
+| 18 psi, duty and 6400 rpm edits of 20.19e untested | Still so after 7.7 h of logs; the pull that tests them is worked out | 539, 545 |
+
+**Two files have been called 20.19e.** The one of 22 November (the car had it when it was flashed) and the one of 29 November, now in `rom/` on this branch. They differ in the rpm axis of
+"Knock Correction Advance Max Non-Cruise" and one start duty cell at 6400 rpm and zero torque. The axis moves timing by 0.79 degrees at most, only above load 3.53 between about
+3000 and 4400 rpm. The highest load in any 20.19e log is 3.41 (at most 3.6 as the ECU counts it), where the files are under 0.2 degrees apart: it makes no difference to the logs
+so far, and they cannot say which file is on the car.
+
 Captured 2026-06-04, updated 2026-06-05. 20.17 was driven 6-3 — a gentle 7-session commute (64 min sampled, **peak mrp only 14.35 psi**, so its top-end boost intent is still UNTESTED). Valid data (AVCS healthy, IAM 1.0 all drive). The drive was used for a deep **tip-in cusp-knock** investigation (1600-3000 × load 1.0-1.25). **20.17a built 2026-06-04**: single-variable BE-comp data reshape to defeat the low-BE tip-in cut. **Driven 6-5** (32 min, thin cusp data): first read says the cusp lean/knock is **NOT a tip-in fuel deficit** — see `20.17a verification drive (6-5)`. The earlier 5-25 AVCS-lockout note is preserved below.
 
 **On car for the 6-5 drive:** 20.17a *as-driven* = BE-comp `0xCD14C` lift PLUS an **accidental decel-tier change** (`0xCC4EC`: 2250/3000/4500 → 1000/2000/3500 RPM, a walked-back "stock decel" leftover). Dean reverted the decel post-drive (his tool recomputed the checksum), so the **on-disk `rom/AE5L600L 20g rev 20.17a.bin` is now BE-comp-only** (11-byte diff vs 20.17 = BE-comp data + checksum). **Staged to flash next:** that clean 20.17a bin, for a **weekend long drive** (more cusp residency + ideally a real boost pull). **Verdict so far (6-5, thin data):** cusp lean/knock is NOT a tip-in fuel deficit — confirm on the weekend.
@@ -992,6 +1031,7 @@ Verified diff 19c -> 19e: **457 bytes / 65 runs**, checksum valid, every changed
 - AVCS delivers 13-15 deg in the edited zone, no knock in 40 s.
 - One shift-class FBKC -1.4. IAM 1.0. FLKC and AFL reset by the flash.
 - **Untested: 18 psi target, WGDC, 6400 limit removal, FLKC axis.**
+  *(2026-12-31: state after all 20.19e logs in corrections item 539.)*
 
 ### 20.19e -> 20.19f — FLASHED, first log 2026-12-31
 

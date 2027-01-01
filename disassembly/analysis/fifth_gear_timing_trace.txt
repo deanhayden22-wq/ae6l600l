@@ -1,0 +1,82 @@
+====================================================================================================================
+LESS TIMING IN 5TH GEAR ONLY: THE ONE NUMBER THAT IS MISSING, AND ITS SIGN
+====================================================================================================================
+Date           : 2026-12-31 (Batch 48 row 337, corrections item 524)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_fifth_gear_timing.py (all PASS); fn_dump listings.
+Builds on      : items 128, 297, 417, 522; timing_sum_trace.txt
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 337): what has to change so that the 5th gear table acts, and does it then do what the table says?
+
+SHORT ANSWER: one number has to change, and its sign matters. The float 0x0D2D48 is 0.0 and has no definition. At -0.12 the 5th gear table takes off what the
+editor shows (1.08 degrees at load 2.5, 1.56 at 3.0), in 5th only, from half a second after the shift. AT 1.0 IT WOULD ADD 9 TO 13 DEGREES
+AT FULL BOOST, because the program uses the raw cells. Never set it to a positive number.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Whole 20.19e program in 5th and 4th gear at five points, with 0x0D2D48 as it is, at 1.0 and at -0.12 in copies in memory; then a shift 4th to 5th.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+043692: D22A  mov.l @(0x04373C),r2          ; = 0x000D2D48, the factor
+043694: F828  fmov.s @r2,fr8
+043698: F956  fmov.s @(r0,r5),fr9           ; [80F4], the table value
+04369C: F892  fmul fr9,fr8                  ; -> [80F0], added to the timing sum
+043682: D42B  mov.l @(0x043730),r4          ; 3rd gear table, used when a speed sensor or network code is set
+
+  Record 0x0AE5BC (5th): uint8, scale 1.0, bias 0. Cells 0 0 0 9 13 in all three rows. Definition: x * -0.12, so the editor shows -1.08 and -1.56.
+
+    copy, gear, rpm, load | total timing [7E90] | gear term [80F0] lowest, highest | gear byte [6812]
+       20.19e 5 3000 1.5 | 17.29 0.0 0.0 5
+       20.19e 5 3000 2.25 | 13.01 0.0 0.0 5
+       20.19e 5 3000 2.5 | 12.06 0.0 0.0 5
+       20.19e 5 3000 2.75 | 11.15 0.0 0.0 5
+       20.19e 5 4500 3.0 | 12.09 0.0 0.0 5
+       20.19e 4 3000 2.75 | 11.15 0.0 0.0 4
+       x 1 5 3000 1.5 | 17.29 0.0 0.0 5
+       x 1 5 3000 2.25 | 17.51 4.5 4.5 5
+       x 1 5 3000 2.5 | 21.06 9.0 9.0 5
+       x 1 5 3000 2.75 | 22.15 11.0 11.0 5
+       x 1 5 4500 3.0 | 25.09 13.0 13.0 5
+       x 1 4 3000 2.75 | 11.15 0.0 0.0 4
+       x -0.12 5 3000 1.5 | 17.29 -0.0 -0.0 5
+       x -0.12 5 3000 2.25 | 12.47 -0.54 -0.54 5
+       x -0.12 5 3000 2.5 | 10.98 -1.08 -1.08 5
+       x -0.12 5 3000 2.75 | 9.83 -1.32 -1.32 5
+       x -0.12 5 4500 3.0 | 10.53 -1.56 -1.56 5
+       x -0.12 4 3000 2.75 | 11.15 -0.0 -0.0 4
+    4th to 5th at load 2.6: (ms, [6812], [80F0]) [('x -0.12', [(1, 4, -0.0), (504, 5, -0.0), (509, 5, -1.18)])]
+    G1 PASS as it is: no gear term in 20.19e
+    G2 PASS factor -0.12: the degrees the editor shows are taken OFF in 5th
+    G3 PASS factor 1.0: the raw cells 9 and 13 are ADDED, up to 13 degrees more timing
+    G4 PASS 4th gear does not change
+    G5 PASS after a shift it starts half a second later
+    ALL PASS 5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE EDITOR'S DEGREES ARE ONLY TRUE WITH -0.12. The minus sign and the 0.12 are not in the table's record. They must come from this factor, and it is 0 in stock
+   and in every tune. 32BITBASE.xml has a name for it in other ROMs: "Timing Compensation Per Gear Conversion Multiplier".
+2. THE ACTIVATION PAIRS IN THE TUNE (1000/1100 rpm, load 0.95/1.0) are the wrong way round but do no harm: it is simply on from 1000 rpm and
+   load 0.95. Stock 11000/10000 rpm keeps it off in any case.
+3. WITH A SPEED SENSOR OR NETWORK CODE the 3rd gear table is used in every gear. It is 0, so the 5th gear retard is gone then.
+4. WOULD IT HELP? Both -4.2 events of item 522 were in top gear, but at load 1.49 and 0.96. This table starts at 2.0 to 2.5, so it would not
+   have touched them. To act there, the cells at load 1.0 and 1.5 would have to be filled.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Not a proposal. Knock learning and IAM work on top as before.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. 0x04359C: timing_sum_trace.txt.

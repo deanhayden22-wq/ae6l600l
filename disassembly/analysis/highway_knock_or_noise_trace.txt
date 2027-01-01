@@ -1,0 +1,92 @@
+====================================================================================================================
+THE HIGHWAY KNOCK: REAL KNOCK OR NOISE?
+====================================================================================================================
+Date           : 2026-12-31 (Batch 57 row 402, corrections item 588)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the raw logs, scripts/trace/highway_knock_by_timing.py (statistics, no checks); byte comparison of 19 revs.
+Builds on      : items 59, 148, 156, 533, 581, 582
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 402): does the knock count in 5th gear cruise follow timing, and did any rev change the detector?
+
+SHORT ANSWER: not known. Nothing in the logs shows that timing matters in the range driven, and the flag comes up at light load as well. But the numbers are too few to call it noise.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+All raw logs since April, double files left out. Steps and incidents as in items 581 and 582. Timing is the logged value minus FBKC and FLKC, 8 rows before the step. Poisson fit of the rate
+against timing, once over everything and once with a free level for each group of equal intake air and load. Then every rev compared with stock in the detector.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    knock tables that differ from stock (19 revs looked at):
+       Boost Control Disable (IAM)                                    all
+       Boost Control Disable (Fine Correction)                        all
+       Primary Open Loop Fuel Map Switch (IAM)                        all
+       Knock Correction Advance Max Cruise                            all
+       Knock Correction Advance Max Non-Cruise                        all
+       Timing Compensation B (IAT) IAM Activation                     all
+       Feedback Correction Range (RPM)                                all
+       Feedback Correction Minimum Load                               all
+       Feedback Correction Negative Advance Delay                     all
+       Fine Correction Range (Load)                                   all
+       Fine Correction Rows (RPM)                                     all
+       Fine Correction Columns (Load)                                 all
+       Fine Correction Retard Value                                   all
+       Fine Correction Retard Limit                                   all
+       Fine Correction Advance Value                                  all
+       Fine Correction Advance Delay                                  all
+    bytes 0x0D2990 to 0x0D2FFF that any rev changed and no definition names: ['0xd29c4', '0xd29c5']
+    detector code, its records and the numbers they point to: different from stock in no rev
+    knock flag at 3100 to 3600 rpm in 5th, by log load, 3 s apart, no lift | minutes, incidents, a minute, 95 % range
+         0.3 |  19.3   3  0.16  0.03 to 0.45
+         0.4 |  23.0   8  0.35  0.15 to 0.69
+         0.5 |  26.9   1  0.04  0.00 to 0.21
+         0.6 |  49.8  11  0.22  0.11 to 0.40
+         0.7 |  57.6   5  0.09  0.03 to 0.20
+         0.8 | 106.2  10  0.09  0.05 to 0.17
+         0.9 |  84.9   7  0.08  0.03 to 0.17
+         1.0 |  43.7   5  0.11  0.04 to 0.27
+         1.1 |  23.0   1  0.04  0.00 to 0.24
+         1.2 |  17.1   3  0.18  0.04 to 0.51
+    timing without knock feedback, degrees (17 = all below 18, 23 = 23 and up) | minutes, incidents, a minute, 95 % range
+          17 |  39.4  12  0.30  0.16 to 0.53
+          18 |  47.5   7  0.15  0.06 to 0.30
+          19 |  22.0   7  0.32  0.13 to 0.66
+          20 |  23.9   6  0.25  0.09 to 0.55
+          21 |  11.0   3  0.27  0.06 to 0.80
+          22 |   1.3   0  0.00  0.00 to 2.79
+    intake air F from | minutes, incidents, a minute, 95 % range
+           0 |  28.1   8  0.28  0.12 to 0.56
+          60 |  26.1   4  0.15  0.04 to 0.39
+          70 |  38.6   8  0.21  0.09 to 0.41
+          80 |  45.1  13  0.29  0.15 to 0.49
+          90 |   8.0   2  0.25  0.03 to 0.90
+    log load from | minutes, incidents, a minute, 95 % range
+         0.9 |  87.7  13  0.15  0.08 to 0.25
+         1.0 |  58.2  22  0.38  0.24 to 0.57
+    all together: one degree more timing = x 0.98 incidents (95 % range 0.76 to 1.23)
+    compared only within the same intake air (10 F steps) and load (0.1 steps): one degree more timing = x 0.98 incidents (95 % range 0.65 to 1.39)
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE TABLES THAT DIFFER are corrections (FBKC, FLKC, advance), known from the change logs. None belongs to the detector.
+2. THE FLAG is logged only now and then between two samples, so its rate is a lower bound at every load. The comparison between loads holds, the rate does not.
+3. NOISE in a boxer at light load: piston and valve gear are candidates. Nothing in the program says which.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 35 incidents. Fuel quality and altitude are unknown.
+- Knock steps need load over the minimum for feedback; so only the flag can be compared at light load.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

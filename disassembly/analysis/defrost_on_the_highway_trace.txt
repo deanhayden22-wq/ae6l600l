@@ -1,0 +1,74 @@
+====================================================================================================================
+DEFROST ON AT THE HIGHWAY: WHAT THE PROGRAM DOES
+====================================================================================================================
+Date           : 2026-12-31 (Batch 57 row 405, corrections item 591)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_defrost_on_the_highway.py (all PASS); fn_dump listings.
+Builds on      : items 216, 235, 236, 420, 583, 584
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 405): what does the program itself change when the defrost is switched on in 5th gear cruise?
+
+SHORT ANSWER: nothing that changes the mixture. The test is then a clean test of the hardware.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Whole program at fixed rpm and airflow, air conditioning request [65C4] off and on; the same with load 0.05 higher and with 13.6 in place of 14.1 V; then the moment of switching.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    tune, point, air conditioning | compressor, fan 1, fan 2, closed loop, timing, AFR command, pulse us, with dead time, pump %, plate, cam, torque, boost target, duty
+       20.19e cruise, load 0.72 off | 0 0 0 0 24.26 14.49 3828.75 4629.50 66.70 35.82 19.35 271.97 692.11 78.17
+       20.19e cruise, load 0.72 on | 1 1 1 0 24.26 14.49 3828.75 4629.50 66.70 36.44 19.35 271.97 692.11 78.17
+       20.19e cruise, load 0.72 on, load +0.05 | 1 1 1 0 23.27 14.49 4107.00 4907.75 66.70 36.44 18.09 271.97 692.11 78.17
+       20.19e cruise, load 0.72 on, battery 13.6 V | 1 1 1 0 24.26 14.49 3828.75 4685.75 66.70 36.44 19.35 271.97 692.11 78.17
+       20.19e 3100 rpm, load 1.0 off | 0 0 0 0 19.89 13.12 5891.75 6692.50 100.00 35.82 14.42 271.97 692.11 78.17
+       20.19e 3100 rpm, load 1.0 on | 1 1 1 0 19.89 13.12 5891.75 6692.50 100.00 36.44 14.42 271.97 692.11 78.17
+       20.19e 3100 rpm, load 1.0 on, load +0.05 | 1 1 1 0 19.83 12.95 6147.25 6948.00 100.00 36.44 14.04 271.97 692.11 78.17
+       20.19e 3100 rpm, load 1.0 on, battery 13.6 V | 1 1 1 0 19.89 13.12 5891.75 6748.75 100.00 36.44 14.42 271.97 692.11 78.17
+       20.19e 3350 rpm, load 1.2 off | 0 0 0 0 20.00 12.54 6768.25 7569.00 100.00 36.02 13.69 269.57 786.51 75.86
+       20.19e 3350 rpm, load 1.2 on | 1 1 1 0 20.00 12.54 6768.25 7569.00 100.00 36.60 13.69 269.57 786.51 75.86
+       20.19e 3350 rpm, load 1.2 on, load +0.05 | 1 1 1 0 19.89 12.54 7012.75 7813.50 100.00 36.60 14.02 269.57 786.51 75.86
+       20.19e 3350 rpm, load 1.2 on, battery 13.6 V | 1 1 1 0 20.00 12.54 6768.25 7625.25 100.00 36.60 13.69 269.57 786.51 75.86
+       stock cruise, load 0.72 off | 0 0 0 0 42.36 14.49 3837.75 4638.50 66.70 33.61 25.14 266.29 308.49 59.75
+       stock cruise, load 0.72 on | 1 1 1 0 42.36 14.49 3837.75 4638.50 66.70 34.28 25.14 266.29 308.49 59.75
+       stock cruise, load 0.72 on, load +0.05 | 1 1 1 0 41.13 14.49 4107.00 4907.75 66.70 34.28 21.83 266.29 308.49 59.75
+       stock cruise, load 0.72 on, battery 13.6 V | 1 1 1 0 42.36 14.49 3837.75 4694.75 66.70 34.28 25.14 266.29 308.49 59.75
+       stock 3100 rpm, load 1.0 off | 0 0 0 0 35.57 14.47 5272.25 6073.00 100.00 33.61 15.00 266.29 308.49 59.75
+       stock 3100 rpm, load 1.0 on | 1 1 1 0 35.57 14.47 5272.25 6073.00 100.00 34.28 15.00 266.29 308.49 59.75
+       stock 3100 rpm, load 1.0 on, load +0.05 | 1 1 1 0 34.36 14.47 5485.25 6286.00 100.00 34.28 15.00 266.29 308.49 59.75
+       stock 3100 rpm, load 1.0 on, battery 13.6 V | 1 1 1 0 35.57 14.47 5272.25 6129.25 100.00 34.28 15.00 266.29 308.49 59.75
+       stock 3350 rpm, load 1.2 off | 0 0 0 0 31.73 14.44 5997.75 6798.50 100.00 34.23 15.00 262.64 298.17 55.67
+       stock 3350 rpm, load 1.2 on | 1 1 1 0 31.73 14.44 5997.75 6798.50 100.00 34.87 15.00 262.64 298.17 55.67
+       stock 3350 rpm, load 1.2 on, load +0.05 | 1 1 1 0 30.19 14.44 6224.75 7025.50 100.00 34.87 15.00 262.64 298.17 55.67
+       stock 3350 rpm, load 1.2 on, battery 13.6 V | 1 1 1 0 31.73 14.44 5997.75 6854.75 100.00 34.87 15.00 262.64 298.17 55.67
+    switched on at 3100 rpm, load 1.0, 20.19e | compressor output after 384 ms | before, least, most in 5 s: timing 19.89 19.89 19.89, fuel factor 1.120 1.120 1.120, plate 35.82 35.82 36.44, pulse 5892 5892 5892
+    switched on at 3100 rpm, load 1.0, stock | compressor output after 384 ms | before, least, most in 5 s: timing 35.57 35.57 35.57, fuel factor 1.016 1.016 1.016, plate 33.61 33.61 34.28, pulse 5272 5272 5272
+    A0 PASS every function ran
+    A1 PASS the request reaches the compressor output
+    A2 PASS same mixture command, timing, pulse, cam and pump duty with the request on
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. FIRST TRY, WRONG: [65BD] was switched together with [65C4]. With it at 0 the injectors stop; it is not an air conditioning input. Only [65C4] is switched now.
+2. SECOND TRY: after 25 s the fuel factor still fell by 0.01 a second, with and without the defrost. That is the fuel after a start. The runs now begin after 40 s.
+3. THE PUMP is at 100 % in all these points. At load 0.72 the program is in open loop here because of the pedal and gear chosen.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- That the defrost button raises [65C4] on this car is inferred from item 216 (A/C input); the line between the two is not in this ROM.
+- How much load a compressor adds is a guess. Pump voltage and pressure are not modelled.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

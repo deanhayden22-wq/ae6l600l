@@ -1,0 +1,71 @@
+====================================================================================================================
+WHAT A SMOOTHER AIRFLOW CURVE MOVES BESIDES FUEL
+====================================================================================================================
+Date           : 2026-12-31 (Batch 50 row 347, corrections item 534)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_airflow_side_effects.py (all PASS); fn_dump listings.
+Builds on      : items 126, 483, 494, 527
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 347): load comes from the same curve: how much do timing, boost and open loop move with the refit?
+
+SHORT ANSWER: almost nothing. The smoother curve of item 527 takes 1.6 to 5.3 % of fuel out at 70 to 165 g/s. Timing changes by +0.1 degree on
+average and never by more than 0.5. The cam target drops by up to 3.7 degrees for moments. Boost target, duty and torque request stay the same.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Three pieces of 100 s on the highway (the ones of item 494) and the twelve pieces of 16 s with the most rows between 57 and 168 g/s, warm engine.
+Each is replayed twice in the whole program: with the logged airflow, and with the airflow the fitted curve gives for the same sensor voltage.
+Trims are taken from the log. Program of the log's own version (20.19c or 20.19e; the airflow curve is the same in both).
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    curve: volts, 20.19e, fitted: 2.45 42.2 40.9, 2.55 47.4 47.2, 2.62 50.8 50.8, 2.73 57.4 58.5, 2.83 73.9 68.6, 2.91 76.6 75.8, 2.99 84.2 83.2, 3.07 89.3 90.2, 3.15 109.6 104.1, 3.26 125.7 120.2, 3.41 138.5 136.4, 3.52 163.5 154.4, 3.61 172.4 167.8, 3.71 177.9 179.1, 3.84 207.6 210.7, 3.97 232.3 238.2
+    fitted minus as is | log, s, rpm, highest load | airflow % mean | fuel % mean | timing: mean, lowest, highest | cam target lowest, highest | boost target, duty, torque: largest change | open loop share as is, fitted; changes to it | rows in another knock cell % | rows with FBKC allowed or not changed %
+       12-9 2/log0001 1800 2814-3450 2.56 | -0.9 | -1.0 | +0.09 -0.06 +0.49 | -2.8 +0.6 | 0.00 0.0 0.0 | 36 34; 30 27 | 0.4 | 0.2 
+       12-9 2/log0005 95715 3136-3363 1.38 | -0.8 | -1.0 | +0.12 -0.29 +0.45 | -2.0 +0.6 | 0.00 0.0 0.0 | 61 55; 27 25 | 0.4 | 0.3 
+       12-9 2/log0005 94115 2811-3260 1.32 | -0.4 | -0.5 | +0.07 -0.27 +0.51 | -0.6 +0.6 | 0.00 0.0 0.0 | 43 39; 22 15 | 0.2 | 0.5 
+       12-9 2/log0005 96119 3500-3573 1.35 | -3.0 | -3.0 | +0.07 -0.01 +0.19 | -0.7 +0.0 | 0.00 0.0 0.0 | 100 100; 0 0 | 12.2 | 0.0 
+       12-9 2/log0005 93335 3506-3566 1.29 | -3.4 | -3.5 | +0.07 -0.02 +0.17 | -0.6 +0.1 | 0.00 0.0 0.0 | 100 100; 0 0 | 11.8 | 0.0 
+       12-9 2/log0001 3404 3385-3478 1.52 | -3.4 | -3.4 | +0.12 -0.03 +0.22 | -1.4 +0.3 | 0.00 0.0 0.0 | 100 100; 0 0 | 1.5 | 0.0 
+       12-9 2/log0001 2944 3228-3406 1.46 | -2.5 | -2.8 | +0.11 +0.00 +0.31 | -2.2 -0.0 | 0.00 0.0 0.0 | 100 100; 0 0 | 1.0 | 0.0 
+       12-9 2/log0005 96087 3336-3410 1.40 | -2.9 | -3.0 | +0.10 -0.02 +0.25 | -1.5 +0.0 | 0.00 0.0 0.0 | 100 100; 0 0 | 3.0 | 0.0 
+       12-9 2/log0005 93075 3271-3426 1.37 | -5.1 | -5.3 | +0.20 -0.32 +0.29 | -1.9 -0.0 | 0.00 0.0 0.0 | 100 100; 0 0 | 0.5 | 0.0 
+       12-9 2/log0005 96659 3174-3309 1.41 | -4.2 | -4.4 | +0.18 -0.03 +0.33 | -2.3 +0.0 | 0.00 0.0 0.0 | 100 100; 0 0 | 1.8 | 0.0 
+       12-9 2/log0005 95879 3271-3364 1.48 | -2.5 | -2.6 | +0.10 -0.21 +0.27 | -1.8 +0.0 | 0.00 0.0 0.0 | 100 100; 0 0 | 2.2 | 0.0 
+       12-9 2/log0001 3420 3443-3497 1.48 | -1.6 | -1.6 | +0.05 -0.31 +0.29 | -0.9 +0.0 | 0.00 0.0 0.0 | 100 100; 0 0 | 2.8 | 0.0 
+       11-20 /log0002 14224 3176-3248 1.42 | -2.3 | -2.4 | +0.10 -0.03 +0.33 | -3.7 +0.2 | 0.00 0.0 0.0 | 100 100; 0 0 | 0.2 | 0.0 
+       11-20 /log0001 1556 3306-3647 1.37 | -3.3 | -3.2 | +0.08 -0.03 +0.28 | -2.4 +0.0 | 0.00 0.0 0.0 | 100 100; 0 0 | 2.0 | 0.0 
+       12-9 2/log0005 95895 3306-3366 1.35 | -3.2 | -3.1 | +0.10 -0.03 +0.26 | -1.5 +0.0 | 0.00 0.0 0.0 | 100 100; 0 0 | 20.5 | 0.2 
+    F0 PASS every function ran
+    F1 PASS fuel follows the airflow: 0.5 to 5.3 % less, 0.3 points apart at most
+    F2 PASS timing moves by -0.32 to +0.51 degrees, +0.10 on average
+    F3 PASS boost target, duty and torque request do not move
+    F4 PASS highway: a little less open loop, no more changes to it; in boost the same
+    ALL PASS 5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHY TIMING BARELY MOVES: load falls with the airflow, and at load 1.3 to 1.5 the timing maps are nearly flat along load.
+2. WHY BOOST DOES NOT MOVE: target and duty are looked up by engine speed and torque request, not by airflow (items 126, 458).
+3. HIGHWAY: the curve is changed little at 45 to 57 g/s, so the edge of open loop hardly moves. The edit of item 494 is the lever there.
+4. THE KNOCK GRID has a column border at load 1.2. Two pieces that touch it are in the next cell for 12 to 20 % of the rows. Learning starts at
+   load 1.30 and stops at 1.25, so nothing is learned at that border.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Boost is taken from the log. If the leaner mixture changes power or exhaust heat, the turbo may answer; that is not in here.
+- Full pedal above 170 g/s was not among the pieces; there the fitted curve is within 3 % of today's.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Read: [63F8], [7E90], [9244], [5CA4], [5C98], [8558], [798C], [8298], [824A].

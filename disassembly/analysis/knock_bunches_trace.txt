@@ -1,0 +1,146 @@
+====================================================================================================================
+THE TWO BUNCHES OF KNOCK ON THE DECEMBER TRIP
+====================================================================================================================
+Date           : 2026-12-31 (Batch 51 row 354, corrections item 541)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_knock_bunches.py (all PASS); fn_dump listings.
+Builds on      : items 128, 491, 494, 533, 539
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 354): what was different there from the same rpm and load without knock, and does the program itself add timing for more cam or cold air?
+
+SHORT ANSWER: nothing in timing, cam or intake air sets the knock steps apart from calm seconds at the same rpm and load. They come while load is rising,
+often within a second of the change to open loop. The program does not add timing for more cam; it does for cold air.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+1. Raw logs: knock steps (FBKC or FLKC down by more than 0.2) in the cam cells of item 539 over 2600 rpm, the half second before each one. Against them calm
+   seconds from the same boxes (200 rpm, load 0.1) of the 20.19e logs: 2000 random draws give the range that chance alone makes.
+2. Whole program at 3200 rpm: four intake air temperatures with both tunes; load held at 12 values; load rising from 0.7 to 1.25 in 0.3, 1 and 3 s.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    group | events or seconds | rpm, load | Timing, avcs, IAT, ECT, EGT, wbo2, FFB, MPH, Throttle, Accelerator, FLKC, IAM, AFL, AFC, ATM(psi), wgdc, boost, since | each group weighted to the boxes of the knock events
+      20.19c calm           |  1330 | 3124 1.22 | 18.12 12.21 85.65 181.5 31.07 12.32 12.5 58.62 30.76 24.87 -0.003017 1 0.4494 -0.01142 14.39 74.19 0.5029 6.453 | boxes 14 of 14
+      bunch 1 calm          |    78 | 3228 1.22 | 20.01 14.99 39.2 177.9 30.85 11.83 12.53 81.65 26.21 21.54 -0.06378 1 -0.2563 0 14.51 68.24 -0.2449 11.64 | boxes 8 of 14
+      bunch 1 knock         |     8 | 3177 1.24 | 20.18 14.39 39.42 177.6 31.11 12.57 12.63 80.15 26.36 22.01 -0.03125 1 -0.3551 0 14.51 67.97 -0.7022 10.15 | boxes 11 of 14
+      bunch 2 calm          |    73 | 3158 1.21 | 18.52 14.73 69.8 178.4 31.29 12.31 12.6 79.86 27.11 22.38 -0.3338 1 -0.7812 0 14.36 73.77 0.3433 5.458 | boxes 5 of 14
+      bunch 2 knock         |     6 | 3067 1.24 | 18.59 14.34 69.83 181.9 30.8 12.55 12.37 68.64 30.4 26.42 -0.05417 1 -0.8333 0 14.31 73.17 0.4966 1.944 | boxes 10 of 14
+      other 20.19e calm     |    58 | 3162 1.23 | 19.01 13.74 54.02 176.8 31.17 12.64 12.31 34.55 33.66 29.86 0 1 -0.03929 -0.09592 14.58 70.84 -0.1359 1.694 | boxes 13 of 14
+      same trip, rest calm  |  2672 | 3133 1.22 | 19.61 14.88 52.5 177.7 31.06 12.29 12.51 75.63 27.96 23.46 -0.004024 1 -0.6574 -0.02092 14.34 72.05 0.2397 12.25 | boxes 14 of 14
+      same trip, rest knock |     9 | 3227 1.17 | 20.34 13.46 51.35 176.4 31 13.5 12.57 81.57 27.17 22.32 0 1 -0.5859 0 14.26 73.01 -0.7316 17.53 | boxes 4 of 14
+    all 23 events of 20.19e over 2600 rpm against calm seconds of the same boxes: middle of the events | middle and 5 to 95 % of 2000 random draws of calm seconds from the same boxes
+       Timing        19.75 |   19.88 (19.65 to 20.10)
+       avcs          13.67 |   14.00 (13.77 to 14.35)  <-- outside
+       IAT           53.60 |   53.60 (44.60 to 53.60)
+       ECT          177.80 |  177.80 (177.80 to 177.80)
+       EGT           31.00 |   31.00 (31.00 to 31.00)
+       wbo2          12.58 |   12.36 (12.18 to 12.57)  <-- outside
+       FFB           12.49 |   12.55 (12.51 to 12.60)  <-- outside
+       MPH           80.78 |   81.45 (79.75 to 82.64)
+       Throttle      27.52 |   26.92 (26.37 to 27.48)  <-- outside
+       Accelerator   22.78 |   22.25 (21.70 to 22.99)
+       FLKC           0.00 |    0.00 (0.00 to 0.00)
+       IAM            1.00 |    1.00 (1.00 to 1.00)
+       AFL           -0.78 |   -0.78 (-0.78 to -0.78)
+       AFC            0.00 |    0.00 (0.00 to 0.00)
+       ATM(psi)      14.36 |   14.36 (14.22 to 14.51)
+       wgdc          70.49 |   72.47 (70.86 to 73.27)  <-- outside
+       boost         -0.72 |   -0.15 (-0.46 to 0.19)  <-- outside
+       since          5.74 |    5.54 (3.22 to 9.42)
+       events: 22 % within 1 s, 43 % within 3 s of going to open loop | calm: 6 % within 1 s, 25 % within 3 s of going to open loop
+       load of all 23 events over 2600 rpm in the cam cells: under 1.06: 5, 1.06 to 1.3: 14, over 1.3: 4
+    12-9 20.19e/log0001 from 1100 to 1500 : every 20 s: mph, rpm, load, boost, timing, cam, intake F, wideband, FLKC | knock steps in it
+       1100 | 81 3190 0.89 -3.4 | 21.5 14.8 39 13.2 0.00 | 0
+       1120 | 82 3223 1.13 -1.1 | 20.3 14.4 39 12.0 0.00 | 1
+       1140 | 83 3274 0.88 -3.7 | 23.0 17.1 39 13.8 -0.01 | 1
+       1160 | 80 3159 0.65 -5.9 | 21.5 10.8 40 15.4 0.00 | 0
+       1180 | 76 3016 0.49 -8.0 | 24.8 13.8 40 15.3 0.00 | 0
+       1200 | 74 2923 0.72 -5.6 | 21.9 12.9 40 15.1 -0.08 | 0
+       1220 | 79 3128 0.60 -6.7 | 26.1 16.7 40 13.7 0.00 | 0
+       1240 | 74 2941 0.70 -5.5 | 24.6 17.5 40 13.7 0.00 | 0
+       1260 | 80 3175 0.69 -5.7 | 24.9 16.7 40 13.4 0.00 | 0
+       1280 | 82 3256 0.82 -4.2 | 23.2 15.8 39 13.1 0.00 | 0
+       1300 | 82 3231 0.71 -5.5 | 23.9 15.4 40 13.9 0.00 | 0
+       1320 | 79 3116 0.60 -6.8 | 24.4 14.8 41 14.7 0.00 | 0
+       1340 | 80 3153 0.83 -4.1 | 22.3 15.6 41 13.9 -0.07 | 4
+       1360 | 81 3202 0.44 -8.6 | 24.6 11.4 41 15.4 0.00 | 0
+       1380 | 81 3194 0.64 -6.2 | 25.0 16.0 40 13.9 0.00 | 1
+       1400 | 79 3114 0.73 -5.3 | 24.5 17.4 40 13.6 0.00 | 0
+       1420 | 80 3163 0.51 -7.6 | 24.0 11.5 40 14.8 0.00 | 0
+       1440 | 81 3184 0.88 -3.4 | 22.0 15.3 39 13.0 0.00 | 1
+       1460 | 83 3284 0.80 -4.3 | 23.5 15.8 39 13.0 0.00 | 0
+       1480 | 83 3286 1.04 -1.7 | 21.0 14.7 39 12.5 0.00 | 2
+    12-9 20.19e/log0004 from 89840 to 90350 : every 20 s: mph, rpm, load, boost, timing, cam, intake F, wideband, FLKC | knock steps in it
+       89840 | 41 2523 0.31 -9.8 | 21.8 5.4 71 17.4 0.00 | 1
+       89860 | 59 2697 0.73 -5.3 | 18.6 8.9 71 14.9 0.00 | 1
+       89880 | 61 2415 1.18 0.4 | 18.5 17.6 70 13.3 0.00 | 0
+       89900 | 64 2520 0.88 -3.2 | 20.9 16.3 70 13.8 0.00 | 0
+       89920 | 62 2437 0.48 -8.0 | 23.6 12.9 71 15.3 0.00 | 0
+       89940 | 60 2381 0.62 -6.4 | 23.7 16.4 70 13.8 0.00 | 0
+       89960 | 59 2326 0.56 -7.2 | 21.9 12.6 71 15.9 0.00 | 0
+       89980 | 64 2513 0.49 -7.7 | 27.1 19.4 72 14.6 0.00 | 0
+       90000 | 65 2560 0.62 -6.5 | 23.8 16.9 71 14.9 0.00 | 0
+       90020 | 61 2420 0.63 -6.4 | 24.0 18.4 71 14.7 0.00 | 0
+       90040 | 66 2631 0.73 -5.2 | 23.1 18.1 70 14.5 0.00 | 1
+       90060 | 74 2931 0.66 -5.5 | 23.9 16.9 70 14.3 -0.01 | 0
+       90080 | 70 2751 0.61 -6.2 | 22.3 12.9 71 15.4 0.00 | 0
+       90100 | 71 2819 0.81 -4.1 | 21.9 17.1 70 14.3 0.00 | 0
+       90120 | 73 2890 0.74 -4.8 | 23.2 17.7 70 14.4 0.00 | 0
+       90140 | 74 2910 0.70 -5.2 | 23.7 16.9 71 14.2 0.00 | 0
+       90160 | 81 3217 1.08 -0.6 | 19.1 15.2 70 12.7 -0.19 | 1
+       90180 | 80 3159 0.87 -3.1 | 21.1 16.0 70 13.7 0.00 | 0
+       90200 | 79 3139 0.92 -2.2 | 20.3 15.0 70 13.6 0.00 | 1
+       90220 | 78 3098 0.47 -7.6 | 21.9 9.2 71 16.5 0.00 | 0
+       90240 | 76 3017 0.63 -6.0 | 24.9 17.5 70 13.7 0.00 | 0
+       90260 | 78 3087 0.70 -5.2 | 24.0 17.6 70 14.3 0.00 | 0
+       90280 | 79 3130 0.54 -6.8 | 23.5 13.0 70 15.0 0.00 | 1
+       90300 | 79 3110 0.46 -8.0 | 24.1 12.4 71 15.4 0.00 | 0
+       90320 | 83 3290 0.90 -3.4 | 22.3 15.4 70 13.0 -0.03 | 0
+       90340 | 92 3639 0.99 -2.3 | 20.2 13.5 70 13.0 0.00 | 0
+
+    3200 rpm, load 1.2: timing, cam target at intake air (4.0, 12.0, 21.0, 30.0) C
+       20.19c 20.3 10.7; 20.1 10.7; 19.2 10.7; 18.6 10.7;
+       20.19e 20.3 13.8; 20.1 13.8; 19.2 13.8; 18.6 13.8;
+    load 0.70 to 1.25 held: mixture command
+       20.19e     0.70:14.5 0.76:14.5 0.82:14.5 0.88:13.7 0.94:13.4 1.00:13.1 1.04:12.9 1.07:12.8 1.11:12.7 1.15:12.6 1.20:12.6 1.25:12.6
+       edge 1.06  0.70:14.5 0.76:14.5 0.82:14.5 0.88:14.5 0.94:14.5 1.00:14.5 1.04:13.3 1.07:13.3 1.11:13.2 1.15:12.8 1.20:12.6 1.25:12.6
+    load rising from 0.7 to 1.25 | open loop begins at load | most over the held mixture command (AFR leaner), at load | seconds more than 0.3 AFR leaner than held | most timing over the held value
+       20.19e     0.3 s | 0.88 | 0.00 at 1.25 | 0.00 | +0.0
+       20.19e     1.0 s | 0.88 | 0.00 at 0.88 | 0.00 | +0.0
+       20.19e     3.0 s | 0.87 | 0.27 at 0.87 | 0.00 | +0.0
+       edge 1.06  0.3 s | 0.91 | 0.00 at 1.25 | 0.00 | +0.0
+       edge 1.06  1.0 s | 0.97 | 0.00 at 1.25 | 0.00 | +0.0
+       edge 1.06  3.0 s | 1.00 | 0.00 at 0.71 | 0.00 | +0.0
+    Z0 PASS every function ran
+    Z1 PASS the cam edit does not move timing: the same within 0.1 degrees with the cam target 3.1 degrees higher
+    Z2 PASS cold air adds timing: 1.8 degrees more at 4 C than at 30 C
+    Z3 PASS load rising in 0.3 to 3 s: neither the mixture command nor timing is behind its held value (at most 0.27 AFR leaner, 0.0 degrees more)
+    Z4 PASS with the edge of item 494 the command at load 0.98 is 14.5 in place of 13.1
+    ALL PASS 5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. log0001 AND log0004: 80 mph, load going from 0.6 to 1.4 and back every 20 to 60 s. Hilly road or traffic; the logs do not say which.
+2. THE MIXTURE: the command is right at once. What the engine gets is later: fuel film, the way to the sensor. So "leaner at the knock" may be cause or only
+   a sign of rising load. Not decided here.
+3. FLKC at these spots was −1.0 at most and went back to 0.
+4. A FIRST READING had the wrong file (log0003) for the second bunch; it is log0004.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 23 events. The knock sensor can be wrong; false knock also likes changes of load.
+- Pedal and gear are not separated. All but a few events are in 5th gear at 70 to 83 mph.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: [7E90], [9244], [6364], [7310], [798C], [63F8].

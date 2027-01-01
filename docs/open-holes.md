@@ -269,8 +269,8 @@ monitor, 8 already-identified knock tables, 3 CL-fuelling siblings, 1 artefact.
    filters** with separate rise/fall coefficients, tripping a flag at **930.0**.
    **Consumer traced (item 95): it drives a DTC maturation counter, NOT
    enrichment.** A modelled temperature with a 930.0 over-temperature monitor;
-   no fuel-path consumer exists anywhere in the image. Still open:
-   `[0xFFFF7F48]` and `[0xFFFF7E90]`, and whether the counter sets a named DTC.
+   no fuel-path consumer exists anywhere in the image. Closed
+   (items 409, 549): `[7F48]` is the base timing map alone, `[7E90]` the final timing; at 930 the open-loop delay goes to 0, which it is already.
 2. ~~Triage out the diagnostic-monitor rows~~ — **DONE, item 136 (single reader
    plus emulation; no second reader yet).** All 11 are thresholds or count
    limits of two crank-window monitors and none is a lever: nine belong to the
@@ -617,6 +617,9 @@ in the injector driver, outside FFB — it lengthens the pulse without showing i
 **To close: log `0xFFFF73B4` beside FFB through tip-ins.**
 
 ### Update 2026-12-28 — `[73B4]` supplies it, shown by replaying existing logs (no new drive)
+
+*(2026-12-31, corrections item 556: shown a second way. With `[73B4]` held at 0 in the whole program the command is the map itself; in the logs the extra is gone 2 s after the load
+passed 2.4.)*
 
 `scripts/analysis/replay_commanded_afr.py` runs `0x030C38` on logged MAP / RPM / coolant. Two causes, not one:
 

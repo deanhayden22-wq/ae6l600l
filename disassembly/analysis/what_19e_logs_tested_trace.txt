@@ -1,0 +1,124 @@
+====================================================================================================================
+WHAT THE 20.19e LOGS HAVE TESTED SO FAR
+====================================================================================================================
+Date           : 2026-12-31 (Batch 50 row 352, corrections item 539)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_what_19e_logs_tested.py (all PASS); fn_dump listings.
+Builds on      : items 123, 491, 521, 526, 533
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 352): which of the cells changed in 20.19e has the car driven through, and did it do what the program says?
+
+SHORT ANSWER: the cam and the open-loop edits of 20.19e are well tested and the car does what the program says. Boost at 18 psi was reached once, for a
+moment. Wastegate duty, full torque at 6400 rpm and the two upper columns of the knock grid are not tested: no log has a pull over 6000 rpm.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+1. Every table that differs between 20.19c and 20.19e, read from both bins with scripts/defs.py.
+2. Each row of the 23 raw logs of 20.19e: both versions of the table read at the logged rpm and torque request, pedal or load. Where they differ the
+   row counts as "in the changed part". Then: is the logged value nearer to the new or to the old one?
+3. Knock steps and open loop share in the same boxes of rpm and load with both tunes, each box with the lesser of its two times.
+4. Whole program, both bins, at steady points.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    463 minutes of 20.19e in 23 logs; highest boost 17.8 psi at 3416 rpm; highest rpm 6559
+       Target Boost_ | 12.6 s | rpm 2902 to 4893, RQTQ 305.40 to 380.87, boost up to 11.6 | old value 18.8, new 18.0, log 18.1 (Trgt_Boost) | nearer to the new value 82 % of the time | log minus new, middle +0.1 | rows with FBKC or FLKC under 0: 3 of 315
+       Max Wastegate Duty_ | 3.2 s | rpm 3563 to 4999, RQTQ 275.27 to 376.06, boost up to 13.9 | old value 69.7, new 67.5 | rows with FBKC or FLKC under 0: 1 of 81
+       Initial Wastegate Duty_ | 21.7 s | rpm 3416 to 4893, RQTQ 267.62 to 380.87, boost up to 17.1 | old value 59.4, new 61.6, log 70.2 (wgdc) | nearer to the new value 95 % of the time | log minus new, middle +9.4 | rows with FBKC or FLKC under 0: 12 of 542
+       Requested Torque (Accelerator Pedal) SI-DRIVE Sport | 0.2 s | rpm 6405 to 6518, Accelerator 20.39 to 21.57, boost up to 1.4 | old value 22.5, new 80.4, log 90.5 (RQTQ) | nearer to the new value 75 % of the time | log minus new, middle +0.6 | rows with FBKC or FLKC under 0: 0 of 4
+       Intake Cam Advance Angle Non-Cruise (AVCS) | 3799.1 s | rpm 1417 to 4043, load 0.86 to 1.47, boost up to 3.8 | old value 12.4, new 14.3, log 14.0 (avcs) | nearer to the new value 87 % of the time | log minus new, middle -0.2 | rows with FBKC or FLKC under 0: 1587 of 94977
+       Primary Open Loop Fueling (KCA Alternate Mode) | 1598.7 s | rpm 3070 to 5101, load 0.59 to 0.96, boost up to 5.1 | old value 13.5, new 13.7, log 13.4 (FFB) | nearer to the new value 10 % of the time | log minus new, middle -0.4 | rows with FBKC or FLKC under 0: 186 of 39968
+      20.19c | changed cam cells: 44 min, cam 11.9 degrees, 21 knock steps = 0.48 a minute | changed open-loop cells: 25 min
+           pedal over 60 %, boost over 12 psi, over 2500 rpm: seconds, highest boost, at rpm, target then, duty then: (0.6, 15.9, 3184.8, 19.8, 76.5) (0.8, 20.0, 4206.0, 20.3, 58.8) (0.7, 20.1, 4618.0, 19.9, 56.9) (1.5, 22.3, 4979.8, 22.3, 66.7) (1.1, 22.3, 5277.8, 21.9, 66.3) (1.2, 21.3, 4561.8, 20.4, 55.7) (0.7, 18.4, 5741.0, 17.5, 52.2)
+      20.19e | changed cam cells: 63 min, cam 14.2 degrees, 62 knock steps = 0.99 a minute | changed open-loop cells: 63 min
+           pedal over 60 %, boost over 12 psi, over 2500 rpm: seconds, highest boost, at rpm, target then, duty then:
+
+    cam cells, all: 20.19c 20 events in 44 min, 20.19e 37 events in 63 min | same boxes (85, 32 min): 20.19c 0.37 a minute, 20.19e 0.59; intake air 86 and 53 F
+    open-loop cells, same boxes (28, 24 min): open loop 43 % with 20.19c, 31 % with 20.19e
+       by load: 0.60: 4 -> 0 %, 0.65: 3 -> 0 %, 0.70: 9 -> 1 %, 0.75: 36 -> 7 %, 0.80: 64 -> 42 %, 0.85: 92 -> 85 %, 0.90: 97 -> 100 %
+    cam cells by log: folder | minutes | events (time s, rpm, load, cam, timing, intake F, throttle and rpm change in the second before)
+       11-20 20.19c | 3.1 | 0
+       11-20 20.19c | 4.8 | 1 (14740.56, 2785, 1.45, 11.0, 17.0, 57.2, 36, 1653)
+       11-24 20.19e | 0.5 | 0
+       11-28 20.19e | 0.9 | 0
+       11-28 20.19e | 0.5 | 2 (234882.12, 2754, 1.09, 13.0, 17.5, 60.8, 4, 272) (235424.0, 1700, 1.05, 12.0, 13.5, 86.0, 4, 653)
+       11-28 20.19e | 0.9 | 0
+       12-9 20.19e | 19.9 | 13 (1127.6, 3228, 1.04, 13.0, 19.5, 39.2, 0, 26) (1141.56, 3265, 1.38, 17.0, 18.5, 39.2, 1, 37) (1215.68, 2964, 1.31, 14.0, 19.0, 39.2, 8, 56) (1344.44, 2921, 1.31, 14.0, 19.5, 41.0, 9, 31) (1348.08, 3074, 1.18, 13.0, 20.0, 39.2, 4, 41) (1352.12, 3152, 1.37, 14.0, 20.0, 41.0, 7, 34) (1387.64, 3244, 1.26, 13.0, 20.0, 39.2, 4, 45) (1441.64, 2907, 1.23, 14.0, 19.5, 39.2, 7, 28) (1480.88, 3282, 1.16, 13.0, 20.0, 39.2, 2, 28)
+       12-9 20.19e | 6.1 | 0
+       12-9 20.19e | 7.0 | 15 (89857.52, 2681, 1.17, 13.0, 16.5, 69.8, 2, 182) (89860.64, 3285, 1.39, 18.0, 18.0, 69.8, 2, 188) (90058.6, 2841, 1.2, 14.0, 18.0, 69.8, 4, 56) (90159.84, 2953, 1.21, 13.0, 18.5, 69.8, 6, 38) (90169.92, 3230, 1.24, 13.0, 19.5, 69.8, 2, 42) (90215.4, 3106, 1.2, 14.0, 18.5, 69.8, 4, 35) (90284.84, 3204, 1.18, 13.0, 19.0, 69.8, 0, 45) (90330.76, 3262, 1.15, 13.0, 19.0, 69.8, 1, 60) (90333.76, 3359, 1.24, 13.0, 18.5, 69.8, 2, 43)
+       12-9 20.19e | 23.0 | 6 (93093.52, 3428, 0.96, 14.0, 18.5, 71.6, 1, 35) (93821.48, 3497, 1.02, 13.0, 19.5, 55.4, 1, 27) (94874.24, 1906, 1.04, 13.0, 14.0, 84.2, 7, 651) (95297.52, 3260, 1.0, 14.0, 19.0, 53.6, 3, 23) (95875.4, 3268, 1.14, 13.0, 18.5, 53.6, 0, 25) (95943.6, 3407, 1.01, 14.0, 19.5, 53.6, 3, 30)
+       12-9 20.19e | 0.7 | 0
+       12-9 20.19e | 0.4 | 1 (162488.16, 2183, 1.02, 14.0, 17.0, 53.6, 2, 640)
+       12-9 20.19e | 0.6 | 0
+       12-9 20.19e | 0.7 | 0
+       7-29 20.19c | 0.9 | 0
+       8-14 weekend 20.19c | 4.4 | 2 (1798.76, 3460, 0.97, 12.0, 18.0, 78.8, 1, 36) (1836.44, 3424, 1.12, 10.0, 18.0, 80.6, 2, 30)
+       8-14 weekend 20.19c | 4.8 | 5 (8989.04, 2223, 1.36, 15.0, 14.0, 86.0, 0, 54) (9371.32, 3208, 1.02, 11.0, 17.5, 82.4, 1, 36) (9497.24, 2979, 1.1, 11.0, 17.5, 84.2, 4, 32) (9695.36, 2922, 1.45, 19.0, 17.0, 82.4, 6, 79) (9705.48, 3346, 0.89, 29.0, 16.5, 84.2, 33, 111)
+       8-14 weekend 20.19c | 0.6 | 1 (10930.6, 1701, 1.02, 11.0, 11.0, 152.6, 2, 281)
+       8-14 weekend 20.19c | 1.9 | 3 (28249.0, 2279, 0.94, 13.0, 15.5, 91.4, 4, 416) (28941.32, 2574, 1.19, 11.0, 16.0, 86.0, 4, 42) (28956.4, 2684, 1.02, 12.0, 16.5, 84.2, 1, 35)
+       8-14 weekend 20.19c | 1.4 | 2 (33334.2, 2818, 1.42, 22.0, 16.5, 82.4, 3, 133) (33508.32, 2324, 0.97, 12.0, 15.5, 91.4, 2, 278)
+       8-14 weekend 20.19c | 0.5 | 1 (39500.24, 3089, 1.46, 20.0, 16.5, 87.8, 9, 398)
+       8-2 20.19c | 1.5 | 0
+       8-2 20.19c | 0.8 | 0
+       8-2 20.19c | 0.7 | 0
+       8-2 20.19c | 4.3 | 1 (108003.88, 1779, 1.01, 13.0, 12.0, 127.4, 4, 218)
+       8-2 20.19c | 3.2 | 0
+       8-2 20.19c | 0.6 | 0
+       8-2 20.19c | 0.7 | 0
+       8-22 20.19c | 0.9 | 0
+       8-22 20.19c | 0.6 | 0
+       8-4 2 20.19c | 1.6 | 1 (1170.76, 2716, 1.03, 13.0, 16.0, 105.8, 2, 87)
+       8-4 2 20.19c | 1.6 | 0
+       8-4 20.19c | 0.8 | 0
+       8-4 20.19c | 0.8 | 0
+       8-4 20.19c | 0.7 | 1 (86776.68, 2944, 1.25, 11.0, 17.0, 69.8, 27, 342)
+       8-8 20.19c | 0.7 | 2 (306.52, 2624, 1.08, 12.0, 16.0, 93.2, 16, 278) (390.36, 1914, 1.1, 10.0, 13.5, 102.2, 5, 663)
+       8-8 20.19c | 0.7 | 0
+
+    rpm, load | 20.19c, 20.19e: cam target | open-loop enrichment | boost target psi | duty | torque request
+       2800 1.05 | 10.464 14.187 | 0.117 0.117 | 17.287 17.287 | 80.000 80.000 | 350.000 350.000
+       3200 1.05 | 10.637 13.937 | 0.146 0.146 | 20.284 18.293 | 77.688 77.688 | 350.000 350.000
+       3200 1.25 | 11.225 14.273 | 0.169 0.169 | 20.284 18.293 | 77.688 77.688 | 350.000 350.000
+       3200 1.6 | 22.862 22.862 | 0.188 0.188 | 20.284 18.293 | 77.688 77.688 | 350.000 350.000
+       3400 0.65 | 19.199 19.199 | 0.000 0.000 | 19.362 18.293 | 74.308 74.092 | 312.212 312.212
+       3400 0.7 | 18.823 18.823 | 0.000 0.000 | 19.656 18.293 | 74.304 74.093 | 314.696 314.696
+       3400 0.75 | 17.436 17.436 | 0.000 0.000 | 19.900 18.293 | 74.301 74.094 | 316.758 316.758
+       3400 0.8 | 16.052 15.653 | 0.082 0.000 | 20.121 18.293 | 74.298 74.095 | 318.619 318.619
+       3400 0.85 | 14.732 13.877 | 0.106 0.094 | 20.284 18.293 | 74.294 74.096 | 321.250 321.250
+       3400 0.9 | 13.560 13.961 | 0.127 0.121 | 20.284 18.293 | 74.290 74.098 | 324.081 324.081
+       3400 0.95 | 12.504 14.037 | 0.146 0.145 | 20.284 18.293 | 74.285 74.099 | 326.884 326.884
+       3200 1.9 | 28.000 28.000 | 0.209 0.209 | 20.284 18.293 | 77.688 77.688 | 350.000 350.000
+       4400 2.6 | 13.542 13.542 | 0.281 0.281 | 20.284 18.293 | 69.448 52.311 | 350.000 350.000
+    X0 PASS every function ran
+    X1 PASS cam target +3.0 to +3.7 degrees at load 1.05 to 1.25, none at 1.6
+    X2 PASS open loop at 3400 rpm starts at load 0.80 with 20.19c and 0.85 with 20.19e
+    X3 PASS boost target at full torque request 2 psi lower, 3200 and 4400 rpm
+    X4 PASS torque request table at full pedal, 6000 and 6400 rpm: 360 70 before, 360 350 now
+    ALL PASS 5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE LOGGED MIXTURE COMMAND is 0.4 richer than the table: that is the load compensation and the lag of the ramp (items 123, 521), not a fault of the edit.
+2. INITIAL DUTY: the log shows 70 where the table says 62, because the P and I terms come on top while boost is still rising.
+3. KNOCK IN THE CAM CELLS: 15 events in 8 minutes in one log and 13 in 6 minutes in another, and 7 in 38 minutes in the other two long ones. Events that
+   come in bunches like this cannot be counted as independent. Item 533: check FBKC and FLKC, not KNOCK_FLAG.
+4. A FIRST COUNT OF OPEN LOOP with "command under 14.6" said 90 % with 20.19e and 77 % with 20.19c. Wrong: closed loop moves the command too.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Logged load is MAF over rpm, about 5 % under the ECU's own load near the edge, so box borders are not exact.
+- "Tested" means: driven there and the value seen. It does not say the value is the best one.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: [9244], [798C], [5CA4], [5C98], [8558].

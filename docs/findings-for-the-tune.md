@@ -1,6 +1,6 @@
 # What the ROM work means for the tune
 
-One page out of about 360 items (corrections items 106 to 465, 2026-12-30). All of it comes from the ROM code; what was also
+One page out of about 470 items (corrections items 106 to 578, 2026-12-31; numbers checked again in item 579). All of it comes from the ROM code; what was also
 seen in a log says so. Numbers in brackets are item numbers in `corrections.md`. "The tune" is 20.19c and 20.19e.
 20.19f is on the car since 2026-12-31: 20.19e with new MAF, load compensation and open loop cells. The limits and tables behind "Look at these first" are
 byte-identical in 20.19e and 20.19f.
@@ -17,9 +17,11 @@ byte-identical in 20.19e and 20.19f.
    With a turbo model in the loop the code comes 0.6 s after boost reaches the target in 3rd; a target 4 % lower avoids it (478).
 3. **In 4th gear and up 20.19c asks for 20 psi, not 22.** "Requested Torque Limit A" (`0x0F9788`) is 350 there, so the last boost and duty
    column is never used. Stock has 500. Seen in a log (436).
-4. **25 of the 123 edits in the tune do nothing.** List: `tune-edits.md` (436). Tables that do nothing at all: `tables-without-effect.md` (417).
+4. **25 of the 123 edits in the tune do nothing** (counted against stock). List: `tune-edits.md` (436). Counted rev by rev since 20.8 it is 28 of 147 (575). Tables that do nothing at all: `tables-without-effect.md` (417).
 
 ## Before you edit
+
+After the edit, before the flash: `python scripts/check_tune.py "rom/NEW.bin"` names the traps below if the file steps into one (547).
 
 | Table or subject | What to know |
 |---|---|
@@ -29,7 +31,10 @@ byte-identical in 20.19e and 20.19f.
 | Boost near a rev cut | after any rev cut, launch included, fuel waits for boost under 9.67 psi (`0x0CC518`) (435) |
 | Rev limit | edit `0x0CC500` / `0x0CC504` and the second stage `0x0CC510` / `0x0CC514` together (108) |
 | Base timing | edit Primary and its "Reference (AVCS related)" twin together (127) |
-| Timing under load | "Knock Correction Advance Max" x IAM is added on top of the base map; 5th gear timing is multiplied by 0 (128, 297) |
+| Fuel at full pedal between drives | it takes the value learned at 40 to 50 g/s cruise, about 1.5 % too lean for it once learned (0.16 AFR); −0.8 % in the December logs. Look at AFL during the pull. Limit 50 as in stock (`0x0CC07C`) keeps it out (538, 542) |
+| Several small edits at once | tip-in, pedal line, boost cut, boost target, open loop edge, airflow curve and timing do not disturb each other. Do the airflow curve before timing: it moves the load at which a timing edit begins (540). No other map has to follow it; table to turn old loads into new ones in 548 |
+| Less timing in boost | lower "Base Timing Primary Non-Cruise" only. Keep "Knock Correction Advance Max" at 3.8 or more, or IAM stops working there (537). Do not add the hot-air edit of 559 in full on top: together 5.7° less at 4000 rpm and 140 °F (578) |
+| Timing under load | "Knock Correction Advance Max" x IAM is added on top of the base map; the "Per Gear" timing tables are multiplied by 0 (128, 297). For less timing in 5th only, `0x0D2D48` at −0.12 works; at 1.0 it ADDS 9 to 13° (524) |
 | Cylinder 4 | gets up to 1.05° more timing than the log shows, at 1600 rpm / load 1.0 and 4000 rpm / load 1.8; factory setting (441) |
 | FLKC | one cell at −3.8° inside the IAM window clears the whole learned table and restarts IAM (243) |
 | "Tau Input A Rising Load Activation" (`0x0CD6E6`) | no load axis: row 2 is normal driving, row 3 is with both tumble valves shut, row 1 is never used (433) |
@@ -38,8 +43,8 @@ byte-identical in 20.19e and 20.19f.
 | Requested torque | the Sport map and Limit A are used; keep the three SI-DRIVE maps and both limits equal (120). No zeros beyond the first pedal column (385) |
 | Cam maps | a cam that lags its target by 2.6 to 4.6° for long loses its control for 1.5 s without a code (140) |
 | MAF | the MAF limit of 475 g/s does nothing; the curve ends at 440.6 (114) |
-| Highway mixture | 30 % of steady driving is open loop at 13.8 or richer, switching up to 14 times a minute near load 0.9. The cells are `0x0CFD30` at load 1.0 and under; tried in a copy only (491, 494). 20.19f already moves the edge to load 1.0 at 3000 and 3500 rpm (was 0.93 and 0.85); 2000 and 2500 rpm are as before. Its first log agrees: open loop at 2800 to 3200 rpm and load 0.9 to 1.0 fell from 80 to 3 % (note in 491) |
-| Injectors | 100 % open at load 3.4 at 5500 rpm, 3.05 at 6000, 2.8 at 6500; above that fuel is lost without a code. Logs show no leaning up to 99 % (493). The log shows cylinder 1; cylinders 2 to 4 are 3 to 4 % wider from 5600 rpm up, so 96 % in the log is the end (514). In boost at 80 F air: about 23 psi at 5200 rpm, 19 at 5600, 15.5 at 6000 and 6400, 2 psi less at 50 F (519) |
+| Highway mixture | 30 % of steady driving is open loop at 13.8 or richer, switching up to 14 times a minute near load 0.9. The cells are `0x0CFD30` at load 1.0 and under; tried in a copy only (491, 494). 20.19f already moves the edge to load 1.0 at 3000 and 3500 rpm (was 0.93 and 0.85); 2000 and 2500 rpm are as before. Its first log agrees: open loop at 2800 to 3200 rpm and load 0.9 to 1.0 fell from 80 to 3 % (note in 491). Knock steps on the highway come just at this change-over while load rises, so move it in two steps and watch FBKC and FLKC (541) |
+| Injectors | 100 % open at load 3.4 at 5500 rpm, 3.05 at 6000, 2.8 at 6500; above that fuel is lost without a code. Logs show no leaning up to 99 % (493). The log shows cylinder 1; cylinders 2 to 4 are 3 to 4 % wider from 5600 rpm up, so 96 % in the log is the end (514). In boost at 80 F air: about 23 psi at 5200 rpm, 19 at 5600, 15.5 at 6000 and 6400, 2 psi less at 50 F (519). That is with the injectors 100 % open; at 90 % it is 19 / 16 / 12 / 12 (562); boost follows a falling target 0.8 to 1.9 psi late, so start the fall 400 rpm early (525) |
 | Declared limits in ECUFlash | too narrow for 40 tables, Rev Limit and Target Boost among them; read a cell again after the edit (450) |
 
 ## Injector swap
@@ -47,6 +52,10 @@ byte-identical in 20.19e and 20.19f.
 Six numbers have no definition, so ECUFlash cannot show them: `0x0CC400`, `0x0CD058`, `0x0CBE08`, `0x0D6028`, `0x0C14D0`, `0x0C7360`.
 Cranking fuel is six tables of plain time and does not follow "Injector Flow Scaling". `injector-rescale.md` has the full list
 (230, 324, 339, 414, 416).
+Cold air makes it worse: at 30 °F 20.19e asks for 2 psi more than the injectors feed at 5600 rpm and 4.4 more at 6000; the ECU takes only 1 % off the target there (546).
+After the swap the next limit is P0108 at 22.1 psi, at every engine speed. 680 cc gets there up to 5600 rpm (85 % open) and is 97 % open at 6400; 850 cc has room everywhere; 1000 cc is only needed for E85 (535, 543, 562).
+For a target near 22 psi three numbers go together: P0108 to 4.7 V, boost cut to 23.5 psi, its wait byte `0x0CBC0D` to 5; P0108 alone leaves no boost cut (544).
+680 cc against 1000: idle pulse 1.0 ms against 0.7, and dead time errors cost a third less; 85 % open at 22 psi and 5600 rpm against 58 %. Worksheet ready for both (543).
 Run in the whole program with 1000 cc/min, the full worksheet gives today's fuel within 0.04 % everywhere. After the swap 0.1 ms of wrong dead time
 is 14 % at idle and 1.3 % at full pedal: trims that are off only at idle mean dead time (518).
 
@@ -62,8 +71,11 @@ is 14 % at idle and 1.3 % at full pedal: trims that are off only at idle mean de
 | timing drops about 15° for one to three rows just after the pedal goes down, FBKC 0 | an anti-shunt term, not knock (224) |
 | timing drops 7 to 20° with the clutch in and rpm rising | the same kind of term, about 0.9 s (226) |
 | plate stays open half a second after a lift in gear | torque request running down (385) |
-| logged pressure stops at 18.4 psi of boost | SSM id `0x024` ends there; log f32 `0xFFFF620C` instead (418) |
+| logged pressure stops at 36.98 psi absolute (about 22.3 psi of boost) | column MAP, SSM id `0x00D`, ends there; id `0x024` already at 18.4 psi of boost. Log f32 `0xFFFF620C` instead (418, 572) |
 | FLKC jumps from −3 to 0 | can be the wipe of item 243 |
+| FLKC falls by 0.25 or 0.75 | another cell is being read, not a knock. Only a fall of 1.0 can be one (577) |
+| full pedal about 1 AFR richer than usual | within 40 s of a start: after-start fuel (564) |
+| timing down 1.4° for 2 s after a shift | one false knock (523) |
 
 What to log next, with ready channel groups: `car-log-list.md` (443).
 
@@ -89,9 +101,17 @@ The flash itself wipes learned values and codes (379). Idle once warm before the
 
 Hot intake air takes 1.05 degrees from 50 to 68 F, then 0.39 degrees per 10 F, and nothing else (481). At 100 F that is 2.3 degrees. Compare pulls at the same intake air temperature.
 
+That is at the same load. In a full pull at the same boost hot air also lowers the load, and from 4000 rpm up timing at 140 F is the same as at 80 F: the ECU does not back off for a hot pull (551).
+
+If a hot pull knocks: "Timing Compensation A (IAT)" steeper from 104 F, with its activation table at about -39 % below load 1.3, acts in boost only (559). It gives light load 0.6 degrees more at 80 F (578).
+
 Cold intake air takes wastegate duty: 7 % less at 41 F, 13 % at 32 F, and the limit falls with it. From 50 F up nothing (511). 65 to 75 % duty in a cold pull is normal.
 
 Cold coolant adds timing at full pedal: 2.1 degrees at 104 F, 3.9 at 68 F, 0 from 122 F (486). In the first 100 s after a cool start 4.9 degrees are missing at part load; that is not knock (486).
 Full wastegate duty is allowed from 68 F coolant. From 140 F the program treats the engine as warm.
 
 Hot coolant: 1.3 degrees less timing at 207 F is normal. From 214 F the ECU adds 10 to 20 % fuel, at cruise too, but it never lowers boost and sets no code (487). Watch the gauge: the program does not back off for you.
+
+Low boost: a "Target Boost" of 12.5 psi or less on its own gives MORE boost, 18 to 22 psi, because the correction switches off (530). Down to 13.5 psi is fine. Lower needs the 4 / 5 psi threshold and a lower start duty too, or both duty tables at 0.
+
+Knock: log bytes `0xFFFF81AD` to `0xFFFF81B0`. They count the knocks of cylinder 1, 2, 3, 4 since the ECU started, also above 6100 rpm where FBKC stays 0 (532). Look at which one goes up when FBKC steps down, not at the totals. In old logs count the steps of FBKC and FLKC, not KNOCK_FLAG: the flag shows one knock in four and is mostly noise at light load (533).

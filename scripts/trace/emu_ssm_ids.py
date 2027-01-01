@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Row 210: what each of the 848 standard logger ids (table 0x06423C) sends. --write makes docs/ssm-ids.md from the same measurement."""
-import re, sys
+import re, struct, sys
 sys.path[:0] = ['scripts/trace', 'scripts']
 from emu_torque_self_tests import A, BINS, C, mk
 OK = []
@@ -22,6 +22,16 @@ def run(i, cells=None, stub=True):
         return fn
     if stub: e.stub(0xBE5D8, fn=h(16, 0x1234)); e.stub(0xBE5A8, fn=h(8, 0x56))
     e.steps = 0; e.call(T[i], regs={4: i}, max_steps=20000); return e.R[0] & 0xFF, seen, conv
+def measured(i, seen, c, o):
+    """step and offset of cell against raw byte.  The conversion alone misleads where the routine changes the value first (0x009: cell - 1, 0x032: cell x 100), corrections item 572"""
+    if not c or c[0] != 8 or len(seen) != 1 or seen[0][1] != 4: return c
+    fb = lambda v: struct.unpack('>I', struct.pack('>f', v))[0]; send = lambda v: run(i, {seen[0]: fb(v)}, stub=False)[0]
+    if abs(send(c[2] + 100.01 * c[1]) - 100) <= 1: return c
+    def edge(raw):
+        a, b = -1e4, 1e4
+        for _ in range(60): m = (a + b) / 2; a, b = (m, b) if send(m) < raw else (a, m)
+        return b
+    x, y = edge(50), edge(200); return (8, round((y - x) / 150, 7), round(y - 200 * (y - x) / 150, 2) + 0.)
 def bits(i):
     base, seen, _ = run(i); out = {}
     for p, n in seen:
@@ -49,7 +59,7 @@ def doc(num, flag, const):
          '**value = raw x step + offset**, in the unit of the RAM cell (pressures are in mmHg, so one step of 7.5 = 1 kPa). Two ids for one value = high byte and low byte: read the first with `databits = 16`.',
          'Cell names are project labels: a lead, not proof. The cell, step and offset are measured.', '', '## Numbers', '', '| Id | RAM cell | Project label | Step | Offset |', '|---|---|---|---|---|']
     for i, seen, c, o in num:
-        cs = ' and '.join(f'`[{p:04X}]`' for p, n in seen); half = {0x12: ' (high byte)', 0x34: ' (low byte)'}.get(o, '') if c and c[0] == 16 else ''
+        c = measured(i, seen, c, o); cs = ' and '.join(f'`[{p:04X}]`' for p, n in seen); half = {0x12: ' (high byte)', 0x34: ' (low byte)'}.get(o, '') if c and c[0] == 16 else ''
         L.append(f'| `0x{i:03X}` | {cs}{half} | {", ".join(filter(None, (nm(f"{p:04X}") for p, n in seen)))} | ' + (f'{c[1]:.6g} | {c[2]:.6g} |' if c else 'raw byte | |'))
     L += ['', '## Switches: one id, up to eight bits', '', '"inverted" = the bit is 0 when the cell is 1.', '', '| Id | Bits |', '|---|---|']
     for i, b in flag: L.append(f'| `0x{i:03X}` | ' + ', '.join(f'bit {k}: `[{c}]`{" " + nm(c) if nm(c) else ""}{" (inverted)" if s == "inverted" else ""}' for k, (c, s) in sorted(b.items(), key=lambda x: str(x[0]))) + ' |')

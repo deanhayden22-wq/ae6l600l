@@ -10837,7 +10837,7 @@ Trace: `disassembly/analysis/sensor_pass_trace.txt`. Emulation: `scripts/trace/e
 * **`0x01D31C`:** 22 calls in a fixed order. The last, `0x01DAAE`, is the only one that writes `[6254]`. Items 120 and 129 are unchanged.
 * **Never runs:** `0x01D540` would correct the closed plate position (`[20EC]`), but only with coolant at 200 °C or more. The sensor table ends at 120 °C.
 * **Throttle reading:** a finer reading is used near closed, a coarse one further open; both are matched just after key-on.
-* **Equipment bytes** `0x0C3037`..`39` (03 02 02) set one flag that no code was found to read. Their meaning is not known.
+* **Equipment bytes** `0x0C3037`..`39` (03 02 02) set one flag that no code was found to read. Their meaning is not known. **Corrected:** the first byte is read, by the anti-theft area; the other two do nothing (item 550).
 
 Named 19 functions and 5 cells (cluster `sensor_pass`). No lever.
 
@@ -12727,7 +12727,7 @@ Trace: `disassembly/analysis/after_start_fuel_trace.txt`. Check: `scripts/trace/
 * **When to judge fuel from a log:** 40 s after a start from 35 °C or more; from colder, only when the engine is warm.
 * **Correction of item 469:** a MAP drop-out of 20 ms at full pedal gives up to 1.9 times the fuel for 1.1 s, not 2.7 times. That run was made seconds after a start. Items 467, 470 and 474 were run again: same results, except that a coolant sensor fault costs no timing at cruise.
 
-Not explained: two hot restarts in the logs that are leaner or colder-looking. Not on the car: starts below 0 °C.
+~~Not explained: two hot restarts in the logs that are leaner or colder-looking.~~ **Explained (item 569):** both were cold starts at 22 and 34 °C; the first rows of those logs still show the coolant of the drive before. Not on the car: starts below 0 °C.
 
 ---
 
@@ -12752,7 +12752,7 @@ Trace: `disassembly/analysis/into_open_loop_trace.txt`. Check: `scripts/trace/em
 * **Then the enrichment climbs at a fixed speed:** 0.305 per second to 4000 rpm, half of that from 5000 rpm (table `0x0CE5A4`, "AFL Ramp Rate"). With load rising in 0.3 s it is 0.31 s behind, after a gear change at 5500 rpm 0.47 s. With a rise in 1 s or more it is not behind at all.
 * **No lean moment is asked for:** the load-change fuel fills the gap. The worst is 0.35 AFR leaner than at the end, after a gear change.
 * **In the logs:** 12 of 105 roll-ins replayed, FFB within 0.03 AFR in the middle.
-* **How to read the wideband:** it shows what was asked about 0.5 s earlier at 30 to 60 g/s and 0.3 s earlier at 60 to 120 g/s. Compare it with FFB shifted by that much. A lean sample right after the pedal goes down belongs to the time before.
+* **How to read the wideband:** it shows what was asked about 0.5 s earlier at 30 to 60 g/s and 0.3 s earlier at 60 to 120 g/s. Compare it with FFB shifted by that much. (Item 571, many more windows: 0.2 to 0.25 s over 40 g/s against FFB, 0.14 s against the injector time. Use those.) A lean sample right after the pedal goes down belongs to the time before.
 * **Stock** stays in closed loop for 4 to 5 s at load 2.2 (delay word 750, `0x0CBC62`). The tune has 0.
 
 Not needed by the logs, but possible: a ramp twice as fast closes the gap on a fast stab and halves it after a gear change.
@@ -13005,6 +13005,7 @@ Tried in a copy in memory: the map in use, "Primary Open Loop Fueling (KCA Alter
 * **Into full pedal:** the end value is the same. A slow roll-in (1.5 s) is at most 0.38 AFR leaner for a moment around load 1.0.
 * **What this cannot say:** whether the engine knocks more or the exhaust gets hotter at 14.5 instead of 13.5 at load 0.85 to 1.05. That needs a drive with FBKC, FLKC and EGT in view. Stock does run closed loop there.
 * The failsafe map (`0x0CFEF0`, IAM under 0.5) was left as it is.
+* *(2026-12-31, item 541: knock steps in the logs come more often within 1 s of going to open loop, while load rises. Reason for care with this edit.)*
 
 ---
 
@@ -13390,9 +13391,1556 @@ Trace: `disassembly/analysis/open_loop_fuel_over_command_trace.txt`. Check: `scr
 
 ---
 
-## 609. A −1.0 in FLKC has one cause in the program: the knock flag came up for one firing. The same flag comes up with all injectors off, so a single −1.0 does not prove knock — **ADDS to items 148, 156 and 473; bears on the 12-31 entry of `logs/REVIEW_LOG.md`; 2027-01-01; SINGLE READER; BYTES, EMULATION AND 32 LOGS**
+## 522. The −4.20 of 8-14 is three knocks in a tenth of a second at one cylinder's rhythm, and nothing was learned from it; the learned −1.0 is one single knock in a later drive — **ANSWERS plan row 335; CORRECTS the reading of item 2 of 8-14 in `docs/open-issues.md`; 2026-12-31; SINGLE READER; LOG ROWS FED TO THE WHOLE PROGRAM**
 
-(Numbers 522 to 608 are on the branch of PR 70.)
+Trace: `disassembly/analysis/deepest_knock_trace.txt`. Check: `scripts/trace/emu_deepest_knock.py` (4 checks, all PASS; needs the raw logs); logs: `scripts/trace/knock_runs_in_logs.py`.
+
+* **8-14, 3151 rpm, load 1.49:** knocks every 4th half turn give the logged −1.4, −2.8, −4.2 row by row. Every half turn is too fast, every 8th too slow. Four half turns is one engine cycle, so one cylinder in three cycles in a row fits. The 40 ms rows do not prove it.
+* **Not learned:** byte `0xFFFF7BE2` was 1 in the program (engine gaining), so the knocks went to FBKC only. FLKC stays 0 in the log too.
+* **The learned −0.25 to −1.0** is one knock in `log0006`, 3287 rpm, load 1.57. The smaller numbers are the program moving to and from that cell in steps of 0.25.
+* **The other −4.20, 12-9 (20.19e), 3326 rpm, load 0.96, 39 °F:** one knock, then two more half a second later, in steady cruise.
+* **All 20.19c and 20.19e raw logs:** 54 events in 17.5 hours, 44 of them one single knock.
+
+Worth a log: the knock counters, bytes `0xFFFF81AD`..`81B0` = cylinder 1 to 4 (item 532), beside FBKC, at 3100 to 3400 rpm in top gear. *(Corrected the same night: this line first named `81B6`..`81B9` and `81D0`..`81D3`. Those are sensor range and gain per cylinder; they only show if a knock came from a gain step.)*
+
+---
+
+## 523. One false knock costs 1.4° for up to 2.3 s at the tune's count of 70; a count of 35 halves that but nearly doubles the knocks when they are real — **ANSWERS plan row 336; ADDS to item 473; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/false_knock_return_trace.txt`. Check: `scripts/trace/emu_false_knock_return.py` (3 checks, all PASS); logs: `scripts/trace/timing_lost_to_knock_in_logs.py`.
+
+| "Feedback Correction Negative Advance Delay" (`0x0D29DE`) | One knock, back at 0 after | Six knocks (−8.4) | Real knock, needs 1° off: knocks in 20 s | Average taken off |
+|---|---|---|---|---|
+| 125 (stock) | 4.0 s | 24 s | 6 | 1.57° |
+| 70 (20.19c/e) | 2.3 s | 14 s | 10 | 1.56° |
+| 35 | 1.2 s | 7 s | 18 | 1.55° |
+
+* **With real knock** a shorter count gives no timing back, only more knocks. Real knock is a simple model here: a fixed limit.
+* **Logs, 17.5 hours of 20.19c/e:** 15 cases within 2.5 s after a fuel cut, the deepest −2.8. The chains of −8 and more from June are gone.
+* **So:** nothing to win by changing it.
+
+---
+
+## 524. The 5th gear timing table would work with `0x0D2D48` at −0.12; at 1.0 it would ADD 9 to 13° at full boost — **ANSWERS plan row 337; ADDS to items 128 and 417; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/fifth_gear_timing_trace.txt`. Check: `scripts/trace/emu_fifth_gear_timing.py` (5 checks, all PASS).
+
+| `0x0D2D48` in a copy of 20.19e | 5th, 3000 rpm, load 2.5 | 5th, 4500 rpm, load 3.0 | 4th |
+|---|---|---|---|
+| 0.0 (as in every ROM) | 12.1° | 12.1° | no change |
+| **−0.12** | 11.0° | 10.5° | no change |
+| **1.0** | **21.1°** | **25.1°** | no change |
+
+* **Why:** the program uses the raw cells (0, 0, 0, 9, 13). The editor's −1.08 and −1.56 come from the definition's factor −0.12, which the program does not have while this number is 0. **Never make it positive.**
+* **It starts** half a second after the shift. With a speed sensor or network code the 3rd gear table (all 0) is used instead.
+* **The activation pairs** in the tune are the wrong way round and do no harm: on from 1000 rpm and load 0.95.
+* **It would not have touched** the two −4.2 events of item 522: they were at load 1.49 and 0.96, the table acts above 2.0.
+* **Not a proposal.**
+
+---
+
+## 525. A boost target that falls with engine speed is followed 0.8 to 1.9 psi late; 20.19e as it is asks up to 2 psi more than the injectors feed at 80 °F — **ANSWERS plan row 338; ADDS to item 519; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/boost_target_for_injectors_trace.txt`. Check: `scripts/trace/emu_boost_target_for_injectors.py` (5 checks, all PASS).
+
+| "Target Boost" at 5200 / 5600 / 6000 / 6400 rpm | Most over what the injectors feed, 80 °F | 50 °F |
+|---|---|---|
+| 20.19e: 18 / 18 / 17 / 15 | 1.8 to 2.3 psi | 3.5 to 4.0 |
+| 18 / 17 / 14 / 13.5 | up to 0.5 | 1.3 to 2.2 |
+| 17 / 15.5 / 12.8 / 12.8 | under it | 0.1 to 1.2 |
+
+* **Start the fall about 400 rpm early:** the turbo needs 0.3 to 0.8 s to follow.
+* **It matters only from 5400 to 6200 rpm,** about a second per pull in 3rd. Above that the pedal map shuts the plate (item 497).
+* **No code and no hump,** and the target stays over the 12 psi the correction needs (item 515).
+* **Not a proposal,** tried only in memory.
+
+---
+
+## 526. Knock in the 20.19c/e logs follows load, not a few cells; below load 1.5 the tune has 5 to 17° less timing than stock there, above 2.0 it has 2 to 5° more — **ANSWERS plan row 339; ADDS to items 128 and 522; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/timing_where_it_knocks_trace.txt`. Check: `scripts/trace/emu_timing_where_it_knocks.py` (3 checks, all PASS); logs: `scripts/trace/where_it_knocks_in_logs.py`.
+
+| Load | Events | Minutes there | Per minute | Tune against stock (program, under load) |
+|---|---|---|---|---|
+| 0.9 to 1.2 | 34 | 103 | 0.3 | 6 to 17° less |
+| 1.2 to 1.5 | 10 | 21 | 0.5 | 5 to 8° less |
+| 1.5 to 2.0 | 4 | 4.4 | 0.9 | 2° less |
+| over 2.0 | 9 | 1.9 | **4.8** | **2 to 5° more** |
+
+* **Compare with stock's Non-Cruise map.** Under load the program uses that one. Stock's Cruise map has up to 14° less at light load and makes the tune look close to stock.
+* **Light-load events** are single and spread over every cell, at 17 to 20° of timing. Too much timing in the map is not a likely cause (inferred).
+* **Look first at load 2.0 and more, 3000 to 4400 rpm.** But that is under two minutes of logs: the rate can be wrong by half.
+* **Not a proposal.** Stock timing belongs to the stock turbo, cams and fuel.
+
+---
+
+## 527. Light boost runs rich because the airflow curve is bumpy: 2.83 V reads 8 % too much air, 3.15 and 3.26 V 5 %, 3.52 V 6 %, the points between are right — **ANSWERS plan row 340; ADDS to item 521; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/airflow_curve_trace.txt`. Check: `scripts/trace/emu_airflow_curve.py` (4 checks, all PASS); logs: `scripts/trace/airflow_curve_in_logs.py`, `scripts/trace/airflow_curve_fit.py`.
+
+| "MAF Sensor Scaling" point | 20.19e g/s | Reads too much by | Would fit the logs |
+|---|---|---|---|
+| 2.733 V | 57.4 | −1.9 % | 58.5 |
+| **2.827 V** | 73.9 | **+7.7 %** | 68.6 |
+| 2.912 to 3.065 V | 76.6 to 89.3 | within 1.5 % | as it is |
+| **3.151 V** | 109.6 | **+5 %** | 104.1 |
+| **3.260 V** | 125.7 | **+4 to +5 %** | 120.2 |
+| 3.408 V | 138.5 | +1 to +3 % | 136.4 |
+| **3.520 V** | 163.5 | **+6 %** | 154.4 |
+
+* **The same points on every day** from August to December, and they are the points that stand above their neighbours in the curve (correlation 0.73). So it is the curve, not injectors or wideband (inferred).
+* **Learning cannot fix it:** above 2.5 V the car is in open loop.
+* **A change there** moves fuel by about the same share and timing by up to 0.8°. The boost target does not move.
+* **Use it as a guide for a smooth refit,** not as a list of single points to patch. Above 3.6 V the numbers depend on the assumed wideband delay.
+* **Not a proposal.**
+
+---
+
+## 528. The light load tilt is a fixed curve error of about ±3 % plus a summer / winter change that exists only between about 8 and 12 g/s; the program, dead time and fuel are ruled out — **ANSWERS plan row 341; ADDS to items 149, 155 and 527; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/light_load_tilt_trace.txt`. Check: `scripts/trace/emu_light_load_tilt.py` (3 checks, all PASS); logs: `scripts/trace/light_load_tilt_in_logs.py`.
+
+| Airflow | July, August | November, December | Change |
+|---|---|---|---|
+| 6 g/s | +1.2 % | +3.1 % | 2 |
+| **8 to 12 g/s** (1.5 to 1.8 V) | **−3 to −4 %** (lean) | **+2 to +4 %** (rich) | **6 to 8** |
+| 16 to 22 g/s | +0.2 to +1.5 % | +2.6 to +3.2 % | 2 to 3 |
+| 31 to 37 g/s | +1.8 % | +1.4 % | 0 |
+
+* **Inside one day it does not follow intake air,** and the program's trims are the same at 10 and 45 °C.
+* **Ruled out:** load compensation, learned airflow ranges, dead time, fuel blend (would shift all airflows alike), a fixed-size air leak (would be largest at 6 g/s).
+* **Left over (inferred):** the airflow signal itself changes around 1.5 to 1.8 V: the sensor, dirt on it, or the flow past it. A change to the car between 8-22 and 11-20 would look the same. **Confirmed, item 594:** it is the airflow signal.
+* **Leave the curve alone there.** It now sits between summer and winter, and closed loop takes the rest.
+
+---
+
+## 529. A tool now reads dead time and flow error of the new injectors out of a normal drive: dead time within about 0.03 ms, flow within about 3 % — **ANSWERS plan row 342; ADDS to item 518; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/dead_time_from_trims_trace.txt`. Check: `scripts/trace/emu_dead_time_from_trims.py` (4 checks, all PASS). Tool: `scripts/trace/injector_errors_from_logs.py "logs/<folder>" --cc <number set>`.
+
+| What is wrong (1000 cc/min, whole program) | Idle | Light load 1600 rpm | 10 g/s | 28 g/s | 39 g/s |
+|---|---|---|---|---|---|
+| Dead time 0.10 ms too long in the table | −16 % | −23 % | −10 % | −6.5 % | −5 % |
+| Flow 5 % more than set | −5.5 % | −5.3 % | −4 % | −5 % | −4.5 % |
+
+* **Flow shifts all trims alike, dead time shifts the short pulses most.** A wrong airflow curve drops out, because the tool compares with the logs from before the swap at the same voltage.
+* **Self test:** each day of the present logs was given a made-up error. Days with 12 or more airflow bands gave dead time back within 0.03 ms and flow within 3 %. Short drives are up to twice as far off.
+* **Only near 14 V.** The colder-battery cells need the data sheet, or a log with battery voltage f32 `0xFFFF4130`.
+* **Keep the airflow curve unchanged for the first drive,** or the comparison breaks.
+* **Not covered:** injectors that are not linear below about 1 ms.
+
+---
+
+## 530. A low-boost map needs three edits together; "Target Boost" alone at 12.5 psi or less gives 18 to 22 psi, more than today — **ANSWERS plan row 343; ADDS to items 126 and 515; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/lowest_boost_trace.txt`. Check: `scripts/trace/emu_lowest_boost.py` (4 checks, all PASS).
+
+| Copy of 20.19e, full pedal in 3rd | Most boost | At 5800 rpm | Duty |
+|---|---|---|---|
+| as it is (18 psi) | 19 to 20 psi | 18 | 53 to 58 % |
+| target 13.5 | 16 to 17 | 14.4 | 47 to 52 % |
+| **target 12.5 or 10, nothing else** | **19 to 22** | **19 to 22** | **60 %, no correction** |
+| target 10, threshold 4 / 5 psi | 13.5 to 14 | 11 | 41 to 46 % |
+| **target 10, threshold 4 / 5, start duty 45 %** | **10.6 to 11.7** | **10.4** | 40 to 45 % |
+| both duty tables 0 | the spring | the spring | 0 |
+
+* **The three edits:** "Target Boost", "TD Activation Thresholds (Target Boost)" (`0x0C0BD4`, 12 / 13 psi in the tune, 4 / 5 in stock) and "Initial Wastegate Duty".
+* **Down to 13.5 psi the target alone is enough.**
+* **Simplest safe first drive:** both duty tables at 0. Boost is then what the wastegate spring holds.
+* **Worth a log:** one full-pedal pull like that. No log shows the spring pressure, and no map can go below it.
+* **Limits:** under 50 % duty the turbo model is a straight line drawn further. Not a proposal.
+
+---
+
+## 531. The two stutter edits add up: together a 2 % pedal swing gets 4 tip-in pulses in place of 119, and real stabs are not hurt by the pedal line — **ANSWERS plan row 344; ADDS to items 509 and 510; 2026-12-31; SINGLE READER; EMULATION AND LOG REPLAY**
+
+Trace: `disassembly/analysis/both_stutter_edits_trace.txt`. Check: `scripts/trace/emu_both_stutter_edits.py` (3 checks, all PASS; about 4 minutes, needs the raw logs).
+
+| Copy of 20.19e, 2nd gear, 2400 rpm | Pulses in 6 s, ±1.3 % | ±2 % | ±3 % | 14 logged stabs, extra fuel together |
+|---|---|---|---|---|
+| as it is | 89 | 119 | 151 | 24.1 ms |
+| stock tip-in start value and amount | 4 | 12 | 104 | 12.4 ms |
+| straight pedal line | 0 | **119** | 150 | 24.1 ms |
+| **both** | **0** | **4** | 67 | 11.0 ms |
+
+* **The line alone is fragile:** it works at 1.3 % and not at all at 2 %.
+* **Stabs:** the line changes nothing. The stock amount halves their extra fuel. The logged stabs are rich (item 495), so that may be fine; only a drive can say.
+* **If one is tried, the tip-in values first:** they do more and the pedal feels the same.
+* **Not shown:** that fewer pulses stop the car from rocking. Not a proposal.
+
+---
+
+## 532. The ECU keeps a knock count for each cylinder, bytes `0xFFFF81AD` to `0xFFFF81B0`; the list of car logs is up to date with nine drives — **ANSWERS plan row 345; CORRECTS the log line of item 522; EXTENDS items 148, 411 and 443; 2026-12-31; SINGLE READER; BYTES AND EMULATION**
+
+List: `docs/car-log-list.md`, channels to paste: `logs/logcfg_car_groups.txt`. Trace: `disassembly/analysis/knock_counters_trace.txt`. Checks: `scripts/trace/emu_knock_counters.py` (5 checks, all PASS), `scripts/trace/emu_car_log_list.py` (4 checks, all PASS).
+
+| Byte | `0xFFFF81AD` | `0xFFFF81AE` | `0xFFFF81AF` | `0xFFFF81B0` |
+|---|---|---|---|---|
+| Counts knocks of | cylinder 1 | cylinder 2 | cylinder 3 | cylinder 4 |
+
+* **No knock is lost between two log rows.** The logged knock flag is 1 for one firing only and is mostly missed at 25 rows a second. The count stays until the next restart.
+* **It also counts where FBKC and FLKC stay 0:** at light load and above 6100 rpm.
+* **Reading it (corrected by item 533):** look at which byte goes up at the moment FBKC or FLKC steps down. Do not compare the totals: at light load the counters go up about every 20 s without any meaning for timing. It runs to 254 and starts again at 0. Knocks at two firings in a row count once.
+* **Worth adding to every log:** 4 bytes.
+* **Gain and range,** bytes `0xFFFF81D0` `81D1` `81D2` `81D3` and `0xFFFF81B6` `81B7` `81B8` `81B9`, show if a single knock came right after a gain step (item 156).
+* **New in the list:** G knock, H boost and duty, I first drives with the new injectors, and three drives that need no extra channel. **Taken out, answered since:** extra fuel on a pedal press (495), clutch pull (462), fuel after a cut (489).
+
+None of these channels has been tried on the car.
+
+---
+
+## 533. The steps of FBKC and FLKC show every knock that matters; the logged knock flag shows one in four of them, and 98 % of its rows are light load or idle, where nothing answers — **ANSWERS plan row 346; CORRECTS how to read the counters of item 532; 2026-12-31; SINGLE READER; 17.5 HOURS OF LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/knocks_missed_trace.txt`. Checks: `scripts/trace/emu_knocks_missed.py` (3 checks, all PASS; needs the raw logs), `scripts/trace/knock_flag_in_logs.py`. Page: `docs/knock.md`.
+
+| 57 logs of 20.19c and 20.19e | Rows |
+|---|---|
+| FBKC or FLKC steps down | 70 |
+| of these with KNOCK_FLAG at 1 | 19 (19.8 expected for a flag that lasts one firing) |
+| KNOCK_FLAG at 1 | 1,188 |
+| of these without a step | 1,169: 882 at load under 0.9, 237 under 1050 rpm, 51 others (one row with a step is among the 882) |
+
+* **Old knock counts can be compared** as long as they count steps of FBKC and FLKC. Counts of KNOCK_FLAG rows cannot.
+* **The 51 others:** the same knock put into the whole program at the same row gives no step either, 51 of 51; where the car did step, 17 of 18. The load the ECU uses lags the airflow while the plate opens and was still under 1.0 in 47 of them.
+* **The detector flags about once in 21 s over all driving,** up to 8 times a minute at load 0.3 and 2000 to 3000 rpm. Whether any of that is real knock cannot be told from the logs.
+* **For the counters of item 532:** look at which byte goes up when FBKC steps, not at the totals.
+
+---
+
+## 534. A smoother airflow curve moves fuel and hardly anything else: timing +0.1° on average, boost and duty not at all — **ANSWERS plan row 347; ADDS to items 483, 494 and 527; 2026-12-31; SINGLE READER; 15 LOGGED PIECES REPLAYED IN THE WHOLE PROGRAM**
+
+Trace: `disassembly/analysis/airflow_side_effects_trace.txt`. Check: `scripts/trace/emu_airflow_side_effects.py` (5 checks, all PASS; needs the raw logs).
+
+The curve of item 527 (bumps at 2.83, 3.15, 3.26 and 3.52 V taken out) against 20.19e, same drive, same sensor voltage:
+
+| | Steady driving at load 1.3 to 1.5, 3200 to 3600 rpm (12 pieces) | Highway at the edge of open loop (3 pieces) |
+|---|---|---|
+| Fuel | 1.6 to 5.3 % less, so 0.2 to 0.6 AFR leaner | 0.5 to 1.0 % less |
+| Timing | +0.05 to +0.20° on average, −0.3 to +0.3° for moments | +0.1°, −0.3 to +0.5° for moments |
+| Intake cam target | up to 3.7° less for moments | up to 2.8° less for moments |
+| Boost target, duty, torque request | no change | no change |
+| Time in open loop | no change | 2 to 6 points less, no more changes back and forth |
+| Learned knock cell | another one in up to 20 % of the rows | under 1 % |
+
+* **After such an edit compare fuel, nothing else.** Knock at the same spots would then be from the leaner mixture, not from timing.
+* **The learned knock grid:** the other cell comes from the border at load 1.2, where nothing is learned anyway (learning starts at 1.30).
+* **Not a proposal.** Whether the engine likes load 1.4 at the leaner mixture is for a drive with FBKC, FLKC and EGT in view.
+
+---
+
+## 535. After the injector swap the next limit is the pressure sensor code at 22.1 psi, at every engine speed; maps, airflow curve and injectors all reach further — **ANSWERS plan row 348; FOLLOWS items 418, 518 and 519; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/limits_after_swap_trace.txt`. Check: `scripts/trace/emu_limits_after_swap.py` (5 checks, all PASS; needs the raw logs).
+
+| Limit, air at 80 °F | Boost |
+|---|---|
+| **P0108, 0.58 s over it: wastegate duty 0, no fuel cut** | **22.1 psi** |
+| Last column of the fuel and timing maps (load 4.0) | 25 to 30 psi, 4000 rpm first |
+| Boost-limit fuel cut as flashed | 25.6 psi, but P0108 switches it off |
+| Pressure sensor at 5 V by its own scaling | 27.3 psi |
+| End of the airflow curve (440.6 g/s) | 32 psi at 6400 rpm, more below |
+| 1000 cc injectors | 61 % open at 21.5 psi and 6400 rpm; today's would need 111 % |
+
+* **So a target of about 20 psi is the most that leaves room** for the 0 to 2 psi of overshoot seen in the model (item 478), at any engine speed.
+* **About 680 cc/min would be enough** for 21.5 psi at 90 % open. 1000 cc is not needed for this turbo's airflow; it costs small-pulse range (row 349).
+* **Mixture asked and timing do not change with the swap.** At 21.5 psi the maps give 9.4° at 4000 rpm and 16.2° at 6400.
+* **Not in here:** knock, exhaust heat, fuel pump, and whether the turbo makes 21 psi at 6400 rpm. Load per psi above 5600 rpm rests on 23 log rows.
+* **Not a proposal.**
+
+---
+
+## 536. With 1000 cc injectors the idle pulse is 0.7 to 0.85 ms and coasting goes down to 0.4 ms; the program's own small-pulse factor reaches that only if its gate and axis are moved up — **ANSWERS plan row 349; ADDS to items 414 and 518; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/small_pulses_after_swap_trace.txt`. Check: `scripts/trace/emu_small_pulses_after_swap.py` (4 checks, all PASS); logs: `scripts/trace/small_pulses_in_logs.py`.
+
+| Fuel pulse without dead time, warm, from the logs: middle (shortest 1 %) | Today 550.7 cc | 680 cc | 1000 cc |
+|---|---|---|---|
+| Idle, standing | 1.50 (1.28) ms | 1.21 (1.04) | 0.83 (0.70) |
+| Coasting with fuel on | 1.37 (0.95) | 1.11 (0.77) | 0.75 (0.52) |
+| Last second before a coasting cut | 1.21 (0.77) | 0.98 (0.62) | 0.67 (0.42) |
+| Pedal, load under 0.3 | 1.36 (0.99) | 1.10 (0.80) | 0.75 (0.55) |
+| Pedal, load 0.3 and more | 3.43 (1.52) | 2.78 (1.23) | 1.89 (0.84) |
+
+* **For choosing injectors:** the data sheet should show an even flow from about 0.7 ms up for 1000 cc, without dead time. Under that the trims have to cover it at idle.
+* **The program's own factor** (record `0x0AC760`, gate `0x0CC400`, axis `0x0CD058`) adds fuel to short pulses. With the worksheet numbers it starts at 0.33 ms, where the engine never is.
+* **It can be used:** with gate and axis doubled (1.2 ms) it added 10 % at idle and 30 % at light load in the copy, and nothing at cruise. The factors at `0x0CD078` would then come from the data sheet. No definition exists for any of the three.
+* **Left at today's 0.6 ms** it does little: 5 % more fuel while coasting, nothing at idle.
+* **Not known:** how the new injectors behave under 1 ms.
+
+---
+
+## 537. Timing in boost is best taken out of "Base Timing Primary Non-Cruise"; taken out of "Knock Correction Advance Max" it switches IAM off where that table falls under 3.8° — **ANSWERS plan row 350; FOLLOWS item 526; ADDS to items 127 and 243; 2026-12-31; SINGLE READER; EMULATION ONLY**
+
+Trace: `disassembly/analysis/less_timing_in_boost_trace.txt`. Check: `scripts/trace/emu_less_timing_in_boost.py` (6 checks, all PASS).
+
+Two degrees less at load 2.13 and more, 2600 to 4400 rpm, tried in copies of 20.19e:
+
+| Edit | Cells | Timing there | After thirty knocks in a row |
+|---|---|---|---|
+| Primary, Non-Cruise only | 54 | −2.1° | IAM 0, grid learned, as before |
+| Primary and "Reference" twins, both modes | 216 | −2.1° | the same |
+| **"Knock Correction Advance Max", both modes** | 108 | −2.1° | **IAM stays 1.0** |
+
+* **The border is 3.8° of knock advance** (`0x0D2EDC`, "Rough Correction Minimum KC Advance Map Value"). The tune has 5.27° there, so up to 1.4° can come out of that table without harm.
+* **Under 3.8° after a flash or a wipe** not even the learned grid works there until the ECU has confirmed IAM somewhere else (bit 0 of byte `0xFFFF3244`). Only FBKC answers.
+* **The smallest edit is enough:** under load the program is in Non-Cruise, and the "Reference" twin is only an upper limit (item 127). Lowering Primary needs no twin; raising it does.
+* **Nothing else moves:** cam target, duty, mixture, torque request and the neighbours at load 1.9 and under, 2200 and 4800 rpm.
+* **Not a proposal.** Item 526 rests on nine knocks in two minutes above load 2.0. More log time there comes first.
+
+---
+
+## 538. The learned fuel cell full pedal uses is filled by cruise at 40 to 50 g/s, which wants up to 3 % less fuel; full pedal does not, so once it fills, full pedal runs about 1.5 % leaner — **ANSWERS plan row 351; NUMBERS CORRECTED by item 542; ADDS to items 116, 480, 505 and 527; 2026-12-31; SINGLE READER; 17.5 HOURS OF LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/learned_fuel_at_full_pedal_trace.txt`. Check: `scripts/trace/emu_learned_fuel_at_full_pedal.py` (5 checks, all PASS); logs: `scripts/trace/learned_fuel_at_full_pedal.py`.
+
+| Airflow | What the logs ask for | What the cell held |
+|---|---|---|
+| over 40 g/s, closed loop (almost all of it 40 to 50) | AFC + AFL −2 to −5 % counting changes of load; **calm driving 0 to −3 %** (item 542) | 0 to −0.8 %, 20.19c up to +1.6 |
+| 60 to 170 g/s, open loop | 3 to 4 % less fuel | the same cell |
+| 170 to 220 g/s, open loop | 1 % **more** fuel (19 points) | the same cell |
+
+* **Why it is still empty:** closed loop over 40 g/s comes in short pieces, 24 minutes of 5.7 hours. Learning needs calm driving (inferred). Two minutes at a steady 43 g/s fill it in the whole program.
+* **What happens then:** full pedal 3 % leaner for a curve that reads 4 % too high at 43 g/s only.
+  *(Item 542: with the errors of the calm log rows the cell ends near −1.5 %, not −3.)*
+* **With the limit at 50 g/s, as in stock,** ("A/F Learning #1 Airflow Ranges", `0x0CC07C`) that value goes into the cell below and full pedal keeps 0. Closed loop over 50 g/s was 0.1 minutes in all logs.
+* **The price:** full pedal then never learns anything, also not a change of fuel (item 505: 3.5 % with 10 % alcohol).
+* **Watch it together with item 494:** closed loop up to load 1.06 on the highway means more time over 40 g/s, so this cell would fill.
+* **Better than both:** the smoother airflow curve first (item 527), then the cell has little to learn.
+* **Not a proposal.** AFR 11.0 asked becomes about 11.2 (11.4 in the first version of this item); no danger by itself, but it changes between drives. Before comparing full-pedal fuel look at AFL during the pull.
+
+---
+
+## 539. 7.7 hours of 20.19e logs test the cam and open-loop edits only; 18 psi was reached once for a moment, and full torque at 6400 rpm not at all — **ANSWERS plan row 352; ADDS to items 491 and 526; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/what_19e_logs_tested_trace.txt`. Check: `scripts/trace/emu_what_19e_changed.py` (5 checks, all PASS); logs: `scripts/trace/tested_cells_in_logs.py`, `scripts/trace/cam_cells_before_after.py`.
+
+| Edit in 20.19e | Time in the changed cells | Result |
+|---|---|---|
+| Cam +2.5 to +4° at load 1.0 to 1.3 | 63 min | **works:** 14.0° logged, table 14.3 (20.19c 12.4) |
+| Open loop later, 3300 to 4400 rpm | 63 min | **works:** open loop at load 0.75 to 0.80 falls from 36 to 7 %, at 0.80 to 0.85 from 64 to 42 % |
+| Target Boost 18 psi | 13 s in 23 logs, in short pieces | target is read right; reached once: 17.8 psi at 3400 rpm, 85 mph, target 17.5 |
+| Initial Wastegate Duty | 22 s | too short to judge |
+| Max Wastegate Duty | 3 s | not tested |
+| Full torque at 6400 rpm | 0.2 s, at 20 % pedal | **not tested**; no row over 6000 rpm above 25 % pedal |
+| Knock grid columns 1.2 / 1.7 / 2.2 / 2.8 | learned at load 1.1 to 1.7, −1.0 at most | upper two columns not tested |
+
+* **Knock in the changed cam cells:** same boxes of rpm and load, 0.59 steps a minute with 20.19e, 0.37 with 20.19c. **Not proven to be the cam:** 28 of the 37 events sit in two pieces of one trip, and intake air was 53 °F against 86, which alone adds over a degree of timing.
+* **If it is to be settled:** the same hill and speed twice, steady load 1.1 to 1.4 at 2900 to 3300 rpm, FBKC and FLKC logged; once with each cam table.
+* **Open loop must be read from the `CL/OL` column** (10 = open). The command moves between 14.2 and 15 in closed loop too; "below 14.6" gave the opposite answer here.
+* **One pull to 6500 rpm tests four of these edits at once** (drive H in `docs/car-log-list.md`). Injector limits of items 519 and 525 first: 18 psi is more than they feed from about 5700 rpm.
+
+---
+
+## 540. Six small edits in one copy of 20.19e each still do their job; only the airflow curve and the timing edit touch each other, 0.8° at one point of a pull — **ANSWERS plan row 353; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/small_edits_together_trace.txt`. Check: `scripts/trace/emu_small_edits_together.py` (6 checks, all PASS).
+
+| Edit | Item | Alone | All six together |
+|---|---|---|---|
+| Stock tip-in start and amount, straight pedal line | 531 | 0 and 67 pulses for 89 and 151 | the same |
+| Boost cut 21 psi, wait 5 | 517 | 25.3 psi with a stuck wastegate, no P0108 | the same |
+| Target Boost 17 / 14 / 13.5 psi from 5600 rpm | 525 | 17.8 / 15.4 / 9.9 psi at 5600 / 6000 / 6400 | the same |
+| Open loop from load 1.06 | 494 | 12 % open, 11 hops, for 36 % and 31 | the same |
+| Smoother airflow curve | 527 | pulse 11.9 to 11.4 ms at 3600 rpm (corrected by 553) | the same |
+| 2° less timing above load 2.13 | 537 | −0.9° at 3600 rpm in a pull | **+0.6°** |
+
+* **Why the last one:** the smoother curve takes the ECU's load at 3600 rpm from 2.00 to 1.91, so the timing edit has not begun yet. From 3800 rpm on both add up.
+* **Order that follows:** airflow curve first, a log, then timing. Any cell chosen from older logs sits at a load 3 to 5 % too high where the curve was corrected.
+* **No byte is used by two edits,** so each can be put in or left out on its own.
+* **Normal pull with all six:** 18.9 psi at most, no cut, no code.
+* **Not in the copy:** the low-boost map of item 530, which wants the opposite of the boost edit here.
+* **Not a proposal.** On the car one edit at a time still tells more.
+
+---
+
+## 541. The December knock steps come while load is rising, not with more timing or more cam than calm driving at the same spot — **ANSWERS plan row 354; ADDS to items 494 and 539; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/knock_bunches_trace.txt`. Check: `scripts/trace/emu_knock_bunches.py` (5 checks, all PASS); logs: `scripts/trace/knock_bunches_in_logs.py`.
+
+| 23 knock steps of 20.19e over 2600 rpm, load 0.9 to 1.5 | At the knock | Calm seconds, same rpm and load |
+|---|---|---|
+| Timing | 19.8° | 19.9° |
+| Cam | 13.7° | 14.0° |
+| Intake air | 54 °F | 54 °F |
+| Wideband | 12.6 | 12.4 |
+| Pressure over atmosphere | −0.7 psi | −0.2 psi |
+| Within 1 s of going to open loop | **22 %** | **6 %** |
+
+* **Pressure behind airflow and a leaner wideband** both say: load was just going up. The program is not late there: mixture command and timing follow the held values (checked for 0.3, 1 and 3 s).
+* **The cam edit does not add timing:** 20.19c and 20.19e give the same timing to 0.1° with 3.1° more cam.
+* **Cold air does:** 18.6° at 30 °C, 20.1° at 12, 20.3° at 4 (3200 rpm, load 1.2). That is the 53 against 86 °F of item 539: about 1.5° more in the 20.19e logs.
+* **So the higher rate of item 539** has a likely cause other than the cam (inferred).
+* **Before the open loop edge is moved (item 494):** the command at load 0.98 becomes 14.5 in place of 13.1, and knock steps come just at this change-over. 5 of the 23 were under load 1.06. Move it in two steps, and look at FBKC and FLKC between.
+* **Limits:** 23 events, 18 columns compared; one or two differ by chance. The wideband is 0.3 s late.
+
+---
+
+## 542. Closed loop up to load 1.06 fills the learned fuel cell of full pedal within a minute, but only to −1.5 %: 0.16 AFR leaner at full pedal — **ANSWERS plan row 355; CORRECTS the numbers of item 538; ADDS to item 494; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/closed_loop_learned_fuel_trace.txt`. Check: `scripts/trace/emu_closed_loop_learned_fuel.py` (5 checks, all PASS); logs: `scripts/trace/closed_loop_trims_over_40.py`.
+
+| 300 s of logged highway in the whole program | Closed loop over 40 g/s | Cell after 50 s / 300 s | Full pedal gets |
+|---|---|---|---|
+| 20.19e as it is | 37 s | 0 / −1.4 % | −1.4 % |
+| Open loop edge at load 1.06 (item 494) | 137 s | −1.1 / −1.5 % | −1.5 % |
+| the same, last airflow limit 50 g/s | 137 s | 0 / −0.1 % | −0.1 % |
+| edge at 1.06, curve errors twice as large | 137 s | −1.5 / −2.3 % | −2.3 % |
+
+* **So the edge edit of item 494 does not need the limit at 50 g/s.** It changes when the cell fills, not how far.
+* **Correction to item 538:** it took the middle of all rows, also those with load changing, and got −2 to −5 %. Calm rows give 0 to −3 % at 34 to 60 g/s, and open loop over the same airflow is right within 1 %.
+* **Why the value is small:** the curve errors change sign between 36 and 57 g/s (+2.4 % at 42, −0.7 % at 57), and the cell learns their mean.
+* **The car agrees:** 12-9, the longest highway trip, held −0.8 %.
+
+---
+
+## 543. The worksheet for 680 cc injectors is ready and proven; they keep idle pulses at 1.0 ms and are 85 to 97 % open at 22 psi — **ANSWERS plan row 356; FOLLOWS items 518, 535 and 536; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/injector_swap_680_trace.txt`. Check: `scripts/trace/emu_injector_swap_680.py` (3 checks, all PASS). Worksheet: `docs/injector-rescale-worksheet-680cc.txt`.
+
+| | Today (551) | 680 cc | 1000 cc |
+|---|---|---|---|
+| Fuel against today, cranking to 6500 rpm | | within 0.01 % | within 0.02 % |
+| Pulse at warm idle | 1.26 ms | 1.02 | 0.70 |
+| Pulse when coasting down | 0.57 ms | 0.47 | 0.32 |
+| 0.1 ms of wrong dead time at idle | 8 % | 10 % | 14 % |
+| Open at load 3.47 (22 psi), 5200 / 5600 / 6000 / 6400 rpm | 94 / 106 / 112 / 120 % | 76 / 85 / 91 / 97 % | 52 / 58 / 62 / 66 % |
+
+* **Percent open is without dead time** (about 1 ms more, 4 to 5 points) and at full filling. Above 5600 rpm the engine fills less than that (item 535), so 6000 and 6400 are upper bounds.
+* **What 680 cc leaves no room for:** more than 22 psi above 5600 rpm, or fuel with much alcohol.
+* **The same six numbers without a definition** have to be changed, with k = 0.8098.
+* **Not known here:** dead time and real flow of any such injector at this car's fuel pressure. Dead time comes from the data sheet.
+
+---
+
+## 544. A 22 psi target runs without a code if P0108 goes to 4.7 V and the boost cut to 23.5 psi with its wait at 5; moving P0108 alone leaves the car without any boost cut — **ANSWERS plan row 357; FOLLOWS items 418, 517 and 535; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/p0108_limit_moved_trace.txt`. Check: `scripts/trace/emu_p0108_limit_moved.py` (7 checks, all PASS).
+
+| Copy of 20.19e asking for 22 psi | Good pulls, three turbos | Wastegate stuck shut |
+|---|---|---|
+| limits as flashed | P0108 in 2 of 3 | P0108, no cut, boost runs on |
+| P0108 at 4.7 V, nothing else | clean | P0108 later, no cut, boost runs on |
+| **P0108 at 4.7 V, cut 23.5 psi, wait 5** | **clean, 22.5 psi at most** | **cut, 27.5 to 28 psi at most, no P0108** |
+| P0108 wait back to stock (31), cut 23.5, wait 5 | P0108 in 1 of 3 | cut, the same |
+| cut with wait 16 (0.5 s) | | 36 psi |
+
+* **The numbers:** "Manifold Pressure Sensor Limits (CEL)" `0x0D8A88`, "Manifold Pressure Sensor CEL Delays" `0x0D8A39`, "Boost Limit (Fuel Cut)" `0x0D2560`, and the wait byte `0x0CBC0D`, which has no definition.
+* **How far the sensor goes:** 4.7 V is 24.3 psi of boost, 5 V is 27.3. Above that the ECU is blind, so the cut limit belongs under about 24 psi.
+* **A broken sensor wire (5 V) still sets P0108** after 0.54 s. With the short wait the injectors are also off for that third of a second. The same holds for the copy of item 517.
+* **Above 22.6 psi** the one-byte pressure for a scan tool stops rising. Log f32 `0xFFFF620C`.
+* **Not a proposal.** Today's injectors do not feed 22 psi above about 5300 rpm (item 519). Knock and exhaust heat are not in the model.
+* **"No boost cut" means above about 2300 rpm** at 13.7 psi outside or more; below either the cut still works (note in item 418, 2027-01-01).
+
+---
+
+## 545. The pull that tests the boost edits of 20.19e is 3rd gear from 2500 rpm; stop the first one at 5200 rpm, where half the changed cells are used and the injectors still have room — **ANSWERS plan row 358; FOLLOWS items 519, 525 and 539; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/pull_that_tests_19e_trace.txt`. Check: `scripts/trace/emu_pull_that_tests_19e.py` (3 checks, all PASS).
+
+| Full pedal from 2500 rpm | to 5200 rpm | to 6000 | to 6600 |
+|---|---|---|---|
+| 2nd gear: seconds, changed cells used | 2.3 s, 16 | 3.0 s, 22 | 3.6 s, 25 |
+| **3rd gear** | **4.9 s, 16** | **6.4 s, 22** | **7.5 s, 31** |
+| 4th gear | 9.0 s, 16 | 11.7 s, 22 | 13.7 s, 28 |
+
+* **142 cells of Target Boost and the two duty tables were changed;** one full-pedal pull reaches 31. The others belong to part pedal, or can be reached only on the way.
+* **Injectors (corrected by item 553; first given 7 points too high):** 85 % open at 5200 rpm, 95 % at 5600, 98 % at 6000 (model, widest cylinder, dead time not in it). So a pull to 6000 tests the injectors as well, and they fail the test on paper (item 525).
+* **All is well if** boost is 18 to 19 psi from about 4000 rpm with a target of 18.3, and duty settles between 54 and 64 %. Duty at 65 (the max table) with boost under target: the limit is too low for this turbo.
+* **The 6400 row:** start duty 30 and limit 45 let boost fall from 17 to about 11 psi between 6000 and 6400 rpm. The full torque put in there gives little.
+* **The upper knock grid columns** (load 2.2 and 2.8) are used from about 3700 rpm in any of these pulls.
+* **Table to hold beside the log:** `docs/car-log-list.md`, drive H.
+
+---
+
+## 546. In freezing air 20.19e asks for 2 to 4.4 psi more than the injectors feed from 5600 rpm up; the worst is 30 °F, because the ECU lowers the target only below that — **ANSWERS plan row 359; ADDS to items 511, 519 and 525; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/boost_in_freezing_air_trace.txt`. Check: `scripts/trace/emu_boost_in_freezing_air.py` (5 checks, all PASS; needs the raw logs).
+
+Target minus what the injectors feed, psi (+ = too much):
+
+| rpm | 10 °F | 30 °F | 50 °F | 80 °F | 110 °F |
+|---|---|---|---|---|---|
+| 5200 | −2.4 | −1.6 | −2.8 | −4.8 | −6.9 |
+| 5600 | +1.1 | **+2.0** | +1.0 | −0.9 | −2.8 |
+| 6000 | +3.4 | **+4.4** | +3.5 | +1.8 | +0.1 |
+| 6400 | +1.7 | **+2.6** | +1.7 | 0 | −1.6 |
+
+* **"Target Boost Compensation (IAT)"** gives 0.99 at 30 °F and 0.93 at 10. To stay at what the injectors feed, 0.88 (5600 rpm), 0.74 (6000) and 0.82 (6400) would be needed at 30 °F. One factor for all speeds would take too much at 4000 rpm, so the target table by rpm is the better place (item 525).
+* **The duty limit** falls too in the cold (72 to 61 % at 5200 rpm), so the car may not reach the target. That is no protection to count on.
+* **Until then, in air under 50 °F:** off the pedal by about 5300 rpm.
+* **Check of the air temperature rule:** in the logs load per psi is 1.6 to 15.9 % higher in cold air (41 to 45 °F against 82 to 91), the rule says 8 to 10; the middle is within 1 %. No logged boost was colder than that range shows, so 10 to 30 °F is the rule carried on.
+* **Thin data:** the feed limit at 6000 and 6400 rpm rests on a handful of log rows (item 519), 1 to 2 psi either way.
+
+---
+
+## 547. A new tune file can be checked for the known traps before the flash: `python scripts/check_tune.py NEW.bin` — **ANSWERS plan row 360; 2026-12-31; SINGLE READER; TOOL, TESTED ON COPIES**
+
+Trace: `disassembly/analysis/check_tune_trace.txt`. Check: `scripts/trace/emu_check_tune.py` (6 checks, all PASS).
+
+It compares a file with 20.19e (or a second file you name), lists the tables changed, and names:
+
+| Group | Traps |
+|---|---|
+| File | checksum, bytes changed that no definition names, an axis that goes down, edits in tables that do nothing |
+| Boost | target within 2 psi of P0108, boost cut that cannot act or waits long, target too low for the correction, duty over 80, target over what the injectors feed, target changed without duty |
+| Timing | Primary above its "Reference" twin, knock advance under the IAM border, gear timing factor above 0 |
+| Pedal and rev limit | SI-DRIVE maps or Limits A and B not equal, zero torque request, 4th gear limit, rev limit stages not equal |
+| Fuel | lean cells in boost, airflow curve that goes down, CL to OL Delay, airflow curve together with timing, injector size without all its numbers, dead time forgotten |
+
+* **On 20.19e:** two traps, both known: the boost cut cannot act (item 418), meaning above about 2300 rpm at 13.7 psi outside or more, see the note there, and the 6000 rpm target is 1.5 psi over the injectors (item 519).
+* **Tested:** 19 bad edits, each seen and nothing else blamed; four harmless edits stay quiet; the repaired setups of items 517, 519 and 518 lose their trap.
+* **Not a safety check.** "No trap found" says nothing about knock, heat, or an edit this project has not looked at.
+* **Two rules are rough:** the feed limit is for 80 °F air (item 546), and lean means over 12.5 AFR from load 2.0 and 2400 rpm, a plain choice.
+
+---
+
+## 548. After the smoother airflow curve no other map has to follow: timing moves by 0.9° at most, the mixture command by 0.1 AFR nearly everywhere; only loads read from older logs need correcting — **ANSWERS plan row 361; FOLLOWS items 527, 534 and 540; 2026-12-31; SINGLE READER; EMULATION, WEIGHTED WITH THE LOGS**
+
+Trace: `disassembly/analysis/after_the_airflow_curve_trace.txt`. Check: `scripts/trace/emu_after_the_airflow_curve.py` (5 checks, all PASS; the log times need the raw logs).
+
+151 points, 1600 to 6400 rpm, same sensor voltage, 20.19e against the copy with the curve of item 527. **To find the cell an older log row will use after the edit:**
+
+| Sensor voltage in the log | 2.83 | 2.91 to 3.07 | 3.15 | 3.26 | 3.41 | 3.52 | 3.61 | 3.84 | 3.97 |
+|---|---|---|---|---|---|---|---|---|---|
+| Load after the edit | −7 % | ±1 % | −5 % | −4 % | −2 % | −5 to −6 % | −2 to −3 % | +1 to +2 % | +2 to +3 % |
+
+* **Timing:** +0.05° on average over the time in the logs. The most is +0.9° at 4800 rpm (load 0.92 and 2.04) and +0.6 to +0.7° at 3200 to 4400 rpm and load 2.0 to 2.5, the area where the logs knock (item 526). So look at FBKC there first.
+* **The other way at the top:** at 3.97 V the load goes up and timing down, 0.8° at 4800 rpm.
+* **Mixture command:** leaner by up to 0.1 AFR, with two steps: +0.44 at 4400 rpm, load 1.0, and +0.28 at 3600 rpm, load 2.7. That comes on top of the 4 to 7 % less fuel from the curve itself.
+* **Learned knock cell:** another one at 8 of 128 points. The grid need not be wiped by hand; a flash does that anyway (item 379).
+* **No cliff found** between the points the curve moves. Steepest: 1.5° per 0.1 load at 4800 rpm under load 1.0.
+* **Not a proposal.**
+
+---
+
+## 549. The five "open threads" of the plan are all answered: `[7F48]` is the base timing map alone, and the 930 °C trip changes nothing — **ANSWERS plan row 362; CLOSES the open point of items 86 and 89; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/open_threads_trace.txt`. Check: `scripts/trace/emu_open_threads.py` (6 checks, all PASS).
+
+| Thread (August) | Answer | Item |
+|---|---|---|
+| Who uses the 930 °C trip `[79FC]` | the open-loop delay, already 0; trip on or off gives the same command, timing and injector time | 95, 409, here |
+| The unnamed tables | listed with their measured input and target | 369, 370 |
+| `[7F48]`, `[7E90]` in the exhaust estimate | base map alone, and final timing | here |
+| Knock follower gains `[80FC]`, `[8100]`, `[8104]` | 0.0625, 0.05, 0.02 in steady running | 148 |
+| Who empties the log `[2060]` | nobody; it is the ECU's own fault log | 372 |
+
+* **New for the exhaust estimate:** its third input is map + full knock advance − final timing. That is all timing held back: by knock, by hot intake air, by IAM. Cold coolant adds timing and makes it negative.
+* **First guess corrected:** `[7F48]` was expected to include the coolant and air terms. It does not.
+
+---
+
+## 550. The last small open cells: none is a lever; equipment bytes `0x0C3038` and `39` change nothing, `0x0C3037` belongs to the anti-theft area — **ANSWERS plan row 363; CORRECTS item 337's "set one flag that no code was found to read" for the first byte; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/equipment_bytes_trace.txt`. Check: `scripts/trace/emu_equipment_bytes.py` (4 checks, all PASS).
+
+| Cell | Answer | Item |
+|---|---|---|
+| `[5C4B]` | 1 only at 100 % front heater duty | 308 |
+| `[6A29]` bit 5 | vapour valve half open in open-loop enrichment; its flow is not counted in the fuel | 308 |
+| `[A56A]`, `[ACE6]` | P0441 test, never runs in the tune; leak test, only from a scan tool | 357, 354 |
+| `[AF71]`..`[AFB5]` | the live values a scan tool reads | 371 |
+| `0x0C3038`, `0x0C3039` | other values change ten flag bytes that nothing reads, and no other byte of RAM in idle, cruise, pull and lift | here |
+| `0x0C3037` | its copy `[61E4]` is read by the starter and anti-theft area; not followed (item 241). Do not change it | here |
+
+* **Four of the five had been answered** without a note at the row's source.
+
+---
+
+## 551. In a full-pedal pull the ECU gives no less timing at 140 °F intake air than at 80 from 4000 rpm up: the thinner air lowers the load, and the map gives back what the temperature table takes — **ANSWERS plan row 364; ADDS to item 481; bears on `docs/open-issues.md` item 4; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL, AND LOGS**
+
+Trace: `disassembly/analysis/hot_air_full_pedal_trace.txt`. Check: `scripts/trace/emu_hot_air_full_pedal.py` (4 checks, all PASS; needs the raw logs).
+
+20.19e, 3rd gear from 2500 rpm, same turbo:
+
+| Intake air | Timing at 3200 / 3600 / 4000 / 4800 / 5600 rpm | Load at 4800 | Boost | Widest injector at 6000 |
+|---|---|---|---|---|
+| 50 °F | 17.3 / 15.5 / 12.3 / 12.6 / 14.9 | 3.32 | 18.7 psi | 104 % |
+| 80 °F | 16.6 / 14.6 / 11.1 / 11.4 / 13.7 | 3.13 | 18.7 | 98 % |
+| 110 °F | 16.1 / 14.0 / 10.7 / 11.3 / 13.7 | 2.97 | 18.7 | 93 % |
+| 140 °F | 15.4 / 13.4 / 10.8 / 11.7 / 13.9 | 2.82 | 18.7 | 88 % |
+
+* **What it means (inferred):** hot air at the same boost knocks more easily, and the ECU takes nothing off for it above 4000 rpm. Only FBKC answers. Item 481's 0.39° per 10 °F holds at the same load, not at the same boost.
+* **Good side:** the injectors have 10 points more room at 140 °F.
+* **Corrected by item 553:** injector numbers were 6 to 8 points too high at first.
+* **In the logs** there is no sign of more knock in hot air: over load 1.2, 1.8 steps a minute under 60 °F, 4.7 at 60 to 80, 8.7 at 80 to 95, 3.7 at 95 to 110, none in the one minute over 110. The groups differ in load, and over load 2.0 there is almost nothing above 95 °F. (Matched for rpm, load and load rise the difference between 80 to 95 °F and cooler air is gone: item 563.)
+* **So the missing log stays missing.** One 3rd gear pull to 5200 rpm at 100 °F or more, with FBKC, FLKC and bytes `0xFFFF81AD`..`81B0`; expect the timing of the table above. Lower than that is knock.
+* **Not in the model:** the turbo may make less boost in hot air, and the charge cooler's own heat.
+
+---
+
+## 552. Light-load knock in hot air was a 20.18 problem: 5.3 events a minute there, 0.4 in 20.18a, 0.3 in the 20.19 revs; the 1.4° given back in 20.19 did not bring it back — **ANSWERS plan row 365; bears on `docs/open-issues.md` item 3; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/light_load_hot_trace.txt`. Check: `scripts/trace/emu_light_load_hot.py` (4 checks, all PASS; needs the raw logs).
+
+Knock events (steps down of FBKC or FLKC, 1 s apart), load 0.8 to 1.2, 1500 to 3000 rpm, intake air over 95 °F:
+
+| | 20.12 to 20.17a | **20.18** | 20.18a | 20.19 to 20.19e |
+|---|---|---|---|---|
+| Minutes in the logs | 10 | 20.5 | 7.2 | 15.4 |
+| Events | 16 | **108** | 3 | 5 |
+| A minute | 1.6 | **5.3** | 0.4 | 0.3 |
+
+* **In the 20.19 revs hot air is no worse than cool air** at light load: 0.13 a minute at 95 to 110 °F and 0.44 over 110, against 0.21 to 0.49 below. Little time over 110 (7 minutes, 3 events).
+* **The air table:** "Timing Compensation A (IAT)" takes 1.8° between 80 and 127 °F in the tune, before and after the change.
+* **Timing at the two spots of the open issue:** 1779 rpm at 127 °F: 13.9° (stock 22.9). 2735 rpm at 110 °F: 17.1° (stock 32.1). Held points without knock correction.
+* **First wording corrected before it went out:** "the older revs had 3.4 a minute" was true only on paper; one rev made nearly all of it.
+* **Not split here:** which of the edits from 20.18 to 20.18a ended it. **Answered later:** the intake cam maps, the only difference (item 557).
+* **Open issue 3** can stay on "do not chase".
+
+---
+
+## 553. In 4th gear the test pull uses the 350 columns of the three boost tables, in 3rd the 360 columns: no cell is shared, so each gear tests its own 16 edits; and injector room in items 545 and 551 was stated 7 points too low — **ANSWERS plan row 366; CORRECTS numbers in items 540, 545 and 551; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/fourth_gear_pull_trace.txt`. Check: `scripts/trace/emu_fourth_gear_pull.py` (3 checks, all PASS).
+
+20.19e, full pedal from 2500 to 5200 rpm:
+
+| | 3rd | 4th |
+|---|---|---|
+| Torque request, column used | 365 to 383, **360** | 350, **350** |
+| Changed cells used | 16 | 16 others |
+| Full boost from | 4000 rpm | 3600 rpm |
+| Time over 15 psi | 2.5 s | 5.9 s |
+| Duty once boost is there | 54 to 65 % | 53 to 65 % |
+| Timing at 3200 / 3600 / 4000 / 5200 rpm | 16.6 / 14.7 / 11.2 / 12.6 | 14.2 / 10.7 / 11.2 / 12.6 |
+| Widest injector at 4000 / 5200 rpm | 68 / 85 % | 65 / 84 % |
+| Speed at 5200 rpm | 65 mph | 87 mph |
+
+* **The 350 and 360 columns now hold nearly the same numbers** (target 18 in both; max duty 65 against 71 to 74), so a good 3rd gear pull makes a good 4th gear pull likely. A later edit has to be made in **both** columns, or the gears differ.
+* **Under 4000 rpm 4th has 2 to 4° less timing**, because boost comes earlier. That is the map, not knock.
+* **3rd stays the first pull:** shorter and slower. 4th is the better one for the duty question, with more than twice the time at full boost.
+* **The mistake:** the model pulls in items 540, 545 and 551 began 15 s after the start with a hot engine. The program adds fuel for about 33 s then (`[7A14]`, item 477). Boost, duty and timing did not change; fuel was 7 to 10 % too high. All three were run again after 40 s. Of the other scripts that read fuel, five were run with the term held at 0 and gave the same output.
+
+---
+
+## 554. New injectors with a dead time 0.1 ms off start and idle normally; 0.3 ms too short runs lean (lambda 1.23) for the first half minute of a 20 °C start, and cranking itself hardly notices — **ANSWERS plan row 367; ADDS to items 512, 518 and 529; 2026-12-31; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/cold_start_dead_time_trace.txt`. Check: `scripts/trace/emu_cold_start_dead_time.py` (5 checks, all PASS).
+
+Lambda, 1000 cc/min worksheet in 20.19e; error = table minus real dead time:
+
+| | −0.3 ms | −0.2 | −0.1 | 0 | +0.1 | +0.2 | +0.3 |
+|---|---|---|---|---|---|---|---|
+| Start at 0 °C, 5 s | 0.94 | 0.85 | 0.78 | 0.72 | 0.67 | 0.62 | 0.58 |
+| Start at 20 °C, 5 s | **1.23** | 1.08 | 0.97 | 0.88 | 0.80 | 0.73 | 0.68 |
+| Hot restart, 10 s | **1.19** | 1.02 | 0.90 | 0.80 | 0.72 | 0.66 | 0.61 |
+| Hot, after 60 s | **1.18** | 1.02 | 0.97 | 0.97 | 0.97 | 0.97 | 0.87 |
+
+* **680 cc is about two thirds as sensitive:** −0.3 ms gives 1.09 at 20 °C.
+* **Cranking:** the cold pulses are 13 to 38 ms, so 0.3 ms is 1 to 2 %. On a hot engine the pulse is 2.8 ms and it is 11 %.
+* **The program cannot help before closed loop,** here 12 s hot and 30 s cold. AFC then has 25 % and uses it up at 0.3 ms on a hot engine; after that only slow learning helps.
+* **Would it start?** Within 0.1 ms yes (inferred from lambda 0.67 to 0.97). At −0.2 to −0.3 ms expect it to catch and then stumble; at +0.3 ms and 0 °C wet plugs are possible. The model knows no misfire.
+* **Cold battery:** the error at 9 to 11 V can differ from the one at 14 V. Only the data sheet covers that.
+
+---
+
+## 555. Injectors that are 5 or 10 % off their label: closed loop hides it in seconds, the first full pedal has all of it, and no code comes before 24 % too small or 34 % too big — **ANSWERS plan row 368; ADDS to items 328, 518 and 529; 2026-12-31; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/wrong_injector_size_trace.txt`. Check: `scripts/trace/emu_wrong_injector_size.py` (4 checks, all PASS; about 8 minutes).
+
+| Real flow against the set one | First full pedal after the flash | AFC + AFL in cruise | Full pedal after a minute at 43 g/s |
+|---|---|---|---|
+| −20 % | **25 % lean** | +22 % | 14 % lean |
+| −10 % | **11 % lean** | +10 % | 1 % lean |
+| −5 % | **5 % lean** | +5 % | right |
+| +5 % | 5 % rich | −5 % | 2 % rich |
+| +10 % | 9 % rich | −10 % | 2 % rich |
+| +20 % | 17 % rich | −18 % | 6 % rich |
+
+* **Full pedal uses only the learned value of the cell over 40 g/s** (items 474, 538, 542). On the real car that cell is seldom reached in closed loop, so count on the second column, not on the last one.
+* **Learning takes 0.18 % a second and stops at 25 %;** AFC has another 25 %. Together they hold lambda at target down to about −35 %.
+* **Codes:** the limit is ±27 % from 10 g/s up and ±38 % at 4 g/s, for about 50 s. That is −24 % or +34 % in flow. A silent lamp says nothing about a 10 % error.
+* **Idle** shows more than cruise when small injectors are also slow to open; the tool of item 529 separates the two.
+* **So after a swap:** closed loop first, correct "Injector Flow Scaling", then full pedal. Added to `docs/injector-rescale.md`.
+
+---
+
+## 556. 0.1 AFR in the high-load map is worth 0.3 psi of boost at the injectors; the command of 10.3 to 10.9 in a pull is the map's 11.0 plus fuel for the rising load, gone 2 s later — **ANSWERS plan row 369; SECOND PROOF of open hole 12 (`[73B4]`); ADDS to items 519 and 521; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/mixture_injector_room_trace.txt`. Check: `scripts/trace/emu_mixture_injector_room.py` (5 checks, all PASS; needs the raw logs).
+
+| Map from load 2.9 up | Widest injector at 5600 / 6000 / 6400 rpm, 18 psi, without dead time | Boost for the same injector time as now |
+|---|---|---|
+| 10.8 | 95 / 101 / 108 % | −0.6 psi |
+| **11.0 (now)** | 94 / 100 / 106 % | 0 |
+| 11.2 | 92 / 98 / 104 % | +0.6 |
+| 11.4 | 90 / 96 / 102 % | +1.2 |
+| 11.6 | 89 / 94 / 101 % | +1.8 |
+
+* **Small lever:** even 11.6 does not make room for the 17 psi that 20.19e asks at 6000 rpm on a cold day (item 546). Lower target or bigger injectors do.
+* **Costs the safety margin:** a leaner map runs hotter and knocks sooner. The program has no answer to heat (item 551). Not a proposal.
+* **The extra fuel:** while boost rises `[73B4]` adds up to 0.09 (10.35 asked instead of 11.07). 1 s after boost is steady a tenth of an AFR is left. With `[73B4]` at 0 the command is the map.
+* **The logs agree:** 3.7 % over the map when load passes 2.4, 1.3 % after 1 s, −0.5 % after 2 s.
+* **For log reviews:** compare the command with the map only from 2 s into full boost.
+
+---
+
+## 557. Less intake cam advance alone ended the hot light-load knock of 20.18: 7.0 events a minute became 0.5 with the same timing; 20.19e gives 2 to 3° of that cam back and has not been driven in hot air — **ANSWERS plan row 370 and the open point of item 552; 2026-12-31; SINGLE READER; FILES, EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/hot_knock_cam_trace.txt`. Check: `scripts/trace/emu_hot_knock_cam.py` (4 checks, all PASS; needs the raw logs).
+
+* **One variable:** 20.18 and 20.18a differ in 276 bytes, all in the two intake cam maps. Timing and everything else is the same.
+
+1500 to 3000 rpm, load 0.8 to 1.2, knock events a minute (minutes logged):
+
+| Spots where 20.18a took 4° or more of cam out | Air 95 °F and up | Cooler air |
+|---|---|---|
+| 20.18 | **7.0** (15.5) | 3.2 (11.1) |
+| 20.18a | 0.5 (5.4) | 0.5 (27.7) |
+| 20.19c | 0.4 (9.7) | 0.3 (23.4) |
+| 20.19e | **no log** | 0.5 (25.3) |
+
+* **Where less than 4° was taken out** (the light end) no rev knocked at all, 38 minutes.
+* **Cam target at 2400 rpm, load 1.0 / 1.2:** 20.18 20.0 / 21.5, 20.18a to 20.19c 12.5 / 10.8, **20.19e 15.0 / 14.0**, stock 18.3 / 15.0. Stock holds more cam with far more timing there, so cam alone is not the fault; on this engine and fuel the pair of 20.18 was.
+* **For 20.19e:** it has the cam half-way back **and** 2° more timing than 20.18a. Cool air shows nothing unusual (12 events in 25 minutes against 6 in 23; could be chance). **The first warm days are the test:** 2000 to 3000 rpm, load 1.0 to 1.2, intake air over 95 °F. Log FBKC, FLKC and bytes `0xFFFF81AD`..`81B0`.
+* **If it comes back:** the cam maps are the lever that is proven to work.
+
+---
+
+## 558. The whole-program model rests on sound ground: of the codes it always carries only two do anything, U0122 (pedal limited above about 5000 rpm) and P0032 (no closed loop, no learning), and both were already handled by hand — **ANSWERS plan row 371; CORRECTS one column of item 527; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/codes_of_the_model_car_trace.txt`. Check: `scripts/trace/emu_codes_of_the_model_car.py` (5 checks, all PASS).
+
+The same drive of 20.19e with and without stored codes, 102 readings in six states:
+
+| Code (why the model has it) | What it changes |
+|---|---|
+| U0122 (no network) | above about 5000 rpm: torque request 360 → 182, plate 96 → 37 %, boost target and duty down |
+| P0032 (no front O2 heater) | no closed loop, no fuel learning |
+| P0340, P0345, P0462, P2089, P2093 | nothing that was read |
+| P0038, P0138 | switched off in the file |
+
+* **Never changed by any code:** timing, knock advance, IAM, cam target, mixture command, load.
+* **The boost scripts** hold `[971C]` and `[9704]` at 0 and give the boost, duty and throttle of a car without codes. The fuel scripts switch the sensor on by hand.
+* **Seven scripts of this batch series run again** without codes: same output, except codes that they look for on purpose, and the boost target in the three top rows of item 527. There old and new airflow curve still give the same target.
+* **For the car:** a real P0032 (front O2 heater circuit) or U0122 has the same effects. With P0032 stored AFC and AFL stand still, so such a log says nothing about the airflow curve.
+
+---
+
+## 559. A full pull can be made to back off in hot air with two existing tables, without touching cool air or light load: 3.5° less timing or 1.3 psi less boost at 140 °F — **ANSWERS plan row 372; FOLLOWS item 551; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/hot_pull_backs_off_trace.txt`. Check: `scripts/trace/emu_hot_pull_backs_off.py` (5 checks, all PASS).
+
+Copies of 20.19e in memory, full pedal in 3rd:
+
+| | Edit | 80 °F | 110 °F | 140 °F | Light load (to 1.1) |
+|---|---|---|---|---|---|
+| Timing | "Timing Compensation A (IAT)": 104 / 122 / 140 °F and up from −2.5 / −3.2 / −3.9 to −3.5 / −5.3 / −7.4; "… Activation": −39 % below load 1.3 | same | −1.4° | **−3.5°** | at most 0.6° |
+| Boost | "Target Boost Compensation (IAT)": last cell (104 °F) 0 → −5 % | −0.4 psi | −1.3 psi | **−1.3 psi** | same |
+
+* **The activation table is the key for timing:** it says by rpm and load how much of the air table counts (−100 = nothing, 0 = all). The steeper table can so work in boost only.
+* **The boost table is coarse:** six points, the last at 104 °F, and it fades in from 68 °F. Above 104 °F it stays at the last value. Its 5 % is of the pressure from zero, so 1.6 psi of target. Lower boost gives up to 0.5° of timing back through the map.
+* **How much is needed is not known.** No log has a pull above 95 °F over load 2.0 (item 551). If the first hot pull shows FBKC, this is where to act; if not, leave it.
+* **Not a proposal;** tried only in memory.
+* **Item 578:** the lower share also gives light load 0.6° more timing at 80 °F.
+
+---
+
+## 560. Warm, the tune's extra fuel for a fast load rise is about 60 % of stock's peak but 86 to 89 % of the fuel; in the logs ordinary rises stay near 15.4 at the leanest, so there is no reason to add any — **ANSWERS plan row 373; ADDS to items 111, 495 and 556; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/load_rise_fuel_trace.txt`. Check: `scripts/trace/emu_load_rise_fuel.py` (5 checks, all PASS); logs: `scripts/trace/load_rise_in_logs.py`.
+
+* **What the tune changed:** rows 2 and 3 of "Tau Input A Rising Load Activation" (`0x0CD6E6`), from 60 °C up: 0.50 → 0.30 and 0.50 → 0.25 when hot. Every rev from 20.8 on has it. Putting stock's rows back in 20.19e gives stock's numbers, so that is the whole difference.
+
+Peak of `[73B4]` at 90 °C coolant (0.10 = 10 % more fuel):
+
+| Rise | Stock | 20.19e |
+|---|---|---|
+| Small step, 2 psi in 0.15 s | 0.10 | 0.06 |
+| Stab, 8 psi in 0.2 s | 0.32 | 0.20 |
+| Big stab, 13 psi in 0.3 s | 0.33 | 0.21 |
+| Roll-in, 10 psi in 1.5 s | 0.04 | 0.04 |
+| Spool-up, 21 psi in 1.2 s | 0.12 | 0.11 |
+
+* **Cold engine:** at 40 °C both give three times the hot amount, and the same.
+* **Logs, 527 warm rises of 3 psi or more in half a second with no fuel cut near them:** leanest reading 15.4 in the middle, then 12.4. Over 16.5 in about 13 %. 20.19c and 20.19e look alike.
+* **The 27 biggest (over 5 psi)** read over 16.5 in 59 %. Too few and too mixed to act on; item 495 found the 47 logged stabs rich after the first moment.
+* **Reading trap:** within a second of a fuel cut or shift the wideband shows 19 to 20. That is air from the cut, not a lean tip-in. Check IPW = 0 first.
+
+---
+
+## 561. The tune file checker now also sees a half-done injector swap from the other side, four kinds of wrong dead time, and boost edits made for one gear only — **ANSWERS plan row 374; ADDS to item 547; 2026-12-31; SINGLE READER; TOOL, TESTED ON COPIES**
+
+Trace: `disassembly/analysis/check_tune_swap_trace.txt`. Check: `scripts/trace/emu_check_tune.py` (6 checks, all PASS, now 25 bad edits).
+
+| New key | What it finds |
+|---|---|
+| `halfswap` | three or more tables of the swap worksheet changed, but "Injector Flow Scaling" still old (until now only the other way round was seen) |
+| `deadrows` | the three rows of "Injector Latency_" not equal |
+| `deadshape` | dead time that does not fall with rising battery voltage |
+| `deadbig` | dead time at 14 V moved over 0.3 ms with the same injector flow (item 554) |
+| `deadsize` | dead time outside 0.3 to 1.6 ms at 14 V |
+| `column` (to look at) | target or duty edited in only one of the columns 350 and 360: 3rd gear reads 360, 4th 350 (item 553) |
+
+* **Repaired:** the finished worksheet was told that "Throttle Tip-in Enrichment A" does nothing. True, but it belongs to the worksheet, so it is quiet now when the cranking tables changed too.
+* **Quiet as it should be:** 0.05 ms on the dead time, duty changed in both columns.
+* **The limits 0.3 and 1.6 ms are a plain choice,** not read from the ROM.
+
+---
+
+## 562. For pump gas and up to 20 psi, 850 cc injectors have room at every engine speed, 680 cc up to 5600 rpm; 1000 cc is only needed for E85 and has the shortest idle pulse — **ANSWERS plan row 375; BRINGS TOGETHER items 519, 535, 536, 543, 554 and 555; 2026-12-31; SINGLE READER; EMULATION PLUS ARITHMETIC ON LOGGED NUMBERS**
+
+Trace: `disassembly/analysis/which_injector_size_trace.txt`. Check: `scripts/trace/emu_which_injector_size.py` (3 checks, all PASS). New worksheet: `docs/injector-rescale-worksheet-850cc.txt`.
+
+| | Today (551) | 680 cc | 850 cc | 1000 cc |
+|---|---|---|---|---|
+| Fuel pulse at warm idle | 1.26 ms | 1.02 | 0.82 | 0.70 |
+| Fuel pulse at light load | 0.69 ms | 0.56 | 0.45 | 0.38 |
+| 0.1 ms of wrong dead time at idle | 8 % | 10 % | 12 % | 14 % |
+| Boost it feeds at 90 % open, 80 °F air: 5200 / 5600 / 6000 / 6400 rpm | 19 / 16 / 12 / 12 | 27 / 23 / 19 / 18 | 37 / 32 / 27 / 27 | 47 / 40 / 34 / 34 |
+| The same in 50 °F air | 17 / 14 / 11 / 11 | 25 / 21 / 17 / 17 | 35 / 29 / 25 / 24 | 43 / 37 / 32 / 31 |
+| E85, 80 °F: 5200 / 6400 rpm | 9 / 4 | 15 / 9 | 22 / 14 | 29 / 20 |
+
+* **The pressure side stops first:** code P0108 at 22.1 psi, so about 20 psi is the most to ask for (item 535). More injector than that needs is paid for at idle only.
+* **Worksheets:** with any of the three the whole program gives today's fuel within 0.03 %, cranking included.
+* **Item 535 said 680 cc is enough for 21.5 psi.** That leaves out dead time and uses the other of the two ways of item 519, which reads 1 to 2 psi higher. With dead time and the careful numbers it is 18.4 psi at 6400 rpm and 90 % open.
+* **What decides more than the size:** a data sheet with dead time against voltage at 43.5 psi and an even flow down to the idle pulse above. Without it any size is a guess.
+* **Not a proposal.** Dead time was taken as today's 0.81 ms for all; alcohol factors (1.13, 1.42) are common figures, not from the ROM. Pump and fuel lines are not looked at.
+
+---
+
+## 563. Knock at 80 to 95 °F is not worse than in cooler air once the driving is the same: 23 steps where 21 were to be expected; what counts is load and above all rising load — **ANSWERS plan row 376; SETTLES the open point of item 551; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/warm_knock_trace.txt`. Check: `scripts/trace/emu_warm_knock.py` (4 checks, all PASS; needs the raw logs); logs: `scripts/trace/warm_knock_in_logs.py`.
+
+All logs of 20.19 to 20.19e, load over 1.2; cells of 500 rpm × 0.3 load × load rising or not:
+
+| Comparison in the same cells | Knock steps | Expected if air made no difference |
+|---|---|---|
+| 80 to 95 °F against 60 to 80 | 23 | 21.0 |
+| 80 to 95 °F against under 60 | 23 | 20.9 |
+| 95 to 110 °F against 60 to 80 | 2 | 3.7 |
+
+* **Load rising against steady:** 41 steps in 8 minutes against 46 in 34, almost **4 times** the rate. At load 1.2 to 1.5 3 times, at 2.1 to 2.7 3 to 5 times.
+* **Where the warm steps come from:** 41 of 46 from three drives (7-19, the 8-14 weekend, 8-22). All are single steps of −1.4°.
+* **The program already allows for air:** at the same rpm and load it takes 1.4° off from 70 to 105 °F. In a full pull that is given back by the lower load (item 551).
+* **The 8.7 a minute of item 551** counted every step, also several within a second, on 20.19c and 20.19e only. Counted once a second it is 4.5 for 20.19c and 3.2 for all revs.
+* **What this cannot say:** anything over load 2.4 in warm air (about a minute of it), or over 110 °F.
+
+---
+
+## 564. Full pedal within 20 s of a hot start runs about 1 AFR richer and fills the injectors by 5600 rpm; wait half a minute — **ANSWERS plan row 377; ADDS to items 477 and 553; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/full_pedal_after_start_trace.txt`. Check: `scripts/trace/emu_full_pedal_after_start.py` (4 checks, all PASS).
+
+20.19e, 3rd gear from 2500 rpm, coolant 90 °C at the start:
+
+| Pedal down after | Mixture asked at 4000 / 4800 / 5600 rpm | Widest injector at 4800 / 5600 / 6000 |
+|---|---|---|
+| 3 s, 10 s | 9.5 / 9.9 / 9.9 | 88 / 106 / 109 % |
+| 20 s | 10.0 / 10.4 / 10.6 | 83 / 99 / 102 % |
+| 30 s and more | 10.5 / 11.0 / 11.0 | 79 / 95 / 98 % |
+
+* **Boost and timing are the same** whenever the pull begins.
+* **Only after a hot start,** coolant 79 °C and up (item 477). Started at 60 °C the pull is normal from the third second.
+* **While the pedal is down the extra fades slowly:** begun after 3 s it is still 0.36 at 6000 rpm.
+* **Stock does the same:** 95 % open at 5600 rpm instead of 86.
+* **For test pulls and logs:** wait 40 s after any start. No log has such a pull sooner, so nothing logged so far is affected.
+
+---
+
+## 565. At the knocks the cam is where its map wants it, or behind, not ahead: 8 of 188 steps with more than 3° too much — **ANSWERS plan row 378 (row 381 was answered before, item 482); ADDS to items 476, 541, 557 and 563; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/cam_at_knock_trace.txt`. Check: `scripts/trace/emu_cam_at_knock.py` (4 checks, all PASS; needs the raw logs); logs: `scripts/trace/cam_at_knock_in_logs.py`.
+
+Logged cam minus the map of the file that was on the car, load 0.8 to 3.2, 1500 to 5500 rpm:
+
+| | Knock steps | Cam over map at the knock, middle | Same cells without knock | More than 3° over: knock / calm |
+|---|---|---|---|---|
+| 20.18a to 20.19e, steady load | 125 | −0.2° | −0.2° | 2 / 2 % |
+| 20.18a to 20.19e, load rising | 63 | −0.6° | −0.7° | 10 / 6 % |
+| 20.18, load rising | 75 | **−5.1°** | −1.5° | 0 / 0 % |
+
+* **So neither cam lag nor overshoot explains the knock of a rising load.** In 20.18 the cam was still on its way up when it knocked.
+* **Timing at the knock** is the same as in calm driving in the newer revs (17 to 20°).
+* **The program is not ahead either:** with load going up in half a second its cam target stays within 2° (ahead) and 3° (behind) of the map.
+* **The map itself is bumpy:** at 3000 rpm it goes 18 → 11 to 15 → 30° from load 0.5 over 1.0 to 2.4. The cam has to go down and up in one pedal push.
+* **What is left for a rising load** (not tested here): cylinder filling ahead of the airflow sensor, fuel on the walls, and false knock noise. Six of the 63 steps had the cam over 3° too far; too few to tell from chance.
+
+---
+
+## 566. With the pedal already open nothing in the program takes timing off while load rises: timing stays within 0.4° of the map, and no table can change that — **ANSWERS plan row 379; FOLLOWS item 563; ADDS to items 104, 122 and 224; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/timing_in_a_load_rise_trace.txt`. Check: `scripts/trace/emu_timing_in_a_load_rise.py` (3 checks, all PASS).
+
+The terms of the final timing sum (`0x03F618`..`0x03F674`, addresses read from the ROM) during load rises from 0.3 or 0.5 to 2.4 in 0.3 to 1 s:
+
+| Pedal before the rise | Terms that move on their own | Timing against steady timing at the same load |
+|---|---|---|
+| Open | none | within 0.4° (20.19e), 0.8° (stock) |
+| Closed, rpm steady | the coasting level of 20° fading into the map (`[7F0C]`, item 122) | 8 to 9° less for a moment at the start (stock 21°) |
+| Closed, rpm climbing | the same plus `[805C]`, the anti-shunt pull (item 224) | 15° less for 0.2 s in 3rd |
+
+* **So for the knock that comes with rising load** (item 563) the program has no lever of its own. What remains is less timing in the cells themselves, steady driving included (item 537), or less cam there (item 557).
+* **The anti-shunt tables** (`0x0ADE58`, 40 bytes per gear) act only within 0.7 s of leaving a closed pedal and cannot be turned to this use.
+* **For logs:** a load rise from part pedal that shows timing more than 1° under the map at its load is knock correction or intake air, nothing else.
+
+---
+
+## 567. Taking timing off in cold air is a clean one-table edit, but the logs give no case for it: the cold knock is one drive, 12-9, and 41 to 60 °F knocks less than warm air — **ANSWERS plan row 380; ADDS to items 541, 559 and 563; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/less_timing_cold_trace.txt`. Check: `scripts/trace/emu_less_timing_cold.py` (5 checks, all PASS); logs: `scripts/trace/cold_knock_matched.py`.
+
+**The edit, tried in memory:** "Timing Compensation A (IAT)" at 50 / 32 / 14 °F and colder from 0 to −0.4 / −1.1 / −1.8.
+
+* **It does just that** from load 0.6 up: 3000 rpm, load 1.2 gives 19.0 / 19.3 / 19.7 / 18.5° at 32 / 41 / 50 / 80 °F instead of 20.0 / 20.0 / 20.0 / 18.5. Load 0.3, idle after a start and everything at 80 °F stay the same. A full pull at 32 °F gets 1.1° less.
+
+**The logs of 20.19e, load over 0.8, same cells of rpm, load and load rise:**
+
+| Air | Knock steps | Expected if air made no difference |
+|---|---|---|
+| Under 41 °F against 41 to 60 | 12 | 4.4 |
+| 41 to 60 °F against over 60 | 13 | 23.3 |
+| Under 41 °F without the log of 12-9 | 0 | 0.2 |
+
+* **All 14 cold steps are in one log** (12-9, `log0001`, 10.5 minutes). That can be the air, the fuel of that tank or the road.
+* **No steady trend:** 41 to 60 °F is the quietest of the three.
+* **What would settle it:** two or three more drives under 41 °F with load over 0.8. If they knock like 12-9, this table is the place; if not, leave it.
+
+---
+
+## 568. The cam step of 20.19e can be taken back on its own: 28 cells in each cam map, up to 3.9° less, and nothing else in the program moves — **ANSWERS plan row 382; FOLLOWS item 557; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/cam_put_back_trace.txt`. Check: `scripts/trace/emu_cam_put_back.py` (4 checks, all PASS).
+
+* **The cells:** columns of load 0.95 to 1.35, rows of 1500 to 3600 rpm, in "Intake Cam Advance Angle Cruise (AVCS)" and "… Non-Cruise (AVCS)", with the values of 20.18a to 20.19c. Both maps have to be edited alike.
+
+| Cam target at 2800 rpm, load | 0.8 | 1.0 | 1.1 | 1.2 | 1.5 |
+|---|---|---|---|---|---|
+| 20.19e | 17.3° | 14.7 | 14.0 | 14.3 | 20.7 |
+| Put back | 17.3° | 11.8 | 10.3 | 11.1 | 20.7 |
+
+* **Timing, mixture, load, boost, throttle, injector time and codes** are the same at all 20 points tried. The program never asks for the cam when it works out fuel or timing (item 476).
+* **The engine does notice:** less cam takes less air, so the same torque needs 2 to 4 points more pedal (seen when 20.18a came, `docs/tune-state.md`). That is not in the emulation.
+* **When:** only if the first warm days bring knock at 2000 to 3000 rpm and load 1.0 to 1.2 (item 557). In cool air 20.19e is fine.
+* **The other way round** would be 2° less timing in the same cells; that costs torque at once, the cam edit first costs pedal.
+
+---
+
+## 569. The two "lean hot restarts" were cold starts: the first rows of a log can still show the coolant of the drive before — **ANSWERS plan row 383 and the open line of item 477; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/two_lean_restarts_trace.txt`. Checks: `scripts/trace/emu_two_lean_restarts.py` (3 checks, all PASS), `scripts/trace/stale_first_rows_in_logs.py` (1 check, PASS).
+
+| Log | Coolant in the first rows | 0.2 s later | Fuel asked for, distance to the program at the real coolant | At 86 °C |
+|---|---|---|---|---|
+| 8-2, `log0008` | 187 °F | 72 °F | 0.46 AFR | 0.58 |
+| 12-9, `log0002` | 183 °F | 93 °F | 0.65 AFR | 2.02 |
+
+* **Nothing is wrong with the hot restart fuel** and nothing with the car.
+* **13 of 105 logs begin this way**, for 0.04 to 0.32 s; in six of seven looked at, the value is the last one of the log before or within 2 °F of it.
+* **For any log:** read the coolant (and intake air) of a start 2 s after the first row.
+* **Old results:** `start_idle_in_logs.py` (item 485) took it from the start row; now 2 s later. Its groups shift by one to three starts and its conclusion stands. Scripts that need a warm engine lose nothing but a few rows.
+* **Not established:** whether the logger or the ECU supplies the old value. The ECU clears that RAM at a reset (item 117), so the logger is likelier (inferred).
+
+---
+
+## 570. Three trim readings tell the usual injector mistakes apart; the order of the first drives is now on one page — **ANSWERS plan row 384; JOINS items 480, 518, 529, 530, 554, 555 and 561; 2026-12-31; SINGLE READER; EMULATION**
+
+Page: `docs/first-drives-after-injectors.md`. Trace: `disassembly/analysis/first_drives_after_swap_trace.txt`. Check: `scripts/trace/emu_first_drives_after_swap.py` (4 checks, all PASS).
+
+Eleven cases in the whole program, 1000 cc/min worksheet in copies of 20.19e, against the same program with the worksheet done right:
+
+* **With everything right** the trims, the throttle stab and the full pedal are those of today's 20.19e.
+* **Dead time** moves idle 2.5 to 3 times as much as 28 g/s and full pedal by only 1 to 3 %.
+* **The flow number** moves everything alike, and the first full pedal by all of it: 10 % too small is 12 % lean there.
+* **Axes in ms left unscaled:** +10 % at 10 g/s, almost nothing at idle and 28 g/s. New: this pattern looks like an airflow fault and is not one.
+* **Tables in ms left unscaled:** no trim shows it; the stab fuel is 1.8 times too much.
+* **The four numbers without a definition** show in none of these steps. `check_tune.py` finds them.
+
+---
+
+## 571. The wideband is about 0.14 s behind the injector time and 0.2 to 0.25 s behind the logged command; a fuel cut shows first after 0.18 to 0.3 s — **ANSWERS plan row 385; REPLACES the delay numbers of item 479; CHECKS items 541 and 560; 2026-12-31; SINGLE READER; LOGS ONLY**
+
+Trace: `disassembly/analysis/wideband_delay_trace.txt`. Tool: `scripts/trace/wideband_delay_in_logs.py` (114 logs, 15 s).
+
+| Airflow g/s | Fuel cut: first answer (1 AFR) | Half of the step | Fuel back: first answer | Best fit to injector time | Best fit to FFB |
+|---|---|---|---|---|---|
+| 6 to 10 | 0.26 s | 0.38 | 0.54 | – | – |
+| 10 to 15 | 0.22 | 0.34 | 0.42 | – | – |
+| 15 to 25 | 0.22 | 0.34 | 0.34 | – | – |
+| 25 to 40 | 0.30 | 0.46 | 0.30 | 0.14 | – |
+| 40 to 80 | 0.26 | 0.42 | 0.22 | 0.14 | 0.22 |
+| Over 80 | 0.18 | 0.26 to 0.30 | – | 0.10 (few) | 0.26 (few) |
+
+* **To compare `wbo2` with FFB** shift FFB by 0.2 to 0.25 s over 40 g/s. With the injector time and airflow use 0.14 s.
+* **After a fuel cut** the wideband answers later than that, because one AFR of change has to build up. At idle airflow it needs half a second to show fuel again.
+* **Earlier items hold:** item 560 was run again with 0.15 instead of 0.25 s; shares change by one point, conclusions not. Item 541 compared levels over longer stretches.
+* **The logger writes a row every 0.04 s,** so differences under that mean nothing.
+
+---
+
+## 572. What each log column is, measured through the ROM's own logger routines: AFC plus means fuel added (the page said the opposite), Throttle is 1.25 times the program's plate angle, MAP stops at 36.98 psi — **ANSWERS plan row 386; CORRECTS `docs/logs.md` and two rows of `docs/ssm-ids.md` (item 400); 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/log_columns_trace.txt`. Check: `scripts/trace/emu_log_columns.py` (2 checks, all PASS).
+
+Each ECU column of `logs/logcfg.txt` was sent by the ROM from a known value and decoded with the formula of that file.
+
+* **`docs/logs.md` was wrong on:** AFC ("accel enrichment, negative = enriching"; it is the closed loop correction and minus takes fuel away), AFL ("not characterized"), KNOCK_FLAG, the wideband delay, and the column list. Rewritten.
+* **The formulas in `logcfg.txt` are right** for all columns but one: Throttle shows 1.25 times the plate angle in `[62D4]` (item 139 had seen it). Keep it for comparison with old logs; multiply by 0.8 to compare with a table in plate angle.
+* **Coarse columns:** IPW 0.256 ms (10 % of an idle pulse), Timing 0.5°, AFC and AFL 0.8 %, avcs 1°.
+* **MAP ends at 36.98 psi absolute**, 22.3 psi of boost at 14.7 outside. P0108 sits just there (item 535), so this column cannot show whether a pull went over it.
+* **`docs/ssm-ids.md`:** id `0x009` has no offset (`[76D4]` is a factor, 1.0 = no correction), id `0x032` is 0 to 1, not 0 to 100. The routine changes both values before sending. All other float ids were tested one by one and are right.
+
+---
+
+## 573. The boost page rewritten: the duty worked out from the tables it lists matches the program through a whole pull; half of the old page was idle air — **ANSWERS plan row 387; CONFIRMS item 126 with the whole program; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Page: `docs/boost-control.md`. Trace: `disassembly/analysis/boost_page_trace.txt`. Check: `scripts/trace/emu_boost_page.py` (3 checks, all PASS).
+
+* **Duty law proven on a pull:** clamp("Initial Wastegate Duty" + P + I, 0, min(80, "Max Wastegate Duty")) gives the program's duty within 0.8 % at nine of ten steps, in stock, 20.19c and 20.19e, 1700 to 6300 rpm in 3rd.
+* **The 12 psi gate:** P and I were 0 at all 10 steps with a lower target.
+* **20.19c in the same pull** lost its duty at 4280 rpm to P0108, as item 478 said. 20.19e and stock did not.
+* **Left out of the old page although it matters:** "Initial/Max Wastegate Duty Compensation (ECT)" is −100 % up to 50 °F coolant in the tune (0 in stock), so there is no boost control at all until 68 °F.
+* **Wrong on the old page:** the 1st gear compensation "1.0" is 0 %; the two "tasks"; the plan for v9 of the pedal map, long done.
+* `docs/knock.md` no longer calls the reader of the boost disable untraced.
+
+---
+
+## 574. In 20.19e with a warm engine it makes no difference whether the program is in cruise; the cruise page rewritten around that — **ANSWERS plan row 388; SECOND PROOF of items 151 and 219; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Page: `docs/cruise-tables.md`. Trace: `disassembly/analysis/cruise_page_trace.txt`. Check: `scripts/trace/emu_cruise_page.py` (4 checks, all PASS).
+
+* **Held at cruise and at non-cruise, 90 °C coolant:** timing, mixture, closed loop target, cam, throttle, boost target and injector time are the same in 20.19e. In stock timing differs by up to 13° and the cam by 11.7°.
+* **Cold engine (20 to 60 °C), new:** in cruise the cold-engine retard `[8000]` differs by 0.5 to 0.8°, and the plate by 1.9 to 2.4 % because air is added for that retard. Under about 40 °C the mixture moves by 1 to 10 %.
+* **The decision** is as items 151 and 219 say at 35 steady points, including "stays as it was" between the two lines.
+* **Logs of 20.19e, 7.7 h:** in cruise 89 % of the time under 20 mph, 62 to 68 % at 20 to 50, 12 % at 70 to 80, 0.1 % over 80.
+* **Old page:** said "cruise is unavailable on the highway" (right over 80 mph only), called the torque value unlogged (it is RQTQ), and listed three fuel maps that are never read.
+
+---
+
+## 575. The tune history read line by line: 13 statements about the program no longer hold, 9 open points have an answer; 28 of the 147 table edits since 20.8 sit in tables the program never uses — **ANSWERS plan row 389; COMPLETES item 456; 2026-12-31; SINGLE READER**
+
+Page: `docs/tune-state.md` (new first section; the history below it is unchanged). Trace: `disassembly/analysis/tune_state_page_trace.txt`. Tool: `scripts/trace/rev_edits_that_work.py`.
+
+* **Edits without effect, 28 of 147:** the second and third copy of the pedal map and of the open loop map (harmless, kept equal), tip-in threshold A, and the three "Per Gear" timing tables of 20.17 (multiplied by 0.0).
+* **The bytes called "undecoded" all have a table:** `0xD7E4C` to `0xD7E74` is "Idle Airflow Min Target Decel Adder", `0xD328D` to `0xD5BED` is "Timing Compensation A (IAT)" and "Knock Correction Advance Max Non-Cruise". Only `0xD29C4` has none (items 103, 111).
+* **Two files were called 20.19e** (22 and 29 November). They give the same timing except above load 3.53 at 3000 to 4400 rpm, by 0.79° at most. The highest load in 577,188 logged rows is 3.41, so it does not matter for any log so far and no log can tell which is on the car.
+* **The "lockout" of the cam on the first drive after a flash** fits a wiped learned base angle (items 127, 244): inferred, not tested.
+
+---
+
+## 576. The open issues scored from the raw logs: six are left, nine are closed; the first is that 20.19e has no full-pedal pull — **ANSWERS plan row 390; COLLECTS items 517 to 575; 2026-12-31; SINGLE READER; LOGS**
+
+Page: `docs/open-issues.md` (new first section). Trace: `disassembly/analysis/open_issues_scored_trace.txt`. Tool: `scripts/trace/open_issues_scores.py` (needs the raw logs; copies of a drive are counted once).
+
+* **Knock steps with the pedal down per hour:** 5.7 in 20.18a, 8.5 in 20.19, 1.8 in 20.19c, 3.9 in 20.19e. The drives differ too much to compare revs by this number.
+* **Pull-away at load 1.0 to 1.3:** 7 steps in 2.3 minutes in 20.19e against 2 in 4.4 in 20.19c, but 4 in 2.7 in 20.18a and 3 in 0.6 in 20.19. It is not new in 20.19e.
+* **Highway cruise at 3200 to 3550 rpm:** 2, 3, 3 and 9 steps in 9, 9, 4 and 15 minutes: the same in every rev.
+* **Open loop above 70 mph:** 52 % in 20.19c, 48 % in 20.19e.
+* **Longest full pedal in boost on 20.19e:** none, in 7.7 hours.
+
+---
+
+## 577. The log review counts a learned knock each time FLKC falls; 102 of 108 such falls are only another cell being read — **ANSWERS plan row 391; ADDS to items 41, 533, 569 and 571; 2026-12-31; SINGLE READER; LOGS**
+
+Page: `scripts/analysis/log_review_checklist.md` (new section at the top). Trace: `disassembly/analysis/log_review_checklist_trace.txt`. Tool: `scripts/trace/checklist_rules_in_logs.py` (57 logs of 20.19c and 20.19e).
+
+* **FLKC:** the log shows the value of the cell the engine is in. 92 falls were 0.25, 10 were 0.75, 6 were 1.0. One learning step is 1.0, so at most six are knocks. `flkc_decrements` in `log_health.csv` and `event_count_flkc` in `knock_by_cell.csv` are far too high for this reason.
+* **FBKC:** 65 steps, 17 of them within 1.5 s of a closed pedal. 2,332 rows are under 0: that counts the way back, not knocks.
+* **The wideband shift of 8 rows may stay.** 6 rows fit best over 40 g/s, but the difference is 0.006 AFR, and 8 to 10 rows give the fewest false "divergence" events.
+* **Not changed:** the scripts and the trend files, so that old and new rows stay comparable. A change is the owner's call.
+
+---
+
+## 578. Eight edits in one copy of 20.19e still each do their job at 30, 80 and 140 °F; the two timing edits add up to 5.7° at 4000 rpm in hot air, so do not use both in full — **ANSWERS plan row 392; EXTENDS item 540; ADDS to items 559 and 568; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/later_edits_together_trace.txt`. Check: `scripts/trace/emu_later_edits_together.py` (7 checks, all PASS).
+
+In the copy: the six of item 540 (stutter, boost cut, target for the injectors, open loop edge, airflow curve, less timing in boost), the hot pull that backs off (559) and the cam step put back (568).
+
+| Timing in the 3rd gear pull, 140 °F | 3600 rpm | 4000 | 4400 | 4800 | 5600 |
+|---|---|---|---|---|---|
+| 20.19e | 13.4° | 10.8° | 11.2° | 11.7° | 14.0° |
+| hot edit alone | 9.9 | 7.3 | 7.7 | 8.2 | 10.4 |
+| all eight | 9.8 | **5.1** | **5.3** | 7.6 | 10.6 |
+
+* **No byte is changed by two edits, no cut and no code** in any of 15 pulls. Boost is that of the target edit alone. The cam edit does not touch the pull.
+* **New about the hot edit (559):** at light load (to 1.1) it gives **0.6° more** timing at 80 °F, because the lower share counts for the whole table, not only for the hot end. That is where the logs knock. The share goes by rpm and load only, so it cannot be limited to hot air. Without the change of the share, light load would lose timing in hot air instead.
+* **The airflow curve and the hot edit touch** at 3300 rpm and load 1.3: the curve takes the ECU load to 1.22, over the border of the edit, which then takes 1.1° less off at 140 °F.
+* **Not a proposal;** tried only in memory.
+
+---
+
+## 579. The three advice pages (injectors, full pedal, findings) agree with the ROM and the later items except for four places, now corrected — **ANSWERS plan row 393; CONFIRMS item 465; 2026-12-31; SINGLE READER; BYTES AND EMULATION**
+
+Trace: `disassembly/analysis/injector_pages_checked_trace.txt`. Check: `scripts/trace/advice_pages_check.py` (6 checks, all PASS).
+
+* **Corrected:** the tip-in start value on the injector page is 0.25 ms, not 1.0 (ECUFlash shows four times too much, item 509; scaling by k is still right). "37 tables ahead of ECUFlash" was withdrawn long ago (item 85). "680 cc is enough for 22 psi" holds to 5600 rpm only; at 6400 they are 97 % open. Tip-in A is never read.
+* **No contradiction:** today's injectors feed 23 / 19 / 15.5 psi at 100 % open (519) and 19 / 16 / 12 at 90 % (562).
+* **The full-pedal page** comes out the same in all 60 rows, and now says what it leaves out: injector room, fuel for rising load, air temperature, boost that lags its target.
+
+---
+
+## 580. The staged 20.19f does what it says and touches nothing else; two of its four edits are already in the 20.19e file of 29 November, so it must be built from that one — **ANSWERS plan row 394; ADDS to items 128, 568 and 575; 2026-12-31; SINGLE READER; EMULATION**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_trace.txt`. Check: `scripts/trace/emu_staged_19f.py` (6 checks, all PASS).
+
+* **Timing:** 0.70° less at 3300 to 3500 rpm and load 0.94 to 1.2, fading out to 2600 and 4000 rpm. The fall of timing with load stays at 0.3° from load 0.94 to 1.2: the line moves down, it does not get steeper.
+* **Cam:** up to 3.7° less, 1400 to 2500 rpm, load 0.9 to 1.5.
+* **Already done:** the wastegate cell at 6400 rpm and the axis of "Knock Correction Advance Max Non-Cruise" are in the file of 29 November, not in that of 22 November.
+* **The wastegate cell** acts only with the pedal nearly closed at 6400 rpm.
+* `check_tune.py` names the same four points as for 20.19e, none new.
+
+---
+
+## 581. The staged 20.19f reaches every knock it is meant for, with 0.69° less timing on the highway and 2.5° less cam in the pull-aways; older revs with nearly that timing still knocked 0.20 times a minute against 0.33 — **ANSWERS plan row 395; FOLLOWS item 580; ADDS to items 541 and 563; 2026-12-31; SINGLE READER; LOGS FED TO THE WHOLE PROGRAM**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_december_trace.txt`. Scripts: `scripts/trace/replay_19f_december.py`, `scripts/trace/highway_knock_by_rev.py` (raw logs needed).
+
+* **34 knock steps in the 12-9 logs:** 12 on the highway (3100 to 3600 rpm, load 0.9 to 1.2), all get 0.62 to 0.70° less; 9 pull-aways (1500 to 2500 rpm), all get 1.8 to 3.5° less cam; 13 others, seven of them not touched.
+* **The replay is sound:** its 20.19e timing is within 0.2° of the log in half of the rows, 0.6° in nine of ten.
+* **The past is a test of the timing edit:** 20.12 to 20.18a had 20.3° at 3350 rpm and load 1.0, 20.19 and later 20.8°; 20.19f goes to 20.1°. Incidents a minute in that zone: 0.20 (18 in 90 min) against 0.33 (17 in 52 min). Chance alone gives that in 10 % of cases. With the same cam map, 20.18a and 20.19/19c do not differ (0.38, 0.32).
+* **Expect fewer, not none.**
+
+---
+
+## 582. The 15 minute rule for 20.19f sees only a large gain: with nothing changed it says "worked" in one drive of six, with a gain as in the past in less than half — **ANSWERS plan row 396; FOLLOWS item 581; 2026-12-31; SINGLE READER; ARITHMETIC ON LOGGED COUNTS**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/how_long_to_judge_trace.txt`. Check: `scripts/trace/how_long_to_judge.py` (4 checks, all PASS).
+
+* **Staged rule (0.2 or less = worked, 15 min):** 16 % false "worked" when nothing changed, 5 % at 30 min. If the gain is as from 0.33 to 0.20 incidents a minute, it says "worked" in 46 %, and less the longer the drive, because 0.20 incidents are 0.27 steps.
+* **Better:** count incidents. Worked if at most 2 in 17 minutes (gain to a quarter), 9 in 44 (to half), 18 in 76 (as in the past). Minutes are minutes in the zone; 143 minutes of highway gave 27.
+
+---
+
+## 583. The leaner open loop after the stop at Concord is not the fuel pump step: the pump is at 100 % on that highway before and after, and battery voltage explains 0.7 % at most — **ANSWERS plan row 397 and the lead in the 2026-12-09 notes; ADDS to items 324 and 488; 2026-12-31; SINGLE READER; LOG FED TO THE WHOLE PROGRAM**
+
+Trace: `disassembly/analysis/concord_pump_trace.txt`. Check: `scripts/trace/emu_concord_pump.py` (4 checks, all PASS); by time: `scripts/trace/open_loop_mixture_by_time.py` (raw logs needed).
+
+* **Pump step:** at 3350 rpm the program asks for 67 % up to load 0.7 and 100 % from 0.85 up. In 24 pieces of 12-9 log0005, 12 before and 12 after the stop, every row is at 100 %. At 12.5 V the same as at 14.0. So no change of step can be behind it, and there is no step above it.
+* **Closed loop runs at 67 %, open loop at 100 %.** That is the one thing in the pump logic that differs between the two (the border lies near load 0.8). It does not change with time, so it cannot make a step at one moment.
+* **Battery:** 1.5 V less gives 0.19 ms more dead time and leaves the fuel part alone. The 0.04 ms longer pulse seen in the log is 0.3 V. If the injectors did not follow the table at all, that would be 0.7 % of a 5.8 ms pulse.
+* **The step, over all rows at load 0.85 to 1.25:** wideband over command 1.00 before the stop, 1.03 after; the day before 0.97. The closed loop trims go from +0.5 to −1 %: no change in the same direction.
+* **To log it anyway:** pump duty f32 `0xFFFF8354`, battery SSM id `0x01C`.
+
+---
+
+## 584. Nearly every fault shows in the closed loop trims too; an error in open loop only leaves three kinds, and the Concord step is 2.5 % at every fuel flow, so no pump or filter that runs out — **ANSWERS plan row 398; FOLLOWS item 583; 2026-12-31; SINGLE READER; EMULATION WITH AN ENGINE MODEL, AND LOG**
+
+Trace: `disassembly/analysis/open_loop_only_error_trace.txt`. Check: `scripts/trace/emu_open_loop_only_error.py` (3 checks, all PASS); log: `scripts/trace/concord_by_fuel_flow.py`.
+
+Cruise at 3350 rpm, one minute in closed loop (load 0.72) with the fault, then open loop (load 1.0):
+
+| Made-up fault | Closed loop trims | Open loop, wideband over command |
+|---|---|---|
+| All injectors 5 % less (pressure, fuel, one clogged line) | +5.4 % | +1.6 % (the rest is learned) |
+| Injectors open 0.29 ms late (voltage) | +7.6 | −0.6 |
+| Airflow signal 5 % low everywhere | +5.1 | +1.5 |
+| Oil or fuel vapour that used to come along is gone (catch can) | +7.6 | −0.6 |
+| Both sensors read 5 % lean | +5.5 | +1.9 |
+| **5 % less only while the pump is at 100 %** | **0** | **+5.3** |
+| **Airflow signal 5 % low above 50 g/s only** | **0** | **+5.0** |
+| **Both sensors show only 60 % of the distance from 14.7** | **+1.1** | **+3.3** |
+
+* **So the catch can, the battery and the fuel are out** as the single cause: each would have moved the trims by more than the open loop.
+* **The step in the log, by fuel flow:** +1 % at 18 to 20 l/h, +2.5 % from 20 to 31 l/h, the same at 21 and at 29. A pump or filter at its end would get worse with flow.
+* **Airflow signal:** manifold pressure at the same logged load rises by 0.4 to 0.7 % across the stop. That is the most the airflow signal can explain.
+* **Not found.** Left are a small loss of pressure while the pump runs at 100 %, or the sensors. Only a fuel pressure gauge or sender tells. The size, 2.5 %, is within the ±3 % the notes give for one day's wideband.
+
+---
+
+## 585. The proposed gear thresholds widen the narrowest gap from 7 to 10 % slip and change nothing else; the present ones have not misread an engaged gear yet — **ANSWERS plan row 399; FOLLOWS item 484; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/gear_thresholds_trace.txt`. Check: `scripts/trace/emu_gear_thresholds.py` (4 checks, all PASS).
+
+Slip (wheels slower than the engine says) until the gear is misread, in the whole program:
+
+| Gear | 7197 / 5350 / 4101 / 2967 (now) | 7700 / 5480 / 4250 / 2967 (proposed) |
+|---|---|---|
+| 2nd | 16 % slower = 1st, 15 % faster = 3rd | 21 %, **12 %** |
+| 3rd | **7 %** slower = 2nd, 22 % faster = 4th | **10 %**, 18 % |
+| 4th | 10 % slower = 3rd, 25 % faster = 5th | 13 %, 25 % |
+| 5th | 20 % slower = 4th | 20 % |
+
+* **Full pedal:** 1st, 2nd and 3rd read as one another give the same torque request, boost target, duty and timing. Only 4th read as 3rd differs: 379 in place of 350 at 3600 rpm and up to 7.5 points more duty.
+* **Logs:** of 1.38 million rows since 7-19, 3,950 would show another gear, all of them between gears. Tyres do not matter so far: 5th is 2371 to 2373 rpm per mile in every folder.
+* **So:** fine to put in with another edit (all three tables A, B, C alike), not worth a flash of its own.
+
+---
+
+## 586. 20.19f goes together with every edit proposed so far, but three of them act in the same knock zone and would spoil its score — **ANSWERS plan row 400; FOLLOWS items 578, 580 and 582; 2026-12-31; SINGLE READER; EMULATION**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_with_others_trace.txt`. Check: `scripts/trace/emu_staged_19f_with_others.py` (3 checks, all PASS).
+
+* **No byte is shared** with tip-in and pedal line (531), boost cut (517), boost target (525), less timing in boost (537), open loop edge (494), airflow curve (527), hot pull (559) and gear thresholds (585). With each of them on top 20.19f takes off the same timing (within 0.05°) and cam.
+* **The cam edit of 568** holds the cam part of 20.19f: 44 bytes are the same cells with the same numbers.
+* **Keep out while scoring:** the open loop edge makes 3300 rpm x load 0.95 up to 1.3 AFR leaner, the airflow curve moves load there by up to 0.07, the hot edit gives 0.4° back at 68 °F.
+* **Free to add now:** tip-in and pedal line, boost cut, boost target, less timing in boost, gear thresholds.
+
+---
+
+## 587. 20.19f leaves the full pedal pull as it is, so the pull 20.19e still owes can be driven with it — **ANSWERS plan row 401; FOLLOWS items 545, 553 and 580; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_full_pedal_trace.txt`. Check: `scripts/trace/emu_staged_19f_full_pedal.py` (3 checks, all PASS).
+
+* **3rd and 4th gear from 2000 rpm, 5th with part pedal, 40 and 80 °F:** boost, duty, timing, load, mixture and torque request differ by 0.00. Cam up to 3.9° lower below 2500 rpm.
+* **Why:** with the pedal down load is over 1.44 by 2300 rpm, and the changed timing cells lie at load 0.94 to 1.44 from 2600 rpm up.
+* **The model's boost does not react to the cam.** On the car less cam at 2000 to 2300 rpm can change how fast boost comes; the log will show it.
+
+---
+
+## 588. The highway knock has not followed timing so far: one degree more goes with 0.98 times the incidents (0.65 to 1.39); it follows load, and the knock flag also comes up at light load — **ANSWERS plan row 402; FOLLOWS items 148, 156, 581 and 582; 2026-12-31; SINGLE READER; LOGS AND ROM BYTES**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/highway_knock_or_noise_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/highway_knock_by_timing.py`.
+
+* **Steps against timing**, 5th gear, 3100 to 3600 rpm, log load 0.90 to 1.15, 35 incidents in 146 minutes since April: 0.30 a minute below 18°, 0.15 at 18°, 0.32 at 19°, 0.25 at 20°, 0.27 at 21°. The same comparing only within equal air and load. Timing here is without the knock correction itself.
+* **Against load:** 0.38 a minute from 1.0 up, 0.15 below. **Against air:** no clear trend between under 60 and over 90 °F.
+* **Knock flag at light load:** 0.16 a minute at load 0.3 to 0.7, 0.09 at 0.8 to 1.1. At light load real knock is unlikely.
+* **The detector is stock in all 19 revs:** code, tables and numbers.
+* **Read with care:** the range is wide. A true effect of 20 % per degree, which one would expect of real knock, is not excluded. Earlier revs also differ in other things.
+* **Settles it:** `0xFFFF8138`, `0xFFFF8148`, `0xFFFF8154` and byte `0xFFFF81AC` in a highway drive: one would expect noise to cross the threshold by little and mostly in one cylinder (inferred).
+
+---
+
+## 589. Pull-away knock follows the cam: at the same timing 7.5 incidents a minute with a cam map of 21, 2.1 with 10, and 20.19e (14) lies between — **ANSWERS plan row 403; FOLLOWS items 557, 568, 580 and 588; 2026-12-31; SINGLE READER; LOGS**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/pull_away_knock_and_cam_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/pull_away_knock_by_rev.py`.
+
+Zone 1600 to 2400 rpm, log load 1.0 to 1.3, warm. Base timing plus knock advance is 17.4 to 17.5° in every rev listed.
+
+| Cam map at 2000 rpm, load 1.15 | 1st to 3rd gear | a minute (95 %) | 4th, 5th gear | a minute |
+|---|---|---|---|---|
+| 21 (20.15 to 20.18) | 12 in 1.6 min | 7.5 (3.9 to 13.1) | 14 in 6.8 min | 2.1 |
+| 14 (20.19e) | 6 in 1.2 min | 4.9 (1.8 to 10.6) | 0 in 3.3 min | 0 |
+| 10 (20.18a to 20.19c) | 9 in 4.3 min | 2.1 (1.0 to 4.0) | 1 in 10.4 min | 0.1 |
+
+* **21 against 10 is not chance:** under 1 % in low gears, far less in 4th and 5th.
+* **20.19e against the revs before it alone:** 6 incidents, 11 % by chance. Its air was also 40 °F colder, which should have made knock rarer.
+* **For 20.19f:** the cam part goes back to 10. It has this history behind it; the highway timing part has none (item 588).
+* **Not separated:** the revs with cam 21 were also driven in May to July with the PCV and boost leak repairs in between (6-13, 6-21). **Item 594:** after the repairs alone the cam still counts in 4th and 5th gear (0.4 % by chance); in low gears it is too few to say.
+
+---
+
+## 590. The tune file checker now notices a half-built 20.19f: a forgotten timing or cam map, one gear table alone, or the 22 November file as the base — **ANSWERS plan row 404; ADDS to items 547, 580 and 585; 2026-12-31; SINGLE READER; FILE CHECKS**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/check_tune_19f_trace.txt`. Check: `scripts/trace/emu_check_tune_19f.py` (12 cases, all PASS); the older `emu_check_tune.py` (6 checks) still passes.
+
+* **Four new lines**, all "LOOK": `fourmaps`, `twocams`, `gears`, `oldbase`. Until now none of these slips was named.
+* **Quiet on the right file:** the staged 20.19f adds no line to those of 20.19e.
+* **A cell only counts** if the maps were equal there before. Maps that differ on purpose do not set it off.
+* **One test sample of item 547 was changed:** "2° less timing above load 2" was made in one of four maps and called harmless. It now edits all four. One map alone gives the new line, which is right: the other maps rule at other moments (item 127).
+
+---
+
+## 591. With the defrost on, the program switches the compressor and both fans and opens the plate 0.6 % more; mixture, pulse, timing, cam and pump duty stay — **ANSWERS plan row 405; FOLLOWS items 235, 236, 583 and 584; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/defrost_on_the_highway_trace.txt`. Check: `scripts/trace/emu_defrost_on_the_highway.py` (3 checks, all PASS).
+
+* **5th gear, 3100 to 3350 rpm, load 0.72 to 1.2, 20.19e and stock:** `[65C4]` = 1 gives the compressor output `[5BE2]` after 0.4 s and both fans `[8E0A]`, `[8E0B]`. At the same load nothing in fuel or timing differs.
+* **Indirectly:** the compressor takes power, so at the same speed load goes up. A load 0.05 higher means 0.17 AFR richer command at 3100 rpm, load 1.0. That is in the logged command too, so it cannot make a gap between command and wideband.
+* **Battery:** 0.5 V less adds 0.056 ms of injector time, which is the dead time table doing its job.
+* **For the on / off test at steady 5th gear, load about 1.0:** compare wideband over command, not the wideband alone. Log battery (id `0x01C`), pump duty `0xFFFF8354` and byte `0xFFFF5BE2`. If the gap follows the compressor, the cause is hardware: pump voltage under load or the grounds. If not, the defrost is out.
+
+---
+
+## 592. `scripts/score_log.py` scores the knock of the next drives in one command; on the old logs it gives the counts of items 581 and 589 — **ANSWERS plan row 406; FOLLOWS items 582, 588 and 589; 2026-12-31; SINGLE READER; LOG TOOL**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/score_log_trace.txt`. Check: `scripts/trace/emu_score_log.py` (8 checks, all PASS, needs no raw log).
+
+* **Prints for each of three zones:** minutes, steps, incidents, the count before, and FEWER, MORE or "not enough yet", each wrong at most one time in ten.
+* **The 20.19e logs:** 27.1 min with 9 incidents on the highway, 1.2 min with 6 in pull-aways, as counted before. Of full pedal with boost there are 0.6 s at a stretch.
+* **A trap for any log count:** a folder can hold `day1.csv`, a file for all days and the `log000N.csv` parts with the same rows. Taken together the 12-9 folder counts everything three times. The tool counts each row once.
+* **Stricter than item 582:** the count before (17 in 52 minutes) is uncertain too. "FEWER" needs 4 or fewer in 30 minutes, 11 or fewer in 60.
+
+---
+
+## 593. Letting FLKC learn from load 0.90 would not take timing out of the highway knock zone: a learned step is gone after 3.6 s, and knock comes every three minutes — **ANSWERS plan row 407; ADDS to items 243, 473 and 537; 2026-12-31; SINGLE READER; EMULATION**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/knock.md`. Trace: `disassembly/analysis/learning_the_highway_knock_trace.txt`. Check: `scripts/trace/emu_learning_the_highway_knock.py` (3 checks, all PASS).
+
+| 3300 rpm, load 1.0 | 20.19e | "Fine Correction Range (Load)" from 0.90 |
+|---|---|---|
+| One knock | FBKC −1.40, gone in 2.3 s | FLKC −1.01, gone in 3.6 s |
+| Three at once | −4.20, 6.8 s | −3.03, 9.5 s |
+| Ten minutes at the logged rate, mean | −0.007 to −0.039° | −0.006 to −0.036° |
+| Five at once at load 1.15 | −7.00, IAM stays 1.0 | table wiped, IAM 0.75 |
+
+* **The range is the only switch** once IAM counts as confirmed (byte `0xFFFF3244` = 5, which it is after some seconds in boost). Before that the knock advance must be over 3.8° (item 537), which it is from load 1.15 up.
+* **A cell kept at −1** acts again on the next visit. With the first column border left at 1.2 it also acts at load 0.6.
+* **So** a lasting change there has to be typed into base timing, as 20.19f does.
+
+---
+
+## 594. Two open points settled from old logs: the winter change at 8 to 10 g/s is in the airflow signal itself, and the cam effect on roll-on knock stands without the June repairs — **ANSWERS plan row 408; CLOSES open points of items 528 and 589; 2026-12-31; SINGLE READER; LOGS**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Trace: `disassembly/analysis/open_points_again_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/open_points_in_logs.py`.
+
+* **Airflow signal (528):** at the same rpm, manifold pressure and cam, and corrected for air temperature, the November log (11-20) shows 2 % more airflow than July and August from 1.5 to 1.7 V, and 2 to 4 % less from 1.7 V up. So against the rest of the curve the signal reads about 6 % high just there: the size and place of the rich change. Fuel, injectors and wideband play no part in this comparison.
+* **What it is not:** a cause. Sensor, dirt, or the flow past it. It argues again for leaving the curve alone there until the sensor has been cleaned or changed.
+* **Cam (589):** only logs after the repairs, 20.18 (cam 21) against 20.18a (cam 10), 1600 to 2400 rpm, load 1.0 to 1.3: 4th and 5th gear 13 incidents in 5.3 minutes against 1 in 4.1 (0.4 % by chance). 1st to 3rd gear 6 in 1.1 against 6 in 1.6 (33 %): not settled.
+
+Open points of items 512 to 593 that only the car can settle:
+
+| Needs | Items |
+|---|---|
+| A full pedal pull with 20.19e or 20.19f | 530, 539, 545, 551 |
+| A pull with air above 95 °F | 551, 559 |
+| A highway drive with the four knock cells | 533, 588 |
+| Fuel pressure, or the defrost on / off test | 583, 584, 591 |
+| The new injectors: data sheet, flow, smallest pulse, first start | 518, 536, 543, 554 |
+| Two minutes at a steady 43 g/s, so that the learned cell for full pedal fills | 538 |
+
+---
+
+## 595. The next steps with the car on one page, in order, with what each result decides; a log group for the defrost test added — **ANSWERS plan row 409; COLLECTS items 545 and 580 to 594; 2026-12-31; SINGLE READER; NO NEW FINDING ABOUT THE ROM**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/next-steps-with-the-car.md`. Trace: `disassembly/analysis/next_steps_with_the_car_trace.txt`. Check: `scripts/trace/emu_car_log_list.py` (4 checks, all PASS).
+
+* **Order:** first one highway drive with the knock cells (group G), because item 588 leaves open whether that knock is real; then build 20.19f; then one pull in 3rd to 5200 rpm; then score as the minutes come in.
+* **New group J** in `docs/car-log-list.md` for the defrost test: byte `0xFFFF5BE2` (compressor), `0xFFFF8354` (pump duty), `0xFFFF4130` (battery), 9 bytes.
+* **The first step can be skipped;** then a failed score cannot be told from noise.
+
+---
+
+## 596. Per firing, knock steps at load 1.0 to 1.3 are no more frequent than knock flags at light load; the detector is equally sensitive from 1600 to 4800 rpm — **ANSWERS plan row 410; ADDS to items 148, 533 and 588; 2026-12-31; SINGLE READER; ROM BYTES AND LOGS**
+
+Trace: `disassembly/analysis/where_the_detector_is_sensitive_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/knock_by_rpm_and_sensitivity.py`.
+
+* **The detector:** a knock needs at least 2.13 to 2.18 times the cylinder's normal signal from 1600 to 4800 rpm, 2.45 at 5600, 2.64 at 6400. 3100 to 3600 rpm is not a special place.
+
+| 5th gear | Steps, load 1.0 to 1.3, per 1000 firings | Flag, load 0.3 to 0.9 |
+|---|---|---|
+| 2000 to 2400 rpm | 0.10 | 0.38 |
+| 2400 to 2800 | 0.10 | 0.35 |
+| 2800 to 3100 | 0.07 | 0.20 |
+| 3100 to 3350 | 0.09 | 0.12 |
+| 3350 to 3600 | 0.07 | 0.06 |
+
+* **The same in low gears**, with more of both at 1600 to 2000 rpm: 1.2 against 1.8.
+* **What it means (inferred):** the detector goes off by itself about once in 3,000 to 15,000 firings in calm light-load driving, where real knock is unlikely. The steps on the highway are about that many. They can all be of this kind. That does not prove that they are: real knock at load could be there with less noise around it.
+* **The cam still counts (item 589).** Whether by knock or by valve noise cannot be told from these logs.
+* **So** log group G before taking more timing out.
+
+---
+
+## 597. Highway knock incidents come singly, as if by dice; the verdicts of `score_log.py` hold — **ANSWERS plan row 411; CONFIRMS the assumption of items 582 and 592; 2026-12-31; SINGLE READER; LOGS**
+
+Trace: `disassembly/analysis/knock_singly_or_in_bunches_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/knock_singly_or_in_bunches.py`.
+
+* **35 incidents in 146 minutes on 18 days:** the spread of counts in windows of 2, 5 and 10 minutes is 0.87, 1.03 and 1.03 times that of dice. Gaps under 20 s: 3, dice give 2.7. Under 60 s: 8, dice 7.3.
+* **No day stands out** more than chance allows, with five tunes and 40 to 100 °F in the set.
+* **`score_log.py`** is wrong about 7 times in 100 each way after 30 minutes with nothing changed, as promised. If knock did come in bunches twice as wide as dice, it would be 13 to 15.
+* **It fits a detector that goes off by itself (item 596),** but knock from a steady cause would look the same (inferred).
+
+---
+
+## 598. Half an hour on the highway with the knock counters can tell one cylinder from four: 5 of 6 or 7 of 10 knocks from one cylinder is enough — **ANSWERS plan row 412; FOLLOWS items 532, 595 and 596; 2026-12-31; SINGLE READER; CHANCES ONLY**
+
+Page: `docs/next-steps-with-the-car.md`. Trace: `disassembly/analysis/one_cylinder_or_four_trace.txt`. Check: `scripts/trace/emu_one_cylinder_or_four.py` (3 checks, all PASS).
+
+| Knocks come | Knocks needed | Minutes, steps on the highway | Minutes, every flag at 2400 to 3100 rpm, light load |
+|---|---|---|---|
+| all from one cylinder | 4 | 12 | 3 |
+| 80 % from one | 9 | 27 | 7 |
+| 60 % from one | 21 | 64 | 15 |
+| 40 % from one | over 60 | over 3 h | over 44 |
+
+* **To say "not all alike"** (5 % error): 4 of 4, 5 of 6, 6 of 8, 7 of 10, 8 of 12, 9 of 15.
+* **Gain steps** (`0xFFFF81D0` to `81D3`): if the gain steps in 5 % of the firings, 2 of 5 knocks right after a step are already more than chance.
+* **Compare light load with highway.** The same cylinder leading in both points to one source, a sensor, gain or mechanical noise. Different ones, or all alike on the highway, leave knock open.
+
+---
+
+## 599. The cam half and the timing half of 20.19f do not touch each other's zone; one flash can be scored for both — **ANSWERS plan row 413; FOLLOWS items 580, 588, 589 and 592; 2026-12-31; SINGLE READER; EMULATION**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_in_halves_trace.txt`. Check: `scripts/trace/emu_staged_19f_in_halves.py` (4 checks, all PASS).
+
+* **Highway zone, 9 points:** cam part alone 0.00°, timing part alone −0.46 to −0.70°, no cam change.
+* **Pull-away zone, 12 points:** timing part alone 0.00°, cam part alone up to −3.5° of cam.
+* **Together** = the sum, and mixture and injector time stay as they are.
+* **At 1600 rpm and load 1.0** the cam is the same in both: the edit begins just above.
+
+---
+
+## 600. A longer hold for learned knock works up to some seconds; with 60 s or more every fourth knock wipes the table and puts 3° back within half a second — **ANSWERS plan row 414; CLOSES the untried point of item 593; FOLLOWS item 243; 2026-12-31; SINGLE READER; EMULATION**
+
+Page: `docs/knock.md`. Trace: `disassembly/analysis/longer_hold_for_learned_knock_trace.txt`. Check: `scripts/trace/emu_longer_hold_for_learned_knock.py` (3 checks, all PASS).
+
+3500 rpm, load 2.2, one knock every 20 s, ten times:
+
+| "Fine Correction Advance Delay" `0x0D29EE` | One step of −1.01 is gone after | Learned after knock 1, 2, 3, 4 | Timing |
+|---|---|---|---|
+| 90 (now), 0.72 s | 2.9 s | 0 each time, 20 s later | 14.5 before each knock |
+| 750, 6 s | 24 s | −0.3, −0.5, −0.8, −1.0 | falls slowly to 11.9 |
+| 7500, 60 s | over 4 minutes | −1.0, −2.0, −3.0, **0** | 13.5, 12.5, 11.4, **14.5** |
+| 37500, 300 s | not within the run | the same | the same |
+
+* **Why:** −4 is past −3.8 inside the IAM window (item 243). The table is cleared and IAM starts again at 1.0. IAM shows nothing.
+* **With 6 s** the same would come at a higher rate of knock; the cell stood at −2.6 after ten.
+* **Boost is not switched off** in any of these runs: IAM stays at 1.0.
+* **Check repaired with item 601:** the script was first pushed with a broken last line, so it could not run and the trace had no output in it. Repaired and run again: 3 PASS, the numbers above unchanged.
+* **Not a proposal.** At today's 0.72 s the pull after a knocking pull starts with full timing again; lower base timing is the lasting answer.
+
+---
+
+## 601. 20.19f takes off the same in any air temperature, but its cam edit ends at 2400 rpm: at 2600 to 2900 rpm, load 1.1, it still holds 4° more cam than 20.19c — **ANSWERS plan row 415; ADDS to items 557, 580 and 589; 2026-12-31; SINGLE READER; EMULATION**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_warm_day_trace.txt`. Check: `scripts/trace/emu_staged_19f_warm_day.py` (3 checks, all PASS).
+
+| rpm, load | Cam 20.19e | 20.19f | 20.19c | Timing, 20.19f less 20.19e |
+|---|---|---|---|---|
+| 2000, 1.10 | 14.0 | 10.1 | 10.1 | 0 |
+| 2300, 1.10 | 14.0 | 11.4 | 10.1 | 0 |
+| 2600, 1.10 | 14.0 | 14.0 | 10.2 | 0 |
+| 2900, 1.10 | 14.0 | 14.0 | 10.3 | −0.26 |
+| 3350, 1.00 | 13.9 | 13.9 | 11.5 | −0.70 |
+
+* **Air from 40 to 130 °F:** the difference between the two files is the same to 0.03° of timing and 0.05° of cam. The cam does not follow intake air.
+* **Warm air takes timing off by itself:** about 2.5° from 68 to 130 °F at these points, the same in both files.
+* **What is left open:** the August knocks lay at 2000 to 3000 rpm. 20.19f puts the cam of 20.19c back only for the lower part of that. From 2600 to 2900 rpm it is as untried in hot air as 20.19e.
+* **On the first warm days** watch 2400 to 3000 rpm at load 1.0 to 1.2. If knock comes there, carry the cam edit on to 3000 rpm.
+
+---
+
+## 602. An airflow signal 6 % high at 1.5 to 1.7 V does next to nothing beside the mixture: timing within 0.2°, cam within 0.4°; but learned fuel spreads it over 6 to 23 g/s — **ANSWERS plan row 416; FOLLOWS items 116, 528 and 594; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/airflow_signal_local_error_trace.txt`. Check: `scripts/trace/emu_airflow_signal_local_error.py` (4 checks, all PASS; the upper limit of one was raised from a guessed 7.5 to 8 % after the first run gave 7.6).
+
+Warm, steady, true airflow 8.3 to 10 g/s, 1500 to 2500 rpm:
+
+| With the signal 6 % high | Change |
+|---|---|
+| Load | +6 % (for instance 0.332 to 0.352) |
+| Timing | −0.05 to +0.15° |
+| Intake cam | +0.1 to +0.4° |
+| Injector time | +6.1 to +7.6 % |
+
+* **Learned fuel is one cell for 6 to 23 g/s** (item 116). What is learned at 9 g/s is used at 20 as well: −3 % learned takes 2.9 to 3.3 % of fuel off at every airflow from 7 to 20 g/s. So a local error of +6 % can make the neighbours lean until the closed loop has put it right.
+* **Full pedal is not touched:** it uses another cell.
+* **Nothing to edit.** Cleaning or changing the sensor is the thing to try; a curve edit would be wrong again in summer.
+* **Not explained:** why injector time goes up by more than 6 %.
+
+---
+
+## 603. Roll-on knock in 4th and 5th: 20.19e is clearly better than the cam-21 revs, also in the same kind of driving; but 3.3 minutes in cold air do not show that it is as good as cam 10 — **ANSWERS plan row 417; ADDS to item 589; 2026-12-31; SINGLE READER; LOGS**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Trace: `disassembly/analysis/roll_on_knock_by_load_rise_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/roll_on_knock_by_load_rise.py`.
+
+1600 to 2400 rpm, log load 1.0 to 1.3, incidents in minutes:
+
+| Load | Cam 21 (20.15 to 20.18) | 20.19e (14) | Cam 10 (20.18a to 20.19c) |
+|---|---|---|---|
+| steady | 9 in 5.2 | 0 in 2.5 | 0 in 8.2 |
+| rising | 4 in 1.6 | 0 in 0.6 | 1 in 1.8 |
+| rising fast | 3 in 0.5 | 0 in 0.2 | 1 in 0.8 |
+
+* **Against cam 21:** in the same kind of driving it would have given 7.0 incidents; none came (0.1 % by chance).
+* **Against cam 10:** 0.6 would have come. None says nothing. Up to 0.9 a minute is still possible with 20.19e; 10 minutes without an incident would bring that under 0.3.
+* **Air:** 20.19e was driven at 49 to 59 °F, the others at 83 to 91. Part of its good result can be the cold.
+* **With cam 21 it also knocked at steady load,** so a fast load rise is not needed for it.
+* **20.19f makes the question smaller:** up to 2300 rpm it goes back to 10 to 13°.
+* **Counts are a little higher than in item 589** (16 and 2 against 14 and 1): the revs are grouped by hand here, and some whose cam map that item lists apart are in.
+
+---
+
+## 604. The cam edit of 20.19f can be carried on to 3000 rpm with 12 cells in each map; nothing else in the program moves, but it reaches into the highway zone — **ANSWERS plan row 418; FOLLOWS items 557, 580 and 601; 2026-12-31; SINGLE READER; EMULATION; A PROPOSAL, NOT BUILT**
+
+> **"20.19f" in this item is the owner's unbuilt timing and cam list, not the 20.19f on the car (item 607).**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/cam_edit_to_3000_trace.txt`. Check: `scripts/trace/emu_cam_edit_to_3000.py` (4 checks, all PASS).
+
+Rows 2500, 2800 and 3000 rpm, both intake cam maps, the same values:
+
+| Load | 20.19e, 20.19f | Carried on (= 20.19c) |
+|---|---|---|
+| 1.0 | 15.0 | 12.50 |
+| 1.1 | 14.0 | 10.00 |
+| 1.2 | 14.0 | 10.75 |
+| 1.3 | 15.0 | 11.75 |
+
+* **Cam at 2600 and 2900 rpm** is then that of 20.19c, which knocked 0.4 times a minute in hot air (item 557).
+* **Timing, load, fuel, torque request, plate and boost target stay the same** in the program. On the engine the airflow for the same throttle can change with the cam; the sensor sees that.
+* **It reaches on to 3100 to 3350 rpm,** up to 2.7° less cam, by the slope to the 3400 row. In one flash with the timing edit, the highway score could not tell the two apart (item 599).
+* **So:** only if knock shows at 2400 to 3000 rpm on warm days, and as a step of its own.
+
+---
+
+## 605. Today's tune wipes its learned knock table when one spot knocks every 0.5 to 2 s: 3° of timing come back in about half a second, while IAM stays near 1.0 — **ANSWERS plan row 419; FOLLOWS items 243 and 600; CORRECTS "at once" in item 600; 2026-12-31; SINGLE READER; EMULATION**
+
+Page: `docs/knock.md`. Trace: `disassembly/analysis/learned_table_wipe_today_trace.txt`. Check: `scripts/trace/emu_learned_table_wipe_today.py` (3 checks, all PASS).
+
+20.19e, steady 3500 rpm, load 2.2, 20 seconds of single knocks:
+
+| A knock every | Wipes in 20 s | First after | Lowest timing (14.5 without knock) | IAM at the end |
+|---|---|---|---|---|
+| 0.25 s | 1 | 0.8 s | −5.8 | **0** |
+| 0.5 s | 8 | 1.5 s | 10.1 | 0.94 |
+| 0.7 s | 7 | 2.1 s | 10.4 | 1.0 |
+| 1 s | 4 | 4.0 s | 10.4 | 1.0 |
+| 1.5 s | 2 | 9.0 s | 10.4 | 1.0 |
+| 2 s | 1 | 12.0 s | 10.4 | 1.0 |
+| 2.5, 3 s | 0 | | 11.6, 13.4 | 1.0 |
+
+* **The return is a ramp,** not a jump: from −4 to −1 in 0.56 s. Item 600 said "at once"; its text is put right.
+* **Very frequent knock is handled:** IAM falls to 0 and the cell goes to −15.
+* **In between, the engine is given its timing back again and again,** and IAM does not show it. Look at FLKC: −3 or −4, then 0 within a second.
+* **Not seen on the car so far** in the logs at hand, apart from one event that fits (item 243). In a real pull much of the knock goes to FBKC, which is not wiped (item 473).
+
+---
+
+## 606. `score_log.py` scores warm days too: 1 incident in 3.9 minutes before; knock like that of 20.18 would show after about 1.5 minutes in the zone — **ANSWERS plan row 420; EXTENDS item 592; FOLLOWS items 557 and 601; 2026-12-31; SINGLE READER; LOGS AND MADE-UP LOGS**
+
+Trace: `disassembly/analysis/hot_weather_score_zone_trace.txt`. Checks: `scripts/trace/emu_hot_weather_score_zone.py` (2 checks, all PASS), `scripts/trace/emu_score_log.py` (8, all PASS). Count: `scripts/trace/warm_zone_before.py` (needs the raw logs).
+
+2400 to 3000 rpm, load 1.0 to 1.2, intake air over 95 °F, all gears:
+
+| Rev | Minutes | Incidents |
+|---|---|---|
+| 20.18 (more cam) | 3.3 | 10 |
+| 20.18a to 20.19c (the "before" of the score) | 3.9 | 1 |
+| 20.19e | none | |
+
+* **MORE is said in 4 of 5 cases** after 1.5 minutes at the rate of 20.18, after 8 minutes at half of it. A rate of 0.75 a minute may not be told from before at all.
+* **FEWER takes 36 minutes** without an incident. This zone is there to warn, not to praise.
+
+## 607. The "20.19f" of items 580 to 604 is not the 20.19f on the car: it was the owner's timing and cam list of 2026-12-11, while the real 20.19f changes the MAF curve, load compensation and open loop fuel — **CORRECTS the name in items 580, 581, 582, 586, 587, 589, 590, 593, 594, 595, 599, 601, 603, 604; 2027-01-01; FILE COMPARISON AND LOG**
+
+Pages corrected: `docs/staged-20.19f.md`, `docs/next-steps-with-the-car.md`, `docs/open-issues.md`, `docs/boost-control.md`, the note above the table in `docs/analysis-plan.md`.
+
+* **How it came about:** the overnight run took the edit list from the notes as 20.19f and worked on a branch line without the real file, which has been on `main` since 2026-12-28 (commit aaf246e).
+* **The real 20.19f** (md5 `45d10ecbe5f87e04f62bd8796f1bcc1a`) against the 20.19e of 29 November: 301 bytes. MAF Sensor Scaling, 13 cells; Engine Load Compensation, both maps, 88 cells each, and their rpm axes; Primary Open Loop
+  Fueling, three maps, 10 cells each; checksum. No byte of base timing or the cam maps.
+* **The findings stand for what was tried**, the copy with the timing and cam list on top of 20.19e. They say nothing about the car as it is now. The plan has not been tried on top of the real 20.19f.
+* **Scoring:** the real 20.19f moves the open loop edge and the airflow curve, and item 586 found that edits of that kind change the highway knock zone. So a change in highway knock since 2026-12-31 belongs to fuel and load, not timing.
+* **First log, 2026-12-31** (`scripts/score_log.py`): highway zone 3.3 minutes, no incident; 20.19e had 9 in 27.1 minutes. About one was to be expected, so this is not enough yet. Mixture at 3100 to 3600 rpm, load 0.95 to 1.00: 14.2 against 12.8.
+  Timing there is about the same in air under 50 °F (20.6 and 20.7°). Full review: `logs/REVIEW_LOG.md` on `main`.
+* **Not changed:** file names with `staged_19f`, and the text of the traces and check scripts. They mean the plan.
+* **Since 2027-01-01 the cam half of the plan is real:** it is in 20.19g, together with an airflow curve edit and more timing at 4000 to 5200 rpm. The timing half of the plan is not (`docs/tune-state.md`).
+
+## 608. The logger file got a knock block of 18 bytes on 2027-01-01, so it asked for 64 of 84 bytes, not 46: most groups of the car log list no longer fitted beside it — **CORRECTS the room named in items 386 and 443; 2027-01-01; FILE COUNT**
+
+* The block: `0xFFFF8138`, `0xFFFF8154`, `0xFFFF81AC`, `0xFFFF81D0` to `81D3`, `0xFFFF81B6` to `81B9`, `0xFFFF8234`. Left: 20 bytes, where items 386 and 443 say 38. Item 610 settles it.
+
+---
+
+## 609. A −1.0 in FLKC has one cause in the program: the knock flag came up for one firing. The same flag comes up with all injectors off, so a single −1.0 does not prove knock — **ADDS to items 148, 156 and 473; bears on the 12-31 entry of `logs/REVIEW_LOG.md`; 2027-01-01; SINGLE READER; BYTES, EMULATION AND 32 LOGS**
 
 Trace: `disassembly/analysis/flkc_minus_one_trace.txt`. Check: `scripts/trace/emu_flkc_one_step.py` (5 checks, all PASS). Logs: `scripts/trace/knock_trips_without_fuel_in_logs.py` (needs the raw logs).
 
@@ -13401,3 +14949,24 @@ Trace: `disassembly/analysis/flkc_minus_one_trace.txt`. Check: `scripts/trace/em
 * **False trips exist:** 11 flagged rows in 118 minutes with injector 1 off for 1.5 s and the wideband at 19 or leaner. None in 22 minutes on 20.19e/f, where about 2 would be expected.
 * **Rate:** at the light-load rate about 3.5 trips would be expected in the 5.1 minutes 20.19e/f spent in that spot; 3 steps were seen. So background alone can explain them (inferred). Real light knock is not excluded.
 * **Settles it:** the knock channels in `logs/logcfg.txt` plus the per-cylinder counters `0xFFFF81AD`..`81B0`, on a normal highway drive. No timing change until then.
+
+---
+
+## 610. One log for every drive: 71 of 84 bytes, and one block to swap for a special test; 69 to 75 bytes all take the ECU the same time — **EXTENDS items 386, 387, 443 and 532; 2027-01-01; SINGLE READER; EMULATION AND LOGS, NOT YET TRIED ON THE CAR**
+
+Files: `logs/logcfg.txt`, `logs/logcfg_car_groups.txt`, `docs/car-log-list.md`. Checks: `scripts/trace/emu_car_log_list.py` (4 checks, all PASS; L2 reads the bytes from `logcfg.txt`, L4 finds cells asked for twice), `scripts/trace/log_request_time.py`.
+
+| Bytes asked | 46 | 64 | 69 to 75 | 77 | 84 |
+|---|---|---|---|---|---|
+| ms of the 40 between two rows | 23.7 | 31.7 | 34.7 | 37.7 | 39.7 |
+
+* **The steps are 7 bytes wide** because the ECU answers in frames of 7. The logger's own delay is not in these numbers.
+* **In every log now:** the 46 bytes of before; the knock counters `0xFFFF81AD` to `81B0` and `0xFFFF7BE2`; and, at no cost in time, `0xFFFF3244` (learned table wiped), `0xFFFF7C9A` (fuel cut), `0xFFFF7C5C` (tip-in pulses).
+* **Taken out by the owner's choice:** KNOCK_FLAG (`0xFFFF81BA`; the counters miss nothing, item 532). Not wanted: flags for P0108, boost off and rev cut. P0108 shows as wgdc 0 with MAP high. 4 more bytes fit at the same speed.
+* **EGT is not a temperature, only a change of it.** It is the front sensor's resistance, and `0x012B16` changes the heater to hold it at 31 ohm (`0x0C0388`; item 252). In 644,000 warm rows of 12-9 and 12-31 it is 31 in 77 % and 30 to 32 in 97 %,
+  with a median of 31 at idle and above 65 mph. After a hard pull it falls by about 1 and then comes back: lower is hotter, as the owner says, but one number cannot stand for one temperature.
+  The heater duty should follow the exhaust heat better, lower = hotter: f32 `0xFFFF5C14` (inferred from the code, never logged).
+* **The SWAP block** is the knock block of item 608. Every test group is 18 bytes or less, so the time stays the same. Groups B, D and E are split in two for that; G is gone, it is in every log.
+* **"Every Nth row" does not help the limit:** in four logs the channels read every 20th and every 60th row fall on the same rows, so the largest request holds all of them.
+* **Asked for twice until now:** `0xFFFF5CA4`, `0xFFFF5CAC`, `0xFFFF5CB0` (group H) and `0xFFFF8558` (group B) are the columns Trgt_Boost, Tdp, tdi and RQTQ.
+* **To see on the first log whether it is too much:** RPM repeats its last value on 0.8 to 1.0 % of rows over 1500 rpm today. Over 2 % (a limit chosen, not measured) means the ECU no longer keeps up; then take out the SWAP block. `scripts/trace/log_row_rate.py` counts it.

@@ -1,0 +1,60 @@
+====================================================================================================================
+A LONGER HOLD FOR LEARNED KNOCK
+====================================================================================================================
+Date           : 2026-12-31 (Batch 58 row 414, corrections item 600)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_longer_hold_for_learned_knock.py (all PASS); fn_dump listings.
+Builds on      : items 126, 141, 243, 473, 593
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 414): what does a hold of seconds or minutes do in boost, and where does it become dangerous?
+
+SHORT ANSWER: a few seconds are harmless and bring a little; a minute or more makes every fourth knock give all timing back.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Four copies of 20.19e that differ in 0x0D29EE only. Steady 3500 rpm, load 2.2. Knock flag set by hand for one half turn.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    hold | one knock: FLKC, seconds to the first step back, until gone, FLKC at the end of the run
+       0.72 s | -1.01 | {'first step back': 0.73, 'gone': 2.89} | 0.00
+       6 s    | -1.01 | {'first step back': 6.01, 'gone': 24.011} | 0.00
+       60 s   | -1.01 | {'first step back': 60.011} | -0.76
+       300 s  | -1.01 | {} | -1.01
+    hold | one knock every 20 s, ten times: (FLKC right after, FLKC 20 s later, IAM, boost off byte, duty, timing)
+       0.72 s | -1.01>0.00/1.00/0/75/14.5 -1.01>0.00/1.00/0/75/14.5 -1.01>0.00/1.00/0/75/14.5 -1.01>0.00/1.00/0/75/14.5 -1.01>0.00/1.00/0/75/14.5 -1.01>0.00/1.00/0/75/14.5 -1.01>0.00/1.00/0/75/14.5 -1.01>0.00/1.00/0/75/14.5 -1.01>0.00/1.00/0/75/14.5 -1.01>0.00/1.00/0/75/14.5
+               lowest -1.01; without knock back to 0 and IAM 1 after 0.001 s; then (FBKC, FLKC, IAM) (0.0, 0.0, 1.0)
+       6 s    | -1.01>-0.26/1.00/0/75/14.2 -1.27>-0.52/1.00/0/75/14.0 -1.53>-0.78/1.00/0/75/13.7 -1.79>-1.04/1.00/0/75/13.4 -2.05>-1.30/1.00/0/75/13.2 -2.31>-1.56/1.00/0/75/12.9 -2.57>-1.82/1.00/0/75/12.7 -2.83>-2.08/1.00/0/75/12.4 -3.09>-2.34/1.00/0/75/12.1 -3.35>-2.60/1.00/0/75/11.9
+               lowest -3.35; without knock back to 0 and IAM 1 after None s; then (FBKC, FLKC, IAM) (0.0, -0.1, 1.0)
+       60 s   | -1.01>-1.01/1.00/0/75/13.5 -2.02>-2.02/1.00/0/75/12.5 -3.03>-3.03/1.00/0/75/11.4 -2.03>0.00/1.00/0/75/14.5 -1.01>-1.01/1.00/0/75/13.5 -2.02>-2.02/1.00/0/75/12.5 -3.03>-3.03/1.00/0/75/11.4 -2.03>0.00/1.00/0/75/14.5 -1.01>-1.01/1.00/0/75/13.5 -2.02>-2.02/1.00/0/75/12.5
+               lowest -3.03; without knock back to 0 and IAM 1 after None s; then (FBKC, FLKC, IAM) (0.0, -1.77, 1.0)
+       300 s  | -1.01>-1.01/1.00/0/75/13.5 -2.02>-2.02/1.00/0/75/12.5 -3.03>-3.03/1.00/0/75/11.4 -2.03>0.00/1.00/0/75/14.5 -1.01>-1.01/1.00/0/75/13.5 -2.02>-2.02/1.00/0/75/12.5 -3.03>-3.03/1.00/0/75/11.4 -2.03>0.00/1.00/0/75/14.5 -1.01>-1.01/1.00/0/75/13.5 -2.02>-2.02/1.00/0/75/12.5
+               lowest -3.03; without knock back to 0 and IAM 1 after None s; then (FBKC, FLKC, IAM) (0.0, -2.02, 1.0)
+    D0 PASS every function ran
+    D1 PASS the number counts 8 ms passes
+    D2 PASS with a hold of 60 s or more the fourth knock wipes the table and puts all 3 degrees back, on a ramp of about half a second (first expected, wrongly: a loss of IAM)
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. FIRST GUESS, WRONG: that repeated single knocks would cost IAM. The wipe sets IAM to 1.0 again, so nothing is seen in the IAM column; only FLKC jumps to 0 and timing up by 3 degrees.
+2. THE FOURTH KNOCK shows -2.03 for a moment and then 0: the wipe is a pass or two behind the step.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Steady engine. In a real pull much of the knock goes to FBKC and is not learned at all (item 473).
+- One spot on the map; outside the IAM window there is no wipe and the cell goes on to -15.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

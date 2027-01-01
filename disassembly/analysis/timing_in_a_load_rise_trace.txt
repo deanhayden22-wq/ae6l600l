@@ -1,0 +1,69 @@
+====================================================================================================================
+DOES ANYTHING TAKE TIMING OFF WHILE LOAD RISES?
+====================================================================================================================
+Date           : 2026-12-31 (Batch 54 row 379, corrections item 566)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_timing_in_a_load_rise.py (all PASS); fn_dump listings.
+Builds on      : items 104, 122, 224, 537, 563
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 379): which terms of the program could take 1 to 2 degrees off only then, and are they alive in the tune?
+
+SHORT ANSWER: with the pedal already open, nothing. Timing follows the map within 0.4 degrees and there is no table that acts on a load rise. Only a pedal that comes from
+closed gives a pull (anti-shunt term, item 224) and the fading of the coasting level.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The addresses of the terms of the final sum were read from the ROM. Steady timing and every term at 22 loads and two speeds, then the same rpm with load rising in 0.3, 0.5
+or 1 s. Difference to the steady value at the load of that moment. Two runs have rpm climbing by 1200 per second, which the anti-shunt term needs.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    terms of the sum: 7F0C 7F6C 7F74 8000 81EC 8028 8038 803C 805C 8084 80B4 80C4 80E8 80F0
+    rom, rpm, seconds, pedal closed before, rpm/s | timing minus steady timing at the same load: lowest, highest in the rise | terms that differ by over 0.5 from steady (largest)
+       20.19e 2200 0.3 0 0 | -0.2 +0.2 | none
+       20.19e 2200 0.3 1 0 | -8.3 +0.2 | 7F0C -8.3
+       20.19e 2200 1.0 0 0 | -0.4 +0.2 | none
+       20.19e 2200 1.0 1 0 | -8.4 +0.2 | 7F0C -8.4
+       20.19e 3200 0.3 0 0 | -0.1 +0.3 | 7F0C +0.8, 81EC -0.8
+       20.19e 3200 0.3 1 0 | -9.0 +0.2 | 7F0C -9.0, 81EC -0.8
+       20.19e 3200 1.0 0 0 | -0.2 +0.3 | 7F0C +0.9, 81EC -0.9
+       20.19e 3200 1.0 1 0 | -9.0 +0.2 | 7F0C -9.0, 81EC -0.8
+       stock 2200 0.3 0 0 | -0.8 +0.3 | 7F0C -1.1
+       stock 2200 0.3 1 0 | -21.1 +0.5 | 7F0C -21.1, 81EC +1.8
+       stock 2200 1.0 0 0 | -0.8 +0.3 | 7F0C -1.2
+       stock 2200 1.0 1 0 | -21.1 +0.0 | 7F0C -21.1, 81EC +1.5
+       stock 3200 0.3 0 0 | -0.0 +0.3 | none
+       stock 3200 0.3 1 0 | -21.1 +0.0 | 7F0C -21.1
+       stock 3200 1.0 0 0 | -0.1 +0.3 | none
+       stock 3200 1.0 1 0 | -21.1 +0.1 | 7F0C -21.1
+       20.19e 2400 0.5 0 1200 | rpm rising: lowest timing 13.9 at load 2.33 |  
+       20.19e 2400 0.5 1 1200 | rpm rising: lowest timing 4.1 at load 0.87 |  805C -15.1
+    D0 PASS every function ran
+    D1 PASS pedal already open: nothing takes timing off in the rise (lowest -0.4)
+    D2 PASS only from a closed pedal with rpm rising: [805C] pulls 15.1 degrees
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. 7F0C AND 81EC move against each other at 3200 rpm (+0.8, -0.8): the base part and the knock-advance part are read at slightly different moments. The sum does not move.
+2. THE -8 AND -21 from a closed pedal are at the very start, where the steady run had its pedal open. That is the coasting level (20 degrees in the tune), not a load term.
+3. A PEDAL AT 1.15 V IS NOT CLOSED. The first run used it and the anti-shunt term stayed at 0. Closed is 0.95 V.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Two terms of the sum are kept on the stack and have no address; they are in the total but not in the list.
+- Warm engine, 3rd gear; IAM 1.0, no knock.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x03F374 (sum), 0x041EEE, 0x04209A, [805C], [7F0C], [7E90].

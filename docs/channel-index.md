@@ -90,7 +90,7 @@ Source cells were read from the logger's own routines in the 20.19c bytes on 202
 | **Accelerator** | `[64D8]` | same | None found |
 | **MPH** | `[6600]` | `[65FC]` | Same, but 10 km/h with a speed sensor or network fault (items 388, 442) |
 | **AFR** | `[653C]` front sensor lambda, atmosphere-corrected | same | Not the wideband. Cannot read richer than 11.15; moves at most about 11 AFR/s (item 239) |
-| **EGT** | `[40C8]` | same | **Not exhaust temperature.** `logcfg.txt` reads P56, front A/F sensor resistance in ohms |
+| **EGT** | `[40C8]` | same | **Not exhaust temperature.** `logcfg.txt` reads P56, front A/F sensor resistance in ohms. Lower = hotter, but the ECU heats the sensor to hold 31, so it only shows changes for some seconds (item 610) |
 | **wbo2** | logger's analog input | none | Outside the ECU. Lags FFB by about 8 samples |
 
 ## What to add to the log
@@ -103,7 +103,7 @@ have a one-byte id, against four bytes for a RAM float.
 `logs/logcfg_trace_channels.txt` has these ready to paste. Addresses come from the traces; **none has been confirmed on
 the car yet.** Each channel costs sample rate, so add only the group being worked on,
 and **keep the existing channels**: `explain_channel.py` needs them and `combine_logs.py` needs matching columns in a batch.
-How much sample rate each one costs is not known.
+What each one costs: item 610. `logs/logcfg.txt` is at 71 of 84 bytes, so a new channel goes in place of its SWAP block.
 
 | Priority | Channel | Settles |
 |---|---|---|

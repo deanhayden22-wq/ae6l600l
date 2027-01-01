@@ -129467,6 +129467,56 @@
    "item": 464,
    "cluster": "cold_start_replay",
    "decoded_name": "cold_start_retard_allowed"
+  },
+  {
+   "address": "0xFFFF81AD",
+   "kind": "ram",
+   "name": "knock_count_cyl1",
+   "comment": "u8: knocks of cylinder 1 since the ECU started, 254 then 0 (0x043E88 via table 0x063E78). (item 532)",
+   "trace": "disassembly/analysis/knock_counters_trace.txt",
+   "item": 532,
+   "cluster": "knock_counters",
+   "decoded_name": "knock_count_cyl1"
+  },
+  {
+   "address": "0xFFFF81AE",
+   "kind": "ram",
+   "name": "knock_count_cyl2",
+   "comment": "u8: knocks of cylinder 2 since the ECU started, 254 then 0 (0x043E88 via table 0x063E78). (item 532)",
+   "trace": "disassembly/analysis/knock_counters_trace.txt",
+   "item": 532,
+   "cluster": "knock_counters",
+   "decoded_name": "knock_count_cyl2"
+  },
+  {
+   "address": "0xFFFF81AF",
+   "kind": "ram",
+   "name": "knock_count_cyl3",
+   "comment": "u8: knocks of cylinder 3 since the ECU started, 254 then 0 (0x043E88 via table 0x063E78). (item 532)",
+   "trace": "disassembly/analysis/knock_counters_trace.txt",
+   "item": 532,
+   "cluster": "knock_counters",
+   "decoded_name": "knock_count_cyl3"
+  },
+  {
+   "address": "0xFFFF81B0",
+   "kind": "ram",
+   "name": "knock_count_cyl4",
+   "comment": "u8: knocks of cylinder 4 since the ECU started, 254 then 0 (0x043E88 via table 0x063E78). (item 532)",
+   "trace": "disassembly/analysis/knock_counters_trace.txt",
+   "item": 532,
+   "cluster": "knock_counters",
+   "decoded_name": "knock_count_cyl4"
+  },
+  {
+   "address": "0x00063E78",
+   "kind": "rom",
+   "name": "knock_count_pointers",
+   "comment": "4 pointers, firing slot 0 1 2 3 -> [81AD] [81AF] [81AE] [81B0]. (item 532)",
+   "trace": "disassembly/analysis/knock_counters_trace.txt",
+   "item": 532,
+   "cluster": "knock_counters",
+   "decoded_name": "knock_count_pointers"
   }
  ]
 }

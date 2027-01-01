@@ -117,7 +117,7 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
 | Answer | -1.4° at the next half turn, floor -11.8° | -1.01° at the next half turn |
 | Way back | +0.35° every 560 ms (70 passes of 8 ms) | +0.25° every 720 ms (90 passes of 8 ms) |
 
-* The two "Advance Delay" numbers are **time**, 8 ms each, not crank turns. Stock 125 is 1.0 s.
+* The two "Advance Delay" numbers are **time**, 8 ms each, not crank turns. Stock 125 is 1.0 s. One false knock is gone after 4 steps: 4.0 s at 125, 2.3 s at 70, 1.2 s at 35. When the knock is real, 35 means nearly twice as many knocks and no more timing (item 523).
 * When learning opens again, FBKC comes back 0.35° every half turn, so even -4° is gone in 0.1 s. A fast return does not prove the knock has stopped.
 * **Who answers (steady running, 20.19e):** load under 0.95: nobody. Up to about load 1.25, or while learning is held off: FBKC. Load 1.3 and more, 1600 to 6000 rpm: FLKC.
 * **Above 6100 rpm nothing new is taken off** in 20.19e and 20.18 ("Feedback Correction Range (RPM)" ends at 6000/6100; stock 6300/6400). FLKC may
@@ -126,6 +126,32 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
   about 18°, byte `0xFFFF7BE2` = 1 and holds learning off until about 0.5 s (warm air) or 2 s (under 10 °C) after leaving that range. A moving load (0.1 from its
   short average) holds it off too. The learned cells are still used, only not changed.
 * **The fourth knock in a row in one cell** passes -3.8, wipes the learned table and restarts IAM at 1.0; each further knock takes 0.25 off IAM. Eight knocks in 0.25 s end at IAM 0.
+
+## Log the knock counters (item 532, 2026-12-31)
+
+Bytes `0xFFFF81AD`, `81AE`, `81AF`, `81B0` count the knocks of cylinder 1, 2, 3, 4 since the ECU started. They miss nothing between two log rows and also count
+above 6100 rpm and at light load, where FBKC and FLKC stay 0. They are in `logs/logcfg.txt`, so in every log, since 2027-01-01 (item 610).
+Read which byte goes up when FBKC or FLKC steps down. The totals say nothing: see below.
+
+## Knock in a log: count the steps, not the flag (item 533, 2026-12-31)
+
+* **Every knock that matters lowers FBKC or FLKC,** and that stays for half a second or more. Counting those steps misses nothing.
+* **KNOCK_FLAG shows one knock in four.** It is 1 for a single firing, about 10 ms at 3000 rpm; the log has a row every 40 ms.
+* **Most flagged rows mean nothing.** 1,188 rows in 17.5 hours have the flag, 1,169 of them without a step: at light load and idle the detector flags
+  about every 20 s. Nothing answers under load 0.95, rising 1.0 ("Feedback Correction Minimum Load").
+* A flag at a logged load over 1.0 without a step: the plate was just opening, and the load the ECU uses was still under 1.0.
+
+## Where to take timing out (item 537, 2026-12-31)
+
+Use "Base Timing Primary Non-Cruise". Under load the ECU reads that one; its "Reference" twin need not follow when timing goes down.
+Keep "Knock Correction Advance Max" at 3.8 or more wherever the car makes boost. Under 3.8 IAM cannot fall there any more, and after a flash the
+learned grid does not work there either.
+
+## Where the 20.19c and 20.19e logs knock (item 526, 2026-12-31)
+
+59 events in 11 hours with the injectors on. They follow load: 0.3 a minute at load 0.9 to 1.2, 0.9 at 1.5 to 2.0, about 5 over 2.0.
+Below load 1.5 the tune has 5 to 17 degrees less timing than stock at those spots, over 2.0 it has 2 to 5 more. Compare with stock's
+Non-Cruise map: that is the one in use under load.
 
 ## One -1.0 in FLKC (item 609, 2027-01-01)
 
@@ -231,8 +257,7 @@ backs off the wastegate when they go bad. See
 - Boost Control Disable (Fine Correction) (`0xC0BF8`) = **−2.0** on 20.19c
   (stock −1.0).
 
-Both conditions plus the delay `0xC0BAD` must hold, per the definition's
-description; the reading code (near `0x013AB0`) is not traced.
+Both must hold, and IAM must not be being learned at that moment. `0xC0BAD` = 2 is the number of learned cells under −2.0, not a delay (items 126, 456, 492).
 
 So sustained knock cuts boost as a side effect; you don't see this
 directly in the knock pipeline but it's the safety interaction.
@@ -268,3 +293,17 @@ Documented in `knock_flkc_report.txt`, kept here for context:
 
 Just after the pedal is pressed, logged timing can drop by about 15 degrees for one to three rows while FBKC and FLKC stay 0. That is the
 stock tip-in timing pull `[805C]` (corrections item 224), not the knock control. It shows in about 6 of 10 presses from a closed pedal.
+
+## Learning below load 1.25? Not worth it (item 593)
+
+If "Fine Correction Range (Load)" began at 0.85 / 0.90, the highway knock would go into FLKC in place of FBKC: −1.01° for 3.6 s in place of −1.40° for 2.3 s. At the logged rate that is 0.02° less timing on average, as now. FLKC
+comes back by +0.25° every 0.72 s, so nothing builds up at one knock every three minutes. What it would add: a cell left at −1 acts again on the next visit, with the present columns also at load 0.6; and a burst of four or five knocks
+at load 1.15 wipes the whole learned table and takes IAM to 0.75.
+
+## A longer hold for learned knock? (item 600)
+
+"Fine Correction Advance Delay" counts 8 ms passes for each +0.25° back: 90 = 0.72 s. A hold of 6 s (750) keeps part of a step between pulls. **From 60 s (7500) up it turns against the engine:** at one knock every 20 s the cell goes to
+−1, −2, −3, and the fourth knock wipes the whole table (item 243), so 3° of timing come back within about half a second, right after a knock. Never hold so long that a cell can reach −3.8.
+
+**With today's 0.72 s (item 605):** at steady full load in the learning window the table is wiped when the same spot knocks every 0.5 to 2 s: after 3 to 6 knocks FLKC reaches −4, and about 3° come back in half a second. Then it starts again. A knock every 2.5 s
+or slower did not wipe it in 20 s. Knock every 0.25 s does not end in that loop: IAM goes to 0 and FLKC to −15. In a log it looks like a saw: −1, −2, −3, −4, 0 with IAM at 1.0 all the time.

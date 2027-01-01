@@ -1,10 +1,54 @@
 # Open issues — AE5L600L tuning
 
+## SCORE, 2026-12-31 (corrections item 576): read this, the rest is history
+
+Numbers from the raw logs with `python3 scripts/trace/open_issues_scores.py`; answers from the items named. 20.19f is on the car since 2026-12-31 (item 607); the numbers here are from 20.19e and before.
+
+| | 20.18a | 20.19 | 20.19c | 20.19e |
+|---|---|---|---|---|
+| hours logged | 6.5 | 2.6 | 9.8 | 7.7 |
+| knock steps with the pedal down, per hour | 5.7 | 8.5 | 1.8 | 3.9 |
+| deepest step | −4.2 | −2.8 | −4.2 | −4.2 |
+| highway cruise, 3200 to 3550 rpm, load 0.93 to 1.14 | 2 in 9 min | 3 in 9 | 3 in 4 | 9 in 15 |
+| pull-away, 1600 to 2400 rpm, load 1.0 to 1.3 | 4 in 3 min | 3 in 0.6 | 2 in 4 | 7 in 2 |
+| over 95 °F air, load 0.8 to 1.2 | 1 in 5 min | 0 in 0.4 | 3 in 12 | 0 in 0.2 |
+| over 8 psi of boost | 0 in 2 min | 0 in 1 | 0 in 1 | 3 in 0.4 |
+| open loop above 70 mph | 61 % | 65 % | 52 % | 48 % |
+| highest boost / injector share | 22.5 psi / 101 % | 21.9 / 104 | 22.3 / 106 | 17.8 / 76 |
+| longest full pedal in boost | 0.6 s | – | 1.9 s | **none** |
+
+**Open, in order of use**
+
+1. **No full-pedal pull on 20.19e.** One 3rd gear pull from 2500 to 5200 rpm tests the boost edits (item 545). Everything about the top end waits for it.
+2. **Injectors** end at about 23 psi at 5200 rpm, 19 at 5600, 15.5 at 6000 to 6400 (item 519); 20.19e asks for 1.8 psi more than that at 6000 rpm and 80 °F, 4.4 more at 30 °F (546). Swap: `injector-rescale.md`, then
+   `first-drives-after-injectors.md`.
+3. **Knock at pull-away** (gears 1 to 3, load 1.0 to 1.3): 7 steps in 2.3 minutes against 2 in 4.4 on 20.19c. Steps come while load rises (items 541, 563). The cam edit of 20.19e can be taken
+   back alone (568), and nothing else moves. Too few minutes to prove it is the cam (565).
+4. **Knock at highway cruise:** 9 steps in 15 minutes, on all revs alike, 1.4° each, gone in about 2 s. It is never learned under load 1.2. If timing is taken out there, take it from "Base Timing Primary" (item 537).
+5. **Warm weather on 20.19e** has no log: 2000 to 3000 rpm, load 1.0 to 1.2, over 95 °F (items 552, 557).
+6. **Airflow curve** at 2.83 to 3.52 V: bumps, 5 to 8 % rich in light boost (items 527, 534). Smooth it with the next refit, before any timing work (548).
+
+**Closed since the list below was written**
+
+| Issue | Outcome | Item |
+|---|---|---|
+| The −4.20 of 8-14 and "the ECU then learned" | three knocks in 0.1 s of one cylinder; nothing learned | 522 |
+| Hot low-rpm knock since the A(IAT) change | no more than in cool air; the cam maps before 20.18a were the cause of the old one | 552, 557 |
+| Full pedal in hot air | same timing as in cool air from 4000 rpm up, by design of the maps | 551 |
+| Light load lean, mid load rich | 3 % curve error plus the season; leave it | 528 |
+| Rich by 0.45 AFR in open loop | not from the program | 521 |
+| Deceleration fuel cut on every shift | the delay would need 115 to 150 counts | 520 |
+| 35 mph stutter | both edits together: 4 pulses instead of 119, in the program | 531 |
+| Cruise map against Non-Cruise | no difference in 20.19e | 574 |
+| Initial Wastegate Duty 59.96 at 6400 rpm, torque 0 | 30 in the 20.19e file of 29 November; that cell is never used at full pedal | 575 |
+
 Last updated **2026-12-09** (four more 20.19e days, `logs/12-9 20.19e/`, 356 min with 143 min of highway: OL entry moved up 0.025-0.05 load but 80-90 mph is still half open loop; new FLKC axis works; low-rpm pull-away knock in the AVCS +3 zone repeated; steady highway cruise knock at 3200-3550 x load 0.93-1.14 at its historical rate; still no held WOT; block added below). Before that **2026-11-28** (two more 20.19e drives, `logs/11-28 20.19e/` day1/day2: **2 of 3 knock incidents fell in the 19e AVCS +3 zone** (1600-3800 x load 1.0-1.3; 2.1 vs 0.44 steps per zone-minute on 19c, n=2 incidents, watch item); held WOT, >70 mph highway and pedal pull-aways still not driven; gear-threshold recentre proposed 7700/5480/4250/2967, not staged). Before that **2026-11-24** (first 20.19e log; block added below). Before that **2026-11-21** (two more 19c logs). Previously **2026-08-19** (20.19c re-score; see the CURRENT STATE block below).
 The paragraph that follows is the 2026-06-05 header, kept for the trail: — 20.17a driven 6-5 (`logs/6-5 20.17a/log0001.csv`, 32 min, thin cusp data): **the cusp lean/knock is NOT a tip-in fuel deficit** (G1 barely moved despite +2 ms more IPW; deep FBKC is overrun noise) → move to the load/timing/AVCS substrate. See "20.17a watch". Still **part-throttle only — 3rd log running with no real boost** (peak 13.77 psi), so the 20.17 top-end / 17-psi FLKC fix is STILL untested (WOT test pending). 20.15 tip-in fix was a real ~18% gain; tip-in is now ~3× lifted at the cusp via 20.17a BE-comp but the residual lean is wall-wetting, not fuel.
 **On car for 6-5:** 20.17a *as-driven* = BE-comp lift + an accidental `0xCC4EC` decel-tier change (reverted post-drive). **On-disk `rom/AE5L600L 20g rev 20.17a.bin` is now BE-comp-only**, staged for the weekend long drive. (Underlying 20.17 base: target → ~17 to arm Turbo Dynamics + WGDC down + TD-negative up + per-gear 5th timing comp + OL richen; TD-arm confirmed 6-3, high-load knock fix still UNTESTED.)
 **Prior P0s (from 20.16, still open):** ghost-zone −11.8° knock (2200-3300 × 1.0-1.4) + injector IDC >100% at top end — see "20.16 watch". (6-3 in-zone IDC was fine at 54-62%, but that was part-throttle, ≤14.3 psi.)
 **MAF rescale:** CLOSED — Dean's 378k-sample offline check showed the current curve is converged in the cruise band. No changes needed.
+
+> **Added 2026-12-31 (item 527):** that holds for the cruise band only. From 2.8 to 3.5 V (open loop, light boost) the curve has bumps: 2.83 V reads 8 % too much air, 3.15 and 3.26 V 5 %, 3.52 V 6 %. Smooth them when the curve is next refitted.
 
 Each entry: symptom → where it shows in data → what's been tried →
 what's next.
@@ -84,6 +128,8 @@ Full entry in `logs/REVIEW_LOG.md`; changeset in `tune-state.md` ("20.19d -> 20.
   *(2026-12-28: that band is logged load; it is roughly 0.79-0.84 in the ECU's load, inferred. See `tune-state.md`, 11-20.)*
 - **AVCS +3 deg at load 1.0-1.3** — delivered, knock-free in 40 s. Low-validation.
 - **Untested on 19e:** the 18 psi boost target (down from 20), WGDC, full torque to 6400 rpm, the new FLKC axis.
+  *(2026-12-31, corrections item 539, all three 20.19e folders: still untested, except that 17.8 psi was reached once, at 3400 rpm. Cam
+  and open-loop edits are tested and work. Knock steps in the changed cam cells 0.59 a minute against 0.37 on 20.19c; not proven to be the cam.)*
 - **Item 1 (injector ceiling)** now matters at a new place: full requested torque runs to 6400 rpm (was tapered to
   70 at 6400). 8-8 saw IDC 106% at 6315 rpm on 19c at ~21 psi.
 - **Item 2 (FLKC cell 29)** — cleared by the flash.
@@ -143,17 +189,25 @@ step that is off at a range switch, or real noise in that window. Add `0xFFFF81D
 (range offset) and f32 `0xFFFF4304` (sample, V) to the log; a flag on the first event after a gain change points at the switch.)*
 *(2026-12-28, corrections item 157: the rest of the knock task (`0x044E04`, `0x04530A`, `0x045572`, `0x045670`) is dead as
 shipped -- the probe mode `[822D]` is 0 on every call -- so the knock byte, FBKC and FLKC are the only knock paths left to log.)*
+*(2026-12-31, corrections item 522: this event is three knocks 0.1 s long at one cylinder's rhythm and was NOT learned. The learned -0.25 to -1.0
+is one single knock in a later drive, `log0006`, 3287 rpm x load 1.57, read back afterwards.)*
+**Better first (item 532):** the knock counters, bytes `0xFFFF81AD`..`81B0` = cylinder 1 to 4. They count every knock.
 
 **3. A(IAT) rollback hot-side cost — two confirmed instances, both trivial so far.**
 The 20.19 global +1.41 rollback shows up as low-rpm light-load knock when hot:
 −2.8 at 1779 × 1.00 / IAT 127 (8-2) and −1.4 at 2735 × 1.01 / IAT 106 (8-4 #2).
 Same cell reads 18° and knock-free below 95 °F, 15.5° and knocking above 120 °F.
 Self-recovering both times. **Watch, do not chase yet.**
+*(2026-12-31, corrections item 552: over all logs, load 0.8 to 1.2 above 95 °F: 5 knocks in 15 minutes in the 20.19 revs, no more than in cool air. 20.18 had 5.3 a minute, 20.18a 0.4. Nothing to do.)*
+*(Item 557: the cam carve of 20.18a ended it. **20.19e puts 2 to 3° of cam back at load 1.0 to 1.2 and has no log above 95 °F.** Look at 2000 to 3000 rpm there in the first
+warm days.)*
 
 **4. High-IAT WOT still untested.** 8-8 validated the boost raise at IAT ~91.
 There is still **no held-WOT log at high IAT**, which is where the A(IAT)
 rollback and the boost raise interact. This is the single most valuable drive
 still missing.
+*(2026-12-31, corrections item 551: at 140 °F the program gives the same timing as at 80 °F from 4000 rpm up, because the load is lower. So there
+is no extra margin in a hot pull. The item has the timing to expect.)*
 
 **5. Light-load lean tilt — unresolved and non-monotonic in IAT.**
 1.5–1.7 V cells run lean (+3 to +5.5%) while 2.1–2.4 V run rich (−1.5 to −3%).
@@ -164,6 +218,9 @@ fuel tables are not the cause. Next: decode `0x02528A`'s `[68F4]` (−0.19 %/°C
 2026-12-28 (corrections item 155): `[68F4]` is the air-density factor of the secondary-air pump model, and reaches fuel only
 as the pump's air flow `[68D8]` while the secondary-air sequencer runs after a cold start; warm it is 0.0. **No warm fuel term
 scales with IAT**, so the lean tilt is not a temperature term in the code; what it is remains open.
+2026-12-31 (corrections item 528): two parts. The curve is about 3 % off either way from 1.45 to 1.75 V on every day, and between 8 and 12 g/s
+the mixture goes from 3 to 4 % lean in summer to 2 to 4 % rich in winter, with no change above 30 g/s. Not fuel, not dead time, not the load
+compensation. Likely the airflow signal itself. Nothing to change in the tune.
 
 ### Downgraded from the 6-7 ACTIVE list
 
@@ -850,7 +907,7 @@ KCA separately.
 
 | This page says | What the ROM does | Item |
 |---|---|---|
-| 20.17: "per-gear 5th timing comp populated", "verify that it arms" | It cannot act: the result is multiplied by 0 (`0x0D2D48`). No 5th gear timing was ever taken out in 20.17 to 20.19e. | 417 |
+| 20.17: "per-gear 5th timing comp populated", "verify that it arms" | It cannot act: the result is multiplied by 0 (`0x0D2D48`). It would need -0.12 there; 1.0 would ADD 9 to 13 degrees (item 524). No 5th gear timing was ever taken out in 20.17 to 20.19e. | 417 |
 | 20.15: Applied Counter A and tip-in table A as levers | Only the B tables and Compensation C are read. The other 20.15 edits work. | 121, 417 |
 | "No calibration lever gates AVCS by coolant" | There is one: the cams stay parked under 60 C (record `0x0AF6D8`; no definition). | 127 |
 | "Extending AFC decay keeps fuel cooling active" | AFC is the oxygen sensor correction, not acceleration fuel. | 111 |

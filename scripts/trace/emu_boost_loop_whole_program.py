@@ -10,6 +10,7 @@ from emu_full_pedal_limits import cells
 PSI, LIMIT = 51.71493, 36.48                                                                                      # LIMIT: P0108, psi absolute (item 358)
 RISE = [(2700, 3.), (3000, 5.), (3300, 6.5), (3600, 9.5), (3900, 14.5), (4200, 20.), (4500, 26.), (7000, 26.)]    # psi/s, medians of the logs while more than 4 psi short
 HOLD = [(2700, 13.), (3200, 17.), (4000, 18.), (4800, 19.), (5600, 19.), (6400, 17.)]                            # boost at 60 % duty, from logged samples within 0.7 psi of the target
+SPRING = -99.                                                                                                    # psi the wastegate spring alone holds; not used unless a caller sets it (row 343)
 HEALTHY_NET = {0x971C: 0, 0x9704: 0}                                                                             # no network is fed: without this the pedal is cut above 5082 rpm (0x0BB9EA)
 SPEED, RAMP = {3: 20., 5: 35.}, {3: 550., 5: 130.}                                                               # km/h per 1000 rpm; rpm per second
 
@@ -31,11 +32,11 @@ def run(k):
     def each(_, t):
         if t % 10: return
         duty.append(c.f(0x5C98)); duty[:] = duty[-8:]                       # 0.08 s in valve and hose: assumed
-        s['rpm'] = min(float(top), s['rpm'] + RAMP[gear] / 100); goal = at(HOLD, s['rpm']) + hold + slope * (duty[0] - 60)
+        s['rpm'] = min(float(top), s['rpm'] + RAMP[gear] / 100); goal = max(SPRING, at(HOLD, s['rpm']) + hold + slope * (duty[0] - 60))
         s['p'] += max(-30., min(at(RISE, s['rpm']), (goal - s['p']) / tau)) / 100; c.state(st(4.4))
         L.append(((t - t0) / 1000, s['rpm'], s['p'], c.f(0x5CA4) / PSI, c.f(0x5C98), c.f(0x5CAC), c.f(0x5CB0), c.f(0x5CC4), c.b(0x9707)))
     c.drive(ms, each); hit = next((x for x in L if x[3] > 12 and x[2] >= x[3] - .5), None); codes = [(t, q) for t, q in c.said(t0) if q.startswith('P01')]; e = L[-50:]; m = lambda i: sum(x[i] for x in e) / 50
-    r = dict(reached=hit and round(hit[0], 2), rpm=hit and round(hit[1]), over=round(max(x[2] - x[3] for x in L if x[3] > 12), 2), top=round(max(x[2] for x in L), 1),
+    r = dict(reached=hit and round(hit[0], 2), rpm=hit and round(hit[1]), over=round(max(x[2] - x[3] for x in L if x[3] > min(12, max(y[3] for y in L) - .5)), 2), top=round(max(x[2] for x in L), 1),
              end=round(m(2) - m(3), 2), target=round(m(3), 1), duty=round(m(4), 1), I=round(m(6), 2), limit=round(m(7), 1), above=round(sum(x[2] + atm > LIMIT for x in L) / 100, 2), codes=codes, bad=dict(c.e.bad))
     return k, r, L
 

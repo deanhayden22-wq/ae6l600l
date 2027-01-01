@@ -1,0 +1,76 @@
+====================================================================================================================
+THE TEST PULL IN 4TH GEAR
+====================================================================================================================
+Date           : 2026-12-31 (Batch 52 row 366, corrections item 553)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_fourth_gear_pull.py (all PASS); fn_dump listings.
+Builds on      : items 436, 477, 540, 545, 551
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 366): what should the log show in 4th, and which edits does it test that 3rd does not?
+
+SHORT ANSWER: 4th gear asks for a torque of 350, 3rd for 360 to 383. So 4th uses the 350 columns of the boost tables and 3rd the 360 columns. Each tests 16 edits,
+none in common. Boost comes 400 rpm earlier in 4th and stays more than twice as long.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The pull of item 545 in both gears, 40 s after the start. For the correction: every script that reads fuel in the whole program was listed; those with less
+than 33 s before the reading were run again with [7A14] and [7A18] held at 0 and the output compared.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    to 5200 rpm
+       target     both 0 | only 4th: 3200 rpm/350, 3600 rpm/350, 4000 rpm/350, 4400 rpm/350, 4800 rpm/350, 5200 rpm/350 | only 3rd: 3200 rpm/360, 3600 rpm/360, 4000 rpm/360, 4400 rpm/360, 4800 rpm/360, 5200 rpm/360
+       max duty   both 0 | only 4th: 3600 rpm/350, 4000 rpm/350, 4400 rpm/350, 4800 rpm/350, 5200 rpm/350 | only 3rd: 3600 rpm/360, 4000 rpm/360, 4400 rpm/360, 4800 rpm/360, 5200 rpm/360
+       start duty both 0 | only 4th: 3600 rpm/350, 4000 rpm/350, 4400 rpm/350, 4800 rpm/350, 5200 rpm/350 | only 3rd: 3600 rpm/360, 4000 rpm/360, 4400 rpm/360, 4800 rpm/360, 5200 rpm/360
+    to 6000 rpm
+       target     both 0 | only 4th: 3200 rpm/350, 3600 rpm/350, 4000 rpm/350, 4400 rpm/350, 4800 rpm/350, 5200 rpm/350, 5600 rpm/350, 6000 rpm/350 | only 3rd: 3200 rpm/360, 3600 rpm/360, 4000 rpm/360, 4400 rpm/360, 4800 rpm/360, 5200 rpm/360, 5600 rpm/360, 6000 rpm/360
+       max duty   both 0 | only 4th: 3600 rpm/350, 4000 rpm/350, 4400 rpm/350, 4800 rpm/350, 5200 rpm/350, 5600 rpm/350, 6000 rpm/350 | only 3rd: 3600 rpm/360, 4000 rpm/360, 4400 rpm/360, 4800 rpm/360, 5200 rpm/360, 5600 rpm/360, 6000 rpm/360
+       start duty both 0 | only 4th: 3600 rpm/350, 4000 rpm/350, 4400 rpm/350, 4800 rpm/350, 5200 rpm/350, 5600 rpm/350, 6000 rpm/350 | only 3rd: 3600 rpm/360, 4000 rpm/360, 4400 rpm/360, 4800 rpm/360, 5200 rpm/360, 5600 rpm/360, 6000 rpm/360
+    to 6600 rpm
+       target     both 2 | only 4th: 3200 rpm/350, 3600 rpm/350, 4000 rpm/350, 4400 rpm/350, 4800 rpm/350, 5200 rpm/350, 5600 rpm/350, 6400 rpm/280 | only 3rd: 3200 rpm/360, 3600 rpm/360, 4000 rpm/360, 4400 rpm/360, 4800 rpm/360, 5200 rpm/360, 5600 rpm/360, 6000 rpm/360, 6400 rpm/360
+       max duty   both 2 | only 4th: 3600 rpm/350, 4000 rpm/350, 4400 rpm/350, 4800 rpm/350, 5200 rpm/350, 5600 rpm/350, 6400 rpm/300 | only 3rd: 3600 rpm/360, 4000 rpm/360, 4400 rpm/360, 4800 rpm/360, 5200 rpm/360, 5600 rpm/360, 6000 rpm/360, 6400 rpm/360
+       start duty both 2 | only 4th: 3600 rpm/350, 4000 rpm/350, 4400 rpm/350, 4800 rpm/350, 5200 rpm/350, 5600 rpm/350, 6400 rpm/300 | only 3rd: 3600 rpm/360, 4000 rpm/360, 4400 rpm/360, 4800 rpm/360, 5200 rpm/360, 5600 rpm/360, 6000 rpm/360, 6400 rpm/360
+    4th from 2500 rpm, what the log should show | rpm: target psi | boost with a weak, middle, strong turbo | duty % strong to weak | timing (3rd) | mixture asked | injectors open %, widest | torque request (3rd)
+       2800: 17.0 | 3.1 3.1 3.1 | 80 to 80 | 16.6 (16.8) | 12.2 | 23 | 350 (380)
+       3200: 18.3 | 9.7 9.7 9.7 | 78 to 78 | 14.2 (16.6) | 11.6 | 38 | 350 (383)
+       3600: 18.3 | 18.4 19.4 19.8 | 60 to 65 | 10.7 (14.7) | 10.6 | 62 | 350 (379)
+       4000: 18.3 | 17.7 18.2 18.8 | 55 to 65 | 11.2 (11.2) | 11.0 | 65 | 350 (376)
+       4400: 18.3 | 17.4 17.7 18.1 | 53 to 63 | 11.7 (11.4) | 11.0 | 71 | 350 (372)
+       4800: 18.3 | 17.5 18.1 18.3 | 53 to 63 | 11.6 (11.5) | 11.0 | 77 | 350 (369)
+       5200: 18.3 | 17.5 18.2 18.2 | 53 to 63 | 12.6 (12.6) | 11.0 | 84 | 350 (365)
+       5600: 18.3 | 17.5 18.2 18.2 | 53 to 63 | 13.8 (13.8) | 11.0 | 94 | 350 (360)
+       6000: 17.3 | 16.6 17.2 17.2 | 53 to 62 | 15.7 (15.4) | 11.0 | 97 | 350 (360)
+       6400: 15.3 | 9.4 11.2 11.9 | 43 to 45 | 19.7 (19.7) | 11.3 | 83 | 350 (350)
+    seconds over 15 psi, to 5200 rpm: 3rd 2.5, 4th 5.9 | speed at 5200 rpm: 3rd 65 mph, 4th 87 mph
+    F0 PASS every function ran
+    F1 PASS to 5200 rpm both use 16 changed cells and share none: 3rd the 360 column, 4th the 350 column
+    F2 PASS same boost target from 3200 rpm; torque request 350 in 4th all the way
+    ALL PASS 3
+
+Runs with the after-start term at 0: emu_limits_after_swap, emu_airflow_curve, emu_small_pulses_after_swap, emu_injector_swap_680 and
+emu_injector_swap_whole_program gave the same output. emu_small_edits_together, emu_pull_that_tests_19e and emu_hot_air_full_pedal did not and were corrected.
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHY 350: Limit A is 350 in 4th (item 436) and caps the request; in 3rd it lies higher and the request runs past the last column.
+2. MIXTURE starts richer than the map's 11.0 where load rises fast (10.5 to 10.6) and settles on 11.0.
+3. THE AFTER-START TERM is 0.30 at first with the coolant over 79 C and falls by 0.01 a second. It was 0.15 to 0.08 in the pulls.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 4th gear's rpm per second is worked out from the 3rd gear of the logs.
+- Dead time is not in the injector numbers.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: [8558], [5CA4], [5C98], [7E90], [7310], [7A14], [7A18], [7D94]..[7DA0].

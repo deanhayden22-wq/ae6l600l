@@ -34,6 +34,10 @@ before making a decision.
 - [channel-index.md](channel-index.md) — every logged channel: what makes it,
   its trace, how well it rebuilds, what is missing. **Start here when a logged
   value does not match its table.**
+- `scripts/check_tune.py NEW.bin` — looks a new tune file over for the traps in findings-for-the-tune.md (item 547)
+- [next-steps-with-the-car.md](next-steps-with-the-car.md) — what to build, log and drive next, in order, and what each result decides (item 595)
+- `scripts/score_log.py "logs/<day>"` — knock of new logs against before: minutes, incidents, verdict per zone (item 592)
+- [first-drives-after-injectors.md](first-drives-after-injectors.md) — one page for the first drives after new injectors: what to do in which order, and what each mistake looks like
 - [after-a-flash.md](after-a-flash.md) — what the ECU learns again after a flash, when, and what is off until then
 - [edit-side-effects.md](edit-side-effects.md) — which outputs move when one table is edited
 - [workflow.md](workflow.md) — the drive→log→ingest→diff→propose→flash
@@ -47,9 +51,7 @@ before making a decision.
 - [turbo-character.md](turbo-character.md) — 20G spool data, boost
   attainment, response-lag findings. The reason most low-RPM under-
   response complaints are not pedal-map fixable.
-- [boost-control.md](boost-control.md) — Task 51 / Task 52 architecture,
-  Target Boost / Initial WG / Max WG tables, PID terms, knock-driven
-  disable conditions.
+- [boost-control.md](boost-control.md) — how target, duty and limit are made, every table with its value, what switches the duty off
 - [avcs.md](avcs.md) — AVCS findings: stock-comparator caveat, AVCS-MAF
   coupling result, available analysis tools.
 - [knock.md](knock.md) — knock detection pipeline, FLKC sign convention,
@@ -61,9 +63,7 @@ before making a decision.
 
 **Reference**
 
-- [cruise-tables.md](cruise-tables.md) — verified addresses and
-  scalings for the five RPM × Load tables used in cruise residency
-  analysis.
+- [cruise-tables.md](cruise-tables.md) — when the Cruise maps are used (and why it makes no difference in 20.19e), the pairs, addresses of the cruise tables
 - [ssm-read-patch.md](ssm-read-patch.md) — the 178-byte SSM
   read-addresses patch that makes extended logging possible.
 - [ssm-writable-settings.md](ssm-writable-settings.md) — the 32 settings

@@ -1,0 +1,83 @@
+====================================================================================================================
+THE MIXTURE STEP AT CONCORD: FUEL PUMP AND BATTERY
+====================================================================================================================
+Date           : 2026-12-31 (Batch 56 row 397, corrections item 583)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_concord_pump.py (all PASS); fn_dump listings.
+Builds on      : items 324, 488, 571
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 397): which pump step was asked for in those rows, and how much can battery voltage explain?
+
+SHORT ANSWER: neither fuel pump step nor battery. The program asks for 100 % pump in all those rows, before and after, at any voltage tried.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+12 pieces of 5 s in steady open loop before the stop (2 to 40 min) and 12 after (45 to 75 min) of 12-9 log0005, at 14.0 and 12.5 V. Steady points at 3350 rpm by load, 40 s after the start,
+so that the 100 % of the first 30 s is over. Wideband against command by quarter of an hour in all long logs of 12-9.
+
+====================================================================================================================
+OBSERVED: THE PUMP AND THE VOLTAGE
+====================================================================================================================
+    pieces of 5 s: before 12, after 12
+    part, volts | rows at each pump duty % | flow l/h, injector time ms, without dead time, wideband / command, ECU load
+      before 14.0 | {100: 1500} |  22.255 6.609 5.802 0.999 1.027
+      before 12.5 | {100: 1500} |  22.255 6.800 5.802 0.999 1.027
+      after  14.0 | {100: 1500} |  21.727 6.695 5.889 1.034 1.039
+      after  12.5 | {100: 1500} |  21.727 6.886 5.889 1.034 1.039
+    steady 3350 rpm: load | 14.0 V: duty, l/h, dead time ms, fuel ms, command | 12.5 V
+      0.50 |  67  10.5 0.81 2.760 1.015 |  67  10.5 1.00 2.760 1.015
+      0.70 |  67  14.7 0.81 3.876 1.016 |  67  14.7 1.00 3.876 1.016
+      0.85 | 100  18.5 0.81 4.873 1.083 | 100  18.5 1.00 4.873 1.083
+      1.00 | 100  21.8 0.81 5.768 1.150 | 100  21.8 1.00 5.768 1.150
+      1.15 | 100  24.7 0.81 6.532 1.169 | 100  24.7 1.00 6.532 1.169
+      1.30 | 100  27.7 0.81 7.318 1.172 | 100  27.7 1.00 7.318 1.172
+      1.60 | 100  35.6 0.81 9.391 1.194 | 100  35.6 1.00 9.391 1.194
+    C0 PASS every function ran
+    C1 PASS the same pump step before and after: mostly 100 %
+    C2 PASS the step does not depend on voltage
+    C3 PASS 1.5 V less: fuel part of the pulse the same, 0.19 ms more dead time
+    ALL PASS 4
+
+====================================================================================================================
+OBSERVED: MIXTURE BY TIME
+====================================================================================================================
+    log, minute | open loop: rows, wideband / command, front sensor / command, load, command | closed loop: rows, trims % | injector time over the plain pulse ms (open loop) | intake F, atmosphere psi
+      0001   15 |  455  0.962  0.938  0.97  13.14 |  223  -3.0 | 1.112 |  40 14.52
+      0001   30 |  617  0.968  0.947  0.92  13.04 |  238  -1.9 | 1.147 |  40 14.60
+      0001   45 |  457  0.971  0.950  0.95  13.16 |  293  -2.9 | 1.142 |  41 14.65
+      0001   60 |  386  0.981  0.960  0.95  13.04 |  130  +0.9 | 1.082 |  42 14.68
+      0001   75 |   71  0.962  0.938  0.97  13.13 |   42  -2.5 | 1.138 |  44 14.80
+      0002    0 |   98  0.972  0.956  0.90  13.52 |  200  -3.8 | 1.166 |  48 14.80
+      0002   15 |  168  0.969  0.949  0.98  13.26 |   69  -3.8 | 1.147 |  50 14.79
+      0004   30 |  202  0.989  0.969  0.95  13.12 |   60  -3.5 | 1.171 |  70 14.29
+      0004   45 |   93  1.013  0.995  0.91  13.18 |  113  +1.5 | 1.150 |  70 14.22
+      0005    0 |  924  0.994  0.973  0.93  13.05 |  237  +0.2 | 1.144 |  72 14.21
+      0005   15 |  369  1.003  0.983  0.96  13.11 |  238  +0.8 | 1.082 |  59 14.14
+      0005   30 |  255  1.006  0.988  0.98  13.13 |   11  -1.8 | 1.104 |  54 14.11
+      0005   45 | 1250  1.027  1.006  0.96  13.10 |  455  -1.5 | 1.167 |  53 14.11
+      0005   60 |  973  1.027  1.009  0.96  12.99 |  575  -0.7 | 1.159 |  54 14.03
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. 67 % UP TO LOAD 0.7, 100 % FROM 0.85. So closed loop cruise and open loop cruise use different pump steps (the boxes of item 324 in the whole program).
+2. A LOWER VOLTAGE AT THE PUMP gives less flow at the same 100 %. The engine uses 22 l/h here, a small part of what a pump must give at full load (about 90 l/h at 100 % open injectors), so
+   a pump that holds pressure in a pull has room here (inferred).
+3. THE STEP IS SMALLER over all loads (2 to 3 %) than in the single cells named in the notes (4.5 to 7 %).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Battery voltage and pump duty were not logged. The program shows what it asks for, not what the pump does.
+- What can make an error in open loop only is row 398.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Pump control: item 324.

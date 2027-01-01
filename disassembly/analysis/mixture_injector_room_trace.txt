@@ -1,0 +1,79 @@
+====================================================================================================================
+WHAT THE OPEN LOOP MIXTURE COSTS IN INJECTOR ROOM
+====================================================================================================================
+Date           : 2026-12-31 (Batch 52 row 369, corrections item 556)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_mixture_injector_room.py (all PASS); fn_dump listings.
+Builds on      : items 111, 519, 521, 545
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 369): how much room do the injectors gain per 0.1 AFR, and which part of the command adds the extra fuel?
+
+SHORT ANSWER: 0.1 AFR is 0.7 to 0.9 points of injector time, or 0.29 psi of boost. The extra fuel in a pull is [73B4], the fuel for a rising load. It is gone about
+2 s after the rise, before the engine speeds where the injectors run out.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Copies of 20.19e with the cells of "Primary Open Loop Fueling (KCA Alternate Mode)" from load 2.9 up set to five mixtures, held at 18 psi and four engine speeds.
+A boost ramp with [73B4] as it is and held at 0. Logs: FFB against the map at the logged load and rpm, by time since load 2.4.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    map from load 2.9 up | at rpm: mixture asked, widest injector %, boost that gives today's injector time, psi against 11.0
+       10.8 | 5200: 10.81, 85.0 %, -0.56 | 5600: 10.81, 95.2 %, -0.56 | 6000: 10.81, 101.2 %, -0.56 | 6400: 10.81, 108.0 %, -0.56
+       11.0 | 5200: 11.00, 83.5 %, +0.00 | 5600: 11.00, 93.6 %, +0.00 | 6000: 11.00, 99.5 %, +0.00 | 6400: 11.00, 106.1 %, +0.00
+       11.2 | 5200: 11.20, 82.0 %, +0.58 | 5600: 11.20, 92.0 %, +0.58 | 6000: 11.20, 97.7 %, +0.58 | 6400: 11.20, 104.3 %, +0.58
+       11.4 | 5200: 11.40, 80.6 %, +1.18 | 5600: 11.40, 90.3 %, +1.18 | 6000: 11.40, 96.0 %, +1.18 | 6400: 11.40, 102.4 %, +1.18
+       11.6 | 5200: 11.61, 79.1 %, +1.80 | 5600: 11.61, 88.7 %, +1.80 | 6000: 11.61, 94.3 %, +1.80 | 6400: 11.61, 100.5 %, +1.80
+    load, timing, boost target the same: [(3.1, 13.8, 18.3)]
+    logs, load over 2.4: fuel over the map % (middle; 10 to 90 % of rows), by seconds since it passed 2.4
+       0.0 s | 623 rows | +3.7 (+0.1 to +7.5)
+       0.5 s | 418 rows | +3.4 (+0.8 to +6.6)
+       1.0 s | 201 rows | +1.3 (+0.1 to +3.5)
+       1.5 s | 82 rows | +0.5 (-1.4 to +2.5)
+       2.0 s and later | 81 rows | -0.5 (-2.6 to +0.5)
+    boost rising for 2 s, then held: s | load | mixture asked, and with [73B4] at 0 | [73B4] | map enrichment alone as AFR | [7B8C]
+       0.0 | 1.10 | 13.72 14.44 | 0.053 | 14.44 | 0.000
+       0.3 | 1.56 | 12.34 13.17 | 0.075 | 13.17 | 0.000
+       0.6 | 1.83 | 11.34 12.10 | 0.082 | 12.10 | 0.000
+       0.9 | 2.09 | 11.11 11.91 | 0.089 | 11.91 | 0.000
+       1.2 | 2.35 | 10.95 11.76 | 0.092 | 11.76 | 0.000
+       1.5 | 2.61 | 10.81 11.60 | 0.092 | 11.60 | 0.000
+       1.8 | 2.86 | 10.35 11.07 | 0.092 | 11.07 | 0.000
+       2.1 | 3.07 | 10.41 11.00 | 0.076 | 11.00 | 0.000
+       2.4 | 3.08 | 10.65 11.00 | 0.044 | 11.00 | 0.000
+       2.7 | 3.08 | 10.80 11.00 | 0.025 | 11.00 | 0.000
+       3.0 | 3.08 | 10.89 11.00 | 0.014 | 11.00 | 0.000
+       3.3 | 3.08 | 10.94 11.00 | 0.008 | 11.00 | 0.000
+       3.6 | 3.08 | 10.97 11.00 | 0.004 | 11.00 | 0.000
+       3.9 | 3.08 | 10.98 11.00 | 0.002 | 11.00 | 0.000
+    X0 PASS every function ran
+    X1 PASS 0.1 AFR leaner is {5200: 0.72, 5600: 0.81, 6000: 0.86, 6400: 0.91} % points of injector time
+    X2 PASS and {5200: 0.29, 5600: 0.29, 6000: 0.29, 6400: 0.29} psi of boost
+    X3 PASS the extra over the map is gone after 2 s
+    X4 PASS in the program the extra is [73B4]: 10.35 at the top of the rise, 11.00 without it
+    ALL PASS 5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. psi FROM %: injector time goes with fuel, and fuel with absolute pressure (item 519). 1 % is 0.32 psi at 18 psi boost.
+2. "ASKED" IN THE EARLIER ITEMS 545 AND 551 at 4000 rpm (10.5) is this rise; from 4800 rpm it is 11.0.
+3. AT 0.0 s [73B4] is already 0.053: the pedal step itself raises the load.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Dead time is not in the percentages; it adds 3 to 4 points at 5600 to 6400 rpm.
+- Logged values come one after another, a few 1/100 s apart; that makes the first row of the log table wide.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x0CFD30, [7310], [73B4], [798C], [7B8C], [7D94]..[7DA0].

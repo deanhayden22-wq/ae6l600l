@@ -10,6 +10,11 @@ Corrections this sweep produced: `docs/corrections.md` items 36–38.
 **Checked 2026-12-31 (item 518):** the whole worksheet in a copy of 20.19e gives today's fuel within 0.04 % from cranking to 6500 rpm. Group 4 (no
 definition) is needed for that. Dead time stays the one thing to get from the data sheet: 0.1 ms wrong is 14 % at idle.
 
+**Numbers checked again 2026-12-31 (item 579):** `scripts/trace/advice_pages_check.py`. Two lines below were wrong: the tip-in start value and "~37 tables ahead".
+
+**Size (item 562):** pressure stops at about 20 psi with the stock sensor code. 680 cc feeds that up to 5600 rpm, 850 cc to 6400 with room left, 1000 cc is only needed
+for E85. Smaller is easier at idle: 1.02, 0.82, 0.70 ms of fuel pulse.
+
 ## Decisions taken for this swap (2026-07-28)
 
 | | |
@@ -22,6 +27,8 @@ definition) is needed for that. Dead time stays the one thing to get from the da
 Generated worksheets (group 2 axes included):
 
 - `docs/injector-rescale-worksheet-1000cc.txt` — k = **0.550669**
+- `docs/injector-rescale-worksheet-680cc.txt` — k = **0.809808** (item 543; same numbers for 20.19c and 20.19e)
+- `docs/injector-rescale-worksheet-850cc.txt` — k = **0.647846** (item 562; for 20.19e)
 - `docs/injector-rescale-worksheet-1050cc.txt` — k = **0.524447**
 
 Neither loses more than 2% on any cell to storage-type rounding. Pick whichever
@@ -87,13 +94,13 @@ Two things decide what `new_cc` should be, and neither is on the ROM side:
 | `0xCD386` | Cranking Fuel IPW **F** (ECT) | 33.55 → 4.5 ms | " |
 | `0xCED50` | Throttle Tip-in Enrichment **A** | 0.424 → 1.568 ms | additive on-time |
 | `0xCEDBC` | Throttle Tip-in Enrichment **B** | 0.424 → 1.568 ms | " |
-| `0xCC4A4` | Minimum Tip-in Enrichment Activation | 0.250 ms | ms threshold on the adder |
+| `0xCC4A4` | Minimum Tip-in Enrichment Activation | 0.250 ms (ECUFlash showed 1.0 until the definition fix of 2027-01-01, item 509) | ms threshold on the adder |
 | `0xCC49C` | Overrun initial injector enrichment | 1.4 ms | additive on-time |
 | `0xCE5F8` | CL→OL Transition with Delay (BPW) | 5.3 → 0.0 ms vs RPM | ms threshold vs computed BPW |
 | `0xCC174` | CL→OL with Delay BPW Hysteresis | 0.756 ms | " |
 
 Cranking IPW A–F are all at stock values; nothing in the 20.x series has touched
-them. Tip-in A/B are **not** stock — they were raised from 0.352–1.352 ms.
+them. Tip-in A is never read (item 121); scale it with B to keep them equal. Tip-in A/B are **not** stock — they were raised from 0.352–1.352 ms.
 Rescale what is there now, not the stock numbers.
 
 ### The last two are currently inert — scale them anyway
@@ -302,8 +309,7 @@ injector swap. It is none of those things:
 
 Full derivation in `docs/corrections.md` item 36. The definition XMLs still
 carry the wrong names — ECUFlash owns those files, so fixing them means editing
-in its UI and pulling with `.\scripts\sync_defs.ps1 -Pull`, and the repo is
-already ~37 tables ahead of ECUFlash so that pull needs checking first.
+in its UI. Run `.\scripts\sync_defs.ps1` alone first: it shows whether the two copies differ (on 2026-08-19 they were equal).
 
 ### Correctly named, but dimensionless — no rescale
 
@@ -353,6 +359,10 @@ search and has nothing to do with fuel.
   car). The data
   `0x0CD078` describes the stock injector; whether it suits the new one, the ROM
   cannot say.
+  **Pulses to expect at 1000 cc/min** (item 536, from the logs): idle 0.70 to 0.85 ms,
+  coasting 0.4 to 0.75 ms. If the data sheet shows uneven flow there, set gate, axis and
+  factors to the new injector instead of scaling them: with gate and axis at 1.2 ms they
+  reached idle in a copy.
 - **Rear oxygen sensor test** @ `0x0C7360`, 8 × f32, no definition (corrections item
   416): a fuel flow axis in ms × rpm / 60. Scale by k. Left alone the test works with
   too little exhaust heat; engine running is not affected.
@@ -369,12 +379,35 @@ search and has nothing to do with fuel.
 
 ## 7. After the swap
 
+**Short version, in order, with what each mistake looks like: [first-drives-after-injectors.md](first-drives-after-injectors.md)** (item 570).
+
+**The tool for it (2026-12-31, corrections item 529):** after one normal warm drive of half an hour or more, run
+`python3 scripts/trace/injector_errors_from_logs.py "logs/<folder>" --cc <the cc/min you set>`. It compares the trims with the logs from before the
+swap and prints the flow number and the dead time error. Trust it with 12 or more airflow bands. Keep the airflow curve unchanged for that drive.
+
+**Low boost for the first drives (2026-12-31, corrections item 530):** do not lower "Target Boost" under 13.5 psi on its own. The correction switches off
+under 12 psi and boost goes to 18 to 22 psi. Either set both wastegate duty tables to 0 (boost is then what the spring holds), or lower the target, set
+"TD Activation Thresholds (Target Boost)" to 4 / 5 psi and lower "Initial Wastegate Duty", all three.
+
 The scaling is right when short-term fuel trim and AFL/AFC land back where they
 were before the swap, across the whole load range — not just at cruise. Check in
 this order, because each stage isolates a different constant:
 
+**Before any full pedal** (item 555): injectors 5 % smaller than their label run 5 % lean there, 10 % smaller 11 % lean, and no code will say so (P0171 needs
+24 %). Closed loop hides it. So drive a minute each at idle, 10 and 28 g/s first, read AFC + AFL, correct "Injector Flow Scaling" by it, flash again, and only then
+go to full pedal. A label flow given at 43.5 psi and the real rail pressure can differ by that much.
+
 1. **Cold crank and idle** — exercises `0xD106C` dead time and the cranking IPW
-   tables. Wrong dead time shows here first.
+   tables. Wrong dead time shows here first. Not in the cranking itself (0.3 ms is 2 % of a
+   cold crank pulse), but in the 10 to 45 s before closed loop (item 554):
+
+   | 1000 cc, lambda before closed loop | table 0.3 ms too short | 0.1 too short | right | 0.1 too long | 0.3 too long |
+   |---|---|---|---|---|---|
+   | start at 20 °C, 5 s | **1.23** | 0.97 | 0.88 | 0.80 | 0.68 |
+   | start at 0 °C, 5 s | 0.94 | 0.78 | 0.72 | 0.67 | 0.58 |
+   | hot restart, 10 s | 1.19 | 0.90 | 0.80 | 0.72 | 0.61 |
+
+   It catches and then stumbles or dies lean: table too short. Black smoke, wet plugs: too long. Within 0.1 ms it should start and idle.
 2. **Warm idle and light cruise** — dead time again, plus the low end of the
    per-injector comp axis.
 3. **Steady cruise, closed loop** — this is where `0xCBE0C` itself is judged.
@@ -383,4 +416,5 @@ this order, because each stage isolates a different constant:
 4. **Tip-in** — `0xCED50` / `0xCEDBC`. Given the open cusp-knock work
    (`docs/tune-state.md`), do not change tip-in shape in the same rev as the
    rescale, or the two variables will be inseparable.
-5. **Open loop under boost** — last, and only after 1–4 are clean.
+5. **Open loop under boost** — last, and only after 1–4 are clean, and 40 s or more after a start: until then
+   after-start fuel makes it about 1 AFR richer (item 564).
