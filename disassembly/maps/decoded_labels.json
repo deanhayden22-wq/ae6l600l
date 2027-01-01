@@ -43641,12 +43641,12 @@
   {
    "address": "0x014E8A",
    "kind": "function",
-   "name": "msg_warm_5DD7",
-   "comment": "[5DD7] := 1; always with a manual box. (item 339)",
-   "trace": "disassembly/analysis/dash_messages_trace.txt",
-   "item": 339,
-   "cluster": "dash_messages",
-   "decoded_name": "msg_warm_5DD7"
+   "name": "msg_cold_5DD7",
+   "comment": "[5DD7] := 1 when coolant is under 10 C, and always with a manual box. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "msg_cold_5DD7"
   },
   {
    "address": "0x01539C",
@@ -77731,12 +77731,12 @@
   {
    "address": "0xFFFF20B8",
    "kind": "ram",
-   "name": "front_o2_use_permit_out_20B8",
-   "comment": "u16: worked out in the writer. Written by 0x012928, 0x013274; read by 0x0129E6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_o2_use_permit_out_20B8"
+   "name": "kept_front_sensor_was_hot_20B8",
+   "comment": "u16: Kept mark (high byte 1) written once at key-off: the front sensor's heater circuit was hot. It picks the faster heater start, modes 3 and 4. Written by 0x012928, 0x013274. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "kept_front_sensor_was_hot_20B8"
   },
   {
    "address": "0xFFFF20BE",
@@ -78301,62 +78301,62 @@
   {
    "address": "0xFFFF5BE0",
    "kind": "ram",
-   "name": "ac_brake_press_counts_out_5BE0",
-   "comment": "u8: worked out in the writer. Written by 0x0124F0; read by 0x012472. Trace ac_and_fans_trace.txt: \"CONTRACT   [5BDF], [5BE0]: brake presses at a stop; its speed limit is 0, so off. [bytes]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_brake_press_counts_out_5BE0"
+   "name": "ac_brake_presses_b_5BE0",
+   "comment": "u8: Second count of brake presses at a stop. Always 0: it needs a speed under 0 km/h. Written by 0x0124F0. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "ac_brake_presses_b_5BE0"
   },
   {
    "address": "0xFFFF5BE6",
    "kind": "ram",
-   "name": "ac_rpm_block_out_5BE6",
-   "comment": "u8: worked out in the writer. Written by 0x01227A; read by 0x01200A. Trace ac_and_fans_trace.txt: \"CONTRACT   [5BE6]: rpm limit. [observed A4]\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_rpm_block_out_5BE6"
+   "name": "ac_blocked_by_rpm_5BE6",
+   "comment": "u8: 1 = the A/C compressor is held off by engine speed: from 5800 rpm, free again below 5500. Written by 0x01227A. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "ac_blocked_by_rpm_5BE6"
   },
   {
    "address": "0xFFFF5BE7",
    "kind": "ram",
-   "name": "ac_brake_press_timers_out_5BE7",
-   "comment": "u8: worked out in the writer. Written by 0x012472; read by 0x01200A, 0x0124F0, 0x0516B0 and 1 more. Trace idle_speed_trace.txt: \"exists only for flag = 0 with [65C0] == 0 and [5BE7] == 0.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_brake_press_timers_out_5BE7"
+   "name": "ac_recent_brake_count_a_5BE7",
+   "comment": "u8: 1 = no more than 34 passes since the brake-press count [5BDF] reached 2. The count stays 0 here, so it is 1 only for the first 34 passes after power-on. Written by 0x012472. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "ac_recent_brake_count_a_5BE7"
   },
   {
    "address": "0xFFFF5BE8",
    "kind": "ram",
-   "name": "ac_brake_press_timers_out_5BE8",
-   "comment": "u8: worked out in the writer. Written by 0x012472; read by 0x0124F0. Trace network_input_cells_trace.txt: \"CONTRACT   [5BE7], [5BE8]: how long ago the brake-press counts [5BDF], [5BE0] reached their limits.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_brake_press_timers_out_5BE8"
+   "name": "ac_recent_brake_count_b_5BE8",
+   "comment": "u8: The same for [5BE0] and 156 passes. Here 1 only for the first 156 passes after power-on. Written by 0x012472. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "ac_recent_brake_count_b_5BE8"
   },
   {
    "address": "0xFFFF5BEA",
    "kind": "ram",
-   "name": "ac_hot_coolant_cut_out_5BEA",
-   "comment": "u8: worked out in the writer. Written by 0x01278C; read by 0x0127DA, 0x012890. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   Passes since [5BE2] changed, while [5BEA] = 1.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_hot_coolant_cut_out_5BEA"
+   "name": "ac_hot_and_loaded_cut_5BEA",
+   "comment": "u8: 1 = coolant at 120 C or more while [7A28] says high load, and [5BE5] is 0. [5BE5] sets at 112 C, so with a working sensor this stays 0. Written by 0x01278C. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "ac_hot_and_loaded_cut_5BEA"
   },
   {
    "address": "0xFFFF5BEB",
    "kind": "ram",
-   "name": "ac_state_settled_out_5BEB",
-   "comment": "u8: worked out in the writer. Written by 0x012890; read by 0x01200A. Trace start_up_pieces_below_020000_trace.txt: \"CONTRACT   [5BEB] := state held for its time (both times are 0).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "ac_state_settled_out_5BEB"
+   "name": "ac_hot_cut_hold_5BEB",
+   "comment": "u8: [5BEA] and the compressor output on. The hold times are 0, so there is no delay. Written by 0x012890. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "ac_hot_cut_hold_5BEB"
   },
   {
    "address": "0xFFFF5BEC",
@@ -78651,12 +78651,12 @@
   {
    "address": "0xFFFF5C40",
    "kind": "ram",
-   "name": "front_o2_use_permit_out_5C40",
-   "comment": "u16: worked out in the writer. Written by 0x012928; read by 0x0129E6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_o2_use_permit_out_5C40"
+   "name": "front_sensor_heater_ready_passes_5C40",
+   "comment": "u16: Passes since the front sensor heater may run: engine running, no heater fault, battery 9 to 16 V, coolant over -40 C. Written by 0x012928. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "front_sensor_heater_ready_passes_5C40"
   },
   {
    "address": "0xFFFF5C45",
@@ -78771,12 +78771,12 @@
   {
    "address": "0xFFFF5C6B",
    "kind": "ram",
-   "name": "front_o2_heater_mode_out_5C6B",
-   "comment": "u8: worked out in the writer. Written by 0x0129E6; read by 0x012B16. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "front_o2_heater_mode_out_5C6B"
+   "name": "front_sensor_heater_mode_5C6B",
+   "comment": "u8: Heater mode. 0 = waiting for enough air through the engine, 1 and 2 = the 31 passes after that and later, 3 and 4 = start and run with a sensor that was hot, 5 and 6 = the same with a cold one, 7 and 8 = scan-tool test. Written by 0x0129E6. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "front_sensor_heater_mode_5C6B"
   },
   {
    "address": "0xFFFF5C6F",
@@ -78811,62 +78811,62 @@
   {
    "address": "0xFFFF5C74",
    "kind": "ram",
-   "name": "put_5C74_out_5C74",
-   "comment": "u8: worked out in the writer. Written by 0x0133D2; read by 0x0137C6. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "put_5C74_out_5C74"
+   "name": "tumble_motor_faults_may_count_5C74",
+   "comment": "u8: Not 0 = the fault counts [5C7C] and [5C80] may run. Written by 0x0133D2. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_faults_may_count_5C74"
   },
   {
    "address": "0xFFFF5C76",
    "kind": "ram",
-   "name": "tumble_motor_line_sample_out_5C76",
-   "comment": "u8: worked out in the writer. Written by 0x013330, 0x013534; read by 0x08DC80. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_motor_line_sample_out_5C76"
+   "name": "tumble_motor_no_time_to_check_5C76",
+   "comment": "u8: 1 = the motor is on for 20 or more of 24 counts, so the fault input is not checked. [5C75] is the same. Written by 0x013330, 0x013534. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_no_time_to_check_5C76"
   },
   {
    "address": "0xFFFF5C77",
    "kind": "ram",
-   "name": "tumble_motor_driver_start_work_5C77",
-   "comment": "u8: worked out in the writer. Written by 0x013330; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_motor_driver_start_work_5C77"
+   "name": "tumble_motor_1_input_a_5C77",
+   "comment": "u8: Input of valve motor 1, sampled while on: 0 not known, 1 high twice, 2 low twice = counts toward P2009. Written by 0x013330. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_1_input_a_5C77"
   },
   {
    "address": "0xFFFF5C78",
    "kind": "ram",
-   "name": "tumble_motor_driver_start_out_5C78",
-   "comment": "u8: worked out in the writer. Written by 0x013330; read by 0x08DC80. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_motor_driver_start_out_5C78"
+   "name": "tumble_motor_2_input_a_5C78",
+   "comment": "u8: The same for valve motor 2, toward P2012. Written by 0x013330. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_2_input_a_5C78"
   },
   {
    "address": "0xFFFF5C79",
    "kind": "ram",
-   "name": "tumble_motor_driver_start_work_5C79",
-   "comment": "u8: worked out in the writer. Written by 0x013330; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_motor_driver_start_work_5C79"
+   "name": "tumble_motor_1_input_b_5C79",
+   "comment": "u8: Second input of valve motor 1: 0 not known, 1 high twice, 2 low twice = counts toward P2008. Written by 0x013330. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_1_input_b_5C79"
   },
   {
    "address": "0xFFFF5C7A",
    "kind": "ram",
-   "name": "tumble_motor_driver_start_out_5C7A",
-   "comment": "u8: worked out in the writer. Written by 0x013330; read by 0x08DC80. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_motor_driver_start_out_5C7A"
+   "name": "tumble_motor_2_input_b_5C7A",
+   "comment": "u8: The same for valve motor 2, toward P2011. Written by 0x013330. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_2_input_b_5C7A"
   },
   {
    "address": "0xFFFF5C84",
@@ -78891,32 +78891,32 @@
   {
    "address": "0xFFFF5C87",
    "kind": "ram",
-   "name": "tgv_motor_output_out_5C87",
-   "comment": "u8: worked out in the writer. Written by 0x013330, 0x0133D8; read by 0x013534. Trace tumble_valve_control_trace.txt: \"CONTRACT   output: [5C8A] := size in counts of 24, [5C87] := 0 off, 1 open, 2 close.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tgv_motor_output_out_5C87"
+   "name": "tumble_motor_direction_5C87",
+   "comment": "u8: 0 = off, 1 = open, 2 = close. Written by 0x013330, 0x0133D8. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_direction_5C87"
   },
   {
    "address": "0xFFFF5C88",
    "kind": "ram",
-   "name": "tumble_motor_line_sample_out_5C88",
-   "comment": "u16: the store was not reached in the runs. Written by 0x013534; read by 0x0133CE, 0x013422. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_motor_line_sample_out_5C88"
+   "name": "tumble_motor_on_time_in_use_5C88",
+   "comment": "u16: The on-time taken over at the start of this 24-count period. Written by 0x013534. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_on_time_in_use_5C88"
   },
   {
    "address": "0xFFFF5C8A",
    "kind": "ram",
-   "name": "tgv_motor_output_out_5C8A",
-   "comment": "u16: worked out in the writer. Written by 0x0133D8; read by 0x013534. Trace tumble_valve_control_trace.txt: \"CONTRACT   output: [5C8A] := size in counts of 24, [5C87] := 0 off, 1 open, 2 close.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tgv_motor_output_out_5C8A"
+   "name": "tumble_motor_on_time_wanted_5C8A",
+   "comment": "u16: Motor on-time wanted, 0 to 24 counts of 24. Written by 0x0133D8. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_on_time_wanted_5C8A"
   },
   {
    "address": "0xFFFF5C8C",
@@ -78931,22 +78931,22 @@
   {
    "address": "0xFFFF5C8E",
    "kind": "ram",
-   "name": "at_013422_out_5C8E",
-   "comment": "u8: the store was not reached in the runs. Written by 0x0133CE, 0x013422; read by 0x013534. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_013422_out_5C8E"
+   "name": "tumble_motor_1_low_at_sample_5C8E",
+   "comment": "u8: 1 = port 0xFFFFF746 bit 6 was low at the sample point, just before the end of the 24 counts. Written by 0x0133CE, 0x013422. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_1_low_at_sample_5C8E"
   },
   {
    "address": "0xFFFF5C8F",
    "kind": "ram",
-   "name": "at_013422_out_5C8F",
-   "comment": "u8: the store was not reached in the runs. Written by 0x0133CE, 0x013422; read by 0x013534. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "at_013422_out_5C8F"
+   "name": "tumble_motor_2_low_at_sample_5C8F",
+   "comment": "u8: The same for bit 5. Written by 0x0133CE, 0x013422. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_2_low_at_sample_5C8F"
   },
   {
    "address": "0xFFFF5C94",
@@ -78971,22 +78971,22 @@
   {
    "address": "0xFFFF5C96",
    "kind": "ram",
-   "name": "tumble_motor_line_sample_out_5C96",
-   "comment": "u8: the store was not reached in the runs. Written by 0x013534; read by 0x013772. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "tumble_motor_line_sample_out_5C96"
+   "name": "tumble_motor_periods_5C96",
+   "comment": "u8: 24-count periods since the start, stops at 255; no fault verdict in the first two. Written by 0x013534. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tumble_motor_periods_5C96"
   },
   {
    "address": "0xFFFF5CA8",
    "kind": "ram",
-   "name": "target_boost_final_out_5CA8",
-   "comment": "32 bit: worked out in the writer. Written by 0x0139F0; read by 0x013B88, 0x014DEE, 0x0243B6 and 1 more. Trace undefined_numbers_sensors_trace.txt: \"CONTRACT   Target boost [5CA8] = table times coolant, air and pressure factors; 1260 when byte [5D03] is 90.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "target_boost_final_out_5CA8"
+   "name": "target_boost_mmhg_absolute",
+   "comment": "f32: Final target boost in mmHg absolute: map x coolant, air, gear and outside pressure factors. [5CA4] is this minus the outside pressure. Written by 0x0139F0. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "target_boost_mmhg_absolute"
   },
   {
    "address": "0xFFFF5CC0",
@@ -79111,12 +79111,12 @@
   {
    "address": "0xFFFF5D01",
    "kind": "ram",
-   "name": "fine_corr_scan_step2_out_5D01",
-   "comment": "u8: worked out in the writer. Written by 0x013960, 0x01398E; read by 0x013936. Trace boost_control_trace.txt: \"else  byte [5D01] = sat_add_u8([5D01], 1)\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "fine_corr_scan_step2_out_5D01"
+   "name": "flkc_scan_cell_5D01",
+   "comment": "u8: FLKC cell looked at on this pass, 0 to 34. Two cells under -2 degrees set [5D05]. Written by 0x013960, 0x01398E. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "flkc_scan_cell_5D01"
   },
   {
    "address": "0xFFFF5D02",
@@ -79621,12 +79621,12 @@
   {
    "address": "0xFFFF5D58",
    "kind": "ram",
-   "name": "engine_own_torque_lookup_out_5D58",
-   "comment": "32 bit: worked out in the writer. Written by 0x014EF0; read by 0x014540. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "engine_own_torque_lookup_out_5D58"
+   "name": "own_torque_by_iam_a_5D58",
+   "comment": "f32: Engine torque mixed by IAM from [5D50] and [5D54]. All four tables are equal, so it is the same number. Written by 0x014EF0. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "own_torque_by_iam_a_5D58"
   },
   {
    "address": "0xFFFF5D60",
@@ -79721,12 +79721,12 @@
   {
    "address": "0xFFFF5D79",
    "kind": "ram",
-   "name": "msg_cold_start_5D79_out_5D79",
-   "comment": "u8: worked out in the writer. Written by 0x014F8E; read by 0x014540. Trace dash_messages_trace.txt: \"CONTRACT   [5D78], [5D79]: cold-start flag for automatics; 0 with a manual box.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_cold_start_5D79_out_5D79"
+   "name": "cold_start_automatic_5D79",
+   "comment": "u8: Cold-start flag for the gearbox message. Always 0 on a manual car. Written by 0x014F8E. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "cold_start_automatic_5D79"
   },
   {
    "address": "0xFFFF5D7B",
@@ -79911,12 +79911,12 @@
   {
    "address": "0xFFFF5DA8",
    "kind": "ram",
-   "name": "own_torque_total_out_5DA8",
-   "comment": "32 bit: worked out in the writer. Written by 0x014DA8; read by 0x014540. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "own_torque_total_out_5DA8"
+   "name": "own_torque_after_cuts_5DA8",
+   "comment": "f32: Engine torque [5D50] + [5D90], times the firings kept of 8 under a torque message; 0 during any other fuel cut. Written by 0x014DA8. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "own_torque_after_cuts_5DA8"
   },
   {
    "address": "0xFFFF5DAC",
@@ -79991,32 +79991,32 @@
   {
    "address": "0xFFFF5DBC",
    "kind": "ram",
-   "name": "msg_heater_request_5DBC_out_5DBC",
-   "comment": "u16: the store was not reached in the runs. Written by 0x014D20; read by 0x01469A, 0x05DD52, 0x06D222. Trace dash_messages_trace.txt: \"CONTRACT   [5DBC] := 1 once when [B018], [B01A], [B01C] ask for it.  Meaning not known.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_heater_request_5DBC_out_5DBC"
+   "name": "tell_units_codes_stopped_5DBC",
+   "comment": "u16: High byte 1 = a scan tool has opened session 2 or 3 and stopped the storing of codes. Sent in the message flags, so the other units know. Written by 0x014D20. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "tell_units_codes_stopped_5DBC"
   },
   {
    "address": "0xFFFF5DBE",
    "kind": "ram",
-   "name": "msg_mode_5DBE_out_5DBE",
-   "comment": "u16: worked out in the writer. Written by 0x0142CC, 0x01609C; read by 0x014A18. Trace dash_messages_trace.txt: \"CONTRACT   [5DBE] := 0..4 from [AD4B].\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_mode_5DBE_out_5DBE"
+   "name": "dash_lamp_code_5DBE",
+   "comment": "u16: Check-engine lamp code for the dash message (high byte): 0 on, 1 off, 2 flicker, 3 slow blink, 4 misfire blink. Written by 0x0142CC, 0x01609C. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "dash_lamp_code_5DBE"
   },
   {
    "address": "0xFFFF5DC2",
    "kind": "ram",
-   "name": "shift_hint_steady_time_out_5DC2",
-   "comment": "u16: worked out in the writer. Written by 0x0142CC, 0x015736; read by 0x015924. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "shift_hint_steady_time_out_5DC2"
+   "name": "shift_hint_steady_passes_5DC2",
+   "comment": "u16: Passes in one gear with the pedal down, no brake and not in neutral. Written by 0x0142CC, 0x015736. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "shift_hint_steady_passes_5DC2"
   },
   {
    "address": "0xFFFF5DC4",
@@ -80091,22 +80091,22 @@
   {
    "address": "0xFFFF5DD7",
    "kind": "ram",
-   "name": "msg_warm_5DD7_out_5DD7",
-   "comment": "u8: worked out in the writer. Written by 0x014E8A; read by 0x014540, 0x014EB6, 0x05DBF6. Trace dash_messages_trace.txt: \"CONTRACT   [5DD7] := 1; always with a manual box.\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_warm_5DD7_out_5DD7"
+   "name": "cold_or_manual_5DD7",
+   "comment": "u8: 1 = coolant under 10 C. Always 1 on a manual car. The logger's 0x069 bit 5 shows it inverted. Written by 0x014E8A. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "cold_or_manual_5DD7"
   },
   {
    "address": "0xFFFF5DD8",
    "kind": "ram",
-   "name": "gearbox_torque_permit_5DD8_out_5DD8",
-   "comment": "u8: worked out in the writer. Written by 0x014EB6; read by 0x03C82E, 0x041E00. Trace timing_sum_trace.txt: \"CONTRACT   apply = (byte [5DD8] == 1) and NOT (1.0 > [5E64]) and NOT (word [8048] >= word 0x0D29CC).\" (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_torque_permit_5DD8_out_5DD8"
+   "name": "gearbox_requests_allowed_5DD8",
+   "comment": "u8: 1 = gearbox torque requests are allowed. Always 0 on a manual car. Written by 0x014EB6. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "gearbox_requests_allowed_5DD8"
   },
   {
    "address": "0xFFFF5DD9",
@@ -80221,12 +80221,12 @@
   {
    "address": "0xFFFF5DF2",
    "kind": "ram",
-   "name": "gearbox_request_ignored_flag_out_5DF2",
-   "comment": "u8: worked out in the writer. Written by 0x0142CC, 0x0BB400; read by 0x08641C. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "gearbox_request_ignored_flag_out_5DF2"
+   "name": "gearbox_request_ignored_check_5DF2",
+   "comment": "u8: Complement of [5D86], for the double-store self-test. Written by 0x0142CC, 0x0BB400. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "gearbox_request_ignored_check_5DF2"
   },
   {
    "address": "0xFFFF5DF4",
@@ -80541,12 +80541,12 @@
   {
    "address": "0xFFFF5E3F",
    "kind": "ram",
-   "name": "msg_mode_5DBE_out_5E3F",
-   "comment": "u8: worked out in the writer. Written by 0x0142CC, 0x01609C; read by 0x014A18. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "msg_mode_5DBE_out_5E3F"
+   "name": "dash_lamp_code_copy_5E3F",
+   "comment": "u8: Spare copy of [5DBE], used when its check byte is wrong. Written by 0x0142CC, 0x01609C. (item 801)",
+   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
+   "item": 801,
+   "cluster": "boost_ac_cells",
+   "decoded_name": "dash_lamp_code_copy_5E3F"
   },
   {
    "address": "0xFFFF5E43",

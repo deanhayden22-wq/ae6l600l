@@ -15284,3 +15284,19 @@ Trace: `disassembly/analysis/fuel_knock_cells_trace.txt`. Emulation: `scripts/tr
 * `[7234]` and `[7235]` keep their old names: the access-lock code uses them.
 
 60 meanings were checked by running the routine, the rest read from the instructions; the trace says which. No new lever. Nothing here needs a log.
+
+---
+
+## 801. 33 boost, A/C, tumble valve and torque message cells have a meaning now; `[5DD7]` was named "warm" and means cold — **ANSWERS plan row 601; REPLACES names of item 444; CORRECTS item 339; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/boost_ac_cells_trace.txt`. Emulation: `scripts/trace/emu_boost_ac_cells.py` (33 checks, all PASS).
+
+* **Corrected:** `[5DD7]` is 1 when coolant is **under** 10 C, and always on a manual car. Item 339 called it "warm". Its function `0x014E8A` is renamed.
+* **A/C:** the compressor is off from 5800 rpm until the speed is below 5500 (`[5BE6]`). The brake-press counts stay 0, because their speed limit is 0 km/h.
+* **Front sensor heater mode** is `[5C6B]`, 0 to 8: 0 = waiting for enough air, 5 and 6 = cold sensor, 3 and 4 = sensor that was still hot at key-off.
+* **Target boost** `[5CA8]` is in mmHg absolute after all factors; `[5CA4]` is the same minus the outside pressure.
+* **Engine torque** `[5DA8]` is what the car's other units are told. It goes to 0 during a fuel cut.
+* **`[5DBC]`** had no known meaning: it is set while a scan tool is in session 2 or 3 and has stopped the storing of codes.
+* **Fixed on a manual car:** `[5BE0]`, `[5DD7]` = 1, `[5DD8]` = 0, `[5D79]` = 0.
+
+No new lever. Nothing here needs a log.
