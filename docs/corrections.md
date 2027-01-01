@@ -15211,3 +15211,14 @@ Trace: `disassembly/analysis/knock_in_added_zone_trace.txt`. Check: `scripts/tra
 * **A knock every 3 s** never adds up. **One every second** goes to −4, then the table is wiped and the timing comes back (item 605).
 * **In the log of the part pedal drive** look for FLKC falling by 1.0 at once. A fall by 0.25 or 0.75 is another cell being read (item 577).
 * **If you lift right after the knock,** the cell keeps what it learned until that spot is driven again.
+
+---
+
+## 633. The old coolant in the first rows of a log comes from the logger: it shows the last drive's values until each column has its first new answer — **ANSWERS plan row 439; CLOSES the open point of item 569; 2027-01-01; SINGLE READER; ONE ROUTINE RUN, LOGS**
+
+Trace: `disassembly/analysis/old_first_rows_whose_trace.txt`. Check: `scripts/trace/old_first_rows_whose.py` (1 check, PASS; needs the raw logs).
+
+* **The ECU cannot know the old value.** `[4144]` is zeroed at every reset (item 117), and the getter `0x05D204` then answers 40, which is 32 °F.
+* **The old values leave one column at a time.** In `8-2 20.19c/log0008` the fuel command is new after one row, intake air after six, coolant after seven. Engine speed is fresh from the first row: it is cranking.
+* **So it is not only coolant.** Intake air and the fuel command can be old too. Leave out the first half second of every log; item 569 already says 2 s for a start.
+* **Inferred by exclusion:** the logger's own program was not looked at.
