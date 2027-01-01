@@ -31,5 +31,5 @@ if __name__=='__main__':
     say('R2',e(N,P[0],.05)-e('20.19e',P[0],.05)<.02,'sensor 5 %% lean: %.3f with, %.3f without: slow'%(e(N,P[0],.05),e('20.19e',P[0],.05)))
     say('R3',all(abs(e(N,p,0)-e('20.19e',p,0))<.012 for p in P),'sensor right: the trim moves cruise by '+str([round(e(N,p,0)-e('20.19e',p,0),3) for p in P]))
     say('R4',all(R[(N,*k[1:])][2][1:3]==R[('20.19e',*k[1:])][2][1:3] for k in K),'command and timing at full pedal are the same')
-    w={k:s for k,_,_,_,s,_ in Z if s}; say('R5',w=={(N,*P[0],-.05):['P2096']},'the only new code is P2096 (too lean by the rear sensor), with the trim on and the front sensor 5 %% rich: %s'%w)
+    w={k:s for k,_,_,_,s,_ in Z if s}; say('R5',w=={(N,*P[0],-.05):['P2096']},'the only test that fails is P2096 (too lean by the rear sensor; switched off in the tune, so no code: item 513), with the trim on and the front sensor 5 %% rich: %s'%w)
     print('ALL PASS' if all(ok) else 'FAIL',len(ok))

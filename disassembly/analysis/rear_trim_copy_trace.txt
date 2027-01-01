@@ -43,7 +43,7 @@ READING IT
   2  A front sensor that reads lean is corrected slowly: 0.947 against 0.940 after 5 minutes.
   3  With a good sensor it moves cruise by half a percent, toward lambda 0.995.
   4  Full pedal: command, timing and true mixture are the same.
-  5  It also brings an alarm back: with the 5 % rich sensor P2096 is stored within the 5 minutes.  Without the trim the same wrong sensor stores nothing (item 498).
+  5  CORRECTED by item 513: with the 5 % rich sensor the P2096 TEST fails within the 5 minutes, but the code is switched off in the tune and is not stored.  Without the trim the same wrong sensor stores nothing (item 498).
 
 LIMITS
   Rear sensor volts come from a plain curve of the true mixture, with a healthy converter in front.  With another exhaust or no converter the real sensor reads differently and the trim would

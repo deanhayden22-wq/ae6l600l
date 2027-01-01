@@ -2,6 +2,7 @@
 
     E = Fast(rom, force=, raw=, codes=, kept=, fine=False)      as whole_ecu.Ecu; fine=True also runs the 30-degree list (injector times, spark dwell)
     E.run(ms, each, rpm), E.set({cell: value}), E.count({cell: count}), E.f(cell), E.b(cell), E.u16(cell), E.said, E.bad
+    E.said = failed tests: every code 0x09ED90 was CALLED with, also those switched off in the table 0x09A770, which are never stored (item 513)
 
 emu_fast_emu.py compares it with scripts/sh2e_emu.py on every function of every task list."""
 import ctypes, os, subprocess, sys

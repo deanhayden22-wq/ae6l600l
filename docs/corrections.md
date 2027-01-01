@@ -13082,12 +13082,12 @@ Trace: `disassembly/analysis/logged_stutter_trace.txt`. Check: `scripts/trace/em
 
 ---
 
-## 502. The stock rear oxygen trim works with the tuned tables in a copy; it repairs a rich-reading front sensor and brings P2096 back — **ANSWERS plan row 315; 2026-12-30; SINGLE READER; EMULATION**
+## 502. The stock rear oxygen trim works with the tuned tables in a copy; it repairs a rich-reading front sensor — **ANSWERS plan row 315; P2096 part CORRECTED by item 513; 2026-12-30; SINGLE READER; EMULATION**
 
 Trace: `disassembly/analysis/rear_trim_copy_trace.txt`. Check: `scripts/trace/emu_rear_trim_copy.py` (6 checks, all PASS).
 
 * **Copy in memory:** 20.19e with `0x0357C8`/`CC` and `0x035FFC`/`0x036000` as in stock.
-* **Front sensor 5 % rich:** true lambda after 5 minutes 0.998 with the trim, 1.040 without. P2096 is stored with the trim on; without it nothing is stored.
+* **Front sensor 5 % rich:** true lambda after 5 minutes 0.998 with the trim, 1.040 without. With the trim on the P2096 test fails after 290 s, but no code comes: it is switched off in the tune (item 513; this line said "stored").
 * **Front sensor 5 % lean:** 0.947 with, 0.940 without. Slow in this direction, as in stock.
 * **Good sensor:** cruise moves by half a percent. Full pedal: nothing changes.
 * **Not a recommendation:** the model has a healthy converter. Which exhaust the car has, and why the numbers were zeroed (open-holes #9), is not known here.
@@ -13219,3 +13219,20 @@ Trace: `disassembly/analysis/cold_start_alcohol_trace.txt`. Check: `scripts/trac
 * **Learned fuel works from the first second of a cold start**, but a cold fast idle draws 9 to 13 g/s, so it is the **second** cell (`0xFFFF3174`, 6 to 23 g/s) that counts, not the warm-idle cell.
 * **After a fill-up with other fuel:** some warm light cruising, then the next cold start is right.
 * **Not in the model:** alcohol evaporates worse in the cold, so the real engine may notice more; cranking.
+
+---
+
+## 513. P2096 and P2097 cannot come in the tune, for two reasons: both are switched off, and the value they watch stays 0 without the rear trim — **ANSWERS plan row 326; CORRECTS item 502 ("P2096 is stored"); 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/p2096_in_the_tune_trace.txt`. Check: `scripts/trace/emu_p2096_in_the_tune.py` (5 checks, all PASS).
+
+| 20.19e with | `0xFFFF318C` after 5 min, front sensor 5 % rich | P2096 |
+|---|---|---|
+| trim off, codes off (as flashed) | 0 | nothing |
+| trim off, codes on | 0 | nothing |
+| trim on, codes off (the copy of item 502) | -0.0265, past the limit of -0.024 after 290 s | the test fails, no mark is left |
+| trim on, codes on | the same | marked as failed; stored in the second such drive |
+
+* **Switches:** `0x09A7B6` and `0x09A7BD`, 1 in stock, 0 in 20.19c/e. `0x09ED90` returns at once when the byte is not 1.
+* **Error in item 502:** the emulator's list `said` notes every call of `0x09ED90`, switched off or not. It is a list of failed tests, not of codes. No other item from 450 on names a switched-off code.
+* **For the car:** nothing in the ECU warns of a front sensor that drifts up to 15 %. Comparing wideband and command (item 498) is the only check.
