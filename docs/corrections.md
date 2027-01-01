@@ -13456,3 +13456,25 @@ Trace: `disassembly/analysis/timing_where_it_knocks_trace.txt`. Check: `scripts/
 * **Light-load events** are single and spread over every cell, at 17 to 20° of timing. Too much timing in the map is not a likely cause (inferred).
 * **Look first at load 2.0 and more, 3000 to 4400 rpm.** But that is under two minutes of logs: the rate can be wrong by half.
 * **Not a proposal.** Stock timing belongs to the stock turbo, cams and fuel.
+
+---
+
+## 527. Light boost runs rich because the airflow curve is bumpy: 2.83 V reads 8 % too much air, 3.15 and 3.26 V 5 %, 3.52 V 6 %, the points between are right — **ANSWERS plan row 340; ADDS to item 521; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/airflow_curve_trace.txt`. Check: `scripts/trace/emu_airflow_curve.py` (4 checks, all PASS); logs: `scripts/trace/airflow_curve_in_logs.py`, `scripts/trace/airflow_curve_fit.py`.
+
+| "MAF Sensor Scaling" point | 20.19e g/s | Reads too much by | Would fit the logs |
+|---|---|---|---|
+| 2.733 V | 57.4 | −1.9 % | 58.5 |
+| **2.827 V** | 73.9 | **+7.7 %** | 68.6 |
+| 2.912 to 3.065 V | 76.6 to 89.3 | within 1.5 % | as it is |
+| **3.151 V** | 109.6 | **+5 %** | 104.1 |
+| **3.260 V** | 125.7 | **+4 to +5 %** | 120.2 |
+| 3.408 V | 138.5 | +1 to +3 % | 136.4 |
+| **3.520 V** | 163.5 | **+6 %** | 154.4 |
+
+* **The same points on every day** from August to December, and they are the points that stand above their neighbours in the curve (correlation 0.73). So it is the curve, not injectors or wideband (inferred).
+* **Learning cannot fix it:** above 2.5 V the car is in open loop.
+* **A change there** moves fuel by about the same share and timing by up to 0.8°. The boost target does not move.
+* **Use it as a guide for a smooth refit,** not as a list of single points to patch. Above 3.6 V the numbers depend on the assumed wideband delay.
+* **Not a proposal.**

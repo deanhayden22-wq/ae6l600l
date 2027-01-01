@@ -6,6 +6,8 @@ The paragraph that follows is the 2026-06-05 header, kept for the trail: — 20.
 **Prior P0s (from 20.16, still open):** ghost-zone −11.8° knock (2200-3300 × 1.0-1.4) + injector IDC >100% at top end — see "20.16 watch". (6-3 in-zone IDC was fine at 54-62%, but that was part-throttle, ≤14.3 psi.)
 **MAF rescale:** CLOSED — Dean's 378k-sample offline check showed the current curve is converged in the cruise band. No changes needed.
 
+> **Added 2026-12-31 (item 527):** that holds for the cruise band only. From 2.8 to 3.5 V (open loop, light boost) the curve has bumps: 2.83 V reads 8 % too much air, 3.15 and 3.26 V 5 %, 3.52 V 6 %. Smooth them when the curve is next refitted.
+
 Each entry: symptom → where it shows in data → what's been tried →
 what's next.
 
