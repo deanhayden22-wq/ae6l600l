@@ -238,7 +238,7 @@ its status. Two worth carrying in your head:
   min((trunc(4·PW) + "Injector Latency_") >> 4, 0xFFFF), PW = clamp(per-cylinder FFB ·
   (AFC + AFL + `[7AE4]`, always 0, item 232) · load · "Injector Flow Scaling" · "Per Injector Pulse Width
   Compensation" · low-pulse factor, 300, 262136), then an after-start floor. The real
-  low-pulse multiplier is the undefined record `0x0AC760` (up to +26.6 % below 4000 rpm and 0.6 ms, item 414) — "Low Pulse Width Fuel Injector
+  low-pulse multiplier is "Small Pulse Fuel Multiplier", record `0x0AC760` (up to +26.6 % below 4000 rpm and 0.6 ms, item 414) — "Low Pulse Width Fuel Injector
   Compensation" is not it (item 36). `[7D80]`'s four cut channels are the injectors.
 - **AFL learns from W0, the 1/64 lag of logged AFC** (item 116): four cells at `0xFFFF316C`..
   selected by "A/F Learning #1 Airflow Ranges" (6/23/40 g/s in 20.19c), ±0.001 per 16- or
@@ -317,7 +317,7 @@ its status. Two worth carrying in your head:
 - **Idle cylinder balance** (item 225): under 850 rpm warm, each cylinder learns its own timing trim (up to 3.5 degrees, `[320C + 8j]`) and,
   under 900, fuel trim (up to 3 %, `[31BC + 8j]`). Logging those eight cells at idle is a free cylinder health check.
 - **Tip-in timing pull** (item 224): for 0.7 s after the pedal leaves closed, each quick rpm rise takes 12 to 30 degrees out (`[805C]`, by gear).
-  Stock, no definition. In logs: a one-to-three-row timing drop with FBKC 0. It is not knock.
+  "Tip-in Timing Pull Multiplier" scales it (0.5 in 20.19g). In logs: a one-to-three-row timing drop with FBKC 0. It is not knock.
 - **A parked rev limit by time** (item 223): stopped, pedal down, warm, all injectors are cut after 30 s at 5600 rpm, 70 s at 4000 or 300 s
   at 2600 (`[7CD5]`). It sees the real rpm, so it also ends a two-step hold of over 70 s.
 - **"Cruise" maps = tumble valves (TGV) closed, "Non-Cruise" = open** (item 222): the cruise flag `[90BE]` also drives the valve motor, and
@@ -374,21 +374,26 @@ its status. Two worth carrying in your head:
   (item 38). The decision is the `0x60ECC`–`0x6114E` chain calibrated at
   `0xD9AC4`–`0xD9E26`, **not** tasks 50/32/31/33 and **not** the `0xD29AC` /
   `0xD2A08` constants. None of the 55 `Map Switching *` / `Timing Blend *`
-  numbers gates cruise; what each does is in `docs/definition-names-checked.md` (item 432).
+  numbers (taken out of the definition 2027-01-01) gates cruise; what each does is in `docs/definition-names-checked.md` (item 432).
 
 ## Definitions are primary ground truth — and check the flag before trusting an area
 
 ### The definition XMLs outrank the disassembly layer on identity and units
 
-Two files, and you need **both** — they are split on purpose:
+**Since 2027-01-01 this car's file stands alone:**
 
-- `definitions/32BITBASE.xml` — abstract. Category, `<description>`, **axis names**,
-  scaling refs. No addresses; it describes every Subaru 32-bit ROM.
-- `definitions/AE5L600L 2013 USDM Impreza WRX MT.xml` — concrete. Same names plus
-  `address=` for *this* ROM. Declares `<include>32BITBASE</include>`, which binds
-  **by table name**. Anything the project states wins; anything it omits is
-  inherited. `elements=` from the project **overrides** the base — the base counts
-  are generic and wrong for this ROM in both directions.
+- `definitions/AE5L600L 2013 USDM Impreza WRX MT.xml` — everything for *this* ROM:
+  address, category, `<description>`, **axis names**, scalings. It has no
+  `<include>`, so nothing comes from `32BITBASE`. Do not put the include back: every
+  base name without an address here shows up in ECUFlash as an empty folder.
+- `definitions/32BITBASE.xml` — abstract, for every Subaru 32-bit ROM, no addresses.
+  Kept as reference for names this ROM does not use. **Never delete from it:** about
+  327 other ROM files in ECUFlash's folder include a base of that name.
+- Folders in ECUFlash follow the order of the tables in the file. Put a new table
+  next to the others of its folder. Folder `99 No Effect In This Tune` is the list of
+  `docs/tables-without-effect.md`. What was renamed or taken out: `docs/definition-renames.md`.
+- Older revisions of the file (git history) do include the base, which then binds
+  **by table name**; `defs.py` reads both kinds.
 
 Do not parse them by hand. **`scripts/defs.py` is the canonical loader** and
 already resolves inheritance, scalings and geometry:
@@ -400,7 +405,7 @@ d = defs.load()
 t = d.get("Target Boost_"); t.read(rom)        # DISPLAY values, toexpr applied
 ```
 
-Always resolve `toexpr`: **88 of the 135 referenced scalings store something other
+Always resolve `toexpr`: **92 of the 126 referenced scalings store something other
 than what they display.** `LCSPEED(MPH)` is `x*.621`, so the raw value is km/h;
 `CoolantTemp(DegreesF)` is `(x*1.8)+32`, so the raw ECT axis is Celsius.
 

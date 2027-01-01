@@ -5,7 +5,7 @@ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
 import definition_tables as T
 from emu_torque_self_tests import mk
 import emu_requested_torque as Q
-PAT, TAG = '^(?!.*(Fuel|Enrich|Tau|OverRun|Low PW|Mass Air|Load Limit|Ignition))', 'other tables'
+PAT, TAG = T.OTHER, 'other tables'
 SAME = 'passes of a fault test'
 N = {
  0xC0C0C: ('limits `[5CFC]`', 'yes', ''), 0xC0C08: ('`[65FC]` speed', 'yes', '0, so only at standstill'), 0xC0BFC: ('`[3234]` IAM', 'yes', ''), 0xC0BF8: ('learned knock correction', 'yes', ''), 0xC0BAD: ('`[5D02]` passes', 'yes', ''),
@@ -25,13 +25,15 @@ if __name__ == '__main__':
     ok = []
     def report(n, good, s):
         ok.append(bool(good)); print(n, 'PASS' if good else 'FAIL', s)
-    rows, bad, n = T.build(PAT, {k: v for k, v in N.items()})
+    rows, bad, n = T.build(PAT, T.notes())
     if '--write' in sys.argv:
         T.write(TAG, rows)
     report('O1', not bad, f'{n}: axes and compared cells agree with the code; problems: {bad}')
     sc = T.scales(PAT)
     odd = {hex(a): s for a, s in sc.items() if s not in (None, (1.0, 0.0), (100.0, -100.0), (1.8, 32.0), (1.19048, 0.0), (.01934, 0.0), (.01934, -14.696))}
-    report('O2', not odd, f'numbers shown = numbers used; apart from: {odd}')
+    # without effect in the tune: maps shown as an air/fuel ratio, pulse widths shown in ms, 5th gear timing (the code multiplies it by 0)
+    dead = {'0xd0244', '0xd0404', '0xd05c4', '0xd1740', '0xce5f8', '0xcd346', '0xcd366', '0xcd386', '0xced50', '0xd5454'}
+    report('O2', set(odd) == dead, f'numbers shown = numbers used; apart from: {odd}')
     geo = [hex(t.address) for t in T.tables(PAT) if t.address in T.records() and not T.geometry(t, T.records()[t.address][0][0])]
     report('O3', not geo, f'axis addresses and sizes: {geo}')
     doc = open(os.path.join(T.R, 'docs/definition-names-checked.md')).read()

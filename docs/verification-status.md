@@ -6,7 +6,7 @@
 python scripts/coverage_map.py
 ```
 
-Machine-readable companion: [`verification-status.json`](verification-status.json) (schema v1). Generated 2027-01-01 22:13.
+Machine-readable companion: [`verification-status.json`](verification-status.json) (schema v1). Generated 2027-01-01 22:44.
 
 Every flag below is recomputed from scratch on each run: the definition side from `scripts/defs.py` over both definition XMLs, the disassembly side re-derived from ROM bytes (literal-pool dereference back-trace, table descriptors decoded out of ROM, and a RAM→lookup-axis feed trace). No conclusion is read out of a derived file and trusted. Agreement across derived files is not evidence.
 
@@ -72,26 +72,26 @@ Exactly one flag per entity. The rules are evaluated in the order shown; the fir
 
 ## 2. Coverage
 
-4726 entities: every addressed definition table and axis, every calibration block a ROM descriptor points at, and every RAM address either named in `ram_reference.txt` or referenced by a ROM literal pool.
+4672 entities: every addressed definition table and axis, every calibration block a ROM descriptor points at, and every RAM address either named in `ram_reference.txt` or referenced by a ROM literal pool.
 
 | Flag | Entities | Share |
 |---|---:|---:|
 | `CONFLICT` | 0 | 0.0% |
-| `BOUNDS-SUSPECT` | 50 | 1.1% |
-| `VERIFIED-BOTH` | 369 | 7.8% |
-| `VERIFIED-BYTES` | 266 | 5.6% |
-| `DEFS-ONLY` | 5 | 0.1% |
-| `DISASM-ONLY` | 958 | 20.3% |
-| `UNMAPPED` | 3078 | 65.1% |
+| `BOUNDS-SUSPECT` | 48 | 1.0% |
+| `VERIFIED-BOTH` | 321 | 6.9% |
+| `VERIFIED-BYTES` | 267 | 5.7% |
+| `DEFS-ONLY` | 0 | 0.0% |
+| `DISASM-ONLY` | 958 | 20.5% |
+| `UNMAPPED` | 3078 | 65.9% |
 
 ### By entity kind
 
 | Kind | `CONFLICT` | `BOUNDS-SUSPECT` | `VERIFIED-BOTH` | `VERIFIED-BYTES` | `DEFS-ONLY` | `DISASM-ONLY` | `UNMAPPED` |
 |---|---|---|---|---|---|---|---|
-| axis | 0 | 24 | 147 | 40 | 2 | 0 | 0 |
+| axis | 0 | 24 | 147 | 40 | 0 | 0 | 0 |
 | ram | 0 | 0 | 6 | 0 | 0 | 230 | 3078 |
 | rom-block | 0 | 0 | 0 | 0 | 0 | 728 | 0 |
-| table | 0 | 26 | 216 | 226 | 3 | 0 | 0 |
+| table | 0 | 24 | 168 | 227 | 0 | 0 | 0 |
 
 `table` / `axis` are definition-backed. `rom-block` is a calibration block a ROM descriptor points at that no `<table>` covers. `ram` is a RAM variable — RAM is outside the ROM image, so no definition can ever cover it and the definition side contributes only indirectly, through the names of the axes a RAM variable is traced feeding.
 
@@ -100,8 +100,8 @@ Exactly one flag per entity. The rules are evaluated in the order shown; the fir
 Bytes the region map classifies as data (not code, not a 0xFF hole) and that no definition extent and no descriptor extent claims:
 
 - data bytes considered: **321,468**
-- unmapped: **256,237 (79.7%)**
-- of which 44,028 bytes lie inside the descriptor band `0x0A0000-0x0BE000` — those are descriptor STRUCTS and lookup-helper constants, not table cells, so they are unmapped by nature rather than by neglect. Excluding them, **212,209 of 277,440 calibration data bytes (76.5%) are claimed by nothing**.
+- unmapped: **256,458 (79.8%)**
+- of which 44,028 bytes lie inside the descriptor band `0x0A0000-0x0BE000` — those are descriptor STRUCTS and lookup-helper constants, not table cells, so they are unmapped by nature rather than by neglect. Excluding them, **212,430 of 277,440 calibration data bytes (76.6%) are claimed by nothing**.
 
 Largest unmapped data blocks:
 
@@ -113,13 +113,13 @@ Largest unmapped data blocks:
 | `0x01000`–`0x02C00` | float_data | 7,132 |
 | `0x9A700`–`0x9C200` | float_data | 6,760 |
 | `0x49A00`–`0x4B100` | float_data | 5,888 |
-| `0xC0B00`–`0xC3F00` | float_data | 4,931 |
-| `0xD1D00`–`0xD4500` | float_data | 4,893 |
-| `0xD5800`–`0xD7400` | float_data | 4,825 |
+| `0xD1D00`–`0xD4500` | float_data | 5,133 |
+| `0xC0B00`–`0xC3F00` | float_data | 4,927 |
+| `0xD5800`–`0xD7400` | float_data | 4,821 |
 | `0xD8300`–`0xDAB00` | float_data | 4,601 |
 | `0x03900`–`0x04A00` | float_data | 4,352 |
-| `0xCD700`–`0xCF100` | float_data | 3,946 |
-| `0xC8400`–`0xCC300` | float_data | 3,886 |
+| `0xCD700`–`0xCF100` | float_data | 3,952 |
+| `0xC8400`–`0xCC300` | float_data | 3,881 |
 | `0x00000`–`0x00F00` | float_data | 3,840 |
 | `0x0DF00`–`0x0EC00` | float_data | 3,328 |
 
@@ -127,45 +127,24 @@ Largest unmapped data blocks:
 
 | Category | `CONFLICT` | `BOUNDS-SUSPECT` | `VERIFIED-BOTH` | `VERIFIED-BYTES` | `DEFS-ONLY` | `DISASM-ONLY` | `UNMAPPED` | total |
 |---|---|---|---|---|---|---|---|---|
-| Diagnostic Trouble Codes | 0 | 0 | 0 | 152 | 0 | 0 | 0 | 152 |
-| Ignition Timing - Compensation | 0 | 2 | 39 | 8 | 0 | 0 | 0 | 49 |
-| Map Switching - Cruise/Non-Cruise | 0 | 0 | 41 | 0 | 0 | 0 | 0 | 41 |
-| Fueling - Tip-in Enrichment | 0 | 0 | 13 | 16 | 0 | 0 | 0 | 29 |
-| Ignition Timing - Advance | 0 | 0 | 19 | 10 | 0 | 0 | 0 | 29 |
-| Post Start Enrichment | 0 | 13 | 0 | 13 | 0 | 0 | 0 | 26 |
-| Fueling - Primary Open Loop | 0 | 0 | 23 | 2 | 0 | 0 | 0 | 25 |
-| Fueling - Closed Loop | 0 | 0 | 17 | 7 | 0 | 0 | 0 | 24 |
-| Fueling - Cranking | 0 | 0 | 12 | 12 | 0 | 0 | 0 | 24 |
-| Ignition Timing - Knock Control | 0 | 6 | 16 | 1 | 0 | 0 | 0 | 23 |
-| Drive-by-Wire Throttle (DBW) | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 20 |
-| Fueling - CL/OL Transition | 0 | 6 | 13 | 0 | 0 | 0 | 0 | 19 |
-| Boost Control - Turbo Dynamics | 0 | 0 | 15 | 3 | 0 | 0 | 0 | 18 |
-| Fueling - Injectors | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 16 |
-| Boost Control - Wastegate | 0 | 0 | 11 | 3 | 1 | 0 | 0 | 15 |
-| Mass Airflow / Engine Load | 0 | 0 | 14 | 1 | 0 | 0 | 0 | 15 |
-| Map Switching - Timing Blend | 0 | 0 | 14 | 0 | 0 | 0 | 0 | 14 |
-| tinywrex patches | 0 | 2 | 8 | 4 | 0 | 0 | 0 | 14 |
-| Alpha Drive-by-Wire Throttle (DBW) | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 12 |
-| Boost Control - Target | 0 | 0 | 10 | 2 | 0 | 0 | 0 | 12 |
-| Alpha Transient Fueling (Tau) | 0 | 6 | 0 | 5 | 0 | 0 | 0 | 11 |
-| Alpha OverRun Fueling | 0 | 1 | 2 | 6 | 0 | 0 | 0 | 9 |
-| Alpha Idle Control | 0 | 2 | 6 | 0 | 0 | 0 | 0 | 8 |
-| Fueling - Warm-Up Enrichment | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 8 |
-| Idle Control | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 8 |
-| Fueling - AF Correction / Learning | 0 | 1 | 2 | 0 | 4 | 0 | 0 | 7 |
-| Miscellaneous - Limits | 0 | 1 | 3 | 3 | 0 | 0 | 0 | 7 |
-| Alpha Per Gear Requested Torque | 0 | 2 | 4 | 0 | 0 | 0 | 0 | 6 |
-| Boost Control - Limits | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 6 |
-| Idle control | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
-| Miscellaneous - Sensor Scalings | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 6 |
-| Miscellaneous - Thresholds | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 6 |
-| Variable Valve Timing (AVCS) | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 6 |
-| Alpha Low PW Injector Comp | 0 | 1 | 3 | 0 | 0 | 0 | 0 | 4 |
-| Alpha Ignition Dwell | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 3 |
-| Manifold Pressure Sensor | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 3 |
-| Alpha Engine Load Limit B Multiplier | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| Alpha Fuel Pump | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
-| Alpha Fueling - Injectors | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| 90 Trouble Codes | 0 | 0 | 0 | 152 | 0 | 0 | 0 | 152 |
+| 99 No Effect In This Tune | 0 | 12 | 59 | 17 | 0 | 0 | 0 | 88 |
+| 11 Fuel - Start and Warm-up | 0 | 13 | 12 | 25 | 0 | 0 | 0 | 50 |
+| 05 Timing - Compensations | 0 | 1 | 28 | 8 | 0 | 0 | 0 | 37 |
+| 10 Fuel - Tip-in and Transient | 0 | 6 | 11 | 16 | 0 | 0 | 0 | 33 |
+| 03 Timing - Base Maps | 0 | 0 | 19 | 10 | 0 | 0 | 0 | 29 |
+| 12 Throttle and Torque Request | 0 | 1 | 28 | 0 | 0 | 0 | 0 | 29 |
+| 14 Idle and Overrun | 0 | 6 | 9 | 12 | 0 | 0 | 0 | 27 |
+| 01 Boost - Target and Wastegate | 0 | 0 | 20 | 5 | 0 | 0 | 0 | 25 |
+| 07 Fuel - Closed Loop and Learning | 0 | 1 | 16 | 8 | 0 | 0 | 0 | 25 |
+| 09 Fuel - Injectors and Pump | 0 | 0 | 23 | 1 | 0 | 0 | 0 | 24 |
+| 04 Timing - Knock Control | 0 | 6 | 16 | 1 | 0 | 0 | 0 | 23 |
+| 06 Fuel - Open Loop | 0 | 1 | 16 | 2 | 0 | 0 | 0 | 19 |
+| 02 Boost - Turbo Dynamics | 0 | 0 | 15 | 3 | 0 | 0 | 0 | 18 |
+| 15 Limits and Launch | 0 | 0 | 12 | 5 | 0 | 0 | 0 | 17 |
+| 16 Sensors, Gears and Fans | 0 | 1 | 14 | 0 | 0 | 0 | 0 | 15 |
+| 08 Fuel - MAF and Load | 0 | 0 | 11 | 2 | 0 | 0 | 0 | 13 |
+| 13 Cams (AVCS) | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 6 |
 
 ## 4. `CONFLICT` — settle these from bytes
 
@@ -175,189 +154,175 @@ _None._
 
 ## 5. `BOUNDS-SUSPECT` — editor will clamp
 
-The bytes are read correctly; the definition's declared min/max is contradicted by the factory ROM's own data. ECUFlash/RomRaider clamp on write, so these bounds can silently refuse a legitimate value. **50 entities.**
+The bytes are read correctly; the definition's declared min/max is contradicted by the factory ROM's own data. ECUFlash/RomRaider clamp on write, so these bounds can silently refuse a legitimate value. **48 entities.**
 
 Collapsed by address: a shared axis (the ECT axis at `0xCC624` serves 34 tables) would otherwise repeat once per consumer.
 
-- **`0xCC624`** — Table_Post_Start_Enrich_High_Speed_Decay_Initial_Start_1A / Coolant Temperature  (+16 more tables at this address)  
-  _Post Start Enrichment_
+- **`0xCC624`** — Load Fall Fuel 1, Valves Open (ECT) / Coolant Temperature  (+17 more tables at this address)  
+  _10 Fuel - Tip-in and Transient_
   - 14 of 16 factory-ROM cells fall outside the declared min/max 188.6..221.0
   - **suspect side:** definition XML (declared min/max)
 - **`0xCC664`** — Table_Post_Start_Enrich_Low_Speed_Decay_Delay_2 / Coolant Temperature  
-  _Post Start Enrichment_
+  _11 Fuel - Start and Warm-up_
   - 14 of 16 factory-ROM cells fall outside the declared min/max 188.6..221.0
   - **suspect side:** definition XML (declared min/max)
-- **`0xCCDCC`** — Tau Input A Rising Load Activation / Engine Load  
-  _Alpha Transient Fueling (Tau)_
-  - 1 of 3 factory-ROM cells fall outside the declared min/max 0.0..5.0
-  - **suspect side:** definition XML (declared min/max)
 - **`0xD7E38`** — Idle Airflow Min Target Decel Adder (RPM x ECT) / Coolant Temp  
-  _Alpha Idle Control_
+  _14 Idle and Overrun_
   - 2 of 2 factory-ROM cells fall outside the declared min/max 188.6..221.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D2 ROM table descriptor @0xAF090 — 2D, 32 cells x 2 bytes (axis pointer); spacing to the next known table boundary implies 2 bytes/cell
   - evidence: D5 cal_crossref.txt:362 — Ghidra label cal_Coolant_Temp
 - **`0xD7E80`** — Idle Speed Stability A / Idle Speed Error  
-  _Idle control_
+  _99 No Effect In This Tune_
   - 7 of 17 factory-ROM cells fall outside the declared min/max 0.0..10000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D2 ROM table descriptor @0xAF0AC — 2D, 153 cells x 2 bytes (axis pointer); spacing to the next known table boundary implies nothing bytes/cell
   - evidence: D5 cal_crossref.txt:364 — Ghidra label cal_Idle_Speed_Error
 - **`0xD7EC4`** — Idle Speed Stability A / Engine Speed Delta  
-  _Idle control_
+  _99 No Effect In This Tune_
   - 5 of 9 factory-ROM cells fall outside the declared min/max 0.0..10000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D2 ROM table descriptor @0xAF0AC — 2D, 153 cells x 2 bytes (axis pointer); spacing to the next known table boundary implies nothing bytes/cell
   - evidence: D5 cal_crossref.txt:365 — Ghidra label cal_Engine_Speed_Delta
 - **`0xD801C`** — Idle Speed Stability B / Idle Speed Error  
-  _Idle control_
+  _14 Idle and Overrun_
   - 7 of 17 factory-ROM cells fall outside the declared min/max 0.0..10000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D2 ROM table descriptor @0xAF0C8 — 2D, 153 cells x 2 bytes (axis pointer); spacing to the next known table boundary implies nothing bytes/cell
   - evidence: D5 cal_crossref.txt:367 — Ghidra label cal_Idle_Speed_Error
 - **`0xD8060`** — Idle Speed Stability B / Engine Speed Delta  
-  _Idle control_
+  _14 Idle and Overrun_
   - 5 of 9 factory-ROM cells fall outside the declared min/max 0.0..10000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D2 ROM table descriptor @0xAF0C8 — 2D, 153 cells x 2 bytes (axis pointer); spacing to the next known table boundary implies nothing bytes/cell
   - evidence: D5 cal_crossref.txt:368 — Ghidra label cal_Engine_Speed_Delta
 - **`0x35FFC`** — AF 3 Correction Limits  
-  _Fueling - AF Correction / Learning_
+  _07 Fuel - Closed Loop and Learning_
   - 2 of 2 factory-ROM cells fall outside the declared min/max -30.0..30.0
   - **suspect side:** definition XML (declared min/max)
 - **`0xC0BC8`** — Boost disable during fuel cut-Boost(psi) threshold  
-  _tinywrex patches_
+  _99 No Effect In This Tune_
   - 1 of 1 factory-ROM cells fall outside the declared min/max -8.01..9.94
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
   - evidence: D5 cal_crossref.txt:471 — Ghidra label cal_Boost_disable_during_fuel_cut_Boost_bar_threshold
 - **`0xC0BD0`** — Boost disable during fuel cut-RPM threshold  
-  _tinywrex patches_
+  _99 No Effect In This Tune_
   - 1 of 1 factory-ROM cells fall outside the declared min/max 0.0..12000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
   - evidence: D5 cal_crossref.txt:473 — Ghidra label cal_Boost_disable_during_fuel_cut_RPM_threshold
 - **`0xCBC5A`** — CL Delay Engine Load Counter Threshold  
-  _Fueling - CL/OL Transition_
+  _99 No Effect In This Tune_
   - 1 of 1 factory-ROM cells fall outside the declared min/max 1.0..100.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — int16 x1
 - **`0xCBC5C`** — CL to OL Delay/Switch SI-DRIVE Intelligent  
-  _Fueling - CL/OL Transition_
+  _99 No Effect In This Tune_
   - 1 of 1 factory-ROM cells fall outside the declared min/max 1.0..100.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — int16 x1
 - **`0xCBC62`** — CL to OL Delay_  
-  _Fueling - CL/OL Transition_
+  _06 Fuel - Open Loop_
   - 1 of 1 factory-ROM cells fall outside the declared min/max 1.0..100.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — int16 x1
 - **`0xCC180`** — CL Delay Maximum Engine Speed (Per Gear)  
-  _Fueling - CL/OL Transition_
+  _99 No Effect In This Tune_
   - 10 of 10 factory-ROM cells fall outside the declared min/max 0.0..2000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
 - **`0xCC1A8`** — CL Delay Maximum Engine Speed (Neutral)  
-  _Fueling - CL/OL Transition_
+  _99 No Effect In This Tune_
   - 2 of 2 factory-ROM cells fall outside the declared min/max 0.0..2000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
 - **`0xCC1D8`** — CL Delay Maximum (Throttle)  
-  _Fueling - CL/OL Transition_
+  _99 No Effect In This Tune_
   - 1 of 1 factory-ROM cells fall outside the declared min/max 4.6..108.3
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
 - **`0xCC498`** — Overrun Enrich RPM Delta Activation  
-  _Alpha OverRun Fueling_
+  _14 Idle and Overrun_
   - 1 of 1 factory-ROM cells fall outside the declared min/max 0.0..420.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
-- **`0xCC500`** — Rev Limit (Fuel Cut)  
-  _Miscellaneous - Limits_
-  - 2 of 2 factory-ROM cells fall outside the declared min/max 0.0..2000.0
-  - **suspect side:** definition XML (declared min/max)
-  - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
 - **`0xD29DE`** — Feedback Correction Negative Advance Delay  
-  _Ignition Timing - Knock Control_
+  _04 Timing - Knock Control_
   - 1 of 1 factory-ROM cells fall outside the declared min/max 1.0..100.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — int16 x1
   - evidence: D5 cal_crossref.txt:290 — Ghidra label cal_Feedback_Correction_Negative_Advance_Delay
 - **`0xD29EE`** — Fine Correction Advance Delay  
-  _Ignition Timing - Knock Control_
+  _04 Timing - Knock Control_
   - 1 of 1 factory-ROM cells fall outside the declared min/max 1.0..100.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — int16 x1
   - evidence: D5 cal_crossref.txt:291 — Ghidra label cal_Fine_Correction_Advance_Delay
 - **`0xD2D38`** — Timing Compensation Per Gear Activation (RPM)  
-  _Ignition Timing - Compensation_
+  _99 No Effect In This Tune_
   - 2 of 2 factory-ROM cells fall outside the declared min/max 0.0..2000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
 - **`0xD2D98`** — Timing Comp Maximum RPM (Per Cylinder)  
-  _Ignition Timing - Compensation_
+  _05 Timing - Compensations_
   - 1 of 1 factory-ROM cells fall outside the declared min/max 0.0..2000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
 - **`0xD2DAC`** — Feedback Correction Range (RPM)  
-  _Ignition Timing - Knock Control_
+  _04 Timing - Knock Control_
   - 2 of 4 factory-ROM cells fall outside the declared min/max 0.0..2000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
   - evidence: D5 cal_crossref.txt:294 — Ghidra label cal_Feedback_Correction_Range_RPM
 - **`0xD2EBC`** — Rough Correction Range (RPM)  
-  _Ignition Timing - Knock Control_
+  _04 Timing - Knock Control_
   - 2 of 4 factory-ROM cells fall outside the declared min/max 0.0..2000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
   - evidence: D5 cal_crossref.txt:296 — Ghidra label cal_Rough_Correction_Range_RPM
 - **`0xD2F0C`** — Fine Correction Rows (RPM)  
-  _Ignition Timing - Knock Control_
+  _04 Timing - Knock Control_
   - 6 of 6 factory-ROM cells fall outside the declared min/max 0.0..2000.0
   - **suspect side:** definition XML (declared min/max)
 - **`0xD2F6C`** — Fine Correction Range (RPM)  
-  _Ignition Timing - Knock Control_
+  _04 Timing - Knock Control_
   - 2 of 4 factory-ROM cells fall outside the declared min/max 0.0..2000.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x2
   - evidence: D5 cal_crossref.txt:298 — Ghidra label cal_Fine_Correction_Range_RPM
-- **`0xD39A8`** — Low Pulse Width Fuel Injector Compensation  
-  _Alpha Low PW Injector Comp_
-  - 8 of 8 factory-ROM cells fall outside the declared min/max -10.16..14.84
-  - **suspect side:** definition XML (declared min/max)
-  - evidence: D2 ROM table descriptor @0xAE000 — 1D, 8 cells x 1 byte (data pointer); spacing to the next known table boundary implies 1 bytes/cell
 - **`0xD64A4`** — Idle Airflow Min Target Decel Ramping Adder Decreasing  
-  _Alpha Idle Control_
+  _14 Idle and Overrun_
   - 1 of 1 factory-ROM cells fall outside the declared min/max 0.0..255.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
   - evidence: D5 cal_crossref.txt:354 — Ghidra label cal_Idle_Airflow_Min_Target_Decel_Ramping_Adder_Decreasing
 - **`0xD7EE8`** — Idle Speed Stability A  
-  _Idle control_
+  _99 No Effect In This Tune_
   - 45 of 153 factory-ROM cells fall outside the declared min/max 0.0..255.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D2 ROM table descriptor @0xAF0AC — 2D, 153 cells x 2 bytes (data pointer); spacing to the next known table boundary implies nothing bytes/cell
   - evidence: D5 cal_crossref.txt:366 — Ghidra label cal_Idle_Speed_Stability_A
 - **`0xD8084`** — Idle Speed Stability B  
-  _Idle control_
+  _14 Idle and Overrun_
   - 45 of 153 factory-ROM cells fall outside the declared min/max 0.0..255.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D2 ROM table descriptor @0xAF0C8 — 2D, 153 cells x 2 bytes (data pointer); spacing to the next known table boundary implies nothing bytes/cell
   - evidence: D5 cal_crossref.txt:369 — Ghidra label cal_Idle_Speed_Stability_B
 - **`0xD8AD8`** — Manifold Pressure Sensor Scaling_  
-  _Manifold Pressure Sensor_
+  _16 Sensors, Gears and Fans_
   - 1 of 2 factory-ROM cells fall outside the declared min/max -8.01..9.94
   - **suspect side:** definition XML (declared min/max)
   - evidence: D1 literal-pool dereference (re-derived from ROM bytes) — float x1
   - evidence: D5 cal_crossref.txt:372 — Ghidra label cal_Manifold_Pressure_Sensor_Scaling
 - **`0xF9788`** — Requested Torque Limit A (Per Gear/Engine Speed)  
-  _Alpha Per Gear Requested Torque_
+  _12 Throttle and Torque Request_
   - 96 of 96 factory-ROM cells fall outside the declared min/max 0.0..455.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D2 ROM table descriptor @0xAF29C — 2D, 96 cells x 2 bytes (data pointer); spacing to the next known table boundary implies 2 bytes/cell
   - evidence: D5 cal_crossref.txt:403 — Ghidra label cal_Requested_Torque_Limit_A_Per_Gear_Engine_Speed
 - **`0xF98A0`** — Requested Torque Limit B (Per Gear/Engine Speed)  
-  _Alpha Per Gear Requested Torque_
+  _99 No Effect In This Tune_
   - 96 of 96 factory-ROM cells fall outside the declared min/max 0.0..455.0
   - **suspect side:** definition XML (declared min/max)
   - evidence: D2 ROM table descriptor @0xAF2B8 — 2D, 96 cells x 2 bytes (data pointer); spacing to the next known table boundary implies 2 bytes/cell
@@ -365,23 +330,9 @@ Collapsed by address: a shared axis (the ECT axis at `0xCC624` serves 34 tables)
 
 ## 6. `DEFS-ONLY` — definition too incomplete to check
 
-A `<table>` exists but has no usable storagetype or address, so it cannot be decoded here and cannot be opened in a tuning editor either. **5 entities.**
+A `<table>` exists but has no usable storagetype or address, so it cannot be decoded here and cannot be opened in a tuning editor either. **0 entities.**
 
-- **`None`** — AF 3 Correction Adder (Decrease) / None  
-  _Fueling - AF Correction / Learning_
-  - definition unreadable: no address
-- **`None`** — AF 3 Correction Adder (Increase) B / TPS Opening %  
-  _Fueling - AF Correction / Learning_
-  - definition unreadable: no address
-- **`None`** — AF 3 Correction Adder (Decrease)  
-  _Fueling - AF Correction / Learning_
-  - definition unreadable: no address
-- **`None`** — AF 3 Correction Adder (Increase) B  
-  _Fueling - AF Correction / Learning_
-  - definition unreadable: no address
-- **`0xC009E`** — Wastegate Duty Cycle Frequency  
-  _Boost Control - Wastegate_
-  - definition unreadable: scaling '0.01' is not defined in any XML
+_None._
 
 ## 6b. Watchlist — width disagreements deliberately NOT called conflicts
 

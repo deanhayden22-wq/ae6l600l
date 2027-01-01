@@ -1104,7 +1104,7 @@ Not built from the plan of 2026-12-11: the timing cut at 3000 to 3700 rpm, which
 
 Added in the second step:
 
-- **Tip-in timing pull halved** (item 224): floats `0xD2C9C` and `0xD2CA4` 1.0 -> 0.5. No definition, so ECUFlash does not show them. Deepest pull, warm: 1st 30.6 -> 15.3 degrees, 2nd / 3rd 24.5 -> 12.2,
+- **Tip-in timing pull halved** (item 224): floats `0xD2C9C` and `0xD2CA4` 1.0 -> 0.5. In ECUFlash since 2027-01-01 as "Tip-in Timing Pull Multiplier" and "(Late Pulls)". Deepest pull, warm: 1st 30.6 -> 15.3 degrees, 2nd / 3rd 24.5 -> 12.2,
   4th 18.4 -> 9.2, 5th 12.2 -> 6.1 (emulated on both files; length unchanged). FBKC takes no steps for about the first 0.5 s after a closed pedal (item 122), so it would not catch knock there: do not go to 0 without a log.
 - **Target Throttle Plate Position, Cruise and Non-Cruise**, torque ratio 0.91 / 0.96 / 0.98 / 0.99: 2400 rpm = 32 / 41 / 48 / 55 (was 29.8 / 37.4 / 42.4 / 47.5); 2800 = 34 / 45 / 52 / 59 (31.6 / 40.2 / 45.8 / 51.4);
   3200 = 33 / 43 / 50 / 57 (32.0 / 41.0 / 46.9 / 52.8). About 2 to 6 points more plate from 40 to 75 % pedal; nothing under about 30 % and at full pedal.

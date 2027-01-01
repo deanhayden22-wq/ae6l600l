@@ -82,7 +82,7 @@ if __name__ == '__main__':
     P = os.path.join(R_, 'docs', 'editor-limits.md')
     if '--write' in sys.argv:
         open(P, 'w', encoding='utf-8').write(page(n, o))
-    r = [('T1', n > 500, f'{n} tables and axes read in {len(ROMS)} ROMs'), ('T2', open(P, encoding='utf-8').read() == page(n, o), f'{len({h["addr"] for h in o})} addresses with values outside'),
+    r = [('T1', n > 450, f'{n} tables and axes read in {len(ROMS)} ROMs'), ('T2', open(P, encoding='utf-8').read() == page(n, o), f'{len({h["addr"] for h in o})} addresses with values outside'),
          ('T3', not any(h['clamp'] for h in o), f'clamp traces {[(h["name"], h["clamp"][:2]) for h in o if h["clamp"]][:4]}'),
          ('T4', any(h['name'] == 'Target Boost_' and h['edited'] for h in o), f'{sorted({h["name"] for h in o if h["edited"]})}'),
          ('T5', all(h['sc'] in NEW and NEW[h['sc']][0] <= h['vmin'] and h['vmax'] <= NEW[h['sc']][1] for h in o), f'{[(h["name"], h["sc"], h["vmin"], h["vmax"]) for h in o if h["sc"] not in NEW or not NEW[h["sc"]][0] <= h["vmin"] <= h["vmax"] <= NEW[h["sc"]][1]][:8]}')]

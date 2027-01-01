@@ -162,7 +162,7 @@ Triggered on **load rate**, not throttle rate. This matters because:
 > name `tau_rising_handler @ 0x3735A`. `0x3735A` reads no table: it runs
 > `float_lag_filter` (`0xBEA40`) on `[0xFFFF7A60]` and stores the result
 > to `0xFFFF7A54`. What `0xFFFF7A60` holds was not checked. The table
-> below is "Tau Input A Rising Load Activation" (data `0xCD6E6`); its
+> below was "Tau Input A Rising Load Activation" until 2027-01-01, now "Load Rise Fuel, Valves Open / Shut (ECT)" (data `0xCD6E6`); its
 > descriptor `0xACB40` is loaded at `0x030D40`, in a different function,
 > and is **1-D: 16 points on the Coolant Temperature axis `0xCC624`**
 > (uint16, scale 1/2048), not 3 load × 16 ECT. A second descriptor,
@@ -196,7 +196,7 @@ the lag-filter call in `0x3735A`; "tau weight" was a guess at its role.
 > output above) to `[0xFFFF3194]` each call, and resets the sum to 0
 > when `byte[0xFFFFAF3B]` goes from 0 to 1 while `[0xFFFF8EAC]` ≥
 > `[0xCC2B0]` = 720.0. The four tables are real definition entries
-> ("Tau Input A Falling Load Activation", "… A", "… B", "… C"); two of
+> (now "Load Fall Fuel 1 / 2, Valves Open / Shut (ECT)"; before 2027-01-01 "Tau Input A Falling Load Activation", "… A", "… B", "… C"); two of
 > their descriptors, `0xACB7C` and `0xACB90`, are loaded from the same
 > function that loads the rising one. The variant descriptions below are
 > not decoded.
