@@ -224,6 +224,27 @@ paramid = 0xFF81B9
 scalingrpn = x
 sampinterval = 2
 
+; The ECU's own knock count per cylinder 1-4; misses nothing between two rows. Look at which one goes up, not at the totals (item 609)
+paramname = KnkCnt1
+paramid = 0xFF81AD
+scalingrpn = x
+sampinterval = 2
+
+paramname = KnkCnt2
+paramid = 0xFF81AE
+scalingrpn = x
+sampinterval = 2
+
+paramname = KnkCnt3
+paramid = 0xFF81AF
+scalingrpn = x
+sampinterval = 2
+
+paramname = KnkCnt4
+paramid = 0xFF81B0
+scalingrpn = x
+sampinterval = 2
+
 ; FBKC step enable: 1 = FBKC may step on a knock flag
 paramname = FBKC_en
 paramid = 0xFF8234

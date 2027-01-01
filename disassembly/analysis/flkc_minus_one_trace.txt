@@ -1,0 +1,104 @@
+====================================================================================================================
+WHAT CAN PUT A -1 INTO FLKC, AND HOW OFTEN THE KNOCK DETECTOR GOES OFF WITH NO FUEL BURNING
+====================================================================================================================
+Date           : 2027-01-01 (corrections item 609)
+Reference bin  : rom/AE5L600L 20g rev 20.19f.bin   md5 45d10ecbe5f87e04f62bd8796f1bcc1a
+Also compared  : 20.19c and 20.19e: knock code and knock numbers are the same bytes, the FLKC load axis apart (check P5).
+Method         : learn and read-back routines run on 6,000 random states, scripts/trace/emu_flkc_one_step.py (5 checks, all PASS);
+                 32 logs of 6-3 to 12-31, scripts/trace/knock_trips_without_fuel_in_logs.py (needs the raw logs); fn_dump listings.
+Builds on      : items 99, 114, 148, 156, 243, 473. Overnight items 522, 532, 533, 577, 588, 596 came to the same answer from the
+                 20.19c/e logs on their own; they are on the branch of PR 70, not in main when this was written.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (Dean): what exactly can cause the -1 FLKC of 12-31, and is it something out of the ordinary?
+
+SHORT ANSWER: one thing only. The knock flag [81BA] came up for one firing while the engine ran steadily in the learning range. Nothing
+else in the program lowers a learned cell. It is not new and not from 20.19f. The flag alone does not prove knock: the same detector
+comes up with all four injectors off. Whether this one was real knock cannot be told from the logs there are.
+
+====================================================================================================================
+1. THE ONLY WAY DOWN (bytes and emulation)
+====================================================================================================================
+  The detector 0x043782 is the only code that sets the flag while the engine runs:
+
+043B4E: F996  fmov.s @(r0,r9),fr9
+043B50: F898  fmov.s @r9,fr8
+043B52: F895  fcmp/gt fr9,fr8
+043B54: 8D03  bt/s 0x043B5E
+043B56: E001  mov #1,r0
+043B5C: E000  mov #0,r0
+043B5E: C0BE  mov.b r0,@(190,gbr)           ; gbr+190 = 0xFFFF81BA
+
+  The learn routine 0x0463BA then takes the value at 0x0D2F50 (1.01) off the one cell the engine is in:
+
+046694: C411  mov.b @(17,gbr),r0            ; gbr+17 = 0xFFFF82A1
+046696: 1F0C  mov.l r0,@(48,r15)
+046698: 600C  extu.b r0,r0
+04669A: 8801  cmp/eq #1,r0
+04669C: D28D  mov.l @(0x0468D4),r2          ; = 0x000D2F50 CAL
+04669E: F828  fmov.s @r2,fr8
+0466A0: F481  fsub fr8,fr4
+0466A2: D283  mov.l @(0x0468B0),r2          ; = 0x000BE56C ROM
+0466A4: D683  mov.l @(0x0468B4),r6          ; = 0x000D2F44 CAL
+0466A6: F668  fmov.s @r6,fr6
+0466A8: D683  mov.l @(0x0468B8),r6          ; = 0x000D2F4C CAL
+0466AA: 8F21  bf/s 0x0466F0
+0466AC: F568  fmov.s @r6,fr5
+0466AE: 420B  jsr @r2                       ; -> 0x0BE56C
+0466B0: 0009  nop
+
+  On 1,500 random states with the flag at 0 the cell only stayed or rose by 0.25 (P1). On 1,500 with the flag at 1 it fell by exactly
+  1.01 in the 236 states with every gate open, and not at all in the others (P2). Gates: bit 0 of [3244] = 1, [7D18] = 0, [8233] = 0,
+  [829E] = 1, [970E] not 2. The upper threshold [81BB] gives 1.01 as well (P3), so THE SIZE SAYS NOTHING ABOUT HOW HARD IT KNOCKED.
+  From a clean table the read-back 0x046296 never goes under 0 (P4).
+
+  A -1 can also be SHOWN without a new knock: the engine goes back to a cell that stored one earlier. In the logs that is a fall while
+  rpm or load crosses a cell edge. The events below started from 0 and were inside one cell.
+
+  Not a cause (none of them writes the cell or the flag): map switching, per-gear timing (multiplier 0x0D2D48 = 0.0), tip-in and
+  clutch-lift timing pulls, fuel, cam, boost, another control unit. A knock sensor fault code gives FBKC -5 and stops FLKC learning.
+
+====================================================================================================================
+2. THE EVENTS (observed)
+====================================================================================================================
+  Fresh 0 to -1.0 in one row at 3100 to 3450 rpm, ECU load 1.3 to 1.6:
+
+  Date   Rev      t          rpm    load   mph   boost   timing   flag in the row   back at 0 after
+  6-21   20.18    89422.64   3183   1.40   81    1.1     16.5     no                not taken
+  8-14   20.19c    9564.92   3288   1.57   83    4.1     16.5     no                2.5 s
+  12-9   20.19e    1141.56   3265   1.38   83    1.3     18.5     yes               2.5 s
+  12-9   20.19e   89860.64   3285   1.39   53    2.0     18.0     no                not taken
+  12-31  20.19f   11113.24   3316   1.36   84    1.3     19.0     yes               2.9 s
+
+  The fourth is at 53 mph, in a lower gear: same rpm and load, other road speed. So it is not tied to highway speed or 5th gear.
+  The flag lasts one firing and a 25 Hz log sees about one firing in four at this rpm, so "no" means "not caught".
+  FBKC stays 0 because in steady running at this load FLKC answers in its place (item 473).
+
+====================================================================================================================
+3. THE DETECTOR GOES OFF WITHOUT KNOCK (observed)
+====================================================================================================================
+  CUT = injector 1 at 0 for 1.5 s and the wideband at 19 or leaner. Nothing burns, so nothing can knock.
+
+                     CUT: flagged rows      Steady vacuum cruise,         Light-boost spot 3100-3450 x 1.3-1.6
+                                            3100-3450 rpm: flagged rows   expected at the vacuum rate    -1.0 seen
+  All 32 logs        11 in 118 min          61 in 177 min                 25.7 in 17.0 min               5
+  20.19e and 20.19f   0 in  22 min           9 in  58 min                  3.5 in  5.1 min               3
+
+  * The 11 are in 6-21, 7-12, 7-15 and 7-19. None in 22 minutes on 20.19e/f, where about 2 would be expected: too few to call a change.
+  * The ECU takes no timing off for those, because at light load neither FBKC nor FLKC answers.
+  * In the spot the -1.0 comes no more often than this background would give (INFERRED: it takes the vacuum rate to hold in light boost).
+    The all-log "expected" is high because part of the background is answered by FBKC or comes while learning is held off.
+
+====================================================================================================================
+4. NOT SETTLED
+====================================================================================================================
+  Real light knock, mechanical noise or a wrong gain step. The logs up to 12-31 hold only the flag.
+  Missing: signal [8138], threshold [8154], gain [81D0]..[81D3], range [81B6]..[81B9], all in logs/logcfg.txt since ad6592b, and the
+  ECU's own count per cylinder, bytes [81AD] [81AE] [81AF] [81B0] = firing slot 0, 2, 1, 3 (table 0x063E78; checked by running 0x043D68
+  from 20.19f: flag 1 after flag 0 adds one to that slot's byte, all else leaves it). The counters miss nothing between two rows.
+  What a normal 30 minute highway drive would say:
+    the same cylinder leads at light load and at the -1.0        one source: sensor, gain or mechanical noise in that cylinder
+    trips right after a gain or range byte changed               false trip from the gain switch (item 156)
+    trips in boost only, far over the threshold, steady gain     real knock: take timing out there

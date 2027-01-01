@@ -127,6 +127,11 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
   short average) holds it off too. The learned cells are still used, only not changed.
 * **The fourth knock in a row in one cell** passes -3.8, wipes the learned table and restarts IAM at 1.0; each further knock takes 0.25 off IAM. Eight knocks in 0.25 s end at IAM 0.
 
+## One -1.0 in FLKC (item 609, 2027-01-01)
+
+It means the knock flag came up for one firing in steady running. Nothing else in the program lowers a learned cell. The step is always 1.01, so it does not
+tell how hard it knocked. The flag also comes up about once in ten logged minutes with all injectors off, so a single -1.0 is a question, not proof of knock.
+
 ## Sign convention
 
 Internal FLKC working values: **positive = advance, negative = retard**,

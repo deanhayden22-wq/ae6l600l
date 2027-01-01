@@ -13387,3 +13387,17 @@ Trace: `disassembly/analysis/open_loop_fuel_over_command_trace.txt`. Check: `scr
 
 * **So the richness in light boost** is from the airflow curve at 70 to 120 g/s, the injector curve or the wideband. These logs cannot tell which.
 * **Day to day** the same load reads from −3.4 % (8-2) to +3.8 % (11-20). Intake air temperature changes nothing in the program. 12-9 was as cold as 11-20 and read −0.6 %, so it is not simply temperature.
+
+---
+
+## 609. A −1.0 in FLKC has one cause in the program: the knock flag came up for one firing. The same flag comes up with all injectors off, so a single −1.0 does not prove knock — **ADDS to items 148, 156 and 473; bears on the 12-31 entry of `logs/REVIEW_LOG.md`; 2027-01-01; SINGLE READER; BYTES, EMULATION AND 32 LOGS**
+
+(Numbers 522 to 608 are on the branch of PR 70.)
+
+Trace: `disassembly/analysis/flkc_minus_one_trace.txt`. Check: `scripts/trace/emu_flkc_one_step.py` (5 checks, all PASS). Logs: `scripts/trace/knock_trips_without_fuel_in_logs.py` (needs the raw logs).
+
+* **Only way down:** learn routine `0x0463BA` with `[81BA]` = 1 and every gate open. 1,500 random states with the flag at 0 never lowered a cell. The step is 1.01 also when the upper threshold is passed, so its size does not tell how hard it knocked.
+* **Not new, not 20.19f:** five fresh steps at 3183 to 3316 rpm, load 1.36 to 1.57, from 20.18 in June to 12-31. One was at 53 mph, so road speed and 5th gear are not needed. The knock code is the same in 20.19c, e and f.
+* **False trips exist:** 11 flagged rows in 118 minutes with injector 1 off for 1.5 s and the wideband at 19 or leaner. None in 22 minutes on 20.19e/f, where about 2 would be expected.
+* **Rate:** at the light-load rate about 3.5 trips would be expected in the 5.1 minutes 20.19e/f spent in that spot; 3 steps were seen. So background alone can explain them (inferred). Real light knock is not excluded.
+* **Settles it:** the knock channels in `logs/logcfg.txt` plus the per-cylinder counters `0xFFFF81AD`..`81B0`, on a normal highway drive. No timing change until then.
