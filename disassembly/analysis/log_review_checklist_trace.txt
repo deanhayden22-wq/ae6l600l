@@ -1,0 +1,56 @@
+====================================================================================================================
+THE LOG REVIEW CHECKLIST AND ITS SCRIPTS
+====================================================================================================================
+Date           : 2026-12-31 (Batch 55 row 391, corrections item 577)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_log_review_checklist.py (all PASS); fn_dump listings.
+Builds on      : items 41, 523, 533, 564, 569, 571, 572
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 391): which rules of the log review rest on a wrong idea of a channel?
+
+SHORT ANSWER: one rule counts something else than it says: a fall of FLKC is nearly always a change of cell. The other rules hold or need a word, now at the top of the checklist.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The checklist, log_review_ingest.py and log_health.py read line by line, each rule compared with what the items say about the channel. Three rules tried on 57 logs.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    57 logs, copies left out
+       wideband moved by  0 rows (0.00 s): average distance to FFB over 40 g/s 0.542 AFR | 1 s windows of rule 5.5: 342
+       wideband moved by  3 rows (0.12 s): average distance to FFB over 40 g/s 0.499 AFR | 1 s windows of rule 5.5: 204
+       wideband moved by  4 rows (0.16 s): average distance to FFB over 40 g/s 0.489 AFR | 1 s windows of rule 5.5: 170
+       wideband moved by  5 rows (0.20 s): average distance to FFB over 40 g/s 0.483 AFR | 1 s windows of rule 5.5: 142
+       wideband moved by  6 rows (0.24 s): average distance to FFB over 40 g/s 0.481 AFR | 1 s windows of rule 5.5: 117
+       wideband moved by  8 rows (0.32 s): average distance to FFB over 40 g/s 0.487 AFR | 1 s windows of rule 5.5: 96
+       wideband moved by 10 rows (0.40 s): average distance to FFB over 40 g/s 0.502 AFR | 1 s windows of rule 5.5: 97
+       wideband moved by 12 rows (0.48 s): average distance to FFB over 40 g/s 0.524 AFR | 1 s windows of rule 5.5: 135
+       FBKC steps 65, of these 17 within 1.5 s of a closed pedal; rows with FBKC under 0: 2332
+       size of a fall of FLKC, (degrees, load over the first border): times --  (0.25, False): 17, (0.25, True): 75, (0.75, True): 10, (1.0, True): 6
+       falls of FLKC 108: 0 with a knock step in the 3 s before, 76 at a change of cell, 32 with neither
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. FALLS OF FLKC. A knock takes 1.0 off the cell at once; the way back is +0.25 at a time. A fall of 0.25 or 0.75 therefore needs another cell. The count "neither" (no change of cell
+   seen) uses the log's load without the hysteresis and is too high.
+2. NO FALL OF FLKC followed an FBKC step within 3 s: a knock goes to one or the other, by load.
+3. WIDEBAND. The average distance to FFB is flat between 4 and 8 rows.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A fall of 1.0 can also be another cell, so six is the most, not the number.
+- Rules on stutter thresholds were not judged.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

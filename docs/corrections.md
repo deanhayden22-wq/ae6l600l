@@ -14413,3 +14413,14 @@ Page: `docs/open-issues.md` (new first section). Trace: `disassembly/analysis/op
 * **Highway cruise at 3200 to 3550 rpm:** 2, 3, 3 and 9 steps in 9, 9, 4 and 15 minutes: the same in every rev.
 * **Open loop above 70 mph:** 52 % in 20.19c, 48 % in 20.19e.
 * **Longest full pedal in boost on 20.19e:** none, in 7.7 hours.
+
+---
+
+## 577. The log review counts a learned knock each time FLKC falls; 102 of 108 such falls are only another cell being read — **ANSWERS plan row 391; ADDS to items 41, 533, 569 and 571; 2026-12-31; SINGLE READER; LOGS**
+
+Page: `scripts/analysis/log_review_checklist.md` (new section at the top). Trace: `disassembly/analysis/log_review_checklist_trace.txt`. Tool: `scripts/trace/checklist_rules_in_logs.py` (57 logs of 20.19c and 20.19e).
+
+* **FLKC:** the log shows the value of the cell the engine is in. 92 falls were 0.25, 10 were 0.75, 6 were 1.0. One learning step is 1.0, so at most six are knocks. `flkc_decrements` in `log_health.csv` and `event_count_flkc` in `knock_by_cell.csv` are far too high for this reason.
+* **FBKC:** 65 steps, 17 of them within 1.5 s of a closed pedal. 2,332 rows are under 0: that counts the way back, not knocks.
+* **The wideband shift of 8 rows may stay.** 6 rows fit best over 40 g/s, but the difference is 0.006 AFR, and 8 to 10 rows give the fewest false "divergence" events.
+* **Not changed:** the scripts and the trend files, so that old and new rows stay comparable. A change is the owner's call.

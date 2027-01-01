@@ -41,3 +41,4 @@ Append the entry to `logs/REVIEW_LOG.md` (template at its top), update `docs/tun
 - Picking a table cell with the log's `load` column. The ECU's load is up to 7% higher at 3300-3900 rpm in light vacuum (`docs/channel-index.md`).
 - Reading the `EGT` column as exhaust temperature. It is front A/F sensor resistance.
 - Chasing MAF scaling for the 3400-3700 lean area. It is two AVCS states.
+- Counting every fall of FLKC as a learned knock. 102 of 108 were another cell being read; only a fall of 1.0 can be a knock (`docs/corrections.md` item 577).
