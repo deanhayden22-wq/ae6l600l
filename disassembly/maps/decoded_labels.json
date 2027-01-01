@@ -91561,22 +91561,22 @@
   {
    "address": "0xFFFF5DF0",
    "kind": "ram",
-   "name": "gearbox_request_ignored_flag_out_5DF0",
-   "comment": "u8: worked out in the writer. Written by 0x0BB400; read by 0x07EC02. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "gearbox_request_ignored_flag_out_5DF0"
+   "name": "processor_test_gearbox_ignored_1",
+   "comment": "u8: Processor test 1 of the routine for the gearbox request flag [5D86]: always 1. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB400. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_gearbox_ignored_1"
   },
   {
    "address": "0xFFFF5DF1",
    "kind": "ram",
-   "name": "gearbox_request_ignored_flag_out_5DF1",
-   "comment": "u8: worked out in the writer. Written by 0x0BB400; read by 0x07EC02. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "gearbox_request_ignored_flag_out_5DF1"
+   "name": "processor_test_gearbox_ignored_2",
+   "comment": "u8: Processor test 2 of the routine for the gearbox request flag [5D86]: always 1. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB400. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_gearbox_ignored_2"
   },
   {
    "address": "0xFFFF5E28",
@@ -91591,132 +91591,132 @@
   {
    "address": "0xFFFF6171",
    "kind": "ram",
-   "name": "cruise_request_combine_out_6171",
-   "comment": "u8: worked out in the writer. Written by 0x0BB52C; read by 0x07EC6E. Trace requested_torque_trace.txt: \"mode 0: sequence step 24; [6155] = v; [6173] = ~v        mode 1: [6171] = v        other: [6172] = v\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_request_combine_out_6171"
+   "name": "processor_test_cruise_permit_1",
+   "comment": "u8: Processor test 1 of the routine for the cruise request flag [6155]: always 0. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB52C. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_cruise_permit_1"
   },
   {
    "address": "0xFFFF6172",
    "kind": "ram",
-   "name": "cruise_request_combine_out_6172",
-   "comment": "u8: worked out in the writer. Written by 0x0BB52C; read by 0x07EC6E. Trace requested_torque_trace.txt: \"mode 0: sequence step 24; [6155] = v; [6173] = ~v        mode 1: [6171] = v        other: [6172] = v\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_request_combine_out_6172"
+   "name": "processor_test_cruise_permit_2",
+   "comment": "u8: Processor test 2 of the routine for the cruise request flag [6155]: always 0. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB52C. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_cruise_permit_2"
   },
   {
    "address": "0xFFFF64A4",
    "kind": "ram",
-   "name": "pedal_percent_calc_limit_64A4",
-   "comment": "32 bit: result of max(). Written by 0x0BB5C8; read by 0x06C414, 0x06C4A2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_percent_calc_limit_64A4"
+   "name": "pedal2_travel_after_zero",
+   "comment": "f32: Travel of pedal sensor 2 from its learned rest position. [64A0] is the same for sensor 1. Written by 0x0BB5C8. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "pedal2_travel_after_zero"
   },
   {
    "address": "0xFFFF64A8",
    "kind": "ram",
-   "name": "pedal_percent_calc_out_64A8",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BB5C8; read by 0x01912E, 0x01A1B8, 0x02121C and 3 more. Trace base_timing_trace.txt: \"bytes only, not emulated; [64A8] is not decoded).  [log] the logged pedal channel has 0.39 % steps and reads\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_percent_calc_out_64A8"
+   "name": "pedal1_percent_shaped",
+   "comment": "f32: Pedal percent of sensor 1 through the shape table 0x0AB134; 15 when sensor 1 is bad. Becomes [64D8] after the speed limit factor. Written by 0x0BB5C8. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "pedal1_percent_shaped"
   },
   {
    "address": "0xFFFF64AC",
    "kind": "ram",
-   "name": "pedal_percent_calc_out_64AC",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BB5C8; read by 0x0BB90C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_percent_calc_out_64AC"
+   "name": "pedal2_percent_shaped",
+   "comment": "f32: The same for sensor 2. Used only when a sensor is bad. Written by 0x0BB5C8. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "pedal2_percent_shaped"
   },
   {
    "address": "0xFFFF64B0",
    "kind": "ram",
-   "name": "pedal_percent_calc_out_64B0",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BB5C8; read by 0x02121C, 0x08641C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_percent_calc_out_64B0"
+   "name": "pedal1_percent_straight",
+   "comment": "f32: Pedal percent of sensor 1, straight line, after the dead travel [64D4]. Kept as it was when sensor 1 is bad. Written by 0x0BB5C8. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "pedal1_percent_straight"
   },
   {
    "address": "0xFFFF64B4",
    "kind": "ram",
-   "name": "pedal_percent_calc_work_64B4",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BB5C8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_percent_calc_work_64B4"
+   "name": "pedal2_percent_straight",
+   "comment": "f32: The same for sensor 2, after 1.34 of dead travel. Written by 0x0BB5C8. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "pedal2_percent_straight"
   },
   {
    "address": "0xFFFF64B8",
    "kind": "ram",
-   "name": "pedal_percent_calc_limit_64B8",
-   "comment": "32 bit: result of max(). Written by 0x0BB5C8; read by 0x02121C, 0x08641C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_percent_calc_limit_64B8"
+   "name": "pedal1_travel_no_play_64B8",
+   "comment": "f32: Travel of sensor 1 with the play taken out. The play is set to 0, so it equals [64A0]. Written by 0x0BB5C8. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "pedal1_travel_no_play_64B8"
   },
   {
    "address": "0xFFFF64BC",
    "kind": "ram",
-   "name": "pedal_percent_calc_limit_64BC",
-   "comment": "32 bit: result of max(). Written by 0x0BB5C8; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_percent_calc_limit_64BC"
+   "name": "pedal2_travel_no_play_64BC",
+   "comment": "f32: The same for sensor 2, equal to [64A4]. Written by 0x0BB5C8. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "pedal2_travel_no_play_64BC"
   },
   {
    "address": "0xFFFF64F8",
    "kind": "ram",
-   "name": "pedal_percent_calc_table_64F8",
-   "comment": "32 bit: result of table 0x0AB6C4. Written by 0x0BB5C8; read by 0x07E6D2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_percent_calc_table_64F8"
+   "name": "processor_test_pedal_percent_1",
+   "comment": "f32: Processor test 1 of the routine for the pedal percent [64A8]: always 100. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB5C8. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_pedal_percent_1"
   },
   {
    "address": "0xFFFF64FC",
    "kind": "ram",
-   "name": "pedal_percent_calc_table_64FC",
-   "comment": "32 bit: result of table 0x0AB6C4. Written by 0x0BB5C8; read by 0x07E6D2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_percent_calc_table_64FC"
+   "name": "processor_test_pedal_percent_2",
+   "comment": "f32: Processor test 2 of the routine for the pedal percent [64A8]: always 100. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB5C8. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_pedal_percent_2"
   },
   {
    "address": "0xFFFF6500",
    "kind": "ram",
-   "name": "pedal_percent_final_out_6500",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BB90C; read by 0x07E714. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_percent_final_out_6500"
+   "name": "processor_test_pedal_final_1",
+   "comment": "f32: Processor test 1 of the routine for the pedal as used [64D8]: always 45. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB90C. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_pedal_final_1"
   },
   {
    "address": "0xFFFF6504",
    "kind": "ram",
-   "name": "pedal_percent_final_out_6504",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BB90C; read by 0x07E714. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_percent_final_out_6504"
+   "name": "processor_test_pedal_final_2",
+   "comment": "f32: Processor test 2 of the routine for the pedal as used [64D8]: always 8. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB90C. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_pedal_final_2"
   },
   {
    "address": "0xFFFF6508",
@@ -91741,52 +91741,52 @@
   {
    "address": "0xFFFF6A9C",
    "kind": "ram",
-   "name": "plate_above_stop_cells_9758_975C_out_6A9C",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BBC5E; read by 0x07ECD0. Trace throttle_plate_trace.txt: \"sequence step 22.  Mode 1: [6A9C] = 18 - 15 = 3.0;  any other mode: [6AA0] = 20 - 14 = 6.0 (constants;\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "plate_above_stop_cells_9758_975C_out_6A9C"
+   "name": "processor_test_plate_above_stop_1",
+   "comment": "f32: Processor test 1 of the routine for the target above the stop [975C]: always 3. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BBC5E. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_plate_above_stop_1"
   },
   {
    "address": "0xFFFF6AA0",
    "kind": "ram",
-   "name": "plate_above_stop_cells_9758_975C_out_6AA0",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BBC5E; read by 0x07ECD0. Trace throttle_plate_trace.txt: \"sequence step 22.  Mode 1: [6A9C] = 18 - 15 = 3.0;  any other mode: [6AA0] = 20 - 14 = 6.0 (constants;\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "plate_above_stop_cells_9758_975C_out_6AA0"
+   "name": "processor_test_plate_above_stop_2",
+   "comment": "f32: Processor test 2 of the routine for the target above the stop [975C]: always 6. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BBC5E. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_plate_above_stop_2"
   },
   {
    "address": "0xFFFF6AA4",
    "kind": "ram",
-   "name": "throttle_follow_test_P2119_out_6AA4",
-   "comment": "u8: worked out in the writer. Written by 0x0BBCF8; read by 0x07ECFC. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_follow_test_P2119_out_6AA4"
+   "name": "processor_test_follow_fault_1",
+   "comment": "u8: Processor test 1 of the routine for the throttle following fault [2508]: always 1. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BBCF8. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_follow_fault_1"
   },
   {
    "address": "0xFFFF6AA5",
    "kind": "ram",
-   "name": "throttle_follow_test_P2119_out_6AA5",
-   "comment": "u8: worked out in the writer. Written by 0x0BBCF8; read by 0x07ECFC. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_follow_test_P2119_out_6AA5"
+   "name": "processor_test_follow_fault_2",
+   "comment": "u8: Processor test 2 of the routine for the throttle following fault [2508]: always 1. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BBCF8. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_follow_fault_2"
   },
   {
    "address": "0xFFFF6AA6",
    "kind": "ram",
-   "name": "throttle_follow_test_allowed_out_6AA6",
-   "comment": "u8: worked out in the writer. Written by 0x0BBBF4; read by 0x07ECAE. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_follow_test_allowed_out_6AA6"
+   "name": "processor_test_follow_allowed_1",
+   "comment": "u8: Processor test 1 of the routine for the throttle following test permit [9768]: always 1. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BBBF4. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_follow_allowed_1"
   },
   {
    "address": "0xFFFF6AA8",
@@ -91991,12 +91991,12 @@
   {
    "address": "0xFFFF8554",
    "kind": "ram",
-   "name": "requested_torque_pedal_base_out_8554",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BC468; read by 0x04F574, 0x04FAA8, 0x08641C. Trace requested_torque_trace.txt: \"records hold different data); check_chain: [8554] = [8558] / record 0x0AF144([679C]) in 60 steady states.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "requested_torque_pedal_base_out_8554"
+   "name": "request_part_of_base_torque",
+   "comment": "f32: Torque request [8558] divided by the base torque at this rpm. Axis of the throttle target maps. Written by 0x0BC468. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "request_part_of_base_torque"
   },
   {
    "address": "0xFFFF8558",
@@ -92091,12 +92091,12 @@
   {
    "address": "0xFFFF8584",
    "kind": "ram",
-   "name": "request_as_pedal_sport_map_out_8584",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BD68C; read by 0x016078, 0x0243B6, 0x04530A and 4 more. Trace torque_map_backwards_trace.txt: \"CONTRACT   [8584] := the Sport pedal map read backwards at the request [8574].\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_as_pedal_sport_map_out_8584"
+   "name": "request_as_sport_pedal_percent",
+   "comment": "f32: The smallest pedal percent at which the Sport map gives the request [8574]. Written by 0x0BD68C. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "request_as_sport_pedal_percent"
   },
   {
    "address": "0xFFFF8588",
@@ -92221,12 +92221,12 @@
   {
    "address": "0xFFFF85BC",
    "kind": "ram",
-   "name": "requested_torque_from_pedal_out_85BC",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x04F574, 0x08641C, 0x0BCD46. Trace base_timing_trace.txt: \"written with 0x0BDBCC; [8694] = ~bits.  All three rates are 100.0, and [85BC] is the\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "requested_torque_from_pedal_out_85BC"
+   "name": "pedal_request_change_85BC",
+   "comment": "f32: Change of the pedal request [85B8] since the last pass; 0 on the first. Written by 0x0BCEA4. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "pedal_request_change_85BC"
   },
   {
    "address": "0xFFFF85C0",
@@ -92291,122 +92291,122 @@
   {
    "address": "0xFFFF8608",
    "kind": "ram",
-   "name": "request_with_cruise_and_cap_limit_8608",
-   "comment": "32 bit: result of min(). Written by 0x0BCB2A; read by 0x07E82A. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_with_cruise_and_cap_limit_8608"
+   "name": "processor_test_cruise_and_cap_2",
+   "comment": "f32: Processor test 2 of the routine for the request [8574]: always 30. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCB2A. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_cruise_and_cap_2"
   },
   {
    "address": "0xFFFF860C",
    "kind": "ram",
-   "name": "requested_torque_from_pedal_out_860C",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E890. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "requested_torque_from_pedal_out_860C"
+   "name": "processor_test_pedal_request_1",
+   "comment": "f32: Processor test 1 of the routine for the request from the pedal [85B8]: always 262.35. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCEA4. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_pedal_request_1"
   },
   {
    "address": "0xFFFF8610",
    "kind": "ram",
-   "name": "requested_torque_from_pedal_out_8610",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E8C0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "requested_torque_from_pedal_out_8610"
+   "name": "processor_test_pedal_step_1",
+   "comment": "f32: Processor test 1 of the routine for the change of the pedal request [85BC]: always 62.35. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCEA4. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_pedal_step_1"
   },
   {
    "address": "0xFFFF8614",
    "kind": "ram",
-   "name": "requested_torque_from_pedal_out_8614",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E890. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "requested_torque_from_pedal_out_8614"
+   "name": "processor_test_pedal_request_2",
+   "comment": "f32: Processor test 2 of the routine for the request from the pedal [85B8]: always 215.63. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCEA4. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_pedal_request_2"
   },
   {
    "address": "0xFFFF8618",
    "kind": "ram",
-   "name": "requested_torque_from_pedal_out_8618",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E8C0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "requested_torque_from_pedal_out_8618"
+   "name": "processor_test_pedal_step_2",
+   "comment": "f32: Processor test 2 of the routine for the change of the pedal request [85BC]: always 15.63. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCEA4. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_pedal_step_2"
   },
   {
    "address": "0xFFFF861C",
    "kind": "ram",
-   "name": "requested_torque_from_pedal_out_861C",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E890. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "requested_torque_from_pedal_out_861C"
+   "name": "processor_test_pedal_request_3",
+   "comment": "f32: Processor test 3 of the routine for the request from the pedal [85B8]: always 114.99. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCEA4. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_pedal_request_3"
   },
   {
    "address": "0xFFFF8620",
    "kind": "ram",
-   "name": "requested_torque_from_pedal_out_8620",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E8C0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "requested_torque_from_pedal_out_8620"
+   "name": "processor_test_pedal_step_3",
+   "comment": "f32: Processor test 3 of the routine for the change of the pedal request [85BC]: always 14.99. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCEA4. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_pedal_step_3"
   },
   {
    "address": "0xFFFF8624",
    "kind": "ram",
-   "name": "requested_torque_pedal_base_table_8624",
-   "comment": "32 bit: result of table 0x0ABCBC. Written by 0x0BC468; read by 0x07E8F2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "requested_torque_pedal_base_table_8624"
+   "name": "processor_test_plate_map_1",
+   "comment": "f32: Processor test 1 of the routine for the plate angle [8550]: 4.0 in this tune. It reads the last cell of the real throttle maps, clipped at 4 (item 301). Written by 0x0BC468. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_plate_map_1"
   },
   {
    "address": "0xFFFF8628",
    "kind": "ram",
-   "name": "requested_torque_pedal_base_clear_8628",
-   "comment": "32 bit: only 0 was stored in the runs. Written by 0x0BC468; read by 0x07E8F2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "requested_torque_pedal_base_clear_8628"
+   "name": "processor_test_plate_map_2",
+   "comment": "f32: Processor test 2 of the routine for the plate angle [8550]: 0. Written by 0x0BC468. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_plate_map_2"
   },
   {
    "address": "0xFFFF8630",
    "kind": "ram",
-   "name": "request_follower_85DC_limit_8630",
-   "comment": "32 bit: result of max(). Written by 0x0BCD46; read by 0x07E864. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_follower_85DC_limit_8630"
+   "name": "processor_test_follower_2",
+   "comment": "f32: Processor test 2 of the routine for the request follower [85DC]: always 50. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCD46. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_follower_2"
   },
   {
    "address": "0xFFFF8634",
    "kind": "ram",
-   "name": "request_rise_ramp_limit_8634",
-   "comment": "32 bit: result of min(). Written by 0x0BC728; read by 0x07EADC. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_ramp_limit_8634"
+   "name": "processor_test_rise_ramp_1",
+   "comment": "f32: Processor test 1 of the routine for the rising ramp [8564]: always 50. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BC728. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_rise_ramp_1"
   },
   {
    "address": "0xFFFF8638",
    "kind": "ram",
-   "name": "request_rise_ramp_limit_8638",
-   "comment": "32 bit: result of min(). Written by 0x0BC728; read by 0x07EADC. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rise_ramp_limit_8638"
+   "name": "processor_test_rise_ramp_2",
+   "comment": "f32: Processor test 2 of the routine for the rising ramp [8564]: always 100. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BC728. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_rise_ramp_2"
   },
   {
    "address": "0xFFFF863C",
@@ -92441,122 +92441,122 @@
   {
    "address": "0xFFFF864C",
    "kind": "ram",
-   "name": "request_cap_85C0_table_864C",
-   "comment": "32 bit: result of table 0x0AB724. Written by 0x0BCBBA; read by 0x07EB38. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_cap_85C0_table_864C"
+   "name": "processor_test_cap_85C0_2",
+   "comment": "f32: Processor test 2 of the routine for the cap [85C0]: always 300. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCBBA. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_cap_85C0_2"
   },
   {
    "address": "0xFFFF8650",
    "kind": "ram",
-   "name": "request_external_cap_out_8650",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BC608; read by 0x07EB7A. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_external_cap_out_8650"
+   "name": "processor_test_external_cap_1",
+   "comment": "f32: Processor test 1 of the routine for the request after the outside cap [855C]: always 100. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BC608. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_external_cap_1"
   },
   {
    "address": "0xFFFF8654",
    "kind": "ram",
-   "name": "request_external_cap_limit_8654",
-   "comment": "32 bit: result of min(). Written by 0x0BC608; read by 0x07EB7A. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_external_cap_limit_8654"
+   "name": "processor_test_external_cap_2",
+   "comment": "f32: Processor test 2 of the routine for the request after the outside cap [855C]: always 100. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BC608. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_external_cap_2"
   },
   {
    "address": "0xFFFF8658",
    "kind": "ram",
-   "name": "request_rpm_cap_500_table_8658",
-   "comment": "32 bit: result of table 0x0AB730. Written by 0x0BC57C; read by 0x07EBA6. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rpm_cap_500_table_8658"
+   "name": "processor_test_rpm_cap_1",
+   "comment": "f32: Processor test 1 of the routine for the request after the cap by rpm [8558]: always 350. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BC57C. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_rpm_cap_1"
   },
   {
    "address": "0xFFFF865C",
    "kind": "ram",
-   "name": "request_rpm_cap_500_limit_865C",
-   "comment": "32 bit: result of min(). Written by 0x0BC57C; read by 0x07EBA6. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_rpm_cap_500_limit_865C"
+   "name": "processor_test_rpm_cap_2",
+   "comment": "f32: Processor test 2 of the routine for the request after the cap by rpm [8558]: always 50. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BC57C. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_rpm_cap_2"
   },
   {
    "address": "0xFFFF8660",
    "kind": "ram",
-   "name": "request_as_pedal_sport_map_out_8660",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BD68C; read by 0x07EBD2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_as_pedal_sport_map_out_8660"
+   "name": "processor_test_request_as_pedal_1",
+   "comment": "f32: Processor test 1 of the routine for the request as a pedal angle [8584]: always 50. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BD68C. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_request_as_pedal_1"
   },
   {
    "address": "0xFFFF8664",
    "kind": "ram",
-   "name": "request_as_pedal_sport_map_out_8664",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BD68C; read by 0x07EBD2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_as_pedal_sport_map_out_8664"
+   "name": "processor_test_request_as_pedal_2",
+   "comment": "f32: Processor test 2 of the routine for the request as a pedal angle [8584]: always 10. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BD68C. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_request_as_pedal_2"
   },
   {
    "address": "0xFFFF8668",
    "kind": "ram",
-   "name": "request_as_pedal_sport_map_out_8668",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BD68C; read by 0x07EBD2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_as_pedal_sport_map_out_8668"
+   "name": "processor_test_request_as_pedal_3",
+   "comment": "f32: Processor test 3 of the routine for the request as a pedal angle [8584]: always 50. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BD68C. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_request_as_pedal_3"
   },
   {
    "address": "0xFFFF866C",
    "kind": "ram",
-   "name": "request_intelligent_limit_table_866C",
-   "comment": "32 bit: result of table 0x0AB73C. Written by 0x0BD514; read by 0x07EC42. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_intelligent_limit_table_866C"
+   "name": "processor_test_limit_85C4_1",
+   "comment": "f32: Processor test 1 of the routine for the limit [85C4]: always 200. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BD514. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_limit_85C4_1"
   },
   {
    "address": "0xFFFF8670",
    "kind": "ram",
-   "name": "request_intelligent_limit_table_8670",
-   "comment": "32 bit: result of table 0x0AB748. Written by 0x0BD514; read by 0x07EC42. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_intelligent_limit_table_8670"
+   "name": "processor_test_limit_85C4_2",
+   "comment": "f32: Processor test 2 of the routine for the limit [85C4]: always 400. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BD514. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_limit_85C4_2"
   },
   {
    "address": "0xFFFF8674",
    "kind": "ram",
-   "name": "request_table_cap_500_limit_8674",
-   "comment": "32 bit: result of min(). Written by 0x0BCAA0; read by 0x07EE00. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_table_cap_500_limit_8674"
+   "name": "processor_test_table_cap_1",
+   "comment": "f32: Processor test 1 of the routine for the cap of routine 0x0BCAA0: always 200. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCAA0. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_table_cap_1"
   },
   {
    "address": "0xFFFF8678",
    "kind": "ram",
-   "name": "request_table_cap_500_table_8678",
-   "comment": "32 bit: result of table 0x0ABD10. Written by 0x0BCAA0; read by 0x07EE00. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_table_cap_500_table_8678"
+   "name": "processor_test_table_cap_2",
+   "comment": "f32: Processor test 2 of the routine for the cap of routine 0x0BCAA0: always 300. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCAA0. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "processor_test_table_cap_2"
   },
   {
    "address": "0xFFFF867C",
@@ -103321,12 +103321,12 @@
   {
    "address": "0xFFFF975C",
    "kind": "ram",
-   "name": "plate_above_stop_cells_9758_975C_out_975C",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BBC5E; read by 0x07052C, 0x08641C, 0x0BBCF8. Trace throttle_plate_trace.txt: \"CONTRACT   r4 = mode.  Mode 0: u8 [9739] == 0: [9758] = [44B4] - [20F4], [975C] = [8CE0] - [20F4];\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "plate_above_stop_cells_9758_975C_out_975C"
+   "name": "motor_target_above_stop",
+   "comment": "f32: Throttle motor target above the learned closed stop, degrees. [9758] is the measured plate. Written by 0x0BBC5E. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "motor_target_above_stop"
   },
   {
    "address": "0xFFFF9760",
@@ -128551,12 +128551,12 @@
   {
    "address": "0xFFFF8438",
    "kind": "ram",
-   "name": "final_plate_target_842C_out_8438",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BBF98; used by 0x014DEE, 0x04F26C, 0x08641C and 1 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "final_plate_target_842C_out_8438"
+   "name": "plate_target_before_bench_choice",
+   "comment": "f32: Plate target before the test-bench choice [844C], 0 to 86. Equal to [842C] in normal use. Written by 0x0BBF98. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "plate_target_before_bench_choice"
   },
   {
    "address": "0xFFFF844E",
@@ -128621,32 +128621,32 @@
   {
    "address": "0xFFFF8550",
    "kind": "ram",
-   "name": "requested_torque_pedal_base_out_8550",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BC468; used by 0x04F2E8, 0x04F574, 0x08641C and 2 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "requested_torque_pedal_base_out_8550"
+   "name": "plate_angle_from_torque_maps",
+   "comment": "f32: Plate angle from the Cruise and Non-Cruise throttle maps, blended by [90A8]. Written by 0x0BC468. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "plate_angle_from_torque_maps"
   },
   {
    "address": "0xFFFF8574",
    "kind": "ram",
-   "name": "request_with_cruise_and_cap_out_8574",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BCB2A; used by 0x04F2FC, 0x04F574, 0x04FC54 and 3 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "request_with_cruise_and_cap_out_8574"
+   "name": "request_after_cruise_control",
+   "comment": "f32: Torque request: the pedal's, or the larger of it and cruise control's [60AC], not above [85C0]. Written by 0x0BCB2A. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "request_after_cruise_control"
   },
   {
    "address": "0xFFFF85A0",
    "kind": "ram",
-   "name": "requested_torque_from_pedal_out_85A0",
-   "comment": "32 bit: worked out in the writer. Written by 0x0BCEA4; used by 0x04F2FC, 0x04FC54, 0x0BD68C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "requested_torque_from_pedal_out_85A0"
+   "name": "rpm_for_pedal_request_85A0",
+   "comment": "f32: Engine speed [679C] used for the pedal request. Written by 0x0BCEA4. (item 802)",
+   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
+   "item": 802,
+   "cluster": "torque_test_copies",
+   "decoded_name": "rpm_for_pedal_request_85A0"
   },
   {
    "address": "0xFFFF8CA8",

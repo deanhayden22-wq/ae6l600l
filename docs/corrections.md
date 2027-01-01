@@ -15300,3 +15300,15 @@ Trace: `disassembly/analysis/boost_ac_cells_trace.txt`. Emulation: `scripts/trac
 * **Fixed on a manual car:** `[5BE0]`, `[5DD7]` = 1, `[5DD8]` = 0, `[5D79]` = 0.
 
 No new lever. Nothing here needs a log.
+
+---
+
+## 802. 52 pedal and torque request cells have a meaning now; 37 of them are results of the processor test and never move — **ANSWERS plan row 602; REPLACES names of items 445 and 449; CLOSES the open point of item 301; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/torque_test_copies_trace.txt`. Emulation: `scripts/trace/emu_torque_test_copies.py` (18 checks, all PASS).
+
+* **Test results, not live:** 37 cells hold one fixed number each. The ECU runs its real pedal, torque and throttle code again with made-up inputs every 32 ms, to test the processor. Do not log them. Item 301 left nine of them open; each now has the live cell it belongs to.
+* **Live, 15 cells,** in order: pedal travel `[64A0]`, percent `[64B0]`, shaped percent `[64A8]`, pedal as used `[64D8]`, request `[85B8]`, with cruise control `[8574]`, part of base torque `[8554]`, plate angle `[8550]`, plate target `[842C]`.
+* **One bad pedal sensor:** the pedal is then the smaller of the good sensor and 15 percent. Both bad: fixed at 5.9 percent.
+
+No new lever. Nothing here needs a log.

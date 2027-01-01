@@ -26646,12 +26646,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: worked out in the writer. Written by 0x015D58; read by 0x0BCD46. Trace "
             + "dash_messages_trace.txt: \"CONTRACT   [5DEF] := 1 after 20 of those passes; never here.\" (item "
             + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF5DF0L, "gearbox_request_ignored_flag_out_5DF0",
-            "[TRACED] u8: worked out in the writer. Written by 0x0BB400; read by 0x07EC02. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF5DF1L, "gearbox_request_ignored_flag_out_5DF1",
-            "[TRACED] u8: worked out in the writer. Written by 0x0BB400; read by 0x07EC02. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF5DF0L, "processor_test_gearbox_ignored_1",
+            "[TRACED] u8: Processor test 1 of the routine for the gearbox request flag [5D86]: always 1. Not "
+            + "a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB400. (item "
+            + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF5DF1L, "processor_test_gearbox_ignored_2",
+            "[TRACED] u8: Processor test 2 of the routine for the gearbox request flag [5D86]: always 1. Not "
+            + "a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB400. (item "
+            + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
         count += labelComment(0xFFFF5DF2L, "gearbox_request_ignored_check_5DF2",
             "[TRACED] u8: Complement of [5D86], for the double-store self-test. Written by 0x0142CC, "
             + "0x0BB400. (item 801) Trace: boost_ac_cells_trace.txt (corrections item 801).");
@@ -28126,16 +28128,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6170L, "hold_ctl_deviation_flag",
             "[TRACED] Byte = ([614A] >= 9375), written by 0x01A31C; non-zero forces byte [6165] = 0. Trace: "
             + "fns_01AF24_01991A_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF6171L, "cruise_request_combine_out_6171",
-            "[TRACED] u8: worked out in the writer. Written by 0x0BB52C; read by 0x07EC6E. Trace "
-            + "requested_torque_trace.txt: \"mode 0: sequence step 24; [6155] = v; [6173] = ~v        mode 1: "
-            + "[6171] = v        other: [6172] = v\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF6172L, "cruise_request_combine_out_6172",
-            "[TRACED] u8: worked out in the writer. Written by 0x0BB52C; read by 0x07EC6E. Trace "
-            + "requested_torque_trace.txt: \"mode 0: sequence step 24; [6155] = v; [6173] = ~v        mode 1: "
-            + "[6171] = v        other: [6172] = v\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF6171L, "processor_test_cruise_permit_1",
+            "[TRACED] u8: Processor test 1 of the routine for the cruise request flag [6155]: always 0. Not a "
+            + "live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB52C. (item "
+            + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF6172L, "processor_test_cruise_permit_2",
+            "[TRACED] u8: Processor test 2 of the routine for the cruise request flag [6155]: always 0. Not a "
+            + "live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB52C. (item "
+            + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
         count += labelComment(0xFFFF6173L, "cruise_request_combine_out_6173",
             "[TRACED] u8: worked out in the writer. Written by 0x01A090, 0x0BB52C; read by 0x08641C. Trace "
             + "requested_torque_trace.txt: \"mode 0: sequence step 24; [6155] = v; [6173] = ~v        mode 1: "
@@ -29172,29 +29172,31 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF64A0L, "pedal_travel_after_zero",
             "[TRACED] f32 pedal travel after the learned zero. (item 421) Trace: sensor_area_cells_trace.txt "
             + "(corrections item 421).");
-        count += labelComment(0xFFFF64A4L, "pedal_percent_calc_limit_64A4",
-            "[TRACED] 32 bit: result of max(). Written by 0x0BB5C8; read by 0x06C414, 0x06C4A2. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF64A8L, "pedal_percent_calc_out_64A8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BB5C8; read by 0x01912E, 0x01A1B8, "
-            + "0x02121C and 3 more. Trace base_timing_trace.txt: \"bytes only, not emulated; [64A8] is not "
-            + "decoded).  [log] the logged pedal channel has 0.39 % steps and reads\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF64ACL, "pedal_percent_calc_out_64AC",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x0BB5C8; read by 0x0BB90C. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF64B0L, "pedal_percent_calc_out_64B0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BB5C8; read by 0x02121C, 0x08641C. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF64B4L, "pedal_percent_calc_work_64B4",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x0BB5C8; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF64B8L, "pedal_percent_calc_limit_64B8",
-            "[TRACED] 32 bit: result of max(). Written by 0x0BB5C8; read by 0x02121C, 0x08641C. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF64BCL, "pedal_percent_calc_limit_64BC",
-            "[UNVERIFIED] 32 bit: result of max(). Written by 0x0BB5C8; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF64A4L, "pedal2_travel_after_zero",
+            "[TRACED] f32: Travel of pedal sensor 2 from its learned rest position. [64A0] is the same for "
+            + "sensor 1. Written by 0x0BB5C8. (item 802) Trace: torque_test_copies_trace.txt (corrections item "
+            + "802).");
+        count += labelComment(0xFFFF64A8L, "pedal1_percent_shaped",
+            "[TRACED] f32: Pedal percent of sensor 1 through the shape table 0x0AB134; 15 when sensor 1 is "
+            + "bad. Becomes [64D8] after the speed limit factor. Written by 0x0BB5C8. (item 802) Trace: "
+            + "torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF64ACL, "pedal2_percent_shaped",
+            "[UNVERIFIED] f32: The same for sensor 2. Used only when a sensor is bad. Written by 0x0BB5C8. (item "
+            + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF64B0L, "pedal1_percent_straight",
+            "[TRACED] f32: Pedal percent of sensor 1, straight line, after the dead travel [64D4]. Kept as it "
+            + "was when sensor 1 is bad. Written by 0x0BB5C8. (item 802) Trace: torque_test_copies_trace.txt "
+            + "(corrections item 802).");
+        count += labelComment(0xFFFF64B4L, "pedal2_percent_straight",
+            "[UNVERIFIED] f32: The same for sensor 2, after 1.34 of dead travel. Written by 0x0BB5C8. (item 802) "
+            + "Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF64B8L, "pedal1_travel_no_play_64B8",
+            "[TRACED] f32: Travel of sensor 1 with the play taken out. The play is set to 0, so it equals "
+            + "[64A0]. Written by 0x0BB5C8. (item 802) Trace: torque_test_copies_trace.txt (corrections item "
+            + "802).");
+        count += labelComment(0xFFFF64BCL, "pedal2_travel_no_play_64BC",
+            "[UNVERIFIED] f32: The same for sensor 2, equal to [64A4]. Written by 0x0BB5C8. (item 802) Trace: "
+            + "torque_test_copies_trace.txt (corrections item 802).");
         count += labelComment(0xFFFF64C0L, "pedal1_scaled_copy_64C0",
             "[TRACED] 32 bit: copy of [4118] (follows it in 100% of the runs). Written by 0x02121C, 0x021338; "
             + "read by 0x021416, 0x06C414, 0x06C4A2 and 3 more. (item 444) Trace: "
@@ -29258,18 +29260,22 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: worked out in the writer. Written by 0x021094, 0x02121C, 0x0219C8; used only there. "
             + "Trace pedal_zero_and_speed_cut_trace.txt: \"CONTRACT   [64F7] := pedal travel over / under two "
             + "limits\" (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF64F8L, "pedal_percent_calc_table_64F8",
-            "[TRACED] 32 bit: result of table 0x0AB6C4. Written by 0x0BB5C8; read by 0x07E6D2. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF64FCL, "pedal_percent_calc_table_64FC",
-            "[TRACED] 32 bit: result of table 0x0AB6C4. Written by 0x0BB5C8; read by 0x07E6D2. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF6500L, "pedal_percent_final_out_6500",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BB90C; read by 0x07E714. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF6504L, "pedal_percent_final_out_6504",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BB90C; read by 0x07E714. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF64F8L, "processor_test_pedal_percent_1",
+            "[TRACED] f32: Processor test 1 of the routine for the pedal percent [64A8]: always 100. Not a "
+            + "live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB5C8. (item "
+            + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF64FCL, "processor_test_pedal_percent_2",
+            "[TRACED] f32: Processor test 2 of the routine for the pedal percent [64A8]: always 100. Not a "
+            + "live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB5C8. (item "
+            + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF6500L, "processor_test_pedal_final_1",
+            "[TRACED] f32: Processor test 1 of the routine for the pedal as used [64D8]: always 45. Not a "
+            + "live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB90C. (item "
+            + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF6504L, "processor_test_pedal_final_2",
+            "[TRACED] f32: Processor test 2 of the routine for the pedal as used [64D8]: always 8. Not a live "
+            + "value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BB90C. (item 802) "
+            + "Trace: torque_test_copies_trace.txt (corrections item 802).");
         count += labelComment(0xFFFF6508L, "pedal_speed_limit_factor_table_6508",
             "[TRACED] 32 bit: result of table 0x0AB6D0. Written by 0x0BB9EA; read by 0x07E7D0. (item 445) "
             + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -30737,25 +30743,26 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x027CCE. Trace adc_self_test_trace.txt: \"[2338]..[2354], [6A64]..[6A98]: THE SELF-TEST OF THE "
             + "ANALOGUE INPUTS (CODE P060B), NOT AN AIRFLOW CORRECTION\" (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6A9CL, "plate_above_stop_cells_9758_975C_out_6A9C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BBC5E; read by 0x07ECD0. Trace "
-            + "throttle_plate_trace.txt: \"sequence step 22.  Mode 1: [6A9C] = 18 - 15 = 3.0;  any other mode: "
-            + "[6AA0] = 20 - 14 = 6.0 (constants;\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF6AA0L, "plate_above_stop_cells_9758_975C_out_6AA0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BBC5E; read by 0x07ECD0. Trace "
-            + "throttle_plate_trace.txt: \"sequence step 22.  Mode 1: [6A9C] = 18 - 15 = 3.0;  any other mode: "
-            + "[6AA0] = 20 - 14 = 6.0 (constants;\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF6AA4L, "throttle_follow_test_P2119_out_6AA4",
-            "[TRACED] u8: worked out in the writer. Written by 0x0BBCF8; read by 0x07ECFC. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF6AA5L, "throttle_follow_test_P2119_out_6AA5",
-            "[TRACED] u8: worked out in the writer. Written by 0x0BBCF8; read by 0x07ECFC. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF6AA6L, "throttle_follow_test_allowed_out_6AA6",
-            "[TRACED] u8: worked out in the writer. Written by 0x0BBBF4; read by 0x07ECAE. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF6A9CL, "processor_test_plate_above_stop_1",
+            "[TRACED] f32: Processor test 1 of the routine for the target above the stop [975C]: always 3. "
+            + "Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BBC5E. "
+            + "(item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF6AA0L, "processor_test_plate_above_stop_2",
+            "[TRACED] f32: Processor test 2 of the routine for the target above the stop [975C]: always 6. "
+            + "Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BBC5E. "
+            + "(item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF6AA4L, "processor_test_follow_fault_1",
+            "[TRACED] u8: Processor test 1 of the routine for the throttle following fault [2508]: always 1. "
+            + "Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BBCF8. "
+            + "(item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF6AA5L, "processor_test_follow_fault_2",
+            "[TRACED] u8: Processor test 2 of the routine for the throttle following fault [2508]: always 1. "
+            + "Not a live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BBCF8. "
+            + "(item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF6AA6L, "processor_test_follow_allowed_1",
+            "[TRACED] u8: Processor test 1 of the routine for the throttle following test permit [9768]: "
+            + "always 1. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BBBF4. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
         count += labelComment(0xFFFF6AA8L, "plate_above_stop_cells_9758_975C_out_6AA8",
             "[TRACED] 32 bit: worked out in the writer. Written by 0x07052C, 0x0BBC5E; read by 0x08641C. "
             + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -35411,9 +35418,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8434L, "plate_target_pedal_copy",
             "[TRACED] f32 copy of [8550] (pedal-table plate target), writer 0x04F2E8 at 04F2F0. Trace: "
             + "throttle_plate_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF8438L, "final_plate_target_842C_out_8438",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BBF98; used by 0x014DEE, 0x04F26C, "
-            + "0x08641C and 1 more. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF8438L, "plate_target_before_bench_choice",
+            "[TRACED] f32: Plate target before the test-bench choice [844C], 0 to 86. Equal to [842C] in "
+            + "normal use. Written by 0x0BBF98. (item 802) Trace: torque_test_copies_trace.txt (corrections "
+            + "item 802).");
         count += labelComment(0xFFFF843CL, "plate_target_bench_offset",
             "[UNVERIFIED] f32: used only when [844C] = 3. No writer. (item 437) Trace: "
             + "cells_without_writer_trace.txt (corrections item 437).");
@@ -35491,14 +35499,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF854CL, "block_844E_start_values_work_854C",
             "[TRACED] u8: worked out in the writer. Written by 0x04F26C, 0x0BC328; used by 0x0BC328. (item "
             + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF8550L, "requested_torque_pedal_base_out_8550",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BC468; used by 0x04F2E8, 0x04F574, "
-            + "0x08641C and 2 more. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF8554L, "requested_torque_pedal_base_out_8554",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BC468; read by 0x04F574, 0x04FAA8, "
-            + "0x08641C. Trace requested_torque_trace.txt: \"records hold different data); check_chain: [8554] = "
-            + "[8558] / record 0x0AF144([679C]) in 60 steady states.\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8550L, "plate_angle_from_torque_maps",
+            "[TRACED] f32: Plate angle from the Cruise and Non-Cruise throttle maps, blended by [90A8]. "
+            + "Written by 0x0BC468. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8554L, "request_part_of_base_torque",
+            "[TRACED] f32: Torque request [8558] divided by the base torque at this rpm. Axis of the throttle "
+            + "target maps. Written by 0x0BC468. (item 802) Trace: torque_test_copies_trace.txt (corrections "
+            + "item 802).");
         count += labelComment(0xFFFF8558L, "request_rpm_cap_500_limit_8558",
             "[TRACED] 32 bit: result of min(). Written by 0x0BC57C; read by 0x0139F0, 0x013D58, 0x014DEE and "
             + "4 more. Trace rpm_679C_trace.txt: \"Byte 1 is [5D8C] / 1.6 and [5D8C] is not [8558]:\" (item 445) "
@@ -35531,9 +35538,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "2 more. Trace requested_torque_trace.txt: \"[8570] = min([8574], record 0x0AF280 at (+4 = f32 "
             + "[3234], +8 = [679C])) and its complement [86C0];\" (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8574L, "request_with_cruise_and_cap_out_8574",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BCB2A; used by 0x04F2FC, 0x04F574, "
-            + "0x04FC54 and 3 more. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF8574L, "request_after_cruise_control",
+            "[TRACED] f32: Torque request: the pedal's, or the larger of it and cruise control's [60AC], not "
+            + "above [85C0]. Written by 0x0BCB2A. (item 802) Trace: torque_test_copies_trace.txt (corrections "
+            + "item 802).");
         count += labelComment(0xFFFF8578L, "lookup_0AF37C_times_857C_to_8578_out_8578",
             "[TRACED] 32 bit: worked out in the writer. Written by 0x04FAA8; read by 0x0BC468. Trace "
             + "requested_torque_trace.txt: \"last column. [90A8] is the cruise / non-cruise blend weight "
@@ -35546,11 +35554,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 1.0 / 0.0 from 0x04FB0A: 1.0 only when both positions are below [0F8AE4] = -1.0 "
             + "(hysteresis +6) and 0 <= [6350] <= 120. 0.0 as calibrated. Consumer not followed. Trace: "
             + "avcs_target_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF8584L, "request_as_pedal_sport_map_out_8584",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BD68C; read by 0x016078, 0x0243B6, "
-            + "0x04530A and 4 more. Trace torque_map_backwards_trace.txt: \"CONTRACT   [8584] := the Sport pedal "
-            + "map read backwards at the request [8574].\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF8584L, "request_as_sport_pedal_percent",
+            "[TRACED] f32: The smallest pedal percent at which the Sport map gives the request [8574]. "
+            + "Written by 0x0BD68C. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
         count += labelComment(0xFFFF8588L, "request_rise_limits_by_gear_out_8588",
             "[TRACED] 32 bit: worked out in the writer. Written by 0x04F6E8; read by 0x04F9D8, 0x0BC728. "
             + "Trace requested_torque_trace.txt: \"gear 2 at 40 km/h where [8588] = 3.0 is below the light "
@@ -35575,9 +35581,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF859CL, "requested_torque_from_pedal_table_859C",
             "[TRACED] 32 bit: result of table 0x0AF30C. Written by 0x0BCEA4; used only there. (item 445) "
             + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF85A0L, "requested_torque_from_pedal_out_85A0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BCEA4; used by 0x04F2FC, 0x04FC54, "
-            + "0x0BD68C. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF85A0L, "rpm_for_pedal_request_85A0",
+            "[TRACED] f32: Engine speed [679C] used for the pedal request. Written by 0x0BCEA4. (item 802) "
+            + "Trace: torque_test_copies_trace.txt (corrections item 802).");
         count += labelComment(0xFFFF85A4L, "requested_torque_from_pedal_table_85A4",
             "[TRACED] 32 bit: result of table 0x0AF30C. Written by 0x0BCEA4; used only there. (item 445) "
             + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -35597,11 +35603,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] 32 bit: result of table 0x0AF30C. Written by 0x0BCEA4; read by 0x04F574, 0x08641C, "
             + "0x0BCD46. Trace requested_torque_trace.txt: \"[85B8] = 0 and the three \"has a previous value\" "
             + "bytes = 1.\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF85BCL, "requested_torque_from_pedal_out_85BC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x04F574, 0x08641C, "
-            + "0x0BCD46. Trace base_timing_trace.txt: \"written with 0x0BDBCC; [8694] = ~bits.  All three rates "
-            + "are 100.0, and [85BC] is the\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF85BCL, "pedal_request_change_85BC",
+            "[TRACED] f32: Change of the pedal request [85B8] since the last pass; 0 on the first. Written by "
+            + "0x0BCEA4. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
         count += labelComment(0xFFFF85C0L, "request_cap_85C0_limit_85C0",
             "[TRACED] 32 bit: result of max(). Written by 0x0BCBBA; read by 0x04F574, 0x08641C, 0x0BCB2A. "
             + "Trace small_results_trace.txt: \"CONTRACT   r4 = 0: cap [85C0]: 500 with a manual gearbox. r4 = "
@@ -35657,45 +35661,56 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8604L, "selftest_request_with_cruise",
             "[TRACED] Self-test result of 0x0BCB2A (item 395). (item 395) Trace: small_results_trace.txt "
             + "(corrections item 395).");
-        count += labelComment(0xFFFF8608L, "request_with_cruise_and_cap_limit_8608",
-            "[TRACED] 32 bit: result of min(). Written by 0x0BCB2A; read by 0x07E82A. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF860CL, "requested_torque_from_pedal_out_860C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E890. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8610L, "requested_torque_from_pedal_out_8610",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E8C0. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8614L, "requested_torque_from_pedal_out_8614",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E890. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8618L, "requested_torque_from_pedal_out_8618",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E8C0. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF861CL, "requested_torque_from_pedal_out_861C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E890. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8620L, "requested_torque_from_pedal_out_8620",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BCEA4; read by 0x07E8C0. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8624L, "requested_torque_pedal_base_table_8624",
-            "[TRACED] 32 bit: result of table 0x0ABCBC. Written by 0x0BC468; read by 0x07E8F2. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8628L, "requested_torque_pedal_base_clear_8628",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x0BC468; read by 0x07E8F2. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8608L, "processor_test_cruise_and_cap_2",
+            "[TRACED] f32: Processor test 2 of the routine for the request [8574]: always 30. Not a live "
+            + "value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCB2A. (item 802) "
+            + "Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF860CL, "processor_test_pedal_request_1",
+            "[TRACED] f32: Processor test 1 of the routine for the request from the pedal [85B8]: always "
+            + "262.35. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BCEA4. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8610L, "processor_test_pedal_step_1",
+            "[TRACED] f32: Processor test 1 of the routine for the change of the pedal request [85BC]: always "
+            + "62.35. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BCEA4. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8614L, "processor_test_pedal_request_2",
+            "[TRACED] f32: Processor test 2 of the routine for the request from the pedal [85B8]: always "
+            + "215.63. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BCEA4. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8618L, "processor_test_pedal_step_2",
+            "[TRACED] f32: Processor test 2 of the routine for the change of the pedal request [85BC]: always "
+            + "15.63. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BCEA4. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF861CL, "processor_test_pedal_request_3",
+            "[TRACED] f32: Processor test 3 of the routine for the request from the pedal [85B8]: always "
+            + "114.99. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BCEA4. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8620L, "processor_test_pedal_step_3",
+            "[TRACED] f32: Processor test 3 of the routine for the change of the pedal request [85BC]: always "
+            + "14.99. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BCEA4. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8624L, "processor_test_plate_map_1",
+            "[TRACED] f32: Processor test 1 of the routine for the plate angle [8550]: 4.0 in this tune. It "
+            + "reads the last cell of the real throttle maps, clipped at 4 (item 301). Written by 0x0BC468. "
+            + "(item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8628L, "processor_test_plate_map_2",
+            "[TRACED] f32: Processor test 2 of the routine for the plate angle [8550]: 0. Written by "
+            + "0x0BC468. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
         count += labelComment(0xFFFF862CL, "selftest_request_follower",
             "[TRACED] Self-test result of 0x0BCD46 (item 395). (item 395) Trace: small_results_trace.txt "
             + "(corrections item 395).");
-        count += labelComment(0xFFFF8630L, "request_follower_85DC_limit_8630",
-            "[TRACED] 32 bit: result of max(). Written by 0x0BCD46; read by 0x07E864. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8634L, "request_rise_ramp_limit_8634",
-            "[TRACED] 32 bit: result of min(). Written by 0x0BC728; read by 0x07EADC. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8638L, "request_rise_ramp_limit_8638",
-            "[TRACED] 32 bit: result of min(). Written by 0x0BC728; read by 0x07EADC. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8630L, "processor_test_follower_2",
+            "[TRACED] f32: Processor test 2 of the routine for the request follower [85DC]: always 50. Not a "
+            + "live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCD46. (item "
+            + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8634L, "processor_test_rise_ramp_1",
+            "[TRACED] f32: Processor test 1 of the routine for the rising ramp [8564]: always 50. Not a live "
+            + "value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BC728. (item 802) "
+            + "Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8638L, "processor_test_rise_ramp_2",
+            "[TRACED] f32: Processor test 2 of the routine for the rising ramp [8564]: always 100. Not a live "
+            + "value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BC728. (item 802) "
+            + "Trace: torque_test_copies_trace.txt (corrections item 802).");
         count += labelComment(0xFFFF863CL, "requested_torque_fall_decay_limit_863C",
             "[TRACED] 32 bit: result of max(). Written by 0x0BC87C; read by 0x07EB08. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -35708,42 +35723,54 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8648L, "selftest_request_cap",
             "[TRACED] Self-test result of 0x0BCBBA (item 395). (item 395) Trace: small_results_trace.txt "
             + "(corrections item 395).");
-        count += labelComment(0xFFFF864CL, "request_cap_85C0_table_864C",
-            "[TRACED] 32 bit: result of table 0x0AB724. Written by 0x0BCBBA; read by 0x07EB38. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8650L, "request_external_cap_out_8650",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BC608; read by 0x07EB7A. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8654L, "request_external_cap_limit_8654",
-            "[TRACED] 32 bit: result of min(). Written by 0x0BC608; read by 0x07EB7A. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8658L, "request_rpm_cap_500_table_8658",
-            "[TRACED] 32 bit: result of table 0x0AB730. Written by 0x0BC57C; read by 0x07EBA6. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF865CL, "request_rpm_cap_500_limit_865C",
-            "[TRACED] 32 bit: result of min(). Written by 0x0BC57C; read by 0x07EBA6. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8660L, "request_as_pedal_sport_map_out_8660",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BD68C; read by 0x07EBD2. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8664L, "request_as_pedal_sport_map_out_8664",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BD68C; read by 0x07EBD2. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8668L, "request_as_pedal_sport_map_out_8668",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BD68C; read by 0x07EBD2. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF866CL, "request_intelligent_limit_table_866C",
-            "[TRACED] 32 bit: result of table 0x0AB73C. Written by 0x0BD514; read by 0x07EC42. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8670L, "request_intelligent_limit_table_8670",
-            "[TRACED] 32 bit: result of table 0x0AB748. Written by 0x0BD514; read by 0x07EC42. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8674L, "request_table_cap_500_limit_8674",
-            "[TRACED] 32 bit: result of min(). Written by 0x0BCAA0; read by 0x07EE00. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8678L, "request_table_cap_500_table_8678",
-            "[TRACED] 32 bit: result of table 0x0ABD10. Written by 0x0BCAA0; read by 0x07EE00. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF864CL, "processor_test_cap_85C0_2",
+            "[TRACED] f32: Processor test 2 of the routine for the cap [85C0]: always 300. Not a live value; "
+            + "the check in 0x07E31C compares it with a fixed number. Written by 0x0BCBBA. (item 802) Trace: "
+            + "torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8650L, "processor_test_external_cap_1",
+            "[TRACED] f32: Processor test 1 of the routine for the request after the outside cap [855C]: "
+            + "always 100. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BC608. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8654L, "processor_test_external_cap_2",
+            "[TRACED] f32: Processor test 2 of the routine for the request after the outside cap [855C]: "
+            + "always 100. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BC608. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8658L, "processor_test_rpm_cap_1",
+            "[TRACED] f32: Processor test 1 of the routine for the request after the cap by rpm [8558]: "
+            + "always 350. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BC57C. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF865CL, "processor_test_rpm_cap_2",
+            "[TRACED] f32: Processor test 2 of the routine for the request after the cap by rpm [8558]: "
+            + "always 50. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BC57C. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8660L, "processor_test_request_as_pedal_1",
+            "[TRACED] f32: Processor test 1 of the routine for the request as a pedal angle [8584]: always "
+            + "50. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BD68C. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8664L, "processor_test_request_as_pedal_2",
+            "[TRACED] f32: Processor test 2 of the routine for the request as a pedal angle [8584]: always "
+            + "10. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BD68C. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8668L, "processor_test_request_as_pedal_3",
+            "[TRACED] f32: Processor test 3 of the routine for the request as a pedal angle [8584]: always "
+            + "50. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
+            + "0x0BD68C. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF866CL, "processor_test_limit_85C4_1",
+            "[TRACED] f32: Processor test 1 of the routine for the limit [85C4]: always 200. Not a live "
+            + "value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BD514. (item 802) "
+            + "Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8670L, "processor_test_limit_85C4_2",
+            "[TRACED] f32: Processor test 2 of the routine for the limit [85C4]: always 400. Not a live "
+            + "value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BD514. (item 802) "
+            + "Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8674L, "processor_test_table_cap_1",
+            "[TRACED] f32: Processor test 1 of the routine for the cap of routine 0x0BCAA0: always 200. Not a "
+            + "live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCAA0. (item "
+            + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
+        count += labelComment(0xFFFF8678L, "processor_test_table_cap_2",
+            "[TRACED] f32: Processor test 2 of the routine for the cap of routine 0x0BCAA0: always 300. Not a "
+            + "live value; the check in 0x07E31C compares it with a fixed number. Written by 0x0BCAA0. (item "
+            + "802) Trace: torque_test_copies_trace.txt (corrections item 802).");
         count += labelComment(0xFFFF867CL, "requested_torque_pedal_base_out_867C",
             "[TRACED] 32 bit: worked out in the writer. Written by 0x04F574, 0x0BC468; read by 0x08641C. "
             + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -40924,11 +40951,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9758L, "plate_measured_above_stop",
             "[TRACED] f32 [44B4]-[20F4] ([44B8]-[20FC] when [9739] != 0) (0x0BBC5E 0BBCC4); 0xFFFF975C = "
             + "[8CE0] minus the same stop. Trace: throttle_plate_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF975CL, "plate_above_stop_cells_9758_975C_out_975C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0BBC5E; read by 0x07052C, 0x08641C, "
-            + "0x0BBCF8. Trace throttle_plate_trace.txt: \"CONTRACT   r4 = mode.  Mode 0: u8 [9739] == 0: [9758] "
-            + "= [44B4] - [20F4], [975C] = [8CE0] - [20F4];\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF975CL, "motor_target_above_stop",
+            "[TRACED] f32: Throttle motor target above the learned closed stop, degrees. [9758] is the "
+            + "measured plate. Written by 0x0BBC5E. (item 802) Trace: torque_test_copies_trace.txt (corrections "
+            + "item 802).");
         count += labelComment(0xFFFF9760L, "throttle_follow_test_P2119_work_9760",
             "[TRACED] u16: worked out in the writer. Written by 0x0BBCF8; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
