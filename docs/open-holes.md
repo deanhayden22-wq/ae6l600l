@@ -618,6 +618,9 @@ in the injector driver, outside FFB — it lengthens the pulse without showing i
 
 ### Update 2026-12-28 — `[73B4]` supplies it, shown by replaying existing logs (no new drive)
 
+*(2026-12-31, corrections item 556: shown a second way. With `[73B4]` held at 0 in the whole program the command is the map itself; in the logs the extra is gone 2 s after the load
+passed 2.4.)*
+
 `scripts/analysis/replay_commanded_afr.py` runs `0x030C38` on logged MAP / RPM / coolant. Two causes, not one:
 
 * **Load.** The log's `load` leaves out "Engine Load Compensation (MP)" (`fn_01FE46_trace.txt`), so the map was being read

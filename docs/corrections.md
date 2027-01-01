@@ -14038,3 +14038,23 @@ Trace: `disassembly/analysis/wrong_injector_size_trace.txt`. Check: `scripts/tra
 * **Codes:** the limit is ±27 % from 10 g/s up and ±38 % at 4 g/s, for about 50 s. That is −24 % or +34 % in flow. A silent lamp says nothing about a 10 % error.
 * **Idle** shows more than cruise when small injectors are also slow to open; the tool of item 529 separates the two.
 * **So after a swap:** closed loop first, correct "Injector Flow Scaling", then full pedal. Added to `docs/injector-rescale.md`.
+
+---
+
+## 556. 0.1 AFR in the high-load map is worth 0.3 psi of boost at the injectors; the command of 10.3 to 10.9 in a pull is the map's 11.0 plus fuel for the rising load, gone 2 s later — **ANSWERS plan row 369; SECOND PROOF of open hole 12 (`[73B4]`); ADDS to items 519 and 521; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/mixture_injector_room_trace.txt`. Check: `scripts/trace/emu_mixture_injector_room.py` (5 checks, all PASS; needs the raw logs).
+
+| Map from load 2.9 up | Widest injector at 5600 / 6000 / 6400 rpm, 18 psi, without dead time | Boost for the same injector time as now |
+|---|---|---|
+| 10.8 | 95 / 101 / 108 % | −0.6 psi |
+| **11.0 (now)** | 94 / 100 / 106 % | 0 |
+| 11.2 | 92 / 98 / 104 % | +0.6 |
+| 11.4 | 90 / 96 / 102 % | +1.2 |
+| 11.6 | 89 / 94 / 101 % | +1.8 |
+
+* **Small lever:** even 11.6 does not make room for the 17 psi that 20.19e asks at 6000 rpm on a cold day (item 546). Lower target or bigger injectors do.
+* **Costs the safety margin:** a leaner map runs hotter and knocks sooner. The program has no answer to heat (item 551). Not a proposal.
+* **The extra fuel:** while boost rises `[73B4]` adds up to 0.09 (10.35 asked instead of 11.07). 1 s after boost is steady a tenth of an AFR is left. With `[73B4]` at 0 the command is the map.
+* **The logs agree:** 3.7 % over the map when load passes 2.4, 1.3 % after 1 s, −0.5 % after 2 s.
+* **For log reviews:** compare the command with the map only from 2 s into full boost.
