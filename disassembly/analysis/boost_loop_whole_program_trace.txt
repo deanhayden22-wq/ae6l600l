@@ -1,0 +1,78 @@
+====================================================================================================================
+FULL PEDAL WITH A TURBO THAT ANSWERS
+====================================================================================================================
+Date           : 2026-12-30 (Batch 43 row 291, corrections item 478)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_boost_loop_whole_program.py (all PASS); fn_dump listings.
+Builds on      : items 126 (boost control), 240 (pedal speed limit), 358, 418, 459 (P0108), 436, 465.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 291): does the loop reach the target, how much does it overshoot, what do the 80 % cap and the integral do in 3rd and in 5th gear?
+
+THE TURBO MODEL (scripts/trace/emu_boost_loop_whole_program.py)
+  boost heads for hold(rpm) + slope x (duty - 60 %) with a lag, and never climbs faster than the logs show at that engine speed:
+  3 psi/s at 2700 rpm, 5 at 3000, 9.5 at 3600, 14.5 at 3900, 20 at 4200, 26 at 4500 (medians of 262 logged windows with a target over 12 psi, while more than 4 psi short).
+  hold(rpm) = the boost logged at about 60 % duty.  Slope, lag and strength are not in the logs (the loop hides them), so each run is made with six different turbos.
+  Assumed: 0.08 s in the valve and hose, slope 0.55 psi per %, 550 rpm/s in 3rd and 130 in 5th.
+
+OBSERVED IN THE EMULATOR
+  rom, gear, rpm from, to, ms, outside psi, turbo (stronger psi, psi per %, lag s), target x | result (reached: s after the pedal; end: psi over the target in the last 0.5 s; above: s over 36.48 psi absolute)
+  20.19c 3 3000 6000 5400 14.4 0 0.55 0.35 1 | reached 2.15, rpm 4182, over 1.09, top 22.9, end 0.72, target 19.7, duty 61.8, I -0.84, limit 74.8, above 1.39, codes [(2728, 'P0108')]
+  20.19c 3 3000 6000 5400 14.4 3 0.55 0.35 1 | reached 2.1, rpm 4155, over 2.8, top 24.0, end 1.7, target 19.7, duty 58.6, I -0.12, limit 74.8, above 2.13, codes [(2664, 'P0108')]
+  20.19c 3 3000 6000 5400 14.4 -3 0.55 0.35 1 | reached 3.16, rpm 4738, over 0.48, top 21.9, end 0.35, target 19.7, duty 66.7, I 2.15, limit 74.8, above 0.0, codes []
+  20.19c 3 3000 6000 5400 14.4 0 0.55 0.8 1 | reached 2.57, rpm 4414, over 1.15, top 22.5, end 1.06, target 19.7, duty 60.3, I -0.72, limit 74.8, above 0.97, codes [(3240, 'P0108')]
+  20.19c 3 3000 6000 5400 14.4 0 0.9 0.35 1 | reached 2.1, rpm 4155, over 2.0, top 24.1, end 0.65, target 19.7, duty 60.9, I -2.05, limit 74.8, above 1.63, codes [(3048, 'P0108')]
+  20.19c 3 3000 6000 5400 14.4 0 0.3 0.35 1 | reached 2.98, rpm 4639, over 0.88, top 22.0, end 0.74, target 19.7, duty 63.8, I 1.16, limit 74.8, above 0.0, codes []
+  20.19c 5 2800 3700 7000 14.4 0 0.55 0.35 1 | reached 3.83, rpm 3298, over 0.97, top 21.3, end -0.13, target 20.3, duty 64.5, I 0.2, limit 73.8, above 0.0, codes []
+  20.19c 5 2800 3700 7000 14.4 3 0.55 0.35 1 | reached 3.83, rpm 3298, over 1.75, top 22.0, end 0.28, target 20.3, duty 59.7, I -2.63, limit 73.8, above 0.0, codes []
+  20.19c 5 2800 3700 7000 14.4 -3 0.55 0.35 1 | reached 3.83, rpm 3298, over 0.02, top 20.3, end -0.39, target 20.3, duty 69.6, I 4.41, limit 73.8, above 0.0, codes []
+  20.19c 5 2800 3700 7000 14.4 0 0.55 0.8 1 | reached 3.83, rpm 3298, over 0.66, top 21.0, end -0.1, target 20.3, duty 64.3, I 0.12, limit 73.8, above 0.0, codes []
+  20.19c 5 2800 3700 7000 14.4 0 0.9 0.35 1 | reached 3.83, rpm 3298, over 1.59, top 21.9, end -0.01, target 20.3, duty 62.9, I -0.96, limit 73.8, above 0.0, codes []
+  20.19c 5 2800 3700 7000 14.4 0 0.3 0.35 1 | reached 3.83, rpm 3298, over 0.01, top 20.3, end -0.26, target 20.3, duty 68.0, I 3.25, limit 73.8, above 0.0, codes []
+  20.19e 3 3000 6000 5400 14.4 0 0.55 0.35 1 | reached 1.88, rpm 4034, over 0.55, top 18.9, end 0.22, target 17.8, duty 58.2, I -0.31, limit 70.4, above 0.0, codes []
+  20.19e 3 3000 6000 5400 14.4 3 0.55 0.35 1 | reached 1.88, rpm 4034, over 1.56, top 19.9, end 0.53, target 17.8, duty 53.3, I -3.64, limit 70.4, above 0.0, codes []
+  20.19e 3 3000 6000 5400 14.4 -3 0.55 0.35 1 | reached 2.48, rpm 4364, over 0.06, top 18.2, end -0.02, target 17.8, duty 63.3, I 3.52, limit 70.4, above 0.0, codes []
+  20.19e 3 3000 6000 5400 14.4 0 0.55 0.8 1 | reached 2.06, rpm 4133, over 0.51, top 18.7, end 0.46, target 17.8, duty 57.5, I 0.18, limit 70.4, above 0.0, codes []
+  20.19e 3 3000 6000 5400 14.4 0 0.9 0.35 1 | reached 1.88, rpm 4034, over 1.09, top 19.4, end 0.13, target 17.8, duty 58.8, I -0.17, limit 70.4, above 0.0, codes []
+  20.19e 3 3000 6000 5400 14.4 0 0.3 0.35 1 | reached 1.94, rpm 4067, over 0.45, top 18.7, end 0.38, target 17.8, duty 57.3, I -0.38, limit 70.4, above 0.0, codes []
+  20.19e 5 2800 3700 7000 14.4 0 0.55 0.35 1 | reached 3.51, rpm 3256, over 1.55, top 19.9, end 0.11, target 18.3, duty 61.3, I -2.0, limit 72.7, above 0.0, codes []
+  20.19e 5 2800 3700 7000 14.4 3 0.55 0.35 1 | reached 3.51, rpm 3256, over 2.23, top 20.5, end 0.44, target 18.3, duty 56.4, I -5.2, limit 72.7, above 0.0, codes []
+  20.19e 5 2800 3700 7000 14.4 -3 0.55 0.35 1 | reached 3.51, rpm 3256, over 0.75, top 19.1, end -0.26, target 18.3, duty 66.2, I 1.42, limit 72.7, above 0.0, codes []
+  20.19e 5 2800 3700 7000 14.4 0 0.55 0.8 1 | reached 3.51, rpm 3256, over 1.24, top 19.5, end 0.12, target 18.3, duty 61.1, I -2.13, limit 72.7, above 0.0, codes []
+  20.19e 5 2800 3700 7000 14.4 0 0.9 0.35 1 | reached 3.51, rpm 3256, over 1.91, top 20.2, end 0.1, target 18.3, duty 60.7, I -2.58, limit 72.7, above 0.0, codes []
+  20.19e 5 2800 3700 7000 14.4 0 0.3 0.35 1 | reached 3.51, rpm 3256, over 0.91, top 19.2, end 0.1, target 18.3, duty 62.4, I -0.92, limit 72.7, above 0.0, codes []
+  20.19c 3 3000 4800 6000 14.7 0 0.55 0.35 1 | reached 2.12, rpm 4166, over 0.77, top 22.8, end -0.87, target 22.0, duty 48.4, I 0.33, limit 73.6, above 2.5, codes [(2664, 'P0108')]
+  20.19c 3 3000 4800 6000 14.2 0 0.55 0.35 1 | reached 2.17, rpm 4194, over 0.57, top 23.1, end 0.02, target 22.5, duty 48.8, I 0.39, limit 73.6, above 2.46, codes [(2728, 'P0108')]
+  20.19c 3 3000 4800 6000 13.5 0 0.55 0.35 1 | reached 2.13, rpm 4172, over 1.29, top 23.9, end -0.09, target 21.4, duty 64.2, I 1.3, limit 68.7, above 0.27, codes []
+  20.19c 3 3000 4800 6000 14.7 0 0.55 0.35 0.96 | reached 2.01, rpm 4106, over 0.84, top 21.4, end 0.2, target 20.5, duty 63.1, I -2.83, limit 73.6, above 0.0, codes []
+  20.19c 3 3000 4800 6000 14.4 0 0.55 0.35 0.96 | reached 2.03, rpm 4116, over 0.77, top 21.6, end 0.17, target 20.8, duty 63.6, I -2.46, limit 73.6, above 0.0, codes []
+
+
+OBSERVED IN THE LOGS (20.19c, 20.19e)
+  In 21 of the 262 windows boost came within 0.5 psi of the target; the rest are too short or still spooling.  Usual overshoot 0.4 to 1.5 psi.  Near the target tdi is 0 to 5, duty 57 to 68.
+  The 80 % cap is on the duty from the pedal press to about 3000 rpm; above that "Max Wastegate Duty_" is lower.
+
+READING IT
+  1  The loop works.  20.19e in both gears and 20.19c in 5th hold the target within 0.5 psi with every turbo tried; overshoot 0 to 2.2 psi, over in about 1 s.
+  2  The integral stays at 0 until boost is close to the target, so it does not wind up while the turbo spools.  Afterwards it takes up what the first duty is wrong by: -5.2 for a turbo
+     3 psi stronger, +4.4 for one 3 psi weaker.  Its upper limit is +5 (0x0C0BF0), so a turbo weaker than that is not made up.
+  3  20.19c IN 3RD: the target is 22.3 psi from about 4000 to 4800 rpm = 36.7 psi absolute at 14.4 outside.  P0108 comes at 36.48 for 0.58 s.  So once boost really holds the target the
+     code comes: 0.6 s after reaching it, with 4 of 6 turbos.  Duty goes to 0, boost falls, duty comes back, and it repeats.  Item 418 had found the limit; this shows the loop runs into it.
+     Not at 13.5 psi outside, and not with the target table 4 % lower.  On the car: over 36.0 psi absolute for 0.28 s at most, highest 36.54.  No P0108 is known from the logs.
+  4  A SPEED SENSOR OR NETWORK CODE CUTS THE PEDAL.  With byte [9704] or [971C] = 1 the pedal limit of 0x0BB9EA no longer looks at road speed: at full pedal the program reads 83 % at 5200 rpm,
+     54 % at 5400, 25 % at 5600 and 20 % from 5800, in every gear.  Same tables in stock.  (Healthy, the limit starts at 228 km/h.)
+     The runner feeds no network, so earlier whole-program runs above 5080 rpm with a pedal voltage had this limit on.
+
+NOTE FOR THE RUNNER
+  Car.state() stored a whole number as raw bits (engine speed 4800 instead of 4800.0 read as 0).  Now it converts.
+
+LIMITS
+  Spool time is put in from the logs, so the runs say nothing about how fast the turbo comes.  What the cap costs in spool cannot be told from this.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

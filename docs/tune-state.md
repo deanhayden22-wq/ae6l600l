@@ -493,7 +493,7 @@ The full changeset, with byte-level edits to flash:
 **1. Min Tip-in Throttle Activation** (`0xCC4A0`, float, %):
 - 2.00 → **0.85** (match stock/garn — DBW-smoothed ramps now pass first gate)
 
-**2. Min Tip-in IPW Activation** (`0xCC4A4`, float × 0.004 → ms):
+**2. Min Tip-in IPW Activation** (`0xCC4A4`, float × 0.004 → ms; *the real scale is × 0.001 and the definition shows that since 2027-01-01: 330 = 0.330 ms, 250 = 0.250 ms*):
 - 1.32 ms (raw float 330) → **1.00 ms** (raw float 250)
 - Lets smaller computed enrichments still apply; smooth-ramp throttle changes now have a chance to clear post-comp.
 
@@ -567,7 +567,7 @@ Whole-log AVCS p95 = 7°, max = 11° (vs 22° and 31° on 20.14). 99.9% of sampl
 
 **Required:** Dean restarts the car to clear the AVCS lockout, then drives a normal log (target 30-60 min mixed highway + city). Re-score against the same G1-G5 gates with the clean log.
 
-The contingency lever (drop **Min Tip-in IPW Activation (0xCC4A4)** from 1.0 → 0.7 ms, raw 250 → 175) stays in the queue for *if* G1/G2 miss on a clean log. Not staging it yet — there's no signal to act on from data this contaminated.
+The contingency lever (drop **Min Tip-in IPW Activation (0xCC4A4)** from 1.0 → 0.7 ms on the old display, 0.250 → 0.175 ms since 2027-01-01, raw 250 → 175) stays in the queue for *if* G1/G2 miss on a clean log. Not staging it yet — there's no signal to act on from data this contaminated.
 
 **Lesson learned (saved as memory):** On any first log after a fresh reflash, run an AVCS sanity pass *before* scoring anything else: if AVCS p95 across the log is < ~12°, treat as locked out and ask for a restart-and-redrive.
 
@@ -735,6 +735,9 @@ saturated at spool / ~60-64% settled). BUT both qualifying pulls were short stab
 verdict and the 3400-3800 WOT FLKC test are STILL pending a clean 3rd-gear pull
 to 6000+.** And at 85.5% IDC from 57% throttle, that pull will exceed 85% —
 injector swap is now blocking, measured not extrapolated.
+
+> **For the swap (item 230):** cranking fuel is a plain injector time. "Injector Flow Scaling" does not reach it, so scale the six
+> "Cranking Fuel Injector Pulse Width" tables by old flow / new flow as well.
 
 **Backstop:** FLKC one transient cluster (139 decrements / 15.9 min, floor −1.0)
 at 2800-3250 × 1.2-1.5 during a 76-93 MPH highway stint; fully recovered, 0 for
@@ -996,7 +999,7 @@ about a third, not half. One -1.0 FLKC. Top end not driven. Full entry in `logs/
   not a finding to fix.
 - **The Cruise / Non-Cruise knock-advance RPM axis mismatch (item 128) is fixed by the owner** in the next rev.
   Not yet in a bin in `rom/`: when that bin arrives, confirm the two "Knock Correction Advance Max" records
-  share one RPM axis.
+  share one RPM axis. *(2026-12-29, item 219: in the `rom/` copy of 20.19e the two axes read the same; in 20.19c they differ.)*
 
 ## Baseline log
 

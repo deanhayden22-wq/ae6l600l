@@ -211,7 +211,7 @@ ANSWER
       (the pass of the step itself still uses the old [8584], so it adds only 17.5; in gear 4 the latched
       second rate is 300). From reset at 20 % pedal [8558] climbs 17.5 per call: it is 175.0 after the tenth
       call and reaches 191.5 on the ELEVENTH. At 800 rpm the second rate is 1.25 to 10 per pass (times K).
-      None of these tables has a definition. The pass period is NOT established here.
+      None of these tables has a definition. One pass is 8 ms (item 295); times in item 385.
    e. A FALL DECAY sits after it (0x0BC87C). When the ramped value is below record 0x0AF1A8(rpm [6624])
       (10 at 1000 rpm, 25 at 2000, 45 at 2500-3000, 80 at 4000, 100 at 4500, 300 at 6000) and none of bytes
       [65C0] [65D0] [5FB6] [5FB7] is 1, the output is min(previous - step, that threshold) but never below

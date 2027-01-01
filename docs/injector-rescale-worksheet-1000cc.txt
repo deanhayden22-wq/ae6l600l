@@ -59,8 +59,8 @@ GROUP 1 -- scale the DATA
 
 0xCC4A4  Minimum Tip-in Enrichment Activation
   (min additive ms before tip-in arms)
-  now  (display): [1]
-  NEW  (display): [0.550669]
+  now  (display): [0.25]
+  NEW  (display): [0.137667]
   NEW  (raw)    : [137.667]
 
 0xCC49C  Overrun initial injector enrichment (pulsewidth)
@@ -104,6 +104,40 @@ GROUP 2 -- scale the ms AXIS only; the %-data stays as it is
   axis 'Last Calculated Base Pulse Width' @0xD0C64
   now : [1, 1.5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
   NEW : [0.550669, 0.826004, 1.10134, 1.65201, 2.20268, 2.75335, 3.30402, 3.85468, 4.40535, 4.95602, 5.50669, 6.05736, 6.60803, 7.1587, 7.70937, 8.26004, 8.81071]
+
+==============================================================================
+GROUP 4 -- NO definition: ECUFlash does not show these
+==============================================================================
+
+0xCC400  float32 x 1, times k
+  (small-pulse multiplier works under this base pulse, us)
+  now : [600]
+  NEW : [330.402]
+
+0xCD058  float32 x 8, times k
+  (small-pulse multiplier, pulse axis, us)
+  now : [300, 350, 400, 450, 500, 550, 600, 650]
+  NEW : [165.201, 192.734, 220.268, 247.801, 275.335, 302.868, 330.402, 357.935]
+
+0xCBE08  float32 x 1, times k
+  (shortest injector pulse without dead time, us; or the shortest the new injector's data sheet allows)
+  now : [300]
+  NEW : [165.201]
+
+0xD6028  float32 x 1, times 1/k
+  (fuel pump step: injector size, cc/s)
+  now : [9.42085]
+  NEW : [17.108]
+
+0xC14D0  float32 x 1, times 1/k
+  (fuel use sent to the dash: injector size, cc/s)
+  now : [9.025]
+  NEW : [16.3891]
+
+0xC7360  float32 x 8, times k
+  (rear oxygen sensor test only: fuel flow axis, ms x rpm / 60)
+  now : [0, 24.8824, 45.2305, 100.156, 141.271, 190.98, 241.231, 285.72]
+  NEW : [0, 13.702, 24.907, 55.1526, 77.7934, 105.167, 132.839, 157.337]
 
 ==============================================================================
 DEAD TIME -- replace from the injector's data sheet, do NOT scale by k

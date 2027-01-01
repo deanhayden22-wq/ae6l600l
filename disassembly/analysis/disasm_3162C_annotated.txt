@@ -1,3 +1,16 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+Main cells this note mentions, as settled now (the note may read them differently):
+  [620C] manifold_pressure
+  [6350] coolant_temp
+  [6354] coolant_temp_70_on_fault
+  [653C] front_o2_lambda_atm_comp
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+  [6898] atm_pressure_current
+  [77C8] cl_lambda_target_out
+[END OF REPLACED NAMES]
+
 ================================================================================
 FUNCTION 0x3162C — FFFF7452 MASTER CL READINESS FLAG
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

@@ -1,0 +1,27 @@
+====================================================================================================================
+BOOST, THROTTLE, IDLE, CAM, LIMIT AND SENSOR TABLES OF THE DEFINITION FILE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 37 row 245, corrections item 435)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_definition_other_tables.py (all PASS); fn_dump listings.
+Builds on      : items 112, 120, 126, 127, 130, 291, 412, 417, 433, 434.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 245): do the names and axes of the remaining tables in ECUFlash fit the code?
+
+  71 tables (43 with a lookup record, 28 lists of numbers).  Axes agree in all.  Names agree in all but two, known since item 112:
+  "Intake Duty Correction A" and "Exhaust Duty Correction A" belong to the closed loop fuel model.
+  Which of a family is used:
+    Calculated Engine Torque   A Cruise, B Non-Cruise -> [5D50];  C Cruise, D Non-Cruise -> [5D54], taken in as IAM falls
+    Idle Speed Target          A just started or warming up, C driven and warm, D driven but not warm, B never on this car
+    Radiator Fan Modes (ECT)   A normal, B steady cruising ([8E0E])
+  Rev limit release, 0x03B71C-03B736: [7CB8] = 1 while [7CB9] (or [7CBA] in neutral) is 1; back to 0 only when manifold pressure
+  [620C] < 0x0CC518 = 1260 mmHg.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

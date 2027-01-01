@@ -1,0 +1,38 @@
+====================================================================================================================
+INJECTOR TIME, FROM LOGGED AIRFLOW TO MILLISECONDS
+====================================================================================================================
+Date           : 2026-12-30 (Batch 41 row 276, corrections item 463)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_injector_time_replay.py (all PASS); fn_dump listings.
+Builds on      : items 115, 416, 461.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 276): does the formula of item 115 give the logged injector time, at low and high load, dead time included?
+
+  Yes.   IPW [ms] = 14.7 / FFB x (1 + (AFC + AFL) / 100) x load x 4.916 + dead time            (0.806 at 14 V)
+  Every channel is in the log.  4.916 is "Injector Flow Scaling" (raw 4916), 0.806 is "Injector Latency_" at 14 V.
+  OBSERVED against the program, 1,100 rows of seven stretches: program / formula 0.950 to 1.054 (2 to 98 %), middle 0.996 [J2].
+     The rest is "Per Injector Pulse Width Compensation": -10.2 to +8.6 % by rpm and pulse [J4].
+  OBSERVED against the log alone, straight line through steady rows above 1500 rpm:
+     log of            rows      ms per unit    ms at zero fuel
+     2026-12-09     310,690         5.06            0.83
+     2026-11-28      37,905         4.86            0.85
+     2026-11-20      66,668         5.03            0.79
+     8-2             140,976         5.00            0.79
+     ROM                            4.92            0.81
+  Whole program against the log, 20.19e, by load: middle difference -0.05 ms under 0.3, 0.00 to 0.01 from 0.45 to 2, 0.00 from 2 to 4.
+
+  IDC in the log is IPW x rpm / 1200, worked out by the logger, dead time included: difference 0.0 in 90 % of the rows.  Highest in the log of 2026-12-09: 73 %.
+  The low-pulse factor (up to x1.27 for a base pulse under 0.6 ms, item 115) needs a load under 0.12: one row in 534,171.  It does nothing in normal driving.
+
+LIMITS
+  Battery voltage is not logged; 14 V assumed.  The dead time in the ROM is a setting; whether the injectors really need it is not shown here:
+  AFC and AFL would hide an error.  Tip-in fuel (item 121) is added later and is not in IPW.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

@@ -1,0 +1,58 @@
+====================================================================================================================
+FUEL LEARNING WITH A WRONG MAF CURVE, WHOLE PROGRAM
+====================================================================================================================
+Date           : 2026-12-30 (Batch 42 row 287, corrections item 474)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_fuel_learning_maf.py (all PASS); fn_dump listings.
+Builds on      : items 111 and 112 (logged AFC), 116 (learned cells), 220 (when closed loop runs), 463 (injector time), 461 to 471 (the runner).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 287): the MAF curve reads 5 % high or low.  How long until AFC and AFL have taken that up, and when can a log be trusted after a MAF edit?
+
+METHOD
+  20.19e, whole program.  Volts for the wrong airflow go in at the MAF pin.  Lambda is worked out from the injector time the program really sends and the true air, and goes back
+  into [653C] after a delay (60 ms + 1500 / airflow) and a 60 ms lag [assumed, not measured on this car].  The injectors are taken as exactly as the ECU thinks.
+  Held as on a healthy warm car: front sensor hot ([6552] = 1), coolant at start 90 C, no stored code ([9709] = 0; with it at 1 nothing is learned at all).
+
+OBSERVED
+   at, MAF factor, exhaust delay factor | ms to within 1 % after closed loop | ms to 90 % of the learned value | AFC, AFL at 80 s | lambda low, high | target | four cells
+   idle air 1.05 1.0 1233 29888 -0.4 -4.7 0.972 0.973 0.973 [-4.7, 0.0, 0.0, 0.0]
+   idle air 1.0 1.0 0 0 0.0 0.0 0.973 0.973 0.973 [0.0, 0.0, 0.0, 0.0]
+   idle air 0.95 1.0 1374 32064 0.4 5.2 0.973 0.973 0.973 [5.2, 0.0, 0.0, 0.0]
+   10 g/s 1.05 1.0 772 21280 -0.8 -3.5 0.99 0.99 0.99 [0.0, -3.5, 0.0, 0.0]
+   10 g/s 1.0 1.0 0 0 0.0 0.0 0.99 0.99 0.99 [0.0, 0.0, 0.0, 0.0]
+   10 g/s 0.95 1.0 4416 20736 0.8 3.4 0.99 0.99 0.99 [0.0, 3.4, 0.0, 0.0]
+   28 g/s 1.05 1.0 400 19648 -0.9 -3.3 0.986 0.987 0.986 [0.0, 0.0, -3.3, 0.0]
+   28 g/s 1.0 1.0 0 0 0.0 0.0 0.986 0.986 0.986 [0.0, 0.0, 0.0, 0.0]
+   28 g/s 0.95 1.0 346 27264 0.9 4.8 0.987 0.987 0.987 [0.0, 0.0, 4.8, 0.0]
+   43 g/s 1.05 1.0 181 22496 -0.9 -3.9 0.985 0.985 0.985 [0.0, 0.0, 0.0, -3.9]
+   43 g/s 1.0 1.0 0 0 0.0 0.0 0.985 0.985 0.985 [0.0, 0.0, 0.0, 0.0]
+   43 g/s 0.95 1.0 263 24672 0.9 4.4 0.985 0.985 0.985 [0.0, 0.0, 0.0, 4.4]
+   10 g/s 0.95 2.0 457 20736 0.8 3.4 0.99 0.99 0.99 [0.0, 3.4, 0.0, 0.0]
+   10 g/s 1.1 1.0 1357 40864 -0.8 -7.5 0.99 0.992 0.99 [0.0, -7.5, 0.0, 0.0]
+   full pedal, MAF factor 1.05 | not learned, learned: lambda, AFC, AFL, fuel base AFR, closed loop [(0.769, 0.0, 0.0, 11.49, 0), (0.8, 0.0, -3.9, 11.49, 0)]
+   full pedal, MAF factor 1.0 | not learned, learned: lambda, AFC, AFL, fuel base AFR, closed loop [(0.811, 0.0, 0.0, 11.54, 0), (0.811, 0.0, 0.0, 11.54, 0)]
+   full pedal, MAF factor 0.95 | not learned, learned: lambda, AFC, AFL, fuel base AFR, closed loop [(0.858, 0.0, 0.0, 11.6, 0), (0.821, 0.0, 4.4, 11.6, 0)]
+
+READING IT
+  1  AFC has the error within 1 % in 0.2 to 4.5 s.  Lambda is on target from then on [M1].
+  2  AFL takes it over at 0.18 % a second, only while the load is steady and only in the cell of the present airflow (6, 23, 40 g/s).  5 % takes 20 to 32 s per cell.
+     It stops when AFC is inside 1 %: up to 1 % stays in AFC for good (the votes need 1.01 or 0.99, item 116) [M2, M3].
+  3  AFC + AFL is the MAF error of that airflow, right after a few seconds and also later.  Either one alone is not.
+  4  At full pedal AFC is gone and AFL of the cell above 40 g/s stays.  Without learning, 5 % MAF error is 5 % lambda error.  With that cell learned about 80 % of it is repaired,
+     but by the error at 40 to 80 g/s, whatever the curve does higher up [M4].
+  5  A load that moves by 0.05 to 0.1 every one to three seconds slows learning by a tenth to a third, it does not stop it [M5].
+  A twice as long exhaust delay changes nothing in the result.
+
+LIMITS
+  No fuel film, no canister purge, no air leaks, one injector model.  A real leak or fuel pressure error looks the same to AFC and AFL.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+NOTE (item 476): coolant at start [6354] was 0 in these runs; they stand for an engine that has run for more than a minute.

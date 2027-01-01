@@ -1,6 +1,12 @@
 # Definition changes that wait for the owner (open-holes #14)
 
-Written 2026-12-19 by a single reader. **Nothing in `definitions/` was edited.** This is the list to act on.
+> **Applied 2027-01-01, approved by Dean: A1, A2, A3, A4, B1, B2.** Each was first re-checked against ROM bytes and by
+> running `0x031DB4` and `0x03606C` in the emulator. Names used: "AFC Model Dead Time (MAF x RPM)", "AFC Model Time
+> Constant (MAF x RPM)", "Primary Open Loop Enrichment Ramp Step (RPM)"; the `0x0CCDA0` duplicate is removed.
+> `0x0CC4A4` now shows **0.250 ms** in the tune (0.330 stock): numbers noted from the old display are four times
+> too high. **Still to do:** load it in ECUFlash and look at the entries. Everything else below still waits.
+
+Written 2026-12-19 by a single reader. Nothing in `definitions/` was edited then. This is the list to act on.
 
 The definition XMLs belong to ECUFlash (`CLAUDE.md`, "Do NOT edit the definition XMLs in the repo"). Every
 entry below is a place where the editor shows a name, a scale or a table that the ROM code does not back up.
@@ -88,14 +94,22 @@ Not renames. Worth a note in each table's description so an edit is not made the
 
 All 48 "Map Switching - *" names are project-invented (no hit in `32BITBASE.xml`), and none of them gates the
 Cruise / Non-Cruise blend (item 38: the blend ratio is `0xFFFF90A8`, decided by `0x060ECC`..`0x06114E`,
-calibrated at `0x0D9AC4`..`0x0D9E26`). A7 and C5 are two of the 48 that a trace has since settled. The other 46
-have had no consumer decoded; they are not proposals here because nothing is established about them.
+calibrated at `0x0D9AC4`..`0x0D9E26`). All of them have now been compared with the
+code: `docs/definition-names-checked.md` (item 432) says what each number does. 21 of the 55 have some effect on this car.
 
 ## F. Checked and found right
 
 "Manifold Pressure Sensor Scaling_" (`0x0D8AD8` multiplier, `0x0D8ADC` offset): the code computes
 `[42FC]` = offset + multiplier × volts exactly as the description says (item 200). The **label** side is what
 disagrees (`cal_baro_scale`, `baro_pressure`) — a Ghidra-label matter for open-holes #8, not a definition change.
+
+## G. Found by the full check of the fuel tables (item 433)
+
+| # | Shown as | Data | What it is | Proposed |
+|---|---|---|---|---|
+| G1 | Tau Input A Rising Load Activation | `0x0CD6E6` | Three separate coolant tables, 16 cells each, `0x0CD6E6`, `0x0CD706`, `0x0CD726`. There is no load axis: the numbers shown as Engine Load (1.4 / 3 / 8 in the tune, 2 / 4 / 8 in stock) sit at `0x0CCDCC` and are part of the exhaust temperature estimate | three tables: Load Rise Fuel (ECT) not used / tumble valves open / tumble valves shut |
+| G2 | Tau Input A Falling Load Activation, A, B, C | `0x0CD746`, `0x0CD766`, `0x0CD848`, `0x0CD868` | coolant factors, not limits that switch something on | Load Fall Fuel (ECT) 1 open / 1 shut / 2 open / 2 shut |
+| G3 | Min Primary Base Enrichment 1 (Non-Primary OL) | `0x0CC830` | factor on after-start fuel, only with the test-mode connector joined; shown as 0.5 where the code has 1.0 | After Start Fuel Factor, Test Mode |
 
 ## What to decide
 

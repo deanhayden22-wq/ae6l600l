@@ -2214,7 +2214,7 @@ CONFIRMED
       (emulated J.)
 
 ==== NOT ESTABLISHED (and what would settle it) ====
-  N1  The duration of a tick.  2500 counts of the timer at 0xFFFFF71A / 0xFFFFF71C; "Pphi / 8" is the manual's clock-select
+  N1  [SETTLED 2026-12-29, item 218: Pphi = 20 MHz, 1.000 ms.]  The duration of a tick.  2500 counts of the timer at 0xFFFFF71A / 0xFFFFF71C; "Pphi / 8" is the manual's clock-select
       reading, recalled, and Pphi is a board fact.  1.000 ms if Pphi = 20 MHz.  ROM-side hints only: 0x0204F8's step 32 / 1000 in a
       32-tick routine; item 103's ~8 ms per task-9 pass in logs (overrun_ladder_trace.txt).  Settle: the oscillator / PLL setting
       on the board, or a logged counter against wall time.

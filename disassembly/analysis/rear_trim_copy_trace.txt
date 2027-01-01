@@ -1,0 +1,54 @@
+====================================================================================================================
+THE REAR OXYGEN TRIM SWITCHED ON AGAIN, IN A COPY
+====================================================================================================================
+Date           : 2026-12-30 (Batch 46 row 315, corrections item 502)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_rear_trim_copy.py (all PASS); fn_dump listings.
+Builds on      : item 498 (rear trim off in every flashed ROM), open-holes #9 (0x0357C8).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 315): does the stock rear trim work with the tuned tables, how far does it move cruise fuel, and does it touch full pedal?
+
+METHOD
+  A copy of 20.19e in memory with 0x0357C8 / 0x0357CC and 0x035FFC / 0x036000 as in stock, checksum repaired.  The simple engine of item 498, front sensor right or wrong by 2 and 5 %, 5 minutes of steady
+  driving, then full pedal.  Columns are in the first line below.
+
+OBSERVED
+  rom, rpm, load, sensor error | after 1, 3, 5 min: true lambda, AFC, AFL, target, rear volts, rear trim, its kept centre | learned | full pedal after it: lambda, command, timing, rear trim | codes
+     20.19e 2000 0.6 0 | 0.990 0.0 0.0 0.990 0.84 0.0000 0.0000 | 0.990 0.0 0.0 0.990 0.84 0.0000 0.0000 | 0.990 0.0 0.0 0.990 0.84 0.0000 0.0000 | [0.0, 0.0, 0.0, 0.0] | 0.818 11.54 15.5 0.0 | []
+     20.19e 2000 0.6 -0.05 | 1.036 -0.8 -4.5 0.990 0.10 0.0000 0.0000 | 1.040 -0.8 -4.5 0.990 0.10 0.0000 0.0000 | 1.040 -0.8 -4.5 0.990 0.10 0.0000 0.0000 | [0.0, -4.5, 0.0, 0.0] | 0.818 11.54 15.5 0.0 | []
+     20.19e 2000 0.6 0.05 | 0.943 0.8 4.6 0.990 0.85 0.0000 0.0000 | 0.940 0.8 4.6 0.990 0.85 0.0000 0.0000 | 0.940 0.8 4.6 0.990 0.85 0.0000 0.0000 | [0.0, 4.6, 0.0, 0.0] | 0.818 11.54 15.5 0.0 | []
+     20.19e 2000 0.6 0.02 | 0.971 0.7 1.4 0.990 0.85 0.0000 0.0000 | 0.970 0.7 1.4 0.990 0.85 0.0000 0.0000 | 0.970 0.7 1.4 0.990 0.85 0.0000 0.0000 | [0.0, 1.4, 0.0, 0.0] | 0.818 11.54 15.5 0.0 | []
+     20.19e 2800 0.6 0 | 0.987 0.0 0.0 0.986 0.85 0.0000 0.0000 | 0.986 0.0 0.0 0.986 0.85 0.0000 0.0000 | 0.986 0.0 0.0 0.986 0.85 0.0000 0.0000 | [0.0, 0.0, 0.0, 0.0] | 0.81 11.54 15.5 0.0 | []
+     20.19e 2500 0.3 0 | 0.990 0.0 0.0 0.990 0.84 0.0000 0.0000 | 0.990 0.0 0.0 0.990 0.84 0.0000 0.0000 | 0.990 0.0 0.0 0.990 0.84 0.0000 0.0000 | [0.0, 0.0, 0.0, 0.0] | 0.821 11.54 15.5 0.0 | []
+     20.19e, rear trim on 2000 0.6 0 | 0.991 -0.2 0.0 0.991 0.83 0.0019 0.0000 | 0.993 -0.4 0.0 0.993 0.80 0.0039 0.0000 | 0.994 -0.6 0.0 0.995 0.77 0.0053 0.0000 | [0.0, 0.0, 0.0, 0.0] | 0.818 11.54 15.5 0.0052 | []
+     20.19e, rear trim on 2000 0.6 -0.05 | 1.019 2.2 -4.6 0.962 0.11 -0.0275 -0.0025 | 1.003 3.4 -4.6 0.951 0.43 -0.0390 -0.0145 | 0.998 3.8 -4.6 0.947 0.66 -0.0423 -0.0265 | [0.0, -4.6, 0.0, 0.0] | 0.818 11.54 15.5 -0.042 | ['P2096']
+     20.19e, rear trim on 2000 0.6 0.05 | 0.944 0.5 4.6 0.992 0.85 0.0022 0.0000 | 0.944 0.2 4.6 0.995 0.85 0.0051 0.0000 | 0.947 -0.1 4.6 0.997 0.85 0.0079 0.0000 | [0.0, 4.6, 0.0, 0.0] | 0.818 11.54 15.5 0.0076 | []
+     20.19e, rear trim on 2000 0.6 0.02 | 0.972 0.5 1.4 0.992 0.85 0.0022 0.0000 | 0.974 0.2 1.4 0.995 0.85 0.0051 0.0000 | 0.977 -0.1 1.4 0.997 0.85 0.0079 0.0000 | [0.0, 1.4, 0.0, 0.0] | 0.818 11.54 15.5 0.0076 | []
+     20.19e, rear trim on 2800 0.6 0 | 0.988 -0.2 0.0 0.989 0.84 0.0020 0.0000 | 0.990 -0.5 0.0 0.991 0.83 0.0045 0.0000 | 0.993 -0.7 0.0 0.993 0.81 0.0066 0.0000 | [0.0, 0.0, 0.0, 0.0] | 0.81 11.54 15.5 0.0065 | []
+     20.19e, rear trim on 2500 0.3 0 | 0.991 -0.1 0.0 0.992 0.82 0.0017 0.0000 | 0.993 -0.3 0.0 0.994 0.79 0.0038 0.0000 | 0.995 -0.4 0.0 0.995 0.76 0.0050 0.0000 | [0.0, 0.0, 0.0, 0.0] | 0.821 11.54 15.5 0.0049 | []
+  R0 PASS every function ran
+  R1 PASS sensor 5 % rich: true lambda after 5 min 0.998 with the trim, 1.040 without
+  R2 PASS sensor 5 % lean: 0.947 with, 0.940 without: slow
+  R3 PASS sensor right: the trim moves cruise by [0.005, 0.006, 0.005]
+  R4 PASS command and timing at full pedal are the same
+  R5 PASS the only new code is P2096 (too lean by the rear sensor), with the trim on and the front sensor 5 % rich: {('20.19e, rear trim on', 2000, 0.6, -0.05): ['P2096']}
+
+READING IT
+  1  It works with the tuned tables as in stock.  A front sensor that reads 5 % rich leaves the engine 4 % lean without the trim and right (0.998) with it, after 5 minutes.
+  2  A front sensor that reads lean is corrected slowly: 0.947 against 0.940 after 5 minutes.
+  3  With a good sensor it moves cruise by half a percent, toward lambda 0.995.
+  4  Full pedal: command, timing and true mixture are the same.
+  5  CORRECTED by item 513: with the 5 % rich sensor the P2096 TEST fails within the 5 minutes, but the code is switched off in the tune and is not stored.  Without the trim the same wrong sensor stores nothing (item 498).
+
+LIMITS
+  Rear sensor volts come from a plain curve of the true mixture, with a healthy converter in front.  With another exhaust or no converter the real sensor reads differently and the trim would
+  follow it.  What is fitted to the car is not known here, and 0x0357C8 was zeroed by someone for a reason that is not known (open-holes #9).  Not a recommendation.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

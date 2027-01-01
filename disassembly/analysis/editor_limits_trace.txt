@@ -1,0 +1,28 @@
+====================================================================================================================
+DEFINITION LIMITS AGAINST THE VALUES IN THE ROMS
+====================================================================================================================
+Date           : 2026-12-30 (Batch 39 row 261, corrections item 450)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_editor_limits.py (all PASS); fn_dump listings.
+Builds on      : docs/verification-status.md section 5 (BOUNDS-SUSPECT).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 261): which tables could the editor change by itself when a cell is edited, and what should the limits be?
+
+  524 tables and axes with declared limits were read in all 20 ROMs on disk [T1].  42 addresses hold values outside them [T2].
+  List with proposed limits: docs/editor-limits.md.
+  No rev has a cell sitting on a limit where stock was outside it.  So nothing was clamped silently so far [T3].
+  14 of the tables hold values that the tune itself put outside the limits, such as Target Boost 22.0 psi with a declared 19.34 [T4].
+  So the limits did not stop those edits (or were wider at the time; the file history was not checked).
+  The proposed limits hold every value of every rev [T5].
+
+LIMITS
+  How ECUFlash acts on such a cell when it is typed over or stepped was not tried.  No definition was changed.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

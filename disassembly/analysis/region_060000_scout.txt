@@ -1,3 +1,43 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x03AB20   check_engine_status                      now get_any_cut_byte
+  0x0582AC   check_diag_state                         now classify_byte_36F4
+  0x0602DC   task53_diag_monitor                      now rev_output_crank_step
+  0x06035A   diag_readiness_path_a                    now rev_output_rpm
+  0x06035A   task53_readiness_path_A                  now rev_output_rpm
+  0x060392   diag_readiness_path_b                    now rev_output_smoothing_pick
+  0x060392   task53_readiness_path_B                  now rev_output_smoothing_pick
+  0x06048E   diag_readiness_output_filter             now rev_output_hand_over
+  0x06048E   task53_readiness_compare                 now rev_output_hand_over
+  0x0627D8   vvt_error_feedback                       now cam_error_part_ch0
+  0x066580   task56_evap_purge                        now front_stuck_minmax_in_test_mode
+  0x0665C0   evap_workspace_init                      now front_stuck_kept_start
+  0x066626   evap_ect_threshold_lookup                now ctl7904_window_edges_copy
+  0x06665E   evap_condition_eval                      now front_stuck_conditions
+  0x066C40   evap_test_sequence                       now front_signal_min_max
+  0x066C40   task56_evap_test_sequence                now front_signal_min_max
+  0x066D20   task56_evap_sub_disabled_A               now front_stuck_run_count_a
+  0x066DEC   task56_evap_sub_disabled_B               now front_stuck_run_count_b
+  0x066EBC   task56_evap_sub_disabled_C               now front_stuck_run_ratio
+  0x06F0B8   task58_maf_diag                          now crank_count_p0336_task
+  0x06F0CE   maf_diag_precondition                    now crank_count_allowed
+  0x06F0CE   task58_maf_diag_part1                    now crank_count_allowed
+  0x06F114   maf_diag_maturation                      now crank_count_p0336
+  0x06F114   task58_maf_diag_part2                    now crank_count_p0336
+  0x06F1AC   maf_diag_extended                        now scan_test_state
+  0x06F260   task58_maf_diag_part3                    now air_valve_lines_task
+  0x0BDBCC   desc_read_float_safe                     now rec8_write_float
+  0x0BE830   table_desc_1d_float                      now table_lookup_1D
+  0x0BE8E4   table_desc_2d_typed                      now table_lookup_2D
+  0x0BE990   uint16_unpack                            now check_u16_complement_pair
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+  [69F0] vapour_valve_share
+[END OF REPLACED NAMES]
+
 ================================================================================
 REGION 0x060000-0x06FFFF — SCOUT ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

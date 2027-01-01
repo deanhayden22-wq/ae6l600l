@@ -1,0 +1,139 @@
+====================================================================================================================
+FUEL COMING BACK AFTER A COASTING CUT
+====================================================================================================================
+Date           : 2026-12-30 (Batch 44 row 302, corrections item 489)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_fuel_after_cut.py (all PASS); fn_dump listings.
+Builds on      : items 220 (hold after a cut and the 15 %), 461 (log replay), 462 (cuts in the logs).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 302): is the engine lean or rich in the first second after the cut, and is that the film model, the enrichment or the trim?
+
+METHOD
+  scripts/trace/fuel_after_cut_in_logs.py: every return of fuel after a cut of 0.3 s or more, warm, in the 20.19c and 20.19e logs; quarters and middle of the wideband.
+  scripts/trace/emu_fuel_after_cut.py: a coast with a cut in the whole program; front lambda and rear sensor voltage are given.
+  One real cut (11-24 20.19e/log0001.csv, row 12444) was also replayed through the program: commanded 12.67 in log and program, from term [7BCC] = 0.15.
+
+OBSERVED IN THE LOGS (seconds after the first pulse; three wideband numbers = lower quarter, middle, upper quarter)
+  returns from a cut 1545
+  pedal still up cut 0.3 to 1.5 s, events 124 median rpm at return 1904
+     0.00 s wideband 18.9 19.8 20.2 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.05 closed 21%
+     0.20 s wideband 19.2 19.8 19.9 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.05 closed 20%
+     0.40 s wideband 14.2 15.5 17.3 | front O2 as AFR 15.8 AFC 0.0 commanded 12.7 IPW 2.05 closed 29%
+     0.60 s wideband 13.4 13.8 14.3 | front O2 as AFR 14.2 AFC 0.0 commanded 14.3 IPW 2.05 closed 54%
+     0.80 s wideband 13.2 13.8 14.4 | front O2 as AFR 14.0 AFC 0.0 commanded 14.3 IPW 2.05 closed 81%
+     1.00 s wideband 13.4 14.0 14.7 | front O2 as AFR 14.0 AFC 0.0 commanded 14.3 IPW 2.05 closed 85%
+     1.25 s wideband 13.8 14.5 14.8 | front O2 as AFR 14.1 AFC 0.8 commanded 14.3 IPW 2.05 closed 86%
+     1.50 s wideband 14.0 14.4 14.7 | front O2 as AFR 14.1 AFC 0.8 commanded 14.3 IPW 2.05 closed 88%
+     2.00 s wideband 13.7 14.1 14.5 | front O2 as AFR 13.9 AFC 0.8 commanded 14.3 IPW 2.3 closed 91%
+     2.50 s wideband 13.7 14.1 14.6 | front O2 as AFR 14.0 AFC 0.8 commanded 14.3 IPW 2.3 closed 94%
+     3.00 s wideband 13.8 14.2 14.6 | front O2 as AFR 14.1 AFC 0.0 commanded 14.3 IPW 2.3 closed 96%
+     3.50 s wideband 13.9 14.4 14.8 | front O2 as AFR 14.2 AFC 0.0 commanded 14.3 IPW 2.3 closed 99%
+  pedal still up cut 1.5 to 4 s, events 132 median rpm at return 1794
+     0.00 s wideband 19.8 19.9 20.4 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.3 closed 0%
+     0.20 s wideband 19.8 19.9 20.4 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.3 closed 0%
+     0.40 s wideband 19.7 19.9 20.3 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.3 closed 0%
+     0.60 s wideband 14.1 14.7 16.0 | front O2 as AFR 19.9 AFC 0.0 commanded 12.7 IPW 2.3 closed 0%
+     0.80 s wideband 13.2 13.6 14.0 | front O2 as AFR 14.6 AFC 0.0 commanded 14.3 IPW 2.05 closed 32%
+     1.00 s wideband 12.8 13.2 13.6 | front O2 as AFR 13.1 AFC -2.3 commanded 14.3 IPW 2.05 closed 85%
+     1.25 s wideband 13.0 13.7 14.2 | front O2 as AFR 13.9 AFC -1.6 commanded 14.3 IPW 2.05 closed 87%
+     1.50 s wideband 13.8 14.3 14.8 | front O2 as AFR 14.2 AFC 0.0 commanded 14.2 IPW 2.05 closed 88%
+     2.00 s wideband 13.7 14.2 14.5 | front O2 as AFR 14.0 AFC 0.8 commanded 14.2 IPW 2.3 closed 92%
+     2.50 s wideband 13.7 14.0 14.4 | front O2 as AFR 13.9 AFC 0.8 commanded 14.2 IPW 2.3 closed 93%
+     3.00 s wideband 13.6 14.0 14.4 | front O2 as AFR 13.9 AFC 0.8 commanded 14.1 IPW 2.3 closed 96%
+     3.50 s wideband 13.7 14.1 14.6 | front O2 as AFR 14.0 AFC 0.0 commanded 14.2 IPW 2.3 closed 95%
+  pedal still up cut 4 to 200 s, events 150 median rpm at return 1798
+     0.00 s wideband 19.8 20.0 20.4 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.3 closed 0%
+     0.20 s wideband 19.8 19.9 20.4 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.3 closed 0%
+     0.40 s wideband 19.8 19.9 20.4 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.3 closed 0%
+     0.60 s wideband 14.7 15.7 17.4 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.3 closed 0%
+     0.80 s wideband 13.4 13.7 14.2 | front O2 as AFR 14.9 AFC 0.0 commanded 12.7 IPW 2.05 closed 15%
+     1.00 s wideband 12.9 13.3 13.7 | front O2 as AFR 13.2 AFC -2.3 commanded 14.3 IPW 2.05 closed 79%
+     1.25 s wideband 12.9 13.6 14.3 | front O2 as AFR 13.9 AFC -1.6 commanded 14.3 IPW 2.05 closed 82%
+     1.50 s wideband 13.8 14.3 14.8 | front O2 as AFR 14.2 AFC -0.8 commanded 14.3 IPW 2.05 closed 84%
+     2.00 s wideband 13.9 14.3 14.8 | front O2 as AFR 14.1 AFC 1.6 commanded 14.2 IPW 2.3 closed 88%
+     2.50 s wideband 13.6 14.0 14.4 | front O2 as AFR 13.9 AFC 1.6 commanded 14.2 IPW 2.3 closed 92%
+     3.00 s wideband 13.4 13.8 14.2 | front O2 as AFR 13.7 AFC 1.6 commanded 14.1 IPW 2.3 closed 94%
+     3.50 s wideband 13.4 13.8 14.3 | front O2 as AFR 13.8 AFC 0.8 commanded 14.2 IPW 2.3 closed 98%
+  pedal down cut 0.3 to 1.5 s, events 643 median rpm at return 2576
+     0.00 s wideband 19.6 19.8 20.1 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.05 closed 20%
+     0.20 s wideband 15.8 19.2 19.9 | front O2 as AFR 20.3 AFC 0.0 commanded 12.6 IPW 2.82 closed 18%
+     0.40 s wideband 13.7 14.4 15.5 | front O2 as AFR 16.0 AFC 0.0 commanded 12.6 IPW 3.84 closed 30%
+     0.60 s wideband 12.9 13.7 14.3 | front O2 as AFR 14.4 AFC 0.0 commanded 12.9 IPW 4.1 closed 46%
+     0.80 s wideband 12.9 13.6 14.3 | front O2 as AFR 13.7 AFC 0.0 commanded 13.6 IPW 4.1 closed 72%
+     1.00 s wideband 13.1 13.8 14.4 | front O2 as AFR 13.8 AFC 0.0 commanded 13.7 IPW 4.35 closed 72%
+     1.25 s wideband 13.1 13.7 14.3 | front O2 as AFR 13.7 AFC 0.0 commanded 13.8 IPW 4.35 closed 73%
+     1.50 s wideband 13.1 13.8 14.4 | front O2 as AFR 13.7 AFC 0.0 commanded 14.0 IPW 4.35 closed 73%
+     2.00 s wideband 13.3 14.0 14.6 | front O2 as AFR 13.8 AFC 0.0 commanded 14.2 IPW 4.1 closed 73%
+     2.50 s wideband 13.5 14.2 14.7 | front O2 as AFR 14.1 AFC 0.0 commanded 14.3 IPW 4.1 closed 75%
+     3.00 s wideband 13.5 14.2 14.7 | front O2 as AFR 14.1 AFC 0.0 commanded 14.4 IPW 4.1 closed 78%
+     3.50 s wideband 13.5 14.3 14.7 | front O2 as AFR 14.1 AFC 0.0 commanded 14.4 IPW 3.84 closed 79%
+  pedal down cut 1.5 to 4 s, events 317 median rpm at return 2608
+     0.00 s wideband 19.8 19.9 20.3 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.05 closed 1%
+     0.20 s wideband 19.8 19.9 20.3 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.3 closed 1%
+     0.40 s wideband 15.0 16.3 19.7 | front O2 as AFR 20.3 AFC 0.0 commanded 12.5 IPW 2.82 closed 1%
+     0.60 s wideband 13.5 14.1 14.8 | front O2 as AFR 18.5 AFC 0.0 commanded 12.4 IPW 3.07 closed 0%
+     0.80 s wideband 12.9 13.4 13.9 | front O2 as AFR 14.1 AFC -1.6 commanded 14.0 IPW 2.82 closed 64%
+     1.00 s wideband 13.5 14.0 14.4 | front O2 as AFR 14.0 AFC -0.8 commanded 13.9 IPW 3.07 closed 86%
+     1.25 s wideband 13.7 14.2 14.6 | front O2 as AFR 14.0 AFC 1.6 commanded 13.9 IPW 3.33 closed 85%
+     1.50 s wideband 13.5 13.8 14.2 | front O2 as AFR 13.7 AFC 1.6 commanded 13.9 IPW 3.58 closed 84%
+     2.00 s wideband 13.4 13.8 14.2 | front O2 as AFR 13.7 AFC 0.0 commanded 14.1 IPW 3.58 closed 84%
+     2.50 s wideband 13.6 14.0 14.5 | front O2 as AFR 13.9 AFC 0.0 commanded 14.2 IPW 3.58 closed 84%
+     3.00 s wideband 13.7 14.2 14.7 | front O2 as AFR 14.1 AFC 0.0 commanded 14.3 IPW 3.58 closed 84%
+     3.50 s wideband 13.6 14.2 14.6 | front O2 as AFR 14.1 AFC 0.0 commanded 14.4 IPW 3.58 closed 85%
+  pedal down cut 4 to 200 s, events 179 median rpm at return 2398
+     0.00 s wideband 19.8 19.9 20.2 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.05 closed 0%
+     0.20 s wideband 19.8 19.9 20.3 | front O2 as AFR 20.3 AFC 0.0 commanded 12.7 IPW 2.3 closed 0%
+     0.40 s wideband 14.9 17.3 19.8 | front O2 as AFR 20.3 AFC 0.0 commanded 12.4 IPW 2.82 closed 0%
+     0.60 s wideband 13.7 14.3 15.2 | front O2 as AFR 19.1 AFC 0.0 commanded 12.4 IPW 3.07 closed 0%
+     0.80 s wideband 12.9 13.5 14.0 | front O2 as AFR 14.4 AFC -1.6 commanded 13.7 IPW 3.07 closed 49%
+     1.00 s wideband 13.5 14.0 14.4 | front O2 as AFR 14.0 AFC -0.8 commanded 13.8 IPW 3.07 closed 82%
+     1.25 s wideband 13.7 14.2 14.7 | front O2 as AFR 14.0 AFC 2.3 commanded 13.8 IPW 3.58 closed 83%
+     1.50 s wideband 13.6 13.9 14.2 | front O2 as AFR 13.8 AFC 2.3 commanded 13.9 IPW 3.58 closed 83%
+     2.00 s wideband 13.4 13.8 14.2 | front O2 as AFR 13.7 AFC 0.8 commanded 14.1 IPW 3.84 closed 81%
+     2.50 s wideband 13.6 14.1 14.5 | front O2 as AFR 13.9 AFC 0.0 commanded 14.2 IPW 3.84 closed 79%
+     3.00 s wideband 13.6 14.3 14.8 | front O2 as AFR 14.1 AFC 0.0 commanded 14.3 IPW 3.84 closed 84%
+     3.50 s wideband 13.6 14.3 14.8 | front O2 as AFR 14.2 AFC 0.0 commanded 14.4 IPW 3.84 closed 83%
+  wideband middle value from 1.0 to 1.5 s after the return: over 15.5 in 17 of 1545, under 13.0 in 235
+  wideband middle value from 1.5 to 3.5 s after the return: over 15.5 in 9 of 1545, under 13.0 in 143
+
+
+OBSERVED IN THE EMULATOR
+  rom, coasting ms, front sensor back after ms (0 = never), pedal pressed, the four words set to 0 | cut lasted ms | 15 % on after ms of cut, off s after the return | (ms after the return, commanded AFR, hold count, closed loop)
+     20.19e 3000 600 0 0 | 3773 | 466 0.613 | (20, 12.68, 144, 0) (200, 12.68, 134, 0) (400, 12.68, 123, 0) (600, 12.68, 111, 0) (800, 14.56, 0, 1) (1000, 14.56, 0, 1) (1500, 14.56, 0, 1) (2000, 14.56, 0, 1) (2500, 14.56, 0, 1)
+     20.19e 3000 0 0 0 | 3773 | 466 2.554 | (20, 12.68, 144, 0) (200, 12.68, 134, 0) (400, 12.68, 123, 0) (600, 12.68, 111, 0) (800, 12.68, 100, 0) (1000, 12.68, 89, 0) (1500, 12.68, 60, 0) (2000, 12.68, 32, 0) (2500, 12.68, 4, 0)
+     20.19e 3000 600 1 0 | 3773 | 466 0.613 | (20, 12.68, 144, 0) (200, 12.44, 49, 0) (400, 12.47, 38, 0) (600, 12.41, 26, 0) (800, 14.27, 0, 1) (1000, 14.32, 0, 1) (1500, 14.45, 0, 1) (2000, 14.49, 0, 1) (2500, 14.51, 0, 1)
+     20.19e 3000 0 1 0 | 3773 | 466 1.054 | (20, 12.68, 144, 0) (200, 12.44, 49, 0) (400, 12.47, 38, 0) (600, 12.41, 26, 0) (800, 12.45, 15, 0) (1000, 12.5, 4, 0) (1500, 14.45, 0, 1) (2000, 14.49, 0, 1) (2500, 14.51, 0, 1)
+     20.19e 1000 600 0 0 | 1756 | 443 0.604 | (20, 12.68, 143, 0) (200, 12.68, 133, 0) (400, 12.68, 122, 0) (600, 12.68, 111, 0) (800, 14.56, 0, 1) (1000, 14.56, 0, 1) (1500, 14.56, 0, 1) (2000, 14.56, 0, 1) (2500, 14.56, 0, 1)
+     20.19e 3000 600 0 1 | 3773 | None 0.0 | (20, 14.57, 144, 0) (200, 14.56, 134, 0) (400, 14.56, 123, 0) (600, 14.56, 111, 0) (800, 14.56, 0, 1) (1000, 14.56, 0, 1) (1500, 14.56, 0, 1) (2000, 14.56, 0, 1) (2500, 14.56, 0, 1)
+     20.19c 3000 600 0 0 | 4137 | 481 0.613 | (20, 12.68, 144, 0) (200, 12.68, 134, 0) (400, 12.68, 123, 0) (600, 12.68, 111, 0) (800, 14.56, 0, 1) (1000, 14.56, 0, 1) (1500, 14.56, 0, 1) (2000, 14.56, 0, 1) (2500, 14.56, 0, 1)
+     20.19c 3000 0 0 0 | 4137 | 481 2.554 | (20, 12.68, 144, 0) (200, 12.68, 134, 0) (400, 12.68, 123, 0) (600, 12.68, 111, 0) (800, 12.68, 100, 0) (1000, 12.68, 89, 0) (1500, 12.68, 60, 0) (2000, 12.68, 32, 0) (2500, 12.68, 4, 0)
+     20.19c 3000 600 1 0 | 4137 | 481 0.613 | (20, 12.68, 144, 0) (200, 12.44, 49, 0) (400, 12.47, 38, 0) (600, 12.41, 26, 0) (800, 14.27, 0, 1) (1000, 14.32, 0, 1) (1500, 14.45, 0, 1) (2000, 14.49, 0, 1) (2500, 14.51, 0, 1)
+     20.19c 3000 0 1 0 | 4137 | 481 1.054 | (20, 12.68, 144, 0) (200, 12.44, 49, 0) (400, 12.47, 38, 0) (600, 12.41, 26, 0) (800, 12.45, 15, 0) (1000, 12.5, 4, 0) (1500, 14.45, 0, 1) (2000, 14.49, 0, 1) (2500, 14.51, 0, 1)
+     20.19c 1000 600 0 0 | 2124 | 469 0.604 | (20, 12.68, 143, 0) (200, 12.68, 133, 0) (400, 12.68, 122, 0) (600, 12.68, 111, 0) (800, 14.56, 0, 1) (1000, 14.56, 0, 1) (1500, 14.56, 0, 1) (2000, 14.56, 0, 1) (2500, 14.56, 0, 1)
+     20.19c 3000 600 0 1 | 4137 | None 0.0 | (20, 14.57, 144, 0) (200, 14.56, 134, 0) (400, 14.56, 123, 0) (600, 14.56, 111, 0) (800, 14.56, 0, 1) (1000, 14.56, 0, 1) (1500, 14.56, 0, 1) (2000, 14.56, 0, 1) (2500, 14.56, 0, 1)
+     stock 3000 600 0 0 | 4163 | 411 0.604 | (20, 12.68, 144, 0) (200, 12.68, 133, 0) (400, 12.68, 122, 0) (600, 12.68, 111, 0) (800, 14.56, 0, 1) (1000, 14.56, 0, 1) (1500, 14.56, 0, 1) (2000, 14.56, 0, 1) (2500, 14.56, 0, 1)
+     stock 3000 0 0 0 | 4163 | 411 2.545 | (20, 12.68, 144, 0) (200, 12.68, 133, 0) (400, 12.68, 122, 0) (600, 12.68, 111, 0) (800, 12.68, 99, 0) (1000, 12.68, 88, 0) (1500, 12.68, 60, 0) (2000, 12.68, 31, 0) (2500, 12.68, 3, 0)
+     stock 3000 600 1 0 | 4163 | 411 0.604 | (20, 12.68, 144, 0) (200, 12.44, 48, 0) (400, 12.55, 37, 0) (600, 12.42, 26, 0) (800, 14.28, 0, 1) (1000, 14.33, 0, 1) (1500, 14.45, 0, 1) (2000, 14.49, 0, 1) (2500, 14.51, 0, 1)
+     stock 3000 0 1 0 | 4163 | 411 1.045 | (20, 12.68, 144, 0) (200, 12.44, 48, 0) (400, 12.55, 37, 0) (600, 12.42, 26, 0) (800, 12.46, 14, 0) (1000, 12.5, 3, 0) (1500, 14.45, 0, 1) (2000, 14.49, 0, 1) (2500, 14.51, 0, 1)
+     stock 1000 600 0 0 | 2147 | 411 0.616 | (20, 12.68, 144, 0) (200, 12.68, 134, 0) (400, 12.68, 123, 0) (600, 12.68, 111, 0) (800, 14.56, 0, 1) (1000, 14.56, 0, 1) (1500, 14.56, 0, 1) (2000, 14.56, 0, 1) (2500, 14.56, 0, 1)
+     stock 3000 600 0 1 | 4163 | None 0.0 | (20, 14.57, 144, 0) (200, 14.56, 133, 0) (400, 14.56, 122, 0) (600, 14.56, 111, 0) (800, 14.56, 0, 1) (1000, 14.56, 0, 1) (1500, 14.56, 0, 1) (2000, 14.56, 0, 1) (2500, 14.56, 0, 1)
+
+
+READING IT
+  1  Rich, not lean.  The wideband shows air for 0.3 to 0.5 s (its own delay and the pipe), then 13.2 to 13.7, and about 14 from 1.5 s on.
+  2  The cause is the enrichment [7BCC] of item 220: +15 % while the hold [7464] runs, the rear sensor is under 0.25 V and front lambda is 1.0 or more.  It stops the moment the front sensor
+     reads rich again, which on the car is 0.6 to 0.9 s after the first pulse.  Not the film: with the pedal up the pulse changes by under 2 % in the first second.  Not the trim: AFC is 0.
+  3  Purpose (inferred from the rear sensor condition): fuel for the catalyst, which has filled with oxygen in the cut.
+  4  The logs give no reason to change it for lean spikes: 17 of 1545 returns are leaner than 15.5 between 1.0 and 1.5 s.
+
+LIMITS
+  In the run speed and airflow after the return are given, not worked out by an engine.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

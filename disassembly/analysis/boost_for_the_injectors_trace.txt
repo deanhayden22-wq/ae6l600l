@@ -1,0 +1,77 @@
+====================================================================================================================
+HOW MUCH BOOST THE PRESENT INJECTORS CAN FEED
+====================================================================================================================
+Date           : 2026-12-31 (Batch 48 row 332, corrections item 519)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_boost_for_the_injectors.py (all PASS); fn_dump listings.
+Builds on      : items 114, 493, 514, 515; injector_time_per_cylinder_trace.txt
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 332): which boost target keeps cylinders 2 to 4 under 100 % open from 5000 rpm up, by the loads in the logs?
+
+SHORT ANSWER: at 80 F intake air about 23 psi at 5200 rpm, 19 at 5600, 15.5 to 17 at 6000, 15 to 16.5 at 6400. At 50 F about 2 psi less
+everywhere. 20.19c asks for more than that from 5600 rpm up. 20.19e asks for about the limit at 6000 rpm (17 psi) and for more than it
+in cold air from 5600 up.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+481 logged rows from 4600 rpm with more than 9 psi, from eight 20.19c / 20.19e log folders (not in the repo). Two ways:
+A takes the logged injector time per psi of absolute pressure, and the spread between cylinders from the tables of item 514.
+B takes logged airflow per turn per psi, and the load at which the whole program has the widest injector open all the time (item 514).
+Both are scaled by absolute intake air temperature.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    481 rows from 8 folders, intake air 41 to 111 F
+    rpm | rows, load per psi absolute at 62 F: middle, lowest, highest | load at 95 % and 100 % of cylinders 2-4, 100 % of cylinder 1 | boost psi at 100 % (95 %) with intake air at 50, 80, 110 F | target 20.19c, 20.19e
+       5200 | 147, 0.0984 0.0870 0.1084 | 3.37 3.56 3.56 | 20.9 (19.1) 23.0 (21.0) 25.0 (23.0) | 21.5 18.0
+       5600 | 40, 0.0962 0.0915 0.1044 | 3.00 3.16 3.32 | 17.7 (16.0) 19.6 (17.8) 21.5 (19.6) | 20.6 18.0
+       6000 | 13, 0.0973 0.0943 0.1013 | 2.83 2.97 3.07 | 15.4 (14.0) 17.1 (15.6) 18.9 (17.3) | 18.5 17.0
+       6400 | 10, 0.0926 0.0874 0.0971 | 2.65 2.79 2.87 | 15.0 (13.6) 16.7 (15.2) 18.4 (16.9) | 18.0 15.0
+    A: from logged injector time, boost over 12 psi: rpm | rows, % open per psi absolute at 62 F without dead time, middle (lowest, highest) | widest cylinder over cylinder 1 | boost psi at 100 % of the widest cylinder at 50, 80, 110 F; cylinder 1 at 80 F | check: open % worked out back for the logged rows, middle error
+       5200 | 81, 2.657 (2.421 2.997) | 1.000 | 21.1 23.1 25.2 ; 23.1 | 1.9
+       5600 | 37, 2.840 (2.145 3.131) | 1.042 | 17.3 19.2 21.1 ; 20.6 | 2.2
+       6000 | 13, 3.212 (2.611 3.376) | 1.033 | 13.8 15.5 17.2 ; 16.5 | 1.1
+       6400 | 8, 3.229 (3.142 3.415) | 1.033 | 13.6 15.3 16.9 ; 16.2 | 1.0
+       (B is the table above)
+       widest logged: 6316 rpm load 2.91 at 17.7 psi, 97 F: cylinder 1 106 % open (8-8 20.19c)
+       widest logged: 6187 rpm load 2.92 at 17.4 psi, 97 F: cylinder 1 104 % open (8-8 20.19c)
+       widest logged: 6423 rpm load 2.84 at 17.1 psi, 95 F: cylinder 1 101 % open (8-8 20.19c)
+       widest logged: 5994 rpm load 2.86 at 18.1 psi, 109 F: cylinder 1 100 % open (8-8 20.19c)
+       widest logged: 5765 rpm load 3.14 at 20.4 psi, 93 F: cylinder 1 100 % open (8-8 20.19c)
+       widest logged: 6024 rpm load 2.90 at 16.5 psi, 97 F: cylinder 1 99 % open (8-8 20.19c)
+    I1 PASS both ways agree within 1.6 psi
+    I2 PASS the boost the injectors can feed falls with rpm: {5200: 23.1, 5600: 19.2, 6000: 15.5, 6400: 15.3} at 80 F
+    I3 PASS 20.19e asks for more than that at 6000 rpm, 20.19c from 5600 rpm up
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHICH WAY TO BELIEVE. A is lower by up to 1.6 psi at 6000 rpm and fits the widest logged rows: 99 % at 16.5 psi and 104 % at 17.4 psi at
+   6000 to 6200 rpm, 97 F. B uses logged load, which reads up to 7 % under the load the program uses (item 114). Take A.
+2. 20.19e AGAINST IT. 18 psi at 5600 rpm is 1 psi under the limit at 80 F and over it at 50 F. 17 psi at 6000 rpm is 1.5 over at 80 F. 15 at
+   6400 is about at the limit. The 20.19e logs have not been there yet: their highest boost is 17.8 psi and few rows are above 5500 rpm.
+3. NUMBERS THAT WOULD FIT (not a proposal): 17 psi at 5600, 14 at 6000, 13.5 at 6400 stay under 100 % down to 50 F. All stay over the 12 to
+   13 psi under which the boost correction stops (item 515).
+4. WHAT GOING OVER COSTS. An injector that never closes gains back its dead time, so fuel gets short only 3 to 4 % past 100 %, about 1 psi
+   (item 493). The logs show no leaning up to 103 %. Above that nothing warns.
+5. WITH 1000 cc/min INJECTORS the same boost needs 55 % of the open time, and this limit is gone.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 13 rows at 6000 and 8 at 6400 rpm. The spread at 6000 rpm is 2.6 to 3.4 % per psi. Take 1 to 2 psi either way.
+- Scaling with air temperature is a rule of thumb. 14.4 psi outside, 14 V, fuel pressure as in the logs.
+- The commanded mixture of the logs is in A. A leaner command would allow more boost in step; whether knock allows it is not looked at.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

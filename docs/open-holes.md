@@ -295,6 +295,10 @@ monitor, 8 already-identified knock tables, 3 CL-fuelling siblings, 1 artefact.
 4. **Remaining slices** of the 786: 157 with an ECT/IAT axis, 116 RPM × unknown,
    29 load-only, 23 index-ramp (no units), 279 with no axis classified.
 
+**Update 2026-12-30 (items 369, 370):** every undefined table read by the tuned code is listed with its measured input and target cells
+in [`undefined-tables.md`](undefined-tables.md): 635 table and region pairs, 307 flat, 328 with content. Tool: `scripts/trace/table_probe.py`.
+Not listed: tables read only by the trouble code tests (`0x070000` up).
+
 ### Rules for this programme
 
 * **Do not name a table from its subsystem hint.** The hint comes from RAM
@@ -309,7 +313,9 @@ monitor, 8 already-identified knock tables, 3 CL-fuelling siblings, 1 artefact.
 
 ---
 
-## 8. 72 Ghidra label conflicts remain (was 118)
+## 8. Ghidra label conflicts — CLOSED 2026-12-30 (item 406; was 118)
+
+> The last 85 addresses with two or three names have one each. The text below is history.
 
 `docs/corrections.md` items 90 and **91**.
 
@@ -474,7 +480,7 @@ routines read. The A/D question (`0xFFFF43FC`) is unchanged.
 * **(b) narrowed, not closed.** `[8E7E]` = an output of the sequencer `0x05A498` is on; it can
   turn on only with `[8E38]` (coolant `[4144]` latched at start-up) in [0, 60), `[225C]` != 0
   and several latches clear, and `[9720]` is built only from secondary-air DTC bits (which
-  20.19c disables). Reading: SPECIAL is the cold-start secondary-air phase — a hypothesis.
+  20.19c disables). Reading: SPECIAL is the cold-start secondary-air phase — settled in item 238 (20 s at most, never warm).
   **Settle with one cold-start log of `0xFFFF8E7E`, `0xFFFF8E66`, `0xFFFF8E65`, `0xFFFF8E68`,
   `0xFFFF8EDC`.** If `[8E7E]` drops to 0 once warm and stays there, the trim acts in all
   warm closed loop and re-enabling it is a live fuel change (with the gates still to pass).
@@ -503,8 +509,12 @@ transport ring header at `0xFFFFB454`.** Stock could not pass `0xFFFFB447`.
 **Not a live problem:** `logs/logcfg.txt` requests FF items only (one byte each,
 84 at most). **It becomes one** if anyone logs through F2/F4 tags with more than
 22 four-byte or 44 two-byte items per request. If the patch is ever rebuilt
-(`scripts/patchbuild/`), add a bound; what happens after the overwrite was not
-traced.
+(`scripts/patchbuild/`), add a bound.
+
+**What happens after the overwrite (item 386, 2026-12-30):** from 24 four-byte or 47
+two-byte items the scan-tool services stop answering until the next key cycle; with 25
+four-byte items one stray byte goes to an address set by the logged value, which can be
+a chip register. Safe limits: 84 one-byte, 44 two-byte or 22 four-byte items.
 
 ---
 
@@ -682,7 +692,8 @@ one list (7 renames / deletions, 2 scaling fixes, 5 never-read notes, 3 stale de
 against the XMLs and three bins. Two things it adds: "CL to OL Enrichment Threshold (MAF)" is a wrong-shaped
 **duplicate** of the correct base entry "Minimum Primary Open Loop Enrichment (Throttle)" at the same address
 (delete, do not rename); and 20.19e edited the two never-read "KCA Additive B" maps along with the live one.
-The XMLs are untouched; the decision is still the owner's.
+**Applied 2027-01-01 with the owner's approval:** A1 to A4, B1 and B2 of that list. Loading the file in ECUFlash and
+A5 to A7, the never-read notes and the stale descriptions are still open.
 
 ---
 
@@ -705,6 +716,12 @@ ninth task-9 pass (word `[2170]` = 0x01FE once `[8C98]` ≥ 8 passes with `[65A9
 init-set bit, `[0xFFFF6252]`, falls with the first plate target above zero. After that `[6254]` is the
 plain plate-low latch. **Only the log is left:** `0xFFFF6252`, `0xFFFF6254`, `0xFFFF2170`,
 `0xFFFF6258`, `0xFFFF844E` from key-on through the first pedal press.
+
+### Update 2026-12-30 — existing logs show `[6254]` clears in driving (corrections item 226)
+
+`clutch_lift_retard_trace.txt`. A timing pull that can only start when `[6254]` was 0 starts and times out in 202 logged
+lifts. So `[6254]` is 0 with the throttle open and this gate does not block tip-in. Inferred, not a direct reading; a log of
+`0xFFFF6254` and the tip-in pulse itself is still worth having.
 
 ---
 

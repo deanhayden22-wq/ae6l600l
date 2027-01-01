@@ -1,3 +1,14 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x0665C0   evap_workspace_init                      now front_stuck_kept_start
+  0x0BDC6A   peripheral_io_config                     now rec8_validate_long
+  0x0BDD5A   peripheral_io_read                       now clamp_s32_x_hi_lo
+  0x0BE88C   table_desc_2d_uint8                      now table1d_intaxis_u8
+  0x0BE8C4   table_desc_2d_uint16                     now table1d_intaxis_u16
+  0x0BECDC   axis_lookup_2d                           now axis_search_i32_linear
+  [2368]     evap_workspace_base                      now front_stuck_kept_result
+[END OF REPLACED NAMES]
+
 ================================================================================
 FINAL SEVEN NAMED FUNCTIONS — ANALYSIS (329/329)
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

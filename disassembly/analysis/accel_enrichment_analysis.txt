@@ -1,3 +1,19 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x022CF4   check_engine_running                     now test_65C5_eq1
+  0x037186   fuel_transient_comp                      now vapour_fuel_chain
+  0x03BB6C   fuel_accel_enrich                        now cut_speed_limiter_7CE1
+  [6350]     ect_current                              now coolant_temp
+  [6624]     rpm_current                              now rpm
+  [7D68]     throttle_delta_pos                       now fn_03CD4A_out
+Main cells this note mentions, as settled now (the note may read them differently):
+  [620C] manifold_pressure
+  [6350] coolant_temp
+  [6254] throttle_closed_override
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+[END OF REPLACED NAMES]
+
 ================================================================================
 ACCELERATION ENRICHMENT / TIP-IN TRANSIENT FUELING - ANALYSIS
 ROM: AE5L600L  |  ECU: Renesas SH7058 (SH-2)  |  2013 Subaru WRX MT

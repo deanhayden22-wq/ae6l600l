@@ -1,5 +1,14 @@
 # Primary OL Fueling — five tables, identity rule
 
+## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
+
+| This page says | What the ROM does | Item |
+|---|---|---|
+| "Change all three of B Low, B High and KCA Alt together" | Only **KCA Alternate Mode** (`0x0CFD30`) works. B Low, B High and Failsafe (`0x0D05C4`) are never read; keeping them equal is harmless. | 417 |
+| Failsafe pair: touch only for failsafe | Of the pair only `0x0CFEF0` works. It takes over when IAM is under 0.5. | 123 |
+| The `[77D8]` trim is limited to +3 %, "editing those cells does nothing" | Of the two "CL Fueling Target Compensation (Load)" tables only A (`0x0D14D0`) is read in this tune; B (`0x0D1740`) does nothing. | 345, 356 |
+| (missing) | Enrichment above 0.52 (about 9.7 AFR) is cut off by the code. | 424 |
+
 Captured 2026-05-04. For full table addressing including axes and
 storage layout, see [cruise-tables.md](cruise-tables.md).
 
@@ -67,8 +76,8 @@ So the actual variants on this ROM are 2, not 5.
 
 ## How to apply
 
-- When proposing changes to OL fueling, change all three of B Low,
-  B High, KCA Alt **together**. Dean keeps them mirrored.
+- When proposing changes to OL fueling, change **KCA Alt**: it is the only one of the three
+  the ECU reads (item 417). Copy it to B Low and B High to keep them mirrored, as Dean does.
 - The Failsafe pair is independent; touch only if specifically
   discussing failsafe behavior.
 - Re-verify identity by md5 on any new rev. Bins overwrite in place;
@@ -80,3 +89,9 @@ So the actual variants on this ROM are 2, not 5.
 +0.40 AFR in 3700–5500 RPM × 0.73–1.36 cells, mostly +0.32 to +0.40 in
 column 1.36 across 2200–6000 RPM. This produced a knock spike in
 3500–5500 RPM × 0.7–1.6 OL — see [open-issues.md](open-issues.md).
+
+## Rolling into load (item 479)
+
+Closed loop ends as soon as the open loop map gives any enrichment (load 0.83 to 0.95 at 3000 rpm). The enrichment then climbs by "AFL Ramp Rate" (`0x0CE5A4`, a wrong
+name): 0.305 per second to 4000 rpm, half from 5000 rpm. A fast stab leaves it 0.3 s behind, a gear change 0.5 s; the load-change fuel covers that. On a log, compare the wideband with
+FFB from 0.5 s earlier (30 to 60 g/s) or 0.3 s earlier (60 to 120 g/s).

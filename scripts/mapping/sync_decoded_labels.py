@@ -117,6 +117,18 @@ def wrap(comment, width=96):
     return out
 
 
+def pool_sizes(java):
+    """Upper estimate of the constants each class of the script needs (a JVM class file holds at most 65,535): two per string, two per number."""
+    parts = re.split(r'(?=\n    private class DecodedLabels\d+ \{)', java)
+    tail = parts[-1].split(M_END, 1)
+    parts = [parts[0] + (tail[1] if len(tail) > 1 else '')] + parts[1:-1] + [tail[0]] if len(parts) > 1 else parts
+    out = []
+    for t in parts:
+        t = re.sub(r'"\s*\+\s*"', '', t)
+        out.append(2 * len(set(re.findall(r'"((?:[^"\\\n]|\\.)*)"', t))) + 2 * len(set(re.findall(r'\b0x[0-9A-Fa-f]+L?\b', t))) + 500)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--apply', action='store_true')
@@ -176,16 +188,19 @@ def main():
             '        // One label per address whose meaning a byte-level trace settled (function',
             '        // programme, docs/analysis-plan.md Part 1). Placed last so these names are',
             '        // primary. Source: disassembly/maps/decoded_labels.json. The statements are',
-            '        // in decodedLabelsN() below (a JVM method is limited to 64 KB of bytecode).']
-    call += [f'        count += decodedLabels{i}();' for i in range(len(chunks))]
+            '        // in the nested classes DecodedLabelsN below: a JVM method is limited to 64 KB of',
+            '        // bytecode and a class to 65,535 constants; every nested class has its own pool.']
+    call += [f'        count += new DecodedLabels{i}().apply();' for i in range(len(chunks))]
     call.append(END)
     java = java.replace(ANCHOR, '\n'.join(call) + '\n' + ANCHOR, 1)
     meth = [M_BEGIN]
     for i, ch in enumerate(chunks):
-        meth.append(f'    private int decodedLabels{i}() {{')
+        meth.append(f'    private class DecodedLabels{i} {{')
+        meth.append('        int apply() {')
         meth.append('        int count = 0;')
         meth += ch
         meth.append('        return count;')
+        meth.append('        }')
         meth.append('    }')
         meth.append('')
     meth.append(M_END)
@@ -218,6 +233,10 @@ def main():
     retire_src = retire_src[:anchor_i] + r_block + retire_src[anchor_i:]
     total = len(re.findall(r'^\s*n \+= drop\(', retire_src, re.M))
     retire_src = re.sub(r'removed " \+ n \+ " of \d+ stale', f'removed " + n + " of {total} stale', retire_src)
+    big = max(pool_sizes(java))
+    print('constants in the largest class (estimate, limit 65535):', big)
+    if big > 60000:
+        sys.exit('ImportAE5L600L.java would not compile: too many constants in one class')
     open(JAVA, 'w', encoding='utf-8', newline='\n').write(java)
     open(RETIRE, 'w', encoding='utf-8', newline='\n').write(retire_src)
     print('wrote', JAVA, 'and', RETIRE)

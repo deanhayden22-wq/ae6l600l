@@ -106,8 +106,9 @@ commands: 0xA0, 0xA8, 0xB0, 0xB8, 0xBF, 0x9F.
   (via 0x05F75A, which indexes the routine table at 0x064F7C). OBSERVED.
 - **0xB0 write-block (0x05F1EC):** if the address high byte is 0xFx, it forms
   a 0xFF______ RAM address and stores it. No range check is visible in this
-  case. INFERRED: this is a write of any RAM bytes. Weakest link: I didn't
-  trace the final copy loop to its end.
+  parser, but 0x05F62A checks it later. OBSERVED (2026-12-30, corrections item
+  283): it writes RAM bytes in 0xFFFF3FE4..0xFFFFBF9F; most of
+  0xFFFF2000..0xFFFF3FE3 is read-only.
 - **K-line works on this car.** Dean confirmed (2026-12-11) that RomRaider's
   idle and timing adjustments worked on this car. CAN can't take those
   writes, so they went over K-line. The ROM-side path is traced in the
@@ -137,7 +138,8 @@ Three flags decide when the switches below act. All OBSERVED from bytes
 
 - **0xFFFF8F24 = test mode unlocked.** Set to 1 when setting 0x18B (byte
   8F12) is 90 (0x5A) (0x05E9B0); 8F12 is cleared every pass, so the key must
-  be re-sent; test mode drops after 6 passes without it. Outside test mode
+  be re-sent; test mode drops after 6 passes without it (passes are 512 ms apart, so
+  about 3.6 s after one unlock; item 316). Outside test mode
   the same task zeroes 8F08, 8F09, 8F14, 8F22 and 8F23 every pass (0x05EA08).
 - **0xFFFF85D7 = accelerator released** (CORRECTS the earlier "engine not
   running" hunch). Written at 0x04FC4A (`mov.b r0,@(83,gbr)`, GBR = 0xFFFF8584).
@@ -148,8 +150,9 @@ Three flags decide when the switches below act. All OBSERVED from bytes
   with the foot on the pedal.
 - **0xFFFF96A8 = engine stopped, self-test allowed.** Set at 0x06F220 only
   when byte 65A9 = 1, RPM (0xFFFF6624) is within ±0.2 of 0, and byte
-  0xFFFF36F4 = 0xFF. What 36F4 holds is UNKNOWN; cheapest test: read
-  0xFFFF36F4 on the car.
+  0xFFFF36F4 = 0xFF. 36F4 is the trouble-code mode: 0 normal, 0xFF with the
+  test-mode connector plugged in (byte 65AD = 1), 0xA5 while setting 0x0E8 is
+  0xA5 (corrections item 374).
 
 The switches split into two families:
 
@@ -163,7 +166,7 @@ The switches split into two families:
 
 | Setting # | Byte, bit | What it does | Evidence |
 |---|---|---|---|
-| 0x089 | 8F1D b7 | Fuel pump duty self-test: 0 → 33 → 100 % in 47-tick steps (0x04BACA, counter 0xFFFF836E; duty map 0x04B9A2; output to peripheral 0xFFFFF594 at 0x0080EA). Default on. | OBSERVED (duty path); "fuel pump" INFERRED |
+| 0x089 | 8F1D b7 | Fuel pump duty self-test: 0 → 33 → 100 % in 47-tick steps (0x04BACA, counter 0xFFFF8372; duty map 0x04B9A2; output to peripheral 0xFFFFF594 at 0x0080EA). Default on. | OBSERVED (duty path); "fuel pump" INFERRED |
 | 0x089 | 8F1D b6 | Toggles a 0/1 duty output (0xFFFF69F0 → timer duty 0xFFFF4420) every 46 ticks (0x027426). Default on. | OBSERVED; actuator UNKNOWN |
 | 0x089 | 8F1D b5 | Steps a 3-level output 0xFFFF8E06 (0/1/2) every 46 ticks (0x058B8C). Default on. | OBSERVED; radiator fan INFERRED (pin not traced) |
 | 0x089 | 8F1D b4 | Toggles port 0xFFFFF75E bit 6 every 31 ticks (0x011F74 → port helper 0x00E6E4). Normally on with the A/C request (0xFFFF5BE3) above 725 rpm. Default on. | OBSERVED; A/C compressor relay INFERRED |

@@ -92,6 +92,22 @@ about 2 expected at the 12-9 rate, so encouraging, not proven.
 **Stutter:** 484 events, 5.2/min (19e: 5.1-9.4/min, different drives).
 **Cliffs / VE:** not run.
 
+**Verdict: KEEP 20.19f.** The go-back test in PR 65 (knock correction at load 0.95-1.2 worse than on 19e) is not met. No
+new edit yet: the cells that look wrong rest on 5 to 7 passes.
+
+| First-drive watch item | Answer |
+|---|---|
+| Knock at load 0.95-1.2 | No sign of harm, not proven: 0 steps in 5.0 min, 14 in 33.8 min on 12-9; 0 would happen about 1 time in 8 by luck |
+| Light-throttle load comp, 4000-4300 rpm | **Not settled:** about 100 pedal-on rows (4 s) at 4000-4500 rpm x load 0.7-0.9. Needs 30 s or more held there |
+| MAF 2.25-2.68 V | Better |
+| MAF 2.73 V / 2.83 V | No gain / about a third better, goal was half |
+| MAF 2.95-3.26 V | **Not settled:** changed in 19f, no scored rows |
+
+A second session recomputed the figures from the raw files. Differences: steady OL is 0.2-0.3 AFR rich at load 1.0-1.1 and
+0.4-0.5 at 1.2-1.35 depending on the lag used (0.51 on log0002, 0.05 on log0004 at the higher load); lean peaks of 15.7+
+are 23 or more depending on the filter, worst 17.04 (t 10786.76, 1925 rpm), mostly after a fuel cut or shift blip. Leave
+out the first 22 s of log0003: wideband above 23, probably not warm.
+
 **Prior-flagged areas re-checked:**
 - Highway open loop above 70 mph: improved (above).
 - Light-throttle lean patch: still lean, thin data.

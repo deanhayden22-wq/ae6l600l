@@ -1,3 +1,20 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  [65C0]     diag_precondition_flag_65C0              now neutral_switch
+  [67EC]     dtc_maturation_counter_67EC              now passes_since_crank_67EC
+  [7354]     gbr_fuel_7354                            now post_start_addend_a
+  [73B0]     gbr_fuel_73B0                            now wall_model_load_input
+  [73E0]     gbr_fuel_73E0                            now transient_multiplier_part_1
+  [7D28]     gbr_tim_7D28                             now gearbox_cut_pattern_a
+  [7EEC]     gbr_tim_7EEC                             now clutch_lift_retard_request
+  [8020]     gbr_kflk_8020                            now cut_exit_retard_state
+  [8A84]     gbr_sens_8A84                            now at_rpm_slip_cell
+  [8AC0]     gbr_sens_8AC0                            now idle_air_fan_part
+  [8C20]     gbr_tim_8C20                             now idle_air_subtracted
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6354] coolant_temp_70_on_fault
+[END OF REPLACED NAMES]
+
 ================================================================================
 UNNAMED ROM TABLES, SLICE 2: everything indexed by the COOLANT TEMPERATURE axis
 Traced 2026-08-19. Second slice of the undefined-ROM programme (open-holes #7).

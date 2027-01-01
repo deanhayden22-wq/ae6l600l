@@ -1,0 +1,31 @@
+====================================================================================================================
+OLDER NOTES THAT USE NAMES SINCE PROVED WRONG
+====================================================================================================================
+Date           : 2026-12-30 (Batch 37 row 248, corrections item 438)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_old_names_in_notes.py (all PASS); fn_dump listings.
+Builds on      : items 406, 419-423, 430, 431.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 248): which older notes contradict later findings, so that nobody builds on them?
+
+  55 notes in disassembly/analysis are not traces.  46 of them tie a name to an address that a later trace renamed: 614 names in all.
+  Most: ignition_timing_analysis (48), fueling_pipeline_analysis (39), startup_enrichment_analysis (30), region_060000_scout (30).
+  Each note now opens with a block: address, name in the note, settled name; then the main cells it mentions with their settled names.
+  The text below the block is unchanged (check N2; in clol_gap_closure.txt the block is at the end, because check.sh knows one line there by its number): it is history, and some of its reasoning rests on the old names.
+  In docs/ 333 old names stood next to their address; those were replaced in place.
+  Tool: scripts/mapping/old_names_in_notes.py (--apply, --check).  It is not part of check.sh.
+
+  The misreadings behind most of them: [63F8] taken for air temperature (engine load), [65FC] for load (speed), [620C] for airflow
+  (manifold pressure), [69F0]/[69FC] for air and coolant temperature (vapour valve), [65F6] for closed loop (engine stopped),
+  [4130] for barometer or ignition switch (battery voltage).
+
+  Limits: a name counts only when the note prints it on one line with its address.  Wrong reasoning without an old name is not found.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

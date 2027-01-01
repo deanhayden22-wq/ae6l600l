@@ -1,0 +1,28 @@
+====================================================================================================================
+NAMES FOR THE UNNAMED CELLS OF THE FUEL AND TIMING CODE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 37 row 249, corrections item 439)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_cells_fuel_timing_names.py (all PASS); fn_dump listings.
+Builds on      : items 107 to 118, 121 to 129, 223 to 231, 419 to 423.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 249): what do the unnamed RAM cells of 0x02E000..0x046FFF hold?
+
+  502 cells or small groups had no name.  415 have one now.  Evidence per name: the store itself (scripts/trace/cell_origin.py: is the
+  stored value a copy of another cell, a table result, a constant, a count) and the finished traces of the functions that use it.
+  Checks M1 to M3 compare the "copy", "last value" and "table" statements with the runs.
+
+  Left without a name: cells of the anti-theft part (on purpose), pieces of cells that start at an odd address in the scan, and
+  about 60 work bytes whose store says nothing about their purpose.
+
+  Logger use: rear O2 target volts f32 [78B8], transient fuel total f32 [73B4], tip-in boost error f32 [7C50], idle fuel trims
+  f32 [7B44]..[7B50], idle timing trims f32 [8088]..[8094].
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

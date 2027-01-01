@@ -1,0 +1,33 @@
+====================================================================================================================
+CELLS THAT ARE READ BUT NEVER WRITTEN: SIX HIDDEN SWITCHES OF THE FACTORY SOFTWARE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 37 row 247, corrections item 437)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_cells_without_writer.py (all PASS); fn_dump listings.
+Builds on      : items 126, 130, 292, 308, 391, 402, 423.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 247): do the cells without a known writer get one through a pointer, or are they always 0?
+
+  Method (scripts/trace/ram_writers.py): every load and store with a known address in all functions, and every function run on many
+  random states with the pointers its callers pass; every byte written is recorded.
+  Bytes read by a known load: 14241.  Without any store: 179.  Of these 34 belong to six switches and their values.
+  Nine of the eleven cells of the row have a writer (listed by check W2).  [72A3] and [727C] have none.
+
+  The six switches (all 0 on a running ECU, reset clears them):
+    [5D00] = 90   wastegate duty = [5C9C]                         0x01383C
+    [5D03] = 90   target boost = 1260 mmHg (0x0C0C04)             0x0139F0
+    [6A27] = 90   vapour valve opening = [6A1C]                   0x0272E2
+    [72A3] = 90   injection angle = [727C]                        0x02F2D8
+    [844C] = 1-3  plate target = [8430], [8430]+[8798], [8444]+[843C]   0x0BBF98
+    [79C6] = 1-2  open loop enrichment = [79B8], or map + [79BC]  0x03606C
+  The other 145 bytes: message and serial buffers, tables filled by index or through pointer lists, and two dead copies ([6604], [7EE0]).
+  They were sorted by where they lie and who reads them, not traced one by one.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

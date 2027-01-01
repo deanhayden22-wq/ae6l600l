@@ -1,0 +1,809 @@
+====================================================================================================================
+SCAN-TOOL TEST BYTES [8F08]..[8F23]: NONE IS SET IN NORMAL DRIVING; TEST MODE ENDS 3 TO 4 s AFTER THE LAST UNLOCK
+====================================================================================================================
+Date           : 2026-12-30 (Batch 22 row 121, corrections item 316)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_scan_tool_forced_outputs.py (all PASS); fn_dump listings.
+Builds on      : item 134 and docs/ssm-writable-settings.md (what each setting does), item 315 (stopped-engine test state [96A8]).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 121): which outputs can a scan tool take over, and is any of these bytes ever set in normal driving?
+
+  Item 134 already lists what each setting does.  This run adds the timing and what can stay set.
+
+  1. NORMAL DRIVING: every test byte is written only by the scan-tool write table (0x064F7C..0x065A50), the start-up values, or the wipe below.  Nothing in the engine code sets one.  Reading data with a logger does not touch them.
+  2. TEST MODE (unlock value 90 to setting 0x18B) lasts 7 passes of 512 ms = about 3.6 s after one unlock, then ends by itself [B2].
+  3. WITHOUT TEST MODE the wipe at 0x05E9F0 clears [8F08], [8F09], [8F14], [8F22], [8F23] every 512 ms [B1].
+  4. NOT WIPED [B1]: [8F15], [8F16] and the switch bytes [8F1D]..[8F21].
+       [8F16] (setting 0x2B5, fixed ignition timing) therefore stays until the ignition is turned off.  Never leave it set and drive.
+       [8F1D]..[8F21] start mostly "on" (FE FF 00 00 B9) [A1], but act only in the stopped-engine test, so they do nothing while driving.
+  5. THE 27 BIT TESTS each look at one bit [C1].
+  6. [8F17] is a status byte for the tool: bit 7 crank pulses seen, bit 6 two further inputs seen; each drops after 6 passes of 32 ms, 0.2 s [D1].
+
+OBSERVED: all of the above by running the ROM code; "nothing in the engine code sets one" from the read/write index, which is a lower bound.
+INFERRED: that [8F16] clears at power-off, since RAM from 0xFFFF4000 is zeroed at every reset (item 117).
+NEEDS A LOG: nothing.
+NOT CHECKED: what the two inputs [8DEC] and [8DED] are (row 122).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x05D078 ====
+CONTRACT   [8F12] := r4 with interrupts held.
+LISTING
+; function 0x05D078..0x05D09C  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D078: 2FE6  mov.l r14,@-r15
+05D07A: 4F22  sts.l pr,@-r15
+05D07C: 7FFC  add #-4,r15
+05D07E: 6E43  mov r4,r14
+05D080: 64F3  mov r15,r4
+05D082: D277  mov.l @(0x05D260),r2          ; = 0x000BE81C ROM
+05D084: E5E0  mov #-32,r5
+05D086: 420B  jsr @r2                       ; -> 0x0BE81C
+05D088: 655C  extu.b r5,r5
+05D08A: D676  mov.l @(0x05D264),r6          ; = 0xFFFF8F12 RAM
+05D08C: 26E0  mov.b r14,@r6
+05D08E: D276  mov.l @(0x05D268),r2          ; = 0x000BE82C ROM
+05D090: 420B  jsr @r2                       ; -> 0x0BE82C
+05D092: 64F2  mov.l @r15,r4
+05D094: 7F04  add #4,r15
+05D096: 4F26  lds.l @r15+,pr
+05D098: 000B  rts
+05D09A: 6EF6  mov.l @r15+,r14
+;   pool 0x05D260: .long 0x000BE81C  ROM
+;   pool 0x05D264: .long 0xFFFF8F12  RAM
+;   pool 0x05D268: .long 0x000BE82C  ROM
+
+==== 0x05D09C ====
+CONTRACT   [8F08] := r4 with interrupts held.
+LISTING
+; function 0x05D09C..0x05D0C0  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D09C: 2FE6  mov.l r14,@-r15
+05D09E: 4F22  sts.l pr,@-r15
+05D0A0: 7FFC  add #-4,r15
+05D0A2: 6E43  mov r4,r14
+05D0A4: 64F3  mov r15,r4
+05D0A6: D26E  mov.l @(0x05D260),r2          ; = 0x000BE81C ROM
+05D0A8: E5E0  mov #-32,r5
+05D0AA: 420B  jsr @r2                       ; -> 0x0BE81C
+05D0AC: 655C  extu.b r5,r5
+05D0AE: D66F  mov.l @(0x05D26C),r6          ; = 0xFFFF8F08 RAM
+05D0B0: 26E0  mov.b r14,@r6
+05D0B2: D26D  mov.l @(0x05D268),r2          ; = 0x000BE82C ROM
+05D0B4: 420B  jsr @r2                       ; -> 0x0BE82C
+05D0B6: 64F2  mov.l @r15,r4
+05D0B8: 7F04  add #4,r15
+05D0BA: 4F26  lds.l @r15+,pr
+05D0BC: 000B  rts
+05D0BE: 6EF6  mov.l @r15+,r14
+;   pool 0x05D260: .long 0x000BE81C  ROM
+;   pool 0x05D268: .long 0x000BE82C  ROM
+;   pool 0x05D26C: .long 0xFFFF8F08  RAM
+
+==== 0x05D0C0 ====
+CONTRACT   [8F09] := r4 with interrupts held.
+LISTING
+; function 0x05D0C0..0x05D0E4  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D0C0: 2FE6  mov.l r14,@-r15
+05D0C2: 4F22  sts.l pr,@-r15
+05D0C4: 7FFC  add #-4,r15
+05D0C6: 6E43  mov r4,r14
+05D0C8: 64F3  mov r15,r4
+05D0CA: D265  mov.l @(0x05D260),r2          ; = 0x000BE81C ROM
+05D0CC: E5E0  mov #-32,r5
+05D0CE: 420B  jsr @r2                       ; -> 0x0BE81C
+05D0D0: 655C  extu.b r5,r5
+05D0D2: D667  mov.l @(0x05D270),r6          ; = 0xFFFF8F09 RAM
+05D0D4: 26E0  mov.b r14,@r6
+05D0D6: D264  mov.l @(0x05D268),r2          ; = 0x000BE82C ROM
+05D0D8: 420B  jsr @r2                       ; -> 0x0BE82C
+05D0DA: 64F2  mov.l @r15,r4
+05D0DC: 7F04  add #4,r15
+05D0DE: 4F26  lds.l @r15+,pr
+05D0E0: 000B  rts
+05D0E2: 6EF6  mov.l @r15+,r14
+;   pool 0x05D260: .long 0x000BE81C  ROM
+;   pool 0x05D268: .long 0x000BE82C  ROM
+;   pool 0x05D270: .long 0xFFFF8F09  RAM
+
+==== 0x05D0E4 ====
+CONTRACT   [8F13] := r4 with interrupts held.
+LISTING
+; function 0x05D0E4..0x05D108  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D0E4: 2FE6  mov.l r14,@-r15
+05D0E6: 4F22  sts.l pr,@-r15
+05D0E8: 7FFC  add #-4,r15
+05D0EA: 6E43  mov r4,r14
+05D0EC: 64F3  mov r15,r4
+05D0EE: D25C  mov.l @(0x05D260),r2          ; = 0x000BE81C ROM
+05D0F0: E5E0  mov #-32,r5
+05D0F2: 420B  jsr @r2                       ; -> 0x0BE81C
+05D0F4: 655C  extu.b r5,r5
+05D0F6: D65F  mov.l @(0x05D274),r6          ; = 0xFFFF8F13 RAM
+05D0F8: 26E0  mov.b r14,@r6
+05D0FA: D25B  mov.l @(0x05D268),r2          ; = 0x000BE82C ROM
+05D0FC: 420B  jsr @r2                       ; -> 0x0BE82C
+05D0FE: 64F2  mov.l @r15,r4
+05D100: 7F04  add #4,r15
+05D102: 4F26  lds.l @r15+,pr
+05D104: 000B  rts
+05D106: 6EF6  mov.l @r15+,r14
+;   pool 0x05D260: .long 0x000BE81C  ROM
+;   pool 0x05D268: .long 0x000BE82C  ROM
+;   pool 0x05D274: .long 0xFFFF8F13  RAM
+
+==== 0x05D108 ====
+CONTRACT   [8F14] := r4 with interrupts held.
+LISTING
+; function 0x05D108..0x05D12C  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D108: 2FE6  mov.l r14,@-r15
+05D10A: 4F22  sts.l pr,@-r15
+05D10C: 7FFC  add #-4,r15
+05D10E: 6E43  mov r4,r14
+05D110: 64F3  mov r15,r4
+05D112: D253  mov.l @(0x05D260),r2          ; = 0x000BE81C ROM
+05D114: E5E0  mov #-32,r5
+05D116: 420B  jsr @r2                       ; -> 0x0BE81C
+05D118: 655C  extu.b r5,r5
+05D11A: D657  mov.l @(0x05D278),r6          ; = 0xFFFF8F14 RAM
+05D11C: 26E0  mov.b r14,@r6
+05D11E: D252  mov.l @(0x05D268),r2          ; = 0x000BE82C ROM
+05D120: 420B  jsr @r2                       ; -> 0x0BE82C
+05D122: 64F2  mov.l @r15,r4
+05D124: 7F04  add #4,r15
+05D126: 4F26  lds.l @r15+,pr
+05D128: 000B  rts
+05D12A: 6EF6  mov.l @r15+,r14
+;   pool 0x05D260: .long 0x000BE81C  ROM
+;   pool 0x05D268: .long 0x000BE82C  ROM
+;   pool 0x05D278: .long 0xFFFF8F14  RAM
+
+==== 0x05D12C ====
+CONTRACT   [8F17] bit 7: crank pulses seen; drops after 6 passes of 32 ms without.
+LISTING
+; function 0x05D12C..0x05D16E  33 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D12C: 4F22  sts.l pr,@-r15
+05D12E: D253  mov.l @(0x05D27C),r2          ; = 0x000281CC ROM
+05D130: 420B  jsr @r2                       ; -> 0x0281CC
+05D132: 0009  nop
+05D134: 620C  extu.b r0,r2
+05D136: 2228  tst r2,r2
+05D138: 8B10  bf 0x05D15C
+05D13A: D251  mov.l @(0x05D280),r2          ; = 0x000BE53C ROM
+05D13C: E501  mov #1,r5
+05D13E: D151  mov.l @(0x05D284),r1          ; = 0xFFFF8F17 RAM
+05D140: 8411  mov.b @(1,r1),r0
+05D142: 420B  jsr @r2                       ; -> 0x0BE53C
+05D144: 640C  extu.b r0,r4
+05D146: D14F  mov.l @(0x05D284),r1          ; = 0xFFFF8F17 RAM
+05D148: 8011  mov.b r0,@(1,r1)
+05D14A: 8411  mov.b @(1,r1),r0
+05D14C: E606  mov #6,r6
+05D14E: 3062  cmp/hs r6,r0
+05D150: 8B0A  bf 0x05D168
+05D152: D64C  mov.l @(0x05D284),r6          ; = 0xFFFF8F17 RAM
+05D154: 6060  mov.b @r6,r0
+05D156: C97F  and #127,r0
+05D158: A006  bra 0x05D168
+05D15A: 2600  mov.b r0,@r6
+05D15C: E000  mov #0,r0
+05D15E: D149  mov.l @(0x05D284),r1          ; = 0xFFFF8F17 RAM
+05D160: 8011  mov.b r0,@(1,r1)
+05D162: 6010  mov.b @r1,r0
+05D164: CB80  or #128,r0
+05D166: 2100  mov.b r0,@r1
+05D168: 4F26  lds.l @r15+,pr
+05D16A: 000B  rts
+05D16C: 0009  nop
+;   pool 0x05D27C: .long 0x000281CC  ROM
+;   pool 0x05D280: .long 0x000BE53C  ROM
+;   pool 0x05D284: .long 0xFFFF8F17  RAM
+
+==== 0x05D16E ====
+CONTRACT   [8F17] bit 6: [8DEC] and [8DED] seen; drops after 6 passes.
+LISTING
+; function 0x05D16E..0x05D1CA  46 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D16E: 2FE6  mov.l r14,@-r15
+05D170: 4F22  sts.l pr,@-r15
+05D172: D245  mov.l @(0x05D288),r2          ; = 0xFFFF8DEC RAM
+05D174: 6620  mov.b @r2,r6
+05D176: D545  mov.l @(0x05D28C),r5          ; = 0xFFFF8DED RAM
+05D178: 6E50  mov.b @r5,r14
+05D17A: 2668  tst r6,r6
+05D17C: 8F06  bf/s 0x05D18C
+05D17E: E000  mov #0,r0
+05D180: D23F  mov.l @(0x05D280),r2          ; = 0x000BE53C ROM
+05D182: D140  mov.l @(0x05D284),r1          ; = 0xFFFF8F17 RAM
+05D184: 8413  mov.b @(3,r1),r0
+05D186: 640C  extu.b r0,r4
+05D188: 420B  jsr @r2                       ; -> 0x0BE53C
+05D18A: E501  mov #1,r5
+05D18C: D13D  mov.l @(0x05D284),r1          ; = 0xFFFF8F17 RAM
+05D18E: 8013  mov.b r0,@(3,r1)
+05D190: 2EE8  tst r14,r14
+05D192: 8F06  bf/s 0x05D1A2
+05D194: E000  mov #0,r0
+05D196: D23A  mov.l @(0x05D280),r2          ; = 0x000BE53C ROM
+05D198: E501  mov #1,r5
+05D19A: 8414  mov.b @(4,r1),r0
+05D19C: 420B  jsr @r2                       ; -> 0x0BE53C
+05D19E: 640C  extu.b r0,r4
+05D1A0: D138  mov.l @(0x05D284),r1          ; = 0xFFFF8F17 RAM
+05D1A2: 8014  mov.b r0,@(4,r1)
+05D1A4: 8413  mov.b @(3,r1),r0
+05D1A6: E606  mov #6,r6
+05D1A8: 3062  cmp/hs r6,r0
+05D1AA: 8907  bt 0x05D1BC
+05D1AC: 8414  mov.b @(4,r1),r0
+05D1AE: E606  mov #6,r6
+05D1B0: 3062  cmp/hs r6,r0
+05D1B2: 8903  bt 0x05D1BC
+05D1B4: D633  mov.l @(0x05D284),r6          ; = 0xFFFF8F17 RAM
+05D1B6: 6060  mov.b @r6,r0
+05D1B8: A003  bra 0x05D1C2
+05D1BA: CB40  or #64,r0
+05D1BC: D631  mov.l @(0x05D284),r6          ; = 0xFFFF8F17 RAM
+05D1BE: 6060  mov.b @r6,r0
+05D1C0: C9BF  and #191,r0
+05D1C2: 2600  mov.b r0,@r6
+05D1C4: 4F26  lds.l @r15+,pr
+05D1C6: 000B  rts
+05D1C8: 6EF6  mov.l @r15+,r14
+;   pool 0x05D280: .long 0x000BE53C  ROM
+;   pool 0x05D284: .long 0xFFFF8F17  RAM
+;   pool 0x05D288: .long 0xFFFF8DEC  RAM
+;   pool 0x05D28C: .long 0xFFFF8DED  RAM
+
+==== 0x05E7A8 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E7A8..0x05E7AE  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E7A8: D659  mov.l @(0x05E910),r6          ; = 0xFFFF8F11 RAM
+05E7AA: 000B  rts
+05E7AC: 2640  mov.b r4,@r6
+;   pool 0x05E910: .long 0xFFFF8F11  RAM
+
+==== 0x05E7AE ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E7AE..0x05E7B4  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E7AE: D259  mov.l @(0x05E914),r2          ; = 0xFFFF8F1D RAM
+05E7B0: 000B  rts
+05E7B2: 2240  mov.b r4,@r2
+;   pool 0x05E914: .long 0xFFFF8F1D  RAM
+
+==== 0x05E7B4 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E7B4..0x05E7BA  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E7B4: D258  mov.l @(0x05E918),r2          ; = 0xFFFF8F1E RAM
+05E7B6: 000B  rts
+05E7B8: 2240  mov.b r4,@r2
+;   pool 0x05E918: .long 0xFFFF8F1E  RAM
+
+==== 0x05E7BA ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E7BA..0x05E7BE  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E7BA: 000B  rts
+05E7BC: 0009  nop
+
+==== 0x05E7BE ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E7BE..0x05E7C2  2 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E7BE: 000B  rts
+05E7C0: 0009  nop
+
+==== 0x05E7DA ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E7DA..0x05E7EA  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E7DA: 4F22  sts.l pr,@-r15
+05E7DC: D649  mov.l @(0x05E904),r6          ; = 0x000BE9A0 ROM
+05E7DE: 460B  jsr @r6                       ; -> 0x0BE9A0
+05E7E0: 644C  extu.b r4,r4
+05E7E2: D24E  mov.l @(0x05E91C),r2          ; = 0xFFFF8F0C RAM
+05E7E4: 4F26  lds.l @r15+,pr
+05E7E6: 000B  rts
+05E7E8: 2201  mov.w r0,@r2
+;   pool 0x05E904: .long 0x000BE9A0  ROM
+;   pool 0x05E91C: .long 0xFFFF8F0C  RAM
+
+==== 0x05E7EA ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E7EA..0x05E7FA  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E7EA: 4F22  sts.l pr,@-r15
+05E7EC: D245  mov.l @(0x05E904),r2          ; = 0x000BE9A0 ROM
+05E7EE: 420B  jsr @r2                       ; -> 0x0BE9A0
+05E7F0: E400  mov #0,r4
+05E7F2: D24A  mov.l @(0x05E91C),r2          ; = 0xFFFF8F0C RAM
+05E7F4: 4F26  lds.l @r15+,pr
+05E7F6: 000B  rts
+05E7F8: 2201  mov.w r0,@r2
+;   pool 0x05E904: .long 0x000BE9A0  ROM
+;   pool 0x05E91C: .long 0xFFFF8F0C  RAM
+
+==== 0x05E822 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E822..0x05E828  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E822: D640  mov.l @(0x05E924),r6          ; = 0xFFFF8F0E RAM
+05E824: 000B  rts
+05E826: 2640  mov.b r4,@r6
+;   pool 0x05E924: .long 0xFFFF8F0E  RAM
+
+==== 0x05E828 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E828..0x05E82E  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E828: D63F  mov.l @(0x05E928),r6          ; = 0xFFFF8F0F RAM
+05E82A: 000B  rts
+05E82C: 2640  mov.b r4,@r6
+;   pool 0x05E928: .long 0xFFFF8F0F  RAM
+
+==== 0x05E82E ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E82E..0x05E834  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E82E: D63F  mov.l @(0x05E92C),r6          ; = 0xFFFF8F10 RAM
+05E830: 000B  rts
+05E832: 2640  mov.b r4,@r6
+;   pool 0x05E92C: .long 0xFFFF8F10  RAM
+
+==== 0x05E834 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E834..0x05E844  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E834: 4F22  sts.l pr,@-r15
+05E836: D633  mov.l @(0x05E904),r6          ; = 0x000BE9A0 ROM
+05E838: 460B  jsr @r6                       ; -> 0x0BE9A0
+05E83A: 644C  extu.b r4,r4
+05E83C: D23C  mov.l @(0x05E930),r2          ; = 0xFFFF36B8 RAM
+05E83E: 4F26  lds.l @r15+,pr
+05E840: 000B  rts
+05E842: 2201  mov.w r0,@r2
+;   pool 0x05E904: .long 0x000BE9A0  ROM
+;   pool 0x05E930: .long 0xFFFF36B8  RAM
+
+==== 0x05E86C ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E86C..0x05E872  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E86C: D234  mov.l @(0x05E940),r2          ; = 0xFFFF8F1F RAM
+05E86E: 000B  rts
+05E870: 2240  mov.b r4,@r2
+;   pool 0x05E940: .long 0xFFFF8F1F  RAM
+
+==== 0x05E87E ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E87E..0x05E884  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E87E: D233  mov.l @(0x05E94C),r2          ; = 0xFFFF8F21 RAM
+05E880: 000B  rts
+05E882: 2240  mov.b r4,@r2
+;   pool 0x05E94C: .long 0xFFFF8F21  RAM
+
+==== 0x05E884 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E884..0x05E88A  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E884: D232  mov.l @(0x05E950),r2          ; = 0xFFFF8F20 RAM
+05E886: 000B  rts
+05E888: 2240  mov.b r4,@r2
+;   pool 0x05E950: .long 0xFFFF8F20  RAM
+
+==== 0x05E88A ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E88A..0x05E890  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E88A: D232  mov.l @(0x05E954),r2          ; = 0xFFFF8F23 RAM
+05E88C: 000B  rts
+05E88E: 2240  mov.b r4,@r2
+;   pool 0x05E954: .long 0xFFFF8F23  RAM
+
+==== 0x05E890 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E890..0x05E896  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E890: D231  mov.l @(0x05E958),r2          ; = 0xFFFF8F08 RAM
+05E892: 000B  rts
+05E894: 2240  mov.b r4,@r2
+;   pool 0x05E958: .long 0xFFFF8F08  RAM
+
+==== 0x05E896 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E896..0x05E89C  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E896: D231  mov.l @(0x05E95C),r2          ; = 0xFFFF8F09 RAM
+05E898: 000B  rts
+05E89A: 2240  mov.b r4,@r2
+;   pool 0x05E95C: .long 0xFFFF8F09  RAM
+
+==== 0x05E89C ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E89C..0x05E8A2  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E89C: D630  mov.l @(0x05E960),r6          ; = 0xFFFF8F13 RAM
+05E89E: 000B  rts
+05E8A0: 2640  mov.b r4,@r6
+;   pool 0x05E960: .long 0xFFFF8F13  RAM
+
+==== 0x05E8C4 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E8C4..0x05E8CA  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E8C4: D608  mov.l @(0x05E8E8),r6          ; = 0xFFFF8F14 RAM
+05E8C6: 000B  rts
+05E8C8: 2640  mov.b r4,@r6
+;   pool 0x05E8E8: .long 0xFFFF8F14  RAM
+
+==== 0x05E8CA ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05E8CA..0x05E8D0  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E8CA: D608  mov.l @(0x05E8EC),r6          ; = 0xFFFF8F15 RAM
+05E8CC: 000B  rts
+05E8CE: 2640  mov.b r4,@r6
+;   pool 0x05E8EC: .long 0xFFFF8F15  RAM
+
+==== 0x05E96C ====
+CONTRACT   [8F1D]..[8F23] := FE FF 00 00 B9 00 00.
+LISTING
+; function 0x05E96C..0x05E994  20 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E96C: D289  mov.l @(0x05EB94),r2          ; = 0xFFFF8F1D RAM
+05E96E: E6FE  mov #-2,r6
+05E970: 2260  mov.b r6,@r2
+05E972: D589  mov.l @(0x05EB98),r5          ; = 0xFFFF8F1E RAM
+05E974: 7601  add #1,r6
+05E976: 6263  mov r6,r2
+05E978: 2560  mov.b r6,@r5
+05E97A: D688  mov.l @(0x05EB9C),r6          ; = 0xFFFF8F1F RAM
+05E97C: E500  mov #0,r5
+05E97E: 2650  mov.b r5,@r6
+05E980: D687  mov.l @(0x05EBA0),r6          ; = 0xFFFF8F20 RAM
+05E982: 2650  mov.b r5,@r6
+05E984: D687  mov.l @(0x05EBA4),r6          ; = 0xFFFF8F21 RAM
+05E986: 72BA  add #-70,r2
+05E988: 2620  mov.b r2,@r6
+05E98A: D287  mov.l @(0x05EBA8),r2          ; = 0xFFFF8F22 RAM
+05E98C: 2250  mov.b r5,@r2
+05E98E: D287  mov.l @(0x05EBAC),r2          ; = 0xFFFF8F23 RAM
+05E990: 000B  rts
+05E992: 2250  mov.b r5,@r2
+;   pool 0x05EB94: .long 0xFFFF8F1D  RAM
+;   pool 0x05EB98: .long 0xFFFF8F1E  RAM
+;   pool 0x05EB9C: .long 0xFFFF8F1F  RAM
+;   pool 0x05EBA0: .long 0xFFFF8F20  RAM
+;   pool 0x05EBA4: .long 0xFFFF8F21  RAM
+;   pool 0x05EBA8: .long 0xFFFF8F22  RAM
+;   pool 0x05EBAC: .long 0xFFFF8F23  RAM
+
+==== 0x05E9F0 ====
+CONTRACT   Without test mode: [8F08], [8F09], [8F14], [8F22], [8F23] := 0, [8F13] := idle target / 25.
+LISTING
+; function 0x05E9F0..0x05EA4E  47 instructions  rom AE5L600L 20g rev 20.19c.bin
+05E9F0: 4F22  sts.l pr,@-r15
+05E9F2: 7FFC  add #-4,r15
+05E9F4: D274  mov.l @(0x05EBC8),r2          ; = 0xFFFF895C RAM
+05E9F6: F428  fmov.s @r2,fr4
+05E9F8: D274  mov.l @(0x05EBCC),r2          ; = 0x000BE5A8 ROM
+05E9FA: F68D  fldi0 fr6
+05E9FC: C774  mova @(0x05EBD0),r0           ; -> 0x05EBD0: long 0x41C80000 f32 25
+05E9FE: 420B  jsr @r2                       ; -> 0x0BE5A8
+05EA00: F508  fmov.s @r0,fr5
+05EA02: 660C  extu.b r0,r6
+05EA04: 2F60  mov.b r6,@r15
+05EA06: D568  mov.l @(0x05EBA8),r5          ; = 0xFFFF8F22 RAM
+05EA08: 8452  mov.b @(2,r5),r0
+05EA0A: 2008  tst r0,r0
+05EA0C: 8B12  bf 0x05EA34
+05EA0E: D271  mov.l @(0x05EBD4),r2          ; = 0x0005D09C ROM
+05EA10: 420B  jsr @r2                       ; -> 0x05D09C
+05EA12: E400  mov #0,r4
+05EA14: D270  mov.l @(0x05EBD8),r2          ; = 0x0005D0C0 ROM
+05EA16: 420B  jsr @r2                       ; -> 0x05D0C0
+05EA18: E400  mov #0,r4
+05EA1A: D263  mov.l @(0x05EBA8),r2          ; = 0xFFFF8F22 RAM
+05EA1C: E500  mov #0,r5
+05EA1E: 2250  mov.b r5,@r2
+05EA20: 7201  add #1,r2
+05EA22: 2250  mov.b r5,@r2
+05EA24: D26D  mov.l @(0x05EBDC),r2          ; = 0x0005D0E4 ROM
+05EA26: 420B  jsr @r2                       ; -> 0x05D0E4
+05EA28: 64F0  mov.b @r15,r4
+05EA2A: D26D  mov.l @(0x05EBE0),r2          ; = 0x0005D108 ROM
+05EA2C: E400  mov #0,r4
+05EA2E: 7F04  add #4,r15
+05EA30: 422B  jmp @r2                       ; -> 0x05D108
+05EA32: 4F26  lds.l @r15+,pr
+05EA34: D55C  mov.l @(0x05EBA8),r5          ; = 0xFFFF8F22 RAM
+05EA36: 6050  mov.b @r5,r0
+05EA38: C810  tst #16,r0
+05EA3A: 8B04  bf 0x05EA46
+05EA3C: D267  mov.l @(0x05EBDC),r2          ; = 0x0005D0E4 ROM
+05EA3E: 6463  mov r6,r4
+05EA40: 7F04  add #4,r15
+05EA42: 422B  jmp @r2                       ; -> 0x05D0E4
+05EA44: 4F26  lds.l @r15+,pr
+05EA46: 7F04  add #4,r15
+05EA48: 4F26  lds.l @r15+,pr
+05EA4A: 000B  rts
+05EA4C: 0009  nop
+;   pool 0x05EBA8: .long 0xFFFF8F22  RAM
+;   pool 0x05EBC8: .long 0xFFFF895C  RAM
+;   pool 0x05EBCC: .long 0x000BE5A8  ROM
+;   pool 0x05EBD4: .long 0x0005D09C  ROM
+;   pool 0x05EBD8: .long 0x0005D0C0  ROM
+;   pool 0x05EBDC: .long 0x0005D0E4  ROM
+;   pool 0x05EBE0: .long 0x0005D108  ROM
+
+==== 0x05EA4E ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EA4E..0x05EA5A  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EA4E: D651  mov.l @(0x05EB94),r6          ; = 0xFFFF8F1D RAM
+05EA50: 6060  mov.b @r6,r0
+05EA52: C880  tst #128,r0
+05EA54: 0029  movt r0
+05EA56: 000B  rts
+05EA58: CA01  xor #1,r0
+;   pool 0x05EB94: .long 0xFFFF8F1D  RAM
+
+==== 0x05EA5A ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EA5A..0x05EA66  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EA5A: D64E  mov.l @(0x05EB94),r6          ; = 0xFFFF8F1D RAM
+05EA5C: 6060  mov.b @r6,r0
+05EA5E: C840  tst #64,r0
+05EA60: 0029  movt r0
+05EA62: 000B  rts
+05EA64: CA01  xor #1,r0
+;   pool 0x05EB94: .long 0xFFFF8F1D  RAM
+
+==== 0x05EA66 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EA66..0x05EA72  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EA66: D64B  mov.l @(0x05EB94),r6          ; = 0xFFFF8F1D RAM
+05EA68: 6060  mov.b @r6,r0
+05EA6A: C820  tst #32,r0
+05EA6C: 0029  movt r0
+05EA6E: 000B  rts
+05EA70: CA01  xor #1,r0
+;   pool 0x05EB94: .long 0xFFFF8F1D  RAM
+
+==== 0x05EA72 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EA72..0x05EA7E  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EA72: D648  mov.l @(0x05EB94),r6          ; = 0xFFFF8F1D RAM
+05EA74: 6060  mov.b @r6,r0
+05EA76: C810  tst #16,r0
+05EA78: 0029  movt r0
+05EA7A: 000B  rts
+05EA7C: CA01  xor #1,r0
+;   pool 0x05EB94: .long 0xFFFF8F1D  RAM
+
+==== 0x05EA7E ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EA7E..0x05EA8A  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EA7E: D645  mov.l @(0x05EB94),r6          ; = 0xFFFF8F1D RAM
+05EA80: 6060  mov.b @r6,r0
+05EA82: C802  tst #2,r0
+05EA84: 0029  movt r0
+05EA86: 000B  rts
+05EA88: CA01  xor #1,r0
+;   pool 0x05EB94: .long 0xFFFF8F1D  RAM
+
+==== 0x05EA8A ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EA8A..0x05EA96  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EA8A: D642  mov.l @(0x05EB94),r6          ; = 0xFFFF8F1D RAM
+05EA8C: 6060  mov.b @r6,r0
+05EA8E: C801  tst #1,r0
+05EA90: 0029  movt r0
+05EA92: 000B  rts
+05EA94: CA01  xor #1,r0
+;   pool 0x05EB94: .long 0xFFFF8F1D  RAM
+
+==== 0x05EA96 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EA96..0x05EAA2  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EA96: D640  mov.l @(0x05EB98),r6          ; = 0xFFFF8F1E RAM
+05EA98: 6060  mov.b @r6,r0
+05EA9A: C808  tst #8,r0
+05EA9C: 0029  movt r0
+05EA9E: 000B  rts
+05EAA0: CA01  xor #1,r0
+;   pool 0x05EB98: .long 0xFFFF8F1E  RAM
+
+==== 0x05EABA ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EABA..0x05EAC6  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EABA: D638  mov.l @(0x05EB9C),r6          ; = 0xFFFF8F1F RAM
+05EABC: 6060  mov.b @r6,r0
+05EABE: C801  tst #1,r0
+05EAC0: 0029  movt r0
+05EAC2: 000B  rts
+05EAC4: CA01  xor #1,r0
+;   pool 0x05EB9C: .long 0xFFFF8F1F  RAM
+
+==== 0x05EAC6 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EAC6..0x05EAD2  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EAC6: D636  mov.l @(0x05EBA0),r6          ; = 0xFFFF8F20 RAM
+05EAC8: 6060  mov.b @r6,r0
+05EACA: C880  tst #128,r0
+05EACC: 0029  movt r0
+05EACE: 000B  rts
+05EAD0: CA01  xor #1,r0
+;   pool 0x05EBA0: .long 0xFFFF8F20  RAM
+
+==== 0x05EADE ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EADE..0x05EAEA  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EADE: D631  mov.l @(0x05EBA4),r6          ; = 0xFFFF8F21 RAM
+05EAE0: 6060  mov.b @r6,r0
+05EAE2: C840  tst #64,r0
+05EAE4: 0029  movt r0
+05EAE6: 000B  rts
+05EAE8: CA01  xor #1,r0
+;   pool 0x05EBA4: .long 0xFFFF8F21  RAM
+
+==== 0x05EAEA ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EAEA..0x05EAF6  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EAEA: D62E  mov.l @(0x05EBA4),r6          ; = 0xFFFF8F21 RAM
+05EAEC: 6060  mov.b @r6,r0
+05EAEE: C820  tst #32,r0
+05EAF0: 0029  movt r0
+05EAF2: 000B  rts
+05EAF4: CA01  xor #1,r0
+;   pool 0x05EBA4: .long 0xFFFF8F21  RAM
+
+==== 0x05EAF6 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EAF6..0x05EB02  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EAF6: D62B  mov.l @(0x05EBA4),r6          ; = 0xFFFF8F21 RAM
+05EAF8: 6060  mov.b @r6,r0
+05EAFA: C808  tst #8,r0
+05EAFC: 0029  movt r0
+05EAFE: 000B  rts
+05EB00: CA01  xor #1,r0
+;   pool 0x05EBA4: .long 0xFFFF8F21  RAM
+
+==== 0x05EB02 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EB02..0x05EB0E  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EB02: D628  mov.l @(0x05EBA4),r6          ; = 0xFFFF8F21 RAM
+05EB04: 6060  mov.b @r6,r0
+05EB06: C804  tst #4,r0
+05EB08: 0029  movt r0
+05EB0A: 000B  rts
+05EB0C: CA01  xor #1,r0
+;   pool 0x05EBA4: .long 0xFFFF8F21  RAM
+
+==== 0x05EB0E ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EB0E..0x05EB1A  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EB0E: D625  mov.l @(0x05EBA4),r6          ; = 0xFFFF8F21 RAM
+05EB10: 6060  mov.b @r6,r0
+05EB12: C802  tst #2,r0
+05EB14: 0029  movt r0
+05EB16: 000B  rts
+05EB18: CA01  xor #1,r0
+;   pool 0x05EBA4: .long 0xFFFF8F21  RAM
+
+==== 0x05EB1A ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EB1A..0x05EB26  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EB1A: D623  mov.l @(0x05EBA8),r6          ; = 0xFFFF8F22 RAM
+05EB1C: 6060  mov.b @r6,r0
+05EB1E: C880  tst #128,r0
+05EB20: 0029  movt r0
+05EB22: 000B  rts
+05EB24: CA01  xor #1,r0
+;   pool 0x05EBA8: .long 0xFFFF8F22  RAM
+
+==== 0x05EB26 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EB26..0x05EB32  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EB26: D620  mov.l @(0x05EBA8),r6          ; = 0xFFFF8F22 RAM
+05EB28: 6060  mov.b @r6,r0
+05EB2A: C840  tst #64,r0
+05EB2C: 0029  movt r0
+05EB2E: 000B  rts
+05EB30: CA01  xor #1,r0
+;   pool 0x05EBA8: .long 0xFFFF8F22  RAM
+
+==== 0x05EB4A ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EB4A..0x05EB56  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EB4A: D618  mov.l @(0x05EBAC),r6          ; = 0xFFFF8F23 RAM
+05EB4C: 6060  mov.b @r6,r0
+05EB4E: C880  tst #128,r0
+05EB50: 0029  movt r0
+05EB52: 000B  rts
+05EB54: CA01  xor #1,r0
+;   pool 0x05EBAC: .long 0xFFFF8F23  RAM
+
+==== 0x05EB56 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EB56..0x05EB62  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EB56: D615  mov.l @(0x05EBAC),r6          ; = 0xFFFF8F23 RAM
+05EB58: 6060  mov.b @r6,r0
+05EB5A: C840  tst #64,r0
+05EB5C: 0029  movt r0
+05EB5E: 000B  rts
+05EB60: CA01  xor #1,r0
+;   pool 0x05EBAC: .long 0xFFFF8F23  RAM
+
+==== 0x05EB62 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EB62..0x05EB6E  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EB62: D612  mov.l @(0x05EBAC),r6          ; = 0xFFFF8F23 RAM
+05EB64: 6060  mov.b @r6,r0
+05EB66: C820  tst #32,r0
+05EB68: 0029  movt r0
+05EB6A: 000B  rts
+05EB6C: CA01  xor #1,r0
+;   pool 0x05EBAC: .long 0xFFFF8F23  RAM
+
+==== 0x05EB6E ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EB6E..0x05EB7A  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EB6E: D60F  mov.l @(0x05EBAC),r6          ; = 0xFFFF8F23 RAM
+05EB70: 6060  mov.b @r6,r0
+05EB72: C810  tst #16,r0
+05EB74: 0029  movt r0
+05EB76: 000B  rts
+05EB78: CA01  xor #1,r0
+;   pool 0x05EBAC: .long 0xFFFF8F23  RAM
+
+==== 0x05EB7A ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EB7A..0x05EB86  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EB7A: D60C  mov.l @(0x05EBAC),r6          ; = 0xFFFF8F23 RAM
+05EB7C: 6060  mov.b @r6,r0
+05EB7E: C808  tst #8,r0
+05EB80: 0029  movt r0
+05EB82: 000B  rts
+05EB84: CA01  xor #1,r0
+;   pool 0x05EBAC: .long 0xFFFF8F23  RAM
+
+==== 0x05EB86 ====
+CONTRACT   Setter or bit test of a scan-tool byte.
+LISTING
+; function 0x05EB86..0x05EB92  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+05EB86: D609  mov.l @(0x05EBAC),r6          ; = 0xFFFF8F23 RAM
+05EB88: 6060  mov.b @r6,r0
+05EB8A: C804  tst #4,r0
+05EB8C: 0029  movt r0
+05EB8E: 000B  rts
+05EB90: CA01  xor #1,r0
+;   pool 0x05EBAC: .long 0xFFFF8F23  RAM

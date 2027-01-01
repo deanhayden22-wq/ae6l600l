@@ -1,0 +1,35 @@
+====================================================================================================================
+THE FOURTH FIRING SLOT IS CYLINDER 4
+====================================================================================================================
+Date           : 2026-12-30 (Batch 38 row 251, corrections item 441)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_fourth_firing_slot.py (all PASS); fn_dump listings.
+Builds on      : items 148, 225, 233, 262, 322, 331, 335, 362, 411.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 251): the fourth slot gets up to 1.05 degrees more timing than the log shows.  Which cylinder is it?
+
+  Cylinder 4.  Slot 0, 1, 2, 3 of the timing, coil, injector and idle balance cells = cylinder 1, 2, 3, 4.
+
+HOW IT WAS SETTLED
+  The trouble codes P0301..P0304 carry cylinder numbers, and each has its own counter [9FD1]..[9FD4] (item 322).  So: let the stroke after
+  the spark of coil k fail, measure the crank speed with the ROM's own code, and see which counter goes up.
+  Coil 0 -> counter 1, coil 1 -> counter 2, coil 2 -> counter 3, coil 3 -> counter 4 [S1], also when the speed falls up to 90 degrees earlier [S2].
+  The idle balance code turns crank windows into slots with the same order [S4].  The coils fire 0, 2, 1, 3 = cylinder 1, 3, 2, 4.
+
+KNOCK CELLS ARE DIFFERENT
+  Knock slot [81AC], and the groups [81D0]..[81D3] and [81B6]..[81B9], count in FIRING order: 0, 1, 2, 3 = cylinder 1, 3, 2, 4 [S6].
+  The knock window starts 10 degrees after top dead centre.
+
+LIMITS
+  The speed trace is invented: falling for the half turn after the failed spark, recovering over the other three.  With a fall 45 degrees or
+  more LATER the ROM would name the next cylinder, so the answer rests on a misfire slowing the crank in its own power stroke.
+  That the numbers in P0301..P0304 are the engine's cylinder numbers is the standard's meaning; the wiring of the coils is not in the ROM.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
