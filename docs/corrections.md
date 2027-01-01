@@ -15520,3 +15520,13 @@ Trace: `disassembly/analysis/fit_load_from_pressure_trace.txt`. Script: `scripts
 | 0.5 to 1.0, under 4000 rpm | +4 % | +4 % |
 
 * **Not worth an edit:** it only counts with a broken sensor, and 12 % lean in boost is still too much.
+
+---
+
+## 654. Nothing undefined steers the lift, the fuel cut or the return of fuel in a way not yet known — **ANSWERS plan row 460; CONFIRMS items 113 and 220; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/undefined_levers_lift_trace.txt`. Script: `scripts/trace/emu_undefined_levers_more.py lift` (5th gear, 4000 rpm, 1.5 s off the pedal).
+
+* **Plate while coasting:** `0x0AF1CC`, `0x0AF194`, `0x0AE7C4`, the idle air tables.
+* **Fuel after the cut:** `0x0CC258` = 0.15 is the limit of the extra fuel.
+* **Levers for the cut itself** have a definition.
