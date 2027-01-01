@@ -4,7 +4,8 @@ FIVE ANSWERS: CAM STEP OF 20.19g, LEARNED FUEL BY SEASON, FUEL AGAINST AIRFLOW, 
 Date           : 2027-01-01 (Batch 60 rows 421 to 425, corrections items 612 to 616)
 Reference bin  : rom/AE5L600L 20g rev 20.19f.bin   md5 45d10ecbe5f87e04f62bd8796f1bcc1a
 Also compared  : rom/AE5L600L 20g rev 20.19e.bin   md5 8218227088515ae8565b136be6377e73
-                 rom/AE5L600L 20g rev 20.19g.bin   md5 e9570d84bbec6d8f1bee30c6edbd430a (pull request 72), and the rebuilt one of pull request 75 (commit a21d01e)
+                 rom/AE5L600L 20g rev 20.19g.bin   md5 e9570d84bbec6d8f1bee30c6edbd430a (first build, commit a78722c)
+                 rom/AE5L600L 20g rev 20.19g.bin   md5 a49efe02ae3e82fde2afa0da2498f08c (rebuilt, commit a21d01e; the file in rom/ now)
 Method         : the functions run with chosen inputs (scripts named below), and raw logs.  No new function decoded.
 Builds on      : items 59, 115, 116, 140, 148, 476, 545, 594 to 611
 

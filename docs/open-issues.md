@@ -67,7 +67,7 @@ diverge from this snapshot.
 > treat anything below as history unless it is repeated here.** Rev-by-rev detail
 > is in `tune-state.md` ("20.18 → 20.19d — reconstructed 2026-08-19").
 
-**On car:** 20.19f since 2026-12-31 (first log reviewed, no urgent issue: `logs/REVIEW_LOG.md` 2026-12-31; was 20.19e from 2026-11-24). **Built 2027-01-01, not yet flashed or driven:** 20.19g (MAF, low-rpm cam, mid-boost timing; `tune-state.md`). **Built but never driven:** 20.19d (13 bytes of FLKC
+**On car:** 20.19f since 2026-12-31 (first log reviewed, no urgent issue: `logs/REVIEW_LOG.md` 2026-12-31; was 20.19e from 2026-11-24). **Built 2027-01-01, not yet flashed or driven:** 20.19g (MAF, low-rpm cam, mid-boost timing, tip-in timing pull halved, more throttle at 40 to 75 % pedal; rebuilt the same day, check cell in `tune-state.md`). **Built but never driven:** 20.19d (13 bytes of FLKC
 calibration at `0xD2F29`–`0xD2F36`; re-check its intent against
 `project_flkc_grid_is_bucketed` before flashing — the question it was built to
 answer has since been settled).
@@ -161,7 +161,7 @@ Full entry in `logs/REVIEW_LOG.md`. What moved:
 
 | thread | verdict |
 |---|---|
-| **AVCS carve (20.18a)** | **VALIDATED.** 23 boost events to 22.5 psi knock-free on 7-18; knock-neutral-to-better; no VE cost. Price: **+2–4 APP points** in the carved cells. |
+| **AVCS carve (20.18a)** | **VALIDATED.** 23 boost events to 22.5 psi knock-free on 7-18; knock-neutral-to-better; no VE cost. Price: about 0.3 APP points in the carved cells (item 611; "+2–4" came from two short drives). |
 | **Fuelling / MAF cuts (19b + 19c)** | **LANDED.** 8-2: cruise matched trim ~0, AFL & AFC median 0.0 over n = 205k, by-MAF-V within ±1.6%. Not a relearn floor. |
 | **Boost raise (19c, +2 psi)** | **VALIDATED at moderate IAT.** 8-8 held-WOT: 21.9 @ 4800 vs ask 22.1, peak 22.32 vs 22.38, no overshoot, wgdc max 76 not pegged. |
 | **Timing give-back zone (3200 × 0.90–1.35)** | **HOLDS.** 8-2 provoked it 2.8 min with zero knock. |
