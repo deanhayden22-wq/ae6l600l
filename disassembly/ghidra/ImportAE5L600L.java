@@ -23272,19 +23272,21 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF315CL, "kept_3158_bytes_clear_work_315C",
             "[TRACED] u16: worked out in the writer. Written by 0x02EE78, 0x02EF26, 0x02F57E and 1 more; used "
             + "by 0x02F57E. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF315EL, "kept_3158_bytes_clear_out_315E",
-            "[TRACED] u16: worked out in the writer. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more; used "
-            + "by 0x02EF0C, 0x02F6E0. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF3160L, "kept_3158_bytes_clear_out_3160",
-            "[TRACED] u16: worked out in the writer. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more; used "
-            + "by 0x02EF0C, 0x02F6E0. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF315EL, "kept_key_off_after_stop_315E",
+            "[TRACED] u16: Kept mark (high byte 1): the key was switched off with the engine stopped. Used "
+            + "once, at the next start. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF3160L, "kept_engine_has_run_3160",
+            "[TRACED] u16: Kept mark (high byte 1): the engine has run since the marks were cleared. Written "
+            + "by 0x02EE78, 0x02EF26, 0x02F718 and 1 more. (item 800) Trace: fuel_knock_cells_trace.txt "
+            + "(corrections item 800).");
         count += labelComment(0xFFFF3164L, "fuel_pump_command_count",
             "[TRACED] u16 kept: fuel pump requests counted, test-mode connector only. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        count += labelComment(0xFFFF3168L, "kept_3164_3168_reset_out_3168",
-            "[TRACED] u16: worked out in the writer. Written by 0x02FCF0, 0x02FD3A, 0x02FD8C; used by "
-            + "0x02FD3A, 0x02FD42, 0x02FD8C and 1 more. (item 449) Trace: small_open_questions_trace.txt "
-            + "(corrections item 449).");
+        count += labelComment(0xFFFF3168L, "kept_test_mode_key_presses_3168",
+            "[TRACED] u16: Kept count (high byte) of key presses made with the test-mode connector plugged. "
+            + "Written by 0x02FCF0, 0x02FD3A, 0x02FD8C. (item 800) Trace: fuel_knock_cells_trace.txt "
+            + "(corrections item 800).");
         count += labelComment(0xFFFF316CL, "afl_cell_0",
             "[TRACED] Learned fuel correction, airflow range 0 (guarded f32; four cells, 8 bytes apart). "
             + "(item 406) Trace: two_names_trace.txt (corrections item 406).");
@@ -23323,9 +23325,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF31BCL, "idle_balance_fuel_kept",
             "[TRACED] Four kept records, 8 bytes apart: idle fuel trim per cylinder. (item 225) Trace: "
             + "idle_cylinder_balance_trace.txt (corrections item 225).");
-        count += labelComment(0xFFFF31DCL, "kept_31DC_31E0_31E8_reset_out_31DC",
-            "[TRACED] u16: worked out in the writer. Written by 0x03CCA4, 0x03CD4A; used by 0x03CD4A, "
-            + "0x09155E. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF31DCL, "kept_31E0_step_written_31DC",
+            "[TRACED] u16: Kept mark: a step has been stored in the kept record [31E0]. Written by 0x03CCA4, "
+            + "0x03CD4A. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF31E0L, "vapour_step_kept_second",
             "[TRACED] f32 kept, second of the pair at [31DC]. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -31596,9 +31598,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7269L, "eeprom_phase_dispatch_work_7269",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x02E8C0; used by 0x02E8C0. (item 449) Trace: "
             + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF726AL, "eeprom_kept_block_write_step_out_726A",
-            "[TRACED] u8: worked out in the writer. Written by 0x02E968, 0x02EB02; used by 0x02E968, "
-            + "0x02EB02, 0x02ED88. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF726AL, "eeprom_chip_busy",
+            "[TRACED] u8: 1 = the memory chip reports busy; the kept-block write waits and gives up after 6 "
+            + "tries. Written by 0x02E968, 0x02EB02. (item 800) Trace: fuel_knock_cells_trace.txt (corrections "
+            + "item 800).");
         count += labelComment(0xFFFF726CL, "crank_stall_flag",
             "[TRACED] u8. 1 while [6624] (axis Engine Speed) <= 300 until [6624] > 500 (0x02EF56); also set "
             + "to 1 by 0x02F83E. Trace: ffb_cl_side_trace.txt (corrections item 114).");
@@ -31657,10 +31660,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF72A1L, "start_kind",
             "[TRACED] u8: 0 first start, 1 key cycled after a run, 2 stalled and cranked again. Picks the "
             + "cranking fuel table. (item 230) Trace: cranking_fuel_trace.txt (corrections item 230).");
-        count += labelComment(0xFFFF72A2L, "runtime_floor_rearm_check_out_72A2",
-            "[TRACED] u8: worked out in the writer. Written by 0x02EF0C, 0x02F6E0; used by 0x080E92, "
-            + "0x081038, 0x081240 and 4 more. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
+        count += labelComment(0xFFFF72A2L, "start_kind_72A2",
+            "[TRACED] u8: Kind of start, set while cranking: 1 = it had run and was switched off normally, 2 "
+            + "= it had run but the switch-off mark is missing, 0 = neither mark. [72A1] is its twin. Written "
+            + "by 0x02EF0C, 0x02F6E0. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF72A3L, "injection_angle_bench_switch",
             "[TRACED] 90 would fix the injection angle at [727C]; no writer found (item 402) Trace: "
             + "small_cells_trace.txt (corrections item 402).");
@@ -31728,27 +31731,29 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF72D2L, "at_02F718_then_02F768_work_72D2",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x02EF26, 0x02F768; used by 0x02EF26, "
             + "0x02F768. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF72D3L, "at_02F494_out_72D3",
-            "[TRACED] u8: worked out in the writer. Written by 0x02EF30, 0x02F494; used by 0x02F8A6. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF72D3L, "start_injection_last_event_group_1",
+            "[TRACED] u8: Last start-up injection event that uses the first crank angle [72B4]; 0 as shipped, "
+            + "from table 0x0AC2DC. Written by 0x02EF30, 0x02F494. (item 800) Trace: fuel_knock_cells_trace.txt "
+            + "(corrections item 800).");
         count += labelComment(0xFFFF72D4L, "injection_angle_count_2",
             "[TRACED] u8 injections up to which [72B8] applies. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
         count += labelComment(0xFFFF72D5L, "injection_angle_count_3",
             "[TRACED] u8 injections up to which [72BC] applies. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        count += labelComment(0xFFFF72D6L, "at_02F494_out_72D6",
-            "[TRACED] u8: worked out in the writer. Written by 0x02EF30, 0x02F494; used by 0x02F22A. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF72D7L, "at_02F494_out_72D7",
-            "[TRACED] u8: worked out in the writer. Written by 0x02EF30, 0x02F494; used by 0x02F22A. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF72D8L, "at_02F494_out_72D8",
-            "[TRACED] u8: worked out in the writer. Written by 0x02EF30, 0x02F494; used by 0x02F22A. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF72D9L, "at_02F494_out_72D9",
-            "[TRACED] u8: worked out in the writer. Written by 0x02EF30, 0x02F494; used by 0x02F22A. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF72D6L, "start_injection_crank_step_1",
+            "[TRACED] u8: Crank step of start-up injection group 1; angle [72B4] = (24 - step) x 30 degrees. "
+            + "6 to 12. Written by 0x02EF30, 0x02F494. (item 800) Trace: fuel_knock_cells_trace.txt "
+            + "(corrections item 800).");
+        count += labelComment(0xFFFF72D7L, "start_injection_crank_step_2",
+            "[TRACED] u8: The same for group 2, angle [72B8]. 6. Written by 0x02EF30, 0x02F494. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF72D8L, "start_injection_crank_step_3",
+            "[TRACED] u8: The same for group 3, angle [72BC]. 0. Written by 0x02EF30, 0x02F494. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF72D9L, "start_injection_crank_step_4",
+            "[TRACED] u8: The same for group 4, angle [72C0]. 0. Written by 0x02EF30, 0x02F494. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF72DCL, "mode0_duration_clamp_copy",
             "[TRACED] Written only by 0x02F974 (02F9D2) = 0x02F9E0 clamp. Readers not checked. Trace: "
             + "fns_03D856_02EB02_trace.txt (corrections item 114).");
@@ -32052,12 +32057,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16 written by 0x030C10: saturating +1 while byte [7C9D] == 1, else 0; read by the "
             + "0x0312DE hold test (threshold 0x0ACD48 = 0) Trace: ffb_residual_trace.txt (corrections item "
             + "111).");
-        count += labelComment(0xFFFF7444L, "transient_residual_writer_out_7444",
-            "[TRACED] u8: worked out in the writer. Written by 0x030C38; used by 0x030F02, 0x03110C. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7445L, "transient_residual_writer_out_7445",
-            "[TRACED] u8: worked out in the writer. Written by 0x030C38; used by 0x030C38, 0x03110C, "
-            + "0x0312DE. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7444L, "start_stumbled_copy_7444",
+            "[TRACED] u8: 1 = the start stumbled ([67FC] = 1), copied for the transient fuel code. Written by "
+            + "0x030C38. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7445L, "cranking_copy_7445",
+            "[TRACED] u8: Copy of the cranking or stalled flag [726C], for the transient fuel code. Written "
+            + "by 0x030C38. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7446L, "transient_after_start_latch",
             "[TRACED] u8 0 while cranking, 1 after the first qualifying pass. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -32416,9 +32421,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7858L, "passes_since_throttle_change",
             "[TRACED] u16 passes since byte [6254] changed. (item 408) Trace: names_closed_loop_trace.txt "
             + "(corrections item 408).");
-        count += labelComment(0xFFFF785AL, "cl_target_start_out_785A",
-            "[TRACED] u16: worked out in the writer. Written by 0x033278, 0x03388C; used by 0x033658, "
-            + "0x03388C. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF785AL, "passes_since_neutral_changed_785A",
+            "[TRACED] u16: Passes since the neutral switch changed; 0 on the pass it changes, stops at 65535. "
+            + "Written by 0x033278, 0x03388C. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item "
+            + "800).");
         count += labelComment(0xFFFF785CL, "cl_target_dead_count_a",
             "[TRACED] u16, dead: needs an input below 0. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -32437,21 +32443,21 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7865L, "closed_loop_active_prev",
             "[TRACED] Last value of [7448] in 0x0342A8. (item 408) Trace: names_closed_loop_trace.txt "
             + "(corrections item 408).");
-        count += labelComment(0xFFFF7866L, "post_lean_task_wrapper_out_7866",
-            "[TRACED] u8: worked out in the writer. Written by 0x033380; used by 0x033AD4. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7867L, "post_lean_task_wrapper_out_7867",
-            "[TRACED] u8: worked out in the writer. Written by 0x033380; used by 0x033380, 0x033AD4. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7866L, "lean_episode_last_pass_7866",
+            "[TRACED] u8: Value of [7867] on the last pass. Written by 0x033380. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7867L, "lean_episode_now_7867",
+            "[TRACED] u8: Copy of the lean-episode flag [6554] (lagged front lambda over 1.18). Written by "
+            + "0x033380. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7868L, "engine_stopped_7868",
             "[TRACED] Byte ([65F6]==1), copied by 0x033380; holds the post-lean step off. Trace: "
             + "closed_loop_gate_bytes_trace.txt (corrections item 152).");
-        count += labelComment(0xFFFF7869L, "cl_target_steady_counters_out_7869",
-            "[TRACED] u8: worked out in the writer. Written by 0x03388C; used by 0x033658, 0x03388C. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF786AL, "cl_target_steady_counters_out_786A",
-            "[TRACED] u8: worked out in the writer. Written by 0x03388C; used by 0x033658, 0x03388C. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7869L, "throttle_closed_last_pass_7869",
+            "[TRACED] u8: Value of the closed-throttle flag [6254] on the last pass. Written by 0x03388C. "
+            + "(item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF786AL, "neutral_last_pass_786A",
+            "[TRACED] u8: Value of the neutral switch [65C0] on the last pass. Written by 0x03388C. (item "
+            + "800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF786BL, "lean_step_enable_latch",
             "[TRACED] u8: latched 1 by 0x033AD4 when [7912] = 1, cleared only by reset; the lean-step counter "
             + "[7824] needs it. (item 158) Trace: lean_step_7912_trace.txt (corrections item 158).");
@@ -32499,9 +32505,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF787FL, "afl_cell_index_787F",
             "[TRACED] 0..3 from [63C4] vs 0x0CC074/78/7C (0x034D52); 0 when [78A0]==1. Trace: "
             + "afl_learning_trace.txt (corrections item 114).");
-        count += labelComment(0xFFFF7880L, "afl_start_delay_over_7880_out_7880",
-            "[TRACED] u8: worked out in the writer. Written by 0x034CC8; used by 0x034C18. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7880L, "afl_start_wait_over_7880",
+            "[TRACED] u8: 1 = enough time since the start for fuel learning: 88 passes when the start coolant "
+            + "was under 35 C, otherwise 244. Written by 0x034CC8. (item 800) Trace: fuel_knock_cells_trace.txt "
+            + "(corrections item 800).");
         count += labelComment(0xFFFF7881L, "afl_window_samples",
             "[TRACED] Sample count of the current AFL window. Incremented at 0x034A44-0x034A4E, cleared at "
             + "0x034AFE. Not reset by a change of [787F]. Trace: afl_learning_trace.txt (corrections item 114).");
@@ -32550,9 +32557,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF78A0L, "afl_state_78A0",
             "[TRACED] State byte of the learning block (0x03452A). (item 408) Trace: "
             + "names_closed_loop_trace.txt (corrections item 408).");
-        count += labelComment(0xFFFF78A1L, "afl_seed_7878_out_78A1",
-            "[TRACED] u8: worked out in the writer. Written by 0x034488, 0x03452A; used by 0x03452A, "
-            + "0x034778, 0x034884. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF78A1L, "afl_learn_mode_throttle_closed_78A1",
+            "[TRACED] u8: Learning mode of A/F Learning #1: copy of the closed-throttle flag [6254]; 1 = "
+            + "40-pass votes, 0 = 16-pass votes. Written by 0x034488, 0x03452A. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF78A3L, "afl_enable_conjunctions_78A3_7883_work_78A3",
             "[TRACED] u8: worked out in the writer. Written by 0x0345A4; used by 0x0345A4. (item 449) Trace: "
             + "small_open_questions_trace.txt (corrections item 449).");
@@ -32645,12 +32653,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7950L, "ctl7904_learn_allowed",
             "[TRACED] 1 = the kept rear trim may learn. (item 409) Trace: names_open_loop_trace.txt "
             + "(corrections item 409).");
-        count += labelComment(0xFFFF7951L, "ctl7904_far_off_count_7948_out_7951",
-            "[TRACED] u8: worked out in the writer. Written by 0x035E2C; used by 0x035DE4. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7952L, "ctl7904_far_off_count_7948_out_7952",
-            "[TRACED] u8: worked out in the writer. Written by 0x035E2C; used by 0x0276FC, 0x0358A0. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7951L, "rear_trim_far_off_latch_7951",
+            "[TRACED] u8: Would latch 1 after 255 passes with the kept rear trim far off. Cannot happen: the "
+            + "count needs a trim of 10 or more and the latch -1 or less. Written by 0x035E2C. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7952L, "rear_trim_far_off_flag_7952",
+            "[TRACED] u8: As [7951], but cleared when [6A28] = 1. Cannot happen on this ROM. Written by "
+            + "0x035E2C. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7954L, "ctl7904_block_base",
             "[TRACED] Start of the RAM block of the 7904 controller; f32 copy of the filtered airflow, read "
             + "by 0x0358A0. (item 406) Trace: two_names_trace.txt (corrections item 406).");
@@ -33194,12 +33203,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7B60L, "steadiest_cylinder",
             "[TRACED] u8 index of the steadiest cylinder at idle. No fuel trim. (item 410) Trace: "
             + "names_fuel_cut_trace.txt (corrections item 410).");
-        count += labelComment(0xFFFF7B61L, "idle_balance_fuel_pick_out_7B61",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x0389C4, 0x038D16; used by 0x0389C4, "
-            + "0x038BD2, 0x038D16. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7B62L, "at_038D34_then_038940_out_7B62",
-            "[TRACED] u8: worked out in the writer. Written by 0x038928, 0x038940; used by 0x0232A2, "
-            + "0x023458, 0x0389C4. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7B61L, "idle_roughest_cylinder_7B61",
+            "[UNVERIFIED] u8: Cylinder 0 to 3 with the largest scatter [6774]; it gets more fuel. 255 = none, or "
+            + "two scatters closer than 0.2. Written by 0x0389C4, 0x038D16. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7B62L, "idle_fuel_balance_allowed_7B62",
+            "[TRACED] u8: 1 = the per-cylinder fuel trim at idle may learn: idle feedback on, under 900 rpm, "
+            + "within 100 rpm of the target, coolant 70 C or more, load under 0.5. Written by 0x038928, "
+            + "0x038940. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7B63L, "idle_balance_fuel_pick_work_7B63",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x0389C4; used by 0x0389C4. (item 449) Trace: "
             + "small_open_questions_trace.txt (corrections item 449).");
@@ -33532,10 +33543,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8, 1 on the COUNT and IMMEDIATE paths of 0x03B3DA, otherwise 0. It freezes 0x03AF88's "
             + "section 1 and lets 0x03AE6C produce a tier. Trace: overrun_ladder_trace.txt (corrections item "
             + "111).");
-        count += labelComment(0xFFFF7C9FL, "at_03AE5A_out_7C9F",
-            "[TRACED] u8: worked out in the writer. Written by 0x03AB90, 0x03AE5A, 0x03B62C; used by "
-            + "0x071ABA, 0x077BC4, 0x07AB36. (item 449) Trace: small_open_questions_trace.txt (corrections item "
-            + "449).");
+        count += labelComment(0xFFFF7C9FL, "overrun_cut_allowed_not_full_7C9F",
+            "[TRACED] u8: 1 = the overrun cut is allowed ([7C9B] and [7C9E]) and its stage is not 4 (all "
+            + "injectors). Written by 0x03AB90, 0x03AE5A, 0x03B62C. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7CA0L, "overrun_start_work_7CA0",
             "[TRACED] u8: worked out in the writer. Written by 0x03AB60, 0x03B3DA; no reader with a known "
             + "address. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
@@ -33545,15 +33556,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7CA2L, "counter_window_7CA2",
             "[TRACED] u8 1 iff 0 < [7C82] < 188 (03AD42); gates the 1000 term of [7C74] Trace: "
             + "fns_03AF88_03AB94_trace.txt (corrections item 108).");
-        count += labelComment(0xFFFF7CA3L, "overrun_tier_comparator_out_7CA3",
-            "[TRACED] u8: worked out in the writer. Written by 0x03AE6C; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7CA4L, "overrun_tier_comparator_out_7CA4",
-            "[TRACED] u8: worked out in the writer. Written by 0x03AE6C; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7CA5L, "overrun_tier_comparator_out_7CA5",
-            "[TRACED] u8: worked out in the writer. Written by 0x03AE6C; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7CA3L, "overrun_cut_channel_0",
+            "[TRACED] u8: 1 = overrun cut of injector channel 0, from stage 1. Written by 0x03AE6C. (item "
+            + "800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7CA4L, "overrun_cut_channel_1",
+            "[TRACED] u8: 1 = overrun cut of injector channel 1, from stage 2. Written by 0x03AE6C. (item "
+            + "800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7CA5L, "overrun_cut_channel_2",
+            "[TRACED] u8: 1 = overrun cut of injector channel 2, from stage 3. [7CA6] is channel 3, stage 4. "
+            + "Written by 0x03AE6C. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7CA6L, "overrun_exit_flag",
             "[TRACED] u8, one output of 0x03AE6C. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -33588,9 +33599,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7CB6L, "hist_65BF_7CB6",
             "[TRACED] u8 previous-call copy of [65BF] (03AC7A; initialised by 0x03AB60) Trace: "
             + "fns_03AF88_03AB94_trace.txt (corrections item 108).");
-        count += labelComment(0xFFFF7CB7L, "overrun_tier_comparator_out_7CB7",
-            "[TRACED] u8: worked out in the writer. Written by 0x03AE6C; used by 0x0250AA. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7CB7L, "overrun_cut_full_7CB7",
+            "[TRACED] u8: 1 = overrun stage 4: all four injectors off. Written by 0x03AE6C. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7CB8L, "revlim_latch_b0",
             "[TRACED] Latch: :=1 when the selected hysteresis byte ==1; :=0 when not and [0x0CC518] > "
             + "f32[0xFFFF620C]; else held. Read by 0x03D2FC (forces 0xFFFF7D80 = 0xFFFF), 0x03AAA4, 0x03B76E "
@@ -33664,15 +33675,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7CE1L, "speed_limit_cut",
             "[TRACED] u8 x 4: speed limiter cut bytes; it cannot act (510 km/h). (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        count += labelComment(0xFFFF7CE2L, "cut_speed_limiter_7CE1_out_7CE2",
-            "[TRACED] u8: worked out in the writer. Written by 0x03BB6C; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7CE3L, "cut_speed_limiter_7CE1_out_7CE3",
-            "[TRACED] u8: worked out in the writer. Written by 0x03BB6C; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7CE4L, "cut_speed_limiter_7CE1_out_7CE4",
-            "[TRACED] u8: worked out in the writer. Written by 0x03BB6C; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7CE2L, "speed_limiter_cut_channel_1",
+            "[TRACED] u8: 1 = speed limiter cut of injector channel 1. Written by 0x03BB6C. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7CE3L, "speed_limiter_cut_channel_2",
+            "[TRACED] u8: 1 = speed limiter cut of injector channel 2. Written by 0x03BB6C. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7CE4L, "speed_limiter_cut_channel_3",
+            "[TRACED] u8: 1 = speed limiter cut of injector channel 3. Written by 0x03BB6C. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7CE5L, "speed_limit_cut_any",
             "[TRACED] u8. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item 439).");
         count += labelComment(0xFFFF7CE6L, "speed_limit_quiet_passes",
@@ -33703,15 +33714,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7CFAL, "throttle_cut_cyl",
             "[TRACED] u8 x 4: cut byte per slot. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
-        count += labelComment(0xFFFF7CFBL, "cut_throttle_fault_7CF9_out_7CFB",
-            "[TRACED] u8: worked out in the writer. Written by 0x03BE70; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7CFCL, "cut_throttle_fault_7CF9_out_7CFC",
-            "[TRACED] u8: worked out in the writer. Written by 0x03BE70; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7CFDL, "cut_throttle_fault_7CF9_out_7CFD",
-            "[TRACED] u8: worked out in the writer. Written by 0x03BE70; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7CFBL, "throttle_fault_cut_channel_1",
+            "[TRACED] u8: 1 = throttle fault cut of injector channel 1. Written by 0x03BE70. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7CFCL, "throttle_fault_cut_channel_2",
+            "[TRACED] u8: 1 = throttle fault cut of injector channel 2. Written by 0x03BE70. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7CFDL, "throttle_fault_cut_channel_3",
+            "[TRACED] u8: 1 = throttle fault cut of injector channel 3. Written by 0x03BE70. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7CFEL, "throttle_cut_zone",
             "[UNVERIFIED] u8 0 to 11, pedal and rpm zone. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -33742,25 +33753,25 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7D11L, "torque_cut_by_message",
             "[TRACED] 1 = cut by frame 0x501. (item 410) Trace: names_fuel_cut_trace.txt (corrections item "
             + "410).");
-        count += labelComment(0xFFFF7D12L, "at_03C3A4_out_7D12",
-            "[TRACED] u8: worked out in the writer. Written by 0x03C374, 0x03C3A4, 0x03C440; used by "
-            + "0x03C37C, 0x03C67A, 0x03C6B2 and 2 more. (item 449) Trace: small_open_questions_trace.txt "
-            + "(corrections item 449).");
-        count += labelComment(0xFFFF7D13L, "at_03C3A4_out_7D13",
-            "[TRACED] u8: worked out in the writer. Written by 0x03C374, 0x03C3A4, 0x03C6D8; used by "
-            + "0x03C67A, 0x03C6B2. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7D14L, "at_03C3A4_out_7D14",
-            "[TRACED] u8: worked out in the writer. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used "
-            + "by 0x03D2FC. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7D12L, "torque_message_cut_wanted_7D12",
+            "[TRACED] u8: 1 = the torque message asks for cylinders off ([7D10] under 8). Written by "
+            + "0x03C374, 0x03C3A4, 0x03C440. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item "
+            + "800).");
+        count += labelComment(0xFFFF7D13L, "torque_message_cut_last_pass_7D13",
+            "[TRACED] u8: [7D12] on the last pass. Written by 0x03C374, 0x03C3A4, 0x03C6D8. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7D14L, "torque_message_cut_channel_0",
+            "[TRACED] u8: 1 = torque message cut of injector channel 0. Written by 0x03C374, 0x03C392, "
+            + "0x03C3A4 and 1 more. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7D15L, "torque_cut_cyl",
             "[TRACED] u8 x 3: cut byte per slot. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
-        count += labelComment(0xFFFF7D16L, "at_03C3A4_out_7D16",
-            "[TRACED] u8: worked out in the writer. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used "
-            + "by 0x03D2FC. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7D17L, "at_03C3A4_out_7D17",
-            "[TRACED] u8: worked out in the writer. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used "
-            + "by 0x03D2FC. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7D16L, "torque_message_cut_channel_2",
+            "[TRACED] u8: 1 = torque message cut of injector channel 2. Written by 0x03C374, 0x03C392, "
+            + "0x03C3A4 and 1 more. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7D17L, "torque_message_cut_channel_3",
+            "[TRACED] u8: 1 = torque message cut of injector channel 3. Written by 0x03C374, 0x03C392, "
+            + "0x03C3A4 and 1 more. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7D18L, "ext_cut_active_or_recent",
             "[TRACED] byte: 1 = another unit cuts cylinders now or did within 250 calls; pauses fuel and "
             + "knock learning. Not a scheduler status. (item 242) Trace: gearbox_cylinder_cut_trace.txt "
@@ -33807,25 +33818,25 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7D2CL, "gearbox_cut_firings_kept",
             "[TRACED] byte 0..8: firings of eight that keep fuel; always 8 on a manual. (item 242) Trace: "
             + "gearbox_cylinder_cut_trace.txt (corrections item 242).");
-        count += labelComment(0xFFFF7D2DL, "gearbox_cut_amount_out_7D2D",
-            "[TRACED] u8: worked out in the writer. Written by 0x03C82E, 0x03CB46; used by 0x03C972. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7D2EL, "at_03C800_out_7D2E",
-            "[TRACED] u8: worked out in the writer. Written by 0x03C7EA, 0x03C7EE, 0x03C800 and 1 more; used "
-            + "by 0x038E64, 0x03AAA4, 0x03CB62. (item 449) Trace: small_open_questions_trace.txt (corrections "
-            + "item 449).");
-        count += labelComment(0xFFFF7D2FL, "gearbox_cut_cylinder_bytes_out_7D2F",
-            "[TRACED] u8: worked out in the writer. Written by 0x03CABE, 0x03CB46; used by 0x03D2FC. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7D2DL, "gearbox_cut_requested_7D2D",
+            "[TRACED] u8: 1 = the gearbox message asks for a cut now. Needs the same message. Written by "
+            + "0x03C82E, 0x03CB46. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7D2EL, "gearbox_cut_active_7D2E",
+            "[TRACED] u8: 1 = the automatic gearbox's cut leaves fewer than 8 of 8 firings. Needs the gearbox "
+            + "message, which a manual car does not get. Written by 0x03C7EA, 0x03C7EE, 0x03C800 and 1 more. "
+            + "(item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7D2FL, "gearbox_cut_channel_0",
+            "[TRACED] u8: 1 = gearbox cut of injector channel 0. Written by 0x03CABE, 0x03CB46. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7D30L, "gearbox_cut_cyl",
             "[TRACED] u8 x 3: cut byte per slot, automatic only. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        count += labelComment(0xFFFF7D31L, "gearbox_cut_cylinder_bytes_out_7D31",
-            "[TRACED] u8: worked out in the writer. Written by 0x03CABE, 0x03CB46; used by 0x03D2FC. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7D32L, "gearbox_cut_cylinder_bytes_out_7D32",
-            "[TRACED] u8: worked out in the writer. Written by 0x03CABE, 0x03CB46; used by 0x03D2FC. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7D31L, "gearbox_cut_channel_2",
+            "[TRACED] u8: 1 = gearbox cut of injector channel 2. Written by 0x03CABE, 0x03CB46. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7D32L, "gearbox_cut_channel_3",
+            "[TRACED] u8: 1 = gearbox cut of injector channel 3. Written by 0x03CABE, 0x03CB46. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7D34L, "gearbox_cut_rpm_limit",
             "[UNVERIFIED] f32 table 0x0AD420, automatic only. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -33841,9 +33852,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7D40L, "gearbox_cut_pattern_work_7D40",
             "[TRACED] u8: worked out in the writer. Written by 0x03C972; used by 0x03C972. (item 448) Trace: "
             + "cells_without_store_trace.txt (corrections item 448).");
-        count += labelComment(0xFFFF7D42L, "gearbox_cut_pattern_out_7D42",
-            "[TRACED] u16: worked out in the writer. Written by 0x03C972; used by 0x03CABE. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7D42L, "gearbox_cut_firings_with_fuel_7D42",
+            "[TRACED] u16: One bit per firing: 1 = it keeps its fuel under the gearbox cut. Written by "
+            + "0x03C972. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7D44L, "gearbox_cut_firings_last",
             "[TRACED] u8 last value of [7D2D], automatic only. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -33856,15 +33867,16 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7D4DL, "scan_tool_injector_cut_cyl",
             "[TRACED] u8 x 4: cut byte per slot, scan-tool order. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        count += labelComment(0xFFFF7D4EL, "scan_tool_one_injector_cut_out_7D4E",
-            "[TRACED] u8: worked out in the writer. Written by 0x03CBB4; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7D4FL, "scan_tool_one_injector_cut_out_7D4F",
-            "[TRACED] u8: worked out in the writer. Written by 0x03CBB4; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7D50L, "scan_tool_one_injector_cut_out_7D50",
-            "[TRACED] u8: worked out in the writer. Written by 0x03CBB4; used by 0x03D2FC. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7D4EL, "scan_tool_injector_off_channel_1",
+            "[TRACED] u8: 1 = a scan tool switches injector channel 1 off; only with the pedal up and its "
+            + "test running. Written by 0x03CBB4. (item 800) Trace: fuel_knock_cells_trace.txt (corrections "
+            + "item 800).");
+        count += labelComment(0xFFFF7D4FL, "scan_tool_injector_off_channel_2",
+            "[TRACED] u8: 1 = the same for injector channel 2. Written by 0x03CBB4. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7D50L, "scan_tool_injector_off_channel_3",
+            "[TRACED] u8: 1 = the same for injector channel 3. Written by 0x03CBB4. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7D54L, "unused_request_copy",
             "[TRACED] u8 copy of [69D2]; no reader found. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -33967,13 +33979,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7E55L, "sched_init_request",
             "[TRACED] S+13: 1 makes the next 0x03D856 call take the init path. Set by 0x03D708 and 0x03DBF4; "
             + "cleared at 0x03D8A2. Trace: fns_03D856_02EB02_trace.txt (corrections item 114).");
-        count += labelComment(0xFFFF7E58L, "at_03E2BC_out_7E58",
-            "[TRACED] u8: worked out in the writer. Written by 0x03E2B4, 0x03E2B8, 0x03E2BC and 1 more; used "
-            + "by 0x03E2B4, 0x03E2B8, 0x03E2BC and 6 more. (item 449) Trace: small_open_questions_trace.txt "
-            + "(corrections item 449).");
-        count += labelComment(0xFFFF7E59L, "at_03E352_out_7E59",
-            "[TRACED] u8: worked out in the writer. Written by 0x03E2B8, 0x03E352; used by 0x03E2B8, "
-            + "0x03E352, 0x094542. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7E58L, "leak_test_output_1_on_7E58",
+            "[TRACED] u8: 1 = leak-test output 1 is switched on (port 0xFFFFF74E bit 14). Held off while the "
+            + "tank pressure is under its limit. Written by 0x03E2B4, 0x03E2B8, 0x03E2BC and 1 more. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7E59L, "leak_test_output_1_pattern_done_7E59",
+            "[TRACED] u8: 1 = the scan tool's test pattern of leak-test output 1 has run its 55 passes. "
+            + "Written by 0x03E2B8, 0x03E352. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item "
+            + "800).");
         count += labelComment(0xFFFF7E5AL, "at_03E352_work_7E5A",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x03E2B8, 0x03E352; used by 0x03E2B8, "
             + "0x03E352. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
@@ -34109,21 +34122,22 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7EE8L, "cut_passes_for_timing",
             "[TRACED] u8 +1 per pass. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item "
             + "439).");
-        count += labelComment(0xFFFF7EE9L, "press_timing_cap_trigger_dead_out_7EE9",
-            "[TRACED] u8: worked out in the writer. Written by 0x03EBD8; used by 0x03EBD8, 0x03F00C. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7EEAL, "press_timing_cap_trigger_dead_out_7EEA",
-            "[TRACED] u8: worked out in the writer. Written by 0x03EBD8; used by 0x03EBD8, 0x03F00C. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7EE9L, "passes_since_fuel_cut_began_7EE9",
+            "[TRACED] u8: Passes since a fuel cut began, 0 without a cut, stops at 255. Written by 0x03EBD8. "
+            + "(item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF7EEAL, "press_timing_cap_trigger_7EEA",
+            "[TRACED] u8: Trigger of a timing cap after a pedal press. Always 0: it needs coolant of 200 C. "
+            + "Written by 0x03EBD8. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7EEBL, "timing_cap_high_input",
             "[TRACED] u8 set only with an input of 12000 or more. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
         count += labelComment(0xFFFF7EECL, "clutch_lift_retard_request",
             "[TRACED] u8: clutch-lift timing pull requested (0x03EEB2). (item 226) Trace: "
             + "clutch_lift_retard_trace.txt (corrections item 226).");
-        count += labelComment(0xFFFF7EEDL, "trigger_7EED_out_7EED",
-            "[TRACED] u8: worked out in the writer. Written by 0x03EF58; used by 0x03AF88, 0x03EEB2, 0x03F00C "
-            + "and 1 more. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7EEDL, "clutch_lift_pull_window_7EED",
+            "[TRACED] u8: 1 = the clutch-lift timing pull may run: [7EEC] is 1 and the throttle has been "
+            + "closed for no more than 100 passes. Written by 0x03EF58. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7EF0L, "timing_term_805C_last",
             "[TRACED] f32 last value of [805C]. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -34396,9 +34410,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7FE6L, "count_7FE6",
             "[TRACED] u16. Zeroed with [7FED]:=1 on the M entry edge (0x0409C0 and 0x040AF6); counted +1 "
             + "(sat) by 0x0409C0. Trace: timing_bound_040AF6_trace.txt (corrections item 111).");
-        count += labelComment(0xFFFF7FE8L, "init_7FD4_state_out_7FE8",
-            "[TRACED] u16: worked out in the writer. Written by 0x04092A, 0x0409C0; used by 0x0409C0, "
-            + "0x040A9C. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7FE8L, "passes_since_neutral_came_in_7FE8",
+            "[TRACED] u16: Passes since neutral came in. On a manual car always 65535. Written by 0x04092A, "
+            + "0x0409C0. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7FEAL, "winB_count_7FEA",
             "[TRACED] u16. Set to 0 with [7FEF]:=1, counted +1 (sat) per 0x0409C0 call, set to 0xFFFF on "
             + "[726C]==1. [7FDC]=1 while <[0x0D29C4] (438 in 20.19c, 0 stock). Trace: "
@@ -34409,9 +34423,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7FEDL, "edge_counters_7FE6_7FEA_work_7FED",
             "[TRACED] u8: worked out in the writer. Written by 0x0409C0, 0x040AF6; used by 0x040AF6. (item "
             + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF7FEEL, "edge_counters_7FE6_7FEA_out_7FEE",
-            "[TRACED] u8: worked out in the writer. Written by 0x0409C0; used by 0x040A9C. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF7FEEL, "neutral_came_in_7FEE",
+            "[TRACED] u8: 1 after neutral came in, on an automatic. On a manual car always 0. Written by "
+            + "0x0409C0. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF7FEFL, "winB_arm_7FEF",
             "[TRACED] Byte set to 1 by 0x0409C0 on a 0->1 edge of byte [85D7] (with [726C]!=1); cleared on "
             + "[726C]==1. Read by 0x040A9C for [7FDC]. Trace: timing_bound_040AF6_trace.txt (corrections item "
@@ -34501,12 +34515,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] = min([8020],[8024]) written every call by 0x041BE4 (041D0E); added into the 0x03F368 "
             + "sum only on the sixteen-term path (03F644). Trace: overrun_timing_trace.txt (corrections item "
             + "114).");
-        count += labelComment(0xFFFF802CL, "reset_8020_block_out_802C",
-            "[TRACED] u8: worked out in the writer. Written by 0x041954, 0x041A02; used by 0x041A7E. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF802DL, "reset_8020_block_out_802D",
-            "[TRACED] u8: worked out in the writer. Written by 0x041954, 0x041A48; used by 0x041A7E. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF802CL, "overrun_term_gate_802C",
+            "[TRACED] u8: Gate of an overrun timing term. Always 0: it needs coolant over 200 C and load "
+            + "under 0. Written by 0x041954, 0x041A02. (item 800) Trace: fuel_knock_cells_trace.txt "
+            + "(corrections item 800).");
+        count += labelComment(0xFFFF802DL, "overrun_cut_ended_pedal_down_802D",
+            "[TRACED] u8: 1 = an overrun cut has just ended with the pedal down, above the resume speed; 0 "
+            + "again when the pedal is released. Its tables are zero. Written by 0x041954, 0x041A48. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF802EL, "knock_adv_wait_a",
             "[TRACED] u16 +1 per pass. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item "
             + "439).");
@@ -34538,9 +34554,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF803CL, "gearbox_timing_retard",
             "[TRACED] f32 degrees, 0 or less, automatic only. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        count += labelComment(0xFFFF8040L, "write_803C_requested_retard_out_8040",
-            "[TRACED] u8: worked out in the writer. Written by 0x041E00; used by 0x05DB60. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF8040L, "gearbox_timing_request_on_8040",
+            "[TRACED] u8: 1 = the automatic gearbox's timing request is applied, 125 passes at most. Needs "
+            + "the gearbox message. Written by 0x041E00. (item 800) Trace: fuel_knock_cells_trace.txt "
+            + "(corrections item 800).");
         count += labelComment(0xFFFF8044L, "gearbox_retard_table",
             "[TRACED] f32 table 0x0ADE1C. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
             + "item 439).");
@@ -34582,9 +34599,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8075L, "tipin_window_bits",
             "[TRACED] u8 bit 0 pull window, bit 1 base timing filter reset. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        count += labelComment(0xFFFF8076L, "tipin_pull_speed_lag_804C_out_8076",
-            "[TRACED] u16: worked out in the writer. Written by 0x04209A; used by 0x04209A, 0x042368. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF8076L, "tipin_pull_passes_8076",
+            "[TRACED] u16: Passes since engine speed ran ahead of its lagged value: the length of the tip-in "
+            + "timing pull. Written by 0x04209A. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item "
+            + "800).");
         count += labelComment(0xFFFF8078L, "enable_bit_owner_work_8078",
             "[TRACED] u16: worked out in the writer. Written by 0x042368; used by 0x042368. (item 449) Trace: "
             + "small_open_questions_trace.txt (corrections item 449).");
@@ -34711,9 +34729,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF80F8L, "rpm_ge_1000_flag_80F8",
             "[TRACED] 0/1 byte: first input of 0x0436B6 at or above f32 0x0D2D38 (1000). Not a timing value. "
             + "(item 406) Trace: two_names_trace.txt (corrections item 406).");
-        count += labelComment(0xFFFF80F9L, "per_gear_timing_gates_out_80F9",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x0436B6; used by 0x04359C. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF80F9L, "per_gear_timing_load_gate_80F9",
+            "[UNVERIFIED] u8: Load gate of the per-gear timing term (on from 0.95, off below). That term is "
+            + "multiplied by 0. Written by 0x0436B6. (item 800) Trace: fuel_knock_cells_trace.txt (corrections "
+            + "item 800).");
         count += labelComment(0xFFFF80FCL, "knock_offset_gain",
             "[TRACED] f32 gain from |S-baseline| to the per-cylinder offset step (0.0625 steady rpm, 0.25 "
             + "changing); written by 0x043D68. Trace: knock_baseline_tracking_trace.txt (corrections item 148).");
@@ -34844,15 +34863,16 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF81D9L, "knock_gain_byte_81D9",
             "[TRACED] u8 counter of the gain setter 0x043D68. (item 411) Trace: names_knock_timing_trace.txt "
             + "(corrections item 411).");
-        count += labelComment(0xFFFF81DCL, "write_81DC_per_cylinder_terms_out_81DC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x044188, 0x04421E; used by 0x03F368. "
-            + "(item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF81E0L, "write_81DC_per_cylinder_terms_out_81E0",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x044188, 0x04421E; used by 0x03F368. "
-            + "(item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF81E4L, "write_81DC_per_cylinder_terms_out_81E4",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x044188, 0x04421E; used by 0x03F368. "
-            + "(item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF81DCL, "per_cylinder_timing_term_0",
+            "[TRACED] f32: Per-cylinder timing term, first slot. Its table 0x0AE5D8 holds only 0.0. Written "
+            + "by 0x044188, 0x04421E. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF81E0L, "per_cylinder_timing_term_1",
+            "[UNVERIFIED] f32: The same, second slot, table 0x0AE5F4, only 0.0. Written by 0x044188, 0x04421E. "
+            + "(item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF81E4L, "per_cylinder_timing_term_2",
+            "[UNVERIFIED] f32: The same, third slot, table 0x0AE610, only 0.0. The fourth, [81E8], is the one "
+            + "with data. Written by 0x044188, 0x04421E. (item 800) Trace: fuel_knock_cells_trace.txt "
+            + "(corrections item 800).");
         count += labelComment(0xFFFF81E8L, "timing_trim_slot3",
             "[TRACED] f32 trim of the fourth firing slot, record 0x0AE62C, 0 to 1.05 degrees. (item 411) "
             + "Trace: names_knock_timing_trace.txt (corrections item 411).");
@@ -34932,9 +34952,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8230L, "knock_probe_reset_count",
             "[TRACED] Counter of the unused knock probe; stays 0 (item 402) Trace: small_cells_trace.txt "
             + "(corrections item 402).");
-        count += labelComment(0xFFFF8231L, "knock_probe_ramp_8208_out_8231",
-            "[TRACED] u8: worked out in the writer. Written by 0x045354; used by 0x0450AE, 0x045354. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF8231L, "knock_probe_ramp_count_8231",
+            "[TRACED] u8: Counter of the knock probe ramp. The probe is switched off, so it stays 0. Written "
+            + "by 0x045354. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF8232L, "knock_probe_ramp_gate",
             "[TRACED] u8: [822C] threshold for the [821C] ramp, 0x0D29A3/0x0D29A4 = 255 in mode 10/98. (item "
             + "157) Trace: knock_task_leftovers_trace.txt (corrections item 157).");
@@ -34951,9 +34971,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8236L, "knock_probe_holdoff",
             "[TRACED] byte, 0x0455E6: 0 lets the 0x0450AE / 0x045354 ramps move; read only by those two. "
             + "Trace: knock_response_inputs_trace.txt (corrections item 147).");
-        count += labelComment(0xFFFF8237L, "fbkc_update_81F0_out_8237",
-            "[TRACED] u8: worked out in the writer. Written by 0x04438C; used by 0x0243AC, 0x02487C, "
-            + "0x04438C. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF8237L, "fbkc_slow_return_running_8237",
+            "[TRACED] u8: 1 would let FBKC return by the probe's own step. Only a branch that needs it to be "
+            + "1 already, or the switched-off probe mode 10, sets it: always 0. Written by 0x04438C. (item 800) "
+            + "Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF8238L, "knock_probe_hot_iat_copy",
             "[TRACED] u8: = [8252] while running (0x045572); read only on mode-10 paths (0x0445FE, 0x0450AE). "
             + "(item 157) Trace: knock_task_leftovers_trace.txt (corrections item 157).");
@@ -35015,9 +35036,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8258L, "kc_adv_max_blended_8258",
             "[TRACED] 0x045970: (1-[90A8]) T(KC Advance Max Cruise) + [90A8] T(Non-Cruise). Overwritten every "
             + "call. Trace: fn_0448F4_trace.txt (corrections item 114).");
-        count += labelComment(0xFFFF825CL, "kc_adv_max_blend_out_825C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x045970; used by 0x0450AE, 0x045970. "
-            + "(item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF825CL, "knock_advance_max_degrees_825C",
+            "[TRACED] f32: \"Knock Correction Advance Max\" for the present rpm and load, blended between its "
+            + "two maps: 0 to 7.38 degrees. Written by 0x045970. (item 800) Trace: fuel_knock_cells_trace.txt "
+            + "(corrections item 800).");
         count += labelComment(0xFFFF8260L, "knock_advance_applied",
             "[TRACED] f32 knock advance times the learned advance. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -35045,21 +35067,22 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8278L, "iam_learning_now",
             "[TRACED] byte: 1 = IAM learning may run. (item 243) Trace: knock_learning_first_run_trace.txt "
             + "(corrections item 243).");
-        count += labelComment(0xFFFF8279L, "knock_learning_wipe_out_8279",
-            "[TRACED] u8: worked out in the writer. Written by 0x045B44, 0x045BFE; used by 0x0243AC, "
-            + "0x02487C, 0x045BFE. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF827AL, "iam_step_out_827A",
-            "[TRACED] u8: worked out in the writer. Written by 0x045BFE; used by 0x0243AC, 0x02487C. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF827BL, "iam_step_out_827B",
-            "[TRACED] u8: worked out in the writer. Written by 0x045BFE; used by 0x0243AC, 0x02487C, "
-            + "0x045BFE. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF827CL, "knock_learning_wipe_out_827C",
-            "[TRACED] u8: worked out in the writer. Written by 0x045B44; used by 0x045B44, 0x0469A4. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF827DL, "knock_probe_iam_trigger_out_827D",
-            "[TRACED] u8: worked out in the writer. Written by 0x045BBC; used by 0x045B44, 0x045BBC. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF8279L, "iam_has_stepped_8279",
+            "[TRACED] u8: 1 = IAM has stepped at least once since learning mode began. Written by 0x045B44, "
+            + "0x045BFE. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF827AL, "iam_stepped_this_pass_827A",
+            "[TRACED] u8: 1 = IAM stepped on this pass. Written by 0x045BFE. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF827BL, "iam_last_step_up_827B",
+            "[TRACED] u8: Direction of the last IAM step: 1 up, 0 down. When it turns, the step [323C] is "
+            + "halved. Written by 0x045BFE. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item "
+            + "800).");
+        count += labelComment(0xFFFF827CL, "knock_probe_wipe_done_827C",
+            "[TRACED] u8: 1 = the probe has wiped the learned knock values once. Never: [827D] stays 0. "
+            + "Written by 0x045B44. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF827DL, "knock_probe_wipe_armed_827D",
+            "[TRACED] u8: Arms the probe's wipe of the learned knock values. Never set: 0x0D29A5 is not 0xAA. "
+            + "Written by 0x045BBC. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF827EL, "knock_probe_iam_trigger_work_827E",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x045BBC; used by 0x045BBC. (item 448) Trace: "
             + "cells_without_store_trace.txt (corrections item 448).");
@@ -35072,18 +35095,20 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8286L, "cam_dtc_flag_last_iam",
             "[TRACED] u8: last answer of 0x02999C (cam DTC flag), for the edge test of 0x045E96. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
-        count += labelComment(0xFFFF8287L, "iam_range_flags_start_out_8287",
-            "[TRACED] u8: worked out in the writer. Written by 0x04590A, 0x045F9A; used by 0x04590A, "
-            + "0x045A3E, 0x045F9A. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF8288L, "iam_range_flags_start_out_8288",
-            "[TRACED] u8: worked out in the writer. Written by 0x04590A, 0x045F9A; used by 0x045A3E. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF8289L, "iam_range_flags_start_out_8289",
-            "[TRACED] u8: worked out in the writer. Written by 0x04590A, 0x045F9A; used by 0x04590A, "
-            + "0x045A3E, 0x045F9A. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF828AL, "iam_range_flags_start_out_828A",
-            "[TRACED] u8: worked out in the writer. Written by 0x04590A, 0x045F9A; used by 0x045A3E. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF8287L, "iam_window_rpm_above_bottom_8287",
+            "[TRACED] u8: 1 = rpm is over the bottom of the IAM learning window (on from 1800, off below "
+            + "1700). Written by 0x04590A, 0x045F9A. (item 800) Trace: fuel_knock_cells_trace.txt (corrections "
+            + "item 800).");
+        count += labelComment(0xFFFF8288L, "iam_window_rpm_below_top_8288",
+            "[TRACED] u8: 1 = rpm is under the top of the window (on under 6550, off from 6600). Written by "
+            + "0x04590A, 0x045F9A. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF8289L, "iam_window_load_above_bottom_8289",
+            "[TRACED] u8: 1 = load is over the bottom of the window (on from 1.00, off below 0.95). Written "
+            + "by 0x04590A, 0x045F9A. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
+        count += labelComment(0xFFFF828AL, "iam_window_load_below_top_828A",
+            "[TRACED] u8: 1 = load is under the top of the IAM learning window (on under 3.95, off from "
+            + "4.00). Written by 0x04590A, 0x045F9A. (item 800) Trace: fuel_knock_cells_trace.txt (corrections "
+            + "item 800).");
         count += labelComment(0xFFFF828CL, "flkc_correction_now",
             "[TRACED] f32 degrees, fine knock learning in use. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
@@ -35093,9 +35118,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8294L, "flkc_wait",
             "[TRACED] u16 calls without knock since the last step. (item 411) Trace: "
             + "names_knock_timing_trace.txt (corrections item 411).");
-        count += labelComment(0xFFFF8296L, "flkc_down_counter_8296_out_8296",
-            "[TRACED] u16: worked out in the writer. Written by 0x046978; used by 0x046978, 0x0469A4. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF8296L, "flkc_steps_in_large_step_mode_8296",
+            "[TRACED] u16: Learned steps made while the large-step mode [82A1] is on. Written by 0x046978. "
+            + "(item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF8298L, "flkc_cell",
             "[TRACED] u8 learned cell 0 to 34, 5 per rpm band. (item 411) Trace: names_knock_timing_trace.txt "
             + "(corrections item 411).");
@@ -35117,9 +35142,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF829EL, "fine_corr_window_ok",
             "[TRACED] 0x0467AE: AND of [82AD..82B0], set by 0x046A4A on the Fine Correction Range constants. "
             + "Trace: fn_0448F4_trace.txt (corrections item 114).");
-        count += labelComment(0xFFFF829FL, "flkc_raised_cell_count_out_829F",
-            "[TRACED] u8: worked out in the writer. Written by 0x04687A; used by 0x0243AC, 0x02487C, "
-            + "0x045DF8. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF829FL, "flkc_many_cells_raised_829F",
+            "[TRACED] u8: 1 = at least 4 of the 35 FLKC cells are over their limit. Written by 0x04687A. "
+            + "(item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF82A0L, "flkc_new_step",
             "[TRACED] 1 = [8290] is new. (item 411) Trace: names_knock_timing_trace.txt (corrections item "
             + "411).");
@@ -35141,9 +35166,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF82ABL, "cam_dtc_flag_last_flkc",
             "[TRACED] u8: last answer of 0x02999C (cam DTC flag), for the edge test of 0x0467F4. Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
-        count += labelComment(0xFFFF82ACL, "flkc_step_up_or_down_out_82AC",
-            "[TRACED] u8: worked out in the writer. Written by 0x0463BA; used by 0x046978. (item 449) Trace: "
-            + "small_open_questions_trace.txt (corrections item 449).");
+        count += labelComment(0xFFFF82ACL, "flkc_step_flag_last_pass_82AC",
+            "[TRACED] u8: The new-step flag [82A0] on the last pass. Written by 0x0463BA. (item 800) Trace: "
+            + "fuel_knock_cells_trace.txt (corrections item 800).");
         count += labelComment(0xFFFF82ADL, "flkc_window_rpm_low",
             "[TRACED] 1 = rpm above the lower limit. (item 411) Trace: names_knock_timing_trace.txt "
             + "(corrections item 411).");

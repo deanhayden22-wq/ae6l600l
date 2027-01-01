@@ -123511,42 +123511,42 @@
   {
    "address": "0xFFFF315E",
    "kind": "ram",
-   "name": "kept_3158_bytes_clear_out_315E",
-   "comment": "u16: worked out in the writer. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more; used by 0x02EF0C, 0x02F6E0. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "kept_3158_bytes_clear_out_315E"
+   "name": "kept_key_off_after_stop_315E",
+   "comment": "u16: Kept mark (high byte 1): the key was switched off with the engine stopped. Used once, at the next start. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "kept_key_off_after_stop_315E"
   },
   {
    "address": "0xFFFF3160",
    "kind": "ram",
-   "name": "kept_3158_bytes_clear_out_3160",
-   "comment": "u16: worked out in the writer. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more; used by 0x02EF0C, 0x02F6E0. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "kept_3158_bytes_clear_out_3160"
+   "name": "kept_engine_has_run_3160",
+   "comment": "u16: Kept mark (high byte 1): the engine has run since the marks were cleared. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "kept_engine_has_run_3160"
   },
   {
    "address": "0xFFFF3168",
    "kind": "ram",
-   "name": "kept_3164_3168_reset_out_3168",
-   "comment": "u16: worked out in the writer. Written by 0x02FCF0, 0x02FD3A, 0x02FD8C; used by 0x02FD3A, 0x02FD42, 0x02FD8C and 1 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "kept_3164_3168_reset_out_3168"
+   "name": "kept_test_mode_key_presses_3168",
+   "comment": "u16: Kept count (high byte) of key presses made with the test-mode connector plugged. Written by 0x02FCF0, 0x02FD3A, 0x02FD8C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "kept_test_mode_key_presses_3168"
   },
   {
    "address": "0xFFFF31DC",
    "kind": "ram",
-   "name": "kept_31DC_31E0_31E8_reset_out_31DC",
-   "comment": "u16: worked out in the writer. Written by 0x03CCA4, 0x03CD4A; used by 0x03CD4A, 0x09155E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "kept_31DC_31E0_31E8_reset_out_31DC"
+   "name": "kept_31E0_step_written_31DC",
+   "comment": "u16: Kept mark: a step has been stored in the kept record [31E0]. Written by 0x03CCA4, 0x03CD4A. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "kept_31E0_step_written_31DC"
   },
   {
    "address": "0xFFFF3204",
@@ -124761,12 +124761,12 @@
   {
    "address": "0xFFFF72D9",
    "kind": "ram",
-   "name": "at_02F494_out_72D9",
-   "comment": "u8: worked out in the writer. Written by 0x02EF30, 0x02F494; used by 0x02F22A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_02F494_out_72D9"
+   "name": "start_injection_crank_step_4",
+   "comment": "u8: The same for group 4, angle [72C0]. 0. Written by 0x02EF30, 0x02F494. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "start_injection_crank_step_4"
   },
   {
    "address": "0xFFFF7864",
@@ -124921,12 +124921,12 @@
   {
    "address": "0xFFFF7D42",
    "kind": "ram",
-   "name": "gearbox_cut_pattern_out_7D42",
-   "comment": "u16: worked out in the writer. Written by 0x03C972; used by 0x03CABE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "gearbox_cut_pattern_out_7D42"
+   "name": "gearbox_cut_firings_with_fuel_7D42",
+   "comment": "u16: One bit per firing: 1 = it keeps its fuel under the gearbox cut. Written by 0x03C972. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "gearbox_cut_firings_with_fuel_7D42"
   },
   {
    "address": "0xFFFF7D88",
@@ -124971,12 +124971,12 @@
   {
    "address": "0xFFFF7E59",
    "kind": "ram",
-   "name": "at_03E352_out_7E59",
-   "comment": "u8: worked out in the writer. Written by 0x03E2B8, 0x03E352; used by 0x03E2B8, 0x03E352, 0x094542. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03E352_out_7E59"
+   "name": "leak_test_output_1_pattern_done_7E59",
+   "comment": "u8: 1 = the scan tool's test pattern of leak-test output 1 has run its 55 passes. Written by 0x03E2B8, 0x03E352. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "leak_test_output_1_pattern_done_7E59"
   },
   {
    "address": "0xFFFF7E5A",
@@ -125021,12 +125021,12 @@
   {
    "address": "0xFFFF7FEE",
    "kind": "ram",
-   "name": "edge_counters_7FE6_7FEA_out_7FEE",
-   "comment": "u8: worked out in the writer. Written by 0x0409C0; used by 0x040A9C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "edge_counters_7FE6_7FEA_out_7FEE"
+   "name": "neutral_came_in_7FEE",
+   "comment": "u8: 1 after neutral came in, on an automatic. On a manual car always 0. Written by 0x0409C0. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "neutral_came_in_7FEE"
   },
   {
    "address": "0xFFFF801C",
@@ -125041,32 +125041,32 @@
   {
    "address": "0xFFFF802C",
    "kind": "ram",
-   "name": "reset_8020_block_out_802C",
-   "comment": "u8: worked out in the writer. Written by 0x041954, 0x041A02; used by 0x041A7E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "reset_8020_block_out_802C"
+   "name": "overrun_term_gate_802C",
+   "comment": "u8: Gate of an overrun timing term. Always 0: it needs coolant over 200 C and load under 0. Written by 0x041954, 0x041A02. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "overrun_term_gate_802C"
   },
   {
    "address": "0xFFFF802D",
    "kind": "ram",
-   "name": "reset_8020_block_out_802D",
-   "comment": "u8: worked out in the writer. Written by 0x041954, 0x041A48; used by 0x041A7E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "reset_8020_block_out_802D"
+   "name": "overrun_cut_ended_pedal_down_802D",
+   "comment": "u8: 1 = an overrun cut has just ended with the pedal down, above the resume speed; 0 again when the pedal is released. Its tables are zero. Written by 0x041954, 0x041A48. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "overrun_cut_ended_pedal_down_802D"
   },
   {
    "address": "0xFFFF8040",
    "kind": "ram",
-   "name": "write_803C_requested_retard_out_8040",
-   "comment": "u8: worked out in the writer. Written by 0x041E00; used by 0x05DB60. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "write_803C_requested_retard_out_8040"
+   "name": "gearbox_timing_request_on_8040",
+   "comment": "u8: 1 = the automatic gearbox's timing request is applied, 125 passes at most. Needs the gearbox message. Written by 0x041E00. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "gearbox_timing_request_on_8040"
   },
   {
    "address": "0xFFFF80BC",
@@ -125111,22 +125111,22 @@
   {
    "address": "0xFFFF81E0",
    "kind": "ram",
-   "name": "write_81DC_per_cylinder_terms_out_81E0",
-   "comment": "32 bit: worked out in the writer. Written by 0x044188, 0x04421E; used by 0x03F368. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "write_81DC_per_cylinder_terms_out_81E0"
+   "name": "per_cylinder_timing_term_1",
+   "comment": "f32: The same, second slot, table 0x0AE5F4, only 0.0. Written by 0x044188, 0x04421E. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "per_cylinder_timing_term_1"
   },
   {
    "address": "0xFFFF81E4",
    "kind": "ram",
-   "name": "write_81DC_per_cylinder_terms_out_81E4",
-   "comment": "32 bit: worked out in the writer. Written by 0x044188, 0x04421E; used by 0x03F368. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "write_81DC_per_cylinder_terms_out_81E4"
+   "name": "per_cylinder_timing_term_2",
+   "comment": "f32: The same, third slot, table 0x0AE610, only 0.0. The fourth, [81E8], is the one with data. Written by 0x044188, 0x04421E. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "per_cylinder_timing_term_2"
   },
   {
    "address": "0xFFFF8244",
@@ -125151,12 +125151,12 @@
   {
    "address": "0xFFFF825C",
    "kind": "ram",
-   "name": "kc_adv_max_blend_out_825C",
-   "comment": "32 bit: worked out in the writer. Written by 0x045970; used by 0x0450AE, 0x045970. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "kc_adv_max_blend_out_825C"
+   "name": "knock_advance_max_degrees_825C",
+   "comment": "f32: \"Knock Correction Advance Max\" for the present rpm and load, blended between its two maps: 0 to 7.38 degrees. Written by 0x045970. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "knock_advance_max_degrees_825C"
   },
   {
    "address": "0xFFFF8270",
@@ -125181,22 +125181,22 @@
   {
    "address": "0xFFFF827C",
    "kind": "ram",
-   "name": "knock_learning_wipe_out_827C",
-   "comment": "u8: worked out in the writer. Written by 0x045B44; used by 0x045B44, 0x0469A4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "knock_learning_wipe_out_827C"
+   "name": "knock_probe_wipe_done_827C",
+   "comment": "u8: 1 = the probe has wiped the learned knock values once. Never: [827D] stays 0. Written by 0x045B44. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "knock_probe_wipe_done_827C"
   },
   {
    "address": "0xFFFF827D",
    "kind": "ram",
-   "name": "knock_probe_iam_trigger_out_827D",
-   "comment": "u8: worked out in the writer. Written by 0x045BBC; used by 0x045B44, 0x045BBC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "knock_probe_iam_trigger_out_827D"
+   "name": "knock_probe_wipe_armed_827D",
+   "comment": "u8: Arms the probe's wipe of the learned knock values. Never set: 0x0D29A5 is not 0xAA. Written by 0x045BBC. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "knock_probe_wipe_armed_827D"
   },
   {
    "address": "0xFFFF827E",
@@ -125231,12 +125231,12 @@
   {
    "address": "0xFFFF828A",
    "kind": "ram",
-   "name": "iam_range_flags_start_out_828A",
-   "comment": "u8: worked out in the writer. Written by 0x04590A, 0x045F9A; used by 0x045A3E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "iam_range_flags_start_out_828A"
+   "name": "iam_window_load_below_top_828A",
+   "comment": "u8: 1 = load is under the top of the IAM learning window (on under 3.95, off from 4.00). Written by 0x04590A, 0x045F9A. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "iam_window_load_below_top_828A"
   },
   {
    "address": "0xFFFF85EC",
@@ -126361,12 +126361,12 @@
   {
    "address": "0xFFFF726A",
    "kind": "ram",
-   "name": "eeprom_kept_block_write_step_out_726A",
-   "comment": "u8: worked out in the writer. Written by 0x02E968, 0x02EB02; used by 0x02E968, 0x02EB02, 0x02ED88. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "eeprom_kept_block_write_step_out_726A"
+   "name": "eeprom_chip_busy",
+   "comment": "u8: 1 = the memory chip reports busy; the kept-block write waits and gives up after 6 tries. Written by 0x02E968, 0x02EB02. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "eeprom_chip_busy"
   },
   {
    "address": "0xFFFF7274",
@@ -126381,12 +126381,12 @@
   {
    "address": "0xFFFF72A2",
    "kind": "ram",
-   "name": "runtime_floor_rearm_check_out_72A2",
-   "comment": "u8: worked out in the writer. Written by 0x02EF0C, 0x02F6E0; used by 0x080E92, 0x081038, 0x081240 and 4 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "runtime_floor_rearm_check_out_72A2"
+   "name": "start_kind_72A2",
+   "comment": "u8: Kind of start, set while cranking: 1 = it had run and was switched off normally, 2 = it had run but the switch-off mark is missing, 0 = neither mark. [72A1] is its twin. Written by 0x02EF0C, 0x02F6E0. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "start_kind_72A2"
   },
   {
    "address": "0xFFFF72A4",
@@ -126451,42 +126451,42 @@
   {
    "address": "0xFFFF72D3",
    "kind": "ram",
-   "name": "at_02F494_out_72D3",
-   "comment": "u8: worked out in the writer. Written by 0x02EF30, 0x02F494; used by 0x02F8A6. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_02F494_out_72D3"
+   "name": "start_injection_last_event_group_1",
+   "comment": "u8: Last start-up injection event that uses the first crank angle [72B4]; 0 as shipped, from table 0x0AC2DC. Written by 0x02EF30, 0x02F494. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "start_injection_last_event_group_1"
   },
   {
    "address": "0xFFFF72D6",
    "kind": "ram",
-   "name": "at_02F494_out_72D6",
-   "comment": "u8: worked out in the writer. Written by 0x02EF30, 0x02F494; used by 0x02F22A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_02F494_out_72D6"
+   "name": "start_injection_crank_step_1",
+   "comment": "u8: Crank step of start-up injection group 1; angle [72B4] = (24 - step) x 30 degrees. 6 to 12. Written by 0x02EF30, 0x02F494. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "start_injection_crank_step_1"
   },
   {
    "address": "0xFFFF72D7",
    "kind": "ram",
-   "name": "at_02F494_out_72D7",
-   "comment": "u8: worked out in the writer. Written by 0x02EF30, 0x02F494; used by 0x02F22A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_02F494_out_72D7"
+   "name": "start_injection_crank_step_2",
+   "comment": "u8: The same for group 2, angle [72B8]. 6. Written by 0x02EF30, 0x02F494. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "start_injection_crank_step_2"
   },
   {
    "address": "0xFFFF72D8",
    "kind": "ram",
-   "name": "at_02F494_out_72D8",
-   "comment": "u8: worked out in the writer. Written by 0x02EF30, 0x02F494; used by 0x02F22A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_02F494_out_72D8"
+   "name": "start_injection_crank_step_3",
+   "comment": "u8: The same for group 3, angle [72BC]. 0. Written by 0x02EF30, 0x02F494. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "start_injection_crank_step_3"
   },
   {
    "address": "0xFFFF72F9",
@@ -126511,22 +126511,22 @@
   {
    "address": "0xFFFF7444",
    "kind": "ram",
-   "name": "transient_residual_writer_out_7444",
-   "comment": "u8: worked out in the writer. Written by 0x030C38; used by 0x030F02, 0x03110C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "transient_residual_writer_out_7444"
+   "name": "start_stumbled_copy_7444",
+   "comment": "u8: 1 = the start stumbled ([67FC] = 1), copied for the transient fuel code. Written by 0x030C38. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "start_stumbled_copy_7444"
   },
   {
    "address": "0xFFFF7445",
    "kind": "ram",
-   "name": "transient_residual_writer_out_7445",
-   "comment": "u8: worked out in the writer. Written by 0x030C38; used by 0x030C38, 0x03110C, 0x0312DE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "transient_residual_writer_out_7445"
+   "name": "cranking_copy_7445",
+   "comment": "u8: Copy of the cranking or stalled flag [726C], for the transient fuel code. Written by 0x030C38. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "cranking_copy_7445"
   },
   {
    "address": "0xFFFF7467",
@@ -126581,12 +126581,12 @@
   {
    "address": "0xFFFF785A",
    "kind": "ram",
-   "name": "cl_target_start_out_785A",
-   "comment": "u16: worked out in the writer. Written by 0x033278, 0x03388C; used by 0x033658, 0x03388C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cl_target_start_out_785A"
+   "name": "passes_since_neutral_changed_785A",
+   "comment": "u16: Passes since the neutral switch changed; 0 on the pass it changes, stops at 65535. Written by 0x033278, 0x03388C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "passes_since_neutral_changed_785A"
   },
   {
    "address": "0xFFFF7862",
@@ -126601,42 +126601,42 @@
   {
    "address": "0xFFFF7866",
    "kind": "ram",
-   "name": "post_lean_task_wrapper_out_7866",
-   "comment": "u8: worked out in the writer. Written by 0x033380; used by 0x033AD4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "post_lean_task_wrapper_out_7866"
+   "name": "lean_episode_last_pass_7866",
+   "comment": "u8: Value of [7867] on the last pass. Written by 0x033380. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "lean_episode_last_pass_7866"
   },
   {
    "address": "0xFFFF7867",
    "kind": "ram",
-   "name": "post_lean_task_wrapper_out_7867",
-   "comment": "u8: worked out in the writer. Written by 0x033380; used by 0x033380, 0x033AD4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "post_lean_task_wrapper_out_7867"
+   "name": "lean_episode_now_7867",
+   "comment": "u8: Copy of the lean-episode flag [6554] (lagged front lambda over 1.18). Written by 0x033380. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "lean_episode_now_7867"
   },
   {
    "address": "0xFFFF7869",
    "kind": "ram",
-   "name": "cl_target_steady_counters_out_7869",
-   "comment": "u8: worked out in the writer. Written by 0x03388C; used by 0x033658, 0x03388C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cl_target_steady_counters_out_7869"
+   "name": "throttle_closed_last_pass_7869",
+   "comment": "u8: Value of the closed-throttle flag [6254] on the last pass. Written by 0x03388C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "throttle_closed_last_pass_7869"
   },
   {
    "address": "0xFFFF786A",
    "kind": "ram",
-   "name": "cl_target_steady_counters_out_786A",
-   "comment": "u8: worked out in the writer. Written by 0x03388C; used by 0x033658, 0x03388C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cl_target_steady_counters_out_786A"
+   "name": "neutral_last_pass_786A",
+   "comment": "u8: Value of the neutral switch [65C0] on the last pass. Written by 0x03388C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "neutral_last_pass_786A"
   },
   {
    "address": "0xFFFF786C",
@@ -126691,22 +126691,22 @@
   {
    "address": "0xFFFF7880",
    "kind": "ram",
-   "name": "afl_start_delay_over_7880_out_7880",
-   "comment": "u8: worked out in the writer. Written by 0x034CC8; used by 0x034C18. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "afl_start_delay_over_7880_out_7880"
+   "name": "afl_start_wait_over_7880",
+   "comment": "u8: 1 = enough time since the start for fuel learning: 88 passes when the start coolant was under 35 C, otherwise 244. Written by 0x034CC8. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "afl_start_wait_over_7880"
   },
   {
    "address": "0xFFFF78A1",
    "kind": "ram",
-   "name": "afl_seed_7878_out_78A1",
-   "comment": "u8: worked out in the writer. Written by 0x034488, 0x03452A; used by 0x03452A, 0x034778, 0x034884. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "afl_seed_7878_out_78A1"
+   "name": "afl_learn_mode_throttle_closed_78A1",
+   "comment": "u8: Learning mode of A/F Learning #1: copy of the closed-throttle flag [6254]; 1 = 40-pass votes, 0 = 16-pass votes. Written by 0x034488, 0x03452A. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "afl_learn_mode_throttle_closed_78A1"
   },
   {
    "address": "0xFFFF78A3",
@@ -126741,22 +126741,22 @@
   {
    "address": "0xFFFF7951",
    "kind": "ram",
-   "name": "ctl7904_far_off_count_7948_out_7951",
-   "comment": "u8: worked out in the writer. Written by 0x035E2C; used by 0x035DE4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ctl7904_far_off_count_7948_out_7951"
+   "name": "rear_trim_far_off_latch_7951",
+   "comment": "u8: Would latch 1 after 255 passes with the kept rear trim far off. Cannot happen: the count needs a trim of 10 or more and the latch -1 or less. Written by 0x035E2C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "rear_trim_far_off_latch_7951"
   },
   {
    "address": "0xFFFF7952",
    "kind": "ram",
-   "name": "ctl7904_far_off_count_7948_out_7952",
-   "comment": "u8: worked out in the writer. Written by 0x035E2C; used by 0x0276FC, 0x0358A0. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "ctl7904_far_off_count_7948_out_7952"
+   "name": "rear_trim_far_off_flag_7952",
+   "comment": "u8: As [7951], but cleared when [6A28] = 1. Cannot happen on this ROM. Written by 0x035E2C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "rear_trim_far_off_flag_7952"
   },
   {
    "address": "0xFFFF798A",
@@ -127001,22 +127001,22 @@
   {
    "address": "0xFFFF7B61",
    "kind": "ram",
-   "name": "idle_balance_fuel_pick_out_7B61",
-   "comment": "u8: worked out in the writer. Written by 0x0389C4, 0x038D16; used by 0x0389C4, 0x038BD2, 0x038D16. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "idle_balance_fuel_pick_out_7B61"
+   "name": "idle_roughest_cylinder_7B61",
+   "comment": "u8: Cylinder 0 to 3 with the largest scatter [6774]; it gets more fuel. 255 = none, or two scatters closer than 0.2. Written by 0x0389C4, 0x038D16. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "idle_roughest_cylinder_7B61"
   },
   {
    "address": "0xFFFF7B62",
    "kind": "ram",
-   "name": "at_038D34_then_038940_out_7B62",
-   "comment": "u8: worked out in the writer. Written by 0x038928, 0x038940; used by 0x0232A2, 0x023458, 0x0389C4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_038D34_then_038940_out_7B62"
+   "name": "idle_fuel_balance_allowed_7B62",
+   "comment": "u8: 1 = the per-cylinder fuel trim at idle may learn: idle feedback on, under 900 rpm, within 100 rpm of the target, coolant 70 C or more, load under 0.5. Written by 0x038928, 0x038940. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "idle_fuel_balance_allowed_7B62"
   },
   {
    "address": "0xFFFF7B63",
@@ -127091,12 +127091,12 @@
   {
    "address": "0xFFFF7C9F",
    "kind": "ram",
-   "name": "at_03AE5A_out_7C9F",
-   "comment": "u8: worked out in the writer. Written by 0x03AB90, 0x03AE5A, 0x03B62C; used by 0x071ABA, 0x077BC4, 0x07AB36. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03AE5A_out_7C9F"
+   "name": "overrun_cut_allowed_not_full_7C9F",
+   "comment": "u8: 1 = the overrun cut is allowed ([7C9B] and [7C9E]) and its stage is not 4 (all injectors). Written by 0x03AB90, 0x03AE5A, 0x03B62C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "overrun_cut_allowed_not_full_7C9F"
   },
   {
    "address": "0xFFFF7CA0",
@@ -127111,32 +127111,32 @@
   {
    "address": "0xFFFF7CA3",
    "kind": "ram",
-   "name": "overrun_tier_comparator_out_7CA3",
-   "comment": "u8: worked out in the writer. Written by 0x03AE6C; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "overrun_tier_comparator_out_7CA3"
+   "name": "overrun_cut_channel_0",
+   "comment": "u8: 1 = overrun cut of injector channel 0, from stage 1. Written by 0x03AE6C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "overrun_cut_channel_0"
   },
   {
    "address": "0xFFFF7CA4",
    "kind": "ram",
-   "name": "overrun_tier_comparator_out_7CA4",
-   "comment": "u8: worked out in the writer. Written by 0x03AE6C; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "overrun_tier_comparator_out_7CA4"
+   "name": "overrun_cut_channel_1",
+   "comment": "u8: 1 = overrun cut of injector channel 1, from stage 2. Written by 0x03AE6C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "overrun_cut_channel_1"
   },
   {
    "address": "0xFFFF7CA5",
    "kind": "ram",
-   "name": "overrun_tier_comparator_out_7CA5",
-   "comment": "u8: worked out in the writer. Written by 0x03AE6C; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "overrun_tier_comparator_out_7CA5"
+   "name": "overrun_cut_channel_2",
+   "comment": "u8: 1 = overrun cut of injector channel 2, from stage 3. [7CA6] is channel 3, stage 4. Written by 0x03AE6C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "overrun_cut_channel_2"
   },
   {
    "address": "0xFFFF7CAC",
@@ -127151,12 +127151,12 @@
   {
    "address": "0xFFFF7CB7",
    "kind": "ram",
-   "name": "overrun_tier_comparator_out_7CB7",
-   "comment": "u8: worked out in the writer. Written by 0x03AE6C; used by 0x0250AA. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "overrun_tier_comparator_out_7CB7"
+   "name": "overrun_cut_full_7CB7",
+   "comment": "u8: 1 = overrun stage 4: all four injectors off. Written by 0x03AE6C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "overrun_cut_full_7CB7"
   },
   {
    "address": "0xFFFF7CBE",
@@ -127211,32 +127211,32 @@
   {
    "address": "0xFFFF7CE2",
    "kind": "ram",
-   "name": "cut_speed_limiter_7CE1_out_7CE2",
-   "comment": "u8: worked out in the writer. Written by 0x03BB6C; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_speed_limiter_7CE1_out_7CE2"
+   "name": "speed_limiter_cut_channel_1",
+   "comment": "u8: 1 = speed limiter cut of injector channel 1. Written by 0x03BB6C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "speed_limiter_cut_channel_1"
   },
   {
    "address": "0xFFFF7CE3",
    "kind": "ram",
-   "name": "cut_speed_limiter_7CE1_out_7CE3",
-   "comment": "u8: worked out in the writer. Written by 0x03BB6C; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_speed_limiter_7CE1_out_7CE3"
+   "name": "speed_limiter_cut_channel_2",
+   "comment": "u8: 1 = speed limiter cut of injector channel 2. Written by 0x03BB6C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "speed_limiter_cut_channel_2"
   },
   {
    "address": "0xFFFF7CE4",
    "kind": "ram",
-   "name": "cut_speed_limiter_7CE1_out_7CE4",
-   "comment": "u8: worked out in the writer. Written by 0x03BB6C; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_speed_limiter_7CE1_out_7CE4"
+   "name": "speed_limiter_cut_channel_3",
+   "comment": "u8: 1 = speed limiter cut of injector channel 3. Written by 0x03BB6C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "speed_limiter_cut_channel_3"
   },
   {
    "address": "0xFFFF7CE7",
@@ -127251,32 +127251,32 @@
   {
    "address": "0xFFFF7CFB",
    "kind": "ram",
-   "name": "cut_throttle_fault_7CF9_out_7CFB",
-   "comment": "u8: worked out in the writer. Written by 0x03BE70; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_throttle_fault_7CF9_out_7CFB"
+   "name": "throttle_fault_cut_channel_1",
+   "comment": "u8: 1 = throttle fault cut of injector channel 1. Written by 0x03BE70. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "throttle_fault_cut_channel_1"
   },
   {
    "address": "0xFFFF7CFC",
    "kind": "ram",
-   "name": "cut_throttle_fault_7CF9_out_7CFC",
-   "comment": "u8: worked out in the writer. Written by 0x03BE70; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_throttle_fault_7CF9_out_7CFC"
+   "name": "throttle_fault_cut_channel_2",
+   "comment": "u8: 1 = throttle fault cut of injector channel 2. Written by 0x03BE70. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "throttle_fault_cut_channel_2"
   },
   {
    "address": "0xFFFF7CFD",
    "kind": "ram",
-   "name": "cut_throttle_fault_7CF9_out_7CFD",
-   "comment": "u8: worked out in the writer. Written by 0x03BE70; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "cut_throttle_fault_7CF9_out_7CFD"
+   "name": "throttle_fault_cut_channel_3",
+   "comment": "u8: 1 = throttle fault cut of injector channel 3. Written by 0x03BE70. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "throttle_fault_cut_channel_3"
   },
   {
    "address": "0xFFFF7CFF",
@@ -127311,52 +127311,52 @@
   {
    "address": "0xFFFF7D12",
    "kind": "ram",
-   "name": "at_03C3A4_out_7D12",
-   "comment": "u8: worked out in the writer. Written by 0x03C374, 0x03C3A4, 0x03C440; used by 0x03C37C, 0x03C67A, 0x03C6B2 and 2 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C3A4_out_7D12"
+   "name": "torque_message_cut_wanted_7D12",
+   "comment": "u8: 1 = the torque message asks for cylinders off ([7D10] under 8). Written by 0x03C374, 0x03C3A4, 0x03C440. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "torque_message_cut_wanted_7D12"
   },
   {
    "address": "0xFFFF7D13",
    "kind": "ram",
-   "name": "at_03C3A4_out_7D13",
-   "comment": "u8: worked out in the writer. Written by 0x03C374, 0x03C3A4, 0x03C6D8; used by 0x03C67A, 0x03C6B2. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C3A4_out_7D13"
+   "name": "torque_message_cut_last_pass_7D13",
+   "comment": "u8: [7D12] on the last pass. Written by 0x03C374, 0x03C3A4, 0x03C6D8. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "torque_message_cut_last_pass_7D13"
   },
   {
    "address": "0xFFFF7D14",
    "kind": "ram",
-   "name": "at_03C3A4_out_7D14",
-   "comment": "u8: worked out in the writer. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C3A4_out_7D14"
+   "name": "torque_message_cut_channel_0",
+   "comment": "u8: 1 = torque message cut of injector channel 0. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "torque_message_cut_channel_0"
   },
   {
    "address": "0xFFFF7D16",
    "kind": "ram",
-   "name": "at_03C3A4_out_7D16",
-   "comment": "u8: worked out in the writer. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C3A4_out_7D16"
+   "name": "torque_message_cut_channel_2",
+   "comment": "u8: 1 = torque message cut of injector channel 2. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "torque_message_cut_channel_2"
   },
   {
    "address": "0xFFFF7D17",
    "kind": "ram",
-   "name": "at_03C3A4_out_7D17",
-   "comment": "u8: worked out in the writer. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C3A4_out_7D17"
+   "name": "torque_message_cut_channel_3",
+   "comment": "u8: 1 = torque message cut of injector channel 3. Written by 0x03C374, 0x03C392, 0x03C3A4 and 1 more. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "torque_message_cut_channel_3"
   },
   {
    "address": "0xFFFF7D19",
@@ -127401,52 +127401,52 @@
   {
    "address": "0xFFFF7D2D",
    "kind": "ram",
-   "name": "gearbox_cut_amount_out_7D2D",
-   "comment": "u8: worked out in the writer. Written by 0x03C82E, 0x03CB46; used by 0x03C972. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "gearbox_cut_amount_out_7D2D"
+   "name": "gearbox_cut_requested_7D2D",
+   "comment": "u8: 1 = the gearbox message asks for a cut now. Needs the same message. Written by 0x03C82E, 0x03CB46. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "gearbox_cut_requested_7D2D"
   },
   {
    "address": "0xFFFF7D2E",
    "kind": "ram",
-   "name": "at_03C800_out_7D2E",
-   "comment": "u8: worked out in the writer. Written by 0x03C7EA, 0x03C7EE, 0x03C800 and 1 more; used by 0x038E64, 0x03AAA4, 0x03CB62. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03C800_out_7D2E"
+   "name": "gearbox_cut_active_7D2E",
+   "comment": "u8: 1 = the automatic gearbox's cut leaves fewer than 8 of 8 firings. Needs the gearbox message, which a manual car does not get. Written by 0x03C7EA, 0x03C7EE, 0x03C800 and 1 more. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "gearbox_cut_active_7D2E"
   },
   {
    "address": "0xFFFF7D2F",
    "kind": "ram",
-   "name": "gearbox_cut_cylinder_bytes_out_7D2F",
-   "comment": "u8: worked out in the writer. Written by 0x03CABE, 0x03CB46; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "gearbox_cut_cylinder_bytes_out_7D2F"
+   "name": "gearbox_cut_channel_0",
+   "comment": "u8: 1 = gearbox cut of injector channel 0. Written by 0x03CABE, 0x03CB46. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "gearbox_cut_channel_0"
   },
   {
    "address": "0xFFFF7D31",
    "kind": "ram",
-   "name": "gearbox_cut_cylinder_bytes_out_7D31",
-   "comment": "u8: worked out in the writer. Written by 0x03CABE, 0x03CB46; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "gearbox_cut_cylinder_bytes_out_7D31"
+   "name": "gearbox_cut_channel_2",
+   "comment": "u8: 1 = gearbox cut of injector channel 2. Written by 0x03CABE, 0x03CB46. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "gearbox_cut_channel_2"
   },
   {
    "address": "0xFFFF7D32",
    "kind": "ram",
-   "name": "gearbox_cut_cylinder_bytes_out_7D32",
-   "comment": "u8: worked out in the writer. Written by 0x03CABE, 0x03CB46; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "gearbox_cut_cylinder_bytes_out_7D32"
+   "name": "gearbox_cut_channel_3",
+   "comment": "u8: 1 = gearbox cut of injector channel 3. Written by 0x03CABE, 0x03CB46. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "gearbox_cut_channel_3"
   },
   {
    "address": "0xFFFF7D3E",
@@ -127471,32 +127471,32 @@
   {
    "address": "0xFFFF7D4E",
    "kind": "ram",
-   "name": "scan_tool_one_injector_cut_out_7D4E",
-   "comment": "u8: worked out in the writer. Written by 0x03CBB4; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "scan_tool_one_injector_cut_out_7D4E"
+   "name": "scan_tool_injector_off_channel_1",
+   "comment": "u8: 1 = a scan tool switches injector channel 1 off; only with the pedal up and its test running. Written by 0x03CBB4. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "scan_tool_injector_off_channel_1"
   },
   {
    "address": "0xFFFF7D4F",
    "kind": "ram",
-   "name": "scan_tool_one_injector_cut_out_7D4F",
-   "comment": "u8: worked out in the writer. Written by 0x03CBB4; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "scan_tool_one_injector_cut_out_7D4F"
+   "name": "scan_tool_injector_off_channel_2",
+   "comment": "u8: 1 = the same for injector channel 2. Written by 0x03CBB4. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "scan_tool_injector_off_channel_2"
   },
   {
    "address": "0xFFFF7D50",
    "kind": "ram",
-   "name": "scan_tool_one_injector_cut_out_7D50",
-   "comment": "u8: worked out in the writer. Written by 0x03CBB4; used by 0x03D2FC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "scan_tool_one_injector_cut_out_7D50"
+   "name": "scan_tool_injector_off_channel_3",
+   "comment": "u8: 1 = the same for injector channel 3. Written by 0x03CBB4. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "scan_tool_injector_off_channel_3"
   },
   {
    "address": "0xFFFF7D7C",
@@ -127521,12 +127521,12 @@
   {
    "address": "0xFFFF7E58",
    "kind": "ram",
-   "name": "at_03E2BC_out_7E58",
-   "comment": "u8: worked out in the writer. Written by 0x03E2B4, 0x03E2B8, 0x03E2BC and 1 more; used by 0x03E2B4, 0x03E2B8, 0x03E2BC and 6 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_03E2BC_out_7E58"
+   "name": "leak_test_output_1_on_7E58",
+   "comment": "u8: 1 = leak-test output 1 is switched on (port 0xFFFFF74E bit 14). Held off while the tank pressure is under its limit. Written by 0x03E2B4, 0x03E2B8, 0x03E2BC and 1 more. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "leak_test_output_1_on_7E58"
   },
   {
    "address": "0xFFFF7E61",
@@ -127561,32 +127561,32 @@
   {
    "address": "0xFFFF7EE9",
    "kind": "ram",
-   "name": "press_timing_cap_trigger_dead_out_7EE9",
-   "comment": "u8: worked out in the writer. Written by 0x03EBD8; used by 0x03EBD8, 0x03F00C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "press_timing_cap_trigger_dead_out_7EE9"
+   "name": "passes_since_fuel_cut_began_7EE9",
+   "comment": "u8: Passes since a fuel cut began, 0 without a cut, stops at 255. Written by 0x03EBD8. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "passes_since_fuel_cut_began_7EE9"
   },
   {
    "address": "0xFFFF7EEA",
    "kind": "ram",
-   "name": "press_timing_cap_trigger_dead_out_7EEA",
-   "comment": "u8: worked out in the writer. Written by 0x03EBD8; used by 0x03EBD8, 0x03F00C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "press_timing_cap_trigger_dead_out_7EEA"
+   "name": "press_timing_cap_trigger_7EEA",
+   "comment": "u8: Trigger of a timing cap after a pedal press. Always 0: it needs coolant of 200 C. Written by 0x03EBD8. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "press_timing_cap_trigger_7EEA"
   },
   {
    "address": "0xFFFF7EED",
    "kind": "ram",
-   "name": "trigger_7EED_out_7EED",
-   "comment": "u8: worked out in the writer. Written by 0x03EF58; used by 0x03AF88, 0x03EEB2, 0x03F00C and 1 more. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "trigger_7EED_out_7EED"
+   "name": "clutch_lift_pull_window_7EED",
+   "comment": "u8: 1 = the clutch-lift timing pull may run: [7EEC] is 1 and the throttle has been closed for no more than 100 passes. Written by 0x03EF58. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "clutch_lift_pull_window_7EED"
   },
   {
    "address": "0xFFFF7F02",
@@ -127721,12 +127721,12 @@
   {
    "address": "0xFFFF7FE8",
    "kind": "ram",
-   "name": "init_7FD4_state_out_7FE8",
-   "comment": "u16: worked out in the writer. Written by 0x04092A, 0x0409C0; used by 0x0409C0, 0x040A9C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "init_7FD4_state_out_7FE8"
+   "name": "passes_since_neutral_came_in_7FE8",
+   "comment": "u16: Passes since neutral came in. On a manual car always 65535. Written by 0x04092A, 0x0409C0. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "passes_since_neutral_came_in_7FE8"
   },
   {
    "address": "0xFFFF7FEC",
@@ -127821,12 +127821,12 @@
   {
    "address": "0xFFFF8076",
    "kind": "ram",
-   "name": "tipin_pull_speed_lag_804C_out_8076",
-   "comment": "u16: worked out in the writer. Written by 0x04209A; used by 0x04209A, 0x042368. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "tipin_pull_speed_lag_804C_out_8076"
+   "name": "tipin_pull_passes_8076",
+   "comment": "u16: Passes since engine speed ran ahead of its lagged value: the length of the tip-in timing pull. Written by 0x04209A. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "tipin_pull_passes_8076"
   },
   {
    "address": "0xFFFF8078",
@@ -127881,12 +127881,12 @@
   {
    "address": "0xFFFF80F9",
    "kind": "ram",
-   "name": "per_gear_timing_gates_out_80F9",
-   "comment": "u8: worked out in the writer. Written by 0x0436B6; used by 0x04359C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "per_gear_timing_gates_out_80F9"
+   "name": "per_gear_timing_load_gate_80F9",
+   "comment": "u8: Load gate of the per-gear timing term (on from 0.95, off below). That term is multiplied by 0. Written by 0x0436B6. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "per_gear_timing_load_gate_80F9"
   },
   {
    "address": "0xFFFF81BC",
@@ -127901,12 +127901,12 @@
   {
    "address": "0xFFFF81DC",
    "kind": "ram",
-   "name": "write_81DC_per_cylinder_terms_out_81DC",
-   "comment": "32 bit: worked out in the writer. Written by 0x044188, 0x04421E; used by 0x03F368. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "write_81DC_per_cylinder_terms_out_81DC"
+   "name": "per_cylinder_timing_term_0",
+   "comment": "f32: Per-cylinder timing term, first slot. Its table 0x0AE5D8 holds only 0.0. Written by 0x044188, 0x04421E. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "per_cylinder_timing_term_0"
   },
   {
    "address": "0xFFFF8228",
@@ -127921,22 +127921,22 @@
   {
    "address": "0xFFFF8231",
    "kind": "ram",
-   "name": "knock_probe_ramp_8208_out_8231",
-   "comment": "u8: worked out in the writer. Written by 0x045354; used by 0x0450AE, 0x045354. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "knock_probe_ramp_8208_out_8231"
+   "name": "knock_probe_ramp_count_8231",
+   "comment": "u8: Counter of the knock probe ramp. The probe is switched off, so it stays 0. Written by 0x045354. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "knock_probe_ramp_count_8231"
   },
   {
    "address": "0xFFFF8237",
    "kind": "ram",
-   "name": "fbkc_update_81F0_out_8237",
-   "comment": "u8: worked out in the writer. Written by 0x04438C; used by 0x0243AC, 0x02487C, 0x04438C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "fbkc_update_81F0_out_8237"
+   "name": "fbkc_slow_return_running_8237",
+   "comment": "u8: 1 would let FBKC return by the probe's own step. Only a branch that needs it to be 1 already, or the switched-off probe mode 10, sets it: always 0. Written by 0x04438C. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "fbkc_slow_return_running_8237"
   },
   {
    "address": "0xFFFF8242",
@@ -127951,72 +127951,72 @@
   {
    "address": "0xFFFF8279",
    "kind": "ram",
-   "name": "knock_learning_wipe_out_8279",
-   "comment": "u8: worked out in the writer. Written by 0x045B44, 0x045BFE; used by 0x0243AC, 0x02487C, 0x045BFE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "knock_learning_wipe_out_8279"
+   "name": "iam_has_stepped_8279",
+   "comment": "u8: 1 = IAM has stepped at least once since learning mode began. Written by 0x045B44, 0x045BFE. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "iam_has_stepped_8279"
   },
   {
    "address": "0xFFFF827A",
    "kind": "ram",
-   "name": "iam_step_out_827A",
-   "comment": "u8: worked out in the writer. Written by 0x045BFE; used by 0x0243AC, 0x02487C. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "iam_step_out_827A"
+   "name": "iam_stepped_this_pass_827A",
+   "comment": "u8: 1 = IAM stepped on this pass. Written by 0x045BFE. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "iam_stepped_this_pass_827A"
   },
   {
    "address": "0xFFFF827B",
    "kind": "ram",
-   "name": "iam_step_out_827B",
-   "comment": "u8: worked out in the writer. Written by 0x045BFE; used by 0x0243AC, 0x02487C, 0x045BFE. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "iam_step_out_827B"
+   "name": "iam_last_step_up_827B",
+   "comment": "u8: Direction of the last IAM step: 1 up, 0 down. When it turns, the step [323C] is halved. Written by 0x045BFE. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "iam_last_step_up_827B"
   },
   {
    "address": "0xFFFF8287",
    "kind": "ram",
-   "name": "iam_range_flags_start_out_8287",
-   "comment": "u8: worked out in the writer. Written by 0x04590A, 0x045F9A; used by 0x04590A, 0x045A3E, 0x045F9A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "iam_range_flags_start_out_8287"
+   "name": "iam_window_rpm_above_bottom_8287",
+   "comment": "u8: 1 = rpm is over the bottom of the IAM learning window (on from 1800, off below 1700). Written by 0x04590A, 0x045F9A. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "iam_window_rpm_above_bottom_8287"
   },
   {
    "address": "0xFFFF8288",
    "kind": "ram",
-   "name": "iam_range_flags_start_out_8288",
-   "comment": "u8: worked out in the writer. Written by 0x04590A, 0x045F9A; used by 0x045A3E. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "iam_range_flags_start_out_8288"
+   "name": "iam_window_rpm_below_top_8288",
+   "comment": "u8: 1 = rpm is under the top of the window (on under 6550, off from 6600). Written by 0x04590A, 0x045F9A. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "iam_window_rpm_below_top_8288"
   },
   {
    "address": "0xFFFF8289",
    "kind": "ram",
-   "name": "iam_range_flags_start_out_8289",
-   "comment": "u8: worked out in the writer. Written by 0x04590A, 0x045F9A; used by 0x04590A, 0x045A3E, 0x045F9A. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "iam_range_flags_start_out_8289"
+   "name": "iam_window_load_above_bottom_8289",
+   "comment": "u8: 1 = load is over the bottom of the window (on from 1.00, off below 0.95). Written by 0x04590A, 0x045F9A. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "iam_window_load_above_bottom_8289"
   },
   {
    "address": "0xFFFF8296",
    "kind": "ram",
-   "name": "flkc_down_counter_8296_out_8296",
-   "comment": "u16: worked out in the writer. Written by 0x046978; used by 0x046978, 0x0469A4. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "flkc_down_counter_8296_out_8296"
+   "name": "flkc_steps_in_large_step_mode_8296",
+   "comment": "u16: Learned steps made while the large-step mode [82A1] is on. Written by 0x046978. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "flkc_steps_in_large_step_mode_8296"
   },
   {
    "address": "0xFFFF8299",
@@ -128051,12 +128051,12 @@
   {
    "address": "0xFFFF829F",
    "kind": "ram",
-   "name": "flkc_raised_cell_count_out_829F",
-   "comment": "u8: worked out in the writer. Written by 0x04687A; used by 0x0243AC, 0x02487C, 0x045DF8. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "flkc_raised_cell_count_out_829F"
+   "name": "flkc_many_cells_raised_829F",
+   "comment": "u8: 1 = at least 4 of the 35 FLKC cells are over their limit. Written by 0x04687A. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "flkc_many_cells_raised_829F"
   },
   {
    "address": "0xFFFF82A4",
@@ -128071,12 +128071,12 @@
   {
    "address": "0xFFFF82AC",
    "kind": "ram",
-   "name": "flkc_step_up_or_down_out_82AC",
-   "comment": "u8: worked out in the writer. Written by 0x0463BA; used by 0x046978. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "flkc_step_up_or_down_out_82AC"
+   "name": "flkc_step_flag_last_pass_82AC",
+   "comment": "u8: The new-step flag [82A0] on the last pass. Written by 0x0463BA. (item 800)",
+   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
+   "item": 800,
+   "cluster": "fuel_knock_cells",
+   "decoded_name": "flkc_step_flag_last_pass_82AC"
   },
   {
    "address": "0xFFFF8326",

@@ -15260,3 +15260,27 @@ Trace: `disassembly/analysis/which_cells_steer_trace.txt`. Script: `scripts/trac
 * **Names corrected**, each tried by holding it: `[8DA0]`, `[8DA4]` = scale of pedal sensor 1 and 2, 6.6 per volt; `[8DAA]`, `[8DAE]` = pedal limits 4.78 V and 0.30 V; `[8DB8]`, `[8DBA]` = throttle high limits 4.86 V; `[8DBC]`, `[8DBE]` = throttle low limits 0.27 V and 1.15 V; `[8DD0]`, `[8DD4]` = scale of the tumble valve position, 31.94 per volt, with the offsets `[8DD8]`, `[8DDC]`. `0x058800` copies these and the knock constants.
 * **Corrected the same day:** the first run held every cell at 1, 200 or 1.0 without looking at its present value, so flags that already were 1 were not tested. It counted 63.
 * **Not covered:** start, idle, faults, anything slower than 0.4 s, and the cells of the self-tests.
+
+---
+
+## 800. 79 fuel, ignition and knock cells have a meaning now; ten of them can never change on this car — **ANSWERS plan row 600; REPLACES names of item 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/fuel_knock_cells_trace.txt`. Emulation: `scripts/trace/emu_fuel_knock_cells.py` (32 checks, all PASS).
+
+* **Which cause cut an injector** can be read from RAM. Each cause has one flag per injector channel, and any flag switches its channel off:
+
+| Cause | ch 0 | ch 1 | ch 2 | ch 3 |
+|---|---|---|---|---|
+| Overrun (stage 1 to 4) | `[7CA3]` | `[7CA4]` | `[7CA5]` | `[7CA6]` |
+| Speed limiter | `[7CE1]` | `[7CE2]` | `[7CE3]` | `[7CE4]` |
+| Throttle fault | `[7CFA]` | `[7CFB]` | `[7CFC]` | `[7CFD]` |
+| Torque message | `[7D14]` | `[7D15]` | `[7D16]` | `[7D17]` |
+| Gearbox (automatic only) | `[7D2F]` | `[7D30]` | `[7D31]` | `[7D32]` |
+| Scan tool | `[7D4D]` | `[7D4E]` | `[7D4F]` | `[7D50]` |
+
+* **IAM learning window:** 1800 to 6550 rpm and load 1.00 to 3.95. Four flags, `[8287]`..`[828A]`; all must be 1. `[827A]` = IAM stepped on this pass, `[827B]` = its direction. The step is halved each time the direction turns.
+* **Cannot change on this ROM:** `[7951]`, `[7952]`, `[7EEA]`, `[802C]`, `[81DC]`, `[81E0]`, `[81E4]`, `[8237]`, `[827C]`, `[827D]`. On a manual car also `[7FE8]` and `[7FEE]`.
+* **Fuel learning waits** 88 passes after a start below 35 C coolant and 244 after a warmer one (`[7880]`).
+* `[7234]` and `[7235]` keep their old names: the access-lock code uses them.
+
+60 meanings were checked by running the routine, the rest read from the instructions; the trace says which. No new lever. Nothing here needs a log.
