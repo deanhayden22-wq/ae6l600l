@@ -10,7 +10,8 @@ Runs the ROM's own chain in the order of 0x04907C: 0x041EEE, 0x04209A, 0x042368,
   I1  code, constants and tables are the same in the three bins
   W1  the window bit (bit 0 of [8075]): 88 calls after [64F5] falls, and each condition that closes it
   R1  the trigger in 0x04209A: engine speed over its own lagged value by 22 rpm under 3000 rpm, 50 from 3000
-  G1  depth by gear
+  G1  depth by gear, deepest case
+  G2  the first pull by gear, rpm and peak plate movement [62F4]; later pulls while armed are smaller
   N1  no pull without a quick plate opening, without a speed rise, or in gear code 6
   L1  a logged press (11-20 log0001, t = 928.92 s) replayed: pull in the same place and of the same size
 """
@@ -126,6 +127,34 @@ d = {g: min(press(1000.0, g)) for g in (1, 2, 3, 4, 5, 6)}
 ln = sum(v < -1 for v in press(1000.0, 3))
 report('G1', [round(d[g], 1) for g in (1, 2, 3, 4, 5, 6)] == [-30.6, -24.5, -24.5, -18.4, -12.2, 0.0] and all(min(press(1000.0, 3, img=i, n=20)) < -20 for i in BINS.values()),
        'speed rising 1000 rpm/s from 2000: deepest ' + ', '.join(f'gear {g} {v:.1f}' for g, v in d.items()) + f' deg; {ln} of 88 calls pulled in gear 3')
+
+
+def pulls(gear, b, rpm=2000.0, rise=1000.0, n=60, shape=None):
+    """[62F4] held at b from the press on; the depth of each separate pull, in order"""
+    m = M(rpm=rpm, gear=gear)
+    for _ in range(3):
+        m.go()
+    o, prev = [], 0.0
+    for i in range(n):
+        m.set(released=0, rpm=shape(i) if shape else rpm + rise * i * 0.008, b=b)
+        v = m.go()
+        if v < -1 <= prev:
+            o.append(round(v, 1))
+        prev = v
+    return o
+
+
+def bumps(i):          # speed rises, dips and rises again inside one window
+    seg, k = divmod(i, 12)
+    return 2000.0 + seg * 40 + (k * 12 if k < 8 else 96 - (k - 8) * 30)
+
+
+f1 = {b: [pulls(g, b)[0] for g in (1, 2, 3, 4, 5)] for b in (1.6, 5.0, 12.5, 50.0)}
+hi = [pulls(g, 1.6, rpm=3500.0, rise=2500.0)[0] for g in (1, 2)]
+rep = {g: pulls(g, 1.6, n=88, shape=bumps) for g in (1, 2)}
+report('G2', f1 == {1.6: [-29.6, -23.7, -23.7, -17.8, -11.9], 5.0: [-26.3, -21.0, -21.0, -15.8, -10.5], 12.5: [-18.9, -15.1, -15.1, -11.3, -7.6],
+                    50.0: [-18.9, -15.1, -15.1, -11.3, -7.6]} and hi == [-23.7, -23.7] and rep == {1: [-29.6, -17.8, -5.9], 2: [-23.7, -11.9]},
+       f'first pull, gears 1..5, by [62F4] held: {f1}; from 3500 rpm gears 1, 2: {hi}; speed dipping and rising again: {rep}')
 no = {'slow plate': min(press(1000.0, b=1.5)), 'speed flat': min(press(0.0)), 'speed +300/s': min(press(300.0)), 'speed falling': min(press(-1000.0)), 'gear 6': d[6],
       'at 3200, +1000/s': min(press(1000.0, rpm=3200.0))}
 report('N1', all(v == 0 for v in no.values()), 'no pull: ' + ', '.join(no))
