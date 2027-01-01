@@ -186,7 +186,8 @@ READING IT
 1. 8-14, 1730.40 s, 3151 rpm, load 1.49, 79 F, timing 17.5: -1.4, -2.8, -4.2 in three rows 40 ms apart. Knocks every 4th half turn give exactly
    that. Three cylinders one after the other would be faster, the same cylinder every second cycle slower. FBKC held 0.56 s, as it must.
 2. ONE CYLINDER, NOT PROVEN. The logged rows are 40 ms apart, so a knock can be placed to about 4 half turns at 3000 rpm. Of the 11 repeats in
-   all ten multi-knock events most fit a multiple of four. The channels that would settle it: FBKC with bytes 0xFFFF81B6..B9 and 81D0..D3.
+   all ten multi-knock events most fit a multiple of four. The channels that would settle it: FBKC with the
+   knock counters, bytes 0xFFFF81AD..81B0 = cylinder 1 to 4 (item 532; this line first named the gain bytes 81B6..B9 and 81D0..D3).
 3. WHY NOTHING WAS LEARNED: in the program byte [7BE2] was 1 (engine gaining, load moving), so the knocks went to FBKC.
 4. THE WAY BACK in the log is 0.4 s earlier than in the program: learning opened sooner in the car. The fast last steps are the normal
    ones (docs/knock.md), not a sign that knock stopped.

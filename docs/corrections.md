@@ -13386,7 +13386,7 @@ Trace: `disassembly/analysis/deepest_knock_trace.txt`. Check: `scripts/trace/emu
 * **The other −4.20, 12-9 (20.19e), 3326 rpm, load 0.96, 39 °F:** one knock, then two more half a second later, in steady cruise.
 * **All 20.19c and 20.19e raw logs:** 54 events in 17.5 hours, 44 of them one single knock.
 
-Worth a log: bytes `0xFFFF81B6`..`81B9` and `0xFFFF81D0`..`81D3` beside FBKC, at 3100 to 3400 rpm in top gear.
+Worth a log: the knock counters, bytes `0xFFFF81AD`..`81B0` = cylinder 1 to 4 (item 532), beside FBKC, at 3100 to 3400 rpm in top gear. *(Corrected the same night: this line first named `81B6`..`81B9` and `81D0`..`81D3`. Those are sensor range and gain per cylinder; they only show if a knock came from a gain step.)*
 
 ---
 
@@ -13552,3 +13552,22 @@ Trace: `disassembly/analysis/both_stutter_edits_trace.txt`. Check: `scripts/trac
 * **Stabs:** the line changes nothing. The stock amount halves their extra fuel. The logged stabs are rich (item 495), so that may be fine; only a drive can say.
 * **If one is tried, the tip-in values first:** they do more and the pedal feels the same.
 * **Not shown:** that fewer pulses stop the car from rocking. Not a proposal.
+
+---
+
+## 532. The ECU keeps a knock count for each cylinder, bytes `0xFFFF81AD` to `0xFFFF81B0`; the list of car logs is up to date with nine drives — **ANSWERS plan row 345; CORRECTS the log line of item 522; EXTENDS items 148, 411 and 443; 2026-12-31; SINGLE READER; BYTES AND EMULATION**
+
+List: `docs/car-log-list.md`, channels to paste: `logs/logcfg_car_groups.txt`. Trace: `disassembly/analysis/knock_counters_trace.txt`. Checks: `scripts/trace/emu_knock_counters.py` (5 checks, all PASS), `scripts/trace/emu_car_log_list.py` (4 checks, all PASS).
+
+| Byte | `0xFFFF81AD` | `0xFFFF81AE` | `0xFFFF81AF` | `0xFFFF81B0` |
+|---|---|---|---|---|
+| Counts knocks of | cylinder 1 | cylinder 2 | cylinder 3 | cylinder 4 |
+
+* **No knock is lost between two log rows.** The logged knock flag is 1 for one firing only and is mostly missed at 25 rows a second. The count stays until the next restart.
+* **It also counts where FBKC and FLKC stay 0:** at light load and above 6100 rpm.
+* **Reading it:** always the same cylinder goes up: real, look at that cylinder. All four alike: noise. It runs to 254 and starts again at 0. Knocks at two firings in a row count once.
+* **Worth adding to every log:** 4 bytes.
+* **Gain and range,** bytes `0xFFFF81D0` `81D1` `81D2` `81D3` and `0xFFFF81B6` `81B7` `81B8` `81B9`, show if a single knock came right after a gain step (item 156).
+* **New in the list:** G knock, H boost and duty, I first drives with the new injectors, and three drives that need no extra channel. **Taken out, answered since:** extra fuel on a pedal press (495), clutch pull (462), fuel after a cut (489).
+
+None of these channels has been tried on the car.

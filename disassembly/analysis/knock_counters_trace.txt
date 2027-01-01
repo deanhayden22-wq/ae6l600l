@@ -1,0 +1,139 @@
+====================================================================================================================
+THE LOG LIST BROUGHT UP TO DATE, AND THE ECU'S OWN KNOCK COUNTERS
+====================================================================================================================
+Date           : 2026-12-31 (Batch 49 row 345, corrections item 532)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_knock_counters.py (all PASS); fn_dump listings.
+Builds on      : items 148, 156, 411, 441, 443, 522
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 345): which open points still need the car, and do they fit one logger request each?
+
+SHORT ANSWER: the list has nine drives now (A to I), three drives that need no extra channel, and nine parked reads. Three questions were answered since item 443
+and are out. While checking the knock rows I found that the ECU counts knocks for each cylinder by itself: bytes 0xFFFF81AD, 81AE, 81AF, 81B0
+= cylinder 1, 2, 3, 4. They miss nothing between two log rows and work at light load and above 6100 rpm, where FBKC and FLKC stay 0.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+1. Every item after 443 read for "worth a log", "only a log", "not established", "on the car"; each listed cell searched in those items.
+2. The list and the channels are written by scripts/trace/car_log_groups.py. emu_car_log_list.py checks width, size of the request and the item text.
+3. The counters: code below, then the whole program with knocks put in on chosen firings, nine patterns, three programs.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  The counter in 0x043D68, after the gains (entered with r13 = knock flag [81BA]):
+
+043E80: C4B0  mov.b @(176,gbr),r0           ; gbr+176 = 0xFFFF81AC
+043E82: E604  mov #4,r6
+043E84: 3062  cmp/hs r6,r0
+043E86: 8925  bt 0x043ED4
+043E88: D139  mov.l @(0x043F70),r1          ; = 0x00063E78 ROM
+043E8A: C4B0  mov.b @(176,gbr),r0           ; gbr+176 = 0xFFFF81AC
+043E8C: 600C  extu.b r0,r0
+043E8E: 4008  shll2 r0
+043E90: 021E  mov.l @(r0,r1),r2
+043E92: 6420  mov.b @r2,r4
+043E94: C4DD  mov.b @(221,gbr),r0           ; gbr+221 = 0xFFFF81D9
+043E96: 2008  tst r0,r0
+043E98: 8F07  bf/s 0x043EAA
+043E9A: 644C  extu.b r4,r4
+043E9C: 60DC  extu.b r13,r0
+043E9E: 8801  cmp/eq #1,r0
+043EA0: 8B03  bf 0x043EAA
+043EA2: D234  mov.l @(0x043F74),r2          ; = 0x000BE53C ROM
+043EA4: 420B  jsr @r2                       ; -> 0x0BE53C
+043EA6: E501  mov #1,r5
+043EA8: 640C  extu.b r0,r4
+043EAA: E6FF  mov #-1,r6
+043EAC: 666C  extu.b r6,r6
+043EAE: 3463  cmp/ge r6,r4
+043EB0: 8F08  bf/s 0x043EC4
+043EB2: C4B0  mov.b @(176,gbr),r0           ; gbr+176 = 0xFFFF81AC
+043EB4: 1F02  mov.l r0,@(8,r15)
+043EB6: 600C  extu.b r0,r0
+043EB8: 4008  shll2 r0
+043EBA: D12D  mov.l @(0x043F70),r1          ; = 0x00063E78 ROM
+043EBC: 061E  mov.l @(r0,r1),r6
+043EBE: E200  mov #0,r2
+043EC0: A006  bra 0x043ED0
+043EC2: 2620  mov.b r2,@r6
+043EC4: 1F03  mov.l r0,@(12,r15)
+043EC6: 600C  extu.b r0,r0
+043EC8: 4008  shll2 r0
+043ECA: D129  mov.l @(0x043F70),r1          ; = 0x00063E78 ROM
+043ECC: 061E  mov.l @(r0,r1),r6
+043ECE: 2640  mov.b r4,@r6
+043ED0: 60D3  mov r13,r0
+043ED2: C0DD  mov.b r0,@(221,gbr)           ; gbr+221 = 0xFFFF81D9
+043ED4: 7F10  add #16,r15
+043ED6: 4F17  ldc.l @r15+,gbr
+043ED8: FFF9  fmov.s @r15+,fr15
+043EDA: FEF9  fmov.s @r15+,fr14
+043EDC: FDF9  fmov.s @r15+,fr13
+043EDE: FCF9  fmov.s @r15+,fr12
+043EE0: 4F26  lds.l @r15+,pr
+043EE2: 6EF6  mov.l @r15+,r14
+043EE4: 6DF6  mov.l @r15+,r13
+043EE6: 6CF6  mov.l @r15+,r12
+043EE8: 000B  rts
+043EEA: 6BF6  mov.l @r15+,r11
+
+  Table 0x063E78, the same in stock, 20.19c and 20.19e: 0xFFFF81AD, 0xFFFF81AF, 0xFFFF81AE, 0xFFFF81B0 for firing slots 0, 1, 2, 3.
+
+  Whole program:
+
+    rom, rpm, load, knock pattern in half turns, times, start value | knocks put in, cylinder 1 2 3 4 | counters went up by | lowest FBKC + FLKC | counters 3 s later
+       20.19e 3200 1.5 (0, 4) 5 0 | [0, 5, 0, 0] | [0, 5, 0, 0] | -4.0 | [0, 5, 0, 0]
+       20.19e 3200 1.5 (0, 5) 8 0 | [2, 2, 2, 2] | [2, 2, 2, 2] | -4.0 | [2, 2, 2, 2]
+       20.19c 3200 1.5 (0, 7) 8 0 | [2, 2, 2, 2] | [2, 2, 2, 2] | -4.0 | [2, 2, 2, 2]
+       stock 3200 1.5 (0, 3) 8 0 | [2, 2, 2, 2] | [2, 2, 2, 2] | -11.2 | [2, 2, 2, 2]
+       20.19e 2000 0.6 (0, 9) 6 0 | [1, 2, 1, 2] | [1, 2, 1, 2] | 0.0 | [1, 2, 1, 2]
+       20.19e 5000 2.3 (0, 6) 7 0 | [3, 4, 0, 0] | [3, 4, 0, 0] | -4.0 | [3, 4, 0, 0]
+       20.19e 3200 1.5 (0, 1, 8) 4 0 | [0, 4, 0, 0] | [0, 4, 0, 0] | -4.0 | [0, 4, 0, 0]
+       20.19e 6400 2.3 (0, 5) 6 0 | [2, 1, 1, 2] | [2, 1, 1, 2] | 0.0 | [2, 1, 1, 2]
+       20.19e 3200 1.5 (0, 4) 3 253 | [0, 3, 0, 0] | [0, 4, 0, 0] | -3.0 | [0, 1, 0, 0]
+    N0 PASS every function ran
+    N1 PASS slots 0 1 2 3 count in [81AD] [81AF] [81AE] [81B0] in stock, 20.19c and 20.19e: with slots = cylinder 1 3 2 4 (item 441) the bytes are cylinder 1 2 3 4 in order
+    N2 PASS every knock is counted for its cylinder; two in neighbouring half turns count once, for the first
+    N3 PASS also where FBKC and FLKC no longer answer (6400 rpm): [2, 1, 1, 2], correction 0.0
+    N4 PASS the count runs to 254 and starts again at 0: start 253, three knocks, then [0, 1, 0, 0]
+    ALL PASS 5
+
+  The engine-stop routine 0x043FE0 leaves the counts alone (5 6 7 8 before and after). A restart of the ECU clears this RAM (item 117).
+
+  The list:
+
+    L1 PASS 83 cells; width seen directly for 59; reached only through pointers or record helpers: {'81AD': [], '81AE': [], '81AF': [], '81B0': [], '320C': [], '3214': [], '321C': [], '3224': [], '31BC': [], '31C4': [], '31CC': [], '31D4': [], '81D0': [], '81D1': [], '81D2': [], '81D3': [], '81B6': [], '81B7': [], '81B8': [], '81B9': [], '7D8C': [], '2060': [], '5BAE': [], 'B740': []}
+    L2 PASS bytes per group {'A': 32, 'B': 27, 'C': 15, 'D': 23, 'E': 34, 'F': 14, 'G': 22, 'H': 26, 'I': 12}, room for 38
+    L3 PASS files match the script: True; cells not named in their item: []
+    L4 PASS 82 channels, names unique and not used in logcfg.txt
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE ORDER OF THE TABLE, 1 3 2 4, is the firing order. With item 441 (slot 0 1 2 3 = cylinder 1 3 2 4) the four bytes are cylinder 1 to 4 in a row.
+   Two findings that do not use each other fit.
+2. WHY IT MATTERS: of 54 events in the logs 44 are one single knock (item 522). One number per cylinder after an hour of driving says if one cylinder
+   stands out. The list asks for it in groups A and G.
+3. ITEM 522 NAMED THE WRONG BYTES for this. 81B6..B9 and 81D0..D3 are range and gain of the knock sensor for each slot (item 156). Corrected there.
+   They stay in group G, because a knock right after a gain step would be false.
+4. OUT OF THE LIST: TransFuel (item 495), ClutPull (462), PostCut, PostFuel, RearO2 (489). All were answered from logs.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- No channel of the list has been tried on the car.
+- The count follows the detector. It cannot tell a real knock from a noise over the threshold; only the pattern can.
+- No reader of the four bytes was found other than the counter itself.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Named: 0xFFFF81AD..81B0 knock_count_cyl1..4, 0x063E78 knock_count_pointers.

@@ -94,3 +94,5 @@ Full wastegate duty is allowed from 68 F coolant. From 140 F the program treats 
 Hot coolant: 1.3 degrees less timing at 207 F is normal. From 214 F the ECU adds 10 to 20 % fuel, at cruise too, but it never lowers boost and sets no code (487). Watch the gauge: the program does not back off for you.
 
 Low boost: a "Target Boost" of 12.5 psi or less on its own gives MORE boost, 18 to 22 psi, because the correction switches off (530). Down to 13.5 psi is fine. Lower needs the 4 / 5 psi threshold and a lower start duty too, or both duty tables at 0.
+
+Knock: log bytes `0xFFFF81AD` to `0xFFFF81B0`. They count the knocks of cylinder 1, 2, 3, 4 since the ECU started, also above 6100 rpm where FBKC stays 0 (532).

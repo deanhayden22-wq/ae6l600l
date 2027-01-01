@@ -50,6 +50,7 @@ def main():
     print('ALL PASS 4' if not bad else 'FAIL')
 
 
-INDIRECT = {'320C', '3214', '321C', '3224', '31BC', '31C4', '31CC', '31D4', '2060', '5BAE'}    # items 225, 372, 398 give their types
+INDIRECT = {'320C', '3214', '321C', '3224', '31BC', '31C4', '31CC', '31D4', '2060', '5BAE',
+            '81AD', '81AE', '81AF', '81B0', '81B6', '81B7', '81B8', '81B9', '81D0', '81D1', '81D2', '81D3', '7D8C', 'B740'}    # items 225, 372, 398, 532, 156, 514, 472 give their types
 if __name__ == '__main__':
     main()

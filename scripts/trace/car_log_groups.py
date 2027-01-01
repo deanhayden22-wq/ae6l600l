@@ -12,7 +12,10 @@ G = [
   (0x5D07, 'u1', 'BoostOff', 'Did low IAM and learned knock switch the boost off?', '1 = yes', 126),
   (0x8138, 'f4', 'KnkSig', 'How close does the knock signal run to its threshold?', 'gap to KnkThr large: real quiet; near 0 all the time: noise can trigger it', 411),
   (0x8154, 'f4', 'KnkThr', 'same', 'same', 411),
-  (0x81AC, 'u1', 'KnkSlot', 'Which cylinder?', '0, 1, 2, 3 = cylinder 1, 3, 2, 4', 441),
+  (0x81AD, 'u1', 'KnkA1', 'Which cylinder knocks, also above 6100 rpm where FBKC stays 0?', 'knocks of cylinder 1 since the ECU started', 532),
+  (0x81AE, 'u1', 'KnkA2', 'same', 'cylinder 2', 532),
+  (0x81AF, 'u1', 'KnkA3', 'same', 'cylinder 3', 532),
+  (0x81B0, 'u1', 'KnkA4', 'same', 'cylinder 4', 532),
   (0x7E9C, 'f4', 'TimCyl4', 'How much more timing has cylinder 4?', 'expect up to 1.05 above logged timing', 441),
   (0x3244, 'u1', 'KnkMode', 'Was the learned knock table wiped in the pull?', 'low four bits go to 10 (0x0A) and FLKC to 0: wiped, knock was real', 243),
   (0x323C, 'f4', 'IamStep', 'same', 'back to 0.25 = wiped', 243),
@@ -20,20 +23,17 @@ G = [
   (0x8360, 'f4', 'PumpFlow', 'How far off is the ECU flow estimate?', 'compare with injector duty after a swap', 324)]),
  ('B', 'Normal mixed drive with lifts and shifts', 'Twenty minutes, warm engine.', [
   (0x63F8, 'f4', 'ECU_load', 'Which load do the tables really use?', 'expect up to 7 % above logged load', 114),
-  (0x73B4, 'f4', 'TransFuel', 'Is the extra fuel on a pedal press this term?', 'FFB minus map follows it: yes', 111),
   (0x77C8, 'f4', 'CL_tgt', 'What does closed loop aim at?', 'about 1.0 warm', 408),
   (0x805C, 'f4', 'TipPull', 'Is the short timing drop after a pedal press the stock pull?', 'equals the drop: yes', 224),
-  (0x7EC8, 'f4', 'ClutPull', 'Is the timing drop in a quick shift the stock clutch pull?', '7 to 20 while it lasts: yes', 226),
   (0x6254, 'u1', 'TipGate', 'Is tip-in fuel free to act?', '0 with the throttle open: yes', 226),
+  (0x7C5C, 'u1', 'TipCount', 'How many tip-in pulses come on a stab, and while the car rocks in 2nd gear?', 'goes up by one per pulse; expect about 5 on a stab', 495),
+  (0x7C3C, 'f4', 'TipAmt', 'same', 'microseconds added per pulse', 495),
   (0x6790, 'u1', 'RpmMode', 'Do the maps read a smoothed engine speed on roll-ons?', '1 at part load: yes, compare MapRPM', 133),
   (0x679C, 'f4', 'MapRPM', 'same', 'same', 133),
   (0x8558, 'f4', 'TqDown', 'Does the slow torque run-down cause a hang after a lift?', 'falls over about 1 s at 1500 rpm', 385)]),
  ('C', 'Overrun: coast in gear from 4000 rpm to idle, five times', 'Warm engine.', [
   (0x7C9A, 'u1', 'CutTier', 'When does the cut start and end?', '0 none, 1 or 2 part, 4 all injectors', 113),
   (0x5FB7, 'u1', 'CutEnd', 'Does a request from another unit end the cut?', '1 at the end of a cut: yes', 392),
-  (0x7464, 'u1', 'PostCut', 'How long is closed loop held off after a cut?', '144 counts down one per firing', 220),
-  (0x7BCC, 'f4', 'PostFuel', 'Is the extra fuel after a cut applied?', '0.15 = about 2 AFR richer', 220),
-  (0x43FC, 'f4', 'RearO2', 'Does the rear sensor end it?', 'it ends when this goes rich', 220),
   (0x7912, 'u1', 'RearTrim', 'Is the lean-step fuel correction ever armed?', '0 always: it never acts', 152),
   (0x77D8, 'f4', 'LeanStep', 'same', '-0.06 for a moment: it acts', 152),
   (0x89C8, 'f4', 'IdlePcor', 'Is the pressure correction behind a dip when coasting to a stop?', 'moves together with the dip: yes', 309),
@@ -59,10 +59,45 @@ G = [
   (0x89ED, 'u1', 'IdlLimB', 'same', 'same', 326)]),
  ('F', 'Cold start, first 60 seconds', 'Overnight cold engine; start the logger at key-on.', [
   (0x8E7E, 'u1', 'AirValve', 'When do the cold-start air valves close?', '0 = shut; expect 20 s after the start, or when the car moves', 415),
-  (0x7FBC, 'f4', 'ColdTim', 'Is the slow cold timing term ever used?', '0 the whole time: never', 111),
+  (0x7FBC, 'f4', 'ColdTim', 'Direct proof of the cold-start retard (already seen in the timing)', 'expect about 20 within 12 s, then 0', 464),
   (0x6458, 'f4', 'Tumble1', 'Do both tumble valves move?', '0 shut, 100 open', 222),
   (0x645C, 'f4', 'Tumble2', 'same', 'one stuck: that valve', 222),
   (0x90BE, 'u1', 'CruiseReq2', 'same', '1 = asked to open or shut', 222)]),
+ ('G', 'Knock: half pedal in top gear from 2600 to 3400 rpm, then a third-gear pull', 'Roll into it several times. Settles if a single logged knock is real or noise.', [
+  (0x81AD, 'u1', 'KnkCnt1', 'Which cylinder knocks? The ECU keeps a count for each one; a knock between two log rows is not lost', 'cylinder 1, knocks since the ECU started, 254 then 0. Always the same one goes up: real, look at it. All alike: noise', 532),
+  (0x81AE, 'u1', 'KnkCnt2', 'same', 'cylinder 2', 532),
+  (0x81AF, 'u1', 'KnkCnt3', 'same', 'cylinder 3', 532),
+  (0x81B0, 'u1', 'KnkCnt4', 'same', 'cylinder 4', 532),
+  (0x7BE2, 'u1', 'KnkTrans', 'Is knock in a pull kept out of learning?', '1 while the engine gains speed: FBKC only', 473),
+  (0x8234, 'u1', 'KnkHold', 'same', '1 = learning closed, FBKC answers; 0 = FLKC answers', 473),
+  (0x8138, 'f4', 'KnkSig2', 'How close does the knock signal run to its threshold?', 'as in A', 411),
+  (0x8154, 'f4', 'KnkThr2', 'same', 'as in A', 411),
+  (0x81D0, 'u1', 'KnkG0', 'Is a single knock only the sensor gain stepping?', 'gain step of firing slot 0 (cylinder 1); a knock right after it changes: the step, not the engine', 532),
+  (0x81D1, 'u1', 'KnkG1', 'same', 'gain step of firing slot 1 (cylinder 3); a knock right after it changes: the step, not the engine', 532),
+  (0x81D2, 'u1', 'KnkG2', 'same', 'gain step of firing slot 2 (cylinder 2); a knock right after it changes: the step, not the engine', 532),
+  (0x81D3, 'u1', 'KnkG3', 'same', 'gain step of firing slot 3 (cylinder 4); a knock right after it changes: the step, not the engine', 532),
+  (0x81B6, 'u1', 'KnkR0', 'same', 'range offset of slot 0, 0 or 55', 532),
+  (0x81B7, 'u1', 'KnkR1', 'same', 'range offset of slot 1, 0 or 55', 532),
+  (0x81B8, 'u1', 'KnkR2', 'same', 'range offset of slot 2, 0 or 55', 532),
+  (0x81B9, 'u1', 'KnkR3', 'same', 'range offset of slot 3, 0 or 55', 532)]),
+ ('H', 'Boost and duty: full-throttle pulls in 20.19e', 'For the 80 against 90 % duty test, 6 or more pulls a side. Also a pull in air under 45 F (item 511).', [
+  (0x620C, 'f4', 'MAPabs', 'Is there more boost at 90 % duty than at 80 %?', 'mmHg absolute; the standard channel stops at 18.4 psi', 516),
+  (0x5C98, 'f4', 'DutyOut', 'same', 'final duty', 516),
+  (0x5CC4, 'f4', 'DutyMax', 'same', 'limit in force; duty equal to it: the limit decides', 516),
+  (0x5CAC, 'f4', 'DutyP', 'Does the correction act?', '0 all the time: it is off (target under 12 psi, item 530)', 516),
+  (0x5CB0, 'f4', 'DutyI', 'same', 'same', 516),
+  (0x5CA4, 'f4', 'BoostTgt', 'same', 'mmHg over the outside pressure', 516),
+  (0x9718, 'u1', 'FlapOff', 'Does a tumble valve read as shut switch the boost off?', '1 = boost off by this', 468),
+  (0x647C, 'u1', 'FlapShut', 'same', '1 = read as shut', 468)]),
+ ('I', 'First drives with the new injectors', 'Half an hour, warm, with idle and steady 30 to 60 mph. Then run `scripts/trace/injector_errors_from_logs.py` (item 529).', [
+  (0x4130, 'f4', 'BattV', 'Is dead time right at other battery voltages?', 'trims that move with voltage: that dead time column is off', 529),
+  (0x7D8C, 'f4', 'PulseC3', 'How much wider does cylinder 3 run than the logged cylinder 1?', 'microseconds with dead time; 3 to 4 % wider from 5600 rpm is normal', 514),
+  (0x8360, 'f4', 'PumpFlow2', 'Is the fuel pump estimate right after the swap?', 'far from injector duty: 0x0C14D0 was not scaled (item 518)', 324)]),
+]
+PLAIN = [
+ ('One full-pedal pull with both wastegate duty tables at 0', 'What pressure does the wastegate spring hold? No map goes below it', 530),
+ ('A full pull in air under 45 F', 'Does the smaller duty limit cost spool?', 511),
+ ('A normal summer drive with the car as it is', 'Is the light load tilt the season or a change to the car?', 528),
 ]
 PARKED = [
  ('Engine off, key on', 0x2060, 'u1', 'Has the ECU ever had an internal fault?', '0 = none since the battery was connected; else read 12 bytes per entry from `0xFFFF2064`', 372),
@@ -72,6 +107,7 @@ PARKED = [
  ('With a misfire code, before clearing', 0x259C, 'f4', 'Where did it misfire?', 'rpm; load % at `0xFFFF25A4`, coolant at `0xFFFF25AC`', 342),
  ('When logged speed stands at 6.2 mph', 0x5E40, 'u1', 'Is it the network fault?', '1 = yes; needs a restart', 388),
  ('When the CRUISE lamp blinks', 0x20DA, 'u1', 'Why is cruise refused?', 'reason number, see item 287', 333),
+ ('Once, before the first RAM patch', 0xB740, 'f4', 'Is the free RAM really unused?', '0, and `0xFFFFB900`, `0xFFFFBC00`, `0xFFFFBEF0` too', 472),
  ('Warm, engine off', 0x2150, 'f4', 'Does the throttle rest position move?', 'compare on two days with `0xFFFF2158`, `0xFFFF625C`', 338),
 ]
 
@@ -82,13 +118,14 @@ def size(g):
 
 def doc():
     o = ['# What only the car can tell', '',
-         'One list of every open question that needs a log or a parked read (items 106 to 442). Made by `scripts/trace/car_log_groups.py`; edit the list there.', '',
+         'One list of every open question that needs a log or a parked read (items 106 to 532). Made by `scripts/trace/car_log_groups.py`; edit the list there.', '',
          '**How to use it.** One group per drive. Each group fits in one log request beside today\'s `logs/logcfg.txt` '
          f'({BUDGET} bytes are left of 84, item 386). Ready-to-paste channels: `logs/logcfg_car_groups.txt`. None of these channels has been tried on the car.', '',
          '**Start with A.** It checks whether code P0108 cuts the boost in a pull (items 358 and 418), the one finding that can cost power.', '']
     for k, name, how, rows in G:
         o += [f'## {k}. {name}', '', f'{how} {size((k, name, how, rows))} bytes.', '', '| Address | Type | Channel | Question | What the answer means | Item |', '|---|---|---|---|---|---|']
         o += [f'| `0xFFFF{a:04X}` | {({"f4": "float", "u2": "16 bit", "u1": "byte"})[t]} | {c} | {q} | {m} | {i} |' for a, t, c, q, m, i in rows] + ['']
+    o += ['## Drives that need no extra channel', '', '| Drive | Question | Item |', '|---|---|---|'] + [f'| {a} | {q} | {i} |' for a, q, i in PLAIN] + ['']
     o += ['## Parked reads', '', '| When | Address | Type | Question | What the answer means | Item |', '|---|---|---|---|---|---|']
     o += [f'| {w} | `0xFFFF{a:04X}` | {({"f4": "float", "u1": "byte"})[t]} | {q} | {m} | {i} |' for w, a, t, q, m, i in PARKED]
     o += ['', '## Not on this list', '', 'How it feels, sensor and wiring faults, and anything a dyno or a wideband decides. Those are in `open-issues.md`.', '']

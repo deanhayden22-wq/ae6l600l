@@ -14847,6 +14847,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00063818L, "window_to_slot_list",
             "[TRACED] u8[4] = 0, 2, 1, 3: misfire window index to firing slot (item 441) Trace: "
             + "fourth_firing_slot_trace.txt (corrections item 441).");
+        count += labelComment(0x00063E78L, "knock_count_pointers",
+            "[TRACED] 4 pointers, firing slot 0 1 2 3 -> [81AD] [81AF] [81AE] [81B0]. (item 532) Trace: "
+            + "knock_counters_trace.txt (corrections item 532).");
         count += labelComment(0x000640D4L, "table_tail_0640D4",
             "[TRACED] Tail of the data before 0x0640F8, not a table header. (item 431) Trace: "
             + "code_names_trace.txt (corrections item 431).");
@@ -34788,6 +34791,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF81ACL, "knock_slot",
             "[TRACED] u8 slot of the knock sample in firing order: 0, 1, 2, 3 = cylinder 1, 3, 2, 4 (item "
             + "441) Trace: fourth_firing_slot_trace.txt (corrections item 441).");
+        count += labelComment(0xFFFF81ADL, "knock_count_cyl1",
+            "[TRACED] u8: knocks of cylinder 1 since the ECU started, 254 then 0 (0x043E88 via table "
+            + "0x063E78). (item 532) Trace: knock_counters_trace.txt (corrections item 532).");
+        count += labelComment(0xFFFF81AEL, "knock_count_cyl2",
+            "[TRACED] u8: knocks of cylinder 2 since the ECU started, 254 then 0 (0x043E88 via table "
+            + "0x063E78). (item 532) Trace: knock_counters_trace.txt (corrections item 532).");
+        count += labelComment(0xFFFF81AFL, "knock_count_cyl3",
+            "[TRACED] u8: knocks of cylinder 3 since the ECU started, 254 then 0 (0x043E88 via table "
+            + "0x063E78). (item 532) Trace: knock_counters_trace.txt (corrections item 532).");
+        count += labelComment(0xFFFF81B0L, "knock_count_cyl4",
+            "[TRACED] u8: knocks of cylinder 4 since the ECU started, 254 then 0 (0x043E88 via table "
+            + "0x063E78). (item 532) Trace: knock_counters_trace.txt (corrections item 532).");
         count += labelComment(0xFFFF81B1L, "knock_step_by_crank_work_81B1",
             "[TRACED] u8: worked out in the writer. Written by 0x043750, 0x043B7C, 0x043FE0; used by "
             + "0x043750, 0x043B7C. (item 448) Trace: cells_without_store_trace.txt (corrections item 448).");
