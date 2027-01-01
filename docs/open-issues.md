@@ -809,7 +809,7 @@ KCA separately.
 
 | This page says | What the ROM does | Item |
 |---|---|---|
-| 20.17: "per-gear 5th timing comp populated", "verify that it arms" | It cannot act: the result is multiplied by 0 (`0x0D2D48`). No 5th gear timing was ever taken out in 20.17 to 20.19e. | 417 |
+| 20.17: "per-gear 5th timing comp populated", "verify that it arms" | It cannot act: the result is multiplied by 0 (`0x0D2D48`). It would need -0.12 there; 1.0 would ADD 9 to 13 degrees (item 524). No 5th gear timing was ever taken out in 20.17 to 20.19e. | 417 |
 | 20.15: Applied Counter A and tip-in table A as levers | Only the B tables and Compensation C are read. The other 20.15 edits work. | 121, 417 |
 | "No calibration lever gates AVCS by coolant" | There is one: the cams stay parked under 60 C (record `0x0AF6D8`; no definition). | 127 |
 | "Extending AFC decay keeps fuel cooling active" | AFC is the oxygen sensor correction, not acceleration fuel. | 111 |

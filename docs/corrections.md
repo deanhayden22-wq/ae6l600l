@@ -13403,3 +13403,21 @@ Trace: `disassembly/analysis/false_knock_return_trace.txt`. Check: `scripts/trac
 * **With real knock** a shorter count gives no timing back, only more knocks. Real knock is a simple model here: a fixed limit.
 * **Logs, 17.5 hours of 20.19c/e:** 15 cases within 2.5 s after a fuel cut, the deepest −2.8. The chains of −8 and more from June are gone.
 * **So:** nothing to win by changing it.
+
+---
+
+## 524. The 5th gear timing table would work with `0x0D2D48` at −0.12; at 1.0 it would ADD 9 to 13° at full boost — **ANSWERS plan row 337; ADDS to items 128 and 417; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/fifth_gear_timing_trace.txt`. Check: `scripts/trace/emu_fifth_gear_timing.py` (5 checks, all PASS).
+
+| `0x0D2D48` in a copy of 20.19e | 5th, 3000 rpm, load 2.5 | 5th, 4500 rpm, load 3.0 | 4th |
+|---|---|---|---|
+| 0.0 (as in every ROM) | 12.1° | 12.1° | no change |
+| **−0.12** | 11.0° | 10.5° | no change |
+| **1.0** | **21.1°** | **25.1°** | no change |
+
+* **Why:** the program uses the raw cells (0, 0, 0, 9, 13). The editor's −1.08 and −1.56 come from the definition's factor −0.12, which the program does not have while this number is 0. **Never make it positive.**
+* **It starts** half a second after the shift. With a speed sensor or network code the 3rd gear table (all 0) is used instead.
+* **The activation pairs** in the tune are the wrong way round and do no harm: on from 1000 rpm and load 0.95.
+* **It would not have touched** the two −4.2 events of item 522: they were at load 1.49 and 0.96, the table acts above 2.0.
+* **Not a proposal.**
