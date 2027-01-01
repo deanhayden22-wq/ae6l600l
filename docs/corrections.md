@@ -14552,3 +14552,13 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_with_othe
 * **The cam edit of 568** holds the cam part of 20.19f: 44 bytes are the same cells with the same numbers.
 * **Keep out while scoring:** the open loop edge makes 3300 rpm x load 0.95 up to 1.3 AFR leaner, the airflow curve moves load there by up to 0.07, the hot edit gives 0.4° back at 68 °F.
 * **Free to add now:** tip-in and pedal line, boost cut, boost target, less timing in boost, gear thresholds.
+
+---
+
+## 587. 20.19f leaves the full pedal pull as it is, so the pull 20.19e still owes can be driven with it — **ANSWERS plan row 401; FOLLOWS items 545, 553 and 580; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_full_pedal_trace.txt`. Check: `scripts/trace/emu_staged_19f_full_pedal.py` (3 checks, all PASS).
+
+* **3rd and 4th gear from 2000 rpm, 5th with part pedal, 40 and 80 °F:** boost, duty, timing, load, mixture and torque request differ by 0.00. Cam up to 3.9° lower below 2500 rpm.
+* **Why:** with the pedal down load is over 1.44 by 2300 rpm, and the changed timing cells lie at load 0.94 to 1.44 from 2600 rpm up.
+* **The model's boost does not react to the cam.** On the car less cam at 2000 to 2300 rpm can change how fast boost comes; the log will show it.

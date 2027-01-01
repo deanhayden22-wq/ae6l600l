@@ -70,3 +70,8 @@ for the time that fits the gain you want to see:**
 | Smoother airflow curve (527) | none | works, but moves load by up to 0.07 there: later |
 | Hot pull backs off (559) | none | gives the zone 0.4° back at 68 °F: later, or not at all |
 | The whole cam step of 20.19e put back (568) | 44 | contains the cam edit of 20.19f; one or the other |
+
+## Full pedal (item 587)
+
+**20.19f does not change a full pedal pull.** 3rd and 4th gear from 2000 rpm and a part pedal roll-on in 5th, at 40 and 80 °F: boost, duty, mixture, torque request and timing are the same to the last digit
+shown; only the cam is up to 3.9° lower below 2500 rpm. The load is past the changed timing cells before 2600 rpm. So the boost pull that 20.19e still owes (item 545) can be driven with 20.19f and counts for both.
