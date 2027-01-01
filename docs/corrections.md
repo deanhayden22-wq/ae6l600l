@@ -15506,3 +15506,17 @@ Trace: `disassembly/analysis/undefined_numbers_start_trace.txt`. Script: `script
 * **Fuel:** `0x0CBC2A` = 25 passes before transient fuel begins; `0x0CBE20` as in items 637 and 644.
 * **Leave alone:** `0x0C333C` and `0x0C340C`, the zero points of throttle and pedal until they are learned. A tenth off and the pedal looks pressed.
 * **Left at 0 by the factory:** `0x0D6181`, `0x0D6182`, `0x0D668C`, `0x0D67C4`, `0x0D2AD8`, `0x0D2D10`, `0x0D2D30`.
+
+---
+
+## 653. No pair of numbers makes the load formula for a dead airflow sensor right everywhere on this car; leave it and stay out of boost — **ANSWERS plan row 459; COMPLETES item 646; 2027-01-01; SINGLE READER; 67 LOGS**
+
+Trace: `disassembly/analysis/fit_load_from_pressure_trace.txt`. Script: `scripts/trace/fit_load_from_pressure.py` (half of the logs fit, half test).
+
+| Load worked out against logged load | stock 0.001751 / 0.0834 | best line 0.002007 / 0.206 |
+|---|---|---|
+| 1.5 to 2.0, from 4000 rpm | −18 % | −12 % |
+| 2.0 and up, under / from 4000 rpm | −11 / −12 % | −2 / −3 % |
+| 0.5 to 1.0, under 4000 rpm | +4 % | +4 % |
+
+* **Not worth an edit:** it only counts with a broken sensor, and 12 % lean in boost is still too much.
