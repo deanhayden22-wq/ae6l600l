@@ -15581,3 +15581,15 @@ Trace: `disassembly/analysis/front_pages_trace.txt`.
 * **Updated:** `docs/findings-for-the-tune.md`, `docs/next-steps-with-the-car.md`, `docs/open-holes.md` (item 7), `docs/channel-index.md`.
 * **Hole 7, the 947 undefined tables:** no lever for power is left in it; what is missing is names.
 * **Left to Dean:** one line for `CLAUDE.md` about the 18 self-test tables (item 644).
+
+---
+
+## 900. The boost-limit fuel cut near sea level, read a second time: items 358 and 418 hold; P0108 lets go as soon as pressure is normal, so wastegate duty comes back — **ANSWERS plan row 700; CONFIRMS items 358, 418 and 459; ADDS to item 478; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_boost_cut_trace.txt`. Checks: `scripts/trace/second_read_boost_cut.py` (18, all PASS).
+
+* **Confirmed:** P0108 from 1887 mmHg (36.48 psi absolute) after 9 checks; the cut after 63 counts of 32 ms; the cut limit is above P0108 from 2300 rpm up and from 699 mmHg (13.5 psi) outside.
+* **P0108 is not held.** Under the limit again, the fault goes inactive and duty returns within about 0.1 s (12 ms in the run). With a good wastegate boost is clipped again and again at about 22 psi; it is not shut down for the drive. Look for wgdc dropping to 0 in short pieces.
+* **No stored code can switch the P0108 test off:** its inhibit list is empty in all 22 bins. So nothing hands the job back to the fuel cut.
+* **With a wastegate stuck shut** neither helps: duty 0 does nothing and the cut stays at count 0.
+* Same in 20.19c, e, f and g. Not seen on the car.

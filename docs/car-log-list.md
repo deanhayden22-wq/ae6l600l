@@ -6,7 +6,7 @@ One list of every open question that needs a log or a parked read (items 106 to 
 
 **For a special test:** take the SWAP block (18 bytes, marked) out of `logcfg.txt` and paste one group of `logs/logcfg_car_groups.txt` in its place. Every group is 18 bytes or less, so the log stays as fast. Put the block back afterwards. None of these channels has been tried on the car.
 
-**Code P0108 in a pull** (items 358 and 418), the one finding that can cost power, shows in every log: wgdc at 0 while MAP stays high.
+**Code P0108 in a pull** (items 358 and 418), the one finding that can cost power, shows in every log: wgdc at 0 while MAP stays high. It comes back as soon as pressure is under the limit (item 900), so look for short pieces.
 
 ## A. Full-throttle pull, 3rd and 4th gear
 

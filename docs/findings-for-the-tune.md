@@ -9,7 +9,7 @@ byte-identical in 20.19e and 20.19f.
 ## Look at these first
 
 1. **The boost-limit fuel cut cannot act in the tune near sea level above about 2300 rpm.** Its limit (`0x0D2560`) is 25.6 psi of boost for 2.02 s. The code for a high
-   pressure sensor, P0108, comes at 22.1 psi for 0.58 s and then blocks the cut. What is left is wastegate duty 0. In stock the cut
+   pressure sensor, P0108, comes at 22.1 psi for 0.58 s and then blocks the cut. What is left is wastegate duty 0, and only until pressure is under the limit again (900). In stock the cut
    comes first below 22.1 psi. It can act again only with a limit under 36.48 psi absolute (358, 418; whole program run: 459)
    and a shorter wait: 21 psi and byte `0x0CBC0D` at 5 worked in a copy of 20.19e (517). On high ground (13.3 psi outside or less)
    it does work as it is, from about 19 psi of boost, and 20.19e/f can ask for more than that up to 4000 rpm (418).
