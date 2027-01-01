@@ -14795,3 +14795,24 @@ Warm, steady, true airflow 8.3 to 10 g/s, 1500 to 2500 rpm:
 * **Full pedal is not touched:** it uses another cell.
 * **Nothing to edit.** Cleaning or changing the sensor is the thing to try; a curve edit would be wrong again in summer.
 * **Not explained:** why injector time goes up by more than 6 %.
+
+---
+
+## 603. Roll-on knock in 4th and 5th: 20.19e is clearly better than the cam-21 revs, also in the same kind of driving; but 3.3 minutes in cold air do not show that it is as good as cam 10 — **ANSWERS plan row 417; ADDS to item 589; 2026-12-31; SINGLE READER; LOGS**
+
+Trace: `disassembly/analysis/roll_on_knock_by_load_rise_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/roll_on_knock_by_load_rise.py`.
+
+1600 to 2400 rpm, log load 1.0 to 1.3, incidents in minutes:
+
+| Load | Cam 21 (20.15 to 20.18) | 20.19e (14) | Cam 10 (20.18a to 20.19c) |
+|---|---|---|---|
+| steady | 9 in 5.2 | 0 in 2.5 | 0 in 8.2 |
+| rising | 4 in 1.6 | 0 in 0.6 | 1 in 1.8 |
+| rising fast | 3 in 0.5 | 0 in 0.2 | 1 in 0.8 |
+
+* **Against cam 21:** in the same kind of driving it would have given 7.0 incidents; none came (0.1 % by chance).
+* **Against cam 10:** 0.6 would have come. None says nothing. Up to 0.9 a minute is still possible with 20.19e; 10 minutes without an incident would bring that under 0.3.
+* **Air:** 20.19e was driven at 49 to 59 °F, the others at 83 to 91. Part of its good result can be the cold.
+* **With cam 21 it also knocked at steady load,** so a fast load rise is not needed for it.
+* **20.19f makes the question smaller:** up to 2300 rpm it goes back to 10 to 13°.
+* **Counts are a little higher than in item 589** (16 and 2 against 14 and 1): the revs are grouped by hand here, and some whose cam map that item lists apart are in.

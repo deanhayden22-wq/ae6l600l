@@ -1,0 +1,54 @@
+====================================================================================================================
+ROLL-ON KNOCK IN 4TH AND 5TH GEAR
+====================================================================================================================
+Date           : 2026-12-31 (Batch 58 row 417, corrections item 603)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the raw logs, scripts/trace/roll_on_knock_by_load_rise.py (statistics, no checks).
+Builds on      : items 589, 594
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 417): is 20.19e with a cam of 14 safe there, or only not driven enough?
+
+SHORT ANSWER: clearly better than with cam 21; not driven enough, and only in cold air, to say it is as good as cam 10.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+All raw logs, each file once, same zone and incident rule as item 589, split by how fast the load rose over the last half second.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    load rise per second: steady under 0.1, rising 0.1 to 0.5, fast over 0.5 | minutes, incidents, a minute (95 %), intake F
+       cam 21  steady |  5.22   9 | 1.72 (0.79 to 3.27) | 90
+       cam 21  rising |  1.56   4 | 2.57 (0.70 to 6.57) | 91
+       cam 21  fast   |  0.49   3 | 6.09 (1.26 to 17.80) | 89
+       20.19e  steady |  2.47   0 | 0.00 (0.00 to 1.49) | 49
+       20.19e  rising |  0.63   0 | 0.00 (0.00 to 5.89) | 50
+       20.19e  fast   |  0.19   0 | 0.00 (0.00 to 19.62) | 59
+       cam 10  steady |  8.23   0 | 0.00 (0.00 to 0.45) | 83
+       cam 10  rising |  1.84   1 | 0.54 (0.01 to 3.02) | 84
+       cam 10  fast   |  0.77   1 | 1.30 (0.03 to 7.22) | 89
+    20.19e: 0 in 3.28 min; cam 21 in the same kind of driving would have given 7.0; chance of 0 or fewer then: 0.1 %
+    20.19e: 0 in 3.28 min; cam 10 in the same kind of driving would have given 0.6; chance of 0 or fewer then: 55.8 %
+    20.19e, rate that 95 % allows at most: 0.91 a minute; minutes without an incident needed to get under 0.3: 10
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+"Would have given" = minutes of 20.19e in each class times the rate of the other group in that class.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 3.3 minutes of 20.19e, air 30 to 40 F colder than for the other groups. No correction for air was made.
+- The cam-21 revs were partly driven before the repairs of June (item 594 looked at that).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

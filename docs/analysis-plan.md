@@ -793,7 +793,7 @@ the journal on another model. About 3 hours.
 | 414 | ✓ **A longer hold for learned knock** — done 2026-12-31 (batch 58) | "Fine Correction Advance Delay" `0x0D29EE`, FLKC grid, boost switch-off (126, 141) | item 600: 6 s keeps a part, from 60 s up every fourth knock wipes the learned table and puts 3° back at once; not a proposal |
 | 415 | ✓ **20.19f on a warm day** — done 2026-12-31 (batch 58) | pull-away and cruise at 80 to 95 °F, intake air terms of items 481, 557 | item 601: the same in any air; but the cam edit ends at 2400 rpm, and at 2600 to 2900 rpm the cam stays 4° above 20.19c, inside the zone of the August knocks |
 | 416 | ✓ **The airflow signal 6 % high at 1.5 to 1.7 V** — done 2026-12-31 (batch 58) | `MAF Sensor Scaling`, AFL ranges, load, timing (items 528, 594) | item 602: timing within 0.2°, cam within 0.4°; learned fuel spreads it over 6 to 23 g/s; nothing to edit, look at the sensor |
-| 417 | **Roll-on knock in 4th and 5th under 2400 rpm** (batch 58) | logs by rev, load rise, cam, tip-in fuel | 14 incidents with cam 21 and 1 with 10: is 20.19e with 14 safe there, or only not driven enough? |
+| 417 | ✓ **Roll-on knock in 4th and 5th under 2400 rpm** — done 2026-12-31 (batch 58) | logs by rev, load rise, cam, tip-in fuel | item 603: clearly better than cam 21 (0 where 7 were due), but 3.3 minutes in cold air do not show it is as good as cam 10; 10 clean minutes would |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
