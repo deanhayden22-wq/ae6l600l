@@ -64,7 +64,7 @@ G = [
   (0x645C, 'f4', 'Tumble2', 'same', 'one stuck: that valve', 222),
   (0x90BE, 'u1', 'CruiseReq2', 'same', '1 = asked to open or shut', 222)]),
  ('G', 'Knock: half pedal in top gear from 2600 to 3400 rpm, then a third-gear pull', 'Roll into it several times. Settles if a single logged knock is real or noise.', [
-  (0x81AD, 'u1', 'KnkCnt1', 'Which cylinder knocks? The ECU keeps a count for each one; a knock between two log rows is not lost', 'cylinder 1, knocks since the ECU started, 254 then 0. Always the same one goes up: real, look at it. All alike: noise', 532),
+  (0x81AD, 'u1', 'KnkCnt1', 'Which cylinder knocks? The ECU keeps a count for each one; a knock between two log rows is not lost', 'cylinder 1, knocks since the ECU started, 254 then 0. Look at which one goes up when FBKC or FLKC steps down; the total says nothing, light load counts too (item 533)', 532),
   (0x81AE, 'u1', 'KnkCnt2', 'same', 'cylinder 2', 532),
   (0x81AF, 'u1', 'KnkCnt3', 'same', 'cylinder 3', 532),
   (0x81B0, 'u1', 'KnkCnt4', 'same', 'cylinder 4', 532),

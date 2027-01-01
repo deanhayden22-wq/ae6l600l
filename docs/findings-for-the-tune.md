@@ -95,4 +95,4 @@ Hot coolant: 1.3 degrees less timing at 207 F is normal. From 214 F the ECU adds
 
 Low boost: a "Target Boost" of 12.5 psi or less on its own gives MORE boost, 18 to 22 psi, because the correction switches off (530). Down to 13.5 psi is fine. Lower needs the 4 / 5 psi threshold and a lower start duty too, or both duty tables at 0.
 
-Knock: log bytes `0xFFFF81AD` to `0xFFFF81B0`. They count the knocks of cylinder 1, 2, 3, 4 since the ECU started, also above 6100 rpm where FBKC stays 0 (532).
+Knock: log bytes `0xFFFF81AD` to `0xFFFF81B0`. They count the knocks of cylinder 1, 2, 3, 4 since the ECU started, also above 6100 rpm where FBKC stays 0 (532). Look at which one goes up when FBKC steps down, not at the totals. In old logs count the steps of FBKC and FLKC, not KNOCK_FLAG: the flag shows one knock in four and is mostly noise at light load (533).

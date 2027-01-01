@@ -131,6 +131,15 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
 
 Bytes `0xFFFF81AD`, `81AE`, `81AF`, `81B0` count the knocks of cylinder 1, 2, 3, 4 since the ECU started. They miss nothing between two log rows and also count
 above 6100 rpm and at light load, where FBKC and FLKC stay 0. Ready to paste: group G in `logs/logcfg_car_groups.txt`.
+Read which byte goes up when FBKC or FLKC steps down. The totals say nothing: see below.
+
+## Knock in a log: count the steps, not the flag (item 533, 2026-12-31)
+
+* **Every knock that matters lowers FBKC or FLKC,** and that stays for half a second or more. Counting those steps misses nothing.
+* **KNOCK_FLAG shows one knock in four.** It is 1 for a single firing, about 10 ms at 3000 rpm; the log has a row every 40 ms.
+* **Most flagged rows mean nothing.** 1,188 rows in 17.5 hours have the flag, 1,169 of them without a step: at light load and idle the detector flags
+  about every 20 s. Nothing answers under load 0.95, rising 1.0 ("Feedback Correction Minimum Load").
+* A flag at a logged load over 1.0 without a step: the plate was just opening, and the load the ECU uses was still under 1.0.
 
 ## Where the 20.19c and 20.19e logs knock (item 526, 2026-12-31)
 

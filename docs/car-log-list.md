@@ -109,7 +109,7 @@ Roll into it several times. Settles if a single logged knock is real or noise. 2
 
 | Address | Type | Channel | Question | What the answer means | Item |
 |---|---|---|---|---|---|
-| `0xFFFF81AD` | byte | KnkCnt1 | Which cylinder knocks? The ECU keeps a count for each one; a knock between two log rows is not lost | cylinder 1, knocks since the ECU started, 254 then 0. Always the same one goes up: real, look at it. All alike: noise | 532 |
+| `0xFFFF81AD` | byte | KnkCnt1 | Which cylinder knocks? The ECU keeps a count for each one; a knock between two log rows is not lost | cylinder 1, knocks since the ECU started, 254 then 0. Look at which one goes up when FBKC or FLKC steps down; the total says nothing, light load counts too (item 533) | 532 |
 | `0xFFFF81AE` | byte | KnkCnt2 | same | cylinder 2 | 532 |
 | `0xFFFF81AF` | byte | KnkCnt3 | same | cylinder 3 | 532 |
 | `0xFFFF81B0` | byte | KnkCnt4 | same | cylinder 4 | 532 |

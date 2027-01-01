@@ -13565,9 +13565,27 @@ List: `docs/car-log-list.md`, channels to paste: `logs/logcfg_car_groups.txt`. T
 
 * **No knock is lost between two log rows.** The logged knock flag is 1 for one firing only and is mostly missed at 25 rows a second. The count stays until the next restart.
 * **It also counts where FBKC and FLKC stay 0:** at light load and above 6100 rpm.
-* **Reading it:** always the same cylinder goes up: real, look at that cylinder. All four alike: noise. It runs to 254 and starts again at 0. Knocks at two firings in a row count once.
+* **Reading it (corrected by item 533):** look at which byte goes up at the moment FBKC or FLKC steps down. Do not compare the totals: at light load the counters go up about every 20 s without any meaning for timing. It runs to 254 and starts again at 0. Knocks at two firings in a row count once.
 * **Worth adding to every log:** 4 bytes.
 * **Gain and range,** bytes `0xFFFF81D0` `81D1` `81D2` `81D3` and `0xFFFF81B6` `81B7` `81B8` `81B9`, show if a single knock came right after a gain step (item 156).
 * **New in the list:** G knock, H boost and duty, I first drives with the new injectors, and three drives that need no extra channel. **Taken out, answered since:** extra fuel on a pedal press (495), clutch pull (462), fuel after a cut (489).
 
 None of these channels has been tried on the car.
+
+---
+
+## 533. The steps of FBKC and FLKC show every knock that matters; the logged knock flag shows one in four of them, and 98 % of its rows are light load or idle, where nothing answers — **ANSWERS plan row 346; CORRECTS how to read the counters of item 532; 2026-12-31; SINGLE READER; 17.5 HOURS OF LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/knocks_missed_trace.txt`. Checks: `scripts/trace/emu_knocks_missed.py` (3 checks, all PASS; needs the raw logs), `scripts/trace/knock_flag_in_logs.py`. Page: `docs/knock.md`.
+
+| 57 logs of 20.19c and 20.19e | Rows |
+|---|---|
+| FBKC or FLKC steps down | 70 |
+| of these with KNOCK_FLAG at 1 | 19 (19.8 expected for a flag that lasts one firing) |
+| KNOCK_FLAG at 1 | 1,188 |
+| of these without a step | 1,169: 882 at load under 0.9, 237 under 1050 rpm, 51 others (one row with a step is among the 882) |
+
+* **Old knock counts can be compared** as long as they count steps of FBKC and FLKC. Counts of KNOCK_FLAG rows cannot.
+* **The 51 others:** the same knock put into the whole program at the same row gives no step either, 51 of 51; where the car did step, 17 of 18. The load the ECU uses lags the airflow while the plate opens and was still under 1.0 in 47 of them.
+* **The detector flags about once in 21 s over all driving,** up to 8 times a minute at load 0.3 and 2000 to 3000 rpm. Whether any of that is real knock cannot be told from the logs.
+* **For the counters of item 532:** look at which byte goes up when FBKC steps, not at the totals.
