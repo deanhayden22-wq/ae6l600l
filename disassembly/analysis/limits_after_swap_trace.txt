@@ -1,0 +1,77 @@
+====================================================================================================================
+THE NEXT LIMIT AFTER THE INJECTOR SWAP
+====================================================================================================================
+Date           : 2026-12-31 (Batch 50 row 348, corrections item 535)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_limits_after_swap.py (all PASS); fn_dump listings.
+Builds on      : items 418, 478, 493, 517, 518, 519
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 348): with 1000 cc injectors, which limit comes first when boost goes up?
+
+SHORT ANSWER: the pressure sensor code P0108. It comes after 0.58 s over 22.1 psi at any engine speed and sets wastegate duty to 0. The last column of the
+maps (load 4.0) is reached at 25 psi or more, the end of the airflow curve at 32 psi or more, and 1000 cc injectors are 61 % open at 21.5 psi.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+1. Load per psi of absolute pressure from all 20.19c / 20.19e log rows over 9 psi, put to 80 F air (load goes with 1 / absolute temperature, a rule
+   of thumb). From it the boost at which each airflow or load limit is reached.
+2. 20.19e and a copy with the whole 1000 cc worksheet (item 518), held for 2.5 s at six engine speeds and six boost pressures, full pedal, 4th gear.
+   Network and speed sensor codes are held at 0, because this car model has no network.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    boost (psi) at which each limit is reached: rpm, rows, load per psi | load 4.0 (last column) | 440.6 g/s (end of the airflow curve) | 475 g/s limit | P0108 | sensor at 5 V | boost cut
+       4000 290 0.1009 | 25.2 | 51.1 | 56.2 | 22.1 | 27.3 | 25.6
+       4800 270 0.0973 | 26.7 | 42.2 | 46.6 | 22.1 | 27.3 | 25.6
+       5200 147 0.0951 | 27.7 | 39.1 | 43.2 | 22.1 | 27.3 | 25.6
+       5600 40 0.0930 | 28.6 | 36.4 | 40.3 | 22.1 | 27.3 | 25.6
+       6000 13 0.0941 | 28.1 | 32.4 | 36.1 | 22.1 | 27.3 | 25.6
+       6400 10 0.0895 | 30.3 | 31.7 | 35.4 | 22.1 | 27.3 | 25.6
+    20.19e | rpm: per boost (16.0, 20.0, 21.5, 22.6, 24.0, 26.0): g/s, widest injector % open, AFR asked, timing, duty, MAP code, cut
+       4000 | 205 65% 10.9 11.3 69 | 231 74% 10.9 10.1 43 | 242 77% 10.9 9.4 23 | 249 80% 10.8 8.9 0 P | 258 83% 10.8 8.1 0 P | 272 87% 10.8 7.4 0 P
+       4800 | 237 74% 11.0 12.8 65 | 268 84% 11.0 11.0 38 | 279 88% 11.0 10.4 19 | 288 91% 10.9 10.1 0 P | 299 94% 10.9 9.9 0 P | 314 99% 10.9 9.3 0 P
+       5200 | 251 78% 11.0 14.5 65 | 284 89% 11.0 12.3 38 | 296 93% 11.0 11.8 19 | 305 96% 11.0 11.3 0 P | 317 99% 11.0 10.9 0 P | 333 105% 11.0 10.4 0 P
+       5600 | 264 86% 11.1 16.3 65 | 298 97% 11.0 13.7 38 | 311 101% 11.0 13.3 19 | 321 105% 11.0 12.7 0 P | 333 109% 11.0 12.1 0 P | 351 114% 11.0 11.5 0 P
+       6000 | 286 92% 11.0 17.0 64 | 324 105% 11.0 14.9 25 | 338 109% 11.0 14.5 8 | 348 113% 11.0 14.1 0 P | 361 117% 11.0 13.7 0 P | 380 123% 11.0 13.2 0 P
+       6400 | 290 93% 11.1 18.7 23 | 328 106% 11.0 16.2 5 | 343 111% 11.0 16.2 5 | 353 114% 11.0 16.1 0 P | 367 119% 11.0 15.7 0 P | 386 125% 11.0 15.0 0 P
+    swap | rpm: per boost (16.0, 20.0, 21.5, 22.6, 24.0, 26.0): g/s, widest injector % open, AFR asked, timing, duty, MAP code, cut
+       4000 | 205 36% 10.9 11.3 69 | 231 41% 10.9 10.1 43 | 242 42% 10.9 9.4 23 | 249 44% 10.8 8.9 0 P | 258 46% 10.8 8.1 0 P | 272 48% 10.8 7.4 0 P
+       4800 | 237 41% 11.0 12.8 65 | 268 46% 11.0 11.0 38 | 279 48% 11.0 10.4 19 | 288 50% 10.9 10.1 0 P | 299 52% 10.9 9.9 0 P | 314 55% 10.9 9.3 0 P
+       5200 | 251 43% 11.0 14.5 65 | 284 49% 11.0 12.3 38 | 296 51% 11.0 11.8 19 | 305 53% 11.0 11.3 0 P | 317 55% 11.0 10.9 0 P | 333 58% 11.0 10.4 0 P
+       5600 | 264 47% 11.1 16.3 65 | 298 54% 11.0 13.7 38 | 311 56% 11.0 13.3 19 | 321 58% 11.0 12.7 0 P | 333 60% 11.0 12.1 0 P | 351 63% 11.0 11.5 0 P
+       6000 | 286 51% 11.0 17.0 64 | 324 58% 11.0 14.9 25 | 338 60% 11.0 14.5 8 | 348 62% 11.0 14.1 0 P | 361 64% 11.0 13.7 0 P | 380 68% 11.0 13.2 0 P
+       6400 | 290 51% 11.1 18.7 23 | 328 58% 11.0 16.2 5 | 343 61% 11.0 16.2 5 | 353 63% 11.0 16.1 0 P | 367 65% 11.0 15.7 0 P | 386 69% 11.0 15.0 0 P
+    L0 PASS every function ran
+    L1 PASS P0108 comes at every speed over 22.1 psi and at none below; duty is then 0 and no fuel is cut
+    L2 PASS up to 21.5 psi: 1000 cc injectors 61 % open at most, today's 111 %; 90 % would need about 678 cc
+    L3 PASS mixture asked and timing are the same with both
+    L4 PASS last map column from 25.2 psi, end of the airflow curve from 31.7 psi: both behind P0108
+    ALL PASS 5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. "P" means byte [9707] = 1, a pressure sensor code. It appears between 21.5 and 22.6 psi everywhere and duty goes to 0. Fuel goes on.
+2. OVER 100 % OPEN means the injector never closes and fuel is missing (item 493). With today's injectors that starts at 20 to 21.5 psi at 5600 rpm
+   and under 20 psi at 6000 (item 519 puts it lower, from injector time in the logs).
+3. DUTY falls with boost because boost is over the target here (18 psi, less on top). It is no limit by itself: target and duty tables are free.
+4. THE LIMIT OF P0108 is u16 0x0D8A88 with the wait 0x0D8A39. Raising it is possible up to the sensor's own end; then the boost cut of item 517 should
+   be working first.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Nothing here says that the engine, pump or turbo can do it.
+- 13 log rows at 6000 and 10 at 6400 rpm: 1 to 2 psi either way for the airflow figures. P0108 does not depend on them.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Read: [7D94]..[7DA0], [7310], [7E90], [5C98], [9707], [7D80], [63F8].

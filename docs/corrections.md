@@ -13610,3 +13610,24 @@ The curve of item 527 (bumps at 2.83, 3.15, 3.26 and 3.52 V taken out) against 2
 * **After such an edit compare fuel, nothing else.** Knock at the same spots would then be from the leaner mixture, not from timing.
 * **The learned knock grid:** the other cell comes from the border at load 1.2, where nothing is learned anyway (learning starts at 1.30).
 * **Not a proposal.** Whether the engine likes load 1.4 at the leaner mixture is for a drive with FBKC, FLKC and EGT in view.
+
+---
+
+## 535. After the injector swap the next limit is the pressure sensor code at 22.1 psi, at every engine speed; maps, airflow curve and injectors all reach further — **ANSWERS plan row 348; FOLLOWS items 418, 518 and 519; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/limits_after_swap_trace.txt`. Check: `scripts/trace/emu_limits_after_swap.py` (5 checks, all PASS; needs the raw logs).
+
+| Limit, air at 80 °F | Boost |
+|---|---|
+| **P0108, 0.58 s over it: wastegate duty 0, no fuel cut** | **22.1 psi** |
+| Last column of the fuel and timing maps (load 4.0) | 25 to 30 psi, 4000 rpm first |
+| Boost-limit fuel cut as flashed | 25.6 psi, but P0108 switches it off |
+| Pressure sensor at 5 V by its own scaling | 27.3 psi |
+| End of the airflow curve (440.6 g/s) | 32 psi at 6400 rpm, more below |
+| 1000 cc injectors | 61 % open at 21.5 psi and 6400 rpm; today's would need 111 % |
+
+* **So a target of about 20 psi is the most that leaves room** for the 0 to 2 psi of overshoot seen in the model (item 478), at any engine speed.
+* **About 680 cc/min would be enough** for 21.5 psi at 90 % open. 1000 cc is not needed for this turbo's airflow; it costs small-pulse range (row 349).
+* **Mixture asked and timing do not change with the swap.** At 21.5 psi the maps give 9.4° at 4000 rpm and 16.2° at 6400.
+* **Not in here:** knock, exhaust heat, fuel pump, and whether the turbo makes 21 psi at 6400 rpm. Load per psi above 5600 rpm rests on 23 log rows.
+* **Not a proposal.**
