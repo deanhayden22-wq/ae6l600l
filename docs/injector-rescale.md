@@ -7,6 +7,9 @@ change. Written 2026-07-28 against `rom/AE5L600L 20g rev 20.19c.bin`.
 Tool: `python scripts/injector_rescale.py --new-cc <flow>`
 Corrections this sweep produced: `docs/corrections.md` items 36–38.
 
+**Checked 2026-12-31 (item 518):** the whole worksheet in a copy of 20.19e gives today's fuel within 0.04 % from cranking to 6500 rpm. Group 4 (no
+definition) is needed for that. Dead time stays the one thing to get from the data sheet: 0.1 ms wrong is 14 % at idle.
+
 ## Decisions taken for this swap (2026-07-28)
 
 | | |

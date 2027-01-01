@@ -35,6 +35,7 @@ Full entry in `logs/REVIEW_LOG.md`; changeset in `tune-state.md` ("20.19d -> 20.
 
 - **Overrun fuel cut delay — works as built.** Six cells measured, all moved by count x 8 ms. The cut still fires
   on 98% of lifts because shifts keep the pedal at 0 for 0.5-0.8 s. Open: is the delay meant to outlast a shift?
+  *(2026-12-31, corrections item 520: that would take 115 to 150 counts; only 1.7 % of shifts with a cut show knock retard.)*
 - **Highway open loop — improved where sampled, not measured on the highway.** 3300-4000 rpm x load 0.75-0.80:
   17-25% OL vs 38-100% on 11-20 (n = 20-58).
   *(2026-12-28: that band is logged load; it is roughly 0.79-0.84 in the ECU's load, inferred. See `tune-state.md`, 11-20.)*
@@ -58,7 +59,7 @@ Full entry in `logs/REVIEW_LOG.md`. What moved:
   trims -0.8..-3.9% with AFL -3.12. Steady OL reads 0.45 AFR richer than commanded at IAT 52, +0.42 lean at IAT 99.
   It is a **temperature-dependent fuelling error (~7% hot-to-cold in OL)**, cause unknown. Not a MAF-curve tilt.
 
-  **Refined 2026-11-21:** the richness does NOT track intake temperature within the 11-20 drive (steady OL wb-cmd: -0.35 at IAT 40-55, -0.46 at 55-65, -0.63 at 65-75, -0.43 at 75-85). It is a per-day / seasonal offset, not a function of logged IAT. `MAF Compensation (IAT)` (`0xC3BB0`) is all zeros in stock and 19c, so no IAT fuel table is involved. Candidates, none verified: fuel density/temperature, winter blend, MAF sensor.
+  **Refined 2026-11-21:** the richness does NOT track intake temperature within the 11-20 drive (steady OL wb-cmd: -0.35 at IAT 40-55, -0.46 at 55-65, -0.63 at 65-75, -0.43 at 75-85). It is a per-day / seasonal offset, not a function of logged IAT. `MAF Compensation (IAT)` (`0xC3BB0`) is all zeros in stock and 19c, so no IAT fuel table is involved. Candidates, none verified: fuel density/temperature, winter blend, MAF sensor. *(2026-12-31, corrections item 521: confirmed, the program adds nothing but the load compensation, 0 to 7 %. The steady part is load 1.2 to 1.6, 70 to 120 g/s, 3.4 % rich on every day with points.)*
 - **Item 1 (injector ceiling)** — 93.6% at 4618 rpm / 58% throttle / IAT 81 on 8-22. Cold air will make it worse.
 - **NEW: highway open loop.** 5th gear > 70 mph is 42% OL on 11-20. Entry follows load and matches the interpolated
   OL B map crossing 13.82 (`Minimum Active Primary Open Loop Enrichment`) with `CL to OL Delay` = 0. The 3400 rpm

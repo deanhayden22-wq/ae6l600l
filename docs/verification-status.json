@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-31 23:16",
+ "generated": "2026-12-31 23:45",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 488
+  "disassembly_corpus_files": 496
  },
  "taxonomy": [
   {
@@ -9317,7 +9317,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt ..."
     }
    ],
    "notes": [
@@ -9675,7 +9675,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "4 file(s): disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt, disassembly/analysis/gear_boost_compensation_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -9719,7 +9719,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_control_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -19871,7 +19871,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/region_010000_scout.txt, disassembly/analysis/requested_torque_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/duty_test_pulls_trace.txt, disassembly/analysis/region_010000_scout.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
@@ -26339,7 +26339,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/overrun_cut_delay_and_retard_trace.txt, disassembly/analysis/overrun_ladder_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/fuel_cut_delay_and_shifts_trace.txt, disassembly/analysis/overrun_cut_delay_and_retard_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
@@ -31202,7 +31202,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "23 file(s): disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_trace.txt ..."
+     "detail": "24 file(s): disassembly/analysis/air_pressure_trace.txt, disassembly/analysis/base_timing_trace.txt, disassembly/analysis/boost_control_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -77937,7 +77937,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/fns_03D856_02EB02_trace.txt, disassembly/analysis/injector_path_trace.txt, disassembly/analysis/injector_swap_sweep_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

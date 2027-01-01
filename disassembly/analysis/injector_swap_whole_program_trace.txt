@@ -1,0 +1,104 @@
+====================================================================================================================
+THE INJECTOR WORKSHEET IN THE WHOLE PROGRAM
+====================================================================================================================
+Date           : 2026-12-31 (Batch 48 row 331, corrections item 518)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_injector_swap_whole_program.py (all PASS); fn_dump listings.
+Builds on      : items 115, 230, 324, 339, 414, 416; docs/injector-rescale.md
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 331): with 1000 cc/min injectors and every listed number changed, do start, idle, cruise and full pedal get the same fuel as today?
+
+SHORT ANSWER: yes. With the whole worksheet for 1000 cc/min in a copy, every state from cranking to 6500 rpm gets today's fuel within
+0.04 %, the trims stay within 0.01 %, tip-in and the pump estimate are the same. With only what ECUFlash can show, light load and lift-off
+get 9 to 21 % more injector time and the fuel pump estimate reads 45 % low. With the flow scaling alone cranking fuel is 82 % too much.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The numbers of docs/injector-rescale-worksheet-1000cc.txt (k = 0.5507) put into 20.19e in memory by the same lists as
+scripts/injector_rescale.py. Both programs are driven through ten states and the crank fuel functions at -10, 20 and 80 C. The front
+sensor sees lambda from injector time x flow, so closed loop answers. Dead time is the same in both, as the new one is not known.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    k = 0.5507 (550.7 to 1000 cc/min).  Fuel in ms of today's injector, cylinder 1; the rest in % of today's fuel, cylinders 1 to 4
+       cruise 2000 | today 1.47 ms, AFC +0.0 AFL +0.0, lambda 1.004, tip-in 11.00 ms
+             flow scaling only: -8.4 -8.5 -8.4 -8.4 % | AFC +0.0 AFL +0.0, lambda 1.096, tip-in 19.98 ms, pump flow estimate 1.00 of today
+             what ECUFlash can edit: -0.0 +0.0 -0.0 -0.0 % | AFC +0.0 AFL +0.0, lambda 1.004, tip-in 11.01 ms, pump flow estimate 1.00 of today
+             the whole worksheet: -0.0 +0.0 -0.0 -0.0 % | AFC +0.0 AFL +0.0, lambda 1.004, tip-in 11.01 ms, pump flow estimate 1.00 of today
+       idle | today 1.26 ms, AFC +4.4 AFL +0.0, lambda 0.974, tip-in 0.00 ms
+             flow scaling only: +0.0 +0.0 +0.0 +0.0 % | AFC +2.8 AFL +0.0, lambda 0.973, tip-in 0.00 ms, pump flow estimate 1.00 of today
+             what ECUFlash can edit: -0.0 +0.0 +0.0 +0.0 % | AFC +4.4 AFL +0.0, lambda 0.974, tip-in 0.00 ms, pump flow estimate 1.00 of today
+             the whole worksheet: -0.0 +0.0 +0.0 +0.0 % | AFC +4.4 AFL +0.0, lambda 0.974, tip-in 0.00 ms, pump flow estimate 1.00 of today
+       light 1600 | today 0.69 ms, AFC +6.3 AFL +0.3, lambda 0.994, tip-in 0.00 ms
+             flow scaling only: +9.4 +9.5 +9.5 +9.4 % | AFC +6.3 AFL +0.3, lambda 0.994, tip-in 0.00 ms, pump flow estimate 1.00 of today
+             what ECUFlash can edit: +9.4 +9.5 +9.5 +9.4 % | AFC +6.3 AFL +0.3, lambda 0.994, tip-in 0.00 ms, pump flow estimate 1.00 of today
+             the whole worksheet: +0.0 -0.0 -0.0 +0.0 % | AFC +6.3 AFL +0.3, lambda 0.994, tip-in 0.00 ms, pump flow estimate 1.00 of today
+       cruise 3000 | today 2.99 ms, AFC -3.0 AFL -1.0, lambda 0.987, tip-in 5.85 ms
+             flow scaling only: +0.0 +1.0 -0.7 +0.4 % | AFC -0.8 AFL -0.6, lambda 0.986, tip-in 10.62 ms, pump flow estimate 0.55 of today
+             what ECUFlash can edit: +0.0 -0.0 +0.0 -0.0 % | AFC -3.0 AFL -1.0, lambda 0.987, tip-in 5.85 ms, pump flow estimate 0.55 of today
+             the whole worksheet: +0.0 -0.0 +0.0 -0.0 % | AFC -3.0 AFL -1.0, lambda 0.986, tip-in 5.85 ms, pump flow estimate 1.00 of today
+       stab | today 7.66 ms, AFC +0.0 AFL +0.0, lambda 0.831, tip-in 4.86 ms
+             flow scaling only: +4.2 +1.6 +4.2 +1.6 % | AFC +0.0 AFL +0.0, lambda 0.798, tip-in 8.83 ms, pump flow estimate 0.57 of today
+             what ECUFlash can edit: -0.0 +0.0 -0.0 +0.0 % | AFC +0.0 AFL +0.0, lambda 0.832, tip-in 4.86 ms, pump flow estimate 0.55 of today
+             the whole worksheet: -0.0 +0.0 -0.0 +0.0 % | AFC +0.0 AFL +0.0, lambda 0.832, tip-in 4.86 ms, pump flow estimate 1.00 of today
+       lift | today 0.57 ms, AFC -0.9 AFL +0.3, lambda 0.967, tip-in 0.00 ms
+             flow scaling only: +20.9 +20.9 +20.9 +20.9 % | AFC -1.0 AFL +0.3, lambda 0.972, tip-in 0.00 ms, pump flow estimate 0.67 of today
+             what ECUFlash can edit: +20.9 +21.0 +21.0 +21.0 % | AFC -0.9 AFL +0.3, lambda 0.967, tip-in 0.00 ms, pump flow estimate 0.67 of today
+             the whole worksheet: +0.0 +0.0 +0.0 -0.0 % | AFC -0.9 AFL +0.3, lambda 0.967, tip-in 0.00 ms, pump flow estimate 1.00 of today
+       back on | today 2.49 ms, AFC +0.4 AFL +0.0, lambda 0.989, tip-in 4.35 ms
+             flow scaling only: +0.0 +2.8 -0.6 +1.4 % | AFC +0.2 AFL +0.0, lambda 0.989, tip-in 7.89 ms, pump flow estimate 0.55 of today
+             what ECUFlash can edit: +0.0 +0.0 +0.0 +0.0 % | AFC +0.4 AFL +0.0, lambda 0.989, tip-in 4.34 ms, pump flow estimate 0.55 of today
+             the whole worksheet: +0.0 +0.0 +0.0 +0.0 % | AFC +0.4 AFL +0.0, lambda 0.989, tip-in 4.34 ms, pump flow estimate 1.00 of today
+       full 4000 | today 14.32 ms, AFC +0.0 AFL +0.0, lambda 0.824, tip-in 0.34 ms
+             flow scaling only: +0.5 +2.7 +1.9 +2.7 % | AFC +0.0 AFL +0.0, lambda 0.819, tip-in 0.61 ms, pump flow estimate 0.55 of today
+             what ECUFlash can edit: -0.0 -0.0 -0.0 -0.0 % | AFC +0.0 AFL +0.0, lambda 0.824, tip-in 0.34 ms, pump flow estimate 0.55 of today
+             the whole worksheet: -0.0 -0.0 -0.0 -0.0 % | AFC +0.0 AFL +0.0, lambda 0.824, tip-in 0.34 ms, pump flow estimate 1.00 of today
+       full 5500 | today 15.89 ms, AFC +0.0 AFL +0.0, lambda 0.804, tip-in 0.00 ms
+             flow scaling only: -0.2 -3.0 -3.2 -1.6 % | AFC +0.0 AFL +0.0, lambda 0.806, tip-in 0.00 ms, pump flow estimate 0.55 of today
+             what ECUFlash can edit: -0.0 -0.0 -0.0 +0.0 % | AFC +0.0 AFL +0.0, lambda 0.804, tip-in 0.00 ms, pump flow estimate 0.55 of today
+             the whole worksheet: -0.0 -0.0 -0.0 +0.0 % | AFC +0.0 AFL +0.0, lambda 0.804, tip-in 0.00 ms, pump flow estimate 1.00 of today
+       full 6500 | today 15.41 ms, AFC +0.0 AFL +0.0, lambda 0.798, tip-in 0.00 ms
+             flow scaling only: -0.0 -4.8 -3.2 -4.0 % | AFC +0.0 AFL +0.0, lambda 0.798, tip-in 0.00 ms, pump flow estimate 0.55 of today
+             what ECUFlash can edit: -0.0 -0.0 -0.0 -0.0 % | AFC +0.0 AFL +0.0, lambda 0.798, tip-in 0.00 ms, pump flow estimate 0.55 of today
+             the whole worksheet: -0.0 -0.0 -0.0 -0.0 % | AFC +0.0 AFL +0.0, lambda 0.798, tip-in 0.00 ms, pump flow estimate 1.00 of today
+    cranking fuel, ms of today's injector at C:
+       today: [47.2, 24.0, 5.0]
+       flow scaling only: [85.7, 43.6, 9.1]
+       the whole worksheet: [47.2, 24.0, 5.0]
+    S0 PASS every function ran
+    S1 PASS the whole worksheet: fuel within 0.04 % of today in every state and cylinder
+    S2 PASS the whole worksheet: trims within 0.01 %, tip-in fuel the same
+    S3 PASS cranking: same fuel with the worksheet, [82, 82, 82] % more with the flow scaling alone
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE LIST IS COMPLETE. Items 230, 324, 339, 414 and 416 checked the numbers one group at a time. Run together, nothing is left over.
+2. THE SIX NUMBERS ECUFLASH CANNOT SHOW matter at light load. Without them the small-pulse factor (gate 0x0CC400, axis 0x0CD058) starts at
+   1.09 ms of today's time in place of 0.6, so it acts at light cruise and on lift-off. In the model this does not show in lambda, because
+   the model takes the factor as what a small injector pulse needs. Whether the new injectors need it, only their data sheet says.
+3. THE PUMP ESTIMATE [8360] at 0.55 makes the pump step up late (item 324). Number: 0x0D6028.
+4. DEAD TIME BECOMES THE BIG ITEM. Pulses are 45 % shorter, so the same mistake in dead time weighs 1.8 times as much. 0.1 ms wrong is
+   14 % at idle (1.26 ms today, 0.69 ms then), 6 % at cruise at 3000 rpm and 1.3 % at full pedal (by calculation). Today it is
+   8, 3 and 0.7 %. Trims that are off at idle and right at full pedal after the swap point to dead time, not to the flow number.
+5. ORDER OF CHECKS AFTER THE SWAP: first idle and light cruise trims (dead time), then 3000 rpm cruise (flow number), then full pedal.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Nothing here knows the new injectors: dead time, flow at the car's fuel pressure, smallest steady pulse.
+- The 1000 cc/min worksheet was made from 20.19c; the same cells are equal in 20.19e.
+- Crank fuel is the functions only, not a whole engine start. Fuel added after an overrun cut ran only where the lift-off state reached it.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

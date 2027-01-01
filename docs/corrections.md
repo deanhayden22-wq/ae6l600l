@@ -12979,6 +12979,7 @@ Trace: `disassembly/analysis/injectors_open_trace.txt`. Check: `scripts/trace/em
 | 6000 rpm | about 3.05 |
 | 6500 rpm | about 2.8 |
 
+* **The table is for cylinder 1, the logged one.** Cylinders 2 to 4 get there 0.1 to 0.16 load earlier from 5600 rpm up (item 514).
 * **Up to 100 %** every pulse is delivered in full. **Over 100 %** the injector stays open and the part over one cycle is lost. It is not made up later.
 * **No warning:** no code, no fuel cut, no change of boost, torque or timing, tried up to 126 %.
 * **A little room:** an injector that never closes has no dead time, so fuel gets short only 3 to 4 % after the logged duty says 100 % (inferred).
@@ -13128,7 +13129,7 @@ Trace: `disassembly/analysis/low_gear_limit_trace.txt`. Check: `scripts/trace/em
 * **Request** follows the limit exactly. **Plate:** 44 to 50 % with 300, 33 to 41 % with 250 (3000 to 5000 rpm).
 * **Boost target:** unchanged 18.3 psi with 300 from 4000 rpm; 15.5 with 250; 15.3 with 200.
 * **Into 3rd:** full request again within 50 ms of the pedal, no ramp. **Gear read as 2nd at full pedal:** the plate drops within 10 ms.
-* **For less boost in low gears** the target compensation by gear is the direct way (0 in 1st today, item 499). Limit A is the way for less torque. Tried only in memory.
+* **For less boost in 1st gear** there is a target compensation (0 today, item 499); it does not exist for 2nd, and it must not bring the target under 12 psi (item 515, correcting this line). Limit A is the way for less torque. Tried only in memory.
 
 ---
 
@@ -13250,3 +13251,139 @@ Trace: `disassembly/analysis/p2096_in_the_tune_trace.txt`. Check: `scripts/trace
 * **Switches:** `0x09A7B6` and `0x09A7BD`, 1 in stock, 0 in 20.19c/e. `0x09ED90` returns at once when the byte is not 1.
 * **Error in item 502:** the emulator's list `said` notes every call of `0x09ED90`, switched off or not. It is a list of failed tests, not of codes. No other item from 450 on names a switched-off code.
 * **For the car:** nothing in the ECU warns of a front sensor that drifts up to 15 %. Comparing wideband and command (item 498) is the only check.
+
+---
+
+## 514. Near 100 % open the log shows the injector with the most room: cylinders 2 to 4 are 3 to 4 % wider than the logged cylinder 1 from 5600 rpm up — **ANSWERS plan row 327; ADDS to item 493; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/injector_time_per_cylinder_trace.txt`. Check: `scripts/trace/emu_injector_time_per_cylinder.py` (4 checks, all PASS); logs: `scripts/trace/injector_per_cylinder_in_logs.py`.
+
+| rpm | Load at 100 %, cylinder 1 (logged) | Cylinder 2 | 3 | 4 |
+|---|---|---|---|---|
+| 5400 | 3.44 | 3.38 | 3.35 | 3.37 |
+| 5600 | 3.32 | 3.19 | 3.16 | 3.19 |
+| 6000 | 3.07 | 2.97 | 2.97 | 2.97 |
+| 6600 | 2.79 | 2.71 | 2.71 | 2.71 |
+
+* **Why:** "Per Injector Pulse Width Compensation A" (cylinder 1) takes 4.7 to 5.5 % away there, B to D only 0.8 to 1.6 %. Factory values, the same in the tune. Above 6000 rpm the last row is held.
+* **Logged pulse** = `0xFFFF7D84`, cylinder 1 with dead time. **Rule: from 5600 rpm up add 3 to 4 % to the logged duty; 96 % in the log is the end.**
+* **On the car:** in 15 of 55 rows from 5000 rpm at full pedal cylinders 2 to 4 were at 100 % or more, mostly 102 to 103 % (20.19c). The log showed it once. That is within what an always-open injector gains, so no leaning is expected, and none was seen.
+* **Optional log:** f32 `0xFFFF7D8C` (cylinder 3 with dead time) instead of the normal pulse.
+
+---
+
+## 515. The boost compensation by gear exists for 1st gear only, and in the tune a cut that brings the target under 12 psi gives MORE boost, not less — **ANSWERS plan row 328; CORRECTS the last line of item 504; ADDS to item 126; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/gear_boost_compensation_trace.txt`. Check: `scripts/trace/emu_gear_boost_compensation.py` (5 checks, all PASS).
+
+| Factor in 2nd (copy with one code byte changed) | Target at 6000 rpm | Duty | Boost |
+|---|---|---|---|
+| 1 | 17.4 psi | 58 % | 17.7 psi |
+| 0.90 | 14.2 | 53 % | 15.0 |
+| 0.84 | 12.3 | 50 % | 13.5 |
+| 0.82 | 11.7 | **60 %** | **18.5** |
+| 0.60 | 4.7 | 60 % | 18.5 |
+
+* **The code asks for gear 1** (`0x013B36`), so no table gives 2nd gear its own boost. Only "Requested Torque Limit A" acts per gear (item 504).
+* **The factor is on absolute pressure:** 0.9 takes about 3 psi off.
+* **The trap, for any low target:** under 12 psi (`0x0C0BD4`; 4 psi in stock) the correction stops, and the start duty does not follow the target. **A "Target Boost" cell under 12 to 13 psi lowers boost only if the duty tables are lowered too.**
+* **After the shift** the full target is back within 50 ms, boost about 0.1 to 0.2 s later than without a cut. No codes.
+* Not a proposal: 2nd gear would need a code patch.
+
+---
+
+## 516. An 80 against 90 % duty test needs 6 to 40 pulls a side, not two, and the program steps in only at 22 psi — **ANSWERS plan row 329; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/duty_test_pulls_trace.txt`. Check: `scripts/trace/emu_duty_test_pulls.py` (5 checks, all PASS); `scripts/trace/spool_spread_in_logs.py` for the logs.
+
+* **Spread in the logs:** at the same duty in 2nd gear boost rises 2.1 to 5.8 psi per second with a spread of 0.4 to 1.2. Seeing 15 % more takes 23 to 40 pulls at each setting, 30 % more 6 to 10. Back-to-back pulls may need fewer (not measured).
+* **The cap alone gives 85 %, not 90.** Cap and `Max Wastegate Duty` at 90 give 90 up to 2800 rpm, then 88, 86, 83 at 3000, 3200, 3400 rpm, because initial duty + P is less than the limit there. Adds to item 507: the initial table does nothing only while the limit is the lower of the two.
+* **Log:** RPM, speed, intake temperature, f32 `0xFFFF620C` (boost; the standard pressure stops at 18.4 psi), `0xFFFF5C98` (duty), `0xFFFF5CC4` (limit), `0xFFFF5CAC` (P), `0xFFFF5CB0` (I), `0xFFFF5CA4` (target).
+* **Use 20.19e:** 19.2 to 19.5 psi at most in the model, no code. 20.19c passes the P0108 limit with or without the change.
+* **The program is no safety net:** P0108 needs 22.1 psi for 0.58 s and then only sets duty to 0, no help with a stuck wastegate. The driver has to lift.
+* Not a proposal. The cap of 80 is the owner's choice, with the valve frequency change.
+
+---
+
+## 517. A boost cut that works needs two numbers in 20.19e: the limit at about 21 psi and the wait byte `0x0CBC0D` from 63 to 5 — **ANSWERS plan row 330; ADDS to items 418 and 516; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/boost_cut_that_works_trace.txt`. Check: `scripts/trace/emu_boost_cut_that_works.py` (5 checks, all PASS); logs: `scripts/trace/boost_peaks_in_logs.py`.
+
+| Wastegate stays shut, limit 21 psi | Highest boost in the model | P0108 |
+|---|---|---|
+| as flashed (25.6 psi, 2.0 s) | runs on up | at 0.58 s over 22.1 psi, no cut |
+| wait 63 (2.0 s) | runs on up | the same |
+| wait 16 (0.5 s) | runs on up | comes and ends the cut |
+| wait 10 (0.32 s) | 29 psi, or runs on if boost falls slowly | sometimes |
+| wait 5 (0.16 s) | 25 psi | never |
+
+* **The limit alone does nothing:** the wait has to be shorter than the 0.58 s of P0108, with room for boost to fall.
+* **Normal pulls:** none of 18 with six turbo models is cut (highest 20.0 psi). Highest boost in the 20.19e logs: 17.8 psi.
+* **Not for 20.19c:** its logs stood over 21 psi for up to 0.52 s in good pulls.
+* **When it acts** all injectors go off and on again each time boost has fallen 3.2 psi, and P0244 is stored.
+* **Not a proposal;** tried only in memory. `0x0CBC0D` has no definition. How boost really falls with the injectors off is not known.
+
+---
+
+## 518. The injector worksheet is right and complete: with all its numbers in a copy, fuel is the same within 0.04 % from cranking to 6500 rpm — **ANSWERS plan row 331; CONFIRMS items 230, 324, 414 and 416 together; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/injector_swap_whole_program_trace.txt`. Check: `scripts/trace/emu_injector_swap_whole_program.py` (4 checks, all PASS).
+
+| 1000 cc/min, in the copy | Cranking | Light load, lift-off | Cruise, full pedal | Fuel pump estimate |
+|---|---|---|---|---|
+| whole worksheet | as today | as today | as today | as today |
+| only what ECUFlash can show | as today | 9 to 21 % more injector time | as today | 45 % low |
+| "Injector Flow Scaling" alone | 82 % too much | 9 to 21 % more | cylinders up to 5 % apart, tip-in 80 % too much | 45 % low |
+
+* **So the six numbers without a definition** (`0x0CC400`, `0x0CD058`, `0x0CBE08`, `0x0D6028`, `0x0C14D0`, `0x0C7360`) have to be changed too.
+* **Dead time becomes the big item:** 0.1 ms wrong is 14 % at idle after the swap (8 % today), 1.3 % at full pedal. Trims off at idle but right at full pedal mean dead time, not the flow number.
+* **Not known here:** dead time, real flow and smallest steady pulse of the new injectors.
+
+---
+
+## 519. The present injectors feed about 23 psi at 5200 rpm, 19 at 5600 and 15.5 at 6000 to 6400; 20.19e asks for 17 at 6000 — **ANSWERS plan row 332; ADDS to items 493 and 514; 2026-12-31; SINGLE READER; LOGS, WITH THE PROGRAM AS SECOND WAY**
+
+Trace: `disassembly/analysis/boost_for_the_injectors_trace.txt`. Check: `scripts/trace/emu_boost_for_the_injectors.py` (3 checks, all PASS; needs the raw logs).
+
+| rpm | Boost with cylinders 2 to 4 at 100 %, intake air 50 / 80 / 110 °F | Target 20.19c | Target 20.19e |
+|---|---|---|---|
+| 5200 | 21.1 / 23.1 / 25.2 psi | 21.5 | 18 |
+| 5600 | 17.3 / 19.2 / 21.1 | **20.6** | 18 |
+| 6000 | 13.8 / 15.5 / 17.2 | **18.5** | **17** |
+| 6400 | 13.6 / 15.3 / 16.9 | **18** | 15 |
+
+* **Two ways agree within 1.6 psi;** the second gives the higher numbers. The logged rows over 100 % fit the first.
+* **Cold air costs room:** about 2 psi less per 30 °F.
+* **Would fit down to 50 °F:** 17 psi at 5600, 14 at 6000, 13.5 at 6400. Not a proposal.
+* **Going over** costs nothing for about 1 psi more (the injector no longer closes), then the mixture leans without a warning.
+* **Thin data:** 13 rows at 6000 and 8 at 6400 rpm, 1 to 2 psi either way.
+
+---
+
+## 520. To outlast a shift the overrun cut delay needs 115 to 150 counts; the logs show almost nothing to gain — **ANSWERS plan row 333 and the question of 2026-11-24 in `docs/open-issues.md`; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/fuel_cut_delay_and_shifts_trace.txt`. Check: `scripts/trace/emu_fuel_cut_delay_and_shifts.py` (4 checks, all PASS); logs: `scripts/trace/shifts_and_cuts_in_logs.py`.
+
+* **Rule:** the first injector stops count × 8 ms + 16 ms after the lift. All four stop 50 to 150 counts later. The count is chosen at the lift; a gear change after it does not matter.
+* **563 logged upshifts:** pedal at 0 for 0.5 to 0.9 s in the middle, 0.9 to 1.3 s for nine in ten. 20.19e waits 0.07 to 0.4 s from 2250 rpm up in 1st to 3rd gear, so nearly all get a cut, mostly of one or two injectors.
+* **115 counts (0.94 s)** cover most shifts, **150 (1.2 s)** nearly all.
+* **Gain:** knock retard follows 9 of 539 shifts with a cut (1.7 %), two steps at most. Of the 24 without a cut none; too few to compare.
+* **Cost:** every real lift, 4 to 5 times as many, starts its cut 0.7 to 1 s later.
+* **Not a proposal.** What the driver feels is not in the program.
+
+---
+
+## 521. In steady open loop the only fuel over the command is "Engine Load Compensation (MP)", 0 to 7 %; the 0.4 AFR of richness in light boost is not from the program — **ANSWERS plan row 334 and part of item 5 in `docs/open-issues.md`; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/open_loop_fuel_over_command_trace.txt`. Check: `scripts/trace/emu_open_loop_fuel_over_command.py` (4 checks, all PASS); logs: `scripts/trace/open_loop_mixture_in_logs.py`.
+
+* **In the program:** with that table at 0 (copy in memory) fuel is the command within 0.6 % at every point. With it, 6 % over at 3450 rpm and −2 psi, 0 from 6 psi up. The logged airflow and load do not show it.
+* **In 2570 logged points:**
+
+| Load | Fuel the program gave over the command | Wideband over the command (rich +) |
+|---|---|---|
+| 0.9 to 1.2 | +4.4 % | −0.6 % (the table is right on the whole) |
+| 1.2 to 1.6 | +0.5 % | **+3.4 %, −0.42 AFR** |
+
+* **So the richness in light boost** is from the airflow curve at 70 to 120 g/s, the injector curve or the wideband. These logs cannot tell which.
+* **Day to day** the same load reads from −3.4 % (8-2) to +3.8 % (11-20). Intake air temperature changes nothing in the program. 12-9 was as cold as 11-20 and read −0.6 %, so it is not simply temperature.

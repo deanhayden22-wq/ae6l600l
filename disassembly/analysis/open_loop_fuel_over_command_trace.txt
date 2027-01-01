@@ -1,0 +1,126 @@
+====================================================================================================================
+OPEN LOOP RICHER THAN THE COMMAND: WHAT THE PROGRAM ADDS AND WHAT IT DOES NOT
+====================================================================================================================
+Date           : 2026-12-31 (Batch 48 row 334, corrections item 521)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_open_loop_fuel_over_command.py (all PASS); fn_dump listings.
+Builds on      : items 114, 115, 514; docs/open-issues.md, 2026-11-21
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 334): does the program itself add fuel over the command in steady open loop, or is it outside the program?
+
+SHORT ANSWER: the program adds 0 to 7 % fuel over the logged command, and all of it is "Engine Load Compensation (MP)", which works from 2000 to
+3900 rpm around atmospheric pressure. Nothing else is hidden. The richness of 0.4 AFR (3.5 %) in light boost is NOT from the program: it gives
+the commanded fuel there. It comes from the airflow curve, the injectors or the wideband. The difference from day to day is outside too.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Whole program at ten steady open loop points, trims 0: injector time turned back into fuel per airflow with the flow constant 4.916, the
+dead time and the pulse width table, and compared with the command. Once as it is, once with the two compensation maps at 0 in a copy.
+Logs: 2570 steady open loop points from the 20.19c and 20.19e raw logs (not in the repo), the same sum from the logged injector time.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    rom, load compensation set to 0, rpm, g/s, psi, intake F | commanded AFR | load over airflow per turn | fuel over the command, %
+       20.19e 0 2700 50 -1.0 70 | 12.88 | 1.023 | +2.3
+       20.19e 0 3000 55 -1.0 70 | 12.83 | 1.027 | +3.1
+       20.19e 0 3450 60 -2.0 70 | 12.63 | 1.062 | +6.2
+       20.19e 0 3600 62 -3.0 70 | 12.65 | 1.065 | +6.5
+       20.19e 0 3450 60 -2.0 40 | 12.63 | 1.062 | +6.2
+       20.19e 0 3450 60 -2.0 110 | 12.63 | 1.062 | +6.2
+       20.19e 0 3000 70 2.0 70 | 12.60 | 1.008 | +1.0
+       20.19e 0 3600 95 3.0 70 | 12.28 | 0.990 | -0.8
+       20.19e 0 3300 100 6.0 70 | 12.12 | 1.000 | -0.0
+       20.19e 0 4500 150 9.0 70 | 11.72 | 1.000 | +0.1
+       20.19e 1 2700 50 -1.0 70 | 13.02 | 1.000 | +0.0
+       20.19e 1 3000 55 -1.0 70 | 12.99 | 1.000 | +0.4
+       20.19e 1 3450 60 -2.0 70 | 12.74 | 1.000 | -0.1
+       20.19e 1 3600 62 -3.0 70 | 12.75 | 1.000 | -0.0
+       20.19e 1 3450 60 -2.0 40 | 12.74 | 1.000 | -0.1
+       20.19e 1 3450 60 -2.0 110 | 12.74 | 1.000 | -0.1
+       20.19e 1 3000 70 2.0 70 | 12.61 | 1.000 | +0.2
+       20.19e 1 3600 95 3.0 70 | 12.27 | 1.000 | +0.1
+       20.19e 1 3300 100 6.0 70 | 12.12 | 1.000 | -0.0
+       20.19e 1 4500 150 9.0 70 | 11.72 | 1.000 | +0.1
+       20.19c 0 2700 50 -1.0 70 | 12.88 | 1.023 | +2.3
+       20.19c 0 3000 55 -1.0 70 | 12.83 | 1.027 | +3.1
+       20.19c 0 3450 60 -2.0 70 | 12.63 | 1.062 | +6.2
+    O1 PASS with 'Engine Load Compensation' at 0 the fuel is the command within 0.6 % at every point: no other hidden enrichment
+    O2 PASS as it is the fuel is over the command by exactly what that table adds to the load
+    O3 PASS 6 % at 3450 rpm and -2 psi, nothing from 6 psi up
+    O4 PASS intake air temperature changes nothing
+    ALL PASS 4
+
+  In the logs:
+
+    2570 steady open loop points.  %, rich is +: middle (10 %, 90 %)
+    group | n | AFL | fuel given over the command | the same without AFL | wideband over the command | wideband over the fuel given | AFR wideband - command
+       all | 2570 | +0.0 | +3.6 (+0.1 +6.3) | +3.8 (+0.4 +6.5) | +0.4 (-4.7 +6.1) | -2.9 (-9.4 +4.8) | -0.05
+       11-20 20.19c | 142 | +0.8 | +4.8 (+1.6 +6.6) | +4.0 (+0.9 +5.8) | +3.7 (-2.1 +7.4) | -0.7 (-7.1 +4.7) | -0.46
+       11-28 20.19e | 56 | +0.0 | +1.5 (+0.8 +3.0) | +1.5 (+0.8 +3.0) | +3.1 (-1.0 +6.7) | +1.6 (-2.7 +5.2) | -0.40
+       12-9 20.19e | 1669 | -0.8 | +3.4 (-0.2 +5.9) | +4.0 (+0.3 +6.5) | +0.5 (-4.3 +5.8) | -2.5 (-8.8 +5.2) | -0.07
+       7-29 20.19c | 10 | +0.0 | -0.0 (-0.8 +1.1) | -0.0 (-0.8 +1.1) | +2.4 (+0.8 +6.9) | +2.4 (+1.3 +5.8) | -0.32
+       8-14 weekend 20.19c | 338 | +0.8 | +5.7 (+1.3 +7.7) | +4.9 (+0.5 +6.9) | +0.2 (-4.5 +6.0) | -5.2 (-10.6 +4.0) | -0.02
+       8-2 20.19c | 268 | +0.0 | +3.5 (+0.6 +5.8) | +3.5 (+0.6 +5.8) | -3.0 (-6.3 +3.9) | -6.9 (-10.4 +2.9) | +0.41
+       8-4 2 20.19c | 71 | +0.0 | +4.1 (+0.8 +5.7) | +4.1 (+0.8 +5.7) | -1.7 (-6.9 +4.7) | -5.0 (-10.9 +3.3) | +0.23
+       intake air 40 to 60 F | 1181 | -0.8 | +3.0 (-0.3 +5.6) | +3.3 (+0.2 +6.2) | +0.5 (-4.6 +6.4) | -1.9 (-8.9 +5.2) | -0.07
+       intake air 60 to 75 F | 504 | -0.8 | +4.2 (+0.2 +6.4) | +4.6 (+0.4 +6.9) | +0.7 (-3.4 +6.2) | -3.1 (-8.5 +5.0) | -0.09
+       intake air 75 to 90 F | 398 | +0.8 | +5.3 (+1.0 +7.7) | +4.7 (+0.5 +6.9) | +0.0 (-5.0 +6.3) | -5.1 (-10.7 +4.4) | -0.00
+       intake air 90 to 120 F | 292 | +0.0 | +3.7 (+0.5 +5.7) | +3.6 (+0.5 +5.7) | -2.9 (-6.1 +3.7) | -6.6 (-10.3 +2.3) | +0.40
+       load 0.5 to 0.9 | 459 | +0.0 | +5.0 (+1.4 +7.3) | +5.2 (+1.5 +7.2) | -0.8 (-5.1 +4.0) | -5.0 (-10.6 +0.2) | +0.10
+       load 0.9 to 1.2 | 1516 | +0.0 | +4.4 (+1.0 +6.2) | +4.6 (+1.2 +6.4) | -0.6 (-5.2 +5.1) | -4.7 (-9.7 +2.8) | +0.08
+       load 1.2 to 1.6 | 578 | -0.8 | +0.5 (-0.7 +2.2) | +0.9 (-0.3 +2.5) | +3.4 (-1.2 +8.1) | +3.1 (-2.0 +7.4) | -0.42
+       load 1.6 to 2.2 | 17 | +0.0 | -0.2 (-0.7 +0.5) | +0.2 (-0.4 +0.7) | +2.0 (-1.4 +6.9) | +2.6 (-1.4 +6.7) | -0.24
+       airflow 40 to 70 g/s | 2092 | +0.0 | +4.4 (+1.0 +6.5) | +4.6 (+1.2 +6.6) | -0.5 (-5.1 +4.9) | -4.5 (-9.8 +2.5) | +0.07
+       airflow 70 to 120 g/s | 472 | -0.8 | +0.3 (-0.8 +1.7) | +0.7 (-0.3 +1.9) | +4.0 (-0.8 +8.6) | +3.5 (-0.7 +7.6) | -0.48
+    wideband over the command, % (n), by load and intake air
+       load            40 to 60 F      60 to 75 F      75 to 90 F     90 to 120 F
+       0.50 to 0.90       -1.3 (147)      -0.0 (139)      -1.3 (116)       -2.8 (29)
+       0.90 to 1.05       -1.2 (544)      -0.1 (182)      -1.3 (162)      -3.4 (180)
+       1.05 to 1.20       +0.7 (173)       +1.1 (35)       +3.4 (58)       +0.9 (60)
+       1.20 to 1.60       +3.3 (305)      +3.8 (143)       +4.5 (62)       +1.2 (23)
+       1.60 to 2.20        +3.1 (12)               -               -               -
+    the same by rpm, load 0.9 to 1.2: rpm | n | fuel over the command | wideband over the command
+       2400 | 83 | +1.1 | +1.5
+       2700 | 90 | +1.8 | +1.1
+       3000 | 786 | +4.4 | -2.0
+       3300 | 409 | +5.6 | -0.6
+       3600 | 10 | +2.9 | +4.2
+    by day, same load: wideband over the command, % (n): load 0.9 to 1.2, load 1.2 to 1.6
+       11-20 20.19c | +3.8 (92) | +4.1 (10)
+       11-28 20.19e | +3.3 (36) | +2.2 (20)
+       12-9 20.19e | -0.6 (918) | +3.5 (460)
+       7-29 20.19c | +2.4 (10) | -
+       8-14 weekend 20.19c | -0.3 (162) | +4.7 (62)
+       8-2 20.19c | -3.4 (220) | +1.1 (20)
+       8-4 2 20.19c | -2.2 (65) | -
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHAT THE LOG HIDES. The logged airflow and load are from before the compensation (item 114). At 3450 rpm and -2 psi the program gives
+   6.2 % more fuel than airflow and command say. In the logs it is 4 to 6 % at 3000 to 3600 rpm, the same thing.
+2. IS THAT TABLE RIGHT? On the whole yes: where it adds 4.4 %, the wideband is at the command (-0.6 %). Without it those cells would be lean.
+3. LIGHT BOOST, load 1.2 to 1.6, 70 to 120 g/s: the program gives the command (+0.5 %) and the wideband is 3.4 % rich. Six of seven days agree
+   or have no points. That is steady enough to be a curve error: airflow read 3 to 4 % too high at 70 to 120 g/s, or the injector curve.
+4. DAY TO DAY, load 0.9 to 1.2: from -3.4 % (8-2, hot) to +3.8 % (11-20). The program does not know the air temperature here ("MAF Compensation
+   (IAT)" is 0), so nothing in it can make this. But 12-9 was as cold as 11-20 and read -0.6 %: it is not simply the temperature.
+5. IN A MAF CALCULATION FROM OPEN LOOP, compare the wideband with the command, as now. That already includes the compensation. Only where the two
+   are split (which table to change) does the 0 to 7 % matter: from 2000 to 3900 rpm and -8 to +3 psi.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Airflow curve, injector and wideband cannot be told apart from these logs. Alcohol in the fuel would read lean, not rich, in this sum.
+- Steady means command within 0.15 AFR and airflow within 6 % for 1.2 s. The spread of single points is 4 to 6 % either way.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Load compensation: fn_01FE46_trace.txt. Fuel sum: injector_path_trace.txt.

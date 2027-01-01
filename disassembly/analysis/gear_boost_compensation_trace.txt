@@ -1,0 +1,68 @@
+====================================================================================================================
+LESS BOOST IN A LOW GEAR BY THE TARGET COMPENSATION
+====================================================================================================================
+Date           : 2026-12-31 (Batch 47 row 328, corrections item 515)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_gear_boost_compensation.py (all PASS); fn_dump listings.
+Builds on      : items 126 (boost control), 478 (turbo model), 499 and 504 (low gears).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 328): does the direct way work smoothly, and how long after the shift is the full target back?
+
+METHOD
+  scripts/trace/emu_gear_boost_compensation.py: copies of 20.19e in memory, whole program, turbo model set from the logs (item 478).  Full pedal in 2nd from 3000 to 6000 rpm, 0.3 s off the pedal, 3rd from 4400 rpm.
+
+OBSERVED
+  The gear the code asks for:
+013B32: D26E  mov.l @(0x013CEC),r2          ; = 0xFFFF6810, gear
+013B36: 8801  cmp/eq #1,r0                  ; 1st gear only
+013B38: 8B0D  bf 0x013B56                   ; any other gear: back to factor 1
+013B3E: FF85  fcmp/gt fr8,fr15              ; and only at or under the speed in 0x0C0C08 (0 in all three bins)
+013B4C: D66B  mov.l @(0x013CFC),r6          ; = 0x0C0C0C, lowest factor; 0x0C0C10 = step per pass, no definition
+
+  factor, step, gear byte changed; gear | target psi, duty, factor at 4500 rpm
+     0.6 1.0 0 1 | 5.2 60.0 0.6
+     0.6 1.0 0 2 | 18.3 59.4 1.0
+     0.6 1.0 0 3 | 18.3 59.4 1.0
+     0.6 1.0 0 4 | 18.3 54.4 1.0
+     0.8 1.0 1 1 | 18.3 59.4 1.0
+     0.8 1.0 1 2 | 11.8 60.0 0.8
+     0.8 1.0 1 3 | 18.3 59.4 1.0
+  factor (0 = as is), step per pass, code | 2nd: highest boost, at 6000 rpm: boost, target, duty, plate, request | 3rd: ms to factor 1, ms to boost on target, psi over target | codes
+     0 1.0 0 | 19.0 17.7 17.4 57.6 96 360 | 0 380 0.9 | []
+     0.9 1.0 1 | 16.9 15.0 14.2 52.8 96 360 | 50 480 0.8 | []
+     0.88 1.0 1 | 16.5 14.5 13.6 51.9 96 360 | 50 490 0.9 | []
+     0.86 1.0 1 | 16.0 14.0 12.9 50.9 96 360 | 50 520 0.7 | []
+     0.84 1.0 1 | 15.6 13.5 12.3 50.0 96 360 | 50 540 0.8 | []
+     0.82 1.0 1 | 18.8 18.5 11.7 60.0 96 360 | 50 360 0.8 | []
+     0.8 1.0 1 | 18.8 18.5 11.0 60.0 96 360 | 50 360 0.8 | []
+     0.6 1.0 1 | 18.8 18.5 4.7 60.0 96 360 | 50 360 0.8 | []
+     0.88 0.05 1 | 16.5 14.5 13.6 51.9 96 360 | 180 490 0.9 | []
+  G0 PASS every function ran
+  G1 PASS the table acts in 1st gear only
+  G2 PASS with the code byte 2 it acts in 2nd gear only
+  G3 PASS 2nd gear at 6000 rpm, factor: boost, target, duty: {1: (17.7, 17.4, 57.6), 0.9: (15.0, 14.2, 52.8), 0.88: (14.5, 13.6, 51.9), 0.86: (14.0, 12.9, 50.9), 0.84: (13.5, 12.3, 50.0), 0.82: (18.5, 11.7, 60.0), 0.8: (18.5, 11.0, 60.0), 0.6: (18.5, 4.7, 60.0)}; under a target of 12 psi the duty stays at its start value and boost is HIGHER than without the cut
+  G4 PASS into 3rd: on target within 0.7 s of the pedal, under 1.2 psi over it, no code
+  ALL PASS 5
+
+READING IT
+  1  THE ROW'S PREMISE IS WRONG: there is no boost compensation for 2nd gear.  One number and one speed limit, for 1st gear only.  2nd gear would need a change in the code (one byte, 0x013B37), tried here in memory to
+     answer the rest.  For 2nd gear the tables offer only "Requested Torque Limit A" (item 504).
+  2  The factor works on absolute pressure: 0.9 is 18.3 to 15 psi, 0.84 is 13 psi, not 10 or 16 % of boost.
+  3  It works smoothly down to 0.84: duty falls from 58 to 50 %, boost by up to 4 psi at 6000 rpm.
+  4  Below that it turns round.  Under a target of 12 psi the tune switches the correction by duty off (0x0C0BD4 = 12 and 13 psi; 4 and 5 in stock), and the start duty does not know the target.  Duty then stays at 60 %, and boost is
+     18.5 psi: MORE than without any cut.  The same holds for 1st gear with the table alone.
+  5  Plate and torque request do not change at all.
+  6  Into 3rd: the factor is back at 1 within 50 ms (180 ms with a step of 0.05).  Boost is on target about 0.1 to 0.2 s later than without a cut, 0.7 to 0.9 psi over it.  No codes.
+
+LIMITS
+  The turbo is a model.  Its boost at a given duty comes from logs in 3rd gear.  How fast rpm rises in 2nd is from the logs; less boost would make it slower, which is not in the model.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+  0x013B1A (the factor), 0x0139F0 (target) and 0x013B98 (correction by duty) are decoded in boost_control_trace.txt; nothing new named.
