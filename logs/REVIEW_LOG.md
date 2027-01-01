@@ -42,8 +42,10 @@ Date confirmed by Dean. IAT 25-72 F, ECT max 187. AVCS p95 20, no lockout. IAM 1
 1.3 psi, steady, not a shift. FLKC 0 -> -1.0, in-cell learning (cell 16), back to 0 by t 11116.16. FBKC 0 on every row.
 - Same spot on 19e: 12-9 log0001 t 1141.56, 3265 rpm x 1.39, 83 mph, 1.3 psi, -1.0. Not caused by the 19f OL edit
   (inferred: that changed the 1.00 and 1.17 load columns, not 1.36).
-- Open: why FBKC stayed 0. Missing input is a ROM trace of the five FBKC enable bytes `0xFFFF74AA` `7494` `7495` `74AB` `74AC`
-  (`fbkc_path_trace.txt`), not a drive.
+- Why FBKC stayed 0 (inferred): FBKC steps only while byte `0xFFFF8234` is 1 (`fn_0448F4_trace.txt`, item 114). One thing
+  that sets it is load moving about 0.1 from its own lag; steady cruise does not. So FLKC can step alone there. Not
+  confirmed for this event: the byte is not logged. (Corrected 2026-12-31: this line first listed `0xFFFF74AA`.. from
+  `fbkc_path_trace.txt`; item 108 had already corrected those to `824A` `8234` `8235` `824B` `824C`.)
 **WOT:** none. Peak 8.0 psi vs target 16.8 at 43% pedal (log0004 t 26517.5-26521.8, 3316-4409 rpm), wb 11.56 vs cmd 11.73.
 No overshoot; wgdc within 1.5% of its map on 99.4% of rows. IDC max 48.7%.
 **OL entry (the 19f OL edit) — works (observed):** 2800-3200 rpm x load 0.9-1.0 is 3% OL (19e 12-9: 80%); above 70 mph 22%
@@ -69,6 +71,22 @@ about 2 expected at the 12-9 rate, so encouraging, not proven.
 (those passes average 14.5-14.8, highest 15.77). 12 short peaks >= 15.7 pedal held, none at 3400-4300 (2.6 min there).
 **Stutter:** 484 events, 5.2/min (19e: 5.1-9.4/min, different drives).
 **Cliffs / VE:** not run.
+
+**Verdict: KEEP 20.19f.** The go-back test in PR 65 (knock correction at load 0.95-1.2 worse than on 19e) is not met. No
+new edit yet: the cells that look wrong rest on 5 to 7 passes.
+
+| First-drive watch item | Answer |
+|---|---|
+| Knock at load 0.95-1.2 | No sign of harm, not proven: 0 steps in 5.0 min, 14 in 33.8 min on 12-9; 0 would happen about 1 time in 8 by luck |
+| Light-throttle load comp, 4000-4300 rpm | **Not settled:** about 100 pedal-on rows (4 s) at 4000-4500 rpm x load 0.7-0.9. Needs 30 s or more held there |
+| MAF 2.25-2.68 V | Better |
+| MAF 2.73 V / 2.83 V | No gain / about a third better, goal was half |
+| MAF 2.95-3.26 V | **Not settled:** changed in 19f, no scored rows |
+
+A second session recomputed the figures from the raw files. Differences: steady OL is 0.2-0.3 AFR rich at load 1.0-1.1 and
+0.4-0.5 at 1.2-1.35 depending on the lag used (0.51 on log0002, 0.05 on log0004 at the higher load); lean peaks of 15.7+
+are 23 or more depending on the filter, worst 17.04 (t 10786.76, 1925 rpm), mostly after a fuel cut or shift blip. Leave
+out the first 22 s of log0003: wideband above 23, probably not warm.
 
 **Prior-flagged areas re-checked:**
 - Highway open loop above 70 mph: improved (above).
