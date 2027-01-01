@@ -13950,3 +13950,24 @@ Trace: `disassembly/analysis/hot_air_full_pedal_trace.txt`. Check: `scripts/trac
 * **In the logs** there is no sign of more knock in hot air: over load 1.2, 1.8 steps a minute under 60 °F, 4.7 at 60 to 80, 8.7 at 80 to 95, 3.7 at 95 to 110, none in the one minute over 110. The groups differ in load, and over load 2.0 there is almost nothing above 95 °F.
 * **So the missing log stays missing.** One 3rd gear pull to 5200 rpm at 100 °F or more, with FBKC, FLKC and bytes `0xFFFF81AD`..`81B0`; expect the timing of the table above. Lower than that is knock.
 * **Not in the model:** the turbo may make less boost in hot air, and the charge cooler's own heat.
+
+---
+
+## 552. Light-load knock in hot air was a 20.18 problem: 5.3 events a minute there, 0.4 in 20.18a, 0.3 in the 20.19 revs; the 1.4° given back in 20.19 did not bring it back — **ANSWERS plan row 365; bears on `docs/open-issues.md` item 3; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/light_load_hot_trace.txt`. Check: `scripts/trace/emu_light_load_hot.py` (4 checks, all PASS; needs the raw logs).
+
+Knock events (steps down of FBKC or FLKC, 1 s apart), load 0.8 to 1.2, 1500 to 3000 rpm, intake air over 95 °F:
+
+| | 20.12 to 20.17a | **20.18** | 20.18a | 20.19 to 20.19e |
+|---|---|---|---|---|
+| Minutes in the logs | 10 | 20.5 | 7.2 | 15.4 |
+| Events | 16 | **108** | 3 | 5 |
+| A minute | 1.6 | **5.3** | 0.4 | 0.3 |
+
+* **In the 20.19 revs hot air is no worse than cool air** at light load: 0.13 a minute at 95 to 110 °F and 0.44 over 110, against 0.21 to 0.49 below. Little time over 110 (7 minutes, 3 events).
+* **The air table:** "Timing Compensation A (IAT)" takes 1.8° between 80 and 127 °F in the tune, before and after the change.
+* **Timing at the two spots of the open issue:** 1779 rpm at 127 °F: 13.9° (stock 22.9). 2735 rpm at 110 °F: 17.1° (stock 32.1). Held points without knock correction.
+* **First wording corrected before it went out:** "the older revs had 3.4 a minute" was true only on paper; one rev made nearly all of it.
+* **Not split here:** which of the edits from 20.18 to 20.18a ended it.
+* **Open issue 3** can stay on "do not chase".

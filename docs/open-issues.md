@@ -113,6 +113,7 @@ The 20.19 global +1.41 rollback shows up as low-rpm light-load knock when hot:
 −2.8 at 1779 × 1.00 / IAT 127 (8-2) and −1.4 at 2735 × 1.01 / IAT 106 (8-4 #2).
 Same cell reads 18° and knock-free below 95 °F, 15.5° and knocking above 120 °F.
 Self-recovering both times. **Watch, do not chase yet.**
+*(2026-12-31, corrections item 552: over all logs, load 0.8 to 1.2 above 95 °F: 5 knocks in 15 minutes in the 20.19 revs, no more than in cool air. 20.18 had 5.3 a minute, 20.18a 0.4. Nothing to do.)*
 
 **4. High-IAT WOT still untested.** 8-8 validated the boost raise at IAT ~91.
 There is still **no held-WOT log at high IAT**, which is where the A(IAT)
