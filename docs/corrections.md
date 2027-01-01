@@ -15222,3 +15222,20 @@ Trace: `disassembly/analysis/old_first_rows_whose_trace.txt`. Check: `scripts/tr
 * **The old values leave one column at a time.** In `8-2 20.19c/log0008` the fuel command is new after one row, intake air after six, coolant after seven. Engine speed is fresh from the first row: it is cranking.
 * **So it is not only coolant.** Intake air and the fuel command can be old too. Leave out the first half second of every log; item 569 already says 2 s for a start.
 * **Inferred by exclusion:** the logger's own program was not looked at.
+
+---
+
+## 634. All eleven places without a definition that the tunes changed have a known meaning; `check_tune.py` does not know three of them — **ANSWERS plan row 440; ADDS to items 547 and 625; 2027-01-01; SINGLE READER; FILE COMPARISON**
+
+Trace: `disassembly/analysis/undefined_edits_by_rev_trace.txt`. Script: `scripts/trace/undefined_edits_by_rev.py`.
+
+| Bytes | Since | What it is |
+|---|---|---|
+| `0x0357C8`, `0x0C009E` | 20.8 | rear sensor trim switched off; wastegate frequency |
+| `0x03B6AE`, `0x03B6B8`, `0x03B79C`, `0x03B7A8`, `0x0F1000` | 20.8 | launch limiter patch |
+| `0x09A3C2` | 20.8 | logger patch |
+| `0x0D29C4` | 20.18 | length of knock window B (438) |
+| `0x0D2C9C`, `0x0D2CA4` | 20.19g, rebuilt | tip-in timing pull (items 224, 629) |
+
+* **No stray byte** was found in any file.
+* **False alarm:** `check_tune.py` prints the trap "unnamed" when a file changes `0x0D29C4`, `0x0D2C9C` or `0x0D2CA4`. For the rebuilt 20.19g that line is expected. Adding the three to its `NAMED` list would end it; not done here.
