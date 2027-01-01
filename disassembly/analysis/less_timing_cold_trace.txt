@@ -1,0 +1,85 @@
+====================================================================================================================
+LESS TIMING IN COLD AIR
+====================================================================================================================
+Date           : 2026-12-31 (Batch 54 row 380, corrections item 567)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_less_timing_cold.py (all PASS); fn_dump listings.
+Builds on      : items 128, 541, 559, 563
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 380): what does a table that goes down again in the cold do, and what else would it touch?
+
+SHORT ANSWER: the table does it cleanly and touches nothing else. But all the cold knock is from one drive, and 41 to 60 F knocks less than warmer air. No reason to edit yet.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+A copy of 20.19e with the table going down again under 50 F; steady points at six air temperatures, a full pull and the idle after a start. Then the logs of 20.19e by air
+temperature, first plainly, then in the same cells of 500 rpm, 0.3 load and load rising or not.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    air F -40 -22 -4 14 32 50 68 86 104
+    now   0.0 0.0 0.0 0.0 0.0 0.0 -1.1 -1.8 -2.5
+    copy  -1.8 -1.8 -1.8 -1.8 -1.1 -0.4 -1.1 -1.8 -2.5
+    steady timing | rpm load | air 14 32 41 50 60 80 F: as it is | copy
+       2800 0.3 |  28.6  28.6  28.6  28.6  28.6  28.6 |  28.6  28.6  28.6  28.6  28.6  28.6
+       2800 0.9 |  20.3  20.3  20.3  20.3  19.7  18.8 |  18.6  19.3  19.6  20.0  19.6  18.8
+       3000 1.2 |  20.0  20.0  20.0  20.0  19.4  18.5 |  18.3  19.0  19.3  19.7  19.3  18.5
+       3400 1.5 |  19.8  19.8  19.8  19.8  19.2  18.3 |  18.1  18.8  19.1  19.5  19.1  18.3
+       4000 2.2 |  17.0  17.0  17.0  17.0  16.4  15.4 |  15.2  15.9  16.3  16.6  16.2  15.4
+    full pull, timing at 3200 3600 4000 4400 4800 5200 5600 6000 6400 rpm
+       20.19e  32 F |  16.9  15.1  12.4  12.3  12.4  13.4  14.5  16.3  20.2
+       cold    32 F |  15.8  14.0  11.3  11.2  11.3  12.4  13.5  15.3  19.2
+       20.19e  80 F |  16.6  14.6  11.1  11.3  11.4  12.5  13.7  15.3  19.6
+       cold    80 F |  16.6  14.6  11.1  11.3  11.4  12.5  13.7  15.3  19.6
+    idle after a start with cool engine, timing at 5, 10, 15, 20 s
+       20.19e  32 F | 20.1 20.1 20.1 20.1
+       cold    32 F | 20.1 20.1 20.1 20.1
+       20.19e  80 F | 20.1 20.1 20.1 20.1
+       cold    80 F | 20.1 20.1 20.1 20.1
+    logs, load over 0.8, 1500 rpm up | minutes, knock steps, a minute
+       20.19   over 60   |  67.9  40 0.59
+       20.19b  over 60   |   3.4   2 0.58
+       20.19c  50-60     |   8.6   1 0.12
+       20.19c  over 60   |  75.5  53 0.70
+       20.19e  41-50     |  34.3  10 0.29
+       20.19e  50-60     |  43.5   8 0.18
+       20.19e  over 60   |  26.0  22 0.85
+       20.19e  under 41  |  12.0  14 1.16
+    K0 PASS every function ran
+    K1 PASS 32 F: 1.1 to 1.1 degrees less from load 0.9 up
+    K2 PASS 80 F: nothing changes
+    K3 PASS load 0.3 and idle do not change
+    K4 PASS 3000 rpm, load 1.2: 19.0 19.3 19.7 18.5 degrees at 32, 41, 50, 80 F
+    ALL PASS 5
+
+    warm engine; under 41 F against 41 to 60 F in the same cells: 12 steps, 4.4 if air made no difference, 4.1 standard deviations
+    41 to 60 F against over 60 F: 13 steps, 23.3, -4.1
+    logs with air under 41 F: minutes, steps
+       11-28 20.19e/log0002.csv                           0.9 0
+       12-9 20.19e/log0001.csv                            10.5 14
+       12-9 20.19e/log0010.csv                            0.6 0
+    without the log with most steps: 0 steps, 0.2, -0.5 standard deviations
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE PLAIN RATES (1.16 a minute under 41 F against 0.29 and 0.18) look like a case for the edit. The split by log shows that it is one drive.
+2. 4 STANDARD DEVIATIONS count single steps as independent. Steps of one drive are not, so the number is too strong.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 12 minutes of load over 0.8 under 41 F in all.
+- The idle runs have a warm-ish coolant reading and no cranking.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x0D3288, 0x0D4DC8, [7E90].

@@ -14259,3 +14259,25 @@ The terms of the final timing sum (`0x03F618`..`0x03F674`, addresses read from t
 * **So for the knock that comes with rising load** (item 563) the program has no lever of its own. What remains is less timing in the cells themselves, steady driving included (item 537), or less cam there (item 557).
 * **The anti-shunt tables** (`0x0ADE58`, 40 bytes per gear) act only within 0.7 s of leaving a closed pedal and cannot be turned to this use.
 * **For logs:** a load rise from part pedal that shows timing more than 1° under the map at its load is knock correction or intake air, nothing else.
+
+---
+
+## 567. Taking timing off in cold air is a clean one-table edit, but the logs give no case for it: the cold knock is one drive, 12-9, and 41 to 60 °F knocks less than warm air — **ANSWERS plan row 380; ADDS to items 541, 559 and 563; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/less_timing_cold_trace.txt`. Check: `scripts/trace/emu_less_timing_cold.py` (5 checks, all PASS); logs: `scripts/trace/cold_knock_matched.py`.
+
+**The edit, tried in memory:** "Timing Compensation A (IAT)" at 50 / 32 / 14 °F and colder from 0 to −0.4 / −1.1 / −1.8.
+
+* **It does just that** from load 0.6 up: 3000 rpm, load 1.2 gives 19.0 / 19.3 / 19.7 / 18.5° at 32 / 41 / 50 / 80 °F instead of 20.0 / 20.0 / 20.0 / 18.5. Load 0.3, idle after a start and everything at 80 °F stay the same. A full pull at 32 °F gets 1.1° less.
+
+**The logs of 20.19e, load over 0.8, same cells of rpm, load and load rise:**
+
+| Air | Knock steps | Expected if air made no difference |
+|---|---|---|
+| Under 41 °F against 41 to 60 | 12 | 4.4 |
+| 41 to 60 °F against over 60 | 13 | 23.3 |
+| Under 41 °F without the log of 12-9 | 0 | 0.2 |
+
+* **All 14 cold steps are in one log** (12-9, `log0001`, 10.5 minutes). That can be the air, the fuel of that tank or the road.
+* **No steady trend:** 41 to 60 °F is the quietest of the three.
+* **What would settle it:** two or three more drives under 41 °F with load over 0.8. If they knock like 12-9, this table is the place; if not, leave it.
