@@ -1,0 +1,70 @@
+====================================================================================================================
+TABLES AND NUMBERS WITHOUT A DEFINITION WITH A HOT ENGINE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 63 row 453, corrections item 645)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : 5857 changes one at a time at coolant 108 C and intake air 65 C, scripts/trace/emu_undefined_levers_more.py heat (a list, no pass/fail checks; 40 seconds)
+Builds on      : items 487, 551, 559, 636, 637
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 453): is there a protection against heat that no definition names and that could be set sooner?
+
+SHORT ANSWER: no. Hot, the same tables and numbers act as warm (items 636 and 637), and nothing new comes up. Protection against heat is what items 487 and 559 describe, in tables that have a definition.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e at 4400 rpm / load 2.4 and at idle, both with coolant 108 C and intake air 65 C, after 6 s of settling. One change at a time as in item 644, 0.3 s.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    5857 changes tried, 28 move an output
+      0x0AB134 table idle hot: load +0.23, timing -4.03, mixture factor +0.26, pulse us +1433.75, plate +6.44, torque request +106.4, duty +75, boost target mm +203.35 | 
+      0x0ACB68 table idle hot: mixture factor +0.02 | 
+      0x0ACCA8 table 4400/2.4 hot: mixture factor +0.02, pulse us +202.25 ; idle hot: mixture factor +0.06, pulse us +77 | 
+      0x0AD440 table 4400/2.4 hot: pulse us -14298.2 ; idle hot: pulse us -1224.25 | 
+      0x0AD82C table idle hot: mixture factor +0.01 | 
+      0x0AE418 table idle hot: timing +0.94 | 
+      0x0AF194 table idle hot: mixture factor +0.02, pulse us +94.25 | 
+      0x0AF1CC table idle hot: load +0.08, mixture factor +0.16, pulse us +422.75, plate +2.18 | 
+      0x0AF398 table idle hot: mixture factor +0.03, pulse us +132.25 | 
+      0x0AF764 table 4400/2.4 hot: cam target +1.38 | 
+      0x0C3041 down  idle hot: pulse us +42.25 | ('u8', ['90', '90', [('**it** = 90', 141152)]])
+      0x0C3041 up    idle hot: pulse us +42.25 | ('u8', ['90', '90', [('**it** = 90', 141152)]])
+      0x0CBBD4 down  idle hot: mixture factor -0.01 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0CBBD4 up    idle hot: mixture factor -0.01 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0CBE28 up    idle hot: mixture factor +0.02 | ('f32', ['0', '0', [('[73F8] = ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 200450), ('returns ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 2004
+      0x0CBE2C up    idle hot: mixture factor -0.01 | ('f32', ['0', '0', [('([73DC] * **it**)', 200450), ('((table 0ACD0C * ([73DC] * 0)) or table 0ACD20 * [73E8] or ([73DC] * **it**))', 200450)]])
+      0x0D2AD8 down  idle hot: timing +0.7 | ('f32', ['0', '0', [('[7F14] = min(([7F14] + **it**), [7F50])', 261282)]])
+      0x0D2D10 down  4400/2.4 hot: timing -4.4 ; idle hot: timing -0.7 | ('f32', ['0', '0', [('[80C4] = min(([80C4] + **it**), 0)', 274864), ('returns min(([80C4] + **it**), 0) or table 0AE530', 274864)]])
+      0x0D2D30 down  4400/2.4 hot: timing -4.4 ; idle hot: timing -0.7 | ('f32', ['0', '0', [('[80E8] = max(([80E8] - **it**), 0)', 275698), ('returns max(([80E8] - **it**), 0)', 275698)]])
+      0x0D6181 down  idle hot: load -0.03, mixture factor -0.01, pulse us -160.25, plate -1.29 | ('u8', ['0', '0', [('**it** = 0', 335216)]])
+      0x0D6181 up    idle hot: load -0.03, mixture factor -0.01, pulse us -160.25, plate -1.29 | ('u8', ['0', '0', [('**it** = 0', 335216)]])
+      0x0D6182 down  idle hot: load +0.23, timing -1.78, mixture factor +0.33, pulse us +1456.25, plate +6.78 | ('u8', ['0', '0', [('**it** = 0', 335604)]])
+      0x0D6182 up    idle hot: load +0.23, timing -1.78, mixture factor +0.33, pulse us +1456.25, plate +6.78 | ('u8', ['0', '0', [('**it** = 0', 335604)]])
+      0x0D668C down  idle hot: load +0.05, mixture factor +0.16, pulse us +530.75, plate +2.98 | ('f32', ['0', '0', [('[8A64] = max(([8A64] - **it**), 0)', 340958)]])
+      0x0D67C4 down  idle hot: load +0.05, mixture factor +0.16, pulse us +530.75, plate +2.98 | ('f32', ['0', '0', [('[8B14] = table 0AEF04 or max(([8B14] - **it**), 0)', 344204), ('returns table 0AEF04 or max(([8B14] - **it**), 0)', 344204)]])
+      0x0D8AE8 up    idle hot: timing +3.07, mixture factor +0.02, pulse us +105.75, torque request +16.2, duty +17.36, boost target mm +28.35 | ('f32', ['6.6', '6.6', [('[8DA0] = **it**', 362496)]])
+      0x0D9E5E down  4400/2.4 hot: cam target -13.54 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+      0x0D9E5E up    4400/2.4 hot: cam target -13.54 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 28 changes act, against the 13 tables and 13 numbers of items 636 and 637: every one of them is on those lists.
+- OBSERVED: at high load only five act: 0x0ACCA8 (fuel, 2 %), 0x0AF764 (cam), the cut pattern 0x0AD440, two steps left at 0 (0x0D2D10, 0x0D2D30) and the fixed cam switch 0x0D9E5E.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- 0.3 s: the extra fuel for a hot engine ramps over seconds, so its numbers do not show (0x0CC288 showed up in item 646 for that).
+- A limit further than a tenth from 108 or 65 does not show.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

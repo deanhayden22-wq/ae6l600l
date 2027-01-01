@@ -15395,3 +15395,13 @@ Trace: `disassembly/analysis/undefined_levers_press_trace.txt`. Scripts: `script
 * **Transient fuel:** `0x0ACB68` most of all, then `0x0AD810`, `0x0ACCA8`, `0x0CBE20`.
 * **After a fuel cut:** `0x0CC258` = 0.15 is the limit of the extra fuel (item 220).
 * **The script now corrects the stored ROM sums with each change**, as a flash tool would. Items 636 and 637 were run again that way: same answers.
+
+---
+
+## 645. With a hot engine no undefined table or number acts that did not act warm: there is no hidden protection against heat — **ANSWERS plan row 453; CONFIRMS items 487 and 559; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/undefined_levers_heat_trace.txt`. Script: `scripts/trace/emu_undefined_levers_more.py heat` (coolant 108 °C, intake air 65 °C, high load and idle).
+
+* **All 28 changes that act are on the lists of items 636 and 637.**
+* **To back off in heat** use the two tables with a definition from item 559.
+* **Not covered:** slow ramps (0.3 s only), limits further than a tenth away.
