@@ -14454,3 +14454,15 @@ Trace: `disassembly/analysis/injector_pages_checked_trace.txt`. Check: `scripts/
 * **Corrected:** the tip-in start value on the injector page is 0.25 ms, not 1.0 (ECUFlash shows four times too much, item 509; scaling by k is still right). "37 tables ahead of ECUFlash" was withdrawn long ago (item 85). "680 cc is enough for 22 psi" holds to 5600 rpm only; at 6400 they are 97 % open. Tip-in A is never read.
 * **No contradiction:** today's injectors feed 23 / 19 / 15.5 psi at 100 % open (519) and 19 / 16 / 12 at 90 % (562).
 * **The full-pedal page** comes out the same in all 60 rows, and now says what it leaves out: injector room, fuel for rising load, air temperature, boost that lags its target.
+
+---
+
+## 580. The staged 20.19f does what it says and touches nothing else; two of its four edits are already in the 20.19e file of 29 November, so it must be built from that one — **ANSWERS plan row 394; ADDS to items 128, 568 and 575; 2026-12-31; SINGLE READER; EMULATION**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_trace.txt`. Check: `scripts/trace/emu_staged_19f.py` (6 checks, all PASS).
+
+* **Timing:** 0.70° less at 3300 to 3500 rpm and load 0.94 to 1.2, fading out to 2600 and 4000 rpm. The fall of timing with load stays at 0.3° from load 0.94 to 1.2: the line moves down, it does not get steeper.
+* **Cam:** up to 3.7° less, 1400 to 2500 rpm, load 0.9 to 1.5.
+* **Already done:** the wastegate cell at 6400 rpm and the axis of "Knock Correction Advance Max Non-Cruise" are in the file of 29 November, not in that of 22 November.
+* **The wastegate cell** acts only with the pedal nearly closed at 6400 rpm.
+* `check_tune.py` names the same four points as for 20.19e, none new.
