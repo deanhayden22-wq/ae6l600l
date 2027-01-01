@@ -13691,3 +13691,24 @@ Trace: `disassembly/analysis/learned_fuel_at_full_pedal_trace.txt`. Check: `scri
 * **Watch it together with item 494:** closed loop up to load 1.06 on the highway means more time over 40 g/s, so this cell would fill.
 * **Better than both:** the smoother airflow curve first (item 527), then the cell has little to learn.
 * **Not a proposal.** AFR 11.0 asked becomes about 11.4; no danger by itself, but it changes between drives. Before comparing full-pedal fuel look at AFL during the pull.
+
+---
+
+## 539. 7.7 hours of 20.19e logs test the cam and open-loop edits only; 18 psi was reached once for a moment, and full torque at 6400 rpm not at all — **ANSWERS plan row 352; ADDS to items 491 and 526; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/what_19e_logs_tested_trace.txt`. Check: `scripts/trace/emu_what_19e_changed.py` (5 checks, all PASS); logs: `scripts/trace/tested_cells_in_logs.py`, `scripts/trace/cam_cells_before_after.py`.
+
+| Edit in 20.19e | Time in the changed cells | Result |
+|---|---|---|
+| Cam +2.5 to +4° at load 1.0 to 1.3 | 63 min | **works:** 14.0° logged, table 14.3 (20.19c 12.4) |
+| Open loop later, 3300 to 4400 rpm | 63 min | **works:** open loop at load 0.75 to 0.80 falls from 36 to 7 %, at 0.80 to 0.85 from 64 to 42 % |
+| Target Boost 18 psi | 13 s in 23 logs, in short pieces | target is read right; reached once: 17.8 psi at 3400 rpm, 85 mph, target 17.5 |
+| Initial Wastegate Duty | 22 s | too short to judge |
+| Max Wastegate Duty | 3 s | not tested |
+| Full torque at 6400 rpm | 0.2 s, at 20 % pedal | **not tested**; no row over 6000 rpm above 25 % pedal |
+| Knock grid columns 1.2 / 1.7 / 2.2 / 2.8 | learned at load 1.1 to 1.7, −1.0 at most | upper two columns not tested |
+
+* **Knock in the changed cam cells:** same boxes of rpm and load, 0.59 steps a minute with 20.19e, 0.37 with 20.19c. **Not proven to be the cam:** 28 of the 37 events sit in two pieces of one trip, and intake air was 53 °F against 86, which alone adds over a degree of timing.
+* **If it is to be settled:** the same hill and speed twice, steady load 1.1 to 1.4 at 2900 to 3300 rpm, FBKC and FLKC logged; once with each cam table.
+* **Open loop must be read from the `CL/OL` column** (10 = open). The command moves between 14.2 and 15 in closed loop too; "below 14.6" gave the opposite answer here.
+* **One pull to 6500 rpm tests four of these edits at once** (drive H in `docs/car-log-list.md`). Injector limits of items 519 and 525 first: 18 psi is more than they feed from about 5700 rpm.

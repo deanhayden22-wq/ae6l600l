@@ -43,6 +43,8 @@ Full entry in `logs/REVIEW_LOG.md`; changeset in `tune-state.md` ("20.19d -> 20.
   *(2026-12-28: that band is logged load; it is roughly 0.79-0.84 in the ECU's load, inferred. See `tune-state.md`, 11-20.)*
 - **AVCS +3 deg at load 1.0-1.3** — delivered, knock-free in 40 s. Low-validation.
 - **Untested on 19e:** the 18 psi boost target (down from 20), WGDC, full torque to 6400 rpm, the new FLKC axis.
+  *(2026-12-31, corrections item 539, all three 20.19e folders: still untested, except that 17.8 psi was reached once, at 3400 rpm. Cam
+  and open-loop edits are tested and work. Knock steps in the changed cam cells 0.59 a minute against 0.37 on 20.19c; not proven to be the cam.)*
 - **Item 1 (injector ceiling)** now matters at a new place: full requested torque runs to 6400 rpm (was tapered to
   70 at 6400). 8-8 saw IDC 106% at 6315 rpm on 19c at ~21 psi.
 - **Item 2 (FLKC cell 29)** — cleared by the flash.
