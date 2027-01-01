@@ -1,10 +1,32 @@
-# Definition changes that wait for the owner (open-holes #14)
+# Changes to the definition file (open-holes #14)
+
+> **2027-01-01, second step, approved by Dean: the file for this car now stands alone, and the list is cleaned up.**
+> 471 entries became 419, in 18 folders that follow the order of work. Nothing in any ROM changes.
+>
+> - **No more empty folders.** ECUFlash made one for every group of `32BITBASE.xml` that has no address on this car
+>   ("Knock Sensor", "Misfire", "OBD-II", "Checksum Fix", "Fuel" and five "Alpha ..." ones). The file no longer includes the
+>   base; what it used from there is written out in it. 402 entries read the same as before on stock, 20.19f and 20.19g.
+> - **Taken out (64):** the 55 "Map Switching" / "Timing Blend" numbers (E, A7, C5), "Low Pulse Width ..." (A5, A6), three
+>   second views of an address already shown (boost threshold in bar, launch speed in km/h, "Rev Limit On"), two "AF 3
+>   Correction Adder" entries without an address, and "Tau Input A Rising Load Activation" (replaced, next line).
+> - **G1, G2 applied:** "Load Rise Fuel, Valves Open / Shut (ECT)" `0x0CD706` / `0x0CD726` and "Load Fall Fuel 1 / 2, Valves
+>   Open / Shut (ECT)" `0x0CD746`, `0x0CD766`, `0x0CD848`, `0x0CD868`. Row `0x0CD6E6` (never used) and the three numbers at `0x0CCDCC`
+>   (exhaust temperature estimate) are no longer shown. Both differ from stock in the tune and do nothing (items 433, 409).
+> - **"Wastegate Duty Cycle Frequency"** had a scaling that did not exist. It now reads in Hz (250000 / number): 25 in the tune.
+> - **"Rev Limit (Fuel Cut)"** keeps its numbers but takes the limits of its removed twin (0 to 12000 rpm; it declared 2000).
+> - **New (10):** Tip-in Timing Pull Multiplier `0x0D2C9C` and its late twin `0x0D2CA4`, Boost Cut Wait Time `0x0CBC0D`, Rear O2 Trim
+>   Limits `0x0357C8`, Extra Fuel After Fuel Cut `0x0CC410`, Small Pulse Fuel Multiplier `0x0CD078`, Small Pulse Multiplier Upper
+>   Limit `0x0CC400`, Shortest Injector Pulse `0x0CBE08`, Fuel Pump Assumed Injector Flow `0x0D6028`, Dash Fuel Use Assumed Injector
+>   Flow `0x0C14D0`.
+> - **Folder 99** holds the 48 entries that do nothing in this tune (C, and `tables-without-effect.md`).
+>
+> **Still open:** G3, the description texts (D), the too narrow limits (`editor-limits.md`).
 
 > **Applied 2027-01-01, approved by Dean: A1, A2, A3, A4, B1, B2.** Each was first re-checked against ROM bytes and by
 > running `0x031DB4` and `0x03606C` in the emulator. Names used: "AFC Model Dead Time (MAF x RPM)", "AFC Model Time
 > Constant (MAF x RPM)", "Primary Open Loop Enrichment Ramp Step (RPM)"; the `0x0CCDA0` duplicate is removed.
 > `0x0CC4A4` now shows **0.250 ms** in the tune (0.330 stock): numbers noted from the old display are four times
-> too high. **Still to do:** load it in ECUFlash and look at the entries. Everything else below still waits.
+> too high. Loaded in ECUFlash the same day. The rest of this page is the list as it was written; what is still open is said above.
 
 Written 2026-12-19 by a single reader. Nothing in `definitions/` was edited then. This is the list to act on.
 

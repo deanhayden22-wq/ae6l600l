@@ -32,7 +32,10 @@ def run(rom, f, seed, fix, args):
     e.call(f, regs=args or {4: 0, 5: 0}, fregs={4: random.Random(seed).uniform(0, 7000), 5: random.Random(seed + 1).uniform(0, 3)}, max_steps=15000)
     return hits, out
 D = defs.load(); TAB = {t.address: t for t in D.tables if t.address is not None}
+HIDDEN = {0xD2B14: (1, 4, True), 0xD39A8: (8, 1, False)}     # taken out of the definition file 2027-01-01
 def span(a):
+    if a in HIDDEN:
+        return HIDDEN[a]
     t = TAB[a]; n = 1
     for x in (t.shape or (1,)): n *= x
     st = t.scaling.storagetype if t.scaling else 'float'

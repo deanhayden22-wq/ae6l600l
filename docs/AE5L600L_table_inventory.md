@@ -1,5 +1,8 @@
 # AE5L600L — ECUFlash Def Table Inventory
 
+> **Old list.** It shows the definition files before 2027-01-01. Since then the car's file stands alone, with 419 entries in 18 folders
+> ([definition-renames.md](definition-renames.md)).
+
 Generated from def files in `definitions/`. Inheritance: `32BITBASE` → `AE5L600L 2013 USDM Impreza WRX MT` → `AE5L600L MerpMod SD`.
 
 **Total unique tables visible to this ROM: 1350**

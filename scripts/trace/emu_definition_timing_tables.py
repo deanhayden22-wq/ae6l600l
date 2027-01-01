@@ -5,7 +5,7 @@ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
 import definition_tables as T
 from emu_torque_self_tests import mk
 import emu_requested_torque as Q
-PAT, TAG = 'Ignition', 'timing tables'
+PAT, TAG = T.TIMING, 'timing tables'
 SHUT, OPEN = 'while both tumble valves are shut', 'tumble valves open, normal driving'
 N = {
  0xD31A6: ('', 'yes', SHUT), 0xD31B6: ('', 'yes', OPEN), 0xD31C6: ('', 'yes', SHUT), 0xD31D6: ('', 'yes', OPEN),
@@ -26,19 +26,19 @@ if __name__ == '__main__':
     ok = []
     def report(n, good, s):
         ok.append(bool(good)); print(n, 'PASS' if good else 'FAIL', s)
-    rows, bad, n = T.build(PAT, N)
+    rows, bad, n = T.build(PAT, T.notes())
     if '--write' in sys.argv:
         T.write(TAG, rows)
     report('T1', not bad, f'{n}: axes and compared cells agree with the code; problems: {bad}')
     sc = T.scales(PAT)
     odd = {hex(a): s for a, s in sc.items() if s not in (None, (1.0, 0.0), (100.0, -100.0), (.004, 0.0))}
-    report('T2', set(odd) == {'0xd5454'}, f'numbers shown = numbers used, apart from {odd} (5th gear timing, multiplied by 0 in the code)')
+    report('T2', not odd, f'numbers shown = numbers used; apart from: {odd}')
     geo = [hex(t.address) for t in T.tables(PAT) if t.address in T.records() and not T.geometry(t, T.records()[t.address][0][0])]
     report('T3', not geo, f'axis addresses and sizes: {geo}')
     doc = open(os.path.join(T.R, 'docs/definition-names-checked.md')).read()
     report('T4', all(r in doc for r in rows), 'the document holds exactly these rows')
     dat = {T.L4(r + 8): r for r in (0xADB4C, 0xADB60, 0xADB74, 0xADB88, 0xADBC4, 0xADBD8, 0xADBEC, 0xADC00)}
-    nm = {r: next(t.name for t in T.tables(PAT) if t.address == a) for a, r in dat.items()}
+    nm = {r: next(t.name for t in T.tables('.') if t.address == a) for a, r in dat.items()}
     for path in ('rom/ae5l600l.bin', 'rom/AE5L600L 20g rev 20.19c.bin', 'rom/AE5L600L 20g rev 20.19e.bin'):
         img = open(os.path.join(T.R, path), 'rb').read()
         def pick(fn, **b):

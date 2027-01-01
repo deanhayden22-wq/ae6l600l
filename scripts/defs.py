@@ -3,16 +3,24 @@
 defs.py - load and RESOLVE the RomRaider/ECUFlash definition XMLs for AE5L600L.
 
 The definitions are the project's ground truth for table identity, geometry and
-units.  They are split across three files and the split is not decorative:
+units.
+
+SINCE 2027-01-01 THE CAR'S FILE STANDS ALONE.  It carries every type, axis,
+scaling and description itself and has no <include>, so nothing is taken from
+32BITBASE.xml: a base name this car does not have can no longer show up in
+ECUFlash as an empty folder.  Defs() follows the file: no <include>32BITBASE
+means no inheritance (Defs.inherits is False).  The inheritance rules below
+still apply to older revisions of the file, which do have the <include>.
+
+The three files:
 
     definitions/32BITBASE.xml                            2117 <table>, 222 <scaling>
         ABSTRACT.  Names, categories, descriptions, axis shape, scaling refs.
         NO addresses -- it describes every Subaru 32-bit ROM, not this one.
 
-    definitions/AE5L600L 2013 USDM Impreza WRX MT.xml     716 <table>,  17 <scaling>
-        CONCRETE.  Same names + address= for THIS ROM, and a handful of
-        overrides where the generic base entry is wrong for this ROM.
-        Declares <include>32BITBASE</include>.
+    definitions/AE5L600L 2013 USDM Impreza WRX MT.xml
+        CONCRETE.  Every table this ROM has, with address=.  Stands alone.
+        (Before 2027-01-01: 471 entries, <include>32BITBASE</include>.)
 
     definitions/AE5L600L MerpMod SD.xml                    19 <table>,   8 <scaling>
         Speed-density port.  Declares <include>AE5L600L</include>.
@@ -566,8 +574,10 @@ class Defs:
             self.base_by_name.setdefault(n, el)
 
         # ---- scalings (project layer shadows base by name) ----
-        self.scalings: Dict[str, Scaling] = dict(self.base_scalings)
         proot = ET.parse(project_xml).getroot()
+        # A file without <include>32BITBASE takes nothing from the base.
+        self.inherits = any((i.text or "").strip() == "32BITBASE" for i in proot.findall("include"))
+        self.scalings: Dict[str, Scaling] = dict(self.base_scalings) if self.inherits else {}
         plines = _line_map(project_xml, proot)
         proj_scalings = _parse_scalings(proot, "project", plines["scaling"])
         for k, v in proj_scalings.items():
@@ -618,7 +628,7 @@ class Defs:
     # -- the inheritance rule --------------------------------------------
     def _resolve(self, el: ET.Element, line: Optional[int], source: str) -> Table:
         name = el.get("name")
-        base = self.base_by_name.get(name)
+        base = self.base_by_name.get(name) if self.inherits else None
         prov: Dict[str, str] = {}
 
         def pick(attr, node=el, bnode=base):
@@ -812,7 +822,7 @@ class Defs:
     def element_overrides(self) -> List[Tuple[str, str, Optional[str], Optional[int]]]:
         """Axes where the project's elements= disagrees with 32BITBASE."""
         out = []
-        for t in self.tables:
+        for t in self.tables if self.inherits else ():
             base = self.base_by_name.get(t.name)
             if base is None:
                 continue
@@ -829,7 +839,7 @@ class Defs:
     def attribute_overrides(self, attr: str) -> List[Tuple[str, str, str]]:
         """Matched tables where the project restates `attr` differently."""
         out = []
-        for t in self.tables:
+        for t in self.tables if self.inherits else ():
             base = self.base_by_name.get(t.name)
             if base is None:
                 continue

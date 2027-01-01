@@ -12,11 +12,21 @@ U2 = lambda a: int.from_bytes(C[a:a + 2], 'big')
 flat = lambda v: [x for y in v for x in (flat(y) if isinstance(y, list) else [y])]
 NAME = {'6350': 'coolant', '6354': 'coolant', '6364': 'intake air temp', '6624': 'engine speed', '679C': 'map engine speed', '7F4C': 'map engine speed', '63F8': 'load', '63C4': 'airflow', '620C': 'manifold pressure',
         '6210': 'manifold minus outside pressure', '6898': 'outside pressure', '62DC': 'throttle plate', '64D8': 'pedal', '4130': 'battery', '8558': 'requested torque', '5CA0': 'boost error', '6634': 'rpm change',
-        '62E4': 'plate change', '7324': 'base pulse', '7348': 'base pulse', '7F6C': 'intake air timing term', '40E0': 'front sensor current', '4000': 'MAF voltage', '4150': 'engine speed', '6420': 'airflow', '895C': 'idle target',
+        '62E4': 'plate change', '7324': 'base pulse', '7348': 'base pulse', '7344': 'base pulse', '7F6C': 'intake air timing term', '40E0': 'front sensor current', '4000': 'MAF voltage', '4150': 'engine speed', '6420': 'airflow', '895C': 'idle target',
         '65FC': 'speed', '3234': 'IAM', '5CA4': 'target boost', '5CB0': 'integral', '5C98': 'wastegate duty', '8258': 'knock advance', '4300': 'MAP voltage'}
 WANT = {'coolant': 'Coolant', 'intake air temp': 'Intake Temp', 'engine speed': 'Engine Speed', 'map engine speed': 'Engine Speed', 'load': 'Engine Load', 'airflow': 'Mass Airflow|MAF', 'manifold pressure': 'Manifold Pressure',
         'manifold minus outside pressure': 'Manifold Pressure', 'outside pressure': 'Atmospheric', 'throttle plate': 'Throttle', 'pedal': 'Accelerator|Requested', 'battery': 'Battery', 'requested torque': 'Requested Torque', 'boost error': 'Boost Error',
-        'rpm change': 'Engine Speed Delta', 'plate change': 'Throttle Angle Change', 'base pulse': 'Pulse Width', 'intake air timing term': 'IAT', 'front sensor current': 'Front Oxygen', 'MAF voltage': 'MAF', 'idle target': 'Idle Speed Error'}
+        'rpm change': 'Engine Speed Delta', 'plate change': 'Throttle Angle Change', 'base pulse': 'Pulse', 'intake air timing term': 'IAT', 'front sensor current': 'Front Oxygen', 'MAF voltage': 'MAF', 'idle target': 'Idle Speed Error'}
+
+
+# Sections of docs/definition-names-checked.md, by ECUFlash folder (the folders of 2027-01-01).
+FUEL, TIMING, OTHER = '^(06|07|08|09|10|11) ', '^(03|04|05) ', '^(01|02|12|13|14|15|16|99) '
+
+
+def notes():
+    """The hand-written remarks of the three scripts together: a table keeps its remark when it changes folder."""
+    import emu_definition_fuel_tables as F, emu_definition_timing_tables as G, emu_definition_other_tables as O
+    return {**F.N, **G.N, **O.N}
 
 
 def tables(pat):

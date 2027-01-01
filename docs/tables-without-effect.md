@@ -5,6 +5,9 @@ table. "Switch" is what keeps the table off. Evidence: `scripts/trace/emu_tables
 runs each reader as the car has it (table never read, or result unchanged) and
 again with the switch flipped (table read, or result changed).
 
+Since 2027-01-01 ECUFlash shows these in the folder "99 No Effect In This Tune", apart from "Timing Blend RPM Limit" and
+"Low Pulse Width ...", which are no longer shown.
+
 ## Never read
 
 | Table | Address | Switch, as the car has it | Edit instead |
@@ -45,9 +48,8 @@ If "CL to OL Delay" is ever set above 0 again, the last two rows come back to li
 ## What this list does not promise
 
 Changing 206 of the 291 tables tried changed something in the function that reads
-them. That is not proof of an effect on the engine. The tables called "Map Switching ..."
-and most called "Timing Blend ..." have names that do not say what they do (item 38);
-leave them alone. A table missing from this page was not shown to be without effect.
+them. That is not proof of an effect on the engine. The numbers once called "Map Switching ..."
+and "Timing Blend ..." are out of the definition file; `definition-names-checked.md` says what each does. A table missing from this page was not shown to be without effect.
 
 Added by item 436: "Rev Limit On (2)" and "Rev Limit Off (2)" (`0x0CC508`, `0x0CC50C`; the launch patch replaced their
 reader) and "MAF Compensation (IAT)" (`0x0C3BB0`; read, but every cell is 0 %). Edits of the tune itself: [tune-edits.md](tune-edits.md).

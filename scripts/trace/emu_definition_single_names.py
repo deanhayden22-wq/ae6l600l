@@ -1,4 +1,5 @@
-"""Single numbers of the definition file, groups "Map Switching" and "Timing Blend" (corrections item 432):
+"""The 55 single numbers of the former definition groups "Map Switching" and "Timing Blend" (corrections item 432; taken out of
+the definition file 2027-01-01, because almost every name was wrong and no tune changed one):
 each row of docs/definition-names-checked.md names the RAM cell the number is compared with; here that is checked
 against the code (constant_uses), and three routines are run with the number just met and just missed."""
 import re, sys
@@ -12,9 +13,9 @@ def ok(c, t):
     print(('PASS ' if c else 'FAIL ') + t); bad += not c
 doc = open('docs/definition-names-checked.md').read()
 rows = re.findall(r'^\| `(0x0D2[0-9A-F]{3})` \| ([^|]+) \| [^|]+ \| ([^|]+) \| (yes|no) \|', doc, re.M)
-names = {t.address: t.name for t in defs.load().tables if t.address and not t.axes and 'Map Switching' in (t.category or '')}
-ok(sorted(int(a, 16) for a, *_ in rows) == sorted(names), f'{len(rows)} rows = every single number of the two groups')
-ok(all(names[int(a, 16)].replace('Map Switching ', '').replace('Map Switch ', '').replace('Timing Blend ', '') == n for a, n, *_ in rows), 'names as in the definition file')
+shown = {t.address for t in defs.load().tables}
+ok(len(rows) == len({a for a, *_ in rows}) == 55, f'{len(rows)} rows = every single number of the two groups')
+ok(not [a for a, *_ in rows if int(a, 16) in shown], 'none of them is in the definition file any more')
 uses = CU.collect(0x3E000, 0x48000); n = 0
 for a, _, what, _ in rows:
     m = re.match(r'`\[(\w{4})\]`', what)
