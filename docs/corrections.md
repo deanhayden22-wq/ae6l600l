@@ -14616,3 +14616,14 @@ Trace: `disassembly/analysis/defrost_on_the_highway_trace.txt`. Check: `scripts/
 * **Indirectly:** the compressor takes power, so at the same speed load goes up. A load 0.05 higher means 0.17 AFR richer command at 3100 rpm, load 1.0. That is in the logged command too, so it cannot make a gap between command and wideband.
 * **Battery:** 0.5 V less adds 0.056 ms of injector time, which is the dead time table doing its job.
 * **For the on / off test at steady 5th gear, load about 1.0:** compare wideband over command, not the wideband alone. Log battery (id `0x01C`), pump duty `0xFFFF8354` and byte `0xFFFF5BE2`. If the gap follows the compressor, the cause is hardware: pump voltage under load or the grounds. If not, the defrost is out.
+
+---
+
+## 592. `scripts/score_log.py` scores the knock of the next drives in one command; on the old logs it gives the counts of items 581 and 589 — **ANSWERS plan row 406; FOLLOWS items 582, 588 and 589; 2026-12-31; SINGLE READER; LOG TOOL**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/score_log_trace.txt`. Check: `scripts/trace/emu_score_log.py` (8 checks, all PASS, needs no raw log).
+
+* **Prints for each of three zones:** minutes, steps, incidents, the count before, and FEWER, MORE or "not enough yet", each wrong at most one time in ten.
+* **The 20.19e logs:** 27.1 min with 9 incidents on the highway, 1.2 min with 6 in pull-aways, as counted before. Of full pedal with boost there are 0.6 s at a stretch.
+* **A trap for any log count:** a folder can hold `day1.csv`, a file for all days and the `log000N.csv` parts with the same rows. Taken together the 12-9 folder counts everything three times. The tool counts each row once.
+* **Stricter than item 582:** the count before (17 in 52 minutes) is uncertain too. "FEWER" needs 4 or fewer in 30 minutes, 11 or fewer in 60.

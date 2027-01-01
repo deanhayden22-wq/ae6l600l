@@ -100,3 +100,18 @@ in low gears, not zero. Because this zone fills by a few seconds per pull-away, 
 
 `python scripts/check_tune.py "rom/<the new file>.bin"` now also says when one of the four timing maps or one of the two cam maps was forgotten, when the gear tables A, B, C differ, and when the file was started from the 20.19e of
 22 November. For a right 20.19f it prints nothing that it does not print for 20.19e itself: duty, cut, feed, gear4.
+
+## Scoring the next drive: one command (item 592)
+
+```
+python scripts/score_log.py "logs/<day>" "logs/<next day>"
+```
+
+All folders of one rev together. It prints minutes, incidents and a verdict for the highway, for pull-aways in 1st to 3rd and for roll-ons in 4th and 5th, and says whether the full pedal pull is still missing. **"Not enough yet" is
+the normal answer at first.** It is stricter than the table above, because it also allows for chance in the old count. "FEWER" on the highway needs at most:
+
+| Minutes in the zone | 10 | 15 | 20 | 30 | 45 | 60 | 90 |
+|---|---|---|---|---|---|---|---|
+| Incidents | 0 | 1 | 2 | 4 | 7 | 11 | 18 |
+
+Pull-aways: 0 in 1 minute, 3 in 2, 5 in 3, 10 in 5.
