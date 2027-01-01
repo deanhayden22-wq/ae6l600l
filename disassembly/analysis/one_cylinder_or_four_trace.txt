@@ -1,0 +1,56 @@
+====================================================================================================================
+HOW MANY KNOCKS TELL ONE CYLINDER FROM FOUR
+====================================================================================================================
+Date           : 2026-12-31 (Batch 58 row 412, corrections item 598)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_one_cylinder_or_four.py (all PASS); fn_dump listings.
+Builds on      : items 532, 581, 595, 596
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 412): how long must the highway drive with the knock cells be before its answer can be believed?
+
+SHORT ANSWER: about half an hour in the highway zone; a quarter of that at light load.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Exact chances of how n knocks spread over four cylinders. "Needed" means: seen in 4 of 5 drives with at most 5 % false alarm. Rates from items 581 and 596.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    knocks seen | the leading cylinder must have at least, to say "not all alike" (5 % error)
+       3: never, 4: 4, 5: 5, 6: 5, 8: 6, 10: 7, 12: 8, 15: 9, 20: 11, 30: 14
+    knocks needed to see it in 4 of 5 drives: {'all from one cylinder': 4, '80 % from one': 9, '60 % from one': 21, '40 % from one': None}
+    minutes for that:
+       steps of FBKC on the highway (0.33 a minute)                                     all from one cylinder 12, 80 % from one 27, 60 % from one 64, 40 % from one over 182
+       every flag in 5th gear, 2400 to 3100 rpm, light load (0.25 per 1000 firings)     all from one cylinder 3, 80 % from one 7, 60 % from one 15, 40 % from one over 44
+       every flag at 2000 to 2400 rpm, light load (0.45)                                all from one cylinder 2, 80 % from one 5, 60 % from one 11, 40 % from one over 30
+    flags that come on the first firing after a gain step, of n: needed for 5 % error, by how often the gain steps anyway
+       gain steps in  1 % of firings: 1 of 3, 1 of 5, 2 of 10
+       gain steps in  5 % of firings: 2 of 3, 2 of 5, 3 of 10
+       gain steps in 20 % of firings: 3 of 3, 4 of 5, 5 of 10
+    O1 PASS the chances add up
+    O2 PASS five knocks are enough if all come from one cylinder
+    O3 PASS a weaker lean needs more
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHY THREE KNOCKS ARE NEVER ENOUGH: three from one cylinder happen in 1 of 16 cases by chance.
+2. A REAL KNOCK can also prefer a cylinder, for instance the one that runs hottest. One leading cylinder alone does not prove noise; the same one at light load does point to it.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The counters go back to 0 at every start and after 254. None of the channels has been tried on the car.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

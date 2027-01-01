@@ -14707,3 +14707,20 @@ Trace: `disassembly/analysis/knock_singly_or_in_bunches_trace.txt`. Script (not 
 * **No day stands out** more than chance allows, with five tunes and 40 to 100 °F in the set.
 * **`score_log.py`** is wrong about 7 times in 100 each way after 30 minutes with nothing changed, as promised. If knock did come in bunches twice as wide as dice, it would be 13 to 15.
 * **It fits a detector that goes off by itself (item 596),** but knock from a steady cause would look the same (inferred).
+
+---
+
+## 598. Half an hour on the highway with the knock counters can tell one cylinder from four: 5 of 6 or 7 of 10 knocks from one cylinder is enough — **ANSWERS plan row 412; FOLLOWS items 532, 595 and 596; 2026-12-31; SINGLE READER; CHANCES ONLY**
+
+Page: `docs/next-steps-with-the-car.md`. Trace: `disassembly/analysis/one_cylinder_or_four_trace.txt`. Check: `scripts/trace/emu_one_cylinder_or_four.py` (3 checks, all PASS).
+
+| Knocks come | Knocks needed | Minutes, steps on the highway | Minutes, every flag at 2400 to 3100 rpm, light load |
+|---|---|---|---|
+| all from one cylinder | 4 | 12 | 3 |
+| 80 % from one | 9 | 27 | 7 |
+| 60 % from one | 21 | 64 | 15 |
+| 40 % from one | over 60 | over 3 h | over 44 |
+
+* **To say "not all alike"** (5 % error): 4 of 4, 5 of 6, 6 of 8, 7 of 10, 8 of 12, 9 of 15.
+* **Gain steps** (`0xFFFF81D0` to `81D3`): if the gain steps in 5 % of the firings, 2 of 5 knocks right after a step are already more than chance.
+* **Compare light load with highway.** The same cylinder leading in both points to one source, a sensor, gain or mechanical noise. Different ones, or all alike on the highway, leave knock open.

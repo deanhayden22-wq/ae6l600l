@@ -9,6 +9,9 @@ From items 545 and 580 to 595. Nothing here is built or flashed; the edits are t
 | Highway, 5th gear, half an hour or more at 3100 to 3600 rpm | G | **Is the highway knock real?** One cylinder's count going up, just after its gain step changes: noise or the sensor, and less timing will not help. Spread over cylinders, with the signal far over the threshold: real |
 | On the same drive: defrost two minutes on, two off, three times | J | Does the mixture follow the compressor? If yes, look at pump voltage and grounds. The program itself changes nothing there (591) |
 
+**How long (item 598):** half an hour in the zone for the steps on the highway. Write down the four counters (`0xFFFF81AD` to `81B0`) at each FBKC step. "Not all cylinders alike" can be said when one of them has 4 of 4, 5 of 6,
+7 of 10 or 9 of 15 knocks. The counters also run at light load: 10 to 15 minutes of calm 5th gear at 2400 to 3100 rpm give as many. If light load and highway point at the same cylinder, they have the same source.
+
 It can be skipped. Then 20.19f is flashed without knowing whether its timing half has anything to work on.
 
 ## 2. Build 20.19f
