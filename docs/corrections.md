@@ -13671,3 +13671,23 @@ Two degrees less at load 2.13 and more, 2600 to 4400 rpm, tried in copies of 20.
 * **The smallest edit is enough:** under load the program is in Non-Cruise, and the "Reference" twin is only an upper limit (item 127). Lowering Primary needs no twin; raising it does.
 * **Nothing else moves:** cam target, duty, mixture, torque request and the neighbours at load 1.9 and under, 2200 and 4800 rpm.
 * **Not a proposal.** Item 526 rests on nine knocks in two minutes above load 2.0. More log time there comes first.
+
+---
+
+## 538. The learned fuel cell full pedal uses is filled by cruise at 40 to 50 g/s, which wants 2 to 5 % less fuel; full pedal does not, so once it fills, full pedal runs that much leaner — **ANSWERS plan row 351; ADDS to items 116, 480, 505 and 527; 2026-12-31; SINGLE READER; 17.5 HOURS OF LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/learned_fuel_at_full_pedal_trace.txt`. Check: `scripts/trace/emu_learned_fuel_at_full_pedal.py` (5 checks, all PASS); logs: `scripts/trace/learned_fuel_at_full_pedal.py`.
+
+| Airflow | What the logs ask for | What the cell held |
+|---|---|---|
+| over 40 g/s, closed loop (almost all of it 40 to 50) | AFC + AFL −2 to −5 % | 0 to −0.8 %, 20.19c up to +1.6 |
+| 60 to 170 g/s, open loop | 3 to 4 % less fuel | the same cell |
+| 170 to 220 g/s, open loop | 1 % **more** fuel (19 points) | the same cell |
+
+* **Why it is still empty:** closed loop over 40 g/s comes in short pieces, 24 minutes of 5.7 hours. Learning needs calm driving (inferred). Two minutes at a steady 43 g/s fill it in the whole program.
+* **What happens then:** full pedal 3 % leaner for a curve that reads 4 % too high at 43 g/s only.
+* **With the limit at 50 g/s, as in stock,** ("A/F Learning #1 Airflow Ranges", `0x0CC07C`) that value goes into the cell below and full pedal keeps 0. Closed loop over 50 g/s was 0.1 minutes in all logs.
+* **The price:** full pedal then never learns anything, also not a change of fuel (item 505: 3.5 % with 10 % alcohol).
+* **Watch it together with item 494:** closed loop up to load 1.06 on the highway means more time over 40 g/s, so this cell would fill.
+* **Better than both:** the smoother airflow curve first (item 527), then the cell has little to learn.
+* **Not a proposal.** AFR 11.0 asked becomes about 11.4; no danger by itself, but it changes between drives. Before comparing full-pedal fuel look at AFL during the pull.

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 00:50",
+ "generated": "2027-01-01 00:54",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 512
+  "disassembly_corpus_files": 513
  },
  "taxonomy": [
   {
@@ -10985,7 +10985,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/cold_start_alcohol_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/cold_start_alcohol_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
