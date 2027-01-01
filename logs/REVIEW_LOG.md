@@ -30,6 +30,315 @@ Per-entry template:
 
 <!-- Entries below this line, newest first -->
 
+## 2026-12-06 .. 2026-12-09 — logs: logs/12-9 20.19e/12-9 20.19e day1.csv … day4.csv — rom: 20.19e
+
+Eleven source logs, 356 min, uploaded as one folder. Split by the logger's continuous clock into four days:
+day1 = log0001-0003 (146.5 min, road trip out), day2 = log0004-0007 (166.5 min, trip back, cold start), day3 =
+log0008-0009 (23.9 min, two cold-start commutes), day4 = log0010-0011 (19.3 min, town). **Dates are inferred**
+(last log taken as 12-9, earlier ones placed by clock offset: 0 h, +24.5 h, +45 h, +69 h); not confirmed by Dean.
+No reflash (rev confirmed 19e; AFL and FLKC carried over). AVCS p95 19-20 every day, no lockout. IAM 1.0.
+**First real highway sample on 19e: 143 min in 5th above 70 mph (max 97.6).** No WOT at all: Throttle max 51%,
+pedal max 76%.
+
+**Knock:** 24 incidents, 32 FBKC steps, min -4.2. Classifier: 18 load, 3 shift, 3 maybe-shift. 19 of 24 sit at
+load 0.93-1.33.
+- **Steady 5th-gear cruise, 10 incidents:** 3227-3529 rpm x load 0.93-1.14, 81-89 mph, throttle 23-28%, OL,
+  timing 19.5-20.5, avcs 13-14, wb 12.3-13.2, IAT 39-72. Nine are single -1.4 steps; one is -1.4 then -2.8 =
+  **-4.2 at 3338 x 0.96** with nothing changing (pedal 18%, load flat for 1 s before). Each clears in ~2 s.
+  Cell 3100-3600 x 0.90-1.10 in 5th: 11 steps / 1530 s = **0.43 steps per minute**. Same cell on earlier revs:
+  19c 2 / 485 s (0.25), 20.19 3 / 900 s (0.20), 18a 6 / 905 s (0.40). Not distinguishable from history
+  (observed); it is a long-standing light knock in a cell that is 7% of this log. Timing there reads 20.5 in
+  cold air (11-20 also 20.5) against 18.5-19.5 in summer.
+- **Low-rpm pull-away, 5 incidents:** 1720-2310 rpm x load 1.02-1.18 in 1st-3rd, closed loop (one OL at ECT 145),
+  wb 14.4-15.6, avcs 13-14, IAT 52-84, three of them -2.8. This is the low end of the 19e AVCS +3 zone and the
+  item flagged on 11-28. Zone 1600-2400 x 1.0-1.3, gears 1-3, pedal on: 19e 10 steps / 118 s (5.1 per min,
+  this log 8 / 88 s) vs 19c 4 / 239 s (1.0 per min). **Confounded:** the 19c residency is all summer (IAT
+  87-109, timing 15-16 there); 19e is cold (IAT 52, timing 17.5). 20.19 in July read 3 / 31 s (5.9 per min) at
+  avcs 10. So cam +3 and cold-air timing +2 both sit under it (inferred; not separable from logs).
+- Whole AVCS +3 zone (1600-3800 x 1.0-1.3, all gears): 19e 22 steps / 1901 s (0.69 per min) vs 19c 12 / 1451 s
+  (0.50) and 20.19 11 / 1148 s (0.57). No clear change.
+- In boost: 3218 x 2.35 -> 3.25, 5th-gear roll-on to 17.8 psi, -2.1 (wb 10.3-10.9); 3374 x 2.45 at 10.3 psi -1.4;
+  5205 x 2.57 at 10.3 psi in 3rd, -1.4 for 0.3 s (avcs 4).
+- Remaining: clutch take-up at 1251 rpm, one post-shift / fuel-resume -2.8 at 2810 x 1.11, one tip-in at
+  3105 x 1.29, one 5th-gear lug at 2505 x 1.49 after a cut.
+**FLKC (new axis 1.20/1.70/2.20/2.80), first real data:** works as designed (observed). Only cell 16 (2800-3400
+rpm x load 1.2-1.7) ever held a value. Day1: -1.0 written at t=1141 s, 14 s after a -1.4 FBKC that crossed load
+1.2; read back -0.5 at 1215 s and 1344 s, -0.25 from 1352 s, last seen 1484 s. Day2: same cell -1.0 at 1714 s
+after a 3rd-gear -1.4, back to -0.25 by 2184 s, 0 for the rest of the trip. Band 0 (load < 1.2) stayed 0, as
+intended, so **the cruise knock at load 0.93-1.14 is never learned**; FBKC handles each event.
+**WOT:** none. Boost events (mrp > 8): 12, all part throttle. Best: 5th-gear roll-on 3200 -> 3570 rpm, peak 17.8
+psi vs target 17.5-18.1, throttle 39-47%, wgdc 60-71, wb 10.5 vs FFB 10.6. No overshoot beyond +0.3. IDC max
+73.3 at 5051 rpm / 11.2 psi / 34% throttle. A 1st-gear part-throttle rev reached 6394 rpm at 34 mph (load 1.0).
+**18 psi held target, WGDC and the top end are still untested (no held WOT on any 19e log).**
+**Highway open loop (the 0.73-column change), now measured:** 5th > 70 mph, pedal on, 143 min: 48.0% OL
+(11-20: 42.1% on 14.9 min; 19c 11-20 + 8-14 pooled: 50.8% on 31 min). At matched rpm x load cells (91% of this
+log's highway samples) 19e is 46.9% against 53.5% predicted from 19c cell rates. Load where OL share crosses
+50%: 3100-3300 rpm 0.825 -> 0.85; 3300-3500 0.775 -> 0.825; 3500-3700 0.75 -> 0.80. Cell 3300-3700 x 0.75-0.80:
+13% OL (n=7916) vs 37% on 11-20. By speed: 70-75 mph 29% OL, 75-80 34%, 80-85 54%, 85-90 61%. **The entry moved
+up by 0.025-0.05 load as built; 80-90 mph cruise sits at load 0.85 and is still about half open loop.**
+wb < 12.5 for 15.5% of highway time (16.3% on 11-20), < 11.5 for 1.8%.
+**MAF corr / fuelling:** CL total trim -1.2 (day1), -1.7 (day2), -1.3, -1.6; -0.8 .. -2.1 across 1.5-2.5 V
+(n=180.8k). AFL sits at -2.3 .. -4.7 in the two cruise airflow ranges with AFC +1.1 .. +2.6 against it; idle
+range AFL +0.8 .. +3.1, idle total trim +2.3. Steady OL wb - FFB (8-sample lag): load 0.70-0.85 **+0.37**
+(n=10.2k), 0.85-1.2 **-0.38 day1 / +0.17 day2**, 1.2-2.0 -0.63 / -0.39.
+- **Matched-cell day-to-day shift (observed, cause unknown):** steady OL at 3150-3450 rpm x load 0.90-1.00,
+  same FFB (12.9), same IPW (6.40 ms median), same MAF (51-53 g/s), same AFL (-0.78): wideband 12.32-12.40 on
+  day1 (IAT 39-43, ATM 14.5-14.8) and 12.66 -> 12.99 -> 13.29 across log0004 -> log0005 on day2 (IAT 54-72, ATM
+  14.07-14.36). 0.9 AFR (7%) at the same commanded fuel. CL trim at 2.3-2.5 V moved far less (log0001 -1.2,
+  log0004 -3.3, log0005 -0.4). Was the car refuelled between the two legs? Not IAT (11-20 at IAT 50 read -0.39).
+  **Follow-up the same day (Dean: there was a fill-up; which stop is not yet known):**
+  - The stock front A/F sensor shows the same shift (12.06-12.29 day1 -> 12.63-13.09 day2 in that cell), so it is
+    a real mixture change, not a wideband artefact (observed).
+  - Air metering is the same both days: MAF per rpm per MAP, temperature-corrected with IAT, 0.368-0.369 day1 vs
+    0.369-0.381 day2 (observed). No sign of a leak or a MAF shift of that size.
+  - Size, same driving, 3100-3500 rpm above 70 mph: OL error (wb / FFB - 1) averages -3.6% on day1 and +1.9% on
+    log0005 = **+5.5 points**; CL trim in the adjacent cell (load 0.65-0.82) goes -2.2% -> +0.2% = **+2.4 points**.
+    A fuel change would move both by the same amount.
+  - It is not a step at any engine-off gap. OL error drifts leaner inside each highway leg (log0001 -4.5 -> -2.3
+    over 70 min; log0004 -1.4 -> +0.1; log0005 +0.1 -> +2.9) and is unchanged across the 3.3 min stop between
+    log0004 and log0005 (+0.1 before, +0.1 after).
+  - Reading at that point: the fill explains at most the ~2 points common to CL and OL.
+  **Route from Dean (same day), which settles the fill:** log0001 = Plymouth NH -> Plaistow (101.5 mi), log0002 =
+  Plaistow -> Boston (41.1 mi), overnight, log0004 = Boston -> Dracut (39.7 mi; 13 min warm-up idle, a 9.4 min
+  engine-on stop at mile 38.6), **fuel = the 3.3 min engine-off gap between log0004 and log0005**, log0005 =
+  Dracut -> Concord (pizza, ~2 min stopped at mile 44) -> Plymouth (94.5 mi).
+  - Across the fill, same cell at FFB ~12.9: last 16 miles on the old tank +0.1 / +1.1%, first 16 miles on the new
+    tank -0.2 / -1.1 / +0.9%. **No change at the fill (observed). The fuel is not the cause.**
+  - The shift is in two other places: overnight in Boston on the OLD tank (log0001 / log0002 average -3.6%, log0004
+    about 0%), and near Concord, 44 miles after the fill (about 0% before, +2.2 .. +3.0% after, stock sensor
+    -1.2 -> +1.2%). Pulse width per unit air is the same on both sides of each.
+  - Only logged channel that moves with it: barometer. Plymouth read 14.51 psi leaving and 14.07 returning; highway
+    legs in the corpus at <= 14.36 psi read -0.13 .. +0.45 AFR (5 legs), at >= 14.5 psi -0.38 .. -0.61 (3 legs).
+    No mechanism of that size identified, and the Concord step does not line up with it. Hunch only.
+  - **Weather, from Dean:** leaving Boston on day2 it was warm, humid and raining on and off; day1 was cold
+    (IAT 39-43). So the overnight shift coincides with a weather change, and this is very likely the same thing as
+    the standing "cold rich bias" (cold dry days rich of command, summer and this humid day lean of command).
+  - Not the ECU: pulse width per unit air is the same on both days at the same FFB (effective pulse +0.9% on day2,
+    which reads 5.5 points LEANER). No compensation table is doing this.
+  - Direction check on the obvious mechanisms (inferred): colder fuel is denser, ~1-2 points rich on the cold day,
+    in CL and OL alike, which is about the CL shift seen (+2.4). Humidity displaces oxygen and would make the
+    humid day RICHER, the wrong way, ~1 point. That leaves ~3-4 points that show only in open loop, unexplained.
+  - Correction to the air-metering bullet above: the MAF-vs-MAP match uses IAT as the charge-temperature proxy. A
+    rain-wet top-mount intercooler could hide 2-3% there, so air metering is checked to about +/-3%, not 1-2%.
+  - **Defined fuel modifiers keyed on ATM or IAT, checked (Dean's question):** `MAF Compensation (IAT)` (`0xC3BB0`)
+    all zero. `Front Oxygen Sensor Compensation (Atm. Pressure)` (`0xC3708`): tune axis 10.13/11.64/13.15/14.00 psi
+    -> 2.0/1.213/1.109/1.0 (stock axis ends 14.66, first cell 1.4), so it is 1.0 on both days (ATM 14.07-14.80) and
+    it only scales the front sensor's distance from 14.7. `Engine Load Compensation (MP)` is keyed on manifold
+    pressure, which matched (11.9-12.3 psi both days). `Injector Latency` is battery x manifold pressure. The decoded
+    pulse formula (item 115) has no ATM or IAT term. Data closes the undefined-table gap: logged MAF g/s per MAF
+    volt is identical on log0001 and log0005 (66 voltage bins, median difference -0.03%), and pulse per unit air
+    at equal FFB matches, so nothing keyed on weather moved either the air number or the pulse.
+  - Front O2 tables vs stock, byte-compared in the garn base and all 19 bins 20.8 .. 20.19e: `Front Oxygen Sensor
+    Scaling` (`0xD8DA8`, axis `0xD8D74`) and `Front Oxygen Sensor Rich Limit` (`0x21CAC`, 11.025) are identical to
+    stock everywhere. Only the Atm. Pressure compensation differs: stock and garn base `b333 9b44 8df4 8000` on axis
+    ..14.66 psi; 20.8 onward `ffff 9b44 8df4 8000` on axis ..14.00 psi.
+  - Cause: not identified. Working rule: one day's wideband in open loop carries about +/-3% of weather.
+  **Re-measured with strict windows (4 s, FFB range < 0.2, rpm range < 80, throttle range < 1.6; 165 windows):**
+  - FFB 12.2-12.6 (load ~1.25): day1 -4.1% (n=13), day2 Dracut -> Concord **-5.0%** (n=11), Concord -> Plymouth
+    **-0.4%** (n=12). Stock sensor -8.0 / -8.9 / -3.9. FFB 12.6-12.8 (load ~1.0): day1 -2.0% (n=8), Concord ->
+    Plymouth +5.0% (n=8). CL trim at 3000-3600 x load 0.75-0.85: day1 -1.2, Concord -> Plymouth -1.5 (no change).
+  - **This revises the reading above.** At load ~1.25 the day2 morning equals day1, so the "overnight / weather"
+    shift is not confirmed; the looser 1 s filter in the steep 0.88-1.05 cell (FFB falls 0.7 AFR across it) is
+    exposed to which side of the cell the cruise sits on. **What is solid is one step at the Concord stop**:
+    4.5-7 points leaner for the last 50 miles, open loop only, both sensors, gone again on the day3/day4 town logs.
+  - Pulse-width intercept at fixed fuel (IPW minus slope x MAF/RPM/FFB x trim), three MAP bands: Dracut -> Concord
+    0.957 / 1.185 / 2.115 ms, Concord -> Plymouth 0.986 / 1.226 / 2.172 ms (+0.03..+0.06, s.e. 0.005-0.008). On the
+    `Injector Latency_` table (1.12 ms at 11.5 V, 0.81 at 14.0 V) that is what ~0.3-0.5 V less battery voltage would
+    add (inferred, indirect). Day1 Plymouth -> Plaistow reads 0.978 / 1.192 / 2.169, as high as the lean segment,
+    so the intercept alone does not sort rich from lean.
+  - Lead, not a finding: the ECU runs the fuel pump at 33.3 / 66.7 / 100 % duty (`0x4BBB0` / `0x4BBAC` / `0x4BBA0`,
+    all stock). Fuel flow in the affected cells is 4.4-5.8 g/s (21-28 L/h). A pump on a fixed low duty delivers less
+    at lower system voltage, which would lean mid-load open loop and leave light-load closed loop alone. The tier
+    switch conditions are not decoded (`fuel_pump_analysis.txt` predates the FPU fix and uses retracted RAM names).
+    Test: log battery voltage and fuel pump duty.
+  - **Dean: the defrost was probably switched on at Concord** (pizza steaming the windows), which engages the A/C
+    compressor. Fits the timing of the step. Not confirmed by the log: warm idle at the last stop (79 min, 134 s)
+    reads 3.66 g/s and 1.98% throttle against 3.64-3.72 g/s and 2.0-2.2% before Concord, i.e. no compressor load
+    visible there. No A/C or electrical channel is logged. Mechanism from compressor/defrost to mixture not
+    established. Test: steady 5th-gear cruise at load ~1.0, defrost on 2 min / off 2 min, three cycles, with battery
+    voltage added to the logger.
+  - **Dean's hypothesis: catch-can contents being drawn into the intake.** Direction fits if the long rich state
+    (day1 through Concord, and the cold-season logs) is the abnormal one: ingested oil / fuel condensate is unmetered
+    fuel. Shape fits if the can drains to the turbo inlet (after the MAF): that path flows at mid and high load, so
+    open loop only. Size needed, from the log: fuel burned in OL at load >= 0.85 was 8.6 kg on day1 and 5.4 kg on
+    day2 up to Concord; 4.5% of that is ~390 g + ~245 g = ~630 g of burnable liquid (~0.75 L). Large for a can, and it
+    would also be oil consumption. Not testable from the log. Checks: can level and contents, where its outlet goes,
+    oil in the turbo inlet hose, dipstick level. History: a PCV lean leak was fixed 6-16..6-21 (rom_rev_map).
+**Stutter:** 885 / 1000 / 166 / 137 auto-detected = 6.0 / 6.0 / 6.9 / 7.1 per min (11-28: 8.2; 11-24: 9.4).
+**VE:** see the auto-rollup below (no boost residency worth comparing).
+
+**Prior-flagged areas re-checked:**
+- Highway OL above 70 mph: **measured, small improvement** (above).
+- FLKC axis: **works** (above).
+- Knock in the re-advanced AVCS zone at low rpm: **repeated** (5 pull-away incidents). The 11-28 note said to back
+  the +3 deg off at 1600-2200 rpm if it repeats.
+- Held WOT / 18 psi target / WGDC / 6400 rpm: not done.
+- Pedal-map pull-away cells: not scored.
+- Cold rich bias in OL: present on day1 (-0.38), absent on the day2 return leg (+0.17) at the same cell.
+- Injector ceiling: not exercised (IDC max 73.3).
+
+**New issues:**
+- Steady highway cruise knock at 3200-3550 x 0.93-1.14 cannot be learned by FLKC on the new axis (band 0 is dead by
+  design). Rate is historical, depth reached -4.2 once. If it is to go, it has to come out of the timing or cam
+  table for that cell.
+- Moving OL entry higher than load ~0.85 at 3100-3700 would put stoich fuelling into the cell that knocks at
+  12.3-13.2 AFR today. Do not raise the entry further without dealing with that first (inferred).
+
+**Staged for next session:**
+- Decide: revert Intake AVCS at 1600-2200 rpm x load 1.0-1.3 to the 19c values (cruise and non-cruise maps).
+- Decide: 1 deg out of base timing at 3100-3600 x load 0.9-1.15, or leave it (FBKC active ~1.6% of the time there).
+- A held pull, 3rd or 4th, 3000 -> 6400. Still the single missing test for the boost, WGDC and torque edits.
+- Dean to confirm the four dates and whether there was a fill-up between the two highway legs.
+
+## ingest 2026-12-09 (rev 20.19e) auto-rollup (2026-12-09 19:40)
+
+## VE proxy: 20.19e vs 20.19c
+  cells with data — 20.19c: 291, 20.19e: 288
+  overlap (≥30 samples in each): 193
+  cells with |Δ| ≥ 3%: 88
+
+  Top VE GAINS (rpm × mrp psi → MAF g/s 20.19c → 20.19e):
+    3700 × -10.5   13.87 →  17.04 g/s  (+22.82%, n=643/222)
+    1200 ×  -5.0   13.32 →  15.73 g/s  (+18.11%, n=140/52)
+    1200 × -10.5    4.86 →   5.70 g/s  (+17.25%, n=397/854)
+    1200 ×  -7.0   11.12 →  12.75 g/s  (+14.62%, n=613/40)
+    3700 × -10.0   17.88 →  20.27 g/s  (+13.36%, n=59/73)
+    4000 ×  -0.5   77.62 →  87.74 g/s  (+13.03%, n=39/60)
+    3000 ×  +1.0   57.93 →  65.17 g/s  (+12.50%, n=103/391)
+    1900 ×  -0.0   37.08 →  41.46 g/s  (+11.80%, n=91/30)
+    1900 ×  -8.0   13.70 →  15.11 g/s  (+10.27%, n=2163/241)
+    1200 × -10.0    5.32 →   5.85 g/s  (+10.05%, n=2740/4621)
+
+  Top VE LOSSES:
+    2600 ×  +2.5   62.92 →  55.71 g/s  (-11.46%, n=48/85)
+    1900 ×  -2.0   32.44 →  31.07 g/s  (-4.24%, n=331/634)
+     800 ×  -7.5    5.88 →   5.64 g/s  (-4.08%, n=7192/134)
+    3700 ×  -7.5   33.74 →  32.67 g/s  (-3.16%, n=346/670)
+    2600 ×  -3.5   38.68 →  39.84 g/s  (+3.02%, n=1356/865)
+    3000 ×  -5.5   34.29 →  35.32 g/s  (+3.02%, n=1688/3016)
+    3000 ×  -4.5   38.55 →  39.71 g/s  (+3.02%, n=2336/2804)
+    2600 ×  -1.5   45.26 →  46.65 g/s  (+3.07%, n=546/755)
+    3700 ×  -0.0   73.38 →  75.64 g/s  (+3.08%, n=113/378)
+    1200 ×  -9.0    7.29 →   7.52 g/s  (+3.09%, n=20632/9307)
+
+  MAF trim health (cells with ≥30 samples; in-tol = |mean_corr|<2%):
+             20.19c: cells= 66  mean|c|= 1.23%  median|c|= 1.34%  in_tol= 84.8%  max= 3.7%
+             20.19e: cells= 61  mean|c|= 1.47%  median|c|= 1.91%  in_tol= 63.9%  max= 3.6%
+    verdict: MIXED — VE up but trim looser (suspect MAF over-scale)
+
+
+## ingest 2026-12-08 (rev 20.19e) auto-rollup (2026-12-09 19:40)
+
+## VE proxy: 20.19e vs 20.19c
+  cells with data — 20.19c: 291, 20.19e: 286
+  overlap (≥30 samples in each): 192
+  cells with |Δ| ≥ 3%: 86
+
+  Top VE GAINS (rpm × mrp psi → MAF g/s 20.19c → 20.19e):
+    3700 × -10.5   13.87 →  17.04 g/s  (+22.82%, n=643/222)
+    1200 ×  -5.0   13.32 →  15.73 g/s  (+18.11%, n=140/52)
+    1200 × -10.5    4.86 →   5.70 g/s  (+17.25%, n=397/854)
+    1200 ×  -7.0   11.12 →  12.75 g/s  (+14.62%, n=613/40)
+    3700 × -10.0   17.88 →  20.27 g/s  (+13.36%, n=59/73)
+    4000 ×  -0.5   77.62 →  87.74 g/s  (+13.03%, n=39/60)
+    3000 ×  +1.0   57.93 →  65.17 g/s  (+12.50%, n=103/391)
+    1200 × -10.0    5.32 →   5.85 g/s  (+10.02%, n=2740/4605)
+    2200 ×  +1.0   46.00 →  50.60 g/s  (+10.00%, n=263/97)
+    3000 ×  +1.5   63.89 →  70.27 g/s  (+9.99%, n=63/451)
+
+  Top VE LOSSES:
+    2600 ×  +2.5   62.92 →  55.71 g/s  (-11.46%, n=48/85)
+    1900 ×  -2.0   32.44 →  30.58 g/s  (-5.73%, n=331/551)
+     800 ×  -7.5    5.88 →   5.64 g/s  (-4.08%, n=7192/134)
+    3700 ×  -7.5   33.74 →  32.67 g/s  (-3.16%, n=346/670)
+    2600 ×  -9.0   16.19 →  16.68 g/s  (+3.04%, n=6237/2685)
+    3000 ×  -5.5   34.29 →  35.33 g/s  (+3.04%, n=1688/3005)
+    3000 ×  -4.5   38.55 →  39.72 g/s  (+3.05%, n=2336/2793)
+    3700 ×  -0.0   73.38 →  75.64 g/s  (+3.08%, n=113/378)
+    2600 ×  -1.5   45.26 →  46.69 g/s  (+3.15%, n=546/742)
+    2600 ×  -0.0   50.83 →  52.44 g/s  (+3.16%, n=86/178)
+
+  MAF trim health (cells with ≥30 samples; in-tol = |mean_corr|<2%):
+             20.19c: cells= 66  mean|c|= 1.23%  median|c|= 1.34%  in_tol= 84.8%  max= 3.7%
+             20.19e: cells= 61  mean|c|= 1.42%  median|c|= 1.80%  in_tol= 63.9%  max= 3.8%
+    verdict: MIXED — VE up but trim looser (suspect MAF over-scale)
+
+
+## ingest 2026-12-07 (rev 20.19e) auto-rollup (2026-12-09 19:40)
+
+## VE proxy: 20.19e vs 20.19c
+  cells with data — 20.19c: 291, 20.19e: 280
+  overlap (≥30 samples in each): 189
+  cells with |Δ| ≥ 3%: 81
+
+  Top VE GAINS (rpm × mrp psi → MAF g/s 20.19c → 20.19e):
+    3700 × -10.5   13.87 →  17.04 g/s  (+22.82%, n=643/222)
+    1200 ×  -5.0   13.32 →  15.73 g/s  (+18.11%, n=140/52)
+    1200 × -10.5    4.86 →   5.70 g/s  (+17.25%, n=397/854)
+    1200 ×  -7.0   11.12 →  12.79 g/s  (+14.97%, n=613/33)
+    3700 × -10.0   17.88 →  20.27 g/s  (+13.36%, n=59/73)
+    4000 ×  -0.5   77.62 →  87.74 g/s  (+13.03%, n=39/60)
+    3000 ×  +1.0   57.93 →  65.17 g/s  (+12.50%, n=103/391)
+    2200 ×  +1.0   46.00 →  50.60 g/s  (+10.00%, n=263/97)
+    1200 × -10.0    5.32 →   5.85 g/s  (+9.99%, n=2740/4582)
+    3000 ×  +1.5   63.89 →  70.27 g/s  (+9.99%, n=63/451)
+
+  Top VE LOSSES:
+    2600 ×  +2.5   62.92 →  55.71 g/s  (-11.46%, n=48/85)
+    1900 ×  -2.0   32.44 →  30.39 g/s  (-6.33%, n=331/525)
+     800 ×  -7.5    5.88 →   5.64 g/s  (-4.08%, n=7192/134)
+    3700 ×  -7.5   33.74 →  32.68 g/s  (-3.15%, n=346/669)
+    1600 ×  -8.5   10.03 →  10.34 g/s  (+3.00%, n=8109/4346)
+    2200 ×  -8.5   15.40 →  15.87 g/s  (+3.07%, n=9866/2270)
+    3700 ×  -0.0   73.38 →  75.64 g/s  (+3.08%, n=113/378)
+    3000 ×  -4.5   38.55 →  39.74 g/s  (+3.09%, n=2336/2760)
+    3000 ×  -5.5   34.29 →  35.35 g/s  (+3.10%, n=1688/2940)
+    2600 ×  -1.5   45.26 →  46.69 g/s  (+3.15%, n=546/742)
+
+  MAF trim health (cells with ≥30 samples; in-tol = |mean_corr|<2%):
+             20.19c: cells= 66  mean|c|= 1.23%  median|c|= 1.34%  in_tol= 84.8%  max= 3.7%
+             20.19e: cells= 61  mean|c|= 1.37%  median|c|= 1.75%  in_tol= 63.9%  max= 3.9%
+    verdict: MIXED — VE up but trim looser (suspect MAF over-scale)
+
+
+## ingest 2026-12-06 (rev 20.19e) auto-rollup (2026-12-09 19:40)
+
+## VE proxy: 20.19e vs 20.19c
+  cells with data — 20.19c: 291, 20.19e: 251
+  overlap (≥30 samples in each): 178
+  cells with |Δ| ≥ 3%: 144
+
+  Top VE GAINS (rpm × mrp psi → MAF g/s 20.19c → 20.19e):
+    3700 × -10.5   13.87 →  17.51 g/s  (+26.18%, n=643/199)
+    3000 ×  +1.0   57.93 →  72.81 g/s  (+25.69%, n=103/57)
+    1200 ×  -5.0   13.32 →  15.73 g/s  (+18.11%, n=140/52)
+    3000 ×  +0.5   56.71 →  66.94 g/s  (+18.03%, n=172/87)
+    1200 × -10.5    4.86 →   5.67 g/s  (+16.69%, n=397/802)
+    3700 ×  -2.0   56.92 →  66.18 g/s  (+16.27%, n=177/265)
+    3300 ×  -0.5   58.73 →  67.70 g/s  (+15.28%, n=1637/1280)
+    3000 ×  +1.5   63.89 →  73.47 g/s  (+15.00%, n=63/46)
+    3700 × -10.0   17.88 →  20.27 g/s  (+13.36%, n=59/73)
+    3700 ×  -1.0   65.53 →  74.28 g/s  (+13.35%, n=96/111)
+
+  Top VE LOSSES:
+    1200 ×  -6.5   12.61 →  11.36 g/s  (-9.92%, n=610/51)
+    1900 ×  -2.0   32.44 →  30.31 g/s  (-6.57%, n=331/508)
+     800 ×  -9.0    4.11 →   3.85 g/s  (-6.23%, n=50294/12442)
+     800 ×  -7.5    5.88 →   5.64 g/s  (-4.08%, n=7192/134)
+    2600 ×  -7.0   23.89 →  24.61 g/s  (+3.01%, n=5794/1569)
+    3000 ×  -2.0   48.97 →  50.46 g/s  (+3.03%, n=860/1208)
+    3000 ×  -3.0   45.65 →  47.04 g/s  (+3.05%, n=1910/1118)
+    3300 ×  -4.5   43.67 →  45.01 g/s  (+3.07%, n=2121/3003)
+    2600 ×  -5.0   32.31 →  33.30 g/s  (+3.08%, n=2953/1784)
+    1200 ×  -6.0   12.54 →  12.93 g/s  (+3.11%, n=408/41)
+
+  MAF trim health (cells with ≥30 samples; in-tol = |mean_corr|<2%):
+             20.19c: cells= 66  mean|c|= 1.23%  median|c|= 1.34%  in_tol= 84.8%  max= 3.7%
+             20.19e: cells= 57  mean|c|= 1.22%  median|c|= 1.54%  in_tol= 64.9%  max= 4.8%
+    verdict: WIN — VE up + trim tighter
+
+
+
 ## 2026-11-25 + 2026-11-28 — logs: logs/11-28 20.19e/11-28 20.19e day1.csv, … day2.csv — rom: 20.19e
 
 Two drives uploaded in one folder. Split by the logger's own clock (it runs continuously across key cycles; file

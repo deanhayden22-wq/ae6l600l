@@ -948,6 +948,15 @@ Current need is small: the only stored FLKC on the car is cell 29 at -0.75.
 
 ### 20.19d -> 20.19e — FLASHED, first log 2026-11-24
 
+**2026-12-09 update:** four more days, 356 min, 143 min of it in 5th above 70 mph (`logs/12-9 20.19e/` day1-day4; dates inferred from the logger clock). No reflash. No WOT (throttle max 51%).
+- **OL entry (0.73 column): measured on the highway, small gain.** 50% OL crossing moved 0.775 -> 0.825 load at 3300-3500 rpm (0.75 -> 0.80 at 3500-3700, 0.825 -> 0.85 at 3100-3300). Matched cells: 46.9% OL vs 53.5% at 19c rates. 80-90 mph cruise sits at load 0.85 and is still 54-61% open loop.
+- **FLKC axis: works.** Cell 16 (2800-3400 x load 1.2-1.7) learned -1.0 twice and recovered to 0 within 6-10 min each time. Band 0 stayed 0, so cruise knock below load 1.2 is never learned.
+- **AVCS +3: low-rpm pull-away knock repeated** (5 incidents at 1720-2310 x 1.02-1.18, three at -2.8). Zone 1600-2400 x 1.0-1.3: 5.1 steps per zone-minute vs 1.0 on 19c, confounded with cold-air timing (17.5 vs 15-16 deg). Whole zone 0.69 vs 0.50, no clear change.
+- **Steady highway cruise knock** at 3200-3550 x 0.93-1.14 (10 incidents, one -4.2): 0.43 steps per minute in the cell, inside the 0.20-0.40 seen on 18a / 20.19 / 19c.
+- Boost: 5th-gear roll-on peaked 17.8 psi vs target 17.5-18.1 at 39-47% throttle. **Held WOT, WGDC and the 6400 rpm change still untested.**
+- Not changed since: nothing staged. Decisions open: revert AVCS at 1600-2200 x 1.0-1.3; 1 deg of timing at 3100-3600 x 0.9-1.15.
+See REVIEW_LOG 2026-12-06 .. 2026-12-09.
+
 **2026-11-28 update:** two more drives (`logs/11-28 20.19e/` day1 = 11-25, day2 = 11-28). No reflash. Knock: 3 incidents on day2, 2 of them inside the AVCS +3 zone (2754 x 1.07 post-shift in 3rd; 1700-1784 x 1.04 1st-gear pull-away, IAT 86), both -2.8. Low-validation; watch it before adding more cam. Boost peak 16.7 psi vs target 17.2 in a 1.3 s burst; the 18 psi top end, highway OL change and pedal pull-away cells are still unmeasured. See REVIEW_LOG 2026-11-25 + 2026-11-28.
 
 Built from 19d with the FLKC axis replaced, so effectively 19c + the list below. **19d was never flashed.**
@@ -974,6 +983,46 @@ Verified diff 19c -> 19e: **457 bytes / 65 runs**, checksum valid, every changed
 - AVCS delivers 13-15 deg in the edited zone, no knock in 40 s.
 - One shift-class FBKC -1.4. IAM 1.0. FLKC and AFL reset by the flash.
 - **Untested: 18 psi target, WGDC, 6400 limit removal, FLKC axis.**
+
+### 20.19e -> 20.19f — STAGED 2026-12-11, NOT BUILT, NOT FLASHED
+
+Chosen by Dean from the 12-9 review (REVIEW_LOG 2026-12-06 .. 2026-12-09). Dean applies it in the editor.
+
+**Base timing, all four tables identically** (Primary Cruise `0xD4714`, Primary Non-Cruise `0xD48D4`, Reference
+Cruise `0xD4A94`, Reference Non-Cruise `0xD4C54`):
+
+| rpm x load | 19e | 19f |
+|---|---|---|
+| 3000 x 0.94 | 20.43 | 20.08 |
+| 3300 x 0.94 | 20.78 | 20.08 |
+| 3700 x 0.94 | 21.48 | 20.78 |
+| 3000 x 1.20 | 14.80 | 14.45 |
+| 3300 x 1.20 | 15.16 | 14.46 |
+| 3700 x 1.20 | 15.86 | 15.16 |
+| 3300 x 1.44 | 14.45 | 14.10 |
+| 3700 x 1.44 | 15.51 | 14.81 |
+
+Why: steady 5th-gear cruise knock at 3227-3529 rpm x load 0.93-1.14 (10 of 32 FBKC steps in the 3300 x 0.94 cell,
+18.35% of on-pedal samples). Delivered timing was flat 20.8 -> 20.4 from load 0.94 to 1.20 because Knock Correction
+Advance Max (0 -> 5.27) hands back the base-timing drop. After: 20.08 / 19.73 / 19.37 / 19.02 at 3300 rpm.
+Takes back the 20.19 give-back in the 0.94 column.
+
+**Score on the next highway log:** 3100-3600 rpm x load 0.90-1.10 in 5th, >= 15 min. Worked: <= 0.2 FBKC steps per
+minute and nothing deeper than -1.4 (19e: 0.43, one -4.2). Not worked: >= 0.4. Between: needs a second log.
+
+**Also in 19f (Dean, 2026-12-11):**
+
+- **Intake AVCS back to 19c values at 1600-2200 rpm x load 1.0-1.3**, Cruise and Non-Cruise maps alike
+  (19e -> 19f): 1600: 12.95 -> 12.96, 13.89 -> 11.92, 13.89 -> 12.29, 14.23 -> 12.79; 1900: 13.97 -> 12.73,
+  13.95 -> 10.00, 13.95 -> 10.75, 14.61 -> 11.75; 2200: 15.00 -> 12.50, 14.00 -> 10.00, 14.00 -> 10.75,
+  15.00 -> 11.75 (load 1.0 / 1.1 / 1.2 / 1.3). Rows 2500+ stay at 19e. Why: 5 pull-away knock incidents at
+  1720-2310 x 1.02-1.18 on the 12-9 logs, after 1 on 11-28. Score: FBKC steps per zone-minute at 1600-2400 x
+  1.0-1.3 in gears 1-3 (19e: 5.1; 19c in summer: 1.0).
+- **Initial Wastegate Duty (6400 rpm, torque 0): 59.96 -> 30**, to match the rest of the row.
+- **Knock Correction Advance Max Non-Cruise RPM axis (`0xD5A7C`) -> the Cruise axis.** Dean expected this in 19e;
+  the 19e bin in `rom/` (2026-11-22, built before item 128) still has the stock axis 800/1200/../7600 on Non-Cruise
+  against 800/1200/1600/1900/2200/2600/3000/3300/3700/4000/4400/4800/5200/5550/5900/6200/6600/7000 on Cruise, with
+  identical data. Not fixed yet; goes in 19f.
 
 ### Owner notes after batch 6 (2026-11-29)
 

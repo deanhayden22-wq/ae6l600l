@@ -1,6 +1,6 @@
 # Open issues — AE5L600L tuning
 
-Last updated **2026-11-28** (two more 20.19e drives, `logs/11-28 20.19e/` day1/day2: **2 of 3 knock incidents fell in the 19e AVCS +3 zone** (1600-3800 x load 1.0-1.3; 2.1 vs 0.44 steps per zone-minute on 19c, n=2 incidents, watch item); held WOT, >70 mph highway and pedal pull-aways still not driven; gear-threshold recentre proposed 7700/5480/4250/2967, not staged). Before that **2026-11-24** (first 20.19e log; block added below). Before that **2026-11-21** (two more 19c logs). Previously **2026-08-19** (20.19c re-score; see the CURRENT STATE block below).
+Last updated **2026-12-09** (four more 20.19e days, `logs/12-9 20.19e/`, 356 min with 143 min of highway: OL entry moved up 0.025-0.05 load but 80-90 mph is still half open loop; new FLKC axis works; low-rpm pull-away knock in the AVCS +3 zone repeated; steady highway cruise knock at 3200-3550 x load 0.93-1.14 at its historical rate; still no held WOT; block added below). Before that **2026-11-28** (two more 20.19e drives, `logs/11-28 20.19e/` day1/day2: **2 of 3 knock incidents fell in the 19e AVCS +3 zone** (1600-3800 x load 1.0-1.3; 2.1 vs 0.44 steps per zone-minute on 19c, n=2 incidents, watch item); held WOT, >70 mph highway and pedal pull-aways still not driven; gear-threshold recentre proposed 7700/5480/4250/2967, not staged). Before that **2026-11-24** (first 20.19e log; block added below). Before that **2026-11-21** (two more 19c logs). Previously **2026-08-19** (20.19c re-score; see the CURRENT STATE block below).
 The paragraph that follows is the 2026-06-05 header, kept for the trail: — 20.17a driven 6-5 (`logs/6-5 20.17a/log0001.csv`, 32 min, thin cusp data): **the cusp lean/knock is NOT a tip-in fuel deficit** (G1 barely moved despite +2 ms more IPW; deep FBKC is overrun noise) → move to the load/timing/AVCS substrate. See "20.17a watch". Still **part-throttle only — 3rd log running with no real boost** (peak 13.77 psi), so the 20.17 top-end / 17-psi FLKC fix is STILL untested (WOT test pending). 20.15 tip-in fix was a real ~18% gain; tip-in is now ~3× lifted at the cusp via 20.17a BE-comp but the residual lean is wall-wetting, not fuel.
 **On car for 6-5:** 20.17a *as-driven* = BE-comp lift + an accidental `0xCC4EC` decel-tier change (reverted post-drive). **On-disk `rom/AE5L600L 20g rev 20.17a.bin` is now BE-comp-only**, staged for the weekend long drive. (Underlying 20.17 base: target → ~17 to arm Turbo Dynamics + WGDC down + TD-negative up + per-gear 5th timing comp + OL richen; TD-arm confirmed 6-3, high-load knock fix still UNTESTED.)
 **Prior P0s (from 20.16, still open):** ghost-zone −11.8° knock (2200-3300 × 1.0-1.4) + injector IDC >100% at top end — see "20.16 watch". (6-3 in-zone IDC was fine at 54-62%, but that was part-throttle, ≤14.3 psi.)
@@ -27,6 +27,45 @@ diverge from this snapshot.
 calibration at `0xD2F29`–`0xD2F36`; re-check its intent against
 `project_flkc_grid_is_bucketed` before flashing — the question it was built to
 answer has since been settled).
+
+### Update 2026-12-09 — four more 19e days, first highway sample
+
+Full entry in `logs/REVIEW_LOG.md` (2026-12-06 .. 2026-12-09). Dates inferred from the logger clock.
+
+- **Highway open loop — measured, small gain, still open.** 5th > 70 mph is 48% OL over 143 min. At matched cells
+  46.9% vs 53.5% at 19c rates; the 50% crossing moved up 0.025-0.05 load (to 0.80-0.85 at 3100-3700 rpm). Cruise
+  at 80-90 mph sits at load 0.85. Raising the entry further puts stoich fuelling into the cell below.
+- **Steady highway cruise knock, 3200-3550 rpm x load 0.93-1.14, 5th gear** — 10 incidents in 25 min of cell
+  residency, nine at -1.4, one -4.2 with pedal and load flat. 0.43 steps per minute; 18a / 20.19 / 19c read
+  0.40 / 0.20 / 0.25 in the same cell, so not a 19e regression. On the new FLKC axis (band 0 dead below load 1.2)
+  it cannot be learned. Lever if wanted: base timing or cam at that cell. High residency (7% of the log), so a
+  change there can be scored.
+- **Low-rpm pull-away knock in the AVCS +3 zone — repeated.** 5 incidents at 1720-2310 x 1.02-1.18, gears 1-3,
+  three at -2.8. 5.1 steps per zone-minute (1600-2400 x 1.0-1.3) vs 1.0 on 19c, but 19c residency is summer
+  (timing 15-16 deg) and 19e is cold (17.5 deg). The 11-28 rule was: if it repeats, back the +3 deg off at
+  1600-2200 rpm. **Decision pending.**
+- **FLKC axis — works as built.** Cell 16 (2800-3400 x 1.2-1.7) learned -1.0 twice, recovered to 0 in 6-10 min.
+- **OL fuel offset moves day to day at fixed commanded fuel.** Same cell, FFB, IPW and MAF: wideband 12.3-12.4
+  on the outbound leg, 13.0-13.3 on the return. The stock front A/F sensor agrees with the wideband and MAF vs
+  MAP is the same both days, so the mixture really changed. **Not the fuel:** the fill-up was the 3.3 min gap
+  between log0004 and log0005 (Dracut) and the error is the same 16 miles either side of it. The shift happened
+  overnight on the old tank (-3.6% -> ~0%) and again near Concord (~0% -> +2.7%). OL moved +5.5 points, CL trim
+  +2.4. Cause not identified; barometer (14.5-14.8 psi out, 14.07-14.36 back) is the only channel that moves with it.
+  Dean: day2 was warm, humid, raining on and off from Boston; day1 cold. Same pulse per unit air both days, so no
+  ECU table is involved. Very likely the same thing as the "cold rich bias" item. **Rule until explained: do not
+  adjust OL fuel or MAF scaling from one day's wideband; the weather swing is about 6% peak to peak.**
+  **Revised the same day with strict 4 s windows:** at load ~1.25 the day2 morning reads the same as day1
+  (-5.0% vs -4.1%), so the overnight / weather shift is not confirmed. The solid event is a single step at the
+  Concord stop: 4.5-7 points leaner for the last 50 miles, OL only, both sensors, CL trim unchanged, back to rich on
+  the next two days. Pulse width at fixed fuel rose ~0.04 ms across it (what ~0.3-0.5 V less battery voltage adds
+  through injector latency). Lead: fuel pump duty tier (33/67/100%) x system voltage. **Next: add battery voltage
+  and fuel pump duty to the logger; decode the pump tier logic at `0x4B970`-`0x4BC10` from bytes.**
+  Dean: the defrost (A/C compressor) was probably switched on at Concord. Fits the timing; not visible at idle in
+  the log. **Cheapest test: defrost on / off in 2 min blocks at a steady 5th-gear cruise, load ~1.0.**
+  Second candidate (Dean): catch-can contents drawn into the turbo inlet. Fits direction and the OL-only shape;
+  needs ~630 g of burnable liquid over the trip up to Concord. Check the can, its plumbing and the inlet hose.
+- **Still untested on 19e:** held WOT, the 18 psi target under sustained load, WGDC, full torque to 6400 rpm.
+  One part-throttle 5th-gear roll-on reached 17.8 psi vs target 17.5-18.1.
 
 ### Update 2026-11-24 — 20.19e flashed, first log
 
