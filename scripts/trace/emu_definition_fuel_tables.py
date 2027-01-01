@@ -11,14 +11,15 @@ N = {
  0xCD6E6: ('`[6350]` coolant only', 'no', 'three separate coolant tables for a load rise, not a load axis. Row 1: never used. Row 2: tumble valves open, normal driving. Row 3: tumble valves shut'),
  0xCD746: ('', 'no', FALL + 'Tumble valves open, first part'), 0xCD766: ('', 'no', FALL + 'Tumble valves shut, first part'),
  0xCD848: ('', 'no', FALL + 'Tumble valves open, second part'), 0xCD868: ('', 'no', FALL + 'Tumble valves shut, second part'),
- 0xCE5A4: ('', 'no', 'step at which open loop enrichment comes in; not fuel learning'),
+ 0xCE5A4: ('', 'yes', 'step at which open loop enrichment comes in; not fuel learning. "AFL Ramp Rate" until 2027-01-01'),
+ 0xCFA38: ('', 'yes', 'dead time of the closed loop fuel model. "Intake Duty Correction A" until 2027-01-01'), 0xD121C: ('', 'yes', 'time constant of the same model. "Exhaust Duty Correction A" until 2027-01-01'),
  0xCC830: ('', 'no', 'factor on the after-start fuel while the test-mode connector is joined; ECUFlash shows half the real number'),
  0xD39A8: ('`[6624]` engine speed', 'no', 'nothing to do with injectors; map switching for a pulse of timing'),
  0xD2D28: ('`[6624]` engine speed', 'no', 'lower speed limit for the table above'), 0xD2D2C: ('`[6624]` engine speed', 'no', 'upper speed limit, not a pulse width'),
  0xCCD30: ('', 'no', 'only the intake air part of timing is looked up; all cells are 0'),
  0xD0244: ('never looked up', 'yes', ''), 0xD0404: ('never looked up', 'yes', ''), 0xD05C4: ('never looked up', 'yes', ''),
  0xCD14C: ('worked out: larger of target boost `[5CA8]` and outside pressure, minus manifold pressure', 'yes', ''),
- 0xCC4A4: ('`[7C30]` tip-in amount', 'yes', 'ECUFlash shows 4 times the real number: 1.00 ms is 0.25 ms'),
+ 0xCC4A4: ('`[7C30]` tip-in amount', 'yes', '0.250 ms in the tune, 0.330 in stock; shown four times too high (1.00 and 1.32) until 2027-01-01'),
  0xCC4A0: ('`[62E4]` plate change', 'yes', 'throttle plate, not pedal'), 0xCC4A8: ('`[62E4]` plate change', 'yes', ''),
  0xCBC08: ('`[7C64]` passes', 'yes', ''), 0xCBC09: ('`[7C64]` passes', 'yes', ''),
  0xCC16C: ('`[3234]` IAM', 'yes', ''), 0xCC170: ('enrichment wanted', 'yes', 'less enrichment than this counts as none'),
@@ -44,7 +45,7 @@ if __name__ == '__main__':
     rows, bad, n = T.build(PAT, {a: v for a, v in N.items()})
     if '--write' in sys.argv:
         T.write(TAG, rows)
-    report('F1', not bad and n == dict(record=75, list=38), f'{n}: axes and compared cells agree with the code; problems: {bad}')
+    report('F1', not bad and n == dict(record=77, list=38), f'{n}: axes and compared cells agree with the code; problems: {bad}')
     bl = {a: s for a, s in T.scales(PAT).items() if s and (round(s[0], 2), s[1]) not in {(round(x, 2), y) for x, y in GOOD}}
     report('F2', set(bl) == {0xD0244, 0xD0404, 0xD05C4, 0xCFD30, 0xCFEF0, 0xCCDA0}, f'numbers shown = numbers used, apart from the 6 shown as an air/fuel ratio: {[hex(a) for a in bl]}')
     t = {x.address: x for x in T.tables(PAT)}

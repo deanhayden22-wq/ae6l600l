@@ -2,13 +2,16 @@
 
 One page out of about 470 items (corrections items 106 to 578, 2026-12-31; numbers checked again in item 579). All of it comes from the ROM code; what was also
 seen in a log says so. Numbers in brackets are item numbers in `corrections.md`. "The tune" is 20.19c and 20.19e.
+20.19f is on the car since 2026-12-31: 20.19e with new MAF, load compensation and open loop cells. The limits and tables behind "Look at these first" are
+byte-identical in 20.19e and 20.19f.
 
 ## Look at these first
 
-1. **The boost-limit fuel cut cannot act in the tune.** Its limit (`0x0D2560`) is 25.6 psi of boost for 2.02 s. The code for a high
+1. **The boost-limit fuel cut cannot act in the tune near sea level above about 2300 rpm.** Its limit (`0x0D2560`) is 25.6 psi of boost for 2.02 s. The code for a high
    pressure sensor, P0108, comes at 22.1 psi for 0.58 s and then blocks the cut. What is left is wastegate duty 0. In stock the cut
    comes first below 22.1 psi. It can act again only with a limit under 36.48 psi absolute (358, 418; whole program run: 459)
-   and a shorter wait: 21 psi and byte `0x0CBC0D` at 5 worked in a copy of 20.19e (517).
+   and a shorter wait: 21 psi and byte `0x0CBC0D` at 5 worked in a copy of 20.19e (517). On high ground (13.3 psi outside or less)
+   it does work as it is, from about 19 psi of boost, and 20.19e/f can ask for more than that up to 4000 rpm (418).
 2. **20.19c asks for boost right at that P0108 limit.** Its highest target is 12 mmHg above it. Peaks in the logs touched it, the longest for
    0.08 s. 20.19e asks for 18.3 psi and is clear of it. The sign on the car would be wastegate duty 0 while boost stands above 22 psi (418).
    With a turbo model in the loop the code comes 0.6 s after boost reaches the target in 3rd; a target 4 % lower avoids it (478).
@@ -40,9 +43,9 @@ After the edit, before the flash: `python scripts/check_tune.py "rom/NEW.bin"` n
 | Requested torque | the Sport map and Limit A are used; keep the three SI-DRIVE maps and both limits equal (120). No zeros beyond the first pedal column (385) |
 | Cam maps | a cam that lags its target by 2.6 to 4.6° for long loses its control for 1.5 s without a code (140) |
 | MAF | the MAF limit of 475 g/s does nothing; the curve ends at 440.6 (114) |
-| Highway mixture | 30 % of steady driving is open loop at 13.8 or richer, switching up to 14 times a minute near load 0.9. The cells are `0x0CFD30` at load 1.0 and under; tried in a copy only (491, 494). Knock steps on the highway come just at this change-over while load rises, so move it in two steps and watch FBKC and FLKC (541) |
+| Highway mixture | 30 % of steady driving is open loop at 13.8 or richer, switching up to 14 times a minute near load 0.9. The cells are `0x0CFD30` at load 1.0 and under; tried in a copy only (491, 494). 20.19f already moves the edge to load 1.0 at 3000 and 3500 rpm (was 0.93 and 0.85); 2000 and 2500 rpm are as before. Its first log agrees: open loop at 2800 to 3200 rpm and load 0.9 to 1.0 fell from 80 to 3 % (note in 491). Knock steps on the highway come just at this change-over while load rises, so move it in two steps and watch FBKC and FLKC (541) |
 | Injectors | 100 % open at load 3.4 at 5500 rpm, 3.05 at 6000, 2.8 at 6500; above that fuel is lost without a code. Logs show no leaning up to 99 % (493). The log shows cylinder 1; cylinders 2 to 4 are 3 to 4 % wider from 5600 rpm up, so 96 % in the log is the end (514). In boost at 80 F air: about 23 psi at 5200 rpm, 19 at 5600, 15.5 at 6000 and 6400, 2 psi less at 50 F (519). That is with the injectors 100 % open; at 90 % it is 19 / 16 / 12 / 12 (562); boost follows a falling target 0.8 to 1.9 psi late, so start the fall 400 rpm early (525) |
-| Declared limits in ECUFlash | too narrow for 42 tables, Rev Limit and Target Boost among them; read a cell again after the edit (450) |
+| Declared limits in ECUFlash | too narrow for 40 tables, Rev Limit and Target Boost among them; read a cell again after the edit (450) |
 
 ## Injector swap
 
@@ -96,7 +99,7 @@ The flash itself wipes learned values and codes (379). Idle once warm before the
 
 ## Reading timing in a log
 
-Hot intake air takes 0.39 degrees per 10 F above 50 F and nothing else (481). At 100 F that is 2.3 degrees. Compare pulls at the same intake air temperature.
+Hot intake air takes 1.05 degrees from 50 to 68 F, then 0.39 degrees per 10 F, and nothing else (481). At 100 F that is 2.3 degrees. Compare pulls at the same intake air temperature.
 
 That is at the same load. In a full pull at the same boost hot air also lowers the load, and from 4000 rpm up timing at 140 F is the same as at 80 F: the ECU does not back off for a hot pull (551).
 

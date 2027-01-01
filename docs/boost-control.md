@@ -58,7 +58,7 @@ Duty, P and I go to 0 together:
 * **knock:** IAM under 0.50 and two cells of the learned knock table under −2.0, and IAM not being learned at that moment; back when IAM reaches 0.65 (items 126, 456, 492);
 * **P0108:** manifold pressure over 36.48 psi absolute (22.1 psi of boost) for 0.58 s (items 418, 478). In 20.19c a good pull in 3rd can set it; 20.19e (18 psi) is clear of it;
 * wastegate valve codes P0245 / P0246, from a status byte `[97F9]` of the output chip, not from any table (items 141, 207 to 209);
-* P0244, when the boost-limit fuel cut acts. In 20.19c/e it cannot: P0108 comes first. It works with the limit at 21 psi **and** the wait byte `0x0CBC0D` at 5 (item 517);
+* P0244, when the boost-limit fuel cut acts. In 20.19c/e/f it cannot above about 2300 rpm with 13.7 psi or more outside: P0108 comes first. Below either it can (note in item 418). It works with the limit at 21 psi **and** the wait byte `0x0CBC0D` at 5 (item 517);
 * some other sensor codes: [sensor-failures.md](sensor-failures.md).
 
 ## For the tune

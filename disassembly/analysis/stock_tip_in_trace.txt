@@ -14,7 +14,7 @@ ANSWER
 THE QUESTION (row 322): how many tip-in pulses are left in the swings with stock settings, and do real stabs still get their extra fuel?
 
 METHOD
-  Copies of 20.19e in memory with stock values for: the start value (0x0CC4A4: 1.0 -> 1.32), the pulse count (0x0CD165 / 0x0CD175: 5 -> 3), the amount ("Throttle Tip-in Enrichment B" and its rpm and
+  Copies of 20.19e in memory with stock values for: the start value (0x0CC4A4: 0.250 -> 0.330 ms), the pulse count (0x0CD165 / 0x0CD175: 5 -> 3), the amount ("Throttle Tip-in Enrichment B" and its rpm and
   boost-error compensations, axes and values).  5 Hz pedal swings as in item 501, and 24 logged stabs replayed.
 
 OBSERVED

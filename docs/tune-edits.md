@@ -12,7 +12,7 @@ an edit does something, not whether it is a good one.
 | Wastegate duty in the same column (`0x0C1150`, `0x0C0F58`) | same limit: in 20.19c the first duty in 4th and up is 57 to 60 % where 1st to 3rd get 67 %; in 20.19e 55 against 60 % |
 | Max Wastegate Duty above 80 % (75 of 195 cells) | "Max Wastegate Duty Limit Post-Compensation" (`0x014004`) is 80 (item 126) |
 | MAF Limit 475 g/s (`0x0C3100`) | "MAF Sensor Scaling" ends at 440.6 g/s (item 114) |
-| Boost Limit (Fuel Cut) (`0x0D2560`) | sensor code P0108 comes first and blocks it (item 418) |
+| Boost Limit (Fuel Cut) (`0x0D2560`) | sensor code P0108 comes first and blocks it above about 2300 rpm near sea level; elsewhere the edit works (item 418) |
 | Requested torque above 360 (`0x0F99E0`) | the boost and wastegate tables end at 360; above that nothing more is asked for |
 | Timing Compensation B (IAT) maximum 1.0 (`0x0D2CD8`) | acts only while IAM is under 1.0; at IAM 1.0 there is nothing to add |
 

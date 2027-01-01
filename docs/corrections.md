@@ -11932,6 +11932,14 @@ Trace: `disassembly/analysis/tables_without_effect_trace.txt`. Emulation: `scrip
 
 ## 418. In 20.19c and 20.19e the boost-limit fuel cut can never act: P0108 comes first and switches it off — **ANSWERS plan row 228; BUILDS ON items 126, 300 and 358; 2026-12-30; SINGLE READER; EMULATION ONLY**
 
+**RE-CHECKED 2026-12-31 before the merge into main: "can never act" is too wide.** The check above used only the top cell of `0x0D2560`, 4400 rpm and
+14.4 psi outside. The table is outside pressure x rpm, and its lower cells are under the P0108 limit (`scripts/trace/emu_boost_cut_grid.py`, 5 checks PASS, 20.19c and 20.19f):
+
+* **At 13.7 psi outside or more, above about 2300 rpm:** as written, P0108 comes first and the cut cannot come. Logs that record outside pressure read 14.07 to 14.95.
+* **At 2200 rpm and under the cut still works:** from about 12 psi of boost at 2000 rpm, 19 at 2200.
+* **At 13.3 psi outside or less (high ground) it works at every rpm:** from about 19 psi of boost at 12.9 psi outside. 20.19e and 20.19f ask for 32.7 psi
+  absolute up to 4000 rpm there, over the 31.9 in the table, so a car that meets its target for 2.02 s could be cut. Worked out from the tables, not run.
+
 Trace: `disassembly/analysis/map_sensor_limits_trace.txt` (all limits in order). Emulation: `scripts/trace/emu_map_sensor_limits.py` (6 checks, all PASS).
 
 * **The fuel cut** ("Boost Limit (Fuel Cut)_", `0x0D2560`) needs 2069 mmHg, about 25.6 psi of boost, for 2.02 s. **P0108** needs 1886 mmHg, about 22.1 psi, for 0.58 s, and a MAP code holds the cut's counter at 0 (`0x03BD80`). So in the tune the cut never comes. What is left is wastegate duty 0, which does not help if the wastegate itself is stuck shut.
@@ -12023,7 +12031,7 @@ Trace: `disassembly/analysis/undefined_numbers_open_loop_trace.txt`. List: `docs
 
 * **After an overrun cut** 0.15 is added to the fuel sum, the same in all four cases (`0x0CC410`..`0x0CC41C`).
 * **Overrun resume speed** has four adders outside the definition: 300, 1100, 1000 and 600 rpm, each with its own condition.
-* **Boost-limit cut** lets go 168 mmHg (3.2 psi) under its limit. See item 418 first: the cut cannot act in 20.19c/e.
+* **Boost-limit cut** lets go 168 mmHg (3.2 psi) under its limit. See item 418 first: the cut cannot act in 20.19c/e above about 2300 rpm near sea level.
 * **Not in use, all zero:** `0x0CC2F4`..`0x0CC348` and `0x0CC350`..`0x0CC3A0`.
 * **Limits of the list:** as item 424.
 
@@ -12458,6 +12466,8 @@ Limit: made-up constant sensor values, so the boost feedback does not settle.
 ---
 
 ## 459. The whole program confirms it: in the tune P0108 comes 0.58 s after overboost and the fuel cut never does; in stock P0108 also ends the cut, 32 ms after it began — **ANSWERS plan row 266; CONFIRMS item 418 by a second way and ADDS the stock case; 2026-12-30; SINGLE READER; EMULATION ONLY**
+
+**Re-checked 2026-12-31: true at 14.4 psi outside and above about 2300 rpm only; see the note in item 418.**
 
 Trace: `disassembly/analysis/p0108_second_proof_trace.txt`. Emulation: `scripts/trace/emu_p0108_second_proof.py` (7 checks, all PASS), every task list running (`scripts/trace/whole_ecu.py`), the pressure given as a converter count.
 
@@ -12918,6 +12928,10 @@ Trace: `disassembly/analysis/upshift_full_pedal_trace.txt`. Check: `scripts/trac
 
 ## 491. At 73 to 90 mph the car cruises on the edge of open loop: up to 14 hops a minute between 14.5 and 13.8, and there is no hysteresis — **ANSWERS plan row 304; ADDS to items 123, 220 and 479; 2026-12-30; SINGLE READER; LOGS AND EMULATION**
 
+**20.19f, run 2026-12-31 with `edge()` of the script below:** the edge is load 1.15, 1.00, 1.00, 1.00 at 2000, 2500, 3000, 3500 rpm (20.19e: 1.15, 1.00, 0.93, 0.85).
+The first 20.19f log agrees: 3 % open loop at 2800 to 3200 rpm, load 0.9 to 1.0, against 80 % in 20.19e (`logs/rom_rev_map.csv`, 12-31).
+The table and the log figures here are for 20.19c/e.
+
 Trace: `disassembly/analysis/open_loop_edge_trace.txt`. Check: `scripts/trace/emu_open_loop_edge.py` (5 checks, all PASS); logs: `scripts/trace/open_loop_hops_in_logs.py`.
 
 | Engine speed | Edge in the program (load) | Middle load of the logged hops |
@@ -13169,7 +13183,7 @@ Trace: `disassembly/analysis/knock_limits_moved_trace.txt`. Check: `scripts/trac
 
 Trace: `disassembly/analysis/stock_tip_in_trace.txt`. Check: `scripts/trace/emu_stock_tip_in.py` (5 checks, all PASS).
 
-* **CORRECTS item 501:** it named the lower start value as the reason. The start value alone (stock 1.32 in place of 1.0) leaves all 89 pulses.
+* **CORRECTS item 501:** it named the lower start value as the reason. The start value alone (stock 0.330 ms in place of 0.250; the old display said 1.32 and 1.0) leaves all 89 pulses.
 * **Start value and stock amount together:** 4 pulses in place of 89 (±1.3 %, 5 Hz, 6 s), 12 in place of 119 (±2 %).
 * **Real stabs with that copy:** 14 of 17 still get pulses, 1.43 ms in place of 2.82 ms in the middle.
 * **Stock count (3 in place of 5):** only cuts long runs short.

@@ -6,7 +6,7 @@
 python scripts/coverage_map.py
 ```
 
-Machine-readable companion: [`verification-status.json`](verification-status.json) (schema v1). Generated 2027-01-01 10:08.
+Machine-readable companion: [`verification-status.json`](verification-status.json) (schema v1). Generated 2027-01-01 10:23.
 
 Every flag below is recomputed from scratch on each run: the definition side from `scripts/defs.py` over both definition XMLs, the disassembly side re-derived from ROM bytes (literal-pool dereference back-trace, table descriptors decoded out of ROM, and a RAM→lookup-axis feed trace). No conclusion is read out of a derived file and trusted. Agreement across derived files is not evidence.
 
@@ -72,15 +72,15 @@ Exactly one flag per entity. The rules are evaluated in the order shown; the fir
 
 ## 2. Coverage
 
-4727 entities: every addressed definition table and axis, every calibration block a ROM descriptor points at, and every RAM address either named in `ram_reference.txt` or referenced by a ROM literal pool.
+4726 entities: every addressed definition table and axis, every calibration block a ROM descriptor points at, and every RAM address either named in `ram_reference.txt` or referenced by a ROM literal pool.
 
 | Flag | Entities | Share |
 |---|---:|---:|
 | `CONFLICT` | 0 | 0.0% |
-| `BOUNDS-SUSPECT` | 52 | 1.1% |
-| `VERIFIED-BOTH` | 367 | 7.8% |
+| `BOUNDS-SUSPECT` | 50 | 1.1% |
+| `VERIFIED-BOTH` | 369 | 7.8% |
 | `VERIFIED-BYTES` | 266 | 5.6% |
-| `DEFS-ONLY` | 6 | 0.1% |
+| `DEFS-ONLY` | 5 | 0.1% |
 | `DISASM-ONLY` | 958 | 20.3% |
 | `UNMAPPED` | 3078 | 65.1% |
 
@@ -88,10 +88,10 @@ Exactly one flag per entity. The rules are evaluated in the order shown; the fir
 
 | Kind | `CONFLICT` | `BOUNDS-SUSPECT` | `VERIFIED-BOTH` | `VERIFIED-BYTES` | `DEFS-ONLY` | `DISASM-ONLY` | `UNMAPPED` |
 |---|---|---|---|---|---|---|---|
-| axis | 0 | 26 | 145 | 40 | 2 | 0 | 0 |
+| axis | 0 | 24 | 147 | 40 | 2 | 0 | 0 |
 | ram | 0 | 0 | 6 | 0 | 0 | 230 | 3078 |
 | rom-block | 0 | 0 | 0 | 0 | 0 | 728 | 0 |
-| table | 0 | 26 | 216 | 226 | 4 | 0 | 0 |
+| table | 0 | 26 | 216 | 226 | 3 | 0 | 0 |
 
 `table` / `axis` are definition-backed. `rom-block` is a calibration block a ROM descriptor points at that no `<table>` covers. `ram` is a RAM variable — RAM is outside the ROM image, so no definition can ever cover it and the definition side contributes only indirectly, through the names of the axes a RAM variable is traced feeding.
 
@@ -134,12 +134,12 @@ Largest unmapped data blocks:
 | Ignition Timing - Advance | 0 | 0 | 19 | 10 | 0 | 0 | 0 | 29 |
 | Post Start Enrichment | 0 | 13 | 0 | 13 | 0 | 0 | 0 | 26 |
 | Fueling - Primary Open Loop | 0 | 0 | 23 | 2 | 0 | 0 | 0 | 25 |
+| Fueling - Closed Loop | 0 | 0 | 17 | 7 | 0 | 0 | 0 | 24 |
 | Fueling - Cranking | 0 | 0 | 12 | 12 | 0 | 0 | 0 | 24 |
 | Ignition Timing - Knock Control | 0 | 6 | 16 | 1 | 0 | 0 | 0 | 23 |
 | Drive-by-Wire Throttle (DBW) | 0 | 0 | 20 | 0 | 0 | 0 | 0 | 20 |
-| Fueling - CL/OL Transition | 0 | 6 | 13 | 0 | 1 | 0 | 0 | 20 |
+| Fueling - CL/OL Transition | 0 | 6 | 13 | 0 | 0 | 0 | 0 | 19 |
 | Boost Control - Turbo Dynamics | 0 | 0 | 15 | 3 | 0 | 0 | 0 | 18 |
-| Fueling - Closed Loop | 0 | 0 | 11 | 7 | 0 | 0 | 0 | 18 |
 | Fueling - Injectors | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 16 |
 | Boost Control - Wastegate | 0 | 0 | 11 | 3 | 1 | 0 | 0 | 15 |
 | Mass Airflow / Engine Load | 0 | 0 | 14 | 1 | 0 | 0 | 0 | 15 |
@@ -155,7 +155,6 @@ Largest unmapped data blocks:
 | Fueling - AF Correction / Learning | 0 | 1 | 2 | 0 | 4 | 0 | 0 | 7 |
 | Miscellaneous - Limits | 0 | 1 | 3 | 3 | 0 | 0 | 0 | 7 |
 | Alpha Per Gear Requested Torque | 0 | 2 | 4 | 0 | 0 | 0 | 0 | 6 |
-| Alpha Variable Valve Timing (AVCS) | 0 | 2 | 4 | 0 | 0 | 0 | 0 | 6 |
 | Boost Control - Limits | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 6 |
 | Idle control | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
 | Miscellaneous - Sensor Scalings | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 6 |
@@ -176,7 +175,7 @@ _None._
 
 ## 5. `BOUNDS-SUSPECT` — editor will clamp
 
-The bytes are read correctly; the definition's declared min/max is contradicted by the factory ROM's own data. ECUFlash/RomRaider clamp on write, so these bounds can silently refuse a legitimate value. **52 entities.**
+The bytes are read correctly; the definition's declared min/max is contradicted by the factory ROM's own data. ECUFlash/RomRaider clamp on write, so these bounds can silently refuse a legitimate value. **50 entities.**
 
 Collapsed by address: a shared axis (the ECT axis at `0xCC624` serves 34 tables) would otherwise repeat once per consumer.
 
@@ -192,16 +191,6 @@ Collapsed by address: a shared axis (the ECT axis at `0xCC624` serves 34 tables)
   _Alpha Transient Fueling (Tau)_
   - 1 of 3 factory-ROM cells fall outside the declared min/max 0.0..5.0
   - **suspect side:** definition XML (declared min/max)
-- **`0xCFA14`** — Intake Duty Correction A / Engine Speed  
-  _Alpha Variable Valve Timing (AVCS)_
-  - 3 of 9 factory-ROM cells fall outside the declared min/max 0.0..2000.0
-  - **suspect side:** definition XML (declared min/max)
-  - evidence: D2 ROM table descriptor @0xAD620 — 2D, 90 cells x 1 byte (axis pointer); spacing to the next known table boundary implies nothing bytes/cell
-- **`0xD11F8`** — Exhaust Duty Correction A / Engine Speed  
-  _Alpha Variable Valve Timing (AVCS)_
-  - 3 of 9 factory-ROM cells fall outside the declared min/max 0.0..2000.0
-  - **suspect side:** definition XML (declared min/max)
-  - evidence: D2 ROM table descriptor @0xAD848 — 2D, 90 cells x 2 bytes (axis pointer); spacing to the next known table boundary implies 2 bytes/cell
 - **`0xD7E38`** — Idle Airflow Min Target Decel Adder (RPM x ECT) / Coolant Temp  
   _Alpha Idle Control_
   - 2 of 2 factory-ROM cells fall outside the declared min/max 188.6..221.0
@@ -376,7 +365,7 @@ Collapsed by address: a shared axis (the ECT axis at `0xCC624` serves 34 tables)
 
 ## 6. `DEFS-ONLY` — definition too incomplete to check
 
-A `<table>` exists but has no usable storagetype or address, so it cannot be decoded here and cannot be opened in a tuning editor either. **6 entities.**
+A `<table>` exists but has no usable storagetype or address, so it cannot be decoded here and cannot be opened in a tuning editor either. **5 entities.**
 
 - **`None`** — AF 3 Correction Adder (Decrease) / None  
   _Fueling - AF Correction / Learning_
@@ -393,9 +382,6 @@ A `<table>` exists but has no usable storagetype or address, so it cannot be dec
 - **`0xC009E`** — Wastegate Duty Cycle Frequency  
   _Boost Control - Wastegate_
   - definition unreadable: scaling '0.01' is not defined in any XML
-- **`0xCCDA0`** — CL to OL Enrichment Threshold (MAF)  
-  _Fueling - CL/OL Transition_
-  - definition unreadable: element count unresolved
 
 ## 6b. Watchlist — width disagreements deliberately NOT called conflicts
 

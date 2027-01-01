@@ -67,7 +67,7 @@ diverge from this snapshot.
 > treat anything below as history unless it is repeated here.** Rev-by-rev detail
 > is in `tune-state.md` ("20.18 → 20.19d — reconstructed 2026-08-19").
 
-**On car:** 20.19f since 2026-12-31 (20.19e from 2026-11-24, 20.19c before). **Built but never driven:** 20.19d (13 bytes of FLKC
+**On car:** 20.19f since 2026-12-31 (first log reviewed, no urgent issue: `logs/REVIEW_LOG.md` 2026-12-31; was 20.19e from 2026-11-24). **Built but never driven:** 20.19d (13 bytes of FLKC
 calibration at `0xD2F29`–`0xD2F36`; re-check its intent against
 `project_flkc_grid_is_bucketed` before flashing — the question it was built to
 answer has since been settled).
@@ -618,7 +618,7 @@ worked.**
 
 **No 20.15 conclusions and no 20.16 levers are being staged from this log.** Required: Dean restarts to clear AVCS, then a normal 30-60 min drive. Re-score G1-G5 from there.
 
-The pre-drive contingency (drop **Min Tip-in IPW Activation 0xCC4A4** from 1.0 → 0.7 ms) is still in the queue *if* G1/G2 miss on a clean drive. Not staged yet.
+The pre-drive contingency (drop **Min Tip-in IPW Activation 0xCC4A4** from 1.0 → 0.7 ms on the old display, 0.250 → 0.175 ms since 2027-01-01) is still in the queue *if* G1/G2 miss on a clean drive. Not staged yet.
 
 ---
 

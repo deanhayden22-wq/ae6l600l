@@ -229,8 +229,8 @@ its status. Two worth carrying in your head:
   is 1/target − 1/front-O2 lambda, and its gains are recomputed every call from a plant model.
   **"Intake Duty Correction A" (`0xCFA38`) and "Exhaust Duty Correction A" (`0xD121C`) are
   that model's dead time and time constant on MAF × RPM, not AVCS tables** (item 112):
-  their only consumer is `0x031DB4`, and the "Exhaust" scaling is wrong for this ROM. Both are
-  `VERIFIED-BOTH` — the flag never covered the name. The rename waits for the owner (open-holes #14).
+  their only consumer is `0x031DB4`. Both were `VERIFIED-BOTH` — the flag never covered the name. Renamed in the
+  definition 2027-01-01: "AFC Model Dead Time (MAF x RPM)" and "AFC Model Time Constant (MAF x RPM)" (open-holes #14).
 - **The overrun retard arm fires at the cut exit, not through the cut** (item 113,
   correcting 103 and 79), and the "Overrun Fuel Cut Delay" cells set the count to tier
   1, which cuts one channel. The full cut is at cell + ext2.
@@ -267,14 +267,16 @@ its status. Two worth carrying in your head:
   (item 120): 1000 + 800 = 1800 rpm warm in 20.19c/e, 300 + 700 in stock.
 - **OL enrichment `0xFFFF798C` never exceeds its map** (item 123); "Primary Open Loop Fueling (KCA
   Additive B Low/High)" and "(Failsafe)" are never read; the CL→OL delay is 0 in the tune; and the
-  definition "AFL Ramp Rate (CL to OL Transition Speed)" is really the OL enrichment ramp step.
+  definition "AFL Ramp Rate (CL to OL Transition Speed)" is really the OL enrichment ramp step
+  (renamed "Primary Open Loop Enrichment Ramp Step (RPM)" 2027-01-01).
 - **A scan-tool "clear codes" (service 0x04) resets AFL, IAM and the FLKC grid at the next start**
   (item 124). `0xFFFF65F6` (copy of `0xFFFF415C`) means "engine stopped", not closed loop.
 - **Boost control is decoded** (item 126): duty `0xFFFF5C98` = clamp(initial × comps + P + I, 0, limit), limit
   capped by "Max Wastegate Duty Limit Post-Compensation" (**80 in 20.19c/e — Max Wastegate Duty cells above 80 act
   as 80**). Turbo Dynamics is off below a 12-psi target-minus-atmosphere, with a hold band to 13. **The boost-limit
-  fuel cut also zeroes duty, P and I** (through DTC record 57 and `[971A]`), **but in 20.19c/e it can never come: P0108
-  (36.48 psi absolute for 0.58 s) is set first and holds its counter at 0; duty goes to 0 then too (items 358, 418).** "Boost disable during fuel cut" is dead
+  fuel cut also zeroes duty, P and I** (through DTC record 57 and `[971A]`), **but in 20.19c/e/f it cannot come above about
+  2300 rpm at 13.7 psi outside or more: P0108 (36.48 psi absolute for 0.58 s) is set first and holds its counter at 0; duty goes to 0 then too
+  (items 358, 418). Under that rpm, or at 13.3 psi outside and less, the cut still works (note in item 418).** "Boost disable during fuel cut" is dead
   (12,800 rpm). Both fault disables are live on a running car; the duty monitor (P0245 / P0246) acts on `[97F9]`, a
   fault code from an external driver chip read over a serial link every 128 ticks (item 141).
 - **Logged timing = base + coolant + IAT term + "Knock Correction Advance Max" × IAM (+ FBKC, FLKC)** (item 128):

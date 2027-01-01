@@ -532,7 +532,7 @@ The full changeset, with byte-level edits to flash:
 **1. Min Tip-in Throttle Activation** (`0xCC4A0`, float, %):
 - 2.00 → **0.85** (match stock/garn — DBW-smoothed ramps now pass first gate)
 
-**2. Min Tip-in IPW Activation** (`0xCC4A4`, float × 0.004 → ms):
+**2. Min Tip-in IPW Activation** (`0xCC4A4`, float × 0.004 → ms; *the real scale is × 0.001 and the definition shows that since 2027-01-01: 330 = 0.330 ms, 250 = 0.250 ms*):
 - 1.32 ms (raw float 330) → **1.00 ms** (raw float 250)
 - Lets smaller computed enrichments still apply; smooth-ramp throttle changes now have a chance to clear post-comp.
 
@@ -606,7 +606,7 @@ Whole-log AVCS p95 = 7°, max = 11° (vs 22° and 31° on 20.14). 99.9% of sampl
 
 **Required:** Dean restarts the car to clear the AVCS lockout, then drives a normal log (target 30-60 min mixed highway + city). Re-score against the same G1-G5 gates with the clean log.
 
-The contingency lever (drop **Min Tip-in IPW Activation (0xCC4A4)** from 1.0 → 0.7 ms, raw 250 → 175) stays in the queue for *if* G1/G2 miss on a clean log. Not staging it yet — there's no signal to act on from data this contaminated.
+The contingency lever (drop **Min Tip-in IPW Activation (0xCC4A4)** from 1.0 → 0.7 ms on the old display, 0.250 → 0.175 ms since 2027-01-01, raw 250 → 175) stays in the queue for *if* G1/G2 miss on a clean log. Not staging it yet — there's no signal to act on from data this contaminated.
 
 **Lesson learned (saved as memory):** On any first log after a fresh reflash, run an AVCS sanity pass *before* scoring anything else: if AVCS p95 across the log is < ~12°, treat as locked out and ask for a restart-and-redrive.
 
@@ -1022,6 +1022,14 @@ Verified diff 19c -> 19e: **457 bytes / 65 runs**, checksum valid, every changed
 - One shift-class FBKC -1.4. IAM 1.0. FLKC and AFL reset by the flash.
 - **Untested: 18 psi target, WGDC, 6400 limit removal, FLKC axis.**
   *(2026-12-31: state after all 20.19e logs in corrections item 539.)*
+
+### 20.19e -> 20.19f — FLASHED, first log 2026-12-31
+
+301 bytes: MAF 13 points 2.25-3.26 V (-3.8% at 2.83 V, +2.6% at 2.73 V); load comp, both maps, reworked 2400-4000 rpm
+(1200 row dropped, 4300 row of zeros added); open-loop fuel, all three maps, 1.00 and 1.17 load leaned at 3000-4400 rpm.
+
+**12-31 log:** open loop now starts near load 1.0; MAF and load comp changes landed as predicted; the 2.83 V error fell by
+about a third, not half. One -1.0 FLKC. Top end not driven. Full entry in `logs/REVIEW_LOG.md`.
 
 ### Owner notes after batch 6 (2026-11-29)
 

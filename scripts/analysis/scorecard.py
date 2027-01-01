@@ -451,6 +451,7 @@ def add_deltas(sc: pd.DataFrame, baseline: str) -> pd.DataFrame:
 # ---------- main ----------
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")      # the report has characters a Windows console cannot encode
     ap = argparse.ArgumentParser(description=__doc__,
                                   formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--baseline", default=DEFAULT_BASELINE,

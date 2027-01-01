@@ -5,7 +5,7 @@ from multiprocessing import Pool
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..')]
 from emu_fuel_learning_maf import Fuel, bits, W
 from emu_full_pedal_limits import cells
-RAMP_CELLS = 'AFL Ramp Rate (CL to OL Transition Speed)'                                    # really the step of the open loop enrichment, per 10 ms (item 123)
+RAMP_CELLS = 'Primary Open Loop Enrichment Ramp Step (RPM)'                                   # really the step of the open loop enrichment, per 10 ms (item 123)
 ORIG = {}
 CASE = {'0.3 s': (3000, 300), '1 s': (3000, 1000), '3 s': (3000, 3000), '0.3 s at 5500': (5500, 300), 'gear change at 5500': (5500, 0)}
 
