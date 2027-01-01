@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 01:24",
+ "generated": "2027-01-01 01:28",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 518
+  "disassembly_corpus_files": 519
  },
  "taxonomy": [
   {
@@ -17491,7 +17491,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/limits_after_swap_trace.txt, disassembly/analysis/sensor_range_codes_trace.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "4 file(s): disassembly/analysis/limits_after_swap_trace.txt, disassembly/analysis/p0108_limit_moved_trace.txt, disassembly/analysis/sensor_range_codes_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -17535,7 +17535,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/injector_place_trace.txt, disassembly/analysis/limits_after_swap_trace.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
+     "detail": "8 file(s): disassembly/analysis/injector_place_trace.txt, disassembly/analysis/limits_after_swap_trace.txt, disassembly/analysis/maf_scaling_analysis.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",

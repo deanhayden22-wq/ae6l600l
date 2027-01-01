@@ -1,0 +1,90 @@
+====================================================================================================================
+THE P0108 LIMIT MOVED, IN A COPY
+====================================================================================================================
+Date           : 2026-12-31 (Batch 51 row 357, corrections item 544)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_p0108_limit_moved.py (all PASS); fn_dump listings.
+Builds on      : items 358, 418, 517, 535
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 357): which numbers set P0108, how far can the sensor read, and does a copy with a higher limit run without a code and still cut?
+
+SHORT ANSWER: P0108 is one voltage (0x0D8A88, 4.47 V = 22.1 psi) and one count (0x0D8A39, 8 x 64 ms). The sensor itself goes on to 27.3 psi. At 4.7 V, with the
+boost cut at 23.5 psi and its wait byte at 5, a 22 psi target runs clean and a stuck wastegate is caught at 28 psi. All three belong together.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Copies of 20.19e in memory whose "Target Boost" cells of 18 psi ask for 22. Seven settings of the limits. Each: full pedal in 3rd from 3000 rpm with three turbo
+models, and with the wastegate stuck shut and boost falling at 15 or 30 psi/s while the injectors are off. Then the sensor at 5 V at idle.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    P0108 volts (0 = 4.47), wait x 64 ms; cut limit psi (0 = 25.6), wait x 32 ms; target psi | stuck wastegate, turbo or psi/s while cut | highest boost, highest target, cuts, P0108 at s, codes
+       0 8 0 63 22.0 | 0 (0, 0.55, 0.35) | 22.1 22.3 0 4.65 ['P0108'] 
+       0 8 0 63 22.0 | 0 (3, 0.55, 0.35) | 23.0 22.3 0 2.73 ['P0108'] 
+       0 8 0 63 22.0 | 0 (-3, 0.55, 0.35) | 21.0 22.3 0 None [] 
+       4.7 8 0 63 22.0 | 0 (0, 0.55, 0.35) | 22.1 22.3 0 None [] 
+       4.7 8 0 63 22.0 | 0 (3, 0.55, 0.35) | 22.5 22.3 0 None [] 
+       4.7 8 0 63 22.0 | 0 (-3, 0.55, 0.35) | 21.0 22.3 0 None [] 
+       4.7 8 23.5 5 22.0 | 0 (0, 0.55, 0.35) | 22.1 22.3 0 None [] 
+       4.7 8 23.5 5 22.0 | 0 (3, 0.55, 0.35) | 22.5 22.3 0 None [] 
+       4.7 8 23.5 5 22.0 | 0 (-3, 0.55, 0.35) | 21.0 22.3 0 None [] 
+       4.8 8 24.0 5 22.0 | 0 (0, 0.55, 0.35) | 22.1 22.3 0 None [] 
+       4.8 8 24.0 5 22.0 | 0 (3, 0.55, 0.35) | 22.5 22.3 0 None [] 
+       4.8 8 24.0 5 22.0 | 0 (-3, 0.55, 0.35) | 21.0 22.3 0 None [] 
+       0 31 23.5 5 22.0 | 0 (0, 0.55, 0.35) | 22.1 22.3 0 None [] 
+       0 31 23.5 5 22.0 | 0 (3, 0.55, 0.35) | 23.0 22.3 0 4.2 ['P0108'] 
+       0 31 23.5 5 22.0 | 0 (-3, 0.55, 0.35) | 21.0 22.3 0 None [] 
+       0 31 23.5 16 22.0 | 0 (0, 0.55, 0.35) | 22.1 22.3 0 None [] 
+       0 31 23.5 16 22.0 | 0 (3, 0.55, 0.35) | 23.0 22.3 0 4.2 ['P0108'] 
+       0 31 23.5 16 22.0 | 0 (-3, 0.55, 0.35) | 21.0 22.3 0 None [] 
+       4.8 31 24.0 16 22.0 | 0 (0, 0.55, 0.35) | 22.1 22.3 0 None [] 
+       4.8 31 24.0 16 22.0 | 0 (3, 0.55, 0.35) | 22.5 22.3 0 None [] 
+       4.8 31 24.0 16 22.0 | 0 (-3, 0.55, 0.35) | 21.0 22.3 0 None [] 
+       0 8 0 63 22.0 | 1 15 | 45.0 22.3 0 2.66 ['P0108'] 
+       0 8 0 63 22.0 | 1 30 | 45.0 22.3 0 2.66 ['P0108'] 
+       4.7 8 0 63 22.0 | 1 15 | 45.0 22.3 0 2.79 ['P0108'] 
+       4.7 8 0 63 22.0 | 1 30 | 45.0 22.3 0 2.79 ['P0108'] 
+       4.7 8 23.5 5 22.0 | 1 15 | 27.5 22.3 5 None ['P0244'] 
+       4.7 8 23.5 5 22.0 | 1 30 | 27.8 22.3 6 None ['P0244'] 
+       4.8 8 24.0 5 22.0 | 1 15 | 28.1 22.3 5 None ['P0244'] 
+       4.8 8 24.0 5 22.0 | 1 30 | 28.3 22.3 6 None ['P0244'] 
+       0 31 23.5 5 22.0 | 1 15 | 27.5 22.3 5 None ['P0244'] 
+       0 31 23.5 5 22.0 | 1 30 | 27.8 22.3 6 None ['P0244'] 
+       0 31 23.5 16 22.0 | 1 15 | 36.3 22.3 2 None ['P0244'] 
+       0 31 23.5 16 22.0 | 1 30 | 36.5 22.3 3 None ['P0244'] 
+       4.8 31 24.0 16 22.0 | 1 15 | 37.2 22.3 2 None ['P0244'] 
+       4.8 31 24.0 16 22.0 | 1 30 | 37.2 22.3 3 None ['P0244'] 
+    sensor wire at 5 V, idle: codes, P0108 after s ((0, 8, 0, 63, 22.0), ['P0108', 'P0138'], [0.54]) ((4.7, 8, 23.5, 5, 22.0), ['P0108', 'P0138', 'P0244'], [0.54]) ((4.8, 8, 24.0, 5, 22.0), ['P0108', 'P0138', 'P0244'], [0.54])
+    U0 PASS every function ran
+    U1 PASS limits as flashed, target 22 psi: P0108 in 2 of 3 good pulls
+    U2 PASS P0108 at 4.7 or 4.8 V, cut at 23.5 or 24 psi with wait 5: no cut and no code in 6 good pulls, highest boost 22.5
+    U3 PASS the same with a stuck wastegate: cut every time, highest boost 27.5 to 28.3
+    U4 PASS only the volts moved: a stuck wastegate is still not caught
+    U5 PASS wait 16 (0.5 s) lets boost go to 36 psi or more
+    U6 PASS a sensor wire at 5 V still sets P0108 in every copy
+    ALL PASS 7
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHY P0108 MUST BE ABOVE THE CUT: the cut's counter is held at 0 while the MAP code flag [9707] is 1 (0x03BD80, item 418).
+2. WHY THE WAIT MUST BE SHORT: from 23.5 psi the model rises 4 psi in 0.16 s and 13 psi in 0.5 s.
+3. P0244 after a cut is the code for the cut itself (item 517). P0138 comes with the 5 V wire at idle only because the model has no exhaust for the rear sensor.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Turbo model of item 478, drawn on above 22 psi. How boost falls with the injectors off is assumed.
+- Whether this sensor is exact above 4.5 V is not known. Its data sheet would say.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x00A59C, 0x03BD38, [4300], [620C], [9707], [7CE8], [7D80], [5C98].

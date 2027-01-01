@@ -13795,3 +13795,23 @@ Trace: `disassembly/analysis/injector_swap_680_trace.txt`. Check: `scripts/trace
 * **What 680 cc leaves no room for:** more than 22 psi above 5600 rpm, or fuel with much alcohol.
 * **The same six numbers without a definition** have to be changed, with k = 0.8098.
 * **Not known here:** dead time and real flow of any such injector at this car's fuel pressure. Dead time comes from the data sheet.
+
+---
+
+## 544. A 22 psi target runs without a code if P0108 goes to 4.7 V and the boost cut to 23.5 psi with its wait at 5; moving P0108 alone leaves the car without any boost cut — **ANSWERS plan row 357; FOLLOWS items 418, 517 and 535; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/p0108_limit_moved_trace.txt`. Check: `scripts/trace/emu_p0108_limit_moved.py` (7 checks, all PASS).
+
+| Copy of 20.19e asking for 22 psi | Good pulls, three turbos | Wastegate stuck shut |
+|---|---|---|
+| limits as flashed | P0108 in 2 of 3 | P0108, no cut, boost runs on |
+| P0108 at 4.7 V, nothing else | clean | P0108 later, no cut, boost runs on |
+| **P0108 at 4.7 V, cut 23.5 psi, wait 5** | **clean, 22.5 psi at most** | **cut, 27.5 to 28 psi at most, no P0108** |
+| P0108 wait back to stock (31), cut 23.5, wait 5 | P0108 in 1 of 3 | cut, the same |
+| cut with wait 16 (0.5 s) | | 36 psi |
+
+* **The numbers:** "Manifold Pressure Sensor Limits (CEL)" `0x0D8A88`, "Manifold Pressure Sensor CEL Delays" `0x0D8A39`, "Boost Limit (Fuel Cut)" `0x0D2560`, and the wait byte `0x0CBC0D`, which has no definition.
+* **How far the sensor goes:** 4.7 V is 24.3 psi of boost, 5 V is 27.3. Above that the ECU is blind, so the cut limit belongs under about 24 psi.
+* **A broken sensor wire (5 V) still sets P0108** after 0.54 s. With the short wait the injectors are also off for that third of a second. The same holds for the copy of item 517.
+* **Above 22.6 psi** the one-byte pressure for a scan tool stops rising. Log f32 `0xFFFF620C`.
+* **Not a proposal.** Today's injectors do not feed 22 psi above about 5300 rpm (item 519). Knock and exhaust heat are not in the model.
