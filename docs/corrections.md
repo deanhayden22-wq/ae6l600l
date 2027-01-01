@@ -14241,3 +14241,21 @@ Logged cam minus the map of the file that was on the car, load 0.8 to 3.2, 1500 
 * **The program is not ahead either:** with load going up in half a second its cam target stays within 2° (ahead) and 3° (behind) of the map.
 * **The map itself is bumpy:** at 3000 rpm it goes 18 → 11 to 15 → 30° from load 0.5 over 1.0 to 2.4. The cam has to go down and up in one pedal push.
 * **What is left for a rising load** (not tested here): cylinder filling ahead of the airflow sensor, fuel on the walls, and false knock noise. Six of the 63 steps had the cam over 3° too far; too few to tell from chance.
+
+---
+
+## 566. With the pedal already open nothing in the program takes timing off while load rises: timing stays within 0.4° of the map, and no table can change that — **ANSWERS plan row 379; FOLLOWS item 563; ADDS to items 104, 122 and 224; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/timing_in_a_load_rise_trace.txt`. Check: `scripts/trace/emu_timing_in_a_load_rise.py` (3 checks, all PASS).
+
+The terms of the final timing sum (`0x03F618`..`0x03F674`, addresses read from the ROM) during load rises from 0.3 or 0.5 to 2.4 in 0.3 to 1 s:
+
+| Pedal before the rise | Terms that move on their own | Timing against steady timing at the same load |
+|---|---|---|
+| Open | none | within 0.4° (20.19e), 0.8° (stock) |
+| Closed, rpm steady | the coasting level of 20° fading into the map (`[7F0C]`, item 122) | 8 to 9° less for a moment at the start (stock 21°) |
+| Closed, rpm climbing | the same plus `[805C]`, the anti-shunt pull (item 224) | 15° less for 0.2 s in 3rd |
+
+* **So for the knock that comes with rising load** (item 563) the program has no lever of its own. What remains is less timing in the cells themselves, steady driving included (item 537), or less cam there (item 557).
+* **The anti-shunt tables** (`0x0ADE58`, 40 bytes per gear) act only within 0.7 s of leaving a closed pedal and cannot be turned to this use.
+* **For logs:** a load rise from part pedal that shows timing more than 1° under the map at its load is knock correction or intake air, nothing else.
