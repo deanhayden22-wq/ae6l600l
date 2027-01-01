@@ -15349,3 +15349,20 @@ Trace: `disassembly/analysis/self_test_cells_steer_trace.txt`. Script: `scripts/
 * **Throttle sensor checks** (`[AB78]`..`[ABAB]`, `[44B4]`): end in the emergency throttle.
 * **Injector stops**, all 0 in driving: `[A17E]` misfire test, `[7CD4]` parked rev limit, `[7D0A]`, `[7D14]`, `[7D2F]`, `[7CA3]`.
 * **Kept over a restart:** only `[3204]`, the service tool's timing retard.
+
+---
+
+## 642. After a pedal press the two edits of the rebuilt 20.19g act one after the other: less timing pulled in the first 0.25 s, more throttle after that — **ANSWERS plan row 448; JOINS items 628 and 629; CORRECTS the last line of item 629; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/one_press_19g_trace.txt`. Check: `scripts/trace/emu_one_press_19g.py` (1 check, PASS).
+
+| 3rd gear, pedal to 61 % | 0.1 s | 0.2 s | 0.3 s | 0.5 s | 0.8 s |
+|---|---|---|---|---|---|
+| Lowest timing, 20.19f | 5.2 | 14.4 | 20.0 | 17.9 | 17.6 |
+| Lowest timing, 20.19g rebuilt | 12.8 | 18.2 | 19.9 | 17.8 | 17.7 |
+| Plate, 20.19f | 29 | 47 | 48 | 49 | 50 |
+| Plate, 20.19g rebuilt | 29 | 50 | 51 | 52 | 54 |
+
+* **They can be told apart in a log.** FBKC within 0.3 s of the press points to the smaller pull, later FBKC or FLKC to the throttle. Item 629 said either could be the cause; time decides.
+* **At 89 % pedal** the throttle is the same in both files, so only the smaller pull is new.
+* **Load** during the first 0.3 s is about 0.7 or less. How fast it rises after that is a guess here; the log has to show it.
