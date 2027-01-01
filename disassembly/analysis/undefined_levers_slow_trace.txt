@@ -1,0 +1,95 @@
+====================================================================================================================
+ANSWERS SLOWER THAN HALF A SECOND
+====================================================================================================================
+Date           : 2027-01-01 (Batch 64 row 461, corrections item 659)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : 5857 changes one at a time, 5 s of cruise and 5 s of idle, scripts/trace/emu_undefined_levers_more.py slow (a list, no pass/fail checks; 9 minutes)
+Builds on      : items 636, 637, 640, 644
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 461): items 636, 637 and 640 watched 0.25 to 0.4 s. What acts only after seconds?
+
+SHORT ANSWER: nothing that matters in cruise. At idle a few numbers of the idle speed control, all known from items 412 to 429 and left at 0 by the factory.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e. Cruise: 3000 rpm at load 0.6, warm. Idle: the engine model of item 441 with a free engine speed. Changes as in item 644.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    5857 changes tried, 52 move an output
+      0x0AB0B8 table cruise 5 s: plate +1.32 | 
+      0x0AB134 table cruise 5 s: plate +2.47, torque request +5.51 ; idle 5 s: load +0.25, timing +16.39, mixture factor +0.22, pulse us +1359, plate +7.05, torque request +106.4, duty +75, boost target mm +203.32, cam target +18 | 
+      0x0AB6C4 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0AB70C table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0AB718 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0AB730 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0AB73C table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0AB748 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0ABBC8 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0ABBE4 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0ABC00 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0ABC84 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0ABCA0 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0ABCBC table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0ABCD8 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0ABCF4 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0ABD10 table cruise 5 s: pulse us -3122.25 ; idle 5 s: load +0.41, timing -9.63, mixture factor +0.4, pulse us +2068, boost target mm -30.61 | 
+      0x0ACCA8 table cruise 5 s: mixture factor +0.04, pulse us +120.75 ; idle 5 s: mixture factor +0.05, pulse us +66.75 | 
+      0x0AD440 table cruise 5 s: pulse us -3122.25 ; idle 5 s: pulse us -1341 | 
+      0x0AE418 table idle 5 s: timing +0.94 | 
+      0x0AE7C4 table cruise 5 s: plate +0.54 | 
+      0x0AEC74 table idle 5 s: timing -0.58 | 
+      0x0AF074 table idle 5 s: timing -0.71 | 
+      0x0AF194 table cruise 5 s: plate +0.7 ; idle 5 s: timing -2.24, pulse us +87 | 
+      0x0AF1CC table cruise 5 s: plate +2.34 ; idle 5 s: load +0.11, timing -8.19, mixture factor +0.06, pulse us +509.5, plate +2.32, boost target mm +11.14 | 
+      0x0AF398 table idle 5 s: load +0.03, timing -3.1, pulse us +125, plate +0.52 | 
+      0x0AF764 table cruise 5 s: cam target +2.03 | 
+      0x0C3041 down  idle 5 s: timing -1.02, pulse us +41.75 | ('u8', ['90', '90', [('**it** = 90', 141152)]])
+      0x0C3041 up    idle 5 s: timing -1.02, pulse us +41.75 | ('u8', ['90', '90', [('**it** = 90', 141152)]])
+      0x0CBBD4 down  cruise 5 s: mixture factor -0.62, pulse us -1911 ; idle 5 s: mixture factor -0.52, pulse us -673.25 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0CBBD4 up    cruise 5 s: mixture factor -0.62, pulse us -1911 ; idle 5 s: mixture factor -0.52, pulse us -673.25 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0D2AD8 down  idle 5 s: load -0.03, timing +13.64, pulse us -155.5 | ('f32', ['0', '0', [('[7F14] = min(([7F14] + **it**), [7F50])', 261282)]])
+      0x0D2D10 down  cruise 5 s: timing -45.48 ; idle 5 s: load +0.11, timing -11.48, pulse us +519.25, plate +1.16 | ('f32', ['0', '0', [('[80C4] = min(([80C4] + **it**), 0)', 274864), ('returns min(([80C4] + **it**), 0) or table 0AE530', 274864)]])
+      0x0D2D30 down  cruise 5 s: timing -45.48 ; idle 5 s: load +0.11, timing -11.48, pulse us +519.25, plate +1.16 | ('f32', ['0', '0', [('[80E8] = max(([80E8] - **it**), 0)', 275698), ('returns max(([80E8] - **it**), 0)', 275698)]])
+      0x0D617D down  cruise 5 s: plate +1.42 | ('u8', ['1', '1', [('**it** = 0', 327168), ('**it** = 1', 327168)]])
+      0x0D617D up    cruise 5 s: plate +1.42 | ('u8', ['1', '1', [('**it** = 0', 327168), ('**it** = 1', 327168)]])
+      0x0D617F down  idle 5 s: timing +0.31 | ('u8', ['0', '0', [('**it** = 0', 330330)]])
+      0x0D617F up    idle 5 s: timing +0.31 | ('u8', ['0', '0', [('**it** = 0', 330330)]])
+      0x0D6181 down  idle 5 s: load -0.08, timing +4.56, mixture factor -0.1, pulse us -397.25, plate -1.47 | ('u8', ['0', '0', [('**it** = 0', 335216)]])
+      0x0D6181 up    idle 5 s: load -0.08, timing +4.56, mixture factor -0.1, pulse us -397.25, plate -1.47 | ('u8', ['0', '0', [('**it** = 0', 335216)]])
+      0x0D6182 down  idle 5 s: load +0.27, timing -9.28, mixture factor -0.33, pulse us +1337, plate +6.81, boost target mm +18.97 | ('u8', ['0', '0', [('**it** = 0', 335604)]])
+      0x0D6182 up    idle 5 s: load +0.27, timing -9.28, mixture factor -0.33, pulse us +1337, plate +6.81, boost target mm +18.97 | ('u8', ['0', '0', [('**it** = 0', 335604)]])
+      0x0D62F0 up    idle 5 s: timing -0.58 | ('f32', ['0', '0', [('[8B40] = 0 or **it**', 344672)]])
+      0x0D6308 up    idle 5 s: timing -0.58 | ('f32', ['0', '0', [('[345C] = limit([3464], **it** to 6)', 348258)]])
+      0x0D668C down  cruise 5 s: plate +8.02 ; idle 5 s: load +0.29, timing -9.41, mixture factor +0.06, pulse us +1574.5, plate +9.23, boost target mm -21.18 | ('f32', ['0', '0', [('[8A64] = max(([8A64] - **it**), 0)', 340958)]])
+      0x0D67C4 down  cruise 5 s: plate +4.28 ; idle 5 s: load +0.29, timing -9.41, mixture factor +0.06, pulse us +1574.5, plate +9.23, boost target mm -21.18 | ('f32', ['0', '0', [('[8B14] = table 0AEF04 or max(([8B14] - **it**), 0)', 344204), ('returns table 0AEF04 or max(([8B14] - **it**), 0)', 344204)]])
+      0x0D8AE8 down  cruise 5 s: plate -4.12, torque request -9.19, boost target mm -11.94 | ('f32', ['6.6', '6.6', [('[8DA0] = **it**', 362496)]])
+      0x0D8AE8 up    cruise 5 s: plate +2.51, torque request +5.6 ; idle 5 s: timing +6.64, pulse us +76, plate +0.57, torque request +16.2, duty +17.36, boost target mm +34.46 | ('f32', ['6.6', '6.6', [('[8DA0] = **it**', 362496)]])
+      0x0D9AC4 down  cruise 5 s: mixture factor -0.01 | ('u8', ['0', '0', [('**it** >= 1', 397646), ('**it** > 4', 397646), ('**it** = 1', 397646)]])
+      0x0D9AC4 up    cruise 5 s: mixture factor -0.01 | ('u8', ['0', '0', [('**it** >= 1', 397646), ('**it** > 4', 397646), ('**it** = 1', 397646)]])
+      0x0D9E5E down  cruise 5 s: cam target -19.98 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+      0x0D9E5E up    cruise 5 s: cam target -19.98 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 52 changes act, 30 of them on the lists of items 636, 637 and 644 already.
+- OBSERVED: cruise: no slow lever; the plate moves with the idle air tables (0x0AF1CC, 0x0AF194, 0x0AE7C4) because the pedal at 3000 rpm is small.
+- OBSERVED: idle: 0x0D617F, 0x0D6181, 0x0D6182, 0x0D62F0, 0x0D6308 (all 0), 0x0AE418, 0x0AEC74, 0x0AF074.
+- OBSERVED: 0x0D2D10 and 0x0D2D30 below 0 run away: 45 degrees of timing gone in 5 s. 0x0D668C and 0x0D67C4 below 0 open the plate by 8 and 4 points in cruise.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Fuel learning, IAM and knock learning need minutes or knock and are not in it.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

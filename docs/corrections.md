@@ -15560,3 +15560,14 @@ Trace: `disassembly/analysis/tables_without_effect_again_trace.txt`. Checks: `sc
 * **45 tables, four changes each, seven situations, eleven outputs:** nothing moves. Six working tables move in the same test.
 * **So the `dead` warning of `check_tune.py` can be trusted** for the switches as they are set today.
 * **Not in the test:** top speed cut, 1st and 5th gear at full load, a start at 119 °C. Those rest on item 417.
+
+---
+
+## 659. No undefined table or number acts slowly in cruise; at idle only the known idle control numbers do — **ANSWERS plan row 461; COMPLETES items 636, 637 and 640; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/undefined_levers_slow_trace.txt`. Script: `scripts/trace/emu_undefined_levers_more.py slow` (5 s each).
+
+* **Cruise:** nothing new.
+* **Idle:** `0x0D617F`, `0x0D6181`, `0x0D6182`, `0x0D62F0`, `0x0D6308`, all 0. The idle control works without them.
+* **Dangerous below 0:** `0x0D2D10` and `0x0D2D30` take 45° of timing out within 5 s; `0x0D668C` and `0x0D67C4` open the plate. Leave them at 0.
+* **Not in it:** learning over minutes and knock.
