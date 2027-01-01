@@ -8041,7 +8041,7 @@ constants and the three DTC records are byte-identical in stock, 20.19c and 20.1
   `0xFFFF6BF3` (P050E); u16 `0xFFFF2E00` / `0xFFFF2E04`.
 
 Not established: the count logic of `0x02B7C0` (P050E) and `0x02B940` (P050A) and the filters of `0x02B68E` (listed,
-not emulated); `0x07D2C4`; what `[7F82]`, `[8F16]`, `[8910]`, `[A5A3]`, `[A59D]` are.
+not emulated here; settled in item 808); `0x07D2C4`; what `[7F82]`, `[8F16]`, `[8910]`, `[A5A3]`, `[A59D]` are.
 
 ## 145. Item 132's torque floor engages only on a set or resume edge while a 23-condition permit holds, and ramps up from 0 — **ANSWERS item 132's "when"; 2026-12-24; SINGLE READER**
 
@@ -9620,7 +9620,7 @@ Named 3 functions and 3 cells (cluster `logged_afr_1470`). Nothing here needs a 
 
 * `0x02ACD4` turns manifold pressure `[61FC]` into `[6B30]`: 30 with the engine stopped, 480 at 400 mmHg, 764 at 760, 800 under boost. It rises in
   tens of seconds and falls over minutes. That it is the catalyst temperature in °C is **inferred**.
-* `[6B62]` = hot for a while, no recent fuel cut, pedal not released for over two minutes.
+* `[6B62]` = hot for a while, no long fuel cut (25 s in one piece, item 808), pedal not released for over two minutes.
 * Readers found: four monitor functions, one of them the enable of P0420, which is off in the tune. No fuel, spark, boost or throttle code.
 * **So it is not an exhaust-temperature protection.** `[61FC]` is manifold pressure (mean of crank samples), not a spare A/D input.
 
@@ -15378,3 +15378,18 @@ Trace: `disassembly/analysis/torque_cruise_cells_trace.txt`. Emulation: `scripts
 * **Corrections:** `0x0C21B9` is 2, not 10, so `[5F02]` is always 1 (item 291; no effect). `[5DD9]` is 1 under the overrun resume speed plus a band, not above it, and `[5D60]` is multiplied, not divided, by the gearbox share (item 339).
 
 No lever. Byte `0xFFFF5F48` in any log tells whether the car has a distance-keeping cruise unit.
+
+---
+
+## 808. 87 cells of the self-tests, vapour valve, cold start checks and memory chip saving have a meaning now — **ANSWERS plan row 608; REPLACES names of item 444; CORRECTS item 249, CLOSES the open point of item 144; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/fault_memory_cells_trace.txt`. Emulation: `scripts/trace/emu_fault_memory_cells.py` (86 checks, all PASS).
+
+* **Outside pressure estimate:** learns with the engine stopped 10 s, the plate wide open 1 s, or after 200 m downhill. Downhill = throttle closed in gear and the speed does not fall.
+* **Cold start checks:** P050E uses a heat score (manifold pressure, late timing, air pump), not a temperature; `[6BE9]` = too little heat. P050A `[6BEB]` = idle speed stayed too low. This closes the count logic item 144 left open.
+* **Self-tests:** five kept bytes cause P060A. Start result 2 is stored in `[256C]` but is not one of them.
+* **Memory chip:** seven busy looks or three wrong read-backs end a saving step; the cells say which step and why.
+* **Always 0 on this ROM:** `[69CC]`, `[69D3]`, `[69D4]`, `[6A24]`, `[6A28]`.
+* **Correction to item 249:** only a fuel cut that lasts 25 s in one piece spoils `[6B62]`, not any cut in the last 25 to 30 s.
+
+No lever. Nothing here needs a log.

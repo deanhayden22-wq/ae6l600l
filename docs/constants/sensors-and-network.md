@@ -772,11 +772,11 @@
 | `0x0C4A60` | u16 | 250 | same | [67EC] >= **it** | `0x02B334` cold_start_monitor_enables |
 | `0x0C4A62` | u16 | 63 | same | **it** >= [67EC] | `0x02B68E` p050e_input_filters |
 | `0x0C4A64` | u16 | 1875 | same | [67EC] >= **it** | `0x02B68E` p050e_input_filters |
-| `0x0C4A66` | u16 | 1750 | same | [67EC] >= **it** | `0x02B7C0` p050e_counter |
-| `0x0C4A68` | u16 | 125 | same | [6BC8] > (**it** * 32) | `0x02B7C0` p050e_counter |
-| `0x0C4A6A` | u16 | 156 | same | [6BD8] > (**it** * 32) | `0x02B940` p050a_counter |
-| `0x0C4A6C` | u16 | 156 | same | [6BD0] > (**it** * 32) | `0x02B940` p050a_counter |
-| `0x0C4A6E` | u16 | 156 | same | [6BD4] > (**it** * 32) | `0x02B940` p050a_counter |
+| `0x0C4A66` | u16 | 1750 | same | [67EC] >= **it** | `0x02B7C0` p050e_heat_check |
+| `0x0C4A68` | u16 | 125 | same | [6BC8] > (**it** * 32) | `0x02B7C0` p050e_heat_check |
+| `0x0C4A6A` | u16 | 156 | same | [6BD8] > (**it** * 32) | `0x02B940` p050a_idle_check |
+| `0x0C4A6C` | u16 | 156 | same | [6BD0] > (**it** * 32) | `0x02B940` p050a_idle_check |
+| `0x0C4A6E` | u16 | 156 | same | [6BD4] > (**it** * 32) | `0x02B940` p050a_idle_check |
 | `0x0C4A70` | u16 | 156 | same | [6BE0] > (**it** * 32)<br>? = 0 | `0x02BB10` timing_vs_reference_monitor |
 | `0x0C4A72` | u16 | 156 | same | [6BDC] > (**it** * 32) | `0x02BB10` timing_vs_reference_monitor |
 | `0x0C4DDC` | f32 | 2 | same | **it** > ([6228] - [6AC0]) | `0x02A0C0` ecu_test_throttle_cutoff |
@@ -810,15 +810,15 @@
 | `0x0C562C` | f32 | 0 | same | **it** > [8EAC] | `0x02B2D0` cold_start_condition_6BE4 |
 | `0x0C5630` | f32 | 2 | same | [65FC] > **it** | `0x02B334` cold_start_monitor_enables |
 | `0x0C5634` | f32 | 0.37 | same | **it** > [62F8] | `0x02B334` cold_start_monitor_enables |
-| `0x0C5638` | f32 | 150 | same | [6BC4] = ([6BC4] + (((([6BC0] + table 0AB674) + (0 * 0)) + **it**) - [6BC4]) * 0.1)<br>[6BCC] = ((table 0AB688 + **it**) * table 0AB444)<br>returns (((([6BC0] + table 0AB674) + (0 * 0)) + **it**) - [6BC4]) | `0x02B68E` p050e_input_filters<br>`0x02B7C0` p050e_counter |
+| `0x0C5638` | f32 | 150 | same | [6BC4] = ([6BC4] + (((([6BC0] + table 0AB674) + (0 * 0)) + **it**) - [6BC4]) * 0.1)<br>[6BCC] = ((table 0AB688 + **it**) * table 0AB444)<br>returns (((([6BC0] + table 0AB674) + (0 * 0)) + **it**) - [6BC4]) | `0x02B68E` p050e_input_filters<br>`0x02B7C0` p050e_heat_check |
 | `0x0C563C` | f32 | 0.0008 | same | 1 > **it**<br>[6BC0] = ([6BC0] + ([61FC] - [6BC0]) * **it**) or ([6BC0] + ([61FC] - [6BC0]) * **it** or 1) | `0x02B68E` p050e_input_filters |
 | `0x0C5640` | f32 | 0.1 | same | 1 > **it**<br>[6BC4] = ([6BC4] + (((([6BC0] + table 0AB674) + (0 * 0)) + 150) - [6BC4]) * **it**) | `0x02B68E` p050e_input_filters |
 | `0x0C5644` | f32 | 0 | same | [6BC4] = ([6BC4] + (((([6BC0] + table 0AB674) + (0 * **it**)) + 150) - [6BC4]) * 0.1)<br>returns (((([6BC0] + table 0AB674) + (0 * **it**)) + 150) - [6BC4]) | `0x02B68E` p050e_input_filters |
-| `0x0C5648` | f32 | 0 | same | **it** > ? | `0x02B7C0` p050e_counter |
-| `0x0C564C` | f32 | 5 | same | **it** > [7FBC] | `0x02B7C0` p050e_counter |
-| `0x0C5650` | f32 | 0 | same | ((-100 + **it**) + [895C]) > [6624] | `0x02B940` p050a_counter |
+| `0x0C5648` | f32 | 0 | same | **it** > ? | `0x02B7C0` p050e_heat_check |
+| `0x0C564C` | f32 | 5 | same | **it** > [7FBC] | `0x02B7C0` p050e_heat_check |
+| `0x0C5650` | f32 | 0 | same | ((-100 + **it**) + [895C]) > [6624] | `0x02B940` p050a_idle_check |
 | `0x0CBBEF` | u8 | 1 | same | [6A44] >= **it** | `0x0267D8` purge_control_32ms |
-| `0x0D2B60` | f32 | -100 | same | ((**it** + 0) + [895C]) > [6624] | `0x02B940` p050a_counter |
+| `0x0D2B60` | f32 | -100 | same | ((**it** + 0) + [895C]) > [6624] | `0x02B940` p050a_idle_check |
 | `0x0D61CE` | u16 | 625 | same | [8C9A] >= **it** | `0x01E6C4` |
 | `0x0D61DC` | u16 | 425 | same | [8C9C] >= **it** | `0x029C5A` p2101_test_enable |
 | `0x0D61DE` | u16 | 425 | same | [8C9C] >= **it** | `0x02BF00` p0606_count_enable |
