@@ -14118,3 +14118,26 @@ Copies of 20.19e in memory, full pedal in 3rd:
 * **The boost table is coarse:** six points, the last at 104 °F, and it fades in from 68 °F. Above 104 °F it stays at the last value. Its 5 % is of the pressure from zero, so 1.6 psi of target. Lower boost gives up to 0.5° of timing back through the map.
 * **How much is needed is not known.** No log has a pull above 95 °F over load 2.0 (item 551). If the first hot pull shows FBKC, this is where to act; if not, leave it.
 * **Not a proposal;** tried only in memory.
+
+---
+
+## 560. Warm, the tune's extra fuel for a fast load rise is about 60 % of stock's peak but 86 to 89 % of the fuel; in the logs ordinary rises stay near 15.4 at the leanest, so there is no reason to add any — **ANSWERS plan row 373; ADDS to items 111, 495 and 556; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/load_rise_fuel_trace.txt`. Check: `scripts/trace/emu_load_rise_fuel.py` (5 checks, all PASS); logs: `scripts/trace/load_rise_in_logs.py`.
+
+* **What the tune changed:** rows 2 and 3 of "Tau Input A Rising Load Activation" (`0x0CD6E6`), from 60 °C up: 0.50 → 0.30 and 0.50 → 0.25 when hot. Every rev from 20.8 on has it. Putting stock's rows back in 20.19e gives stock's numbers, so that is the whole difference.
+
+Peak of `[73B4]` at 90 °C coolant (0.10 = 10 % more fuel):
+
+| Rise | Stock | 20.19e |
+|---|---|---|
+| Small step, 2 psi in 0.15 s | 0.10 | 0.06 |
+| Stab, 8 psi in 0.2 s | 0.32 | 0.20 |
+| Big stab, 13 psi in 0.3 s | 0.33 | 0.21 |
+| Roll-in, 10 psi in 1.5 s | 0.04 | 0.04 |
+| Spool-up, 21 psi in 1.2 s | 0.12 | 0.11 |
+
+* **Cold engine:** at 40 °C both give three times the hot amount, and the same.
+* **Logs, 527 warm rises of 3 psi or more in half a second with no fuel cut near them:** leanest reading 15.4 in the middle, then 12.4. Over 16.5 in about 13 %. 20.19c and 20.19e look alike.
+* **The 27 biggest (over 5 psi)** read over 16.5 in 59 %. Too few and too mixed to act on; item 495 found the 47 logged stabs rich after the first moment.
+* **Reading trap:** within a second of a fuel cut or shift the wideband shows 19 to 20. That is air from the cut, not a lean tip-in. Check IPW = 0 first.
