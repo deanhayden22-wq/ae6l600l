@@ -1088,8 +1088,9 @@ minute and nothing deeper than -1.4 (19e: 0.43, one -4.2). Not worked: >= 0.4. B
 
 ### 20.19f -> 20.19g — BUILT 2027-01-01, NOT FLASHED
 
-Three edits Dean chose together on 2027-01-01. Reasons and evidence: [20.19g tune proposal](https://claude.ai/artifact/Ldpd2xqkKdXZZRE2xgoT4t).
-98 bytes differ from 20.19f: 94 in the cells below and 4 of checksum (17/17 records valid).
+Five edits Dean chose on 2027-01-01, in two steps. The first three: [20.19g tune proposal](https://claude.ai/artifact/Ldpd2xqkKdXZZRE2xgoT4t). The last two: [low-end changes](https://claude.ai/artifact/2bJHPMAfNXjEe5NxCrdsd9).
+**The file was rebuilt the same day under the same name.** Current: sha256 `abdea71803c51d5e`..., "Target Throttle Plate Position Cruise" at 2800 rpm, ratio 0.96 reads **45.0**. Do not flash the first one (sha256 `3e6ba689c612a877`..., same cell 40.2).
+152 bytes differ from 20.19f, all in the cells below plus the checksum (17/17 records valid).
 
 - **MAF Sensor Scaling**, 4 points (g/s): 2.827 V 71.11 -> 69.40, 3.151 V 106.72 -> 104.60, 3.260 V 122.41 -> 120.20,
   3.520 V 163.45 -> 158.50 (thin evidence).
@@ -1100,6 +1101,16 @@ Three edits Dean chose together on 2027-01-01. Reasons and evidence: [20.19g tun
 
 **The timing cells and three of the MAF points share airflow (3.14 to 3.48 V).** If mid boost knocks, undo the timing first. Score it on FBKC and FLKC.
 Not built from the plan of 2026-12-11: the timing cut at 3000 to 3700 rpm, which waits for 15 minutes of highway.
+
+Added in the second step:
+
+- **Tip-in timing pull halved** (item 224): floats `0xD2C9C` and `0xD2CA4` 1.0 -> 0.5. No definition, so ECUFlash does not show them. Deepest pull, warm: 1st 30.6 -> 15.3 degrees, 2nd / 3rd 24.5 -> 12.2,
+  4th 18.4 -> 9.2, 5th 12.2 -> 6.1 (emulated on both files; length unchanged). FBKC takes no steps for about the first 0.5 s after a closed pedal (item 122), so it would not catch knock there: do not go to 0 without a log.
+- **Target Throttle Plate Position, Cruise and Non-Cruise**, torque ratio 0.91 / 0.96 / 0.98 / 0.99: 2400 rpm = 32 / 41 / 48 / 55 (was 29.8 / 37.4 / 42.4 / 47.5); 2800 = 34 / 45 / 52 / 59 (31.6 / 40.2 / 45.8 / 51.4);
+  3200 = 33 / 43 / 50 / 57 (32.0 / 41.0 / 46.9 / 52.8). About 2 to 6 points more plate from 40 to 75 % pedal; nothing under about 30 % and at full pedal.
+
+**Score these two:** the pull in the first 0.8 s after a closed pedal (20.19c to f: median 17 degrees on presses past 30 % pedal, 7 knock steps within 1 s in 2,820 presses). The throttle on three or four steady 50 % pedal pulls in
+4th from 2200 to 3300 rpm: logged throttle and boost after 2 s, knock at load 1.3 and up (20.19c to f: 10 steps in 10.8 min at 2200 to 3400 rpm, load 1.3 to 2.4).
 
 ### Owner notes after batch 6 (2026-11-29)
 
