@@ -67,7 +67,7 @@ diverge from this snapshot.
 > treat anything below as history unless it is repeated here.** Rev-by-rev detail
 > is in `tune-state.md` ("20.18 → 20.19d — reconstructed 2026-08-19").
 
-**On car:** 20.19f since 2026-12-31 (first log reviewed, no urgent issue: `logs/REVIEW_LOG.md` 2026-12-31; was 20.19e from 2026-11-24). **Built 2027-01-01, not yet flashed or driven:** 20.19g (MAF, low-rpm cam, mid-boost timing; `tune-state.md`). **Built but never driven:** 20.19d (13 bytes of FLKC
+**On car:** 20.19f since 2026-12-31 (first log reviewed, no urgent issue: `logs/REVIEW_LOG.md` 2026-12-31; was 20.19e from 2026-11-24). **Built 2027-01-01, not yet flashed or driven:** 20.19g (MAF, low-rpm cam, mid-boost timing, tip-in timing pull halved, more throttle at 40 to 75 % pedal; rebuilt the same day, check cell in `tune-state.md`). **Built but never driven:** 20.19d (13 bytes of FLKC
 calibration at `0xD2F29`–`0xD2F36`; re-check its intent against
 `project_flkc_grid_is_bucketed` before flashing — the question it was built to
 answer has since been settled).
