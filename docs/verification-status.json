@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-28 11:53",
+ "generated": "2027-01-01 04:10",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -59,27 +59,27 @@
   }
  ],
  "totals": {
-  "entities": 4727,
+  "entities": 4726,
   "by_flag": {
    "CONFLICT": 0,
-   "BOUNDS-SUSPECT": 52,
-   "VERIFIED-BOTH": 367,
+   "BOUNDS-SUSPECT": 50,
+   "VERIFIED-BOTH": 369,
    "VERIFIED-BYTES": 266,
-   "DEFS-ONLY": 6,
+   "DEFS-ONLY": 5,
    "DISASM-ONLY": 958,
    "UNMAPPED": 3078
   },
   "by_kind_flag": {
-   "axis/BOUNDS-SUSPECT": 26,
+   "axis/BOUNDS-SUSPECT": 24,
    "axis/DEFS-ONLY": 2,
-   "axis/VERIFIED-BOTH": 145,
+   "axis/VERIFIED-BOTH": 147,
    "axis/VERIFIED-BYTES": 40,
    "ram/DISASM-ONLY": 230,
    "ram/UNMAPPED": 3078,
    "ram/VERIFIED-BOTH": 6,
    "rom-block/DISASM-ONLY": 728,
    "table/BOUNDS-SUSPECT": 26,
-   "table/DEFS-ONLY": 4,
+   "table/DEFS-ONLY": 3,
    "table/VERIFIED-BOTH": 216,
    "table/VERIFIED-BYTES": 226
   },
@@ -126,10 +126,6 @@
    "VERIFIED-BYTES": 5,
    "BOUNDS-SUSPECT": 6
   },
-  "Alpha Variable Valve Timing (AVCS)": {
-   "VERIFIED-BOTH": 4,
-   "BOUNDS-SUSPECT": 2
-  },
   "Boost Control - Limits": {
    "VERIFIED-BOTH": 6
   },
@@ -159,11 +155,10 @@
   },
   "Fueling - CL/OL Transition": {
    "VERIFIED-BOTH": 13,
-   "DEFS-ONLY": 1,
    "BOUNDS-SUSPECT": 6
   },
   "Fueling - Closed Loop": {
-   "VERIFIED-BOTH": 11,
+   "VERIFIED-BOTH": 17,
    "VERIFIED-BYTES": 7
   },
   "Fueling - Cranking": {
@@ -881,7 +876,7 @@
    "name": "Tau Input A Falling Load Activation / Coolant Temperature",
    "category": "Alpha Transient Fueling (Tau)",
    "address": "0xCC624",
-   "defs_source": "project XML line 1395",
+   "defs_source": "project XML line 1397",
    "declared": {
     "scaling": "CoolantTemp(DegreesF)",
     "storagetype": "float",
@@ -921,7 +916,7 @@
    "name": "Tau Input A Falling Load Activation A / Coolant Temperature",
    "category": "Alpha Transient Fueling (Tau)",
    "address": "0xCC624",
-   "defs_source": "project XML line 1399",
+   "defs_source": "project XML line 1401",
    "declared": {
     "scaling": "CoolantTemp(DegreesF)",
     "storagetype": "float",
@@ -961,7 +956,7 @@
    "name": "Tau Input A Falling Load Activation B / Coolant Temperature",
    "category": "Alpha Transient Fueling (Tau)",
    "address": "0xCC624",
-   "defs_source": "project XML line 1403",
+   "defs_source": "project XML line 1405",
    "declared": {
     "scaling": "CoolantTemp(DegreesF)",
     "storagetype": "float",
@@ -1001,7 +996,7 @@
    "name": "Tau Input A Falling Load Activation C / Coolant Temperature",
    "category": "Alpha Transient Fueling (Tau)",
    "address": "0xCC624",
-   "defs_source": "project XML line 1407",
+   "defs_source": "project XML line 1409",
    "declared": {
     "scaling": "CoolantTemp(DegreesF)",
     "storagetype": "float",
@@ -1041,7 +1036,7 @@
    "name": "Tau Input A Rising Load Activation / Coolant Temperature",
    "category": "Alpha Transient Fueling (Tau)",
    "address": "0xCC624",
-   "defs_source": "project XML line 1411",
+   "defs_source": "project XML line 1413",
    "declared": {
     "scaling": "CoolantTemp(DegreesF)",
     "storagetype": "float",
@@ -1121,7 +1116,7 @@
    "name": "Tau Input A Rising Load Activation / Engine Load",
    "category": "Alpha Transient Fueling (Tau)",
    "address": "0xCCDCC",
-   "defs_source": "project XML line 1411",
+   "defs_source": "project XML line 1413",
    "declared": {
     "scaling": "g/rev",
     "storagetype": "float",
@@ -1158,98 +1153,10 @@
   },
   {
    "kind": "axis",
-   "name": "Intake Duty Correction A / Engine Speed",
-   "category": "Alpha Variable Valve Timing (AVCS)",
-   "address": "0xCFA14",
-   "defs_source": "project XML line 1351",
-   "declared": {
-    "scaling": "EngineSpeed(RPM)1",
-    "storagetype": "float",
-    "toexpr": "x",
-    "units": "Engine Speed (RPM)",
-    "min": 0.0,
-    "max": 2000.0,
-    "raw_is_display": true
-   },
-   "evidence": [
-    {
-     "source": "D2 ROM table descriptor @0xAD620",
-     "detail": "2D, 90 cells x 1 byte (axis pointer); spacing to the next known table boundary implies nothing bytes/cell"
-    },
-    {
-     "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_analysis.txt, disassembly/analysis/avcs_raw.txt ..."
-    }
-   ],
-   "notes": [
-    "3 of 9 factory-ROM cells fall outside the declared min/max 0.0..2000.0"
-   ],
-   "flag": "BOUNDS-SUSPECT",
-   "suspect_side": "definition XML (declared min/max)",
-   "geometry": {
-    "cells": 9,
-    "bytes_per_cell": 4,
-    "byte_length": 36
-   },
-   "bytes_ok": {
-    "stock": true,
-    "rev": true
-   },
-   "out_of_declared_range": {
-    "stock": 3,
-    "rev": 3
-   }
-  },
-  {
-   "kind": "axis",
-   "name": "Exhaust Duty Correction A / Engine Speed",
-   "category": "Alpha Variable Valve Timing (AVCS)",
-   "address": "0xD11F8",
-   "defs_source": "project XML line 1356",
-   "declared": {
-    "scaling": "EngineSpeed(RPM)1",
-    "storagetype": "float",
-    "toexpr": "x",
-    "units": "Engine Speed (RPM)",
-    "min": 0.0,
-    "max": 2000.0,
-    "raw_is_display": true
-   },
-   "evidence": [
-    {
-     "source": "D2 ROM table descriptor @0xAD848",
-     "detail": "2D, 90 cells x 2 bytes (axis pointer); spacing to the next known table boundary implies 2 bytes/cell"
-    },
-    {
-     "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/avcs_raw.txt, disassembly/maps/disassembly.txt"
-    }
-   ],
-   "notes": [
-    "3 of 9 factory-ROM cells fall outside the declared min/max 0.0..2000.0"
-   ],
-   "flag": "BOUNDS-SUSPECT",
-   "suspect_side": "definition XML (declared min/max)",
-   "geometry": {
-    "cells": 9,
-    "bytes_per_cell": 4,
-    "byte_length": 36
-   },
-   "bytes_ok": {
-    "stock": true,
-    "rev": true
-   },
-   "out_of_declared_range": {
-    "stock": 3,
-    "rev": 3
-   }
-  },
-  {
-   "kind": "axis",
    "name": "Idle Airflow Min Target Decel Adder (RPM x ECT) / Coolant Temp",
    "category": "Alpha Idle Control",
    "address": "0xD7E38",
-   "defs_source": "project XML line 1469",
+   "defs_source": "project XML line 1471",
    "declared": {
     "scaling": "CoolantTemp(DegreesF)",
     "storagetype": "float",
@@ -1489,7 +1396,7 @@
    "name": "AF 3 Correction Limits",
    "category": "Fueling - AF Correction / Learning",
    "address": "0x35FFC",
-   "defs_source": "project XML line 72",
+   "defs_source": "project XML line 74",
    "declared": {
     "scaling": "A/FLearning#1Limits(%)",
     "storagetype": "float",
@@ -1529,7 +1436,7 @@
    "name": "Boost disable during fuel cut-Boost(psi) threshold",
    "category": "tinywrex patches",
    "address": "0xC0BC8",
-   "defs_source": "project XML line 46",
+   "defs_source": "project XML line 48",
    "declared": {
     "scaling": "psipressureabsolute",
     "storagetype": "float",
@@ -1577,7 +1484,7 @@
    "name": "Boost disable during fuel cut-RPM threshold",
    "category": "tinywrex patches",
    "address": "0xC0BD0",
-   "defs_source": "project XML line 40",
+   "defs_source": "project XML line 42",
    "declared": {
     "scaling": "LCRPM",
     "storagetype": "float",
@@ -1889,7 +1796,7 @@
    "name": "Overrun Enrich RPM Delta Activation",
    "category": "Alpha OverRun Fueling",
    "address": "0xCC498",
-   "defs_source": "project XML line 1420",
+   "defs_source": "project XML line 1422",
    "declared": {
     "scaling": "rawecuvalue",
     "storagetype": "float",
@@ -2073,7 +1980,7 @@
    "name": "Timing Compensation Per Gear Activation (RPM)",
    "category": "Ignition Timing - Compensation",
    "address": "0xD2D38",
-   "defs_source": "project XML line 1509",
+   "defs_source": "project XML line 1511",
    "declared": {
     "scaling": "EngineSpeed(RPM)1",
     "storagetype": "float",
@@ -2345,7 +2252,7 @@
    "name": "Low Pulse Width Fuel Injector Compensation",
    "category": "Alpha Low PW Injector Comp",
    "address": "0xD39A8",
-   "defs_source": "project XML line 1364",
+   "defs_source": "project XML line 1366",
    "declared": {
     "scaling": "InjectorPulseWidthCompensation",
     "storagetype": "uint8",
@@ -2389,7 +2296,7 @@
    "name": "Idle Airflow Min Target Decel Ramping Adder Decreasing",
    "category": "Alpha Idle Control",
    "address": "0xD64A4",
-   "defs_source": "project XML line 1480",
+   "defs_source": "project XML line 1482",
    "declared": {
     "scaling": "negative_rawecuvalue",
     "storagetype": "float",
@@ -2581,7 +2488,7 @@
    "name": "Requested Torque Limit A (Per Gear/Engine Speed)",
    "category": "Alpha Per Gear Requested Torque",
    "address": "0xF9788",
-   "defs_source": "project XML line 1379",
+   "defs_source": "project XML line 1381",
    "declared": {
     "scaling": "RequestedTorque(rawecuvalue)",
     "storagetype": "uint16",
@@ -2629,7 +2536,7 @@
    "name": "Requested Torque Limit B (Per Gear/Engine Speed)",
    "category": "Alpha Per Gear Requested Torque",
    "address": "0xF98A0",
-   "defs_source": "project XML line 1384",
+   "defs_source": "project XML line 1386",
    "declared": {
     "scaling": "RequestedTorque(rawecuvalue)",
     "storagetype": "uint16",
@@ -4565,10 +4472,10 @@
   },
   {
    "kind": "axis",
-   "name": "AFL Ramp Rate (CL to OL Transition Speed) / Engine Speed",
+   "name": "Primary Open Loop Enrichment Ramp Step (RPM) / Engine Speed",
    "category": "Fueling - CL/OL Transition",
    "address": "0xCE580",
-   "defs_source": "project XML line 304",
+   "defs_source": "project XML line 306",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -4953,8 +4860,8 @@
   },
   {
    "kind": "axis",
-   "name": "Intake Duty Correction A / Mass Airflow",
-   "category": "Alpha Variable Valve Timing (AVCS)",
+   "name": "AFC Model Dead Time (MAF x RPM) / Mass Airflow",
+   "category": "Fueling - Closed Loop",
    "address": "0xCF9EC",
    "defs_source": "project XML line 1351",
    "declared": {
@@ -4981,6 +4888,46 @@
     "cells": 10,
     "bytes_per_cell": 4,
     "byte_length": 40
+   },
+   "bytes_ok": {
+    "stock": true,
+    "rev": true
+   },
+   "out_of_declared_range": {
+    "stock": 0,
+    "rev": 0
+   }
+  },
+  {
+   "kind": "axis",
+   "name": "AFC Model Dead Time (MAF x RPM) / Engine Speed",
+   "category": "Fueling - Closed Loop",
+   "address": "0xCFA14",
+   "defs_source": "project XML line 1351",
+   "declared": {
+    "scaling": "RPM",
+    "storagetype": "float",
+    "toexpr": "x",
+    "units": "RPM",
+    "min": 0.0,
+    "max": 10000.0,
+    "raw_is_display": true
+   },
+   "evidence": [
+    {
+     "source": "D2 ROM table descriptor @0xAD620",
+     "detail": "2D, 90 cells x 1 byte (axis pointer); spacing to the next known table boundary implies nothing bytes/cell"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "4 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/avcs_analysis.txt, disassembly/analysis/avcs_raw.txt ..."
+    }
+   ],
+   "flag": "VERIFIED-BOTH",
+   "geometry": {
+    "cells": 9,
+    "bytes_per_cell": 4,
+    "byte_length": 36
    },
    "bytes_ok": {
     "stock": true,
@@ -5865,10 +5812,10 @@
   },
   {
    "kind": "axis",
-   "name": "Exhaust Duty Correction A / Mass Airflow",
-   "category": "Alpha Variable Valve Timing (AVCS)",
+   "name": "AFC Model Time Constant (MAF x RPM) / Mass Airflow",
+   "category": "Fueling - Closed Loop",
    "address": "0xD11D0",
-   "defs_source": "project XML line 1356",
+   "defs_source": "project XML line 1357",
    "declared": {
     "scaling": "MassAirflow(g/s)1",
     "storagetype": "float",
@@ -5893,6 +5840,46 @@
     "cells": 10,
     "bytes_per_cell": 4,
     "byte_length": 40
+   },
+   "bytes_ok": {
+    "stock": true,
+    "rev": true
+   },
+   "out_of_declared_range": {
+    "stock": 0,
+    "rev": 0
+   }
+  },
+  {
+   "kind": "axis",
+   "name": "AFC Model Time Constant (MAF x RPM) / Engine Speed",
+   "category": "Fueling - Closed Loop",
+   "address": "0xD11F8",
+   "defs_source": "project XML line 1357",
+   "declared": {
+    "scaling": "RPM",
+    "storagetype": "float",
+    "toexpr": "x",
+    "units": "RPM",
+    "min": 0.0,
+    "max": 10000.0,
+    "raw_is_display": true
+   },
+   "evidence": [
+    {
+     "source": "D2 ROM table descriptor @0xAD848",
+     "detail": "2D, 90 cells x 2 bytes (axis pointer); spacing to the next known table boundary implies 2 bytes/cell"
+    },
+    {
+     "source": "D6 disassembly corpus mentions",
+     "detail": "2 file(s): disassembly/analysis/avcs_raw.txt, disassembly/maps/disassembly.txt"
+    }
+   ],
+   "flag": "VERIFIED-BOTH",
+   "geometry": {
+    "cells": 9,
+    "bytes_per_cell": 4,
+    "byte_length": 36
    },
    "bytes_ok": {
     "stock": true,
@@ -6260,7 +6247,7 @@
    "name": "Low Pulse Width Fuel Injector Compensation / Injector Pulse Width",
    "category": "Alpha Low PW Injector Comp",
    "address": "0xD3988",
-   "defs_source": "project XML line 1364",
+   "defs_source": "project XML line 1366",
    "declared": {
     "scaling": "BasePulseWidth(ms)",
     "storagetype": "float",
@@ -6784,7 +6771,7 @@
    "name": "Timing Compensation Per Gear (1st) / Engine Load",
    "category": "Ignition Timing - Compensation",
    "address": "0xD5374",
-   "defs_source": "project XML line 1484",
+   "defs_source": "project XML line 1486",
    "declared": {
     "scaling": "g/rev",
     "storagetype": "float",
@@ -6828,7 +6815,7 @@
    "name": "Timing Compensation Per Gear (1st) / Engine Speed",
    "category": "Ignition Timing - Compensation",
    "address": "0xD5388",
-   "defs_source": "project XML line 1484",
+   "defs_source": "project XML line 1486",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -6872,7 +6859,7 @@
    "name": "Timing Compensation Per Gear (2nd) / Engine Load",
    "category": "Ignition Timing - Compensation",
    "address": "0xD53A4",
-   "defs_source": "project XML line 1489",
+   "defs_source": "project XML line 1491",
    "declared": {
     "scaling": "g/rev",
     "storagetype": "float",
@@ -6916,7 +6903,7 @@
    "name": "Timing Compensation Per Gear (2nd) / Engine Speed",
    "category": "Ignition Timing - Compensation",
    "address": "0xD53B8",
-   "defs_source": "project XML line 1489",
+   "defs_source": "project XML line 1491",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -6960,7 +6947,7 @@
    "name": "Timing Compensation Per Gear (3rd) / Engine Load",
    "category": "Ignition Timing - Compensation",
    "address": "0xD53D4",
-   "defs_source": "project XML line 1494",
+   "defs_source": "project XML line 1496",
    "declared": {
     "scaling": "g/rev",
     "storagetype": "float",
@@ -7004,7 +6991,7 @@
    "name": "Timing Compensation Per Gear (3rd) / Engine Speed",
    "category": "Ignition Timing - Compensation",
    "address": "0xD53E8",
-   "defs_source": "project XML line 1494",
+   "defs_source": "project XML line 1496",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -7048,7 +7035,7 @@
    "name": "Timing Compensation Per Gear (4th) / Engine Load",
    "category": "Ignition Timing - Compensation",
    "address": "0xD5404",
-   "defs_source": "project XML line 1499",
+   "defs_source": "project XML line 1501",
    "declared": {
     "scaling": "g/rev",
     "storagetype": "float",
@@ -7092,7 +7079,7 @@
    "name": "Timing Compensation Per Gear (4th) / Engine Speed",
    "category": "Ignition Timing - Compensation",
    "address": "0xD5418",
-   "defs_source": "project XML line 1499",
+   "defs_source": "project XML line 1501",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -7136,7 +7123,7 @@
    "name": "Timing Compensation Per Gear (5th) / Engine Load",
    "category": "Ignition Timing - Compensation",
    "address": "0xD5434",
-   "defs_source": "project XML line 1504",
+   "defs_source": "project XML line 1506",
    "declared": {
     "scaling": "g/rev",
     "storagetype": "float",
@@ -7180,7 +7167,7 @@
    "name": "Timing Compensation Per Gear (5th) / Engine Speed",
    "category": "Ignition Timing - Compensation",
    "address": "0xD5448",
-   "defs_source": "project XML line 1504",
+   "defs_source": "project XML line 1506",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -7752,7 +7739,7 @@
    "name": "Idle Airflow Min Target Decel Adder (RPM x ECT) / Engine Speed",
    "category": "Alpha Idle Control",
    "address": "0xD7DF8",
-   "defs_source": "project XML line 1469",
+   "defs_source": "project XML line 1471",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -8012,7 +7999,7 @@
    "name": "Ignition Dwell / Engine Speed",
    "category": "Alpha Ignition Dwell",
    "address": "0xD918C",
-   "defs_source": "project XML line 1374",
+   "defs_source": "project XML line 1376",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -8056,7 +8043,7 @@
    "name": "Ignition Dwell / Battery Volts",
    "category": "Alpha Ignition Dwell",
    "address": "0xD91CC",
-   "defs_source": "project XML line 1374",
+   "defs_source": "project XML line 1376",
    "declared": {
     "scaling": "volts",
     "storagetype": "float",
@@ -8568,7 +8555,7 @@
    "name": "Requested Torque Limit A (Per Gear/Engine Speed) / Engine Speed",
    "category": "Alpha Per Gear Requested Torque",
    "address": "0xF9730",
-   "defs_source": "project XML line 1379",
+   "defs_source": "project XML line 1381",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -8612,7 +8599,7 @@
    "name": "Requested Torque Limit A (Per Gear/Engine Speed) / Gear",
    "category": "Alpha Per Gear Requested Torque",
    "address": "0xF9770",
-   "defs_source": "project XML line 1379",
+   "defs_source": "project XML line 1381",
    "declared": {
     "scaling": "Gear",
     "storagetype": "float",
@@ -8656,7 +8643,7 @@
    "name": "Requested Torque Limit B (Per Gear/Engine Speed) / Engine Speed",
    "category": "Alpha Per Gear Requested Torque",
    "address": "0xF9848",
-   "defs_source": "project XML line 1384",
+   "defs_source": "project XML line 1386",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -8700,7 +8687,7 @@
    "name": "Requested Torque Limit B (Per Gear/Engine Speed) / Gear",
    "category": "Alpha Per Gear Requested Torque",
    "address": "0xF9888",
-   "defs_source": "project XML line 1384",
+   "defs_source": "project XML line 1386",
    "declared": {
     "scaling": "Gear",
     "storagetype": "float",
@@ -9098,7 +9085,7 @@
     },
     {
      "source": "D3 RAM -> table-lookup axis feed trace (re-derived)",
-     "detail": "9 call sites into 9 descriptors; breakpoint span 0..80; definition-named axes: 0xCF9EC Intake Duty Correction A / Mass Airflow; 0xD11D0 Exhaust Duty Correction A / Mass Airflow; 0xCE618 CL to OL Transition Counter Step Value (MAF) / Mass Airflow"
+     "detail": "9 call sites into 9 descriptors; breakpoint span 0..80; definition-named axes: 0xCF9EC AFC Model Dead Time (MAF x RPM) / Mass Airflow; 0xD11D0 AFC Model Time Constant (MAF x RPM) / Mass Airflow; 0xCE618 CL to OL Transition Counter Step Value (MAF) / Mass Airflow"
     },
     {
      "source": "D6 disassembly corpus mentions",
@@ -9208,7 +9195,7 @@
    "name": "Boost disable during fuel cut-Boost(bar) threshold",
    "category": "tinywrex patches",
    "address": "0xC0BC8",
-   "defs_source": "project XML line 44",
+   "defs_source": "project XML line 46",
    "declared": {
     "scaling": "barpressureabsolute",
     "storagetype": "float",
@@ -9252,7 +9239,7 @@
    "name": "Boost disable during fuel cut-Load threshold",
    "category": "tinywrex patches",
    "address": "0xC0BCC",
-   "defs_source": "project XML line 42",
+   "defs_source": "project XML line 44",
    "declared": {
     "scaling": "EngineLoad(g/rev)1",
     "storagetype": "float",
@@ -10173,7 +10160,7 @@
    "name": "Cluster Display Fuel Consumption Correction",
    "category": "Alpha Fueling - Injectors",
    "address": "0xC1598",
-   "defs_source": "project XML line 1361",
+   "defs_source": "project XML line 1363",
    "declared": {
     "scaling": "clusterfueleffcomp",
     "storagetype": "float",
@@ -11291,7 +11278,7 @@
    "name": "Overrun initial injector enrichment (pulsewidth)",
    "category": "Alpha OverRun Fueling",
    "address": "0xCC49C",
-   "defs_source": "project XML line 1423",
+   "defs_source": "project XML line 1425",
    "declared": {
     "scaling": "ms",
     "storagetype": "float",
@@ -11373,9 +11360,9 @@
    "address": "0xCC4A4",
    "defs_source": "project XML line 634",
    "declared": {
-    "scaling": "AdditionalInjectorPulseWidth(ms)",
+    "scaling": "TipInMinimumPulseWidth(ms)",
     "storagetype": "float",
-    "toexpr": "x*.004",
+    "toexpr": "x*.001",
     "units": "Additional Injector Pulse Width (ms)",
     "min": 0.0,
     "max": 12.44,
@@ -11455,7 +11442,7 @@
    "name": "Overrun Fueling Cut Counter RPM Threshold",
    "category": "Alpha OverRun Fueling",
    "address": "0xCC4EC",
-   "defs_source": "project XML line 1426",
+   "defs_source": "project XML line 1428",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -11495,7 +11482,7 @@
    "name": "Rev Limit On",
    "category": "tinywrex patches",
    "address": "0xCC500",
-   "defs_source": "project XML line 56",
+   "defs_source": "project XML line 58",
    "declared": {
     "scaling": "LCRPM",
     "storagetype": "float",
@@ -11535,7 +11522,7 @@
    "name": "Rev Limit Off",
    "category": "tinywrex patches",
    "address": "0xCC504",
-   "defs_source": "project XML line 58",
+   "defs_source": "project XML line 60",
    "declared": {
     "scaling": "LCRPM",
     "storagetype": "float",
@@ -11575,7 +11562,7 @@
    "name": "Rev Limit On (2)",
    "category": "tinywrex patches",
    "address": "0xCC508",
-   "defs_source": "project XML line 60",
+   "defs_source": "project XML line 62",
    "declared": {
     "scaling": "LCRPM",
     "storagetype": "float",
@@ -11619,7 +11606,7 @@
    "name": "Rev Limit Off (2)",
    "category": "tinywrex patches",
    "address": "0xCC50C",
-   "defs_source": "project XML line 62",
+   "defs_source": "project XML line 64",
    "declared": {
     "scaling": "LCRPM",
     "storagetype": "float",
@@ -11663,7 +11650,7 @@
    "name": "Rev Limit On (3)",
    "category": "tinywrex patches",
    "address": "0xCC510",
-   "defs_source": "project XML line 64",
+   "defs_source": "project XML line 66",
    "declared": {
     "scaling": "LCRPM",
     "storagetype": "float",
@@ -11707,7 +11694,7 @@
    "name": "Rev Limit Off (3)",
    "category": "tinywrex patches",
    "address": "0xCC514",
-   "defs_source": "project XML line 66",
+   "defs_source": "project XML line 68",
    "declared": {
     "scaling": "LCRPM",
     "storagetype": "float",
@@ -12260,15 +12247,15 @@
   },
   {
    "kind": "table",
-   "name": "AFL Ramp Rate (CL to OL Transition Speed)",
+   "name": "Primary Open Loop Enrichment Ramp Step (RPM)",
    "category": "Fueling - CL/OL Transition",
    "address": "0xCE5A4",
-   "defs_source": "project XML line 304",
+   "defs_source": "project XML line 306",
    "declared": {
-    "scaling": "AFLDecayRate",
+    "scaling": "OLEnrichmentRampStep",
     "storagetype": "uint16",
     "toexpr": "x*0.000030517578125",
-    "units": "decay rate (higher = faster CL->OL)",
+    "units": "Enrichment added per pass (higher = faster)",
     "min": 0.0,
     "max": 1.0,
     "raw_is_display": false
@@ -12548,15 +12535,15 @@
   },
   {
    "kind": "table",
-   "name": "Intake Duty Correction A",
-   "category": "Alpha Variable Valve Timing (AVCS)",
+   "name": "AFC Model Dead Time (MAF x RPM)",
+   "category": "Fueling - Closed Loop",
    "address": "0xCFA38",
    "defs_source": "project XML line 1351",
    "declared": {
-    "scaling": "Intake Duty Correction (uint8)",
+    "scaling": "AFCModelDeadTime(events)",
     "storagetype": "uint8",
     "toexpr": "x*0.2",
-    "units": "Correction",
+    "units": "Dead time (combustion events)",
     "min": 0.0,
     "max": 51.0,
     "raw_is_display": false
@@ -13008,17 +12995,17 @@
   },
   {
    "kind": "table",
-   "name": "Exhaust Duty Correction A",
-   "category": "Alpha Variable Valve Timing (AVCS)",
+   "name": "AFC Model Time Constant (MAF x RPM)",
+   "category": "Fueling - Closed Loop",
    "address": "0xD121C",
-   "defs_source": "project XML line 1356",
+   "defs_source": "project XML line 1357",
    "declared": {
-    "scaling": "Intake Duty Correction",
+    "scaling": "AFCModelTimeConstant(s)",
     "storagetype": "uint16",
-    "toexpr": "(x*.003051758)-100",
-    "units": "Correction (Degrees)",
-    "min": -100.0,
-    "max": 0.0,
+    "toexpr": "x*.00006103515625",
+    "units": "Time constant (seconds)",
+    "min": 0.0,
+    "max": 3.999,
     "raw_is_display": false
    },
    "evidence": [
@@ -13171,7 +13158,7 @@
    "name": "Map Switching Cruise Switch Counter A",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD29AC",
-   "defs_source": "project XML line 232",
+   "defs_source": "project XML line 234",
    "declared": {
     "scaling": "MapSwitchCounter",
     "storagetype": "uint16",
@@ -13211,7 +13198,7 @@
    "name": "Map Switching Cruise Switch Min Delay A",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD29AE",
-   "defs_source": "project XML line 236",
+   "defs_source": "project XML line 238",
    "declared": {
     "scaling": "MapSwitchCounter",
     "storagetype": "uint16",
@@ -13255,7 +13242,7 @@
    "name": "Map Switching Cruise Switch Counter B",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD29B0",
-   "defs_source": "project XML line 240",
+   "defs_source": "project XML line 242",
    "declared": {
     "scaling": "MapSwitchCounter",
     "storagetype": "uint16",
@@ -13299,7 +13286,7 @@
    "name": "Map Switching Cruise Switch Min Delay B",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD29B2",
-   "defs_source": "project XML line 244",
+   "defs_source": "project XML line 246",
    "declared": {
     "scaling": "MapSwitchCounter",
     "storagetype": "uint16",
@@ -13343,7 +13330,7 @@
    "name": "Map Switching Engine Speed Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A08",
-   "defs_source": "project XML line 84",
+   "defs_source": "project XML line 86",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -13383,7 +13370,7 @@
    "name": "Map Switching Requested Torque Ratio Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A0C",
-   "defs_source": "project XML line 88",
+   "defs_source": "project XML line 90",
    "declared": {
     "scaling": "MapSwitchRatio",
     "storagetype": "float",
@@ -13427,7 +13414,7 @@
    "name": "Map Switching MAF/Load Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A10",
-   "defs_source": "project XML line 92",
+   "defs_source": "project XML line 94",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -13471,7 +13458,7 @@
    "name": "Map Switching Vehicle Speed Low Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A14",
-   "defs_source": "project XML line 96",
+   "defs_source": "project XML line 98",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -13515,7 +13502,7 @@
    "name": "Map Switching Vehicle Speed High Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A18",
-   "defs_source": "project XML line 100",
+   "defs_source": "project XML line 102",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -13559,7 +13546,7 @@
    "name": "Map Switching IAT Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A1C",
-   "defs_source": "project XML line 104",
+   "defs_source": "project XML line 106",
    "declared": {
     "scaling": "MapSwitchTemp",
     "storagetype": "float",
@@ -13603,7 +13590,7 @@
    "name": "Map Switching Idle Mode Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A34",
-   "defs_source": "project XML line 108",
+   "defs_source": "project XML line 110",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -13647,7 +13634,7 @@
    "name": "Map Switching SI-Drive Mode Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A38",
-   "defs_source": "project XML line 112",
+   "defs_source": "project XML line 114",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -13691,7 +13678,7 @@
    "name": "Map Switching ECT Cold Threshold Low",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A40",
-   "defs_source": "project XML line 116",
+   "defs_source": "project XML line 118",
    "declared": {
     "scaling": "MapSwitchTemp",
     "storagetype": "float",
@@ -13735,7 +13722,7 @@
    "name": "Map Switching ECT Cold Threshold High",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A44",
-   "defs_source": "project XML line 120",
+   "defs_source": "project XML line 122",
    "declared": {
     "scaling": "MapSwitchTemp",
     "storagetype": "float",
@@ -13779,7 +13766,7 @@
    "name": "Map Switching ECT/IAT Hot Threshold A",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A50",
-   "defs_source": "project XML line 124",
+   "defs_source": "project XML line 126",
    "declared": {
     "scaling": "MapSwitchTemp",
     "storagetype": "float",
@@ -13823,7 +13810,7 @@
    "name": "Map Switching ECT/IAT Hot Threshold B",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A54",
-   "defs_source": "project XML line 128",
+   "defs_source": "project XML line 130",
    "declared": {
     "scaling": "MapSwitchTemp",
     "storagetype": "float",
@@ -13867,7 +13854,7 @@
    "name": "Map Switching Ratio Modifier Min",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A58",
-   "defs_source": "project XML line 132",
+   "defs_source": "project XML line 134",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -13911,7 +13898,7 @@
    "name": "Map Switching Ratio Modifier Scale",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A5C",
-   "defs_source": "project XML line 136",
+   "defs_source": "project XML line 138",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -13955,7 +13942,7 @@
    "name": "Map Switch Ramping Adder A",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A60",
-   "defs_source": "project XML line 140",
+   "defs_source": "project XML line 142",
    "declared": {
     "scaling": "MapSwitchRatio",
     "storagetype": "float",
@@ -13999,7 +13986,7 @@
    "name": "Map Switch Ramping Adder B",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A64",
-   "defs_source": "project XML line 144",
+   "defs_source": "project XML line 146",
    "declared": {
     "scaling": "MapSwitchRatio",
     "storagetype": "float",
@@ -14043,7 +14030,7 @@
    "name": "Map Switching MAF Sensor Threshold A",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A68",
-   "defs_source": "project XML line 148",
+   "defs_source": "project XML line 150",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -14087,7 +14074,7 @@
    "name": "Map Switching MAF Sensor Threshold B",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A6C",
-   "defs_source": "project XML line 152",
+   "defs_source": "project XML line 154",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -14131,7 +14118,7 @@
    "name": "Map Switching Requested Torque Min",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A70",
-   "defs_source": "project XML line 156",
+   "defs_source": "project XML line 158",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -14175,7 +14162,7 @@
    "name": "Map Switching Per-Gear RPM Threshold 1",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A74",
-   "defs_source": "project XML line 160",
+   "defs_source": "project XML line 162",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -14215,7 +14202,7 @@
    "name": "Map Switching Per-Gear RPM Threshold 2",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A78",
-   "defs_source": "project XML line 164",
+   "defs_source": "project XML line 166",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -14259,7 +14246,7 @@
    "name": "Map Switching Per-Gear RPM Threshold 3",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A7C",
-   "defs_source": "project XML line 168",
+   "defs_source": "project XML line 170",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -14303,7 +14290,7 @@
    "name": "Map Switching Per-Gear RPM Threshold 4",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A80",
-   "defs_source": "project XML line 172",
+   "defs_source": "project XML line 174",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -14347,7 +14334,7 @@
    "name": "Map Switching Per-Gear RPM Threshold 5",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A84",
-   "defs_source": "project XML line 176",
+   "defs_source": "project XML line 178",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -14391,7 +14378,7 @@
    "name": "Map Switching Per-Gear RPM Threshold 6",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A88",
-   "defs_source": "project XML line 180",
+   "defs_source": "project XML line 182",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -14435,7 +14422,7 @@
    "name": "Map Switching Base RPM Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A8C",
-   "defs_source": "project XML line 184",
+   "defs_source": "project XML line 186",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -14479,7 +14466,7 @@
    "name": "Map Switching ECT Compensation A",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A90",
-   "defs_source": "project XML line 188",
+   "defs_source": "project XML line 190",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -14523,7 +14510,7 @@
    "name": "Map Switching ECT Compensation B",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A94",
-   "defs_source": "project XML line 192",
+   "defs_source": "project XML line 194",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -14567,7 +14554,7 @@
    "name": "Map Switching ECT Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A98",
-   "defs_source": "project XML line 196",
+   "defs_source": "project XML line 198",
    "declared": {
     "scaling": "MapSwitchTemp",
     "storagetype": "float",
@@ -14611,7 +14598,7 @@
    "name": "Map Switching RPM Override Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2A9C",
-   "defs_source": "project XML line 200",
+   "defs_source": "project XML line 202",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -14655,7 +14642,7 @@
    "name": "Map Switching Load Override Threshold",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2AA0",
-   "defs_source": "project XML line 204",
+   "defs_source": "project XML line 206",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -14699,7 +14686,7 @@
    "name": "Map Switching Speed/Load Check Value",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2AA4",
-   "defs_source": "project XML line 208",
+   "defs_source": "project XML line 210",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -14743,7 +14730,7 @@
    "name": "Map Switching Engine Speed Hysteresis Low",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2AA8",
-   "defs_source": "project XML line 212",
+   "defs_source": "project XML line 214",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -14787,7 +14774,7 @@
    "name": "Map Switching Engine Speed Hysteresis High",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2AAC",
-   "defs_source": "project XML line 216",
+   "defs_source": "project XML line 218",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -14831,7 +14818,7 @@
    "name": "Map Switching Ratio Minimum Bound",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2AB0",
-   "defs_source": "project XML line 220",
+   "defs_source": "project XML line 222",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -14875,7 +14862,7 @@
    "name": "Map Switching Ratio Maximum Bound",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2AB4",
-   "defs_source": "project XML line 224",
+   "defs_source": "project XML line 226",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -14919,7 +14906,7 @@
    "name": "Map Switching Percentage Ceiling",
    "category": "Map Switching - Cruise/Non-Cruise",
    "address": "0xD2ABC",
-   "defs_source": "project XML line 228",
+   "defs_source": "project XML line 230",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -15003,7 +14990,7 @@
    "name": "Timing Blend Lookup Input Threshold",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2AE8",
-   "defs_source": "project XML line 248",
+   "defs_source": "project XML line 250",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -15043,7 +15030,7 @@
    "name": "Timing Blend RPM Activation Threshold",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2AEC",
-   "defs_source": "project XML line 252",
+   "defs_source": "project XML line 254",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -15087,7 +15074,7 @@
    "name": "Timing Blend RPM Secondary Threshold",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2AF0",
-   "defs_source": "project XML line 256",
+   "defs_source": "project XML line 258",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -15127,7 +15114,7 @@
    "name": "Timing Blend IAT Threshold A",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2AF4",
-   "defs_source": "project XML line 260",
+   "defs_source": "project XML line 262",
    "declared": {
     "scaling": "MapSwitchTemp",
     "storagetype": "float",
@@ -15167,7 +15154,7 @@
    "name": "Timing Blend IAT Threshold B",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2AF8",
-   "defs_source": "project XML line 264",
+   "defs_source": "project XML line 266",
    "declared": {
     "scaling": "MapSwitchTemp",
     "storagetype": "float",
@@ -15211,7 +15198,7 @@
    "name": "Timing Blend Correction Offset",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2AFC",
-   "defs_source": "project XML line 268",
+   "defs_source": "project XML line 270",
    "declared": {
     "scaling": "MapSwitchDegrees",
     "storagetype": "float",
@@ -15251,7 +15238,7 @@
    "name": "Timing Blend RPM Max for Blending",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2B00",
-   "defs_source": "project XML line 272",
+   "defs_source": "project XML line 274",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -15295,7 +15282,7 @@
    "name": "Timing Blend Ramping Rate",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2B04",
-   "defs_source": "project XML line 276",
+   "defs_source": "project XML line 278",
    "declared": {
     "scaling": "MapSwitchRatio",
     "storagetype": "float",
@@ -15339,7 +15326,7 @@
    "name": "Timing Blend Correction Threshold",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2B08",
-   "defs_source": "project XML line 280",
+   "defs_source": "project XML line 282",
    "declared": {
     "scaling": "MapSwitchDegrees",
     "storagetype": "float",
@@ -15383,7 +15370,7 @@
    "name": "Timing Blend Half Ratio (Map Ratio E42)",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2B0C",
-   "defs_source": "project XML line 284",
+   "defs_source": "project XML line 286",
    "declared": {
     "scaling": "MapSwitchRatio",
     "storagetype": "float",
@@ -15427,7 +15414,7 @@
    "name": "Timing Blend Minimum Ratio",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2B10",
-   "defs_source": "project XML line 288",
+   "defs_source": "project XML line 290",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -15471,7 +15458,7 @@
    "name": "Timing Blend RPM Limit",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2B14",
-   "defs_source": "project XML line 292",
+   "defs_source": "project XML line 294",
    "declared": {
     "scaling": "MapSwitchRPM",
     "storagetype": "float",
@@ -15511,7 +15498,7 @@
    "name": "Timing Blend Ratio Floor",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2B18",
-   "defs_source": "project XML line 296",
+   "defs_source": "project XML line 298",
    "declared": {
     "scaling": "MapSwitchFloat",
     "storagetype": "float",
@@ -15551,7 +15538,7 @@
    "name": "Timing Blend Ratio Ceiling",
    "category": "Map Switching - Timing Blend",
    "address": "0xD2B1C",
-   "defs_source": "project XML line 300",
+   "defs_source": "project XML line 302",
    "declared": {
     "scaling": "MapSwitchRatio",
     "storagetype": "float",
@@ -15675,7 +15662,7 @@
    "name": "Low pulse width fuel injector compensation maximum RPM",
    "category": "Alpha Low PW Injector Comp",
    "address": "0xD2D28",
-   "defs_source": "project XML line 1368",
+   "defs_source": "project XML line 1370",
    "declared": {
     "scaling": "RPM",
     "storagetype": "float",
@@ -15715,7 +15702,7 @@
    "name": "Low pulse width fuel injector compensation maximum IPW",
    "category": "Alpha Low PW Injector Comp",
    "address": "0xD2D2C",
-   "defs_source": "project XML line 1371",
+   "defs_source": "project XML line 1373",
    "declared": {
     "scaling": "BasePulseWidth(ms)",
     "storagetype": "float",
@@ -15755,7 +15742,7 @@
    "name": "Timing Compensation Per Gear Activation (Load)",
    "category": "Ignition Timing - Compensation",
    "address": "0xD2D40",
-   "defs_source": "project XML line 1512",
+   "defs_source": "project XML line 1514",
    "declared": {
     "scaling": "EngineLoad(g/rev)1",
     "storagetype": "float",
@@ -16802,7 +16789,7 @@
    "name": "Timing Compensation Per Gear (1st)",
    "category": "Ignition Timing - Compensation",
    "address": "0xD5394",
-   "defs_source": "project XML line 1484",
+   "defs_source": "project XML line 1486",
    "declared": {
     "scaling": "PerGearIgnitionCompensation (degreesofcorrection)",
     "storagetype": "uint8",
@@ -16842,7 +16829,7 @@
    "name": "Timing Compensation Per Gear (2nd)",
    "category": "Ignition Timing - Compensation",
    "address": "0xD53C4",
-   "defs_source": "project XML line 1489",
+   "defs_source": "project XML line 1491",
    "declared": {
     "scaling": "PerGearIgnitionCompensation (degreesofcorrection)",
     "storagetype": "uint8",
@@ -16882,7 +16869,7 @@
    "name": "Timing Compensation Per Gear (3rd)",
    "category": "Ignition Timing - Compensation",
    "address": "0xD53F4",
-   "defs_source": "project XML line 1494",
+   "defs_source": "project XML line 1496",
    "declared": {
     "scaling": "PerGearIgnitionCompensation (degreesofcorrection)",
     "storagetype": "uint8",
@@ -16922,7 +16909,7 @@
    "name": "Timing Compensation Per Gear (4th)",
    "category": "Ignition Timing - Compensation",
    "address": "0xD5424",
-   "defs_source": "project XML line 1499",
+   "defs_source": "project XML line 1501",
    "declared": {
     "scaling": "PerGearIgnitionCompensation (degreesofcorrection)",
     "storagetype": "uint8",
@@ -16962,7 +16949,7 @@
    "name": "Timing Compensation Per Gear (5th)",
    "category": "Ignition Timing - Compensation",
    "address": "0xD5454",
-   "defs_source": "project XML line 1504",
+   "defs_source": "project XML line 1506",
    "declared": {
     "scaling": "PerGearIgnitionCompensation (degreesofcorrection)",
     "storagetype": "uint8",
@@ -17250,7 +17237,7 @@
    "name": "Idle Airflow Min Target Decel Initial Idle Activation Max Mode Counter",
    "category": "Alpha Idle Control",
    "address": "0xD6214",
-   "defs_source": "project XML line 1478",
+   "defs_source": "project XML line 1480",
    "declared": {
     "scaling": "rawecuvalue(uint16)",
     "storagetype": "uint16",
@@ -17294,7 +17281,7 @@
    "name": "Idle Airflow Min Target Decel Adder Active Veh Speed A",
    "category": "Alpha Idle Control",
    "address": "0xD6480",
-   "defs_source": "project XML line 1474",
+   "defs_source": "project XML line 1476",
    "declared": {
     "scaling": "VehicleSpeed(MPH)",
     "storagetype": "float",
@@ -17338,7 +17325,7 @@
    "name": "Idle Airflow Min Target Decel Initial Idle Min Airflow A",
    "category": "Alpha Idle Control",
    "address": "0xD6484",
-   "defs_source": "project XML line 1476",
+   "defs_source": "project XML line 1478",
    "declared": {
     "scaling": "rawecuvalue",
     "storagetype": "float",
@@ -17382,7 +17369,7 @@
    "name": "Idle Airflow Min Target Decel Ramping Adder Increasing",
    "category": "Alpha Idle Control",
    "address": "0xD64A8",
-   "defs_source": "project XML line 1482",
+   "defs_source": "project XML line 1484",
    "declared": {
     "scaling": "rawecuvalue",
     "storagetype": "float",
@@ -17426,7 +17413,7 @@
    "name": "Idle Airflow Min Target Decel Adder (RPM x ECT)",
    "category": "Alpha Idle Control",
    "address": "0xD7E40",
-   "defs_source": "project XML line 1469",
+   "defs_source": "project XML line 1471",
    "declared": {
     "scaling": "AirflowAdder",
     "storagetype": "uint16",
@@ -17774,7 +17761,7 @@
    "name": "Ignition Dwell",
    "category": "Alpha Ignition Dwell",
    "address": "0xD91E0",
-   "defs_source": "project XML line 1374",
+   "defs_source": "project XML line 1376",
    "declared": {
     "scaling": "IgnitionDwell(ms)",
     "storagetype": "uint16",
@@ -18814,7 +18801,7 @@
    "name": "Overrun Fueling RPM Resume Threshold / Coolant Temperature",
    "category": "Alpha OverRun Fueling",
    "address": "0xCC624",
-   "defs_source": "project XML line 1416",
+   "defs_source": "project XML line 1418",
    "declared": {
     "scaling": "DegreesF",
     "storagetype": "float",
@@ -19970,7 +19957,7 @@
    "name": "Fuel Pump Duty",
    "category": "Alpha Fuel Pump",
    "address": "0x4BBAC",
-   "defs_source": "project XML line 1392",
+   "defs_source": "project XML line 1394",
    "declared": {
     "scaling": "rawecuvalue",
     "storagetype": "float",
@@ -21046,7 +21033,7 @@
    "name": "(P0141) REAR O2 SENSOR MALFUNCTION",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A78A",
-   "defs_source": "project XML line 1523",
+   "defs_source": "project XML line 1525",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24446,7 +24433,7 @@
    "name": "(P0201) INJECTOR CIRCUIT MALFUNCTION CYLINDER 1",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7F2",
-   "defs_source": "project XML line 1533",
+   "defs_source": "project XML line 1535",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24486,7 +24473,7 @@
    "name": "(P0204) INJECTOR CIRCUIT MALFUNCTION CYLINDER 4",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7F3",
-   "defs_source": "project XML line 1539",
+   "defs_source": "project XML line 1541",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24526,7 +24513,7 @@
    "name": "(P0203) INJECTOR CIRCUIT MALFUNCTION CYLINDER 3",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7F4",
-   "defs_source": "project XML line 1537",
+   "defs_source": "project XML line 1539",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24566,7 +24553,7 @@
    "name": "(P0202) INJECTOR CIRCUIT MALFUNCTION CYLINDER 2",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7F5",
-   "defs_source": "project XML line 1535",
+   "defs_source": "project XML line 1537",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24606,7 +24593,7 @@
    "name": "(U0422) CAN INVALID DATA RECEIVED FROM BIU",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7F6",
-   "defs_source": "project XML line 1581",
+   "defs_source": "project XML line 1583",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24646,7 +24633,7 @@
    "name": "(U0140) CAN LOST COMMUNICATION WITH BIU",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7F7",
-   "defs_source": "project XML line 1575",
+   "defs_source": "project XML line 1577",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24686,7 +24673,7 @@
    "name": "(U0402) CAN INVALID DATA RECEIVED FROM TCM",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7F8",
-   "defs_source": "project XML line 1577",
+   "defs_source": "project XML line 1579",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24726,7 +24713,7 @@
    "name": "(U0101) CAN LOST COMMUNICATION WITH TCM",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7F9",
-   "defs_source": "project XML line 1571",
+   "defs_source": "project XML line 1573",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24766,7 +24753,7 @@
    "name": "(U0416) CAN INVALID DATA RECEIVED FROM VDC",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7FA",
-   "defs_source": "project XML line 1579",
+   "defs_source": "project XML line 1581",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24806,7 +24793,7 @@
    "name": "(U0122) CAN LOST COMMUNICATION WITH VDC",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7FB",
-   "defs_source": "project XML line 1573",
+   "defs_source": "project XML line 1575",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24846,7 +24833,7 @@
    "name": "(U0073) CAN COMMUNICATION BUS A OFF",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7FC",
-   "defs_source": "project XML line 1569",
+   "defs_source": "project XML line 1571",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24886,7 +24873,7 @@
    "name": "(P050B) COLD START IGNITION TIMING PERFORMANCE",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7FD",
-   "defs_source": "project XML line 1553",
+   "defs_source": "project XML line 1555",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24926,7 +24913,7 @@
    "name": "(P050A) COLD START IDLE AIR CONTROL SYSTEM PERFORMANCE",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7FE",
-   "defs_source": "project XML line 1551",
+   "defs_source": "project XML line 1553",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -24966,7 +24953,7 @@
    "name": "(P2610) ECM/PCM INTERNAL ENGINE OFF TIMER PERFORMANCE",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A7FF",
-   "defs_source": "project XML line 1567",
+   "defs_source": "project XML line 1569",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25086,7 +25073,7 @@
    "name": "(P2401) EVAP LEAK DETECTION PUMP CONTROL CIRCUIT LOW",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A802",
-   "defs_source": "project XML line 1561",
+   "defs_source": "project XML line 1563",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25206,7 +25193,7 @@
    "name": "(P015B) O2 SENSOR DELAYED RESPONSE LEAN TO RICH B1 S1",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A805",
-   "defs_source": "project XML line 1531",
+   "defs_source": "project XML line 1533",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25246,7 +25233,7 @@
    "name": "(P015A) O2 SENSOR DELAYED RESPONSE RICH TO LEAN B1 S1",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A806",
-   "defs_source": "project XML line 1529",
+   "defs_source": "project XML line 1531",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25286,7 +25273,7 @@
    "name": "(P014D) O2 SENSOR SLOW RESPONSE LEAN TO RICH B1 S1",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A807",
-   "defs_source": "project XML line 1527",
+   "defs_source": "project XML line 1529",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25326,7 +25313,7 @@
    "name": "(P014C) O2 SENSOR SLOW RESPONSE RICH TO LEAN B1 S1",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A808",
-   "defs_source": "project XML line 1525",
+   "defs_source": "project XML line 1527",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25366,7 +25353,7 @@
    "name": "(P1451) EVAPORATIVE EMISSION CONT. SYS.",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A809",
-   "defs_source": "project XML line 1557",
+   "defs_source": "project XML line 1559",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25406,7 +25393,7 @@
    "name": "(P1449) EVAPORATIVE EMISSION CONT. SYS. AIR FILTER CLOG",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A80A",
-   "defs_source": "project XML line 1555",
+   "defs_source": "project XML line 1557",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25446,7 +25433,7 @@
    "name": "(P0455) EVAP EMISSION CONTROL SYSTEM LEAK DETECTED (GROSS LEAK)",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A80B",
-   "defs_source": "project XML line 1549",
+   "defs_source": "project XML line 1551",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25566,7 +25553,7 @@
    "name": "(P219A) BANK 1 AFR IMBALANCE",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A80F",
-   "defs_source": "project XML line 1559",
+   "defs_source": "project XML line 1561",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25606,7 +25593,7 @@
    "name": "(P2404) EVAP LEAK DETECTION PUMP SENSE CIRCUIT RANGE/PERF",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A810",
-   "defs_source": "project XML line 1565",
+   "defs_source": "project XML line 1567",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25646,7 +25633,7 @@
    "name": "(P2402) EVAP LEAK DETECTION PUMP CONTROL CIRCUIT HIGH",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A811",
-   "defs_source": "project XML line 1563",
+   "defs_source": "project XML line 1565",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25686,7 +25673,7 @@
    "name": "(P013F) O2 SENSOR DELAYED RESPONSE LEAN TO RICH B1 S2",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A812",
-   "defs_source": "project XML line 1521",
+   "defs_source": "project XML line 1523",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25726,7 +25713,7 @@
    "name": "(P013E) O2 SENSOR DELAYED RESPONSE RICH TO LEAN B1 S2",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A813",
-   "defs_source": "project XML line 1519",
+   "defs_source": "project XML line 1521",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25766,7 +25753,7 @@
    "name": "(P013B) O2 SENSOR SLOW RESPONSE LEAN TO RICH B1 S2",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A814",
-   "defs_source": "project XML line 1517",
+   "defs_source": "project XML line 1519",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25806,7 +25793,7 @@
    "name": "(P013A) O2 SENSOR SLOW RESPONSE RICH TO LEAN B1 S2",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A815",
-   "defs_source": "project XML line 1515",
+   "defs_source": "project XML line 1517",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25846,7 +25833,7 @@
    "name": "(P0354) IGNITION COIL D PRIMARY/SECONDARY CIRCUIT MALFUNCTION",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A816",
-   "defs_source": "project XML line 1547",
+   "defs_source": "project XML line 1549",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25886,7 +25873,7 @@
    "name": "(P0353) IGNITION COIL C PRIMARY/SECONDARY CIRCUIT MALFUNCTION",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A817",
-   "defs_source": "project XML line 1545",
+   "defs_source": "project XML line 1547",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25926,7 +25913,7 @@
    "name": "(P0352) IGNITION COIL B PRIMARY/SECONDARY CIRCUIT MALFUNCTION",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A818",
-   "defs_source": "project XML line 1543",
+   "defs_source": "project XML line 1545",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -25966,7 +25953,7 @@
    "name": "(P0351) IGNITION COIL A PRIMARY/SECONDARY CIRCUIT MALFUNCTION",
    "category": "Diagnostic Trouble Codes",
    "address": "0x9A819",
-   "defs_source": "project XML line 1541",
+   "defs_source": "project XML line 1543",
    "declared": {
     "scaling": "PXXXX enable",
     "storagetype": "bloblist",
@@ -26086,7 +26073,7 @@
    "name": "Engine Load Limit B Maximum (RPM) - Multiplier",
    "category": "Alpha Engine Load Limit B Multiplier",
    "address": "0xAAE20",
-   "defs_source": "project XML line 1389",
+   "defs_source": "project XML line 1391",
    "declared": {
     "scaling": "rawecuvalueverbose",
     "storagetype": "float",
@@ -26326,7 +26313,7 @@
    "name": "Overrun Fuel Cut Delay (1st Gear)",
    "category": "Alpha OverRun Fueling",
    "address": "0xCBCA0",
-   "defs_source": "project XML line 1429",
+   "defs_source": "project XML line 1431",
    "declared": {
     "scaling": "rawecuvalue(uint16)",
     "storagetype": "uint16",
@@ -26362,7 +26349,7 @@
    "name": "Overrun Fuel Cut Delay (2nd Gear)",
    "category": "Alpha OverRun Fueling",
    "address": "0xCBCA8",
-   "defs_source": "project XML line 1439",
+   "defs_source": "project XML line 1441",
    "declared": {
     "scaling": "rawecuvalue(uint16)",
     "storagetype": "uint16",
@@ -26398,7 +26385,7 @@
    "name": "Overrun Fuel Cut Delay (3rd Gear)",
    "category": "Alpha OverRun Fueling",
    "address": "0xCBCB0",
-   "defs_source": "project XML line 1449",
+   "defs_source": "project XML line 1451",
    "declared": {
     "scaling": "rawecuvalue(uint16)",
     "storagetype": "uint16",
@@ -26434,7 +26421,7 @@
    "name": "Overrun Fuel Cut Delay (4th and 5th Gear)",
    "category": "Alpha OverRun Fueling",
    "address": "0xCBCB8",
-   "defs_source": "project XML line 1459",
+   "defs_source": "project XML line 1461",
    "declared": {
     "scaling": "rawecuvalue(uint16)",
     "storagetype": "uint16",
@@ -27302,7 +27289,7 @@
    "name": "Tau Input A Rising Load Activation",
    "category": "Alpha Transient Fueling (Tau)",
    "address": "0xCD6E6",
-   "defs_source": "project XML line 1411",
+   "defs_source": "project XML line 1413",
    "declared": {
     "scaling": "Tau",
     "storagetype": "uint16",
@@ -27338,7 +27325,7 @@
    "name": "Tau Input A Falling Load Activation",
    "category": "Alpha Transient Fueling (Tau)",
    "address": "0xCD746",
-   "defs_source": "project XML line 1395",
+   "defs_source": "project XML line 1397",
    "declared": {
     "scaling": "Tau",
     "storagetype": "uint16",
@@ -27374,7 +27361,7 @@
    "name": "Tau Input A Falling Load Activation A",
    "category": "Alpha Transient Fueling (Tau)",
    "address": "0xCD766",
-   "defs_source": "project XML line 1399",
+   "defs_source": "project XML line 1401",
    "declared": {
     "scaling": "Tau",
     "storagetype": "uint16",
@@ -27410,7 +27397,7 @@
    "name": "Tau Input A Falling Load Activation B",
    "category": "Alpha Transient Fueling (Tau)",
    "address": "0xCD848",
-   "defs_source": "project XML line 1403",
+   "defs_source": "project XML line 1405",
    "declared": {
     "scaling": "Tau",
     "storagetype": "uint16",
@@ -27446,7 +27433,7 @@
    "name": "Tau Input A Falling Load Activation C",
    "category": "Alpha Transient Fueling (Tau)",
    "address": "0xCD868",
-   "defs_source": "project XML line 1407",
+   "defs_source": "project XML line 1409",
    "declared": {
     "scaling": "Tau",
     "storagetype": "uint16",
@@ -27702,7 +27689,7 @@
    "name": "Overrun Fueling RPM Resume Threshold",
    "category": "Alpha OverRun Fueling",
    "address": "0xCEED0",
-   "defs_source": "project XML line 1416",
+   "defs_source": "project XML line 1418",
    "declared": {
     "scaling": "OverRun Fueling",
     "storagetype": "uint16",
@@ -28434,7 +28421,7 @@
    "name": "LC disable speed(KMH)threshold",
    "category": "tinywrex patches",
    "address": "0xF104C",
-   "defs_source": "project XML line 48",
+   "defs_source": "project XML line 50",
    "declared": {
     "scaling": "LCSPEED(KMH)",
     "storagetype": "float",
@@ -28477,7 +28464,7 @@
    "name": "LC disable speed(MPH)threshold",
    "category": "tinywrex patches",
    "address": "0xF104C",
-   "defs_source": "project XML line 50",
+   "defs_source": "project XML line 52",
    "declared": {
     "scaling": "LCSPEED(MPH)",
     "storagetype": "float",
@@ -28520,7 +28507,7 @@
    "name": "LC RPM delta",
    "category": "tinywrex patches",
    "address": "0xF1050",
-   "defs_source": "project XML line 52",
+   "defs_source": "project XML line 54",
    "declared": {
     "scaling": "LCRPM",
     "storagetype": "float",
@@ -28563,7 +28550,7 @@
    "name": "FFS RPM delta",
    "category": "tinywrex patches",
    "address": "0xF1054",
-   "defs_source": "project XML line 54",
+   "defs_source": "project XML line 56",
    "declared": {
     "scaling": "LCRPM",
     "storagetype": "float",
@@ -28737,7 +28724,7 @@
    "kind": "axis",
    "name": "AF 3 Correction Adder (Decrease) / None",
    "category": "Fueling - AF Correction / Learning",
-   "defs_source": "project XML line 68",
+   "defs_source": "project XML line 70",
    "declared": {
     "scaling": "TargetThrottlePlateOpeningAngle(%)1",
     "storagetype": "float",
@@ -28762,7 +28749,7 @@
    "kind": "axis",
    "name": "AF 3 Correction Adder (Increase) B / TPS Opening %",
    "category": "Fueling - AF Correction / Learning",
-   "defs_source": "project XML line 80",
+   "defs_source": "project XML line 82",
    "declared": {
     "scaling": "TargetThrottlePlateOpeningAngle(%)1",
     "storagetype": "float",
@@ -28787,7 +28774,7 @@
    "kind": "table",
    "name": "AF 3 Correction Adder (Decrease)",
    "category": "Fueling - AF Correction / Learning",
-   "defs_source": "project XML line 68",
+   "defs_source": "project XML line 70",
    "declared": {
     "scaling": null,
     "storagetype": null
@@ -28807,7 +28794,7 @@
    "kind": "table",
    "name": "AF 3 Correction Adder (Increase) B",
    "category": "Fueling - AF Correction / Learning",
-   "defs_source": "project XML line 80",
+   "defs_source": "project XML line 82",
    "declared": {
     "scaling": "AF3_Adder2",
     "storagetype": "uint16",
@@ -28833,7 +28820,7 @@
    "name": "Wastegate Duty Cycle Frequency",
    "category": "Boost Control - Wastegate",
    "address": "0xC009E",
-   "defs_source": "project XML line 1583",
+   "defs_source": "project XML line 1585",
    "declared": {
     "scaling": "0.01",
     "storagetype": null
@@ -28845,31 +28832,6 @@
    "geometry": {
     "cells": 1,
     "bytes_per_cell": 0,
-    "byte_length": 0
-   }
-  },
-  {
-   "kind": "table",
-   "name": "CL to OL Enrichment Threshold (MAF)",
-   "category": "Fueling - CL/OL Transition",
-   "address": "0xCCDA0",
-   "defs_source": "project XML line 309",
-   "declared": {
-    "scaling": "Air/FuelRatio",
-    "storagetype": "float",
-    "toexpr": "x*14.7",
-    "units": "Air/Fuel Ratio",
-    "min": 11.02,
-    "max": 20.28,
-    "raw_is_display": false
-   },
-   "notes": [
-    "definition unreadable: element count unresolved"
-   ],
-   "flag": "DEFS-ONLY",
-   "geometry": {
-    "cells": 0,
-    "bytes_per_cell": 4,
     "byte_length": 0
    }
   },

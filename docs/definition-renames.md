@@ -1,6 +1,12 @@
 # Definition changes that wait for the owner (open-holes #14)
 
-Written 2026-12-19 by a single reader. **Nothing in `definitions/` was edited.** This is the list to act on.
+> **Applied 2027-01-01, approved by Dean: A1, A2, A3, A4, B1, B2.** Each was first re-checked against ROM bytes and by
+> running `0x031DB4` and `0x03606C` in the emulator. Names used: "AFC Model Dead Time (MAF x RPM)", "AFC Model Time
+> Constant (MAF x RPM)", "Primary Open Loop Enrichment Ramp Step (RPM)"; the `0x0CCDA0` duplicate is removed.
+> `0x0CC4A4` now shows **0.250 ms** in the tune (0.330 stock): numbers noted from the old display are four times
+> too high. **Still to do:** load it in ECUFlash and look at the entries. Everything else below still waits.
+
+Written 2026-12-19 by a single reader. Nothing in `definitions/` was edited then. This is the list to act on.
 
 The definition XMLs belong to ECUFlash (`CLAUDE.md`, "Do NOT edit the definition XMLs in the repo"). Every
 entry below is a place where the editor shows a name, a scale or a table that the ROM code does not back up.

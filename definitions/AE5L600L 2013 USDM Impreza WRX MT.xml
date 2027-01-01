@@ -17,9 +17,11 @@
 
 	<include>32BITBASE</include>
 	<scaling name="AF3_Adder2" units="units" toexpr="x*0.000015258789" frexpr="x/0.000015258789" format="%.6f" min="0" max="255" inc="1e-05" storagetype="uint16" endian="big"/>
-	<scaling name="AFLDecayRate" units="decay rate (higher = faster CL->OL)" toexpr="x*0.000030517578125" frexpr="x/0.000030517578125" format="%.6f" min="0" max="1" inc="3.05176e-05" storagetype="uint16" endian="big"/>
+	<scaling name="OLEnrichmentRampStep" units="Enrichment added per pass (higher = faster)" toexpr="x*0.000030517578125" frexpr="x/0.000030517578125" format="%.6f" min="0" max="1" inc="3.05176e-05" storagetype="uint16" endian="big"/>
 	<scaling name="EngineLoad(g/rev)2" units="units" toexpr="x*.0001220703125" frexpr="x/.0001220703125" format="%.0f" min="0" max="8" inc="0.01" storagetype="uint16" endian="big"/>
-	<scaling name="Intake Duty Correction (uint8)" units="Correction" toexpr="x*0.2" frexpr="x/0.2" format="%.1f" min="0" max="51" inc="0.2" storagetype="uint8" endian="big"/>
+	<scaling name="AFCModelTimeConstant(s)" units="Time constant (seconds)" toexpr="x*.00006103515625" frexpr="x/.00006103515625" format="%.3f" min="0" max="3.999" inc="0.001" storagetype="uint16" endian="big"/>
+	<scaling name="TipInMinimumPulseWidth(ms)" units="Additional Injector Pulse Width (ms)" toexpr="x*.001" frexpr="x/.001" format="%.3f" min="0" max="12.44" inc="0.01" storagetype="float" endian="big"/>
+	<scaling name="AFCModelDeadTime(events)" units="Dead time (combustion events)" toexpr="x*0.2" frexpr="x/0.2" format="%.1f" min="0" max="51" inc="0.2" storagetype="uint8" endian="big"/>
 	<scaling name="rawecuvalue(uint16)" units="raw ecu value" toexpr="x" frexpr="x" format="%.0f" min="0" max="65535" inc="1" storagetype="uint16" endian="big"/>
 	<scaling name="LCRPM" units="Engine Speed (RPM)" toexpr="x" frexpr="x" format="%.0f" min="0" max="12000" inc="50" storagetype="float" endian="big"/>
 	<scaling name="LCSPEED(KMH)" units="Vehicle Speed (KMH)" toexpr="x" frexpr="x" format="%.0f" min="0" max="255" inc="1" storagetype="float" endian="big"/>
@@ -301,12 +303,10 @@
 		<description>Ceiling value for the timing blend ratio. Stock value: 1.0.</description>
 	</table>
 
-	<table name="AFL Ramp Rate (CL to OL Transition Speed)" category="Fueling - CL/OL Transition" address="ce5a4" type="2D" level="3" scaling="AFLDecayRate">
-		<description>Controls how quickly the A/F Learning (AFL) correction decays toward zero when transitioning from closed loop to open loop. This is an additive decay applied each ECU cycle to the internal AFL accumulator (FFFF798C). When the accumulator reaches near-zero the CL to OL mode switch fires. Higher values = faster decay = faster CL to OL transition. Stock value at low RPM (0-4000): 0.003052 (~1.68s transition at WOT from ~2900 RPM). The axis is engine speed (RPM). Note: this table controls the natural transition timing built into the ECU - it is NOT the CL to OL Delay counter parameter.</description>
+	<table name="Primary Open Loop Enrichment Ramp Step (RPM)" category="Fueling - CL/OL Transition" address="ce5a4" type="2D" level="3" scaling="OLEnrichmentRampStep">
+		<description>Step added to the open loop enrichment on each pass while it climbs to its target, by engine speed. It applies when open loop enrichment starts. Once the enrichment has reached the target it follows the map directly, up and down. Higher values bring the enrichment in faster. It does not act on A/F Learning and does not decide when closed loop ends.</description>
 		<table name="Engine Speed" address="ce580" type="X Axis" elements="9" scaling="RPM"/>
 	</table>
-
-	<table name="CL to OL Enrichment Threshold (MAF)" category="Fueling - CL/OL Transition" address="ccda0" scaling="Air/FuelRatio"/>
 
 	<table name="Target Boost_" address="c1340">
 		<table name="Requested Torque" address="c12d8"/>
@@ -631,7 +631,7 @@
 		<table name="Throttle Angle Change" address="ced74"/>
 	</table>
 
-	<table name="Minimum Tip-in Enrichment Activation" address="cc4a4">
+	<table name="Minimum Tip-in Enrichment Activation" address="cc4a4" scaling="TipInMinimumPulseWidth(ms)">
 	</table>
 
 	<table name="Minimum Tip-in Enrichment Activation (Throttle)" address="cc4a0">
@@ -1348,14 +1348,16 @@
 		<table name="Engine Speed" address="c1f40"/>
 	</table>
 
-	<table name="Intake Duty Correction A" address="cfa38" scaling="Intake Duty Correction (uint8)">
-		<table name="Mass Airflow" address="cf9ec"/>
-		<table name="Engine Speed" address="cfa14"/>
+	<table name="AFC Model Dead Time (MAF x RPM)" category="Fueling - Closed Loop" address="cfa38" type="3D" scaling="AFCModelDeadTime(events)">
+		<description>Dead time of the closed loop fuel model: how many combustion events pass before the front O2 sensor sees a fuel change. The ECU uses it to set how fast A/F Correction #1 reacts. The code caps it at 40. Not a cam timing table.</description>
+		<table name="Mass Airflow" address="cf9ec" type="X Axis" elements="10" scaling="MassAirflow(g/s)1"/>
+		<table name="Engine Speed" address="cfa14" type="Y Axis" elements="9" scaling="RPM"/>
 	</table>
 
-	<table name="Exhaust Duty Correction A" address="d121c">
-		<table name="Mass Airflow" address="d11d0"/>
-		<table name="Engine Speed" address="d11f8"/>
+	<table name="AFC Model Time Constant (MAF x RPM)" category="Fueling - Closed Loop" address="d121c" type="3D" scaling="AFCModelTimeConstant(s)">
+		<description>Time constant of the closed loop fuel model, in seconds: how slowly the front O2 reading settles after a fuel change. The ECU uses it to set how fast A/F Correction #1 reacts. Not a cam timing table.</description>
+		<table name="Mass Airflow" address="d11d0" type="X Axis" elements="10" scaling="MassAirflow(g/s)1"/>
+		<table name="Engine Speed" address="d11f8" type="Y Axis" elements="9" scaling="RPM"/>
 	</table>
 
 	<table name="Cluster Display Fuel Consumption Correction" address="c1598">
