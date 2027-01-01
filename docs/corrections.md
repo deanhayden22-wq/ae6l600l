@@ -13343,3 +13343,16 @@ Trace: `disassembly/analysis/boost_for_the_injectors_trace.txt`. Check: `scripts
 * **Would fit down to 50 °F:** 17 psi at 5600, 14 at 6000, 13.5 at 6400. Not a proposal.
 * **Going over** costs nothing for about 1 psi more (the injector no longer closes), then the mixture leans without a warning.
 * **Thin data:** 13 rows at 6000 and 8 at 6400 rpm, 1 to 2 psi either way.
+
+---
+
+## 520. To outlast a shift the overrun cut delay needs 115 to 150 counts; the logs show almost nothing to gain — **ANSWERS plan row 333 and the question of 2026-11-24 in `docs/open-issues.md`; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/fuel_cut_delay_and_shifts_trace.txt`. Check: `scripts/trace/emu_fuel_cut_delay_and_shifts.py` (4 checks, all PASS); logs: `scripts/trace/shifts_and_cuts_in_logs.py`.
+
+* **Rule:** the first injector stops count × 8 ms + 16 ms after the lift. All four stop 50 to 150 counts later. The count is chosen at the lift; a gear change after it does not matter.
+* **563 logged upshifts:** pedal at 0 for 0.5 to 0.9 s in the middle, 0.9 to 1.3 s for nine in ten. 20.19e waits 0.07 to 0.4 s from 2250 rpm up in 1st to 3rd gear, so nearly all get a cut, mostly of one or two injectors.
+* **115 counts (0.94 s)** cover most shifts, **150 (1.2 s)** nearly all.
+* **Gain:** knock retard follows 9 of 539 shifts with a cut (1.7 %), two steps at most. Of the 24 without a cut none; too few to compare.
+* **Cost:** every real lift, 4 to 5 times as many, starts its cut 0.7 to 1 s later.
+* **Not a proposal.** What the driver feels is not in the program.

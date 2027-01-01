@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-31 23:37",
+ "generated": "2026-12-31 23:40",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 494
+  "disassembly_corpus_files": 495
  },
  "taxonomy": [
   {
@@ -26339,7 +26339,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/overrun_cut_delay_and_retard_trace.txt, disassembly/analysis/overrun_ladder_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/fns_03AF88_03AB94_trace.txt, disassembly/analysis/fuel_cut_delay_and_shifts_trace.txt, disassembly/analysis/overrun_cut_delay_and_retard_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",

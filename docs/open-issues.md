@@ -35,6 +35,7 @@ Full entry in `logs/REVIEW_LOG.md`; changeset in `tune-state.md` ("20.19d -> 20.
 
 - **Overrun fuel cut delay — works as built.** Six cells measured, all moved by count x 8 ms. The cut still fires
   on 98% of lifts because shifts keep the pedal at 0 for 0.5-0.8 s. Open: is the delay meant to outlast a shift?
+  *(2026-12-31, corrections item 520: that would take 115 to 150 counts; only 1.7 % of shifts with a cut show knock retard.)*
 - **Highway open loop — improved where sampled, not measured on the highway.** 3300-4000 rpm x load 0.75-0.80:
   17-25% OL vs 38-100% on 11-20 (n = 20-58).
   *(2026-12-28: that band is logged load; it is roughly 0.79-0.84 in the ECU's load, inferred. See `tune-state.md`, 11-20.)*
