@@ -8,10 +8,11 @@ Reads only.  TRAP = an edit that does not do what the editor shows, or does harm
 in docs/corrections.md.  "No trap found" means only that none of THESE traps is in the file; it is not a safety check.  Tests: scripts/trace/emu_check_tune.py (item 547)."""
 import os,re,struct,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,os.path.join(ROOT,'scripts'))
-import defs,injector_rescale as INJ,rom_checksum
+import defs,desc_types as DT,injector_rescale as INJ,rom_checksum
 D=defs.load(); PSI=51.71493; ATM=14.4
 FEED=((5200,23.1),(5600,19.2),(6000,15.5),(6400,15.3))                 # psi the present injectors feed at 80 F (item 519)
-NAMED={0xCBC0D:'boost cut wait byte',0xD2D48:'gear timing factor',0xD2EDC:'IAM knock advance border',0xC3BB0:'MAF Compensation (IAT)'}
+NAMED={0xCBC0D:'boost cut wait byte',0xD2D48:'gear timing factor',0xD2EDC:'IAM knock advance border',0xC3BB0:'MAF Compensation (IAT)',0xD2C9C:'tip-in timing pull step 1',0xD2CA4:'tip-in timing pull step 2',0xD29C4:'cold start retard window'}
+SELFTEST=(0xAB6C4,0xAB6D0,0xAB6DC,0xAB70C,0xAB718,0xAB724,0xAB730,0xAB73C,0xAB748,0xABBC8,0xABBE4,0xABC00,0xABC84,0xABCA0,0xABCBC,0xABCD8,0xABCF4,0xABD10)   # records of the torque self-test (item 644)
 f4=lambda r,a:struct.unpack_from('>f',r,a)[0]
 def grid(r,n):
     t=D.get(n); v=t.read(r); return [float(x) for x in t.x_axis.read(r)],[float(y) for y in t.y_axis.read(r)],v
@@ -40,6 +41,14 @@ def changed(new,old):
         if o and i-o[-1][1]<=4: o[-1][1]=i
         else: o.append([i,i])
     return names,o
+def selftest(new,old):
+    """records of the torque self-test whose table, axis or record bytes differ"""
+    o=[]
+    for a in SELFTEST:
+        try: same=DT.read_table(new,a)==DT.read_table(old,a) and new[a:a+28 if DT.is_2d(old,a) else a+12]==old[a:a+28 if DT.is_2d(old,a) else a+12]
+        except Exception: same=False
+        if not same: o.append(a)
+    return o
 def dead():
     """addresses listed in docs/tables-without-effect.md"""
     o=set()
@@ -57,6 +66,8 @@ def check(new,old):
     if p: T('checksum','checksum wrong; the throttle motor stays off at key-on (299): '+'; '.join(p[:2]))
     names,left=changed(new,old); has=lambda n:n in names
     if left: T('unnamed','bytes changed that no definition names: '+', '.join('0x%05X..%05X'%(a,b) for a,b in left[:6])+(' and %d more'%(len(left)-6) if len(left)>6 else ''))
+    q=selftest(new,old)
+    if q: T('selftest','questions of the torque self-test changed: P0606 and a fuel cut within a second (644). Put them back: records '+', '.join('0x%06X'%a for a in q))
     for t in D.tables:
         for a in t.axes if t.address else ():
             try: v=[float(x) for x in a.read(new)]

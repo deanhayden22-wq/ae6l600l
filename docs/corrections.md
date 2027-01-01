@@ -15540,3 +15540,13 @@ Trace: `disassembly/analysis/old_label_comments_trace.txt`.
 * **Economy lamp `[5D84]` (`0x015AD2`), inferred from its conditions:** under 107 km/h, rpm under 3500 to 5000 by speed, load under 0.8 to 1.0 by rpm, for 20 calls; manual gearbox, cruise main button off, and another unit asking for it. Whether this dash has the lamp is not known.
 * **Completed comments:** callers, callees and meanings found by later items (list in the trace).
 * **Still open, no use for the tune:** `0x02B68E`, `0x02B7C0` (P050E), `[5DBC]`.
+
+---
+
+## 657. `check_tune.py` now warns about the 18 self-test tables and no longer raises a false alarm on 20.19g — **ANSWERS plan row 463; COMPLETES items 634 and 644; 2027-01-01; TESTED ON 21 TUNE FILES**
+
+Trace: `disassembly/analysis/check_tune_self_test_trace.txt`. Checks: `scripts/trace/emu_check_tune.py` (8, all PASS).
+
+* **New trap `selftest`:** any change to one of the 18 tables of item 644, with the record address. No tune file so far has one.
+* **No longer "unnamed":** `0x0D2C9C`, `0x0D2CA4` (tip-in timing pull) and `0x0D29C4` (cold start retard).
+* **20.19f and 20.19g** still show three known traps: `dead`, `cut`, `feed`.
