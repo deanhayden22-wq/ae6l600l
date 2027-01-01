@@ -13589,3 +13589,24 @@ Trace: `disassembly/analysis/knocks_missed_trace.txt`. Checks: `scripts/trace/em
 * **The 51 others:** the same knock put into the whole program at the same row gives no step either, 51 of 51; where the car did step, 17 of 18. The load the ECU uses lags the airflow while the plate opens and was still under 1.0 in 47 of them.
 * **The detector flags about once in 21 s over all driving,** up to 8 times a minute at load 0.3 and 2000 to 3000 rpm. Whether any of that is real knock cannot be told from the logs.
 * **For the counters of item 532:** look at which byte goes up when FBKC steps, not at the totals.
+
+---
+
+## 534. A smoother airflow curve moves fuel and hardly anything else: timing +0.1° on average, boost and duty not at all — **ANSWERS plan row 347; ADDS to items 483, 494 and 527; 2026-12-31; SINGLE READER; 15 LOGGED PIECES REPLAYED IN THE WHOLE PROGRAM**
+
+Trace: `disassembly/analysis/airflow_side_effects_trace.txt`. Check: `scripts/trace/emu_airflow_side_effects.py` (5 checks, all PASS; needs the raw logs).
+
+The curve of item 527 (bumps at 2.83, 3.15, 3.26 and 3.52 V taken out) against 20.19e, same drive, same sensor voltage:
+
+| | Steady driving at load 1.3 to 1.5, 3200 to 3600 rpm (12 pieces) | Highway at the edge of open loop (3 pieces) |
+|---|---|---|
+| Fuel | 1.6 to 5.3 % less, so 0.2 to 0.6 AFR leaner | 0.5 to 1.0 % less |
+| Timing | +0.05 to +0.20° on average, −0.3 to +0.3° for moments | +0.1°, −0.3 to +0.5° for moments |
+| Intake cam target | up to 3.7° less for moments | up to 2.8° less for moments |
+| Boost target, duty, torque request | no change | no change |
+| Time in open loop | no change | 2 to 6 points less, no more changes back and forth |
+| Learned knock cell | another one in up to 20 % of the rows | under 1 % |
+
+* **After such an edit compare fuel, nothing else.** Knock at the same spots would then be from the leaner mixture, not from timing.
+* **The learned knock grid:** the other cell comes from the border at load 1.2, where nothing is learned anyway (learning starts at 1.30).
+* **Not a proposal.** Whether the engine likes load 1.4 at the leaner mixture is for a drive with FBKC, FLKC and EGT in view.
