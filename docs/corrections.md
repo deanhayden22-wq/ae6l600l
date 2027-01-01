@@ -14541,3 +14541,14 @@ Slip (wheels slower than the engine says) until the gear is misread, in the whol
 * **Full pedal:** 1st, 2nd and 3rd read as one another give the same torque request, boost target, duty and timing. Only 4th read as 3rd differs: 379 in place of 350 at 3600 rpm and up to 7.5 points more duty.
 * **Logs:** of 1.38 million rows since 7-19, 3,950 would show another gear, all of them between gears. Tyres do not matter so far: 5th is 2371 to 2373 rpm per mile in every folder.
 * **So:** fine to put in with another edit (all three tables A, B, C alike), not worth a flash of its own.
+
+---
+
+## 586. 20.19f goes together with every edit proposed so far, but three of them act in the same knock zone and would spoil its score — **ANSWERS plan row 400; FOLLOWS items 578, 580 and 582; 2026-12-31; SINGLE READER; EMULATION**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_with_others_trace.txt`. Check: `scripts/trace/emu_staged_19f_with_others.py` (3 checks, all PASS).
+
+* **No byte is shared** with tip-in and pedal line (531), boost cut (517), boost target (525), less timing in boost (537), open loop edge (494), airflow curve (527), hot pull (559) and gear thresholds (585). With each of them on top 20.19f takes off the same timing (within 0.05°) and cam.
+* **The cam edit of 568** holds the cam part of 20.19f: 44 bytes are the same cells with the same numbers.
+* **Keep out while scoring:** the open loop edge makes 3300 rpm x load 0.95 up to 1.3 AFR leaner, the airflow curve moves load there by up to 0.07, the hot edit gives 0.4° back at 68 °F.
+* **Free to add now:** tip-in and pedal line, boost cut, boost target, less timing in boost, gear thresholds.

@@ -60,3 +60,13 @@ for the time that fits the gain you want to see:**
 | as in the past | 76 | 7 h | 18 |
 
 `scripts/trace/highway_knock_by_rev.py` counts minutes and incidents from the raw logs. The zone is 3100 to 3600 rpm, log load 0.90 to 1.15, 5th gear: about 27 minutes in every 143 of highway.
+
+## With the other edits proposed so far (item 586)
+
+| Edit | Same bytes as 20.19f | In the same flash? |
+|---|---|---|
+| Tip-in and pedal line (531), boost cut (517), boost target for the injectors (525), less timing in boost (537), gear thresholds (585) | none | yes: they do nothing in the highway and pull-away cells, so the score stays clean |
+| Open loop edge, 14.7 up to load 1.0 (494) | none | works, but **makes the knock zone up to 1.3 AFR leaner**: then the score says nothing about timing |
+| Smoother airflow curve (527) | none | works, but moves load by up to 0.07 there: later |
+| Hot pull backs off (559) | none | gives the zone 0.4° back at 68 °F: later, or not at all |
+| The whole cam step of 20.19e put back (568) | 44 | contains the cam edit of 20.19f; one or the other |
