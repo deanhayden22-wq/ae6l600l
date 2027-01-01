@@ -14838,7 +14838,7 @@ Warm, steady, true airflow 8.3 to 10 g/s, 1500 to 2500 rpm:
 * **Learned fuel is one cell for 6 to 23 g/s** (item 116). What is learned at 9 g/s is used at 20 as well: −3 % learned takes 2.9 to 3.3 % of fuel off at every airflow from 7 to 20 g/s. So a local error of +6 % can make the neighbours lean until the closed loop has put it right.
 * **Full pedal is not touched:** it uses another cell.
 * **Nothing to edit.** Cleaning or changing the sensor is the thing to try; a curve edit would be wrong again in summer.
-* **Why injector time goes up by more than 6 %:** the per-injector compensation tables (item 614).
+* **Why injector time goes up by more than 6 %:** the stock table "Per Injector Pulse Width Compensation" (item 614).
 
 ---
 
@@ -14858,7 +14858,7 @@ Trace: `disassembly/analysis/roll_on_knock_by_load_rise_trace.txt`. Script (not 
 
 * **Against cam 21:** in the same kind of driving it would have given 7.0 incidents; none came (0.1 % by chance).
 * **Against cam 10:** 0.6 would have come. None says nothing. Up to 0.9 a minute is still possible with 20.19e; 10 minutes without an incident would bring that under 0.3.
-* **Air:** 20.19e was driven at 49 to 59 °F, the others at 83 to 91. Part of its good result can be the cold. Item 616: in the same cool air cam 21 still knocked, so the cold is not the reason.
+* **Air:** 20.19e was driven at 49 to 59 °F, the others at 83 to 91. Part of its good result can be the cold.
 * **With cam 21 it also knocked at steady load,** so a fast load rise is not needed for it.
 * **20.19f makes the question smaller:** up to 2300 rpm it goes back to 10 to 13°.
 * **Counts are a little higher than in item 589** (16 and 2 against 14 and 1): the revs are grouped by hand here, and some whose cam map that item lists apart are in.
@@ -15000,95 +15000,110 @@ Asked by the owner: did the added cam of 20.19e make more power? Check: `scripts
 
 ---
 
-## 612. The cam step in 20.19g between 2200 and 2500 rpm does nothing in a pull: cam at most 1.6° late, no change in timing, load or fuel, no code — **ANSWERS plan row 421; FOLLOWS items 140, 604, 607 and 611; 2027-01-01; SINGLE READER; EMULATION AND LOGS**
+## 612. The cam step of 20.19g between 2200 and 2500 rpm does no harm: no change in timing or fuel, no cam code, at most 2.3° behind for a moment in 1st gear — **ANSWERS plan row 421; FOLLOWS items 140, 601 and 611; 2027-01-01; SINGLE READER; EMULATION WITH A CAM MODEL**
 
-Trace: `disassembly/analysis/cam_step_in_a_pull_trace.txt`. Check: `scripts/trace/emu_cam_step_in_a_pull.py` (5 checks, all PASS). Logs: `scripts/trace/cam_step_in_logs.py` (needs the raw logs).
+Trace: `disassembly/analysis/batch_60_answers_trace.txt`. Check: `scripts/trace/emu_cam_step_in_19g.py` (4 checks, all PASS).
 
-| Gear, rpm a second | Step takes | Cam furthest behind, with / without the step |
-|---|---|---|
-| 1st, 1170 | 0.3 s | 1.6° / 0.1° |
-| 2nd, 456 | 0.7 s | 0.7° / 0.1° |
-| 3rd, 319 | 0.9 s | 0.7° / 0.2° |
-| 4th, 157 | 1.9 s | 0.5° / 0.1° |
+20.19g takes the cam back at 1600 to 2200 rpm only. At load 1.1 the target then climbs from 10.0° at 2200 rpm to 14.0° at 2500 (20.19f: 14.0° all the way).
 
-* **The step is real now:** row 421 calls it a plan. 20.19g has it: at load 1.1 the target goes from 10° at 2200 rpm to 14° at 2500.
-* **Codes:** the valve duty stays at 42 % or less; the program gives the cam up after seconds above 56.
-* **Not new for the car:** older maps move the target just as fast in normal driving. The cam was then 0.8° behind in the middle, 4 to 6° at the edge.
-* **Air:** about 0.7 % (from item 611), too little to feel. The step needs no smoothing.
-
----
-
-## 613. Learned fuel moved by about 4 points between August and November with the same file; about 1 of them is pushed onto 16 to 23 g/s from lower airflow — **ANSWERS plan row 422; CONFIRMS on the car what item 602 inferred; 2027-01-01; SINGLE READER; LOGS**
-
-Trace: `disassembly/analysis/learned_fuel_by_season_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/learned_fuel_by_season.py`.
-
-20.19c, July 29 to August 22 against November 20, in %:
-
-| Airflow g/s | 8-10 | 10-12 | 12-16 | 16-23 |
-|---|---|---|---|---|
-| Learned fuel AFL | −4.1 | −4.0 | −3.9 | −3.8 |
-| What the fuel wanted (AFL + AFC) | −7.2 | −4.5 | −5.1 | −3.0 |
-
-* **It reaches the fuel, but little:** at 16 to 23 g/s closed loop gave 1.3 back in November, and stood at +1.7 on 12-9. The mixture stays right; only the trims look odd.
-* **Most of it is wanted there too,** so the 8 to 10 g/s spot is not the whole story. That end has little driving time; 16 to 23 g/s leads the cell.
-* **Not air temperature alone:** at 70 °F the need at 8 to 12 g/s was +2.8 and +4.7 in July and −1.6 in November.
-* **Full pedal is not touched:** it has its own cell over 40 g/s.
-* **Read with care:** one winter day with 20.19c. After each flash learning starts at 0 again.
-
----
-
-## 614. Injector time rises by more than airflow because "Per Injector Pulse Width Compensation A to D" is read at the pulse length itself — **ANSWERS plan row 423; CLOSES "not explained" of item 602; FOLLOWS item 115; 2027-01-01; SINGLE READER; EMULATION**
-
-Trace: `disassembly/analysis/more_fuel_than_airflow_trace.txt`. Check: `scripts/trace/emu_more_fuel_than_airflow.py` (4 checks, all PASS).
-
-* **All of the surplus:** load +6.0 %, mixture, trims and small-pulse factor 0, compensation +0.1 to +1.5 %. Worst of the nine points: 8.3 g/s at 2000 rpm, 1384 to 1488 µs, +7.6 %. With the four tables flat, injector time follows load exactly.
-* **Cylinders differ** by up to 0.9 points at 9 to 10 g/s and 2000 rpm, because each has its own table.
-* **Steepest places for cylinder 1:** 1.35 % fuel per 1 % air at 3000 rpm and 11 to 12 ms, 1.33 at 3600 rpm and 8 to 9 ms; also flatter ones, down to 0.54.
-* **Nothing to edit.** It is stock shape. For other injectors these axes must be rescaled, as `docs/injector-rescale.md` already says.
-
----
-
-## 615. A knock detector made 20 % less sensitive would miss most knocks of 2 to 2.6 times the normal signal and still see those of 4 times; not worth it before the counters are logged — **ANSWERS plan row 424; FOLLOWS items 148, 596 and 609; 2027-01-01; SINGLE READER; EMULATION WITH MADE-UP SIGNALS**
-
-Trace: `disassembly/analysis/less_sensitive_knock_trace.txt`. Check: `scripts/trace/emu_less_sensitive_knock.py` (5 checks, all PASS; its detector gives the same flag as the ROM routine in 600 of 600 firings).
-
-Share of single knocks seen, with noise of 9 counts:
-
-| Knock against normal signal | ×2.0 | ×2.4 | ×2.6 | ×3.0 | ×4.0 |
+| Full pedal, 1900 to 3100 rpm, load 1.1 | 1st | 2nd | 3rd | 4th | 5th |
 |---|---|---|---|---|---|
-| factor 3.55 (today) | 24 % | 57 % | 72 % | 90 % | 99 % |
-| 3.90 | 13 % | 41 % | 57 % | 81 % | 99 % |
-| 4.25 | 6 % | 27 % | 41 % | 69 % | 97 % |
-| 5.00 | 1 % | 7 % | 14 % | 35 % | 85 % |
+| Cam behind its target at most, 20.19g | 2.3° | 1.6° | 0.8° | 0.5° | 0.6° |
+| The same, 20.19f | 0.5° | 0.5° | 0.5° | 0.5° | 0.5° |
 
-* **False trips taken off by 4.25:** over three quarters if the noise is normally spread, only about half if single firings lie far out. Which one the car has is not known.
-* **Knock that repeats hides itself already:** the baseline follows it. One cylinder at 3 times on every firing: 3.8 of the first 10 seen, none of the last 20; with 4.25 it is 2.0.
-* **Only the light-load plane of `0x0D5C5C`:** full sensitivity stays from load 2.2 up, but load 1.5 still loses 10 %.
-* **The gain is small:** on the highway a step costs 1.4° for 2.3 s every 3 to 4 minutes.
-* **What is missing:** the size of noise and of real knock on this car. The counters are in every log since item 610.
+* **Timing, injector time and load** are those of 20.19f all the way. The program does not look at the cam for any of them.
+* **No latch and no code.** The program acts when the cam is 2.56° or more short for 7 s (item 140). Here it is under that, and for a fraction of a second.
+* **Air:** 4° of cam is worth about 0.5 % more air (inferred from item 611, which measured 3° and 9.5°). That cannot be felt.
+* **The rebuilt 20.19g** (the file in `rom/` now) has the same cam as the first build and gives the same full pedal result. Its softer tip-in timing and its extra throttle at 40 to 75 % pedal were not part of these runs.
+* **The cam's own speed is a model,** 150 degrees a second, in 1st and 2nd gear also 20. The logs of item 476 show this car's cam within about 0.25 s of its target.
+* **First run failed one check:** the two files were given the same sensor voltage, and 20.19g's airflow curve is lower at 2.83 V. With the same airflow the difference is gone.
 
 ---
 
-## 616. Open points of items 595 to 603: six settled or smaller, three need the car; and the page for the next drives did not fit 20.19f and 20.19g in four places — **ANSWERS plan row 425; ADDS to items 599, 601 and 603; CORRECTS `docs/next-steps-with-the-car.md`; 2027-01-01; SINGLE READER; LOGS AND EMULATION**
+## 613. Learned fuel moved by about 4 points between August and November, and it follows the whole light load range, not only the place where the sensor reads high — **ANSWERS plan row 422; FOLLOWS items 116, 528, 594 and 602; 2027-01-01; SINGLE READER; LOGS**
 
-Trace: `disassembly/analysis/open_points_595_to_603_trace.txt`. Check: `scripts/trace/emu_19g_in_the_score_zones.py` (4 checks, all PASS). Logs: `scripts/trace/open_points_in_logs_2.py` (needs the raw logs).
+Trace: `disassembly/analysis/batch_60_answers_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/learned_fuel_by_season_in_logs.py`.
 
-| Item | Open point | Now |
-|---|---|---|
-| 595, 598 | channels never tried on the car; one cylinder or four | needs the car |
-| 596 | can light-load flags come without knock? | yes: they come with injectors off (609). How much of the knock at load is noise needs the car |
-| 597 | 35 incidents only | needs the car; the 12-31 log adds 3.3 minutes and none |
-| 599 | do the two zones stay apart? | yes, also in 20.19g: highway as 20.19f, pull-away up to 3.7° less cam |
-| 600 | what wipes the learned table | settled in 605 |
-| 601 | does less cam end hot knock at 2400 to 3000 rpm? | over 95 °F yes (606); at 80 to 95 °F only a hint: 0.63 against 1.15 a minute |
-| 602 | does the error spread; why more fuel | settled in 613 and 614 |
-| 603 | was it the cold air, or the June repairs? | neither: under 80 °F cam 21 gave 4 in 2.7 minutes, 20.19e/f 0 in 4.9 (1.6 % by chance). Against cam 10 still open |
+20.19c, same airflow curve, warm, closed loop, steady airflow:
 
-**Corrected on the page:**
+| Airflow | Whole correction needed, 7-29 to 8-22 | 11-20 | Learned part (AFL), 7-29 to 8-22 | 11-20 |
+|---|---|---|---|---|
+| 8 to 12 g/s | +3.6 % | −0.1 to −0.5 % | +1.5 | −3.2 |
+| 12 to 16 | +4.0 | −1.6 | +1.4 | −3.1 |
+| 16 to 23 | −0.7 | −3.7 | +1.3 | −2.9 |
+| 23 to 40 | −0.3 to −0.7 | −1.0 to −1.5 | −0.5 to −0.8 | −3.0 |
 
-* **"Highway: FEWER = timing is the lever"** was for the timing half, which is not built. With 20.19f or g it is fuel and load; the page said both.
-* **"Pull-aways: FEWER = the cam"** holds from 20.19g on, not for 20.19f.
-* **The full pedal pull** has now been emulated with 20.19f and g: boost and duty as with 20.19e, timing within 0.6°.
-* **That pull does not try the timing 20.19g adds** (4000 to 5200 rpm, load 1.44 to 1.9): at full pedal load is over 3.2 from 4000 rpm. Part pedal there does.
+* **Does the local error reach the fuel at 12 to 23 g/s?** Yes, by 1 to 2 points, as item 602 said it can. One learned number serves 6 to 23 g/s; in August it stood 2 points above what 16 to 23 g/s needs and 2 below what 8 to 16 needs.
+* **It does not reach the engine in closed loop:** the fast correction takes it out. The wideband reads 14.5 to 14.7 at 12 to 40 g/s in both seasons.
+* **In all drives since July** the learned number for 6 to 23 g/s was between −7.0 and +3.9. December with 20.19e: about −4. First drive with 20.19f: about +0.5, as after a reset.
+* **For reading logs:** AFL alone does not show a wrong airflow curve, and ±4 points between summer and winter are normal here. Use AFL + AFC.
+* **Read with care:** the cold side is one 80 minute log; some airflow steps hold less than a minute per drive.
+
+---
+
+## 614. The fuel that goes up by more than the airflow comes from the stock table "Per Injector Pulse Width Compensation" — **ANSWERS plan row 423; CLOSES the open point of item 602; ADDS to item 115; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/batch_60_answers_trace.txt`. Check: `scripts/trace/emu_more_fuel_than_airflow.py` (5 checks, all PASS).
+
+* **With the airflow signal 6 % high** the base pulse goes up by 6.0 % everywhere. Mixture, AFC and the small-pulse factor stay. The table then adds −0.7 to +1.5 %, and that is all of the difference.
+* **Why there:** at 2000 rpm the table goes from about −9.5 % at 1.0 ms to −1 % at 1.5 ms. Light cruise at 8 g/s is a pulse of 1.4 ms, on that slope.
+* **All four tables are stock** and so are the injectors. Nothing to edit.
+* **At the injector swap** the pulse axis of these tables must be scaled, as `docs/injector-rescale.md` says. Left alone, light cruise would slide down this slope.
+* **First run failed one check:** the limit for "stays" was set to 0.01 %; the mixture map itself moves by 0.03 % at 14 and 20 g/s. Now 0.05.
+
+---
+
+## 615. A 20 % less sensitive knock detector would trip by itself 4 to 11 times less often and still see every single knock of 4 times the normal signal, but lose most of those around 1.5 times — **ANSWERS plan row 424; FOLLOWS items 59, 148, 596 and 609; 2027-01-01; SINGLE READER; EMULATION WITH MADE-UP NOISE; A STUDY, NOT A PROPOSAL**
+
+Page: `docs/knock.md`. Trace: `disassembly/analysis/batch_60_answers_trace.txt`. Check: `scripts/trace/emu_less_sensitive_detector.py` (5 checks, all PASS).
+
+The ROM's detector was fed about 9 million made-up firings at 3300 rpm. How noisy the real signal is has never been logged, so the noise was chosen to trip the detector as often as the logged flag does at light load (item 596), in three variants.
+
+| Setting | Trips by itself per 1000 firings | Single knock of 1.5 times the normal signal seen | 2 times | 3 times | 4 times |
+|---|---|---|---|---|---|
+| Now (factor 3.55, floor 10) | 0.08 to 0.24 | 26 to 92 % | 75 to 100 | 100 | 100 |
+| Factor +20 % | 0.01 to 0.06 | 3 to 16 | 21 to 97 | 92 to 100 | 100 |
+| Factor +40 % | 0 to 0.01 | 0 | 2 to 29 | 44 to 100 | 92 to 100 |
+| Factor +70 % | 0 | 0 | 0 | 1 to 58 | 21 to 100 |
+| Floor 13 | 0.01 to 0.04 | 1 to 13 | 58 to 80 | 100 | 100 |
+
+"Times" is the knock on top of the normal signal.
+
+* **Light knock goes first.** That is the kind which would show on the highway, if it is real: single steps, not growing.
+* **Do not change it before the knock cells have been logged.** KnkSig and KnkThr (in `logs/logcfg.txt` now) show how far over the threshold the trips are. Just over it: noise, and a small step would do. Two or three times over it: real, and the detector must stay.
+* **New detail:** the detector trips when the signal equals the threshold, not only above it.
+* **Not covered:** a wrong gain step (item 156), and knock that goes on for many firings, which lifts the baseline.
+* **Two faults of the first runs, repaired:** the floor edit was written as bytes into a float table and did nothing, and one check compared 0 with 0.
+
+---
+
+## 616. Open points of items 595 to 603: three settled, the rest needs the car; a full pedal pull with 20.19f or 20.19g looks like one with 20.19e — **ANSWERS plan row 425; ADDS to items 545, 601, 602 and 603; 2027-01-01; SINGLE READER; EMULATION AND LOGS**
+
+Page: `docs/next-steps-with-the-car.md`. Trace: `disassembly/analysis/batch_60_answers_trace.txt`. Check: `scripts/trace/emu_pull_19f_19g.py` (3 checks, all PASS).
+
+* **The pull had not been emulated with the real 20.19f. Now it has,** 3rd gear from 2500 rpm with the turbo model of item 545. Boost, target and duty are the same in 20.19e, f and both g files. Timing differs by 0.4° at most, mixture by 0.08 AFR, both below 4000 rpm. The injectors are 85 % open at 5200 rpm and 98 % at 6000, so the advice to lift at 5200 stands.
+* **20.19g's extra timing at 4000 to 5200 rpm is not in such a pull.** It sits at load 1.44 to 1.9, and the pull is at 3.1 there. It can only be judged in part throttle boost.
+* **Roll-on knock in 4th and 5th (603), with the 12-31 drive added:** 0 incidents in 4.9 minutes with the cam of 20.19e and f. Cam 21 would have given 10.3, cam 10 0.8. At most 0.6 a minute is still possible (was 0.9). About 5 more minutes without one bring it under 0.3. Still cold air, 43 to 54 °F.
+* **Item 602's open point** is item 614.
+
+| Needs the car | Item |
+|---|---|
+| Highway knock, real or noise: the knock cells | 596, 597, 598, 615 |
+| Air over 95 °F at 2400 to 3000 rpm | 601, 606 |
+| Airflow sensor cleaned or changed | 602, 613 |
+
+---
+
+## 617. A second, separate reading of plan rows 421 to 425 agrees with items 612 to 616, and adds four points: real cams follow such a step, repeated knock hides itself, cold air does not explain the better roll-on knock, and two lines of the next-drives page were wrong — **ADDS to items 603, 612, 615 and 616; CORRECTS `docs/next-steps-with-the-car.md`; 2027-01-01; EMULATION AND LOGS**
+
+Two sessions answered the same rows at the same time without seeing each other. Traces: `cam_step_in_a_pull_trace.txt`, `less_sensitive_knock_trace.txt`, `open_points_595_to_603_trace.txt` in `disassembly/analysis/`.
+Checks, all PASS: `scripts/trace/emu_cam_step_in_a_pull.py` (5), `emu_less_sensitive_knock.py` (5), `emu_19g_in_the_score_zones.py` (4). Logs: `cam_step_in_logs.py`, `open_points_in_logs_2.py` (need the raw logs).
+
+* **Cam step (612):** at the rates the logs show for each gear the model cam is 1.6° late at most; item 612 has 2.3° at full pedal. In the logs, targets that moved 4 to 15° a second (about 52,000 rows) left the real cam about 1° behind, 4 to 6° at the edge.
+* **Detector (615), not covered there:** knock that goes on lifts its own baseline. One cylinder at 3 times the signal on every firing: today 3.8 of the first 10 seen, none of the last 20. With a factor 20 % higher 2.0 and none.
+* **Roll-on knock (603):** in air under 80 °F cam 21 gave 4 incidents in 2.7 minutes, 20.19e and f none in 4.9 (1.6 % by chance). So cold air is not the reason. The one cam-21 log after the June repairs (7-12) has 13 in 5.3 minutes, so the repairs are not it either.
+* **2400 to 3000 rpm at 80 to 95 °F (601):** 0.63 a minute with cam 10, 1.15 with cam 21. A hint only.
+* **20.19g in the score zones (599):** highway as 20.19f, within 0.05° of timing; pull-away up to 3.7° less cam.
+* **The page:** "Highway: FEWER = timing is the lever" was for the timing half, which is not built; with 20.19f or g it is fuel and load. "Pull-aways: FEWER = the cam" holds from 20.19g on, not for 20.19f.
 
 ---

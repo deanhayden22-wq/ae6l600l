@@ -1,7 +1,7 @@
 ====================================================================================================================
 THE CAM STEP BETWEEN 2200 AND 2500 RPM IN A PULL
 ====================================================================================================================
-Date           : 2027-01-01 (Batch 60 row 421, corrections item 612)
+Date           : 2027-01-01 (Batch 60 row 421, corrections item 617; second reading)
 Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
 Also compared  : rom/AE5L600L 20g rev 20.19f.bin (md5 45d10ecbe5f87e04f62bd8796f1bcc1a)
                  and rom/AE5L600L 20g rev 20.19g.bin (md5 a49efe02ae3e82fde2afa0da2498f08c)

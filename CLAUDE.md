@@ -583,6 +583,7 @@ wrong answer. Import them; do not re-derive.
 | `scripts/patchbuild/<patch>.py` | One build script per patch; `--gates` builds shadow + live bins into `out/` (git-ignored) and runs every gate. Placeholders live in one `PLACEHOLDERS` block, and gate 6 refuses them. |
 | `scripts/patch_emulate.py` | Runs a patch over a grid against an oracle written from its doc. `--live` covers the patches on the car. |
 | `pipeline/run.py` | The verify pipeline, in its own herdr session `rom` (never the work session): two blind readers (Claude + Codex), settle, critique, owner gate, apply. `rom new …` from any terminal (`~/.local/bin/rom`), `rom console` for the web console (http://127.0.0.1:47831: status page, live panes, gate and dialog buttons, records), `rom open <slug>` to rebuild a closed workspace. See `docs/pipeline-plan.md`. |
+| `scripts/analysis/route_sort.py` | Which repeat route each leg of a log is, by its hills, and the scores per road and revision. Use it before comparing two revisions (`docs/drive-routes.md`). |
 | `scripts/analysis/flkc_cell_trace.py` | Replicate the FLKC band selector over a log and classify FLKC steps as cell traversal vs in-cell learning. |
 
 ### The method that actually settles things

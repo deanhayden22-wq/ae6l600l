@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Row 417: roll-on knock in 4th and 5th gear (1600 to 2400 rpm, log load 1.0 to 1.3, warm) by cam group, split by how fast load rises (over the last 0.5 s), so that 20.19e is compared with driving of its own kind.  Same zone and incident rule as pull_away_knock_by_rev.py.  Needs the raw logs."""
+"""Row 417: roll-on knock in 4th and 5th gear (1600 to 2400 rpm, log load 1.0 to 1.3, warm) by cam group, split by how fast load rises (over the last 0.5 s), so that 20.19e is compared with driving of its own kind.  Same zone and incident rule as pull_away_knock_by_rev.py.  Needs the raw logs.
+Row 425 (2027-01-01): 20.19f counts with 20.19e, it has the same cam maps; item 603 was written without it."""
 import csv,hashlib,math,re
 from multiprocessing import Pool
 import pull_away_knock_by_rev as P
-rng=P.H.rng; G={'20.15':'cam 21','20.16':'cam 21','20.17':'cam 21','20.17a':'cam 21','20.18':'cam 21','20.19e':'20.19e','20.18a':'cam 10','20.19':'cam 10','20.19b':'cam 10','20.19c':'cam 10'}
+rng=P.H.rng; G={'20.15':'cam 21','20.16':'cam 21','20.17':'cam 21','20.17a':'cam 21','20.18':'cam 21','20.19e':'20.19e','20.19f':'20.19e','20.18a':'cam 10','20.19':'cam 10','20.19b':'cam 10','20.19c':'cam 10'}
 def one(f):
     o={}; B=[]; last=close=-99.; p=None; h=hashlib.md5(open(f,'rb').read()).hexdigest()
     for r in csv.DictReader(open(f,errors='replace')):
@@ -20,7 +21,7 @@ if __name__=='__main__':
     with Pool(11) as p: Z=p.map(one,sorted(P.LOGS),1)
     seen=set(); Q={}
     for f,h,o in Z:
-        d=f.split('/')[-2]; m=re.search(r'(20\.\d+[a-e]?)',d); rev=m.group(1) if m else '20.17a' if '17a' in d or d=='6-15' else '?'
+        d=f.split('/')[-2]; m=re.search(r'(20\.\d+[a-f]?)',d); rev=m.group(1) if m else '20.17a' if '17a' in d or d=='6-15' else '?'
         if h in seen or d.startswith(('_','Older')) or d=='wot_pulls' or rev not in G: continue
         seen.add(h)
         for k,v in o.items(): q=Q.setdefault((G[rev],k),[0.,0,0.]); q[:]=[a+b for a,b in zip(q,v)]

@@ -17,7 +17,7 @@ the Intake Cam Advance Angle table. Both are addressed by RPM × Load.
 At load 1.0 to 1.3, 3° more cam takes about 0.5 % more air at the same manifold pressure and 9.5° about 1.3 %. No gain in pull shows;
 under about 3 % the logs cannot tell. Less cam costs about 0.3 points of pedal, not 2 to 4. Check: `scripts/analysis/cam_power_compare.py`.
 
-**The step 20.19g makes** (10° at 2200 rpm, 14° at 2500, load 1.1; item 612): the cam follows within 1.6°, no code, no change in timing, load or fuel. It needs no smoothing.
+**The step 20.19g makes** (10° at 2200 rpm, 14° at 2500, load 1.1; items 612, 617): the cam follows within about 2°, no code, no change in timing, load or fuel. It needs no smoothing.
 
 ## Verified addresses
 

@@ -1,7 +1,7 @@
 ====================================================================================================================
 A LESS SENSITIVE KNOCK DETECTOR: WHAT IT WOULD HIDE
 ====================================================================================================================
-Date           : 2027-01-01 (Batch 60 row 424, corrections item 615)
+Date           : 2027-01-01 (Batch 60 row 424, corrections item 617; second reading)
 Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
 Also compared  : the knock code, 0x0D5C5C and 0x0AE290 are stock in all revs (item 588)
 Method         : scripts/trace/emu_less_sensitive_knock.py (5 checks, all PASS): a copy of the detector in numpy, first held against the ROM routine, then fed with made-up signals.
