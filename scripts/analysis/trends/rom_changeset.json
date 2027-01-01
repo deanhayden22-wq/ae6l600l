@@ -19,7 +19,8 @@
     "20.19b",
     "20.19c",
     "20.19d",
-    "20.19e"
+    "20.19e",
+    "20.19f"
   ],
   "transitions": [
     {
@@ -1187,8 +1188,8 @@
       "after_rev": "20.19e",
       "before_bin": "AE5L600L 20g rev 20.19d.bin",
       "after_bin": "AE5L600L 20g rev 20.19e.bin",
-      "n_diff_bytes": 456,
-      "n_runs": 65,
+      "n_diff_bytes": 485,
+      "n_runs": 66,
       "tables": [
         {
           "name": "Max Wastegate Duty",
@@ -1226,6 +1227,13 @@
           "addr_max": 896434
         },
         {
+          "name": "Knock Adv Max Cruise",
+          "n_runs": 1,
+          "n_bytes": 58,
+          "addr_min": 875145,
+          "addr_max": 875203
+        },
+        {
           "name": "Firmware checksum (auto)",
           "n_runs": 1,
           "n_bytes": 4,
@@ -1238,6 +1246,51 @@
           "n_bytes": 126,
           "addr_min": 834725,
           "addr_max": 1047544
+        }
+      ]
+    },
+    {
+      "before_rev": "20.19e",
+      "after_rev": "20.19f",
+      "before_bin": "AE5L600L 20g rev 20.19e.bin",
+      "after_bin": "AE5L600L 20g rev 20.19f.bin",
+      "n_diff_bytes": 301,
+      "n_runs": 27,
+      "tables": [
+        {
+          "name": "Engine Load Compensation Cruise (axes+data)",
+          "n_runs": 5,
+          "n_bytes": 171,
+          "addr_min": 801797,
+          "addr_max": 801993
+        },
+        {
+          "name": "Engine Load Compensation Non-Cruise (axes+data)",
+          "n_runs": 5,
+          "n_bytes": 171,
+          "addr_min": 802053,
+          "addr_max": 802249
+        },
+        {
+          "name": "MAF Sensor Scaling",
+          "n_runs": 1,
+          "n_bytes": 51,
+          "addr_min": 888077,
+          "addr_max": 888128
+        },
+        {
+          "name": "Firmware checksum (auto)",
+          "n_runs": 1,
+          "n_bytes": 4,
+          "addr_min": 1047432,
+          "addr_max": 1047436
+        },
+        {
+          "name": "(unknown region)",
+          "n_runs": 15,
+          "n_bytes": 30,
+          "addr_min": 851353,
+          "addr_max": 853171
         }
       ]
     }
