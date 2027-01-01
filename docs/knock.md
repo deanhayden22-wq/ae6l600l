@@ -307,3 +307,8 @@ at load 1.15 wipes the whole learned table and takes IAM to 0.75.
 
 **With today's 0.72 s (item 605):** at steady full load in the learning window the table is wiped when the same spot knocks every 0.5 to 2 s: after 3 to 6 knocks FLKC reaches −4, and about 3° come back in half a second. Then it starts again. A knock every 2.5 s
 or slower did not wipe it in 20 s. Knock every 0.25 s does not end in that loop: IAM goes to 0 and FLKC to −15. In a log it looks like a saw: −1, −2, −3, −4, 0 with IAM at 1.0 all the time.
+
+## Making the detector less sensitive: what it would hide (item 615, 2027-01-01)
+
+Not a proposal. With the factor 20 % higher the detector trips by itself 4 to 11 times less often in emulation, still sees every single knock of 4 times the normal signal, and loses most of those of 1.5 times.
+Log KnkSig and KnkThr first (both are in `logs/logcfg.txt`): trips just over the threshold point to noise, trips at two or three times the threshold to real knock.
