@@ -15,7 +15,9 @@ from multiprocessing import Pool
 import emu_requested_torque as T
 A=lambda a:0xFFFF0000|a
 CH=(0x41EEE,0x4209A,0x42368,0x4248C,0x42506,0x429D2)
-R=(sys.argv[1] if len(sys.argv)>1 else os.path.join(HERE,'..','..','logs')).rstrip('/')+'/'
+# Car logs are not in every working copy: use this copy's logs if it has any, else the main checkout's.
+_L=[os.path.join(HERE,'..','..','logs'),os.path.expanduser('~/personal/ae6l600l/logs')]
+R=(sys.argv[1] if len(sys.argv)>1 else next((d for d in _L if glob.glob(d+'/*20.19[ce]*/log0*.csv')),_L[0])).rstrip('/')+'/'
 def mk():
     e=T.machine(T.REAL); e.init[:]=b'\x01'*len(e.init)
     for x in (0x317C,0x3190): e.stub(x,r0=0)
