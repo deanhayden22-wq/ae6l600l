@@ -1,0 +1,103 @@
+====================================================================================================================
+THE CRUISE MAP PAGE, LINE BY LINE
+====================================================================================================================
+Date           : 2026-12-31 (Batch 55 row 388, corrections item 574)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_cruise_page.py (all PASS); fn_dump listings.
+Builds on      : items 38, 128, 151, 219, 432
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 388): when does the cruise map act on this car, and does the page say so?
+
+SHORT ANSWER: cruise means light pedal at low rpm. In 20.19e with a warm engine it changes nothing, because the pairs of maps are equal.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+35 steady points (rpm, pedal, airflow) in 4th gear in the whole program of 20.19e, 9 s each, reading the decision byte [90BE]. Then three points with the decision and the
+blend held at either side, coolant 20, 40, 60 and 90 C, in 20.19e and stock. Then the decision replayed over the 20.19e logs.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    rpm | torque request, airflow, [90BE], stated limit to enter, to leave (between: as before)
+       1600 |   122   8.0 1   130  180
+       1600 |   181  20.0 0   130  180
+       1600 |   219  40.0 0   130  180
+       1600 |   122  52.0 0   130  180
+       1600 |   226  60.0 0   130  180
+       2200 |   113   8.0 1   100  150
+       2200 |   188  20.0 0   100  150
+       2200 |   260  40.0 0   100  150
+       2200 |   113  52.0 0   100  150
+       2200 |   273  60.0 0   100  150
+       2600 |   107   8.0 1    72  122
+       2600 |   195  20.0 0    72  122
+       2600 |   292  40.0 0    72  122
+       2600 |   107  52.0 0    72  122
+       2600 |   309  60.0 0    72  122
+       2900 |   102   8.0 0    41   96
+       2900 |   194  20.0 0    41   96
+       2900 |   296  40.0 0    41   96
+       2900 |   102  52.0 0    41   96
+       2900 |   312  60.0 0    41   96
+       3100 |   101   8.0 0    14   79
+       3100 |   193  20.0 0    14   79
+       3100 |   295  40.0 0    14   79
+       3100 |   101  52.0 0    14   79
+       3100 |   311  60.0 0    14   79
+       3300 |    98   8.0 0     0   52
+       3300 |   190  20.0 0     0   52
+       3300 |   295  40.0 0     0   52
+       3300 |    98  52.0 0     0   52
+       3300 |   311  60.0 0     0   52
+       3700 |    90   8.0 0     0    0
+       3700 |   179  20.0 0     0    0
+       3700 |   294  40.0 0     0    0
+       3700 |    90  52.0 0     0    0
+       3700 |   310  60.0 0     0    0
+       20.19e coolant 20 C, largest difference cruise against non-cruise: timing 0.594, mixture 0.102, closed loop target 0.02, throttle 2.42, pulse 188, air for it 1.72, cold-engine retard [8000] 0.594
+       20.19e coolant 40 C, largest difference cruise against non-cruise: timing 0.539, mixture 0.0119, throttle 2.19, pulse 28.5, air for it 1.81, cold-engine retard [8000] 0.539
+       20.19e coolant 60 C, largest difference cruise against non-cruise: timing 0.819, throttle 1.92, air for it 2.13, cold-engine retard [8000] 0.819
+       20.19e coolant 90 C, largest difference cruise against non-cruise: none
+       stock  coolant 20 C, largest difference cruise against non-cruise: timing 14.1, mixture 0.102, closed loop target 0.02, cam 11.7, throttle 3.18, pulse 184, air for it 2.14, cold-engine retard [8000] 1.12
+       stock  coolant 40 C, largest difference cruise against non-cruise: timing 14.2, mixture 0.0116, cam 11.7, throttle 2.95, pulse 28, air for it 2.12, cold-engine retard [8000] 1.18
+       stock  coolant 60 C, largest difference cruise against non-cruise: timing 14.7, cam 11.7, throttle 2.27, air for it 2.3, cold-engine retard [8000] 1.66
+       stock  coolant 90 C, largest difference cruise against non-cruise: timing 13, cam 11.7, throttle 0.721
+    Z0 PASS every function ran
+    Z1 PASS the decision is as stated at all 35 points, cruise at 3
+    Z2 PASS 20.19e, warm: cruise or not makes no difference to any output
+    Z3 PASS stock, warm: it does
+    ALL PASS 4
+
+    7.7 h of log
+      mph       hours   Cruise maps   torque >= exit   exits/min (torque, maf)   median rpm / torque
+         0-20     0.64      89.0%         7.3%        1.91, 0.00              1442 / 0
+        20-35     0.76      67.8%        18.4%        1.92, 0.00              2382 / 31
+        35-50     1.07      61.6%        20.0%        1.96, 0.00              2691 / 44
+        50-60     0.42      37.5%        39.9%        1.68, 0.00              2300 / 89
+        60-70     0.41      32.5%        41.4%        3.91, 0.00              2614 / 104
+        70-80     0.95      12.1%        62.9%        2.06, 0.00              3016 / 115
+        80-95     1.59       0.1%        92.7%        0.01, 0.00              3340 / 138
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. ONLY THREE OF THE 35 POINTS ARE IN CRUISE, because a pedal just off its stop already asks for about 100. Two of them are between the two lines: the request passed the
+   lower one on its way up.
+2. MIXTURE in the output is lambda command, 0.10 at 20 C.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Cold cranking, where the third pair acts, was not run.
+- What the two fault bytes stand for was not looked into again.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x060ECC to 0x06114E, 0x040AF6, [90BE], [90A8], [85E4], [8000].

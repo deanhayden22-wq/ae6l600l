@@ -14378,3 +14378,15 @@ Page: `docs/boost-control.md`. Trace: `disassembly/analysis/boost_page_trace.txt
 * **Left out of the old page although it matters:** "Initial/Max Wastegate Duty Compensation (ECT)" is −100 % up to 50 °F coolant in the tune (0 in stock), so there is no boost control at all until 68 °F.
 * **Wrong on the old page:** the 1st gear compensation "1.0" is 0 %; the two "tasks"; the plan for v9 of the pedal map, long done.
 * `docs/knock.md` no longer calls the reader of the boost disable untraced.
+
+---
+
+## 574. In 20.19e with a warm engine it makes no difference whether the program is in cruise; the cruise page rewritten around that — **ANSWERS plan row 388; SECOND PROOF of items 151 and 219; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Page: `docs/cruise-tables.md`. Trace: `disassembly/analysis/cruise_page_trace.txt`. Check: `scripts/trace/emu_cruise_page.py` (4 checks, all PASS).
+
+* **Held at cruise and at non-cruise, 90 °C coolant:** timing, mixture, closed loop target, cam, throttle, boost target and injector time are the same in 20.19e. In stock timing differs by up to 13° and the cam by 11.7°.
+* **Cold engine (20 to 60 °C), new:** in cruise the cold-engine retard `[8000]` differs by 0.5 to 0.8°, and the plate by 1.9 to 2.4 % because air is added for that retard. Under about 40 °C the mixture moves by 1 to 10 %.
+* **The decision** is as items 151 and 219 say at 35 steady points, including "stays as it was" between the two lines.
+* **Logs of 20.19e, 7.7 h:** in cruise 89 % of the time under 20 mph, 62 to 68 % at 20 to 50, 12 % at 70 to 80, 0.1 % over 80.
+* **Old page:** said "cruise is unavailable on the highway" (right over 80 mph only), called the torque value unlogged (it is RQTQ), and listed three fuel maps that are never read.

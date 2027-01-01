@@ -1,117 +1,59 @@
-# Cruise tuning tables — verified addresses and scalings
+# The Cruise maps, and the addresses of the tables used at cruise
 
-Captured 2026-05-04. For AE5L600L (2013 USDM Impreza WRX MT, 20g
-tinywrex variant). Re-verify against
-`definitions/AE5L600L 2013 USDM Impreza WRX MT.xml` before relying on
-any value.
+Rewritten 2026-12-31 (corrections item 574). Checked in the whole program by `scripts/trace/emu_cruise_page.py`.
 
-## Before you tune a Cruise table: does it ever run?
+## Short answer
 
-Added 2026-07-28 from ROM bytes — see [corrections.md](corrections.md) item 38
-and `disassembly/analysis/map_switching_analysis.txt` Section 1.
+**With a warm engine it makes no difference on this car whether the program is in cruise or not.** In 20.19e every warm Cruise / Non-Cruise pair holds the same
+numbers, and holding the decision at one or the other leaves timing, mixture, cam, throttle, boost and injector time the same. In stock it moves timing by up to
+13 degrees and the cam by 12.
 
-**Cruise is unavailable on the highway, and in 20.19c most of the pairs are
-identical anyway.** Two separate reasons, both worth knowing before spending
-time on a Cruise table.
+* **Edit both maps of a pair alike.** An edit in the Cruise map alone is never used above 80 mph, and below 50 mph it is used for about two thirds of the time.
+* To give cruise its own map again, first read "when" below: it is not what the word suggests.
 
-Measured against 213 min of 20.19/20.19b logs (2026-07-28), using the two
-gates that are directly loggable — RPM and MAF g/s:
+## When the program is in cruise
 
-| | |
-|---|---|
-| Hard floor on **non**-cruise time | **27.5%** |
-| Upper bound on cruise-eligible time | **72.5%** (torque gate not included) |
-| Highway (≥50 mph) time above the 3200 RPM ceiling | **55.5%** |
-| City (5–50 mph) time above the ceiling | 8.6% |
+Byte `0xFFFF90BE` = 1. All of these, for 2.0 s, and 3.0 s after the last time it ended (items 151, 219):
 
-The true figure sits below the upper bound by an unknown amount, because the
-third gate is a torque-domain value (`0xFFFF85E4`, a float the logging patch can read) that is **not a logged
-channel** so far. Do not quote a single number for cruise residency — quote the
-bound and say what is missing.
+* **torque request** (RQTQ in the log) under the "enter" line; it ends at the "leave" line:
 
-Per-RPM-band, the torque ceiling the gate applies (descriptor units):
+| rpm | 400 to 1600 | 2000 | 2400 | 2800 | 3200 | 3600 and up |
+|---|---|---|---|---|---|---|
+| enter under | 130 | 110 | 90 | 55 | **0** | 0 |
+| leave at | 180 | 160 | 140 | 105 | 70 | **0** |
 
-| RPM band | % of drive time | ceiling | MAF gate pass rate |
-|---|---|---|---|
-| 0–1600 | 26.7% | 130 | 100% |
-| 1600–2400 | 7.6% | 110 | 99% |
-| 2400–2800 | 10.9% | 72 | 91% |
-| 2800–3200 | 22.5% | 28 | 71% |
-| 3200–3600 | 24.9% | **0 — impossible** | 33% |
-| 3600+ | 7.4% | **0 — impossible** | 21% |
+* **airflow** under 45 g/s; it ends at 50;
+* bytes `[972E]`, `[9705]` and `[90C4]` clear (two fault bytes and one of the cam code), and 2 to 3 s after a change of the neutral switch.
 
-### 1. The entry gate closes at 3200 RPM
+The change from one map to the other takes 1.0 s (`0xFFFF90A8`, 0 = Cruise, 1 = Non-Cruise). The pairs for cranking and "Timing Compensation Imm." switch at once.
+The lines are in `0xD9BE4` / `0xD9C44` (rpm in `0xD9BA4` / `0xD9C04`), airflow in `0xD9B34` / `0xD9B38`, times in `0xD9AD8` / `0xD9ADA`. None has a definition; all are as in stock.
 
-A torque-domain value (`0xFFFF85E4`) is tested against two RPM-indexed
-hysteresis curves. Values in descriptor units (raw × 0.00625):
+Share of driving time in cruise, 20.19e logs (7.7 h, replayed with `scripts/analysis/cruise_gate_replay.py`; an upper bound, the fault bytes are not logged):
 
-| RPM | 300 | 400–1600 | 2000 | 2400 | 2800 | 3200 | 3600+ |
+| mph | 0 to 20 | 20 to 35 | 35 to 50 | 50 to 60 | 60 to 70 | 70 to 80 | 80 to 95 |
 |---|---|---|---|---|---|---|---|
-| **enter** cruise below | 340 | 130 | 110 | 90 | 55 | **0** | 0 |
-| **exit** cruise at/above | 350 | 180 | 160 | 140 | 105 | 70 | **0** |
+| in cruise | 89 % | 68 % | 62 % | 38 % | 33 % | 12 % | 0.1 % |
 
-The enter curve is zero from 3200 RPM up — cruise cannot be entered above 3200
-at *any* torque. The exit curve is zero from 3600 up — it is force-cleared
-there. Highway cruise (2800–3600 RPM) sits on and above that ceiling; city
-cruise (2400–3200) is marginal, with a ceiling that falls from 90 to 0.
+So "Cruise" means light pedal at low rpm, not the highway.
 
-The third gate is a MAF hysteresis on `0xFFFF63C4` (**mass airflow, g/s** —
-identified via the workspace loader at `0x060592`): set below **45 g/s**
-(`0xD9B34`), cleared at **50 g/s** (`0xD9B38`). That one IS loggable.
+## The pairs
 
-On top of that: a **250-count dwell** (`0xD9AD8`) that any transient resets to
-zero, and a **375-count re-entry lockout** (`0xD9ADA`) after every dropout. The code runs every 8 ms, so that is
-**2.0 s** and **3.0 s**, and the change from one map to the other takes 1.0 s (item 151). Only the listed conditions reset the
-dwell, not "any transient".
+| Pair | Cells that differ, 20.19e | 20.19c | Stock |
+|---|---|---|---|
+| Base Timing Primary; Base Timing Reference | 0 of 306 each | 0 | 121 each |
+| Knock Correction Advance Max | 0 of 306 | 0, but the rpm axes differ (item 128) | 68 |
+| Intake Cam Advance Angle (AVCS) | 0 of 288 | 0 | 96 |
+| Target Throttle Plate Position | 0 of 256 | 0 | 162 |
+| Engine Load Compensation; Timing Compensation Imm. A, B | 0 | 0 | 0 |
+| CL Fueling Target Compensation Imm. (ECT) | 18 of 48 | 18 | 18 |
+| Min Primary Base Enrichment 1 | 63 of 128 | 63 | 63 |
+| Cranking Fuel IPW Compensation Imm. (RPM) | 17 of 35 | 17 | 17 |
 
-Curve data: `0xD9BE4` (enter) / `0xD9C44` (exit), uint16 ×16; axes `0xD9BA4` /
-`0xD9C04`, float RPM ×16. **None of this has an ECUFlash definition** — it is
-raw-byte territory. It is byte-identical to stock in 20.19c.
+The last three act on a cold engine only. At 20 to 60 °C coolant cruise also changes the cold-engine retard by up to 0.8 degrees and the plate by up to 2.4 % with it.
 
-### 2. In 20.19c most pairs are already identical
+**Names not to trust:** the 48 "Map Switching" numbers in ECUFlash do not switch these maps. What each does: `definition-names-checked.md` (item 432).
 
-Cells differing between the Cruise and Non-Cruise side (via `scripts/defs.py`):
-
-20.19e has the same counts as 20.19c (item 456).
-
-| Pair | 20.19c | stock |
-|---|---|---|
-| Base Timing Primary | **0/306** | 121 |
-| Base Timing Reference (AVCS) | **0/306** | 121 |
-| Knock Correction Advance Max | **0/306** | 68 |
-| Intake Cam Advance (AVCS) | **0/288** | 96 |
-| Target Throttle Plate | **0/256** | 162 |
-| Engine Load Compensation | 0/154 | 0 |
-| Timing Compensation Imm. A / B | 0/16 each | 0 |
-| CL Fueling Target Comp (ECT) | 18/48 | 18 |
-| Cranking Fuel IPW Comp (RPM) | 17/35 | 17 |
-| Min Primary Base Enrichment 1 | 63/128 | 63 |
-
-Where the count is 0 the blend cannot change anything — editing only the Cruise
-copy of those is a no-op unless you also intend the Non-Cruise copy to diverge.
-Re-run the comparison after any new rev; these counts go stale silently.
-
-### Two different consumption modes
-
-- **Base timing** uses the ramped blend `0xFFFF90A8`
-  (`result = ratio × NonCruise + (1 − ratio) × Cruise`), so it crossfades.
-- **Cranking Fuel IPW Comp** and **Timing Compensation Imm. A/B** hard-select
-  off the raw flag `0xFFFF90BE` — they snap, no interpolation.
-- Re-confirmed from bytes 2026-11-27 (corrections item 111, `timing_bound_040AF6_trace.txt`):
-  `0x06114E` steps `[0xFFFF90A8]` by ±0.008 per call within 0..1 (toward 0 = Cruise while
-  `[0xFFFF90BE]` == 1) and is the only writer found of `0xFFFF90BE`, which it sets from
-  bytes `[972E]`, `[9705]` and `[90C4]` — no temperature input (the old Ghidra names
-  `timing_dispatch_state` / `ect_warmup_mode_flag_A` are retired). The same request byte
-  also enables the bound of the timing integrator `0xFFFF7FBC` (`0x040AF6`).
-
-### Do not use these names
-
-The 48 `Map Switching *` tables in the project XML (`0xD29AC`, `0xD2A08`–
-`0xD2ABC`) are project-invented — none appear in `32BITBASE.xml` — and **none
-of them gates cruise**. Known wrong: "Vehicle Speed Low/High Threshold"
-(`0xD2A14`/`0xD2A18`) are RPM bounds; "IAT Threshold" (`0xD2A1C`) is compared
-against ECT; "MAF/Load Threshold" (`0xD2A10`) is compared against vehicle speed.
-What each number really does: `definition-names-checked.md` (item 432).
+## Addresses
 
 The project XML overrides base XML axis sizes for several of these.
 Values below are from the project XML, with scalings inherited from
@@ -151,19 +93,10 @@ Same storage layout, different tables. Addresses from project XML:
 Note: a stale candidate of 0xdac7c for Non-Cruise AVCS has appeared in
 working notes; the canonical from the project XML is **0xdac34**.
 
-## All five OL fueling tables
+## Open loop fuel
 
-For the full set including Failsafe and KCA Alternate Mode, plus the
-"identity of three" rule, see [ol-fueling.md](ol-fueling.md).
-
-Identity findings as of 20.9 and 20.10 — these may go stale silently
-on any new rev:
-
-- B Low ≡ B High ≡ KCA Alternate Mode (byte-identical).
-- Failsafe ≡ Failsafe Alt (byte-identical to each other, different
-  from B Low).
-
-Re-verify with md5 / cmp before assuming on any future rev.
+Of the five maps only "KCA Alternate Mode" (`0xCFD30`) is read, and its failsafe twin (`0xCFEF0`) while IAM is under 0.5. The two "KCA-B" maps in the list above
+are never read (items 123, 417). See [ol-fueling.md](ol-fueling.md).
 
 ## Pedal-to-throttle table addresses
 

@@ -61,9 +61,7 @@ before making a decision.
 
 **Reference**
 
-- [cruise-tables.md](cruise-tables.md) — verified addresses and
-  scalings for the five RPM × Load tables used in cruise residency
-  analysis.
+- [cruise-tables.md](cruise-tables.md) — when the Cruise maps are used (and why it makes no difference in 20.19e), the pairs, addresses of the cruise tables
 - [ssm-read-patch.md](ssm-read-patch.md) — the 178-byte SSM
   read-addresses patch that makes extended logging possible.
 - [ssm-writable-settings.md](ssm-writable-settings.md) — the 32 settings
