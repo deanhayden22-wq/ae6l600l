@@ -25,7 +25,7 @@ The knock cells were not logged. `logs/logcfg.txt` has them all now (item 610). 
 2. Base timing: 8 cells, the same in all **four** maps. Cam: 1600 to 2200 rpm, in **both** maps. The other two edits are already in.
 3. May go along without spoiling the score: gear thresholds (A, B and C), tip-in and pedal line, boost cut, boost target for the injectors, less timing in boost.
 4. Leave out for now: further changes to the open loop edge or the airflow curve, and the hot edit. The real 20.19f already changed the first two.
-   They act in the highway zone (586), so the plan must be scored against 20.19f drives, not against 20.19e. The plan has not been tried on top of the real 20.19f.
+   They act in the highway zone (586), so the plan must be scored against 20.19f drives, not against 20.19e. The timing half has been tried on top of 20.19g: same effect (item 624).
 5. `python scripts/check_tune.py "rom/<new file>.bin"`: no line beyond duty, cut, feed, gear4.
 
 ## 3. Drive
@@ -56,6 +56,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **Everyday driving (621):** timing within 0.3° of 20.19f below 4000 rpm, up to 1.2° more from there; cam 1 to 3.5° lower at 1600 to 2400 rpm.
 * **The added timing (622)** acts at part pedal, 3900 to 5300 rpm and load 1.4 to 2.1: 93 seconds in 16 logged hours. It needs a drive of its own: 3rd gear, part pedal, load 1.5 to 1.9 (about 1 to 6 psi), FBKC and FLKC in view.
 * **Mixture (623):** learned fuel starts at 0 after the flash. At 3.1 to 3.5 V the wideband should read 0.1 to 0.4 AFR richer than FFB. Leaner than FFB there: the airflow curve went too far.
+* **The timing half of the December plan (624)** does the same on 20.19g as before and shares no cell with its added timing.
 
 ## 5. Not now
 

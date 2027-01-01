@@ -15048,3 +15048,22 @@ Open loop, steady, trims taken out; minus = richer than the command:
 * **Learned fuel:** the flash loader wipes it (item 379), and the cell for 40 g/s and up can stay at 0 for days (item 480). So the first pulls with 20.19g run on the curve alone, and these numbers are what to expect.
 * **Not lean anywhere** in either set. The lowest is 0.8 % rich, about 0.1 AFR.
 * **Thin above 3.0 V:** two to four passes of 20.19f. The first 20.19g log with light boost settles it: wideband less FFB at 3.1 to 3.5 V should be 0.1 to 0.4 AFR on the rich side. Lean there means the curve went too far.
+
+---
+
+## 624. The timing half of the December plan does the same on the real 20.19g as in the copies of 20.19e: up to 0.70° less at 3000 to 3800 rpm, nothing else — **ANSWERS plan row 430; CLOSES "never tried on the real file" of item 607 for the timing half; FOLLOWS items 580 and 599; 2027-01-01; SINGLE READER; EMULATION; A PROPOSAL, NOT BUILT**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/timing_half_on_19g_trace.txt`. Check: `scripts/trace/emu_timing_half_on_19g.py` (3 checks, all PASS).
+
+| rpm | load 0.8 | 0.9 | 1.0 to 1.2 | 1.35 | 1.5 |
+|---|---|---|---|---|---|
+| 3000 | −0.18 | −0.31 | −0.35 | −0.12 | 0 |
+| 3200 | −0.33 | −0.56 | −0.59 | −0.37 | −0.17 |
+| 3450 | −0.44 | −0.68 | −0.70 | −0.57 | −0.39 |
+| 3800 | −0.28 | −0.44 | −0.47 | −0.47 | −0.38 |
+| 4000 and up | 0 | 0 | 0 | 0 | 0 |
+
+* **The eight cells hold the same in 20.19g as in 20.19e,** so the values to type in have not changed: `docs/tune-state.md`, all four base timing maps.
+* **It does not meet the timing added in 20.19g,** which starts at 4000 rpm. Each can be scored or taken back alone.
+* **Mixture, load, cam, torque and boost target do not move,** and `check_tune.py` has nothing new to say.
+* **Still wait:** the knock counters on a highway drive come first (items 588, 596, 610).
