@@ -65,6 +65,9 @@ Date confirmed by Dean. IAT 25-72 F, ECT max 187. AVCS p95 20, no lockout. IAM 1
   cylinder (item 156). **Missing:** `0xFFFF8138` (signal), `0xFFFF8154` (threshold), `0xFFFF81AC` (cylinder slot), `0xFFFF81D0`-`81D3` (gain step),
   `0xFFFF81B6`-`81B9` (gain range offset), `0xFFFF81BA` (flag), plus `0xFFFF8234`; all in `logs/logcfg.txt`, on a normal 80-85 mph drive; about one event per 5-8 min in that spot. **Reads as:** a trip at a gain switch =
   likely false; a jump at steady gain, same cylinder = real knock or mechanical noise. No timing change until then.
+- **Added 2027-01-01 (corrections item 609):** the -1.0 has one cause in the program, a knock flag for one firing. The flag also came up
+  on 11 rows in 118 min of logs with the injectors off (none in 22 min on 19e/f), so it is not proof of knock. The per-cylinder counters
+  `0xFFFF81AD`-`81B0` are now in `logs/logcfg.txt` too.
 
 **WOT:** none. Peak 8.0 psi vs target 16.8 at 43% pedal (log0004 t 26517.5-26521.8, 3316-4409 rpm), wb 11.56 vs cmd 11.73.
 No overshoot; wgdc within 1.5% of its map on 99.4% of rows. IDC max 48.7%.
