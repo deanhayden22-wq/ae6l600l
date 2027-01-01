@@ -13373,3 +13373,17 @@ Trace: `disassembly/analysis/open_loop_fuel_over_command_trace.txt`. Check: `scr
 
 * **So the richness in light boost** is from the airflow curve at 70 to 120 g/s, the injector curve or the wideband. These logs cannot tell which.
 * **Day to day** the same load reads from −3.4 % (8-2) to +3.8 % (11-20). Intake air temperature changes nothing in the program. 12-9 was as cold as 11-20 and read −0.6 %, so it is not simply temperature.
+
+---
+
+## 522. The −4.20 of 8-14 is three knocks in a tenth of a second at one cylinder's rhythm, and nothing was learned from it; the learned −1.0 is one single knock in a later drive — **ANSWERS plan row 335; CORRECTS the reading of item 2 of 8-14 in `docs/open-issues.md`; 2026-12-31; SINGLE READER; LOG ROWS FED TO THE WHOLE PROGRAM**
+
+Trace: `disassembly/analysis/deepest_knock_trace.txt`. Check: `scripts/trace/emu_deepest_knock.py` (4 checks, all PASS; needs the raw logs); logs: `scripts/trace/knock_runs_in_logs.py`.
+
+* **8-14, 3151 rpm, load 1.49:** knocks every 4th half turn give the logged −1.4, −2.8, −4.2 row by row. Every half turn is too fast, every 8th too slow. Four half turns is one engine cycle, so one cylinder in three cycles in a row fits. The 40 ms rows do not prove it.
+* **Not learned:** byte `0xFFFF7BE2` was 1 in the program (engine gaining), so the knocks went to FBKC only. FLKC stays 0 in the log too.
+* **The learned −0.25 to −1.0** is one knock in `log0006`, 3287 rpm, load 1.57. The smaller numbers are the program moving to and from that cell in steps of 0.25.
+* **The other −4.20, 12-9 (20.19e), 3326 rpm, load 0.96, 39 °F:** one knock, then two more half a second later, in steady cruise.
+* **All 20.19c and 20.19e raw logs:** 54 events in 17.5 hours, 44 of them one single knock.
+
+Worth a log: bytes `0xFFFF81B6`..`81B9` and `0xFFFF81D0`..`81D3` beside FBKC, at 3100 to 3400 rpm in top gear.

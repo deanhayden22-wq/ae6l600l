@@ -1,0 +1,207 @@
+====================================================================================================================
+THE DEEPEST KNOCK IN THE LOGS, STEP BY STEP
+====================================================================================================================
+Date           : 2026-12-31 (Batch 48 row 335, corrections item 522)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_deepest_knock.py (all PASS); fn_dump listings.
+Builds on      : items 147, 156, 157, 473; docs/open-issues.md, 8-14
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 335): how many heard knocks, and how long, give -4.2 and the learned -0.25 to -1.0 at 3151 rpm?
+
+SHORT ANSWER: three heard knocks within a tenth of a second, four half turns apart, which is the rhythm of ONE cylinder in three cycles in a
+row. Nothing was learned from them. The learned -0.25 to -1.0 is from one single other knock in a later drive (3287 rpm, load 1.57) and is
+only read back after that. The other -4.20, on 12-9, is one knock and two more half a second later in steady cruise.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The raw log rows were fed to the whole program and knocks put into byte [81BA] on chosen half turns, until FBKC [81F0] matched the log row by
+row. Then all FBKC steps and the FLKC of 8-14 in the 20.19c and 20.19e raw logs (not in the repo).
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    8-14 every 4th half turn (one cylinder) (3, 7, 11) {}
+       s from the knock: logged FBKC / program FBKC, FLKC logged / program, learning held off [8234], [7BE2]
+        -0.08: 0.00 / 0.00  0.00 / 0.00  0 0
+        -0.04: 0.00 / 0.00  0.00 / 0.00  1 1
+        0.04: -1.40 / -1.40  0.00 / 0.00  1 1
+        0.08: -2.80 / -2.80  0.00 / 0.00  1 1
+        0.12: -4.20 / -4.20  0.00 / 0.00  1 1
+        0.68: -3.85 / -3.85  0.00 / 0.00  1 1
+        0.76: -2.80 / -3.85  0.00 / 0.00  1 1
+        0.80: -1.40 / -3.85  0.00 / 0.00  1 1
+        0.84: 0.00 / -3.85  0.00 / 0.00  1 1
+        1.16: 0.00 / -3.15  0.00 / 0.00  0 0
+        1.20: 0.00 / -1.40  0.00 / 0.00  0 0
+        1.24: 0.00 / 0.00  0.00 / 0.00  0 0
+        1.44: 0.00 / 0.00  0.00 / 0.00  1 0
+    8-14 three in a row (3, 4, 5) {}
+       s from the knock: logged FBKC / program FBKC, FLKC logged / program, learning held off [8234], [7BE2]
+        -0.08: 0.00 / 0.00  0.00 / 0.00  0 0
+        -0.04: 0.00 / 0.00  0.00 / 0.00  1 1
+        0.04: -1.40 / -2.80  0.00 / 0.00  1 1
+        0.08: -2.80 / -4.20  0.00 / 0.00  1 1
+        0.12: -4.20 / -4.20  0.00 / 0.00  1 1
+        0.64: -4.20 / -3.85  0.00 / 0.00  1 1
+        0.68: -3.85 / -3.85  0.00 / 0.00  1 1
+        0.76: -2.80 / -3.85  0.00 / 0.00  1 1
+        0.80: -1.40 / -3.85  0.00 / 0.00  1 1
+        0.84: 0.00 / -3.85  0.00 / 0.00  1 1
+        1.16: 0.00 / -3.15  0.00 / 0.00  0 0
+        1.20: 0.00 / -1.40  0.00 / 0.00  0 0
+        1.24: 0.00 / 0.00  0.00 / 0.00  0 0
+        1.44: 0.00 / 0.00  0.00 / 0.00  1 0
+    8-14 every 8th (3, 11, 19) {}
+       s from the knock: logged FBKC / program FBKC, FLKC logged / program, learning held off [8234], [7BE2]
+        -0.08: 0.00 / 0.00  0.00 / 0.00  0 0
+        -0.04: 0.00 / 0.00  0.00 / 0.00  1 1
+        0.04: -1.40 / -1.40  0.00 / 0.00  1 1
+        0.08: -2.80 / -1.40  0.00 / 0.00  1 1
+        0.12: -4.20 / -2.80  0.00 / 0.00  1 1
+        0.20: -4.20 / -4.20  0.00 / 0.00  1 1
+        0.68: -3.85 / -4.20  0.00 / 0.00  1 1
+        0.76: -2.80 / -3.85  0.00 / 0.00  1 1
+        0.80: -1.40 / -3.85  0.00 / 0.00  1 1
+        0.84: 0.00 / -3.85  0.00 / 0.00  1 1
+        1.16: 0.00 / -3.15  0.00 / 0.00  0 0
+        1.20: 0.00 / -1.40  0.00 / 0.00  0 0
+        1.24: 0.00 / 0.00  0.00 / 0.00  0 0
+        1.44: 0.00 / 0.00  0.00 / 0.00  1 0
+    12-9 one, then two 4 apart (3, 56, 60) {}
+       s from the knock: logged FBKC / program FBKC, FLKC logged / program, learning held off [8234], [7BE2]
+        -0.08: 0.00 / 0.00  0.00 / 0.00  1 0
+        0.04: -1.40 / -1.40  0.00 / 0.00  1 0
+        0.52: -4.20 / -2.80  0.00 / 0.00  1 0
+        0.56: -4.20 / -4.20  0.00 / 0.00  1 0
+        1.12: -3.85 / -3.85  0.00 / 0.00  1 0
+        1.52: -2.80 / -2.80  0.00 / 0.00  1 0
+        1.56: -1.40 / -1.40  0.00 / 0.00  1 0
+        1.60: 0.00 / 0.00  0.00 / 0.00  1 0
+    12-9 one, then two in a row (3, 58, 59) {}
+       s from the knock: logged FBKC / program FBKC, FLKC logged / program, learning held off [8234], [7BE2]
+        -0.08: 0.00 / 0.00  0.00 / 0.00  1 0
+        0.04: -1.40 / -1.40  0.00 / 0.00  1 0
+        0.52: -4.20 / -2.80  0.00 / 0.00  1 0
+        0.56: -4.20 / -4.20  0.00 / 0.00  1 0
+        1.12: -3.85 / -3.85  0.00 / 0.00  1 0
+        1.52: -2.80 / -2.80  0.00 / 0.00  1 0
+        1.56: -1.40 / -1.40  0.00 / 0.00  1 0
+        1.60: 0.00 / 0.00  0.00 / 0.00  1 0
+    P0 PASS every function ran
+    P1 PASS 8-14: three knocks 4 half turns apart give the logged rows; 1 apart is too fast, 8 apart too slow
+    P2 PASS 8-14: nothing is learned from it, in the log and in the program: [7BE2] = 1 held learning off
+    P3 PASS 12-9: one knock and two more half a second later give every logged row but one, also the way back
+    ALL PASS 4
+
+  In the logs:
+
+    54 events (knocks less than 0.6 s apart are one event) in 17.5 hours
+    knocks in one event: events {1: 44, 2: 8, 3: 2}
+    events with more than one knock: log, s, rpm, load, intake F | (half turns since the last step, knocks in this row) | FBKC
+       11-28 20.19e/log0004.c 234882.12 2754 1.09 61 | (0, 1) (14.9, 1) | -2.80
+       11-28 20.19e/log0004.c 235424.00 1700 1.05 86 | (0, 1) (4.8, 1) | -2.80
+       12-9 20.19e/log0001.cs 2054.80 3338 0.96 39 | (0, 1) (53.2, 2) | -4.20
+       12-9 20.19e/log0002.cs 14527.16 2310 1.02 52 | (0, 1) (9.2, 1) | -2.80
+       12-9 20.19e/log0004.cs 91402.76 1720 1.18 70 | (0, 1) (4.6, 1) | -2.80
+       12-9 20.19e/log0005.cs 95946.00 3372 0.93 54 | (0, 1) (4.5, 1) | -2.80
+       12-9 20.19e/log0008.cs 162488.16 2183 1.02 54 | (0, 1) (3.0, 1) | -2.80
+       12-9 20.19e/log0011.cs 285052.72 2810 1.11 41 | (0, 1) (7.6, 1) | -2.80
+       8-14 weekend 20.19c/lo 1730.40 3151 1.49 79 | (0, 1) (4.2, 1) (4.2, 1) | -4.20
+       8-2 20.19c/log0006.csv 108003.88 1779 1.01 127 | (0, 1) (4.7, 1) | -2.80
+    FLKC in the logs of 8-14: file, s, rpm, load, from, to, FBKC
+       log0006.csv 9564.92 3287.5 1.57 0.0 -1.0 0.0
+       log0006.csv 9567.0 3383.5 1.34 -1.0 -0.75 0.0
+       log0006.csv 9567.16 3381.25 1.34 -0.75 -0.5 0.0
+       log0006.csv 9567.36 3382.75 1.33 -0.5 -0.25 0.0
+       log0006.csv 9567.4 3368.25 1.34 -0.25 0.0 0.0
+       log0006.csv 9695.36 2922.25 1.45 0.0 -0.25 0.0
+       log0006.csv 9695.4 2918.25 1.36 -0.25 0.0 0.0
+       log0006.csv 9701.68 2951.75 1.54 0.0 -0.25 0.0
+       log0006.csv 9701.84 2958.75 1.57 -0.25 -0.5 0.0
+       log0006.csv 9702.08 2976.5 1.67 -0.5 -0.75 0.0
+       log0006.csv 9702.12 2997.5 1.67 -0.75 -1.0 0.0
+       log0006.csv 9702.84 3067.75 2.27 -1.0 -0.75 0.0
+       log0006.csv 9703.0 3069.5 2.4 -0.75 -0.5 0.0
+       log0006.csv 9703.24 3106.0 2.52 -0.5 -0.25 0.0
+       log0006.csv 9703.28 3099.75 2.54 -0.25 0.0 0.0
+       log0006.csv 9705.48 3346.25 0.89 0.0 -1.0 0.0
+       log0006.csv 9705.52 3369.75 0.93 -1.0 0.0 0.0
+       log0006.csv 9706.04 3392.25 1.57 0.0 -0.25 0.0
+       log0006.csv 9706.2 3401.0 1.6 -0.25 0.0 0.0
+       log0006.csv 9716.24 3229.25 1.53 0.0 -0.25 0.0
+       log0006.csv 9716.36 3229.0 1.55 -0.25 -0.5 0.0
+       log0006.csv 9716.6 3243.25 1.56 -0.5 -0.75 0.0
+       log0006.csv 9716.64 3248.0 1.53 -0.75 -1.0 0.0
+       log0006.csv 9716.88 3254.25 1.37 -1.0 -0.75 0.0
+       log0006.csv 9717.0 3281.5 1.33 -0.75 -0.5 0.0
+       log0006.csv 9717.24 3269.75 1.07 -0.5 -0.25 0.0
+       log0006.csv 9717.28 3273.0 1.15 -0.25 0.0 0.0
+       log0009.csv 28253.6 3108.75 1.47 0.0 -0.25 0.0
+       log0009.csv 28253.76 3208.25 1.51 -0.25 -0.5 0.0
+       log0009.csv 28254.0 3282.25 1.56 -0.5 -0.75 0.0
+       log0009.csv 28254.04 3287.5 1.54 -0.75 -1.0 0.0
+       log0009.csv 28254.2 3393.75 1.54 -1.0 -0.75 0.0
+       log0009.csv 28254.36 3524.75 1.48 -0.75 -0.5 0.0
+       log0009.csv 28254.56 3581.75 1.47 -0.5 -0.25 0.0
+       log0009.csv 28254.6 3619.0 1.45 -0.25 0.0 0.0
+       log0010.csv 33168.48 2839.25 1.58 0.0 -0.25 0.0
+       log0010.csv 33168.68 2930.0 1.56 -0.25 -0.5 0.0
+       log0010.csv 33168.92 3044.75 1.59 -0.5 -0.75 0.0
+       log0010.csv 33168.96 3058.25 1.59 -0.75 -1.0 0.0
+       log0010.csv 33169.64 3463.0 1.87 -1.0 -0.75 0.0
+       log0010.csv 33169.76 3537.75 1.89 -0.75 -0.5 0.0
+       log0010.csv 33170.0 3649.0 1.99 -0.5 0.0 0.0
+       log0010.csv 33170.64 4041.0 2.03 0.0 -0.25 0.0
+       log0010.csv 33170.72 4108.25 2.11 -0.25 -0.5 0.0
+       log0010.csv 33170.92 4215.5 2.18 -0.5 -0.75 0.0
+       log0010.csv 33170.96 4210.75 2.24 -0.75 -1.0 0.0
+       log0010.csv 33171.56 4579.75 2.21 -1.0 0.0 0.0
+       log0010.csv 33173.8 4025.0 2.16 0.0 -1.0 0.0
+       log0010.csv 33174.56 4630.5 3.23 -1.0 0.0 0.0
+       log0010.csv 33177.96 3999.75 2.64 0.0 -0.25 0.0
+       log0010.csv 33178.08 4040.5 2.63 -0.25 -0.5 0.0
+       log0010.csv 33178.24 4087.0 2.76 -0.5 -0.75 0.0
+       log0010.csv 33178.28 4077.5 2.75 -0.75 -1.0 0.0
+       log0010.csv 33179.0 4219.75 1.79 -1.0 -0.75 0.0
+       log0010.csv 33179.12 4256.0 1.6 -0.75 -0.5 0.0
+       log0010.csv 33179.32 4281.5 1.19 -0.5 0.0 0.0
+       log0010.csv 33334.0 2810.75 1.49 0.0 -0.25 0.0
+       log0010.csv 33334.2 2818.5 1.42 -0.25 -0.5 0.0
+       log0010.csv 33334.36 2864.0 1.39 -0.5 -0.25 0.0
+       log0010.csv 33334.4 2866.25 1.37 -0.25 0.0 0.0
+       log0011.csv 39500.08 3033.75 1.48 0.0 -0.25 0.0
+       log0011.csv 39500.24 3089.25 1.46 -0.25 -0.5 0.0
+       log0011.csv 39500.36 3196.25 1.41 -0.5 -0.25 0.0
+       log0011.csv 39500.4 3194.25 1.42 -0.25 0.0 0.0
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. 8-14, 1730.40 s, 3151 rpm, load 1.49, 79 F, timing 17.5: -1.4, -2.8, -4.2 in three rows 40 ms apart. Knocks every 4th half turn give exactly
+   that. Three cylinders one after the other would be faster, the same cylinder every second cycle slower. FBKC held 0.56 s, as it must.
+2. ONE CYLINDER, NOT PROVEN. The logged rows are 40 ms apart, so a knock can be placed to about 4 half turns at 3000 rpm. Of the 11 repeats in
+   all ten multi-knock events most fit a multiple of four. The channels that would settle it: FBKC with bytes 0xFFFF81B6..B9 and 81D0..D3.
+3. WHY NOTHING WAS LEARNED: in the program byte [7BE2] was 1 (engine gaining, load moving), so the knocks went to FBKC.
+4. THE WAY BACK in the log is 0.4 s earlier than in the program: learning opened sooner in the car. The fast last steps are the normal
+   ones (docs/knock.md), not a sign that knock stopped.
+5. THE LEARNED -1.0 on 8-14: log0006, 9564.92 s, FLKC 0 to -1.0 in one row with FBKC 0. That is one heard knock, in the cell 2800 to 3400 rpm,
+   load 1.5 to 2.0. The -0.25, -0.5, -0.75 rows are the program moving to and from that cell in steps of 0.25, not new learning. At 4000 rpm
+   and more a second cell was at -1.0 from log0010 on.
+6. HOW COMMON: 54 events in 17.5 hours, 44 of them one single knock. Both -4.20 events are at 80 to 84 mph in top gear at 3150 to 3330 rpm.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Whether the sensor heard knock or noise is not in the log. Three in a row at the same cylinder's rhythm after seconds of rising load looks like real
+  knock; steady cruise at load 0.96 with 39 F air (12-9) does not (inferred).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. 0x04438C, 0x0448F4: fn_0448F4_trace.txt; knock_whole_program_trace.txt.

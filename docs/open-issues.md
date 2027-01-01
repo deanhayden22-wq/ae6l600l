@@ -100,6 +100,8 @@ step that is off at a range switch, or real noise in that window. Add `0xFFFF81D
 (range offset) and f32 `0xFFFF4304` (sample, V) to the log; a flag on the first event after a gain change points at the switch.)*
 *(2026-12-28, corrections item 157: the rest of the knock task (`0x044E04`, `0x04530A`, `0x045572`, `0x045670`) is dead as
 shipped -- the probe mode `[822D]` is 0 on every call -- so the knock byte, FBKC and FLKC are the only knock paths left to log.)*
+*(2026-12-31, corrections item 522: this event is three knocks 0.1 s long at one cylinder's rhythm and was NOT learned. The learned -0.25 to -1.0
+is one single knock in a later drive, `log0006`, 3287 rpm x load 1.57, read back afterwards.)*
 
 **3. A(IAT) rollback hot-side cost — two confirmed instances, both trivial so far.**
 The 20.19 global +1.41 rollback shows up as low-rpm light-load knock when hot:
