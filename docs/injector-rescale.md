@@ -378,6 +378,8 @@ search and has nothing to do with fuel.
 
 ## 7. After the swap
 
+**Short version, in order, with what each mistake looks like: [first-drives-after-injectors.md](first-drives-after-injectors.md)** (item 570).
+
 **The tool for it (2026-12-31, corrections item 529):** after one normal warm drive of half an hour or more, run
 `python3 scripts/trace/injector_errors_from_logs.py "logs/<folder>" --cc <the cc/min you set>`. It compares the trims with the logs from before the
 swap and prints the flow number and the dead time error. Trust it with 12 or more airflow bands. Keep the airflow curve unchanged for that drive.

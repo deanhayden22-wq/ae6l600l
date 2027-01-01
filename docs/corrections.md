@@ -14316,3 +14316,18 @@ Trace: `disassembly/analysis/two_lean_restarts_trace.txt`. Checks: `scripts/trac
 * **For any log:** read the coolant (and intake air) of a start 2 s after the first row.
 * **Old results:** `start_idle_in_logs.py` (item 485) took it from the start row; now 2 s later. Its groups shift by one to three starts and its conclusion stands. Scripts that need a warm engine lose nothing but a few rows.
 * **Not established:** whether the logger or the ECU supplies the old value. The ECU clears that RAM at a reset (item 117), so the logger is likelier (inferred).
+
+---
+
+## 570. Three trim readings tell the usual injector mistakes apart; the order of the first drives is now on one page — **ANSWERS plan row 384; JOINS items 480, 518, 529, 530, 554, 555 and 561; 2026-12-31; SINGLE READER; EMULATION**
+
+Page: `docs/first-drives-after-injectors.md`. Trace: `disassembly/analysis/first_drives_after_swap_trace.txt`. Check: `scripts/trace/emu_first_drives_after_swap.py` (4 checks, all PASS).
+
+Eleven cases in the whole program, 1000 cc/min worksheet in copies of 20.19e, against the same program with the worksheet done right:
+
+* **With everything right** the trims, the throttle stab and the full pedal are those of today's 20.19e.
+* **Dead time** moves idle 2.5 to 3 times as much as 28 g/s and full pedal by only 1 to 3 %.
+* **The flow number** moves everything alike, and the first full pedal by all of it: 10 % too small is 12 % lean there.
+* **Axes in ms left unscaled:** +10 % at 10 g/s, almost nothing at idle and 28 g/s. New: this pattern looks like an airflow fault and is not one.
+* **Tables in ms left unscaled:** no trim shows it; the stab fuel is 1.8 times too much.
+* **The four numbers without a definition** show in none of these steps. `check_tune.py` finds them.
