@@ -15530,3 +15530,13 @@ Trace: `disassembly/analysis/undefined_levers_lift_trace.txt`. Script: `scripts/
 * **Plate while coasting:** `0x0AF1CC`, `0x0AF194`, `0x0AE7C4`, the idle air tables.
 * **Fuel after the cut:** `0x0CC258` = 0.15 is the limit of the extra fuel.
 * **Levers for the cut itself** have a definition.
+
+---
+
+## 656. Fifteen old label comments completed; bit 1 of CAN frame 0x600 is an economy lamp — **ANSWERS plan row 462; COMPLETES item 146; 2027-01-01; SINGLE READER; READ FROM BYTES**
+
+Trace: `disassembly/analysis/old_label_comments_trace.txt`.
+
+* **Economy lamp `[5D84]` (`0x015AD2`), inferred from its conditions:** under 107 km/h, rpm under 3500 to 5000 by speed, load under 0.8 to 1.0 by rpm, for 20 calls; manual gearbox, cruise main button off, and another unit asking for it. Whether this dash has the lamp is not known.
+* **Completed comments:** callers, callees and meanings found by later items (list in the trace).
+* **Still open, no use for the tune:** `0x02B68E`, `0x02B7C0` (P050E), `[5DBC]`.
