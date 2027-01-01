@@ -1,0 +1,59 @@
+====================================================================================================================
+HOW LONG A DRIVE MUST BE TO JUDGE 20.19f
+====================================================================================================================
+Date           : 2026-12-31 (Batch 56 row 396, corrections item 582)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/how_long_to_judge.py (all PASS).
+Builds on      : item 581
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 396): how often would the staged score rule say worked when nothing changed, and how many minutes make it fair?
+
+SHORT ANSWER: 15 minutes are enough only for a large gain. A drop to half needs 44 minutes in the zone, a gain as in the past 76.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Incidents come by chance at a fixed rate, each with one or two steps as in the 20.19e logs. The chance of every count is added up exactly and checked with 20,000 dice-thrown drives.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    staged rule: minutes in the zone | nothing changed (0.33 incidents, 0.44 steps a minute): says worked, says not worked | timing helps as in the past (0.20): worked, not | knock gone to a quarter: worked, not
+       15 | 16 % 61 % | 46 % 25 % | 87 %  2 %
+       30 |  5 % 63 % | 36 % 16 % | 91 %  0 %
+       45 |  2 % 65 % | 29 % 10 % | 94 %  0 %
+       60 |  1 % 66 % | 25 %  7 % | 96 %  0 %
+       90 |  0 % 69 % | 18 %  3 % | 98 %  0 %
+      120 |  0 % 72 % | 14 %  2 % | 99 %  0 %
+    minutes needed (wrong "worked" under 10 %, right "worked" over 80 %), and the most incidents that still count as worked:
+      to 0.20, as in the past      76 min in the zone, at most 18 incidents | about 7 h of highway
+      to half                      44 min in the zone, at most 9 incidents | about 4 h of highway
+      to a quarter                 17 min in the zone, at most 2 incidents | about 2 h of highway
+      to a tenth                   12 min in the zone, at most 1 incidents | about 1 h of highway
+    J0 PASS the same by throwing dice: 16 %
+    J1 PASS nothing changed: the rule says "worked" in 16 % of the 15 minute drives, 5 % at 30
+    J2 PASS timing helps as much as in the past: the rule says "worked" in only 46 % at 15 minutes, and less with more driving
+    J3 PASS a drop to a quarter shows in 17 minutes, one as in the past in 76
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE RULE COUNTS STEPS; 0.2 steps are 0.15 incidents a minute. That is less than what the older revs reached, so a gain of that size fails the rule.
+2. FIRST TRY: two checks expected larger errors than came out (over 20 % false "worked"); they were corrected to what the numbers say.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The rate now, 0.33, is itself known only to 0.19 to 0.53.
+- Weather, hills and fuel change the rate from day to day; then more driving is needed than stated.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

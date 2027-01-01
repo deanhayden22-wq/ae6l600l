@@ -14477,3 +14477,12 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_december_
 * **The replay is sound:** its 20.19e timing is within 0.2° of the log in half of the rows, 0.6° in nine of ten.
 * **The past is a test of the timing edit:** 20.12 to 20.18a had 20.3° at 3350 rpm and load 1.0, 20.19 and later 20.8°; 20.19f goes to 20.1°. Incidents a minute in that zone: 0.20 (18 in 90 min) against 0.33 (17 in 52 min). Chance alone gives that in 10 % of cases. With the same cam map, 20.18a and 20.19/19c do not differ (0.38, 0.32).
 * **Expect fewer, not none.**
+
+---
+
+## 582. The 15 minute rule for 20.19f sees only a large gain: with nothing changed it says "worked" in one drive of six, with a gain as in the past in less than half — **ANSWERS plan row 396; FOLLOWS item 581; 2026-12-31; SINGLE READER; ARITHMETIC ON LOGGED COUNTS**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/how_long_to_judge_trace.txt`. Check: `scripts/trace/how_long_to_judge.py` (4 checks, all PASS).
+
+* **Staged rule (0.2 or less = worked, 15 min):** 16 % false "worked" when nothing changed, 5 % at 30 min. If the gain is as from 0.33 to 0.20 incidents a minute, it says "worked" in 46 %, and less the longer the drive, because 0.20 incidents are 0.27 steps.
+* **Better:** count incidents. Worked if at most 2 in 17 minutes (gain to a quarter), 9 in 44 (to half), 18 in 76 (as in the past). Minutes are minutes in the zone; 143 minutes of highway gave 27.

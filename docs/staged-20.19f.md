@@ -39,3 +39,24 @@ Each of the 34 knock steps of the 12-9 drives, with the seconds before it, run a
 | 20.8° (20.19 to 20.19e) | 52 | 0.33 (0.19 to 0.53) |
 
 Lower, but chance alone does that one time in ten. With the same cam, 20.18a (20.3°) and 20.19 / 20.19c (20.8°) knocked alike: 0.38 and 0.32.
+
+## How to score it on the highway (item 582)
+
+The staged rule is 15 minutes in the zone, 0.2 steps a minute or less = worked, 0.4 or more = not. Worked out with the chances of such small counts:
+
+| What 20.19f really does | Rule says "worked" after 15 min | after 30 min |
+|---|---|---|
+| nothing | 16 % | 5 % |
+| helps as 20.12 to 20.18a did (0.33 to 0.20 incidents a minute) | 46 % | 36 % |
+| takes knock to a quarter | 87 % | 91 % |
+
+So "worked" after 30 minutes can be believed. "Not worked" cannot: a real but small gain fails the rule more often the longer the drive. **A fairer way: count incidents (steps within 3 s = one) and wait
+for the time that fits the gain you want to see:**
+
+| Gain to be seen | Minutes in the zone | Highway, about | Worked if at most |
+|---|---|---|---|
+| to a quarter | 17 | 2 h | 2 incidents |
+| to half | 44 | 4 h | 9 |
+| as in the past | 76 | 7 h | 18 |
+
+`scripts/trace/highway_knock_by_rev.py` counts minutes and incidents from the raw logs. The zone is 3100 to 3600 rpm, log load 0.90 to 1.15, 5th gear: about 27 minutes in every 143 of highway.
