@@ -14486,3 +14486,15 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/how_long_to_judge_tr
 
 * **Staged rule (0.2 or less = worked, 15 min):** 16 % false "worked" when nothing changed, 5 % at 30 min. If the gain is as from 0.33 to 0.20 incidents a minute, it says "worked" in 46 %, and less the longer the drive, because 0.20 incidents are 0.27 steps.
 * **Better:** count incidents. Worked if at most 2 in 17 minutes (gain to a quarter), 9 in 44 (to half), 18 in 76 (as in the past). Minutes are minutes in the zone; 143 minutes of highway gave 27.
+
+---
+
+## 583. The leaner open loop after the stop at Concord is not the fuel pump step: the pump is at 100 % on that highway before and after, and battery voltage explains 0.7 % at most — **ANSWERS plan row 397 and the lead in the 2026-12-09 notes; ADDS to items 324 and 488; 2026-12-31; SINGLE READER; LOG FED TO THE WHOLE PROGRAM**
+
+Trace: `disassembly/analysis/concord_pump_trace.txt`. Check: `scripts/trace/emu_concord_pump.py` (4 checks, all PASS); by time: `scripts/trace/open_loop_mixture_by_time.py` (raw logs needed).
+
+* **Pump step:** at 3350 rpm the program asks for 67 % up to load 0.7 and 100 % from 0.85 up. In 24 pieces of 12-9 log0005, 12 before and 12 after the stop, every row is at 100 %. At 12.5 V the same as at 14.0. So no change of step can be behind it, and there is no step above it.
+* **Closed loop runs at 67 %, open loop at 100 %.** That is the one thing in the pump logic that differs between the two (the border lies near load 0.8). It does not change with time, so it cannot make a step at one moment.
+* **Battery:** 1.5 V less gives 0.19 ms more dead time and leaves the fuel part alone. The 0.04 ms longer pulse seen in the log is 0.3 V. If the injectors did not follow the table at all, that would be 0.7 % of a 5.8 ms pulse.
+* **The step, over all rows at load 0.85 to 1.25:** wideband over command 1.00 before the stop, 1.03 after; the day before 0.97. The closed loop trims go from +0.5 to −1 %: no change in the same direction.
+* **To log it anyway:** pump duty f32 `0xFFFF8354`, battery SSM id `0x01C`.
