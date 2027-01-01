@@ -32,7 +32,7 @@ The knock cells were not logged. `logs/logcfg.txt` has them all now (item 610). 
 
 | Drive | Group | Stop or look when |
 |---|---|---|
-| One pull in 3rd, full pedal from 2500 rpm, **off at 5200**, warm, 40 s or more after a start, on a road where that is allowed (it ends near 63 mph) | H | boost over 20 psi for half a second; FBKC under −2.8; wideband leaner than the command by 0.5. The December plan does not change the pull (587); the real 20.19f changes the airflow curve only up to 3.26 V, and a pull with it has not been emulated |
+| One pull in 3rd, full pedal from 2500 rpm, **off at 5200**, warm, 40 s or more after a start, on a road where that is allowed (it ends near 63 mph) | H | boost over 20 psi for half a second; FBKC under −2.8; wideband leaner than the command by 0.5. The December plan does not change the pull (587); the real 20.19f changes the airflow curve only up to 3.26 V, and 20.19g the same up to 3.52 V; in emulation the pull is the same with 20.19e, f and g, within 0.4° and 0.1 AFR (616) |
 | Normal driving with pull-aways, a few weeks | none | FBKC, FLKC. About 3 minutes in the pull-away zone are needed |
 | Highway as it comes | none | one to two hours of cruise say something only if the gain is large |
 
