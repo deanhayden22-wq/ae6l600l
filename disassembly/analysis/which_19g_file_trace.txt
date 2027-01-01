@@ -1,0 +1,74 @@
+====================================================================================================================
+WHICH OF THE TWO FILES NAMED 20.19G IS IN THE CAR
+====================================================================================================================
+Date           : 2027-01-01 (Batch 60 row 431, corrections item 625)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/which_rom_by_check_number.py (a list, no pass/fail checks)
+Builds on      : items 224, 381
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 431): the file was rebuilt under the same name. Can the checker, or a log, tell which one is in the car?
+
+SHORT ANSWER: yes, without a drive. The calibration check number an ordinary OBD app shows is 42AA B4AC for the rebuilt file,
+214E B4AC for the first one and EEB9 B4AC for 20.19f. check_tune.py works on files only, and only hints at it.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The number is worked out with cvn() of item 381, which was checked there against the ROM routine. Both 20.19g files come by commit.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    0570 B4AC  AE5L600L 20g rev 20.10 tiny wrex
+    6A4A B4AC  AE5L600L 20g rev 20.11
+    642B B4AC  AE5L600L 20g rev 20.12
+    DC62 B4AC  AE5L600L 20g rev 20.13
+    70E9 B4AC  AE5L600L 20g rev 20.14
+    B840 B4AC  AE5L600L 20g rev 20.15
+    7203 B4AC  AE5L600L 20g rev 20.16
+    9FDB B4AC  AE5L600L 20g rev 20.17
+    AC71 B4AC  AE5L600L 20g rev 20.17a
+    FAA0 B4AC  AE5L600L 20g rev 20.18
+    14A4 B4AC  AE5L600L 20g rev 20.18a
+    7DE4 B4AC  AE5L600L 20g rev 20.19
+    33FC B4AC  AE5L600L 20g rev 20.19a
+    8AE2 B4AC  AE5L600L 20g rev 20.19b
+    E092 B4AC  AE5L600L 20g rev 20.19c
+    A029 B4AC  AE5L600L 20g rev 20.19d
+    A24E B4AC  AE5L600L 20g rev 20.19e
+    EEB9 B4AC  AE5L600L 20g rev 20.19f
+    E578 B4AC  AE5L600L 20g rev 20.8 tiny wrex
+    8EF6 B4AC  AE5L600L 20g rev 20.9 tiny wrex
+    CBC7 C2B3  ae5l600l
+    214E B4AC  20.19g, first file (commit a78722c)
+    42AA B4AC  20.19g, rebuilt (commit a21d01e)
+    files that share a number: none that differ
+    58 bytes differ between the two 20.19g files
+    Target Throttle Plate Position Cruise (Requested Torque Ratio) 0xF9004: 12 cells differ; largest (first > rebuilt, at column, row): ['51.4 > 59.0 at 0.99, 2800', '47.5 > 55.0 at 0.99, 2400', '45.8 > 52.0 at 0.98, 2800', '42.4 > 48.0 at 0.98, 2400', '40.2 > 45.0 at 0.96, 2800', '52.8 > 57.0 at 0.99, 3200']
+    Target Throttle Plate Position Non-Cruise (Requested Torque Ratio) 0xF9284: 12 cells differ; largest (first > rebuilt, at column, row): ['51.4 > 59.0 at 0.99, 2800', '47.5 > 55.0 at 0.99, 2400', '45.8 > 52.0 at 0.98, 2800', '42.4 > 48.0 at 0.98, 2400', '40.2 > 45.0 at 0.96, 2800', '52.8 > 57.0 at 0.99, 3200']
+    numbers that tell f, first g and rebuilt g apart: True
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: no two different files in rom/ share a number.
+- 58 bytes differ: 24 in each throttle target map, two in the tip-in timing pull steps (0x0D2C9C and 0x0D2CA4, 1.0 > 0.5), 8 in the checksum.
+- OBSERVED: check_tune.py reports the trap "unnamed" for the two tip-in bytes of the rebuilt file, and not for the first file. Those
+  two bytes are the intended edit, so that line is expected for the rebuilt file.
+- INFERRED: a log can show it too (plate about 5 to 8 points more at a torque ratio of 0.96 to 0.99 and 2400 to 2800 rpm; smaller tip-in
+  timing drops), but the check number is quicker and certain.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The number has not been read from the car.
+- Apps name it "calibration verification number" or CVN; some show the two halves as one.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

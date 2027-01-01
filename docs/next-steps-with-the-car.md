@@ -57,6 +57,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **The added timing (622)** acts at part pedal, 3900 to 5300 rpm and load 1.4 to 2.1: 93 seconds in 16 logged hours. It needs a drive of its own: 3rd gear, part pedal, load 1.5 to 1.9 (about 1 to 6 psi), FBKC and FLKC in view.
 * **Mixture (623):** learned fuel starts at 0 after the flash. At 3.1 to 3.5 V the wideband should read 0.1 to 0.4 AFR richer than FFB. Leaner than FFB there: the airflow curve went too far.
 * **The timing half of the December plan (624)** does the same on 20.19g as before and shares no cell with its added timing.
+* **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): `42AA B4AC` is the rebuilt file, `214E B4AC` the first one, `EEB9 B4AC` is 20.19f.
 
 ## 5. Not now
 

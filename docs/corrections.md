@@ -15067,3 +15067,20 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/timing_half_on_19g_t
 * **It does not meet the timing added in 20.19g,** which starts at 4000 rpm. Each can be scored or taken back alone.
 * **Mixture, load, cam, torque and boost target do not move,** and `check_tune.py` has nothing new to say.
 * **Still wait:** the knock counters on a highway drive come first (items 588, 596, 610).
+
+---
+
+## 625. An OBD app can tell which of the two files named 20.19g is in the car: check number 42AA for the rebuilt one, 214E for the first — **ANSWERS plan row 431; USES item 381; 2027-01-01; SINGLE READER; WORKED OUT FROM THE FILES, NOT YET READ FROM THE CAR**
+
+Trace: `disassembly/analysis/which_19g_file_trace.txt`. Tool: `scripts/trace/which_rom_by_check_number.py` (give it a number or a file).
+
+| File | Check number (CVN), tables then code |
+|---|---|
+| 20.19e | `A24E B4AC` |
+| 20.19f | `EEB9 B4AC` |
+| 20.19g, first file (commit a78722c) | `214E B4AC` |
+| 20.19g, rebuilt (commit a21d01e, the one on main) | `42AA B4AC` |
+
+* **No two different files in `rom/` share a number.**
+* **The two files differ in 58 bytes:** 12 cells in each throttle target map (at most 7.6 points more plate, at torque ratio 0.96 to 0.99), the two tip-in pull steps `0x0D2C9C` and `0x0D2CA4` (1.0 to 0.5), and the checksum.
+* **`check_tune.py` prints the trap "unnamed" for the rebuilt file.** That is those two steps, which have no definition. It is the intended edit, not an error.
