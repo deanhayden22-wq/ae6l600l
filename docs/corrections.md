@@ -13970,7 +13970,7 @@ Knock events (steps down of FBKC or FLKC, 1 s apart), load 0.8 to 1.2, 1500 to 3
 * **The air table:** "Timing Compensation A (IAT)" takes 1.8° between 80 and 127 °F in the tune, before and after the change.
 * **Timing at the two spots of the open issue:** 1779 rpm at 127 °F: 13.9° (stock 22.9). 2735 rpm at 110 °F: 17.1° (stock 32.1). Held points without knock correction.
 * **First wording corrected before it went out:** "the older revs had 3.4 a minute" was true only on paper; one rev made nearly all of it.
-* **Not split here:** which of the edits from 20.18 to 20.18a ended it.
+* **Not split here:** which of the edits from 20.18 to 20.18a ended it. **Answered later:** the intake cam maps, the only difference (item 557).
 * **Open issue 3** can stay on "do not chase".
 
 ---
@@ -14058,3 +14058,25 @@ Trace: `disassembly/analysis/mixture_injector_room_trace.txt`. Check: `scripts/t
 * **The extra fuel:** while boost rises `[73B4]` adds up to 0.09 (10.35 asked instead of 11.07). 1 s after boost is steady a tenth of an AFR is left. With `[73B4]` at 0 the command is the map.
 * **The logs agree:** 3.7 % over the map when load passes 2.4, 1.3 % after 1 s, −0.5 % after 2 s.
 * **For log reviews:** compare the command with the map only from 2 s into full boost.
+
+---
+
+## 557. Less intake cam advance alone ended the hot light-load knock of 20.18: 7.0 events a minute became 0.5 with the same timing; 20.19e gives 2 to 3° of that cam back and has not been driven in hot air — **ANSWERS plan row 370 and the open point of item 552; 2026-12-31; SINGLE READER; FILES, EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/hot_knock_cam_trace.txt`. Check: `scripts/trace/emu_hot_knock_cam.py` (4 checks, all PASS; needs the raw logs).
+
+* **One variable:** 20.18 and 20.18a differ in 276 bytes, all in the two intake cam maps. Timing and everything else is the same.
+
+1500 to 3000 rpm, load 0.8 to 1.2, knock events a minute (minutes logged):
+
+| Spots where 20.18a took 4° or more of cam out | Air 95 °F and up | Cooler air |
+|---|---|---|
+| 20.18 | **7.0** (15.5) | 3.2 (11.1) |
+| 20.18a | 0.5 (5.4) | 0.5 (27.7) |
+| 20.19c | 0.4 (9.7) | 0.3 (23.4) |
+| 20.19e | **no log** | 0.5 (25.3) |
+
+* **Where less than 4° was taken out** (the light end) no rev knocked at all, 38 minutes.
+* **Cam target at 2400 rpm, load 1.0 / 1.2:** 20.18 20.0 / 21.5, 20.18a to 20.19c 12.5 / 10.8, **20.19e 15.0 / 14.0**, stock 18.3 / 15.0. Stock holds more cam with far more timing there, so cam alone is not the fault; on this engine and fuel the pair of 20.18 was.
+* **For 20.19e:** it has the cam half-way back **and** 2° more timing than 20.18a. Cool air shows nothing unusual (12 events in 25 minutes against 6 in 23; could be chance). **The first warm days are the test:** 2000 to 3000 rpm, load 1.0 to 1.2, intake air over 95 °F. Log FBKC, FLKC and bytes `0xFFFF81AD`..`81B0`.
+* **If it comes back:** the cam maps are the lever that is proven to work.
