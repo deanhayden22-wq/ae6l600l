@@ -10,6 +10,10 @@ Every claim is the project's **current best reading**, written so it can be
 wrong. Where nothing is known, the claim says so and states the hypothesis being
 tested.
 
+> **2027-01-01:** most of these are answered; the results are in the status table of `valet-limiter.md`. The marker in V1
+> is the wrong one (it is `[2000]` = 0xAA55), and the cruise buttons in V2 are on one resistor ladder (item 217). The
+> claims below are kept as they were written.
+
 ## V1. On-chip RAM is retained across key-off; a marker tells warm start from cold
 
 ```

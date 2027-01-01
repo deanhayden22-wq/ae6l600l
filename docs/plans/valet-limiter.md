@@ -1,8 +1,47 @@
 # Plan: valet-mode rev limiter that survives key-off
 
-Track B item (`docs/pipeline-plan.md`). **Stage: draft built with PLACEHOLDERS (owner, 2026-11-15); NOT FLASHABLE until Gate 0 settles them.** Written
+Track B item (`docs/pipeline-plan.md`). **Stage: redesign proposed 2027-01-01, see the status section. The 2026-11-15 draft bins are NOT FLASHABLE.** Written
 2026-11-15. No code is written until the verify items below are settled and the
 owner approves this file (Gate 1).
+
+## Status 2027-01-01: redesign proposed, waiting for the owner
+
+**The draft bins must not be flashed.** Two of the three placeholders below are wrong, and the hard 4000 rpm cut has a
+problem nobody knew about when it was chosen. The proposal is written up for the owner in the project's "Valet mode
+design" doc; nothing here is approved and no ROM has been built.
+
+What later work settled (emulator runs are on 20.19g, in memory only):
+
+- **The fuel cut can last.** After a rev cut, fuel returns only under the resume rpm **and** under 9.67 psi
+  (`0x0CC518`, items 435, 454, 466). At full pedal the boost target at 4000 rpm is about 18 psi, so a valet cut while
+  driving would hold until boost falls.
+- **Proposed instead: the unused Intelligent pedal map as a valet torque map.** The SI-DRIVE byte `[5DB5]` is written 0
+  every 8 ms by `0x015C14`, reached only through the literal at `0x0144F0` (loaded at `0x0143DC`, called from
+  `0x01436E` in the 8 ms task `0x04907C`). Writing 3 there selects "Requested Torque (Accelerator Pedal) SI-DRIVE
+  Intelligent" (`0xF9EE0`). Map capped at 200 and faded from 3600 to 4400 rpm, full pedal: plate target 30 % at
+  2500 rpm, 32 % at 3500, 28 % at 4000, 21 % at 4400; boost target at most 3.3 psi; no fuel cut. With today's
+  identical maps a steady cruise differs in no RAM byte but `[5DB5]`.
+- **Not shown:** a speed limit through the Intelligent throttle table `0xF8954`. Lowering it with its gates `0xF890C` and
+  `0xF8930` did nothing in two sets of runs. The rest of `0x0BB9EA` is not traced.
+- **Feedback (Q5) does not work as decided.** The launch patch already cuts at 4000 rpm below 5 mph, clutch in or out
+  (`docs/rev-limit-patch.md`), so a standing rev check looks the same with valet on or off. Suggested: a lower
+  standing limit in valet mode, such as 3000 rpm.
+
+| item | result |
+|---|---|
+| V1 | Key-off keeps `0xFFFF2000`..`3FFF` (item 117). The marker is the word `[2000]` = 0xAA55, not `[BFFC]`. Start-up `0x010124` zeroes the whole block when the marker is gone or any kept-value check fails. Clear codes and setting 0x60 leave `3D1C`..`3FFF` alone. A flash writes RAM `3000`..`4FFF` (item 379), so treat the flag as lost after one. Logged AFL was the same after 12 of 13 stops of 3 to 41 hours; the exact flag bytes still need a test on the car |
+| V2 | CANCEL is `[5FD5]` by its role in the code (`0x01871E`, stalk ladder 30-50 %), **not** the guessed `[5FD6]`. A parked button log still has to confirm it |
+| V3 | 501,486 logged rows read exactly 0.0 mph; the next values are 1.0 and up |
+| V4 | The host `0x03B668` runs with the crank (item 457), so 200 calls is **not** 5 s and it never runs with the engine stopped. Time the hold in the 8 ms task instead: 625 calls = 5.0 s |
+| V5 | `[65D0]` is the clutch switch (item 216) |
+| V6 | `0xFFFF3D20`..`3FDF` is used by nothing but the start-up clear (emulator, 2027-01-01, draft PR 80; not yet confirmed on the car); the guessed `3FD0` lies inside it |
+
+**Smallest test on the car (no flash):** with the engine off, write a known word to `0xFFFF3FE4` with the stock K-line
+block write B0 (it reaches `3FE4`..`BF9F` only, item 283), read it back, key off for 15 minutes or more (the ECU can
+hold its own power for up to 600 s), read it again, then repeat overnight. Reading alone proves nothing, because the
+block reads 0 whether it was kept or wiped. The sender does not exist yet.
+
+Everything below is the 2026-11-15 plan as it was written.
 
 ## Goal
 

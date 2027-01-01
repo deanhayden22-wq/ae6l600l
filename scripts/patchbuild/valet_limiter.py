@@ -4,6 +4,9 @@
     python3 scripts/patchbuild/valet_limiter.py            # writes out/valet-limiter/*.bin
     python3 scripts/patchbuild/valet_limiter.py --list     # print the assembled listing
 
+!!! OUT OF DATE (2027-01-01) !!!  BUTTON and HOLD_TICKS below are now known to be wrong, and the hard
+4000 rpm cut is to be replaced. See the status section of docs/plans/valet-limiter.md.
+
 !!! PLACEHOLDERS !!!  Every value in PLACEHOLDERS below is the owner-approved best
 guess (2026-11-15), NOT a verified fact. scripts/rom_allocation.py --check-claims
 refuses a RAM claim whose evidence starts with "PLACEHOLDER", so these bins cannot
