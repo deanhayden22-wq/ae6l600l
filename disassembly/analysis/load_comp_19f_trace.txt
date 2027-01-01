@@ -1,0 +1,73 @@
+====================================================================================================================
+LOAD COMPENSATION OF 20.19F: STEPS BETWEEN ROWS, AND WHAT THE LOG ASKS FOR
+====================================================================================================================
+Date           : 2027-01-01 (Batch 60 row 433, corrections item 627)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : table read and one log replayed, scripts/trace/load_comp_need_in_logs.py (no pass/fail checks)
+Builds on      : items 602, 607, 623
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 433): 88 cells and an axis changed. Any step between rows, or a place where the two maps differ?
+
+SHORT ANSWER: the two maps are the same, and 20.19g holds the map of 20.19f. The steepest places are gentler than in 20.19e. The one that is
+left, 3300 to 3450 rpm at -4.5 to -3 psi, goes the way the log asks, but the 12-31 drive asks for about 2 to 4 % less there than the map gives.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Steepness is the change between neighbouring rpm rows per 100 rpm. The need is the map value plus the fuel error with the trims taken out,
+wideband / command x (1 + AFC + AFL) - 1, in steady rows of the 12-31 log of 20.19f.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    20.19e Cruise and Non-Cruise alike: True
+    20.19f Cruise and Non-Cruise alike: True
+    20.19g Cruise and Non-Cruise alike: True
+    20.19g holds the map of 20.19f: True
+    20.19e steepest with rpm, % per 100 rpm: up ['4.7 at 3450-3600, -8.0 psi', '3.9 at 3300-3450, -4.5 psi', '3.6 at 3450-3600, -6.0 psi'] down ['-5.9 at 3900-4000, -4.5 psi', '-5.5 at 3900-4000, -6.0 psi', '-4.7 at 3900-4000, -8.0 psi']
+    20.19f steepest with rpm, % per 100 rpm: up ['3.6 at 3300-3450, -4.5 psi', '2.9 at 3300-3450, -3.0 psi', '2.1 at 3100-3300, -2.0 psi'] down ['-2.7 at 3800-3900, -8.0 psi', '-2.7 at 3900-4000, -8.0 psi', '-2.3 at 3900-4000, -6.0 psi']
+    12-31 20.19f.csv | map now > what the log asks for with the airflow curve of 20.19f, of 20.19g, % (rows); - = under 100 rows
+       rpm |                 -7.5 psi                 -6.0 psi                 -4.5 psi                 -3.0 psi                 -1.5 psi                 +0.0 psi                 +1.5 psi
+      1950 |  -0.3 > +5.9, +5.9 ( 176)  +0.0 > +7.7, +7.7 ( 184)  +0.0 > +4.7, +4.7 ( 403)                         -                         -                         -                         -
+      2100 |  -0.6 > +3.4, +3.4 ( 332)  -0.3 > +6.9, +6.9 ( 529)  -0.1 > +3.2, +3.2 ( 531)  -0.1 > +2.9, +2.9 ( 321)  +0.9 > +3.4, +3.4 ( 551)  +0.7 > -2.8, -2.8 ( 302)                         -
+      2250 |  -1.0 > +0.9, +0.9 (1183)  -0.7 > +2.6, +2.6 (1385)  -0.2 > +2.1, +2.1 (1802)  -0.2 > +1.6, +1.6 ( 715)  +0.6 > +1.2, +1.2 ( 353)                         -                         -
+      2400 |  -1.5 > -0.7, -0.7 ( 978)  -1.2 > +1.2, +1.2 ( 977)  -0.4 > +1.5, +1.5 ( 689)  -0.4 > +1.8, +1.8 ( 273)                         -                         -                         -
+      2550 |  -1.5 > -0.8, -0.8 (1223)  -1.2 > -0.9, -0.9 ( 722)                         -                         -                         -                         -                         -
+      2700 |  -1.5 > -2.0, -2.0 ( 612)  -1.2 > -1.9, -1.9 ( 144)                         -  -0.8 > -2.3, -2.3 ( 107)                         -                         -                         -
+      2850 |  -2.1 > -2.7, -2.7 (1056)  -2.1 > -2.3, -2.3 ( 708)  -1.7 > -2.8, -2.8 ( 646)  -1.7 > -2.9, -2.9 ( 815)                         -                         -                         -
+      3000 |  -2.5 > -4.5, -4.5 (1016)  -2.3 > -4.4, -4.4 (1789)  -2.0 > -3.7, -3.7 (2031)  -2.0 > -2.7, -2.7 (2185)  +0.2 > -2.5, -2.5 ( 708)  +1.8 > -0.3, -0.1 ( 405)                         -
+      3150 |  -2.2 > -5.0, -5.0 ( 949)  -1.8 > -4.3, -4.3 (1254)  -1.5 > -3.4, -3.4 (1777)  -1.0 > -3.0, -3.0 (1184)  +1.6 > -1.5, -1.5 (1116)  +1.9 > +0.1, +0.5 ( 201)                         -
+      3300 |  -0.9 > -3.6, -3.6 ( 409)  +0.0 > -1.5, -1.5 ( 610)  +0.0 > -1.7, -1.7 (1240)  +2.0 > -1.4, -1.4 ( 791)  +3.9 > +1.4, +1.5 ( 235)  +1.6 > -4.4, -2.7 ( 271)  -0.4 > -2.8, -2.5 ( 168)
+      3450 |  +2.0 > -0.4, -0.4 ( 606)  +3.1 > +2.2, +2.2 ( 235)  +5.5 > +3.8, +3.8 ( 288)  +6.2 > +2.0, +2.0 ( 282)  +3.7 > -0.2, +0.4 ( 355)  +0.8 > -4.9, -3.2 ( 235)                         -
+      3600 |  +5.0 > +3.3, +3.3 ( 148)                         -                         -                         -                         -                         -                         -
+      3750 |                         -                         -                         -                         -                         -                         -                         -
+      3900 |                         -                         -                         -                         -                         -                         -                         -
+      4050 |                         -                         -                         -                         -                         -                         -                         -
+      4200 |                         -                         -                         -                         -                         -                         -                         -
+    mean size of the error left over: 2.1 % over 38205 rows; with the airflow curve of 20.19g: 2.1 %
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: steepest rise 3.6 % per 100 rpm in 20.19f against 4.7 in 20.19e; steepest fall 2.7 against 5.9 (the old fall at 3900 to 4000 rpm is
+  spread to the new 4300 row).
+- OBSERVED: from 2850 to 3450 rpm nearly every cell of the log wants 1 to 6 % less than the map; at 1950 to 2250 rpm most want 1 to 8 % more.
+- OBSERVED: the curve of 20.19g changes the need only at 3000 to 3450 rpm near 0 psi, by up to 1.7 %. The other cells are below its range.
+- INFERRED: closed loop takes these errors out. They matter where learned fuel is carried into open loop.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- One drive on one cold day. Item 613 (branch batch-60-answers-2027-01-01) shows learned fuel moves by about 4 points over the season,
+  as much as most of these errors.
+- No cell above 3600 rpm had 100 steady rows, so the new 4300 row is not tested by this log.
+- This is not a proposal to edit the map. Airflow curve and map both act here; the log cannot separate them.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

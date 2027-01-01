@@ -15101,3 +15101,15 @@ Trace: `disassembly/analysis/fair_before_for_19g_trace.txt`. Script: `scripts/tr
 * **The highway rate to beat is 0.29 incidents a minute, not 0.33.** With no incident at all that takes about 8.5 minutes in the zone instead of 7.5.
 * **The other three zones can be used as they are.**
 * **`score_log.py` is unchanged.** Its highway figure flatters a new file by about 11 %. A close verdict there should be checked against 58.5 minutes.
+
+---
+
+## 627. Load compensation of 20.19f has no new step and both maps are the same; one cold drive asks for 1 to 6 % less at 2850 to 3450 rpm — **ANSWERS plan row 433; ADDS to item 607; 2027-01-01; SINGLE READER; TABLES AND ONE LOG; NOT A PROPOSAL**
+
+Trace: `disassembly/analysis/load_comp_19f_trace.txt`. Script: `scripts/trace/load_comp_need_in_logs.py`.
+
+* **The Cruise and Non-Cruise maps hold the same numbers** in 20.19e, f and g, and 20.19g holds the map of 20.19f.
+* **Gentler than before:** the steepest fall between rows is 2.7 % per 100 rpm (20.19e: 5.9, at 3900 to 4000 rpm), the steepest rise 3.6 (was 4.7), at 3300 to 3450 rpm and −4.5 psi.
+* **What the 12-31 log asks for,** trims taken out: 1 to 6 % less than the map in nearly every cell from 2850 to 3450 rpm, 1 to 8 % more in most cells at 1950 to 2250 rpm. The mean size of the error is 2.1 %.
+* **20.19g hardly changes that:** its airflow curve moves the need only near 0 psi, by up to 1.7 %.
+* **Not settled:** it is one drive in the cold, and learned fuel moves by about 4 points over the season (item 613, on `batch-60-answers-2027-01-01`). Above 3600 rpm no cell had enough steady rows, so the new 4300 row is untested. A warm log with `MAF(V)`, `mrp`, `wbo2`, `FFB`, AFC and AFL would settle both.

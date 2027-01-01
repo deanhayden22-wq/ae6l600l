@@ -59,6 +59,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **The timing half of the December plan (624)** does the same on 20.19g as before and shares no cell with its added timing.
 * **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): `42AA B4AC` is the rebuilt file, `214E B4AC` the first one, `EEB9 B4AC` is 20.19f.
 * **Scoring (626):** in the highway zone compare with 17 incidents in 58.5 minutes, not in 52; the other zones stay as they are.
+* **Load compensation (627):** no new steps. One cold drive asked for 1 to 6 % less at 2850 to 3450 rpm; check it on a warm log before touching the map.
 
 ## 5. Not now
 
