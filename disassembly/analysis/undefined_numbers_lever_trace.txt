@@ -1,0 +1,82 @@
+====================================================================================================================
+WHICH SINGLE NUMBERS WITHOUT A DEFINITION MOVE THE ENGINE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 62 row 443, corrections item 637)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : 2517 numbers changed up and down in memory in the running whole program, four states, scripts/trace/emu_undefined_numbers_lever.py (a list, no pass/fail checks; 55 seconds)
+Builds on      : items 408, 424 to 429, 439, 636
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 443): items 424 to 429 say where the single numbers without a definition are used. Which of them move timing, fuel, throttle, boost or cam in normal running?
+
+SHORT ANSWER: thirteen of 2517. Eleven are 0 in stock and in the tune: switches and steps the factory left off. The other two are a pedal sensor scale and one
+number of the switch block that acts at cold idle. None is a lever worth a definition.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e runs in the four states of item 636. In a copy one number is changed by a tenth up or down (a 0 is moved a little away from 0, a switch is flipped), and nine
+outputs are compared after a quarter of a second.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    2517 numbers, 5034 changes
+    13 numbers move an output within a quarter of a second
+      0x0C3041 u8 90 | **it** = 90 in 0x022760
+           up   idle 20 C: timing +1.05
+           down idle 20 C: timing +1.05
+      0x0CBBD4 u8 0 | **it** = 1 in 0x0312BC
+           up   idle warm: mixture factor -0.01 ; idle 20 C: mixture factor -0.02
+           down idle warm: mixture factor -0.01 ; idle 20 C: mixture factor -0.02
+      0x0CBE28 f32 0 | [73F8] = ((table 0ACD0C * ([73DC] * **it**)) * [73E8]) in 0x030F02
+           up   idle 20 C: mixture factor +0.01
+           down idle 20 C: mixture factor -0.01
+      0x0CBE2C f32 0 | ([73DC] * **it**) in 0x030F02
+           up   idle warm: mixture factor -0.01
+      0x0D2AD8 f32 0 | [7F14] = min(([7F14] + **it**), [7F50]) in 0x03FCA2
+           down idle warm: timing +0.5 ; idle 20 C: timing +0.63
+      0x0D2D10 f32 0 | [80C4] = min(([80C4] + **it**), 0) in 0x0431B0
+           down 2800/1.0: timing -2.3 ; 4400/2.4: timing -3.6 ; idle warm: timing -0.5 ; idle 20 C: timing -1
+      0x0D2D30 f32 0 | [80E8] = max(([80E8] - **it**), 0) in 0x0434F2
+           down 2800/1.0: timing -2.3 ; 4400/2.4: timing -3.6 ; idle warm: timing -0.5 ; idle 20 C: timing -1
+      0x0D6181 u8 0 | **it** = 0 in 0x051D70
+           up   idle warm: mixture factor -0.01, pulse us -96.75, plate -1.32 ; idle 20 C: load -0.05, timing +1.98, mixture factor -0.02, pulse us -333, plate -2.27
+           down idle warm: mixture factor -0.01, pulse us -96.75, plate -1.32 ; idle 20 C: load -0.05, timing +1.98, mixture factor -0.02, pulse us -333, plate -2.27
+      0x0D6182 u8 0 | **it** = 0 in 0x051EF4
+           up   idle warm: load +0.13, mixture factor +0.52, pulse us +1237.25, plate +6.81 ; idle 20 C: load -0.09, timing +4.37, mixture factor +1.63, pulse us +1828.5, plate -6.02
+           down idle warm: load +0.13, mixture factor +0.52, pulse us +1237.25, plate +6.81 ; idle 20 C: load -0.09, timing +4.37, mixture factor +1.63, pulse us +1828.5, plate -6.02
+      0x0D668C f32 0 | [8A64] = max(([8A64] - **it**), 0) in 0x0533DE
+           down idle warm: load +0.03, mixture factor +0.07, pulse us +220.5, plate +2.52 ; idle 20 C: mixture factor +0.03, pulse us +170, plate +1.7
+      0x0D67C4 f32 0 | [8B14] = table 0AEF04 or max(([8B14] - **it**), 0) in 0x05408C
+           down idle warm: load +0.03, mixture factor +0.07, pulse us +220.5, plate +2.52 ; idle 20 C: mixture factor +0.03, pulse us +170, plate +1.7
+      0x0D8AE8 f32 6.6 | [8DA0] = **it** in 0x058800
+           up   2800/1.0: torque request +13.16, boost target mm +59.2 ; idle warm: timing +2.14, mixture factor +0.03, pulse us +86.25, torque request +16.2, duty +17.36, boost target mm +28.35 ; idle 20 C: timing +9.34, mixture factor +0.03, pulse us +170.5, plate +1.12, torque request +14.77, duty +15.83, boost target mm +23.05, cam target +12.48
+           down 2800/1.0: mixture factor -0.02, pulse us -86.5, plate -45.28, torque request -19.21, boost target mm -49.96
+      0x0D9E5E u8 0 | **it** = 1 in 0x06291E
+           up   2800/1.0: cam target -14.7 ; 4400/2.4: cam target -13.54
+           down 2800/1.0: cam target -14.7 ; 4400/2.4: cam target -13.54
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 0x0D2D10 and 0x0D2D30, both 0.0, are steps of two timing terms, [80C4] and [80E8]. Below 0 they pull timing at once.
+- OBSERVED: byte 0x0D9E5E, 0, puts the cam target on a fixed value if set. The cam maps then no longer count.
+- OBSERVED: bytes 0x0D6181 and 0x0D6182, 0, switch parts of the idle control. 0x0D668C, 0x0D67C4 and 0x0D2AD8 are idle air and coasting timing steps, all 0.0.
+- OBSERVED: byte 0x0CBBD4, 0, makes transient fuel use load in place of pressure; 0x0CBE28 and 0x0CBE2C are two of its factors.
+- OBSERVED: 0x0D8AE8, 6.6, is the scale of pedal sensor 1. 0x0C3041, 90, acts at 20 C idle only; what it counts was not read here.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A quarter of a second: a number that sets a delay, a count or a slow step does not show. Item 636 had half a second.
+- A limit further than a tenth away does not show.
+- Numbers reached through a pointer are not in the list of constant_uses.py.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

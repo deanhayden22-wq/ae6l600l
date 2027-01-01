@@ -15279,3 +15279,22 @@ Trace: `disassembly/analysis/undefined_tables_lever_trace.txt`. Script: `scripts
 
 * **No undefined table is a missing lever for power.**
 * **Not covered:** faults, starts, a pedal press, slow answers, and the 123 tables that hold only zeros.
+
+---
+
+## 637. Of 2517 single numbers without a definition 13 move the running engine, and eleven of those are switches the factory left at 0 — **ANSWERS plan row 443; ADDS to items 424 to 429; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/undefined_numbers_lever_trace.txt`. Script: `scripts/trace/emu_undefined_numbers_lever.py` (each number a tenth up and down in the running program, four states, a quarter of a second).
+
+| Number | Value, stock and tune | What it would move |
+|---|---|---|
+| `0x0D2D10`, `0x0D2D30` | 0.0 | timing, down at once |
+| `0x0D9E5E` | 0 | cam target to a fixed value, the cam maps then no longer count |
+| `0x0D6181`, `0x0D6182` | 0 | parts of the idle control |
+| `0x0D668C`, `0x0D67C4`, `0x0D2AD8` | 0.0 | idle air, coasting timing |
+| `0x0CBBD4`, `0x0CBE28`, `0x0CBE2C` | 0 | transient fuel, 1 to 2 % at idle |
+| `0x0D8AE8` | 6.6 | scale of pedal sensor 1 |
+| `0x0C3041` | 90 | idle timing at 20 °C, 1°; its meaning was not read |
+
+* **None is a lever worth a definition.** Leave them as they are.
+* **Not covered:** delays, counts and slow steps, limits further than a tenth away, faults, starts and a pedal press.
