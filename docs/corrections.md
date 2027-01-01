@@ -15441,3 +15441,14 @@ Trace: `disassembly/analysis/copied_sensor_block_trace.txt`. Reader: `0x00D940` 
 
 * **16 names corrected.** Only `[8DB0]`..`[8DB7]` of the block `[8DA0]`..`[8DDF]` belong to the knock sensor.
 * **Not a lever:** a change gives cam sensor codes.
+
+---
+
+## 648. `scripts/score_log.py` now scores the zone with the added timing of 20.19g — **ANSWERS plan row 457; COMPLETES item 643; 2027-01-01; SINGLE READER; TESTED ON MADE-UP LOGS**
+
+Trace: `disassembly/analysis/score_added_zone_trace.txt`. Checks: `scripts/trace/emu_score_added_zone.py` (5, all PASS); `scripts/trace/emu_score_log.py` (8, all PASS).
+
+* **Zone:** 4000 to 5200 rpm, load 1.45 to 1.95, all gears. Before: 1.3 minutes, no incident (20.18a to 20.19f).
+* **It says** how many minutes are in the log and how many without an incident are still missing to rule out one a minute (2.3 in all).
+* **One incident** is a warning. **Two or more:** take the added timing out again.
+* **Use it only on logs of 20.19g.**
