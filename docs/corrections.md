@@ -14562,3 +14562,16 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_full_peda
 * **3rd and 4th gear from 2000 rpm, 5th with part pedal, 40 and 80 °F:** boost, duty, timing, load, mixture and torque request differ by 0.00. Cam up to 3.9° lower below 2500 rpm.
 * **Why:** with the pedal down load is over 1.44 by 2300 rpm, and the changed timing cells lie at load 0.94 to 1.44 from 2600 rpm up.
 * **The model's boost does not react to the cam.** On the car less cam at 2000 to 2300 rpm can change how fast boost comes; the log will show it.
+
+---
+
+## 588. The highway knock has not followed timing so far: one degree more goes with 0.98 times the incidents (0.65 to 1.39); it follows load, and the knock flag also comes up at light load — **ANSWERS plan row 402; FOLLOWS items 148, 156, 581 and 582; 2026-12-31; SINGLE READER; LOGS AND ROM BYTES**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/highway_knock_or_noise_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/highway_knock_by_timing.py`.
+
+* **Steps against timing**, 5th gear, 3100 to 3600 rpm, log load 0.90 to 1.15, 35 incidents in 146 minutes since April: 0.30 a minute below 18°, 0.15 at 18°, 0.32 at 19°, 0.25 at 20°, 0.27 at 21°. The same comparing only within equal air and load. Timing here is without the knock correction itself.
+* **Against load:** 0.38 a minute from 1.0 up, 0.15 below. **Against air:** no clear trend between under 60 and over 90 °F.
+* **Knock flag at light load:** 0.16 a minute at load 0.3 to 0.7, 0.09 at 0.8 to 1.1. At light load real knock is unlikely.
+* **The detector is stock in all 19 revs:** code, tables and numbers.
+* **Read with care:** the range is wide. A true effect of 20 % per degree, which one would expect of real knock, is not excluded. Earlier revs also differ in other things.
+* **Settles it:** `0xFFFF8138`, `0xFFFF8148`, `0xFFFF8154` and byte `0xFFFF81AC` in a highway drive: noise crosses the threshold by little and often in one cylinder.

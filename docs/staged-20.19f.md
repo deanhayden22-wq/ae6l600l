@@ -75,3 +75,10 @@ for the time that fits the gain you want to see:**
 
 **20.19f does not change a full pedal pull.** 3rd and 4th gear from 2000 rpm and a part pedal roll-on in 5th, at 40 and 80 °F: boost, duty, mixture, torque request and timing are the same to the last digit
 shown; only the cam is up to 3.9° lower below 2500 rpm. The load is past the changed timing cells before 2600 rpm. So the boost pull that 20.19e still owes (item 545) can be driven with 20.19f and counts for both.
+
+## Will less timing help at all? (item 588)
+
+**The logs cannot say that it will.** In 146 minutes of 5th gear at 3100 to 3600 rpm and log load 0.90 to 1.15, over all revs since April, the steps do not follow the timing: one degree more goes with 0.98 times as many incidents,
+and anything from 0.65 to 1.39 fits. What does count is load: 0.38 a minute above load 1.0, 0.15 below. The knock flag also comes up at light load (0.3 to 0.7), where real knock is unlikely, at least as often as at 0.8 to 1.1, so
+part of it may be noise. 20.19f is then also the test of that: **if the count stays the same with 0.7 degrees less, more of the same will not help either.** To tell knock from noise log the four cells of item 148:
+`0xFFFF8138` signal, `0xFFFF8148` baseline, `0xFFFF8154` threshold, byte `0xFFFF81AC` cylinder.
