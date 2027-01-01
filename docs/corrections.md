@@ -15338,3 +15338,16 @@ Trace: `disassembly/analysis/idle_cells_trace.txt`. Emulation: `scripts/trace/em
 * **Throttle tests:** after key-off the ECU holds the plate, learns the closed stop and tests the spring. At key-on it learns the stop only when none is stored. The stop is found when the motor pushes at 95 % or more and the plate stands still for 10 passes.
 
 No new lever. Nothing here needs a log.
+
+---
+
+## 805. 60 cells of the scan-tool tests, K-line, starter, tumble valves and cams have a meaning now — **ANSWERS plan row 605; REPLACES names of item 445; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/cam_cruise_cells_trace.txt`. Emulation: `scripts/trace/emu_cam_cruise_cells.py` (36 checks, all PASS).
+
+* **Why a cam does not move, in one byte:** `0xFFFF91D7` = 5 normal control, 6 a condition is missing, 1 parked, 4 cleaning pulses after duty trouble. Normal control needs 10 s since the start, 60 C, learned rest angles and a target over 3 degrees (or 3000 rpm).
+* **Rest angles:** learned at warm idle, pedal up, standing, 600 to 1100 rpm. A cam code or lost memory clears them; the cams then stay parked until the next such idle.
+* **Cruise maps held off:** `[90C8]` = 1 when torque and airflow fit but a speed sensor code, an intake air sensor code or too many valve moves blocks them. Item 151's trace named the wrong code for `[910D]`: it is the intake air sensor.
+* **No effect:** scan-tool settings 0x083, 0x188 and 0x18F; `[9259]` is always 0.
+
+No new lever. Optional log: `0xFFFF91D7`.

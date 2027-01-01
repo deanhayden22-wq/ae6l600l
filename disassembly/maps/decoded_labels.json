@@ -91541,12 +91541,12 @@
   {
    "address": "0xFFFF36E8",
    "kind": "ram",
-   "name": "cam_zero_reset_out_36E8",
-   "comment": "u16: worked out in the writer. Written by 0x061B3C, 0x061B60, 0x061F02; read by 0x0448F4, 0x051400, 0x0623FE. Trace undefined_numbers_cams_fans_trace.txt: \"CONTRACT   Kept flag [36E8]: 1 when learned, 0 on a cam code.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_zero_reset_out_36E8"
+   "name": "cam_rest_angles_learned",
+   "comment": "u8 pair: Kept: 1 = the rest angles of both cams are known. 0 on a cam code or lost memory; without it the cams get no feedback. Written by 0x061B3C, 0x061B60, 0x061F02. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_rest_angles_learned"
   },
   {
    "address": "0xFFFF414E",
@@ -98461,12 +98461,12 @@
   {
    "address": "0xFFFF8F11",
    "kind": "ram",
-   "name": "diag_monitor_write_8F11_out_8F11",
-   "comment": "u8: worked out in the writer. Written by 0x05E7A8; read by 0x05DC8E. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "diag_monitor_write_8F11_out_8F11"
+   "name": "scan_tool_setting_083",
+   "comment": "u8: Value of scan-tool setting 0x083. Its only reader is not called, so it does nothing. Written by 0x05E7A8. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "scan_tool_setting_083"
   },
   {
    "address": "0xFFFF8F12",
@@ -98501,12 +98501,12 @@
   {
    "address": "0xFFFF8F15",
    "kind": "ram",
-   "name": "put_8F15_out_8F15",
-   "comment": "u8: worked out in the writer. Written by 0x05E8CA; read by 0x05E758, 0x06E7D8, 0x06EDC6. Trace cam_correlation_monitor_trace.txt: \"CONTRACT   byte [8F15] == 90:  word [24F0] = byte pair of 0 (nothing learned); return.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "put_8F15_out_8F15"
+   "name": "cam_rest_reference_forget",
+   "comment": "u8: Setting 0x2A3: 90 makes the crank / cam correlation monitor forget its reference. Written by 0x05E8CA. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_rest_reference_forget"
   },
   {
    "address": "0xFFFF8F18",
@@ -98541,62 +98541,62 @@
   {
    "address": "0xFFFF8F1D",
    "kind": "ram",
-   "name": "diag_monitor_write_8F1D_out_8F1D",
-   "comment": "u8: worked out in the writer. Written by 0x05E7AE, 0x05E96C; read by 0x05DC94, 0x05EA4E, 0x05EA5A and 4 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "diag_monitor_write_8F1D_out_8F1D"
+   "name": "stopped_test_enable_089",
+   "comment": "u8: Setting 0x089: which outputs the stopped-engine test may drive (fuel pump, fan, A/C); starts at 0xFE. Written by 0x05E7AE, 0x05E96C. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "stopped_test_enable_089"
   },
   {
    "address": "0xFFFF8F1E",
    "kind": "ram",
-   "name": "put_8F1E_out_8F1E",
-   "comment": "u8: worked out in the writer. Written by 0x05E7B4, 0x05E96C; read by 0x05DC9C, 0x05EA96, 0x05EAA2 and 1 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "put_8F1E_out_8F1E"
+   "name": "stopped_test_enable_08A",
+   "comment": "u8: Setting 0x08A: same, with the wastegate duty test on bit 2; starts at 0xFF. Written by 0x05E7B4, 0x05E96C. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "stopped_test_enable_08A"
   },
   {
    "address": "0xFFFF8F1F",
    "kind": "ram",
-   "name": "put_8F1F_out_8F1F",
-   "comment": "u8: worked out in the writer. Written by 0x05E86C, 0x05E96C; read by 0x05E50A, 0x05EABA. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "put_8F1F_out_8F1F"
+   "name": "scan_tool_setting_188",
+   "comment": "u8: Setting 0x188. No check of it is called: no effect. Written by 0x05E86C, 0x05E96C. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "scan_tool_setting_188"
   },
   {
    "address": "0xFFFF8F20",
    "kind": "ram",
-   "name": "put_8F20_out_8F20",
-   "comment": "u8: worked out in the writer. Written by 0x05E884, 0x05E96C; read by 0x05E540, 0x05EAC6. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "put_8F20_out_8F20"
+   "name": "scan_tool_setting_18F",
+   "comment": "u8: Setting 0x18F. No check of it is called: no effect. Written by 0x05E884, 0x05E96C. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "scan_tool_setting_18F"
   },
   {
    "address": "0xFFFF8F21",
    "kind": "ram",
-   "name": "put_8F21_out_8F21",
-   "comment": "u8: worked out in the writer. Written by 0x05E87E, 0x05E96C; read by 0x05E538, 0x05EAD2, 0x05EADE and 4 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "put_8F21_out_8F21"
+   "name": "stopped_test_enable_18D",
+   "comment": "u8: Setting 0x18D: third set of stopped-engine test outputs; starts at 0xB9. Written by 0x05E87E, 0x05E96C. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "stopped_test_enable_18D"
   },
   {
    "address": "0xFFFF8F23",
    "kind": "ram",
-   "name": "put_8F23_out_8F23",
-   "comment": "u8: worked out in the writer. Written by 0x05E88A, 0x05E96C, 0x05E994 and 1 more; read by 0x05E548, 0x05EB4A, 0x05EB56 and 4 more. Trace scan_tool_forced_outputs_trace.txt: \"CONTRACT   [8F1D]..[8F23] := FE FF 00 00 B9 00 00.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "put_8F23_out_8F23"
+   "name": "injector_cut_test_bits",
+   "comment": "u8: Setting 0x190: bits 7..4 each cut one injector in test mode; starts at 0. Written by 0x05E88A, 0x05E96C, 0x05E994 and 1 more. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "injector_cut_test_bits"
   },
   {
    "address": "0xFFFF8F2D",
@@ -98621,62 +98621,62 @@
   {
    "address": "0xFFFF8F3B",
    "kind": "ram",
-   "name": "kline_command_do_out_8F3B",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05F316; read by 0x05F718. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "kline_command_do_out_8F3B"
+   "name": "kline_reply_slot",
+   "comment": "u8: Which of the 4 bytes of the reply buffer [903C] is being filled. Written by 0x05F316. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "kline_reply_slot"
   },
   {
    "address": "0xFFFF8F3C",
    "kind": "ram",
-   "name": "kline_command_do_out_8F3C",
-   "comment": "u8: worked out in the writer. Written by 0x05F316; read by 0x05F758. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "kline_command_do_out_8F3C"
+   "name": "kline_write_value",
+   "comment": "u8: The byte a K-line write command stores. Written by 0x05F316. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "kline_write_value"
   },
   {
    "address": "0xFFFF9044",
    "kind": "ram",
-   "name": "kline_command_parse_out_9044",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x05F08C, 0x05F316; read by 0x05F62A, 0x05F718, 0x05F758. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "kline_command_parse_out_9044"
+   "name": "kline_data_address",
+   "comment": "u32: Memory address a K-line read or write works on; steps by 1 per byte. Written by 0x05F08C, 0x05F316. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "kline_data_address"
   },
   {
    "address": "0xFFFF904F",
    "kind": "ram",
-   "name": "kline_address_F0_out_904F",
-   "comment": "u8: worked out in the writer. Written by 0x05F7BE, 0x05F7C8; read by 0x05F022. Trace names_for_traced_functions_trace.txt: \"CONTRACT   bytes [904E] and [904F] := 0xF0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "kline_address_F0_out_904F"
+   "name": "kline_reply_address",
+   "comment": "u8: Second byte of every reply: 0xF0, or 0xF2 in the other mode. Written by 0x05F7BE, 0x05F7C8. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "kline_reply_address"
   },
   {
    "address": "0xFFFF9059",
    "kind": "ram",
-   "name": "starter_pass_8ms_out_9059",
-   "comment": "u8: worked out in the writer. Written by 0x05F860, 0x05F954; read by 0x060044. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_pass_8ms_out_9059"
+   "name": "starter_attempt_over",
+   "comment": "u8: 1 = this start attempt is over: engine runs, 10 s of cranking, or no crank signal. Blocks a new crank until cleared. Written by 0x05F860, 0x05F954. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "starter_attempt_over"
   },
   {
    "address": "0xFFFF905C",
    "kind": "ram",
-   "name": "starter_switch_held_flag_out_905C",
-   "comment": "u8: worked out in the writer. Written by 0x05FFEE; read by 0x05FE7C. Trace starter_key_on_leftovers_trace.txt: \"CONTRACT   [905C] := 1 after [9071] has been 1 for 63 passes of 8 ms.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "starter_switch_held_flag_out_905C"
+   "name": "starter_switch_held",
+   "comment": "u8: 1 = starter switch held for 63 passes (0.5 s). Written by 0x05FFEE. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "starter_switch_held"
   },
   {
    "address": "0xFFFF905E",
@@ -98781,12 +98781,12 @@
   {
    "address": "0xFFFF9071",
    "kind": "ram",
-   "name": "switch_65D1_debounce_out_9071",
-   "comment": "u8: worked out in the writer. Written by 0x0601C2; read by 0x05F860, 0x05F954, 0x05FFEE and 1 more. Trace starter_key_on_leftovers_trace.txt: \"CONTRACT   [9071] := [65D1] seen for 3 passes.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "switch_65D1_debounce_out_9071"
+   "name": "starter_switch_steady",
+   "comment": "u8: Starter switch [65D1] on for 3 passes in a row; 0 at once when off. Written by 0x0601C2. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "starter_switch_steady"
   },
   {
    "address": "0xFFFF9072",
@@ -98851,12 +98851,12 @@
   {
    "address": "0xFFFF9088",
    "kind": "ram",
-   "name": "rev_output_crank_step_out_9088",
-   "comment": "32 bit: worked out in the writer. Written by 0x0602DC; read by 0x060392, 0x06048E. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rev_output_crank_step_out_9088"
+   "name": "rev_output_half_turn_quarter",
+   "comment": "f32: Time of half a crank turn divided by 4; what the rev output is made from. Written by 0x0602DC. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "rev_output_half_turn_quarter"
   },
   {
    "address": "0xFFFF908C",
@@ -98871,12 +98871,12 @@
   {
    "address": "0xFFFF9090",
    "kind": "ram",
-   "name": "rev_output_switch_timer_out_9090",
-   "comment": "u16: worked out in the writer. Written by 0x0602FA, 0x06032A; read by 0x060392. Trace starter_key_on_leftovers_trace.txt: \"CONTRACT   [9090] := FFFF, [9092] := neutral switch.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "rev_output_switch_timer_out_9090"
+   "name": "rev_output_passes_since_shift",
+   "comment": "u16: Passes since the neutral switch last changed. Written by 0x0602FA, 0x06032A. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "rev_output_passes_since_shift"
   },
   {
    "address": "0xFFFF9092",
@@ -98911,12 +98911,12 @@
   {
    "address": "0xFFFF90A4",
    "kind": "ram",
-   "name": "cruise_decision_pass_out_90A4",
-   "comment": "32 bit: worked out in the writer. Written by 0x060568, 0x06089C; read by 0x08E1A4. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_decision_pass_out_90A4"
+   "name": "tgv_motor_duty_corrected",
+   "comment": "f32: Duty given to the valve motor, %: [9094] with the battery and coolant factor, at most 100. Written by 0x060568, 0x06089C. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "tgv_motor_duty_corrected"
   },
   {
    "address": "0xFFFF90AC",
@@ -98941,12 +98941,12 @@
   {
    "address": "0xFFFF90B6",
    "kind": "ram",
-   "name": "tgv_slow_timers_out_90B6",
-   "comment": "u16: worked out in the writer. Written by 0x0606A6; read by 0x060C04. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_slow_timers_out_90B6"
+   "name": "tgv_open_hold_time",
+   "comment": "u16: How long the motor has pushed to hold the valves open, in steps of 24 passes. Over 100 gives the short closing pulse. Written by 0x0606A6. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "tgv_open_hold_time"
   },
   {
    "address": "0xFFFF90B8",
@@ -98961,32 +98961,32 @@
   {
    "address": "0xFFFF90BA",
    "kind": "ram",
-   "name": "tgv_command_from_cruise_out_90BA",
-   "comment": "u8: the store was not reached in the runs. Written by 0x060C04; read by 0x060568, 0x0606A6, 0x06089C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_command_from_cruise_out_90BA"
+   "name": "tgv_relief_pulse",
+   "comment": "u8: 1 = short pulse toward closed at 4.2 %, given after about 10 s of holding open. Written by 0x060C04. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "tgv_relief_pulse"
   },
   {
    "address": "0xFFFF90BC",
    "kind": "ram",
-   "name": "tgv_first_position_out_90BC",
-   "comment": "u8: worked out in the writer. Written by 0x060AC4, 0x060C04, 0x061294 and 2 more; read by 0x061486. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_first_position_out_90BC"
+   "name": "tgv_closed_travel_done",
+   "comment": "u8: 1 = the closing travel (400 passes) is over and the valves are only held. Written by 0x060AC4, 0x060C04, 0x061294 and 2 more. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "tgv_closed_travel_done"
   },
   {
    "address": "0xFFFF90BD",
    "kind": "ram",
-   "name": "tgv_first_position_out_90BD",
-   "comment": "u8: worked out in the writer. Written by 0x060AC4, 0x061428; read by 0x038E64, 0x0606A6, 0x060C04 and 3 more. Trace tumble_valve_control_trace.txt: \"CONTRACT   motor state reset: duty 12.5, direction from [90C1], [90BD] := 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_first_position_out_90BD"
+   "name": "tgv_first_travel_done",
+   "comment": "u8: 1 = the first travel after key-on is over. Written by 0x060AC4, 0x061428. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "tgv_first_travel_done"
   },
   {
    "address": "0xFFFF90BF",
@@ -99011,42 +99011,42 @@
   {
    "address": "0xFFFF90C2",
    "kind": "ram",
-   "name": "tgv_command_from_cruise_out_90C2",
-   "comment": "u8: worked out in the writer. Written by 0x060C04; read by 0x0606A6. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_command_from_cruise_out_90C2"
+   "name": "tgv_open_travel_done",
+   "comment": "u8: 1 = the opening travel (575 passes) is over and the valves are only held. Written by 0x060C04. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "tgv_open_travel_done"
   },
   {
    "address": "0xFFFF90C3",
    "kind": "ram",
-   "name": "cruise_permit_90C3_out_90C3",
-   "comment": "u8: worked out in the writer. Written by 0x06081C, 0x0611EC; read by 0x060ECC. Trace cruise_map_switch_gates_trace.txt: \"0x0611EC  [90C3] = ([90A0] < 6.25 (0x0D9B1C)).  CORRECTED by item 317: 0x060608 writes [90A0]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_permit_90C3_out_90C3"
+   "name": "cruise_valve_moves_ok",
+   "comment": "u8: 1 = fewer than 6.25 valve cycles per km, so the Cruise maps may start. Written by 0x06081C, 0x0611EC. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cruise_valve_moves_ok"
   },
   {
    "address": "0xFFFF90C6",
    "kind": "ram",
-   "name": "tgv_at_stop_flags_out_90C6",
-   "comment": "u8: worked out in the writer. Written by 0x060912; read by 0x060AC4, 0x060C04. Trace tumble_valve_control_trace.txt: \"CONTRACT   [90C5] := a valve is at the high stop; [90C6] := a valve is at the low stop (learned stops, hysteresis).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tgv_at_stop_flags_out_90C6"
+   "name": "tgv_at_closed_stop",
+   "comment": "u8: 1 = a valve is within 1 of its learned low stop; 0 from 2 away. Written by 0x060912. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "tgv_at_closed_stop"
   },
   {
    "address": "0xFFFF90C8",
    "kind": "ram",
-   "name": "cruise_condition_dwell_out_90C8",
-   "comment": "u8: worked out in the writer. Written by 0x060ECC; read by 0x077B8E. Trace last_sensor_pieces_trace.txt: \"CONTRACT   [9A44] = record 0x0ABEB4 (rpm, load) when byte [90C8] is 1, else 1.0. Every cell is 1.0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_condition_dwell_out_90C8"
+   "name": "cruise_wanted_but_held",
+   "comment": "u8: 1 = torque and airflow fit the Cruise maps, but a sensor code or too many valve moves keeps them off. Written by 0x060ECC. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cruise_wanted_but_held"
   },
   {
    "address": "0xFFFF90CC",
@@ -99191,52 +99191,52 @@
   {
    "address": "0xFFFF910A",
    "kind": "ram",
-   "name": "cruise_decision_pass_out_910A",
-   "comment": "u8: worked out in the writer. Written by 0x060568; read by 0x060C04, 0x061294, 0x0613C0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_decision_pass_out_910A"
+   "name": "tgv_circuit_fault_copy",
+   "comment": "u8: 2 = tumble valve circuit code set ([9715]). Written by 0x060568. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "tgv_circuit_fault_copy"
   },
   {
    "address": "0xFFFF910B",
    "kind": "ram",
-   "name": "cruise_decision_pass_out_910B",
-   "comment": "u8: worked out in the writer. Written by 0x060568; read by 0x060C04, 0x0613C0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_decision_pass_out_910B"
+   "name": "tgv_stuck_closed_copy",
+   "comment": "u8: 2 = stuck-closed code set ([9716]). Written by 0x060568. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "tgv_stuck_closed_copy"
   },
   {
    "address": "0xFFFF910C",
    "kind": "ram",
-   "name": "cruise_decision_pass_out_910C",
-   "comment": "u8: worked out in the writer. Written by 0x060568; read by 0x060C04, 0x0613C0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_decision_pass_out_910C"
+   "name": "tgv_stuck_open_copy",
+   "comment": "u8: 2 = stuck-open code set ([9717]). Written by 0x060568. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "tgv_stuck_open_copy"
   },
   {
    "address": "0xFFFF910D",
    "kind": "ram",
-   "name": "cruise_decision_pass_out_910D",
-   "comment": "u8: worked out in the writer. Written by 0x060568; read by 0x060ECC. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_decision_pass_out_910D"
+   "name": "cruise_iat_fault_copy",
+   "comment": "u8: 2 = intake air sensor code set ([9706]); holds the Cruise maps off. Written by 0x060568. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cruise_iat_fault_copy"
   },
   {
    "address": "0xFFFF910E",
    "kind": "ram",
-   "name": "cruise_decision_pass_out_910E",
-   "comment": "u8: worked out in the writer. Written by 0x060568; read by 0x060ECC. Trace cruise_map_switch_gates_trace.txt: \"hold r6 is 1 when [9118] = 1, or when a fault byte [910D] / [910E] = 2 (0x0297A0: [9704] != 0) while\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_decision_pass_out_910E"
+   "name": "cruise_speed_fault_copy",
+   "comment": "u8: 2 = speed sensor code set ([9704]); holds the Cruise maps off. Written by 0x060568. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cruise_speed_fault_copy"
   },
   {
    "address": "0xFFFF910F",
@@ -99401,12 +99401,12 @@
   {
    "address": "0xFFFF9121",
    "kind": "ram",
-   "name": "cruise_decision_pass_out_9121",
-   "comment": "u8: worked out in the writer. Written by 0x060568; read by 0x060ECC. Trace cruise_map_switch_gates_trace.txt: \"[9113] = [65C0], [9114] = [85D7], [9121] = ([726C] == 1); then the chain in order.  ANSWER 1.  [emulated H1 H2]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cruise_decision_pass_out_9121"
+   "name": "cruise_cranking_copy",
+   "comment": "u8: 1 = cranking. Written by 0x060568. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cruise_cranking_copy"
   },
   {
    "address": "0xFFFF9122",
@@ -99421,32 +99421,32 @@
   {
    "address": "0xFFFF9125",
    "kind": "ram",
-   "name": "cam_enable_state_out_9125",
-   "comment": "u8: worked out in the writer. Written by 0x061522; read by 0x0448F4, 0x051400, 0x061FEA. Trace fn_0448F4_trace.txt: \"r13 = ([9124] == 1) or ([9125] == 1) or ([36E8] == 0)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_enable_state_out_9125"
+   "name": "cams_off",
+   "comment": "u8: 1 = cams kept parked: no cam signal, or a limit [9136]..[9139], or the first second after the start. Written by 0x061522. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cams_off"
   },
   {
    "address": "0xFFFF9126",
    "kind": "ram",
-   "name": "cam_enable_state_out_9126",
-   "comment": "u8: worked out in the writer. Written by 0x061522; read by 0x0623FE, 0x06290C, 0x06291E. Trace avcs_target_trace.txt: \"zero, [9126] = 2 or 0x80 does not zero (emulated).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_enable_state_out_9126"
+   "name": "cams_may_run",
+   "comment": "u8: 1 = cam control allowed. Written by 0x061522. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cams_may_run"
   },
   {
    "address": "0xFFFF9127",
    "kind": "ram",
-   "name": "cam_enable_state_out_9127",
-   "comment": "u8: worked out in the writer. Written by 0x061522; read by 0x061FEA, 0x0621DA. Trace avcs_target_trace.txt: \"0x0621DA: word [91D4] = 0 when [9127] == 0, else saturating + 1.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_enable_state_out_9127"
+   "name": "cams_dropped_duty_trouble",
+   "comment": "u8: 1 = cams dropped because the duty stayed outside 18 to 56 % ([9128]). Written by 0x061522. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cams_dropped_duty_trouble"
   },
   {
    "address": "0xFFFF912C",
@@ -99471,62 +99471,62 @@
   {
    "address": "0xFFFF9134",
    "kind": "ram",
-   "name": "cam_enable_limits_out_9134",
-   "comment": "u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. Trace avcs_target_trace.txt: \"(1,0,0,0)  [85D7] == 1 and [9134] == 1 and [9135] == 1 and [67EC] >= word [0D9E6C] and\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_enable_limits_out_9134"
+   "name": "cam_learn_rpm_high_enough",
+   "comment": "u8: 1 from 600 rpm, 0 below 500. Written by 0x061514, 0x0616F0. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_learn_rpm_high_enough"
   },
   {
    "address": "0xFFFF9135",
    "kind": "ram",
-   "name": "cam_enable_limits_out_9135",
-   "comment": "u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. Trace avcs_target_trace.txt: \"(1,0,0,0)  [85D7] == 1 and [9134] == 1 and [9135] == 1 and [67EC] >= word [0D9E6C] and\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_enable_limits_out_9135"
+   "name": "cam_learn_rpm_low_enough",
+   "comment": "u8: 1 below 1100 rpm, 0 from 1200. Written by 0x061514, 0x0616F0. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_learn_rpm_low_enough"
   },
   {
    "address": "0xFFFF9136",
    "kind": "ram",
-   "name": "cam_enable_limits_out_9136",
-   "comment": "u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_enable_limits_out_9136"
+   "name": "cam_off_cold",
+   "comment": "u8: 1 = coolant under 0 C (back from 5 C): cams off. Written by 0x061514, 0x0616F0. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_off_cold"
   },
   {
    "address": "0xFFFF9137",
    "kind": "ram",
-   "name": "cam_enable_limits_out_9137",
-   "comment": "u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_enable_limits_out_9137"
+   "name": "cam_off_hot",
+   "comment": "u8: 1 = coolant 115 C or more (back under 110 C): cams off. Written by 0x061514, 0x0616F0. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_off_hot"
   },
   {
    "address": "0xFFFF9138",
    "kind": "ram",
-   "name": "cam_enable_limits_out_9138",
-   "comment": "u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_enable_limits_out_9138"
+   "name": "cam_off_rpm_low",
+   "comment": "u8: 1 = under 200 rpm (back from 300): cams off. Written by 0x061514, 0x0616F0. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_off_rpm_low"
   },
   {
    "address": "0xFFFF9139",
    "kind": "ram",
-   "name": "cam_enable_limits_out_9139",
-   "comment": "u8: worked out in the writer. Written by 0x061514, 0x0616F0; read by 0x061522. Trace avcs_target_trace.txt: \"(0,1,0,0)  any of [9136] [9137] [9138] [9139] == 1, or [67EC] < word [0D9E64]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_enable_limits_out_9139"
+   "name": "cam_off_rpm_high",
+   "comment": "u8: 1 = 8600 rpm or more (back under 8500): cams off. Written by 0x061514, 0x0616F0. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_off_rpm_high"
   },
   {
    "address": "0xFFFF913A",
@@ -99541,32 +99541,32 @@
   {
    "address": "0xFFFF91B4",
    "kind": "ram",
-   "name": "cam_zero_learn_out_91B4",
-   "comment": "u8: worked out in the writer. Written by 0x061C20; read by 0x061E70. Trace avcs_target_trace.txt: \"0 .. 50 and a guarded store (0x0BDBCC) to the record 0xFFFF36D8 / 0xFFFF36E0.  Else [91B4] = 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_zero_learn_out_91B4"
+   "name": "cam_rest_learning_step",
+   "comment": "u8: 1 = the learned rest angles were moved this pass. Written by 0x061C20. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_rest_learning_step"
   },
   {
    "address": "0xFFFF91B5",
    "kind": "ram",
-   "name": "cam_zero_steady_count_out_91B5",
-   "comment": "u8: worked out in the writer. Written by 0x061DA0; read by 0x061C20. Trace avcs_target_trace.txt: \"values of the previous pass ([91BC]..[91BF]); else [91B8] = 0 and byte [91B5] = 0.  [91B5] = 1 once\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_zero_steady_count_out_91B5"
+   "name": "cams_still_at_idle",
+   "comment": "u8: 1 = idle learning allowed, both cams within 1 degree of rest and no load switch change for 64 passes. Written by 0x061DA0. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cams_still_at_idle"
   },
   {
    "address": "0xFFFF91B6",
    "kind": "ram",
-   "name": "cam_zero_learn_defaults_out_91B6",
-   "comment": "u8: worked out in the writer. Written by 0x061B60, 0x061E70; read by 0x061F02, 0x0623FE. Trace avcs_target_trace.txt: \"word [36E8] = 0x00FF; 0x061B60 also [91B6] = 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_zero_learn_defaults_out_91B6"
+   "name": "cam_rest_confirmed_this_drive",
+   "comment": "u8: 1 = both rest angles agreed with the learned ones within 0.5 for 64 passes in this drive. Sets [36E8]. Written by 0x061B60, 0x061E70. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_rest_confirmed_this_drive"
   },
   {
    "address": "0xFFFF91B8",
@@ -99661,12 +99661,12 @@
   {
    "address": "0xFFFF91D7",
    "kind": "ram",
-   "name": "cam_duty_select_out_91D7",
-   "comment": "u8: worked out in the writer. Written by 0x061FEA; read by 0x0622A0. Trace avcs_target_trace.txt: \"byte [91D7] = mode;  tail 0x0622A0.      LO = [0DA010] (9.36), HI = [0DA014] (99.998)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_duty_select_out_91D7"
+   "name": "cam_duty_source",
+   "comment": "u8: Where the cam valve duty comes from: 1 parked, 4 cleaning pulses after duty trouble, 5 normal control, 6 parked because feedback is off. Written by 0x061FEA. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_duty_source"
   },
   {
    "address": "0xFFFF91D8",
@@ -99771,22 +99771,22 @@
   {
    "address": "0xFFFF91F8",
    "kind": "ram",
-   "name": "cam_feedback_terms_out_91F8",
-   "comment": "u8: the store was not reached in the runs. Written by 0x0623FE; read by 0x0633F8. Trace avcs_target_trace.txt: \"ACTIVE:      byte [91F9] = 1;  byte [91F8] = saturating + 1\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_feedback_terms_out_91F8"
+   "name": "cam_feedback_passes",
+   "comment": "u8: Passes with cam feedback working, up to 255. Not set back by this routine. Written by 0x0623FE. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_feedback_passes"
   },
   {
    "address": "0xFFFF91F9",
    "kind": "ram",
-   "name": "cam_feedback_terms_out_91F9",
-   "comment": "u8: worked out in the writer. Written by 0x0623FE; read by 0x03FFD6, 0x061FEA, 0x062F08 and 5 more. Trace avcs_follow_monitor_trace.txt: \"and (byte [91F9] == 1) and (byte [AC07] == 1)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_feedback_terms_out_91F9"
+   "name": "cam_feedback_working",
+   "comment": "u8: 1 = cam control works normally; 0 = valves parked at 9.36 %. Written by 0x0623FE. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_feedback_working"
   },
   {
    "address": "0xFFFF91FC",
@@ -99831,12 +99831,12 @@
   {
    "address": "0xFFFF9214",
    "kind": "ram",
-   "name": "cam_feedback_terms_out_9214",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x0623FE; read by 0x06280C, 0x062874. Trace avcs_target_trace.txt: \"[920C] = table 0x0AF700 at [912C];  [9210] = 0x0AF6EC;  [9214] = 0x0AF714\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_feedback_terms_out_9214"
+   "name": "cam_gain_coolant_speed_term",
+   "comment": "f32: Coolant factor of the speed-of-error part. 1.0 everywhere. Written by 0x0623FE. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_gain_coolant_speed_term"
   },
   {
    "address": "0xFFFF921C",
@@ -99861,32 +99861,32 @@
   {
    "address": "0xFFFF922D",
    "kind": "ram",
-   "name": "cam_feedback_conditions_out_922D",
-   "comment": "u8: worked out in the writer. Written by 0x0623EC, 0x06273A; read by 0x0623FE. Trace avcs_target_trace.txt: \"and ( [0D9E9C] > [6364]  or  [922D] == 1 )\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_feedback_conditions_out_922D"
+   "name": "cam_rpm_over_500",
+   "comment": "u8: 1 over 500 rpm, 0 from 450 down. Matters only when intake air is 90 C or hotter. Written by 0x0623EC, 0x06273A. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_rpm_over_500"
   },
   {
    "address": "0xFFFF922E",
    "kind": "ram",
-   "name": "cam_feedback_conditions_out_922E",
-   "comment": "u8: worked out in the writer. Written by 0x0623EC, 0x06273A; read by 0x0623FE. Trace avcs_target_trace.txt: \"and ( [922F] == 1  or  [922E] == 1 )\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_feedback_conditions_out_922E"
+   "name": "cam_rpm_from_3000",
+   "comment": "u8: 1 from 3000 rpm: feedback runs whatever the target. Written by 0x0623EC, 0x06273A. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_rpm_from_3000"
   },
   {
    "address": "0xFFFF922F",
    "kind": "ram",
-   "name": "cam_feedback_conditions_out_922F",
-   "comment": "u8: worked out in the writer. Written by 0x0623EC, 0x06273A; read by 0x0623FE. Trace avcs_target_trace.txt: \"and ( [922F] == 1  or  [922E] == 1 )\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_feedback_conditions_out_922F"
+   "name": "cam_target_over_3",
+   "comment": "u8: 1 = target over 3 degrees; 0 from 2 down. Written by 0x0623EC, 0x06273A. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_target_over_3"
   },
   {
    "address": "0xFFFF9234",
@@ -99951,22 +99951,22 @@
   {
    "address": "0xFFFF9259",
    "kind": "ram",
-   "name": "cam_gate_9259_out_9259",
-   "comment": "u8: worked out in the writer. Written by 0x062A46; read by 0x06290C, 0x06291E, 0x062C42. Trace avcs_target_trace.txt: \"F9259    elif byte [9259] == 1:                        raw = +0.0\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_gate_9259_out_9259"
+   "name": "cam_target_zero_standing",
+   "comment": "u8: Would park the cams when slow in neutral. Its speed limit is -10 km/h: always 0. Written by 0x062A46. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_target_zero_standing"
   },
   {
    "address": "0xFFFF925A",
    "kind": "ram",
-   "name": "at_062A8E_out_925A",
-   "comment": "u8: worked out in the writer. Written by 0x06291A, 0x062A8E; read by 0x06290C, 0x06291E, 0x062C42. Trace avcs_target_trace.txt: \"r12   = 1 if byte [925A] == 1 else 0\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "at_062A8E_out_925A"
+   "name": "cam_target_zero_hot_stop",
+   "comment": "u8: One pass long at the start when the engine stopped 40 C or more hotter than it starts. Written by 0x06291A, 0x062A8E. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_target_zero_hot_stop"
   },
   {
    "address": "0xFFFF925C",
@@ -100101,12 +100101,12 @@
   {
    "address": "0xFFFF9294",
    "kind": "ram",
-   "name": "cam_hold_duty_learn_out_9294",
-   "comment": "u8: worked out in the writer. Written by 0x062F08; read by 0x061652. Trace avcs_target_trace.txt: \"M6   Missed (reviewer): byte [9294] is sticky.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_hold_duty_learn_out_9294"
+   "name": "cam_hold_duty_learning",
+   "comment": "u8: 1 = the hold duty is being corrected: steady target for 64 passes, cam still, duty away from it. Written by 0x062F08. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_hold_duty_learning"
   },
   {
    "address": "0xFFFF9298",
@@ -100161,22 +100161,22 @@
   {
    "address": "0xFFFF92AC",
    "kind": "ram",
-   "name": "cam_p_term_ch0_out_92AC",
-   "comment": "32 bit: worked out in the writer. Written by 0x063150; read by 0x061FEA, 0x062F08. Trace avcs_target_trace.txt: \"[92AC] = [92B4] * [92D0] * [92D4] * [0D9F64]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_p_term_ch0_out_92AC"
+   "name": "cam_1_quick_duty",
+   "comment": "f32: Quick duty part, cam 1: 1.25 (behind) or 1.5 (ahead) x fast error part, only when both are over 5 degrees. Written by 0x063150. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_1_quick_duty"
   },
   {
    "address": "0xFFFF92B0",
    "kind": "ram",
-   "name": "cam_p_term_ch1_out_92B0",
-   "comment": "32 bit: worked out in the writer. Written by 0x0631FC; read by 0x061FEA, 0x062F08. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_p_term_ch1_out_92B0"
+   "name": "cam_2_quick_duty",
+   "comment": "f32: Same for cam 2. Written by 0x0631FC. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_2_quick_duty"
   },
   {
    "address": "0xFFFF92B4",
@@ -100201,12 +100201,12 @@
   {
    "address": "0xFFFF92C0",
    "kind": "ram",
-   "name": "cam_error_split_ch1_out_92C0",
-   "comment": "32 bit: worked out in the writer. Written by 0x063312; read by 0x0631FC. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_error_split_ch1_out_92C0"
+   "name": "cam_2_error_fast_part",
+   "comment": "f32: Target error of cam 2 less its smoothed value [92C8]. Written by 0x063312. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_2_error_fast_part"
   },
   {
    "address": "0xFFFF92C8",
@@ -100341,22 +100341,22 @@
   {
    "address": "0xFFFF92F8",
    "kind": "ram",
-   "name": "cam_valve_current_error_out_92F8",
-   "comment": "32 bit: worked out in the writer. Written by 0x0634F2; read by 0x0633F8. Trace avcs_target_trace.txt: \"0x0634F2:  [92F0] = lag(A = [643C], B = [92F0], k = [0D9F88]);  [92F8] = [9300] - [92F0];\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_valve_current_error_out_92F8"
+   "name": "cam_1_valve_current_error",
+   "comment": "f32: Expected valve current less the smoothed measured one, cam 1. Written by 0x0634F2. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_1_valve_current_error"
   },
   {
    "address": "0xFFFF92FC",
    "kind": "ram",
-   "name": "cam_valve_current_error_out_92FC",
-   "comment": "32 bit: worked out in the writer. Written by 0x0634F2; read by 0x0633F8. Trace avcs_target_trace.txt: \"[92F4] = lag(A = [6448], B = [92F4], k = [0D9F88]);  [92FC] = [9304] - [92F4]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "cam_valve_current_error_out_92FC"
+   "name": "cam_2_valve_current_error",
+   "comment": "f32: Same for cam 2. Written by 0x0634F2. (item 805)",
+   "trace": "disassembly/analysis/cam_cruise_cells_trace.txt",
+   "item": 805,
+   "cluster": "cam_cruise_cells",
+   "decoded_name": "cam_2_valve_current_error"
   },
   {
    "address": "0xFFFF9300",
