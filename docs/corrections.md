@@ -14312,9 +14312,9 @@ Trace: `disassembly/analysis/cam_put_back_trace.txt`. Check: `scripts/trace/emu_
 | Put back | 17.3° | 11.8 | 10.3 | 11.1 | 20.7 |
 
 * **Timing, mixture, load, boost, throttle, injector time and codes** are the same at all 20 points tried. The program never asks for the cam when it works out fuel or timing (item 476).
-* **The engine does notice:** less cam takes less air, so the same torque needs 2 to 4 points more pedal (seen when 20.18a came, `docs/tune-state.md`). That is not in the emulation.
+* **The engine does notice:** less cam takes a little less air. *(2027-01-01, item 611: this said 2 to 4 points more pedal; all the 20.18a drives give about 0.3.)* That is not in the emulation.
 * **When:** only if the first warm days bring knock at 2000 to 3000 rpm and load 1.0 to 1.2 (item 557). In cool air 20.19e is fine.
-* **The other way round** would be 2° less timing in the same cells; that costs torque at once, the cam edit first costs pedal.
+* **The other way round** would be 2° less timing in the same cells; that costs torque at once; the cam edit showed no measurable loss of pull (item 611).
 
 ---
 
@@ -14970,3 +14970,25 @@ Files: `logs/logcfg.txt`, `logs/logcfg_car_groups.txt`, `docs/car-log-list.md`. 
 * **"Every Nth row" does not help the limit:** in four logs the channels read every 20th and every 60th row fall on the same rows, so the largest request holds all of them.
 * **Asked for twice until now:** `0xFFFF5CA4`, `0xFFFF5CAC`, `0xFFFF5CB0` (group H) and `0xFFFF8558` (group B) are the columns Trgt_Boost, Tdp, tdi and RQTQ.
 * **To see on the first log whether it is too much:** RPM repeats its last value on 0.8 to 1.0 % of rows over 1500 rpm today. Over 2 % (a limit chosen, not measured) means the ECU no longer keeps up; then take out the SWAP block. `scripts/trace/log_row_rate.py` counts it.
+
+---
+
+## 611. More intake cam at load 1.0 to 1.3 takes a little more air, but no gain in pull shows in the logs; "2 to 4 points more pedal" for less cam was wrong — **CORRECTS item 568 and the 7-16 entry of `logs/REVIEW_LOG.md`; 2027-01-01; SINGLE READER; 22 LOGS**
+
+Asked by the owner: did the added cam of 20.19e make more power? Check: `scripts/analysis/cam_power_compare.py` (needs the raw logs).
+
+| At load 1.0 to 1.3, 1600 to 3800 rpm | 20.19e / f, 3° more than 20.18a to 20.19c | 20.18, 9.5° more than 20.18a | Controls: revs with the same cam |
+|---|---|---|---|
+| Air at the same rpm and manifold pressure | +0.3 to +0.5 % | +1.3 % | 0.0 to +0.1 % |
+| Pull at the same rpm, gear and airflow | +0.4 % | −2.8 % (−0.7 % with 4 s between the windows) | −1.7 to +1.0 % |
+| Pull at the same rpm, gear and pedal | −0.2 % | −2.2 % | −3.9 to +3.2 % |
+| Pedal at the same rpm and airflow | +0.6 points | −0.3 points | −0.4 to +0.7 points |
+
+* **Read the controls as the error.** They should be 0. So a gain under about 3 % cannot be seen, and none above it is there. The ranges the script prints are narrower than that.
+* **20.18 against 20.18a is the cleanest pair:** the two cam maps are the only tables that differ, and both were driven in summer.
+* **Air at the same throttle** reads −1.3 % on 20.19e, but the cold 20.19c drive, without the cam step, reads −3.7 %. That is the weather, not the cam.
+* **Hills:** in 5th gear 3 % of torque is the same pull as 0.3 % of road grade (estimated for about 1630 kg). The check compares moments 2 to 4 s apart in one gear, so most of the grade cancels.
+* **The old pedal figure** came from 7-15 and 7-16: 19 and 38 steady one-second windows at load 1.03 to 1.35. They read +4.0 and +0.6 points; 7-17, 7-17 #2 and 7-18, with 630 windows, read 0.0, +0.4 and +0.2; 20.18 reads +0.2.
+* **For 20.19g:** taking the cam back at 1600 to 2200 rpm should cost nothing one can feel. Thin there: few pull-aways are logged.
+* **Not tested:** full pedal. There is no held full-throttle run on 20.19e or f. The cam cells from load 1.5 up are the same in 20.19c, e, f and g.
+* **What would settle a smaller gain:** both bins on the same road on the same day, 4th gear from 1800 to 3600 rpm at a fixed pedal, in both directions.
