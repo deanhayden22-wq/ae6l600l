@@ -14522,3 +14522,22 @@ Cruise at 3350 rpm, one minute in closed loop (load 0.72) with the fault, then o
 * **The step in the log, by fuel flow:** +1 % at 18 to 20 l/h, +2.5 % from 20 to 31 l/h, the same at 21 and at 29. A pump or filter at its end would get worse with flow.
 * **Airflow signal:** manifold pressure at the same logged load rises by 0.4 to 0.7 % across the stop. That is the most the airflow signal can explain.
 * **Not found.** Left are a small loss of pressure while the pump runs at 100 %, or the sensors. Only a fuel pressure gauge or sender tells. The size, 2.5 %, is within the ±3 % the notes give for one day's wideband.
+
+---
+
+## 585. The proposed gear thresholds widen the narrowest gap from 7 to 10 % slip and change nothing else; the present ones have not misread an engaged gear yet — **ANSWERS plan row 399; FOLLOWS item 484; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/gear_thresholds_trace.txt`. Check: `scripts/trace/emu_gear_thresholds.py` (4 checks, all PASS).
+
+Slip (wheels slower than the engine says) until the gear is misread, in the whole program:
+
+| Gear | 7197 / 5350 / 4101 / 2967 (now) | 7700 / 5480 / 4250 / 2967 (proposed) |
+|---|---|---|
+| 2nd | 16 % slower = 1st, 15 % faster = 3rd | 21 %, **12 %** |
+| 3rd | **7 %** slower = 2nd, 22 % faster = 4th | **10 %**, 18 % |
+| 4th | 10 % slower = 3rd, 25 % faster = 5th | 13 %, 25 % |
+| 5th | 20 % slower = 4th | 20 % |
+
+* **Full pedal:** 1st, 2nd and 3rd read as one another give the same torque request, boost target, duty and timing. Only 4th read as 3rd differs: 379 in place of 350 at 3600 rpm and up to 7.5 points more duty.
+* **Logs:** of 1.38 million rows since 7-19, 3,950 would show another gear, all of them between gears. Tyres do not matter so far: 5th is 2371 to 2373 rpm per mile in every folder.
+* **So:** fine to put in with another edit (all three tables A, B, C alike), not worth a flash of its own.

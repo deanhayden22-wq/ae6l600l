@@ -1,0 +1,81 @@
+====================================================================================================================
+GEAR DETECTION AFTER THE GEARBOX SWAP
+====================================================================================================================
+Date           : 2026-12-31 (Batch 56 row 399, corrections item 585)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_gear_thresholds.py (all PASS); fn_dump listings.
+Builds on      : items 120, 153, 484
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 399): do the present thresholds name the right gear, and what would the proposed ones change?
+
+SHORT ANSWER: right gear now, right gear with the proposal, more room between 3rd and 2nd. No effect on power or boost except if 4th were read as 3rd.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+A copy of 20.19e with the proposed numbers in tables A, B and C. In each gear the road speed is moved away from the engine speed in steps of 1 % until the gear byte [6810] changes. Full pedal
+with the gear byte held at a wrong gear. All logs since 7-19: rows whose gear would change.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    rpm per mile of each gear: 1: 11230 2: 6103 3: 4983 4: 3708 5: 2375
+    gear | slower wheels by % until misread (as), faster by % | 20.19e | proposed (99 = not within 30 %)
+       1 | 99 (None)  99 (None) | 99 (None)  99 (None)
+       2 | 16 (1)  15 (3) | 21 (1)  12 (3)
+       3 |  7 (2)  22 (4) | 10 (2)  18 (4)
+       4 | 10 (3)  25 (5) | 13 (3)  25 (5)
+       5 | 20 (4)  99 (None) | 20 (4)  99 (None)
+    full pedal, real gear, gear byte held at, rpm | torque request, boost target psi, duty, timing, plate
+       3 3 3600 | 379 18.3 75.0 14.6 96
+       3 3 4800 | 369 18.3 72.5 16.9 96
+       3 3 6200 | 355 16.3 53.4 20.4 96
+       3 2 3600 | 379 18.3 75.0 14.6 96
+       3 2 4800 | 369 18.3 72.5 16.9 96
+       3 2 6200 | 355 16.3 53.4 20.4 96
+       4 4 3600 | 350 18.3 73.5 14.6 96
+       4 4 4800 | 350 18.3 65.0 16.9 96
+       4 4 6200 | 350 16.3 52.2 20.4 96
+       4 3 3600 | 379 18.3 75.0 14.6 96
+       4 3 4800 | 369 18.3 72.5 16.9 96
+       4 3 6200 | 355 16.3 53.4 20.4 96
+       2 2 3600 | 379 18.3 75.0 14.6 96
+       2 2 4800 | 369 18.3 72.5 16.9 96
+       2 2 6200 | 355 16.3 53.4 20.4 96
+       2 3 3600 | 379 18.3 75.0 14.6 96
+       2 3 4800 | 369 18.3 72.5 16.9 96
+       2 3 6200 | 355 16.3 53.4 20.4 96
+       2 1 3600 | 379 18.3 75.0 14.6 96
+       2 1 4800 | 369 18.3 72.5 16.9 96
+       2 1 6200 | 355 16.3 53.4 20.4 96
+    logged rows whose gear would change: {'n': 1383347, '(1, 2)': 1521, 'between gears': 3950, '(2, 3)': 855, '(3, 4)': 1570, '(5, 4)': 4}
+    5th gear, rpm per mile (middle value) by log folder: 11-20 20.19c 2373, 11-28 20.19e 2373, 12-9 20.19e 2373, 7-19 20.19 2372, 7-26 20.19b 2373, 7-29 20.19c 2372, 8-14 weekend 20.19c 2373, 8-2 20.19c 2372, 8-22 20.19c 2372, 8-4 2 20.19c 2372, 8-8 20.19c 2371
+    T0 PASS every function ran
+    T1 PASS 3rd stands 10 % slip before it reads as 2nd, now 7
+    T2 PASS narrowest gap of any gear: 10 % against 7
+    T3 PASS 3rd read as 2nd changes nothing at full pedal
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE BORDERS of the proposal lie near the middle between the gears: 5480 between 6102 and 4983, 4250 between 4983 and 3708.
+2. WHO READS [6810]: 18 functions carry its address, among them the torque limit (item 120), boost compensation by gear (515), the overrun steps (103, 113) and the per gear timing tables, which
+   are multiplied by 0 (128). Cruise control has its own copy [5FC0].
+3. THE LOGGED ROWS that change are clutch-open moments: see "between gears".
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The clutch has not been seen to slip 7 % in any log; whether it ever will is not known.
+- Gear ratios are measured from the logs, not from a data sheet.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
