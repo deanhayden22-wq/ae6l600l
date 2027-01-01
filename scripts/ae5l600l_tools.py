@@ -1238,7 +1238,7 @@ The Tau value is an "Enrichment Adder Multiplier" - it scales how much
 additional fuel is added during transient load conditions.
 """)
 
-    print("  Tau Input A Rising Load Activation (addr 0xCD6E6):")
+    print("  Load Rise Fuel (ECT), three coolant rows from 0xCD6E6 (not used / valves open / valves shut):")
     print("  (When engine load is INCREASING)")
     eload_axis = read_floats(rom, 0xCCDCC, 3)
     tau_rising = read_uint16s(rom, 0xCD6E6, 48)
@@ -1253,7 +1253,7 @@ additional fuel is added during transient load conditions.
             print(f"  {tau_rising_val[row*16+col]:>7.3f}", end="")
         print()
 
-    print("\n  Tau Input A Falling Load Activation (addr 0xCD746):")
+    print("\n  Load Fall Fuel 1, Valves Open (ECT) (addr 0xCD746):")
     print("  (When engine load is DECREASING - fuel cut / decel)")
     tau_falling = read_uint16s(rom, 0xCD746, 16)
     tau_falling_val = [x * 0.00048828125 for x in tau_falling]

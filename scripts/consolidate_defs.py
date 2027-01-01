@@ -178,6 +178,7 @@ def build_missing_table_xml(name, address, category, scaling, description):
 # ---------------------------------------------------------------------------
 
 def main():
+    sys.exit('Retired 2027-01-01: the definition file is finished and stands alone; this would sort its tables into the old groups.')
     if not os.path.isfile(XML_PATH):
         print(f"ERROR: XML file not found: {XML_PATH}")
         sys.exit(1)

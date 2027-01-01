@@ -5,17 +5,18 @@ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
 import definition_tables as T
 from emu_torque_self_tests import mk
 import emu_requested_torque as Q
-PAT, TAG = 'Fuel|Enrich|Tau|OverRun|Low PW|Mass Air|Load Limit', 'fuel tables'
-FALL = 'coolant factor of the fuel taken back when load falls; not a switch-on limit. '
+PAT, TAG = T.FUEL, 'fuel tables'
+FALL = 'coolant factor of the fuel taken back when load falls. "Tau Input A Falling Load Activation" until 2027-01-01. '
+RISE = 'coolant factor of the extra fuel when load rises. Cut out of "Tau Input A Rising Load Activation" 2027-01-01. '
 N = {
- 0xCD6E6: ('`[6350]` coolant only', 'no', 'three separate coolant tables for a load rise, not a load axis. Row 1: never used. Row 2: tumble valves open, normal driving. Row 3: tumble valves shut'),
- 0xCD746: ('', 'no', FALL + 'Tumble valves open, first part'), 0xCD766: ('', 'no', FALL + 'Tumble valves shut, first part'),
- 0xCD848: ('', 'no', FALL + 'Tumble valves open, second part'), 0xCD868: ('', 'no', FALL + 'Tumble valves shut, second part'),
+ 0xCD706: ('', 'yes', RISE + 'Tumble valves open, normal driving'), 0xCD726: ('', 'yes', RISE + 'Tumble valves shut'),
+ 0xCD746: ('', 'yes', FALL + 'Tumble valves open, first part'), 0xCD766: ('', 'yes', FALL + 'Tumble valves shut, first part'),
+ 0xCD848: ('', 'yes', FALL + 'Tumble valves open, second part'), 0xCD868: ('', 'yes', FALL + 'Tumble valves shut, second part'),
  0xCE5A4: ('', 'yes', 'step at which open loop enrichment comes in; not fuel learning. "AFL Ramp Rate" until 2027-01-01'),
  0xCFA38: ('', 'yes', 'dead time of the closed loop fuel model. "Intake Duty Correction A" until 2027-01-01'), 0xD121C: ('', 'yes', 'time constant of the same model. "Exhaust Duty Correction A" until 2027-01-01'),
  0xCC830: ('', 'no', 'factor on the after-start fuel while the test-mode connector is joined; ECUFlash shows half the real number'),
- 0xD39A8: ('`[6624]` engine speed', 'no', 'nothing to do with injectors; map switching for a pulse of timing'),
- 0xD2D28: ('`[6624]` engine speed', 'no', 'lower speed limit for the table above'), 0xD2D2C: ('`[6624]` engine speed', 'no', 'upper speed limit, not a pulse width'),
+ 0x357C8: ('numbers in the code', 'yes', 'upper and lower limit of the rear sensor trim; 0 in the tune, +0.5 and -0.5 in stock'),
+ 0xCC410: ('sets `[7BCC]`', 'yes', 'extra fuel after every fuel cut, until the rear sensor reads rich'),
  0xCCD30: ('', 'no', 'only the intake air part of timing is looked up; all cells are 0'),
  0xD0244: ('never looked up', 'yes', ''), 0xD0404: ('never looked up', 'yes', ''), 0xD05C4: ('never looked up', 'yes', ''),
  0xCD14C: ('worked out: larger of target boost `[5CA8]` and outside pressure, minus manifold pressure', 'yes', ''),
@@ -35,20 +36,20 @@ N = {
  0x35FFC: ('a number in the code', 'yes', 'limits the rear sensor trim; 0 in the tune, 0.5 in stock'), 0x21CAC: ('a number in the code', 'yes', ''),
  0x20384: ('a number in the code', 'yes', ''), 0xAAE20: ('a number in the lookup record', 'yes', ''), 0x4BBAC: ('numbers in the code', 'yes', 'the 100 % step is not in this list'),
 }
-WRONG_NUMBER = {0xCC830, 0xD39A8}                         # shown scale is not the scale of the code
+WRONG_NUMBER = {0xCC830}                         # shown scale is not the scale of the code
 GOOD = {(1.0, 0.0), (.001, 0.0), (.00025, 0.0), (100.0, -100.0), (14.7, 0.0), (-14.7, 0.0), (1.19048, 0.0)}
 
 if __name__ == '__main__':
     ok = []
     def report(n, good, s):
         ok.append(bool(good)); print(n, 'PASS' if good else 'FAIL', s)
-    rows, bad, n = T.build(PAT, {a: v for a, v in N.items()})
+    rows, bad, n = T.build(PAT, T.notes())
     if '--write' in sys.argv:
         T.write(TAG, rows)
-    report('F1', not bad and n == dict(record=77, list=38), f'{n}: axes and compared cells agree with the code; problems: {bad}')
+    report('F1', not bad and n == dict(record=61, list=20), f'{n}: axes and compared cells agree with the code; problems: {bad}')
     bl = {a: s for a, s in T.scales(PAT).items() if s and (round(s[0], 2), s[1]) not in {(round(x, 2), y) for x, y in GOOD}}
-    report('F2', set(bl) == {0xD0244, 0xD0404, 0xD05C4, 0xCFD30, 0xCFEF0, 0xCCDA0}, f'numbers shown = numbers used, apart from the 6 shown as an air/fuel ratio: {[hex(a) for a in bl]}')
-    t = {x.address: x for x in T.tables(PAT)}
+    report('F2', set(bl) == {0xCFD30, 0xCFEF0, 0xCCDA0}, f'numbers shown = numbers used, apart from the 3 shown as an air/fuel ratio: {[hex(a) for a in bl]}')
+    t = {x.address: x for x in T.tables('.')}
     report('F3', T.D.read_table(T.C, 0xAC338)['values'][0] == 1.0 and t[0xCC830].read(T.C)[0] == .5, '0x0CC830 is 1.0 in the code, 0.5 in ECUFlash')
     doc = open(os.path.join(T.R, 'docs/definition-names-checked.md')).read()
     report('F4', all(r in doc for r in rows), 'the document holds exactly these rows')

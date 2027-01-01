@@ -164,7 +164,7 @@ cylinders 1–4 in that order is not independently confirmed.)
 
 > **Corrected 2026-12-30 (corrections items 115 and 414): the next paragraph is wrong.** A separate
 > small-pulse multiplier exists: record `0x0AC760`, data `0x0CD078`, ×1.266 at 0.3 ms falling to ×1.0 at
-> 0.6 ms, below 4000 rpm. It has no definition. See §6 for what to scale.
+> 0.6 ms, below 4000 rpm. ECUFlash shows it as "Small Pulse Fuel Multiplier" since 2027-01-01. See §6 for what to scale.
 
 **So: no separate low-pulse-width linearisation table exists on this ROM.** The
 `32BITBASE` feature of that name is not present here — the pulse-width-indexed
@@ -339,12 +339,12 @@ search and has nothing to do with fuel.
   keep the steps where they are now (arithmetic, not tried on the car).
   Whether 66.7 % is short below 7.6 psi, the ROM cannot say.
 - **Fuel use sent to the dash** @ `0x0C14D0` = **9.025 cc/s (541.5 cc/min)**, f32,
-  no definition (corrections item 339). The ECU sends injector time × rpm × this
+  "Dash Fuel Use Assumed Injector Flow" since 2027-01-01 (corrections item 339). The ECU sends injector time × rpm × this
   number to the other units. Left alone with 1000 cc/min injectors the reported
   fuel use is about 0.55 of the real one; divide it by k to keep it right
   (arithmetic, not tried on the car). Fuelling does not read it. That the dash
   uses it for fuel economy is inferred.
-- **Small-pulse multiplier, no definition** (corrections item 414). Below 4000 rpm
+- **Small-pulse multiplier**, "Small Pulse Fuel Multiplier" since 2027-01-01 (corrections item 414). Below 4000 rpm
   and below a base pulse of 0.6 ms the ECU adds up to 26.6 % fuel. The numbers are
   absolute times, so they belong to the swap:
 
@@ -367,7 +367,7 @@ search and has nothing to do with fuel.
   416): a fuel flow axis in ms × rpm / 60. Scale by k. Left alone the test works with
   too little exhaust heat; engine running is not affected.
 - **The list is complete as far as the code shows** (item 416). Every reader of the
-  injector time cells was checked. The six entries without a definition are group 4
+  injector time cells was checked. The six entries that had no definition are group 4
   of `scripts/injector_rescale.py` and both worksheets. Injection timing needs no
   change: the angle does not depend on the pulse length.
 - **Per-injector trim data** — see the open question in §3.

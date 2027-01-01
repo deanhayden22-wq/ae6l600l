@@ -107,7 +107,7 @@ SCALE_AXIS = [
 
 # ---------------------------------------------------------------------------
 # GROUP 4 -- in injector time or injector flow, but NO definition names them,
-# so ECUFlash cannot show them (corrections items 324, 339, 414, 416).
+# when this was written (corrections items 324, 339, 414, 416). Since 2027-01-01 ECUFlash shows all but 0xC7360.
 # All big-endian float32.  (address, count, "k" multiply / "1/k" divide, note)
 # ---------------------------------------------------------------------------
 UNDEFINED = [
