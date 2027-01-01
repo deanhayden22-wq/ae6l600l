@@ -15464,3 +15464,15 @@ Trace: `disassembly/analysis/undefined_levers_pull_trace.txt`. Script: `scripts/
 * **Cam:** `0x0AF764`, 2.8°.
 * **Leave `0x0D2D10` and `0x0D2D30` at 0.0:** a step below 0 adds up and took 31° of timing out by the end of the pull.
 * **Limit:** compared by highest and lowest value over the pull, one gear, 80 °F.
+
+---
+
+## 650. In the first seconds of a start the undefined tables that act are transient fuel and idle air; one factory cell gives a start at 0 °C 17 % more fuel — **ANSWERS plan row 452; ADDS to items 414 and 464; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/undefined_levers_start_trace.txt`. Scripts: `scripts/trace/emu_undefined_levers_more.py start`; `scripts/trace/emu_start_at_freezing.py`.
+
+* **`0x0ACD90` is 0 at every temperature except 2.75 at 0 °C.** Mean pulse in the first 3 s there: 3381 µs, without the cell 2885. In the next 3 s 3 % more. At −5 and 5 °C about half of that, at 10 °C nothing. Stock has the same.
+* **So** a start right at freezing smells richer than one at 50 °F. That is the factory's choice. Why only there is not known.
+* **Self-test tables (item 644):** a changed one gives P0606 during the start and the fuel is gone within 3 s.
+* **Idle air:** `0x0AF1CC`, `0x0AF194`, `0x0AF398` turn air into throttle plate. Leave them.
+* **Not tried:** single numbers during a start.
