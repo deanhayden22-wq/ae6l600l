@@ -1,11 +1,11 @@
 ====================================================================================================================
-THE TIP-IN TIMING PULL: 0x041EEE AND 0x04209A DECIDE WHEN [805C] TAKES 12 TO 30 DEGREES OUT JUST AFTER THE PEDAL IS PRESSED
+THE TIP-IN TIMING PULL: 0x041EEE AND 0x04209A DECIDE WHEN [805C] TAKES 8 TO 30 DEGREES OUT JUST AFTER THE PEDAL IS PRESSED
 ====================================================================================================================
 Date           : 2026-12-30 (Batch 10 row 29, corrections item 224)
 Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
 Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
                  (md5 8218227088515ae8565b136be6377e73).
-Method         : fn_dump listings; scripts/trace/emu_tipin_timing_pull.py (6 checks, all PASS); scripts/trace/replay_tipin_timing_pull.py
+Method         : fn_dump listings; scripts/trace/emu_tipin_timing_pull.py (7 checks, all PASS); scripts/trace/replay_tipin_timing_pull.py
                  (logged presses replayed through the ROM code).
 Builds on      : fn_042506_trace.txt (the output side, 0x042506 and 0x042368; its NOT ESTABLISHED a, c, d are answered here),
                  timing_sum_trace.txt ([805C] is added to all four cylinders' timing), overrun_timing_trace.txt ([8028]).
@@ -28,9 +28,22 @@ They run a timing pull that damps the shunt when the pedal is pressed.  It is la
     3000), the pull is on.  It goes off when speed is no longer over it by about 2 (30 from 3000), after 24 calls at a time, or at the end of
     the window.  So it acts on each quick RISE of speed, and not on a steady or falling one [N1].
 
-  HOW MUCH [G1]
-    Warm, deepest: gear 1 -30.6, gears 2 and 3 -24.5, gear 4 -18.4, gear 5 -12.2 degrees.  Colder engines get less (x 0.30 up to 40 C, x 1 from 80).
-    It is switched on and off in one step, with no ramp.
+  HOW MUCH [G1 G2]   (corrected 2027-01-01: it is not one figure per gear; the figures of [G1] are the deepest case only)
+    [805C] = table x step x coolant factor (0x042506, mechanism in fn_042506_trace.txt).
+    Table (0x0ADE58 + 40 per gear, the same data in all five): read at the PEAK of [62F4] since the pull was armed.  -25.0 at 0, -15.1 from
+    12.5, a straight line between.  Arming needs 1.56, so the first pull after a press is at most -23.7; a quick plate gives -15.1.
+    Step (0x0D3DC0 on), by gear and by the number of the pull since arming (first, second, third):
+        gear 1 under 3000 rpm        1.25  0.75  0.25          gear 4    0.75  0.25  0
+        gear 1 from 3000, 2 and 3    1     0.5   0             gear 5    0.5   0.25  0
+    First pull, warm, degrees [G2]:      gear 1 under 3000    gear 1 from 3000, 2 and 3    gear 4    gear 5
+        peak [62F4] 1.6 (just armed)          -29.6                   -23.7                -17.8     -11.9
+        peak 5                                -26.3                   -21.0                -15.8     -10.5
+        peak 12.5 or more                     -18.9                   -15.1                -11.3      -7.6
+    A second pull comes when speed dips and rises again while armed: gear 2 gave -23.7 then -11.9, gear 1 -29.6, -17.8, -5.9 [G2].
+    Deepest [G1]: gear 1 -30.6, gears 2 and 3 -24.5, gear 4 -18.4, gear 5 -12.2.  That needs a pull that ran its full 24 calls: the arming is then
+    dropped and taken again with peak and count at 0, and if [62F4] has by then fallen to 0.6 (still armed) the table reads -24.5.
+    Colder engines get less (x 0.30 up to 40 C, x 0.5 at 60, x 1 from 80).  Each pull is switched on and off in one step, with no ramp.
+    The median logged pull of -15.5 below fits the quick-plate row (inferred: [62F4] was not logged).
 
   IN THE LOGS (20.19c and 20.19e, 57 log files, 2051 presses from a closed pedal above 8 mph)
     420 of them, picked at random, were replayed through the ROM code:
@@ -44,7 +57,8 @@ They run a timing pull that damps the shunt when the pedal is pressed.  It is la
   one row.
 
   FOR THE TUNE: identical in stock, 20.19c and 20.19e, and no definition covers it.  Whether the driver feels it as a stumble is not established.
-  Its limits: 0x0D2C70..0x0D2C8C (trigger), 0x0D2C6C (plate), 0x0D29CE / 0x0D29D4 (window), tables 0x0ADE58 + 40 per gear (size).
+  Its limits: 0x0D2C70..0x0D2C8C (trigger), 0x0D2C6C (plate), 0x0D29CE / 0x0D29D4 (window), tables 0x0ADE58 + 40 per gear and
+  the step arrays 0x0D3DC0 on (size).
 
 NOT ESTABLISHED
   * What [73E8] > 1.25 stands for in practice; it was 1.0 on every path read so far (ffb_residual_trace.txt).

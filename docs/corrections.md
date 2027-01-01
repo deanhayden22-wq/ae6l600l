@@ -9219,13 +9219,18 @@ Not established: what sets the throttle-system fault bytes `[972C]`..`[9741]` (`
 
 ## 224. Pressing the pedal can pull 12 to 30 degrees of timing for a moment: a stock anti-shunt term, seen in the logs — **ANSWERS plan row 29 and item 107's open points on `0x042506`; 2026-12-30; SINGLE READER**
 
-`disassembly/analysis/tipin_timing_pull_trace.txt`; `scripts/trace/emu_tipin_timing_pull.py` (6 checks PASS);
+`disassembly/analysis/tipin_timing_pull_trace.txt`; `scripts/trace/emu_tipin_timing_pull.py` (7 checks PASS);
 `scripts/trace/replay_tipin_timing_pull.py` (log replay). Same bytes in stock, 20.19c and 20.19e; no definition.
 
 * **Window** (`0x041EEE`): 0.7 s from the moment the pedal leaves closed, in gear, 600 to 6000 rpm, 4 to 200 km/h. It is armed when the
   throttle plate opens quickly.
 * **Trigger** (`0x04209A`): engine speed over its own lagged value `[804C]` by 22 rpm, or 50 from 3000 rpm. Steady or falling speed: no pull.
-* **Size** (`[805C]`, warm): up to 30.6 degrees in 1st, 24.5 in 2nd and 3rd, 18.4 in 4th, 12.2 in 5th. On and off in one step.
+* **Size** (`[805C]`, warm; corrected 2027-01-01, it is not one figure per gear): table x step. The table is read at the peak of the plate
+  movement `[62F4]` since arming: 25.0 degrees at none, 15.1 for a quick plate (12.5 or more). The step goes by gear and by the number of the
+  pull: 1st under 3000 rpm 1.25 / 0.75 / 0.25; 1st from 3000, 2nd and 3rd 1 / 0.5 / 0; 4th 0.75 / 0.25; 5th 0.5 / 0.25. First pull just after
+  arming: 29.6 in 1st under 3000 rpm, 23.7 in 1st from 3000 and in 2nd and 3rd, 17.8 in 4th, 11.9 in 5th; with a quick plate 18.9 / 15.1 /
+  11.3 / 7.6. The 30.6 / 24.5 / 18.4 / 12.2 first given here are the deepest case, after a full-length pull has re-armed with the plate nearly
+  settled. The median logged pull of 15.5 fits the quick-plate figure (inferred). On and off in one step.
 * **Logs:** of 420 random pedal presses in 20.19c/e, 254 show a sudden timing drop. The ROM code replayed on the logged data gives a pull in
   190 of those, with the same median size (-15.4 against -15.5 degrees), and none in 156 of the 166 presses without a drop.
 * **It is not knock retard.** A one-to-three-row timing drop of about 15 degrees just after tip-in, with FBKC at 0, is this term.
