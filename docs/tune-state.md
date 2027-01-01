@@ -991,6 +991,21 @@ Verified diff 19c -> 19e: **457 bytes / 65 runs**, checksum valid, every changed
 **12-31 log:** open loop now starts near load 1.0; MAF and load comp changes landed as predicted; the 2.83 V error fell by
 about a third, not half. One -1.0 FLKC. Top end not driven. Full entry in `logs/REVIEW_LOG.md`.
 
+### 20.19f -> 20.19g — BUILT 2027-01-01, NOT FLASHED
+
+Three edits Dean chose together on 2027-01-01. Reasons and evidence: [20.19g tune proposal](https://claude.ai/artifact/Ldpd2xqkKdXZZRE2xgoT4t).
+98 bytes differ from 20.19f: 94 in the cells below and 4 of checksum (17/17 records valid).
+
+- **MAF Sensor Scaling**, 4 points (g/s): 2.827 V 71.11 -> 69.40, 3.151 V 106.72 -> 104.60, 3.260 V 122.41 -> 120.20,
+  3.520 V 163.45 -> 158.50 (thin evidence).
+- **Intake cam, Cruise and Non-Cruise**, 11 cells each, back to 20.19c: 1600 rpm x load 1.1 / 1.2 / 1.3 = 11.92 / 12.29 / 12.79;
+  1900 x 1.0 to 1.3 = 12.73 / 10.00 / 10.75 / 11.75; 2200 x 1.0 to 1.3 = 12.50 / 10.00 / 10.75 / 11.75.
+- **Base timing, all four maps**, 10 cells: 4000 rpm x load 1.67 / 1.90 = 16.21 / 14.10; 4400 x 1.44 / 1.67 / 1.90 = 16.91 / 16.91 / 15.16;
+  4800 x 1.44 / 1.67 / 1.90 = 17.62 / 17.62 / 15.86; 5200 x 1.67 / 1.90 = 17.62 / 16.21.
+
+**The timing cells and three of the MAF points share airflow (3.14 to 3.48 V).** If mid boost knocks, undo the timing first. Score it on FBKC and FLKC.
+Not built from the plan of 2026-12-11: the timing cut at 3000 to 3700 rpm, which waits for 15 minutes of highway.
+
 ### Owner notes after batch 6 (2026-11-29)
 
 - **The 80 % wastegate duty cap is intentional.** "Max Wastegate Duty Limit Post-Compensation" (`0x014004`,
