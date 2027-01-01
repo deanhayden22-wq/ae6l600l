@@ -2,6 +2,7 @@
 
 > **20.19g (2027-01-01) is not in this page.** It is 20.19f plus the airflow curve, the cam half of the plan and up to 1.05 degrees MORE base timing at 4000 to 5200 rpm, load 1.44 to 1.9, half the tip-in timing pull, and 2 to 6 points more throttle plate at 2400 to 3200 rpm from 40 to 75 % pedal.
 > Once it is flashed, score against 20.19f drives and read section 1 as "the tune on the car". Anything further from section 2 goes on top of 20.19g, not 20.19f.
+> What 20.19g changes for this page (item 616): the highway zone stays as in 20.19f; the pull-away zone gets up to 3.7° less cam; the timing it adds lies at part pedal and is not tried by a full pedal pull. The cam step it makes at 2200 to 2500 rpm does no harm (612).
 
 From items 545 and 580 to 595. **Corrected 2027-01-01 (item 607): the car runs the real 20.19f (MAF curve, load compensation, open loop fuel) since 2026-12-31.** The timing and cam edits below are
 the owner's list of 2026-12-11, here "the December plan"; this page used to call them 20.19f. The cam half is now in 20.19g, built 2027-01-01 (`docs/tune-state.md`); the timing half is not built. Details: `staged-20.19f.md`. Channels for a special test: `logs/logcfg_car_groups.txt`, letter in the table, in place of the SWAP block of `logs/logcfg.txt`.
@@ -32,7 +33,8 @@ The knock cells were not logged. `logs/logcfg.txt` has them all now (item 610). 
 
 | Drive | Group | Stop or look when |
 |---|---|---|
-| One pull in 3rd, full pedal from 2500 rpm, **off at 5200**, warm, 40 s or more after a start, on a road where that is allowed (it ends near 63 mph) | H | boost over 20 psi for half a second; FBKC under −2.8; wideband leaner than the command by 0.5. The December plan does not change the pull (587); the real 20.19f changes the airflow curve only up to 3.26 V, and a pull with it has not been emulated |
+| One pull in 3rd, full pedal from 2500 rpm, **off at 5200**, warm, 40 s or more after a start, on a road where that is allowed (it ends near 63 mph) | H | boost over 20 psi for half a second; FBKC under −2.8; wideband leaner than the command by 0.5. The December plan does not change the pull (587); emulated with 20.19e, f and g (616): boost and duty the same, timing within 0.6° |
+| **With 20.19g only:** part pedal at 4000 to 5200 rpm, load 1.4 to 1.9, a few seconds at a time | none | FBKC or FLKC falls: take the added timing out first (`docs/tune-state.md`). Full pedal is at load 3.2 and more there |
 | Normal driving with pull-aways, a few weeks | none | FBKC, FLKC. About 3 minutes in the pull-away zone are needed |
 | Highway as it comes | none | one to two hours of cruise say something only if the gain is large |
 
@@ -44,15 +46,16 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 |---|---|
 | Pull: boost 18 to 19 psi, duty 54 to 64 %, no knock | the boost tables are right; the next limit is injector size (from about 5600 rpm) |
 | Pull: duty stands at the maximum table and boost is short | that table holds it, not the turbo |
-| Pull-aways: FEWER | the cam was it; leave it there |
+| Pull-aways: FEWER | with 20.19g: the cam was it; leave it there. With 20.19f the cam is still that of 20.19e, so it was not the cam |
 | Pull-aways: not enough yet after 5 minutes in the zone | the gain is small; fuel and load rise are next (541) |
-| Highway: FEWER | real knock, and timing is the lever. A next small step down is justified |
-| Highway: not enough yet after 60 minutes in the zone | 0.7° does little. Do not take more out before the knock cells have been logged (every log has them since item 610) |
+| Highway: FEWER | with 20.19f or g: fuel and load did it, and the timing half may not be needed. Only after the timing half is built: real knock, and timing is the lever |
+| Highway: not enough yet after 60 minutes in the zone | the change does little. Do not take more out before the knock cells have been logged (every log has them since item 610) |
 | Mixture follows the defrost | electrical. Do not touch fuel tables |
 
 ## 5. Not now
 
 * Learning below load 1.25 (593): takes off nothing more than now.
-* The airflow curve at 8 to 12 g/s (528, 594): the signal itself moved between summer and November. Look at the sensor first.
+* The airflow curve at 8 to 12 g/s (528, 594): the signal itself moved between summer and November. Look at the sensor first. Learned fuel fell by 4 points with it, and closed loop corrects what is left (613).
+* A less sensitive knock detector (615): it would hide medium knocks. First see from the counters whether it is noise.
 
 The stop limits for FBKC and the wideband in step 3, and how to tell noise from knock in step 1, are judgement, not measured on this car.

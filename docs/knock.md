@@ -307,3 +307,8 @@ at load 1.15 wipes the whole learned table and takes IAM to 0.75.
 
 **With today's 0.72 s (item 605):** at steady full load in the learning window the table is wiped when the same spot knocks every 0.5 to 2 s: after 3 to 6 knocks FLKC reaches −4, and about 3° come back in half a second. Then it starts again. A knock every 2.5 s
 or slower did not wipe it in 20 s. Knock every 0.25 s does not end in that loop: IAM goes to 0 and FLKC to −15. In a log it looks like a saw: −1, −2, −3, −4, 0 with IAM at 1.0 all the time.
+
+## A less sensitive detector? Not yet (item 615)
+
+With the factor at `0x0D5C5C` 20 % higher (4.25 for 3.55), single knocks of 2 to 2.6 times the normal signal are mostly missed; those of 4 times are still seen. How many false trips it takes off depends on the noise of this car, which has not been logged.
+Log the counters first (item 610).

@@ -1,0 +1,59 @@
+====================================================================================================================
+WHY 6 % MORE AIRFLOW GIVES UP TO 7.6 % MORE INJECTOR TIME
+====================================================================================================================
+Date           : 2027-01-01 (Batch 60 row 423, corrections item 614)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/AE5L600L 20g rev 20.19e.bin (md5 8218227088515ae8565b136be6377e73)
+Method         : scripts/trace/emu_more_fuel_than_airflow.py (4 checks, all PASS): every factor of the pulse formula read before and after, then the same with flat tables.
+Builds on      : items 36, 115, 414, 602
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 423): item 602 left open why injector time goes up by more than the airflow signal.
+
+SHORT ANSWER: the tables "Per Injector Pulse Width Compensation A to D". They are read at the pulse length itself, so a longer pulse lands on a higher cell. All of the surplus is theirs.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The nine points of item 602. Changes are in ln %, so that the factors add up: 5.83 ln % is 6.0 %, 7.30 is 7.6 %. Then the four tables are made flat in memory and the points run again.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    true g/s, rpm | injector time cylinder 1, us | change in %: load, mixture, AFC + AFL, compensation, small pulse | sum, measured | compensation of cylinders 1 to 4
+        8.3 1500 | 1908 > 2036 | +5.82 +0.00 +0.00 +0.71 +0.00 | +6.54 +6.54 | +0.71 +0.39 +0.71 +0.18
+        8.3 2000 | 1384 > 1488 | +5.82 +0.00 +0.00 +1.48 +0.00 | +7.30 +7.32 | +1.48 +1.49 +1.48 +1.48
+        8.3 2500 | 1092 > 1166 | +5.82 +0.00 +0.00 +0.71 +0.00 | +6.53 +6.53 | +0.71 +0.64 +0.72 +0.73
+        9.0 1500 | 2084 > 2210 | +5.82 +0.00 +0.00 +0.07 +0.00 | +5.89 +5.88 | +0.07 +0.10 +0.07 +0.17
+        9.0 2000 | 1526 > 1626 | +5.82 +0.00 +0.00 +0.58 +0.00 | +6.39 +6.39 | +0.58 +0.00 +0.29 -0.29
+        9.0 2500 | 1196 > 1278 | +5.82 +0.00 +0.00 +0.76 +0.00 | +6.58 +6.59 | +0.76 +0.68 +0.77 +0.78
+       10.0 1500 | 2318 > 2460 | +5.83 +0.00 +0.00 +0.08 +0.00 | +5.91 +5.90 | +0.08 +0.11 +0.08 +0.19
+       10.0 2000 | 1713 > 1827 | +5.83 +0.00 +0.00 +0.63 +0.00 | +6.47 +6.47 | +0.63 +0.00 +0.32 -0.33
+       10.0 2500 | 1348 > 1440 | +5.83 +0.00 +0.00 +0.84 +0.00 | +6.67 +6.66 | +0.84 +0.75 +0.84 +0.86
+    compensation made flat: load, injector time | +5.82 +5.83; +5.82 +5.82; +5.83 +5.83;
+    cylinder 1, 1200 to 4000 rpm: fuel that comes with 1 % more airflow, steepest places: 1.35 % (3000 rpm, 11.0 to 12.0 ms), 1.33 % (3600 rpm, 8.0 to 9.0 ms), 1.22 % (2000 rpm, 1.0 to 1.5 ms), 0.54 % (2400 rpm, 11.0 to 12.0 ms), 0.63 % (3600 rpm, 9.0 to 10.0 ms), 0.69 % (1200 rpm, 6.0 to 7.0 ms)
+    M0 PASS every function ran
+    M1 PASS the factors add up to the measured change within 0.05 %
+    M2 PASS all of the surplus is the per-injector compensation; mixture, trims and small-pulse factor do not move
+    M3 PASS with flat compensation tables injector time follows load exactly
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. THE SUM of the factors equals the measured change within 0.05 %, and with flat tables injector time follows load exactly. Nothing else is involved.
+2. WORST PLACE OF THE NINE: 8.3 g/s at 2000 rpm, a pulse of 1.4 ms.
+3. NOTHING TO EDIT: the tables are the stock shape. Closed loop takes out the surplus. In open loop an airflow error of 1 % can become 1.35 % of fuel at 3000 rpm and 11 to 12 ms.
+4. OTHER INJECTORS: the pulse axes of these tables must be rescaled with them (docs/injector-rescale.md).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Steady points. The steepest places are read from the cylinder 1 table and were not run one by one.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

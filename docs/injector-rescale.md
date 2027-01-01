@@ -134,6 +134,8 @@ Each is 17 RPM × 17 BPW of `(x*.78125)-100` percentage trim — neutral is raw
 128. The data is dimensionless and does not scale; the **X axis** is
 "Last Calculated Base Pulse Width" in milliseconds and does.
 
+**Side effect (item 614):** the tables are read at the pulse length itself, so 1 % more airflow gives 0.54 to 1.35 % more fuel, depending on the place. That is stock behaviour.
+
 ### These ARE the ROM's pulse-width compensation — there is no other one
 
 Settled 2026-07-28 by tracing `0xFFFF7324` (`last_calc_base_pulse_width`), which

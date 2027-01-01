@@ -1,0 +1,145 @@
+====================================================================================================================
+THE OPEN POINTS OF ITEMS 595 TO 603
+====================================================================================================================
+Date           : 2027-01-01 (Batch 60 row 425, corrections item 616)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/AE5L600L 20g rev 20.19f.bin (md5 45d10ecbe5f87e04f62bd8796f1bcc1a)
+                 and rom/AE5L600L 20g rev 20.19g.bin (md5 a49efe02ae3e82fde2afa0da2498f08c)
+Method         : scripts/trace/open_points_in_logs_2.py on the raw logs; scripts/trace/emu_19g_in_the_score_zones.py (4 checks, all PASS).
+Builds on      : items 595 to 603, 605 to 607, 609, 612 to 615
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 425): which of them can old logs or the ROM settle, and does the page for the next drives still agree with them?
+
+SHORT ANSWER: six are settled or smaller, three need the car. The page did not fit 20.19f and 20.19g in four places; corrected.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The LIMITS of the nine traces, one by one. Logs: roll-on knock by cam group within equal air. Emulation: 20.19e, f and g at the points of the score zones and in the full pedal pull of item 587.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+Logs:
+    1. roll-on, 1600 to 2400 rpm, load 1.0 to 1.3, 4th and up, by intake air
+       under 65 F  cam 21                   0.23 min   2 | 8.55 a minute (1.04 to 30.87)
+       under 65 F  cam 10                   1.05 min   0 | 0.00 a minute (0.00 to 3.52)
+       under 65 F  19e/f                    4.57 min   0 | 0.00 a minute (0.00 to 0.81)
+       65 to 80 F  cam 21                   2.46 min   2 | 0.81 a minute (0.10 to 2.94)
+       65 to 80 F  cam 10                   2.82 min   0 | 0.00 a minute (0.00 to 1.31)
+       65 to 80 F  19e/f                    0.34 min   0 | 0.00 a minute (0.00 to 10.79)
+       80 to 95 F  cam 21                   3.06 min   5 | 1.63 a minute (0.53 to 3.81)
+       80 to 95 F  cam 10                   4.65 min   1 | 0.22 a minute (0.01 to 1.20)
+       80 to 95 F  19e/f                    0.00 min   0 | -
+       over 95 F   cam 21                   3.25 min   9 | 2.77 a minute (1.27 to 5.26)
+       over 95 F   cam 10                   2.33 min   1 | 0.43 a minute (0.01 to 2.39)
+       over 95 F   19e/f                    0.00 min   0 | -
+       under 80 F: cam 21 4 in 2.69 min, 19e/f 0 in 4.91; chance of so few or fewer with 19e/f if the cam did not matter: 1.6 %
+       under 80 F: cam 10 0 in 3.87 min, 19e/f 0 in 4.91; chance of so few or fewer with 19e/f if the cam did not matter: 100.0 %
+       cam 21 after the repairs of June, by air:
+          under 65 F                        0.00 min   0 | -
+          65 to 80 F                        0.70 min   2 | 2.85 a minute (0.34 to 10.28)
+          80 to 95 F                        1.75 min   2 | 1.15 a minute (0.14 to 4.14)
+          over 95 F                         2.84 min   9 | 3.17 a minute (1.45 to 6.01)
+       days of cam 21 by minutes, incidents:
+          5-28 20.15                        0.75 min   1 | 1.33 a minute (0.03 to 7.40)
+          5-30 20.16                        0.16 min   1 | 6.20 a minute (0.16 to 34.53)
+          6-13 17a leak fix                 0.61 min   0 | 0.00 a minute (0.00 to 6.06)
+          6-15                              0.15 min   0 | 0.00 a minute (0.00 to 24.81)
+          6-3 20.17                         0.31 min   1 | 3.20 a minute (0.08 to 17.82)
+          6-7 BIG 20.17a fixed              1.73 min   2 | 1.16 a minute (0.14 to 4.17)
+          7-12 20.18                        5.29 min  13 | 2.46 a minute (1.31 to 4.20)
+    2. 2400 to 3000 rpm, load 1.0 to 1.2, 4th and up
+       under 65 F  cam 21                   0.61 min   0 | 0.00 a minute (0.00 to 6.09)
+       under 65 F  cam 10                   0.44 min   0 | 0.00 a minute (0.00 to 8.30)
+       under 65 F  19e/f                    6.75 min   0 | 0.00 a minute (0.00 to 0.55)
+       65 to 80 F  cam 21                   9.06 min  10 | 1.10 a minute (0.53 to 2.03)
+       65 to 80 F  cam 10                   2.03 min   0 | 0.00 a minute (0.00 to 1.81)
+       65 to 80 F  19e/f                    1.34 min   1 | 0.75 a minute (0.02 to 4.17)
+       80 to 95 F  cam 21                  13.93 min  16 | 1.15 a minute (0.66 to 1.87)
+       80 to 95 F  cam 10                  14.33 min   9 | 0.63 a minute (0.29 to 1.19)
+       80 to 95 F  19e/f                    0.00 min   0 | -
+       over 95 F   cam 21                   3.08 min   8 | 2.59 a minute (1.12 to 5.11)
+       over 95 F   cam 10                   1.65 min   0 | 0.00 a minute (0.00 to 2.24)
+       over 95 F   19e/f                    0.00 min   0 | -
+    3. highway zone by rev
+       20.15                               10.45 min   2 | 0.19 a minute (0.02 to 0.69)
+       20.16                                0.29 min   0 | 0.00 a minute (0.00 to 12.66)
+       20.17                                1.85 min   0 | 0.00 a minute (0.00 to 1.99)
+       20.17a                              46.95 min  16 | 0.34 a minute (0.19 to 0.55)
+       20.18                                1.45 min   1 | 0.69 a minute (0.02 to 3.85)
+       20.18a                              15.97 min   6 | 0.38 a minute (0.14 to 0.82)
+       20.19                               16.25 min   5 | 0.31 a minute (0.10 to 0.72)
+       20.19b                               0.00 min   0 | -
+       20.19c                               8.46 min   3 | 0.35 a minute (0.07 to 1.04)
+       20.19e                              27.06 min   9 | 0.33 a minute (0.15 to 0.63)
+       20.19f                               3.28 min   0 | 0.00 a minute (0.00 to 1.13)
+
+Emulation:
+    A: f less e | g less f: timing, cam, mixture, pulse %
+       highway   3100 0.90 | +0.27 -0.01 +0.67 -5.34 | +0.00 +0.00 +0.00 +0.00
+       highway   3100 1.00 | +0.00 +0.00 +0.38 -2.72 | +0.00 +0.00 +0.00 +0.00
+       highway   3100 1.15 | -0.01 +0.00 +0.21 -1.43 | +0.01 -0.00 +0.01 -0.42
+       highway   3350 0.90 | -0.00 +0.00 +1.00 -6.22 | +0.00 +0.00 +0.00 +0.00
+       highway   3350 1.00 | -0.02 -0.11 +0.60 -3.15 | +0.00 +0.00 +0.00 +0.00
+       highway   3350 1.15 | +0.01 -0.01 +0.32 -3.46 | +0.02 -0.02 +0.05 -1.58
+       highway   3600 0.90 | -0.45 +0.07 +0.82 -3.72 | +0.00 +0.00 +0.00 +0.00
+       highway   3600 1.00 | -0.03 -0.08 +0.67 -3.54 | +0.01 +0.02 +0.02 -0.62
+       highway   3600 1.15 | +0.03 -0.07 +0.40 -5.03 | +0.03 -0.06 +0.08 -2.42
+       pull-away 1600 1.00 | +0.00 +0.00 +0.00 +0.00 | +0.00 -0.00 +0.00 +0.00
+       pull-away 1600 1.15 | +0.00 +0.00 +0.00 -0.08 | +0.00 -1.79 +0.00 +0.00
+       pull-away 1600 1.30 | +0.04 -0.01 +0.00 -0.23 | +0.00 -1.44 +0.00 +0.00
+       pull-away 1900 1.00 | +0.03 +0.00 +0.00 -0.43 | +0.00 -1.48 +0.00 +0.00
+       pull-away 1900 1.15 | -0.04 +0.00 +0.00 +0.57 | +0.00 -3.46 +0.00 +0.00
+       pull-away 1900 1.30 | +0.07 -0.07 +0.01 -0.71 | +0.00 -2.88 +0.00 +0.00
+       pull-away 2200 1.00 | +0.01 +0.03 +0.00 -0.24 | +0.00 -2.75 +0.00 +0.00
+       pull-away 2200 1.15 | +0.09 +0.00 +0.06 -2.71 | +0.00 -3.68 +0.00 +0.00
+       pull-away 2200 1.30 | +0.03 -0.11 +0.01 -0.39 | +0.00 -3.04 +0.00 +0.00
+       pull-away 2400 1.00 | +0.07 +0.20 +0.55 -6.37 | +0.00 -0.82 +0.00 +0.00
+       pull-away 2400 1.15 | +0.08 +0.00 +0.08 -2.88 | +0.00 -1.21 +0.00 +0.00
+       pull-away 2400 1.30 | +0.03 -0.18 +0.00 -0.65 | +0.00 -0.94 +0.00 +0.00
+       hot zone  2600 1.10 | +0.04 +0.00 +0.06 -1.91 | +0.00 +0.00 +0.00 +0.00
+       hot zone  2800 1.10 | +0.01 +0.00 +0.13 -1.69 | +0.00 +0.00 +0.00 +0.00
+    B: 3rd, full pedal, 60 F | rpm: load, boost, duty, timing, mixture, cam for e / f / g
+       2100 | 1.09 0.6 77 17.5 13.74 14 / 1.10 0.6 77 17.5 13.74 14 / 1.10 0.6 77 17.5 13.74 11
+       2300 | 1.53 1.7 76 15.7 12.76 21 / 1.54 1.7 76 15.7 12.76 21 / 1.54 1.7 76 15.7 12.76 21
+       2500 | 1.68 2.7 80 16.2 12.29 26 / 1.63 2.7 80 16.5 12.33 24 / 1.60 2.7 80 16.7 12.35 23
+       2800 | 1.82 4.4 80 16.2 12.12 29 / 1.80 4.4 80 16.3 12.13 29 / 1.80 4.4 80 16.4 12.13 29
+       3100 | 2.05 7.0 80 15.6 11.81 29 / 2.01 7.0 80 15.8 11.84 29 / 1.98 7.0 80 16.0 11.87 29
+       3400 | 2.38 10.5 78 14.8 11.42 28 / 2.36 10.5 78 14.9 11.43 28 / 2.34 10.5 78 15.0 11.44 28
+       3700 | 2.85 15.5 73 13.2 10.70 27 / 2.85 15.5 73 13.2 10.70 27 / 2.84 15.5 73 13.3 10.73 27
+       4000 | 3.27 18.5 59 11.8 10.73 23 / 3.27 18.5 59 11.8 10.73 23 / 3.27 18.5 59 11.8 10.73 23
+       4500 | 3.25 18.5 60 12.0 10.96 11 / 3.25 18.5 60 12.0 10.96 11 / 3.25 18.5 60 12.0 10.96 11
+       5200 | 3.25 18.5 59 13.2 11.00 5 / 3.25 18.5 59 13.2 11.00 5 / 3.25 18.5 59 13.2 11.00 5
+       6000 | 3.16 17.5 58 15.9 11.00 5 / 3.16 17.5 58 15.9 11.00 5 / 3.16 17.5 58 15.9 11.00 5
+    T0 PASS every function ran
+    T1 PASS 20.19g leaves timing and cam of the highway zone as in 20.19f (within 0.05 and 0.1 degrees)
+    T2 PASS 20.19g takes cam off in the pull-away zone (most -3.7), steady timing the same
+    T3 PASS boost of the pull the same in f and g
+    largest in the pull, e to f and f to g: boost 0.00 0.00, duty 0.00 0.00, timing 0.57 0.27, mixture 0.04 0.13
+    codes: [[], [], []]
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. ROLL-ON (603): in air under 80 F the cam-21 revs gave 4 incidents in 2.7 minutes, 20.19e and f none in 4.9. Cold air is not the reason. The one cam-21 log after the June repairs has the most knock, so the repairs are not it either.
+2. 20.19e AGAINST CAM 10: still 0 against 0 in cool air. Logs cannot say more.
+3. WARM AIR, 2400 TO 3000 RPM (601): less cam goes with less knock clearly over 95 F, only as a hint at 80 to 95 F (9 in 14.3 minutes against 16 in 13.9). 20.19g leaves the cam there as in 20.19e.
+4. 20.19g IN THE SCORE ZONES (599): highway as in 20.19f; pull-away up to 3.7 degrees less cam, with the same steady timing. A change in the pull-away score is therefore the cam, except for the halved tip-in pull in the first 0.7 s, of which the score skips 0.5.
+5. THE FULL PEDAL PULL: boost and duty the same with e, f and g, timing within 0.6. From 4000 rpm the load is over 3.2, and the cells where 20.19g adds timing lie at load 1.44 to 1.9. So that pull does not try them; part pedal does.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Cam-21 minutes in cool air are few, 2.7.
+- The turbo model does not react to cam, fuel or timing.
+- Part A feeds the same pressure and sensor voltage to each rev and is steady; the tip-in and throttle plate edits of 20.19g do not act in it.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -1,0 +1,79 @@
+====================================================================================================================
+A LESS SENSITIVE KNOCK DETECTOR: WHAT IT WOULD HIDE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 60 row 424, corrections item 615)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the knock code, 0x0D5C5C and 0x0AE290 are stock in all revs (item 588)
+Method         : scripts/trace/emu_less_sensitive_knock.py (5 checks, all PASS): a copy of the detector in numpy, first held against the ROM routine, then fed with made-up signals.
+Builds on      : items 59, 148, 156, 596, 605, 609
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 424): if the log shows noise, what would a higher threshold hide? Which real knocks would be missed?
+
+SHORT ANSWER: with the factor 20 % higher, knocks of about 2 to 2.6 times the normal signal are mostly missed, knocks of 4 times are still seen. Not worth it before the knock counters have been logged.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The detector keeps a baseline and a spread per cylinder and flags a firing when the signal is over baseline + factor x spread. Counts are a logarithm: 32 counts = twice the signal.
+Made-up signals: a baseline of 150 counts plus noise. Single firings are then raised by a ratio r, or one cylinder is raised again and again.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    numpy against the ROM routine: 600 of 600 firings the same flag (54 flagged), threshold off by 0.003 counts at most
+    threshold limits 50 to 359 counts
+    trips per 1000 firings without knock | noise s, counts: K 3.55, 3.90, 4.25
+          8 | 0.003 0.000 0.000
+          9 | 0.024 0.004 0.000
+         10 | 0.082 0.020 0.004
+         12 | 0.201 0.057 0.015
+         14 | 0.263 0.082 0.025
+         16 | 0.404 0.129 0.038
+       the same with a few firings far out
+          6 | 0.233 0.149 0.099
+          8 | 0.853 0.565 0.378
+         10 | 2.130 1.415 0.979
+    share of single knocks seen, noise 9 counts | r = 1.8 2.0 2.2 2.4 2.6 3.0 3.5 4.0
+       K 3.55 (sure from about x2.16) |  11  24  40  57  72  90  98  99
+       K 3.90 (sure from about x2.33) |   5  13  26  41  57  81  95  99
+       K 4.25 (sure from about x2.51) |   2   6  15  27  41  69  89  97
+       K 4.60 (sure from about x2.71) |   1   3   7  16  27  53  80  93
+       K 5.00 (sure from about x2.95) |   0   1   3   7  14  35  65  85
+       K 3.55, least spread 13 instead of 10 |   1   3   9  18  30  57  83  94
+    one cylinder knocking again and again, noise 9: seen of the first 10 / of the last 20 of 80 | every firing of that cylinder, every 4th
+       x2.5, K 3.55 |  2.1 /  0.0 |  4.8 /  4.8
+       x2.5, K 4.25 |  0.8 /  0.0 |  2.2 /  1.1
+       x3.0, K 3.55 |  3.8 /  0.0 |  7.8 /  9.8
+       x3.0, K 4.25 |  2.0 /  0.0 |  5.1 /  3.6
+       x4.0, K 3.55 |  6.0 /  0.0 |  9.8 / 16.8
+       x4.0, K 4.25 |  4.2 /  0.0 |  9.1 / 10.7
+    only the lower load plane 20 % up: threshold over the baseline now > then, counts | load 0.8: 35.5 > 42.6; load 1.0: 35.5 > 41.6; load 1.1: 35.5 > 41.1; load 1.3: 35.5 > 40.1; load 1.5: 35.5 > 39.0; load 1.8: 35.5 > 37.5; load 2.2: 35.5 > 35.5; load 2.8: 35.5 > 35.5;
+    D1 PASS the numpy detector is the ROM routine
+    D2 PASS noise alone can give the 0.06 to 0.38 trips per 1000 firings of the logs (item 596)
+    D3 PASS a factor 20 % higher takes off more than three quarters of them if the noise is normally spread; with a few firings far out only 54 %
+    D4 PASS it halves what is seen of knocks of 2.4 times the signal and keeps nearly all of 4 times
+    D5 PASS raised in the lower load plane only, nothing changes from load 2.2 up
+    ALL PASS 5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. HOW MUCH NOISE THE CAR HAS is not known. 0.06 to 0.38 trips per 1000 firings (item 596) fit normal noise of about 10 to 16 counts, or 6 to 7 counts with now and then a firing far out. In the second case a 20 % higher factor takes off only about half.
+2. REPEATED KNOCK raises its own baseline and hides itself: with every firing of one cylinder at 3 times, today's detector sees 3.8 of the first 10 and none of the last 20. A higher factor makes that worse.
+3. ONLY AT LIGHT LOAD: the factor table has load planes at 0.8 and 2.2. Raising only the lower one leaves load 2.2 and up as today, but still raises load 1.5 by 10 %.
+4. WHAT IT WOULD GAIN is little: on the highway about one step in 3 to 4 minutes, 1.4 degrees for 2.3 s, and nothing answers under load 0.95.
+5. FIRST GUESS, WRONG: that noise of 8 to 11 counts would explain all the rates of the logs. Normal noise must be larger than that for the highest rate.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Neither the noise nor the size of a real knock has been logged on this car. The ratios are chosen, not measured.
+- Every detector here takes single independent firings; real noise can come in runs.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
