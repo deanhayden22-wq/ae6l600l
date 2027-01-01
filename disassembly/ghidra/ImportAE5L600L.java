@@ -9407,9 +9407,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00029A64L, "ret0_029A64",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00029AD0L, "byte_9737_to_2",
-            "[DECODED] r0 = 2 when byte [9737] is not 0, else 0. No writer of [9737] found; nothing ties it "
-            + "to a fault code. (item 431) Trace: code_names_trace.txt (corrections item 431).");
+        count += labelComment(0x00029AD0L, "pedal_any_fault_to_2",
+            "[DECODED] r0 = 2 when byte [9737] (any pedal sensor fault) is not 0, else 0. The writer of "
+            + "[9737] is 0x06FE28. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0x00029AE0L, "get2_dtcflag_9735",
             "[DECODED] 2 when byte [9735] is not 0, else 0 (fault flag byte). (item 455) Trace: "
             + "small_functions_trace.txt (corrections item 455).");
@@ -22121,11 +22121,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF24F4L, "tank_pressure_jump_task_work_24F4",
             "[TRACED] u16: worked out in the writer. Written by 0x06F532, 0x06F56A, 0x06F5B8 and 1 more; used "
             + "only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF24F6L, "tank_pressure_jump_task_out_24F6",
-            "[TRACED] u16: worked out in the writer. Written by 0x06F532, 0x06F56A, 0x06F5B8 and 1 more; read "
-            + "by 0x02820C, 0x028210, 0x06F5B4 and 1 more. Trace crank_and_valve_line_tests_trace.txt: "
-            + "\"CONTRACT   [24F4], [24F6] := 0.\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF24F6L, "p1449_kept_after_code",
+            "[TRACED] u8 pair: Kept: 1 = P1449 (tank pressure jumps) is stored and the jump was counted 4 "
+            + "times. Written by 0x06F532, 0x06F56A, 0x06F5B8 and 1 more. (item 809) Trace: "
+            + "fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF24F8L, "key_on_pressure_jump_kept_24F8",
             "[TRACED] float: guarded value, its check word at +4. Stored through 0x0BDBCC by 0x06F852, "
             + "0x06F8B2, 0x06F968; used by 0x06F8B2, 0x06F968. (item 448) Trace: cells_without_store_trace.txt "
@@ -22133,10 +22132,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2500L, "key_on_pressure_jump_work_2500",
             "[TRACED] u16: worked out in the writer. Written by 0x06F852, 0x06F8B2, 0x06F968; used only "
             + "there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2502L, "key_on_pressure_jump_out_2502",
-            "[TRACED] u16: worked out in the writer. Written by 0x06F852, 0x06F8B2, 0x06F968; read by "
-            + "0x06F8C4. Trace crank_and_valve_line_tests_trace.txt: \"CONTRACT   [24F8], [2500], [2502] := 0.\" "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF2502L, "key_on_pressure_ready",
+            "[TRACED] u8 pair: 1 = the mean air pressure [96F0] is finished (20 readings, or cranking has "
+            + "begun). 0 again at key-off. Written by 0x06F852, 0x06F8B2, 0x06F968. (item 809) Trace: "
+            + "fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF2504L, "throttle_fault_seen",
             "[TRACED] u16 pair, value byte: 1 = a throttle-system fault was seen, even one too short for a "
             + "code. (item 228) Trace: throttle_fault_bytes_trace.txt (corrections item 228).");
@@ -22146,12 +22145,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF250CL, "fault_map_kept",
             "[TRACED] First of eight kept bytes, one bit per throttle-system fault. (item 321) Trace: "
             + "throttle_safety_report_trace.txt (corrections item 321).");
-        count += labelComment(0xFFFF250EL, "fault_map_clear_out_250E",
-            "[TRACED] u16: worked out in the writer. Written by 0x07069C; read by 0x05E1FE. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF2510L, "fault_map_clear_out_2510",
-            "[TRACED] u16: worked out in the writer. Written by 0x07069C; read by 0x05E204. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF250EL, "fault_map_throttle_sensors",
+            "[TRACED] u8 pair: Kept map of faults that ever happened: 80 P2109, 40 P0123, 20 P0122, 10 P0223, "
+            + "08 P0222, 04 P2135. Written by 0x07069C. (item 809) Trace: fault_group_cells_trace.txt "
+            + "(corrections item 809).");
+        count += labelComment(0xFFFF2510L, "fault_map_pedal_sensors",
+            "[TRACED] u8 pair: Kept map: 80 P2123, 40 P2122, 20 P2128, 10 P2127, 08 P2138. Written by "
+            + "0x07069C. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF2512L, "fault_map_clear_work_2512",
             "[TRACED] u16: worked out in the writer. Written by 0x07069C; used only there. (item 446) Trace: "
             + "cells_self_tests_first_trace.txt (corrections item 446).");
@@ -22184,10 +22184,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF253CL, "p0461_tests",
             "[TRACED] kept u16: finished tests. (item 344) Trace: fuel_level_codes_trace.txt (corrections "
             + "item 344).");
-        count += labelComment(0xFFFF2540L, "at_0717DA_then_0717EC_out_2540",
-            "[TRACED] u16: worked out in the writer. Written by 0x071744, 0x071788, 0x0717A8 and 1 more; read "
-            + "by 0x06FEB8, 0x070768, 0x0707A8. Trace key_on_checks_trace.txt: \"CONTRACT   1 when [2540] is "
-            + "damaged.\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF2540L, "fault_step_count",
+            "[TRACED] u8 pair: Kept: 1 = the step count [979D] was not 25 for 63 looks: part of P0606. "
+            + "Written by 0x071744, 0x071788, 0x0717A8 and 1 more. (item 809) Trace: "
+            + "fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF2544L, "lean_rich_fail_rpm",
             "[TRACED] KEPT f32: rpm at the first lean / rich fail. (item 328) Trace: "
             + "lean_rich_codes_trace.txt (corrections item 328).");
@@ -30637,19 +30637,19 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Processor test 1 of the routine for the throttle following test permit [9768]: "
             + "always 1. Not a live value; the check in 0x07E31C compares it with a fixed number. Written by "
             + "0x0BBBF4. (item 802) Trace: torque_test_copies_trace.txt (corrections item 802).");
-        count += labelComment(0xFFFF6AA8L, "plate_above_stop_cells_9758_975C_out_6AA8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x07052C, 0x0BBC5E; read by 0x08641C. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF6AACL, "plate_above_stop_cells_9758_975C_out_6AAC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x07052C, 0x0BBC5E; read by 0x08641C. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF6AB0L, "throttle_follow_test_allowed_out_6AB0",
-            "[TRACED] u8: worked out in the writer. Written by 0x07052C, 0x0BBBF4; read by 0x08641C. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF6AB1L, "p2119_lost_memory_out_6AB1",
-            "[TRACED] u8: worked out in the writer. Written by 0x07052C, 0x070558, 0x070578 and 2 more; read "
-            + "by 0x08641C. Trace key_on_checks_trace.txt: \"CONTRACT   [2508] := 0, [6AB1] := -1.\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF6AA8L, "plate_measured_inverted",
+            "[TRACED] u32: All bits of [9758] inverted, for the self-test that compares values with their "
+            + "copies. Written by 0x07052C, 0x0BBC5E. (item 809) Trace: fault_group_cells_trace.txt "
+            + "(corrections item 809).");
+        count += labelComment(0xFFFF6AACL, "motor_target_inverted",
+            "[TRACED] u32: All bits of [975C] inverted. Written by 0x07052C, 0x0BBC5E. (item 809) Trace: "
+            + "fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF6AB0L, "p2119_allowed_inverted",
+            "[TRACED] u8: All bits of [9768] inverted. Written by 0x07052C, 0x0BBBF4. (item 809) Trace: "
+            + "fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF6AB1L, "p2119_fault_inverted",
+            "[TRACED] u8: All bits of the value byte of [2508] inverted. Written by 0x07052C, 0x070558, "
+            + "0x070578 and 2 more. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF6AB4L, "motor_feedback_test_may_run",
             "[TRACED] u8: 1 = throttle motor drive and servo on for 3 passes, and not in key-off steps 425 to "
             + "445 (P2101). Written by 0x029C5A. (item 808) Trace: fault_memory_cells_trace.txt (corrections "
@@ -40281,10 +40281,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF96A4L, "crank_count_test_on",
             "[TRACED] P0336 may be judged. (item 315) Trace: crank_and_valve_line_tests_trace.txt "
             + "(corrections item 315).");
-        count += labelComment(0xFFFF96A5L, "crank_count_step_flag_out_96A5",
-            "[TRACED] u8: worked out in the writer. Written by 0x06F0C2; read by 0x06F0B8, 0x06F114. Trace "
-            + "crank_and_valve_line_tests_trace.txt: \"CONTRACT   [96A5] := 1 when called with 1.\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF96A5L, "crank_in_step_for_p0336",
+            "[TRACED] u8: 1 = the crank signal is in step, 0 = lost. 0x04AE82 passes it on at each change. "
+            + "P0336 is only counted with 1. Written by 0x06F0C2. (item 809) Trace: fault_group_cells_trace.txt "
+            + "(corrections item 809).");
         count += labelComment(0xFFFF96A6L, "crank_count_p0336_task_work_96A6",
             "[TRACED] u8: worked out in the writer. Written by 0x06F0B8, 0x06F114; used only there. (item "
             + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -40306,16 +40306,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF96AFL, "air_valve_lines_task_work_96AF",
             "[TRACED] u8: the store was not reached in the runs. Written by 0x06F260, 0x06F322; used only "
             + "there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF96B0L, "chip_saves_result_out_96B0",
-            "[TRACED] u8: worked out in the writer. Written by 0x06F480; read by 0x070768, 0x0707A8. Trace "
-            + "crank_and_valve_line_tests_trace.txt: \"5. MEMORY CHIP SAVES (0x06F480) [D2]: [96B0] = 1 when one "
-            + "of three saves failed, [96B1] = 1 when all worked.  Judged over 6 V and not while cranking.\" "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF96B1L, "chip_saves_result_out_96B1",
-            "[TRACED] u8: worked out in the writer. Written by 0x06F480; read by 0x070768, 0x0707A8. Trace "
-            + "crank_and_valve_line_tests_trace.txt: \"5. MEMORY CHIP SAVES (0x06F480) [D2]: [96B0] = 1 when one "
-            + "of three saves failed, [96B1] = 1 when all worked.  Judged over 6 V and not while cranking.\" "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF96B0L, "chip_save_failed",
+            "[TRACED] u8: 1 = one of the three savings at the last key-off failed ([313C] misfire tables, "
+            + "[3154], [3150] permanent codes). Judged over 6 V and not while cranking. Written by 0x06F480. "
+            + "(item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF96B1L, "chip_saves_good",
+            "[TRACED] u8: 1 = all three savings worked. Both 0 = not judged yet. Written by 0x06F480. (item "
+            + "809) Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF96B2L, "key_off_save_steps_flag_96B2",
             "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x06F40C; used only there. (item 445) "
             + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -40358,18 +40355,17 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF96F0L, "key_on_pressure_mean",
             "[TRACED] f32 mean of 20 pressure readings at key-on. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFF96F4L, "p0451_allowed_out_96F4",
-            "[TRACED] u8: worked out in the writer. Written by 0x06F8C4; read by 0x06FA10. Trace "
-            + "crank_and_valve_line_tests_trace.txt: \"CONTRACT   [96F4]: gate of the tank pressure compare.\" "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF96F5L, "dtc_P0451_compare_out_96F5",
-            "[TRACED] u8: worked out in the writer. Written by 0x06F844, 0x06FA10; read by 0x06F8B6, "
-            + "0x06F8C4, 0x06FBAA. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item "
-            + "445).");
-        count += labelComment(0xFFFF96F6L, "dtc_P0451_compare_out_96F6",
-            "[TRACED] u8: worked out in the writer. Written by 0x06F844, 0x06FA10; read by 0x06F8B6, "
-            + "0x06F8C4, 0x06FBAA. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item "
-            + "445).");
+        count += labelComment(0xFFFF96F4L, "p0451_compare_allowed",
+            "[TRACED] u8: 1 = this compare may be made: 60 s or more engine-off, valve shut, no leak test, no "
+            + "result yet, 63 to 7499 passes after key-on. Written by 0x06F8C4. (item 809) Trace: "
+            + "fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF96F5L, "p0451_pressure_far_off",
+            "[TRACED] u8: 1 = tank pressure was 49 mmHg or more away from the air pressure at key-on for 10 "
+            + "passes: P0451. Off in the tune. Written by 0x06F844, 0x06FA10. (item 809) Trace: "
+            + "fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF96F6L, "p0451_pressure_good",
+            "[TRACED] u8: 1 = tank pressure was nearer than 49 mmHg for 10 passes: P0451 passed. Written by "
+            + "0x06F844, 0x06FA10. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF96F8L, "manifold_pressure_4ms_copy_96F8",
             "[UNVERIFIED] 32 bit: copy of [42FC] (follows it in 100% of the runs of 0x06F968). Written by "
             + "0x06F8B2, 0x06F968; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
@@ -40582,9 +40578,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF972EL, "throttle_sensor_fault_any",
             "[TRACED] u8: 1 = a throttle-sensor code is stored. (item 228) Trace: "
             + "throttle_fault_bytes_trace.txt (corrections item 228).");
-        count += labelComment(0xFFFF972FL, "throttle_sensor_fault_groups_out_972F",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FC8A; read by 0x029B50. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF972FL, "throttle_sensors_unequal",
+            "[TRACED] u8: 1 = the two throttle sensors disagree, stored (P2135). Written by 0x06FC8A. (item "
+            + "809) Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF9730L, "throttle_sensor_fault_groups_work_9730",
             "[TRACED] u8: worked out in the writer. Written by 0x06FC8A; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -40594,47 +40590,44 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9732L, "throttle_sensor_fault_groups_work_9732",
             "[TRACED] u8: worked out in the writer. Written by 0x06FC8A; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9733L, "throttle_sensor_fault_groups_out_9733",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FC8A; read by 0x0704AC. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9734L, "throttle_sensor_fault_groups_out_9734",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FC8A; read by 0x01D85A, 0x02A000. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9733L, "throttle_doubt_now",
+            "[TRACED] u8: 1 = a throttle sensor test is bad right now, no code needed. Alone it gives level "
+            + "3: throttle motor off. Written by 0x06FC8A. (item 809) Trace: fault_group_cells_trace.txt "
+            + "(corrections item 809).");
+        count += labelComment(0xFFFF9734L, "throttle_doubt_now_or_stored",
+            "[TRACED] u8: 1 = a throttle sensor test is bad now or stored. Stops learning and the key-off "
+            + "plate test. Written by 0x06FC8A. (item 809) Trace: fault_group_cells_trace.txt (corrections item "
+            + "809).");
         count += labelComment(0xFFFF9735L, "pedal_sensor_1_fault_group",
             "[TRACED] u8 pedal fault group byte; [9736], [9737] follow. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFF9736L, "pedal_sensor_fault_groups_out_9736",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FE28; read by 0x029AF0, 0x07E6D2, "
-            + "0x07E714. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9737L, "pedal_sensor_fault_groups_out_9737",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FE28; read by 0x029AD0. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9738L, "throttle_fault_actions_out_9738",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FF7C; read by 0x01D8F4. Trace "
-            + "throttle_servo_second_read_trace.txt: \"byte [624C] = 1, or (min([6242] + 2, 0xFFFF) & ~3) with "
-            + "[624C] = 0 while byte [624F] == 1 or byte [9738] ==\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9736L, "pedal_second_not_trusted",
+            "[TRACED] u8: 1 = second pedal sensor out of range or the two disagree, stored. Written by "
+            + "0x06FE28. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9737L, "pedal_any_fault",
+            "[TRACED] u8: 1 = any stored pedal sensor fault (P2122, P2123, P2127, P2128, P2138). Written by "
+            + "0x06FE28. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9738L, "throttle_level_1_2_action",
+            "[TRACED] u8: 1 at throttle level 1 or 2. The table has only levels 0, 3 and 4, so always 0. "
+            + "Written by 0x06FF7C. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF9739L, "servo_uses_second_sensor",
             "[TRACED] Byte: 1 = the throttle servo feedback is the second position sensor. Trace: "
             + "throttle_servo_trace.txt (corrections item 139).");
         count += labelComment(0xFFFF973AL, "throttle_motor_off_by_fault",
             "[TRACED] u8: 1 = the throttle motor is not driven. (item 228) Trace: "
             + "throttle_fault_bytes_trace.txt (corrections item 228).");
-        count += labelComment(0xFFFF973BL, "throttle_fault_actions_out_973B",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FF7C; read by 0x029B00. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF973CL, "throttle_fault_actions_out_973C",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FF7C; read by 0x029B10. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF973DL, "pedal_fault_actions_out_973D",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FFDC; read by 0x029B20. Trace "
-            + "throttle_idle_leftovers_trace.txt: \"CONTRACT   2 when [973D] is set, else 0.\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF973EL, "pedal_fault_actions_out_973E",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FFDC; read by 0x029B30. Trace "
-            + "throttle_fault_bytes_trace.txt: \"[972A] = 1   [973E]: one pedal sensor bad                      "
-            + "[972A] = 2, 3   [973D]: P1160, both pedal sensors or P2138, or [972B] = 4\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF973BL, "throttle_level_4_a",
+            "[TRACED] u8: 1 at throttle level 4: motor off and the limp fuel cut. Written by 0x06FF7C. (item "
+            + "809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF973CL, "throttle_level_4_b",
+            "[TRACED] u8: 1 at throttle level 4. Always equal to [973B]. Written by 0x06FF7C. (item 809) "
+            + "Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF973DL, "pedal_not_usable",
+            "[TRACED] u8: 1 at pedal level 2 or 3: the pedal is not used. Written by 0x06FFDC. (item 809) "
+            + "Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF973EL, "pedal_one_sensor_left",
+            "[TRACED] u8: 1 at pedal level 1: one pedal sensor is left. Written by 0x06FFDC. (item 809) "
+            + "Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF973FL, "self_test_4ms_list_clear_973F",
             "[TRACED] u8: only 0 was stored in the runs. Written by 0x06FC1E, 0x06FC70, 0x070006; read by "
             + "0x023120, 0x06FC14, 0x06FC56. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [2504] := "
@@ -40649,37 +40642,34 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9742L, "throttle_fault_level_flag",
             "[TRACED] 1 = serious throttle or pedal fault; idle speed feedback off (item 394). (item 394) "
             + "Trace: idle_and_vapour_with_codes_trace.txt (corrections item 394).");
-        count += labelComment(0xFFFF9743L, "throttle_sensor_fault_groups_out_9743",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FC8A; read by 0x070482. Trace "
-            + "tipin_enrichment_trace.txt: \"byte [30B0] == 1), [972D] = (byte [9744] == 1 or [30B0] == 1), "
-            + "[9743] = ([30B4] == 1 or [30B6]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF9744L, "throttle_sensor_fault_groups_out_9744",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FC8A; read by 0x070488. Trace "
-            + "tipin_enrichment_trace.txt: \"byte [30B0] == 1), [972D] = (byte [9744] == 1 or [30B0] == 1), "
-            + "[9743] = ([30B4] == 1 or [30B6]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF9745L, "throttle_sensor_fault_groups_out_9745",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FC8A; read by 0x07048E. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9746L, "pedal_sensor_fault_groups_out_9746",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FE28; read by 0x07045E. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9747L, "pedal_sensor_fault_groups_out_9747",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FE28; read by 0x070464. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9748L, "pedal_sensor_fault_groups_out_9748",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FE28; read by 0x07046A. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9749L, "self_test_groups_ram_rom_cpu_out_9749",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FEB8; read by 0x070470. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF974AL, "self_test_groups_ram_rom_cpu_out_974A",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FEB8; read by 0x070476. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF974BL, "self_test_groups_ram_rom_cpu_out_974B",
-            "[TRACED] u8: worked out in the writer. Written by 0x06FEB8; read by 0x07047C. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9743L, "throttle_main_sensor_bad",
+            "[TRACED] u8: 1 = main throttle sensor out of range, stored (P0122, P0123). Written by 0x06FC8A. "
+            + "(item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9744L, "throttle_second_sensor_bad",
+            "[TRACED] u8: 1 = second throttle sensor out of range, stored (P0222, P0223). Written by "
+            + "0x06FC8A. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9745L, "throttle_no_good_sensor",
+            "[TRACED] u8: 1 = both throttle sensors out of range, or they disagree, stored. Written by "
+            + "0x06FC8A. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9746L, "pedal_first_sensor_bad",
+            "[TRACED] u8: 1 = first pedal sensor out of range, stored (P2122, P2123). Pedal level 1: drive on "
+            + "with the other sensor. Written by 0x06FE28. (item 809) Trace: fault_group_cells_trace.txt "
+            + "(corrections item 809).");
+        count += labelComment(0xFFFF9747L, "pedal_second_sensor_bad",
+            "[TRACED] u8: 1 = second pedal sensor out of range, stored (P2127, P2128). Pedal level 1. Written "
+            + "by 0x06FE28. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9748L, "pedal_no_good_sensor",
+            "[TRACED] u8: 1 = both pedal sensors out of range, or they disagree, stored. Pedal level 3. "
+            + "Written by 0x06FE28. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9749L, "self_test_memory_bad",
+            "[TRACED] u8: 1 = a memory test failed (P0604). Level 4. Written by 0x06FEB8. (item 809) Trace: "
+            + "fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF974AL, "self_test_program_bad",
+            "[TRACED] u8: 1 = a program check sum failed (P0605). Level 4. Written by 0x06FEB8. (item 809) "
+            + "Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF974BL, "self_test_processor_bad",
+            "[TRACED] u8: 1 = a processor test failed: [2540], [2E28] or [2E24] (P0606). Level 4. Written by "
+            + "0x06FEB8. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF974CL, "throttle_motor_supply_low_9740_work_974C",
             "[TRACED] u16: worked out in the writer. Written by 0x070188; used only there. (item 446) Trace: "
             + "cells_self_tests_first_trace.txt (corrections item 446).");
@@ -40689,25 +40679,26 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9750L, "throttle_motor_supply_low_9740_work_9750",
             "[TRACED] u8: worked out in the writer. Written by 0x070188; used only there. (item 446) Trace: "
             + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9751L, "fault_table_walk_out_9751",
-            "[TRACED] u8: worked out in the writer. Written by 0x07034A; read by 0x06FF1A. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9752L, "fault_table_walk_out_9752",
-            "[TRACED] u8: worked out in the writer. Written by 0x07034A; read by 0x06FF1A. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9753L, "fault_table_walk_out_9753",
-            "[TRACED] u8: worked out in the writer. Written by 0x07034A; read by 0x06FF1A. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9754L, "fault_table_walk_out_9754",
-            "[TRACED] u8: worked out in the writer. Written by 0x07034A; read by 0x06FFC8. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9755L, "fault_table_walk_out_9755",
-            "[TRACED] u8: worked out in the writer. Written by 0x07034A; read by 0x06FF1A. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9756L, "self_test_effects_9756_out_9756",
-            "[TRACED] u8: worked out in the writer. Written by 0x070252; read by 0x070242. Trace "
-            + "throttle_fault_bytes_trace.txt: \"CONTRACT   [9756]: OR of row byte +14 of the active rows. "
-            + "[observed T1]\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF9751L, "fault_not_retestable",
+            "[TRACED] u8: 1 = a fault other than the return spring ([2F48], P1160) or P060A is there. Written "
+            + "by 0x07034A. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9752L, "fault_retestable",
+            "[TRACED] u8: 1 = the return spring fault or P060A is there. If only these are, level 4 is "
+            + "dropped at key-off with the engine stopped, so the tests can run again. Written by 0x07034A. "
+            + "(item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9753L, "throttle_level_wanted",
+            "[TRACED] u8: Highest throttle level of the faults that are there: 0, 3 or 4. Becomes [972B]. "
+            + "Written by 0x07034A. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9754L, "pedal_level_wanted",
+            "[TRACED] u8: Highest pedal level of the faults that are there: 0 to 3. Becomes [972A]. Written "
+            + "by 0x07034A. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9755L, "throttle_fault_any",
+            "[TRACED] u8: 1 = any of the 22 faults is there. Sets the kept byte [2504]. Written by 0x07034A. "
+            + "(item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9756L, "fault_with_3000_cut",
+            "[TRACED] u8: 1 = any throttle, pedal or self-test fault but P2103. Gives [9741], the fuel cut "
+            + "from 3000 rpm. Written by 0x070252. (item 809) Trace: fault_group_cells_trace.txt (corrections "
+            + "item 809).");
         count += labelComment(0xFFFF9758L, "plate_measured_above_stop",
             "[TRACED] f32 [44B4]-[20F4] ([44B8]-[20FC] when [9739] != 0) (0x0BBC5E 0BBCC4); 0xFFFF975C = "
             + "[8CE0] minus the same stop. Trace: throttle_plate_trace.txt (corrections item 125).");
@@ -40783,17 +40774,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9790L, "fuel_check_sums_task_count_9790",
             "[TRACED] u8: steps up by 1. Written by 0x0712CC; used only there. (item 446) Trace: "
             + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9794L, "at_0717DA_then_0717EC_out_9794",
-            "[TRACED] u8: worked out in the writer. Written by 0x0717A8, 0x0717EC; used by 0x04B6BC. (item "
-            + "449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF9795L, "at_count_check_out_9795",
-            "[TRACED] u8: worked out in the writer. Written by 0x0717DA; read by 0x0717A8, 0x0717EC. Trace "
-            + "second_chip_answers_trace.txt: \"CONTRACT   [9795] := 1 when [979D] is not exactly 25, then "
-            + "[979D] := 0.\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF9796L, "at_count_answer_out_9796",
-            "[TRACED] u8: worked out in the writer. Written by 0x0717A8, 0x0717EC; read by 0x06FC1E, "
-            + "0x070006, 0x070768 and 1 more. (item 446) Trace: cells_self_tests_first_trace.txt (corrections "
-            + "item 446).");
+        count += labelComment(0xFFFF9794L, "pair4_answer",
+            "[TRACED] u8: Answer for pair 4 of the second chip: 8 = steps complete, 7 = not. Written by "
+            + "0x0717A8, 0x0717EC. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9795L, "step_count_wrong_now",
+            "[TRACED] u8: 1 = the step count [979D] was not exactly 25 at this look. Written by 0x0717DA. "
+            + "(item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        count += labelComment(0xFFFF9796L, "step_count_passed",
+            "[TRACED] u8: 1 = the step count was right for 250 looks. Written by 0x0717A8, 0x0717EC. (item "
+            + "809) Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF9798L, "at_0717DA_then_0717EC_work_9798",
             "[UNVERIFIED] u16: worked out in the writer. Written by 0x0717A8, 0x0717EC; used only there. (item "
             + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
@@ -40808,9 +40797,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: worked out in the writer. Written by 0x0717B2, 0x0717DA; used only there. Trace "
             + "second_chip_answers_trace.txt: \"CONTRACT   [9795] := 1 when [979D] is not exactly 25, then "
             + "[979D] := 0.\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF979EL, "at_0717DA_then_0717EC_out_979E",
-            "[TRACED] u8: worked out in the writer. Written by 0x0717A8, 0x0717EC; read by 0x029BA8. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF979EL, "pair4_answer_ready",
+            "[TRACED] u8: 1 = the answer for pair 4 of the second chip is ready. Written by 0x0717A8, "
+            + "0x0717EC. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF97A0L, "fuel_pump_relay_p0230_work_97A0",
             "[TRACED] u8: worked out in the writer. Written by 0x0718C8; used only there. (item 446) Trace: "
             + "cells_self_tests_first_trace.txt (corrections item 446).");
@@ -40846,9 +40835,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF97BDL, "lean_rich_similar_flag",
             "[TRACED] u8 1 = same conditions as at the first fail. (item 328) Trace: "
             + "lean_rich_codes_trace.txt (corrections item 328).");
-        count += labelComment(0xFFFF97C0L, "lean_rich_similar_conditions_out_97C0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x071D92; read by 0x072314. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF97C0L, "lean_code_scan_load_percent",
+            "[TRACED] f32: Calculated load of the scan tool in percent, kept with a lean / rich fail as a "
+            + "condition to compare. Written by 0x071D92. (item 809) Trace: fault_group_cells_trace.txt "
+            + "(corrections item 809).");
         count += labelComment(0xFFFF97C4L, "lean_rich_judge_allowed_table_97C4",
             "[UNVERIFIED] 32 bit: result of table 0x0AB558. Written by 0x071B58; used only there. (item 446) "
             + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
@@ -40869,11 +40859,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "afl_other_readers_trace.txt: \"byte [97BC] = 1 iff byte [97BA] == 1 and ([97CB] == 0 or ([97C9] "
             + ">= 20 and word [6A22] >= 20\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections "
             + "item 446).");
-        count += labelComment(0xFFFF97CCL, "lean_rich_code_task_out_97CC",
-            "[TRACED] u8: worked out in the writer. Written by 0x071ABA; read by 0x071F48, 0x072108. Trace "
-            + "afl_other_readers_trace.txt: \"0x071F48  with byte [97CC] == 0: if byte [97BB] == 1 and !([97A4] "
-            + "> [97B4]): { if byte [97DC] >= 39:\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
+        count += labelComment(0xFFFF97CCL, "lean_code_overrun_hold",
+            "[TRACED] u8: Copy of [7C9F]: overrun cut allowed but not full. Written by 0x071ABA. (item 809) "
+            + "Trace: fault_group_cells_trace.txt (corrections item 809).");
         count += labelComment(0xFFFF97D0L, "lean_rich_fail_rpm_copy_97D0",
             "[UNVERIFIED] 32 bit: copy of [2544] (follows it in 100% of the runs of 0x071D92). Written by "
             + "0x071D92; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "

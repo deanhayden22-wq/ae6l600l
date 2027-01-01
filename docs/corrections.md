@@ -15393,3 +15393,18 @@ Trace: `disassembly/analysis/fault_memory_cells_trace.txt`. Emulation: `scripts/
 * **Correction to item 249:** only a fuel cut that lasts 25 s in one piece spoils `[6B62]`, not any cut in the last 25 to 30 s.
 
 No lever. Nothing here needs a log.
+
+---
+
+## 809. 46 cells of the throttle and pedal fault groups, tank pressure tests, second chip answers and the lean / rich code have a meaning now — **ANSWERS plan row 609; REPLACES names of items 445, 446 and 449; CORRECTS the comment of `0x029AD0` (item 431); 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/fault_group_cells_trace.txt`. Emulation: `scripts/trace/emu_fault_group_cells.py` (51 checks, all PASS).
+
+* **Throttle sensors:** `[9733]` follows the tests as they are now and alone switches the throttle motor off, with no code. The others follow stored codes.
+* **Pedal:** one bad sensor is level 1 and the car drives on; both bad or unequal is level 3.
+* **Second chance:** with only P1160 (return spring) or P060A, the level goes back to 0 at key-off with the engine stopped.
+* **Which fault it was:** kept bytes `[250E]` (throttle) and `[2510]` (pedal) hold one bit for each sensor code since the last clear.
+* **Always 0:** `[9738]`, because the fault table has no level 1 or 2. `[973C]` always equals `[973B]`.
+* **Closed:** `[96A5]` (item 315) is the crank state, 1 in step. `[9737]` (item 431) is written by `0x06FE28`.
+
+No lever. If the throttle ever sags by itself, read bytes `0xFFFF250E` and `0xFFFF2510` once, parked: they name the sensor even when no code is left.

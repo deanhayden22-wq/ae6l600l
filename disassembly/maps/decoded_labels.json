@@ -69371,12 +69371,12 @@
   {
    "address": "0x029AD0",
    "kind": "function",
-   "name": "byte_9737_to_2",
-   "comment": "r0 = 2 when byte [9737] is not 0, else 0. No writer of [9737] found; nothing ties it to a fault code. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "byte_9737_to_2"
+   "name": "pedal_any_fault_to_2",
+   "comment": "r0 = 2 when byte [9737] (any pedal sensor fault) is not 0, else 0. The writer of [9737] is 0x06FE28. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "pedal_any_fault_to_2"
   },
   {
    "address": "0x0040DE",
@@ -91161,12 +91161,12 @@
   {
    "address": "0xFFFF24F6",
    "kind": "ram",
-   "name": "tank_pressure_jump_task_out_24F6",
-   "comment": "u16: worked out in the writer. Written by 0x06F532, 0x06F56A, 0x06F5B8 and 1 more; read by 0x02820C, 0x028210, 0x06F5B4 and 1 more. Trace crank_and_valve_line_tests_trace.txt: \"CONTRACT   [24F4], [24F6] := 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "tank_pressure_jump_task_out_24F6"
+   "name": "p1449_kept_after_code",
+   "comment": "u8 pair: Kept: 1 = P1449 (tank pressure jumps) is stored and the jump was counted 4 times. Written by 0x06F532, 0x06F56A, 0x06F5B8 and 1 more. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "p1449_kept_after_code"
   },
   {
    "address": "0xFFFF2500",
@@ -91181,12 +91181,12 @@
   {
    "address": "0xFFFF2502",
    "kind": "ram",
-   "name": "key_on_pressure_jump_out_2502",
-   "comment": "u16: worked out in the writer. Written by 0x06F852, 0x06F8B2, 0x06F968; read by 0x06F8C4. Trace crank_and_valve_line_tests_trace.txt: \"CONTRACT   [24F8], [2500], [2502] := 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "key_on_pressure_jump_out_2502"
+   "name": "key_on_pressure_ready",
+   "comment": "u8 pair: 1 = the mean air pressure [96F0] is finished (20 readings, or cranking has begun). 0 again at key-off. Written by 0x06F852, 0x06F8B2, 0x06F968. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "key_on_pressure_ready"
   },
   {
    "address": "0xFFFF3440",
@@ -91791,42 +91791,42 @@
   {
    "address": "0xFFFF6AA8",
    "kind": "ram",
-   "name": "plate_above_stop_cells_9758_975C_out_6AA8",
-   "comment": "32 bit: worked out in the writer. Written by 0x07052C, 0x0BBC5E; read by 0x08641C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "plate_above_stop_cells_9758_975C_out_6AA8"
+   "name": "plate_measured_inverted",
+   "comment": "u32: All bits of [9758] inverted, for the self-test that compares values with their copies. Written by 0x07052C, 0x0BBC5E. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "plate_measured_inverted"
   },
   {
    "address": "0xFFFF6AAC",
    "kind": "ram",
-   "name": "plate_above_stop_cells_9758_975C_out_6AAC",
-   "comment": "32 bit: worked out in the writer. Written by 0x07052C, 0x0BBC5E; read by 0x08641C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "plate_above_stop_cells_9758_975C_out_6AAC"
+   "name": "motor_target_inverted",
+   "comment": "u32: All bits of [975C] inverted. Written by 0x07052C, 0x0BBC5E. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "motor_target_inverted"
   },
   {
    "address": "0xFFFF6AB0",
    "kind": "ram",
-   "name": "throttle_follow_test_allowed_out_6AB0",
-   "comment": "u8: worked out in the writer. Written by 0x07052C, 0x0BBBF4; read by 0x08641C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_follow_test_allowed_out_6AB0"
+   "name": "p2119_allowed_inverted",
+   "comment": "u8: All bits of [9768] inverted. Written by 0x07052C, 0x0BBBF4. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "p2119_allowed_inverted"
   },
   {
    "address": "0xFFFF6AB1",
    "kind": "ram",
-   "name": "p2119_lost_memory_out_6AB1",
-   "comment": "u8: worked out in the writer. Written by 0x07052C, 0x070558, 0x070578 and 2 more; read by 0x08641C. Trace key_on_checks_trace.txt: \"CONTRACT   [2508] := 0, [6AB1] := -1.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "p2119_lost_memory_out_6AB1"
+   "name": "p2119_fault_inverted",
+   "comment": "u8: All bits of the value byte of [2508] inverted. Written by 0x07052C, 0x070558, 0x070578 and 2 more. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "p2119_fault_inverted"
   },
   {
    "address": "0xFFFF6C34",
@@ -102861,12 +102861,12 @@
   {
    "address": "0xFFFF96A5",
    "kind": "ram",
-   "name": "crank_count_step_flag_out_96A5",
-   "comment": "u8: worked out in the writer. Written by 0x06F0C2; read by 0x06F0B8, 0x06F114. Trace crank_and_valve_line_tests_trace.txt: \"CONTRACT   [96A5] := 1 when called with 1.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "crank_count_step_flag_out_96A5"
+   "name": "crank_in_step_for_p0336",
+   "comment": "u8: 1 = the crank signal is in step, 0 = lost. 0x04AE82 passes it on at each change. P0336 is only counted with 1. Written by 0x06F0C2. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "crank_in_step_for_p0336"
   },
   {
    "address": "0xFFFF96A6",
@@ -102901,22 +102901,22 @@
   {
    "address": "0xFFFF96B0",
    "kind": "ram",
-   "name": "chip_saves_result_out_96B0",
-   "comment": "u8: worked out in the writer. Written by 0x06F480; read by 0x070768, 0x0707A8. Trace crank_and_valve_line_tests_trace.txt: \"5. MEMORY CHIP SAVES (0x06F480) [D2]: [96B0] = 1 when one of three saves failed, [96B1] = 1 when all worked.  Judged over 6 V and not while cranking.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "chip_saves_result_out_96B0"
+   "name": "chip_save_failed",
+   "comment": "u8: 1 = one of the three savings at the last key-off failed ([313C] misfire tables, [3154], [3150] permanent codes). Judged over 6 V and not while cranking. Written by 0x06F480. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "chip_save_failed"
   },
   {
    "address": "0xFFFF96B1",
    "kind": "ram",
-   "name": "chip_saves_result_out_96B1",
-   "comment": "u8: worked out in the writer. Written by 0x06F480; read by 0x070768, 0x0707A8. Trace crank_and_valve_line_tests_trace.txt: \"5. MEMORY CHIP SAVES (0x06F480) [D2]: [96B0] = 1 when one of three saves failed, [96B1] = 1 when all worked.  Judged over 6 V and not while cranking.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "chip_saves_result_out_96B1"
+   "name": "chip_saves_good",
+   "comment": "u8: 1 = all three savings worked. Both 0 = not judged yet. Written by 0x06F480. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "chip_saves_good"
   },
   {
    "address": "0xFFFF96B2",
@@ -102991,32 +102991,32 @@
   {
    "address": "0xFFFF96F4",
    "kind": "ram",
-   "name": "p0451_allowed_out_96F4",
-   "comment": "u8: worked out in the writer. Written by 0x06F8C4; read by 0x06FA10. Trace crank_and_valve_line_tests_trace.txt: \"CONTRACT   [96F4]: gate of the tank pressure compare.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "p0451_allowed_out_96F4"
+   "name": "p0451_compare_allowed",
+   "comment": "u8: 1 = this compare may be made: 60 s or more engine-off, valve shut, no leak test, no result yet, 63 to 7499 passes after key-on. Written by 0x06F8C4. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "p0451_compare_allowed"
   },
   {
    "address": "0xFFFF96F5",
    "kind": "ram",
-   "name": "dtc_P0451_compare_out_96F5",
-   "comment": "u8: worked out in the writer. Written by 0x06F844, 0x06FA10; read by 0x06F8B6, 0x06F8C4, 0x06FBAA. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "dtc_P0451_compare_out_96F5"
+   "name": "p0451_pressure_far_off",
+   "comment": "u8: 1 = tank pressure was 49 mmHg or more away from the air pressure at key-on for 10 passes: P0451. Off in the tune. Written by 0x06F844, 0x06FA10. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "p0451_pressure_far_off"
   },
   {
    "address": "0xFFFF96F6",
    "kind": "ram",
-   "name": "dtc_P0451_compare_out_96F6",
-   "comment": "u8: worked out in the writer. Written by 0x06F844, 0x06FA10; read by 0x06F8B6, 0x06F8C4, 0x06FBAA. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "dtc_P0451_compare_out_96F6"
+   "name": "p0451_pressure_good",
+   "comment": "u8: 1 = tank pressure was nearer than 49 mmHg for 10 passes: P0451 passed. Written by 0x06F844, 0x06FA10. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "p0451_pressure_good"
   },
   {
    "address": "0xFFFF96F8",
@@ -103091,12 +103091,12 @@
   {
    "address": "0xFFFF972F",
    "kind": "ram",
-   "name": "throttle_sensor_fault_groups_out_972F",
-   "comment": "u8: worked out in the writer. Written by 0x06FC8A; read by 0x029B50. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_sensor_fault_groups_out_972F"
+   "name": "throttle_sensors_unequal",
+   "comment": "u8: 1 = the two throttle sensors disagree, stored (P2135). Written by 0x06FC8A. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "throttle_sensors_unequal"
   },
   {
    "address": "0xFFFF9730",
@@ -103131,92 +103131,92 @@
   {
    "address": "0xFFFF9733",
    "kind": "ram",
-   "name": "throttle_sensor_fault_groups_out_9733",
-   "comment": "u8: worked out in the writer. Written by 0x06FC8A; read by 0x0704AC. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_sensor_fault_groups_out_9733"
+   "name": "throttle_doubt_now",
+   "comment": "u8: 1 = a throttle sensor test is bad right now, no code needed. Alone it gives level 3: throttle motor off. Written by 0x06FC8A. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "throttle_doubt_now"
   },
   {
    "address": "0xFFFF9734",
    "kind": "ram",
-   "name": "throttle_sensor_fault_groups_out_9734",
-   "comment": "u8: worked out in the writer. Written by 0x06FC8A; read by 0x01D85A, 0x02A000. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_sensor_fault_groups_out_9734"
+   "name": "throttle_doubt_now_or_stored",
+   "comment": "u8: 1 = a throttle sensor test is bad now or stored. Stops learning and the key-off plate test. Written by 0x06FC8A. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "throttle_doubt_now_or_stored"
   },
   {
    "address": "0xFFFF9736",
    "kind": "ram",
-   "name": "pedal_sensor_fault_groups_out_9736",
-   "comment": "u8: worked out in the writer. Written by 0x06FE28; read by 0x029AF0, 0x07E6D2, 0x07E714. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_sensor_fault_groups_out_9736"
+   "name": "pedal_second_not_trusted",
+   "comment": "u8: 1 = second pedal sensor out of range or the two disagree, stored. Written by 0x06FE28. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "pedal_second_not_trusted"
   },
   {
    "address": "0xFFFF9737",
    "kind": "ram",
-   "name": "pedal_sensor_fault_groups_out_9737",
-   "comment": "u8: worked out in the writer. Written by 0x06FE28; read by 0x029AD0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_sensor_fault_groups_out_9737"
+   "name": "pedal_any_fault",
+   "comment": "u8: 1 = any stored pedal sensor fault (P2122, P2123, P2127, P2128, P2138). Written by 0x06FE28. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "pedal_any_fault"
   },
   {
    "address": "0xFFFF9738",
    "kind": "ram",
-   "name": "throttle_fault_actions_out_9738",
-   "comment": "u8: worked out in the writer. Written by 0x06FF7C; read by 0x01D8F4. Trace throttle_servo_second_read_trace.txt: \"byte [624C] = 1, or (min([6242] + 2, 0xFFFF) & ~3) with [624C] = 0 while byte [624F] == 1 or byte [9738] ==\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_fault_actions_out_9738"
+   "name": "throttle_level_1_2_action",
+   "comment": "u8: 1 at throttle level 1 or 2. The table has only levels 0, 3 and 4, so always 0. Written by 0x06FF7C. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "throttle_level_1_2_action"
   },
   {
    "address": "0xFFFF973B",
    "kind": "ram",
-   "name": "throttle_fault_actions_out_973B",
-   "comment": "u8: worked out in the writer. Written by 0x06FF7C; read by 0x029B00. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_fault_actions_out_973B"
+   "name": "throttle_level_4_a",
+   "comment": "u8: 1 at throttle level 4: motor off and the limp fuel cut. Written by 0x06FF7C. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "throttle_level_4_a"
   },
   {
    "address": "0xFFFF973C",
    "kind": "ram",
-   "name": "throttle_fault_actions_out_973C",
-   "comment": "u8: worked out in the writer. Written by 0x06FF7C; read by 0x029B10. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_fault_actions_out_973C"
+   "name": "throttle_level_4_b",
+   "comment": "u8: 1 at throttle level 4. Always equal to [973B]. Written by 0x06FF7C. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "throttle_level_4_b"
   },
   {
    "address": "0xFFFF973D",
    "kind": "ram",
-   "name": "pedal_fault_actions_out_973D",
-   "comment": "u8: worked out in the writer. Written by 0x06FFDC; read by 0x029B20. Trace throttle_idle_leftovers_trace.txt: \"CONTRACT   2 when [973D] is set, else 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_fault_actions_out_973D"
+   "name": "pedal_not_usable",
+   "comment": "u8: 1 at pedal level 2 or 3: the pedal is not used. Written by 0x06FFDC. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "pedal_not_usable"
   },
   {
    "address": "0xFFFF973E",
    "kind": "ram",
-   "name": "pedal_fault_actions_out_973E",
-   "comment": "u8: worked out in the writer. Written by 0x06FFDC; read by 0x029B30. Trace throttle_fault_bytes_trace.txt: \"[972A] = 1   [973E]: one pedal sensor bad                      [972A] = 2, 3   [973D]: P1160, both pedal sensors or P2138, or [972B] = 4\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_fault_actions_out_973E"
+   "name": "pedal_one_sensor_left",
+   "comment": "u8: 1 at pedal level 1: one pedal sensor is left. Written by 0x06FFDC. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "pedal_one_sensor_left"
   },
   {
    "address": "0xFFFF973F",
@@ -103231,92 +103231,92 @@
   {
    "address": "0xFFFF9743",
    "kind": "ram",
-   "name": "throttle_sensor_fault_groups_out_9743",
-   "comment": "u8: worked out in the writer. Written by 0x06FC8A; read by 0x070482. Trace tipin_enrichment_trace.txt: \"byte [30B0] == 1), [972D] = (byte [9744] == 1 or [30B0] == 1), [9743] = ([30B4] == 1 or [30B6]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_sensor_fault_groups_out_9743"
+   "name": "throttle_main_sensor_bad",
+   "comment": "u8: 1 = main throttle sensor out of range, stored (P0122, P0123). Written by 0x06FC8A. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "throttle_main_sensor_bad"
   },
   {
    "address": "0xFFFF9744",
    "kind": "ram",
-   "name": "throttle_sensor_fault_groups_out_9744",
-   "comment": "u8: worked out in the writer. Written by 0x06FC8A; read by 0x070488. Trace tipin_enrichment_trace.txt: \"byte [30B0] == 1), [972D] = (byte [9744] == 1 or [30B0] == 1), [9743] = ([30B4] == 1 or [30B6]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_sensor_fault_groups_out_9744"
+   "name": "throttle_second_sensor_bad",
+   "comment": "u8: 1 = second throttle sensor out of range, stored (P0222, P0223). Written by 0x06FC8A. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "throttle_second_sensor_bad"
   },
   {
    "address": "0xFFFF9745",
    "kind": "ram",
-   "name": "throttle_sensor_fault_groups_out_9745",
-   "comment": "u8: worked out in the writer. Written by 0x06FC8A; read by 0x07048E. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_sensor_fault_groups_out_9745"
+   "name": "throttle_no_good_sensor",
+   "comment": "u8: 1 = both throttle sensors out of range, or they disagree, stored. Written by 0x06FC8A. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "throttle_no_good_sensor"
   },
   {
    "address": "0xFFFF9746",
    "kind": "ram",
-   "name": "pedal_sensor_fault_groups_out_9746",
-   "comment": "u8: worked out in the writer. Written by 0x06FE28; read by 0x07045E. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_sensor_fault_groups_out_9746"
+   "name": "pedal_first_sensor_bad",
+   "comment": "u8: 1 = first pedal sensor out of range, stored (P2122, P2123). Pedal level 1: drive on with the other sensor. Written by 0x06FE28. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "pedal_first_sensor_bad"
   },
   {
    "address": "0xFFFF9747",
    "kind": "ram",
-   "name": "pedal_sensor_fault_groups_out_9747",
-   "comment": "u8: worked out in the writer. Written by 0x06FE28; read by 0x070464. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_sensor_fault_groups_out_9747"
+   "name": "pedal_second_sensor_bad",
+   "comment": "u8: 1 = second pedal sensor out of range, stored (P2127, P2128). Pedal level 1. Written by 0x06FE28. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "pedal_second_sensor_bad"
   },
   {
    "address": "0xFFFF9748",
    "kind": "ram",
-   "name": "pedal_sensor_fault_groups_out_9748",
-   "comment": "u8: worked out in the writer. Written by 0x06FE28; read by 0x07046A. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pedal_sensor_fault_groups_out_9748"
+   "name": "pedal_no_good_sensor",
+   "comment": "u8: 1 = both pedal sensors out of range, or they disagree, stored. Pedal level 3. Written by 0x06FE28. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "pedal_no_good_sensor"
   },
   {
    "address": "0xFFFF9749",
    "kind": "ram",
-   "name": "self_test_groups_ram_rom_cpu_out_9749",
-   "comment": "u8: worked out in the writer. Written by 0x06FEB8; read by 0x070470. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "self_test_groups_ram_rom_cpu_out_9749"
+   "name": "self_test_memory_bad",
+   "comment": "u8: 1 = a memory test failed (P0604). Level 4. Written by 0x06FEB8. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "self_test_memory_bad"
   },
   {
    "address": "0xFFFF974A",
    "kind": "ram",
-   "name": "self_test_groups_ram_rom_cpu_out_974A",
-   "comment": "u8: worked out in the writer. Written by 0x06FEB8; read by 0x070476. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "self_test_groups_ram_rom_cpu_out_974A"
+   "name": "self_test_program_bad",
+   "comment": "u8: 1 = a program check sum failed (P0605). Level 4. Written by 0x06FEB8. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "self_test_program_bad"
   },
   {
    "address": "0xFFFF974B",
    "kind": "ram",
-   "name": "self_test_groups_ram_rom_cpu_out_974B",
-   "comment": "u8: worked out in the writer. Written by 0x06FEB8; read by 0x07047C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "self_test_groups_ram_rom_cpu_out_974B"
+   "name": "self_test_processor_bad",
+   "comment": "u8: 1 = a processor test failed: [2540], [2E28] or [2E24] (P0606). Level 4. Written by 0x06FEB8. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "self_test_processor_bad"
   },
   {
    "address": "0xFFFF975C",
@@ -103431,22 +103431,22 @@
   {
    "address": "0xFFFF250E",
    "kind": "ram",
-   "name": "fault_map_clear_out_250E",
-   "comment": "u16: worked out in the writer. Written by 0x07069C; read by 0x05E1FE. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "fault_map_clear_out_250E"
+   "name": "fault_map_throttle_sensors",
+   "comment": "u8 pair: Kept map of faults that ever happened: 80 P2109, 40 P0123, 20 P0122, 10 P0223, 08 P0222, 04 P2135. Written by 0x07069C. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "fault_map_throttle_sensors"
   },
   {
    "address": "0xFFFF2510",
    "kind": "ram",
-   "name": "fault_map_clear_out_2510",
-   "comment": "u16: worked out in the writer. Written by 0x07069C; read by 0x05E204. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "fault_map_clear_out_2510"
+   "name": "fault_map_pedal_sensors",
+   "comment": "u8 pair: Kept map: 80 P2123, 40 P2122, 20 P2128, 10 P2127, 08 P2138. Written by 0x07069C. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "fault_map_pedal_sensors"
   },
   {
    "address": "0xFFFF2512",
@@ -103501,12 +103501,12 @@
   {
    "address": "0xFFFF2540",
    "kind": "ram",
-   "name": "at_0717DA_then_0717EC_out_2540",
-   "comment": "u16: worked out in the writer. Written by 0x071744, 0x071788, 0x0717A8 and 1 more; read by 0x06FEB8, 0x070768, 0x0707A8. Trace key_on_checks_trace.txt: \"CONTRACT   1 when [2540] is damaged.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "at_0717DA_then_0717EC_out_2540"
+   "name": "fault_step_count",
+   "comment": "u8 pair: Kept: 1 = the step count [979D] was not 25 for 63 looks: part of P0606. Written by 0x071744, 0x071788, 0x0717A8 and 1 more. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "fault_step_count"
   },
   {
    "address": "0xFFFF257C",
@@ -104541,62 +104541,62 @@
   {
    "address": "0xFFFF9751",
    "kind": "ram",
-   "name": "fault_table_walk_out_9751",
-   "comment": "u8: worked out in the writer. Written by 0x07034A; read by 0x06FF1A. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "fault_table_walk_out_9751"
+   "name": "fault_not_retestable",
+   "comment": "u8: 1 = a fault other than the return spring ([2F48], P1160) or P060A is there. Written by 0x07034A. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "fault_not_retestable"
   },
   {
    "address": "0xFFFF9752",
    "kind": "ram",
-   "name": "fault_table_walk_out_9752",
-   "comment": "u8: worked out in the writer. Written by 0x07034A; read by 0x06FF1A. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "fault_table_walk_out_9752"
+   "name": "fault_retestable",
+   "comment": "u8: 1 = the return spring fault or P060A is there. If only these are, level 4 is dropped at key-off with the engine stopped, so the tests can run again. Written by 0x07034A. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "fault_retestable"
   },
   {
    "address": "0xFFFF9753",
    "kind": "ram",
-   "name": "fault_table_walk_out_9753",
-   "comment": "u8: worked out in the writer. Written by 0x07034A; read by 0x06FF1A. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "fault_table_walk_out_9753"
+   "name": "throttle_level_wanted",
+   "comment": "u8: Highest throttle level of the faults that are there: 0, 3 or 4. Becomes [972B]. Written by 0x07034A. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "throttle_level_wanted"
   },
   {
    "address": "0xFFFF9754",
    "kind": "ram",
-   "name": "fault_table_walk_out_9754",
-   "comment": "u8: worked out in the writer. Written by 0x07034A; read by 0x06FFC8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "fault_table_walk_out_9754"
+   "name": "pedal_level_wanted",
+   "comment": "u8: Highest pedal level of the faults that are there: 0 to 3. Becomes [972A]. Written by 0x07034A. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "pedal_level_wanted"
   },
   {
    "address": "0xFFFF9755",
    "kind": "ram",
-   "name": "fault_table_walk_out_9755",
-   "comment": "u8: worked out in the writer. Written by 0x07034A; read by 0x06FF1A. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "fault_table_walk_out_9755"
+   "name": "throttle_fault_any",
+   "comment": "u8: 1 = any of the 22 faults is there. Sets the kept byte [2504]. Written by 0x07034A. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "throttle_fault_any"
   },
   {
    "address": "0xFFFF9756",
    "kind": "ram",
-   "name": "self_test_effects_9756_out_9756",
-   "comment": "u8: worked out in the writer. Written by 0x070252; read by 0x070242. Trace throttle_fault_bytes_trace.txt: \"CONTRACT   [9756]: OR of row byte +14 of the active rows. [observed T1]\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "self_test_effects_9756_out_9756"
+   "name": "fault_with_3000_cut",
+   "comment": "u8: 1 = any throttle, pedal or self-test fault but P2103. Gives [9741], the fuel cut from 3000 rpm. Written by 0x070252. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "fault_with_3000_cut"
   },
   {
    "address": "0xFFFF977D",
@@ -104661,22 +104661,22 @@
   {
    "address": "0xFFFF9795",
    "kind": "ram",
-   "name": "at_count_check_out_9795",
-   "comment": "u8: worked out in the writer. Written by 0x0717DA; read by 0x0717A8, 0x0717EC. Trace second_chip_answers_trace.txt: \"CONTRACT   [9795] := 1 when [979D] is not exactly 25, then [979D] := 0.\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "at_count_check_out_9795"
+   "name": "step_count_wrong_now",
+   "comment": "u8: 1 = the step count [979D] was not exactly 25 at this look. Written by 0x0717DA. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "step_count_wrong_now"
   },
   {
    "address": "0xFFFF9796",
    "kind": "ram",
-   "name": "at_count_answer_out_9796",
-   "comment": "u8: worked out in the writer. Written by 0x0717A8, 0x0717EC; read by 0x06FC1E, 0x070006, 0x070768 and 1 more. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "at_count_answer_out_9796"
+   "name": "step_count_passed",
+   "comment": "u8: 1 = the step count was right for 250 looks. Written by 0x0717A8, 0x0717EC. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "step_count_passed"
   },
   {
    "address": "0xFFFF9798",
@@ -104721,12 +104721,12 @@
   {
    "address": "0xFFFF979E",
    "kind": "ram",
-   "name": "at_0717DA_then_0717EC_out_979E",
-   "comment": "u8: worked out in the writer. Written by 0x0717A8, 0x0717EC; read by 0x029BA8. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "at_0717DA_then_0717EC_out_979E"
+   "name": "pair4_answer_ready",
+   "comment": "u8: 1 = the answer for pair 4 of the second chip is ready. Written by 0x0717A8, 0x0717EC. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "pair4_answer_ready"
   },
   {
    "address": "0xFFFF97A0",
@@ -104771,12 +104771,12 @@
   {
    "address": "0xFFFF97C0",
    "kind": "ram",
-   "name": "lean_rich_similar_conditions_out_97C0",
-   "comment": "32 bit: worked out in the writer. Written by 0x071D92; read by 0x072314. (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "lean_rich_similar_conditions_out_97C0"
+   "name": "lean_code_scan_load_percent",
+   "comment": "f32: Calculated load of the scan tool in percent, kept with a lean / rich fail as a condition to compare. Written by 0x071D92. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "lean_code_scan_load_percent"
   },
   {
    "address": "0xFFFF97C4",
@@ -104821,12 +104821,12 @@
   {
    "address": "0xFFFF97CC",
    "kind": "ram",
-   "name": "lean_rich_code_task_out_97CC",
-   "comment": "u8: worked out in the writer. Written by 0x071ABA; read by 0x071F48, 0x072108. Trace afl_other_readers_trace.txt: \"0x071F48  with byte [97CC] == 0: if byte [97BB] == 1 and !([97A4] > [97B4]): { if byte [97DC] >= 39:\" (item 446)",
-   "trace": "disassembly/analysis/cells_self_tests_first_trace.txt",
-   "item": 446,
-   "cluster": "cells_self_tests_first",
-   "decoded_name": "lean_rich_code_task_out_97CC"
+   "name": "lean_code_overrun_hold",
+   "comment": "u8: Copy of [7C9F]: overrun cut allowed but not full. Written by 0x071ABA. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "lean_code_overrun_hold"
   },
   {
    "address": "0xFFFF97D0",
@@ -128681,12 +128681,12 @@
   {
    "address": "0xFFFF9794",
    "kind": "ram",
-   "name": "at_0717DA_then_0717EC_out_9794",
-   "comment": "u8: worked out in the writer. Written by 0x0717A8, 0x0717EC; used by 0x04B6BC. (item 449)",
-   "trace": "disassembly/analysis/small_open_questions_trace.txt",
-   "item": 449,
-   "cluster": "small_open_questions",
-   "decoded_name": "at_0717DA_then_0717EC_out_9794"
+   "name": "pair4_answer",
+   "comment": "u8: Answer for pair 4 of the second chip: 8 = steps complete, 7 = not. Written by 0x0717A8, 0x0717EC. (item 809)",
+   "trace": "disassembly/analysis/fault_group_cells_trace.txt",
+   "item": 809,
+   "cluster": "fault_group_cells",
+   "decoded_name": "pair4_answer"
   },
   {
    "address": "0xFFFFA2A4",
