@@ -1,0 +1,89 @@
+====================================================================================================================
+INJECTOR DEAD TIME FROM THE FIRST LOG AFTER THE SWAP
+====================================================================================================================
+Date           : 2026-12-31 (Batch 49 row 342, corrections item 529)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_dead_time_from_trims.py (all PASS); fn_dump listings.
+Builds on      : items 518, 527, 528
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 342): which pattern of trims shows a wrong dead time, a wrong flow or a wrong curve, and how is the number worked out?
+
+SHORT ANSWER: compare AFC + AFL with the logs from before the swap, at the same airflow voltage. A wrong FLOW number shifts all of them alike. A wrong DEAD TIME
+shifts the short pulses most: 0.1 ms is 16 to 23 % at idle and light load but 5 % at 39 g/s. A wrong airflow curve drops out, because it was there
+before the swap too. The new tool injector_errors_from_logs.py works both numbers out. One normal day of driving gives dead time within about
+0.03 ms and flow within about 3 %.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+1. The sum: injector time before the trims x (trims before - trims now) = that time x (1 + trims now) x flow error + dead time error x (1 + flow
+   error). Two unknowns, least squares over airflow bands of 0.05 V, calm warm closed loop only.
+2. Self test on the 20.19c and 20.19e raw logs (not in the repo): each day gets a made-up error, the other days are the "before".
+3. Whole program with the 1000 cc/min worksheet in a copy of 20.19e and a simple engine whose injectors are not what the table says.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  Self test on logs:
+
+    self test: flow +4 %, dead time table 0.10 ms too long, 1000 cc/min.  day | flow found | dead time found ms | scatter | bands
+      11-20 20.19c           | +4.6 | +0.109 | 1.6 | 18
+      11-24 20.19e           | +3.0 | +0.114 | 1.1 | 8
+      11-28 20.19e           | +1.4 | +0.129 | 1.2 | 13
+      12-9 20.19e            | +3.8 | +0.108 | 1.6 | 21
+      7-29 20.19c            | +7.8 | +0.051 | 0.6 | 7
+      8-14 weekend 20.19c    | +2.9 | +0.094 | 1.0 | 19
+      8-2 20.19c             | +3.3 | +0.114 | 1.0 | 18
+      8-4 2 20.19c           | +1.7 | +0.118 | 1.5 | 13
+      8-4 20.19c             | +5.8 | +0.091 | 0.8 | 6
+    one day is off by: flow -2.6 to +3.8 % (typical 1.1), dead time -0.049 to +0.029 ms (typical 0.014)
+
+  The tool on 12-9 as if it were a new log with today's injectors (should give about 0):
+
+    flow: -0.1 % too much fuel -> set the flow number for 550 cc/min
+    dead time: the table is +0.014 ms too long (take that off every cell near 14 V)
+    scatter 1.2 % over 21 airflow bands, pulses 1.25 to 4.02 ms
+
+  Whole program:
+
+    AFC + AFL %, and injector time without dead time in ms | idle | light 1600 | 10 g/s | 28 g/s | 39 g/s
+      as the table says                        |   +4.7 (0.70) |   +6.9 (0.47) |   +1.1 (0.82) |   +1.6 (1.65) |   -7.9 (1.79) | found: flow +0.0 %, dead time +0.000 ms
+      dead time 0.10 ms too long in the table  |  -11.6 (0.59) |  -16.4 (0.36) |   -8.9 (0.72) |   -4.9 (1.55) |  -13.3 (1.69) | found: flow -0.3 %, dead time +0.102 ms
+      dead time 0.10 ms too short              |  +20.7 (0.80) |  +27.9 (0.56) |  +12.4 (0.92) |   +7.0 (1.75) |   -2.4 (1.89) | found: flow -0.4 %, dead time -0.093 ms
+      flow 5 % more than set                   |   -0.9 (0.66) |   +1.6 (0.44) |   -2.7 (0.78) |   -3.4 (1.57) |  -12.5 (1.70) | found: flow +5.0 %, dead time +0.000 ms
+      both: 0.10 ms too long, flow 5 % more    |  -16.8 (0.56) |  -21.5 (0.34) |  -13.0 (0.68) |  -10.0 (1.47) |  -17.8 (1.60) | found: flow +4.8 %, dead time +0.101 ms
+    D0 PASS closed loop in every run, every function ran
+    D1 PASS dead time: -16.3 % at idle but -5.4 % at 39 g/s
+    D2 PASS flow: -3.9 to -5.5 % everywhere; dead time: -5.4 to -23.3 %
+    D3 PASS the sum gives the made-up errors back within 0.4 % and 7 us
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. HOW TO USE IT after the swap: log a normal drive of half an hour or more, warm, with some idle and steady cruise from 30 to 60 mph. Then
+     python3 scripts/trace/injector_errors_from_logs.py "logs/<folder>" --cc <number the flow scaling was set for>
+   It prints the flow number to use and how much to take off the dead time row.
+2. TRUST IT with 12 or more bands. With 6 or 7 bands (7-29, 8-4) flow was wrong by up to 4 % and dead time by 0.05 ms.
+3. FIX DEAD TIME FIRST, then flow, and log again. Both at once is fine when the drive had many bands.
+4. WHEN THE TRIMS SIT AT THEIR STOP the numbers are too small. Then correct by what it says and run again.
+5. IDLE ALONE CANNOT TELL: one point fits any mix of the two errors.
+6. ONLY NEAR 14 V. The cold start cells (6.5 to 11.5 V) need the data sheet. To check them, log battery voltage f32 0xFFFF4130.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- It assumes fuel grows in a straight line with time above dead time. Many large injectors do not below about 1 ms. Then idle and light load show a
+  scatter well above the 1 to 1.6 % of the self test, and the data sheet's short-pulse table is needed.
+- A change of intake, airflow sensor or its curve at the same time as the injectors breaks the comparison. Keep the curve for the first drive.
+- 1.50 to 1.80 V is left out because it moves with the season (item 528).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

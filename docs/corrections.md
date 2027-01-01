@@ -13496,3 +13496,20 @@ Trace: `disassembly/analysis/light_load_tilt_trace.txt`. Check: `scripts/trace/e
 * **Ruled out:** load compensation, learned airflow ranges, dead time, fuel blend (would shift all airflows alike), a fixed-size air leak (would be largest at 6 g/s).
 * **Left over (inferred):** the airflow signal itself changes around 1.5 to 1.8 V: the sensor, dirt on it, or the flow past it. A change to the car between 8-22 and 11-20 would look the same.
 * **Leave the curve alone there.** It now sits between summer and winter, and closed loop takes the rest.
+
+---
+
+## 529. A tool now reads dead time and flow error of the new injectors out of a normal drive: dead time within about 0.03 ms, flow within about 3 % — **ANSWERS plan row 342; ADDS to item 518; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/dead_time_from_trims_trace.txt`. Check: `scripts/trace/emu_dead_time_from_trims.py` (4 checks, all PASS). Tool: `scripts/trace/injector_errors_from_logs.py "logs/<folder>" --cc <number set>`.
+
+| What is wrong (1000 cc/min, whole program) | Idle | Light load 1600 rpm | 10 g/s | 28 g/s | 39 g/s |
+|---|---|---|---|---|---|
+| Dead time 0.10 ms too long in the table | −16 % | −23 % | −10 % | −6.5 % | −5 % |
+| Flow 5 % more than set | −5.5 % | −5.3 % | −4 % | −5 % | −4.5 % |
+
+* **Flow shifts all trims alike, dead time shifts the short pulses most.** A wrong airflow curve drops out, because the tool compares with the logs from before the swap at the same voltage.
+* **Self test:** each day of the present logs was given a made-up error. Days with 12 or more airflow bands gave dead time back within 0.03 ms and flow within 3 %. Short drives are up to twice as far off.
+* **Only near 14 V.** The colder-battery cells need the data sheet, or a log with battery voltage f32 `0xFFFF4130`.
+* **Keep the airflow curve unchanged for the first drive,** or the comparison breaks.
+* **Not covered:** injectors that are not linear below about 1 ms.
