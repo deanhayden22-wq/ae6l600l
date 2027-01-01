@@ -1,0 +1,60 @@
+====================================================================================================================
+BOTH STUTTER EDITS TOGETHER, IN A COPY
+====================================================================================================================
+Date           : 2026-12-31 (Batch 49 row 344, corrections item 531)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_both_stutter_edits.py (all PASS); fn_dump listings.
+Builds on      : items 495, 501, 509, 510
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 344): what do the stock tip-in values and the straight pedal line do together, and does either harm a normal tip-in?
+
+SHORT ANSWER: they add up. Each edit alone only moves the point where the tip-in pulses start; together they keep pedal swings of 2 % at 5 Hz nearly free of
+pulses (4 in 6 s against 119 in the tune) and take 3 % swings from 151 to 67. Real throttle stabs are not hurt by the pedal line; the stock
+amount halves their extra fuel, with or without the line.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Four copies in memory: 20.19e, stock tip-in start value and amount (item 509), straight pedal line at 1600 to 2800 rpm (item 510), both. 2nd gear, 2400
+rpm, pedal swings of six kinds in the whole program; then 14 logged throttle stabs replayed (raw logs, not in the repo).
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    version | tip-in pulses in 6 s of a pedal swing of +-1.3 % at 5 Hz +-2.0 % at 5 Hz +-3.0 % at 5 Hz +-4.0 % at 5 Hz +-3.0 % at 3 Hz +-3.0 % at 7 Hz | 14 logged stabs: with pulses, pulses, ms in the middle, most ms | swing of the torque request at +-1.3, 3.0 % 5 Hz
+      20.19e                 |   89  119  151  152   90  210 | 7 40 0.86 5.51 | 24 54
+      stock start and amount |    4   12  104  131   24  170 | 7 32 0.60 2.10 | 24 54
+      straight line          |    0  119  150  151   89  209 | 7 40 0.86 5.51 | 20 46
+      both                   |    0    4   67  134    7  131 | 6 28 0.00 2.10 | 20 46
+    Q0 PASS every function ran
+    Q1 PASS pulses in all swings: {'20.19e': 811, 'stock start and amount': 445, 'straight line': 718, 'both': 343}
+    Q2 PASS logged stabs with pulses {'20.19e': 7, 'stock start and amount': 7, 'straight line': 7, 'both': 6}; ms in all of them {'20.19e': 24.1, 'stock start and amount': 12.4, 'straight line': 24.1, 'both': 11.0}
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHY THEY ADD: a pulse comes when the plate moves far enough between two looks and the amount is over the start value. The line makes the plate
+   move less for the same foot, the stock values ask for more.
+2. THE LINE ALONE IS FRAGILE: 0 pulses at 1.3 %, but the full 119 at 2 %. The stock values alone leave 4 and 12. Both: 0 and 4.
+3. FAST OR LARGE SWINGS (3 % at 7 Hz, 4 % at 5 Hz) still get most of their pulses in every copy. That is a real foot movement to the program.
+4. STABS: the line changes nothing in them (same 40 pulses, same ms). The stock amount takes the sum from 24 to 12 ms over the 14 stabs, and with
+   both one small stab loses its pulses. The logged stabs end up rich (item 495), so there is room, but only a drive can say.
+5. IF ONE IS TRIED ON THE CAR, change one at a time: the tip-in values first. They do more, and the pedal feel stays as it is.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The swing is put in from outside. Whether fewer pulses damp the rocking of the car is not shown; item 501 found that the program does not start it.
+- One engine speed and load. 14 of the 47 logged stabs.
+- Worth a log before and after: byte 0xFFFF7C5C and f32 0xFFFF7C3C (item 495). Not a proposal.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

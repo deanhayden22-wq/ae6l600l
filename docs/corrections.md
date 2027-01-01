@@ -13534,3 +13534,21 @@ Trace: `disassembly/analysis/lowest_boost_trace.txt`. Check: `scripts/trace/emu_
 * **Simplest safe first drive:** both duty tables at 0. Boost is then what the wastegate spring holds.
 * **Worth a log:** one full-pedal pull like that. No log shows the spring pressure, and no map can go below it.
 * **Limits:** under 50 % duty the turbo model is a straight line drawn further. Not a proposal.
+
+---
+
+## 531. The two stutter edits add up: together a 2 % pedal swing gets 4 tip-in pulses in place of 119, and real stabs are not hurt by the pedal line — **ANSWERS plan row 344; ADDS to items 509 and 510; 2026-12-31; SINGLE READER; EMULATION AND LOG REPLAY**
+
+Trace: `disassembly/analysis/both_stutter_edits_trace.txt`. Check: `scripts/trace/emu_both_stutter_edits.py` (3 checks, all PASS; about 4 minutes, needs the raw logs).
+
+| Copy of 20.19e, 2nd gear, 2400 rpm | Pulses in 6 s, ±1.3 % | ±2 % | ±3 % | 14 logged stabs, extra fuel together |
+|---|---|---|---|---|
+| as it is | 89 | 119 | 151 | 24.1 ms |
+| stock tip-in start value and amount | 4 | 12 | 104 | 12.4 ms |
+| straight pedal line | 0 | **119** | 150 | 24.1 ms |
+| **both** | **0** | **4** | 67 | 11.0 ms |
+
+* **The line alone is fragile:** it works at 1.3 % and not at all at 2 %.
+* **Stabs:** the line changes nothing. The stock amount halves their extra fuel. The logged stabs are rich (item 495), so that may be fine; only a drive can say.
+* **If one is tried, the tip-in values first:** they do more and the pedal feels the same.
+* **Not shown:** that fewer pulses stop the car from rocking. Not a proposal.
