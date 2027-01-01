@@ -843,7 +843,7 @@ the journal on another model. About 3 hours.
 | 461 | **Answers slower than half a second** (batch 64) | the same changes, 5 s of cruise and of idle | items 636, 637 and 640 watched 0.25 to 0.4 s. What acts only after seconds (learning, ramps)? |
 | 462 | ✓ **Label comments that still say "not decoded"** — done 2027-01-01 (batch 64) | `decoded_labels.json`, about fifteen functions and cells | item 656: fifteen comments completed from later items; new: bit 1 of frame 0x600 is an economy lamp: light driving under 107 km/h for 20 calls |
 | 463 | ✓ **`check_tune.py` and the self-test tables** — done 2027-01-01 (batch 64) | `scripts/check_tune.py`, items 634 and 644 | item 657: `check_tune.py` now names any of the 18 self-test tables as a trap, and the false alarm for 0xD29C4, 0xD2C9C, 0xD2CA4 is gone |
-| 464 | **Are the tables listed as without effect really without effect?** (batch 64) | `docs/tables-without-effect.md` (item 417), 45 tables | the list was made reader by reader. Does the whole program agree in a press, a pull, a lift, a start? |
+| 464 | ✓ **Are the tables listed as without effect really without effect?** — done 2027-01-01 (batch 64) | `docs/tables-without-effect.md` (item 417), 45 tables | item 658: yes: 45 tables changed four ways in seven situations move nothing, six working tables are all seen |
 | 465 | **The front pages against items 620 to 660** (batch 64) | `CLAUDE.md`, `docs/channel-index.md`, `docs/findings-for-the-tune.md`, `docs/open-holes.md` item 7 | the pages people read first must carry what this night settled |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

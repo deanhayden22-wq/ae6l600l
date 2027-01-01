@@ -15550,3 +15550,13 @@ Trace: `disassembly/analysis/check_tune_self_test_trace.txt`. Checks: `scripts/t
 * **New trap `selftest`:** any change to one of the 18 tables of item 644, with the record address. No tune file so far has one.
 * **No longer "unnamed":** `0x0D2C9C`, `0x0D2CA4` (tip-in timing pull) and `0x0D29C4` (cold start retard).
 * **20.19f and 20.19g** still show three known traps: `dead`, `cut`, `feed`.
+
+---
+
+## 658. The 45 tables listed as doing nothing do nothing in the whole running program either — **ANSWERS plan row 464; CONFIRMS item 417; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/tables_without_effect_again_trace.txt`. Checks: `scripts/trace/emu_tables_without_effect_again.py` (2, all PASS).
+
+* **45 tables, four changes each, seven situations, eleven outputs:** nothing moves. Six working tables move in the same test.
+* **So the `dead` warning of `check_tune.py` can be trusted** for the switches as they are set today.
+* **Not in the test:** top speed cut, 1st and 5th gear at full load, a start at 119 °C. Those rest on item 417.

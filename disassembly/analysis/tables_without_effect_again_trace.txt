@@ -1,0 +1,98 @@
+====================================================================================================================
+ARE THE TABLES LISTED AS WITHOUT EFFECT REALLY WITHOUT EFFECT?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 64 row 464, corrections item 658)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : whole program, scripts/trace/emu_tables_without_effect_again.py (2 checks, all PASS; 3.5 minutes)
+Builds on      : items 417, 547
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 464): the list of item 417 was made reader by reader, and check_tune.py warns by it. Does the whole running program agree?
+
+SHORT ANSWER: yes. All 45 tables were changed four ways in seven situations and nothing moved. Six tables known to work moved in the same test.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e. Each table a tenth of its largest value up and down, and all cells to half and to one and a half. Situations: pedal press, full pull, lift with fuel cut, cranking at 200 rpm, start at 20 C, cruise, hot at full load
+and at idle. Eleven outputs, tip-in and cranking pulse among them.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    45 tables of the list and 6 that work; 186 changes
+      list  CL Delay Engine Load Counter Threshold                         nothing moves
+      list  CL Delay Maximum (Engine Load)                                 nothing moves
+      list  CL Delay Maximum (Throttle)                                    nothing moves
+      list  CL Delay Maximum (Vehicle Speed)                               nothing moves
+      list  CL Delay Maximum Engine Speed (Neutral)                        nothing moves
+      list  CL Delay Maximum Engine Speed (Per Gear)                       nothing moves
+      list  CL Delay Minimum (ECT)                                         nothing moves
+      list  CL Fueling Target Compensation B (Load)                        nothing moves
+      list  CL to OL Delay/Switch SI-DRIVE Intelligent                     nothing moves
+      list  CL to OL Transition Counter Step Value (MAF)                   nothing moves
+      list  CL to OL Transition with Delay (Base Pulse Width)              nothing moves
+      list  CL to OL Transition with Delay (Throttle)                      nothing moves
+      list  CL to OL Transition with Delay BPW Hysteresis                  nothing moves
+      list  CL to OL Transition with Delay Throttle Hysteresis             nothing moves
+      list  Cranking Fuel Injector Pulse Width D (ECT)                     nothing moves
+      list  Cranking Fuel Injector Pulse Width E (ECT)                     nothing moves
+      list  Cranking Fuel Injector Pulse Width F (ECT)                     nothing moves
+      list  Idle Speed Stability A                                         nothing moves
+      list  Idle Speed Target B                                            nothing moves
+      list  Low Pulse Width Fuel Injector Compensation                     nothing moves
+      list  Low pulse width fuel injector compensation maximum IPW         nothing moves
+      list  Low pulse width fuel injector compensation maximum RPM         nothing moves
+      list  Min Primary Base Enrichment 1 (Non-Primary OL)_                nothing moves
+      list  Primary Open Loop Fueling (Failsafe)                           nothing moves
+      list  Primary Open Loop Fueling (KCA Additive B High)                nothing moves
+      list  Primary Open Loop Fueling (KCA Additive B Low)                 nothing moves
+      list  Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent      nothing moves
+      list  Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp      nothing moves
+      list  Requested Torque Limit B (Per Gear/Engine Speed)               nothing moves
+      list  Speed Limiting (Throttle) SI-DRIVE Intelligent                 nothing moves
+      list  Speed Limiting Disable (Fuel Cut)                              nothing moves
+      list  Speed Limiting Enable (Fuel Cut)                               nothing moves
+      list  Target Boost Compensation (1st Gear)                           nothing moves
+      list  Throttle Tip-in Enrichment A                                   nothing moves
+      list  Timing Blend RPM Limit                                         nothing moves
+      list  Timing Compensation Per Gear (1st)                             nothing moves
+      list  Timing Compensation Per Gear (2nd)                             nothing moves
+      list  Timing Compensation Per Gear (3rd)                             nothing moves
+      list  Timing Compensation Per Gear (4th)                             nothing moves
+      list  Timing Compensation Per Gear (5th)                             nothing moves
+      list  Timing Compensation Per Gear Activation (Load)                 nothing moves
+      list  Timing Compensation Per Gear Activation (RPM)                  nothing moves
+      list  Tip-in Enrichment Compensation B (ECT)                         nothing moves
+      list  Tip-in Enrichment Disable Applied Counter Threshold A (ECT)    nothing moves
+      list  Tip-in Enrichment Disable Throttle Cumulative Threshold A (ECT) nothing moves
+      works Base Timing Primary Non-Cruise                                 press: half timing -3.19 | pull: -10% timing -5.27, half timing -13.71 | lift: -10% timing -1.05, half timing -18.20 | cruise: -10% timing -5.27, half timing -23.34 | 4400/2.4 hot: -10% timing -5.27, half timing -15.72
+      works Cranking Fuel Injector Pulse Width A (ECT)                     press: +10% cranking pulse +14008.00, -10% cranking pulse -5000.00, half cranking pulse -2504.00, x1.5 cranking pulse +2504.00 | pull: +10% cranking pulse +14008.00, -10% cranking pulse -5000.00, half cranking pulse -2504.00, x1.5 cranking pulse +2504.00 | lift: +10% cranking pulse +14008.00, -10% cranking pulse -5000.00, half c
+      works Primary Open Loop Fueling (KCA Alternate Mode)                 press: x1.5 pulse us +69.25, +10% pulse us +138.25, -10% pulse us -238.25, half pulse us -579.75 | pull: x1.5 mixture factor +0.16 pulse us +2409.50, +10% mixture factor +0.04 pulse us +573.50, -10% mixture factor -0.04 pulse us -573.75, half mixture factor -0.16 pulse us -2409.75 | 4400/2.4 hot: x1.5 mixture factor +0.13 pulse 
+      works Requested Torque Limit A (Per Gear/Engine Speed)               press: half load -0.11 pulse us -830.00 plate -17.67 | pull: half load -0.16 timing +0.70 mixture factor -0.02 | lift: half torque request -5.19 duty -1.57 | cruise: -10% plate -4.92 torque request -11.00 boost target mm -14.30, half plate -19.32 torque request -136.00 duty -4.14 | 4400/2.4 hot: +10% torque request +22.20 duty +
+      works Target Boost_                                                  press: +10% boost target mm +170.00, -10% duty -5.00 boost target mm -170.00, half duty -5.00 boost target mm -777.29, x1.5 boost target mm +777.29 | pull: +10% load +0.24 timing -0.46 mixture factor +0.01, -10% load -0.21 timing +1.17 mixture factor -0.02, half timing +0.45 mixture factor -0.04 pulse us -658.25, x1.5 load +0.59
+      works Throttle Tip-in Enrichment B                                   press: +10% tip-in pulse +256.75, -10% tip-in pulse -254.96, half tip-in pulse -365.68, x1.5 tip-in pulse +470.00 | pull: +10% tip-in pulse +31.58, -10% tip-in pulse -31.58, half tip-in pulse +974.40, x1.5 tip-in pulse +77.75 | lift: +10% tip-in pulse +302.97, -10% tip-in pulse -302.97, half tip-in pulse -453.43, x1.5 tip-in pul
+    T1 PASS every table known to work is seen; missed: []
+    T2 PASS nothing on the list moves an output; moved: []
+    ALL PASS 2
+    rc=0
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: T1: the six working tables are all seen. Cranking table A showed only after the cranking pulse was added to the outputs and the engine was cranked; D, E and F stay silent there too.
+- OBSERVED: T2: none of the 45 moves anything.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Not in the test: the fuel cut at top speed, 1st and 5th gear at full load, and a coolant of 119 C at the start. For the tables that need those, item 417 stands alone.
+- It holds for the switches as they are set in 20.19e. Raising "CL to OL Delay" wakes some of them (item 417).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.
