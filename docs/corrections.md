@@ -15172,3 +15172,22 @@ Injectors open, %, without dead time, the same for 20.19e and the rebuilt 20.19g
 * **From 4000 rpm up the two files give the same pull** in all six cases.
 * **In winter air be off the pedal by about 5200 rpm,** as item 545 says for the first pull anyway.
 * **Limits:** the turbo model keeps its gauge boost in cold and thin air. That is a guess; a log of a cold pull would replace it.
+
+---
+
+## 631. On a cold day 20.19g commands up to 23.1 degrees in its added zone, about the most that was ever logged there — **ANSWERS plan row 437; ADDS to items 541 and 622; 2027-01-01; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/added_zone_cold_trace.txt`. Check: `scripts/trace/emu_added_zone_cold.py` (2 checks, all PASS; needs the raw logs).
+
+Air under 50 °F, degrees:
+
+| rpm / load | 4000 / 1.5 | 4000 / 1.7 | 4400 / 1.7 | 4800 / 1.5 | 4800 / 1.7 | 5200 / 1.5 |
+|---|---|---|---|---|---|---|
+| 20.19f | 21.3 | 20.5 | 20.9 | 22.3 | 21.6 | 23.0 |
+| 20.19g | 21.5 | 21.2 | 22.0 | 22.9 | 22.7 | 23.1 |
+| Most logged so far | 22.0 | 22.0 | 22.5 | 22.5 | 22.5 | 23.0 |
+| Stock at 30 °F | 29.7 | 26.9 | 25.1 | 30.5 | 28.2 | 32.1 |
+
+* **Cold air adds 1.5° from 80 to 50 °F and nothing more below that.** Stock goes on adding.
+* **The two simply add up.** Nothing in the program holds the sum back, short of knock.
+* **Drive the test of item 622 in cool air, not warm, if the whole amount is to be tested.** In warm air the sum is 1.5 to 3° lower.
