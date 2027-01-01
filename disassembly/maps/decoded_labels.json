@@ -62741,12 +62741,12 @@
   {
    "address": "0xFFFF8E02",
    "kind": "ram",
-   "name": "fan_coasting_delay",
-   "comment": "Cell of the coasting fan level 0x058CA4. (item 415)",
-   "trace": "disassembly/analysis/names_sched_trace.txt",
-   "item": 415,
-   "cluster": "names_sched",
-   "decoded_name": "fan_coasting_delay"
+   "name": "fan_passes_since_coasting_ended",
+   "comment": "u16: Passes since the last coasting ended. Goes on counting while coasting. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "fan_passes_since_coasting_ended"
   },
   {
    "address": "0xFFFF8E06",
@@ -65791,12 +65791,12 @@
   {
    "address": "0xFFFF3682",
    "kind": "ram",
-   "name": "wake_timer_results",
-   "comment": "u8 pair, first kept result of the wake-up timer. (item 423)",
-   "trace": "disassembly/analysis/kept_cells_named_trace.txt",
-   "item": 423,
-   "cluster": "kept_cells_named",
-   "decoded_name": "wake_timer_results"
+   "name": "wake_timer_first_set_ok",
+   "comment": "u8 pair: Kept: 1 = the first wait after key-off was accepted by the timer chip. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_first_set_ok"
   },
   {
    "address": "0xFFFF36C0",
@@ -91241,292 +91241,292 @@
   {
    "address": "0xFFFF3660",
    "kind": "ram",
-   "name": "sai_pump_time_limits_out_3660",
-   "comment": "32 bit: worked out in the writer. Written by 0x0594A0, 0x0596F8; read by 0x059564, 0x05A066, 0x05A218 and 1 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_pump_time_limits_out_3660"
+   "name": "air_pump_time_with_pressure",
+   "comment": "u16 pair: Kept: pump passes of 32 ms in which [68D0], expected minus measured pressure rise, was 5 mmHg or less. Written by 0x0594A0, 0x0596F8. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "air_pump_time_with_pressure"
   },
   {
    "address": "0xFFFF3664",
    "kind": "ram",
-   "name": "sai_pump_time_used_out_3664",
-   "comment": "u16: worked out in the writer. Written by 0x0594A0, 0x059564; read by 0x05A26E. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_pump_time_used_out_3664"
+   "name": "air_pump_runs_this_start",
+   "comment": "u8 pair: Kept: times the pump has stopped since this cold start began. Written by 0x0594A0, 0x059564. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "air_pump_runs_this_start"
   },
   {
    "address": "0xFFFF3666",
    "kind": "ram",
-   "name": "sai_pump_time_used_out_3666",
-   "comment": "u16: worked out in the writer. Written by 0x0594A0, 0x059564; read by 0x059862, 0x059DB4, 0x05A3F6. Trace special_exit_gate_trace.txt: \"CONTRACT  [8E6A] := 1 if ([68ED] == 1 && [8E45] == 0) || [68EC] == 1 || ([3666] == 1 && [225C] == 1); else 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_pump_time_used_out_3666"
+   "name": "air_pump_done_this_start",
+   "comment": "u8 pair: Kept: 1 = the pump has done its work for this cold start, or may not run again. Written by 0x0594A0, 0x059564. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "air_pump_done_this_start"
   },
   {
    "address": "0xFFFF366A",
    "kind": "ram",
-   "name": "sai_valve_time_left_out_366A",
-   "comment": "u16: worked out in the writer. Written by 0x0594A0, 0x0599FE; read by 0x059AE2. Trace secondary_air_pump_trace.txt: \"CONTRACT   [366A]: valve time left. [observed P1, P2, P4]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_valve_time_left_out_366A"
+   "name": "air_valve_time_left",
+   "comment": "u8 pair: Kept: 1 = the valves may still be open. 0 after the time by temperature (20 s at 20 C), after enough engine air, or once the car reaches 4 km/h. Written by 0x0594A0, 0x0599FE. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "air_valve_time_left"
   },
   {
    "address": "0xFFFF3670",
    "kind": "ram",
-   "name": "pairs_366C_set_out_3670",
-   "comment": "u16: worked out in the writer. Written by 0x05AAB2, 0x05AB44; read by 0x022746, 0x0231C2, 0x05F89C. Trace engine_off_time_trace.txt: \"CONTRACT   r0 = 1 if pair [366C], [366E] or [3670] is damaged.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "pairs_366C_set_out_3670"
+   "name": "key_has_been_off",
+   "comment": "u8 pair: Kept: 1 after six passes with the key off, or after lost memory; 0 while the key is on. So 1 at a true key-on. Written by 0x05AAB2, 0x05AB44. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "key_has_been_off"
   },
   {
    "address": "0xFFFF367E",
    "kind": "ram",
-   "name": "wake_timer_first_setting_out_367E",
-   "comment": "u16: worked out in the writer. Written by 0x05B21A, 0x05B82E, 0x05BB38 and 3 more; read by 0x05CD04, 0x09710C, 0x0973B0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_first_setting_out_367E"
+   "name": "wake_timer_send_option",
+   "comment": "u8 pair: Third value sent with the timer setting. Every writer stores 0. Written by 0x05B21A, 0x05B82E, 0x05BB38 and 3 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_send_option"
   },
   {
    "address": "0xFFFF3684",
    "kind": "ram",
-   "name": "wake_timer_results_save_out_3684",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B574; read by 0x05B510. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_save_out_3684"
+   "name": "wake_timer_first_set_ok_saved",
+   "comment": "u8 pair: Saved copy of [3682]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_first_set_ok_saved"
   },
   {
    "address": "0xFFFF3686",
    "kind": "ram",
-   "name": "wake_timer_results_restore_out_3686",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more; read by 0x05B574, 0x05C0C0, 0x05C9B4 and 1 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_restore_out_3686"
+   "name": "wake_timer_first_set_failed",
+   "comment": "u8 pair: Kept: 1 = the chip refused the first wait three times. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_first_set_failed"
   },
   {
    "address": "0xFFFF3688",
    "kind": "ram",
-   "name": "wake_timer_results_save_out_3688",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B574; read by 0x05B510. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_save_out_3688"
+   "name": "wake_timer_first_set_failed_saved",
+   "comment": "u8 pair: Saved copy of [3686]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_first_set_failed_saved"
   },
   {
    "address": "0xFFFF368A",
    "kind": "ram",
-   "name": "wake_timer_results_restore_out_368A",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more; read by 0x05B574, 0x096B64. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_restore_out_368A"
+   "name": "wake_timer_next_set_ok",
+   "comment": "u8 pair: Kept: 1 = the wait after a wake-up was accepted. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_next_set_ok"
   },
   {
    "address": "0xFFFF368C",
    "kind": "ram",
-   "name": "wake_timer_results_save_out_368C",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B574; read by 0x05B510. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_save_out_368C"
+   "name": "wake_timer_next_set_ok_saved",
+   "comment": "u8 pair: Saved copy of [368A]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_next_set_ok_saved"
   },
   {
    "address": "0xFFFF368E",
    "kind": "ram",
-   "name": "wake_timer_results_restore_out_368E",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more; read by 0x05B574, 0x05C9B4, 0x096B64. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_restore_out_368E"
+   "name": "wake_timer_next_set_failed",
+   "comment": "u8 pair: Kept: 1 = the wait after a wake-up was refused three times. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_next_set_failed"
   },
   {
    "address": "0xFFFF3690",
    "kind": "ram",
-   "name": "wake_timer_results_save_out_3690",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B574; read by 0x05B510. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_save_out_3690"
+   "name": "wake_timer_next_set_failed_saved",
+   "comment": "u8 pair: Saved copy of [368E]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_next_set_failed_saved"
   },
   {
    "address": "0xFFFF3696",
    "kind": "ram",
-   "name": "wake_timer_results_restore_out_3696",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B510 and 1 more; read by 0x05B574, 0x096B64, 0x09710C and 2 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_restore_out_3696"
+   "name": "wake_timer_first_set_failures",
+   "comment": "u8 pair: Kept: key-offs in a row whose first wait failed. Written by 0x05B158, 0x05B21A, 0x05B510 and 1 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_first_set_failures"
   },
   {
    "address": "0xFFFF3698",
    "kind": "ram",
-   "name": "wake_timer_results_save_out_3698",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B574; read by 0x05B510. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_save_out_3698"
+   "name": "wake_timer_first_set_failures_saved",
+   "comment": "u8 pair: Saved copy of [3696]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_first_set_failures_saved"
   },
   {
    "address": "0xFFFF369A",
    "kind": "ram",
-   "name": "wake_timer_results_restore_out_369A",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B510 and 1 more; read by 0x05B574, 0x096B64, 0x09710C and 2 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_restore_out_369A"
+   "name": "wake_timer_next_set_failures",
+   "comment": "u8 pair: Kept: failures in a row of the wait after a wake-up. Written by 0x05B158, 0x05B21A, 0x05B510 and 1 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_next_set_failures"
   },
   {
    "address": "0xFFFF369C",
    "kind": "ram",
-   "name": "wake_timer_results_save_out_369C",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B574; read by 0x05B510. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_save_out_369C"
+   "name": "wake_timer_next_set_failures_saved",
+   "comment": "u8 pair: Saved copy of [369A]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_next_set_failures_saved"
   },
   {
    "address": "0xFFFF369E",
    "kind": "ram",
-   "name": "wake_timer_first_setting_out_369E",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B82E and 3 more; read by 0x09710C, 0x0973B0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_first_setting_out_369E"
+   "name": "wake_timer_waits_set",
+   "comment": "u8 pair: Kept: waits accepted by the chip in this stop. Compared with the wake-ups [3694] at the next key-on. Written by 0x05B158, 0x05B21A, 0x05B82E and 3 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_waits_set"
   },
   {
    "address": "0xFFFF36A0",
    "kind": "ram",
-   "name": "wake_timer_results_clear_out_36A0",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05C94C and 1 more; read by 0x09710C. Trace wake_timer_kept_values_trace.txt: \"CONTRACT   [3674] := 0, [36A0] := 1, and sends the setting to the timer.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_clear_out_36A0"
+   "name": "wake_timer_was_zeroed",
+   "comment": "u8 pair: Kept: 1 = the timer was set back to 0, so the next key-on does not judge it. Written by 0x05B158, 0x05B21A, 0x05C94C and 1 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_was_zeroed"
   },
   {
    "address": "0xFFFF36A2",
    "kind": "ram",
-   "name": "wake_timer_results_restore_out_36A2",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more; read by 0x05B574, 0x05B73C, 0x096B64. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_restore_out_36A2"
+   "name": "leak_test_second_try_planned",
+   "comment": "u8 pair: Kept: 1 = the tank leak test at wake-up 5 is to be tried again at wake-up 7. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "leak_test_second_try_planned"
   },
   {
    "address": "0xFFFF36A4",
    "kind": "ram",
-   "name": "wake_timer_results_save_out_36A4",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B574; read by 0x05B510. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_save_out_36A4"
+   "name": "leak_test_second_try_planned_saved",
+   "comment": "u8 pair: Saved copy of [36A2]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "leak_test_second_try_planned_saved"
   },
   {
    "address": "0xFFFF36A6",
    "kind": "ram",
-   "name": "wake_timer_ask_next_out_36A6",
-   "comment": "u16: worked out in the writer. Written by 0x05B21A, 0x05BE18, 0x05C94C; read by 0x05B73C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_ask_next_out_36A6"
+   "name": "leak_test_third_try_planned",
+   "comment": "u8 pair: Kept: 1 = it is to be tried again at wake-up 9. No saved copy. Written by 0x05B21A, 0x05BE18, 0x05C94C. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "leak_test_third_try_planned"
   },
   {
    "address": "0xFFFF36A8",
    "kind": "ram",
-   "name": "wake_timer_results_restore_out_36A8",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more; read by 0x05B574, 0x096B64. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_restore_out_36A8"
+   "name": "wake_timer_retry_set_ok",
+   "comment": "u8 pair: Kept: 1 = the wait for another leak test was accepted. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_retry_set_ok"
   },
   {
    "address": "0xFFFF36AA",
    "kind": "ram",
-   "name": "wake_timer_results_save_out_36AA",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B574; read by 0x05B510. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_save_out_36AA"
+   "name": "wake_timer_retry_set_ok_saved",
+   "comment": "u8 pair: Saved copy of [36A8]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_retry_set_ok_saved"
   },
   {
    "address": "0xFFFF36AC",
    "kind": "ram",
-   "name": "wake_timer_results_restore_out_36AC",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more; read by 0x05B574, 0x05C9B4, 0x096B64. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_restore_out_36AC"
+   "name": "wake_timer_retry_set_failed",
+   "comment": "u8 pair: Kept: 1 = the wait for another leak test was refused three times. Written by 0x05B158, 0x05B21A, 0x05B510 and 2 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_retry_set_failed"
   },
   {
    "address": "0xFFFF36AE",
    "kind": "ram",
-   "name": "wake_timer_results_save_out_36AE",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B574; read by 0x05B510. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_save_out_36AE"
+   "name": "wake_timer_retry_set_failed_saved",
+   "comment": "u8 pair: Saved copy of [36AC]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_retry_set_failed_saved"
   },
   {
    "address": "0xFFFF36B0",
    "kind": "ram",
-   "name": "wake_timer_results_restore_out_36B0",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B510 and 1 more; read by 0x05B574, 0x096B64, 0x09710C and 2 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_restore_out_36B0"
+   "name": "wake_timer_retry_set_failures",
+   "comment": "u8 pair: Kept: failures in a row of that wait. Written by 0x05B158, 0x05B21A, 0x05B510 and 1 more. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_retry_set_failures"
   },
   {
    "address": "0xFFFF36B2",
    "kind": "ram",
-   "name": "wake_timer_results_save_out_36B2",
-   "comment": "u16: worked out in the writer. Written by 0x05B158, 0x05B21A, 0x05B574; read by 0x05B510. Trace wake_timer_kept_values_trace.txt: \"CONTRACT   [3674] and the 28 kept bytes [367C]..[36B2] := 0, with inverse copies.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_results_save_out_36B2"
+   "name": "wake_timer_retry_set_failures_saved",
+   "comment": "u8 pair: Saved copy of [36B0]. Written by 0x05B158, 0x05B21A, 0x05B574. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_retry_set_failures_saved"
   },
   {
    "address": "0xFFFF36B8",
    "kind": "ram",
-   "name": "putpair_36B8_out_36B8",
-   "comment": "u16: worked out in the writer. Written by 0x05CFC8, 0x05E834; read by 0x02DA5E, 0x04793C, 0x05DFDE and 2 more. Trace permanent_codes_trace.txt: \"CONTRACT   [36B8] = 0xA5: empties all four codes in both copies and in [3800].\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "putpair_36B8_out_36B8"
+   "name": "clear_all_codes_request",
+   "comment": "u8 pair: Kept: setting 0x0E8. 0xA5 = also clear the permanent trouble codes (item 293). Written by 0x05CFC8, 0x05E834. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "clear_all_codes_request"
   },
   {
    "address": "0xFFFF36C2",
@@ -96391,32 +96391,32 @@
   {
    "address": "0xFFFF8D0C",
    "kind": "ram",
-   "name": "throttle_speed_estimate_out_8D0C",
-   "comment": "32 bit: worked out in the writer. Written by 0x05703C; read by 0x0570C0. Trace throttle_servo_trace.txt: \"[8D0C] = trunc(s0 * 2883 / 128); [8D10] = trunc(s1 * -2686 / 128).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_speed_estimate_out_8D0C"
+   "name": "plate_lead_part_now",
+   "comment": "s32: First part of the plate position looked ahead: 2883/128 of the filter state [8D18]. Written by 0x05703C. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "plate_lead_part_now"
   },
   {
    "address": "0xFFFF8D10",
    "kind": "ram",
-   "name": "throttle_speed_estimate_out_8D10",
-   "comment": "32 bit: worked out in the writer. Written by 0x05703C; read by 0x0570C0. Trace throttle_servo_trace.txt: \"[8D0C] = trunc(s0 * 2883 / 128); [8D10] = trunc(s1 * -2686 / 128).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_speed_estimate_out_8D10"
+   "name": "plate_lead_part_before",
+   "comment": "s32: Second part: -2686/128 of the filter state one pass earlier. Written by 0x05703C. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "plate_lead_part_before"
   },
   {
    "address": "0xFFFF8D16",
    "kind": "ram",
-   "name": "servo_lead_filter_store_out_8D16",
-   "comment": "u16: worked out in the writer. Written by 0x0570E4, 0x057194; read by 0x056FB0. Trace throttle_servo_second_read_trace.txt: \"0x0570E4(r4): word [8D16] = y = clamp16(r4) if byte [624C] == 1\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "servo_lead_filter_store_out_8D16"
+   "name": "plate_position_looked_ahead",
+   "comment": "s16: Plate position in counts (32.768 per unit), moved ahead by about 13.6 passes of its own speed. The motor control compares the target with this. Written by 0x0570E4, 0x057194. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "plate_position_looked_ahead"
   },
   {
    "address": "0xFFFF8D1A",
@@ -96471,22 +96471,22 @@
   {
    "address": "0xFFFF8D28",
    "kind": "ram",
-   "name": "throttle_p_and_i_input_out_8D28",
-   "comment": "u16: worked out in the writer. Written by 0x0572FE; read by 0x056FB0. Trace throttle_servo_second_read_trace.txt: \"CONTRACT   word [8D28] = P = clamp16((s16 [8D26] * s16 [8D1C]) / 256)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_p_and_i_input_out_8D28"
+   "name": "throttle_motor_p_part",
+   "comment": "s16: Proportional part of the motor command: error [8D1C] x gain [8D26] / 256. 2048 = full drive. Written by 0x0572FE. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "throttle_motor_p_part"
   },
   {
    "address": "0xFFFF8D2E",
    "kind": "ram",
-   "name": "servo_ff_size_and_reversal_out_8D2E",
-   "comment": "u16: worked out in the writer. Written by 0x05735A; read by 0x0573A2, 0x057430. Trace throttle_servo_trace.txt: \"[8D2E] = record 0x0AE868([8D5C]) - 0x8000.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "servo_ff_size_and_reversal_out_8D2E"
+   "name": "throttle_kick_size",
+   "comment": "u16: Size of the starting kick by target step: 0, 1638, 2294, 819 at 0, 16, 66, 197 counts. Written by 0x05735A. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "throttle_kick_size"
   },
   {
    "address": "0xFFFF8D30",
@@ -96511,22 +96511,22 @@
   {
    "address": "0xFFFF8D34",
    "kind": "ram",
-   "name": "throttle_i_base_filter_out_8D34",
-   "comment": "u16: worked out in the writer. Written by 0x05763E; read by 0x056FB0. Trace throttle_servo_second_read_trace.txt: \"word [8D34] = clamp16((240 * s16 [8D48] + 240 * s16 [8D32]) / 4096);   byte [8D63] = 1\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_i_base_filter_out_8D34"
+   "name": "throttle_motor_i_part",
+   "comment": "s16: Integral part of the motor command. Written by 0x05763E. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "throttle_motor_i_part"
   },
   {
    "address": "0xFFFF8D36",
    "kind": "ram",
-   "name": "throttle_friction_reset_out_8D36",
-   "comment": "u16: worked out in the writer. Written by 0x057738; read by 0x056FB0. Trace throttle_servo_second_read_trace.txt: \"0x057738: word [8D36] = 0 if ef == 0 or (byte [8D52] == 0 and step != 0)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_friction_reset_out_8D36"
+   "name": "throttle_motor_friction_offset",
+   "comment": "s16: Offset by the sign of the error; both numbers are 0, so always 0. Written by 0x057738. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "throttle_motor_friction_offset"
   },
   {
    "address": "0xFFFF8D38",
@@ -96541,12 +96541,12 @@
   {
    "address": "0xFFFF8D3E",
    "kind": "ram",
-   "name": "throttle_control_step_out_8D3E",
-   "comment": "u16: worked out in the writer. Written by 0x05776A; read by 0x057430. Trace throttle_servo_trace.txt: \"[8D52] == 1 or [8D2C] == 0: [8D30] = 0 and [8D3E] = min([8D3E] + 1311, 65535);\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_control_step_out_8D3E"
+   "name": "throttle_time_since_kick",
+   "comment": "u16: Rises 1311 a pass up to 65535 (50 passes), 0 at a kick. Scales the next kick. Written by 0x05776A. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "throttle_time_since_kick"
   },
   {
    "address": "0xFFFF8D44",
@@ -96581,32 +96581,32 @@
   {
    "address": "0xFFFF8D51",
    "kind": "ram",
-   "name": "servo_ff_on_reversal_timer_8D51",
-   "comment": "u8: steps down by 1. Written by 0x05735A, 0x0573A2; read by 0x05776A. Trace throttle_servo_second_read_trace.txt: \"CONTRACT   0x05735A: byte [8D51] = 1 if (byte [8D64] == 0 and step > 0 and previous step < 0)\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "servo_ff_on_reversal_timer_8D51"
+   "name": "throttle_target_turned_round",
+   "comment": "u8: 1 = the target changed direction since the sample before. Written by 0x05735A, 0x0573A2. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "throttle_target_turned_round"
   },
   {
    "address": "0xFFFF8D52",
    "kind": "ram",
-   "name": "throttle_control_step_out_8D52",
-   "comment": "u8: worked out in the writer. Written by 0x05776A, 0x0579B4; read by 0x057492, 0x057738. Trace throttle_servo_second_read_trace.txt: \"CONTRACT   Acts only if kept byte [2172] == 1 and |step| [8D5C] > word 0x0D61FE (10, unsigned) and byte [8D52] == 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "throttle_control_step_out_8D52"
+   "name": "throttle_target_sample_used",
+   "comment": "u8: 1 = this target sample has had its kick; 0 with each new sample. Written by 0x05776A, 0x0579B4. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "throttle_target_sample_used"
   },
   {
    "address": "0xFFFF8D53",
    "kind": "ram",
-   "name": "servo_output_negative_8D53_out_8D53",
-   "comment": "u8: worked out in the writer. Written by 0x05782C; read by 0x057018, 0x0578CE. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [8D53] := 1 when the output [8D3A] is negative.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "servo_output_negative_8D53_out_8D53"
+   "name": "throttle_motor_drives_closed",
+   "comment": "u8: 1 = the motor command [8D3A] is negative. Written by 0x05782C. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "throttle_motor_drives_closed"
   },
   {
    "address": "0xFFFF8D55",
@@ -96651,22 +96651,22 @@
   {
    "address": "0xFFFF8D5C",
    "kind": "ram",
-   "name": "motor_target_count_delta_copy_8D5C",
-   "comment": "u16: copy of [8D2C] (follows it in 100% of the runs of 0x05776A). Written by 0x05776A; read by 0x05735A, 0x057492. Trace throttle_servo_trace.txt: \"gains (0x0571A4 when [8D50] == 0, else 0x05721E); [8D5C] = |[8D2C]|; 0x0572FE; 0x05735A;\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "motor_target_count_delta_copy_8D5C"
+   "name": "throttle_target_step_size",
+   "comment": "u16: Size of the target step [8D2C], counts. Written by 0x05776A. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "throttle_target_step_size"
   },
   {
    "address": "0xFFFF8D60",
    "kind": "ram",
-   "name": "motor_target_count_8D5E_out_8D60",
-   "comment": "u16: worked out in the writer. Written by 0x0579B4; read by 0x057492. Trace throttle_plate_trace.txt: \"word [8D58] = old [8D5E];  byte [8D66] = [8D65];  word [8D5E] = N([8CE0]);  word [8D60] = N([2150]);\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "motor_target_count_8D5E_out_8D60"
+   "name": "throttle_spring_rest_count",
+   "comment": "u16: The plate's spring rest position [2150] in counts. Written by 0x0579B4. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "throttle_spring_rest_count"
   },
   {
    "address": "0xFFFF8D62",
@@ -97151,12 +97151,12 @@
   {
    "address": "0xFFFF8DED",
    "kind": "ram",
-   "name": "input_edges_take_out_8DED",
-   "comment": "u8: worked out in the writer. Written by 0x05892A; read by 0x05D16E, 0x05F87A, 0x05FE08. Trace last_leftovers_047000_trace.txt: \"CONTRACT   [8DEC], [8DED] := edge flags of inputs 0 and 1 (read and clear).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "input_edges_take_out_8DED"
+   "name": "cam_edge_seen_1_taken",
+   "comment": "u8: 1 = an edge of cam signal 1 was seen since the last pass. [8DEC] is cam signal 0. Written by 0x05892A. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "cam_edge_seen_1_taken"
   },
   {
    "address": "0xFFFF8DF4",
@@ -97191,22 +97191,22 @@
   {
    "address": "0xFFFF8E00",
    "kind": "ram",
-   "name": "fan_level_out_count_8E00",
-   "comment": "u16: steps up by 1. Written by 0x058F08; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_level_out_count_8E00"
+   "name": "fan_level_1_passes",
+   "comment": "u16: Passes since a fan was switched on; level 2 is allowed from 95. Written by 0x058F08. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "fan_level_1_passes"
   },
   {
    "address": "0xFFFF8E04",
    "kind": "ram",
-   "name": "fan_coasting_level_count_8E04",
-   "comment": "u16: steps up by 1. Written by 0x058CA4; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_coasting_level_count_8E04"
+   "name": "fan_passes_since_coasting_began",
+   "comment": "u16: Passes since the last coasting began. Written by 0x058CA4. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "fan_passes_since_coasting_began"
   },
   {
    "address": "0xFFFF8E07",
@@ -97221,42 +97221,42 @@
   {
    "address": "0xFFFF8E08",
    "kind": "ram",
-   "name": "fan_coasting_level_out_8E08",
-   "comment": "u8: worked out in the writer. Written by 0x058CA4; read by 0x058AC2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_coasting_level_out_8E08"
+   "name": "fan_level_for_coasting",
+   "comment": "u8: Lowest fan level while coasting warm: 2, if at least 63 passes have gone since the last coasting ended; else 0. Written by 0x058CA4. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "fan_level_for_coasting"
   },
   {
    "address": "0xFFFF8E09",
    "kind": "ram",
-   "name": "fan_level_out_out_8E09",
-   "comment": "u8: worked out in the writer. Written by 0x058F08; read by 0x040478, 0x0404BA, 0x040516 and 8 more. Trace idle_speed_trace.txt: \"CONTRACT   [8E0A] = 1 if byte [8E09] != 0 else 0;  [8E0B] = 1 if [8E09] is neither 0 nor 1, else 0.  The rest of the\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_level_out_out_8E09"
+   "name": "fan_level_sent",
+   "comment": "u8: Fan level sent to the relays, 0 to 2. Level 2 waits 95 passes at level 1. Written by 0x058F08. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "fan_level_sent"
   },
   {
    "address": "0xFFFF8E0C",
    "kind": "ram",
-   "name": "fan_level_out_8E0C",
-   "comment": "u8: worked out in the writer. Written by 0x058AC2; read by 0x058F08. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_level_out_8E0C"
+   "name": "fan_test_has_run",
+   "comment": "u8: 1 = the fan test with the engine stopped has gone through its steps; 0 outside that test. Written by 0x058AC2. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "fan_test_has_run"
   },
   {
    "address": "0xFFFF8E0D",
    "kind": "ram",
-   "name": "fan_coasting_level_out_8E0D",
-   "comment": "u8: worked out in the writer. Written by 0x058CA4; read by 0x041A02. Trace overrun_timing_trace.txt: \"out  u8 [802C] = 1 if ([8E09] == 0 or [8E0D] == 1) and [6350] > 200.0 and 0.0 > [63F8] and 0.0 > x;\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_coasting_level_out_8E0D"
+   "name": "coasting_in_gear_warm",
+   "comment": "u8: 1 = pedal released, 20 km/h or more (until 16), 1100 rpm or more (until 800), coolant 90 C or more (until 89), for 2 passes. Written by 0x058CA4. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "coasting_in_gear_warm"
   },
   {
    "address": "0xFFFF8E0F",
@@ -97291,32 +97291,32 @@
   {
    "address": "0xFFFF8E12",
    "kind": "ram",
-   "name": "fan_temp_and_speed_steps_out_8E12",
-   "comment": "u8: worked out in the writer. Written by 0x058E28; read by 0x058AC2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_temp_and_speed_steps_out_8E12"
+   "name": "fan_coolant_step",
+   "comment": "u8: Coolant step 0 to 2: up at 95 and 97 C, down at 91 and 94 C; 5 C higher when [8E0E] = 1. Written by 0x058E28. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "fan_coolant_step"
   },
   {
    "address": "0xFFFF8E13",
    "kind": "ram",
-   "name": "fan_temp_and_speed_steps_out_8E13",
-   "comment": "u8: worked out in the writer. Written by 0x058E28; read by 0x058AC2. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_temp_and_speed_steps_out_8E13"
+   "name": "fan_speed_step",
+   "comment": "u8: Speed step 0 to 3: up at 20, 70 and 106 km/h, down at 10, 64 and 100. Written by 0x058E28. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "fan_speed_step"
   },
   {
    "address": "0xFFFF8E14",
    "kind": "ram",
-   "name": "fan_coasting_level_flag_8E14",
-   "comment": "u8: 0 or 1 (or a step from 0 to 1). Written by 0x058CA4; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_coasting_level_flag_8E14"
+   "name": "coasting_speed_ok",
+   "comment": "u8: 1 = fast enough for the coasting fan level: on at 20 km/h, off under 16. Written by 0x058CA4. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "coasting_speed_ok"
   },
   {
    "address": "0xFFFF8E15",
@@ -97421,12 +97421,12 @@
   {
    "address": "0xFFFF8E20",
    "kind": "ram",
-   "name": "fan_coasting_level_work_8E20",
-   "comment": "u16: worked out in the writer. Written by 0x058CA4; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_coasting_level_work_8E20"
+   "name": "coasting_passes",
+   "comment": "u16: Passes the coasting conditions have held, 0 or 1. Written by 0x058CA4. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "coasting_passes"
   },
   {
    "address": "0xFFFF8E22",
@@ -97491,12 +97491,12 @@
   {
    "address": "0xFFFF8E2D",
    "kind": "ram",
-   "name": "fan_coasting_level_clear_8E2D",
-   "comment": "u8: only 0 was stored in the runs. Written by 0x058CA4; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "fan_coasting_level_clear_8E2D"
+   "name": "coasting_in_gear_warm_before",
+   "comment": "u8: [8E0D] of the last pass. Written by 0x058CA4. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "coasting_in_gear_warm_before"
   },
   {
    "address": "0xFFFF8E2E",
@@ -97511,22 +97511,22 @@
   {
    "address": "0xFFFF8E3E",
    "kind": "ram",
-   "name": "sai_pump_time_limits_out_8E3E",
-   "comment": "u16: worked out in the writer. Written by 0x0596F8; read by 0x059564, 0x05A066, 0x05A218 and 1 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_pump_time_limits_out_8E3E"
+   "name": "air_pump_time_limit_with_pressure",
+   "comment": "u16: Limit for [3660], by the higher of coolant and intake air: 0 to 313 passes (10 s). Written by 0x0596F8. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "air_pump_time_limit_with_pressure"
   },
   {
    "address": "0xFFFF8E40",
    "kind": "ram",
-   "name": "sai_pump_test_run_flag_8E40",
-   "comment": "u16: 0 or 1 (or a step from 0 to 1). Written by 0x059B42; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_pump_test_run_flag_8E40"
+   "name": "air_pump_test_passes",
+   "comment": "u16: Passes of that test run. Written by 0x059B42. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "air_pump_test_passes"
   },
   {
    "address": "0xFFFF8E42",
@@ -97551,22 +97551,22 @@
   {
    "address": "0xFFFF8E45",
    "kind": "ram",
-   "name": "sai_valve_window_out_8E45",
-   "comment": "u8: worked out in the writer. Written by 0x059AE2; read by 0x059564, 0x059C3A, 0x059DB4 and 5 more. Trace special_exit_gate_trace.txt: \"CONTRACT  [8E6A] := 1 if ([68ED] == 1 && [8E45] == 0) || [68EC] == 1 || ([3666] == 1 && [225C] == 1); else 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_valve_window_out_8E45"
+   "name": "air_valves_may_open",
+   "comment": "u8: 1 = coolant at the start 0 to 60 C, valve time left, and pedal down or [7FBC] not under 0. Written by 0x059AE2. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "air_valves_may_open"
   },
   {
    "address": "0xFFFF8E47",
    "kind": "ram",
-   "name": "sai_pump_test_run_out_8E47",
-   "comment": "u8: worked out in the writer. Written by 0x059B42; read by 0x059C3A, 0x059F94, 0x05A498. Trace secondary_air_pump_trace.txt: \"CONTRACT   [8E47]: pump run for a scan-tool test. [bytes]\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "sai_pump_test_run_out_8E47"
+   "name": "air_pump_test_run",
+   "comment": "u8: 1 = pump run asked for by a scan tool with the engine stopped, 313 passes at most, once. Written by 0x059B42. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "air_pump_test_run"
   },
   {
    "address": "0xFFFF8E4C",
@@ -97661,22 +97661,22 @@
   {
    "address": "0xFFFF8E5D",
    "kind": "ram",
-   "name": "request_chain_dispatcher_out_8E5D",
-   "comment": "u8: worked out in the writer. Written by 0x05951C; read by 0x059564, 0x0596F8. Trace special_exit_gate_trace.txt: \"0x059DB4; [8E5C] := [8E5B]; [8E5D] := [8E48]; [8E5E] := [8E49].   GBR = 0xFFFF8E48.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_chain_dispatcher_out_8E5D"
+   "name": "cooled_25c_before_a",
+   "comment": "u8: [8E48] of the last pass. Written by 0x05951C. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "cooled_25c_before_a"
   },
   {
    "address": "0xFFFF8E5E",
    "kind": "ram",
-   "name": "request_chain_dispatcher_out_8E5E",
-   "comment": "u8: worked out in the writer. Written by 0x05951C; read by 0x0599FE. Trace special_exit_gate_trace.txt: \"0x059DB4; [8E5C] := [8E5B]; [8E5D] := [8E48]; [8E5E] := [8E49].   GBR = 0xFFFF8E48.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_chain_dispatcher_out_8E5E"
+   "name": "cooled_25c_before_b",
+   "comment": "u8: [8E49] of the last pass. Written by 0x05951C. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "cooled_25c_before_b"
   },
   {
    "address": "0xFFFF8E5F",
@@ -97711,12 +97711,12 @@
   {
    "address": "0xFFFF8E6A",
    "kind": "ram",
-   "name": "inhibit_8E6A_out_8E6A",
-   "comment": "u8: worked out in the writer. Written by 0x05A3F6; read by 0x059564, 0x059C3A, 0x059DB4 and 2 more. Trace special_exit_gate_trace.txt: \"CONTRACT  [8E6A] := 1 if ([68ED] == 1 && [8E45] == 0) || [68EC] == 1 || ([3666] == 1 && [225C] == 1); else 0.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "inhibit_8E6A_out_8E6A"
+   "name": "air_pump_no_more",
+   "comment": "u8: 1 = no more pump or open valves in this start: done ([3666], once learned), pressure rise learned, or pump learning with the valves not allowed. Written by 0x05A3F6. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "air_pump_no_more"
   },
   {
    "address": "0xFFFF8E6C",
@@ -97801,22 +97801,22 @@
   {
    "address": "0xFFFF8E7F",
    "kind": "ram",
-   "name": "request_term_dispatcher_out_8E7F",
-   "comment": "u8: worked out in the writer. Written by 0x059F94, 0x05A498; read by 0x059DB4, 0x05DDF4, 0x089090 and 3 more. Trace special_exit_gate_trace.txt: \"BOTH  : [8E7F]=1 [8E80]=1 [8E7E]=1      ON20 : [8E7F]=1 [8E80]=0 [8E7E]=1\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_term_dispatcher_out_8E7F"
+   "name": "air_valve_1_open",
+   "comment": "u8: 1 = first secondary-air valve asked open. Output bit 0x20. Written by 0x059F94, 0x05A498. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "air_valve_1_open"
   },
   {
    "address": "0xFFFF8E80",
    "kind": "ram",
-   "name": "request_term_dispatcher_out_8E80",
-   "comment": "u8: worked out in the writer. Written by 0x059F94, 0x05A498; read by 0x059DB4, 0x05DDF4, 0x089090 and 3 more. Trace special_exit_gate_trace.txt: \"BOTH  : [8E7F]=1 [8E80]=1 [8E7E]=1      ON20 : [8E7F]=1 [8E80]=0 [8E7E]=1\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "request_term_dispatcher_out_8E80"
+   "name": "air_valve_2_open",
+   "comment": "u8: 1 = second secondary-air valve asked open. Output bit 0x40. Both move together except in a test. Written by 0x059F94, 0x05A498. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "air_valve_2_open"
   },
   {
    "address": "0xFFFF8E82",
@@ -97951,12 +97951,12 @@
   {
    "address": "0xFFFF8E94",
    "kind": "ram",
-   "name": "byte_8E94_store_locked_out_8E94",
-   "comment": "u8: worked out in the writer. Written by 0x05AA30; read by 0x05A97C, 0x05E5EE. Trace names_for_traced_functions_trace.txt: \"CONTRACT   [8E94] := r4 with interrupts held off.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "byte_8E94_store_locked_out_8E94"
+   "name": "kline_speed_choice",
+   "comment": "u8: Setting 0x198: 90 = scan-tool line at 10,417 baud, else 4,808 (item 218). Written by 0x05AA30. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "kline_speed_choice"
   },
   {
    "address": "0xFFFF8E95",
@@ -98051,222 +98051,222 @@
   {
    "address": "0xFFFF8EB8",
    "kind": "ram",
-   "name": "wake_timer_selftest_64ms_out_8EB8",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x05C0C0; read by 0x096B64, 0x09710C, 0x0973B0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_selftest_64ms_out_8EB8"
+   "name": "wake_timer_short_test_seconds",
+   "comment": "f32: Chip time read in the short test. Right is 2.046 s: its full count, 1023 x 2 ms. Written by 0x05C0C0. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_short_test_seconds"
   },
   {
    "address": "0xFFFF8EC0",
    "kind": "ram",
-   "name": "wake_timer_selftest_64ms_out_8EC0",
-   "comment": "32 bit: the store was not reached in the runs. Written by 0x05C0C0; read by 0x096B64, 0x09710C, 0x0973B0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_selftest_64ms_out_8EC0"
+   "name": "wake_timer_long_test_passes",
+   "comment": "u32: Passes of 64 ms since the long timer test began, engine-on only. P2610 compares it with the chip. Written by 0x05C0C0. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_long_test_passes"
   },
   {
    "address": "0xFFFF8EC6",
    "kind": "ram",
-   "name": "wake_timer_selftest_64ms_out_8EC6",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05C0C0; read by 0x09710C, 0x0973B0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_selftest_64ms_out_8EC6"
+   "name": "wake_timer_short_test_passes",
+   "comment": "u8: Passes of 64 ms of the short test; the chip is read after 64 (4.1 s). Written by 0x05C0C0. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_short_test_passes"
   },
   {
    "address": "0xFFFF8EC8",
    "kind": "ram",
-   "name": "wake_timer_first_setting_out_8EC8",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05B82E, 0x05BB38, 0x05BE18; read by 0x09710C, 0x0973B0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_first_setting_out_8EC8"
+   "name": "wake_timer_refused_tries",
+   "comment": "u8: Times the chip refused the setting, 0 to 3; at 3 the ECU gives up. Written by 0x05B82E, 0x05BB38, 0x05BE18. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_refused_tries"
   },
   {
    "address": "0xFFFF8EC9",
    "kind": "ram",
-   "name": "wake_timer_selftest_64ms_out_8EC9",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05C0C0; read by 0x096B64. Trace wake_timer_limits_trace.txt: \"10.9 V, and when the count of tries [8EC9] is 3 or more [A2].\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_selftest_64ms_out_8EC9"
+   "name": "wake_timer_long_test_readings",
+   "comment": "u8: Readings of the chip taken in the long test. Written by 0x05C0C0. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_long_test_readings"
   },
   {
    "address": "0xFFFF8ECA",
    "kind": "ram",
-   "name": "wake_timer_selftest_64ms_out_8ECA",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05C0C0; read by 0x096B64. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_selftest_64ms_out_8ECA"
+   "name": "wake_timer_short_test_readings",
+   "comment": "u8: Readings taken in the short test. Written by 0x05C0C0. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_short_test_readings"
   },
   {
    "address": "0xFFFF8ECE",
    "kind": "ram",
-   "name": "wake_timer_awake_events_a_out_8ECE",
-   "comment": "u8: worked out in the writer. Written by 0x05C788, 0x05C874; read by 0x05C0C0, 0x05C538. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_awake_events_a_out_8ECE"
+   "name": "awake_for_wake_timer",
+   "comment": "u8: 1 = the ECU has asked to stay powered for a timer job; 0 once it is over. Written by 0x05C788, 0x05C874. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "awake_for_wake_timer"
   },
   {
    "address": "0xFFFF8ECF",
    "kind": "ram",
-   "name": "wake_timer_first_setting_out_8ECF",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05B82E, 0x05BB38, 0x05BE18; read by 0x05B7FA, 0x05C788, 0x05C874 and 2 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_first_setting_out_8ECF"
+   "name": "wake_timer_wait_accepted",
+   "comment": "u8: 1 = the chip has accepted a wait in this run. Written by 0x05B82E, 0x05BB38, 0x05BE18. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_wait_accepted"
   },
   {
    "address": "0xFFFF8ED0",
    "kind": "ram",
-   "name": "wake_timer_first_setting_out_8ED0",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05B82E, 0x05BB38, 0x05BE18; read by 0x05B7FA, 0x05C788, 0x05C874 and 2 more. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_first_setting_out_8ED0"
+   "name": "wake_timer_stopped_or_given_up",
+   "comment": "u8: 1 = the timer was stopped on request, or setting it was given up. Written by 0x05B82E, 0x05BB38, 0x05BE18. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_stopped_or_given_up"
   },
   {
    "address": "0xFFFF8ED1",
    "kind": "ram",
-   "name": "wake_timer_selftest_4ms_work_8ED1",
-   "comment": "u8: worked out in the writer. Written by 0x05C0C0, 0x05C538; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_selftest_4ms_work_8ED1"
+   "name": "wake_timer_test_started",
+   "comment": "u8: 1 = the timer has been started for the present test. Written by 0x05C0C0, 0x05C538. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_test_started"
   },
   {
    "address": "0xFFFF8ED2",
    "kind": "ram",
-   "name": "wake_timer_selftest_64ms_out_8ED2",
-   "comment": "u8: worked out in the writer. Written by 0x05C0C0; read by 0x096B64, 0x09710C, 0x0973B0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_selftest_64ms_out_8ED2"
+   "name": "wake_timer_long_reading_taken",
+   "comment": "u8: 1 = a reading [8EB4] is there to be judged. Written by 0x05C0C0. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_long_reading_taken"
   },
   {
    "address": "0xFFFF8ED3",
    "kind": "ram",
-   "name": "wake_timer_selftest_64ms_out_8ED3",
-   "comment": "u8: worked out in the writer. Written by 0x05C0C0; read by 0x096B64, 0x09710C, 0x0973B0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_selftest_64ms_out_8ED3"
+   "name": "wake_timer_short_reading_taken",
+   "comment": "u8: 1 = a reading [8EB8] is there to be judged. Written by 0x05C0C0. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_short_reading_taken"
   },
   {
    "address": "0xFFFF8ED4",
    "kind": "ram",
-   "name": "wake_timer_selftest_64ms_out_8ED4",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05C0C0, 0x05C538; read by 0x05C788, 0x05C874. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_selftest_64ms_out_8ED4"
+   "name": "wake_timer_stopped_after_test",
+   "comment": "u8: 1 = the timer has been stopped after its test. Written by 0x05C0C0, 0x05C538. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_stopped_after_test"
   },
   {
    "address": "0xFFFF8ED5",
    "kind": "ram",
-   "name": "wake_timer_next_wait_out_8ED5",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05BB38; read by 0x05C538. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_next_wait_out_8ED5"
+   "name": "wake_timer_next_set_ok_now",
+   "comment": "u8: 1 = the wait after this wake-up was accepted. Written by 0x05BB38. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_next_set_ok_now"
   },
   {
    "address": "0xFFFF8ED6",
    "kind": "ram",
-   "name": "wake_timer_next_wait_out_8ED6",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05BB38; read by 0x05C538. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_next_wait_out_8ED6"
+   "name": "wake_timer_next_set_failed_now",
+   "comment": "u8: 1 = the wait after this wake-up failed. Written by 0x05BB38. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_next_set_failed_now"
   },
   {
    "address": "0xFFFF8ED7",
    "kind": "ram",
-   "name": "wake_timer_state6_out_8ED7",
-   "comment": "u8: worked out in the writer. Written by 0x05C732; read by 0x05BE18. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_state6_out_8ED7"
+   "name": "wake_timer_retry_battery_ok",
+   "comment": "u8: 1 = battery at 10.9 V or more when another leak test was asked for. Written by 0x05C732. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_retry_battery_ok"
   },
   {
    "address": "0xFFFF8ED8",
    "kind": "ram",
-   "name": "wake_timer_ask_next_out_8ED8",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05BE18; read by 0x05C732. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_ask_next_out_8ED8"
+   "name": "wake_timer_retry_set_ok_now",
+   "comment": "u8: 1 = the wait for another leak test was accepted in this run. Written by 0x05BE18. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_retry_set_ok_now"
   },
   {
    "address": "0xFFFF8ED9",
    "kind": "ram",
-   "name": "wake_timer_ask_next_out_8ED9",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05BE18; read by 0x05C732. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_ask_next_out_8ED9"
+   "name": "wake_timer_retry_set_failed_now",
+   "comment": "u8: 1 = that wait failed in this run. Written by 0x05BE18. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_retry_set_failed_now"
   },
   {
    "address": "0xFFFF8EDA",
    "kind": "ram",
-   "name": "window_test_to_8EDA_out_8EDA",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05B5D8; read by 0x05B690. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "window_test_to_8EDA_out_8EDA"
+   "name": "slept_as_long_as_asked",
+   "comment": "u8: 1 = the chip's wait and count agree with the kept wait [3674] within 60 s, and that is the planned one (3600 or 5400 s). Written by 0x05B5D8. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "slept_as_long_as_asked"
   },
   {
    "address": "0xFFFF8EE4",
    "kind": "ram",
-   "name": "wake_timer_first_setting_work_8EE4",
-   "comment": "u16: the store was not reached in the runs. Written by 0x05B82E, 0x05BB38, 0x05BE18; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_first_setting_work_8EE4"
+   "name": "wake_chip_busy_passes",
+   "comment": "u16: Passes spent waiting for the timer chip before a setting; given up at 60. Written by 0x05B82E, 0x05BB38, 0x05BE18. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_chip_busy_passes"
   },
   {
    "address": "0xFFFF8EE6",
    "kind": "ram",
-   "name": "wake_timer_selftest_64ms_out_8EE6",
-   "comment": "u16: the store was not reached in the runs. Written by 0x05C0C0, 0x05C538; read by 0x09710C, 0x0973B0. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_selftest_64ms_out_8EE6"
+   "name": "wake_chip_busy_passes_test",
+   "comment": "u16: Passes spent waiting for the chip before a test step, 60 at most. Written by 0x05C0C0, 0x05C538. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_chip_busy_passes_test"
   },
   {
    "address": "0xFFFF8EE8",
    "kind": "ram",
-   "name": "set_V_word_8ECC_out_8EE8",
-   "comment": "u8: the store was not reached in the runs. Written by 0x05B690; read by 0x05B73C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "set_V_word_8ECC_out_8EE8"
+   "name": "why_ecu_woke",
+   "comment": "u8: 1 = input bit set (key, inferred), 2 = the timer ran out as planned, 0 = neither. Written by 0x05B690. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "why_ecu_woke"
   },
   {
    "address": "0xFFFF8EEA",
@@ -98291,22 +98291,22 @@
   {
    "address": "0xFFFF8EEC",
    "kind": "ram",
-   "name": "wake_timer_selftest_4ms_work_8EEC",
-   "comment": "u8: worked out in the writer. Written by 0x05C0C0, 0x05C538; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_selftest_4ms_work_8EEC"
+   "name": "wake_timer_test_failed_starts",
+   "comment": "u8: Failed starts of the test, 2 at most. Written by 0x05C0C0, 0x05C538. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_test_failed_starts"
   },
   {
    "address": "0xFFFF8EEE",
    "kind": "ram",
-   "name": "update_cnt_3694_lim_8EEE_out_8EEE",
-   "comment": "u8: worked out in the writer. Written by 0x05B73C; read by 0x05CB1C. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "update_cnt_3694_lim_8EEE_out_8EEE"
+   "name": "wake_ups_before_leak_test",
+   "comment": "u8: Wake-up number at which the tank leak test is due: 5, then 7, then 9 (5, 7 and 9.5 hours). Written by 0x05B73C. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_ups_before_leak_test"
   },
   {
    "address": "0xFFFF8EEF",
@@ -98321,12 +98321,12 @@
   {
    "address": "0xFFFF8EF0",
    "kind": "ram",
-   "name": "wake_timer_awake_events_a_work_8EF0",
-   "comment": "u8: worked out in the writer. Written by 0x05C788, 0x05C874; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "wake_timer_awake_events_a_work_8EF0"
+   "name": "wake_timer_job_over",
+   "comment": "u8: 1 = a wait was accepted, given up, or the test ended. Written by 0x05C788, 0x05C874. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "wake_timer_job_over"
   },
   {
    "address": "0xFFFF8EF1",
@@ -98351,12 +98351,12 @@
   {
    "address": "0xFFFF8EF3",
    "kind": "ram",
-   "name": "comms_first_ok_edge_out_8EF3",
-   "comment": "u8: worked out in the writer. Written by 0x05CAFE; read by 0x05B7FA. Trace engine_off_time_trace.txt: \"CONTRACT   [8EF3] := 1 on the first pass with [AF3B] = 1.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "comms_first_ok_edge_out_8EF3"
+   "name": "engine_has_run_first_pass",
+   "comment": "u8: 1 only on the first pass after [AF3B], engine has run, became 1. Written by 0x05CAFE. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "engine_has_run_first_pass"
   },
   {
    "address": "0xFFFF8EF4",
@@ -98431,32 +98431,32 @@
   {
    "address": "0xFFFF8F04",
    "kind": "ram",
-   "name": "value_8F04_set_out_8F04",
-   "comment": "32 bit: worked out in the writer. Written by 0x05D032, 0x05E774; read by 0x041DA8, 0x05DC6E. Trace flags_415C_36BE_trace.txt: \"[8F04] = f32 [3204], word [8F0C] = 0x00FF).\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "value_8F04_set_out_8F04"
+   "name": "scan_tool_timing_retard",
+   "comment": "f32: Timing retard asked by setting 0x06F, degrees; clipped to 0..5 where used. Starts as the kept value [3204]. Written by 0x05D032, 0x05E774. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "scan_tool_timing_retard"
   },
   {
    "address": "0xFFFF8F09",
    "kind": "ram",
-   "name": "put_8F09_locked_out_8F09",
-   "comment": "u8: worked out in the writer. Written by 0x05D0C0, 0x05E896; read by 0x05E556. Trace scan_tool_forced_outputs_trace.txt: \"CONTRACT   [8F09] := r4 with interrupts held.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "put_8F09_locked_out_8F09"
+   "name": "scan_tool_setting_192_unused",
+   "comment": "u8: Setting 0x192. No reader but the scan tool; 0 outside test mode. Written by 0x05D0C0, 0x05E896. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "scan_tool_setting_192_unused"
   },
   {
    "address": "0xFFFF8F0B",
    "kind": "ram",
-   "name": "put_8F0B_out_8F0B",
-   "comment": "u8: worked out in the writer. Written by 0x05D032, 0x05E764; read by 0x05D1DA, 0x05F62A. Trace flags_415C_36BE_trace.txt: \"[61E0] = 0 through 0x08707C / 0x097514 / 0x0662C4; also byte [8F0B] = cal byte 0x0D97EC, f32\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "put_8F0B_out_8F0B"
+   "name": "scan_tool_setting_000",
+   "comment": "u8: Setting 0x000, 4 at the start. Not a tuning value; see docs/ssm-writable-settings.md. Written by 0x05D032, 0x05E764. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "scan_tool_setting_000"
   },
   {
    "address": "0xFFFF8F11",
@@ -98471,32 +98471,32 @@
   {
    "address": "0xFFFF8F12",
    "kind": "ram",
-   "name": "put_8F12_locked_out_8F12",
-   "comment": "u8: worked out in the writer. Written by 0x05D078, 0x05E878; read by 0x05E51A, 0x05E99E. Trace scan_tool_forced_outputs_trace.txt: \"CONTRACT   [8F12] := r4 with interrupts held.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "put_8F12_locked_out_8F12"
+   "name": "scan_tool_test_mode_key",
+   "comment": "u8: 90 turns test mode [8F24] on; set back to 0 every pass. Written by 0x05D078, 0x05E878. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "scan_tool_test_mode_key"
   },
   {
    "address": "0xFFFF8F13",
    "kind": "ram",
-   "name": "put_8F13_locked_out_8F13",
-   "comment": "u8: worked out in the writer. Written by 0x05D0E4, 0x05E89C; read by 0x050DE2, 0x0517A0, 0x05E57A. Trace scan_tool_forced_outputs_trace.txt: \"CONTRACT   [8F13] := r4 with interrupts held.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "put_8F13_locked_out_8F13"
+   "name": "scan_tool_idle_target_25rpm",
+   "comment": "u8: Idle target asked by a scan tool, in steps of 25 rpm. Follows the real target unless test mode uses it. Written by 0x05D0E4, 0x05E89C. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "scan_tool_idle_target_25rpm"
   },
   {
    "address": "0xFFFF8F14",
    "kind": "ram",
-   "name": "put_8F14_locked_out_8F14",
-   "comment": "u8: worked out in the writer. Written by 0x05D108, 0x05E8C4; read by 0x05E752. Trace scan_tool_forced_outputs_trace.txt: \"CONTRACT   [8F14] := r4 with interrupts held.\" (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "put_8F14_locked_out_8F14"
+   "name": "scan_tool_setting_274_unused",
+   "comment": "u8: Setting 0x274. No reader but the scan tool; 0 outside test mode. Written by 0x05D108, 0x05E8C4. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "scan_tool_setting_274_unused"
   },
   {
    "address": "0xFFFF8F15",
@@ -115361,12 +115361,12 @@
   {
    "address": "0xFFFF4515",
    "kind": "ram",
-   "name": "cam_edge_1_work_4515",
-   "comment": "u8: worked out in the writer. Written by 0x00DBF4; used only there. (item 447)",
-   "trace": "disassembly/analysis/cells_self_tests_second_trace.txt",
-   "item": 447,
-   "cluster": "cells_self_tests_second",
-   "decoded_name": "cam_edge_1_work_4515"
+   "name": "cam_edge_seen_1",
+   "comment": "u8: 1 = edge of cam signal 1 seen; taken and cleared by 0x05892A. Written by 0x00DBF4. (item 803)",
+   "trace": "disassembly/analysis/throttle_cells_trace.txt",
+   "item": 803,
+   "cluster": "throttle_cells",
+   "decoded_name": "cam_edge_seen_1"
   },
   {
    "address": "0xFFFF4516",

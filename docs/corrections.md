@@ -15312,3 +15312,17 @@ Trace: `disassembly/analysis/torque_test_copies_trace.txt`. Emulation: `scripts/
 * **One bad pedal sensor:** the pedal is then the smaller of the good sensor and 15 percent. Both bad: fixed at 5.9 percent.
 
 No new lever. Nothing here needs a log.
+
+---
+
+## 803. 99 cells of the throttle motor control, fans, cold-start air pump and key-off timer have a meaning now — **ANSWERS plan row 603; REPLACES names of item 445; CLOSES open points of items 289, 306 and 316; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/throttle_cells_trace.txt`. Emulation: `scripts/trace/emu_throttle_cells.py` (54 checks, all PASS).
+
+* **Throttle motor:** the parts of the motor command are named. Nothing in them differs from stock.
+* **Fans:** up at 95 and 97 C, with steps by road speed. Coasting in gear when warm asks for the full fan level. That is normal, not a fault.
+* **Key-off timer:** each kept byte now has a meaning. All of them only serve the ECU's own wake-up for the tank leak test and code P2610.
+* **Corrected:** `docs/ssm-writable-settings.md` said byte `[8F0B]` starts as 0x8C. It starts as 0x04 in all three ROMs.
+* **Closed from item 316:** inputs `[8DEC]` and `[8DED]` are the two cam signals.
+
+No new lever. Nothing here needs a log.

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 17:42",
+ "generated": "2027-01-01 17:52",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 601
+  "disassembly_corpus_files": 602
  },
  "taxonomy": [
   {
@@ -9011,7 +9011,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "155 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "156 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9063,7 +9063,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "60 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
+     "detail": "61 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9141,7 +9141,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "190 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "191 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -17826,7 +17826,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/names_sched_trace.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "4 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/names_sched_trace.txt, disassembly/analysis/throttle_cells_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -17870,7 +17870,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/names_sched_trace.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "4 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/names_sched_trace.txt, disassembly/analysis/throttle_cells_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -17914,7 +17914,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/names_sched_trace.txt, disassembly/maps/cal_crossref.txt"
+     "detail": "4 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/names_sched_trace.txt, disassembly/analysis/throttle_cells_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -29400,7 +29400,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29444,7 +29444,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/iat_factor_68f4_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/iat_factor_68f4_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29532,7 +29532,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -29554,7 +29554,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31094,7 +31094,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "114 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "115 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32426,7 +32426,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "73 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_codes_trace.txt ..."
+     "detail": "74 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_codes_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32536,7 +32536,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "32 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/cold_restart_no_spark_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
+     "detail": "33 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/cold_restart_no_spark_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32756,7 +32756,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32804,7 +32804,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "29 file(s): disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/air_pump_tests_trace.txt ..."
+     "detail": "30 file(s): disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/air_pump_tests_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32848,7 +32848,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "81 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
+     "detail": "82 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32870,7 +32870,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32892,7 +32892,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32936,7 +32936,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32958,7 +32958,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt, disassembly/maps/ram_map_raw.txt ..."
+     "detail": "5 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -33782,7 +33782,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "22 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/code_healing_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt ..."
+     "detail": "23 file(s): disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/code_healing_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -52886,7 +52886,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/kept_positions_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/kept_positions_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56468,7 +56468,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/tank_leak_codes_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/stub_shapes_b_trace.txt, disassembly/analysis/tank_leak_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56689,7 +56689,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56706,7 +56706,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56723,7 +56723,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56961,7 +56961,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -56995,7 +56995,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57046,7 +57046,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_leak_codes_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_leak_codes_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57063,7 +57063,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/code_healing_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57131,7 +57131,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -57148,7 +57148,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -64580,7 +64580,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/unit_messages_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/unit_messages_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -69608,7 +69608,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/analysis/idle_air_sum_terms_trace.txt ..."
+     "detail": "12 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/idle_air_learned_term_trace.txt, disassembly/analysis/idle_air_sum_terms_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -69625,7 +69625,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/boost_ac_cells_trace.txt, disassembly/analysis/fuel_pump_control_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/boost_ac_cells_trace.txt, disassembly/analysis/fuel_pump_control_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -70814,7 +70814,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/cl_target_helpers_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/injection_timing_analysis.txt ..."
+     "detail": "9 file(s): disassembly/analysis/cl_target_helpers_trace.txt, disassembly/analysis/hole9_identity_trace.txt, disassembly/analysis/injection_timing_analysis.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -84855,7 +84855,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt, disassembly/analysis/undefined_numbers_throttle_idle_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -84906,7 +84906,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt, disassembly/analysis/undefined_numbers_throttle_idle_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -84923,7 +84923,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt, disassembly/analysis/undefined_numbers_throttle_idle_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -84974,7 +84974,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt, disassembly/analysis/undefined_numbers_throttle_idle_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85008,7 +85008,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85025,7 +85025,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt, disassembly/analysis/throttle_servo_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85093,7 +85093,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/throttle_plate_trace.txt, disassembly/analysis/throttle_servo_second_read_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/names_for_traced_functions_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/throttle_plate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85358,7 +85358,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/ac_and_fans_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/throttle_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85426,7 +85426,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/fuel_knock_cells_trace.txt, disassembly/analysis/overrun_timing_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/fuel_knock_cells_trace.txt, disassembly/analysis/overrun_timing_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85443,7 +85443,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85481,7 +85481,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/names_sched_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/names_sched_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85498,7 +85498,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/names_sched_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/names_sched_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85515,7 +85515,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/names_sched_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/names_sched_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85583,7 +85583,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85617,7 +85617,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/names_sched_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/air_pump_tests_trace.txt, disassembly/analysis/names_sched_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85668,7 +85668,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/poweron_state_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/poweron_state_trace.txt, disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85719,7 +85719,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/secondary_air_pump_trace.txt, disassembly/analysis/special_exit_gate_trace.txt, disassembly/analysis/throttle_cells_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -85889,7 +85889,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85906,7 +85906,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85923,7 +85923,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85940,7 +85940,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_sensor_codes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85957,7 +85957,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85991,7 +85991,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86008,7 +86008,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -86025,7 +86025,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86042,7 +86042,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -86076,7 +86076,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/engine_off_time_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -86093,7 +86093,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/helpers_desc_read_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -86110,7 +86110,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -86127,7 +86127,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -86144,7 +86144,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -86195,7 +86195,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "4 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -86586,7 +86586,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/overrun_ladder_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/fuel_pump_raw.txt, disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/overrun_ladder_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -101162,7 +101162,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_leak_codes_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "4 file(s): disassembly/analysis/revlim_freeze_gate_trace.txt, disassembly/analysis/tank_leak_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -101179,7 +101179,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/tank_leak_codes_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/tank_leak_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_kept_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -101298,7 +101298,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt, disassembly/analysis/wake_timer_running_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_limits_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -101315,7 +101315,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101332,7 +101332,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_trace.txt, disassembly/maps/ram_map_raw.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_trace.txt, disassembly/maps/ram_map_raw.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101366,7 +101366,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/tank_sensor_codes_trace.txt, disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101383,7 +101383,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101400,7 +101400,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101417,7 +101417,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101434,7 +101434,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101451,7 +101451,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101468,7 +101468,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt, disassembly/analysis/wake_timer_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -101485,7 +101485,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/wake_timer_running_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/throttle_cells_trace.txt, disassembly/analysis/wake_timer_running_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
