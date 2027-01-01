@@ -117,7 +117,7 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
 | Answer | -1.4° at the next half turn, floor -11.8° | -1.01° at the next half turn |
 | Way back | +0.35° every 560 ms (70 passes of 8 ms) | +0.25° every 720 ms (90 passes of 8 ms) |
 
-* The two "Advance Delay" numbers are **time**, 8 ms each, not crank turns. Stock 125 is 1.0 s.
+* The two "Advance Delay" numbers are **time**, 8 ms each, not crank turns. Stock 125 is 1.0 s. One false knock is gone after 4 steps: 4.0 s at 125, 2.3 s at 70, 1.2 s at 35. When the knock is real, 35 means nearly twice as many knocks and no more timing (item 523).
 * When learning opens again, FBKC comes back 0.35° every half turn, so even -4° is gone in 0.1 s. A fast return does not prove the knock has stopped.
 * **Who answers (steady running, 20.19e):** load under 0.95: nobody. Up to about load 1.25, or while learning is held off: FBKC. Load 1.3 and more, 1600 to 6000 rpm: FLKC.
 * **Above 6100 rpm nothing new is taken off** in 20.19e and 20.18 ("Feedback Correction Range (RPM)" ends at 6000/6100; stock 6300/6400). FLKC may

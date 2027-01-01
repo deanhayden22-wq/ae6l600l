@@ -13387,3 +13387,19 @@ Trace: `disassembly/analysis/deepest_knock_trace.txt`. Check: `scripts/trace/emu
 * **All 20.19c and 20.19e raw logs:** 54 events in 17.5 hours, 44 of them one single knock.
 
 Worth a log: bytes `0xFFFF81B6`..`81B9` and `0xFFFF81D0`..`81D3` beside FBKC, at 3100 to 3400 rpm in top gear.
+
+---
+
+## 523. One false knock costs 1.4° for up to 2.3 s at the tune's count of 70; a count of 35 halves that but nearly doubles the knocks when they are real — **ANSWERS plan row 336; ADDS to item 473; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/false_knock_return_trace.txt`. Check: `scripts/trace/emu_false_knock_return.py` (3 checks, all PASS); logs: `scripts/trace/timing_lost_to_knock_in_logs.py`.
+
+| "Feedback Correction Negative Advance Delay" (`0x0D29DE`) | One knock, back at 0 after | Six knocks (−8.4) | Real knock, needs 1° off: knocks in 20 s | Average taken off |
+|---|---|---|---|---|
+| 125 (stock) | 4.0 s | 24 s | 6 | 1.57° |
+| 70 (20.19c/e) | 2.3 s | 14 s | 10 | 1.56° |
+| 35 | 1.2 s | 7 s | 18 | 1.55° |
+
+* **With real knock** a shorter count gives no timing back, only more knocks. Real knock is a simple model here: a fixed limit.
+* **Logs, 17.5 hours of 20.19c/e:** 15 cases within 2.5 s after a fuel cut, the deepest −2.8. The chains of −8 and more from June are gone.
+* **So:** nothing to win by changing it.

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-31 23:48",
+ "generated": "2026-12-31 23:50",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 497
+  "disassembly_corpus_files": 498
  },
  "taxonomy": [
   {
@@ -1998,7 +1998,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/fn_0448F4_trace.txt, disassembly/analysis/knock_whole_program_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/false_knock_return_trace.txt, disassembly/analysis/fbkc_path_trace.txt, disassembly/analysis/fn_0448F4_trace.txt ..."
     }
    ],
    "notes": [
