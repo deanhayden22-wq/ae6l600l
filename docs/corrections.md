@@ -13356,3 +13356,20 @@ Trace: `disassembly/analysis/fuel_cut_delay_and_shifts_trace.txt`. Check: `scrip
 * **Gain:** knock retard follows 9 of 539 shifts with a cut (1.7 %), two steps at most. Of the 24 without a cut none; too few to compare.
 * **Cost:** every real lift, 4 to 5 times as many, starts its cut 0.7 to 1 s later.
 * **Not a proposal.** What the driver feels is not in the program.
+
+---
+
+## 521. In steady open loop the only fuel over the command is "Engine Load Compensation (MP)", 0 to 7 %; the 0.4 AFR of richness in light boost is not from the program — **ANSWERS plan row 334 and part of item 5 in `docs/open-issues.md`; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/open_loop_fuel_over_command_trace.txt`. Check: `scripts/trace/emu_open_loop_fuel_over_command.py` (4 checks, all PASS); logs: `scripts/trace/open_loop_mixture_in_logs.py`.
+
+* **In the program:** with that table at 0 (copy in memory) fuel is the command within 0.6 % at every point. With it, 6 % over at 3450 rpm and −2 psi, 0 from 6 psi up. The logged airflow and load do not show it.
+* **In 2570 logged points:**
+
+| Load | Fuel the program gave over the command | Wideband over the command (rich +) |
+|---|---|---|
+| 0.9 to 1.2 | +4.4 % | −0.6 % (the table is right on the whole) |
+| 1.2 to 1.6 | +0.5 % | **+3.4 %, −0.42 AFR** |
+
+* **So the richness in light boost** is from the airflow curve at 70 to 120 g/s, the injector curve or the wideband. These logs cannot tell which.
+* **Day to day** the same load reads from −3.4 % (8-2) to +3.8 % (11-20). Intake air temperature changes nothing in the program. 12-9 was as cold as 11-20 and read −0.6 %, so it is not simply temperature.
