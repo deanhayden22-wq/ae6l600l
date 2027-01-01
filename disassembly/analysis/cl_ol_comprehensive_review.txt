@@ -1,3 +1,18 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  [6350]     ect_current                              now coolant_temp
+  [6624]     rpm_current                              now rpm
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [62DC] throttle_plate_angle
+  [65C0] neutral_switch
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+  [69F0] vapour_valve_share
+  [7448] closed_loop_active
+[END OF REPLACED NAMES]
+
 ================================================================================
 CL/OL STATE MACHINE — COMPREHENSIVE REVIEW
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

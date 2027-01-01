@@ -1,0 +1,33 @@
+====================================================================================================================
+CLAUDE.md AGAINST THE SETTLED FINDINGS
+====================================================================================================================
+Date           : 2026-12-30 (Batch 39 row 265, corrections item 453)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_claude_md.py (all PASS); fn_dump listings.
+Builds on      : items 106 to 452.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 265): which statements in the file that every session reads first are no longer true?
+
+  About 25 places were changed.  Those that could mislead:
+    - "the boost-limit cut zeroes duty": true, but in 20.19c/e that cut can never come (items 358, 418).
+    - 0x018DC0..0x01BA34 is cruise control, not an unknown "hold controller" (items 132, 145, 272, 332).
+    - [68F4] is the air pump model (item 155); its reader was called unknown.
+    - [7AE4] in the injector pulse is always 0 (item 232).
+    - 0x0357C8 completes the switching-off of the rear-sensor trim (open-holes 9); it was called unexplained.
+    - [8EDC] means "woken by the timer" and is never 1 in a drive (items 266, 269, 281).
+    - 55 "Map Switching" / "Timing Blend" numbers, not 48, and what each does is listed (item 432).
+  The coverage numbers said 26 % of the code was read; it is 95.7 %.  Six newer tools were added to the tool table.
+  The rules for working, the flash-safety text and everything written by the owner were left as they are.
+  Checked: every path and item exists, the numbers match the census, no retired name is used as a fact [M1..M4].
+
+LIMITS
+  Bullets were compared with later items by address.  Statements about Ghidra, Windows and the ECUFlash sync were not tried.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

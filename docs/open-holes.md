@@ -83,6 +83,10 @@ undefined calibrations that would do it — and warns why it is not a casual edi
 
 ## 3. ~~What is `0xFFFF77D8`?~~ — **CLOSED 2026-08-19**
 
+> **CORRECTED 2026-12-27 (item 152): it HAS a writer, `0x033A22`** (pointer slot 2 of `0x063A2C`, which item 83
+> missed): −0.06 after a lean episode while `[43FC]` < 0.25, decaying to 0 otherwise. Whether it ever fires depends on
+> byte `[7912]` (no writer found) — log `0xFFFF77D8`. The text below is the 2026-08-19 reading.
+
 **It has NO WRITER. It is the inert first term of a two-term fuel trim.**
 Settled statically — the drive in option 1 was not needed.
 
@@ -267,14 +271,33 @@ monitor, 8 already-identified knock tables, 3 CL-fuelling siblings, 1 artefact.
    enrichment.** A modelled temperature with a 930.0 over-temperature monitor;
    no fuel-path consumer exists anywhere in the image. Still open:
    `[0xFFFF7F48]` and `[0xFFFF7E90]`, and whether the counter sets a named DTC.
-2. **Triage out the diagnostic-monitor rows** (`0xABDD4`–`0xABE60`, `0xAC0DC`,
-   `0xAC0F0`, `0xAC104`, `0xAC12C`). Symmetric ±3999 pairs on RPM × load —
-   almost certainly OBD rationality bands, i.e. deliberately not levers.
-   Confirming that removes 11 tables from the unknown pile cheaply.
-3. **`0xAD6AC` and `0xAE664`** — 18×15 RPM × load, entirely zero, consumers touch
-   the FLKC workspace. A dormant FLKC feature.
+2. ~~Triage out the diagnostic-monitor rows~~ — **DONE, item 136 (single reader
+   plus emulation; no second reader yet).** All 11 are thresholds or count
+   limits of two crank-window monitors and none is a lever: nine belong to the
+   misfire monitor (loaders `0x077BC4`, `0x077FA0`, `0x078142`, `0x0783C2`) and
+   `0xAC104` / `0xAC12C` to a second chain (`0x07D526`) that reports DTC record
+   159, code field 219A. `0xABC1C` is a real uint8 table (the count limit of the
+   400-pass misfire verdict), not a scanner artefact. 49 more unnamed records
+   fall out as inputs of the same monitors. Still open: what the window signals
+   are (`[9954]`, `[9974]`, `[99B4]`), the unread chain members `0x078446`,
+   `0x078692`, `0x07A7E8`, `0x07E13C`, `0x07E014`, and a second reader.
+   `0xAB51C` / `0xAB880` are shared with the fuel side (`0x037710`).
+3. ~~`0xAD6AC` and `0xAE664`~~ — **DONE, item 137 (single reader plus
+   emulation).** Not an FLKC feature. `0xAD6AC` is an open-loop enrichment adder
+   weighted by (1 − `[3234]`) on PATH A1 of `0x03606C`, which cal byte
+   `0x0CBBF2` = 90 switches off; filling it alone does nothing. `0xAE664` is
+   read every pass into `[826C]`: a gain on a knock-advance-max adder (off while
+   cal byte `0x0D299B` = 0) **and** an input of FBKC enable gates G15 / G17 of
+   `0x0448F4`. Item 137 said one count in a cell would turn G17 on; **item 147
+   corrects that**: G17 also needs |`[8214]`| > 2⁻⁷, and `[8214]` (writer
+   `0x0450AE`, a ramp of a switched-off knock-advance probe with zero steps) is
+   0.0 on every pass, so filling `0xAE664` alone changes nothing.
 4. **Remaining slices** of the 786: 157 with an ECT/IAT axis, 116 RPM × unknown,
    29 load-only, 23 index-ramp (no units), 279 with no axis classified.
+
+**Update 2026-12-30 (items 369, 370):** every undefined table read by the tuned code is listed with its measured input and target cells
+in [`undefined-tables.md`](undefined-tables.md): 635 table and region pairs, 307 flat, 328 with content. Tool: `scripts/trace/table_probe.py`.
+Not listed: tables read only by the trouble code tests (`0x070000` up).
 
 ### Rules for this programme
 
@@ -290,9 +313,23 @@ monitor, 8 already-identified knock tables, 3 CL-fuelling siblings, 1 artefact.
 
 ---
 
-## 8. 72 Ghidra label conflicts remain (was 118)
+## 8. Ghidra label conflicts — CLOSED 2026-12-30 (item 406; was 118)
+
+> The last 85 addresses with two or three names have one each. The text below is history.
 
 `docs/corrections.md` items 90 and **91**.
+
+> **Re-measured 2026-12-19 (item 138; single reader).** The "72" counted `labelComment(` calls only. `label(`
+> creates a Ghidra label too, and counting both there are **103 addresses with two or more names on main**
+> (43 by the old measure; 131 / 72 at the commit of item 93). By kind: 9 vector-table, 23 functions, 31 table
+> records, 25 calibration scalars, 15 RAM. **100 after item 138**, which settled the `diag_check_Pxxxx`
+> flag-reader family from bytes: all 32 tested P-numbers are positional and wrong, and the 33 bytes
+> `[9704..9724]` are per-group DTC fault flags.
+> Decided from bytes but NOT yet applied or recorded as an item (details in
+> `docs/exploration/SESSION_2026-12-18.md`): the `vtbl_*` vector names are shifted (`0x24` is CPU address error,
+> `0x2C` is NMI; `0x0BAC` is the NMI handler, not a generic peripheral ISR).
+> The list of "genuinely contradictory" pairs below is partly stale: `0x0299BC`, `0x0278D2`, `0x0281DC`,
+> `0x023E48` were resolved by item 92 and `0x0297A0` by item 138; `0xFFFF4024` and `0xFFFF3B06` are still open.
 
 ```
 conflicts at session start : 112     (the "91" in item 90 was a string-key undercount)
@@ -443,7 +480,7 @@ routines read. The A/D question (`0xFFFF43FC`) is unchanged.
 * **(b) narrowed, not closed.** `[8E7E]` = an output of the sequencer `0x05A498` is on; it can
   turn on only with `[8E38]` (coolant `[4144]` latched at start-up) in [0, 60), `[225C]` != 0
   and several latches clear, and `[9720]` is built only from secondary-air DTC bits (which
-  20.19c disables). Reading: SPECIAL is the cold-start secondary-air phase — a hypothesis.
+  20.19c disables). Reading: SPECIAL is the cold-start secondary-air phase — settled in item 238 (20 s at most, never warm).
   **Settle with one cold-start log of `0xFFFF8E7E`, `0xFFFF8E66`, `0xFFFF8E65`, `0xFFFF8E68`,
   `0xFFFF8EDC`.** If `[8E7E]` drops to 0 once warm and stays there, the trim acts in all
   warm closed loop and re-enabling it is a live fuel change (with the gates still to pass).
@@ -472,8 +509,12 @@ transport ring header at `0xFFFFB454`.** Stock could not pass `0xFFFFB447`.
 **Not a live problem:** `logs/logcfg.txt` requests FF items only (one byte each,
 84 at most). **It becomes one** if anyone logs through F2/F4 tags with more than
 22 four-byte or 44 two-byte items per request. If the patch is ever rebuilt
-(`scripts/patchbuild/`), add a bound; what happens after the overwrite was not
-traced.
+(`scripts/patchbuild/`), add a bound.
+
+**What happens after the overwrite (item 386, 2026-12-30):** from 24 four-byte or 47
+two-byte items the scan-tool services stop answering until the next key cycle; with 25
+four-byte items one stray byte goes to an address set by the logged value, which can be
+a chip register. Safe limits: 84 one-byte, 44 two-byte or 22 four-byte items.
 
 ---
 
@@ -481,7 +522,8 @@ traced.
 
 `docs/analysis-plan.md` Part 1 is the plan; `disassembly/maps/function_census.json`
 the denominator (5,095 functions since item 119; after batch 6, 26.0% of code analysed and 27.7%
-listed — raw dumps are not analysis, item 108 — and 3,493 functions untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
+listed — raw dumps are not analysis, item 108 — and 3,493 functions untouched; re-measured 2026-12-19 after
+items 136-138, 200-214: 28.3% analysed, 29.9% listed, 3,396 untouched). Batch 1 (item 107) decoded the runtime library, the RTOS
 core, the diagnostic tables, hole #9 and `0x042506`; batch 2 (item 108) the
 launch-patch closure, hole #9's identity, five tuned-region functions and the
 1,278 classified small functions; batch 3 (items 111-113) logged AFC's controller, the
@@ -491,23 +533,36 @@ the FFB sum, the MAF/load cap, the overrun timing terms, power-on RAM, the FBKC 
 and the angle scheduler; batch 5 (items 119-124) the census fix, tip-in enrichment, requested
 torque, idle speed, base timing, OL enrichment, start-up order and the learned-state clear. Batch 6
 (items 125-133) boost control, the AVCS target, the timing sum, the tip-in gate, throttle and idle
-air, the misfire monitor, a torque-flooring hold controller and the map speed `[679C]`.
+air, the misfire monitor, a torque-flooring hold controller and the map speed `[679C]`. Batch 7 cluster 1
+(item 203, single reader, 2026-12-19): the throttle servo; cluster 2 (items 204, 205, 206): the cam
+target-following monitor, the cam-solenoid circuit monitors and the cam reference / correlation monitor; item
+207: the monitor inhibit list `0x0582D2` (all 111 lists) and the cam monitor's in-use ratio counters; item 208:
+the monitor gate bytes `[AE08]`..`[AE0E]`; item 209: the output-driver status bytes `[97F1]`..`[9801]` (cluster 3
+closed); items 210-213: cluster 4, the four idle-air terms `[8AFC]`, `[8B5C]`, `[8A14]` (learned) and `[8B30]`; item 214: the reader side of cluster 5 (the misfire count does nothing outside its monitor below 65,535).
 Threads worth a trace of their own, in order:
 
 1. ~~Readers of `0xFFFF77BC`~~ — done in batches 2-4 (items 108, 111, 115): it is the CL lambda
    target, it drives logged AFC, and AFC multiplies the injector pulse. **Batch 6's list is in
    `docs/analysis-plan.md`.**
-2. The settle times that used the integer lag filter `0x0BEA6C` at 1/65536 — they
-   are off by 256× (`maf_scaling_analysis.txt`, `adc_pipeline_trace.txt`).
-3. `0xFFFF4144` vs `0xFFFF6350`: the logged ECT is the first; the project's ECT
-   identity is the second. Are they one quantity?
+2. ~~The settle times that used the integer lag filter `0x0BEA6C` at 1/65536~~ — **done 2026-12-19
+   (corrections item 200, single reader):** all 11 call sites decoded and run. Manifold pressure, battery
+   voltage and `[4108]` pass k = 256, which is no filter at all; the temperatures have a 0.45 s time
+   constant; the three files are corrected.
+3. ~~`0xFFFF4144` vs `0xFFFF6350`: are they one quantity?~~ — **answered 2026-12-19 (corrections item 201,
+   single reader):** yes — `0x01F6E0` copies the first into the second in the same 128-tick pass — except that
+   `[6350]` reads 70.0 on a coolant-sensor fault and, once the engine has been at 70 °C in a run, whenever the
+   sensor reads lower. `[6354]` / `[6358]` / `[635C]` are copies latched at a 0 → 1 step of `[65C2]`.
+   **Left: a log** of float `0xFFFF6350` beside logged coolant and byte `0xFFFF6361`.
 4. ~~**The FPU rounding mode after init.**~~ — **settled 2026-11-27 (corrections item
    110):** the SH7058 hardware manual's FPU feature list says it supports round to zero
    only ("subset of IEEE standard"), so FPSCR = 0 at `05873E` cannot select
    round-to-nearest; the emulator's round-toward-zero holds for all running code. Not
    read: the manual's FPSCR bit table (what the RM field does when written 00).
-5. The 30 census entries that are fall-through targets (function splits), and the
-   dead function `0x002D10` the orphan pass does not seed.
+5. ~~The 30 census entries that are fall-through targets, and the dead function `0x002D10`~~ — **done
+   2026-12-19 (corrections item 202, single reader):** 45 entries are run into by the function above (19
+   prefixes, 19 call-then-fall "twice" pairs, 7 shared tails / long-jump targets); the census rows now say so
+   (`fallen_into_from` / `falls_into`). `0x002D10` and `0x002DE4` are reported in the census summary but
+   **not seeded — owner's call** (it moves the denominator and one audited script asserts their absence).
 
 ---
 
@@ -561,6 +616,25 @@ can supply the excess.** Separately, real tip-in enrichment (item 121) is extra 
 in the injector driver, outside FFB — it lengthens the pulse without showing in logged FFB.
 **To close: log `0xFFFF73B4` beside FFB through tip-ins.**
 
+### Update 2026-12-28 — `[73B4]` supplies it, shown by replaying existing logs (no new drive)
+
+`scripts/analysis/replay_commanded_afr.py` runs `0x030C38` on logged MAP / RPM / coolant. Two causes, not one:
+
+* **Load.** The log's `load` leaves out "Engine Load Compensation (MP)" (`fn_01FE46_trace.txt`), so the map was being read
+  at the wrong cell. That was the steady gap of about 0.2 AFR.
+* **`[73B4]`** is the transient part.
+
+| Log, 10 random windows | Within 0.25 AFR, map at logged load | Map at ECU load + ramp + `[73B4]` | Average miss left |
+|---|---|---|---|
+| 7-18 20.18a (1,592 rows) | 74.9 % | 93.0 % | 0.10 AFR |
+| 7-19 20.19 (2,553 rows) | 62.8 % | 96.4 % | 0.05 AFR |
+| 7-26 20.19b (590 rows) | 67.1 % | 81.5 % | 0.24 AFR |
+
+The routine runs twice per rev (`rpm_679C_trace.txt`). In 20.19b the entry ramp alone makes the fit worse (54.2 %) until
+`[73B4]` is added. Not modelled: `[7B8C]` (at most +0.047). The rows still outside are not broken
+down; the 20.19b 95th-percentile miss is 1.28 AFR. A log of `[6854]` (`logs/logcfg_trace_channels.txt`) would confirm it
+directly. Not a byte-exact closure, so the hole stays open for that check only.
+
 ---
 
 ## 13. ~~What lowers timing during an overrun fuel cut?~~ — **CLOSED 2026-11-29 (corrections item 122)**
@@ -613,6 +687,14 @@ open-loop enrichment ramp step — nothing AFL reads it; and "CL to OL Enrichmen
 calibration, the tip-in **A** tables and "Compensation B (ECT)" are never read (item 121), and
 "Minimum Tip-in Enrichment Activation" displays four times its real value.
 
+**Written up 2026-12-19: [`definition-renames.md`](definition-renames.md)** — every pending definition change in
+one list (7 renames / deletions, 2 scaling fixes, 5 never-read notes, 3 stale descriptions), each re-checked
+against the XMLs and three bins. Two things it adds: "CL to OL Enrichment Threshold (MAF)" is a wrong-shaped
+**duplicate** of the correct base entry "Minimum Primary Open Loop Enrichment (Throttle)" at the same address
+(delete, do not rename); and 20.19e edited the two never-read "KCA Additive B" maps along with the live one.
+**Applied 2027-01-01 with the owner's approval:** A1 to A4, B1 and B2 of that list. Loading the file in ECUFlash and
+A5 to A7, the never-read notes and the stale descriptions are still open.
+
 ---
 
 ## 15. Is tip-in enrichment firing at all? (NEW 2026-11-29, corrections item 121)
@@ -634,6 +716,12 @@ ninth task-9 pass (word `[2170]` = 0x01FE once `[8C98]` ≥ 8 passes with `[65A9
 init-set bit, `[0xFFFF6252]`, falls with the first plate target above zero. After that `[6254]` is the
 plain plate-low latch. **Only the log is left:** `0xFFFF6252`, `0xFFFF6254`, `0xFFFF2170`,
 `0xFFFF6258`, `0xFFFF844E` from key-on through the first pedal press.
+
+### Update 2026-12-30 — existing logs show `[6254]` clears in driving (corrections item 226)
+
+`clutch_lift_retard_trace.txt`. A timing pull that can only start when `[6254]` was 0 starts and times out in 202 logged
+lifts. So `[6254]` is 0 with the throttle open and this gate does not block tip-in. Inferred, not a direct reading; a log of
+`0xFFFF6254` and the tip-in pulse itself is still worth having.
 
 ---
 

@@ -29,6 +29,13 @@ Derived columns (computed by NAME, not by column position)
     load       = MAF * 60 / RPM
     mrp        = MAP - ATM(psi)
     IDC        = IPW * RPM / 1200
+    load_ecu   = the load the ECU looks its tables up with (scripts/ecu_load.py).
+                 `load` itself is unchanged. Use load_ecu to find a table cell.
+
+load_ecu needs the bin the car was running: --rom <rev or bin path>, or a label
+that contains exactly one rev with a bin in rom/ ("7-12 20.19"). The summary says
+which bin was used. With neither, the column is left out; no bin is guessed. It
+sits in the very last column so nothing else shifts.
 
 This is LogBooster's canonical definition (confirmed with Dean 2026-07-12). The
 stored `correction` column in older logs is NOT self-consistent - the formula was
@@ -90,7 +97,7 @@ except ImportError as _e:  # pragma: no cover
     print(_msg, file=sys.stderr)
     raise SystemExit(3)
 
-DERIVED = ["correction", "load", "mrp", "IDC"]
+DERIVED = ["correction", "load", "mrp", "IDC", "load_ecu"]
 BOOKKEEPING = ["src", "seam"]
 
 REQUIRED = ["sample", "CL/OL", "AFC", "AFL", "FFB", "wbo2",
@@ -186,6 +193,42 @@ def check_schemas(frames):
         raise ValueError(
             "Missing channels needed for the derived columns: %s\nFound: %s"
             % (absent, ref_cols))
+
+
+def find_rom(rom, label):
+    """(bin path or None, why).  An explicit --rom must exist; a label must name one rev exactly."""
+    import ecu_load
+    if rom:
+        if Path(rom).is_file():
+            return Path(rom), "from --rom"
+        try:
+            return ecu_load.bin_for_rev(rom), "from --rom"
+        except ecu_load.NoEcuLoad as e:
+            raise ValueError("--rom %s: %s" % (rom, e))
+    hits = {}
+    for tok in re.findall(r"(?<![\w.])\d\d\.\d+[a-z]?(?![\w.])", label or ""):
+        try:
+            hits[tok] = ecu_load.bin_for_rev(tok)
+        except ecu_load.NoEcuLoad:
+            pass
+    if len(hits) == 1:
+        return next(iter(hits.values())), "rev read from the label"
+    return None, "the label names %s rev with a bin in rom/; pass --rom" % ("no" if not hits else "more than one")
+
+
+def add_ecu_load(out, rom, label):
+    """Append load_ecu as the last column.  Returns the line for the summary."""
+    import ecu_load
+    path, why = (None, "") if "ECU_load" in out.columns and not rom else find_rom(rom, label)
+    num = {c: pd.to_numeric(out[c], errors="coerce").to_numpy(dtype=float)
+           for c in ("RPM", "load", "MAP", "ECU_load", "seam") if c in out.columns}
+    time = pd.to_numeric(out["time"], errors="coerce") if "time" in out.columns else None
+    try:
+        vals, used, note = ecu_load.ecu_load(num, rom=path, rate_hz=ecu_load.log_rate(time))
+    except ecu_load.NoEcuLoad as e:
+        return "load_ecu: NOT ADDED - %s" % (why or e)
+    out["load_ecu"] = vals
+    return "load_ecu: %s, %s%s" % (used, note, " (%s)" % why if path and used == ecu_load.ECU_CALC else "")
 
 
 def combine(paths):
@@ -321,7 +364,7 @@ def push_folder(folder):
 # reporting
 # ---------------------------------------------------------------------------
 
-def summarize(out, report, dest, copied):
+def summarize(out, report, dest, copied, load_note=""):
     lines = ["Combined %d log(s), %s data rows." % (len(report), format(len(out), ",")), ""]
     lines.append("%-30s%9s  %22s" % ("file", "rows", "time span (s)"))
     lines.append("-" * 64)
@@ -346,6 +389,8 @@ def summarize(out, report, dest, copied):
         lines += ["",
                   "Logs are joined end-to-end but are NOT time-contiguous.",
                   "Mask on `seam` / group on `src` for any windowed or rate calc."]
+    if load_note:
+        lines += ["", load_note]
     lines += ["", "Written: %s" % dest]
     if copied:
         lines.append("Sources copied alongside: %s" % ", ".join(copied))
@@ -404,6 +449,7 @@ def _run_gui():
 
     try:
         out, report = combine(list(paths))
+        load_note = add_ecu_load(out, None, label)
         dest = LOGS_ROOT / sanitize(label) / (sanitize(label) + ".csv")
         force = False
         if dest.exists():
@@ -416,7 +462,7 @@ def _run_gui():
         messagebox.showerror("Combine failed", str(e))
         return 2
 
-    msg = summarize(out, report, dest, copied)
+    msg = summarize(out, report, dest, copied, load_note)
     pushed = push_folder(dest.parent)
     if pushed:
         msg += "\n\n" + pushed
@@ -435,6 +481,7 @@ def run_cli(args):
 
     try:
         out, report = combine(paths)
+        load_note = add_ecu_load(out, args.rom, args.name)
         dest = resolve_dest(args, paths)
         copied = write_out(out, dest, paths,
                            keep_sources=not args.no_copy_sources, force=args.force)
@@ -442,7 +489,7 @@ def run_cli(args):
         print("ERROR: %s" % e, file=sys.stderr)
         return 2
 
-    print(summarize(out, report, dest, copied))
+    print(summarize(out, report, dest, copied, load_note))
     if not args.no_push:
         pushed = push_folder(Path(dest).parent)
         if pushed:
@@ -456,6 +503,9 @@ def main():
     p.add_argument("logs", nargs="*", help="log CSVs to combine")
     p.add_argument("-n", "--name",
                    help='label -> logs/<label>/<label>.csv (e.g. "7-12 20.19")')
+    p.add_argument("--rom",
+                   help="rev (20.19e) or bin path the car was running, for load_ecu "
+                        "(default: the rev in the label)")
     p.add_argument("--file",
                    help="filename stem, if it should differ from the folder label")
     p.add_argument("-o", "--out", help="explicit output path, bypassing logs/")

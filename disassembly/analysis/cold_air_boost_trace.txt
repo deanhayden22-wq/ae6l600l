@@ -1,0 +1,93 @@
+====================================================================================================================
+BOOST AGAINST INTAKE AIR TEMPERATURE
+====================================================================================================================
+Date           : 2026-12-31 (Batch 47 row 324, corrections item 511)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the whole program run with chosen inputs, scripts/trace/emu_cold_air_boost.py (7 checks, all PASS).
+Builds on      : items 126 (boost law, decoded in boost_control_trace.txt), 461 (log replay), 478 (turbo model), 481, 506.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 324): where do the intake air tables for boost act at all, and does the tune differ from stock in cold air?
+
+THE TABLES (read from the ROMs; temperatures in F as the editor shows them)
+  "Target Boost Compensation (IAT)_" 0x0C0E3C, on the absolute target:
+      stock      -13.7 % at -4, -10.2 at 14, -6.8 at 32, -3.4 at 50, 0 from 68
+      tune       -15.0 % at -4,  -5.0 at 14,  0 from 32                                     (20.19c = 20.19e)
+  "Initial/Max Wastegate Duty Compensation (IAT)" 0x0C0C94, on the start value AND the limit:
+      stock      -54.7 % at 14, -29.7 at 32, -10.2 at 50, -3.1 at 68, +3.1 at 86 and 104, +11.7 from 122
+      tune       -25.8 % at 16, -14.8 at 30,   0 from 50                                    (20.19c = 20.19e)
+  "TD Proportional / Integral Positive / Integral Negative Compensation (IAT)" 0x0C0CC4, 0x0C0CE4, 0x0C0CD4, on the feedback steps:
+      stock      the same numbers as its duty table
+      tune       -35.2 % up to -13, 0 at 16, +0.8 at 30 and 50, +1.6 at 68 and 86, +3.9 at 104, +6.3 from 122
+
+OBSERVED IN THE EMULATOR (1, 2) AND AGAINST THE LOGS (3)
+  1  full pedal, 3rd gear, boost 6 psi short, outside 14.4 psi.  Boost target psi / duty % / + = feedback switched off (target under the gate)
+     intake air C (F)       -20 ( -4)   -10 ( 14)    -5 ( 23)     0 ( 32)     5 ( 41)    10 ( 50)    15 ( 59)    20 ( 68)    30 ( 86)    40 (104)    60 (140)    90 (194)
+     stock    2600 rpm        9.8/23.0  10.8/35.1  11.2/44.8  11.7/54.5  12.2/62.1  12.7/69.6  13.2/72.4  13.6/75.1  13.6/79.9  13.6/79.9  13.6/86.6  13.6/86.6
+     stock    3200 rpm        9.8/19.9  10.8/30.4  11.2/38.7  11.7/47.1  12.2/53.7  12.7/60.2  13.2/62.6  13.6/64.9  13.6/69.1  13.6/69.1  13.6/74.9  13.6/74.9
+     stock    4000 rpm        9.8/19.3  10.8/29.5  11.2/37.6  11.7/45.7  12.2/52.1  12.7/58.4  13.2/60.7  13.6/63.0  13.6/67.0  13.6/67.0  13.6/72.6  13.6/72.6
+     stock    5000 rpm        9.6/20.0  10.5/30.6  11.0/39.0  11.5/47.5  11.9/54.1  12.4/60.6  12.9/63.0  13.3/65.4  13.3/69.6  13.3/69.6  13.3/75.4  13.3/75.4
+     stock    6000 rpm        9.0/20.7   9.9/31.6  10.4/40.3  10.8/49.0  11.3/55.8  11.7/62.6  12.2/65.1  12.7/67.5  12.7/71.9  12.7/71.9  12.7/77.9  12.7/77.9
+     20.19c   2600 rpm       11.4/43.1+ 14.4/62.0  15.2/68.1  16.0/74.1  16.0/79.8  16.0/80.0  16.0/80.0  16.0/80.0  16.0/80.0  16.0/80.0  16.0/80.0  16.0/80.0
+     20.19c   3200 rpm       15.1/46.2  18.5/58.3  19.4/64.0  20.3/69.6  20.3/74.9  20.3/80.0  20.3/80.0  20.3/80.0  20.3/80.0  20.3/80.0  20.3/80.0  20.3/80.0
+     20.19c   4000 rpm       16.8/42.0  20.5/52.9  21.4/58.1  22.3/63.2  22.3/68.1  22.3/73.0  22.3/73.0  22.3/73.0  22.3/73.0  22.3/73.0  22.3/73.0  22.3/73.0
+     20.19c   5000 rpm       16.6/42.5  20.2/53.5  21.1/58.8  22.0/63.9  22.0/68.9  22.0/73.8  22.0/73.8  22.0/73.8  22.0/73.8  22.0/73.8  22.0/73.8  22.0/73.8
+     20.19c   6000 rpm       13.8/43.1  17.1/54.4  18.0/59.8  18.8/65.0  18.8/70.0  18.8/75.0  18.8/75.0  18.8/75.0  18.8/75.0  18.8/75.0  18.8/75.0  18.8/75.0
+     20.19e   2600 rpm       11.4/43.1+ 14.4/62.0  15.2/68.1  16.0/74.1  16.0/79.8  16.0/80.0  16.0/80.0  16.0/80.0  16.0/80.0  16.0/80.0  16.0/80.0  16.0/80.0
+     20.19e   3200 rpm       13.4/46.2  16.7/58.3  17.5/64.0  18.3/69.6  18.3/74.9  18.3/80.0  18.3/80.0  18.3/80.0  18.3/80.0  18.3/80.0  18.3/80.0  18.3/80.0
+     20.19e   4000 rpm       13.4/42.7  16.7/53.8  17.5/59.1  18.3/64.3  18.3/68.4  18.3/72.4  18.3/72.4  18.3/72.5  18.3/72.5  18.3/72.8  18.3/73.0  18.3/73.0
+     20.19e   5000 rpm       13.4/41.5  16.7/52.3  17.5/57.4  18.3/62.5  18.3/67.3  18.3/72.1  18.3/72.1  18.3/72.1  18.3/72.1  18.3/72.1  18.3/72.1  18.3/72.1
+     20.19e   6000 rpm       12.5/40.3  15.7/50.8  16.5/55.8  17.3/60.6  17.3/65.3  17.3/70.0  17.3/70.0  17.3/70.0  17.3/70.0  17.3/70.0  17.3/70.0  17.3/70.0
+  2  3rd gear pull 3000 to 6000 rpm with the turbo model: air C | target psi at 4000 rpm | most duty | most over target | psi at the end over target | code
+     20.19c   -20 |  16.6 |  47.4 | -4.92 | -5.31 | reached after None s | -
+     20.19c   -10 |  20.3 |  59.8 | -2.10 | -2.57 | reached after None s | -
+     20.19c     0 |  22.1 |  71.4 |  0.20 |  0.06 | reached after 4.33 s | -
+     20.19c     5 |  22.1 |  76.9 |  0.51 |  0.38 | reached after 2.96 s | -
+     20.19c    20 |  22.1 |  80.0 |  1.09 |  0.72 | reached after 2.15 s | P0108
+     20.19e   -20 |  13.4 |  47.4 | -4.48 | -4.77 | reached after None s | -
+     20.19e   -10 |  16.7 |  59.8 | -1.75 | -2.13 | reached after None s | -
+     20.19e     0 |  18.3 |  71.4 | -0.17 | -0.22 | reached after 2.98 s | -
+     20.19e     5 |  18.3 |  76.9 |  0.06 | -0.02 | reached after 1.95 s | -
+     20.19e    20 |  18.3 |  80.0 |  0.55 |  0.22 | reached after 1.88 s | -
+  3  cold pulls of 20.19e replayed, rows with target over 12 psi and pedal over 20 %: middle difference program - log
+     cold_pull_20.19e_37F.csv     logged air rows   92 | target +0.04 psi | duty -0.11 %
+     cold_pull_20.19e_37F.csv     20 C       rows   92 | target +0.04 psi | duty +7.62 %
+     cold_pull_20.19e_41F.csv     logged air rows  111 | target +0.00 psi | duty -0.05 %
+     cold_pull_20.19e_41F.csv     20 C       rows  111 | target +0.00 psi | duty +3.99 %
+     cold_pull_20.19e_44F.csv     logged air rows  167 | target -0.00 psi | duty +0.16 %
+     cold_pull_20.19e_44F.csv     20 C       rows  167 | target -0.00 psi | duty +2.62 %
+     cold_pull_20.19e_45F.csv     logged air rows   48 | target -0.06 psi | duty -0.23 %
+     cold_pull_20.19e_45F.csv     20 C       rows   48 | target -0.06 psi | duty +2.74 %
+  C0 PASS every function ran
+  C1 PASS target (absolute) follows its table; largest difference 0.0000
+  C2 PASS the duty factor is its table (0.0000) and scales start value and limit, before the cap (0.0000)
+  C3 PASS tune: target and duty limit are the same from 20 to 90 C
+  C4 PASS tune: target only falls below 0 C
+  C5 PASS stock: target already falls below 20 C
+  C6 PASS the logs show the duty reduction: right with the logged temperature, too high with 20 C
+
+OBSERVED IN THE LOGS
+  The four stretches (20.19e, 2026-11-24, 11-28, 12-09) are in scripts/trace/log_extracts/cold_pull_20.19e_*.csv.  Intake air 35.6 to 50 F.
+  In none of their pulls did boost get to within 0.5 psi of the target: they were short or at part pedal.
+
+READING IT
+  1  In the tune nothing about boost moves from 50 F (10 C) up, except the feedback steps by 1 to 6 %.
+  2  From 50 F down the duty is cut: 6.7 % less at 41 F, 13 % less at 32 F, 28 % less at 14 F (relative; 4000 rpm: 73 -> 68 -> 63 -> 53 %).
+     It is the start value and the LIMIT that shrink, so the feedback cannot give the missing duty back.
+  3  From 32 F down the target falls too: 1.7 psi at 14 F (4000 rpm, 20.19e; 1.8 in 20.19c), about 5 psi at -4 F.
+  4  Stock starts earlier with the target (68 F) and cuts duty about twice as hard at 14 F.  In hot air stock ADDS duty, up to 11.7 %; the tune does not.
+  5  Between 32 and 50 F the tune keeps the full target but allows less duty.  With the turbo model (set from logs, no gain for cold air) the target is still reached, 0.1 s later at 41 F
+     and 1.1 s later at 32 F in 20.19e.  At 14 F it is not reached.
+  6  20.19c sets P0108 in this model at 68 F and not at 41 F or below, because boost overshoots less.  The target itself is not lower at 41 F.  (True for this turbo model only.)
+  7  The car does this: with the logged temperature the program's duty is within 0.25 % of the log in all four stretches; told 68 F instead it gives 2.6 to 7.6 % too much.
+
+LIMITS
+  A real turbo makes boost more easily in cold, dense air, so the car should come up faster than in 2 (inferred).  Whether the duty taken away between 32 and 50 F costs
+  anything on the car needs a full pull in air under 45 F.  Nothing under 35 F was logged with this tune in the stretches used.
+
+FUNCTIONS
+  No new one.  0x0139F0 (target), 0x013B98 (feedback) and 0x013D58 (duty) are listed and decoded in boost_control_trace.txt.

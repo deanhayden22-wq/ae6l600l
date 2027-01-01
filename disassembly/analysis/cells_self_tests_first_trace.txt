@@ -1,0 +1,32 @@
+====================================================================================================================
+NAMES FOR THE RAM CELLS OF THE SELF-TESTS, FIRST HALF
+====================================================================================================================
+Date           : 2026-12-30 (Batch 38 row 256, corrections item 446)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_cells_self_tests_first.py (all PASS); fn_dump listings.
+Builds on      : item 439 for the method
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 256): what do the unnamed RAM cells of the self-tests at 0x070000 to 0x083FFF hold?
+
+  669 cells that code in this range writes got a name by one rule (scripts/trace/cell_names.py): who writes it, and what kind of value.
+  273 out, 230 work, 80 copy, 28 count, 26 timer, 17 table, 6 lag, 5 clear, 2 limit, 2 flag.
+  322 of them are read by another function ("out"); the rest are used only by their writers.
+  4 cells were left out because the anti-theft or access-lock code uses them.
+
+HOW
+  Writers and readers: every load and store with a known address in all census functions.  Kind: the writers were run on random
+  states and each stored value was compared with every cell, table and constant the run had seen (scripts/trace/cell_origin.py).
+
+LIMITS
+  A name states no physical meaning.  Where an older trace says what is stored, its sentence is in the comment.
+  Reads through a pointer or a table are not seen, so "used only there" is a lower bound on the readers.
+  Cells written only through a pointer are not in the list.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

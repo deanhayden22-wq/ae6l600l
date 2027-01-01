@@ -1,0 +1,269 @@
+====================================================================================================================
+A MAP OR SPEED SENSOR CODE SWITCHES THE IDLE SPEED FEEDBACK OFF; FIVE CODES CLOSE THE CLOSED-LOOP VAPOUR PURGE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 32 row 203, corrections item 394)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_idle_and_vapour_with_codes.py (all PASS); fn_dump listings.
+Builds on      : items 300 (what stored codes change), 308 and 391 (vapour valve modes), 354 (scan-tool leak test), 357 (P0441), 120 (idle speed), 130 (idle air).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 203): when do the tests behind [A56A] and [ACE6] run on the car, and which stored codes change idle or fuel trims?
+
+  THE TWO TESTS     Already answered: [A56A] is the vapour flow test P0441 and never runs in the tune (item 357).  [ACE6] is the leak test started from a scan tool
+                    (item 354).  Neither moves the valve in normal driving.
+
+  IDLE WITH A CODE
+    MAP sensor code, speed sensor code or a serious throttle fault: the idle speed feedback is off [I1].  The ECU then holds a fixed idle air amount and does not correct
+                    the engine speed.  Idle can sit high or low until the code is gone.
+    MAF or speed sensor code: the smallest idle air amount is 1.0 g/s instead of 0 [I2].
+    coolant sensor code or throttle fault: idle air is not learned (0x052644, item 130's model).  MAF code or throttle fault: no drift sample (0x054640).
+
+  VAPOUR VALVE WITH A CODE [I3]
+    mixture code P0171 / P0172, front O2 code, MAF code, or a throttle fault with the 3000 rpm cut: the closed-loop purge is not allowed.  MAP and coolant codes do not stop it.
+                    With no purge the vapour part of the fuel sum is 0, so trims in such a log contain no vapour.
+
+  The P0108 of item 358 (long high boost) therefore also takes the idle feedback away, together with the boost duty.
+
+  No lever.  Codes are not in the logs, so nothing here was compared with the car.  LIMIT: one idle state and one cruise state were run.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x029B60 ====
+CONTRACT   Returns 2 when [9742] is not 0, else 0.
+LISTING
+; function 0x029B60..0x029B70  8 instructions  rom AE5L600L 20g rev 20.19c.bin
+029B60: D60F  mov.l @(0x029BA0),r6          ; = 0xFFFF9742 RAM
+029B62: 6260  mov.b @r6,r2
+029B64: 2228  tst r2,r2
+029B66: 8F01  bf/s 0x029B6C
+029B68: E002  mov #2,r0
+029B6A: E000  mov #0,r0
+029B6C: 000B  rts
+029B6E: 0009  nop
+;   pool 0x029BA0: .long 0xFFFF9742  RAM
+
+==== 0x0703E4 ====
+CONTRACT   [9742] := fault level byte [972B] at least 3 or [972A] at least 2.
+LISTING
+; function 0x0703E4..0x070400  14 instructions  rom AE5L600L 20g rev 20.19c.bin
+0703E4: D535  mov.l @(0x0704BC),r5          ; = 0xFFFF972A RAM
+0703E6: 8451  mov.b @(1,r5),r0
+0703E8: E603  mov #3,r6
+0703EA: 3062  cmp/hs r6,r0
+0703EC: 8904  bt 0x0703F8
+0703EE: 6250  mov.b @r5,r2
+0703F0: E602  mov #2,r6
+0703F2: 3262  cmp/hs r6,r2
+0703F4: 8F01  bf/s 0x0703FA
+0703F6: E200  mov #0,r2
+0703F8: E201  mov #1,r2
+0703FA: D631  mov.l @(0x0704C0),r6          ; = 0xFFFF9742 RAM
+0703FC: 000B  rts
+0703FE: 2620  mov.b r2,@r6
+;   pool 0x0704BC: .long 0xFFFF972A  RAM
+;   pool 0x0704C0: .long 0xFFFF9742  RAM
+
+==== 0x0535CA ====
+CONTRACT   Automatic gearbox only: engine minus gearbox speed; 0 on this ROM.
+LISTING
+; function 0x0535CA..0x053610  35 instructions  rom AE5L600L 20g rev 20.19c.bin
+0535CA: 4F22  sts.l pr,@-r15
+0535CC: FFEB  fmov.s fr14,@-r15
+0535CE: 7FFC  add #-4,r15
+0535D0: D26C  mov.l @(0x053784),r2          ; = 0x00022CF4 ROM
+0535D2: 420B  jsr @r2                       ; -> 0x022CF4
+0535D4: 0009  nop
+0535D6: D66C  mov.l @(0x053788),r6          ; = 0x000299BC ROM
+0535D8: 460B  jsr @r6                       ; -> 0x0299BC
+0535DA: 2F00  mov.b r0,@r15
+0535DC: D26B  mov.l @(0x05378C),r2          ; = 0xFFFF6624 RAM
+0535DE: F428  fmov.s @r2,fr4
+0535E0: D26B  mov.l @(0x053790),r2          ; = 0xFFFF5E5C RAM
+0535E2: FE28  fmov.s @r2,fr14
+0535E4: 62F0  mov.b @r15,r2
+0535E6: 2228  tst r2,r2
+0535E8: 8F0A  bf/s 0x053600
+0535EA: 660C  extu.b r0,r6
+0535EC: 2668  tst r6,r6
+0535EE: 8B07  bf 0x053600
+0535F0: D268  mov.l @(0x053794),r2          ; = 0x000BE970 ROM
+0535F2: C769  mova @(0x053798),r0           ; -> 0x053798: long 0x44FF0000 f32 2040
+0535F4: 420B  jsr @r2                       ; -> 0x0BE970
+0535F6: F508  fmov.s @r0,fr5
+0535F8: F0E1  fsub fr14,fr0
+0535FA: D268  mov.l @(0x05379C),r2          ; = 0xFFFF8A84 RAM
+0535FC: A003  bra 0x053606
+0535FE: F20A  fmov.s fr0,@r2
+053600: F88D  fldi0 fr8
+053602: D266  mov.l @(0x05379C),r2          ; = 0xFFFF8A84 RAM
+053604: F28A  fmov.s fr8,@r2
+053606: 7F04  add #4,r15
+053608: FEF9  fmov.s @r15+,fr14
+05360A: 4F26  lds.l @r15+,pr
+05360C: 000B  rts
+05360E: 0009  nop
+;   pool 0x053784: .long 0x00022CF4  ROM
+;   pool 0x053788: .long 0x000299BC  ROM
+;   pool 0x05378C: .long 0xFFFF6624  RAM
+;   pool 0x053790: .long 0xFFFF5E5C  RAM
+;   pool 0x053794: .long 0x000BE970  ROM
+;   pool 0x05379C: .long 0xFFFF8A84  RAM
+
+==== 0x0555A0 ====
+CONTRACT   Conditions of a small idle air subtraction, automatic gearbox only.
+LISTING
+; function 0x0555A0..0x0556A0  128 instructions  rom AE5L600L 20g rev 20.19c.bin
+0555A0: 2FA6  mov.l r10,@-r15
+0555A2: 2FB6  mov.l r11,@-r15
+0555A4: 2FC6  mov.l r12,@-r15
+0555A6: 2FD6  mov.l r13,@-r15
+0555A8: 2FE6  mov.l r14,@-r15
+0555AA: 4F22  sts.l pr,@-r15
+0555AC: FFCB  fmov.s fr12,@-r15
+0555AE: FFEB  fmov.s fr14,@-r15
+0555B0: FFFB  fmov.s fr15,@-r15
+0555B2: 7FF0  add #-16,r15
+0555B4: D26D  mov.l @(0x05576C),r2          ; = 0xFFFF6624 RAM
+0555B6: FC28  fmov.s @r2,fr12
+0555B8: D26D  mov.l @(0x055770),r2          ; = 0xFFFF65FC RAM
+0555BA: FE28  fmov.s @r2,fr14
+0555BC: D26D  mov.l @(0x055774),r2          ; = 0xFFFF6350 RAM
+0555BE: FF28  fmov.s @r2,fr15
+0555C0: D669  mov.l @(0x055768),r6          ; = 0xFFFF65C0 RAM
+0555C2: 6C60  mov.b @r6,r12
+0555C4: D66C  mov.l @(0x055778),r6          ; = 0xFFFF85D7 RAM
+0555C6: D26D  mov.l @(0x05577C),r2          ; = 0x00022CF4 ROM
+0555C8: 420B  jsr @r2                       ; -> 0x022CF4
+0555CA: 6B60  mov.b @r6,r11
+0555CC: D26C  mov.l @(0x055780),r2          ; = 0x000297A0 ROM
+0555CE: 420B  jsr @r2                       ; -> 0x0297A0
+0555D0: 2F00  mov.b r0,@r15
+0555D2: D26C  mov.l @(0x055784),r2          ; = 0x000299BC ROM
+0555D4: 420B  jsr @r2                       ; -> 0x0299BC
+0555D6: 80F4  mov.b r0,@(4,r15)
+0555D8: D56B  mov.l @(0x055788),r5          ; = 0x000297B0 ROM
+0555DA: 450B  jsr @r5                       ; -> 0x0297B0
+0555DC: 80F8  mov.b r0,@(8,r15)
+0555DE: 80FC  mov.b r0,@(12,r15)
+0555E0: D76A  mov.l @(0x05578C),r7          ; = 0xFFFF8C40 RAM
+0555E2: 6D70  mov.b @r7,r13
+0555E4: 8471  mov.b @(1,r7),r0
+0555E6: 6E03  mov r0,r14
+0555E8: D269  mov.l @(0x055790),r2          ; = 0x000D6774 CAL
+0555EA: F828  fmov.s @r2,fr8
+0555EC: F8E5  fcmp/gt fr14,fr8
+0555EE: 8F03  bf/s 0x0555F8
+0555F0: EA00  mov #0,r10
+0555F2: E001  mov #1,r0
+0555F4: A006  bra 0x055604
+0555F6: 807D  mov.b r0,@(13,r7)
+0555F8: D266  mov.l @(0x055794),r2          ; = 0x000D6778 CAL
+0555FA: F828  fmov.s @r2,fr8
+0555FC: F8E5  fcmp/gt fr14,fr8
+0555FE: 8901  bt 0x055604
+055600: E000  mov #0,r0
+055602: 807D  mov.b r0,@(13,r7)
+055604: D264  mov.l @(0x055798),r2          ; = 0x000D677C CAL
+055606: F828  fmov.s @r2,fr8
+055608: F8F5  fcmp/gt fr15,fr8
+05560A: 8B02  bf 0x055612
+05560C: E001  mov #1,r0
+05560E: A006  bra 0x05561E
+055610: 807E  mov.b r0,@(14,r7)
+055612: D262  mov.l @(0x05579C),r2          ; = 0x000D6780 CAL
+055614: F828  fmov.s @r2,fr8
+055616: F8F5  fcmp/gt fr15,fr8
+055618: 8901  bt 0x05561E
+05561A: E000  mov #0,r0
+05561C: 807E  mov.b r0,@(14,r7)
+05561E: 66F0  mov.b @r15,r6
+055620: 2668  tst r6,r6
+055622: 8B2D  bf 0x055680
+055624: 2CC8  tst r12,r12
+055626: 8B2B  bf 0x055680
+055628: 60BC  extu.b r11,r0
+05562A: 8801  cmp/eq #1,r0
+05562C: 8B28  bf 0x055680
+05562E: D25C  mov.l @(0x0557A0),r2          ; = 0x000D6770 CAL
+055630: F828  fmov.s @r2,fr8
+055632: F8E5  fcmp/gt fr14,fr8
+055634: 8924  bt 0x055680
+055636: 847D  mov.b @(13,r7),r0
+055638: 8801  cmp/eq #1,r0
+05563A: 8B21  bf 0x055680
+05563C: 847E  mov.b @(14,r7),r0
+05563E: 8801  cmp/eq #1,r0
+055640: 8B1E  bf 0x055680
+055642: D458  mov.l @(0x0557A4),r4          ; = 0x000AEEA8 DESC
+055644: D658  mov.l @(0x0557A8),r6          ; = 0x000BE830 ROM
+055646: 460B  jsr @r6                       ; -> 0x0BE830
+055648: F4FC  fmov fr15,fr4
+05564A: D750  mov.l @(0x05578C),r7          ; = 0xFFFF8C40 RAM
+05564C: E008  mov #8,r0
+05564E: F707  fmov.s fr0,@(r0,r7)
+055650: F876  fmov.s @(r0,r7),fr8
+055652: FC85  fcmp/gt fr8,fr12
+055654: 8B01  bf 0x05565A
+055656: ED01  mov #1,r13
+055658: 6AD3  mov r13,r10
+05565A: 60DC  extu.b r13,r0
+05565C: 8801  cmp/eq #1,r0
+05565E: 8B0A  bf 0x055676
+055660: 84F4  mov.b @(4,r15),r0
+055662: 2008  tst r0,r0
+055664: 8B07  bf 0x055676
+055666: 84F8  mov.b @(8,r15),r0
+055668: 2008  tst r0,r0
+05566A: 8B04  bf 0x055676
+05566C: 84FC  mov.b @(12,r15),r0
+05566E: 2008  tst r0,r0
+055670: 8B01  bf 0x055676
+055672: A007  bra 0x055684
+055674: EE01  mov #1,r14
+055676: 60A3  mov r10,r0
+055678: 8801  cmp/eq #1,r0
+05567A: 8903  bt 0x055684
+05567C: A000  bra 0x055680
+05567E: 0009  nop
+055680: ED00  mov #0,r13
+055682: 6ED3  mov r13,r14
+055684: 27D0  mov.b r13,@r7
+055686: 60E3  mov r14,r0
+055688: 8071  mov.b r0,@(1,r7)
+05568A: 7F10  add #16,r15
+05568C: FFF9  fmov.s @r15+,fr15
+05568E: FEF9  fmov.s @r15+,fr14
+055690: FCF9  fmov.s @r15+,fr12
+055692: 4F26  lds.l @r15+,pr
+055694: 6EF6  mov.l @r15+,r14
+055696: 6DF6  mov.l @r15+,r13
+055698: 6CF6  mov.l @r15+,r12
+05569A: 6BF6  mov.l @r15+,r11
+05569C: 000B  rts
+05569E: 6AF6  mov.l @r15+,r10
+;   pool 0x055768: .long 0xFFFF65C0  RAM
+;   pool 0x05576C: .long 0xFFFF6624  RAM
+;   pool 0x055770: .long 0xFFFF65FC  RAM
+;   pool 0x055774: .long 0xFFFF6350  RAM
+;   pool 0x055778: .long 0xFFFF85D7  RAM
+;   pool 0x05577C: .long 0x00022CF4  ROM
+;   pool 0x055780: .long 0x000297A0  ROM
+;   pool 0x055784: .long 0x000299BC  ROM
+;   pool 0x055788: .long 0x000297B0  ROM
+;   pool 0x05578C: .long 0xFFFF8C40  RAM
+;   pool 0x055790: .long 0x000D6774  CAL
+;   pool 0x055794: .long 0x000D6778  CAL
+;   pool 0x055798: .long 0x000D677C  CAL
+;   pool 0x05579C: .long 0x000D6780  CAL
+;   pool 0x0557A0: .long 0x000D6770  CAL
+;   pool 0x0557A4: .long 0x000AEEA8  DESC
+;   pool 0x0557A8: .long 0x000BE830  ROM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AEEA8 1D uint16 x16 data 1000..1000

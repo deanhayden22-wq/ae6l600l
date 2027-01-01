@@ -1,3 +1,9 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x037186   fuel_transient_comp                      now vapour_fuel_chain
+  [AF3B]     comms_state_byte                         now engine_has_run
+[END OF REPLACED NAMES]
+
 ================================================================================
 TAU-ALPHA TRANSIENT FUELING — ANALYSIS
 ROM: AE5L600L  |  ECU: Renesas SH7058 (SH-2)  |  2013 Subaru WRX MT

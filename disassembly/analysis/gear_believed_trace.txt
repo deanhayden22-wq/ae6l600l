@@ -1,0 +1,71 @@
+====================================================================================================================
+THE GEAR THE ECU BELIEVES, WITH THE CHANGED GEARBOX
+====================================================================================================================
+Date           : 2026-12-30 (Batch 43 row 297, corrections item 484)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_gear_believed.py (all PASS); fn_dump listings.
+Builds on      : items 120, 153 (the two gear bytes), 436, 458 (torque limit per gear), 465.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 297): 3rd and 4th gear are not stock.  Is the right gear found in every gear, how long does it take after a shift, and which tables use a wrong gear meanwhile?
+
+METHOD
+  scripts/trace/gear_in_logs.py: rpm per km/h of every 20.19c and 20.19e log sample against the thresholds; a gear counts as engaged after half a second at one of the five peaks.
+  scripts/trace/emu_gear_believed.py: the whole program with those five ratios.
+
+OBSERVED IN THE LOGS
+  samples with a gear engaged, and with a wrong believed gear: {1: (21347, 0), 2: (131161, 0), 3: (115485, 0), 4: (293257, 0), 5: (464353, 0)}
+  with stock thresholds the ECU would read: {3: 2, 4: 3}
+  samples with target boost over 12 psi: 16208 wrong gear while engaged 0 between gears or slipping, believed gear {3: 363, 4: 315, 2: 290, 5: 23, 1: 560, None: 8}
+  shift 1->2: 170 times, takes 1.28 s, of which 0.00 s (most 0.60) with a third gear believed; right gear at once after it: 170
+  shift 2->3: 181 times, takes 0.88 s, of which 0.00 s (most 1.20) with a third gear believed; right gear at once after it: 181
+  shift 2->4: 40 times, takes 1.14 s, of which 0.44 s (most 1.40) with a third gear believed; right gear at once after it: 40
+  shift 3->2: 77 times, takes 1.16 s, of which 0.16 s (most 1.24) with a third gear believed; right gear at once after it: 77
+  shift 3->4: 203 times, takes 0.84 s, of which 0.00 s (most 0.72) with a third gear believed; right gear at once after it: 203
+  shift 4->2: 10 times, takes 1.88 s, of which 0.82 s (most 1.72) with a third gear believed; right gear at once after it: 10
+  shift 4->3: 129 times, takes 0.84 s, of which 0.00 s (most 1.44) with a third gear believed; right gear at once after it: 129
+  shift 4->5: 95 times, takes 1.12 s, of which 0.00 s (most 0.00) with a third gear believed; right gear at once after it: 95
+  shift 5->3: 9 times, takes 2.00 s, of which 0.56 s (most 1.32) with a third gear believed; right gear at once after it: 9
+  shift 5->4: 54 times, takes 1.30 s, of which 0.00 s (most 0.32) with a third gear believed; right gear at once after it: 54
+  distance of each gear to its thresholds, %: {1: [None, 56], 2: [18, 14], 3: [7, 21], 4: [11, 25], 5: [25, None]}
+
+
+OBSERVED IN THE EMULATOR
+     20.19e gear engaged: (gear byte, second gear byte, ms to follow each) {1: (1, 1, None), 2: (2, 2, [4, 4]), 3: (3, 3, [16, 16]), 4: (4, 4, [12, 12]), 5: (5, 5, [8, 8])} | 3rd with the wheels turning slower by the factor {1.0: 3, 0.97: 3, 0.94: 3, 0.92: 2} | neutral or clutch switch (6, 2)
+     20.19c gear engaged: (gear byte, second gear byte, ms to follow each) {1: (1, 1, None), 2: (2, 2, [4, 4]), 3: (3, 3, [16, 16]), 4: (4, 4, [12, 12]), 5: (5, 5, [8, 8])} | 3rd with the wheels turning slower by the factor {1.0: 3, 0.97: 3, 0.94: 3, 0.92: 2} | neutral or clutch switch (6, 2)
+     stock gear engaged: (gear byte, second gear byte, ms to follow each) {1: (1, 1, None), 2: (2, 2, [4, 4]), 3: (2, 2, [None, None]), 4: (3, 3, [12, 12]), 5: (5, 5, [8, 8])} | 3rd with the wheels turning slower by the factor {1.0: 2, 0.97: 2, 0.94: 2, 0.92: 2} | neutral or clutch switch (6, 2)
+     full pedal, 4500 rpm 20.19e 1 {'gear': 1, 'torque': 371, 'target': 32.7, 'duty': 72.5, 'timing': 17.7, 'fuel': 13159, 'throttle': 96.4}
+     full pedal, 4500 rpm 20.19e 2 {'gear': 2, 'torque': 371, 'target': 32.7, 'duty': 72.5, 'timing': 17.7, 'fuel': 13159, 'throttle': 96.4}
+     full pedal, 4500 rpm 20.19e 3 {'gear': 3, 'torque': 371, 'target': 32.7, 'duty': 72.5, 'timing': 17.7, 'fuel': 13159, 'throttle': 96.4}
+     full pedal, 4500 rpm 20.19e 4 {'gear': 4, 'torque': 350, 'target': 32.7, 'duty': 65.0, 'timing': 17.7, 'fuel': 13159, 'throttle': 96.4}
+     full pedal, 4500 rpm 20.19e 5 {'gear': 5, 'torque': 350, 'target': 32.7, 'duty': 65.0, 'timing': 17.7, 'fuel': 13159, 'throttle': 96.4}
+     full pedal, 4500 rpm 20.19c 1 {'gear': 1, 'torque': 371, 'target': 36.7, 'duty': 73.2, 'timing': 17.7, 'fuel': 13159, 'throttle': 96.4}
+     full pedal, 4500 rpm 20.19c 2 {'gear': 2, 'torque': 371, 'target': 36.7, 'duty': 73.2, 'timing': 17.7, 'fuel': 13159, 'throttle': 96.4}
+     full pedal, 4500 rpm 20.19c 3 {'gear': 3, 'torque': 371, 'target': 36.7, 'duty': 73.2, 'timing': 17.7, 'fuel': 13159, 'throttle': 96.4}
+     full pedal, 4500 rpm 20.19c 4 {'gear': 4, 'torque': 350, 'target': 34.7, 'duty': 71.5, 'timing': 17.7, 'fuel': 13159, 'throttle': 96.4}
+     full pedal, 4500 rpm 20.19c 5 {'gear': 5, 'torque': 350, 'target': 34.7, 'duty': 71.5, 'timing': 17.7, 'fuel': 13159, 'throttle': 96.4}
+     full pedal, 4500 rpm stock 1 {'gear': 1, 'torque': 375, 'target': 28.0, 'duty': 65.7, 'timing': 20.2, 'fuel': 14092, 'throttle': 96.4}
+     full pedal, 4500 rpm stock 2 {'gear': 2, 'torque': 375, 'target': 28.0, 'duty': 65.7, 'timing': 20.2, 'fuel': 14092, 'throttle': 96.4}
+     full pedal, 4500 rpm stock 3 {'gear': 2, 'torque': 375, 'target': 28.0, 'duty': 65.7, 'timing': 20.2, 'fuel': 14092, 'throttle': 96.4}
+     full pedal, 4500 rpm stock 4 {'gear': 3, 'torque': 375, 'target': 28.0, 'duty': 65.7, 'timing': 20.2, 'fuel': 14092, 'throttle': 96.4}
+     full pedal, 4500 rpm stock 5 {'gear': 5, 'torque': 375, 'target': 28.0, 'duty': 65.7, 'timing': 20.2, 'fuel': 14092, 'throttle': 96.4}
+
+
+READING IT
+  1  The gear is right in every engaged sample.  The thresholds set in 20.7 fit this gearbox.  With the stock ones 3rd would be read as 2nd and 4th as 3rd.
+  2  There is no delay to speak of: both bytes follow within 20 ms once the clutch is closed.  During the shift the byte follows rpm and road speed, so it passes through other gears
+     for 0.4 to 0.8 s when a gear is skipped (2 to 4, 4 to 2, 5 to 3).
+  3  The nearest edge is 3rd against 2nd: 7 %.  Wheels turning 7 % slower per engine turn, which is clutch slip, reads as 2nd.
+  4  At full pedal the gear sets the torque limit: 371 in 1st to 3rd, 350 in 4th and 5th at 4500 rpm.  That is the 2 psi step of 20.19c between 3rd and 4th (items 436, 458).
+     A gear read one too low would give 4th the limit of 3rd.
+
+LIMITS
+  "Engaged" leaves out samples more than 2.5 % off a peak, so slip and shifts are counted apart.  The ratios are the peaks of the logs, not a parts list.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

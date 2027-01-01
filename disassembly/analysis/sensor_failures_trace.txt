@@ -1,0 +1,96 @@
+====================================================================================================================
+ONE SENSOR FAILS AT A TIME, WHOLE PROGRAM
+====================================================================================================================
+Date           : 2026-12-30 (Batch 41 row 280, corrections item 467)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_sensor_failures.py (all PASS); fn_dump listings.
+Builds on      : items 228, 300, 301, 313, 418.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 280): with the whole program running, which code does each sensor set when its wire goes to 0 V or 5 V, after how long, and what changes?
+
+  20.19e, 4th gear.  Cruise: 2800 rpm, 600 mmHg.  Full pedal: 3500 rpm, 1500 mmHg.  Fault after 6.5 s, state 4 s later.  OBSERVED in the emulator [F0]..[F8]:
+
+cruise MAP 0 V: P0107 540 ms | MAP used 600.0 -> 235.2, duty 75.0 -> 0.0 | {'MAP flag': 540, 'ms at duty 0': 3461}
+cruise MAP 5 V: P0108 540 ms | MAP used 600.0 -> 235.2, duty 75.0 -> 0.0 | {'MAP flag': 540, 'ms at duty 0': 3461}
+cruise MAF 0 V: P0102 540 ms | load 0.3 -> 1.0, MAF used 12.1 -> 1.1, timing 28.7 -> 18.6, inj us 2102.2 -> 5963.2, knock advance 0.0 -> 0.6, knock sum 0.0 -> 0.6
+cruise MAF 5 V: P0103 540 ms | load 0.3 -> 1.0, MAF used 12.1 -> 440.6, timing 28.7 -> 18.6, inj us 2102.2 -> 5963.2, knock advance 0.0 -> 0.6, knock sum 0.0 -> 0.6, valve 1 0.0 -> 100.0, valve 2 0.0 -> 100.0
+cruise coolant 0 V: P0117 860 ms | coolant used 90.0 -> 70.0, timing 28.7 -> 26.2, valve 1 0.0 -> 100.0, valve 2 0.0 -> 100.0
+cruise coolant 5 V: P0118 1756 ms | coolant used 90.0 -> 70.0, timing 28.7 -> 26.2, valve 1 0.0 -> 99.5, valve 2 0.0 -> 99.5
+cruise intake air 0 V: P0112 1500 ms | air used 25.5 -> 20.0, valve 1 0.0 -> 99.9, valve 2 0.0 -> 99.9
+cruise intake air 5 V: P0113 1372 ms | air used 25.5 -> 20.0, valve 1 0.0 -> 99.9, valve 2 0.0 -> 99.9
+cruise plate 1 0 V: P0122 28 ms | plate 11.2 -> 7.0, inj us 2102.2 -> 0.0, valve 1 0.0 -> 100.0, valve 2 0.0 -> 100.0 | {'motor off': 24, 'limp': 24}
+cruise plate 1 5 V: P0123 28 ms | plate 11.2 -> 7.0, inj us 2102.2 -> 0.0, valve 1 0.0 -> 100.0, valve 2 0.0 -> 100.0 | {'motor off': 24, 'limp': 24}
+cruise plate 2 0 V: P0222 28 ms | plate 11.2 -> 7.0, inj us 2102.2 -> 0.0, valve 1 0.0 -> 100.0, valve 2 0.0 -> 100.0 | {'motor off': 24, 'limp': 24}
+cruise plate 2 5 V: P0223 28 ms | plate 11.2 -> 7.0, inj us 2102.2 -> 0.0, valve 1 0.0 -> 100.0, valve 2 0.0 -> 100.0 | {'motor off': 24, 'limp': 24}
+cruise pedal 1 0 V: P2122 100 ms | plate target 21.5 -> 16.7, plate 11.2 -> 6.4, pedal 7.0 -> 0.0, timing 28.7 -> 20.1, duty 75.0 -> 0.0, target psi -397.1 -> -502.0, torque 50.7 -> 0.0, inj us 2102.2 -> 0.0 | {'ms at duty 0': 3909}
+cruise pedal 1 5 V: P2123 28 ms | plate target 21.5 -> 16.7, plate 11.2 -> 6.4, pedal 7.0 -> 0.0, timing 28.7 -> 20.1, duty 75.0 -> 0.0, target psi -397.1 -> -502.0, torque 50.7 -> 0.0, inj us 2102.2 -> 0.0, valve 1 0.0 -> 48.6, valve 2 0.0 -> 48.6 |
+cruise pedal 2 0 V: P2127 100 ms | 
+cruise pedal 2 5 V: P2128 100 ms | 
+cruise knock 0 V: P0327 1020 ms | 
+cruise knock 5 V: P0328 1020 ms | 
+cruise tumble R 0 V: P2016 504 ms | duty 75.0 -> 0.0 | {'ms at duty 0': 3461}
+cruise tumble R 5 V: P2017 504 ms | duty 75.0 -> 0.0 | {'ms at duty 0': 3461}
+cruise tumble L 0 V: P2021 504 ms | duty 75.0 -> 0.0 | {'ms at duty 0': 3461}
+cruise tumble L 5 V: P2022 504 ms | duty 75.0 -> 0.0 | {'ms at duty 0': 3461}
+cruise air pump pressure 0 V: P2432 (off) 540 ms | 
+cruise air pump pressure 5 V: P2433 (off) 540 ms | 
+full pedal MAP 0 V: P0107 540 ms | MAP used 1500.0 -> 1418.2, duty 74.5 -> 0.0 | {'MAP flag': 540, 'ms at duty 0': 3461}
+full pedal MAP 5 V: P0108 540 ms | MAP used 1500.0 -> 1418.2, duty 74.5 -> 0.0 | {'MAP flag': 540, 'ms at duty 0': 3461}
+full pedal MAF 0 V: P0102 540 ms | load 2.2 -> 2.5, MAF used 129.2 -> 1.1, timing 14.4 -> 12.9, inj us 13911.2 -> 16053.2
+full pedal MAF 5 V: P0103 540 ms | load 2.2 -> 2.5, MAF used 129.2 -> 440.6, timing 14.4 -> 12.9, inj us 13911.2 -> 16053.2
+full pedal coolant 0 V: P0117 860 ms | coolant used 90.0 -> 70.0, inj us 13911.2 -> 14948.0
+full pedal coolant 5 V: P0118 1756 ms | coolant used 90.0 -> 70.0, inj us 13911.2 -> 14948.0
+full pedal intake air 0 V: P0112 1500 ms | air used 25.5 -> 20.0, timing 14.4 -> 14.8
+full pedal intake air 5 V: P0113 1372 ms | air used 25.5 -> 20.0, timing 14.4 -> 14.8
+full pedal plate 1 0 V: P0122 28 ms | plate 86.0 -> 7.0, inj us 13911.2 -> 0.0 | {'motor off': 24, 'limp': 24}
+full pedal plate 1 5 V: P0123 28 ms | plate 86.0 -> 7.0, inj us 13911.2 -> 0.0 | {'motor off': 24, 'limp': 24}
+full pedal plate 2 0 V: P0222 28 ms | plate 86.0 -> 7.0, inj us 13911.2 -> 0.0 | {'motor off': 24, 'limp': 24}
+full pedal plate 2 5 V: P0223 28 ms | plate 86.0 -> 7.0, inj us 13911.2 -> 0.0 | {'motor off': 24, 'limp': 24}
+full pedal pedal 1 0 V: P2122 100 ms | plate target 96.4 -> 27.7, plate 86.0 -> 17.3, pedal 100.0 -> 15.0, duty 74.5 -> 72.6, target psi 946.0 -> -149.1, torque 350.0 -> 121.4, inj us 13911.2 -> 0.0 | {'ms at duty 0': 64}
+full pedal pedal 1 5 V: P2123 28 ms | plate target 96.4 -> 27.7, plate 86.0 -> 17.3, pedal 100.0 -> 15.0, duty 74.5 -> 72.6, target psi 946.0 -> -149.1, torque 350.0 -> 121.4, inj us 13911.2 -> 0.0
+full pedal pedal 2 0 V: P2127 100 ms | plate target 96.4 -> 27.7, plate 86.0 -> 17.3, pedal 100.0 -> 15.0, duty 74.5 -> 72.6, target psi 946.0 -> -149.1, torque 350.0 -> 121.4, inj us 13911.2 -> 0.0
+full pedal pedal 2 5 V: P2128 100 ms | plate target 96.4 -> 27.7, plate 86.0 -> 17.3, pedal 100.0 -> 15.0, duty 74.5 -> 72.6, target psi 946.0 -> -149.1, torque 350.0 -> 121.4, inj us 13911.2 -> 0.0
+full pedal knock 0 V: P0327 1020 ms | timing 14.4 -> 4.1, FBKC 0.0 -> -5.0, knock sum 5.3 -> -5.0 | {'lowest FBKC': -5.0}
+full pedal knock 5 V: P0328 1020 ms | timing 14.4 -> 4.1, FBKC 0.0 -> -5.0, knock sum 5.3 -> -5.0 | {'lowest FBKC': -5.0}
+full pedal tumble R 0 V: P2016 504 ms | timing 14.4 -> 11.5, FBKC 0.0 -> -2.9, knock sum 5.3 -> 2.4 | {'lowest FBKC': -5.0, 'ms at duty 0': 64}
+full pedal tumble R 5 V: P2017 504 ms | 
+full pedal tumble L 0 V: P2021 504 ms | timing 14.4 -> 11.5, FBKC 0.0 -> -2.9, knock sum 5.3 -> 2.4 | {'lowest FBKC': -5.0, 'ms at duty 0': 64}
+full pedal tumble L 5 V: P2022 504 ms | 
+full pedal air pump pressure 0 V: P2432 (off) 540 ms | 
+full pedal air pump pressure 5 V: P2433 (off) 540 ms | 
+
+  20.19c: the same codes, times and actions.  Stock: P0107 / P0108 need 2.0 s, and P2432 / P2433 (air pump pressure) also give wastegate duty 0.
+  Items 228, 300 and 301 had these effects from single functions; the times and the size of each effect are new.
+  A knock sensor fault takes 10.3 degrees at full pedal: 5.0 is FBKC, the other 5.3 is the knock advance [8260].
+  OBSERVED in 0x044296: with byte [970E] (knock sensor) or [9718] (tumble valves) set, the knock sum [81EC] is FBKC alone; knock advance and FLKC are not
+  added.  [8260] and [828C] keep their values, so a log still shows them although the timing does not have them [F8].
+  Tumble valve sensor: once its code is stored, the program takes the commanded position instead of the reading.  Commanded open at full pedal: normal
+  boost.  Commanded shut at cruise: duty 0, which costs nothing there.  At 0 V the reading passes through "shut" before the code: 64 ms of duty 0 [F2b].
+
+HOW THE INPUTS ARE FED
+  fast_emu.py has a new option sensors=True: the steps that turn converter words into volts, degrees and per cent, which the tasks run before their
+  lists (0x05A20, 0x05840, 0x0D658, 0x0658C, 0x05980, 0x0D4FC and others), now run too.
+  The plate follows motor target [8CE0] on the scale of [44B4]; with the motor off it goes to [2150] = 22.0 there, 11.6 above the closed position.
+
+  Two working tumble valves: 1.5 s from stop to stop, moved by the direction byte [5C87], ends 39.9 and 88.6.
+
+CORRECTED WHILE WORKING
+  First runs said "tumble valve sensor = duty 0 for good".  Wrong: the valve motor lines were not fed, so P2009 and P2012 were present as well.
+
+LEFT OUT OR NOT REAL HERE
+  The ECU's checks of its own chips, converter and call order (P0604, P0606, P060A, P060B) and P2103 are switched off: they need the real parts.
+  P0340, P0345, U0122, P0032 and P0462 come up with healthy sensors too, because cams, network, heater and tank are not fed.
+  P2089 and P2093, 2 s after a coolant or plate fault, belong to the same group (cam valve current is not fed) and are left out of the list.
+  Cruise with pedal sensor 1 bad gives pedal 0: both pedal sensors were fed the same voltage, which a real pedal may not do.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+NOTE (item 477): run again with a warm engine 65 s after the start (20.19e).  Same codes, times and values, except: a coolant sensor fault at cruise costs no timing (28.7 -> 26.2 above is an effect of
+the cold start value), and FBKC at the end of a tumble valve sensor fault is -3.2, not -2.9.

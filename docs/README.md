@@ -13,6 +13,11 @@ before making a decision.
 
 **Tune state**
 
+- [findings-for-the-tune.md](findings-for-the-tune.md) — **one page: what the ROM work means for the tune.**
+  What to look at first, what to know before an edit, how to read odd log values.
+- [full-pedal-limits.md](full-pedal-limits.md) — at full pedal, by rpm and gear: which table is in charge (item 465)
+- [`sensor-failures.md`](sensor-failures.md): one sensor fails: the code, how fast, and what the engine does (item 467)
+- [replay-a-log.md](replay-a-log.md) — run a car log through any ROM in the emulator (items 461-464)
 - [tune-state.md](tune-state.md) — what each 20.x rev changed, what's
   baselined where, the 4-25 baseline log, what's been verified vs
   pending.
@@ -26,6 +31,11 @@ before making a decision.
   triage slices, the triage-before-decode sequence, and the standing rules.
   **Read before starting a new line of analysis.**
 - [open-holes.md](open-holes.md) — the live worklist.
+- [channel-index.md](channel-index.md) — every logged channel: what makes it,
+  its trace, how well it rebuilds, what is missing. **Start here when a logged
+  value does not match its table.**
+- [after-a-flash.md](after-a-flash.md) — what the ECU learns again after a flash, when, and what is off until then
+- [edit-side-effects.md](edit-side-effects.md) — which outputs move when one table is edited
 - [workflow.md](workflow.md) — the drive→log→ingest→diff→propose→flash
   iteration loop. Read this before running any analysis script.
 
@@ -54,6 +64,12 @@ before making a decision.
 - [cruise-tables.md](cruise-tables.md) — verified addresses and
   scalings for the five RPM × Load tables used in cruise residency
   analysis.
+- [ssm-read-patch.md](ssm-read-patch.md) — the 178-byte SSM
+  read-addresses patch that makes extended logging possible.
+- [ssm-writable-settings.md](ssm-writable-settings.md) — the 32 settings
+  a scan tool can write. Over CAN only "reset ECU" (0x60) is accepted. Over
+  K-line all 32 are, including idle adjust, timing retard and the dealer
+  test mode.
 - [logs.md](logs.md) — log file inventory, schema notes, logger column
   meanings (FFB vs AFR vs wbo2, EGT in ohms, CL/OL state codes, AFC
   sign convention — all the non-obvious things).

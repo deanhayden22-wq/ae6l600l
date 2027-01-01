@@ -493,7 +493,7 @@ The full changeset, with byte-level edits to flash:
 **1. Min Tip-in Throttle Activation** (`0xCC4A0`, float, %):
 - 2.00 → **0.85** (match stock/garn — DBW-smoothed ramps now pass first gate)
 
-**2. Min Tip-in IPW Activation** (`0xCC4A4`, float × 0.004 → ms):
+**2. Min Tip-in IPW Activation** (`0xCC4A4`, float × 0.004 → ms; *the real scale is × 0.001 and the definition shows that since 2027-01-01: 330 = 0.330 ms, 250 = 0.250 ms*):
 - 1.32 ms (raw float 330) → **1.00 ms** (raw float 250)
 - Lets smaller computed enrichments still apply; smooth-ramp throttle changes now have a chance to clear post-comp.
 
@@ -567,7 +567,7 @@ Whole-log AVCS p95 = 7°, max = 11° (vs 22° and 31° on 20.14). 99.9% of sampl
 
 **Required:** Dean restarts the car to clear the AVCS lockout, then drives a normal log (target 30-60 min mixed highway + city). Re-score against the same G1-G5 gates with the clean log.
 
-The contingency lever (drop **Min Tip-in IPW Activation (0xCC4A4)** from 1.0 → 0.7 ms, raw 250 → 175) stays in the queue for *if* G1/G2 miss on a clean log. Not staging it yet — there's no signal to act on from data this contaminated.
+The contingency lever (drop **Min Tip-in IPW Activation (0xCC4A4)** from 1.0 → 0.7 ms on the old display, 0.250 → 0.175 ms since 2027-01-01, raw 250 → 175) stays in the queue for *if* G1/G2 miss on a clean log. Not staging it yet — there's no signal to act on from data this contaminated.
 
 **Lesson learned (saved as memory):** On any first log after a fresh reflash, run an AVCS sanity pass *before* scoring anything else: if AVCS p95 across the log is < ~12°, treat as locked out and ask for a restart-and-redrive.
 
@@ -735,6 +735,9 @@ saturated at spool / ~60-64% settled). BUT both qualifying pulls were short stab
 verdict and the 3400-3800 WOT FLKC test are STILL pending a clean 3rd-gear pull
 to 6000+.** And at 85.5% IDC from 57% throttle, that pull will exceed 85% —
 injector swap is now blocking, measured not extrapolated.
+
+> **For the swap (item 230):** cranking fuel is a plain injector time. "Injector Flow Scaling" does not reach it, so scale the six
+> "Cranking Fuel Injector Pulse Width" tables by old flow / new flow as well.
 
 **Backstop:** FLKC one transient cluster (139 decrements / 15.9 min, floor −1.0)
 at 2800-3250 × 1.2-1.5 during a 76-93 MPH highway stint; fully recovered, 0 for
@@ -926,6 +929,9 @@ Verified diff, **243 bytes / 53 runs**:
   FLKC identical to 8-22 (cell 29 = -0.75, all else 0). **Runs rich in cold air**: cruise trim -0.8..-3.9% with
   AFL -3.12; steady OL 0.45 AFR richer than commanded (vs +0.42 lean at IAT 99 on 8-2). **Highway is 42% open
   loop above 70 mph**, entered by load where the OL B map crosses 13.82 — not by the 3400 rpm per-gear limit.
+  *(2026-12-28: the loads here are the log's `load` column. At 3300-4000 rpm the load the ECU uses is about 5 % higher
+  (`docs/channel-index.md`). On 7-18 and 7-19 the half-open-loop point is 0.72-0.73 logged but 0.77-0.78 in ECU load.
+  Compare table columns with the ECU figure. Not re-measured on 19c / 19e: those logs are on the laptop.)*
 
 ### 20.19c → 20.19d — BUILT, NOT FLASHED, NOT DRIVEN
 
@@ -954,7 +960,8 @@ Current need is small: the only stored FLKC on the car is cell 29 at -0.75.
 - **AVCS +3: low-rpm pull-away knock repeated** (5 incidents at 1720-2310 x 1.02-1.18, three at -2.8). Zone 1600-2400 x 1.0-1.3: 5.1 steps per zone-minute vs 1.0 on 19c, confounded with cold-air timing (17.5 vs 15-16 deg). Whole zone 0.69 vs 0.50, no clear change.
 - **Steady highway cruise knock** at 3200-3550 x 0.93-1.14 (10 incidents, one -4.2): 0.43 steps per minute in the cell, inside the 0.20-0.40 seen on 18a / 20.19 / 19c.
 - Boost: 5th-gear roll-on peaked 17.8 psi vs target 17.5-18.1 at 39-47% throttle. **Held WOT, WGDC and the 6400 rpm change still untested.**
-- Not changed since: nothing staged. Decisions open: revert AVCS at 1600-2200 x 1.0-1.3; 1 deg of timing at 3100-3600 x 0.9-1.15.
+- Loads here are the log's `load` column; the ECU's load is about 5 % higher at 3300-4000 rpm (see the note under 11-20).
+- Decided 2026-12-11, never built: the AVCS and base timing edits in "Plan of 2026-12-11" below.
 See REVIEW_LOG 2026-12-06 .. 2026-12-09.
 
 **2026-11-28 update:** two more drives (`logs/11-28 20.19e/` day1 = 11-25, day2 = 11-28). No reflash. Knock: 3 incidents on day2, 2 of them inside the AVCS +3 zone (2754 x 1.07 post-shift in 3rd; 1700-1784 x 1.04 1st-gear pull-away, IAT 86), both -2.8. Low-validation; watch it before adding more cam. Boost peak 16.7 psi vs target 17.2 in a 1.3 s burst; the 18 psi top end, highway OL change and pedal pull-away cells are still unmeasured. See REVIEW_LOG 2026-11-25 + 2026-11-28.
@@ -980,11 +987,26 @@ Verified diff 19c -> 19e: **457 bytes / 65 runs**, checksum valid, every changed
   output channel. All four cut at cell + ext2 from undefined words `0x0CBCF2`..; editing a cell shifts every
   tier by the same count. The "x 8 ms" is corroborated by these logs but is not in the ROM bytes.)*
 - OL entry at 3300-4000 rpm moved from load ~0.76-0.80 toward ~0.85 (thin, n = 20-58 per cell; highway not driven).
+  *(2026-12-28: logged load. In the ECU's load that is roughly 0.80-0.84 toward ~0.89, inferred from the 5 % found on the
+  July logs; see the note under 11-20.)*
 - AVCS delivers 13-15 deg in the edited zone, no knock in 40 s.
 - One shift-class FBKC -1.4. IAM 1.0. FLKC and AFL reset by the flash.
 - **Untested: 18 psi target, WGDC, 6400 limit removal, FLKC axis.**
 
-### 20.19e -> 20.19f — STAGED 2026-12-11, NOT BUILT, NOT FLASHED
+### 20.19e -> 20.19f — FLASHED, first log 2026-12-31
+
+301 bytes: MAF 13 points 2.25-3.26 V (-3.8% at 2.83 V, +2.6% at 2.73 V); load comp, both maps, reworked 2400-4000 rpm
+(1200 row dropped, 4300 row of zeros added); open-loop fuel, all three maps, 1.00 and 1.17 load leaned at 3000-4400 rpm.
+
+**12-31 log:** open loop now starts near load 1.0; MAF and load comp changes landed as predicted; the 2.83 V error fell by
+about a third, not half. One -1.0 FLKC. Top end not driven. Full entry in `logs/REVIEW_LOG.md`.
+
+### Plan of 2026-12-11, then called "20.19f" — NEVER BUILT; not the 20.19f on the car
+
+**Checked 2027-01-01 against `rom/` (bytes):** none of the edits below is in the 20.19f bin. The four base timing maps, both
+intake cam maps and Initial Wastegate Duty are byte-identical in 20.19e and 20.19f. "19f" in this section means the plan.
+The last bullet is already done: in the current 20.19e and 20.19f bins `0xD5A7C` equals the Cruise axis (item 219).
+Whether to build the rest is open. 20.19f changed the open-loop cells next to the knock cells, so score 20.19f first.
 
 Chosen by Dean from the 12-9 review (REVIEW_LOG 2026-12-06 .. 2026-12-09). Dean applies it in the editor.
 
@@ -1032,7 +1054,7 @@ minute and nothing deeper than -1.4 (19e: 0.43, one -4.2). Not worked: >= 0.4. B
   not a finding to fix.
 - **The Cruise / Non-Cruise knock-advance RPM axis mismatch (item 128) is fixed by the owner** in the next rev.
   Not yet in a bin in `rom/`: when that bin arrives, confirm the two "Knock Correction Advance Max" records
-  share one RPM axis.
+  share one RPM axis. *(2026-12-29, item 219: in the `rom/` copy of 20.19e the two axes read the same; in 20.19c they differ.)*
 
 ## Baseline log
 

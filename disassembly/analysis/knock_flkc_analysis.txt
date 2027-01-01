@@ -1,3 +1,32 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x00317C   interrupt_priority_set                   now sr_mask_raise_return_previous
+  0x022F92   check_cl_active                          now get_65F6_is_1
+  0x029858   flkc_state_flag_reader_table             now get2_dtcflag_knock_sensor_970E
+  0x02997C   diag_check_P0131                         now get2_dtcflag_tgv_gated_9718
+  0x02999C   flkc_state_flag_slot15                   now get2_dtcflag_cam_avcs_971B
+  0x02F8FE   check_transient_knock_inhibit            now get_test_connector_joined_726E
+  0x043D68   task12_knock_post                        now knock_gain_set
+  0x04438C   task11_knock_flag_read                   now fbkc_update_81F0
+  0x045BFE   flkc_path_J                              now iam_step
+  0x045EEA   knock_helper_leaf                        now flkc_wait_count_clear
+  0x0463BA   flkc_paths_FG                            now flkc_step_up_or_down
+  0x0BDBCC   desc_read_float_safe                     now rec8_write_float
+  0x0BE588   fmac_interp_uint8                        now u8_to_float_scale_offset
+  0x0BE608   float_deadband_check                     now float_outside_window
+  0x0BE800   float_clamp_with_step                    now float_hysteresis_comparator
+  0x0BE830   table_desc_1d_float                      now table_lookup_1D
+  0x0BEA40   float_lerp                               now float_lag_filter
+  [6624]     rpm_current                              now rpm
+  [80FC]     knock_det_GBR_base                       now knock_offset_gain
+  [8290]     flkc_fg_GBR_base                         now flkc_last_step
+Main cells this note mentions, as settled now (the note may read them differently):
+  [63F8] engine_load
+  [653C] front_o2_lambda_atm_comp
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+[END OF REPLACED NAMES]
+
 ================================================================================
 KNOCK / FLKC — DISASSEMBLY ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

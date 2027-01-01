@@ -1,0 +1,38 @@
+====================================================================================================================
+RAM THAT NOTHING READS OR WRITES
+====================================================================================================================
+Date           : 2026-12-30 (Batch 42 row 285, corrections item 472)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_free_ram.py (all PASS); fn_dump listings.
+Builds on      : items 117 (start-up clear), 372 (stack check), 442 to 449 (RAM names); fast_emu.c now marks every byte touched.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 285): a new patch needs a few bytes of its own.  Which are free, with two independent proofs?
+
+  0xFFFFB720 .. 0xFFFFBEFF, 2,016 bytes.
+
+  PROOF 1, FROM THE BYTES (all 20 ROMs) [R1].  No 32-bit word, no mov.w constant and no GBR access points into it.  The last cell in front is the single byte
+     [B71C] (codes_blocked).  The next user behind is boot code at 0xFFFFBF7C.
+  PROOF 2, BY RUNNING.  Six drives of the whole program (20.19e, 20.19c, stock; cruise, full pedal, six sensor faults, start-up lists) never read or
+     wrote it [R2].  All 5,095 functions of the census were then run alone with four sets of arguments.  Only the scan-tool buffer and timer routines
+     reached it, and only with a record number that does not exist: the buffer 0xFFFFB454 has one record of 608 bytes and is always called with 0 [R3].
+
+  WHO USED TO BE THERE.  The boot stack (from 0xFFFFBFA0 down) and the boot ring buffer 0xFFFFB4E0..B7FF, before the main program starts and while
+     reflashing.  The main program moves its stack to 0xFFFF12DC (item 117 trace).  At every start the block is cleared to 0 with the rest of
+     0xFFFF4000..BF9F, so a patch finds 0 there, and nothing in it survives a restart.
+
+NOT PROVEN, DO NOT USE
+  9B84..9E83, B520..B6B3, B134..B1FB, A09B..A155, 8F85..903B, 9ED4..9F6F, B362..B3F2, 75BC..7623, B494..B4DF: nobody named or touched them here, but B520..B6B3 is
+  the end of the scan-tool buffer and 75BC..7623 lies in a row of fuel-model blocks, so they may be the ends of arrays.
+
+LIMITS
+  24 functions that sweep memory with made-up arguments were left out of the second half of proof 2; they are task bodies and copy or clear loops.
+  A last proof is a read on the car: long 0xFFFFB740, 0xFFFFB900, 0xFFFFBC00 and 0xFFFFBEF0 must stay 0 in a drive.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

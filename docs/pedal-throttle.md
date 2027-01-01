@@ -1,5 +1,14 @@
 # Pedal-to-throttle architecture
 
+## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
+
+| This page says | What the ROM does | Item |
+|---|---|---|
+| "Requested Torque Limit A/B are 500 everywhere" | Limit A is **350 in gears 4 to 6** in 20.19c and 20.19e (stock 500). That keeps the last boost and wastegate column (360) out of use there. B is never used. | 436 |
+| Three-table chain gives the plate | Add the idle-air plate, about 7 to 13 logged points. | 130 |
+| Rows 6400, 6450 and 6500 are all the soft cut | 20.19e raised the 6400 row to 350 at full pedal (20.19c: 70). Only 6450 and 6500 still cut. | 442 |
+| "Boost 80 to 100 % pedal: +28 to +37 psi" | Those are absolute pressures. Take off 14.7 for boost. | 442 |
+
 Captured 2026-05-04. Verify table addresses against
 `definitions/AE5L600L 2013 USDM Impreza WRX MT.xml` before acting on
 them. Bins are overwritten in place; table contents drift.
@@ -178,7 +187,7 @@ Fingerprinted across every saved bin (`Requested Torque (Accelerator Pedal) SI-D
 changed in garn (88 cells vs stock), 20.8 (215), 20.9 (87, axis tail 78.6/86.7 -> 75/80),
 20.14 (24), 20.16 (16), 20.19e (8, top-end only). Identical 20.9-20.13, 20.14-20.15, 20.16-20.19d.
 `Requested Torque Base` and both Target Throttle tables were rewritten in 20.8 and are unchanged since.
-Per-gear `Requested Torque Limit A/B` are 500 everywhere (no limiting).
+Per-gear `Requested Torque Limit A` is 500 in gears 1 to 3 and 350 in gears 4 to 6 (item 436; this line said 500 everywhere).
 
 Light pedal has been raised three times (20.8, 20.9, 20.16): at 8% pedal RQTQ is 56-92 vs stock 28-48.
 16.5-25% is back near stock after the 20.9 hunting cut and the 20.14 partial restore.
@@ -196,8 +205,9 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
   2026-11-27** (byte-level, not yet a verifier-checked trace file):
   1. Units. The code reads the target tables through descriptors `0x0AF22C`/`0x0AF248` with scale
      `0x3AFA0000` = 0.0019073 (max cell 86.0); the definition displays them at 0.0022707, i.e. **1.19x**
-     the ECU value. Logged `Throttle` (id `0x015`) is **1.25x** f32[`0xFFFF62D4`] (corrections, diagnostic
-     tables section: getter divides by 80/255, logger rpn assumes 100/255).
+     the ECU value. Logged `Throttle` (id `0x015`) is **1.25x** f32[`0xFFFF62D4`], the measured plate
+     above the learned stop, not the target (corrections item 139; diagnostic tables section: getter
+     divides by 80/255, logger rpn assumes 100/255).
   2. An adder. `0x0BC468` writes target = cruise/non-cruise blend (`0xFFFF90A8`) + f32[`0xFFFF8578`]
      (= table `0x0AF37C` x factor, all zero -> 0), clamped to the max table, into `0xFFFF8550`.
      `0x04F2E8` copies it to `0xFFFF8434`; `0x0BC1E0` adds f32[`0xFFFF8798`] and pushes the sum through a
@@ -209,8 +219,9 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
   Check (11-24 20.19e log, ECU units = logged/1.25 vs table x 0.0019073): the residual is flat across
   target opening at a given rpm (6.3-6.6 at 2500-3000 for targets 0-30) and equals the pedal-off plate
   at the same rpm (2000-2500 5.33 vs 5.33; 2500-3000 6.55 vs 6.59; 3000-3500 7.07 vs 7.22; 3500-4000
-  7.90 vs 7.84; 4000-5000 9.76 vs 9.41). Rule of thumb: logged Throttle ~= 1.05 x ECUFlash cell +
-  1.25 x idle-air plate (~7 logged points at 2000-2500, ~8 at 2800, ~10 at 3600, ~12-13 at 5000).
+  7.90 vs 7.84; 4000-5000 9.76 vs 9.41). Rule of thumb for steady driving, plate on target: logged
+  Throttle ~= 1.05 x ECUFlash cell + 1.25 x idle-air plate (~7 logged points at 2000-2500, ~8 at 2800,
+  ~10 at 3600, ~12-13 at 5000). A gap from this is a plate that is not on its target.
   Rev-to-rev comparisons were unaffected (same adder both sides). Not established: what writes
   `0xFFFF87B0` and which definition tables set it; whether idle-airflow tables differ from stock.
   **Settled 2026-11-29 (corrections item 130, `throttle_plate_trace.txt`):** the delay line is filled but its
@@ -218,3 +229,60 @@ Logs (steady pedal, warm, garn 3-21/3-30/4-1 vs 19c 8-22/11-20 vs 19e 11-24):
   undelayed. `[87B0]` is written by `0x04FE00`; off idle its floor is **"Idle Airflow Min Target Decel Adder (RPM
   x ECT)" (`0x0D7E40`), which is NOT stock in 20.19c/e** — "all of those tables are stock" above was wrong. That
   table is the lever for the extra throttle at light pedal while driving.
+
+## Past the target: the throttle motor loop (added 2026-12-19, single reader)
+
+`disassembly/analysis/throttle_servo_trace.txt`, corrections item 139 (reviewed); second read
+`throttle_servo_second_read_trace.txt`, item 203. Where they differ: item 215.
+
+- The plate target becomes a count (`0xFFFF8D5E` = 32.768 × internal angle, refreshed every 8 ticks) and a
+  position loop at `0x057018` runs every second tick: proportional and integral action on the error between
+  that count and a lead-filtered copy of the measured count, gains scheduled on the size of the error, a
+  breakaway kick when the target starts moving or reverses, battery-voltage compensation, ±100 % limit.
+- **It aims the plate at the target with no standing error** beyond its own arithmetic: the measured count
+  rests a few counts above the target on average, within about −5..+14 counts (at most about half a logged
+  point; item 215). So the rule of
+  thumb above (logged Throttle ≈ 1.05 × ECUFlash cell + 1.25 × idle-air plate) is not hiding a servo offset —
+  as the flat residuals of the 11-24 log already suggested.
+- **Nothing in it is tunable from a defined table**, and nothing in it differs from stock in any rev. Its
+  constants are at `0x0D6179`..`0x0D620C` and five small tables at `0x0AE850`..`0x0AE880`.
+- With the loop disabled (byte `0xFFFF8D54` = 0) the motor command is zero and the plate is on its springs.
+- The measured count `0xFFFF624A` is the main throttle sensor (or the second, when byte `0xFFFF9739` is 1), and
+  the enable conditions are in item 139's trace. To watch the loop on the car, log floats `0xFFFF8CE0` (target),
+  `0xFFFF6228` (measured) and `0xFFFF8D4C` (the motor command in percent, signed).
+
+## The idle-air sum's other terms (added 2026-12-19, single reader)
+
+The idle-air plate (item 130) is a sum; four of its addends were not decoded then. Not audited.
+
+- **`0xFFFF8AFC` — air for ignition retard** (`0x053ED8`, corrections item 210,
+  `disassembly/analysis/idle_air_retard_term_trace.txt`). A table of the retard in degrees
+  (`0xFFFF7FBC` + `0xFFFF8000`, the timing integrator plus the cold-running retard) times a coolant factor (3.8
+  cold, 1.0 from 80 °C). 0 with no retard; at most 1.90 units warm (14° of retard and more); 6.8 at 20 °C with 20°
+  of cold-running retard. It rises at once and falls by half the distance every 8 ticks. No definition names its
+  tables.
+- **`0xFFFF8B5C` — air when engine speed sags at walking pace** (`0x054852`, item 211,
+  `disassembly/analysis/idle_air_speed_drop_term_trace.txt`). Runs once per 30° of crank. With the accelerator on,
+  under 4 km/h (until above 5), it keeps a reference just under engine speed and adds 2 units per 100 rpm that the
+  speed falls below it, up to 10. Above 5 km/h it only decays (0.01 per step); with the accelerator released,
+  1.0 per step. So while driving it is 0 except for the tail of a pull-away. Its labels call it a wastegate duty;
+  it is not.
+- **`0xFFFF8A14` — the learned air** (`0x052BCE`, item 212,
+  `disassembly/analysis/idle_air_learned_term_trace.txt`). The sum of a kept base cell `0xFFFF3428` and, with the
+  load byte `0xFFFF5BE3` on, one of two kept load cells (`0xFFFF3430` / `0xFFFF3438`). A cell steps ±0.08 when the
+  idle feedback has stayed beyond ±0.1 for 2 s — the standing part of the feedback moves into it. Bounds: base
+  −0.6..6.0, load cells −1.0..6.0; once the kept flag `0xFFFF3470` is 1 they narrow to ±0.6 and ±1.0, so the term
+  is then within ±1.6. Its positive part, halved, also raises the off-idle floor. Worth logging: the three cells
+  and the flag.
+- **`0xFFFF8B30` — a correction towards a kept reference** (`0x054260`, item 213,
+  `disassembly/analysis/idle_air_reference_term_trace.txt`). Added after the clamp of the sum, so the ceiling does
+  not hold it back. Error = a kept reference (`0xFFFF344C` with the load byte on, `0xFFFF3454` with it off) minus
+  the cell `0xFFFF8B28`. It acts only after six state bytes have held still for 1 s. A slow part moves 0.1 per
+  second while the error is beyond +0.3 / −0.5 and stops when the term reaches 0.7 / −1.25; a quick part of up to
+  0.5 is set once. The most the rules allow is −1.25..+1.2. What `0xFFFF8B28` measures and what enables the term
+  (byte `0xFFFF8B1C`) are not established — log them with the term.
+
+**Summing up the four** (non-feedback air while driving, warm, no ignition retard): the retard term is 0, the
+speed-sag term is 0 above 5 km/h, the learned term is within ±1.6 once its kept flag is set, and the reference
+term is within −1.25..+1.2. None of the four is tuned or named by a definition.
+

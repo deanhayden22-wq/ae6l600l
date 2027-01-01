@@ -1,0 +1,93 @@
+; Extra channels that settle "why does X not match its table".
+; Paste the group you need into logcfg.txt, in the "type = ssmcan" part, above the TRIGGER section.
+; What each one settles: docs/channel-index.md, "What to add to the log".
+; Addresses and types come from the ROM traces. NOT yet confirmed on the car: check the "expect" note first.
+
+;---------------- PRIORITY 1 ----------------
+; Load the ECU looks tables up with (g/rev). Expect: MAF*60/RPM, up to 7% higher at 3300-3900 rpm in light vacuum
+paramname = ECU_load
+paramid = 0xFF63F8
+isfloat = 1
+scalingrpn = x
+
+; Pressure-rate enrichment, signed, in fuel (add to 14.7/AFR). Expect: near 0 steady, positive as MAP rises
+paramname = FuelRate
+paramid = 0xFF6854
+databits = 16
+scalingrpn = x,.0004882812,*,16,-
+
+; Open-loop map result in fuel. Expect: 0.3359 (11.0 AFR) in the flat WOT area, 0 in closed loop
+paramname = OLmap
+paramid = 0xFF6860
+databits = 16
+scalingrpn = x,.0000305176,*
+
+; P17 - Battery Voltage (V)
+paramname = Batt
+paramid = 0x00001C
+scalingrpn = x,0.08,*
+
+;---------------- PRIORITY 2 ----------------
+; Cam target, whole degrees. Expect: follows the cam map, 0 with the pedal released
+paramname = avcs_tgt
+paramid = 0xFF688B
+scalingrpn = x,40,-
+
+; Learned idle air, part 1. Expect: -1.6 to 1.6 once learned
+paramname = IdleLrn1
+paramid = 0xFF8A14
+isfloat = 1
+scalingrpn = x
+
+; Learned idle air, part 2. Expect: about -1.25 to 1.2
+paramname = IdleLrn2
+paramid = 0xFF8B30
+isfloat = 1
+scalingrpn = x
+
+; Throttle plate target, scaled like logged Throttle but higher by a fixed offset (1.25 x the learned closed
+; stop [20F4]). Watch for changes in the gap to Throttle
+paramname = TPS_tgt
+paramid = 0xFF8CE0
+isfloat = 1
+scalingrpn = x,1.25,*
+
+; Throttle motor duty, signed %
+paramname = TPS_duty
+paramid = 0xFF8D4C
+isfloat = 1
+scalingrpn = x
+
+
+; Closed-loop target, lambda. Expect: about 1.0 warm
+paramname = CL_tgt
+paramid = 0xFF77C8
+isfloat = 1
+scalingrpn = x
+
+;---------------- PRIORITY 3 ----------------
+; Knock signal, threshold and the cylinder they belong to
+paramname = KnkSig
+paramid = 0xFF8138
+isfloat = 1
+scalingrpn = x
+
+paramname = KnkThr
+paramid = 0xFF8154
+isfloat = 1
+scalingrpn = x
+
+paramname = KnkCyl
+paramid = 0xFF81AC
+scalingrpn = x
+
+; Tip-in gate. 0 = tip-in fuel allowed, 1 = blocked
+paramname = TipGate
+paramid = 0xFF6254
+scalingrpn = x
+
+; Engine speed the torque and timing maps read
+paramname = MapRPM
+paramid = 0xFF679C
+isfloat = 1
+scalingrpn = x

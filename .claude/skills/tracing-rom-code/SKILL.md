@@ -1,6 +1,6 @@
 ---
 name: tracing-rom-code
-description: Use when a question depends on what AE5L600L ROM code or an address actually does - "what does 0x... do", "what reads this table", "is this a live lever", identifying a RAM variable, an unnamed table or a Ghidra label, continuing disassembly, or closing an item in docs/open-holes.md.
+description: Use when a question depends on what AE5L600L ROM code or an address actually does - "what does 0x... do", "what reads this table", "is this a live lever", "why does the logged timing / AFR / throttle / boost / cam not match the table", identifying a RAM variable, an unnamed table or a Ghidra label, continuing disassembly, or closing an item in docs/open-holes.md.
 ---
 
 # Tracing ROM code
@@ -10,6 +10,8 @@ Every identity this project inferred from a label was wrong; every one decoded f
 ## Before starting
 
 Read `docs/open-holes.md` and `docs/analysis-plan.md`. Look the address up in `docs/verification-status.json` and state its flag. `UNMAPPED`, `DISASM-ONLY` and `[UNVERIFIED]` mean unknown.
+
+For a logged channel, start at its row in `docs/channel-index.md`. It may already be traced, or traced on an unmerged branch.
 
 ## Steps
 
@@ -28,13 +30,17 @@ Read `docs/open-holes.md` and `docs/analysis-plan.md`. Look the address up in `d
 - A function that "ends" before a word starting `0xF`: FPU truncation, not a short function.
 - The disassembler prints displacements already in bytes. Do not multiply again.
 
+## Prove it on a log
+
+If the inputs are logged channels, run the formula on existing logs before saying it needs a drive: `scripts/analysis/explain_channel.py`, or the `scripts/trace/emu_*.py` for that routine. Report the share of rows it reproduces. If it stops short, name the one missing input, why it is needed and how to get it.
+
 ## After a finding
 
 1. Write it to `disassembly/analysis/` with `address: bytes -> mnemonic` evidence.
 2. `.\scripts\check.ps1` (verifier and doc coherence). Keep known errors at 0.
-3. Add the item to `docs/corrections.md`; close or update `docs/open-holes.md`.
+3. Add the item to `docs/corrections.md`; update the channel's row in `docs/channel-index.md`; close or update `docs/open-holes.md`.
 4. `python scripts/coverage_map.py`, then `python scripts/mapping/label_provenance.py`.
-5. Label changes: `sync_import_java_labels.py`, matching on parsed address. Retired labels need `RetireStaleLabels.java` before re-import.
+5. Label changes: use the updating-ghidra-labels skill. It covers which sync script to use, retiring the old names, and the counts Dean should see in Ghidra.
 6. Do not edit the definition XMLs; run `.\scripts\sync_defs.ps1` to report divergence.
 
 ## Answer shape

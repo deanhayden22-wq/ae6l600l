@@ -1,0 +1,55 @@
+====================================================================================================================
+IDLE IN THE WHOLE PROGRAM
+====================================================================================================================
+Date           : 2026-12-30 (Batch 42 row 288, corrections item 475)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_idle_whole_program.py (all PASS); fn_dump listings.
+Builds on      : items 120, 130, 142, 154, 210 to 213, 309, 412 (the single idle functions), 461 to 474 (the runner).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 288): which part holds the idle, plate or timing, by how much, and what do the tune's idle edits change?
+
+METHOD
+  A small engine model gives the program its engine speed back.  From the logs of 20.19e: air through the plate 1.77 + 0.94 g/s per % throttle, cylinder fill 0.28 g/rev at
+  255 mmHg and 805 rpm.  Assumed: 6 l manifold, 190 Nm per g/rev, friction 45 Nm, 0.18 kg m2, 100 ms from air to torque.  So the times and dips are good to perhaps a third.
+
+OBSERVED
+   step | before: rpm, timing, throttle %, MAF, MAP | lowest rpm, ms | highest rpm, ms | (ms, rpm, timing, throttle) | after 14 s: rpm, target, timing, throttle, MAF
+   20.19e load 8.0 | 796 12.1 2.02 3.66 252 | 684 622 | 836 14000 | (100, 761, 14.7, 2.02) (300, 716, 16.4, 2.21) (600, 684, 16.6, 2.45) (1000, 727, 14.7, 2.69) (2000, 786, 9.8, 2.88) (5000, 822, 11.2, 2.94) | 836 800 11.7 3.03 4.62
+   20.19e load, no timing 8.0 | 796 12.1 2.02 3.66 252 | 611 708 | 937 1978 | (100, 756, 12.1, 2.02) (300, 683, 12.1, 2.32) (600, 616, 12.1, 2.54) (1000, 649, 12.1, 2.81) (2000, 937, 12.1, 2.86) (5000, 821, 12.1, 2.85) | 826 800 12.1 3.0 4.52
+   20.19e load -8.0 | 796 12.1 2.02 3.66 252 | 797 1 | 895 3249 | (100, 831, 9.7, 2.0) (300, 860, 6.5, 1.95) (600, 870, 6.8, 1.97) (1000, 874, 8.0, 2.01) (2000, 887, 9.8, 1.98) (5000, 891, 12.0, 1.85) | 799 800 13.2 1.18 2.96
+   20.19e load 15.0 | 796 12.1 2.02 3.66 252 | 518 715 | 850 7211 | (100, 729, 16.0, 2.04) (300, 623, 16.6, 2.39) (600, 527, 16.6, 2.57) (1000, 570, 16.5, 2.78) (2000, 741, 8.5, 3.35) (5000, 827, 9.0, 3.86) | 816 800 12.7 3.5 5.06
+   20.19e load 22.0 | 796 12.1 2.02 3.66 252 | 322 792 | 868 9448 | (100, 696, 16.4, 2.05) (300, 526, 16.6, 2.37) (600, 355, 16.6, 2.56) (1000, 363, 15.8, 2.83) (2000, 713, 6.9, 3.41) (5000, 809, 7.0, 4.69) | 848 800 12.6 4.31 5.83
+   20.19e A/C 8.0 | 796 12.1 2.02 3.66 252 | 723 347 | 841 3599 | (100, 761, 14.7, 3.28) (300, 725, 16.3, 3.29) (600, 755, 14.4, 3.24) (1000, 808, 9.1, 3.14) (2000, 828, 9.6, 3.13) (5000, 838, 11.9, 3.0) | 786 800 12.7 2.6 4.21
+   20.19e A/C 0.0 | 796 12.1 2.02 3.66 252 | 796 1 | 928 5266 | (100, 796, 12.1, 3.27) (300, 803, 11.6, 3.24) (600, 841, 8.1, 3.24) (1000, 872, 6.6, 3.06) (2000, 898, 8.1, 3.04) (5000, 928, 11.5, 2.95) | 885 800 12.8 2.53 4.15
+   20.19e leak 1.0 | 796 12.1 2.02 3.66 252 | 796 1 | 897 3905 | (100, 796, 12.1, 2.01) (300, 811, 11.1, 1.93) (600, 840, 8.3, 1.89) (1000, 862, 7.5, 1.75) (2000, 880, 9.0, 1.73) (5000, 896, 11.7, 1.64) | 824 800 13.4 1.01 3.72
+   20.19e leak 2.5 | 796 12.1 2.02 3.66 252 | 796 1 | 1021 4449 | (100, 796, 12.1, 1.99) (300, 831, 8.9, 1.83) (600, 891, 4.1, 1.64) (1000, 949, 3.8, 1.31) (2000, 981, 6.1, 1.27) (5000, 1019, 11.6, 0.92) | 939 800 12.7 0.29 4.54
+   20.19e blip 0.0 | 796 12.1 2.02 3.66 252 | 682 1508 | 2102 46 | (100, 2102, 26.2, 2.57) (300, 1916, 24.4, 2.18) (600, 1370, 16.6, 2.85) (1000, 872, 16.6, 2.62) (2000, 819, 16.6, 2.52) (5000, 848, 15.6, 2.06) | 804 800 11.9 2.07 3.72
+   stock load 8.0 | 698 11.9 1.39 3.08 252 | 578 655 | 726 4964 | (100, 663, 15.2, 1.41) (300, 617, 16.1, 1.53) (600, 579, 16.1, 1.87) (1000, 620, 15.7, 2.1) (2000, 693, 9.2, 2.2) (5000, 726, 11.1, 2.21) | 708 700 12.1 2.06 3.7
+   stock blip 0.0 | 698 11.9 1.39 3.08 252 | 678 1510 | 1970 119 | (100, 1970, 31.3, 2.57) (300, 1818, 25.6, 2.17) (600, 1326, 16.1, 2.82) (1000, 853, 16.1, 2.65) (2000, 766, 16.1, 1.75) (5000, 738, 15.9, 1.35) | 697 700 12.0 1.38 3.07
+
+
+READING IT
+  1  The program settles by itself where the car does: 796 rpm, 12.1 deg, 2.0 % throttle, 3.7 g/s [I1].  Speed and timing were not put in.
+  2  TIMING IS THE QUICK HAND.  35 rpm under the target adds 2.6 deg within 100 ms; the ceiling is 16.6 deg, about 4.5 above rest; over the target it goes down to about 4 deg.
+     Without it the same load gives a dip 73 rpm deeper and an overshoot 100 rpm higher [I2, I3].
+  3  THE PLATE IS THE SLOW ONE.  It starts after 0.2 to 0.3 s and needs 2 to 10 s; then timing goes back to 12 deg.
+  4  An announced load (A/C, [5BE3] = 1) opens the plate 1.26 % at once, before the speed falls [I4].
+  5  An air leak: up to about 1 g/s the plate takes up in 10 s or so.  2.5 g/s is more than it can close: the speed stays near 940 rpm with the plate at 0.3 % [I5].
+  6  Stock does the same around 700 rpm: same dip, same quick timing (ceiling 16.1), the plate 0.6 % less open.  The tune's idle edits move the target up by 100 rpm, not the way it is held.
+
+SECOND PROOF, THE LOGS (20.19e, seven files, standing, pedal released): median timing 15.5 deg at 740 rpm, 14 at 760, 12.5 at 780, 11.5 at 800, 11 at 820.
+  The program under the same speeds: 16 at 720, 12.5 at 760, 11 at 780, 11.4 at 800, 10 at 820.
+
+LIMITS
+  No learned idle air from a real car (all 0 at the start), no canister purge, no generator, warm engine only.  The dips depend on the assumed inertia.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+NOTE (item 476): the A/C rows were made with [6354] = 0; with 90 C the lowest speed is 734 rpm, not 723.  Everything else is the same.

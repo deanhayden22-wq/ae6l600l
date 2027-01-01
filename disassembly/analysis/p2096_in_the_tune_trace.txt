@@ -1,0 +1,58 @@
+====================================================================================================================
+P2096 AND P2097 IN THE TUNE
+====================================================================================================================
+Date           : 2026-12-31 (Batch 47 row 326, corrections item 513)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_p2096_in_the_tune.py (all PASS); fn_dump listings.
+Builds on      : items 363 (the two tests), 373 (marks of a failed test), 498 and 502 (rear trim off and on).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 326): can these two codes still come in the tune at all, or did the zeroed rear trim switch the alarm off too?
+
+METHOD
+  scripts/trace/emu_p2096_in_the_tune.py: 20.19e in memory with the rear trim off (as flashed) or on, and with the two code switches off (as flashed) or on.  Front sensor 5 % rich or lean for 5 minutes of steady cruise, the
+  engine and the rear sensor of item 498.  The marks a failed test leaves are read from memory: this drive 0xAD52 + s, last test 0x3836 + 2 s, stored 0x3B06 + 2 s (item 373), s = byte 2 of the code's record.
+
+OBSERVED
+  20.19e with, front sensor error | [318C] lowest, highest | s when past -0.024, +0.028 | [7904] | marks
+     trim0 code0 -0.05 | 0.0 0.0 | None None | 0.0 | {'P2096': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}, 'P2097': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}}
+     trim0 code0 0.05 | 0.0 0.0 | None None | 0.0 | {'P2096': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}, 'P2097': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}}
+     trim0 code1 -0.05 | 0.0 0.0 | None None | 0.0 | {'P2096': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}, 'P2097': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}}
+     trim0 code1 0.05 | 0.0 0.0 | None None | 0.0 | {'P2096': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}, 'P2097': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}}
+     trim1 code0 -0.05 | -0.0265 0.0 | 290 None | -0.0423 | {'P2096': {'called': True, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}, 'P2097': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}}
+     trim1 code0 0.05 | 0.0 0.0 | None None | 0.0079 | {'P2096': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}, 'P2097': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}}
+     trim1 code1 -0.05 | -0.0265 0.0 | 290 None | -0.0423 | {'P2096': {'called': True, 'drive': 64, 'last': 64, 'stored': 0, 'trips': 2}, 'P2097': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}}
+     trim1 code1 0.05 | 0.0 0.0 | None None | 0.0079 | {'P2096': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}, 'P2097': {'called': False, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}}
+  T0 PASS every function ran
+  T1 PASS both switches are 0 in 20.19c and 20.19e and 1 in stock
+  T2 PASS trim off: [318C] stays 0, so nothing comes even with the codes switched on
+  T3 PASS trim on, code off: the test fails and calls 0x09ED90, which leaves no mark: {'called': True, 'drive': 0, 'last': 0, 'stored': 0, 'trips': 2}
+  T4 PASS trim on, code on: P2096 leaves marks: {'called': True, 'drive': 64, 'last': 64, 'stored': 0, 'trips': 2}
+  
+
+  The switch, from bytes:
+09ED9E: D66F  mov.l @(0x09EF5C),r6          ; = 0x0009A770, one switch byte per code
+09EDA2: 006C  mov.b @(r0,r6),r0
+09EDA4: 8801  cmp/eq #1,r0
+09EDA6: 8B1E  bf 0x09EDE6                   ; not 1: return, nothing written
+  0x09A7B6 (P2096) and 0x09A7BD (P2097): 1 in stock, 0 in 20.19c and 20.19e.
+
+READING IT
+  1  In the tune neither code can come, for two separate reasons: the switches are 0, and the value they watch, [318C], stays exactly 0 because the rear trim is held at 0.
+  2  Either reason is enough.  Switching the codes on alone would bring nothing: with the trim at 0 the test has nothing to see.
+  3  With the trim on and the codes off (the copy of item 502) the P2096 test does fail after 290 s, but the routine returns at the switch and leaves no mark.  Item 502 said "P2096 is stored": WRONG.  Its script listed
+     every call of 0x09ED90, and the list does not look at the switch.
+  4  With both on, one drive of 5 minutes marks P2096 as failed (64); it is stored in the second drive in a row (trip count 2).
+  5  Other results built on that list: of the items from 450 on, only 502 names a code that is switched off in the tune.
+
+LIMITS
+  A front sensor reading 5 % lean moved [318C] not at all in 5 minutes, so P2097 was not reached here; item 363 reached it with a given value.  The rear sensor and converter are a simple model.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+  0x09ED90 (report a failed test) is decoded in avcs_monitors_trace.txt, the P2096 / P2097 tests in rear_trim_codes_trace.txt; nothing new named.

@@ -1,3 +1,27 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x022CF4   check_engine_running                     now test_65C5_eq1
+  0x054852   task51_boost_wg_calc                     now idle_air_speed_sag_term
+  0x0549D4   boost_ign_switch_filter                  now battery_max2_8B9C
+  0x0549FA   task52_boost_feedback                    now rpm_step_change_8B88
+  0x054A5A   boost_feedback_reset                     now idle_air_sag_reset
+  0x0BE830   table_desc_1d_float                      now table_lookup_1D
+  0x0BEA40   float_lerp                               now float_lag_filter
+  [6624]     rpm_current                              now rpm
+  [8B50]     boost_gbr_base                           now pullaway_rpm_line
+  [8B54]     boost_error                              now pullaway_line_lowest
+  [8B88]     boost_error_filtered                     now rpm_fall_rate_8B88
+  [8BC0]     boost_error_prev                         now rpm_change_prev_8BC0
+  [8BC4]     boost_feedback_trim                      now sag_block_8BC4
+  [8BCC]     boost_counter                            now pullaway_steps
+  [8BD0]     boost_enable_flag                        now pullaway_standing
+Main cells this note mentions, as settled now (the note may read them differently):
+  [4130] battery_voltage
+  [65C0] neutral_switch
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+[END OF REPLACED NAMES]
+
 ================================================================================
 BOOST CONTROL SYSTEM -- COMPLETE ANALYSIS
 AE5L600L (2013 Subaru WRX MT) -- Renesas SH7058 (SH-2)
@@ -23,7 +47,8 @@ Task 52 provides a feedback/trim loop using filtered boost pressure
 error and an IIR (exponential moving average) filter.
 
 The wastegate solenoid is driven via PWM at a frequency set by the
-WastegateDutyCycleFreq calibration (0xC009E, stock ~1.93 Hz).
+WastegateDutyCycleFreq calibration (0xC009E, u16 16375 stock = 15.3 Hz by
+the 250000/x scaling in definitions/32BITBASE.xml:93; not byte-confirmed).
 
 Architecture:
   1. Engine running check (task 51 preamble)
@@ -348,7 +373,7 @@ SECTION 7: CALIBRATION ADDRESS MAP
   0xD6748    0.5         (feedback filter coefficient)            IIR alpha for task 52
 
   Known definition tables (from XML):
-  0xC009E    1.93        WastegateDutyCycleFreq                   PWM frequency
+  0xC009E    16375       WastegateDutyCycleFreq                   PWM period, u16 counts (15.3 Hz)
   0xC0F58    --          MaxWastegateDuty                         3D table (RPM x Load)
   0xC1150    --          InitialWastegateDuty                     3D table (RPM x Load)
   0xC1340    --          TargetBoost                              3D table (RPM x Load)

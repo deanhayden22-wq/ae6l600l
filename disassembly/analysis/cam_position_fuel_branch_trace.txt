@@ -1,0 +1,418 @@
+WHAT THE CAM-POSITION BRANCH OF 0x02F2D8 FEEDS: [7278] IS A CONSTANT 180 ADDED INTO THE INJECTION ANGLE [7280], NOT A
+FUEL QUANTITY -- AND NO CAM-MAP OR CRUISE-WEIGHT CHANGE CAN MOVE IT AS SHIPPED
+====================================================================================================================
+Date           : 2026-12-26 (Batch 7 row 12 = batch 8 cluster 4, corrections item 150)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).  Code 0x02F22A..0x02F493 and 0x02F85E, pools, constants
+                 0x0CBDBC..0x0CBDDB and the five tables are identical in the three bins (emulation I1).
+Method         : blind trace from scripts/mapping/fn_dump.py listings; models compared with scripts/sh2e_emu.py
+                 (scripts/trace/emu_cam_position_fuel_branch.py, 9 checks, all PASS, about 8,000 emulated calls).
+                 Writers and readers from scripts/mapping/find_writers.py FFFF7278 FFFF72DC --reads (a lower bound).
+                 SINGLE READER.
+Notation       : [xxxx] = f32 RAM 0xFFFFxxxx unless "byte".  T2(rec, x, y) = 0x0BE8E4 with fr4 = x (the +4 axis), fr5 = y.
+                 [9164] / [9168] = the two cam positions of avcs_target_trace.txt; [90A8] = the cruise / non-cruise blend
+                 ratio (item 38); [64D8] = pedal; [63F8] = engine load; [6624] = rpm; [620C] = manifold pressure.
+
+ANSWER
+====================================================================================================================
+THE QUESTION (analysis-plan Batch 7 row 12): what [7278] and the blended table value feed (left open by
+avcs_target_trace.txt), and whether a cam-map or cruise-weight change moves fuel through them.
+
+  1. [7278] (0x02F2D8, once per knock-task pass through 0x02EF4C, and at init through 0x02F83E):
+        = [727C]                                      if byte [72A3] == 90 (no writer of either found -- see 5)
+        = max([90A8] x T2(0x0AD508, load, rpm) + (1 - [90A8]) x T2(0x0AD4EC, load, rpm), 0x0AC324(coolant))
+                                                      if [72C9] or [72CA] is 1, or [72CB] and [72CC] both are
+        = 0.0                                         otherwise                                   [emulated A1]
+     The gate bytes are hysteresis flags: [72C9] pedal >= 0x0CBDC0 (0.0; off below 0x0CBDBC = 0.0), [72CA] [62F8] >= 0.0,
+     [72CB] / [72CC] cam positions [9168] / [9164] >= 1000 (cannot pass; avcs_target_trace.txt E30).  Since the pedal
+     is never below 0, the table branch is taken on every pass.
+  2. Both tables are 180 in every cell (16 loads 0.4..2.9 x 9 rpm 800..4000, raw 128 at 1.40625 per count) and the
+     floor 0x0AC324 is 0, so [7278] = 180.0 at every cruise weight, rpm and load [emulated S1] (179.99998 at weights
+     that are not exact binary fractions, one rounding step of the fused blend).  None of the five tables has a
+     definition.
+  3. WHAT IT FEEDS.  0x02F22A, the only caller, adds it into
+        [7280] = T2(0x0AD4D0, manifold pressure, rpm) + [72AC] + [7278] = 0 + 0 + 180 = 180      [emulated B1, E1]
+        [7284] = [7280] - 170 = 10                                                     (no reader found)
+     ([72AC] = 0x0AC2BC(coolant) = 0 from 0x02F2C2 and 0x02F85E).  [7280] is read only by the injector-channel
+     scheduler 0x03D50E (fns_03D856_02EB02_trace.txt, cited): after start (byte [726C] != 1) each channel is armed
+     at crank angle 180 + [7280] = 360 degrees of its 720-degree cycle.  So [7278] sets WHEN the injector pulse is
+     placed, not how long it is: an injection-timing term (inferred from that consumer; the trace on file calls the
+     identity of the angle not established, its N4).  It does not enter FFB, the pulse width or AFC.
+     The same function writes the cranking angles [72B4..72C0] = (24 - byte [72D6..72D9]) x 30, used while
+     [726C] == 1.
+  4. DOES A CAM-MAP OR CRUISE-WEIGHT CHANGE MOVE FUEL?  No.  The branch never reads the cam maps -- only the two cam
+     POSITIONS, as on / off gates at 1000 that cannot pass -- and the cruise weight [90A8] blends two identical
+     tables.  Editing the Cruise / Non-Cruise maps, or anything that moves [90A8], changes nothing here.  Only editing
+     0x0AD508 / 0x0AD4EC would move the injection angle, and then [90A8] = 1 selects 0x0AD508 [emulated P1: 135 /
+     180 / 225 at [90A8] = 0 / 0.5 / 1 with the tables set to 135 and 225].
+  5. NOT ESTABLISHED: a writer of byte [72A3] and of [727C] (none found; RAM 0xFFFF4000.. is zeroed at reset, item
+     117, so the [727C] path needs a writer the scan cannot see); a reader of [7284]; what 0x03D856's channels drive
+     on the chip (0x009C38 / 0x009D48, not decoded).  A log cannot see [7278] move: it is 180 as shipped.
+==== 0x02F22A..0x02F2C2 (76): the angle sum [7280] and the cranking angles ====
+CONTRACT
+  GBR = 0xFFFF7278; r13 = 0xFFFF72D8 (-40 = [72B0], -44 = [72AC], -96 = [7278], -88 = [7280], -84 = [7284],
+  -36..-24 = [72B4..72C0]).  [72B0] = T2(0x0AD4D0, [620C], [6624]) = 0; bsr 0x02F2D8 ([7278]);
+  [7280] = [72B0] + [72AC] + [7278]; [7284] = [7280] - 170; [72B4 + 4i] = (24 - byte [72D6 + i]) x 30.
+  Callers 0x02EF4C (knock task 0x04AA58) and 0x02F83E (init and the re-arm of injector_path_trace.txt).
+  ANSWER 3.  [emulated B1 E1]
+LISTING
+; function 0x02F22A..0x02F2C2  76 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7278
+02F22A: 2FD6  mov.l r13,@-r15
+02F22C: 4F22  sts.l pr,@-r15
+02F22E: 4F13  stc.l gbr,@-r15
+02F230: D059  mov.l @(0x02F398),r0          ; = 0xFFFF7278 RAM
+02F232: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7278
+02F234: D259  mov.l @(0x02F39C),r2          ; = 0xFFFF620C RAM
+02F236: F428  fmov.s @r2,fr4
+02F238: D259  mov.l @(0x02F3A0),r2          ; = 0xFFFF6624 RAM
+02F23A: F528  fmov.s @r2,fr5
+02F23C: D459  mov.l @(0x02F3A4),r4          ; = 0x000AD4D0 DESC
+02F23E: D25A  mov.l @(0x02F3A8),r2          ; = 0x000BE8E4 ROM
+02F240: 420B  jsr @r2                       ; -> 0x0BE8E4  | T2(0x0AD4D0, MAP, rpm) = 0 everywhere
+02F242: 0009  nop
+02F244: DD59  mov.l @(0x02F3AC),r13         ; = 0xFFFF72D8 RAM
+02F246: E0D8  mov #-40,r0
+02F248: B046  bsr 0x02F2D8  ; 0x02F2D8: [7278]
+02F24A: FD07  fmov.s fr0,@(r0,r13)  ; [72B0] := (delay slot)
+02F24C: E0D8  mov #-40,r0
+02F24E: F8D6  fmov.s @(r0,r13),fr8
+02F250: E0D4  mov #-44,r0
+02F252: F9D6  fmov.s @(r0,r13),fr9
+02F254: F890  fadd fr9,fr8  ; + [72AC]
+02F256: E0A0  mov #-96,r0
+02F258: F9D6  fmov.s @(r0,r13),fr9
+02F25A: F890  fadd fr9,fr8  ; + [7278]
+02F25C: E0A8  mov #-88,r0
+02F25E: FD87  fmov.s fr8,@(r0,r13)  ; [7280] := sum (= 180 as shipped)
+02F260: F8D6  fmov.s @(r0,r13),fr8
+02F262: C753  mova @(0x02F3B0),r0           ; -> 0x02F3B0: long 0xC32A0000 f32 -170
+02F264: F908  fmov.s @r0,fr9
+02F266: F890  fadd fr9,fr8
+02F268: E0AC  mov #-84,r0
+02F26A: FD87  fmov.s fr8,@(r0,r13)  ; [7284] := [7280] - 170
+02F26C: C751  mova @(0x02F3B4),r0           ; -> 0x02F3B4: long 0x41C00000 f32 24
+02F26E: F908  fmov.s @r0,fr9
+02F270: F69C  fmov fr9,fr6
+02F272: C45E  mov.b @(94,gbr),r0            ; gbr+94 = 0xFFFF72D6
+02F274: 620C  extu.b r0,r2
+02F276: 425A  lds r2,fpul
+02F278: F82D  float fpul,fr8
+02F27A: F981  fsub fr8,fr9
+02F27C: C74E  mova @(0x02F3B8),r0           ; -> 0x02F3B8: long 0x41F00000 f32 30
+02F27E: F708  fmov.s @r0,fr7
+02F280: F972  fmul fr7,fr9
+02F282: E0DC  mov #-36,r0
+02F284: FD97  fmov.s fr9,@(r0,r13)  ; [72B4] := (24 - byte [72D6]) x 30
+02F286: F96C  fmov fr6,fr9
+02F288: C45F  mov.b @(95,gbr),r0            ; gbr+95 = 0xFFFF72D7
+02F28A: 620C  extu.b r0,r2
+02F28C: 425A  lds r2,fpul
+02F28E: F82D  float fpul,fr8
+02F290: F981  fsub fr8,fr9
+02F292: F972  fmul fr7,fr9
+02F294: E0E0  mov #-32,r0
+02F296: FD97  fmov.s fr9,@(r0,r13)
+02F298: F96C  fmov fr6,fr9
+02F29A: C460  mov.b @(96,gbr),r0            ; gbr+96 = 0xFFFF72D8
+02F29C: 620C  extu.b r0,r2
+02F29E: 425A  lds r2,fpul
+02F2A0: F82D  float fpul,fr8
+02F2A2: F981  fsub fr8,fr9
+02F2A4: F972  fmul fr7,fr9
+02F2A6: E0E4  mov #-28,r0
+02F2A8: FD97  fmov.s fr9,@(r0,r13)
+02F2AA: C461  mov.b @(97,gbr),r0            ; gbr+97 = 0xFFFF72D9
+02F2AC: 620C  extu.b r0,r2
+02F2AE: 425A  lds r2,fpul
+02F2B0: F82D  float fpul,fr8
+02F2B2: F681  fsub fr8,fr6
+02F2B4: F672  fmul fr7,fr6
+02F2B6: E0E8  mov #-24,r0
+02F2B8: FD67  fmov.s fr6,@(r0,r13)  ; [72C0] := (24 - byte [72D9]) x 30
+02F2BA: 4F17  ldc.l @r15+,gbr
+02F2BC: 4F26  lds.l @r15+,pr
+02F2BE: 000B  rts
+02F2C0: 6DF6  mov.l @r15+,r13
+;   pool 0x02F398: .long 0xFFFF7278  RAM
+;   pool 0x02F39C: .long 0xFFFF620C  RAM
+;   pool 0x02F3A0: .long 0xFFFF6624  RAM
+;   pool 0x02F3A4: .long 0x000AD4D0  DESC
+;   pool 0x02F3A8: .long 0x000BE8E4  ROM
+;   pool 0x02F3AC: .long 0xFFFF72D8  RAM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AD4D0 2D uint8 16x2 data 0..0
+
+==== 0x02F2C2..0x02F2D8 (11): [72AC] ====
+CONTRACT
+  [72AC] = 0x0AC2BC(coolant) = 0.0 (table 0 everywhere; 0x02F85E stores the same record at 0x02F878).
+  ANSWER 3.  [emulated E1]
+LISTING
+; function 0x02F2C2..0x02F2D8  11 instructions  rom AE5L600L 20g rev 20.19c.bin
+02F2C2: 4F22  sts.l pr,@-r15
+02F2C4: D23D  mov.l @(0x02F3BC),r2          ; = 0xFFFF6350 RAM
+02F2C6: F428  fmov.s @r2,fr4
+02F2C8: D43D  mov.l @(0x02F3C0),r4          ; = 0x000AC2BC DESC
+02F2CA: D228  mov.l @(0x02F36C),r2          ; = 0x000BE830 ROM
+02F2CC: 420B  jsr @r2                       ; -> 0x0BE830
+02F2CE: 0009  nop
+02F2D0: D23C  mov.l @(0x02F3C4),r2          ; = 0xFFFF72AC RAM
+02F2D2: 4F26  lds.l @r15+,pr
+02F2D4: 000B  rts
+02F2D6: F20A  fmov.s fr0,@r2  ; [72AC] := 0.0
+;   pool 0x02F36C: .long 0x000BE830  ROM
+;   pool 0x02F3BC: .long 0xFFFF6350  RAM
+;   pool 0x02F3C0: .long 0x000AC2BC  DESC
+;   pool 0x02F3C4: .long 0xFFFF72AC  RAM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AC2BC 1D uint8 x16 data 0..0
+
+==== 0x02F2D8..0x02F494 (147): the gates and [7278] ====
+CONTRACT
+  GBR = 0xFFFF7278.  Gate bytes (1 when NOT (on > x), 0 when off > x, else kept): [72C9] pedal (0x0CBDC0 /
+  0x0CBDBC = 0 / 0), [72CA] [62F8] (0x0CBDC8 / 0x0CBDC4 = 0 / 0), [72CB] [9168] and [72CC] [9164] (1000 / 1000);
+  [72CD] = [72CE] = 0.  [7278] = [727C] if byte [72A3] == 90; else the blend of ANSWER 1 if [72C9] or [72CA]
+  is 1 or both [72CB] and [72CC] are; else 0.0.  ANSWER 1, 2.  [emulated A1 S1 P1 N1]
+LISTING
+; function 0x02F2D8..0x02F494  147 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7278
+02F2D8: 4F22  sts.l pr,@-r15
+02F2DA: FFCB  fmov.s fr12,@-r15
+02F2DC: FFDB  fmov.s fr13,@-r15
+02F2DE: FFEB  fmov.s fr14,@-r15
+02F2E0: FFFB  fmov.s fr15,@-r15
+02F2E2: 4F13  stc.l gbr,@-r15
+02F2E4: D02C  mov.l @(0x02F398),r0          ; = 0xFFFF7278 RAM
+02F2E6: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7278
+02F2E8: 7FF0  add #-16,r15
+02F2EA: D237  mov.l @(0x02F3C8),r2          ; = 0xFFFF64D8 RAM
+02F2EC: F828  fmov.s @r2,fr8
+02F2EE: D237  mov.l @(0x02F3CC),r2          ; = 0xFFFF62F8 RAM
+02F2F0: F928  fmov.s @r2,fr9
+02F2F2: D22B  mov.l @(0x02F3A0),r2          ; = 0xFFFF6624 RAM
+02F2F4: FC28  fmov.s @r2,fr12
+02F2F6: D236  mov.l @(0x02F3D0),r2          ; = 0xFFFF63F8 RAM
+02F2F8: FF28  fmov.s @r2,fr15
+02F2FA: D230  mov.l @(0x02F3BC),r2          ; = 0xFFFF6350 RAM
+02F2FC: FE28  fmov.s @r2,fr14
+02F2FE: D235  mov.l @(0x02F3D4),r2          ; = 0xFFFF90A8 RAM
+02F300: FD28  fmov.s @r2,fr13
+02F302: D235  mov.l @(0x02F3D8),r2          ; = 0xFFFF9168 RAM
+02F304: F628  fmov.s @r2,fr6
+02F306: D235  mov.l @(0x02F3DC),r2          ; = 0xFFFF9164 RAM
+02F308: F728  fmov.s @r2,fr7
+02F30A: D235  mov.l @(0x02F3E0),r2          ; = 0x000CBDC0 CAL
+02F30C: F428  fmov.s @r2,fr4
+02F30E: F485  fcmp/gt fr8,fr4  ; T = (0x0CBDC0 > pedal)
+02F310: 8902  bt 0x02F318
+02F312: E001  mov #1,r0
+02F314: A006  bra 0x02F324
+02F316: C051  mov.b r0,@(81,gbr)            ; gbr+81 = 0xFFFF72C9  | [72C9] := 1 (delay slot)
+02F318: D232  mov.l @(0x02F3E4),r2          ; = 0x000CBDBC CAL
+02F31A: F428  fmov.s @r2,fr4
+02F31C: F485  fcmp/gt fr8,fr4
+02F31E: 8B01  bf 0x02F324
+02F320: E000  mov #0,r0
+02F322: C051  mov.b r0,@(81,gbr)            ; gbr+81 = 0xFFFF72C9
+02F324: D230  mov.l @(0x02F3E8),r2          ; = 0x000CBDC8 CAL
+02F326: F828  fmov.s @r2,fr8
+02F328: F895  fcmp/gt fr9,fr8  ; T = (0x0CBDC8 > [62F8])
+02F32A: 8902  bt 0x02F332
+02F32C: E001  mov #1,r0
+02F32E: A006  bra 0x02F33E
+02F330: C052  mov.b r0,@(82,gbr)            ; gbr+82 = 0xFFFF72CA
+02F332: D22E  mov.l @(0x02F3EC),r2          ; = 0x000CBDC4 CAL
+02F334: F828  fmov.s @r2,fr8
+02F336: F895  fcmp/gt fr9,fr8
+02F338: 8B01  bf 0x02F33E
+02F33A: E000  mov #0,r0
+02F33C: C052  mov.b r0,@(82,gbr)            ; gbr+82 = 0xFFFF72CA
+02F33E: D22C  mov.l @(0x02F3F0),r2          ; = 0x000CBDD0 CAL
+02F340: F828  fmov.s @r2,fr8
+02F342: F865  fcmp/gt fr6,fr8  ; T = (1000 > cam position [9168])
+02F344: 8902  bt 0x02F34C
+02F346: E001  mov #1,r0
+02F348: A006  bra 0x02F358
+02F34A: C053  mov.b r0,@(83,gbr)            ; gbr+83 = 0xFFFF72CB
+02F34C: D229  mov.l @(0x02F3F4),r2          ; = 0x000CBDCC CAL
+02F34E: F828  fmov.s @r2,fr8
+02F350: F865  fcmp/gt fr6,fr8
+02F352: 8B01  bf 0x02F358
+02F354: E000  mov #0,r0
+02F356: C053  mov.b r0,@(83,gbr)            ; gbr+83 = 0xFFFF72CB
+02F358: D227  mov.l @(0x02F3F8),r2          ; = 0x000CBDD8 CAL
+02F35A: F828  fmov.s @r2,fr8
+02F35C: F875  fcmp/gt fr7,fr8  ; T = (1000 > cam position [9164])
+02F35E: 894D  bt 0x02F3FC
+02F360: E001  mov #1,r0
+02F362: A051  bra 0x02F408
+02F364: C054  mov.b r0,@(84,gbr)            ; gbr+84 = 0xFFFF72CC
+;   pool 0x02F366: .word 0x0000
+;   pool 0x02F368: .long 0x000AC818  DESC
+;   pool 0x02F36A: .word 0xC818
+;   pool 0x02F36C: .long 0x000BE830  ROM
+;   pool 0x02F36E: .word 0xE830
+;   pool 0x02F370: .long 0xFFFF72D0  RAM
+;   pool 0x02F372: .word 0x72D0
+;   pool 0x02F374: .long 0x000AC868  DESC
+;   pool 0x02F376: .word 0xC868
+;   pool 0x02F378: .long 0x000AC82C  DESC
+;   pool 0x02F37A: .word 0xC82C
+;   pool 0x02F37C: .long 0x000AC87C  DESC
+;   pool 0x02F37E: .word 0xC87C
+;   pool 0x02F380: .long 0x000BE960  ROM
+;   pool 0x02F382: .word 0xE960
+;   pool 0x02F384: .long 0xFFFF7328  RAM
+;   pool 0x02F386: .word 0x7328
+;   pool 0x02F388: .long 0xFFFF732C  RAM
+;   pool 0x02F38A: .word 0x732C
+;   pool 0x02F38C: .long 0xFFFF7330  RAM
+;   pool 0x02F38E: .word 0x7330
+;   pool 0x02F390: .long 0xFFFF7334  RAM
+;   pool 0x02F392: .word 0x7334
+;   pool 0x02F394: .long 0xFFFF72DC  RAM
+;   pool 0x02F396: .word 0x72DC
+;   pool 0x02F398: .long 0xFFFF7278  RAM
+;   pool 0x02F39A: .word 0x7278
+;   pool 0x02F39C: .long 0xFFFF620C  RAM
+;   pool 0x02F39E: .word 0x620C
+;   pool 0x02F3A0: .long 0xFFFF6624  RAM
+;   pool 0x02F3A2: .word 0x6624
+;   pool 0x02F3A4: .long 0x000AD4D0  DESC
+;   pool 0x02F3A6: .word 0xD4D0
+;   pool 0x02F3A8: .long 0x000BE8E4  ROM
+;   pool 0x02F3AA: .word 0xE8E4
+;   pool 0x02F3AC: .long 0xFFFF72D8  RAM
+;   pool 0x02F3AE: .word 0x72D8
+;   pool 0x02F3B0: .long 0xC32A0000  const f32 -170
+;   pool 0x02F3B2: .word 0x0000
+;   pool 0x02F3B4: .long 0x41C00000  const f32 24
+;   pool 0x02F3B6: .word 0x0000
+;   pool 0x02F3B8: .long 0x41F00000  const f32 30
+;   pool 0x02F3BA: .word 0x0000
+;   pool 0x02F3BC: .long 0xFFFF6350  RAM
+;   pool 0x02F3BE: .word 0x6350
+;   pool 0x02F3C0: .long 0x000AC2BC  DESC
+;   pool 0x02F3C2: .word 0xC2BC
+;   pool 0x02F3C4: .long 0xFFFF72AC  RAM
+;   pool 0x02F3C6: .word 0x72AC
+;   pool 0x02F3C8: .long 0xFFFF64D8  RAM
+;   pool 0x02F3CA: .word 0x64D8
+;   pool 0x02F3CC: .long 0xFFFF62F8  RAM
+;   pool 0x02F3CE: .word 0x62F8
+;   pool 0x02F3D0: .long 0xFFFF63F8  RAM
+;   pool 0x02F3D2: .word 0x63F8
+;   pool 0x02F3D4: .long 0xFFFF90A8  RAM
+;   pool 0x02F3D6: .word 0x90A8
+;   pool 0x02F3D8: .long 0xFFFF9168  RAM
+;   pool 0x02F3DA: .word 0x9168
+;   pool 0x02F3DC: .long 0xFFFF9164  RAM
+;   pool 0x02F3DE: .word 0x9164
+;   pool 0x02F3E0: .long 0x000CBDC0  CAL
+;   pool 0x02F3E2: .word 0xBDC0
+;   pool 0x02F3E4: .long 0x000CBDBC  CAL
+;   pool 0x02F3E6: .word 0xBDBC
+;   pool 0x02F3E8: .long 0x000CBDC8  CAL
+;   pool 0x02F3EA: .word 0xBDC8
+;   pool 0x02F3EC: .long 0x000CBDC4  CAL
+;   pool 0x02F3EE: .word 0xBDC4
+;   pool 0x02F3F0: .long 0x000CBDD0  CAL
+;   pool 0x02F3F2: .word 0xBDD0
+;   pool 0x02F3F4: .long 0x000CBDCC  CAL
+;   pool 0x02F3F6: .word 0xBDCC
+;   pool 0x02F3F8: .long 0x000CBDD8  CAL
+;   pool 0x02F3FA: .word 0xBDD8
+02F3FC: D290  mov.l @(0x02F640),r2          ; = 0x000CBDD4 CAL
+02F3FE: F828  fmov.s @r2,fr8
+02F400: F875  fcmp/gt fr7,fr8
+02F402: 8B01  bf 0x02F408
+02F404: E000  mov #0,r0
+02F406: C054  mov.b r0,@(84,gbr)            ; gbr+84 = 0xFFFF72CC
+02F408: E000  mov #0,r0
+02F40A: C055  mov.b r0,@(85,gbr)            ; gbr+85 = 0xFFFF72CD
+02F40C: C056  mov.b r0,@(86,gbr)            ; gbr+86 = 0xFFFF72CE
+02F40E: C42B  mov.b @(43,gbr),r0            ; gbr+43 = 0xFFFF72A3
+02F410: 885A  cmp/eq #90,r0  ; byte [72A3] == 90?
+02F412: 8B04  bf 0x02F41E
+02F414: D28B  mov.l @(0x02F644),r2          ; = 0xFFFF727C RAM
+02F416: F828  fmov.s @r2,fr8
+02F418: D28B  mov.l @(0x02F648),r2          ; = 0xFFFF7278 RAM
+02F41A: A032  bra 0x02F482
+02F41C: F28A  fmov.s fr8,@r2  ; [7278] := [727C] (delay slot)
+02F41E: C451  mov.b @(81,gbr),r0            ; gbr+81 = 0xFFFF72C9
+02F420: 8801  cmp/eq #1,r0
+02F422: 8912  bt 0x02F44A  ; [72C9] == 1 -> tables
+02F424: C452  mov.b @(82,gbr),r0            ; gbr+82 = 0xFFFF72CA
+02F426: 1F01  mov.l r0,@(4,r15)
+02F428: 600C  extu.b r0,r0
+02F42A: 8801  cmp/eq #1,r0
+02F42C: 890D  bt 0x02F44A  ; [72CA] == 1 -> tables
+02F42E: C453  mov.b @(83,gbr),r0            ; gbr+83 = 0xFFFF72CB
+02F430: 1F02  mov.l r0,@(8,r15)
+02F432: 600C  extu.b r0,r0
+02F434: 8801  cmp/eq #1,r0
+02F436: 8B04  bf 0x02F442  ; [72CB] != 1 -> 0.0
+02F438: C454  mov.b @(84,gbr),r0            ; gbr+84 = 0xFFFF72CC
+02F43A: 1F03  mov.l r0,@(12,r15)
+02F43C: 600C  extu.b r0,r0
+02F43E: 8801  cmp/eq #1,r0
+02F440: 8903  bt 0x02F44A  ; [72CC] == 1 -> tables
+02F442: F88D  fldi0 fr8
+02F444: D280  mov.l @(0x02F648),r2          ; = 0xFFFF7278 RAM
+02F446: A01C  bra 0x02F482
+02F448: F28A  fmov.s fr8,@r2  ; [7278] := 0.0 (delay slot)
+02F44A: D480  mov.l @(0x02F64C),r4          ; = 0x000AD508 DESC
+02F44C: D680  mov.l @(0x02F650),r6          ; = 0x000BE8E4 ROM
+02F44E: F5CC  fmov fr12,fr5
+02F450: 460B  jsr @r6                       ; -> 0x0BE8E4  | a = T2(0x0AD508, load, rpm) = 180
+02F452: F4FC  fmov fr15,fr4
+02F454: FF0A  fmov.s fr0,@r15
+02F456: D47F  mov.l @(0x02F654),r4          ; = 0x000AC324 DESC
+02F458: D27F  mov.l @(0x02F658),r2          ; = 0x000BE830 ROM
+02F45A: 420B  jsr @r2                       ; -> 0x0BE830  | 0x0AC324(coolant) = 0
+02F45C: F4EC  fmov fr14,fr4
+02F45E: FE0C  fmov fr0,fr14
+02F460: D47E  mov.l @(0x02F65C),r4          ; = 0x000AD4EC DESC
+02F462: F5CC  fmov fr12,fr5
+02F464: D67A  mov.l @(0x02F650),r6          ; = 0x000BE8E4 ROM
+02F466: 460B  jsr @r6                       ; -> 0x0BE8E4  | b = T2(0x0AD4EC, load, rpm) = 180
+02F468: F4FC  fmov fr15,fr4
+02F46A: F80C  fmov fr0,fr8
+02F46C: F4DC  fmov fr13,fr4
+02F46E: F9F8  fmov.s @r15,fr9
+02F470: F492  fmul fr9,fr4  ; [90A8] x a
+02F472: F09D  fldi1 fr0
+02F474: F0D1  fsub fr13,fr0
+02F476: F48E  fmac fr0,fr8,fr4  ; + (1 - [90A8]) x b (fused)
+02F478: D279  mov.l @(0x02F660),r2          ; = 0x000BE960 ROM
+02F47A: 420B  jsr @r2                       ; -> 0x0BE960  | max(blend, floor)
+02F47C: F5EC  fmov fr14,fr5
+02F47E: D272  mov.l @(0x02F648),r2          ; = 0xFFFF7278 RAM
+02F480: F20A  fmov.s fr0,@r2  ; [7278] := 180
+02F482: 7F10  add #16,r15
+02F484: 4F17  ldc.l @r15+,gbr
+02F486: FFF9  fmov.s @r15+,fr15
+02F488: FEF9  fmov.s @r15+,fr14
+02F48A: FDF9  fmov.s @r15+,fr13
+02F48C: FCF9  fmov.s @r15+,fr12
+02F48E: 4F26  lds.l @r15+,pr
+02F490: 000B  rts
+02F492: 0009  nop
+;   pool 0x02F640: .long 0x000CBDD4  CAL
+;   pool 0x02F644: .long 0xFFFF727C  RAM
+;   pool 0x02F648: .long 0xFFFF7278  RAM
+;   pool 0x02F64C: .long 0x000AD508  DESC
+;   pool 0x02F650: .long 0x000BE8E4  ROM
+;   pool 0x02F654: .long 0x000AC324  DESC
+;   pool 0x02F658: .long 0x000BE830  ROM
+;   pool 0x02F65C: .long 0x000AD4EC  DESC
+;   pool 0x02F660: .long 0x000BE960  ROM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AC324 1D uint8 x16 data 0..0
+;   DESC 0x0AD4EC 2D uint8 16x9 data 180..180
+;   DESC 0x0AD508 2D uint8 16x9 data 180..180
+

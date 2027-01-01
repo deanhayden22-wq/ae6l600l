@@ -30,7 +30,108 @@ Per-entry template:
 
 <!-- Entries below this line, newest first -->
 
+## 2026-12-31 — log: logs/12-31 20.19f/12-31 20.19f.csv — rom: 20.19f (first 19f log)
+
+139,223 rows / 92.8 min, 4 source logs (log0001 2.4 min cold idle, log0002 53.2 min, log0003 5.5 min, log0004 31.7 min).
+Date confirmed by Dean. IAT 25-72 F, ECT max 187. AVCS p95 20, no lockout. IAM 1.0. Dean: "nothing jumped out"; the data agrees.
+
+**Rev confirmed from contents (observed):** logged MAF / curve at 2.81-2.86 V = 0.968 on 19e, 0.999 on 19f (336 rows); at
+2.70-2.76 V = 1.022 / 1.000 (1,308 rows). Commanded-AFR replay within 0.25: 48.2% with 19e, 96.5% with 19f. AFL starts at 0.
+
+**Knock:** one real event (observed). log0002 t 11113.24, sample 53790: 3316 rpm x ECU load 1.36, 84 mph 5th, pedal 22%,
+1.3 psi, steady, not a shift. FLKC 0 -> -1.0, in-cell learning (cell 16), back to 0 by t 11116.16. FBKC 0 on every row.
+- Same spot on 19e: 12-9 log0001 t 1141.56, 3265 rpm x 1.39, 83 mph, 1.3 psi, -1.0. Not caused by the 19f OL edit
+  (inferred: that changed the 1.00 and 1.17 load columns, not 1.36).
+- Why FBKC stayed 0 (corrected 2026-12-31; the first version called this open and listed retracted addresses, item 108): FBKC
+  can step only while its enable byte `0xFFFF8234` is 1, and that byte is set by 23 conditions such as load moving fast
+  (`fn_0448F4_trace.txt`). In steady driving inside the FLKC window it can be 0, and FLKC then takes the step alone. Fits this
+  event (steady), but **inferred**: `0xFFFF8234` was not logged. Logs 20.17a on separate the two only partly: load moved
+  > 0.1 in the prior 8 rows on 3 of 10 FLKC-only steps and 44 of 81 FBKC steps.
+
+**FLKC history, all logs (observed; 61 logs read: 60 mapped + 12-9 20.19e; `3-31 black` unusable).** Single -1.0 in-cell steps from 0:
+25 found. Load below is logged load.
+
+| Spot | Steps | Revs | Now |
+|---|---|---|---|
+| Light boost: 3135-3380 rpm x 1.2-1.6, 7 of 8 at 79-85 mph, 0-4 psi | 8 | 20.17a (2), 20.18, 20.19, 20.19c, 20.19e (2), 20.19f | still happening |
+| High boost: 3390-3620 rpm x about 3, 86-91 mph, 17-19 psi | 8 | 20.12 (3), 20.14, 20.15 (2), 20.19 (2) | none since 7-19, but under 2 min at load 1.6+ / 2800-3600 rpm on 19c/e/f: not proven fixed |
+| Scattered | 9 | 20.8 to 20.19c | no clear pattern |
+
+- Light-boost spot, pedal-on minutes at 2800-3600 x 1.2-1.6: 0 steps in about 34 min before 20.17a, 8 in about 65 min since.
+  Small counts; cause not found. The FLKC rpm/load window is the same from 20.8 to 20.19f, so it does not explain the start.
+- Less timing did not stop it: 20.19 took out about 0.7 deg there (base + knock advance at 3300 x 1.4: 20.6 -> 19.8; stock 25.4).
+  3 steps in 39 min before, 5 in 26 min after. Happened with IAT from 34 to 90 F, so heat is not required.
+- **Not settled:** real knock or noise. **Why:** logs show only that the flag tripped; the ECU also switches knock gain per
+  cylinder (item 156). **Missing:** `0xFFFF8138` (signal), `0xFFFF8154` (threshold), `0xFFFF81AC` (cylinder slot), `0xFFFF81D0`-`81D3` (gain step),
+  `0xFFFF81B6`-`81B9` (gain range offset), `0xFFFF81BA` (flag), plus `0xFFFF8234`; all in `logs/logcfg.txt`, on a normal 80-85 mph drive; about one event per 5-8 min in that spot. **Reads as:** a trip at a gain switch =
+  likely false; a jump at steady gain, same cylinder = real knock or mechanical noise. No timing change until then.
+
+**WOT:** none. Peak 8.0 psi vs target 16.8 at 43% pedal (log0004 t 26517.5-26521.8, 3316-4409 rpm), wb 11.56 vs cmd 11.73.
+No overshoot; wgdc within 1.5% of its map on 99.4% of rows. IDC max 48.7%.
+**OL entry (the 19f OL edit) — works (observed):** 2800-3200 rpm x load 0.9-1.0 is 3% OL (19e 12-9: 80%); above 70 mph 22%
+(48%). CL/OL flips 8.7 per pedal-on minute at 2800-4500 rpm (14.8). No knock steps in 5.0 min at 2800-4200 x 0.95-1.2;
+about 2 expected at the 12-9 rate, so encouraging, not proven.
+**MAF + load comp — did what the tables say (observed).** Base fuel error with trims removed, steady, + = lean. "Predicted"
+= 19e rows (IAT < 50 F) with the 19f tables applied. IAT about 41 F (19e) vs 34 F (19f).
+
+| MAF V | 19e seen | 19f predicted | 19f seen | 19f rows |
+|---|---|---|---|---|
+| 2.27-2.42 | -1.6% | -0.7% | -0.5% | 8,454 |
+| 2.42-2.58 | -3.5% | -2.2% | -1.6% | 10,263 |
+| 2.58-2.68 | -5.0% | -4.6% | -3.4% | 4,259 |
+| 2.68-2.78 | -2.5% | -3.0% | -3.0% | 2,212 |
+| 2.78-2.87 | -8.5% | -5.6% | -5.9% | 535 (5 passes) |
+| 2.87-2.95 | -4.2% | -2.9% | -2.5% | 203 (1 pass) |
+
+- The "halve the 2.83 V error" check FAILED: about a third removed. The cut averages 2.6% over the band, the error was 8.5%.
+- 2.73 V: no gain. The +2.3% MAF raise cancels the about -1.8% load comp cut at 3000-3400 rpm.
+**Steady OL, wb - commanded, 2800-3600 rpm:** -0.32 AFR at load 1.0-1.1 (n 3,034), -0.53 at 1.2-1.35 (n 682); 19e below
+50 F: -0.35 / -0.76. Still rich of command.
+**Lean patch, 3550-4300 rpm light throttle:** still there, thin. 7 passes, base fuel 4-7% short on 5; closed loop covered it
+(those passes average 14.5-14.8, highest 15.77). 12 short peaks >= 15.7 pedal held, none at 3400-4300 (2.6 min there).
+**Stutter:** 484 events, 5.2/min (19e: 5.1-9.4/min, different drives).
+**Cliffs / VE:** not run.
+
+**Verdict: KEEP 20.19f.** The go-back test in PR 65 (knock correction at load 0.95-1.2 worse than on 19e) is not met. No
+new edit yet: the cells that look wrong rest on 5 to 7 passes.
+
+| First-drive watch item | Answer |
+|---|---|
+| Knock at load 0.95-1.2 | No sign of harm, not proven: 0 steps in 5.0 min, 14 in 33.8 min on 12-9; 0 would happen about 1 time in 8 by luck |
+| Light-throttle load comp, 4000-4300 rpm | **Not settled:** about 100 pedal-on rows (4 s) at 4000-4500 rpm x load 0.7-0.9. Needs 30 s or more held there |
+| MAF 2.25-2.68 V | Better |
+| MAF 2.73 V / 2.83 V | No gain / about a third better, goal was half |
+| MAF 2.95-3.26 V | **Not settled:** changed in 19f, no scored rows |
+
+A second session recomputed the figures from the raw files. Differences: steady OL is 0.2-0.3 AFR rich at load 1.0-1.1 and
+0.4-0.5 at 1.2-1.35 depending on the lag used (0.51 on log0002, 0.05 on log0004 at the higher load); lean peaks of 15.7+
+are 23 or more depending on the filter, worst 17.04 (t 10786.76, 1925 rpm), mostly after a fuel cut or shift blip. Leave
+out the first 22 s of log0003: wideband above 23, probably not warm.
+
+**Prior-flagged areas re-checked:**
+- Highway open loop above 70 mph: improved (above).
+- Light-throttle lean patch: still lean, thin data.
+- Cold rich bias in OL: still present.
+- Held WOT / 18 psi target / top-end WGDC / MAF above about 3.1 V: still not driven.
+
+**New issues:**
+- Repeat single -1.0 FLKC at about 3265-3316 rpm x 1.36-1.39, 82-84 mph, on 19e and 19f. Not new: see FLKC history above.
+
+**Staged for next session:**
+- Candidates, not decided: another cut near 2.83 V (thin evidence); drop the 2.73 V raise at 3000-3600 rpm.
+- Held pull 3000 -> 6400 in 3rd/4th; steady light throttle at 3600-4200 rpm.
+- Add the knock channels listed under FLKC history to the next highway log.
+
 ## 2026-12-06 .. 2026-12-09 — logs: logs/12-9 20.19e/12-9 20.19e day1.csv … day4.csv — rom: 20.19e
+
+> **Added to main 2027-01-01.** Written 2026-12-09, before 20.19f; text unchanged. Read it with these:
+> - The same 11 logs are in `logs/rom_rev_map.csv` and `trends/` as one combined log, `12-9 20.19e.csv`. The four day files are not
+>   listed there, because that would count the same driving twice. The auto-rollups below were made from the day files.
+> - Loads are the log's `load` column. The ECU's load is about 5 % higher at 3300-4000 rpm (`docs/channel-index.md`), so counts
+>   differ from the 12-31 entry, which uses ECU load in places.
+> - The fuel pump lead is now decoded (corrections item 324): steps by fuel flow and manifold pressure, 100 % at 8 V or less.
+>   Open-loop richness and the day-to-day spread: item 521.
+> - 20.19f has since moved the open-loop entry (12-31 entry). The timing and cam edits chosen from this review were never built.
 
 Eleven source logs, 356 min, uploaded as one folder. Split by the logger's continuous clock into four days:
 day1 = log0001-0003 (146.5 min, road trip out), day2 = log0004-0007 (166.5 min, trip back, cold start), day3 =
@@ -336,8 +437,6 @@ range AFL +0.8 .. +3.1, idle total trim +2.3. Steady OL wb - FFB (8-sample lag):
              20.19c: cells= 66  mean|c|= 1.23%  median|c|= 1.34%  in_tol= 84.8%  max= 3.7%
              20.19e: cells= 57  mean|c|= 1.22%  median|c|= 1.54%  in_tol= 64.9%  max= 4.8%
     verdict: WIN — VE up + trim tighter
-
-
 
 ## 2026-11-25 + 2026-11-28 — logs: logs/11-28 20.19e/11-28 20.19e day1.csv, … day2.csv — rom: 20.19e
 

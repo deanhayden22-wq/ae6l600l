@@ -2500,7 +2500,7 @@ N9  Which path of 0x03F368 runs at a cut exit, i.e. whether [8028] reaches the l
     near the resume speed is exactly where that chain could pass), and [7D18] != 1.  Decode the writers of
     [8F16] / [8F24] / [7D18] and 0x05EB32, or log them.  The log signature of seven exits (ANSWER 2) fits the
     sum path; that is corroboration, not proof.
-N10 Whether the [7EC0] LOAD ever lowers timing on the car: it needs a [85D7] falling edge, [7EEA] == 1 and
+N10 [ANSWERED 2026-12-30, item 226: never; [7EEA] needs coolant >= 200.]  Whether the [7EC0] LOAD ever lowers timing on the car: it needs a [85D7] falling edge, [7EEA] == 1 and
     [7ECC] below the sum, i.e. [6810] in 1..5 or ([65C5] == 1 or word [5E74] < 38) with [6350] >= 70.  The writers of
     [7EEA], [6810], [5E74] and the call rate of 0x049BA4 (caller of 0x03ED56) are not decoded.
 N11 Log shapes this file does not explain: the t = 420.6 exit (21.5 inside the ramp, abrupt 23.0 at 423.08 with

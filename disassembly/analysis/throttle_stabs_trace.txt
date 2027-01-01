@@ -1,0 +1,108 @@
+====================================================================================================================
+THROTTLE STABS AT PART LOAD
+====================================================================================================================
+Date           : 2026-12-30 (Batch 45 row 308, corrections item 495)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_throttle_stabs.py (all PASS); fn_dump listings.
+Builds on      : items 121 and 129 (tip-in pulses and their gate), 111 (load-change term), 461 (log replay), 479 (wideband delay).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 308): is the engine lean or rich in a stab that stays in closed loop, which fuel term covers it, and do program and logs agree?
+
+METHOD
+  scripts/trace/throttle_stabs_in_logs.py: stabs in the 20.19c and 20.19e logs: throttle up by more than 8 % in 0.32 s from steady, warm, closed loop, load under 1.5 for 2 s.
+  scripts/trace/emu_throttle_stabs.py: each of them replayed through the whole program.  Tip-in pulses are counted with [7C5C], their size is [7C3C].
+
+OBSERVED IN THE LOGS (the wideband shows the mixture 0.3 to 0.5 s late at this airflow)
+  stabs (throttle up by over 8 % in 0.32 s, closed loop, load under 1.5): 47
+  s from the start of the stab | wideband quarters | command | AFC | load
+    -0.40 [13.62, 14.17, 14.76] 14.27 -0.78 0.28
+    -0.24 [13.75, 14.3, 14.72] 14.27 0.00 0.28
+    -0.08 [13.75, 14.3, 14.76] 14.27 -0.78 0.28
+    0.08 [13.88, 14.42, 14.72] 14.27 -0.78 0.30
+    0.24 [13.92, 14.38, 14.76] 14.23 0.00 0.41
+    0.40 [13.37, 14.17, 14.72] 12.10 -0.78 0.86
+    0.56 [12.61, 13.5, 14.47] 13.55 -3.12 0.73
+    0.72 [12.82, 13.79, 14.55] 13.63 -2.34 0.71
+    0.88 [13.08, 13.71, 14.13] 13.74 -4.69 0.73
+    1.04 [13.75, 14.05, 14.64] 13.78 -4.69 0.69
+    1.20 [13.92, 14.55, 14.97] 13.87 -3.91 0.73
+    1.36 [14.0, 14.38, 15.06] 13.80 -4.69 0.76
+    1.52 [14.17, 14.55, 14.97] 13.88 -4.69 0.74
+    1.68 [14.21, 14.64, 15.06] 13.96 -3.12 0.83
+    1.84 [14.3, 14.55, 14.89] 14.15 -2.34 0.79
+    2.00 [14.17, 14.59, 15.06] 14.00 -3.12 0.82
+  leanest reading 0.2 to 1.2 s after: quarters [14.85, 15.18, 15.69] over 16: 9 | richest [11.64, 12.28, 12.66] under 13: 40
+
+
+OBSERVED IN THE EMULATOR
+  47 stabs from the logs replayed.  For each: highest load-change term [73B4], richest command log / program, tip-in pulses and their sum in ms, pulse before the stab ms, leanest wideband 0.2 to 1.2 s after
+     11-20 20.19c 01 1478.60 rpm 3200 load 0.29 to 0.73 | 0.09 | 13.92 13.30 | 0 0.00 | 2.05 | 16.45
+     11-20 20.19c 01 2090.48 rpm 942 load 0.28 to 0.40 | 0.22 | 12.23 11.89 | 5 2.76 | 2.05 | 15.60
+     11-20 20.19c 01 2384.24 rpm 750 load 0.29 to 0.51 | 0.53 | 9.42 9.57 | 5 3.00 | 2.05 | 15.69
+     12-9 20.19e 01 3711.04 rpm 3225 load 0.29 to 0.84 | 0.10 | 13.13 13.16 | 0 0.00 | 2.30 | 16.03
+     12-9 20.19e 01 3957.04 rpm 3449 load 0.20 to 0.69 | 0.22 | 12.32 11.94 | 5 4.30 | 1.79 | 15.44
+     12-9 20.19e 01 5177.08 rpm 1538 load 0.25 to 0.39 | 0.24 | 10.55 12.27 | 5 3.19 | 2.05 | 15.77
+     12-9 20.19e 02 16512.80 rpm 861 load 0.26 to 0.58 | 0.42 | 11.08 11.81 | 9 4.92 | 2.05 | 15.27
+     12-9 20.19e 02 16520.60 rpm 752 load 0.29 to 0.71 | 0.36 | 10.98 11.37 | 4 1.93 | 2.05 | 14.93
+     12-9 20.19e 02 16742.00 rpm 1484 load 0.25 to 0.41 | 0.19 | 12.47 12.23 | 5 3.25 | 2.05 | 15.01
+     12-9 20.19e 02 17126.72 rpm 1512 load 0.25 to 1.00 | 0.16 | 12.62 12.85 | 0 0.00 | 2.05 | 15.35
+     12-9 20.19e 04 89208.40 rpm 1653 load 0.26 to 0.35 | 0.17 | 13.48 12.66 | 5 3.59 | 2.05 | 15.82
+     12-9 20.19e 04 89328.40 rpm 2122 load 0.48 to 0.87 | 0.13 | 12.64 12.93 | 0 0.00 | 3.33 | 14.89
+     12-9 20.19e 04 89344.96 rpm 1763 load 0.24 to 1.11 | 0.37 | 10.98 11.86 | 5 3.08 | 1.79 | 14.72
+     12-9 20.19e 04 90021.32 rpm 2438 load 0.28 to 0.78 | 0.11 | 12.91 13.11 | 0 0.00 | 2.05 | 16.15
+     12-9 20.19e 04 91400.64 rpm 1278 load 0.34 to 1.06 | 0.22 | 12.02 12.00 | 8 4.12 | 2.30 | 14.34
+     12-9 20.19e 05 97058.28 rpm 798 load 0.30 to 0.47 | 0.60 | 9.05 9.44 | 5 3.17 | 2.30 | 15.82
+     12-9 20.19e 08 162706.68 rpm 1323 load 0.35 to 0.65 | 0.21 | 13.91 13.77 | 0 0.00 | 2.30 | 15.44
+     12-9 20.19e 09 199263.56 rpm 1916 load 0.25 to 1.12 | 0.55 | 9.39 10.87 | 5 3.37 | 2.05 | 16.15
+     12-9 20.19e 10 248875.00 rpm 1555 load 0.25 to 0.70 | 0.26 | 11.82 12.11 | 3 1.71 | 2.05 | 14.76
+     12-9 20.19e 10 249016.24 rpm 1445 load 0.32 to 0.82 | 0.22 | 11.71 11.97 | 0 0.00 | 2.30 | 14.51
+     8-14 weekend 20.19c 03 426.80 rpm 1275 load 0.24 to 0.68 | 0.50 | 11.13 9.75 | 0 0.00 | 1.79 | 17.00
+     8-14 weekend 20.19c 05 1296.16 rpm 1166 load 0.24 to 0.97 | 0.20 | 12.00 12.12 | 0 0.00 | 2.05 | 14.89
+     8-14 weekend 20.19c 05 1304.28 rpm 1614 load 0.30 to 1.10 | 0.22 | 11.71 11.96 | 5 3.02 | 2.30 | 14.89
+     8-14 weekend 20.19c 05 2215.16 rpm 996 load 0.24 to 0.90 | 0.55 | 10.01 10.52 | 4 2.04 | 2.30 | 14.85
+     8-14 weekend 20.19c 07 10472.64 rpm 2181 load 0.26 to 0.96 | 0.18 | 12.67 11.45 | 0 0.00 | 2.05 | 15.82
+     8-14 weekend 20.19c 07 10516.60 rpm 1955 load 0.34 to 0.78 | 0.15 | 13.47 13.18 | 0 0.00 | 2.30 | 15.69
+     8-14 weekend 20.19c 10 33516.32 rpm 1164 load 0.23 to 0.48 | 0.29 | 9.85 11.33 | 9 5.40 | 2.05 | 14.93
+     8-2 20.19c 06 105304.84 rpm 1693 load 0.28 to 1.03 | 0.18 | 12.68 12.36 | 0 0.00 | 2.30 | 15.31
+     8-2 20.19c 06 105670.68 rpm 907 load 0.49 to 0.62 | 0.44 | 10.12 9.99 | 5 2.85 | 3.07 | 14.64
+     8-2 20.19c 06 106351.64 rpm 1183 load 0.40 to 0.62 | 0.42 | 9.94 10.30 | 5 2.84 | 2.56 | 15.23
+     8-2 20.19c 06 107072.52 rpm 1108 load 0.41 to 0.67 | 0.41 | 9.97 10.57 | 9 5.51 | 2.56 | 16.45
+     8-2 20.19c 06 107671.40 rpm 1312 load 0.36 to 0.66 | 0.43 | 10.35 10.50 | 14 8.64 | 2.30 | 15.35
+     8-2 20.19c 06 107769.00 rpm 2458 load 0.22 to 0.53 | 0.25 | 11.82 10.46 | 5 3.66 | 2.05 | 14.68
+     8-2 20.19c 06 108179.88 rpm 1350 load 0.36 to 1.15 | 0.20 | 12.14 12.17 | 0 0.00 | 2.56 | 14.47
+     8-2 20.19c 07 110974.32 rpm 954 load 0.42 to 0.72 | 0.32 | 9.84 11.89 | 5 2.75 | 3.07 | 16.74
+     8-2 20.19c 07 111369.24 rpm 850 load 0.44 to 0.73 | 0.42 | 11.08 10.31 | 5 2.97 | 3.07 | 15.48
+     8-2 20.19c 09 193690.04 rpm 2433 load 0.60 to 1.24 | 0.09 | 12.11 12.12 | 4 2.79 | 3.84 | 14.89
+     8-2 20.19c 09 193910.44 rpm 1450 load 0.39 to 0.71 | 0.17 | 12.48 12.45 | 5 2.87 | 2.30 | 14.93
+     8-2 20.19c 10 194093.68 rpm 1413 load 0.61 to 0.98 | 0.15 | 12.56 12.67 | 5 2.72 | 3.58 | 15.35
+     8-22 20.19c 01 778.00 rpm 1697 load 0.25 to 0.76 | 0.23 | 11.72 11.75 | 5 2.94 | 2.05 | 14.64
+     8-4 2 20.19c 02 3933.68 rpm 1506 load 0.28 to 0.85 | 0.15 | 12.55 12.65 | 0 0.00 | 2.05 | 14.68
+     8-4 20.19c 01 370.08 rpm 856 load 0.41 to 0.53 | 0.08 | 13.45 13.37 | 0 0.00 | 2.05 | 16.28
+     8-4 20.19c 01 426.52 rpm 1722 load 0.26 to 0.73 | 0.26 | 11.75 10.34 | 0 0.00 | 2.05 | 14.97
+     8-4 20.19c 04 31876.16 rpm 2042 load 0.28 to 0.83 | 0.22 | 12.21 10.65 | 0 0.00 | 2.05 | 14.68
+     8-4 20.19c 05 86996.64 rpm 1564 load 0.29 to 0.95 | 0.19 | 12.50 12.59 | 0 0.00 | 2.30 | 15.31
+     8-4 20.19c 06 100471.00 rpm 2002 load 0.27 to 0.98 | 0.23 | 12.25 10.58 | 0 0.00 | 2.05 | 16.78
+     8-8 20.19c 02 1215.96 rpm 1319 load 0.24 to 0.84 | 0.51 | 10.13 9.65 | 5 2.75 | 2.05 | 14.85
+  quarters: term [0.17, 0.22, 0.41] | program minus log command [-0.14, 0.01, 0.23] | tip-in pulses [0.0, 5.0, 5.0] sum ms [0.0, 2.75, 3.17] | pulse before [2.05, 2.05, 2.3] | leanest wideband [14.85, 15.31, 15.82]
+
+
+READING IT
+  1  Mostly rich.  The command goes to about 12.1 for a moment and the wideband follows to 12.3 (middle of the richest readings).  A short lean reading comes first in most stabs: 15.2 in the middle,
+     over 16 in 9 of 47.  AFC then takes 3 to 5 % off for about a second.
+  2  Two things cover a stab: the load-change term [73B4] (+0.17 to +0.41 of the fuel base), seen in FFB; and the separate tip-in pulses, which are in no logged column.
+  3  The tip-in pulses are large: 5 pulses, 2.75 ms together per cylinder (middle), against a normal pulse of 2.05 ms before the stab.  So for one cycle or two the engine gets up to double fuel that
+     neither FFB nor IPW shows.  19 stabs get none.
+  4  Command in the log and in the program: 0.01 AFR apart in the middle, half of the samples within -0.14 .. +0.23.
+
+LIMITS
+  The plate is known 25 times a second only; the program looks at its change over 2 passes of 16 ms.  So the count of tip-in pulses in the replay is an estimate.  On the car it can be counted with
+  byte 0xFFFF7C5C.  The replay takes AFC from the log.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

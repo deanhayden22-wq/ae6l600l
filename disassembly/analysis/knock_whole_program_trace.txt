@@ -1,0 +1,72 @@
+====================================================================================================================
+KNOCK HEARD IN THE WHOLE PROGRAM
+====================================================================================================================
+Date           : 2026-12-30 (Batch 42 row 286, corrections item 473)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_knock_whole_program.py (all PASS); fn_dump listings.
+Builds on      : items 114, 148, 243, 298, 410, 426 (the single functions), 461 to 471 (the runner).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 286): how fast do FBKC, FLKC and IAM answer a knock, how fast do they come back, and where does the learning land?
+
+METHOD (inferred parts named).  The detector's flag byte [81BA] is set to 1 for chosen half turns, everything after it runs as in the car.  The cam zero position
+  is held as learned ([36E8] = 1); without it gate G10 of 0x0448F4 keeps all learning closed, which was the reason of the first empty runs.
+
+OBSERVED IN THE RUNS
+  FBKC [81F0]: -1.4 at the next half turn; +0.35 every 560 ms at 2000, 3500 and 5500 rpm.  0x0D29DE = 70 counts passes of the 8 ms list, not crank turns [K1].
+  FLKC [828C]: -1.01 at the next half turn; +0.25 every 720 ms, 0x0D29EE = 90 passes of 0x046856 in the 8 ms list [K2].
+  Who answers after three knocks at steady speed [K3]:
+   stock lowest FBKC / FLKC after 3 knocks at load 0.6, 0.8, 1.2, 2.0
+     1500   0.00/  0.00  -4.20/  0.00  -4.20/  0.00  -4.20/  0.00
+     2500   0.00/  0.00   0.00/  0.00  -4.20/  0.00  -4.20/  0.00
+     3500   0.00/  0.00   0.00/  0.00  -4.20/  0.00   0.00/ -1.40
+     4500   0.00/  0.00  -4.20/  0.00  -4.20/  0.00   0.00/ -4.20
+     5500   0.00/  0.00   0.00/  0.00  -4.20/  0.00  -4.20/  0.00
+     5900   0.00/  0.00   0.00/  0.00  -4.20/  0.00  -4.20/  0.00
+     6200   0.00/  0.00  -4.20/  0.00  -4.20/  0.00  -4.20/  0.00
+     6400   0.00/  0.00   0.00/  0.00   0.00/  0.00   0.00/  0.00
+     6650   0.00/  0.00   0.00/  0.00   0.00/  0.00   0.00/  0.00
+     6900   0.00/  0.00   0.00/  0.00   0.00/  0.00   0.00/  0.00
+   20.19e lowest FBKC / FLKC after 3 knocks at load 0.6, 0.8, 1.2, 2.0
+     1500   0.00/  0.00   0.00/  0.00  -4.20/  0.00  -4.20/  0.00
+     2500   0.00/  0.00   0.00/  0.00  -4.20/  0.00   0.00/ -3.03
+     3500   0.00/  0.00   0.00/  0.00  -4.20/  0.00   0.00/ -3.03
+     4500   0.00/  0.00   0.00/  0.00  -4.20/  0.00   0.00/ -3.03
+     5500   0.00/  0.00   0.00/  0.00  -4.20/  0.00   0.00/ -3.03
+     5900   0.00/  0.00   0.00/  0.00  -4.20/  0.00   0.00/ -3.03
+     6200   0.00/  0.00   0.00/  0.00   0.00/  0.00   0.00/  0.00
+     6400   0.00/  0.00   0.00/  0.00   0.00/  0.00   0.00/  0.00
+     6650   0.00/  0.00   0.00/  0.00   0.00/  0.00   0.00/  0.00
+     6900   0.00/  0.00   0.00/  0.00   0.00/  0.00   0.00/  0.00
+K6 PASS 3 knocks in a pull at (rpm, lowest FBKC FLKC, grid) [(3500, [-4.2, 0.0], {}), (4300, [-4.2, 0.0], {}), (5820, [0.0, -3.03], {33: -3.03})]
+K7 PASS a correction in place at 5900 rpm stays the same at 6300, five more knocks add nothing (load, 5900, 6300, after the knocks) [(1.2, (-4.2, 0.0, 1.0), (-4.2, 0.0, 1.0), (-4.2, 0.0, 1.0)), (2.0, (0.0, -3.03, 1.0), (0.0, -3.03, 1.0), (0.0, -3.03, 1.0))]
+ALL PASS 7
+  Stock 3500 rpm, load 2.0 shows -1.40: the second knock already wiped its cell (stock limits, item 243).
+  Thirty knocks in one second at 3500 rpm, load 2.0 [K4]: three steps of FLKC, the fourth arms the wipe (item 243), the table is cleared and IAM goes 0.75, 0.5, 0.25, 0
+      with the next four knocks, 248 ms after the first.  Then FLKC learns down again to -14 in cell 22.
+  In a pull [K5, K6]: three knocks at 3500 or 4300 rpm go to FBKC and leave nothing in the grid; three at 5820 rpm are learned.
+  Above the range [K7]: a correction in place at 5900 rpm stays unchanged at 6300; five more knocks there add nothing.
+
+WHY A PULL IS NOT LEARNED (decoded, 0x0399FE, 0x039B1E, 0x039D1C)
+  Byte [7BE2] is gate G18 of 0x0448F4.  It becomes 1 when [7BE0] = 1 (1700 to 4400 rpm, load 1.2 to 2.8, plate over 0x0AD26C, 17.8 deg at 10 C to 30 C, coolant and other
+  conditions) and engine speed changes by 19.9 rpm or more in 32 ms (622 rpm/s; 0x0AD280.. for a manual, all gears equal).  It ends when the limit [7BDC] has climbed
+  to 0.98 at 0.0005 per 8 ms after [7BE0] has gone: from 0.95 at 20 C and more 0.5 s, from 0.85 at 10 C and less 2.1 s [K5].
+  Its main job is another one: it holds the leanest closed loop target at 0.95 while accelerating (item 410).
+
+SECOND PROOF, THE LOGS (scripts/trace/knock_return_in_logs.py, knock_answers_in_logs.py; revisions 20.18 to 20.19e)
+  FBKC steps are -1.4 and +0.35; the wait between two returns is 560 ms at the 25, 50 and 75 % points of 450 returns.
+  Between 1700 and 4400 rpm at load 1.3 to 2.8, 56 knocks went to FBKC and 5 to FLKC.  This fits, but does not single out [7BE2]: some of the 56 came at steady speed,
+  where a moving load or another gate must have been the reason.
+  IAM never fell in these logs; the zeros are the first sample of a file.
+
+LIMITS
+  One engine model with steps of 40 rpm; the detector itself (sensor volts to flag) was not part of it, see items 148 and 156.
+  Not a recommendation: the 6100 rpm end of FBKC is the owner's own setting since at least 20.18.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

@@ -1,5 +1,17 @@
 # Transient fueling — accel enrichment + tau-alpha
 
+## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
+
+| This page says | What the ROM does | Item |
+|---|---|---|
+| The whole "Pipeline" drawing with `0x37186` on top | That chain is fuel-tank vapour, not transient fuel. Transient fuel is `[73B4]`, written by `0x030C38`, plus tip-in, `0x03A684`. | 111, 121, 229 |
+| Load-rise fuel "is triggered on load rate" | It follows the change of **manifold pressure** over two calls. | 111 |
+| Tau rising table: rows are load 1.4 / 3 / 8 | Rows are three coolant tables. Row 2 = normal driving, row 3 = both tumble valves shut, row 1 never. No load axis. | 433 |
+| Falling tables: Primary, A, B, C chosen by throttle state | Tumble valves open or shut choose the pair. They are factors by coolant, not switch-on limits. | 433 |
+| `0xCC2B0` = 720 is a load gate | It is engine-off time: the vapour sum restarts after 12 minutes off. | 318, 409 |
+| "Extending AFC decay keeps fuel cooling active" | AFC is the closed-loop oxygen sensor correction. It is not acceleration fuel and has no decay table. | 111 |
+| Speed limiter details "not decoded" | `0x297A0` = speed sensor fault, `0x299BC` = network fault. The limiter needs 10,000 rpm and cannot act. | 223 |
+
 Captured 2026-05-04. Full disassembly in
 `disassembly/analysis/accel_enrichment_analysis.txt` (607 lines) and
 `disassembly/analysis/tau_alpha_analysis.txt` (437 lines). This page is
@@ -11,10 +23,10 @@ the navigation layer + tuning-relevant summary.
 >   longer pulse on one that is injecting. It is not in the FFB sum or the pulse-width formula. Trigger:
 >   throttle PLATE change over two task-9 passes ≥ 0.85; amount: "Throttle Tip-in Enrichment B" × RPM ×
 >   boost-error × "Compensation C (ECT)"; the A tables are never read. No pulse while byte `0xFFFF6254`
->   != 0 — and whether that byte ever clears on the car is open (`docs/open-holes.md` #15).
+>   != 0 — the logs show that byte does clear in driving (item 226; `docs/open-holes.md` #15).
 > * **`0x37186` is not a "transient compensation dispatcher"** and `0x371E6` is not a "final
 >   enrichment": `0x0371E6` writes the fuel addend `[0xFFFF7A44]` = 100·`[7D68]`·`[7A48]`, a slow term
->   driven by AFC through `[7D68]` (it looks like evaporative-purge compensation; not proven), with no
+>   driven by AFC through `[7D68]` (evaporative-purge compensation, a strong inference; 0 under boost, item 229), with no
 >   pedal or throttle input. The call tree and section headings below that say otherwise are superseded.
 > * The transient term of the FFB sum is `[0xFFFF73B4]` (`0x030C38`, corrections item 111), whose gain
 >   includes "Tau Input A Rising Load Activation".

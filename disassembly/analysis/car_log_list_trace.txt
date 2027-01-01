@@ -1,0 +1,34 @@
+====================================================================================================================
+WHAT ONLY A CAR LOG CAN SETTLE, IN ONE LIST
+====================================================================================================================
+Date           : 2026-12-30 (Batch 38 row 253, corrections item 443)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_car_log_list.py (all PASS); fn_dump listings.
+Builds on      : every "optional log" and "log to settle" line of items 106 to 442.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 253): which open points need the car, and what should be logged for each?
+
+  docs/car-log-list.md: six drives (A to F) and eight parked reads.  Each row: address, type, question, what the answer means, item.
+  logs/logcfg_car_groups.txt: the same channels ready to paste, one group per drive.
+  Both are written by scripts/trace/car_log_groups.py, so the list has one source.
+
+CHECKED
+  Type of each cell against the ROM's own loads and stores [L1]; ten cells are reached only through pointers, their types come from the items.
+  Every group fits beside today's logcfg.txt in one request: 34 bytes at most, 38 free [L2].
+  Every cell is named in the item it points to [L3].
+
+ORDER
+  A first (full-throttle pull): it shows whether P0108 switches the wastegate off at about 22 psi (items 358, 418).
+
+LIMITS
+  No channel was tried on the car.  Points already answered by old logs, and those that change nothing for the tune, were left out:
+  switch wiring, stalk voltages, crystal error, air unit of the idle sum.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

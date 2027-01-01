@@ -97,7 +97,7 @@
 </div>
 
 <div class="panel">
-  <div class="panel-title">Knock event map - rev <span id="knock-rev"></span> (FBKC + FLKC counts per RPM x load cell, <span id="knock-nlogs"></span> logs)
+  <div class="panel-title">Knock event map - rev <span id="knock-rev"></span> (FBKC + FLKC counts per RPM x load cell, <span id="knock-nlogs"></span> logs; <span id="knock-load"></span>)
     <span class="heat-legend">events:
       <span class="heat-swatch" style="background:#fff"></span>0
       <span class="heat-swatch" style="background:#fde0c8"></span>low
@@ -313,6 +313,7 @@ function renderKnockMap() {
   const k = DATA.knock_map;
   document.getElementById('knock-rev').textContent = k.rev;
   document.getElementById('knock-nlogs').textContent = k.n_logs_for_rev;
+  document.getElementById('knock-load').textContent = k.load_used;
   const tbl = document.getElementById('knock-table');
   if (!k.rpm.length || !k.load.length) {
     tbl.innerHTML = '<tr><td>(no knock data this rev)</td></tr>';

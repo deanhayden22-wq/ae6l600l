@@ -1,3 +1,18 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x00317C   irq_level_set                            now sr_mask_raise_return_previous
+  0x003190   irq_level_restore                        now interrupt_restore
+  0x009B2C   dt_float_correction                      now injector_place_by_end
+  0x009ED6   dt_accumulate_float                      now mid_injector_start_adds_dead_time
+  [4280]     injector_dead_time_applied               now injector_dead_time_ticks
+  [4284]     injdt_workspace                          now injector_record_0
+  [42F4]     injdt_companion                          now injector_latency_ticks
+  [432C]     batv_calibrated                          now tank_pressure_counts
+  [6210]     dt_lookup_input2                         now manifold_pressure_minus_outside
+Main cells this note mentions, as settled now (the note may read them differently):
+  [4130] battery_voltage
+[END OF REPLACED NAMES]
+
 ================================================================================
 INJECTOR DEAD TIME PIPELINE — ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

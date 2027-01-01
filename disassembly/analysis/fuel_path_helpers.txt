@@ -1,3 +1,24 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x002EDC   stack_frame_setup                        now os_activate_task
+  0x0085AC   struct_accumulator_B_thunk               now coil_dwell_task_jump
+  0x009A14   integration_loop_A                       now injector_step_all
+  0x009A34   integration_loop_B                       now injector_restart_angle_all
+  0x009A58   intake_tick_counter                      now injector_refill_every_16
+  0x00A878   charge_accumulator                       now knock_window_step
+  0x00CA72   timer_reload                             now drv_chip_read_reg
+  0x00CBAC   maf_timer_prescaler                      now drv_chip_poll
+  0x00CBEE   fuel_stub_nop                            now empty_fn_00CBEE
+  0x00D268   injection_atu_commit_A                   now rev_output_run
+  0x00D3DC   injection_atu_write_B                    now rev_output_period
+  0x00D940   injection_channel_calc                   now cam_angle_measure
+  0x00FACA   cl_finalize_injection_sync               now shutdown_wait_for_power_off
+  0x00FC04   fuel_system_init                         now reprogram_request_stop
+  0x00FDEC   charge_table_store                       now mailbox_write_alternate
+  0x00FE22   charge_table_advance                     now mailbox_read_alternate
+  0x00FE5C   charge_channel_dispatch_7                now request_task7
+[END OF REPLACED NAMES]
+
 ================================================================================
 FUEL PATH HELPER FUNCTIONS — ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

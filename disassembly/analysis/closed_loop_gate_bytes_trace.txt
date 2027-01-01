@@ -1,0 +1,650 @@
+THE CLOSED-LOOP GATE BYTES: [7830] IS A COPY OF COOLANT, [7868] IS "ENGINE STOPPED" -- AND THE TASK THEY GATE WRITES
+[77D8], WHICH ITEM 83 SAID HAD NO WRITER: -0.06 INTO THE CLOSED-LOOP TARGET AFTER A LEAN EPISODE WHILE [43FC] < 0.25
+====================================================================================================================
+Date           : 2026-12-27 (Batch 7 row 14 = batch 8 cluster 6, corrections item 152)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).  Code 0x033380..0x033CBF, the pointer tables 0x063A2C..0x063A6B,
+                 the constants 0x0CBC38..0x0CBC3D / 0x0CBFA0..0x0CBFB7, 0x0C31B0 / 0x0C31B4 and the records 0x0ACE54 /
+                 0x0ACE60 are identical in the three bins (emulation I1).
+Method         : blind trace from scripts/mapping/fn_dump.py listings; models compared with scripts/sh2e_emu.py
+                 (scripts/trace/emu_closed_loop_gate_bytes.py, 7 checks, all PASS, about 3,600 emulated calls).
+                 Writers and readers from scripts/mapping/find_writers.py FFFF7820 FFFF786C --reads and single-cell
+                 scans of [6540]..[6553], [7912], [7464], [A4DD] (lower bounds).
+Notation       : [xxxx] = RAM 0xFFFFxxxx, f32 unless "byte" / "u16".  T16(rec, x) = 0x0BE8AC (1-D, u16 cells, fixed type).
+                 A "pass" = one call of 0x033380 from task 0x04A03E, every 64 ms (startup_order_trace.txt, cited).
+                 Struct A = ROM pointer table 0x063A4C = {[782B] byte, [7824] u16, [7834], [786B] byte};
+                 struct B = 0x063A2C = {[77C8], [77CC], [77D8], [77E4], ...} (hole9_identity_trace.txt lists both).
+
+ANSWER
+====================================================================================================================
+THE QUESTION (analysis-plan Batch 7 row 14): what [7830] and [7868] are, and whether they hold off or bound
+closed-loop fuel.
+
+  1. WHAT THEY ARE (0x033380, observed, emulated W1).  0x033380 is the GBR = 0xFFFF7830 wrapper of this task.  Each pass
+     it stores [7830] := ECT [6350] (the base of the block is also its first cell), [7834] := [43FC], [7868] := byte
+     ([65F6] == 1) through 0x022F92 -- the engine-STOPPED byte (item 124) --, [7867] := byte [6554] with the previous
+     value in [7866], [7854] := u16 [6550], and [7856] (a counter whose limit 0x0CBC38 is 0, so it stays 0).  Then it
+     calls 0x033DBE (hole9_identity_trace.txt), 0x033AD4 (struct A) and tail-branches to 0x033A22 (structs A and B).
+     So [7830] and [7868] are not "closed-loop gate bytes" of their own: one is coolant, the other "engine stopped".
+  2. THE LEAN EPISODE [6554] (0x021C68, observed): byte [6554] = 1 while the lag [6540] of the front-O2 lambda (item 108)
+     is above 1.18 (0x0C31B4; off below 1.10, 0x0C31B0), byte [6552] = 1 and the engine runs; u16 [6550] counts its
+     passes from 0 at each rising edge.  A fuel cut on overrun is the obvious case (inferred).
+  3. THE COUNTER u16 [7824] (0x033AD4, emulated C1):
+        mode 0 / 1  on the 1 -> 0 edge of [6554]: [7824] := min([7824] + T16(0x0ACE60, 64 x [6550]), 2188) when byte
+                    [A4DD] = 1, else min([7824] + T16(0x0ACE54, 64 x [6550]), 654).  0x0ACE54 = 234 everywhere;
+                    0x0ACE60 = 32 at 0 and 2188 from 4194 (= 65 passes of lean) up.
+        mode 2      [7824] := 0 when ECT [7830] < 70.0 (0x0CBFB4), or byte [786B] != 1, or the engine is stopped
+                    ([7868] = 1), or [6554] = 0 and [43FC] >= 0.25 (0x0CBFA4 / 0x0CBFA0).
+        mode 4      -1 per pass (to 0) while [6554] = 0 and byte [7464] = 0.     mode 3: kept.
+     [786B] is latched to 1 by byte [7912] == 1 and never cleared here.
+  4. THE STEP [77D8] (0x033A22, emulated S1 E1 E2).  r14 = struct B, and 033AAC / 033A7C / 033AA0 store through slot 2
+     of 0x063A2C = 0xFFFF77D8:
+        [7824] > 0, engine running, byte [7464] = 0 and [43FC] < 0.25   ->  [77D8] := -0.06 (0x0CBFB0 / 0x0CBFA8 by
+                                                                         [A4DD]), byte [782B] := 1
+        [7824] > 0 and [43FC] >= 0.25                                   ->  kept (and the counter is cleared, 3)
+        otherwise                                                       ->  [77D8] := min([77D8] + 0.015, 0) in
+                                                                         [-0.5, 0.5], byte [782B] := 0
+     So after a lean episode [77D8] = -0.06 for up to 234 passes (15 s; 2188 = 140 s on the [A4DD] side) or until
+     [43FC] reaches 0.25, then returns to 0 in four passes.
+  5. DOES IT HOLD OFF OR BOUND CLOSED-LOOP FUEL?  It ADDS to it.  [77D8]'s readers (item 83) are the closed-loop target
+     sum of 0x033460 (min([77D8], [781C]) is an addend, hole9_identity_trace.txt), the +3 %-capped trim [7BAC] =
+     clamp(1/(1 + [77D8] + [77DC]) - 1, 0, 0.03) at 0x03961C, and 0x07D680.  -0.06 in a target where positive is
+     leaner (item 108) is a richer target, and it pushes [7BAC] toward its cap.  [7868] (engine stopped) and [7830]
+     (ECT < 70) hold this enrichment off; they bound nothing else.  [782B] = 1 marks it for its readers 0x0353DA /
+     0x0358C4 (the [7904] controller of 0x0355B8, which also reads [43FC]) and 0x080724.
+  6. CORRECTION OF ITEM 83: "0xFFFF77D8 has NO writer" is wrong.  Item 83 checked the helpers handed 0x063A2C and found
+     slots 1 and 3 used (0x033658, 0x033D1C); it missed 0x033A22, which receives 0x063A2C in r5 at 0333D8 and uses
+     slot 2.  Its numbers (S in 0.85..0.995, the +3 % cap) hold only while [77D8] = 0.
+  7. WHAT [43FC] IS -- inferred, not proved: a 0..5 V input (u16 [4050] x 5/65536, item 108's open N1) that the
+     [7904] controller regulates toward 0.7 and that reads low (< 0.25) right after a lean episode.  That is how a
+     rear (narrow-band) O2 sensor behaves after a fuel cut; this file does not settle it.
+  8. NOT ESTABLISHED / ONLY A LOG CAN SETTLE: no writer of byte [7912] was found (it sits in the pointer table
+     0x063AF4, whose user was not found), and none of [7464] or [A4DD] -- a lower bound.  If [7912] is never 1,
+     [786B] stays 0, the counter is held at 0 and [77D8] stays 0.  Log 0xFFFF77D8, 0xFFFF7824, byte 0xFFFF786B, byte
+     0xFFFF6554 and 0xFFFF43FC across an overrun fuel cut and its resume.  The GBR hits at 0x034456 / 0x03446A
+     ([7824] / [7830]) lie after 0x0343CE's rts (pool bytes), not real writers.
+==== 0x033380..0x0333E6 (51): the task-64 wrapper (GBR 0xFFFF7830) ====
+CONTRACT
+  [7866] := [7867]; [7867] := byte [6554]; [7854] := u16 [6550]; [7868] := ([65F6] == 1); [7830] := ECT;
+  [7834] := [43FC]; [7856] 0 / held; calls 0x033DBE, 0x033AD4(A, 0), tail 0x033A22(A, B, 0).  ANSWER 1.  [emulated W1]
+LISTING
+; function 0x033380..0x0333E6  51 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7830
+033380: 4F22  sts.l pr,@-r15
+033382: 4F13  stc.l gbr,@-r15
+033384: D02E  mov.l @(0x033440),r0          ; = 0xFFFF7830 RAM
+033386: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7830
+033388: 7FFC  add #-4,r15
+03338A: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+03338C: C036  mov.b r0,@(54,gbr)            ; gbr+54 = 0xFFFF7866  | [7866] := previous [7867]
+03338E: D62D  mov.l @(0x033444),r6          ; = 0xFFFF6554 RAM
+033390: 6060  mov.b @r6,r0
+033392: C037  mov.b r0,@(55,gbr)            ; gbr+55 = 0xFFFF7867  | [7867] := byte [6554]
+033394: D62C  mov.l @(0x033448),r6          ; = 0xFFFF6550 RAM
+033396: 6061  mov.w @r6,r0
+033398: D21A  mov.l @(0x033404),r2          ; = 0x00022F92 ROM
+03339A: 420B  jsr @r2                       ; -> 0x022F92
+03339C: C112  mov.w r0,@(36,gbr)            ; gbr+36 = 0xFFFF7854  | [7854] := u16 [6550] (delay slot)
+03339E: C038  mov.b r0,@(56,gbr)            ; gbr+56 = 0xFFFF7868  | [7868] := ([65F6] == 1): engine stopped
+0333A0: D22A  mov.l @(0x03344C),r2          ; = 0xFFFF6350 RAM
+0333A2: F828  fmov.s @r2,fr8
+0333A4: D226  mov.l @(0x033440),r2          ; = 0xFFFF7830 RAM
+0333A6: F28A  fmov.s fr8,@r2  ; [7830] := ECT
+0333A8: D229  mov.l @(0x033450),r2          ; = 0xFFFF43FC RAM
+0333AA: F828  fmov.s @r2,fr8
+0333AC: D229  mov.l @(0x033454),r2          ; = 0xFFFF7834 RAM
+0333AE: F28A  fmov.s fr8,@r2  ; [7834] := [43FC]
+0333B0: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+0333B2: 8801  cmp/eq #1,r0
+0333B4: 8B02  bf 0x0333BC
+0333B6: E000  mov #0,r0
+0333B8: A009  bra 0x0333CE
+0333BA: C113  mov.w r0,@(38,gbr)            ; gbr+38 = 0xFFFF7856  | [7856] := 0 (delay slot)
+0333BC: C513  mov.w @(38,gbr),r0            ; gbr+38 = 0xFFFF7856
+0333BE: D526  mov.l @(0x033458),r5          ; = 0x000CBC38 CAL
+0333C0: 6251  mov.w @r5,r2
+0333C2: 3022  cmp/hs r2,r0  ; limit 0x0CBC38 = 0: never counts
+0333C4: 8903  bt 0x0333CE
+0333C6: C513  mov.w @(38,gbr),r0            ; gbr+38 = 0xFFFF7856
+0333C8: 2F02  mov.l r0,@r15
+0333CA: 7001  add #1,r0
+0333CC: C113  mov.w r0,@(38,gbr)            ; gbr+38 = 0xFFFF7856
+0333CE: B4F6  bsr 0x033DBE  ; 0x033DBE (hole9_identity_trace.txt)
+0333D0: 0009  nop
+0333D2: D422  mov.l @(0x03345C),r4          ; = 0x00063A4C ROM
+0333D4: B37E  bsr 0x033AD4  ; counter, r4 = struct A
+0333D6: E500  mov #0,r5
+0333D8: D512  mov.l @(0x033424),r5          ; = 0x00063A2C ROM  | r5 = struct B 0x063A2C
+0333DA: D420  mov.l @(0x03345C),r4          ; = 0x00063A4C ROM
+0333DC: E600  mov #0,r6
+0333DE: 7F04  add #4,r15
+0333E0: 4F17  ldc.l @r15+,gbr
+0333E2: A31E  bra 0x033A22  ; tail: 0x033A22 writes [77D8]
+0333E4: 4F26  lds.l @r15+,pr
+;   pool 0x033404: .long 0x00022F92  ROM
+;   pool 0x033424: .long 0x00063A2C  ROM
+;   pool 0x033440: .long 0xFFFF7830  RAM
+;   pool 0x033444: .long 0xFFFF6554  RAM
+;   pool 0x033448: .long 0xFFFF6550  RAM
+;   pool 0x03344C: .long 0xFFFF6350  RAM
+;   pool 0x033450: .long 0xFFFF43FC  RAM
+;   pool 0x033454: .long 0xFFFF7834  RAM
+;   pool 0x033458: .long 0x000CBC38  CAL
+;   pool 0x03345C: .long 0x00063A4C  ROM
+
+==== 0x033A22..0x033AD4 (89): the step [77D8] -- the writer item 83 missed ====
+CONTRACT
+  r4 = struct A, r5 = r14 = struct B, r6 = 0.  ANSWER 4.  [emulated S1 E1 E2 N1]
+LISTING
+; function 0x033A22..0x033AD4  89 instructions  rom AE5L600L 20g rev 20.19c.bin
+033A22: 2FE6  mov.l r14,@-r15
+033A24: 4F22  sts.l pr,@-r15
+033A26: 666C  extu.b r6,r6
+033A28: 2668  tst r6,r6
+033A2A: 8F05  bf/s 0x033A38
+033A2C: 6E53  mov r5,r14  ; r14 := struct B (delay slot)
+033A2E: D67A  mov.l @(0x033C18),r6          ; = 0xFFFFA4DD RAM
+033A30: 6560  mov.b @r6,r5  ; r5 := byte [A4DD]
+033A32: D67A  mov.l @(0x033C1C),r6          ; = 0xFFFF7464 RAM
+033A34: A002  bra 0x033A3C
+033A36: 6660  mov.b @r6,r6  ; r6 := byte [7464] (delay slot)
+033A38: E500  mov #0,r5
+033A3A: 6653  mov r5,r6
+033A3C: D178  mov.l @(0x033C20),r1          ; = 0xFFFF7868 RAM
+033A3E: 6010  mov.b @r1,r0
+033A40: 8801  cmp/eq #1,r0  ; engine stopped -> decay
+033A42: 8930  bt 0x033AA6
+033A44: 666C  extu.b r6,r6
+033A46: 2668  tst r6,r6
+033A48: 8B2D  bf 0x033AA6  ; [7464] != 0 -> decay
+033A4A: 5641  mov.l @(4,r4),r6
+033A4C: 6261  mov.w @r6,r2
+033A4E: 622D  extu.w r2,r2
+033A50: 4215  cmp/pl r2  ; u16 [7824] > 0 ?
+033A52: 8B28  bf 0x033AA6
+033A54: 605C  extu.b r5,r0
+033A56: 8801  cmp/eq #1,r0
+033A58: 5242  mov.l @(8,r4),r2
+033A5A: 8F12  bf/s 0x033A82
+033A5C: F828  fmov.s @r2,fr8  ; fr8 := [7834] = [43FC] (delay slot)
+033A5E: D271  mov.l @(0x033C24),r2          ; = 0x000CBFA4 CAL
+033A60: F928  fmov.s @r2,fr9
+033A62: F985  fcmp/gt fr8,fr9  ; T = (0.25 > [43FC])
+033A64: 8B33  bf 0x033ACE
+033A66: 6242  mov.l @r4,r2
+033A68: E601  mov #1,r6
+033A6A: 2260  mov.b r6,@r2  ; [782B] := 1
+033A6C: D26E  mov.l @(0x033C28),r2          ; = 0x000BE56C ROM
+033A6E: C76F  mova @(0x033C2C),r0           ; -> 0x033C2C: long 0x3F000000 f32 0.5
+033A70: F608  fmov.s @r0,fr6
+033A72: C76F  mova @(0x033C30),r0           ; -> 0x033C30: long 0xBF000000 f32 -0.5
+033A74: F508  fmov.s @r0,fr5
+033A76: D66F  mov.l @(0x033C34),r6          ; = 0x000CBFB0 CAL
+033A78: 420B  jsr @r2                       ; -> 0x0BE56C
+033A7A: F468  fmov.s @r6,fr4
+033A7C: 52E2  mov.l @(8,r14),r2
+033A7E: A026  bra 0x033ACE
+033A80: F20A  fmov.s fr0,@r2  ; [77D8] := -0.06 (slot 2 of 0x063A2C)
+033A82: D26D  mov.l @(0x033C38),r2          ; = 0x000CBFA0 CAL
+033A84: F928  fmov.s @r2,fr9
+033A86: F985  fcmp/gt fr8,fr9  ; T = (0.25 > [43FC])
+033A88: 8B21  bf 0x033ACE
+033A8A: 6242  mov.l @r4,r2
+033A8C: E601  mov #1,r6
+033A8E: 2260  mov.b r6,@r2
+033A90: D265  mov.l @(0x033C28),r2          ; = 0x000BE56C ROM
+033A92: C766  mova @(0x033C2C),r0           ; -> 0x033C2C: long 0x3F000000 f32 0.5
+033A94: F608  fmov.s @r0,fr6
+033A96: C766  mova @(0x033C30),r0           ; -> 0x033C30: long 0xBF000000 f32 -0.5
+033A98: F508  fmov.s @r0,fr5
+033A9A: D668  mov.l @(0x033C3C),r6          ; = 0x000CBFA8 CAL
+033A9C: 420B  jsr @r2                       ; -> 0x0BE56C
+033A9E: F468  fmov.s @r6,fr4
+033AA0: 52E2  mov.l @(8,r14),r2
+033AA2: A014  bra 0x033ACE
+033AA4: F20A  fmov.s fr0,@r2  ; [77D8] := -0.06
+033AA6: 6242  mov.l @r4,r2
+033AA8: E600  mov #0,r6
+033AAA: 2260  mov.b r6,@r2  ; [782B] := 0
+033AAC: 52E2  mov.l @(8,r14),r2
+033AAE: F428  fmov.s @r2,fr4
+033AB0: D263  mov.l @(0x033C40),r2          ; = 0x000CBFAC CAL
+033AB2: F828  fmov.s @r2,fr8
+033AB4: F480  fadd fr8,fr4  ; [77D8] + 0.015
+033AB6: D263  mov.l @(0x033C44),r2          ; = 0x000BE970 ROM
+033AB8: 420B  jsr @r2                       ; -> 0x0BE970  | min(., 0)
+033ABA: F58D  fldi0 fr5
+033ABC: F40C  fmov fr0,fr4
+033ABE: D25A  mov.l @(0x033C28),r2          ; = 0x000BE56C ROM
+033AC0: C75A  mova @(0x033C2C),r0           ; -> 0x033C2C: long 0x3F000000 f32 0.5
+033AC2: F608  fmov.s @r0,fr6
+033AC4: C75A  mova @(0x033C30),r0           ; -> 0x033C30: long 0xBF000000 f32 -0.5
+033AC6: 420B  jsr @r2                       ; -> 0x0BE56C  | clamp to [-0.5, 0.5]
+033AC8: F508  fmov.s @r0,fr5
+033ACA: 52E2  mov.l @(8,r14),r2
+033ACC: F20A  fmov.s fr0,@r2  ; [77D8] := decayed
+033ACE: 4F26  lds.l @r15+,pr
+033AD0: 000B  rts
+033AD2: 6EF6  mov.l @r15+,r14
+;   pool 0x033C18: .long 0xFFFFA4DD  RAM
+;   pool 0x033C1C: .long 0xFFFF7464  RAM
+;   pool 0x033C20: .long 0xFFFF7868  RAM
+;   pool 0x033C24: .long 0x000CBFA4  CAL
+;   pool 0x033C28: .long 0x000BE56C  ROM
+;   pool 0x033C34: .long 0x000CBFB0  CAL
+;   pool 0x033C38: .long 0x000CBFA0  CAL
+;   pool 0x033C3C: .long 0x000CBFA8  CAL
+;   pool 0x033C40: .long 0x000CBFAC  CAL
+;   pool 0x033C44: .long 0x000BE970  ROM
+
+==== 0x033AD4..0x033CC0 (187): the counter [7824] ====
+CONTRACT
+  r4 = struct A, r5 = 0.  Modes 0 / 1 add T16(0x0ACE60 / 0x0ACE54, 64 x [6550]) capped 2188 / 654; 2 clears;
+  4 counts down; 3 keeps.  ANSWER 3.  [emulated C1]
+LISTING
+; function 0x033AD4..0x033CC0  187 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7830
+033AD4: 2FE6  mov.l r14,@-r15
+033AD6: 4F22  sts.l pr,@-r15
+033AD8: 4F13  stc.l gbr,@-r15
+033ADA: D05B  mov.l @(0x033C48),r0          ; = 0xFFFF7830 RAM
+033ADC: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7830
+033ADE: 7FE4  add #-28,r15
+033AE0: 655C  extu.b r5,r5
+033AE2: 2558  tst r5,r5
+033AE4: 8F07  bf/s 0x033AF6
+033AE6: 6E43  mov r4,r14
+033AE8: D658  mov.l @(0x033C4C),r6          ; = 0xFFFF7912 RAM
+033AEA: 6660  mov.b @r6,r6  ; r6 := byte [7912]
+033AEC: D24A  mov.l @(0x033C18),r2          ; = 0xFFFFA4DD RAM
+033AEE: 6220  mov.b @r2,r2  ; r2 := byte [A4DD]
+033AF0: D54A  mov.l @(0x033C1C),r5          ; = 0xFFFF7464 RAM
+033AF2: A003  bra 0x033AFC
+033AF4: 6550  mov.b @r5,r5  ; r5 := byte [7464] (delay slot)
+033AF6: E600  mov #0,r6
+033AF8: 6263  mov r6,r2
+033AFA: 6563  mov r6,r5
+033AFC: 602C  extu.b r2,r0
+033AFE: 8801  cmp/eq #1,r0
+033B00: 0129  movt r1  ; r1 := ([A4DD] == 1)
+033B02: 606C  extu.b r6,r0
+033B04: 8801  cmp/eq #1,r0
+033B06: 8B02  bf 0x033B0E
+033B08: 52E3  mov.l @(12,r14),r2
+033B0A: E601  mov #1,r6
+033B0C: 2260  mov.b r6,@r2  ; [786B] := 1 (latched)
+033B0E: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B10: 2008  tst r0,r0
+033B12: 8B04  bf 0x033B1E
+033B14: 655C  extu.b r5,r5
+033B16: 2558  tst r5,r5
+033B18: 8B01  bf 0x033B1E
+033B1A: A001  bra 0x033B20
+033B1C: E504  mov #4,r5  ; mode 4 (delay slot)
+033B1E: E503  mov #3,r5  ; mode 3
+033B20: D24B  mov.l @(0x033C50),r2          ; = 0x000CBFB4 CAL
+033B22: F928  fmov.s @r2,fr9
+033B24: D248  mov.l @(0x033C48),r2          ; = 0xFFFF7830 RAM
+033B26: F828  fmov.s @r2,fr8
+033B28: F985  fcmp/gt fr8,fr9  ; T = (70 > ECT)
+033B2A: 8912  bt 0x033B52
+033B2C: 56E3  mov.l @(12,r14),r6
+033B2E: 6060  mov.b @r6,r0
+033B30: 8801  cmp/eq #1,r0
+033B32: 8B0E  bf 0x033B52  ; [786B] != 1 -> mode 2
+033B34: C436  mov.b @(54,gbr),r0            ; gbr+54 = 0xFFFF7866
+033B36: 2F02  mov.l r0,@r15
+033B38: 600C  extu.b r0,r0
+033B3A: 8801  cmp/eq #1,r0
+033B3C: 8B0A  bf 0x033B54
+033B3E: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B40: 2008  tst r0,r0
+033B42: 8F07  bf/s 0x033B54
+033B44: 1F01  mov.l r0,@(4,r15)
+033B46: 6013  mov r1,r0
+033B48: 8801  cmp/eq #1,r0
+033B4A: 0029  movt r0
+033B4C: CA01  xor #1,r0  ; 1 -> 0 edge of [6554]: mode 0 if [A4DD] == 1 else 1
+033B4E: A001  bra 0x033B54
+033B50: 6503  mov r0,r5
+033B52: E502  mov #2,r5  ; mode 2
+033B54: C438  mov.b @(56,gbr),r0            ; gbr+56 = 0xFFFF7868
+033B56: 8801  cmp/eq #1,r0
+033B58: 8929  bt 0x033BAE  ; engine stopped -> mode 2
+033B5A: 6013  mov r1,r0
+033B5C: 8801  cmp/eq #1,r0
+033B5E: 8F12  bf/s 0x033B86
+033B60: 6413  mov r1,r4
+033B62: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B64: 2008  tst r0,r0
+033B66: 8F0E  bf/s 0x033B86
+033B68: 1F02  mov.l r0,@(8,r15)
+033B6A: C513  mov.w @(38,gbr),r0            ; gbr+38 = 0xFFFF7856
+033B6C: 1F03  mov.l r0,@(12,r15)
+033B6E: 660D  extu.w r0,r6
+033B70: D138  mov.l @(0x033C54),r1          ; = 0x000CBC38 CAL
+033B72: 6211  mov.w @r1,r2
+033B74: 612D  extu.w r2,r1
+033B76: 3613  cmp/ge r1,r6
+033B78: 8B05  bf 0x033B86
+033B7A: 52E2  mov.l @(8,r14),r2
+033B7C: F828  fmov.s @r2,fr8
+033B7E: D229  mov.l @(0x033C24),r2          ; = 0x000CBFA4 CAL
+033B80: F928  fmov.s @r2,fr9
+033B82: F985  fcmp/gt fr8,fr9  ; T = (0.25 > [43FC])
+033B84: 8B13  bf 0x033BAE
+033B86: 2448  tst r4,r4
+033B88: 8B12  bf 0x033BB0
+033B8A: C437  mov.b @(55,gbr),r0            ; gbr+55 = 0xFFFF7867
+033B8C: 2008  tst r0,r0
+033B8E: 8F0F  bf/s 0x033BB0
+033B90: 1F04  mov.l r0,@(16,r15)
+033B92: C513  mov.w @(38,gbr),r0            ; gbr+38 = 0xFFFF7856
+033B94: 1F05  mov.l r0,@(20,r15)
+033B96: 660D  extu.w r0,r6
+033B98: D12E  mov.l @(0x033C54),r1          ; = 0x000CBC38 CAL
+033B9A: 6211  mov.w @r1,r2
+033B9C: 642D  extu.w r2,r4
+033B9E: 3643  cmp/ge r4,r6
+033BA0: 8B06  bf 0x033BB0
+033BA2: 52E2  mov.l @(8,r14),r2
+033BA4: F828  fmov.s @r2,fr8
+033BA6: D224  mov.l @(0x033C38),r2          ; = 0x000CBFA0 CAL
+033BA8: F928  fmov.s @r2,fr9
+033BAA: F985  fcmp/gt fr8,fr9  ; T = (0.25 > [43FC])
+033BAC: 8900  bt 0x033BB0
+033BAE: E502  mov #2,r5  ; mode 2
+033BB0: 605C  extu.b r5,r0
+033BB2: 2008  tst r0,r0
+033BB4: 8907  bt 0x033BC6
+033BB6: 8801  cmp/eq #1,r0
+033BB8: 8956  bt 0x033C68
+033BBA: 8802  cmp/eq #2,r0
+033BBC: 896D  bt 0x033C9A
+033BBE: 8804  cmp/eq #4,r0
+033BC0: 896F  bt 0x033CA2
+033BC2: A078  bra 0x033CB6
+033BC4: 0009  nop
+033BC6: C512  mov.w @(36,gbr),r0            ; gbr+36 = 0xFFFF7854
+033BC8: 620D  extu.w r0,r2
+033BCA: 425A  lds r2,fpul
+033BCC: F42D  float fpul,fr4
+033BCE: C722  mova @(0x033C58),r0           ; -> 0x033C58: long 0x42800000 f32 64
+033BD0: F808  fmov.s @r0,fr8
+033BD2: D422  mov.l @(0x033C5C),r4          ; = 0x000ACE60 DESC
+033BD4: D222  mov.l @(0x033C60),r2          ; = 0x000BE8AC ROM
+033BD6: 420B  jsr @r2                       ; -> 0x0BE8AC  | T16(0x0ACE60, 64 x [6550])
+033BD8: F482  fmul fr8,fr4
+033BDA: 640D  extu.w r0,r4
+033BDC: 56E1  mov.l @(4,r14),r6
+033BDE: 6261  mov.w @r6,r2
+033BE0: 622D  extu.w r2,r2
+033BE2: 342C  add r2,r4  ; + [7824]
+033BE4: D51F  mov.l @(0x033C64),r5          ; = 0x000CBC3C CAL
+033BE6: 6251  mov.w @r5,r2
+033BE8: 662D  extu.w r2,r6
+033BEA: 3466  cmp/hi r6,r4
+033BEC: 8B52  bf 0x033C94
+033BEE: A051  bra 0x033C94
+033BF0: 6451  mov.w @r5,r4  ; cap 2188 (0x0CBC3C) (delay slot)
+;   pool 0x033BF2: .word 0x0000
+;   pool 0x033BF4: .long 0xFFFF6354  RAM
+;   pool 0x033BF6: .word 0x6354
+;   pool 0x033BF8: .long 0xFFFF6350  RAM
+;   pool 0x033BFA: .word 0x6350
+;   pool 0x033BFC: .long 0xFFFF63F8  RAM
+;   pool 0x033BFE: .word 0x63F8
+;   pool 0x033C00: .long 0xFFFF90BE  RAM
+;   pool 0x033C02: .word 0x90BE
+;   pool 0x033C04: .long 0x000AD89C  DESC
+;   pool 0x033C06: .word 0xD89C
+;   pool 0x033C08: .long 0x000AD880  DESC
+;   pool 0x033C0A: .word 0xD880
+;   pool 0x033C0C: .long 0x000BE8E4  ROM
+;   pool 0x033C0E: .word 0xE8E4
+;   pool 0x033C10: .long 0xFFFF77D4  RAM
+;   pool 0x033C12: .word 0x77D4
+;   pool 0x033C14: .long 0x000CBF9C  CAL
+;   pool 0x033C16: .word 0xBF9C
+;   pool 0x033C18: .long 0xFFFFA4DD  RAM
+;   pool 0x033C1A: .word 0xA4DD
+;   pool 0x033C1C: .long 0xFFFF7464  RAM
+;   pool 0x033C1E: .word 0x7464
+;   pool 0x033C20: .long 0xFFFF7868  RAM
+;   pool 0x033C22: .word 0x7868
+;   pool 0x033C24: .long 0x000CBFA4  CAL
+;   pool 0x033C26: .word 0xBFA4
+;   pool 0x033C28: .long 0x000BE56C  ROM
+;   pool 0x033C2A: .word 0xE56C
+;   pool 0x033C2C: .long 0x3F000000  const f32 0.5
+;   pool 0x033C2E: .word 0x0000
+;   pool 0x033C30: .long 0xBF000000  const f32 -0.5
+;   pool 0x033C32: .word 0x0000
+;   pool 0x033C34: .long 0x000CBFB0  CAL
+;   pool 0x033C36: .word 0xBFB0
+;   pool 0x033C38: .long 0x000CBFA0  CAL
+;   pool 0x033C3A: .word 0xBFA0
+;   pool 0x033C3C: .long 0x000CBFA8  CAL
+;   pool 0x033C3E: .word 0xBFA8
+;   pool 0x033C40: .long 0x000CBFAC  CAL
+;   pool 0x033C42: .word 0xBFAC
+;   pool 0x033C44: .long 0x000BE970  ROM
+;   pool 0x033C46: .word 0xE970
+;   pool 0x033C48: .long 0xFFFF7830  RAM
+;   pool 0x033C4A: .word 0x7830
+;   pool 0x033C4C: .long 0xFFFF7912  RAM
+;   pool 0x033C4E: .word 0x7912
+;   pool 0x033C50: .long 0x000CBFB4  CAL
+;   pool 0x033C52: .word 0xBFB4
+;   pool 0x033C54: .long 0x000CBC38  CAL
+;   pool 0x033C56: .word 0xBC38
+;   pool 0x033C58: .long 0x42800000  const f32 64
+;   pool 0x033C5A: .word 0x0000
+;   pool 0x033C5C: .long 0x000ACE60  DESC
+;   pool 0x033C5E: .word 0xCE60
+;   pool 0x033C60: .long 0x000BE8AC  ROM
+;   pool 0x033C62: .word 0xE8AC
+;   pool 0x033C64: .long 0x000CBC3C  CAL
+;   pool 0x033C66: .word 0xBC3C
+033C68: C512  mov.w @(36,gbr),r0            ; gbr+36 = 0xFFFF7854
+033C6A: 1F06  mov.l r0,@(24,r15)
+033C6C: 620D  extu.w r0,r2
+033C6E: 425A  lds r2,fpul
+033C70: F42D  float fpul,fr4
+033C72: C781  mova @(0x033E78),r0           ; -> 0x033E78: long 0x42800000 f32 64
+033C74: F808  fmov.s @r0,fr8
+033C76: D481  mov.l @(0x033E7C),r4          ; = 0x000ACE54 DESC
+033C78: D281  mov.l @(0x033E80),r2          ; = 0x000BE8AC ROM
+033C7A: 420B  jsr @r2                       ; -> 0x0BE8AC  | T16(0x0ACE54, 64 x [6550])
+033C7C: F482  fmul fr8,fr4
+033C7E: 640D  extu.w r0,r4
+033C80: 55E1  mov.l @(4,r14),r5
+033C82: 6651  mov.w @r5,r6
+033C84: 666D  extu.w r6,r6
+033C86: 346C  add r6,r4
+033C88: D57E  mov.l @(0x033E84),r5          ; = 0x000CBC3A CAL
+033C8A: 6251  mov.w @r5,r2
+033C8C: 662D  extu.w r2,r6
+033C8E: 3466  cmp/hi r6,r4
+033C90: 8B00  bf 0x033C94
+033C92: 6451  mov.w @r5,r4  ; cap 654 (0x0CBC3A)
+033C94: 52E1  mov.l @(4,r14),r2
+033C96: A00E  bra 0x033CB6
+033C98: 2241  mov.w r4,@r2  ; [7824] := (delay slot)
+033C9A: 52E1  mov.l @(4,r14),r2
+033C9C: E600  mov #0,r6
+033C9E: A00A  bra 0x033CB6
+033CA0: 2261  mov.w r6,@r2  ; [7824] := 0 (delay slot)
+033CA2: 52E1  mov.l @(4,r14),r2
+033CA4: 6621  mov.w @r2,r6
+033CA6: 626D  extu.w r6,r2
+033CA8: 4215  cmp/pl r2
+033CAA: 8B04  bf 0x033CB6
+033CAC: 56E1  mov.l @(4,r14),r6
+033CAE: 6261  mov.w @r6,r2
+033CB0: 72FF  add #-1,r2
+033CB2: 56E1  mov.l @(4,r14),r6
+033CB4: 2621  mov.w r2,@r6  ; [7824] := -1
+033CB6: 7F1C  add #28,r15
+033CB8: 4F17  ldc.l @r15+,gbr
+033CBA: 4F26  lds.l @r15+,pr
+033CBC: 000B  rts
+033CBE: 6EF6  mov.l @r15+,r14
+;   pool 0x033E7C: .long 0x000ACE54  DESC
+;   pool 0x033E80: .long 0x000BE8AC  ROM
+;   pool 0x033E84: .long 0x000CBC3A  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0ACE54 1D uint16 x6 data 234..234 (cell type set by wrapper 0x0BE8AC, typecode byte 0x00 not read; axis float32)
+;   DESC 0x0ACE60 1D uint16 x6 data 32..2188 (cell type set by wrapper 0x0BE8AC, typecode byte 0x00 not read; axis float32)
+
+==== 0x021C68..0x021D7C (69): the lean-episode byte [6554] and its length [6550] (context) ====
+CONTRACT
+  [6559] := 1 when [6540] > 1.18 (0x0C31B4), 0 when not > 1.10 (0x0C31B0); [6554] = [6559] while byte [6552] = 1
+  and the engine runs; u16 [6550] counts passes of [6554], from 0 at each rising edge.  ANSWER 2.  Not emulated.
+LISTING
+; function 0x021C68..0x021D7C  69 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF6540
+021C68: 4F22  sts.l pr,@-r15
+021C6A: 4F13  stc.l gbr,@-r15
+021C6C: D027  mov.l @(0x021D0C),r0          ; = 0xFFFF6540 RAM
+021C6E: 401E  ldc r0,gbr                    ; GBR = 0xFFFF6540
+021C70: 7FF4  add #-12,r15
+021C72: D226  mov.l @(0x021D0C),r2          ; = 0xFFFF6540 RAM
+021C74: F828  fmov.s @r2,fr8
+021C76: C412  mov.b @(18,gbr),r0            ; gbr+18 = 0xFFFF6552
+021C78: 8801  cmp/eq #1,r0
+021C7A: 0229  movt r2
+021C7C: D624  mov.l @(0x021D10),r6          ; = 0x000C31B4 CAL
+021C7E: F968  fmov.s @r6,fr9
+021C80: F985  fcmp/gt fr8,fr9  ; T = (1.18 > [6540])
+021C82: 8947  bt 0x021D14
+021C84: E001  mov #1,r0
+021C86: A04B  bra 0x021D20
+021C88: C019  mov.b r0,@(25,gbr)            ; gbr+25 = 0xFFFF6559  | [6559] := 1 (delay slot)
+;   pool 0x021C8A: .word 0x0000
+;   pool 0x021C8C: .long 0xFFFF653C  RAM
+;   pool 0x021C8E: .word 0x653C
+;   pool 0x021C90: .long 0x0002F8EA  ROM
+;   pool 0x021C92: .word 0xF8EA
+;   pool 0x021C94: .long 0xFFFF5C44  RAM
+;   pool 0x021C96: .word 0x5C44
+;   pool 0x021C98: .long 0x000AAE8C  DESC
+;   pool 0x021C9A: .word 0xAE8C
+;   pool 0x021C9C: .long 0x000BE830  ROM
+;   pool 0x021C9E: .word 0xE830
+;   pool 0x021CA0: .long 0xFFFF6898  RAM
+;   pool 0x021CA2: .word 0x6898
+;   pool 0x021CA4: .long 0xFFFF8DE4  RAM
+;   pool 0x021CA6: .word 0x8DE4
+;   pool 0x021CA8: .long 0x000BE56C  ROM
+;   pool 0x021CAA: .word 0xE56C
+;   pool 0x021CAC: .long 0x3F400000  const f32 0.75
+;   pool 0x021CAE: .word 0x0000
+;   pool 0x021CB0: .long 0x000C0354  CAL
+;   pool 0x021CB2: .word 0x0354
+;   pool 0x021CB4: .long 0xFFFF65F6  RAM
+;   pool 0x021CB6: .word 0x65F6
+;   pool 0x021CB8: .long 0xFFFF6554  RAM
+;   pool 0x021CBA: .word 0x6554
+;   pool 0x021CBC: .long 0x000BEA40  ROM
+;   pool 0x021CBE: .word 0xEA40
+;   pool 0x021CC0: .long 0x39000000  const f32 0.0001220703
+;   pool 0x021CC2: .word 0x0000
+;   pool 0x021CC4: .long 0x000C3184  CAL
+;   pool 0x021CC6: .word 0x3184
+;   pool 0x021CC8: .long 0x000C3188  CAL
+;   pool 0x021CCA: .word 0x3188
+;   pool 0x021CCC: .long 0x000C318C  CAL
+;   pool 0x021CCE: .word 0x318C
+;   pool 0x021CD0: .long 0xFFFF77C8  RAM
+;   pool 0x021CD2: .word 0x77C8
+;   pool 0x021CD4: .long 0x000297E0  ROM
+;   pool 0x021CD6: .word 0x97E0
+;   pool 0x021CD8: .long 0x000297F0  ROM
+;   pool 0x021CDA: .word 0x97F0
+;   pool 0x021CDC: .long 0xFFFF67EC  RAM
+;   pool 0x021CDE: .word 0x67EC
+;   pool 0x021CE0: .long 0xFFFF40C8  RAM
+;   pool 0x021CE2: .word 0x40C8
+;   pool 0x021CE4: .long 0x00063800  ROM
+;   pool 0x021CE6: .word 0x3800
+;   pool 0x021CE8: .long 0x000C31A4  CAL
+;   pool 0x021CEA: .word 0x31A4
+;   pool 0x021CEC: .long 0x000C31A8  CAL
+;   pool 0x021CEE: .word 0x31A8
+;   pool 0x021CF0: .long 0x000C3190  CAL
+;   pool 0x021CF2: .word 0x3190
+;   pool 0x021CF4: .long 0x000C3194  CAL
+;   pool 0x021CF6: .word 0x3194
+;   pool 0x021CF8: .long 0x000C3054  CAL
+;   pool 0x021CFA: .word 0x3054
+;   pool 0x021CFC: .long 0x000C31AC  CAL
+;   pool 0x021CFE: .word 0x31AC
+;   pool 0x021D00: .long 0x000C3198  CAL
+;   pool 0x021D02: .word 0x3198
+;   pool 0x021D04: .long 0x000C319C  CAL
+;   pool 0x021D06: .word 0x319C
+;   pool 0x021D08: .long 0x000C31A0  CAL
+;   pool 0x021D0A: .word 0x31A0
+;   pool 0x021D0C: .long 0xFFFF6540  RAM
+;   pool 0x021D0E: .word 0x6540
+;   pool 0x021D10: .long 0x000C31B4  CAL
+;   pool 0x021D12: .word 0x31B4
+021D14: D627  mov.l @(0x021DB4),r6          ; = 0x000C31B0 CAL
+021D16: F968  fmov.s @r6,fr9
+021D18: F985  fcmp/gt fr8,fr9  ; T = (1.10 > [6540])
+021D1A: 8B01  bf 0x021D20
+021D1C: E000  mov #0,r0
+021D1E: C019  mov.b r0,@(25,gbr)            ; gbr+25 = 0xFFFF6559  | [6559] := 0
+021D20: C508  mov.w @(16,gbr),r0            ; gbr+16 = 0xFFFF6550
+021D22: 2228  tst r2,r2
+021D24: 8D1E  bt/s 0x021D64
+021D26: 6403  mov r0,r4
+021D28: D623  mov.l @(0x021DB8),r6          ; = 0xFFFF65F6 RAM
+021D2A: 6060  mov.b @r6,r0
+021D2C: 8801  cmp/eq #1,r0
+021D2E: 8919  bt 0x021D64
+021D30: C419  mov.b @(25,gbr),r0            ; gbr+25 = 0xFFFF6559
+021D32: 2F02  mov.l r0,@r15
+021D34: 600C  extu.b r0,r0
+021D36: 8801  cmp/eq #1,r0
+021D38: 8B07  bf 0x021D4A
+021D3A: E001  mov #1,r0
+021D3C: C014  mov.b r0,@(20,gbr)            ; gbr+20 = 0xFFFF6554  | [6554] := 1
+021D3E: D21F  mov.l @(0x021DBC),r2          ; = 0x000BE554 ROM
+021D40: 644D  extu.w r4,r4
+021D42: 420B  jsr @r2                       ; -> 0x0BE554  | count + 1
+021D44: 6503  mov r0,r5
+021D46: A002  bra 0x021D4E
+021D48: 6403  mov r0,r4
+021D4A: E000  mov #0,r0
+021D4C: C014  mov.b r0,@(20,gbr)            ; gbr+20 = 0xFFFF6554  | [6554] := 0
+021D4E: C414  mov.b @(20,gbr),r0            ; gbr+20 = 0xFFFF6554
+021D50: 1F01  mov.l r0,@(4,r15)
+021D52: 600C  extu.b r0,r0
+021D54: 8801  cmp/eq #1,r0
+021D56: 8B08  bf 0x021D6A
+021D58: C41A  mov.b @(26,gbr),r0            ; gbr+26 = 0xFFFF655A
+021D5A: 2008  tst r0,r0
+021D5C: 8D04  bt/s 0x021D68
+021D5E: 1F02  mov.l r0,@(8,r15)
+021D60: A003  bra 0x021D6A
+021D62: 0009  nop
+021D64: E000  mov #0,r0
+021D66: C014  mov.b r0,@(20,gbr)            ; gbr+20 = 0xFFFF6554  | [6554] := 0 (delay slot)
+021D68: E400  mov #0,r4  ; rising edge: count := 0
+021D6A: 6043  mov r4,r0
+021D6C: C108  mov.w r0,@(16,gbr)            ; gbr+16 = 0xFFFF6550  | [6550] :=
+021D6E: C414  mov.b @(20,gbr),r0            ; gbr+20 = 0xFFFF6554
+021D70: C01A  mov.b r0,@(26,gbr)            ; gbr+26 = 0xFFFF655A  | [655A] := previous [6554]
+021D72: 7F0C  add #12,r15
+021D74: 4F17  ldc.l @r15+,gbr
+021D76: 4F26  lds.l @r15+,pr
+021D78: 000B  rts
+021D7A: 0009  nop
+;   pool 0x021DB4: .long 0x000C31B0  CAL
+;   pool 0x021DB8: .long 0xFFFF65F6  RAM
+;   pool 0x021DBC: .long 0x000BE554  ROM
+

@@ -1,0 +1,226 @@
+====================================================================================================================
+AN ENGINE THAT GETS TOO HOT
+====================================================================================================================
+Date           : 2026-12-30 (Batch 44 row 300, corrections item 487)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_hot_engine.py (all PASS); fn_dump listings.
+Builds on      : items 229 (hot-coolant enrichment), 236 (fans, A/C), 127 (cams), 486 (cold side).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 300): which protection starts at which coolant temperature, in which order, and is any of it changed or missing in the tune?
+
+METHOD
+  scripts/trace/emu_hot_engine.py: the whole program with the coolant held at 85 to 125 C at idle, cruise and full pedal; rpm, airflow and pressure given.
+  scripts/trace/hot_coolant_in_logs.py: every 20.19c and 20.19e sample.
+
+OBSERVED IN THE EMULATOR
+  coolant C                                        85     90     95     98    100    102    105    108    110    112    115    120    125
+  20.19e idle             timing                 12.0   12.0   10.9   10.3    9.9    9.5    9.0    8.5    8.1    8.1    8.1    8.1    8.1
+  20.19e idle             plate                  12.6   12.6   12.6   12.8   12.8   12.8   12.8   12.8   12.8   12.8   12.8   12.8   12.8
+  20.19e idle             fans                    0.0    0.0    1.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+  20.19e cruise           timing                 22.4   22.4   21.4   20.7   20.3   20.0   19.4   18.9   18.6   18.6   18.6   18.6   18.6
+  20.19e cruise           fuel                   14.7   14.7   14.7   14.7   14.7   13.4   12.3   12.3   12.3   12.3   12.3   12.3   12.3
+  20.19e cruise           cam target             18.8   18.8   18.8   18.8   18.8   18.8   18.8   18.8   18.8   18.8    0.0    0.0    0.0
+  20.19e cruise           cam duty               40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0    9.4    9.4    9.4
+  20.19e cruise           hot fuel                0.0    0.0    0.0    0.0    0.0    0.1    0.2    0.2    0.2    0.2    0.2    0.2    0.2
+  20.19e cruise           fans                    0.0    0.0    1.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+  20.19e cruise           closed loop allowed     1.0    1.0    1.0    1.0    1.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0
+  20.19e full pedal 3000  timing                 14.2   14.2   13.1   12.5   12.1   11.7   11.2   10.7   10.3   10.3   10.3   10.3   10.3
+  20.19e full pedal 3000  fuel                   12.3   12.3   12.3   12.3   12.3   11.3   10.5   10.5   10.5   10.5   10.5   10.5   10.5
+  20.19e full pedal 3000  cam target             29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5    0.0    0.0    0.0
+  20.19e full pedal 3000  cam duty               40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0    9.4    9.4    9.4
+  20.19e full pedal 3000  hot fuel                0.0    0.0    0.0    0.0    0.0    0.1    0.2    0.2    0.2    0.2    0.2    0.2    0.2
+  20.19e full pedal 3000  fans                    0.0    0.0    1.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+  20.19e full pedal 5000  timing                 17.5   17.5   16.4   15.8   15.4   15.0   14.5   13.9   13.6   13.6   13.6   13.6   13.6
+  20.19e full pedal 5000  fuel                   11.5   11.5   11.5   11.5   11.5   10.7   10.0   10.0   10.0   10.0   10.0   10.0   10.0
+  20.19e full pedal 5000  cam target              5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    0.0    0.0    0.0
+  20.19e full pedal 5000  cam duty               40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0    9.4    9.4    9.4
+  20.19e full pedal 5000  hot fuel                0.0    0.0    0.0    0.0    0.0    0.1    0.2    0.2    0.2    0.2    0.2    0.2    0.2
+  20.19e full pedal 5000  fans                    0.0    0.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+  20.19c idle             timing                 12.0   12.0   10.9   10.3    9.9    9.5    9.0    8.5    8.1    8.1    8.1    8.1    8.1
+  20.19c idle             plate                  12.6   12.6   12.6   12.8   12.8   12.8   12.8   12.8   12.8   12.8   12.8   12.8   12.8
+  20.19c idle             fans                    0.0    0.0    1.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+  20.19c cruise           timing                 22.4   22.4   21.4   20.7   20.3   20.0   19.4   18.9   18.6   18.6   18.6   18.6   18.6
+  20.19c cruise           fuel                   14.7   14.7   14.7   14.7   14.7   13.4   12.3   12.3   12.3   12.3   12.3   12.3   12.3
+  20.19c cruise           cam target             18.8   18.8   18.8   18.8   18.8   18.8   18.8   18.8   18.8   18.8    0.0    0.0    0.0
+  20.19c cruise           cam duty               40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0    9.4    9.4    9.4
+  20.19c cruise           hot fuel                0.0    0.0    0.0    0.0    0.0    0.1    0.2    0.2    0.2    0.2    0.2    0.2    0.2
+  20.19c cruise           fans                    0.0    0.0    1.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+  20.19c cruise           closed loop allowed     1.0    1.0    1.0    1.0    1.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0
+  20.19c full pedal 3000  timing                 14.2   14.2   13.1   12.5   12.1   11.7   11.2   10.7   10.3   10.3   10.3   10.3   10.3
+  20.19c full pedal 3000  fuel                   12.3   12.3   12.3   12.3   12.3   11.3   10.5   10.5   10.5   10.5   10.5   10.5   10.5
+  20.19c full pedal 3000  cam target             29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5   29.5    0.0    0.0    0.0
+  20.19c full pedal 3000  cam duty               40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0    9.4    9.4    9.4
+  20.19c full pedal 3000  hot fuel                0.0    0.0    0.0    0.0    0.0    0.1    0.2    0.2    0.2    0.2    0.2    0.2    0.2
+  20.19c full pedal 3000  fans                    0.0    0.0    1.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+  20.19c full pedal 5000  timing                 17.5   17.5   16.4   15.8   15.4   15.0   14.5   13.9   13.6   13.6   13.6   13.6   13.6
+  20.19c full pedal 5000  fuel                   11.5   11.5   11.5   11.5   11.5   10.7   10.0   10.0   10.0   10.0   10.0   10.0   10.0
+  20.19c full pedal 5000  cam target              5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    5.0    0.0    0.0    0.0
+  20.19c full pedal 5000  cam duty               40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0    9.4    9.4    9.4
+  20.19c full pedal 5000  hot fuel                0.0    0.0    0.0    0.0    0.0    0.1    0.2    0.2    0.2    0.2    0.2    0.2    0.2
+  20.19c full pedal 5000  fans                    0.0    0.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+  stock  idle             timing                 10.4   10.4   10.1    9.5    9.0    8.7    8.2    7.6    7.3    7.3    7.3    7.3    7.3
+  stock  idle             plate                  11.5   11.5   11.4   11.6   11.6   11.6   11.6   11.6   11.6   11.6   11.6   11.6   11.6
+  stock  idle             idle target           700.0  700.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0
+  stock  idle             fans                    0.0    0.0    1.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+  stock  cruise           timing                 43.6   43.6   42.6   41.9   41.5   41.2   40.6   40.1   39.8   39.8   39.8   39.8   39.8
+  stock  cruise           fuel                   14.7   14.7   14.7   14.7   14.7   13.4   12.3   12.3   12.3   12.3   12.3   12.3   12.3
+  stock  cruise           cam target             24.0   24.0   24.0   24.0   24.0   24.0   24.0   24.0   24.0   24.0    0.0    0.0    0.0
+  stock  cruise           cam duty               40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0    9.4    9.4    9.4
+  stock  cruise           idle target           700.0  700.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0
+  stock  cruise           hot fuel                0.0    0.0    0.0    0.0    0.0    0.1    0.2    0.2    0.2    0.2    0.2    0.2    0.2
+  stock  cruise           fans                    0.0    0.0    1.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+  stock  cruise           closed loop allowed     1.0    1.0    1.0    1.0    1.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0    0.0
+  stock  full pedal 3000  timing                 13.9   13.9   12.9   12.2   11.8   11.5   10.9   10.4   10.1   10.1   10.1   10.1   10.1
+  stock  full pedal 3000  fuel                   12.1   12.1   12.1   12.1   12.1   11.2   10.4   10.4   10.4   10.4   10.4   10.4   10.4
+  stock  full pedal 3000  cam target             15.0   15.0   15.0   15.0   15.0   15.0   15.0   15.0   15.0   15.0    0.0    0.0    0.0
+  stock  full pedal 3000  cam duty               40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0    9.4    9.4    9.4
+  stock  full pedal 3000  idle target           700.0  700.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0
+  stock  full pedal 3000  hot fuel                0.0    0.0    0.0    0.0    0.0    0.1    0.2    0.2    0.2    0.2    0.2    0.2    0.2
+  stock  full pedal 3000  fans                    0.0    0.0    1.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+  stock  full pedal 5000  timing                 20.2   20.2   19.1   18.5   18.1   17.7   17.2   16.6   16.3   16.3   16.3   16.3   16.3
+  stock  full pedal 5000  fuel                   10.6   10.6   10.6   10.6   10.6    9.9    9.7    9.7    9.7    9.7    9.7    9.7    9.7
+  stock  full pedal 5000  cam target              4.2    4.2    4.2    4.2    4.2    4.2    4.2    4.2    4.2    4.2    0.0    0.0    0.0
+  stock  full pedal 5000  cam duty               40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0   40.0    9.4    9.4    9.4
+  stock  full pedal 5000  idle target           700.0  700.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0  750.0
+  stock  full pedal 5000  hot fuel                0.0    0.0    0.0    0.0    0.0    0.1    0.2    0.2    0.2    0.2    0.2    0.2    0.2
+  stock  full pedal 5000  fans                    0.0    0.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0    2.0
+    106 C: rpm, load, pedal V | hot enrichment, throttle %, closed loop allowed, load limit, plate above idle plate deg
+     2000 0.3 1.4 | 0.0 21.9 1 0.0 13.7
+     2000 0.6 1.4 | 0.0 21.9 1 0.0 13.7
+     2000 1.0 2.0 | 0.0 36.8 1 0.0 26.2
+     2600 0.3 1.4 | 0.0 23.0 1 0.0 13.4
+     2600 0.6 1.4 | 0.0 23.0 1 0.0 13.4
+     2600 1.0 2.0 | 0.2 44.1 0 0.0 31.1
+     3000 0.3 1.4 | 0.2 23.5 0 0.0 13.1
+     3000 0.6 1.4 | 0.2 23.5 0 0.0 13.1
+     3000 1.0 2.0 | 0.2 45.7 0 0.0 31.7
+
+
+OBSERVED IN THE LOGS
+  samples 1573934 | hottest coolant classes (C: samples) {84: 79543, 86: 114969, 88: 54926, 90: 46846, 92: 48839, 94: 12609, 96: 4644, 98: 120}
+  coolant 90 to 92 C: samples 4307, timing against 78 to 88 C: median -0.5, table -0.2
+  coolant 92 to 94 C: samples 5841, timing against 78 to 88 C: median -0.8, table -0.6
+  coolant 94 to 96 C: samples 1194, timing against 78 to 88 C: median -1.2, table -1.1
+  coolant 96 to 98 C: samples 774, timing against 78 to 88 C: median -1.3, table -1.3
+
+
+THE LOAD GATE OF THE HOT ENRICHMENT (corrects item 229)
+  0x036F76 asks 0x022CF4, "is byte [65C5] 1", and takes table 0x0ADA08 then, else 0x0AD9EC.  [65C5] is 1 on a manual gearbox (item 216), so on this car.  0x0ADA08 is 2 x 2 zeros.  Item 229
+  gave the limit of the other table, 0.9 to 1.6.  So on this car there is no load limit; rpm and throttle decide: 2800 rpm with the plate 12 deg above idle, 2400 with 30, 2000 with 50.
+
+READING IT
+  1  In this order: over 90 C timing falls, 95 and 97 C fans, 101 C +0.10 fuel, 105 C +0.20 fuel, 110 C timing at its lowest (-3.9 deg), 112 C A/C off (item 236), 115 C cams parked.
+  2  Boost target, wastegate duty, torque and throttle are not reduced at any temperature, and no code comes up to 125 C.  (Stock duty was 0 here at every temperature because the pressure fed in is
+     over the stock target, so for stock the duty says nothing.)
+  3  The extra fuel also ends closed loop.  On a highway at 3000 rpm the mixture goes to 13.4 at 101 C and 12.3 at 105 C.
+  4  All of it is the same in stock and tune.  The only difference is idle: stock raises it to 750 rpm from 95 C, the tune holds 800 always.
+  5  The car: never over 99 C in 1.57 million samples.  Timing between 90 and 98 C follows the table within 0.3 deg.  The fuel part has never been seen on the car.
+
+LIMITS
+  Steps between the tested temperatures come from the items named, not from this run.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x036F76 ====
+CONTRACT   [7A28] := 1 once smoothed load [6400] is at or over the limit for 6 passes; limit = record 0x0ADA08 (all 0) with manual gearbox [65C5] = 1, as on this car, else 0x0AD9EC(speed, rpm). So no load limit here. (items 229, 487)
+LISTING
+; function 0x036F76..0x03700A  74 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7A24
+036F76: 4F22  sts.l pr,@-r15
+036F78: 4F13  stc.l gbr,@-r15
+036F7A: D055  mov.l @(0x0370D0),r0          ; = 0xFFFF7A24 RAM
+036F7C: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7A24
+036F7E: 7FF8  add #-8,r15
+036F80: D240  mov.l @(0x037084),r2          ; = 0x00022CF4 ROM
+036F82: 420B  jsr @r2                       ; -> 0x022CF4
+036F84: 0009  nop
+036F86: 600C  extu.b r0,r0
+036F88: D647  mov.l @(0x0370A8),r6          ; = 0xFFFF6624 RAM
+036F8A: F568  fmov.s @r6,fr5
+036F8C: D651  mov.l @(0x0370D4),r6          ; = 0xFFFF65FC RAM
+036F8E: 8801  cmp/eq #1,r0
+036F90: D451  mov.l @(0x0370D8),r4          ; = 0x000AD9EC DESC
+036F92: 8F01  bf/s 0x036F98
+036F94: F468  fmov.s @r6,fr4
+036F96: D451  mov.l @(0x0370DC),r4          ; = 0x000ADA08 DESC
+036F98: D251  mov.l @(0x0370E0),r2          ; = 0x000BE8E4 ROM
+036F9A: 420B  jsr @r2                       ; -> 0x0BE8E4
+036F9C: 0009  nop
+036F9E: D24C  mov.l @(0x0370D0),r2          ; = 0xFFFF7A24 RAM
+036FA0: F20A  fmov.s fr0,@r2
+036FA2: D250  mov.l @(0x0370E4),r2          ; = 0xFFFF6400 RAM
+036FA4: F928  fmov.s @r2,fr9
+036FA6: F095  fcmp/gt fr9,fr0
+036FA8: 890F  bt 0x036FCA
+036FAA: E000  mov #0,r0
+036FAC: C01C  mov.b r0,@(28,gbr)            ; gbr+28 = 0xFFFF7A40
+036FAE: D24E  mov.l @(0x0370E8),r2          ; = 0x000BE53C ROM
+036FB0: C41B  mov.b @(27,gbr),r0            ; gbr+27 = 0xFFFF7A3F
+036FB2: 640C  extu.b r0,r4
+036FB4: 420B  jsr @r2                       ; -> 0x0BE53C
+036FB6: E501  mov #1,r5
+036FB8: C01B  mov.b r0,@(27,gbr)            ; gbr+27 = 0xFFFF7A3F
+036FBA: C41B  mov.b @(27,gbr),r0            ; gbr+27 = 0xFFFF7A3F
+036FBC: D54B  mov.l @(0x0370EC),r5          ; = 0x000CBBF3 CAL
+036FBE: 6250  mov.b @r5,r2
+036FC0: 3022  cmp/hs r2,r0
+036FC2: 8B1D  bf 0x037000
+036FC4: E001  mov #1,r0
+036FC6: A01B  bra 0x037000
+036FC8: C004  mov.b r0,@(4,gbr)             ; gbr+4 = 0xFFFF7A28
+036FCA: D249  mov.l @(0x0370F0),r2          ; = 0x000CC25C CAL
+036FCC: F928  fmov.s @r2,fr9
+036FCE: D233  mov.l @(0x03709C),r2          ; = 0xFFFF6350 RAM
+036FD0: F828  fmov.s @r2,fr8
+036FD2: F985  fcmp/gt fr8,fr9
+036FD4: E000  mov #0,r0
+036FD6: 8F12  bf/s 0x036FFE
+036FD8: C01B  mov.b r0,@(27,gbr)            ; gbr+27 = 0xFFFF7A3F
+036FDA: D243  mov.l @(0x0370E8),r2          ; = 0x000BE53C ROM
+036FDC: C41C  mov.b @(28,gbr),r0            ; gbr+28 = 0xFFFF7A40
+036FDE: 2F02  mov.l r0,@r15
+036FE0: 640C  extu.b r0,r4
+036FE2: 420B  jsr @r2                       ; -> 0x0BE53C
+036FE4: E501  mov #1,r5
+036FE6: C01C  mov.b r0,@(28,gbr)            ; gbr+28 = 0xFFFF7A40
+036FE8: C41C  mov.b @(28,gbr),r0            ; gbr+28 = 0xFFFF7A40
+036FEA: 1F01  mov.l r0,@(4,r15)
+036FEC: 660C  extu.b r0,r6
+036FEE: D541  mov.l @(0x0370F4),r5          ; = 0x000CBBF4 CAL
+036FF0: 6250  mov.b @r5,r2
+036FF2: 652C  extu.b r2,r5
+036FF4: 3653  cmp/ge r5,r6
+036FF6: 8B03  bf 0x037000
+036FF8: E000  mov #0,r0
+036FFA: A001  bra 0x037000
+036FFC: C004  mov.b r0,@(4,gbr)             ; gbr+4 = 0xFFFF7A28
+036FFE: C01C  mov.b r0,@(28,gbr)            ; gbr+28 = 0xFFFF7A40
+037000: 7F08  add #8,r15
+037002: 4F17  ldc.l @r15+,gbr
+037004: 4F26  lds.l @r15+,pr
+037006: 000B  rts
+037008: 0009  nop
+;   pool 0x037084: .long 0x00022CF4  ROM
+;   pool 0x03709C: .long 0xFFFF6350  RAM
+;   pool 0x0370A8: .long 0xFFFF6624  RAM
+;   pool 0x0370D0: .long 0xFFFF7A24  RAM
+;   pool 0x0370D4: .long 0xFFFF65FC  RAM
+;   pool 0x0370D8: .long 0x000AD9EC  DESC
+;   pool 0x0370DC: .long 0x000ADA08  DESC
+;   pool 0x0370E0: .long 0x000BE8E4  ROM
+;   pool 0x0370E4: .long 0xFFFF6400  RAM
+;   pool 0x0370E8: .long 0x000BE53C  ROM
+;   pool 0x0370EC: .long 0x000CBBF3  CAL
+;   pool 0x0370F0: .long 0x000CC25C  CAL
+;   pool 0x0370F4: .long 0x000CBBF4  CAL
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AD9EC 2D uint16 10x7 data 0.900024..1.59998
+;   DESC 0x0ADA08 2D uint16 2x2 data 0..0

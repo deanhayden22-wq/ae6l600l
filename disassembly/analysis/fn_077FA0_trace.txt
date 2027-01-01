@@ -120,7 +120,8 @@ ANSWER
          For one of them verified files already carry a consequence: byte [5D85] of 0x016102 can be 1 only while
          the getter returns 0 (launch_closure_trace.txt), and two arms of the overrun ladder 0x03B3DA need [5D85] ==
          1 (overrun_ladder_trace.txt).  The other four callers are not decoded.
-     (c) NOT TRACED.  Count word [9FA8] is read by 0x073A74, 0x074568, 0x08054A, 0x080E92 and 0x081240; the
+     (c) Count word [9FA8] is read by 0x073A74, 0x074568, 0x08054A, 0x080E92 and 0x081240 -- each only as
+         "[9FA8] < 65535", which holds unless the count saturates (item 143, misfire_signal_writer_trace.txt); the
          per-index count bytes [9FD1..9FD4] by four getters held in a pointer table (0x064574 ..); the DTC status
          arrays by whatever reads status indices 0x13 / 0x14 / 0x58.
      Other cells of the same module are read by fuel-side functions too (floats [99A8..99B8], index byte [9FC6],
@@ -139,8 +140,8 @@ ANSWER
      0x0AB928 is flat 0.3; each of the four 2-D surfaces holds +-3999.02 in 90 of its 98 cells and a small value in 8
      (S = 1: +43.9 / -27.0 at N 700..1000, L 0.2..0.31 and +46.0 / -34.5 at N 1400..2000, L 0.42..0.53; S != 1:
      +21.6..22.9 / -8.8..-11.0 at N 1500..2500, L 0.2..0.42 (0.2..0.31 at 2500), times the flat 10).  What magnitude
-     the compared signals have -- so whether 3999.02 means "off" -- is NOT established (their writer 0x0764EE is not
-     decoded).
+     the compared signals have -- so whether 3999.02 means "off" -- is NOT established here; item 143 decodes their
+     writer 0x0764EE: differences of successive crank-window values, so "off" holds if those values are rpm (inferred).
 
 NOTATION AND INPUT MAP (bytes; what an input IS is not established here)
 ;   N    float [0xFFFFA198]   written only by the two callers (0x07593A / 0x075CA8) = float [0xFFFF6624], inside their

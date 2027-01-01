@@ -1,0 +1,66 @@
+====================================================================================================================
+AN AGEING FRONT OXYGEN SENSOR
+====================================================================================================================
+Date           : 2026-12-30 (Batch 45 row 311, corrections item 498)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_ageing_front_sensor.py (all PASS); fn_dump listings.
+Builds on      : items 107, 108 and open-holes 9 (rear trim zeroed in every flashed ROM), 116 (learning), 254 (sensor test), 312 (P2195 / P2196), 152 / 158 (rear sensor).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 311): if the front oxygen sensor reads wrong or answers slowly, how wrong does fuel get before the ECU says anything?
+
+METHOD
+  scripts/trace/emu_ageing_front_sensor.py: whole program with a simple engine whose true lambda is known; the front sensor reads that plus an error, the rear sensor reads the true mixture.  20.19e and stock.
+  scripts/trace/front_sensor_in_logs.py: in steady closed loop the ECU keeps ITS sensor on the command, so the separate wideband against the command shows how far the two sensors are apart.
+
+OBSERVED IN THE PROGRAM
+  rom, where, sensor error (lambda), extra lag ms | after 30, 60, 120, 180 s: true lambda, AFC, AFL, target, rear volts | rear trim allowed, its value | learned cells | new codes
+     20.19e cruise 20 g/s 0 0 | 0.990 0.0 0.0 0.990 0.84 | 0.990 0.0 0.0 0.990 0.84 | 0.990 0.0 0.0 0.990 0.84 | 0.990 0.0 0.0 0.990 0.84 | 1 0.0 | [0.0, 0.0, 0.0, 0.0] | []
+     20.19e cruise 20 g/s 0.02 0 | 0.975 0.7 1.4 0.990 0.85 | 0.970 0.7 1.4 0.990 0.85 | 0.970 0.7 1.4 0.990 0.85 | 0.970 0.7 1.4 0.990 0.85 | 1 0.0 | [0.0, 1.4, 0.0, 0.0] | []
+     20.19e cruise 20 g/s -0.02 0 | 1.004 -0.8 -1.4 0.990 0.11 | 1.010 -0.8 -1.4 0.990 0.12 | 1.010 -0.8 -1.4 0.990 0.12 | 1.010 -0.8 -1.4 0.990 0.12 | 1 0.0 | [0.0, -1.4, 0.0, 0.0] | []
+     20.19e cruise 20 g/s 0.05 0 | 0.953 4.0 1.5 0.990 0.85 | 0.939 0.8 4.6 0.990 0.85 | 0.940 0.8 4.6 0.990 0.85 | 0.940 0.8 4.6 0.990 0.85 | 1 0.0 | [0.0, 4.6, 0.0, 0.0] | []
+     20.19e cruise 20 g/s -0.05 0 | 1.026 -3.9 -1.5 0.990 0.10 | 1.040 -0.8 -4.5 0.990 0.10 | 1.040 -0.8 -4.5 0.990 0.10 | 1.040 -0.8 -4.5 0.990 0.10 | 1 0.0 | [0.0, -4.5, 0.0, 0.0] | []
+     stock cruise 20 g/s 0 0 | 0.990 -0.1 0.0 0.990 0.84 | 0.991 -0.2 0.0 0.991 0.83 | 0.992 -0.3 0.0 0.992 0.82 | 0.993 -0.4 0.0 0.993 0.80 | 1 0.0039 | [0.0, 0.0, 0.0, 0.0] | []
+     stock cruise 20 g/s 0.02 0 | 0.975 0.8 1.5 0.990 0.85 | 0.971 0.5 1.5 0.991 0.85 | 0.973 0.4 1.5 0.993 0.85 | 0.974 0.2 1.5 0.994 0.85 | 1 0.0051 | [0.0, 0.0, 1.5, 0.0] | []
+     stock cruise 20 g/s -0.02 0 | 1.000 -0.0 -1.4 0.982 0.27 | 1.000 0.4 -1.4 0.979 0.55 | 0.998 0.5 -1.4 0.977 0.65 | 0.997 0.6 -1.4 0.977 0.68 | 1 -0.0127 | [0.0, 0.0, -1.4, 0.0] | []
+     stock cruise 20 g/s 0.05 0 | 0.953 4.0 1.5 0.990 0.85 | 0.940 0.6 4.7 0.991 0.85 | 0.943 0.4 4.7 0.993 0.85 | 0.944 0.3 4.7 0.994 0.85 | 1 0.0051 | [0.0, 0.0, 4.7, 0.0] | []
+     stock cruise 20 g/s -0.05 0 | 1.021 -2.9 -1.5 0.979 0.10 | 1.022 2.0 -4.6 0.963 0.10 | 1.009 2.6 -4.6 0.957 0.14 | 1.003 3.3 -4.6 0.952 0.35 | 1 -0.039 | [0.0, 0.0, -4.6, 0.0] | []
+     20.19e cruise 20 g/s 0 300 | 0.990 0.0 0.0 0.990 0.84 | 0.990 0.0 0.0 0.990 0.84 | 0.990 0.0 0.0 0.990 0.84 | 0.990 0.0 0.0 0.990 0.84 | 1 0.0 | [0.0, 0.0, 0.0, 0.0] | []
+     20.19e 28 g/s 0.05 0 | 0.950 3.2 1.6 0.986 0.85 | 0.936 0.8 3.9 0.986 0.85 | 0.937 0.8 3.9 0.986 0.85 | 0.937 0.8 3.9 0.986 0.85 | 1 0.0 | [0.0, 0.0, 3.9, 0.0] | []
+
+
+OBSERVED IN THE LOGS
+  drive | windows of 4 s | wideband / command: quarters
+     11-20 20.19c | 97 | 0.994 1.007 1.013
+     11-24 20.19e | 69 | 1.008 1.013 1.018
+     11-28 20.19e | 50 | 0.999 1.007 1.012
+     12-9 20.19e | 187 | 1.001 1.007 1.012
+     8-14 weekend 20.19c | 95 | 1.000 1.006 1.013
+     8-2 20.19c | 552 | 1.002 1.013 1.020
+     8-4 2 20.19c | 101 | 0.992 1.014 1.023
+     8-4 20.19c | 41 | 0.978 1.011 1.021
+     8 to 15 g/s | 353 | 1.001 1.015 1.026
+     15 to 25 g/s | 476 | 1.000 1.009 1.015
+     25 to 40 g/s | 334 | 1.001 1.009 1.016
+     40 to 80 g/s | 63 | 0.998 1.004 1.008
+
+
+READING IT
+  1  In the tune the engine runs wrong by exactly the sensor error, for as long as it lasts.  AFC and AFL look like a small fuelling correction, nothing else shows.  No code.
+  2  Stock has a second line of defence: the rear sensor moves the closed-loop target ([7904]).  In every flashed ROM that term is held at 0 (open-holes 9: 0x0357C8 / CC and the defined pair 0x035FFC).
+     In stock a sensor that reads 5 % rich is corrected in about 3 minutes; one that reads lean only slowly.
+  3  A code comes only for a big error: P2195 / P2196 at 15 % (item 312), P0171 / P0172 at 27 to 40 % total correction (item 254).  A slow sensor: P015A / P015B at 432 ms delay both ways, P014C / P014D by
+     sharpness (front_sensor_limits_trace.txt).  At steady speed slowness does not change the mixture.
+  4  Full pedal is open loop: the sensor error gets there only through the learned AFL cell of the highest airflow (over 40 g/s), which was still 0 after 107 minutes of driving (item 480).
+  5  This car: wideband and front sensor are 1 % apart (wideband leaner) in every drive from August to December.  No drift.
+
+LIMITS
+  If both sensors drift the same way, the comparison does not show it.  The simple engine has no exhaust leak and no cylinder differences.  The rear sensor curve is a made-up S-curve around lambda 1.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

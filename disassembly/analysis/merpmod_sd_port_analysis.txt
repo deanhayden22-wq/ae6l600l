@@ -1,3 +1,25 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x004A2C   frontO2_scaling_init                     now maf_volts_to_gps_1ms
+  0x0BE830   table_desc_1d_float                      now table_lookup_1D
+  0x0BE8E4   table_desc_2d_typed                      now table_lookup_2D
+  [6624]     rpm_current                              now rpm
+  [B71C]     dtc_master_enable                        now codes_blocked
+Main cells this note mentions, as settled now (the note may read them differently):
+  [61CC] cruise_off_reason_switches
+  [620C] manifold_pressure
+  [6350] coolant_temp
+  [63F8] engine_load
+  [6254] throttle_closed_override
+  [65C0] neutral_switch
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+  [6898] atm_pressure_current
+  [69F0] vapour_valve_share
+  [69FC] vapour_flow_share
+[END OF REPLACED NAMES]
+
 ================================================================================
 MERPMOD SPEED DENSITY PORT — COMPLETE ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

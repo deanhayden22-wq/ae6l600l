@@ -34,7 +34,7 @@ ANSWER IN FOUR LINES
     458 breakpoints).  And 0xFFFF77C8 is compared with / subtracted from 0xFFFF6540, which is the atmospheric-pressure-
     compensated, lag-filtered front-oxygen-sensor lambda ("Front Oxygen Sensor Scaling" x "... Compensation (Atm. Pressure)").
   * Most of the other addends are constant 0.0 in this calibration (their gating or output constants are 0.0 in ROM):
-    0xFFFF781C, 0xFFFF7820, 0xFFFF77F8 and 0xFFFF77F4 (unless [65FC] < 0); 0xFFFF77D8 has no writer at all; the
+    0xFFFF781C, 0xFFFF7820, 0xFFFF77F8 and 0xFFFF77F4 (unless [65FC] < 0); 0xFFFF77D8 has no writer at all [CORRECTED, item 152: 0x033A22 writes -0.06 / a decay to 0]; the
     hand-over offset 0xFFFF77CC captures only when |[6540]-[77C8]| >= 1.0, which the AUDIT shows cannot happen in
     20.19c or stock ([6540] <= 1.7586088 / 1.5310320, [77C8] >= 0.8499756 once [7BDC] is stored; emulated M3-M5), so
     [77CC] is 0 from any in-range state.  The live terms are 1.0 + [77DC] - [77D4] (definition tables, entering

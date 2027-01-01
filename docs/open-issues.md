@@ -23,7 +23,7 @@ diverge from this snapshot.
 > treat anything below as history unless it is repeated here.** Rev-by-rev detail
 > is in `tune-state.md` ("20.18 → 20.19d — reconstructed 2026-08-19").
 
-**On car:** 20.19e since 2026-11-24 (was 20.19c). **Built but never driven:** 20.19d (13 bytes of FLKC
+**On car:** 20.19f since 2026-12-31 (first log reviewed, no urgent issue: `logs/REVIEW_LOG.md` 2026-12-31; was 20.19e from 2026-11-24). **Built but never driven:** 20.19d (13 bytes of FLKC
 calibration at `0xD2F29`–`0xD2F36`; re-check its intent against
 `project_flkc_grid_is_bucketed` before flashing — the question it was built to
 answer has since been settled).
@@ -31,6 +31,8 @@ answer has since been settled).
 ### Update 2026-12-09 — four more 19e days, first highway sample
 
 Full entry in `logs/REVIEW_LOG.md` (2026-12-06 .. 2026-12-09). Dates inferred from the logger clock.
+*(Added to main 2027-01-01; written before 20.19f, which went on the car 2026-12-31. Loads are the log's `load` column, about 5 %
+below the ECU's at 3300-4000 rpm. Above 70 mph 20.19f is 22 % open loop against 48 % here.)*
 
 - **Highway open loop — measured, small gain, still open.** 5th > 70 mph is 48% OL over 143 min. At matched cells
   46.9% vs 53.5% at 19c rates; the 50% crossing moved up 0.025-0.05 load (to 0.80-0.85 at 3100-3700 rpm). Cruise
@@ -43,7 +45,8 @@ Full entry in `logs/REVIEW_LOG.md` (2026-12-06 .. 2026-12-09). Dates inferred fr
 - **Low-rpm pull-away knock in the AVCS +3 zone — repeated.** 5 incidents at 1720-2310 x 1.02-1.18, gears 1-3,
   three at -2.8. 5.1 steps per zone-minute (1600-2400 x 1.0-1.3) vs 1.0 on 19c, but 19c residency is summer
   (timing 15-16 deg) and 19e is cold (17.5 deg). The 11-28 rule was: if it repeats, back the +3 deg off at
-  1600-2200 rpm. **Decision pending.**
+  1600-2200 rpm. Dean chose that on 2026-12-11, but it was never built:
+  the cam maps are the same in 20.19e and 20.19f (`tune-state.md`, "Plan of 2026-12-11").
 - **FLKC axis — works as built.** Cell 16 (2800-3400 x 1.2-1.7) learned -1.0 twice, recovered to 0 in 6-10 min.
 - **OL fuel offset moves day to day at fixed commanded fuel.** Same cell, FFB, IPW and MAF: wideband 12.3-12.4
   on the outbound leg, 13.0-13.3 on the return. The stock front A/F sensor agrees with the wideband and MAF vs
@@ -60,6 +63,7 @@ Full entry in `logs/REVIEW_LOG.md` (2026-12-06 .. 2026-12-09). Dates inferred fr
   the next two days. Pulse width at fixed fuel rose ~0.04 ms across it (what ~0.3-0.5 V less battery voltage adds
   through injector latency). Lead: fuel pump duty tier (33/67/100%) x system voltage. **Next: add battery voltage
   and fuel pump duty to the logger; decode the pump tier logic at `0x4B970`-`0x4BC10` from bytes.**
+  *(The pump logic is decoded: corrections item 324.)*
   Dean: the defrost (A/C compressor) was probably switched on at Concord. Fits the timing; not visible at idle in
   the log. **Cheapest test: defrost on / off in 2 min blocks at a steady 5th-gear cruise, load ~1.0.**
   Second candidate (Dean): catch-can contents drawn into the turbo inlet. Fits direction and the OL-only shape;
@@ -74,8 +78,10 @@ Full entry in `logs/REVIEW_LOG.md`; changeset in `tune-state.md` ("20.19d -> 20.
 
 - **Overrun fuel cut delay — works as built.** Six cells measured, all moved by count x 8 ms. The cut still fires
   on 98% of lifts because shifts keep the pedal at 0 for 0.5-0.8 s. Open: is the delay meant to outlast a shift?
+  *(2026-12-31, corrections item 520: that would take 115 to 150 counts; only 1.7 % of shifts with a cut show knock retard.)*
 - **Highway open loop — improved where sampled, not measured on the highway.** 3300-4000 rpm x load 0.75-0.80:
   17-25% OL vs 38-100% on 11-20 (n = 20-58).
+  *(2026-12-28: that band is logged load; it is roughly 0.79-0.84 in the ECU's load, inferred. See `tune-state.md`, 11-20.)*
 - **AVCS +3 deg at load 1.0-1.3** — delivered, knock-free in 40 s. Low-validation.
 - **Untested on 19e:** the 18 psi boost target (down from 20), WGDC, full torque to 6400 rpm, the new FLKC axis.
 - **Item 1 (injector ceiling)** now matters at a new place: full requested torque runs to 6400 rpm (was tapered to
@@ -96,7 +102,7 @@ Full entry in `logs/REVIEW_LOG.md`. What moved:
   trims -0.8..-3.9% with AFL -3.12. Steady OL reads 0.45 AFR richer than commanded at IAT 52, +0.42 lean at IAT 99.
   It is a **temperature-dependent fuelling error (~7% hot-to-cold in OL)**, cause unknown. Not a MAF-curve tilt.
 
-  **Refined 2026-11-21:** the richness does NOT track intake temperature within the 11-20 drive (steady OL wb-cmd: -0.35 at IAT 40-55, -0.46 at 55-65, -0.63 at 65-75, -0.43 at 75-85). It is a per-day / seasonal offset, not a function of logged IAT. `MAF Compensation (IAT)` (`0xC3BB0`) is all zeros in stock and 19c, so no IAT fuel table is involved. Candidates, none verified: fuel density/temperature, winter blend, MAF sensor.
+  **Refined 2026-11-21:** the richness does NOT track intake temperature within the 11-20 drive (steady OL wb-cmd: -0.35 at IAT 40-55, -0.46 at 55-65, -0.63 at 65-75, -0.43 at 75-85). It is a per-day / seasonal offset, not a function of logged IAT. `MAF Compensation (IAT)` (`0xC3BB0`) is all zeros in stock and 19c, so no IAT fuel table is involved. Candidates, none verified: fuel density/temperature, winter blend, MAF sensor. *(2026-12-31, corrections item 521: confirmed, the program adds nothing but the load compensation, 0 to 7 %. The steady part is load 1.2 to 1.6, 70 to 120 g/s, 3.4 % rich on every day with points.)*
 - **Item 1 (injector ceiling)** — 93.6% at 4618 rpm / 58% throttle / IAT 81 on 8-22. Cold air will make it worse.
 - **NEW: highway open loop.** 5th gear > 70 mph is 42% OL on 11-20. Entry follows load and matches the interpolated
   OL B map crossing 13.82 (`Minimum Active Primary Open Loop Enrichment`) with `CL to OL Delay` = 0. The 3400 rpm
@@ -129,6 +135,14 @@ the shift-knock filter does not explain it. The ECU then **learned FLKC
 −0.25…−1.00 into 2900–4300 × load 1.4–2.8** and reads it back on every later
 traversal (291 samples). This is a new band, lower than the old 3400–3800 one.
 **This is the most actionable open item that does not need new hardware.**
+*(2026-12-26, corrections item 147: the knock task's probe inputs `[8214]` / `[8200]` are 0.0 on every pass and
+cannot have caused it; the step came through the live knock byte. Log `0xFFFF81BA`, `0xFFFF8234`, `0xFFFF81F0`.)*
+*(2026-12-28, corrections item 156: the sample is one A/D read per cylinder over 35° from 20° after the arm-step edge at
+this rpm, and the gain is auto-ranged per cylinder without hysteresis. The ROM adds no signal of its own: either a chip gain
+step that is off at a range switch, or real noise in that window. Add `0xFFFF81D0`..`81D3` (gain index), `0xFFFF81B6`..`81B9`
+(range offset) and f32 `0xFFFF4304` (sample, V) to the log; a flag on the first event after a gain change points at the switch.)*
+*(2026-12-28, corrections item 157: the rest of the knock task (`0x044E04`, `0x04530A`, `0x045572`, `0x045670`) is dead as
+shipped -- the probe mode `[822D]` is 0 on every call -- so the knock byte, FBKC and FLKC are the only knock paths left to log.)*
 
 **3. A(IAT) rollback hot-side cost — two confirmed instances, both trivial so far.**
 The 20.19 global +1.41 rollback shows up as low-rpm light-load knock when hot:
@@ -145,6 +159,11 @@ still missing.
 1.5–1.7 V cells run lean (+3 to +5.5%) while 2.1–2.4 V run rich (−1.5 to −3%).
 The charge-temp hunch **failed on 8-14**: lean returned at IAT 88–91 having
 receded at IAT 93 on 8-8. Mechanism unknown.
+2026-12-26 (corrections item 149): no fuel term in `0x02E000`–`0x03C000` scales with IAT above 40 °C, so the
+fuel tables are not the cause. Next: decode `0x02528A`'s `[68F4]` (−0.19 %/°C, reader unknown) and log it.
+2026-12-28 (corrections item 155): `[68F4]` is the air-density factor of the secondary-air pump model, and reaches fuel only
+as the pump's air flow `[68D8]` while the secondary-air sequencer runs after a cold start; warm it is 0.0. **No warm fuel term
+scales with IAT**, so the lean tilt is not a temperature term in the code; what it is remains open.
 
 ### Downgraded from the 6-7 ACTIVE list
 
@@ -195,7 +214,7 @@ unverified (~8 ms family → 438 ≈ 3.5 s). Either sign is engine-safe to A/B.
 > −20..69.65). (Item 128, 2026-11-29: `0x03F368` is now decoded whole in `timing_sum_trace.txt`;
 > `[7EA0..]` are the reference slots, and the timing-vs-reference monitor `0x02BB10` judges only while
 > `[7FBC]` ≥ 6.0.) Window B (`0xD29C4` = 438, armed since 20.19c) enables flag `[FFFF7FDC]`,
-> which blocks every increment of the integrator and, with byte `[FFFF65C0]` == 1, bleeds it
+> which blocks every increment of the integrator and, with byte `[FFFF65C0]` == 1 (neutral switch, item 216), bleeds it
 > by 0.015 — so arming it can only REMOVE that retard. Still open: whether the integrator is
 > ever non-zero on the car (its bound's four factors come from `0x040AF6`, not decoded),
 > and that "knock" is what drives it (not established either way). Batch 3, item 4.
@@ -213,8 +232,11 @@ unverified (~8 ms family → 438 ≈ 3.5 s). Either sign is engine-safe to A/B.
 > **Update 2026-11-27 (corrections item 117):** RAM 0xFFFF4000..BF9F is zero-filled by DMA on every
 > reset, so `[FFFF69E6]` and `[FFFF7FBC]` are 0 at every kernel start and the latch `[FFFF7FF4]` starts
 > clear. If the integrator's update `0x0410D4` runs once before init `0x026634` sets `[69E6]`, the latch
-> trips at once and `FFFF7FBC` is 0 for the whole drive. That order is still the open question; the log
-> above settles it.
+> trips at once and `FFFF7FBC` is 0 for the whole drive. *(Item 120: the order is fine, `[69E6]` is set first, so the
+> start does not trip it.)*
+>
+> **Update 2026-12-30 (corrections item 464): it does leave 0.** `[7FBC]` is the cold-start retard, about 20 degrees, seen in the timing of
+> twelve logged starts. Window B needs the pedal pressed and released while that retard is on; its effect on the car is still not shown.
 
 **Plan (Dean to schedule):**
 1. 20.18 candidate = single-variable: arm window B 0 → 438 (factory STI value,
@@ -514,6 +536,8 @@ worked.**
   ~13 RQTQ/% at 3200 RPM. Cols 5+ (31% APP onward) preserved from 20.8.
   WOT trigger pushed to 80% APP at RPM ≥ 2000 by Dean's x-axis edit
   (was 86.7% APP); 100% APP only at RPM < 2000.
+- **Not the Cruise / Non-Cruise switch (2026-12-29, item 219):** it does flip in this window (exit at 10.9 % APP at 3000 rpm), but
+  both throttle tables are identical in 20.19c and 20.19e.
 - **Confound:** under-response cluster at 9–12% APP / 2700–3300 RPM is
   **turbo-spool-limited, not pedal-map-limited** — see
   [turbo-character.md](turbo-character.md). v9 may shrink the
@@ -580,7 +604,7 @@ worked.**
 
 **No 20.15 conclusions and no 20.16 levers are being staged from this log.** Required: Dean restarts to clear AVCS, then a normal 30-60 min drive. Re-score G1-G5 from there.
 
-The pre-drive contingency (drop **Min Tip-in IPW Activation 0xCC4A4** from 1.0 → 0.7 ms) is still in the queue *if* G1/G2 miss on a clean drive. Not staged yet.
+The pre-drive contingency (drop **Min Tip-in IPW Activation 0xCC4A4** from 1.0 → 0.7 ms on the old display, 0.250 → 0.175 ms since 2027-01-01) is still in the queue *if* G1/G2 miss on a clean drive. Not staged yet.
 
 ---
 
@@ -819,3 +843,16 @@ KCA separately.
   state; not a calibration issue.
 - **Status:** Closed. If pattern reappears in a log without a recent
   restart event, reopen.
+
+---
+
+## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
+
+| This page says | What the ROM does | Item |
+|---|---|---|
+| 20.17: "per-gear 5th timing comp populated", "verify that it arms" | It cannot act: the result is multiplied by 0 (`0x0D2D48`). No 5th gear timing was ever taken out in 20.17 to 20.19e. | 417 |
+| 20.15: Applied Counter A and tip-in table A as levers | Only the B tables and Compensation C are read. The other 20.15 edits work. | 121, 417 |
+| "No calibration lever gates AVCS by coolant" | There is one: the cams stay parked under 60 C (record `0x0AF6D8`; no definition). | 127 |
+| "Extending AFC decay keeps fuel cooling active" | AFC is the oxygen sensor correction, not acceleration fuel. | 111 |
+| Ghost zone: knock clean when FLKC is back at 0 | A cell at -3.8 clears the whole learned table. See knock.md. | 243 |
+| Combined timing = base + knock advance x IAM | Right, but the Cruise and Non-Cruise knock tables sit on different rpm axes, so the blend moves timing by up to 0.79 degrees. | 128 |

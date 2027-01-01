@@ -1,0 +1,362 @@
+====================================================================================================================
+FIVE OPEN "WHO SETS THIS" POINTS, AND A HEATER RULE FOR THE FRONT OXYGEN SENSOR
+====================================================================================================================
+Date           : 2026-12-30 (Batch 21 row 113, corrections item 308)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_open_setters.py (all PASS); fn_dump listings.
+Builds on      : front_sensor_heater_trace.txt (item 252), purge_permission_trace.txt (item 234), wake_timer_limits_trace.txt (item 289), remaining_sensor_checks_trace.txt (item 305), small_leftovers_020000_trace.txt (item 307).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 113): items 154-289, 305 and 307 left five "what sets this" points open.  Who sets them?
+
+  1. [5C4B], needed for P0030 (item 305).  0x013236 sets it through a pointer table at 0x063608, so the search by address missed it.
+     It is 1 only while the heater is in its last step [5C4A] = 1 and the duty [5C2C] is 100 % [A1].  So P0030 is judged only at full heat.
+  2. BIT 5 OF [6A29], slow opening of the tank vapour valve (item 307).  0x026CF4 sets it.  All of these must hold [B1]:
+       engine running; the normal permission bit 7 off; open-loop enrichment above 0; fuel state [7C9D] = 0;
+       vacuum between the two limits of [6A4D] and [6A4E]; warm-up done [69E8]; [6A51] = 1; no trouble code; no rev-limit cut
+     So tank vapour IS also burned in open loop at light load, up to half open, without the ECU counting it.  Item 234's title says "only in closed loop": that is true for bit 7, not for the valve.
+     Manifold pressure has a second limit, table 0x0AB1B8, but it is all 0 and never blocks.
+  3. THE KEPT BIT IN [399E] (item 289) is P2610's own bit: word 75, mask 4, code record 143 [C1].
+  4. [7829]: 0x033460 writes it together with [7828]: 1 when it sets a closed-loop target, 0 on its special exit (read from the listing, 0x033598 and 0x033636; not run here).
+  5. 0x02A7CC was already answered by item 277: it checks the fault monitors' kept values at key-on.
+
+  A SMALL RULE FOUND ON THE WAY.  0x013108, every 16 ms: the front sensor heater is stopped once when the pedal is stamped on [D1]:
+       a rise of 0.5 degrees or more in one pass, at 36 degrees or more,
+       1 to 18 s after the value [5C10] jumped by 20 or more, in the first 195 s after cranking.
+     0x012EBE then starts it again and does not allow a second stop.  Heater only: no fuel, timing or throttle.
+
+OBSERVED: A1, B1, C1, D1.   INFERRED: that 0x004AB2 stops the heater output (0x012EBE marks it as not running at the same time).
+NEEDS A LOG: nothing.   NOT CHECKED: what the value [5C10] is, and what writes it.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x013040 ====
+CONTRACT   Counts passes in the last heater step [5C4A] = 1 into [5C42].
+LISTING
+; function 0x013040..0x01306E  23 instructions  rom AE5L600L 20g rev 20.19c.bin
+013040: D42F  mov.l @(0x013100),r4          ; = 0x00063608 ROM
+013042: 2FE6  mov.l r14,@-r15
+013044: 4F22  sts.l pr,@-r15
+013046: 6E43  mov r4,r14
+013048: E058  mov #88,r0
+01304A: 064E  mov.l @(r0,r4),r6
+01304C: 6060  mov.b @r6,r0
+01304E: 8801  cmp/eq #1,r0
+013050: 8F08  bf/s 0x013064
+013052: 524C  mov.l @(48,r4),r2
+013054: 6421  mov.w @r2,r4
+013056: D22B  mov.l @(0x013104),r2          ; = 0x000BE554 ROM
+013058: 644D  extu.w r4,r4
+01305A: 420B  jsr @r2                       ; -> 0x0BE554
+01305C: E501  mov #1,r5
+01305E: 56EC  mov.l @(48,r14),r6
+013060: A002  bra 0x013068
+013062: 2601  mov.w r0,@r6
+013064: E600  mov #0,r6
+013066: 2261  mov.w r6,@r2
+013068: 4F26  lds.l @r15+,pr
+01306A: 000B  rts
+01306C: 6EF6  mov.l @r15+,r14
+;   pool 0x013100: .long 0x00063608  ROM
+;   pool 0x013104: .long 0x000BE554  ROM
+
+==== 0x013108 ====
+CONTRACT   Stops the front heater once on a pedal stamp soon after [5C10] jumped.
+LISTING
+; function 0x013108..0x013236  151 instructions  rom AE5L600L 20g rev 20.19c.bin
+013108: D26F  mov.l @(0x0132C8),r2          ; = 0xFFFF64D8 RAM
+01310A: F928  fmov.s @r2,fr9
+01310C: F89C  fmov fr9,fr8
+01310E: D66F  mov.l @(0x0132CC),r6          ; = 0xFFFF5C48 RAM
+013110: E018  mov #24,r0
+013112: F666  fmov.s @(r0,r6),fr6
+013114: F861  fsub fr6,fr8
+013116: E0EC  mov #-20,r0
+013118: F687  fmov.s fr8,@(r0,r6)
+01311A: E018  mov #24,r0
+01311C: F697  fmov.s fr9,@(r0,r6)
+01311E: E0EC  mov #-20,r0
+013120: F666  fmov.s @(r0,r6),fr6
+013122: D26B  mov.l @(0x0132D0),r2          ; = 0x000C03B4 CAL
+013124: F828  fmov.s @r2,fr8
+013126: F865  fcmp/gt fr6,fr8
+013128: 8905  bt 0x013136
+01312A: D26A  mov.l @(0x0132D4),r2          ; = 0x000C03B8 CAL
+01312C: F828  fmov.s @r2,fr8
+01312E: F895  fcmp/gt fr9,fr8
+013130: 8901  bt 0x013136
+013132: A001  bra 0x013138
+013134: E201  mov #1,r2
+013136: E200  mov #0,r2
+013138: 2620  mov.b r2,@r6
+01313A: D467  mov.l @(0x0132D8),r4          ; = 0x00063608 ROM
+01313C: E500  mov #0,r5
+01313E: 2FC6  mov.l r12,@-r15
+013140: 2FD6  mov.l r13,@-r15
+013142: 2FE6  mov.l r14,@-r15
+013144: 4F22  sts.l pr,@-r15
+013146: 7FFC  add #-4,r15
+013148: 6E43  mov r4,r14
+01314A: 6C53  mov r5,r12
+01314C: D663  mov.l @(0x0132DC),r6          ; = 0xFFFF67EE RAM
+01314E: D264  mov.l @(0x0132E0),r2          ; = 0x00022F92 ROM
+013150: 420B  jsr @r2                       ; -> 0x022F92
+013152: 6D61  mov.w @r6,r13
+013154: 600C  extu.b r0,r0
+013156: 8801  cmp/eq #1,r0
+013158: 8B06  bf 0x013168
+01315A: E050  mov #80,r0
+01315C: 02EE  mov.l @(r0,r14),r2
+01315E: E600  mov #0,r6
+013160: 2260  mov.b r6,@r2
+013162: 52EE  mov.l @(56,r14),r2
+013164: A00A  bra 0x01317C
+013166: 2260  mov.b r6,@r2
+013168: 52E5  mov.l @(20,r14),r2
+01316A: F828  fmov.s @r2,fr8
+01316C: D25D  mov.l @(0x0132E4),r2          ; = 0x000C03BC CAL
+01316E: F928  fmov.s @r2,fr9
+013170: F985  fcmp/gt fr8,fr9
+013172: 8903  bt 0x01317C
+013174: E050  mov #80,r0
+013176: 02EE  mov.l @(r0,r14),r2
+013178: E601  mov #1,r6
+01317A: 2260  mov.b r6,@r2
+01317C: E050  mov #80,r0
+01317E: 06EE  mov.l @(r0,r14),r6
+013180: 6060  mov.b @r6,r0
+013182: 8801  cmp/eq #1,r0
+013184: 8B08  bf 0x013198
+013186: E054  mov #84,r0
+013188: 02EE  mov.l @(r0,r14),r2
+01318A: 6620  mov.b @r2,r6
+01318C: 2668  tst r6,r6
+01318E: 8B03  bf 0x013198
+013190: 52EB  mov.l @(44,r14),r2
+013192: E600  mov #0,r6
+013194: A008  bra 0x0131A8
+013196: 2261  mov.w r6,@r2
+013198: 52EB  mov.l @(44,r14),r2
+01319A: 6421  mov.w @r2,r4
+01319C: D252  mov.l @(0x0132E8),r2          ; = 0x000BE554 ROM
+01319E: 644D  extu.w r4,r4
+0131A0: 420B  jsr @r2                       ; -> 0x0BE554
+0131A2: E501  mov #1,r5
+0131A4: 52EB  mov.l @(44,r14),r2
+0131A6: 2201  mov.w r0,@r2
+0131A8: E050  mov #80,r0
+0131AA: 02EE  mov.l @(r0,r14),r2
+0131AC: 6620  mov.b @r2,r6
+0131AE: E054  mov #84,r0
+0131B0: 02EE  mov.l @(r0,r14),r2
+0131B2: 2260  mov.b r6,@r2
+0131B4: D64D  mov.l @(0x0132EC),r6          ; = 0x000C035C CAL
+0131B6: 6261  mov.w @r6,r2
+0131B8: 652D  extu.w r2,r5
+0131BA: 62DD  extu.w r13,r2
+0131BC: 3253  cmp/ge r5,r2
+0131BE: 891B  bt 0x0131F8
+0131C0: E050  mov #80,r0
+0131C2: 02EE  mov.l @(r0,r14),r2
+0131C4: 6020  mov.b @r2,r0
+0131C6: 8801  cmp/eq #1,r0
+0131C8: 8B16  bf 0x0131F8
+0131CA: 56EB  mov.l @(44,r14),r6
+0131CC: 6661  mov.w @r6,r6
+0131CE: D548  mov.l @(0x0132F0),r5          ; = 0x000C035E CAL
+0131D0: 6251  mov.w @r5,r2
+0131D2: 3622  cmp/hs r2,r6
+0131D4: 8B10  bf 0x0131F8
+0131D6: 56EB  mov.l @(44,r14),r6
+0131D8: 6661  mov.w @r6,r6
+0131DA: D546  mov.l @(0x0132F4),r5          ; = 0x000C0360 CAL
+0131DC: 6251  mov.w @r5,r2
+0131DE: 3626  cmp/hi r2,r6
+0131E0: 890A  bt 0x0131F8
+0131E2: D63A  mov.l @(0x0132CC),r6          ; = 0xFFFF5C48 RAM
+0131E4: 6060  mov.b @r6,r0
+0131E6: 8801  cmp/eq #1,r0
+0131E8: 8B06  bf 0x0131F8
+0131EA: 56EE  mov.l @(56,r14),r6
+0131EC: 6260  mov.b @r6,r2
+0131EE: 2228  tst r2,r2
+0131F0: 8B02  bf 0x0131F8
+0131F2: 52EF  mov.l @(60,r14),r2
+0131F4: E601  mov #1,r6
+0131F6: 2260  mov.b r6,@r2
+0131F8: 52EF  mov.l @(60,r14),r2
+0131FA: 6020  mov.b @r2,r0
+0131FC: 8801  cmp/eq #1,r0
+0131FE: 8B14  bf 0x01322A
+013200: 52E6  mov.l @(24,r14),r2
+013202: F88D  fldi0 fr8
+013204: F28A  fmov.s fr8,@r2
+013206: 52ED  mov.l @(52,r14),r2
+013208: E600  mov #0,r6
+01320A: 2260  mov.b r6,@r2
+01320C: D23A  mov.l @(0x0132F8),r2          ; = 0x0000317C ROM
+01320E: 420B  jsr @r2                       ; -> 0x00317C
+013210: E410  mov #16,r4
+013212: 2F02  mov.l r0,@r15
+013214: D639  mov.l @(0x0132FC),r6          ; = 0x00004AB2 ROM
+013216: 460B  jsr @r6                       ; -> 0x004AB2
+013218: 64CC  extu.b r12,r4
+01321A: D639  mov.l @(0x013300),r6          ; = 0x00003190 ROM
+01321C: 64F2  mov.l @r15,r4
+01321E: 7F04  add #4,r15
+013220: 4F26  lds.l @r15+,pr
+013222: 6EF6  mov.l @r15+,r14
+013224: 6DF6  mov.l @r15+,r13
+013226: 462B  jmp @r6                       ; -> 0x003190
+013228: 6CF6  mov.l @r15+,r12
+01322A: 7F04  add #4,r15
+01322C: 4F26  lds.l @r15+,pr
+01322E: 6EF6  mov.l @r15+,r14
+013230: 6DF6  mov.l @r15+,r13
+013232: 000B  rts
+013234: 6CF6  mov.l @r15+,r12
+;   pool 0x0132C8: .long 0xFFFF64D8  RAM
+;   pool 0x0132CC: .long 0xFFFF5C48  RAM
+;   pool 0x0132D0: .long 0x000C03B4  CAL
+;   pool 0x0132D4: .long 0x000C03B8  CAL
+;   pool 0x0132D8: .long 0x00063608  ROM
+;   pool 0x0132DC: .long 0xFFFF67EE  RAM
+;   pool 0x0132E0: .long 0x00022F92  ROM
+;   pool 0x0132E4: .long 0x000C03BC  CAL
+;   pool 0x0132E8: .long 0x000BE554  ROM
+;   pool 0x0132EC: .long 0x000C035C  CAL
+;   pool 0x0132F0: .long 0x000C035E  CAL
+;   pool 0x0132F4: .long 0x000C0360  CAL
+;   pool 0x0132F8: .long 0x0000317C  ROM
+;   pool 0x0132FC: .long 0x00004AB2  ROM
+;   pool 0x013300: .long 0x00003190  ROM
+
+==== 0x013236 ====
+CONTRACT   [5C4B] := 1 when [5C4A] = 1 and duty [5C2C] is 100 %. Needed by P0030.
+LISTING
+; function 0x013236..0x013274  31 instructions  rom AE5L600L 20g rev 20.19c.bin
+013236: D428  mov.l @(0x0132D8),r4          ; = 0x00063608 ROM
+013238: 2FE6  mov.l r14,@-r15
+01323A: 4F22  sts.l pr,@-r15
+01323C: E058  mov #88,r0
+01323E: 064E  mov.l @(r0,r4),r6
+013240: 6060  mov.b @r6,r0
+013242: 8801  cmp/eq #1,r0
+013244: 8F0F  bf/s 0x013266
+013246: 6E43  mov r4,r14
+013248: 52E4  mov.l @(16,r14),r2
+01324A: F428  fmov.s @r2,fr4
+01324C: D22D  mov.l @(0x013304),r2          ; = 0x000BE608 ROM
+01324E: C72E  mova @(0x013308),r0           ; -> 0x013308: long 0x3CC80000 f32 0.02441406
+013250: F608  fmov.s @r0,fr6
+013252: C72E  mova @(0x01330C),r0           ; -> 0x01330C: long 0x42C80000 f32 100
+013254: 420B  jsr @r2                       ; -> 0x0BE608
+013256: F508  fmov.s @r0,fr5
+013258: 620C  extu.b r0,r2
+01325A: 2228  tst r2,r2
+01325C: 8B03  bf 0x013266
+01325E: E05C  mov #92,r0
+013260: 02EE  mov.l @(r0,r14),r2
+013262: A003  bra 0x01326C
+013264: E601  mov #1,r6
+013266: E05C  mov #92,r0
+013268: 02EE  mov.l @(r0,r14),r2
+01326A: E600  mov #0,r6
+01326C: 2260  mov.b r6,@r2
+01326E: 4F26  lds.l @r15+,pr
+013270: 000B  rts
+013272: 6EF6  mov.l @r15+,r14
+;   pool 0x0132D8: .long 0x00063608  ROM
+;   pool 0x013304: .long 0x000BE608  ROM
+
+==== 0x013274 ====
+CONTRACT   Defaults of the kept values [20B0] and [20B8].
+LISTING
+; function 0x013274..0x01328E  13 instructions  rom AE5L600L 20g rev 20.19c.bin
+013274: 4F22  sts.l pr,@-r15
+013276: D426  mov.l @(0x013310),r4          ; = 0xFFFF20B0 RAM
+013278: D226  mov.l @(0x013314),r2          ; = 0x000BDBCC ROM
+01327A: D627  mov.l @(0x013318),r6          ; = 0x000C03A8 CAL
+01327C: 420B  jsr @r2                       ; -> 0x0BDBCC
+01327E: F468  fmov.s @r6,fr4
+013280: D226  mov.l @(0x01331C),r2          ; = 0x000BE9A0 ROM
+013282: 420B  jsr @r2                       ; -> 0x0BE9A0
+013284: E400  mov #0,r4
+013286: D226  mov.l @(0x013320),r2          ; = 0xFFFF20B8 RAM
+013288: 4F26  lds.l @r15+,pr
+01328A: 000B  rts
+01328C: 2201  mov.w r0,@r2
+;   pool 0x013310: .long 0xFFFF20B0  RAM
+;   pool 0x013314: .long 0x000BDBCC  ROM
+;   pool 0x013318: .long 0x000C03A8  CAL
+;   pool 0x01331C: .long 0x000BE9A0  ROM
+;   pool 0x013320: .long 0xFFFF20B8  RAM
+
+==== 0x004AB2 ====
+CONTRACT   Asks for output channel R4 to stop (inferred from its callers).
+LISTING
+; function 0x004AB2..0x004B1C  53 instructions  rom AE5L600L 20g rev 20.19c.bin
+004AB2: 2FE6  mov.l r14,@-r15
+004AB4: 2FD6  mov.l r13,@-r15
+004AB6: 4F22  sts.l pr,@-r15
+004AB8: D35C  mov.l @(0x004C2C),r3          ; = 0x0000317C ROM
+004ABA: 7FF8  add #-8,r15
+004ABC: 2F40  mov.b r4,@r15
+004ABE: 430B  jsr @r3                       ; -> 0x00317C
+004AC0: E410  mov #16,r4
+004AC2: 1F01  mov.l r0,@(4,r15)
+004AC4: DD5A  mov.l @(0x004C30),r13         ; = 0xFFFF40F2 RAM
+004AC6: 6EF0  mov.b @r15,r14
+004AC8: 6EEC  extu.b r14,r14
+004ACA: 60E3  mov r14,r0
+004ACC: 03DC  mov.b @(r0,r13),r3
+004ACE: 633C  extu.b r3,r3
+004AD0: 2338  tst r3,r3
+004AD2: 8F14  bf/s 0x004AFE
+004AD4: E401  mov #1,r4
+004AD6: D057  mov.l @(0x004C34),r0          ; = 0xFFFF40F5 RAM
+004AD8: 03EC  mov.b @(r0,r14),r3
+004ADA: 633C  extu.b r3,r3
+004ADC: 2338  tst r3,r3
+004ADE: 8F0B  bf/s 0x004AF8
+004AE0: 0009  nop
+004AE2: E302  mov #2,r3
+004AE4: D054  mov.l @(0x004C38),r0          ; = 0xFFFF40F3 RAM
+004AE6: E500  mov #0,r5
+004AE8: 0E34  mov.b r3,@(r0,r14)
+004AEA: B10E  bsr 0x004D0A
+004AEC: 64F0  mov.b @r15,r4
+004AEE: 60E3  mov r14,r0
+004AF0: E302  mov #2,r3
+004AF2: 0D34  mov.b r3,@(r0,r13)
+004AF4: A00B  bra 0x004B0E
+004AF6: 0009  nop
+004AF8: 60E3  mov r14,r0
+004AFA: A008  bra 0x004B0E
+004AFC: 0D44  mov.b r4,@(r0,r13)
+004AFE: 60E3  mov r14,r0
+004B00: 03DC  mov.b @(r0,r13),r3
+004B02: 603C  extu.b r3,r0
+004B04: 8803  cmp/eq #3,r0
+004B06: 8F02  bf/s 0x004B0E
+004B08: 0009  nop
+004B0A: 60E3  mov r14,r0
+004B0C: 0D44  mov.b r4,@(r0,r13)
+004B0E: 54F1  mov.l @(4,r15),r4
+004B10: D34A  mov.l @(0x004C3C),r3          ; = 0x00003190 ROM
+004B12: 7F08  add #8,r15
+004B14: 4F26  lds.l @r15+,pr
+004B16: 6DF6  mov.l @r15+,r13
+004B18: 432B  jmp @r3                       ; -> 0x003190
+004B1A: 6EF6  mov.l @r15+,r14
+;   pool 0x004C2C: .long 0x0000317C  ROM
+;   pool 0x004C30: .long 0xFFFF40F2  RAM
+;   pool 0x004C34: .long 0xFFFF40F5  RAM
+;   pool 0x004C38: .long 0xFFFF40F3  RAM
+;   pool 0x004C3C: .long 0x00003190  ROM

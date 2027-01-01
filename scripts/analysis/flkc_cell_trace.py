@@ -24,6 +24,10 @@ Band selection replicates the ECU exactly (selector 0x0461D2):
   the boundary (50 rpm at 0xD2F24, 0.02 load at 0xD2F38). Upward changes are
   immediate. cell = rpm_band * 5 + load_band.
 
+The load band is picked with the ECU's load (scripts/ecu_load.py), not the log's
+`load` column. The bin comes from logs/rom_rev_map.csv, or from --rom; if neither
+names one the script stops. `--load log` reproduces the old behaviour.
+
 Usage:
     python scripts/analysis/flkc_cell_trace.py "logs/8-14 weekend 20.19c/8-14 weekend 20.19c.csv"
     python scripts/analysis/flkc_cell_trace.py <csv> --rom "rom/AE5L600L 20g rev 20.19d.bin"
@@ -33,8 +37,11 @@ import os
 import struct
 import sys
 
+import numpy as np
+
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
-DEFAULT_ROM = os.path.join(REPO, "rom", "AE5L600L 20g rev 20.19c.bin")
+sys.path.insert(0, os.path.join(REPO, "scripts"))
+import ecu_load  # noqa: E402
 
 RPM_AXIS_ADDR, RPM_N = 0xD2F0C, 6
 LOAD_AXIS_ADDR, LOAD_N = 0xD2F28, 4
@@ -67,43 +74,71 @@ def band(value, bounds, prev, hyst):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if not args:
-        sys.exit(__doc__)
-    csv_path = args[0]
-    rom_path = DEFAULT_ROM
-    if "--rom" in sys.argv:
-        rom_path = sys.argv[sys.argv.index("--rom") + 1]
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("csv")
+    ap.add_argument("--rom", help="bin the car was running (default: from logs/rom_rev_map.csv)")
+    ap.add_argument("--load", choices=["ecu", "log"], default="ecu", help="which load picks the band")
+    a = ap.parse_args()
+    csv_path, rom_path = a.csv, a.rom
+    if rom_path is None:
+        rev = ecu_load.rev_for_log(csv_path)
+        if rev is None:
+            sys.exit("this log is not in logs/rom_rev_map.csv: pass --rom <the bin the car was running>")
+        try:
+            rom_path = str(ecu_load.bin_for_rev(rev))
+        except ecu_load.NoEcuLoad as e:
+            sys.exit(f"{e}: pass --rom <the bin the car was running>")
     cal = read_cal(rom_path)
     print(f"ROM : {os.path.basename(rom_path)}")
     print(f"  RPM  boundaries {cal['rpm']}   hyst {cal['rpm_hyst']}")
     print(f"  LOAD boundaries {cal['load']}  hyst {cal['load_hyst']}")
-    print(f"LOG : {os.path.basename(csv_path)}\n")
+    print(f"LOG : {os.path.basename(csv_path)}")
+
+    with open(csv_path, newline="", encoding="utf-8", errors="replace") as f:
+        rows = list(csv.DictReader(f))
+
+    def num(s):
+        try:
+            return float(s)
+        except (TypeError, ValueError):
+            return float("nan")
+    names = rows[0] if rows else {}
+    cols = {c: np.array([num(r.get(c)) for r in rows]) for c in
+            ("RPM", "load", "FLKC", "MAP", "mrp", "ATM(psi)", "ECU_load", "seam", "time") if c in names}
+    if "load" not in cols and {"MAF", "RPM"} <= set(names):       # raw logger file
+        maf = np.array([num(r.get("MAF")) for r in rows])
+        cols["load"] = maf * 60 / np.where(cols["RPM"] == 0, np.nan, cols["RPM"])
+    lack = [c for c in ("RPM", "load", "FLKC") if c not in cols]
+    if lack:
+        sys.exit("log has no column(s): " + ", ".join(lack))
+    if a.load == "log":
+        loads, used, note = cols["load"], ecu_load.LOG, "asked for"
+    else:
+        loads, used, note = ecu_load.cell_load(cols, rom=rom_path, rate_hz=ecu_load.log_rate(cols.get("time")))
+    print(f"LOAD: {used} ({note})\n")
 
     prpm = pload = None
     prev_cell = prev_flkc = None
     traversal = incell = 0
     incell_steps, traversal_steps = [], []
     n = 0
-    with open(csv_path, newline="", encoding="utf-8", errors="replace") as f:
-        for row in csv.DictReader(f):
-            try:
-                rpm = float(row["RPM"]); load = float(row["load"]); flkc = float(row["FLKC"])
-            except (ValueError, KeyError, TypeError):
-                continue
-            n += 1
-            rb = band(rpm, cal["rpm"], prpm, cal["rpm_hyst"])
-            lb = band(load, cal["load"], pload, cal["load_hyst"])
-            prpm, pload = rb, lb
-            cell = rb * 5 + lb
-            if prev_cell is not None and flkc != prev_flkc:
-                d = round(flkc - prev_flkc, 4)
-                if cell != prev_cell:
-                    traversal += 1; traversal_steps.append(d)
-                else:
-                    incell += 1
-                    incell_steps.append((row.get("time", "?"), rpm, load, cell, prev_flkc, flkc, d))
-            prev_cell, prev_flkc = cell, flkc
+    for row, rpm, load, flkc in zip(rows, cols["RPM"].tolist(), loads.tolist(), cols["FLKC"].tolist()):
+        if rpm != rpm or load != load or flkc != flkc:
+            continue
+        n += 1
+        rb = band(rpm, cal["rpm"], prpm, cal["rpm_hyst"])
+        lb = band(load, cal["load"], pload, cal["load_hyst"])
+        prpm, pload = rb, lb
+        cell = rb * 5 + lb
+        if prev_cell is not None and flkc != prev_flkc:
+            d = round(flkc - prev_flkc, 4)
+            if cell != prev_cell:
+                traversal += 1; traversal_steps.append(d)
+            else:
+                incell += 1
+                incell_steps.append((row.get("time", "?"), rpm, load, cell, prev_flkc, flkc, d))
+        prev_cell, prev_flkc = cell, flkc
 
     print(f"samples parsed        : {n}")
     print(f"FLKC changes total    : {traversal + incell}")

@@ -1,0 +1,30 @@
+====================================================================================================================
+SMALL QUESTIONS LEFT OPEN BY FINISHED ITEMS, AND A CORRECTION TO ITEM 448
+====================================================================================================================
+Date           : 2026-12-30 (Batch 39 row 259, corrections item 449)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_cells_without_store.py (all PASS); fn_dump listings.
+Builds on      : every "not established" line from item 134 on.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTIONS (rows 259 and 260): which small questions left open by finished items can the code answer?
+
+  Nearly all had been answered by a later item without a note in the earlier one.  18 lines now carry the answer.
+  Two are new here:
+    0x016776 (clears the network fault byte [5E40]) has one caller, 0x04AFFC, which runs only for "clear codes".
+    [67EE] counts 1.024 s steps since cranking ended.
+  What remains needs the car (docs/car-log-list.md), a wiring diagram (pins, which relay), or the data sheet of a chip.
+
+CORRECTION TO ITEM 448
+  Its rule took any cell 1 to 3 bytes after a named cell for a part of that cell.  That is only so if some code uses the named cell
+  with that width.  311 more cells got a name here, and 17 cells called "work" that another function reads are now called "out".
+  The rule also left out cells that ordinary code between the lock functions uses (fuel pump, plate target); they are named too.
+  With the corrected check R5: every RAM cell used outside the lock code has a name or is part of a named one.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

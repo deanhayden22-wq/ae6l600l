@@ -1,0 +1,33 @@
+====================================================================================================================
+WHAT THE TUNING NOTES STILL SAY THAT THE ROM DOES NOT DO
+====================================================================================================================
+Date           : 2026-12-30 (Batch 38 row 252, corrections item 442)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_docs_against_findings.py (all PASS); fn_dump listings.
+Builds on      : items 108 to 441; the notes in docs/.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 252): which statements in the eight notes used for tuning are no longer true?
+
+  39.  Each note now has a table "No longer true" with the old statement, what the ROM does, and the item: at the top, in open-issues.md at
+  the end.  Six lines that would have led to a wrong edit are corrected in place too.
+
+THE ONES THAT CHANGE AN EDIT
+  Open loop fuel    only the KCA Alternate Mode map is read; B Low, B High and Failsafe are not [N1].
+  5th gear timing   the table filled in for 20.17 is multiplied by 0.  No timing was ever taken out in 5th gear [N5].
+  Torque limit      pedal-throttle.md said 500 in every gear; it is 350 in gears 4 to 6 [N3].
+  Soft rev cut      20.19e raised the 6400 rpm row to 350 at full pedal; two notes still list it as part of the soft cut [N4].
+  AFC               is the oxygen sensor correction, not acceleration fuel; it has no decay table.
+  Learned knock     a cell at -3.8 can clear the whole learned table, so FLKC back at 0 does not prove the knock is gone (item 243).
+
+LIMITS
+  Only what the ROM can decide was checked.  Statements about the drives (spool, hunting, lean spikes, knock counts) were left alone.
+  tune-state.md, boost-control.md, cruise-tables.md and injector-rescale.md were not read line by line here.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

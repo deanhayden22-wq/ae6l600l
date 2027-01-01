@@ -889,7 +889,8 @@ def test_oracle_0F1048_gap(tuned):
               f65d0=0, b0=0, b1=0, b2=0)
     got = run_03B668(mut, st)[0]
     want = P.launch_oracle(mut, dict(speed=30.0, flag_65d0=0, rpm=6600.0, prior=0, path='A'))
-    check(got[1:] == (1, 1) and (want[B1], want[B2]) == (0, 0),
+    # the oracle was corrected after this test was written (patch_emulate.py reads 0x0F1048 now): both must agree
+    check(got[1:] == (1, 1) and (want[B1], want[B2]) == (1, 1),
           f'0x0F1048 gap: emulator {got[1:]} oracle {(want[B1], want[B2])}')
     check(audit_oracle(mut, True, st)[:3] == got, 'audit oracle follows [0x0F1048]')
     mut2 = bytearray(tuned)

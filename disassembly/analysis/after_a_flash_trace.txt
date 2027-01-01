@@ -1,0 +1,54 @@
+====================================================================================================================
+AFTER A FLASH: WHAT IS LEARNED AGAIN, AND WHEN
+====================================================================================================================
+Date           : 2026-12-30 (Batch 43 row 293, corrections item 480)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_after_a_flash.py (all PASS); fn_dump listings.
+Builds on      : items 124, 127 (cam zero), 212, 235, 246, 379, 473, 474, 476.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 293): a flash wipes the learned values.  In which order and how long do they come back, and what is off until then?
+
+METHOD
+  scripts/trace/emu_after_a_flash.py: whole program, kept cam zero empty (default 30.0, byte [36E8] = 0), small cam model with a chosen true rest position.
+  scripts/trace/after_flash_in_logs.py: 20 cold starts of the logs, and AFL per airflow cell since the two flashes that have a log of the first start.
+  The start values and times of IAM, FLKC, AFL, idle air and throttle zero come from the items above; they were not measured again here.
+
+OBSERVED IN THE EMULATOR
+  idle steps: 1300 rpm at 45 C, 1300 at 62, 1110 at 62, 1090 at 62: (learned, zero deg, cam reading deg)
+     20.19e true rest 20.0 (0, 30.0, 0.0) (0, 30.0, 0.0) (0, 30.0, 0.0) (1, 20.2, 0.0)
+     20.19e true rest 33.5 (0, 30.0, 3.5) (0, 30.0, 3.5) (0, 30.0, 3.5) (1, 33.3, 0.2)
+     20.19e true rest 36.0 (0, 30.0, 6.0) (0, 30.0, 6.0) (0, 30.0, 6.0) (1, 35.8, 0.2)
+     20.19c true rest 20.0 (0, 30.0, 0.0) (0, 30.0, 0.0) (0, 30.0, 0.0) (1, 20.2, 0.0)
+     20.19c true rest 33.5 (0, 30.0, 3.5) (0, 30.0, 3.5) (0, 30.0, 3.5) (1, 33.3, 0.2)
+     20.19c true rest 36.0 (0, 30.0, 6.0) (0, 30.0, 6.0) (0, 30.0, 6.0) (1, 35.8, 0.2)
+     stock true rest 20.0 (0, 30.0, 0.0) (0, 30.0, 0.0) (0, 30.0, 0.0) (1, 20.2, 0.0)
+     stock true rest 33.5 (0, 30.0, 3.5) (0, 30.0, 3.5) (0, 30.0, 3.5) (1, 33.3, 0.2)
+     stock true rest 36.0 (0, 30.0, 6.0) (0, 30.0, 6.0) (0, 30.0, 6.0) (1, 35.8, 0.2)
+     20.19e driven off unlearned (learned, target, cam, duty) (0, 14.8, 0.0, 9.4) | learned ms after the idle begins 2272 | driven again (1, 14.8, 14.9, 40.0)
+     20.19c driven off unlearned (learned, target, cam, duty) (0, 12.0, 0.0, 9.4) | learned ms after the idle begins 2272 | driven again (1, 12.0, 12.5, 40.0)
+     stock driven off unlearned (learned, target, cam, duty) (0, 17.5, 0.0, 9.4) | learned ms after the idle begins 2272 | driven again (1, 17.5, 17.8, 40.0)
+
+
+  The same rule in the bytes: avcs_target_trace.txt 2d; count [9130] >= 10 is seconds above 50 C.
+
+OBSERVED IN THE LOGS
+  Cam reading at cold idle: 3.0 (mean) on the first start after 20.19e (11-24), 3.6 after 20.19c (7-29), 0.0 on the 18 other cold starts.
+  Both fall to 0 within about a second of rpm first going under 1100, at 62 C coolant.
+  AFL above 40 g/s: still 0 in the last log of 11-28, 107 min and 54 km after 20.19e; -0.8 at 25 min after 20.19c, 0 again in the 8-2 logs.
+
+INFERRED
+  The true rest position of this engine is about 33 to 34 degrees on the ECU's scale (30 + 3 to 4), so the unlearned default shows as 3 to 4 degrees of cam that is not there.
+  A cold cam reading above 0 therefore tells from a log that the learned values were wiped.  Two cases seen, no counter-example in 18.
+
+LIMITS
+  Parked cams were not seen in a log while driving: both first drives had their idle before driving off.  What parked cams cost in power is not known from here.
+  The 11-20 log also starts with IAM 0.0, but only for the first sample: the logger, not the ECU.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

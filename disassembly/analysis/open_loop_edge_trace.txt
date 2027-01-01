@@ -1,0 +1,91 @@
+====================================================================================================================
+CRUISING AT THE EDGE OF OPEN LOOP
+====================================================================================================================
+Date           : 2026-12-30 (Batch 44 row 304, corrections item 491)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_open_loop_edge.py (all PASS); fn_dump listings.
+Builds on      : items 123 (enrichment map), 220 (closed loop permission), 479 (rolling into full pedal).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 304): how often does the car hop between closed and open loop at steady speed, what does the mixture do, and which cells set the edge?
+
+METHOD
+  scripts/trace/open_loop_hops_in_logs.py: warm steady driving in the 20.19c and 20.19e logs: over 30 mph, speed within 3 mph and engine speed within 150 rpm over 4 s.
+  scripts/trace/emu_open_loop_edge.py: load moved slowly up and down at fixed engine speed in the whole program; a wobble at the edge; the delay word changed in a copy.
+
+OBSERVED IN THE LOGS (wideband = middle value)
+  steady driving: samples 444674 | load, seconds, % open loop, hops to open per minute, wideband middle closed, open
+    0.3    305   0.2  0.00 14.55 -
+    0.4   1744   0.1  0.00 14.55 14.55
+    0.5   2381   0.1  0.00 14.55 15.08
+    0.6   2199   0.2  0.00 14.51 14.38
+    0.7   2281   0.5  0.03 14.47 14.42
+    0.8   2786  22.4  8.48 14.42 13.79
+    0.9   2792  64.2 14.33 14.42 13.20
+    1.0   1832  79.0 10.42 14.55 12.99
+    1.1    700  93.1  8.23 14.55 12.82
+    1.2    313  98.7  1.54 14.30 12.23
+    1.3    276  99.9  0.43 - 12.02
+    1.4    150 100.0  0.00 - 12.02
+    1.5     22  99.6  2.73 - 12.19
+  hops 1436 | s in open loop [0.28, 1.08, 3.2] | highest load [0.87, 0.94, 1.06] | richest command [12.83, 13.36, 13.77] | wideband before [13.75, 14.21, 14.64] lowest in it [12.07, 12.87, 13.41]
+  by engine speed: rpm, hops, middle load at the hop, middle mph
+     2000 42 hops, load [1.08, 1.11, 1.14] mph 55
+     2250 67 hops, load [1.03, 1.05, 1.09] mph 60
+     2500 98 hops, load [0.98, 1.0, 1.03] mph 66
+     2750 206 hops, load [0.95, 0.97, 1.0] mph 73
+     3000 564 hops, load [0.87, 0.89, 0.92] mph 80
+     3250 399 hops, load [0.83, 0.84, 0.87] mph 85
+     3500 106 hops, load [0.81, 0.82, 0.83] mph 90
+  load moves by +- [0.05, 0.08, 0.13] in the 2 s around a hop
+  steady driving in open loop 29.8 %
+  fuel in steady driving that is there because of the open loop enrichment: 4.7 %
+
+
+OBSERVED IN THE EMULATOR
+  load goes 0.6 to 1.44 and back in 28 s: rom, rpm | load where closed loop ends, load where it starts again, number of times
+     20.19e 2000.0 | 1.153 1.15 1
+     20.19e 2500.0 | 0.998 0.995 1
+     20.19e 3000.0 | 0.931 0.928 1
+     20.19e 3500.0 | 0.846 0.846 1
+     20.19c 2500.0 | 0.998 0.995 1
+     stock 2500.0 | None None 0
+  20.19e, 2500 rpm, load 1.0 with a wobble every 2 s: +- load, delay word 0x0CBC62 | hops per minute, % open loop, commanded AFR from, to
+     0.02 0 (as is) | 0 100 (13.56, 13.79)
+     0.02 30 | 0 0 (14.4, 14.51)
+     0.02 60 | 0 0 (14.4, 14.51)
+     0.02 125 | 0 0 (14.4, 14.51)
+     0.06 0 (as is) | 33 65 (13.28, 14.65)
+     0.06 30 | 0 0 (13.69, 14.65)
+     0.06 60 | 0 0 (13.69, 14.65)
+     0.06 125 | 0 0 (13.69, 14.65)
+  load from 0.6 up in 0.3 s: rom, rpm, load, delay word | ms until closed loop ends, ms until within 0.2 AFR of the end value, end value
+     20.19e 3000.0 1.2 as is | 288 598 12.63
+     20.19e 3000.0 1.2 30 | None 0 14.48
+     20.19e 3000.0 1.2 60 | None 0 14.48
+     20.19e 3000.0 1.2 125 | None 0 14.48
+     20.19e 3000.0 2.4 as is | 160 178 12.0
+     20.19e 3000.0 2.4 30 | 160 178 12.0
+     20.19e 3000.0 2.4 60 | 160 178 12.0
+     20.19e 3000.0 2.4 125 | 160 178 12.0
+     stock 3000.0 2.4 as is | 3392 4238 11.4
+
+
+READING IT
+  1  The edge: the open loop map cell under the operating point, times its corrections, against word 0x0CC170 ("Minimum Active Primary Open Loop Enrichment", 0.0637 in the tune, 0.05 in stock).
+     Under it the enrichment counts as 0 and closed loop runs; at or over it closed loop stops at once, because the delay word 0x0CBC62 is 0.  There is no hysteresis.
+  2  So the mixture steps from 14.5 to about 13.8 and back.  At 2750 to 3500 rpm (73 to 90 mph) the edge is at load 0.82 to 0.97, where this car cruises.
+  3  Stock has the same edge logic but the delay word 750, and its load threshold is far higher: no hop at 2500 rpm up to load 1.44.
+  4  A delay word over 0 is NOT a simple cure.  It stops the hops, but at load 1.2 and 3000 rpm the enrichment then never comes (8 s tried).  At load 2.4 it makes no difference.
+
+LIMITS
+  The fuel number uses IPW less 0.8 ms and the commanded mixture; it is an estimate.  The logs are the owner's driving, not a fixed route.  No log compares both ways, so any gain or knock risk of a
+  different edge is not established.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

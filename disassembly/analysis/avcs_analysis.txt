@@ -1,3 +1,24 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x031DB4   avcs_control                             now afc_model_operating_point
+  0x0627D8   vvt_error_feedback                       now cam_error_part_ch0
+  [40C8]     cam_angle_sensor                         now front_o2_resistance_ohms
+  [6350]     ect_current                              now coolant_temp
+  [6624]     rpm_current                              now rpm
+  [7480]     intake_avcs_workspace                    now afc_model_TAU
+  [76F4]     exhaust_avcs_workspace                   now afc_model_factor_76F4
+  [920C]     vvt_error_feedback_A                     now cam_coolant_factor_coast
+  [9210]     vvt_error_feedback_B                     now cam_coolant_factor
+  [9220]     vvt_error_feedback_C                     now cam_second_factor_0
+  [9228]     vvt_error_feedback_D                     now cam_second_factor_1
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [6254] throttle_closed_override
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+  [40C8] front_o2_resistance_ohms
+[END OF REPLACED NAMES]
+
 ================================================================================
 AVCS (ACTIVE VALVE CONTROL SYSTEM) -- COMPLETE ANALYSIS
 AE5L600L (2013 Subaru WRX MT) -- Renesas SH7058 (SH-2)

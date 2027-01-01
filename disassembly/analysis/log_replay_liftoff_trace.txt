@@ -1,0 +1,36 @@
+====================================================================================================================
+LIFT-OFF, FUEL CUT AND BACK ON THE PEDAL, FROM THE LOG
+====================================================================================================================
+Date           : 2026-12-30 (Batch 41 row 275, corrections item 462)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_log_replay_liftoff.py (all PASS); fn_dump listings.
+Builds on      : items 113, 122, 224, 226, 461.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 275): does the whole program show cut, 20 degree level and timing dip where the log does?
+
+  Yes.  OBSERVED in the 44,550 rows of item 461: 57 fuel cuts of five rows or more in the log; 56 also happen in the program.
+  80 % of them start within one log row (40 ms) of the log; 2098 of 2281 cut rows are cut in both.  The program also cuts in 335 rows where the log does not
+  (mostly the end of a cut, up to half a second late).  Timing during the cut: within 1 degree in 1725 of 1884 rows, middle difference 0.08.
+  20.08 is "Base Timing Idle Minimum" (item 122), now seen on the car's own data [L1].
+
+THREE THINGS THE LOG DOES NOT TELL, and what they do
+  Power steering switch [65BF]: adds 300 rpm to the resume and cut thresholds.  With it on, the program does not cut at 2030 rpm in 5th; the car does.
+     So it was off on 2026-11-20 at 50 mph, as expected when driving straight [L2, L3].
+  Clutch [65D0] with rpm still rising for a moment ([6634] >= 10 per half turn): the timing pull of item 226.  In four gear changes the log is 7.5 to 20
+     degrees below the program with the clutch up.  With the clutch down and one short rise of rpm put in, the program follows the log within 0.4 degrees
+     for the whole 0.7 s at 1175 s, the same at 1198 s until the pedal comes back, and within 2 at 1210 s [L4].  At 1215 s (boost just before) the log shows about 20 degrees
+     and the program 18.8.  The pull is set by manifold pressure at the start: 7.38 at low pressure, 20 from 700 mmHg.
+     INFERRED: the short rise of rpm; the log is too slow to show it.
+  Coming back on the pedal: the single row of 9.0 degrees at 1211.04 s is 9.08 in the program: the cut-exit retard [8028] (items 113, 118).
+
+LIMITS
+  I chose the moment of the rpm rise so that it fits.  Its size and length then follow from the program.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
