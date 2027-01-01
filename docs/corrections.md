@@ -15239,3 +15239,22 @@ Trace: `disassembly/analysis/undefined_edits_by_rev_trace.txt`. Script: `scripts
 
 * **No stray byte** was found in any file.
 * **False alarm:** `check_tune.py` prints the trap "unnamed" when a file changes `0x0D29C4`, `0x0D2C9C` or `0x0D2CA4`. For the rebuilt 20.19g that line is expected. Adding the three to its `NAMED` list would end it; not done here.
+
+---
+
+## 635. Of 2377 cells that were named only by who writes them, 63 steer the engine, all on paths already described; four "knock" cells are really pedal and throttle sensor limits — **ANSWERS plan row 441; ADDS to items 444 and 445; CORRECTS the names of `[8DA4]`, `[8DAA]`, `[8DB8]`, `[8DBA]`; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/which_cells_steer_trace.txt`. Script: `scripts/trace/emu_which_cells_steer.py` (each cell held at another value for 0.4 s in the running program, at 2800 rpm / load 1.0 and 4400 rpm / load 2.4).
+
+| Path | Cells |
+|---|---|
+| Pedal and torque request | `[64A4]`, `[64A8]`, `[64C0]`, `[64C4]`, `[8558]`..`[8718]` |
+| Pedal and throttle fault groups | `[9730]`..`[9745]`, `[8CA2]`..`[8CA4]` |
+| Airflow check P0101 | `[9555]`, `[9557]` |
+| Load limit | `[63E4]`, `[63E8]`, `[63EC]`, `[6408]`, `[6428]` |
+| Cam permission and target | `[9136]`..`[9139]`, `[9259]`, `[924C]`, `[9268]` |
+| Service tool's timing retard | `[8F04]` |
+
+* **No hidden lever** for timing, fuel, throttle or boost among them.
+* **Names corrected:** `[8DAA]` = upper limit of the pedal sensor, 4.78 V (`0x0D8AC6`); `[8DB8]`, `[8DBA]` = upper limits of the throttle sensor, 4.86 V (`0x0D8ABA`, `0x0D8ABE`); `[8DA4]` = a pedal check number, 6.6 (`0x0D8AEC`), its unit not decoded. `0x058800` copies both these and the knock constants.
+* **Not covered:** start, idle, faults, anything slower than 0.4 s, and the cells of the self-tests.

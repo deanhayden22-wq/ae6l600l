@@ -24972,7 +24972,7 @@
    "address": "0x058800",
    "kind": "function",
    "name": "knock_cal_copy",
-   "comment": "Copies calibration into [8DA8..8DCF] and floats at [8DA0..8DDC]; knock range bytes [8DB0..8DB7] = 0x0D298C..0x0D2993 = 1,1,1,1,2,2,2,2. (item 156)",
+   "comment": "Copies calibration into [8DA8..8DCF] and floats at [8DA0..8DDC]; knock range bytes [8DB0..8DB7] = 0x0D298C..0x0D2993 = 1,1,1,1,2,2,2,2. Also the voltage limits of pedal and throttle sensors, [8DA4]..[8DBE] (item 635). (item 156)",
    "trace": "disassembly/analysis/knock_acquisition_trace.txt",
    "item": 156,
    "cluster": "knock_acquisition",
@@ -96801,22 +96801,22 @@
   {
    "address": "0xFFFF8DA4",
    "kind": "ram",
-   "name": "knock_cal_copy_work_8DA4",
-   "comment": "32 bit: worked out in the writer. Written by 0x058800; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "knock_cal_copy_work_8DA4"
+   "name": "pedal_check_number_copy_8DA4",
+   "comment": "f32: copy of 0x0D8AEC (6.6) made by 0x058800; held at another value the pedal is taken as faulty. Unit not decoded. (item 635)",
+   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
+   "item": 635,
+   "cluster": "which_cells_steer",
+   "decoded_name": "pedal_check_number_copy_8DA4"
   },
   {
    "address": "0xFFFF8DAA",
    "kind": "ram",
-   "name": "knock_cal_copy_work_8DAA",
-   "comment": "u16: worked out in the writer. Written by 0x058800; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "knock_cal_copy_work_8DAA"
+   "name": "pedal_sensor_high_limit_copy_8DAA",
+   "comment": "u16: copy of 0x0D8AC6 (62692 = 4.78 V) made by 0x058800; held at 0 the pedal is taken as faulty. (item 635)",
+   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
+   "item": 635,
+   "cluster": "which_cells_steer",
+   "decoded_name": "pedal_sensor_high_limit_copy_8DAA"
   },
   {
    "address": "0xFFFF8DAE",
@@ -96891,22 +96891,22 @@
   {
    "address": "0xFFFF8DB8",
    "kind": "ram",
-   "name": "knock_cal_copy_work_8DB8",
-   "comment": "u16: worked out in the writer. Written by 0x058800; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "knock_cal_copy_work_8DB8"
+   "name": "throttle_sensor_high_limit_copy_8DB8",
+   "comment": "u16: copy of 0x0D8ABA (63675 = 4.86 V) made by 0x058800; held at 0 it acts like a throttle sensor fault. (item 635)",
+   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
+   "item": 635,
+   "cluster": "which_cells_steer",
+   "decoded_name": "throttle_sensor_high_limit_copy_8DB8"
   },
   {
    "address": "0xFFFF8DBA",
    "kind": "ram",
-   "name": "knock_cal_copy_work_8DBA",
-   "comment": "u16: worked out in the writer. Written by 0x058800; used only there. (item 445)",
-   "trace": "disassembly/analysis/cells_throttle_boost_cams_trace.txt",
-   "item": 445,
-   "cluster": "cells_throttle_boost_cams",
-   "decoded_name": "knock_cal_copy_work_8DBA"
+   "name": "throttle_sensor_high_limit_copy_8DBA",
+   "comment": "u16: copy of 0x0D8ABE (63675 = 4.86 V) made by 0x058800; held at 0 it acts like a throttle sensor fault. (item 635)",
+   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
+   "item": 635,
+   "cluster": "which_cells_steer",
+   "decoded_name": "throttle_sensor_high_limit_copy_8DBA"
   },
   {
    "address": "0xFFFF8DBC",
