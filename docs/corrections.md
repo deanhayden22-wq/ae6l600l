@@ -13478,3 +13478,21 @@ Trace: `disassembly/analysis/airflow_curve_trace.txt`. Check: `scripts/trace/emu
 * **A change there** moves fuel by about the same share and timing by up to 0.8°. The boost target does not move.
 * **Use it as a guide for a smooth refit,** not as a list of single points to patch. Above 3.6 V the numbers depend on the assumed wideband delay.
 * **Not a proposal.**
+
+---
+
+## 528. The light load tilt is a fixed curve error of about ±3 % plus a summer / winter change that exists only between about 8 and 12 g/s; the program, dead time and fuel are ruled out — **ANSWERS plan row 341; ADDS to items 149, 155 and 527; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/light_load_tilt_trace.txt`. Check: `scripts/trace/emu_light_load_tilt.py` (3 checks, all PASS); logs: `scripts/trace/light_load_tilt_in_logs.py`.
+
+| Airflow | July, August | November, December | Change |
+|---|---|---|---|
+| 6 g/s | +1.2 % | +3.1 % | 2 |
+| **8 to 12 g/s** (1.5 to 1.8 V) | **−3 to −4 %** (lean) | **+2 to +4 %** (rich) | **6 to 8** |
+| 16 to 22 g/s | +0.2 to +1.5 % | +2.6 to +3.2 % | 2 to 3 |
+| 31 to 37 g/s | +1.8 % | +1.4 % | 0 |
+
+* **Inside one day it does not follow intake air,** and the program's trims are the same at 10 and 45 °C.
+* **Ruled out:** load compensation, learned airflow ranges, dead time, fuel blend (would shift all airflows alike), a fixed-size air leak (would be largest at 6 g/s).
+* **Left over (inferred):** the airflow signal itself changes around 1.5 to 1.8 V: the sensor, dirt on it, or the flow past it. A change to the car between 8-22 and 11-20 would look the same.
+* **Leave the curve alone there.** It now sits between summer and winter, and closed loop takes the rest.

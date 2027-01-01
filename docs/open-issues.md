@@ -125,6 +125,9 @@ fuel tables are not the cause. Next: decode `0x02528A`'s `[68F4]` (−0.19 %/°C
 2026-12-28 (corrections item 155): `[68F4]` is the air-density factor of the secondary-air pump model, and reaches fuel only
 as the pump's air flow `[68D8]` while the secondary-air sequencer runs after a cold start; warm it is 0.0. **No warm fuel term
 scales with IAT**, so the lean tilt is not a temperature term in the code; what it is remains open.
+2026-12-31 (corrections item 528): two parts. The curve is about 3 % off either way from 1.45 to 1.75 V on every day, and between 8 and 12 g/s
+the mixture goes from 3 to 4 % lean in summer to 2 to 4 % rich in winter, with no change above 30 g/s. Not fuel, not dead time, not the load
+compensation. Likely the airflow signal itself. Nothing to change in the tune.
 
 ### Downgraded from the 6-7 ACTIVE list
 
