@@ -14754,4 +14754,24 @@ Page: `docs/knock.md`. Trace: `disassembly/analysis/longer_hold_for_learned_knoc
 * **Why:** −4 is past −3.8 inside the IAM window (item 243). The table is cleared and IAM starts again at 1.0. IAM shows nothing.
 * **With 6 s** the same would come at a higher rate of knock; the cell stood at −2.6 after ten.
 * **Boost is not switched off** in any of these runs: IAM stays at 1.0.
+* **Check repaired with item 601:** the script was first pushed with a broken last line, so it could not run and the trace had no output in it. Repaired and run again: 3 PASS, the numbers above unchanged.
 * **Not a proposal.** At today's 0.72 s the pull after a knocking pull starts with full timing again; lower base timing is the lasting answer.
+
+---
+
+## 601. 20.19f takes off the same in any air temperature, but its cam edit ends at 2400 rpm: at 2600 to 2900 rpm, load 1.1, it still holds 4° more cam than 20.19c — **ANSWERS plan row 415; ADDS to items 557, 580 and 589; 2026-12-31; SINGLE READER; EMULATION**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_warm_day_trace.txt`. Check: `scripts/trace/emu_staged_19f_warm_day.py` (3 checks, all PASS).
+
+| rpm, load | Cam 20.19e | 20.19f | 20.19c | Timing, 20.19f less 20.19e |
+|---|---|---|---|---|
+| 2000, 1.10 | 14.0 | 10.1 | 10.1 | 0 |
+| 2300, 1.10 | 14.0 | 11.4 | 10.1 | 0 |
+| 2600, 1.10 | 14.0 | 14.0 | 10.2 | 0 |
+| 2900, 1.10 | 14.0 | 14.0 | 10.3 | −0.26 |
+| 3350, 1.00 | 13.9 | 13.9 | 11.5 | −0.70 |
+
+* **Air from 40 to 130 °F:** the difference between the two files is the same to 0.03° of timing and 0.05° of cam. The cam does not follow intake air.
+* **Warm air takes timing off by itself:** about 2.5° from 68 to 130 °F at these points, the same in both files.
+* **What is left open:** the August knocks lay at 2000 to 3000 rpm. 20.19f puts the cam of 20.19c back only for the lower part of that. From 2600 to 2900 rpm it is as untried in hot air as 20.19e.
+* **On the first warm days** watch 2400 to 3000 rpm at load 1.0 to 1.2. If knock comes there, carry the cam edit on to 3000 rpm.

@@ -122,3 +122,8 @@ going off by itself. Log group G first (`next-steps-with-the-car.md`).
 ## Both halves in one flash? Yes (item 599)
 
 The cam part does nothing in the highway zone, the timing part nothing in the pull-away zone, and together they are exactly the sum. `score_log.py` scores the two zones apart, so one flash answers both questions.
+
+## On warm days (item 601)
+
+Air temperature changes nothing in what 20.19f takes off. But the cam edit ends at 2400 rpm: at 2600 to 2900 rpm and load 1.1 the cam stays at 14°, where 20.19c had 10°. The knocks of August lay at 2000 to 3000 rpm. So watch 2400 to 3000 rpm on the
+first warm days; if knock comes there, carry the cam edit on to 3000 rpm.
