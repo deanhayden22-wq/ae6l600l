@@ -14118,6 +14118,7 @@ Copies of 20.19e in memory, full pedal in 3rd:
 * **The boost table is coarse:** six points, the last at 104 °F, and it fades in from 68 °F. Above 104 °F it stays at the last value. Its 5 % is of the pressure from zero, so 1.6 psi of target. Lower boost gives up to 0.5° of timing back through the map.
 * **How much is needed is not known.** No log has a pull above 95 °F over load 2.0 (item 551). If the first hot pull shows FBKC, this is where to act; if not, leave it.
 * **Not a proposal;** tried only in memory.
+* **Item 578:** the lower share also gives light load 0.6° more timing at 80 °F.
 
 ---
 
@@ -14424,3 +14425,22 @@ Page: `scripts/analysis/log_review_checklist.md` (new section at the top). Trace
 * **FBKC:** 65 steps, 17 of them within 1.5 s of a closed pedal. 2,332 rows are under 0: that counts the way back, not knocks.
 * **The wideband shift of 8 rows may stay.** 6 rows fit best over 40 g/s, but the difference is 0.006 AFR, and 8 to 10 rows give the fewest false "divergence" events.
 * **Not changed:** the scripts and the trend files, so that old and new rows stay comparable. A change is the owner's call.
+
+---
+
+## 578. Eight edits in one copy of 20.19e still each do their job at 30, 80 and 140 °F; the two timing edits add up to 5.7° at 4000 rpm in hot air, so do not use both in full — **ANSWERS plan row 392; EXTENDS item 540; ADDS to items 559 and 568; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/later_edits_together_trace.txt`. Check: `scripts/trace/emu_later_edits_together.py` (7 checks, all PASS).
+
+In the copy: the six of item 540 (stutter, boost cut, target for the injectors, open loop edge, airflow curve, less timing in boost), the hot pull that backs off (559) and the cam step put back (568).
+
+| Timing in the 3rd gear pull, 140 °F | 3600 rpm | 4000 | 4400 | 4800 | 5600 |
+|---|---|---|---|---|---|
+| 20.19e | 13.4° | 10.8° | 11.2° | 11.7° | 14.0° |
+| hot edit alone | 9.9 | 7.3 | 7.7 | 8.2 | 10.4 |
+| all eight | 9.8 | **5.1** | **5.3** | 7.6 | 10.6 |
+
+* **No byte is changed by two edits, no cut and no code** in any of 15 pulls. Boost is that of the target edit alone. The cam edit does not touch the pull.
+* **New about the hot edit (559):** at light load (to 1.1) it gives **0.6° more** timing at 80 °F, because the lower share counts for the whole table, not only for the hot end. That is where the logs knock. The share goes by rpm and load only, so it cannot be limited to hot air. Without the change of the share, light load would lose timing in hot air instead.
+* **The airflow curve and the hot edit touch** at 3300 rpm and load 1.3: the curve takes the ECU load to 1.22, over the border of the edit, which then takes 1.1° less off at 140 °F.
+* **Not a proposal;** tried only in memory.
