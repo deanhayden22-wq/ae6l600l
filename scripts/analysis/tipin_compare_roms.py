@@ -72,7 +72,7 @@ print("="*80)
 print("ACTIVATION GATES")
 print("="*80)
 
-cmp_scalar("Minimum Tip-in Enrichment Activation (IPW)", 0xCC4A4, f, sc_ipw, "ms")
+cmp_scalar("Minimum Tip-in Enrichment Activation (IPW)", 0xCC4A4, f, lambda x: x * 0.001, "ms")
 cmp_scalar("Minimum Tip-in Enrichment Activation (Throttle)", 0xCC4A0, f, lambda x: x, "%")
 cmp_scalar("Tip-in Enrichment Compensation D Activation (Throttle)", 0xCC4A8, f, lambda x: x, "%")
 
