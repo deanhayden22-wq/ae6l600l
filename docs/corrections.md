@@ -14932,11 +14932,24 @@ Pages corrected: `docs/staged-20.19f.md`, `docs/next-steps-with-the-car.md`, `do
   Timing there is about the same in air under 50 °F (20.6 and 20.7°). Full review: `logs/REVIEW_LOG.md` on `main`.
 * **Not changed:** file names with `staged_19f`, and the text of the traces and check scripts. They mean the plan.
 
-## 608. The logger file asks for 64 of 84 bytes now, not 46: six groups of the car log list fit only after its "Knock" block is taken out — **CORRECTS the room named in items 386 and 443; 2027-01-01; FILE COUNT**
+## 608. The logger file got a knock block of 18 bytes on 2027-01-01, so it asked for 64 of 84 bytes, not 46: most groups of the car log list no longer fitted beside it — **CORRECTS the room named in items 386 and 443; 2027-01-01; FILE COUNT**
 
-Check: `scripts/trace/emu_car_log_list.py` (4 checks, all PASS); L2 now reads the count from `logs/logcfg.txt`.
+* The block: `0xFFFF8138`, `0xFFFF8154`, `0xFFFF81AC`, `0xFFFF81D0` to `81D3`, `0xFFFF81B6` to `81B9`, `0xFFFF8234`. Left: 20 bytes, where items 386 and 443 say 38. Item 609 settles it.
 
-* `logs/logcfg.txt` got a "Knock" block on `main` on 2027-01-01: `0xFFFF8138`, `0xFFFF8154`, `0xFFFF81AC`, `0xFFFF81D0` to `81D3`, `0xFFFF81B6` to `81B9`, `0xFFFF8234`, 18 bytes. Left: 20, not 38.
-* **Fit as they are:** C, F, I, J. **Only without the block:** A, B, D, E, G, H. The request is single bytes, so one that is too long is refused by the length check of item 386; nothing was tried on the car.
-* **For G** leave the block in and add KnkCnt1 to KnkCnt4 and KnkTrans (5 bytes). The counters `0xFFFF81AD` to `81B0` keep a knock that falls between two log rows.
-* Two channels of group A had the names of the new block: now KnkSigA and KnkThrA.
+---
+
+## 609. One log for every drive: 75 of 84 bytes, and one block to swap for a special test; 69 to 75 bytes all take the ECU the same time — **EXTENDS items 386, 387, 443 and 532; 2027-01-01; SINGLE READER; EMULATION AND LOGS, NOT YET TRIED ON THE CAR**
+
+Files: `logs/logcfg.txt`, `logs/logcfg_car_groups.txt`, `docs/car-log-list.md`. Checks: `scripts/trace/emu_car_log_list.py` (4 checks, all PASS; L2 reads the bytes from `logcfg.txt`, L4 finds cells asked for twice), `scripts/trace/log_request_time.py`.
+
+| Bytes asked | 46 | 64 | 69 to 75 | 77 | 84 |
+|---|---|---|---|---|---|
+| ms of the 40 between two rows | 23.7 | 31.7 | 34.7 | 37.7 | 39.7 |
+
+* **The steps are 7 bytes wide** because the ECU answers in frames of 7. The logger's own delay is not in these numbers.
+* **In every log now:** the 46 bytes of before; the knock counters `0xFFFF81AD` to `81B0` and `0xFFFF7BE2`; and, at no cost in time, `0xFFFF3244` (learned table wiped), `0xFFFF9707` (P0108), `0xFFFF5D07` (boost off),
+  `0xFFFF7CB8` (rev cut), `0xFFFF7C9A` (fuel cut), `0xFFFF7C5C` (tip-in pulses). Nothing was taken out.
+* **The SWAP block** is the knock block of item 608. Every test group is 18 bytes or less, so the time stays the same. Groups B, D and E are split in two for that; G is gone, it is in every log.
+* **"Every Nth row" does not help the limit:** in four logs the channels read every 20th and every 60th row fall on the same rows, so the largest request holds all of them.
+* **Asked for twice until now:** `0xFFFF5CA4`, `0xFFFF5CAC`, `0xFFFF5CB0` (group H) and `0xFFFF8558` (group B) are the columns Trgt_Boost, Tdp, tdi and RQTQ.
+* **To see on the first log whether it is too much:** RPM repeats its last value on 0.8 to 1.0 % of rows over 1500 rpm today. Over 2 % (a limit chosen, not measured) means the ECU no longer keeps up; then take out the SWAP block. `scripts/trace/log_row_rate.py` counts it.

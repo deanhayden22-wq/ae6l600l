@@ -1,53 +1,10 @@
-; Channels for docs/car-log-list.md, one group per drive.  Paste ONE group into logcfg.txt, "type = ssmcan" part, above the TRIGGER section.
-; logcfg.txt has 20 bytes left.  Groups A, B, D, E, G, H fit only after its "Knock" block is taken out (item 608).
-; Not yet tried on the car.  Made by scripts/trace/car_log_groups.py (item 443).
+; Channels for docs/car-log-list.md.  Paste ONE group into logcfg.txt IN PLACE OF its SWAP block.
+; Not yet tried on the car.  Made by scripts/trace/car_log_groups.py (items 443, 609).
 
-;---------------- A. Full-throttle pull, 3rd and 4th gear (32 bytes) ----------------
-paramname = MapCode
-paramid = 0xFF9707
-scalingrpn = x
-
-paramname = RevCut
-paramid = 0xFF7CB8
-scalingrpn = x
-
-paramname = BoostOff
-paramid = 0xFF5D07
-scalingrpn = x
-
-paramname = KnkSigA
-paramid = 0xFF8138
-isfloat = 1
-scalingrpn = x
-
-paramname = KnkThrA
-paramid = 0xFF8154
-isfloat = 1
-scalingrpn = x
-
-paramname = KnkA1
-paramid = 0xFF81AD
-scalingrpn = x
-
-paramname = KnkA2
-paramid = 0xFF81AE
-scalingrpn = x
-
-paramname = KnkA3
-paramid = 0xFF81AF
-scalingrpn = x
-
-paramname = KnkA4
-paramid = 0xFF81B0
-scalingrpn = x
-
+;---------------- A. Full-throttle pull, 3rd and 4th gear (16 bytes) ----------------
 paramname = TimCyl4
 paramid = 0xFF7E9C
 isfloat = 1
-scalingrpn = x
-
-paramname = KnkMode
-paramid = 0xFF3244
 scalingrpn = x
 
 paramname = IamStep
@@ -65,12 +22,7 @@ paramid = 0xFF8360
 isfloat = 1
 scalingrpn = x
 
-;---------------- B. Normal mixed drive with lifts and shifts (27 bytes) ----------------
-paramname = ECU_load
-paramid = 0xFF63F8
-isfloat = 1
-scalingrpn = x
-
+;---------------- B1. Normal mixed drive with lifts and shifts (13 bytes) ----------------
 paramname = CL_tgt
 paramid = 0xFF77C8
 isfloat = 1
@@ -85,12 +37,14 @@ paramname = TipGate
 paramid = 0xFF6254
 scalingrpn = x
 
-paramname = TipCount
-paramid = 0xFF7C5C
-scalingrpn = x
-
 paramname = TipAmt
 paramid = 0xFF7C3C
+isfloat = 1
+scalingrpn = x
+
+;---------------- B2. Normal mixed drive: load, engine speed and torque the maps use (9 bytes) ----------------
+paramname = ECU_load
+paramid = 0xFF63F8
 isfloat = 1
 scalingrpn = x
 
@@ -103,16 +57,7 @@ paramid = 0xFF679C
 isfloat = 1
 scalingrpn = x
 
-paramname = TqDown
-paramid = 0xFF8558
-isfloat = 1
-scalingrpn = x
-
-;---------------- C. Overrun: coast in gear from 4000 rpm to idle, five times (15 bytes) ----------------
-paramname = CutTier
-paramid = 0xFF7C9A
-scalingrpn = x
-
+;---------------- C. Overrun: coast in gear from 4000 rpm to idle, five times (14 bytes) ----------------
 paramname = CutEnd
 paramid = 0xFF5FB7
 scalingrpn = x
@@ -136,7 +81,7 @@ paramid = 0xFF89B8
 isfloat = 1
 scalingrpn = x
 
-;---------------- D. Highway, 10 minutes (23 bytes) ----------------
+;---------------- D1. Highway, 10 minutes (10 bytes) ----------------
 paramname = CruiseW
 paramid = 0xFF90A8
 isfloat = 1
@@ -155,6 +100,7 @@ paramid = 0xFF60AC
 isfloat = 1
 scalingrpn = x
 
+;---------------- D2. Highway: cams and misfires (13 bytes) ----------------
 paramname = CamErr
 paramid = 0xFF9184
 isfloat = 1
@@ -185,7 +131,7 @@ paramname = Mis4
 paramid = 0xFF9FD4
 scalingrpn = x
 
-;---------------- E. Warm idle, 3 minutes (34 bytes) ----------------
+;---------------- E1. Warm idle, 3 minutes (16 bytes) ----------------
 paramname = IdlT1
 paramid = 0xFF320C
 isfloat = 1
@@ -206,6 +152,7 @@ paramid = 0xFF3224
 isfloat = 1
 scalingrpn = x
 
+;---------------- E2. Warm idle: fuel trims and limits (18 bytes) ----------------
 paramname = IdlF1
 paramid = 0xFF31BC
 isfloat = 1
@@ -258,74 +205,7 @@ paramname = CruiseReq2
 paramid = 0xFF90BE
 scalingrpn = x
 
-;---------------- G. Knock: half pedal in top gear from 2600 to 3400 rpm, then a third-gear pull (22 bytes) ----------------
-paramname = KnkCnt1
-paramid = 0xFF81AD
-scalingrpn = x
-
-paramname = KnkCnt2
-paramid = 0xFF81AE
-scalingrpn = x
-
-paramname = KnkCnt3
-paramid = 0xFF81AF
-scalingrpn = x
-
-paramname = KnkCnt4
-paramid = 0xFF81B0
-scalingrpn = x
-
-paramname = KnkTrans
-paramid = 0xFF7BE2
-scalingrpn = x
-
-paramname = KnkHold
-paramid = 0xFF8234
-scalingrpn = x
-
-paramname = KnkSig2
-paramid = 0xFF8138
-isfloat = 1
-scalingrpn = x
-
-paramname = KnkThr2
-paramid = 0xFF8154
-isfloat = 1
-scalingrpn = x
-
-paramname = KnkG0
-paramid = 0xFF81D0
-scalingrpn = x
-
-paramname = KnkG1
-paramid = 0xFF81D1
-scalingrpn = x
-
-paramname = KnkG2
-paramid = 0xFF81D2
-scalingrpn = x
-
-paramname = KnkG3
-paramid = 0xFF81D3
-scalingrpn = x
-
-paramname = KnkR0
-paramid = 0xFF81B6
-scalingrpn = x
-
-paramname = KnkR1
-paramid = 0xFF81B7
-scalingrpn = x
-
-paramname = KnkR2
-paramid = 0xFF81B8
-scalingrpn = x
-
-paramname = KnkR3
-paramid = 0xFF81B9
-scalingrpn = x
-
-;---------------- H. Boost and duty: full-throttle pulls in 20.19e (26 bytes) ----------------
+;---------------- H. Boost and duty: full-throttle pulls in 20.19e (14 bytes) ----------------
 paramname = MAPabs
 paramid = 0xFF620C
 isfloat = 1
@@ -338,21 +218,6 @@ scalingrpn = x
 
 paramname = DutyMax
 paramid = 0xFF5CC4
-isfloat = 1
-scalingrpn = x
-
-paramname = DutyP
-paramid = 0xFF5CAC
-isfloat = 1
-scalingrpn = x
-
-paramname = DutyI
-paramid = 0xFF5CB0
-isfloat = 1
-scalingrpn = x
-
-paramname = BoostTgt
-paramid = 0xFF5CA4
 isfloat = 1
 scalingrpn = x
 

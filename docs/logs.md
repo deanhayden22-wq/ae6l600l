@@ -50,6 +50,9 @@ sample, time, wbo2, AFR, FFB, EGT, AFC, AFL, RPM, MPH, Timing, IAT, MAF, MAF(V),
 ATM(psi), MAP, Trgt_Boost, IAM, CL/OL, FLKC, FBKC, avcs, wgdc, tdi, Tdp, IPW, KNOCK_FLAG, ECT
 ```
 
+Since 2027-01-01 (item 609) 23 more, first `KnkCnt1` to `KnkCnt4`, `KnkTrans`, `KnkMode`, `MapCode`, `BoostOff`, `RevCut`, `CutTier`, `TipCount`, then the SWAP block: `KnkSig`, `KnkThr`, `KnkCyl`, `KnkGain0` to `3`,
+`KnkOfs0` to `3`, `FBKC_en`. What each means stands beside it in `logs/logcfg.txt`. `combine_logs.py` needs the same columns in every file, so keep drives with a test group in the SWAP block in a folder of their own.
+
 Older logs have 29 or 33 columns; `correction`, `load`, `mrp` and `IDC` in them were worked out from the others, not read from the ECU.
 
 ## What each column is

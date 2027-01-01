@@ -77,7 +77,7 @@ paramname = Throttle
 paramid = 0x000015
 scalingrpn = x,100,*,255,/
 
-;E56 - Requested Torque*(raw ecu value)
+;E56 - Requested Torque*(raw ecu value); also shows a slow torque run-down after a lift (item 385)
 paramname = RQTQ
 paramid = 0xFF8558
 isfloat = 1
@@ -162,8 +162,71 @@ scalingrpn = 32,9,x,40,-,*,5,/,+
 sampinterval = 20
 
 
-; Knock: is an FLKC step real knock or a gain-switch false trip? (logs/REVIEW_LOG.md 2026-12-31, corrections item 156)
-; 32 counts = a doubling of the signal. The gain bytes are read every 2nd sample to stay inside the 40 ms slot.
+;=============== ALWAYS, part 2: knock counters and switches (11 bytes) ===============
+; Leave these in every log.  One byte each.  The whole file asks for 75 of 84 bytes.  The ECU answers in packets of
+; 7 bytes, so 69 to 75 bytes all take the same time, about 35 of the 40 ms between two rows (items 608, 609).
+
+; Knocks counted on cylinder 1 since the ECU started (254, then 0 again).  Look at which one goes up when FBKC or FLKC steps
+paramname = KnkCnt1
+paramid = 0xFF81AD
+scalingrpn = x
+
+; cylinder 2
+paramname = KnkCnt2
+paramid = 0xFF81AE
+scalingrpn = x
+
+; cylinder 3
+paramname = KnkCnt3
+paramid = 0xFF81AF
+scalingrpn = x
+
+; cylinder 4
+paramname = KnkCnt4
+paramid = 0xFF81B0
+scalingrpn = x
+
+; 1 while the engine gains speed fast: knock then goes to FBKC only and is not learned
+paramname = KnkTrans
+paramid = 0xFF7BE2
+scalingrpn = x
+
+; Low four bits at 10 = the learned knock table was wiped
+paramname = KnkMode
+paramid = 0xFF3244
+scalingrpn = x
+
+; 1 = P0108, boost over about 22 psi too long; the wastegate duty goes to 0
+paramname = MapCode
+paramid = 0xFF9707
+scalingrpn = x
+
+; 1 = low IAM or learned knock switched the boost off
+paramname = BoostOff
+paramid = 0xFF5D07
+scalingrpn = x
+
+; 1 = rev cut active
+paramname = RevCut
+paramid = 0xFF7CB8
+scalingrpn = x
+
+; Overrun fuel cut: 0 none, 1 or 2 part, 4 all injectors
+paramname = CutTier
+paramid = 0xFF7C9A
+scalingrpn = x
+
+; Tip-in pulses, goes up by one each
+paramname = TipCount
+paramid = 0xFF7C5C
+scalingrpn = x
+
+;=============== SWAP: knock signal and sensor gain (18 bytes) ===============
+; Leave this in for normal drives.  For a special test take out everything from here to END OF SWAP and paste ONE group
+; of logcfg_car_groups.txt in its place.  Every group is 18 bytes or less, so the log stays as fast.
+
+; Is an FLKC step real knock or a gain-switch false trip? (logs/REVIEW_LOG.md 2026-12-31, corrections item 156)
+; 32 counts = a doubling of the signal. The gain bytes are read every 2nd sample.
 
 ; Knock signal of the latest firing(counts)
 paramname = KnkSig
@@ -177,7 +240,7 @@ paramid = 0xFF8154
 isfloat = 1
 scalingrpn = x
 
-; Cylinder slot of the latest firing, 0-3; which cylinder each slot is has not been established
+; Cylinder slot of the latest firing: 0, 1, 2, 3 = cylinder 1, 3, 2, 4 (item 441)
 paramname = KnkCyl
 paramid = 0xFF81AC
 scalingrpn = x
@@ -228,6 +291,8 @@ sampinterval = 2
 paramname = FBKC_en
 paramid = 0xFF8234
 scalingrpn = x
+
+;=============== END OF SWAP ===============
 
 
 ;-------------------------TRIGGER-------------------------;

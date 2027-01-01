@@ -1,6 +1,6 @@
 """Item 443 (plan row 253): the list of car logs is complete, typed right and fits.
   L1  the ROM's own loads and stores use every listed cell with the listed width
-  L2  logcfg.txt asks for the bytes the list counts with (read from the file), and every group fits beside it once its Knock block is out
+  L2  logcfg.txt asks for the bytes the list counts with (read from the file), and no group is larger than the SWAP block it replaces
   L3  docs/car-log-list.md and logs/logcfg_car_groups.txt are what the script writes; every item number exists and mentions the cell
   L4  the RAM read of the logger patch: 0xFFxxxx in the config is the cell 0xFFFFxxxx"""
 import os, re, sys
@@ -18,21 +18,21 @@ def one(e):
 
 
 def asked():
-    """bytes logcfg.txt asks for in its ssmcan part: without the cells of the Knock block, and those"""
-    knock = {0x8138, 0x8154, 0x81AC, 0x81D0, 0x81D1, 0x81D2, 0x81D3, 0x81B6, 0x81B7, 0x81B8, 0x81B9, 0x8234}; sec = ''; d = {}; o = [0, 0]
-    text = open(os.path.join(L.ROOT, 'logs', 'logcfg.txt'), encoding='latin-1').read() + '\nparamname = end\n'
-    for l in text.splitlines():
+    """[(name, address, bytes, in the SWAP block)] of the ssmcan part of logcfg.txt"""
+    sec = ''; d = {}; o = []; swap = False
+    for l in open(os.path.join(L.ROOT, 'logs', 'logcfg.txt'), encoding='utf-8').read().splitlines() + ['paramname = end']:
         k, e, v = (x.strip() for x in l.split(';')[0].partition('='))
-        if not e:
-            continue
-        if k in ('type', 'paramname', 'conditionrpn'):
+        if (e and k in ('type', 'paramname', 'conditionrpn')) or l.startswith(';====='):
             if sec == 'ssmcan' and 'paramid' in d:
-                i = int(d['paramid'], 16); o[i & 0xFFFF in knock and i > 0xFF0000] += 4 if d.get('isfloat') == '1' else int(d.get('databits', 8)) // 8
+                o.append((d['paramname'], int(d['paramid'], 16), 4 if d.get('isfloat') == '1' else int(d.get('databits', 8)) // 8, swap))
             d = {}
-        if k == 'type':
-            sec = v
-        d[k] = v
-    return tuple(o)
+        if l.startswith(';====='):
+            swap = ' SWAP:' in l
+        if e:
+            d[k] = v
+            if k == 'type':
+                sec = v
+    return o
 
 
 def main():
@@ -52,8 +52,8 @@ def main():
     wrong = {f'{a:04X}': sorted(got.get(a, ())) for a, z in want.items() if z not in got.get(a, ())}
     report('L1', set(wrong) <= INDIRECT, f'{len(want)} cells; width seen directly for {len(want) - len(wrong)}; reached only through pointers or record helpers: {wrong}')
     s = {g[0]: L.size(g) for g in L.G}
-    b, k = asked()
-    report('L2', max(s.values()) <= L.BUDGET and (b, k) == (L.BASE, L.KNOCK), f'bytes per group {s}, logcfg.txt {b} + {k} in the Knock block, room for {L.BUDGET} without it, {L.ROOM} with it')
+    q = asked(); b, k = (sum(z for _, _, z, w in q if w == x) for x in (False, True))
+    report('L2', max(s.values()) <= L.SWAP and (b, k) == (L.BASE, L.SWAP) and b + k <= L.LIMIT, f'bytes per group {s}; logcfg.txt {b} + {k} in its SWAP block, of {L.LIMIT}')
     same = all(open(os.path.join(L.ROOT, p), encoding='utf-8').read() == f() for p, f in L.FILES)
     c = open(os.path.join(L.ROOT, 'docs', 'corrections.md'), encoding='utf-8').read(); no = []
     for a, _, i in rows:
@@ -64,8 +64,10 @@ def main():
     report('L3', same and not no, f'files match the script: {same}; cells not named in their item: {no}')
     cfg = open(os.path.join(L.ROOT, 'logs', 'logcfg_car_groups.txt'), encoding='utf-8').read()
     ids = re.findall(r'paramid = 0xFF([0-9A-F]{4})\n', cfg); names = re.findall(r'paramname = (\w+)', cfg)
-    now = set(re.findall(r'paramname = (\S+)', open(os.path.join(L.ROOT, 'logs', 'logcfg.txt'), encoding='latin-1').read()))
-    report('L4', len(ids) == sum(len(g[3]) for g in L.G) and len(set(names)) == len(names) and not set(names) & now, f'{len(ids)} channels, names unique and not used in logcfg.txt')
+    stay = {n for n, *_ in q}; cells = {a & 0xFFFF for _, a, _, w in q if a > 0xFF0000 and not w}
+    both = sorted(f'{a:04X}' for g in L.G for a, *_ in g[3] if a in cells)
+    report('L4', len(ids) == sum(len(g[3]) for g in L.G) and len(set(names)) == len(names) == len(ids) and len(stay) == len(q) and not set(names) & stay and not both,
+           f'{len(ids)} channels, names unique and not used in logcfg.txt; cells asked for twice: {both}')
     print('ALL PASS 4' if not bad else 'FAIL')
 
 
