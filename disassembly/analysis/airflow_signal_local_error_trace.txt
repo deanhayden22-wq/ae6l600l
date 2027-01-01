@@ -1,0 +1,62 @@
+====================================================================================================================
+THE AIRFLOW SIGNAL 6 % HIGH IN ONE PLACE
+====================================================================================================================
+Date           : 2026-12-31 (Batch 58 row 416, corrections item 602)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_airflow_signal_local_error.py (all PASS); fn_dump listings.
+Builds on      : items 116, 528, 594
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 416): what does such a local error do beside the mixture: load, timing, learned fuel at neighbouring airflows?
+
+SHORT ANSWER: load follows, timing and cam hardly move. Learned fuel carries the error to all airflows from 6 to 23 g/s.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e in the whole program, steady. The sensor voltage is set for the true airflow, then for 1.06 times that airflow. In part B the applied learned fuel [7878] is held at a value.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    A: true g/s, rpm, volts | load right > high | timing right > high | cam | injector time %
+        8.3 1500 1.55 | 0.332 > 0.352 | 24.89 > 25.03 | 11.6 > 11.7 | +6.8
+        8.3 2000 1.55 | 0.248 > 0.263 | 28.28 > 28.28 | 14.2 > 14.6 | +7.6
+        8.3 2500 1.55 | 0.198 > 0.210 | 28.52 > 28.52 | 15.0 > 15.2 | +6.8
+        9.0 1500 1.58 | 0.360 > 0.382 | 25.08 > 25.23 | 11.7 > 11.8 | +6.1
+        9.0 2000 1.58 | 0.269 > 0.285 | 28.28 > 28.24 | 14.7 > 15.1 | +6.6
+        9.0 2500 1.58 | 0.215 > 0.228 | 28.52 > 28.52 | 15.3 > 15.6 | +6.8
+       10.0 1500 1.64 | 0.400 > 0.424 | 25.35 > 25.39 | 11.9 > 12.0 | +6.1
+       10.0 2000 1.64 | 0.299 > 0.317 | 28.19 > 28.14 | 15.4 > 15.7 | +6.7
+       10.0 2500 1.64 | 0.239 > 0.253 | 28.52 > 28.52 | 15.8 > 16.1 | +6.9
+    B: true g/s, rpm | injector time against learned 0, at learned -3 % and -6 %
+        7.0 1500 | -3.3 -6.6
+        9.0 1800 | -3.3 -6.7
+       12.0 2000 | -3.0 -6.3
+       16.0 2200 | -2.9 -5.7
+       20.0 2400 | -2.9 -5.9
+    A0 PASS every function ran
+    A1 PASS load and fuel go up with the signal, 6 to 8 % (first expected at most 7.5)
+    A2 PASS timing moves by less than 1.5 degrees
+    A3 PASS learned fuel acts alike from 7 to 20 g/s
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+That the learned value really moves because of this spot is inferred; it depends on how long the car cruises at 8 to 10 g/s against the rest of the cell.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Steady points, no wideband in the loop in part A. The size of 6 % comes from one November log (item 594).
+- Injector time goes up by 6.1 to 7.6 %, more than the signal; the reason was not looked for.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

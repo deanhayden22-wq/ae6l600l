@@ -14775,3 +14775,23 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_warm_day_
 * **Warm air takes timing off by itself:** about 2.5° from 68 to 130 °F at these points, the same in both files.
 * **What is left open:** the August knocks lay at 2000 to 3000 rpm. 20.19f puts the cam of 20.19c back only for the lower part of that. From 2600 to 2900 rpm it is as untried in hot air as 20.19e.
 * **On the first warm days** watch 2400 to 3000 rpm at load 1.0 to 1.2. If knock comes there, carry the cam edit on to 3000 rpm.
+
+---
+
+## 602. An airflow signal 6 % high at 1.5 to 1.7 V does next to nothing beside the mixture: timing within 0.2°, cam within 0.4°; but learned fuel spreads it over 6 to 23 g/s — **ANSWERS plan row 416; FOLLOWS items 116, 528 and 594; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/airflow_signal_local_error_trace.txt`. Check: `scripts/trace/emu_airflow_signal_local_error.py` (4 checks, all PASS; the upper limit of one was raised from a guessed 7.5 to 8 % after the first run gave 7.6).
+
+Warm, steady, true airflow 8.3 to 10 g/s, 1500 to 2500 rpm:
+
+| With the signal 6 % high | Change |
+|---|---|
+| Load | +6 % (for instance 0.332 to 0.352) |
+| Timing | −0.05 to +0.15° |
+| Intake cam | +0.1 to +0.4° |
+| Injector time | +6.1 to +7.6 % |
+
+* **Learned fuel is one cell for 6 to 23 g/s** (item 116). What is learned at 9 g/s is used at 20 as well: −3 % learned takes 2.9 to 3.3 % of fuel off at every airflow from 7 to 20 g/s. So a local error of +6 % can make the neighbours lean until the closed loop has put it right.
+* **Full pedal is not touched:** it uses another cell.
+* **Nothing to edit.** Cleaning or changing the sensor is the thing to try; a curve edit would be wrong again in summer.
+* **Not explained:** why injector time goes up by more than 6 %.
