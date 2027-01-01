@@ -1,0 +1,50 @@
+====================================================================================================================
+WHERE THE ADDED TIMING OF 20.19G IS USED
+====================================================================================================================
+Date           : 2027-01-01 (Batch 60 row 428, corrections item 622)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : the raw logs of 20.18a to 20.19f, scripts/trace/added_timing_zone_in_logs.py (needs the raw logs; not a check)
+Builds on      : items 620, 621
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 428): which gear and pedal reach the ten cells, for how long, and what should a log show?
+
+SHORT ANSWER: almost never in this car's driving so far: 93 seconds in 16 hours with the pedal down, mostly at 20 to 40 % pedal
+in 2nd to 4th gear, passing through. No knock step has been logged there, with the old timing.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The size of the edit at each logged row comes from the base timing maps of 20.19f and 20.19g at the logged rpm and load. Counted
+where it is over 0.3 degrees, warm, pedal over 3 %. Day files and their parts are counted once.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    added timing, 20.19g less 20.19f, cells changed: 4000/1.67 +0.70, 4000/1.90 +0.35, 4400/1.44 +0.35, 4400/1.67 +1.05, 4400/1.90 +0.70, 4800/1.44 +0.35, 4800/1.67 +1.05, 4800/1.90 +0.70, 5200/1.67 +0.35, 5200/1.90 +0.35
+    20.18a pedal down 246 min | where the edit is over 0.3 deg: 23.6 s in 79 stays, longest 2.7 s, median 0.04 | {'gear 1': 2.7, 'gear 2': 5.3, 'gear 3': 7.8, 'gear 4': 4.6, 'gear 5': 3.3, 'pedal 0': 3.0, 'pedal 100': 0.0, 'pedal 20': 18.1, 'pedal 40': 1.7, 'pedal 60': 0.8} | knock steps []
+    20.19 pedal down 117 min | where the edit is over 0.3 deg: 7.4 s in 21 stays, longest 1.4 s, median 0.16 | {'gear 2': 1.4, 'gear 3': 0.3, 'gear 4': 4.6, 'gear 5': 1.2, 'pedal 0': 0.5, 'pedal 20': 5.9, 'pedal 40': 0.8, 'pedal 60': 0.2, 'pedal 80': 0.0} | knock steps []
+    20.19b pedal down 16 min | where the edit is over 0.3 deg: 1.6 s in 9 stays, longest 0.5 s, median 0.04 | {'gear 1': 1.1, 'gear 3': 0.3, 'gear 4': 0.2, 'pedal 0': 0.1, 'pedal 20': 1.2, 'pedal 40': 0.1, 'pedal 60': 0.3} | knock steps []
+    20.19c pedal down 277 min | where the edit is over 0.3 deg: 36.0 s in 94 stays, longest 3.8 s, median 0.16 | {'gear 1': 2.4, 'gear 2': 10.6, 'gear 3': 12.4, 'gear 4': 10.7, 'pedal 0': 8.5, 'pedal 100': 0.3, 'pedal 20': 25.0, 'pedal 40': 1.3, 'pedal 60': 0.8, 'pedal 80': 0.0} | knock steps []
+    20.19e pedal down 261 min | where the edit is over 0.3 deg: 18.0 s in 35 stays, longest 2.8 s, median 0.24 | {'gear 1': 0.5, 'gear 2': 7.3, 'gear 3': 3.6, 'gear 4': 6.5, 'pedal 0': 2.7, 'pedal 20': 14.0, 'pedal 40': 0.9, 'pedal 60': 0.3} | knock steps []
+    20.19f pedal down 49 min | where the edit is over 0.3 deg: 6.5 s in 10 stays, longest 2.4 s, median 0.20 | {'gear 3': 3.5, 'gear 4': 3.0, 'pedal 0': 1.0, 'pedal 20': 5.5} | knock steps []
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+Most stays are under a quarter of a second. Normal driving will therefore not score this edit in any useful time.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Logged load is used; it differs by up to 2 % between the files (item 621).
+- No knock step in 93 s is weak evidence: the time is short.
+- Gear is worked out from rpm and road speed, so a slipping clutch or a shift can be put in the wrong gear.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

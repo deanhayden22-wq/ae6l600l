@@ -15007,3 +15007,23 @@ Trace: `disassembly/analysis/everyday_e_f_g_trace.txt`. Check: `scripts/trace/em
 * **Why 1.2 and not 1.05:** the lower airflow curve of 20.19g also lowers load by 1.5 %, and less load means a little more timing. The two edits add up in the same cells.
 * **No jump anywhere:** neighbouring points change smoothly in all three files.
 * **For reading logs:** the logged load of 20.19e, f and g is not the same number for the same air. Compare revs with a band of 5 % on load.
+
+---
+
+## 622. The timing added in 20.19g acts in 93 seconds of 16 logged hours: part pedal between 4000 and 5200 rpm; no knock has been logged there, but only a drive made for it can test the edit — **ANSWERS plan row 428; FOLLOWS items 620 and 621; 2027-01-01; SINGLE READER; LOGS**
+
+Trace: `disassembly/analysis/added_timing_zone_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/added_timing_zone_in_logs.py`.
+
+| Rev | Pedal down, min | In the zone, s | Stays | Longest, s | Knock steps |
+|---|---|---|---|---|---|
+| 20.18a | 246 | 23.6 | 79 | 2.7 | 0 |
+| 20.19, 20.19b | 133 | 9.0 | 30 | 1.4 | 0 |
+| 20.19c | 277 | 36.0 | 94 | 3.8 | 0 |
+| 20.19e | 261 | 18.0 | 35 | 2.8 | 0 |
+| 20.19f | 49 | 6.5 | 10 | 2.4 | 0 |
+
+* **Zone:** where the edit is over 0.3°, about 3900 to 5300 rpm at load 1.4 to 2.1. Three quarters of it was at 20 to 40 % pedal, in 2nd to 4th gear.
+* **Full pedal goes straight past it** (item 620), and so does cruising.
+* **To test it on purpose:** 3rd gear, warm, from 3900 to 5200 rpm at the part pedal that holds load 1.5 to 1.9 (about 1 to 6 psi of boost), on a road where that is allowed. Watch FBKC and FLKC.
+  Timing should read about 1° more than in a 20.19f log at 4400 to 4800 rpm and load 1.67.
+* **No knock in 93 s with the old timing** is good to know, but short.
