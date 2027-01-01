@@ -14675,3 +14675,24 @@ Page: `docs/next-steps-with-the-car.md`. Trace: `disassembly/analysis/next_steps
 * **Order:** first one highway drive with the knock cells (group G), because item 588 leaves open whether that knock is real; then build 20.19f; then one pull in 3rd to 5200 rpm; then score as the minutes come in.
 * **New group J** in `docs/car-log-list.md` for the defrost test: byte `0xFFFF5BE2` (compressor), `0xFFFF8354` (pump duty), `0xFFFF4130` (battery), 9 bytes.
 * **The first step can be skipped;** then a failed score cannot be told from noise.
+
+---
+
+## 596. Per firing, knock steps at load 1.0 to 1.3 are no more frequent than knock flags at light load; the detector is equally sensitive from 1600 to 4800 rpm — **ANSWERS plan row 410; ADDS to items 148, 533 and 588; 2026-12-31; SINGLE READER; ROM BYTES AND LOGS**
+
+Trace: `disassembly/analysis/where_the_detector_is_sensitive_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/knock_by_rpm_and_sensitivity.py`.
+
+* **The detector:** a knock needs at least 2.13 to 2.18 times the cylinder's normal signal from 1600 to 4800 rpm, 2.45 at 5600, 2.64 at 6400. 3100 to 3600 rpm is not a special place.
+
+| 5th gear | Steps, load 1.0 to 1.3, per 1000 firings | Flag, load 0.3 to 0.9 |
+|---|---|---|
+| 2000 to 2400 rpm | 0.10 | 0.38 |
+| 2400 to 2800 | 0.10 | 0.35 |
+| 2800 to 3100 | 0.07 | 0.20 |
+| 3100 to 3350 | 0.09 | 0.12 |
+| 3350 to 3600 | 0.07 | 0.06 |
+
+* **The same in low gears**, with more of both at 1600 to 2000 rpm: 1.2 against 1.8.
+* **What it means (inferred):** the detector goes off by itself about once in 3,000 to 15,000 firings in calm light-load driving, where real knock is unlikely. The steps on the highway are about that many. They can all be of this kind. That does not prove that they are: real knock at load could be there with less noise around it.
+* **The cam still counts (item 589).** Whether by knock or by valve noise cannot be told from these logs.
+* **So** log group G before taking more timing out.
