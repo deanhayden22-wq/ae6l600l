@@ -12,7 +12,7 @@ Method:
   1. Cut each log into legs (one logger file each).  Distance = speed integrated.
   2. Estimate the grade every 0.02 mile: engine force from airflow, less drag and acceleration.  Rows with the brakes, the
      clutch or a shift in them are left out.  The size is rough; the SHAPE repeats at r 0.9 to 0.99 on the same road.
-  3. Same drive = length within 3.5 % of a reference leg and the whole hill profile at r >= 0.8.
+  3. Same drive = length within 3.5 % (4 % over 10 miles) of a reference leg and the whole hill profile at r >= 0.8.
   4. Shared road: slide 2-mile windows (3 on long routes) of a leg over one reference leg per route and direction.  A window counts
      at r >= 0.86 and only with neighbours at the same offset within 0.15 mile (one; two on long routes).
 --control repeats 4 with the hills turned upside down.  Every match it finds is false by construction.
@@ -35,14 +35,15 @@ LOGS = ["6-21 pcv fix 20.18/6-21 6 logs combined", "7-12 20.18/7-12 20.18", "7-1
         "8-4 2 20.19c/8-4 2 20.19c", "8-8 20.19c/8-8 20.19c", "8-14 weekend 20.19c/8-14 weekend 20.19c",
         "8-22 20.19c/8-22 20.19c", "11-20 20.19c/1120 20.19c", "11-24 20.19e/11-24 20.19e", "11-28 20.19e/11-28 20.19e day1",
         "11-28 20.19e/11-28 20.19e day2", "12-9 20.19e/12-9 20.19e", "12-31 20.19f/12-31 20.19f"]
-# route -> (log, logger file) of its reference leg
-REF = {"7mi out": ("8-2 20.19c", "log0008"), "7mi back": ("8-8 20.19c", "log0002"),
-       "3.5mi out": ("12-9 20.19e", "log0010"), "3.5mi back": ("12-9 20.19e", "log0009"),
+# route -> (log, logger file) of its reference leg.  Unknown = a real repeat drive whose destination nobody has named.
+REF = {"unknown A out": ("8-2 20.19c", "log0008"), "unknown A back": ("8-8 20.19c", "log0002"),
+       "unknown B out": ("12-9 20.19e", "log0010"), "unknown B back": ("12-9 20.19e", "log0009"),
+       "unknown C out": ("8-14 weekend 20.19c", "log0005"), "unknown C back": ("8-14 weekend 20.19c", "log0006"),
        "movies out": ("12-31 20.19f", "log0002"), "movies back": ("12-31 20.19f", "log0004"),
        "MA out": ("12-9 20.19e", "log0001"), "MA back": ("12-9 20.19e", "log0005")}
 # section -> (reference, first mile, last mile on it)
-SECTION = {"shared road out": ("3.5mi out", 0, 3.0), "shared road back": ("3.5mi back", .6, 3.6),
-           "7mi far half out": ("7mi out", 3.0, 7.2), "7mi far half back": ("7mi back", 0, 4.2),
+SECTION = {"shared road out": ("unknown B out", 0, 3.0), "shared road back": ("unknown B back", .6, 3.6),
+           "unknown A far half out": ("unknown A out", 3.0, 7.2), "unknown A far half back": ("unknown A back", 0, 4.2),
            "movies highway out": ("movies out", 6.5, 17), "movies state road out": ("movies out", 18, 27.3),
            "movies state road back": ("movies back", 0, 9.5), "movies highway back": ("movies back", 10, 20),
            "MA highway out": ("MA out", 17, 101.5), "MA highway back": ("MA back", 0, 77)}
@@ -262,7 +263,7 @@ def main():
             hits = found[i][0][k]
             at = on_ref(z.mile.to_numpy(), hits)
             row[k] = len(np.unique(np.floor(at[np.isfinite(at)] / STEP))) / len(G[ref])
-            if abs(len(g) / len(G[ref]) - 1) < .035 and whole(g, G[ref]) >= .8:
+            if abs(len(g) / len(G[ref]) - 1) < (.04 if len(g) > 500 else .035) and whole(g, G[ref]) >= .8:
                 row["same drive as"] = k
             elif row[k] < .25:
                 at[:] = np.nan                         # too little of a long route: chance
