@@ -2,7 +2,7 @@
 
 One list of every open question that needs a log or a parked read (items 106 to 595). Made by `scripts/trace/car_log_groups.py`; edit the list there.
 
-**How to use it.** One group per drive. Each group fits in one log request beside today's `logs/logcfg.txt` (38 bytes are left of 84, item 386). Ready-to-paste channels: `logs/logcfg_car_groups.txt`. None of these channels has been tried on the car.
+**How to use it.** One group per drive. `logs/logcfg.txt` asks for 64 of 84 bytes (item 386) since the "Knock" block came in, so 20 are left. **Fit as they are:** C, F, I, J. **Take the whole "Knock" block (18 bytes) out of `logcfg.txt` first:** A, B, D, E, G, H. For G it is easier to leave the block in and paste only KnkCnt1 to KnkCnt4 and KnkTrans (5 bytes); the rest of G is the block itself. Ready-to-paste channels: `logs/logcfg_car_groups.txt`. None of these channels has been tried on the car.
 
 **Start with A.** It checks whether code P0108 cuts the boost in a pull (items 358 and 418), the one finding that can cost power.
 
@@ -15,8 +15,8 @@ Two pulls to 6000 rpm. The most useful drive. 32 bytes.
 | `0xFFFF9707` | byte | MapCode | Does P0108 set in boost and switch the wastegate off? | 1 with wgdc 0 above 22 psi: yes. 0 in every pull: the 0.58 s at 22.1 psi was not reached | 138 |
 | `0xFFFF7CB8` | byte | RevCut | Is a fuel loss near redline the rev cut? | 1 = rev cut active; it ends only under 9.67 psi of boost | 435 |
 | `0xFFFF5D07` | byte | BoostOff | Did low IAM and learned knock switch the boost off? | 1 = yes | 126 |
-| `0xFFFF8138` | float | KnkSig | How close does the knock signal run to its threshold? | gap to KnkThr large: real quiet; near 0 all the time: noise can trigger it | 411 |
-| `0xFFFF8154` | float | KnkThr | same | same | 411 |
+| `0xFFFF8138` | float | KnkSigA | How close does the knock signal run to its threshold? | gap to KnkThrA large: real quiet; near 0 all the time: noise can trigger it | 411 |
+| `0xFFFF8154` | float | KnkThrA | same | same | 411 |
 | `0xFFFF81AD` | byte | KnkA1 | Which cylinder knocks, also above 6100 rpm where FBKC stays 0? | knocks of cylinder 1 since the ECU started | 532 |
 | `0xFFFF81AE` | byte | KnkA2 | same | cylinder 2 | 532 |
 | `0xFFFF81AF` | byte | KnkA3 | same | cylinder 3 | 532 |

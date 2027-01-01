@@ -1,4 +1,5 @@
 ; Channels for docs/car-log-list.md, one group per drive.  Paste ONE group into logcfg.txt, "type = ssmcan" part, above the TRIGGER section.
+; logcfg.txt has 20 bytes left.  Groups A, B, D, E, G, H fit only after its "Knock" block is taken out (item 608).
 ; Not yet tried on the car.  Made by scripts/trace/car_log_groups.py (item 443).
 
 ;---------------- A. Full-throttle pull, 3rd and 4th gear (32 bytes) ----------------
@@ -14,12 +15,12 @@ paramname = BoostOff
 paramid = 0xFF5D07
 scalingrpn = x
 
-paramname = KnkSig
+paramname = KnkSigA
 paramid = 0xFF8138
 isfloat = 1
 scalingrpn = x
 
-paramname = KnkThr
+paramname = KnkThrA
 paramid = 0xFF8154
 isfloat = 1
 scalingrpn = x

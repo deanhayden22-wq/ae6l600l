@@ -1,6 +1,6 @@
 """Item 443 (plan row 253): the list of car logs is complete, typed right and fits.
   L1  the ROM's own loads and stores use every listed cell with the listed width
-  L2  every group fits in one log request beside today's logcfg.txt
+  L2  logcfg.txt asks for the bytes the list counts with (read from the file), and every group fits beside it once its Knock block is out
   L3  docs/car-log-list.md and logs/logcfg_car_groups.txt are what the script writes; every item number exists and mentions the cell
   L4  the RAM read of the logger patch: 0xFFxxxx in the config is the cell 0xFFFFxxxx"""
 import os, re, sys
@@ -15,6 +15,24 @@ def one(e):
         return [(c, z) for c, z, _, _ in W.static(e)[1]]
     except Exception:
         return []
+
+
+def asked():
+    """bytes logcfg.txt asks for in its ssmcan part: without the cells of the Knock block, and those"""
+    knock = {0x8138, 0x8154, 0x81AC, 0x81D0, 0x81D1, 0x81D2, 0x81D3, 0x81B6, 0x81B7, 0x81B8, 0x81B9, 0x8234}; sec = ''; d = {}; o = [0, 0]
+    text = open(os.path.join(L.ROOT, 'logs', 'logcfg.txt'), encoding='latin-1').read() + '\nparamname = end\n'
+    for l in text.splitlines():
+        k, e, v = (x.strip() for x in l.split(';')[0].partition('='))
+        if not e:
+            continue
+        if k in ('type', 'paramname', 'conditionrpn'):
+            if sec == 'ssmcan' and 'paramid' in d:
+                i = int(d['paramid'], 16); o[i & 0xFFFF in knock and i > 0xFF0000] += 4 if d.get('isfloat') == '1' else int(d.get('databits', 8)) // 8
+            d = {}
+        if k == 'type':
+            sec = v
+        d[k] = v
+    return tuple(o)
 
 
 def main():
@@ -34,7 +52,8 @@ def main():
     wrong = {f'{a:04X}': sorted(got.get(a, ())) for a, z in want.items() if z not in got.get(a, ())}
     report('L1', set(wrong) <= INDIRECT, f'{len(want)} cells; width seen directly for {len(want) - len(wrong)}; reached only through pointers or record helpers: {wrong}')
     s = {g[0]: L.size(g) for g in L.G}
-    report('L2', max(s.values()) <= L.BUDGET, f'bytes per group {s}, room for {L.BUDGET}')
+    b, k = asked()
+    report('L2', max(s.values()) <= L.BUDGET and (b, k) == (L.BASE, L.KNOCK), f'bytes per group {s}, logcfg.txt {b} + {k} in the Knock block, room for {L.BUDGET} without it, {L.ROOM} with it')
     same = all(open(os.path.join(L.ROOT, p), encoding='utf-8').read() == f() for p, f in L.FILES)
     c = open(os.path.join(L.ROOT, 'docs', 'corrections.md'), encoding='utf-8').read(); no = []
     for a, _, i in rows:

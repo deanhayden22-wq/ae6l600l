@@ -14,7 +14,7 @@ the owner's list of 2026-12-11, here "the December plan"; this page used to call
 7 of 10 or 9 of 15 knocks. The counters also run at light load: 10 to 15 minutes of calm 5th gear at 2400 to 3100 rpm give as many. If light load and highway point at the same cylinder, they have the same source.
 
 **First 20.19f highway log, 2026-12-31:** no FBKC step in 3.3 minutes of the zone (3100 to 3600 rpm, load 0.90 to 1.15, 5th gear); about one was to be expected at the old pace. 4.4 more minutes without an incident would read FEWER.
-The knock cells were not logged. If FEWER comes, the fuel and load edits did it, not timing, and the timing half of the plan may not be needed.
+The knock cells were not logged. `logs/logcfg.txt` has most of them now; paste only KnkCnt1 to KnkCnt4 and KnkTrans of group G on top (item 608). If FEWER comes, the fuel and load edits did it, not timing, and the timing half of the plan may not be needed.
 
 ## 2. Build the December plan, if it is still wanted (needs a new rev name)
 

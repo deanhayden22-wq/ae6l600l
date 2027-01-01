@@ -14931,3 +14931,12 @@ Pages corrected: `docs/staged-20.19f.md`, `docs/next-steps-with-the-car.md`, `do
 * **First log, 2026-12-31** (`scripts/score_log.py`): highway zone 3.3 minutes, no incident; 20.19e had 9 in 27.1 minutes. About one was to be expected, so this is not enough yet. Mixture at 3100 to 3600 rpm, load 0.95 to 1.00: 14.2 against 12.8.
   Timing there is about the same in air under 50 °F (20.6 and 20.7°). Full review: `logs/REVIEW_LOG.md` on `main`.
 * **Not changed:** file names with `staged_19f`, and the text of the traces and check scripts. They mean the plan.
+
+## 608. The logger file asks for 64 of 84 bytes now, not 46: six groups of the car log list fit only after its "Knock" block is taken out — **CORRECTS the room named in items 386 and 443; 2027-01-01; FILE COUNT**
+
+Check: `scripts/trace/emu_car_log_list.py` (4 checks, all PASS); L2 now reads the count from `logs/logcfg.txt`.
+
+* `logs/logcfg.txt` got a "Knock" block on `main` on 2027-01-01: `0xFFFF8138`, `0xFFFF8154`, `0xFFFF81AC`, `0xFFFF81D0` to `81D3`, `0xFFFF81B6` to `81B9`, `0xFFFF8234`, 18 bytes. Left: 20, not 38.
+* **Fit as they are:** C, F, I, J. **Only without the block:** A, B, D, E, G, H. The request is single bytes, so one that is too long is refused by the length check of item 386; nothing was tried on the car.
+* **For G** leave the block in and add KnkCnt1 to KnkCnt4 and KnkTrans (5 bytes). The counters `0xFFFF81AD` to `81B0` keep a knock that falls between two log rows.
+* Two channels of group A had the names of the new block: now KnkSigA and KnkThrA.

@@ -4,14 +4,15 @@ Row: address, type (f4 / u2 / u1), channel name, question it decides, what each 
 import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SIZE = {'f4': 4, 'u2': 2, 'u1': 1}
-BUDGET = 84 - 46                                    # bytes left in one request beside today's logcfg.txt (item 386)
+LIMIT, BASE, KNOCK = 84, 46, 18                     # bytes one request may ask for (item 386); logcfg.txt without, and only, its Knock block (item 608)
+BUDGET, ROOM = LIMIT - BASE, LIMIT - BASE - KNOCK   # left with the Knock block taken out, and with it in
 G = [
  ('A', 'Full-throttle pull, 3rd and 4th gear', 'Two pulls to 6000 rpm. The most useful drive.', [
   (0x9707, 'u1', 'MapCode', 'Does P0108 set in boost and switch the wastegate off?', '1 with wgdc 0 above 22 psi: yes. 0 in every pull: the 0.58 s at 22.1 psi was not reached', 138),
   (0x7CB8, 'u1', 'RevCut', 'Is a fuel loss near redline the rev cut?', '1 = rev cut active; it ends only under 9.67 psi of boost', 435),
   (0x5D07, 'u1', 'BoostOff', 'Did low IAM and learned knock switch the boost off?', '1 = yes', 126),
-  (0x8138, 'f4', 'KnkSig', 'How close does the knock signal run to its threshold?', 'gap to KnkThr large: real quiet; near 0 all the time: noise can trigger it', 411),
-  (0x8154, 'f4', 'KnkThr', 'same', 'same', 411),
+  (0x8138, 'f4', 'KnkSigA', 'How close does the knock signal run to its threshold?', 'gap to KnkThrA large: real quiet; near 0 all the time: noise can trigger it', 411),
+  (0x8154, 'f4', 'KnkThrA', 'same', 'same', 411),
   (0x81AD, 'u1', 'KnkA1', 'Which cylinder knocks, also above 6100 rpm where FBKC stays 0?', 'knocks of cylinder 1 since the ECU started', 532),
   (0x81AE, 'u1', 'KnkA2', 'same', 'cylinder 2', 532),
   (0x81AF, 'u1', 'KnkA3', 'same', 'cylinder 3', 532),
@@ -142,8 +143,9 @@ def size(g):
 def doc():
     o = ['# What only the car can tell', '',
          'One list of every open question that needs a log or a parked read (items 106 to 595). Made by `scripts/trace/car_log_groups.py`; edit the list there.', '',
-         '**How to use it.** One group per drive. Each group fits in one log request beside today\'s `logs/logcfg.txt` '
-         f'({BUDGET} bytes are left of 84, item 386). Ready-to-paste channels: `logs/logcfg_car_groups.txt`. None of these channels has been tried on the car.', '',
+         f'**How to use it.** One group per drive. `logs/logcfg.txt` asks for {BASE + KNOCK} of {LIMIT} bytes (item 386) since the "Knock" block came in, so {ROOM} are left. '
+         f'**Fit as they are:** {", ".join(g[0] for g in G if size(g) <= ROOM)}. **Take the whole "Knock" block ({KNOCK} bytes) out of `logcfg.txt` first:** {", ".join(g[0] for g in G if size(g) > ROOM)}. '
+         'For G it is easier to leave the block in and paste only KnkCnt1 to KnkCnt4 and KnkTrans (5 bytes); the rest of G is the block itself. Ready-to-paste channels: `logs/logcfg_car_groups.txt`. None of these channels has been tried on the car.', '',
          '**Start with A.** It checks whether code P0108 cuts the boost in a pull (items 358 and 418), the one finding that can cost power.', '']
     for k, name, how, rows in G:
         o += [f'## {k}. {name}', '', f'{how} {size((k, name, how, rows))} bytes.', '', '| Address | Type | Channel | Question | What the answer means | Item |', '|---|---|---|---|---|---|']
@@ -157,6 +159,7 @@ def doc():
 
 def cfg():
     o = ['; Channels for docs/car-log-list.md, one group per drive.  Paste ONE group into logcfg.txt, "type = ssmcan" part, above the TRIGGER section.',
+         f'; logcfg.txt has {ROOM} bytes left.  Groups {", ".join(g[0] for g in G if size(g) > ROOM)} fit only after its "Knock" block is taken out (item 608).',
          '; Not yet tried on the car.  Made by scripts/trace/car_log_groups.py (item 443).', '']
     for k, name, how, rows in G:
         o += [f';---------------- {k}. {name} ({size((k, name, how, rows))} bytes) ----------------']

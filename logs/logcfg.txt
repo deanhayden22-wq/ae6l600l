@@ -162,6 +162,74 @@ scalingrpn = 32,9,x,40,-,*,5,/,+
 sampinterval = 20
 
 
+; Knock: is an FLKC step real knock or a gain-switch false trip? (logs/REVIEW_LOG.md 2026-12-31, corrections item 156)
+; 32 counts = a doubling of the signal. The gain bytes are read every 2nd sample to stay inside the 40 ms slot.
+
+; Knock signal of the latest firing(counts)
+paramname = KnkSig
+paramid = 0xFF8138
+isfloat = 1
+scalingrpn = x
+
+; Knock threshold of the latest firing(counts)
+paramname = KnkThr
+paramid = 0xFF8154
+isfloat = 1
+scalingrpn = x
+
+; Cylinder slot of the latest firing, 0-3; which cylinder each slot is has not been established
+paramname = KnkCyl
+paramid = 0xFF81AC
+scalingrpn = x
+
+; Sensor gain step per slot: 0, 2, 4, 5, 6 or 7
+paramname = KnkGain0
+paramid = 0xFF81D0
+scalingrpn = x
+sampinterval = 2
+
+paramname = KnkGain1
+paramid = 0xFF81D1
+scalingrpn = x
+sampinterval = 2
+
+paramname = KnkGain2
+paramid = 0xFF81D2
+scalingrpn = x
+sampinterval = 2
+
+paramname = KnkGain3
+paramid = 0xFF81D3
+scalingrpn = x
+sampinterval = 2
+
+; Gain range offset per slot: 0 or 55
+paramname = KnkOfs0
+paramid = 0xFF81B6
+scalingrpn = x
+sampinterval = 2
+
+paramname = KnkOfs1
+paramid = 0xFF81B7
+scalingrpn = x
+sampinterval = 2
+
+paramname = KnkOfs2
+paramid = 0xFF81B8
+scalingrpn = x
+sampinterval = 2
+
+paramname = KnkOfs3
+paramid = 0xFF81B9
+scalingrpn = x
+sampinterval = 2
+
+; FBKC step enable: 1 = FBKC may step on a knock flag
+paramname = FBKC_en
+paramid = 0xFF8234
+scalingrpn = x
+
+
 ;-------------------------TRIGGER-------------------------;
 ; Triggers allow us to start/stop and resume logging to   ;
 ; a file.  A default configuration has been setup for     ;
