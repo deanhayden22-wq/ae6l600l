@@ -1,0 +1,54 @@
+====================================================================================================================
+A WARM-DAY ZONE FOR THE SCORE
+====================================================================================================================
+Date           : 2026-12-31 (Batch 59 row 420, corrections item 606)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_hot_weather_score_zone.py (all PASS); fn_dump listings.
+Builds on      : items 557, 592, 601
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 420): what is the rate before, and how many minutes does it take to see a change on the first warm days?
+
+SHORT ANSWER: added. 1 incident in 3.9 minutes before; a return of the 20.18 knock shows after about 1.5 minutes.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The raw logs counted with score_log.py itself, each row once. Then made-up logs, and the chance of each verdict.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+       20.15    0.15 min   0 incidents
+       20.17    0.20 min   0 incidents
+       20.17a   0.06 min   0 incidents
+       20.18    3.29 min  10 incidents
+       20.18a   1.63 min   0 incidents
+       20.19    0.07 min   0 incidents
+       20.19b   0.07 min   0 incidents
+       20.19c   2.17 min   1 incidents
+    20.18a to 20.19c: 3.94 min, 1 incidents
+    Z1 PASS counts at 100 F and 2700 rpm, not at 80 F, 2200 rpm or load 1.25: [(1.0, 1), (0.0, 0), (0.0, 0), (0.0, 0)]
+    before: 1 in 3.94 min. Minutes until MORE is said in 4 of 5 cases, by true rate a minute: {3.04: 1.5, 1.5: 7.75, 0.75: None}
+    wrong MORE after 4 minutes at the old rate: 0.1 %; FEWER without any incident: 36
+    Z2 PASS the knock of 20.18 would be noticed within 3 minutes in the zone
+    ALL PASS 2
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+The zone is narrower than that of item 557 (1500 to 3000 rpm, load 0.8 to 1.2): it is the part where 20.19e and 20.19f hold more cam than 20.19c (item 601).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The "before" rests on one incident. Log load, which can run ahead of the load the ECU uses.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

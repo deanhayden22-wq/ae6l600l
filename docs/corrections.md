@@ -14859,3 +14859,20 @@ Page: `docs/knock.md`. Trace: `disassembly/analysis/learned_table_wipe_today_tra
 * **Very frequent knock is handled:** IAM falls to 0 and the cell goes to −15.
 * **In between, the engine is given its timing back again and again,** and IAM does not show it. Look at FLKC: −3 or −4, then 0 within a second.
 * **Not seen on the car so far** in the logs at hand, apart from one event that fits (item 243). In a real pull much of the knock goes to FBKC, which is not wiped (item 473).
+
+---
+
+## 606. `score_log.py` scores warm days too: 1 incident in 3.9 minutes before; knock like that of 20.18 would show after about 1.5 minutes in the zone — **ANSWERS plan row 420; EXTENDS item 592; FOLLOWS items 557 and 601; 2026-12-31; SINGLE READER; LOGS AND MADE-UP LOGS**
+
+Trace: `disassembly/analysis/hot_weather_score_zone_trace.txt`. Checks: `scripts/trace/emu_hot_weather_score_zone.py` (2 checks, all PASS), `scripts/trace/emu_score_log.py` (8, all PASS). Count: `scripts/trace/warm_zone_before.py` (needs the raw logs).
+
+2400 to 3000 rpm, load 1.0 to 1.2, intake air over 95 °F, all gears:
+
+| Rev | Minutes | Incidents |
+|---|---|---|
+| 20.18 (more cam) | 3.3 | 10 |
+| 20.18a to 20.19c (the "before" of the score) | 3.9 | 1 |
+| 20.19e | none | |
+
+* **MORE is said in 4 of 5 cases** after 1.5 minutes at the rate of 20.18, after 8 minutes at half of it. A rate of 0.75 a minute may not be told from before at all.
+* **FEWER takes 36 minutes** without an incident. This zone is there to warn, not to praise.

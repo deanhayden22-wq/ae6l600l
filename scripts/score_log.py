@@ -5,13 +5,14 @@
 
 Reads only.  A step is a fall of FBKC by more than 0.2 or of FLKC by one full 1.0; steps within 3 s are one incident.  The verdict compares with the
 count before, chance included both ways (one in ten): "not enough yet" is the normal answer for the first hours.  Zones and numbers: items 581, 582,
-588, 589 and 592 in docs/corrections.md; page docs/staged-20.19f.md.  Test: scripts/trace/emu_score_log.py."""
+588, 589, 592 and 606 in docs/corrections.md; page docs/staged-20.19f.md.  Test: scripts/trace/emu_score_log.py."""
 import csv,glob,math,os,sys
 NEED=('time','RPM','MPH','MAF','FBKC','FLKC','Accelerator','ECT','IAT','Trgt_Boost')
-# name, rpm, log load, mph per 1000 rpm, seconds after a closed pedal that do not count, minutes and incidents before, from where
-ZONES=(('highway, 5th gear, 3100 to 3600 rpm, load 0.90 to 1.15',3100,3600,.90,1.15,23.,27.,1.5,52.,17,'20.19 to 20.19e'),
-       ('pull-away, 1st to 3rd gear, 1600 to 2400 rpm, load 1.0 to 1.3',1600,2400,1.,1.3,0.,14.,.5,1.24,6,'20.19e'),
-       ('rolling on, 4th and 5th gear, 1600 to 2400 rpm, load 1.0 to 1.3',1600,2400,1.,1.3,14.,27.,.5,3.3,0,'20.19e'))
+# name, rpm, log load, mph per 1000 rpm, seconds after a closed pedal that do not count, least intake air F, minutes and incidents before, from where
+ZONES=(('highway, 5th gear, 3100 to 3600 rpm, load 0.90 to 1.15',3100,3600,.90,1.15,23.,27.,1.5,-99,52.,17,'20.19 to 20.19e'),
+       ('pull-away, 1st to 3rd gear, 1600 to 2400 rpm, load 1.0 to 1.3',1600,2400,1.,1.3,0.,14.,.5,-99,1.24,6,'20.19e'),
+       ('rolling on, 4th and 5th gear, 1600 to 2400 rpm, load 1.0 to 1.3',1600,2400,1.,1.3,14.,27.,.5,-99,3.3,0,'20.19e'),
+       ('warm days, all gears, 2400 to 3000 rpm, load 1.0 to 1.2, intake air over 95 F',2400,3000,1.,1.2,0.,99.,.5,95,3.94,1,'20.18a to 20.19c'))
 def files(a):
     o=[]
     for x in a: o+=sorted(glob.glob(os.path.join(x,'**','*.csv'),recursive=True)) if os.path.isdir(x) else [x]
@@ -32,8 +33,8 @@ def read(f,seen):
             dt=t-p[0] if p else 0.
             if 0<dt<.5 and rpm>500:
                 L=60*maf/rpm; q=1000*mph/rpm; run=run+dt if tb>14 and acc>60 and rpm>2500 else 0.; best=max(best,run); full+=dt if run else 0.; st=p[1]-fb>.2 or .95<p[2]-fl<1.05
-                for i,(_,r0,r1,l0,l1,g0,g1,w,*_) in enumerate(ZONES):
-                    if r0<=rpm<=r1 and l0<=L<=l1 and g0<=q<=g1 and ect>160 and mph>3:
+                for i,(_,r0,r1,l0,l1,g0,g1,w,hot,*_) in enumerate(ZONES):
+                    if r0<=rpm<=r1 and l0<=L<=l1 and g0<=q<=g1 and ect>160 and mph>3 and iat>=hot:
                         z=o[i]; z[0]+=dt
                         if st and t-close>=w:
                             z[1]+=1
