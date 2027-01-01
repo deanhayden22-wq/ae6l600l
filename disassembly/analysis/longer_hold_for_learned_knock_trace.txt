@@ -39,7 +39,7 @@ OBSERVED
                lowest -3.03; without knock back to 0 and IAM 1 after None s; then (FBKC, FLKC, IAM) (0.0, -2.02, 1.0)
     D0 PASS every function ran
     D1 PASS the number counts 8 ms passes
-    D2 PASS with a hold of 60 s or more the fourth knock wipes the table and puts all 3 degrees back at once (first expected, wrongly: a loss of IAM)
+    D2 PASS with a hold of 60 s or more the fourth knock wipes the table and puts all 3 degrees back, on a ramp of about half a second (first expected, wrongly: a loss of IAM)
     ALL PASS 3
 
 ====================================================================================================================

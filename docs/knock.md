@@ -298,4 +298,7 @@ at load 1.15 wipes the whole learned table and takes IAM to 0.75.
 ## A longer hold for learned knock? (item 600)
 
 "Fine Correction Advance Delay" counts 8 ms passes for each +0.25° back: 90 = 0.72 s. A hold of 6 s (750) keeps part of a step between pulls. **From 60 s (7500) up it turns against the engine:** at one knock every 20 s the cell goes to
-−1, −2, −3, and the fourth knock wipes the whole table (item 243), so 3° of timing come back at once, right after a knock. Never hold so long that a cell can reach −3.8.
+−1, −2, −3, and the fourth knock wipes the whole table (item 243), so 3° of timing come back within about half a second, right after a knock. Never hold so long that a cell can reach −3.8.
+
+**With today's 0.72 s (item 605):** at steady full load in the learning window the table is wiped when the same spot knocks every 0.5 to 2 s: after 3 to 6 knocks FLKC reaches −4, and about 3° come back in half a second. Then it starts again. A knock every 2.5 s
+or slower did not wipe it in 20 s. Knock every 0.25 s does not end in that loop: IAM goes to 0 and FLKC to −15. In a log it looks like a saw: −1, −2, −3, −4, 0 with IAM at 1.0 all the time.

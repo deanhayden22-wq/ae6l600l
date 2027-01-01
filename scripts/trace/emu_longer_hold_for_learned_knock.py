@@ -33,4 +33,4 @@ if __name__=='__main__':
     ok=[]
     def say(n,c,t): ok.append(bool(c)); print(n,'PASS' if c else 'FAIL',t)
     say('D0',not any(v[-1] for v in list(O.values())+list(Y.values())),'every function ran'); say('D1',abs(O['6 s'][1].get('first step back',0)-6)<.3 and abs(O['0.72 s'][1].get('first step back',0)-.72)<.3,'the number counts 8 ms passes')
-    T=lambda n:[z[4] for z in Y[n][0]]; say('D2',max(T('0.72 s'))-min(T('0.72 s'))<.1 and all(T(n)[3]-T(n)[2]>2.9 and Y[n][0][3][1][1]>-.01 for n in('60 s','300 s')),'with a hold of 60 s or more the fourth knock wipes the table and puts all 3 degrees back at once (first expected, wrongly: a loss of IAM)'); print('ALL PASS' if all(ok) else 'FAIL',len(ok)); sys.exit(not all(ok))
+    T=lambda n:[z[4] for z in Y[n][0]]; say('D2',max(T('0.72 s'))-min(T('0.72 s'))<.1 and all(T(n)[3]-T(n)[2]>2.9 and Y[n][0][3][1][1]>-.01 for n in('60 s','300 s')),'with a hold of 60 s or more the fourth knock wipes the table and puts all 3 degrees back, on a ramp of about half a second (first expected, wrongly: a loss of IAM)'); print('ALL PASS' if all(ok) else 'FAIL',len(ok)); sys.exit(not all(ok))

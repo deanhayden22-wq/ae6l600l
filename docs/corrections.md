@@ -14738,7 +14738,7 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/staged_19f_in_halves
 
 ---
 
-## 600. A longer hold for learned knock works up to some seconds; with 60 s or more every fourth knock wipes the table and puts 3° back at once — **ANSWERS plan row 414; CLOSES the untried point of item 593; FOLLOWS item 243; 2026-12-31; SINGLE READER; EMULATION**
+## 600. A longer hold for learned knock works up to some seconds; with 60 s or more every fourth knock wipes the table and puts 3° back within half a second — **ANSWERS plan row 414; CLOSES the untried point of item 593; FOLLOWS item 243; 2026-12-31; SINGLE READER; EMULATION**
 
 Page: `docs/knock.md`. Trace: `disassembly/analysis/longer_hold_for_learned_knock_trace.txt`. Check: `scripts/trace/emu_longer_hold_for_learned_knock.py` (3 checks, all PASS).
 
@@ -14836,3 +14836,26 @@ Rows 2500, 2800 and 3000 rpm, both intake cam maps, the same values:
 * **Timing, load, fuel, torque request, plate and boost target stay the same** in the program. On the engine the airflow for the same throttle can change with the cam; the sensor sees that.
 * **It reaches on to 3100 to 3350 rpm,** up to 2.7° less cam, by the slope to the 3400 row. In one flash with the timing edit, the highway score could not tell the two apart (item 599).
 * **So:** only if knock shows at 2400 to 3000 rpm on warm days, and as a step of its own.
+
+---
+
+## 605. Today's tune wipes its learned knock table when one spot knocks every 0.5 to 2 s: 3° of timing come back in about half a second, while IAM stays near 1.0 — **ANSWERS plan row 419; FOLLOWS items 243 and 600; CORRECTS "at once" in item 600; 2026-12-31; SINGLE READER; EMULATION**
+
+Page: `docs/knock.md`. Trace: `disassembly/analysis/learned_table_wipe_today_trace.txt`. Check: `scripts/trace/emu_learned_table_wipe_today.py` (3 checks, all PASS).
+
+20.19e, steady 3500 rpm, load 2.2, 20 seconds of single knocks:
+
+| A knock every | Wipes in 20 s | First after | Lowest timing (14.5 without knock) | IAM at the end |
+|---|---|---|---|---|
+| 0.25 s | 1 | 0.8 s | −5.8 | **0** |
+| 0.5 s | 8 | 1.5 s | 10.1 | 0.94 |
+| 0.7 s | 7 | 2.1 s | 10.4 | 1.0 |
+| 1 s | 4 | 4.0 s | 10.4 | 1.0 |
+| 1.5 s | 2 | 9.0 s | 10.4 | 1.0 |
+| 2 s | 1 | 12.0 s | 10.4 | 1.0 |
+| 2.5, 3 s | 0 | | 11.6, 13.4 | 1.0 |
+
+* **The return is a ramp,** not a jump: from −4 to −1 in 0.56 s. Item 600 said "at once"; its text is put right.
+* **Very frequent knock is handled:** IAM falls to 0 and the cell goes to −15.
+* **In between, the engine is given its timing back again and again,** and IAM does not show it. Look at FLKC: −3 or −4, then 0 within a second.
+* **Not seen on the car so far** in the logs at hand, apart from one event that fits (item 243). In a real pull much of the knock goes to FBKC, which is not wiped (item 473).
