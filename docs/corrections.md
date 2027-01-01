@@ -15242,19 +15242,21 @@ Trace: `disassembly/analysis/undefined_edits_by_rev_trace.txt`. Script: `scripts
 
 ---
 
-## 635. Of 2377 cells that were named only by who writes them, 63 steer the engine, all on paths already described; four "knock" cells are really pedal and throttle sensor limits — **ANSWERS plan row 441; ADDS to items 444 and 445; CORRECTS the names of `[8DA4]`, `[8DAA]`, `[8DB8]`, `[8DBA]`; 2027-01-01; SINGLE READER; EMULATION**
+## 635. Of 2377 cells that were named only by who writes them, 71 steer the engine, all on paths already described; twelve "knock" cells are really limits and scales of the pedal, throttle and tumble valve sensors — **ANSWERS plan row 441; ADDS to items 444 and 445; CORRECTS names in `[8DA0]`..`[8DDC]`; 2027-01-01, its count corrected the same day; SINGLE READER; EMULATION**
 
 Trace: `disassembly/analysis/which_cells_steer_trace.txt`. Script: `scripts/trace/emu_which_cells_steer.py` (each cell held at another value for 0.4 s in the running program, at 2800 rpm / load 1.0 and 4400 rpm / load 2.4).
 
 | Path | Cells |
 |---|---|
-| Pedal and torque request | `[64A4]`, `[64A8]`, `[64C0]`, `[64C4]`, `[8558]`..`[8718]` |
-| Pedal and throttle fault groups | `[9730]`..`[9745]`, `[8CA2]`..`[8CA4]` |
+| Pedal and torque request | `[64A4]`, `[64A8]`, `[64B8]`, `[64C0]`, `[64C4]`, `[8558]`..`[8714]` |
+| Pedal and throttle fault groups | `[9730]`..`[9745]`, `[8CA2]`..`[8CA4]`, `[8CCC]` |
 | Airflow check P0101 | `[9555]`, `[9557]` |
-| Load limit | `[63E4]`, `[63E8]`, `[63EC]`, `[6408]`, `[6428]` |
-| Cam permission and target | `[9136]`..`[9139]`, `[9259]`, `[924C]`, `[9268]` |
+| Load limit | `[63E4]`, `[63E8]`, `[63F0]`, `[6408]`, `[6414]` |
+| Boost target and duty | `[5CA8]`, `[5CCC]`, `[5CD0]`, `[5CD8]`, `[5CDC]`, `[5CE8]`, `[5CEC]`, `[5CF8]`, `[5CFC]` |
+| Cam permission and target | `[6455]`, `[9126]`, `[9136]`..`[9139]`, `[9259]`, `[924C]`, `[9260]`, `[9268]` |
 | Service tool's timing retard | `[8F04]` |
 
 * **No hidden lever** for timing, fuel, throttle or boost among them.
-* **Names corrected:** `[8DAA]` = upper limit of the pedal sensor, 4.78 V (`0x0D8AC6`); `[8DB8]`, `[8DBA]` = upper limits of the throttle sensor, 4.86 V (`0x0D8ABA`, `0x0D8ABE`); `[8DA4]` = a pedal check number, 6.6 (`0x0D8AEC`), its unit not decoded. `0x058800` copies both these and the knock constants.
+* **Names corrected**, each tried by holding it: `[8DA0]`, `[8DA4]` = scale of pedal sensor 1 and 2, 6.6 per volt; `[8DAA]`, `[8DAE]` = pedal limits 4.78 V and 0.30 V; `[8DB8]`, `[8DBA]` = throttle high limits 4.86 V; `[8DBC]`, `[8DBE]` = throttle low limits 0.27 V and 1.15 V; `[8DD0]`, `[8DD4]` = scale of the tumble valve position, 31.94 per volt, with the offsets `[8DD8]`, `[8DDC]`. `0x058800` copies these and the knock constants.
+* **Corrected the same day:** the first run held every cell at 1, 200 or 1.0 without looking at its present value, so flags that already were 1 were not tested. It counted 63.
 * **Not covered:** start, idle, faults, anything slower than 0.4 s, and the cells of the self-tests.

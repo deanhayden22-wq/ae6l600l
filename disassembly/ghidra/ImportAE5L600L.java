@@ -13160,9 +13160,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00058800L, "knock_cal_copy",
             "[DECODED] Copies calibration into [8DA8..8DCF] and floats at [8DA0..8DDC]; knock range bytes "
-            + "[8DB0..8DB7] = 0x0D298C..0x0D2993 = 1,1,1,1,2,2,2,2. Also the voltage limits of pedal and "
-            + "throttle sensors, [8DA4]..[8DBE] (item 635). (item 156) Trace: knock_acquisition_trace.txt "
-            + "(corrections item 156).");
+            + "[8DB0..8DB7] = 0x0D298C..0x0D2993 = 1,1,1,1,2,2,2,2. Also limits and scales of the pedal, "
+            + "throttle and tumble valve sensors, [8DA0]..[8DAF], [8DB8]..[8DBF], [8DD0]..[8DDF] (item 635). "
+            + "(item 156) Trace: knock_acquisition_trace.txt (corrections item 156).");
         count += labelComment(0x000588F0L, "call_058944_then_058992",
             "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x058944 B=0x058992. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -37782,25 +37782,24 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8D9EL, "rear_o2_heater_load_ok",
             "[TRACED] byte: 1 = load is below the limit by rpm, heater allowed. (item 256) Trace: "
             + "rear_sensor_heater_trace.txt (corrections item 256).");
-        count += labelComment(0xFFFF8DA0L, "knock_cal_copy_end",
-            "[TRACED] Last cell of the copied knock constants 0x058800; no reader found. (item 415) Trace: "
-            + "names_sched_trace.txt (corrections item 415).");
-        count += labelComment(0xFFFF8DA4L, "pedal_check_number_copy_8DA4",
-            "[UNVERIFIED] f32: copy of 0x0D8AEC (6.6) made by 0x058800; held at another value the pedal is taken "
-            + "as faulty. Unit not decoded. (item 635) Trace: which_cells_steer_trace.txt (corrections item "
-            + "635).");
+        count += labelComment(0xFFFF8DA0L, "pedal_sensor_1_scale_copy_8DA0",
+            "[TRACED] f32: copy of 0x0D8AE8 (6.6 per volt) made by 0x058800: scale of pedal sensor 1, used in "
+            + "0x005840 for [4118]. (item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
+        count += labelComment(0xFFFF8DA4L, "pedal_sensor_2_scale_copy_8DA4",
+            "[UNVERIFIED] f32: copy of 0x0D8AEC (6.6 per volt) made by 0x058800: scale of pedal sensor 2, used in "
+            + "0x005840 for [411C]. (item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
         count += labelComment(0xFFFF8DA8L, "pedal_window_high",
             "[TRACED] u16 x 2: high limits of the pedal words. (item 340) Trace: sensor_filters_trace.txt "
             + "(corrections item 340).");
-        count += labelComment(0xFFFF8DAAL, "pedal_sensor_high_limit_copy_8DAA",
-            "[TRACED] u16: copy of 0x0D8AC6 (62692 = 4.78 V) made by 0x058800; held at 0 the pedal is taken "
-            + "as faulty. (item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
+        count += labelComment(0xFFFF8DAAL, "pedal_sensor_2_high_limit_copy_8DAA",
+            "[TRACED] u16: copy of 0x0D8AC6 (62692 = 4.78 V) made by 0x058800; a reading over it is a pedal "
+            + "sensor fault. (item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
         count += labelComment(0xFFFF8DACL, "pedal_window_low",
             "[TRACED] u16 x 2: low limits of the pedal words. (item 340) Trace: sensor_filters_trace.txt "
             + "(corrections item 340).");
-        count += labelComment(0xFFFF8DAEL, "knock_cal_copy_work_8DAE",
-            "[TRACED] u16: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8DAEL, "pedal_sensor_2_low_limit_copy_8DAE",
+            "[TRACED] u16: copy of 0x0D8AC8 (3945 = 0.30 V) made by 0x058800; a reading under it is a pedal "
+            + "sensor fault. (item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
         count += labelComment(0xFFFF8DB0L, "knock_range_lo",
             "[TRACED] u8[4]: range byte for level + offset < 279 (= 1, from 0x0D298C by 0x058800). (item 156) "
             + "Trace: knock_acquisition_trace.txt (corrections item 156).");
@@ -37825,20 +37824,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8DB7L, "knock_cal_copy_work_8DB7",
             "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DB8L, "throttle_sensor_high_limit_copy_8DB8",
-            "[TRACED] u16: copy of 0x0D8ABA (63675 = 4.86 V) made by 0x058800; held at 0 it acts like a "
-            + "throttle sensor fault. (item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
-        count += labelComment(0xFFFF8DBAL, "throttle_sensor_high_limit_copy_8DBA",
-            "[TRACED] u16: copy of 0x0D8ABE (63675 = 4.86 V) made by 0x058800; held at 0 it acts like a "
-            + "throttle sensor fault. (item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
-        count += labelComment(0xFFFF8DBCL, "knock_cal_copy_work_8DBC",
-            "[TRACED] u16: worked out in the writer. Written by 0x058800; used only there. Trace "
-            + "throttle_servo_trace.txt: \"Branches: only 0x00D658 has any.  A word at or above [8DB8] or below "
-            + "[8DBC] is held for 2 passes, then passed through.\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DBEL, "knock_cal_copy_work_8DBE",
-            "[TRACED] u16: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8DB8L, "throttle_sensor_1_high_limit_copy_8DB8",
+            "[TRACED] u16: copy of 0x0D8ABA (63675 = 4.86 V) made by 0x058800; a reading over it sets [9730]. "
+            + "(item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
+        count += labelComment(0xFFFF8DBAL, "throttle_sensor_2_high_limit_copy_8DBA",
+            "[TRACED] u16: copy of 0x0D8ABE (63675 = 4.86 V) made by 0x058800; a reading over it sets [9731]. "
+            + "(item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
+        count += labelComment(0xFFFF8DBCL, "throttle_sensor_1_low_limit_copy_8DBC",
+            "[TRACED] u16: copy of 0x0D8ABC (3539 = 0.27 V) made by 0x058800; a reading under it sets [9730]. "
+            + "(item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
+        count += labelComment(0xFFFF8DBEL, "throttle_sensor_2_low_limit_copy_8DBE",
+            "[TRACED] u16: copy of 0x0D8AC0 (15073 = 1.15 V) made by 0x058800; a reading under it sets "
+            + "[9731]. (item 635) Trace: which_cells_steer_trace.txt (corrections item 635).");
         count += labelComment(0xFFFF8DC0L, "knock_cal_copy_work_8DC0",
             "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -37887,18 +37884,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8DCFL, "knock_cal_copy_work_8DCF",
             "[TRACED] u8: worked out in the writer. Written by 0x058800; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DD0L, "knock_cal_copy_work_8DD0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x058800; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DD4L, "knock_cal_copy_work_8DD4",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x058800; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DD8L, "knock_cal_copy_clear_8DD8",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x058800; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF8DDCL, "knock_cal_copy_clear_8DDC",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x058800; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF8DD0L, "tumble_valve_1_scale_copy_8DD0",
+            "[TRACED] f32: copy of 0x0D8AE0 (31.94 per volt) made by 0x058800: scale of [6458]. (item 635) "
+            + "Trace: which_cells_steer_trace.txt (corrections item 635).");
+        count += labelComment(0xFFFF8DD4L, "tumble_valve_2_scale_copy_8DD4",
+            "[UNVERIFIED] f32: copy of 0x0D8AE0 (31.94 per volt) made by 0x058800: scale of [645C]. (item 635) "
+            + "Trace: which_cells_steer_trace.txt (corrections item 635).");
+        count += labelComment(0xFFFF8DD8L, "tumble_valve_1_offset_copy_8DD8",
+            "[TRACED] f32: copy of 0x0D8AE4 (0) made by 0x058800: offset of [6458]. (item 635) Trace: "
+            + "which_cells_steer_trace.txt (corrections item 635).");
+        count += labelComment(0xFFFF8DDCL, "tumble_valve_2_offset_copy_8DDC",
+            "[TRACED] f32: copy of 0x0D8AE4 (0) made by 0x058800: offset of [645C]. (item 635) Trace: "
+            + "which_cells_steer_trace.txt (corrections item 635).");
         count += labelComment(0xFFFF8DE0L, "at_05892A_then_058944_table_8DE0",
             "[TRACED] 32 bit: result of table 0x0AF4C4. Written by 0x058920, 0x058944; used only there. (item "
             + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");

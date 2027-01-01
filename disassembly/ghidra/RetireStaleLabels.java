@@ -1969,12 +1969,24 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF8D3CL, "servo_command_count");
         n += drop(0xFFFF8D7CL, "gbr_tim_8D7C");
         n += drop(0xFFFF8DA0L, "atu_interp_float_state");
+        n += drop(0xFFFF8DA0L, "knock_cal_copy_end");
         n += drop(0xFFFF8DA4L, "knock_cal_copy_work_8DA4");
+        n += drop(0xFFFF8DA4L, "pedal_check_number_copy_8DA4");
         n += drop(0xFFFF8DA8L, "atu_upper_threshold");
         n += drop(0xFFFF8DAAL, "knock_cal_copy_work_8DAA");
+        n += drop(0xFFFF8DAAL, "pedal_sensor_high_limit_copy_8DAA");
         n += drop(0xFFFF8DACL, "atu_lower_threshold");
+        n += drop(0xFFFF8DAEL, "knock_cal_copy_work_8DAE");
         n += drop(0xFFFF8DB8L, "knock_cal_copy_work_8DB8");
+        n += drop(0xFFFF8DB8L, "throttle_sensor_high_limit_copy_8DB8");
         n += drop(0xFFFF8DBAL, "knock_cal_copy_work_8DBA");
+        n += drop(0xFFFF8DBAL, "throttle_sensor_high_limit_copy_8DBA");
+        n += drop(0xFFFF8DBCL, "knock_cal_copy_work_8DBC");
+        n += drop(0xFFFF8DBEL, "knock_cal_copy_work_8DBE");
+        n += drop(0xFFFF8DD0L, "knock_cal_copy_work_8DD0");
+        n += drop(0xFFFF8DD4L, "knock_cal_copy_work_8DD4");
+        n += drop(0xFFFF8DD8L, "knock_cal_copy_clear_8DD8");
+        n += drop(0xFFFF8DDCL, "knock_cal_copy_clear_8DDC");
         n += drop(0xFFFF8DF0L, "gbr_tim_8DF0");
         n += drop(0xFFFF8E02L, "gbr_sched_8E02");
         n += drop(0xFFFF8E06L, "gbr_sched_8E06");
@@ -2208,7 +2220,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2144 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2156 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
