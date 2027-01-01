@@ -13324,3 +13324,22 @@ Trace: `disassembly/analysis/injector_swap_whole_program_trace.txt`. Check: `scr
 * **So the six numbers without a definition** (`0x0CC400`, `0x0CD058`, `0x0CBE08`, `0x0D6028`, `0x0C14D0`, `0x0C7360`) have to be changed too.
 * **Dead time becomes the big item:** 0.1 ms wrong is 14 % at idle after the swap (8 % today), 1.3 % at full pedal. Trims off at idle but right at full pedal mean dead time, not the flow number.
 * **Not known here:** dead time, real flow and smallest steady pulse of the new injectors.
+
+---
+
+## 519. The present injectors feed about 23 psi at 5200 rpm, 19 at 5600 and 15.5 at 6000 to 6400; 20.19e asks for 17 at 6000 — **ANSWERS plan row 332; ADDS to items 493 and 514; 2026-12-31; SINGLE READER; LOGS, WITH THE PROGRAM AS SECOND WAY**
+
+Trace: `disassembly/analysis/boost_for_the_injectors_trace.txt`. Check: `scripts/trace/emu_boost_for_the_injectors.py` (3 checks, all PASS; needs the raw logs).
+
+| rpm | Boost with cylinders 2 to 4 at 100 %, intake air 50 / 80 / 110 °F | Target 20.19c | Target 20.19e |
+|---|---|---|---|
+| 5200 | 21.1 / 23.1 / 25.2 psi | 21.5 | 18 |
+| 5600 | 17.3 / 19.2 / 21.1 | **20.6** | 18 |
+| 6000 | 13.8 / 15.5 / 17.2 | **18.5** | **17** |
+| 6400 | 13.6 / 15.3 / 16.9 | **18** | 15 |
+
+* **Two ways agree within 1.6 psi;** the second gives the higher numbers. The logged rows over 100 % fit the first.
+* **Cold air costs room:** about 2 psi less per 30 °F.
+* **Would fit down to 50 °F:** 17 psi at 5600, 14 at 6000, 13.5 at 6400. Not a proposal.
+* **Going over** costs nothing for about 1 psi more (the injector no longer closes), then the mixture leans without a warning.
+* **Thin data:** 13 rows at 6000 and 8 at 6400 rpm, 1 to 2 psi either way.
