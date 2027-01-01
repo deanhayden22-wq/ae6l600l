@@ -62,7 +62,7 @@ def check(new,old):
             try: v=[float(x) for x in a.read(new)]
             except Exception: continue
             if len(v)>2 and v[0]<v[-1] and any(q<p for p,q in zip(v,v[1:])): T('axis','an axis of "%s" goes down somewhere; lookups there are wrong'%t.name); break
-    di=dead(); w=[t.name for t in D.tables if t.address in di and has(t.name) and not t.name.startswith('Requested Torque')]
+    sheet={n for n,_ in INJ.SCALE_DATA} if has('Cranking Fuel Injector Pulse Width A (ECT)') else set(); di=dead(); w=[t.name for t in D.tables if t.address in di and has(t.name) and not t.name.startswith('Requested Torque') and t.name not in sheet]
     if w: T('dead','edited, but these do nothing in this tune (417, tables-without-effect.md): '+', '.join(w))
     # boost
     X,Y,tb=grid(new,'Target Boost_'); atm=ATM; full=[i for i,x in enumerate(X) if x>=340]; hi=max(max(v) for v in tb); lim=D.get('Manifold Pressure Sensor Limits (CEL)').read(new); m=D.get('Manifold Pressure Sensor Scaling_'); mm=lambda v:(v*f4(new,0xD8AD8)+f4(new,0xD8ADC))/PSI-atm
@@ -81,6 +81,10 @@ def check(new,old):
         if t>q+.3: over.append('%d rpm %.1f against %.1f'%(r,t,q))
     if over: T('feed','boost target over what the injectors feed at 80 F air, colder is worse (519, 546), psi: '+', '.join(over))
     if has('Target Boost_') and not(has('Max Wastegate Duty_') or has('Initial Wastegate Duty_')): L('dutywith','Target Boost changed, duty tables not; boost follows mostly the duty (515, 530)')
+    for n,lim_ in(('Target Boost_',.5),('Max Wastegate Duty_',3.),('Initial Wastegate Duty_',3.)):
+        X1,Y1,vn=grid(new,n); vo=grid(old,n)[2]; i,j=[min(range(len(X1)),key=lambda q:abs(X1[q]-x)) for x in(350,360)]
+        q=[y for r,y in enumerate(Y1) if 2800<=y<=6000 and abs((vn[r][j]-vn[r][i])-(vo[r][j]-vo[r][i]))>=lim_ and (vn[r][j]!=vo[r][j])!=(vn[r][i]!=vo[r][i])]
+        if q: L('column','"%s" edited in only one of the columns 350 and 360 at %s rpm; a full pull in 3rd reads 360, in 4th 350, so the gears will differ (553)'%(n,', '.join('%d'%y for y in q)))
     # timing
     P,R='Base Timing Primary %s','Base Timing Reference %s (AVCS related)'
     for c in('Cruise','Non-Cruise'):
@@ -121,6 +125,16 @@ def check(new,old):
     if abs(k-1)>.01:
         if late: T('injectors','Injector Flow Scaling changed by x%.3f, but these did not move with it (518): '%k+', '.join(late))
         if not has('Injector Latency_'): T('deadtime','new injector flow, but the dead time table is unchanged (518)')
+    else:
+        m=[n for n,_ in INJ.SCALE_DATA if has(n) and not n.startswith('Throttle Tip-in')]+[n+' axis' for n,ax in INJ.SCALE_AXIS if flat(tn(n).x_axis.read(new))!=flat(tn(n).x_axis.read(old))]+['0x%06X'%a for a,n,*_ in INJ.UNDEFINED if new[a:a+4*n]!=old[a:a+4*n]]
+        if len(m)>2: T('halfswap','tables that belong to an injector swap changed, but Injector Flow Scaling did not (518): '+', '.join(m))
+    dt=tn('Injector Latency_').read(new)
+    if has('Injector Latency_'):
+        if any(r!=dt[0] for r in dt[1:]): T('deadrows','the three rows of Injector Latency_ are no longer the same; fill in all three')
+        if any(q>=p for r in dt for p,q in zip(r,r[1:])): T('deadshape','dead time does not fall with rising battery voltage in every step')
+        do=flat(tn('Injector Latency_').read(old))[3]; d1=dt[0][3]
+        if abs(d1-do)>.3 and not abs(k-1)>.01: T('deadbig','dead time at 14 V goes from %.2f to %.2f ms with the same injector flow; 0.3 ms wrong is a cold start at lambda 1.2 (554)'%(do,d1))
+        if not .3<=d1<=1.6: T('deadsize','dead time %.2f ms at 14 V; 0.3 to 1.6 is normal. Microseconds typed in?'%d1)
     return o
 def main():
     a=sys.argv[1:]

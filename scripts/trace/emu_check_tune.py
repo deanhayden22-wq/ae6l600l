@@ -24,6 +24,10 @@ def tab(n,f):
     return ed(g)
 def byte(a,v): return ed(lambda r:r.__setitem__(a,v))
 def num(*q): return ed(lambda r:[put(r,a,v) for a,v in q])
+def lat(r,f):
+    t=D.get('Injector Latency_')
+    for j,z in enumerate(t.read(BASE)):
+        for i,v in enumerate(z): struct.pack_into('>H',r,t.address+2*(5*j+i),round(f(v,i,j)/.00025))
 TIP=D.get('Throttle Tip-in Enrichment B').address+1
 SPORT='Requested Torque (Accelerator Pedal) SI-DRIVE Sport'
 BAD={'checksum':bytes(BASE[:TIP])+bytes([BASE[TIP]^1])+bytes(BASE[TIP+1:]),
@@ -44,15 +48,26 @@ BAD={'checksum':bytes(BASE[:TIP])+bytes([BASE[TIP]^1])+bytes(BASE[TIP+1:]),
  'maf':ed(lambda r:put(r,0xD8C9C+4*30,1.)),
  'lean':tab('Primary Open Loop Fueling (KCA Alternate Mode)',lambda x,y,v:13.2 if x>2.5 and 3500<y<4500 else v),
  'injectors':num((0xCBE0C,4916*.55067)),
- 'zero':None}
+ 'zero':None,
+ 'column':tab('Target Boost_',lambda x,y,v:v-2 if x==360 and 3600<=y<=5200 else v),
+ 'deadrows':ed(lambda r:lat(r,lambda v,i,j:v+.1 if j==0 else v)),
+ 'deadshape':ed(lambda r:lat(r,lambda v,i,j:1.2 if i==3 else v)),
+ 'deadbig':ed(lambda r:lat(r,lambda v,i,j:v+.35)),
+ 'deadsize':ed(lambda r:lat(r,lambda v,i,j:v*.25)),
+ 'halfswap':None}
+def half():
+    r=bytearray(SW.swap('f124')); r[0xCBE0C:0xCBE10]=BASE[0xCBE0C:0xCBE10]; t=D.get('Injector Latency_'); r[t.address:t.address+30]=BASE[t.address:t.address+30]; return fix(r)
+BAD['halfswap']=half()
 def three(r):
     for n in('Sport','Sport Sharp','Intelligent'):
         t=D.get('Requested Torque (Accelerator Pedal) SI-DRIVE '+n); w=t.byte_length//t.n_cells; r[t.address+w*(15*3+9):t.address+w*(15*3+10)]=bytes(w)
 BAD['zero']=ed(three)
-ALSO={'injectors':{'deadtime','feed'},'p0108':{'dutywith','feed'},'lowtarget':{'dutywith'}}
+ALSO={'injectors':{'deadtime','feed'},'p0108':{'dutywith','feed'},'lowtarget':{'dutywith'},'column':{'dutywith'},'deadsize':{'deadbig'},'deadshape':{'deadbig'}}
 GOOD={'2 deg less base timing over load 2':tab('Base Timing Primary Non-Cruise',lambda x,y,v:v-2 if x>2 else v),
  '1 deg less knock advance':tab('Knock Correction Advance Max Non-Cruise',lambda x,y,v:v-1 if x>2 else v),
  'rev limit 6500 in both stages':num((0xCC500,6500.),(0xCC504,6480.),(0xCC510,6500.),(0xCC514,6480.)),
+ '0.05 ms on the dead time':ed(lambda r:lat(r,lambda v,i,j:v+.05)),
+ '2 psi less in 350 and 360':tab('Max Wastegate Duty_',lambda x,y,v:v-4 if x>=350 and 3600<=y<=5200 else v),
  'a tip-in cell':ed(lambda r:r.__setitem__(D.get('Throttle Tip-in Enrichment B').address+1,r[D.get('Throttle Tip-in Enrichment B').address+1]^1))}
 REPAIRED={'boost cut 21 psi, wait 5 (517)':('cut',BC.make(21,5)),
  'target the injectors can feed (519)':('feed',tab('Target Boost_',lambda x,y,v:min(v,C.line(C.FEED,y)-.5) if y>=5600 else v))}
@@ -68,7 +83,7 @@ if __name__=='__main__':
     say('C1',not miss,'%d bad edits, each seen; missed: %s'%(len(BAD),miss)); say('C2',not extra,'no other trap named for them: %s'%extra)
     q={k:{x for _,x,_ in C.check(r,BASE)}-b for k,r in GOOD.items()}; say('C3',not any(q.values()),'%d harmless edits stay quiet %s'%(len(GOOD),{k:v for k,v in q.items() if v}))
     z={n:(k in b,k in {x for _,x,_ in C.check(r,BASE)}) for n,(k,r) in REPAIRED.items()}; say('C4',all(v==(True,False) for v in z.values()),'repaired setups lose their trap: %s'%z)
-    sw=fix(bytearray(SW.swap('f124'))); w={x:t for _,x,t in C.check(sw,BASE)}; say('C5','injectors' not in w and 'deadtime' in w and 'feed' not in w,'whole 1000 cc worksheet: nothing forgotten, only the dead time is asked for, target within reach')
+    sw=fix(bytearray(SW.swap('f124'))); w={x:t for _,x,t in C.check(sw,BASE)}; say('C5','injectors' not in w and 'deadtime' in w and 'feed' not in w and 'dead' not in w,'whole 1000 cc worksheet: nothing forgotten, only the dead time is asked for, target within reach')
     R={os.path.basename(f)[:-4].replace('AE5L600L 20g ',''):[k for l,k,_ in C.check(open(f,'rb').read(),BASE) if l=='TRAP'] for f in sorted(glob.glob(os.path.join(C.ROOT,'rom','AE5*.bin')))}
     for k,v in R.items(): print('   rev',k,v)
     say('C6',all('checksum' not in v and 'axis' not in v and 'maf' not in v for v in R.values()),'%d tune files read, no checksum, axis or airflow curve trap in any'%len(R))

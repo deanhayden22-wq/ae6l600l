@@ -1,0 +1,96 @@
+====================================================================================================================
+THE TUNE FILE CHECKER AND THE INJECTOR SWAP
+====================================================================================================================
+Date           : 2026-12-31 (Batch 53 row 374, corrections item 561)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_check_tune_swap.py (all PASS); fn_dump listings.
+Builds on      : items 518, 547, 553, 554, 555
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 374): can it catch a half-done swap, a dead time left at stock, and boost edits made in one column only?
+
+SHORT ANSWER: now yes. It saw a changed flow number with old tables before; it now also sees changed tables with an old flow number, wrong dead times, and boost edits in one of the
+two full-pedal columns only.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Six new rules in scripts/check_tune.py. Each has a copy of 20.19e with one bad edit in the test script; the trap must be seen and no other one blamed. Two new harmless
+edits must stay quiet, and the whole 1000 cc worksheet must give only the question about the dead time.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    20.19e itself: ['cut', 'duty', 'feed', 'gear4']
+       checksum    checksum wrong; the throttle motor stays off at key-on (299): record 0 @0xffb80: 0x02000-0xffaf7 stored 0xf2bd27c8, needs 0xf2bc27c8
+       unnamed     bytes changed that no definition names: 0x31000..31000
+       axis        an axis of "MAF Sensor Scaling" goes down somewhere; lookups there are wrong
+       dead        edited, but these do nothing in this tune (417, tables-without-effect.md): Primary Open Loop Fueling (KCA Additive B High)
+       p0108       highest boost target 21.0 psi, P0108 comes at 22.1 psi after 0.58 s and takes the wastegate duty to 0 (358, 478); leave about 2 psi
+       lowtarget   boost target 11.0 psi at 2800 rpm is under the 13.0 psi from which the boost correction works; that gives MORE boost, 18 to 22 psi (515, 530)
+       duty        84 cells of Max Wastegate Duty are over 80 and act as 80 (126)
+       twin        "Base Timing Primary Non-Cruise" raised in 99 cells above its "Reference" twin; the twin is the upper limit (127, 537)
+       iam         46 cells of Knock Correction Advance Max at load 1.2 and up are under 3.8 deg; IAM does not work there (537)
+       geartiming  factor 0x0D2D48 is 1.00: the per-gear timing tables now ADD timing (297, 524)
+       sidrive     the three SI-DRIVE pedal maps differ; only Sport is used (120)
+       limitab     Requested Torque Limit A and B differ; only A is used (120)
+       rev         rev limit 6900 / 6880 and its second stage 6700 / 6680 differ; the lower one counts (108)
+       revorder    rev limit resume 6750 is not under the cut 6700
+       cldelay     CL to OL Delay changed from 0 to 2: above 0 the delay tables, asleep until now, come back to life (417)
+       maf         the airflow curve goes down somewhere
+       lean        open loop mixture 13.1 at 3700 rpm, load 2.6
+       injectors   Injector Flow Scaling changed by x0.551, but these did not move with it (518): Cranking Fuel Injector Pulse Width A (ECT), Cranking Fuel Injector Pulse Width B (ECT), Cra
+       zero        torque request 0 past the first pedal columns at 2000 rpm (385)
+       column      "Target Boost_" edited in only one of the columns 350 and 360 at 3600, 4000, 4400, 4800, 5200 rpm; a full pull in 3rd reads 360, in 4th 350, so the gears will differ (553
+       deadrows    the three rows of Injector Latency_ are no longer the same; fill in all three
+       deadshape   dead time does not fall with rising battery voltage in every step
+       deadbig     dead time at 14 V goes from 0.81 to 1.16 ms with the same injector flow; 0.3 ms wrong is a cold start at lambda 1.2 (554)
+       deadsize    dead time 0.20 ms at 14 V; 0.3 to 1.6 is normal. Microseconds typed in?
+       halfswap    tables that belong to an injector swap changed, but Injector Flow Scaling did not (518): Cranking Fuel Injector Pulse Width A (ECT), Cranking Fuel Injector Pulse Width B 
+    C1 PASS 25 bad edits, each seen; missed: []
+    C2 PASS no other trap named for them: {}
+    C3 PASS 6 harmless edits stay quiet {}
+    C4 PASS repaired setups lose their trap: {'boost cut 21 psi, wait 5 (517)': (True, False), 'target the injectors can feed (519)': (True, False)}
+    C5 PASS whole 1000 cc worksheet: nothing forgotten, only the dead time is asked for, target within reach
+       rev rev 20.10 tiny wrex ['unnamed', 'dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed', 'lean']
+       rev rev 20.11 ['unnamed', 'dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed', 'lean']
+       rev rev 20.12 ['unnamed', 'dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed', 'lean']
+       rev rev 20.13 ['unnamed', 'dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed']
+       rev rev 20.14 ['unnamed', 'dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed']
+       rev rev 20.15 ['unnamed', 'dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed']
+       rev rev 20.16 ['unnamed', 'dead', 'p0108', 'cut', 'duty', 'feed']
+       rev rev 20.17 ['unnamed', 'dead', 'p0108', 'cut', 'feed']
+       rev rev 20.17a ['unnamed', 'dead', 'p0108', 'cut', 'feed']
+       rev rev 20.18 ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.18a ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19 ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19a ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19b ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19c ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19d ['dead', 'p0108', 'cut', 'feed']
+       rev rev 20.19e ['cut', 'feed']
+       rev rev 20.8 tiny wrex ['unnamed', 'dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed', 'lean']
+       rev rev 20.9 tiny wrex ['unnamed', 'dead', 'p0108', 'cut', 'lowtarget', 'duty', 'feed', 'lean']
+    C6 PASS 19 tune files read, no checksum, axis or airflow curve trap in any
+    ALL PASS 6
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. A FALSE WARNING was found by the test for "halfswap": the worksheet changes a dead table (Throttle Tip-in Enrichment A) and was told off for it.
+2. THE COLUMN RULE looks at 2800 to 6000 rpm and wants the two columns to move apart by 0.5 psi or 3 % duty.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- It knows nothing about the real injector: a wrong flow number with everything scaled to it passes (item 555: only a log shows that).
+- Limits of 0.3 and 1.6 ms are a plain choice.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No ROM function was traced.

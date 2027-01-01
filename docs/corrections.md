@@ -14141,3 +14141,22 @@ Peak of `[73B4]` at 90 °C coolant (0.10 = 10 % more fuel):
 * **Logs, 527 warm rises of 3 psi or more in half a second with no fuel cut near them:** leanest reading 15.4 in the middle, then 12.4. Over 16.5 in about 13 %. 20.19c and 20.19e look alike.
 * **The 27 biggest (over 5 psi)** read over 16.5 in 59 %. Too few and too mixed to act on; item 495 found the 47 logged stabs rich after the first moment.
 * **Reading trap:** within a second of a fuel cut or shift the wideband shows 19 to 20. That is air from the cut, not a lean tip-in. Check IPW = 0 first.
+
+---
+
+## 561. The tune file checker now also sees a half-done injector swap from the other side, four kinds of wrong dead time, and boost edits made for one gear only — **ANSWERS plan row 374; ADDS to item 547; 2026-12-31; SINGLE READER; TOOL, TESTED ON COPIES**
+
+Trace: `disassembly/analysis/check_tune_swap_trace.txt`. Check: `scripts/trace/emu_check_tune.py` (6 checks, all PASS, now 25 bad edits).
+
+| New key | What it finds |
+|---|---|
+| `halfswap` | three or more tables of the swap worksheet changed, but "Injector Flow Scaling" still old (until now only the other way round was seen) |
+| `deadrows` | the three rows of "Injector Latency_" not equal |
+| `deadshape` | dead time that does not fall with rising battery voltage |
+| `deadbig` | dead time at 14 V moved over 0.3 ms with the same injector flow (item 554) |
+| `deadsize` | dead time outside 0.3 to 1.6 ms at 14 V |
+| `column` (to look at) | target or duty edited in only one of the columns 350 and 360: 3rd gear reads 360, 4th 350 (item 553) |
+
+* **Repaired:** the finished worksheet was told that "Throttle Tip-in Enrichment A" does nothing. True, but it belongs to the worksheet, so it is quiet now when the cranking tables changed too.
+* **Quiet as it should be:** 0.05 ms on the dead time, duty changed in both columns.
+* **The limits 0.3 and 1.6 ms are a plain choice,** not read from the ROM.
