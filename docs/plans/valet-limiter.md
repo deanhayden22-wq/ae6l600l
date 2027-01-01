@@ -1,21 +1,21 @@
 # Plan: valet-mode rev limiter that survives key-off
 
-Track B item (`docs/pipeline-plan.md`). **Stage: redesign proposed 2027-01-01, see the status section. The 2026-11-15 draft bins are NOT FLASHABLE.** Written
+Track B item (`docs/pipeline-plan.md`). **Stage: soft torque cap chosen 2027-01-01, see the status section. The 2026-11-15 draft bins are NOT FLASHABLE.** Written
 2026-11-15. No code is written until the verify items below are settled and the
 owner approves this file (Gate 1).
 
-## Status 2027-01-01: redesign proposed, waiting for the owner
+## Status 2027-01-01: soft torque cap chosen, two checks on the car come next
 
 **The draft bins must not be flashed.** Two of the three placeholders below are wrong, and the hard 4000 rpm cut has a
-problem nobody knew about when it was chosen. The proposal is written up for the owner in the project's "Valet mode
-design" doc; nothing here is approved and no ROM has been built.
+problem nobody knew about when it was chosen. The owner chose the soft torque cap at 200 in its
+place on 2027-01-01. The rest is a proposal in the project's "Valet mode design" doc, and no ROM has been built.
 
 What later work settled (emulator runs are on 20.19g, in memory only):
 
 - **The fuel cut can last.** After a rev cut, fuel returns only under the resume rpm **and** under 9.67 psi
   (`0x0CC518`, items 435, 454, 466). At full pedal the boost target at 4000 rpm is about 18 psi, so a valet cut while
   driving would hold until boost falls.
-- **Proposed instead: the unused Intelligent pedal map as a valet torque map.** The SI-DRIVE byte `[5DB5]` is written 0
+- **Chosen instead (owner, 2027-01-01): the unused Intelligent pedal map as a valet torque map.** The SI-DRIVE byte `[5DB5]` is written 0
   every 8 ms by `0x015C14`, reached only through the literal at `0x0144F0` (loaded at `0x0143DC`, called from
   `0x01436E` in the 8 ms task `0x04907C`). Writing 3 there selects "Requested Torque (Accelerator Pedal) SI-DRIVE
   Intelligent" (`0xF9EE0`). Map capped at 200 and faded from 3600 to 4400 rpm, full pedal: plate target 30 % at
@@ -36,10 +36,14 @@ What later work settled (emulator runs are on 20.19g, in memory only):
 | V5 | `[65D0]` is the clutch switch (item 216) |
 | V6 | `0xFFFF3D20`..`3FDF` is used by nothing but the start-up clear (emulator, 2027-01-01, draft PR 80; not yet confirmed on the car); the guessed `3FD0` lies inside it |
 
-**Smallest test on the car (no flash):** with the engine off, write a known word to `0xFFFF3FE4` with the stock K-line
-block write B0 (it reaches `3FE4`..`BF9F` only, item 283), read it back, key off for 15 minutes or more (the ECU can
-hold its own power for up to 600 s), read it again, then repeat overnight. Reading alone proves nothing, because the
-block reads 0 whether it was kept or wiped. The sender does not exist yet.
+**The two checks on the car (no flash), ready but not run:**
+
+1. **Does the memory survive key-off?** `scripts/liveview/keep_test.py` writes `A5 5A C3 3C` to `0xFFFF3FE4` with the stock
+   K-line block write B0 (it reaches `3FE4`..`BF9F` only, item 283) and reads it back. `write` with the key on and the
+   engine off, key off for 15 minutes or more (the ECU can hold its own power for up to 600 s), then `read`; repeat
+   overnight. Do not flash in between. Reading alone proves nothing, because the block reads 0 whether it was kept or
+   wiped. Checked against the ROM's own K-line code by `scripts/trace/emu_keep_test.py`; not tried with a cable.
+2. **Which button is CANCEL?** One parked log with `logs/logcfg_button_check.txt`; the steps are at the top of the file.
 
 Everything below is the 2026-11-15 plan as it was written.
 
@@ -217,6 +221,8 @@ None. Gate 0 (the verify items) is what stands between this plan and approval.
 - 2026-11-15: Q7 -- toggle by holding CANCEL for 5 s at a standstill (owner).
 - 2026-11-15: Q5 -- feedback is the rev check in neutral plus the logged flag byte;
   no dash light, so no output is written (owner).
+
+- 2027-01-01: replaces Q2 -- a soft torque cap at 200 that fades from 3600 to 4400 rpm, not a 4000 rpm fuel cut (owner).
 
 ## Scope additions
 
