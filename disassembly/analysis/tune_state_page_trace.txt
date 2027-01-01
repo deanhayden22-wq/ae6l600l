@@ -1,0 +1,230 @@
+====================================================================================================================
+THE TUNE-STATE PAGE: STATEMENTS ABOUT THE PROGRAM
+====================================================================================================================
+Date           : 2026-12-31 (Batch 55 row 389, corrections item 575)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_tune_state_page.py (all PASS); fn_dump listings.
+Builds on      : items 103, 111, 121, 127, 417, 433, 456 and those in the list
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 389): which statements of docs/tune-state.md are wrong today, and which open points have an answer?
+
+SHORT ANSWER: the history stays as written; a list at its top now says what changed since. No edit was lost in a dead table: the 28 without effect are copies or the 5th gear timing.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+All 1,018 lines read. Statements about what a table or the program does were compared with the items named in the list. Every ROM from 20.8 to 20.19e was compared with the next,
+each changed byte given to its table in the definitions (data or axis), and each table looked up in docs/tables-without-effect.md (item 417, emulated).
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    20.8 -> 20.9: 979 bytes
+           12  checksum
+           29  0xC3C3C Engine Load Compensation Cruise (MP)
+           29  0xC3D3C Engine Load Compensation Non-Cruise (MP)
+           75  0xD4714 Base Timing Primary Cruise
+           75  0xD48D4 Base Timing Primary Non-Cruise
+           75  0xD4A94 Base Timing Reference Cruise (AVCS related)
+           75  0xD4C54 Base Timing Reference Non-Cruise (AVCS related)
+           41  0xD5904 Knock Correction Advance Max Cruise
+           41  0xD5AC4 Knock Correction Advance Max Non-Cruise
+           38  0xD8C9C MAF Sensor Scaling
+            6  0xF99E0 Requested Torque (Accelerator Pedal) SI-DRIVE Sport axis
+          157  0xF99E0 Requested Torque (Accelerator Pedal) SI-DRIVE Sport
+            6  0xF9C60 Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp axis   <- NOT USED
+          157  0xF9C60 Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp   <- NOT USED
+            6  0xF9EE0 Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent axis   <- NOT USED
+          157  0xF9EE0 Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent   <- NOT USED
+    20.9 -> 20.10: 763 bytes
+            4  checksum
+          129  0xC0F58 Max Wastegate Duty_
+          129  0xC1150 Initial Wastegate Duty_
+           16  0xCEED0 Overrun Fueling RPM Resume Threshold
+           45  0xCFD30 Primary Open Loop Fueling (KCA Alternate Mode)
+           45  0xD0244 Primary Open Loop Fueling (KCA Additive B Low)   <- NOT USED
+           45  0xD0404 Primary Open Loop Fueling (KCA Additive B High)   <- NOT USED
+           55  0xD4714 Base Timing Primary Cruise
+           55  0xD48D4 Base Timing Primary Non-Cruise
+           55  0xD4A94 Base Timing Reference Cruise (AVCS related)
+           55  0xD4C54 Base Timing Reference Non-Cruise (AVCS related)
+           65  0xDA96C Intake Cam Advance Angle Cruise (AVCS)
+           65  0xDAC34 Intake Cam Advance Angle Non-Cruise (AVCS)
+    20.10 -> 20.11: 148 bytes
+            4  checksum
+           25  0xD4714 Base Timing Primary Cruise
+           25  0xD48D4 Base Timing Primary Non-Cruise
+           25  0xD4A94 Base Timing Reference Cruise (AVCS related)
+           25  0xD4C54 Base Timing Reference Non-Cruise (AVCS related)
+           20  0xD8C9C MAF Sensor Scaling
+           12  0xDA96C Intake Cam Advance Angle Cruise (AVCS)
+           12  0xDAC34 Intake Cam Advance Angle Non-Cruise (AVCS)
+    20.11 -> 20.12: 571 bytes
+            4  checksum
+            3  0xC0D28 Turbo Dynamics Proportional axis
+          147  0xC0F58 Max Wastegate Duty_
+           14  0xC1150 Initial Wastegate Duty_
+           78  0xD4714 Base Timing Primary Cruise
+           78  0xD48D4 Base Timing Primary Non-Cruise
+           78  0xD4A94 Base Timing Reference Cruise (AVCS related)
+           78  0xD4C54 Base Timing Reference Non-Cruise (AVCS related)
+           46  0xD8C9C MAF Sensor Scaling
+           22  0xDA96C Intake Cam Advance Angle Cruise (AVCS)
+           21  0xDAC34 Intake Cam Advance Angle Non-Cruise (AVCS)
+            2  0xF1054 FFS RPM delta
+    20.12 -> 20.13: 439 bytes
+            4  checksum
+          117  0xCFD30 Primary Open Loop Fueling (KCA Alternate Mode)
+          117  0xD0244 Primary Open Loop Fueling (KCA Additive B Low)   <- NOT USED
+          117  0xD0404 Primary Open Loop Fueling (KCA Additive B High)   <- NOT USED
+           11  0xD3288 Timing Compensation A (IAT)
+           37  0xDA96C Intake Cam Advance Angle Cruise (AVCS)
+           36  0xDAC34 Intake Cam Advance Angle Non-Cruise (AVCS)
+    20.13 -> 20.14: 129 bytes
+           12  checksum
+           39  0xF99E0 Requested Torque (Accelerator Pedal) SI-DRIVE Sport
+           39  0xF9C60 Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp   <- NOT USED
+           39  0xF9EE0 Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent   <- NOT USED
+    20.14 -> 20.15: 69 bytes
+            4  checksum
+            4  0xCC4A0 Minimum Tip-in Enrichment Activation (Throttle)
+            1  0xCC4A4 Minimum Tip-in Enrichment Activation
+           26  0xCD14C Tip-in Enrichment Compensation (Boost Error) axis
+            2  0xCD14C Tip-in Enrichment Compensation (Boost Error)
+           16  0xCD165 Tip-in Enrichment Disable Applied Counter Threshold A (ECT)   <- NOT USED
+           16  0xCD175 Tip-in Enrichment Disable Applied Counter Threshold B (ECT)
+    20.15 -> 20.16: 185 bytes
+           12  checksum
+            4  0xC1150 Initial Wastegate Duty_
+           29  0xC1340 Target Boost_
+            3  0xCD118 Tip-in Enrichment Compensation (RPM)
+            3  0xCFD30 Primary Open Loop Fueling (KCA Alternate Mode)
+            3  0xD0244 Primary Open Loop Fueling (KCA Additive B Low)   <- NOT USED
+            3  0xD0404 Primary Open Loop Fueling (KCA Additive B High)   <- NOT USED
+            1  0xD14D0 CL Fueling Target Compensation A (Load)
+           13  0xD4714 Base Timing Primary Cruise
+           13  0xD48D4 Base Timing Primary Non-Cruise
+           13  0xD4A94 Base Timing Reference Cruise (AVCS related)
+           13  0xD4C54 Base Timing Reference Non-Cruise (AVCS related)
+            1  0xF99E0 Requested Torque (Accelerator Pedal) SI-DRIVE Sport axis
+           24  0xF99E0 Requested Torque (Accelerator Pedal) SI-DRIVE Sport
+            1  0xF9C60 Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp axis   <- NOT USED
+           24  0xF9C60 Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp   <- NOT USED
+            1  0xF9EE0 Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent axis   <- NOT USED
+           24  0xF9EE0 Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent   <- NOT USED
+    20.16 -> 20.17: 363 bytes
+            4  checksum
+           14  0xC0D28 Turbo Dynamics Proportional axis
+            9  0xC0D28 Turbo Dynamics Proportional
+            2  0xC0F58 Max Wastegate Duty_ axis
+           82  0xC0F58 Max Wastegate Duty_
+            2  0xC1150 Initial Wastegate Duty_ axis
+           75  0xC1150 Initial Wastegate Duty_
+           65  0xC1340 Target Boost_
+           10  0xCD118 Tip-in Enrichment Compensation (RPM)
+            7  0xCD14C Tip-in Enrichment Compensation (Boost Error)
+           25  0xCFD30 Primary Open Loop Fueling (KCA Alternate Mode)
+           25  0xD0244 Primary Open Loop Fueling (KCA Additive B Low)   <- NOT USED
+           25  0xD0404 Primary Open Loop Fueling (KCA Additive B High)   <- NOT USED
+            6  0xD2D38 Timing Compensation Per Gear Activation (RPM)   <- NOT USED
+            6  0xD2D40 Timing Compensation Per Gear Activation (Load)   <- NOT USED
+            6  0xD5454 Timing Compensation Per Gear (5th)   <- NOT USED
+    20.17 -> 20.17a: 11 bytes
+            4  checksum
+            7  0xCD14C Tip-in Enrichment Compensation (Boost Error)
+    20.17a -> 20.18: 502 bytes
+            1  NO TABLE 0xD29C4
+            1  NO TABLE 0xD29C5
+            4  checksum
+           12  0xC0D28 Turbo Dynamics Proportional axis
+           13  0xC0D28 Turbo Dynamics Proportional
+           68  0xC0F58 Max Wastegate Duty_
+           12  0xC1150 Initial Wastegate Duty_
+           62  0xC3C3C Engine Load Compensation Cruise (MP) axis
+           85  0xC3C3C Engine Load Compensation Cruise (MP)
+           62  0xC3D3C Engine Load Compensation Non-Cruise (MP) axis
+           85  0xC3D3C Engine Load Compensation Non-Cruise (MP)
+            9  0xCD6E6 Tau Input A Rising Load Activation
+           88  0xD8C9C MAF Sensor Scaling
+    20.18 -> 20.18a: 280 bytes
+            4  checksum
+          138  0xDA96C Intake Cam Advance Angle Cruise (AVCS)
+          138  0xDAC34 Intake Cam Advance Angle Non-Cruise (AVCS)
+    20.18a -> 20.19: 273 bytes
+            4  checksum
+           11  0xD3288 Timing Compensation A (IAT)
+           44  0xD4714 Base Timing Primary Cruise
+           44  0xD48D4 Base Timing Primary Non-Cruise
+           44  0xD4A94 Base Timing Reference Cruise (AVCS related)
+           44  0xD4C54 Base Timing Reference Non-Cruise (AVCS related)
+           41  0xD5904 Knock Correction Advance Max Cruise
+           41  0xD5AC4 Knock Correction Advance Max Non-Cruise
+    20.19 -> 20.19a: 18 bytes
+            3  checksum
+           15  0xD8C9C MAF Sensor Scaling
+    20.19a -> 20.19b: 155 bytes
+            4  checksum
+           44  0xC3C3C Engine Load Compensation Cruise (MP)
+           44  0xC3D3C Engine Load Compensation Non-Cruise (MP)
+           16  0xD7E40 Idle Airflow Min Target Decel Adder (RPM x ECT)
+           47  0xD8C9C MAF Sensor Scaling
+    20.19b -> 20.19c: 243 bytes
+            4  checksum
+           26  0xC0D28 Turbo Dynamics Proportional axis
+            6  0xC0D28 Turbo Dynamics Proportional
+           77  0xC1150 Initial Wastegate Duty_
+           39  0xC1340 Target Boost_
+           13  0xD4714 Base Timing Primary Cruise
+           13  0xD48D4 Base Timing Primary Non-Cruise
+           13  0xD4A94 Base Timing Reference Cruise (AVCS related)
+           13  0xD4C54 Base Timing Reference Non-Cruise (AVCS related)
+           30  0xD7E40 Idle Airflow Min Target Decel Adder (RPM x ECT)
+            9  0xD8C9C MAF Sensor Scaling
+    20.19c -> 20.19e: 486 bytes
+           12  checksum
+           81  0xC0F58 Max Wastegate Duty_
+           78  0xC1150 Initial Wastegate Duty_
+           70  0xC1340 Target Boost_
+            2  0xCBCA0 Overrun Fuel Cut Delay (1st Gear)
+            3  0xCBCA8 Overrun Fuel Cut Delay (2nd Gear)
+            3  0xCBCB0 Overrun Fuel Cut Delay (3rd Gear)
+            3  0xCBCB8 Overrun Fuel Cut Delay (4th and 5th Gear)
+            5  0xCFD30 Primary Open Loop Fueling (KCA Alternate Mode)
+            5  0xD0244 Primary Open Loop Fueling (KCA Additive B Low)   <- NOT USED
+            5  0xD0404 Primary Open Loop Fueling (KCA Additive B High)   <- NOT USED
+           13  0xD2F28 Fine Correction Columns (Load)
+           30  0xD5AC4 Knock Correction Advance Max Non-Cruise axis
+           64  0xDA96C Intake Cam Advance Angle Cruise (AVCS)
+           64  0xDAC34 Intake Cam Advance Angle Non-Cruise (AVCS)
+            4  0xF99E0 Requested Torque (Accelerator Pedal) SI-DRIVE Sport axis
+           12  0xF99E0 Requested Torque (Accelerator Pedal) SI-DRIVE Sport
+            4  0xF9C60 Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp axis   <- NOT USED
+           12  0xF9C60 Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp   <- NOT USED
+            4  0xF9EE0 Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent axis   <- NOT USED
+           12  0xF9EE0 Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent   <- NOT USED
+    147 table edits, 28 of them in tables the program does not use; 2 changed bytes outside every defined table
+
+    the two files called 20.19e: largest difference 0.79 degrees at load 4.20, 3700 rpm; over 0.02 degrees only for load 3.54 and up, 3025 to 4375 rpm
+    highest load (airflow x 60 / rpm, over 1000 rpm) in 577188 rows of 20.19e logs: 3.41; 5 % more for the ECU's own load: 3.58
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. 20.19d is left out: it was never flashed.
+2. TWO FILES CALLED 20.19e come from the git history of rom/ (51b41f8 of 22 November, 68b3e9c of 29 November).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- "Used" means read and able to change a result in the function that reads it, not that an edit was felt on the road.
+- Drive results on the page were not worked out again.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

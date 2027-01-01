@@ -14390,3 +14390,14 @@ Page: `docs/cruise-tables.md`. Trace: `disassembly/analysis/cruise_page_trace.tx
 * **The decision** is as items 151 and 219 say at 35 steady points, including "stays as it was" between the two lines.
 * **Logs of 20.19e, 7.7 h:** in cruise 89 % of the time under 20 mph, 62 to 68 % at 20 to 50, 12 % at 70 to 80, 0.1 % over 80.
 * **Old page:** said "cruise is unavailable on the highway" (right over 80 mph only), called the torque value unlogged (it is RQTQ), and listed three fuel maps that are never read.
+
+---
+
+## 575. The tune history read line by line: 13 statements about the program no longer hold, 9 open points have an answer; 28 of the 147 table edits since 20.8 sit in tables the program never uses — **ANSWERS plan row 389; COMPLETES item 456; 2026-12-31; SINGLE READER**
+
+Page: `docs/tune-state.md` (new first section; the history below it is unchanged). Trace: `disassembly/analysis/tune_state_page_trace.txt`. Tool: `scripts/trace/rev_edits_that_work.py`.
+
+* **Edits without effect, 28 of 147:** the second and third copy of the pedal map and of the open loop map (harmless, kept equal), tip-in threshold A, and the three "Per Gear" timing tables of 20.17 (multiplied by 0.0).
+* **The bytes called "undecoded" all have a table:** `0xD7E4C` to `0xD7E74` is "Idle Airflow Min Target Decel Adder", `0xD328D` to `0xD5BED` is "Timing Compensation A (IAT)" and "Knock Correction Advance Max Non-Cruise". Only `0xD29C4` has none (items 103, 111).
+* **Two files were called 20.19e** (22 and 29 November). They give the same timing except above load 3.53 at 3000 to 4400 rpm, by 0.79° at most. The highest load in 577,188 logged rows is 3.41, so it does not matter for any log so far and no log can tell which is on the car.
+* **The "lockout" of the cam on the first drive after a flash** fits a wiped learned base angle (items 127, 244): inferred, not tested.
