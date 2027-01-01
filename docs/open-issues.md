@@ -118,6 +118,8 @@ Self-recovering both times. **Watch, do not chase yet.**
 There is still **no held-WOT log at high IAT**, which is where the A(IAT)
 rollback and the boost raise interact. This is the single most valuable drive
 still missing.
+*(2026-12-31, corrections item 551: at 140 °F the program gives the same timing as at 80 °F from 4000 rpm up, because the load is lower. So there
+is no extra margin in a hot pull. The item has the timing to expect.)*
 
 **5. Light-load lean tilt — unresolved and non-monotonic in IAT.**
 1.5–1.7 V cells run lean (+3 to +5.5%) while 2.1–2.4 V run rich (−1.5 to −3%).

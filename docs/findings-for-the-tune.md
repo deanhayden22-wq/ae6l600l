@@ -95,6 +95,8 @@ The flash itself wipes learned values and codes (379). Idle once warm before the
 
 Hot intake air takes 0.39 degrees per 10 F above 50 F and nothing else (481). At 100 F that is 2.3 degrees. Compare pulls at the same intake air temperature.
 
+That is at the same load. In a full pull at the same boost hot air also lowers the load, and from 4000 rpm up timing at 140 F is the same as at 80 F: the ECU does not back off for a hot pull (551).
+
 Cold intake air takes wastegate duty: 7 % less at 41 F, 13 % at 32 F, and the limit falls with it. From 50 F up nothing (511). 65 to 75 % duty in a cold pull is normal.
 
 Cold coolant adds timing at full pedal: 2.1 degrees at 104 F, 3.9 at 68 F, 0 from 122 F (486). In the first 100 s after a cool start 4.9 degrees are missing at part load; that is not knock (486).

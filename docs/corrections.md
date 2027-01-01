@@ -13929,3 +13929,24 @@ Trace: `disassembly/analysis/equipment_bytes_trace.txt`. Check: `scripts/trace/e
 | `0x0C3037` | its copy `[61E4]` is read by the starter and anti-theft area; not followed (item 241). Do not change it | here |
 
 * **Four of the five had been answered** without a note at the row's source.
+
+---
+
+## 551. In a full-pedal pull the ECU gives no less timing at 140 °F intake air than at 80 from 4000 rpm up: the thinner air lowers the load, and the map gives back what the temperature table takes — **ANSWERS plan row 364; ADDS to item 481; bears on `docs/open-issues.md` item 4; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL, AND LOGS**
+
+Trace: `disassembly/analysis/hot_air_full_pedal_trace.txt`. Check: `scripts/trace/emu_hot_air_full_pedal.py` (4 checks, all PASS; needs the raw logs).
+
+20.19e, 3rd gear from 2500 rpm, same turbo:
+
+| Intake air | Timing at 3200 / 3600 / 4000 / 4800 / 5600 rpm | Load at 4800 | Boost | Widest injector at 6000 |
+|---|---|---|---|---|
+| 50 °F | 17.3 / 15.5 / 12.3 / 12.6 / 14.9 | 3.32 | 18.7 psi | 112 % |
+| 80 °F | 16.6 / 14.6 / 11.1 / 11.4 / 13.7 | 3.14 | 18.7 | 106 % |
+| 110 °F | 16.1 / 14.0 / 10.7 / 11.3 / 13.7 | 2.97 | 18.7 | 100 % |
+| 140 °F | 15.4 / 13.4 / 10.8 / 11.7 / 13.9 | 2.82 | 18.7 | 94 % |
+
+* **What it means (inferred):** hot air at the same boost knocks more easily, and the ECU takes nothing off for it above 4000 rpm. Only FBKC answers. Item 481's 0.39° per 10 °F holds at the same load, not at the same boost.
+* **Good side:** the injectors have 12 points more room at 140 °F.
+* **In the logs** there is no sign of more knock in hot air: over load 1.2, 1.8 steps a minute under 60 °F, 4.7 at 60 to 80, 8.7 at 80 to 95, 3.7 at 95 to 110, none in the one minute over 110. The groups differ in load, and over load 2.0 there is almost nothing above 95 °F.
+* **So the missing log stays missing.** One 3rd gear pull to 5200 rpm at 100 °F or more, with FBKC, FLKC and bytes `0xFFFF81AD`..`81B0`; expect the timing of the table above. Lower than that is knock.
+* **Not in the model:** the turbo may make less boost in hot air, and the charge cooler's own heat.
