@@ -845,6 +845,14 @@ the journal on another model. About 3 hours.
 | 463 | ✓ **`check_tune.py` and the self-test tables** — done 2027-01-01 (batch 64) | `scripts/check_tune.py`, items 634 and 644 | item 657: `check_tune.py` now names any of the 18 self-test tables as a trap, and the false alarm for 0xD29C4, 0xD2C9C, 0xD2CA4 is gone |
 | 464 | ✓ **Are the tables listed as without effect really without effect?** — done 2027-01-01 (batch 64) | `docs/tables-without-effect.md` (item 417), 45 tables | item 658: yes: 45 tables changed four ways in seven situations move nothing, six working tables are all seen |
 | 465 | ✓ **The front pages against items 620 to 660** — done 2027-01-01 (batch 64) | `CLAUDE.md`, `docs/channel-index.md`, `docs/findings-for-the-tune.md`, `docs/open-holes.md` item 7 | item 660: four pages updated: one-page result, next steps, open holes item 7, channel index; one line for `CLAUDE.md` is proposed, not applied |
+| 466 | **What each table of ECUFlash moves, and how much** (batch 65) | 316 tables and numbers with a definition, 20.19e, eight situations | the definitions say what a table is for. Nobody has measured what a tenth more or less does on the running engine |
+| 467 | **The same with the Cruise maps in use** (batch 65) | tumble valves closed (`[90A8]` = 0), light load | the "Cruise" twins act only then, so the eight situations of row 466 cannot show them |
+| 468 | **The same with a cold and a half-warm engine** (batch 65) | starts at 0 and 50 °C, driving at 40 °C coolant | post-start and warm-up fuel, cold timing |
+| 469 | **What the knock control tables move** (batch 65) | 22 tables of "Ignition Timing - Knock Control", one knock put into the whole program (tool of item 632) | without a knock none of them shows. Which of them changes how far timing falls and how soon it returns? |
+| 470 | **The same in 1st and 5th gear, at the rev limit and at top speed** (batch 65) | tables by gear, rev limit, speed limits | also the situations item 658 had to leave out |
+| 471 | **What the fuel learning tables move** (batch 65) | "Fueling - AF Correction / Learning" and "Closed Loop", a lasting sensor error of some percent | learning takes minutes; rows 461 and 466 are too short for it |
+| 472 | **Tables that moved nothing anywhere: why** (batch 65) | rest of rows 466 to 471 minus `docs/tables-without-effect.md` | out of range as set, another switch, or a wrong name? |
+| 473 | **Which table for which effect** (batch 65) | results of rows 466 to 471 | the other way round: to change timing, mixture, plate, boost or cam in a given situation, which tables do it, strongest first? |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
