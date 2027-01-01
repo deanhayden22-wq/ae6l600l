@@ -1,0 +1,81 @@
+====================================================================================================================
+THE LOWEST BOOST THE PROGRAM CAN HOLD
+====================================================================================================================
+Date           : 2026-12-31 (Batch 49 row 343, corrections item 530)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_lowest_boost.py (all PASS); fn_dump listings.
+Builds on      : items 126, 478, 515
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 343): a target under 12 psi makes boost go up; what must a low-boost map look like instead?
+
+SHORT ANSWER: lowering "Target Boost" alone is safe down to 13.5 psi and dangerous below. At 12.5 or 10 psi the correction never switches on, the duty stays
+at the start value of 60 % and boost goes to 18 to 22 psi, more than today. A real low-boost map needs three edits together: the target, "TD
+Activation Thresholds (Target Boost)" back to the stock 4 / 5 psi, and a lower "Initial Wastegate Duty". Then 10 psi holds within about 1 psi.
+Below the pressure of the wastegate spring nothing helps; no log shows what that pressure is.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Copies of 20.19e in memory, full pedal in 3rd from 3000 to 6000 rpm in the whole program, turbo model of item 478 in two strengths. The model got a floor
+for the wastegate spring, 7 psi and 10 psi as examples.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    copy | turbo stronger by, spring psi | boost / target / duty at 3600, 4400, 5200, 5800 rpm and at the end | most boost | codes
+      target 18 as it is                         | +0  7 | 7.6/18.3/75 18.6/18.3/60 18.5/18.3/59 18.0/17.8/58 17.4/17.3/59 | 18.9 | []
+      target 18 as it is                         | +3  7 | 7.6/18.3/75 19.3/18.3/55 19.0/18.3/54 18.4/17.8/53 17.6/17.3/54 | 19.9 | []
+      target 14                                  | +0  7 | 7.6/14.3/75 15.4/14.3/54 15.1/14.3/53 14.7/14.3/53 14.5/14.3/54 | 16.4 | []
+      target 14                                  | +3  7 | 7.6/14.3/75 16.0/14.3/50 15.5/14.3/48 15.0/14.3/48 14.7/14.3/48 | 17.1 | []
+      target 13.5                                | +0  7 | 7.6/13.8/75 14.9/13.8/53 14.6/13.8/52 14.3/13.8/52 14.0/13.8/53 | 15.9 | []
+      target 13.5                                | +3  7 | 7.6/13.8/75 15.5/13.8/49 15.0/13.8/47 14.5/13.8/47 14.2/13.8/48 | 16.6 | []
+      target 12.5                                | +0  7 | 7.6/12.8/65 18.1/12.8/60 19.0/12.8/60 18.8/12.8/60 18.0/12.8/60 | 19.0 | []
+      target 12.5                                | +3  7 | 7.6/12.8/65 20.8/12.8/60 22.0/12.8/60 21.8/12.8/60 21.0/12.8/60 | 22.0 | []
+      target 10                                  | +0  7 | 7.6/10.3/65 18.1/10.3/60 19.0/10.3/60 18.8/10.3/60 18.0/10.3/60 | 19.0 | []
+      target 10                                  | +3  7 | 7.6/10.3/65 20.8/10.3/60 22.0/10.3/60 21.8/10.3/60 21.0/10.3/60 | 22.0 | []
+      target 10, threshold 4/5                   | +0  7 | 7.6/10.3/74 12.0/10.3/48 11.5/10.3/46 11.0/10.3/46 10.7/10.3/47 | 13.5 | []
+      target 10, threshold 4/5                   | +3  7 | 7.6/10.3/74 12.4/10.3/43 11.7/10.3/41 11.2/10.3/41 10.8/10.3/41 | 14.1 | []
+      target 10, threshold 4/5, start duty 45    | +0  7 | 7.6/10.3/54 10.5/10.3/45 10.5/10.3/44 10.3/10.3/45 10.2/10.3/46 | 10.6 | []
+      target 10, threshold 4/5, start duty 45    | +3  7 | 7.6/10.3/54 11.1/10.3/41 10.9/10.3/40 10.6/10.3/40 10.4/10.3/41 | 11.7 | []
+      target 10, start duty 45, limit 55         | +0  7 | 7.3/10.3/45 10.0/10.3/45 10.7/10.3/45 10.5/10.3/45 9.8/10.3/45 | 10.7 | []
+      target 10, start duty 45, limit 55         | +3  7 | 7.6/10.3/45 13.0/10.3/45 13.7/10.3/45 13.5/10.3/45 12.8/10.3/45 | 13.7 | []
+      target 7, threshold 4/5, start duty 40     | +0  7 | 7.5/7.3/44 7.6/7.3/40 7.6/7.3/39 7.4/7.3/40 7.2/7.3/40 | 7.8 | []
+      target 7, threshold 4/5, start duty 40     | +3  7 | 7.6/7.3/44 8.2/7.3/36 7.9/7.3/34 7.6/7.3/35 7.4/7.3/35 | 8.8 | []
+      duty tables 0                              | +0  7 | 6.1/18.3/0 7.0/18.3/0 7.0/18.3/0 7.0/17.8/0 7.0/17.3/0 | 7.0 | []
+      duty tables 0                              | +3  7 | 6.1/18.3/0 7.0/18.3/0 7.0/18.3/0 7.0/17.8/0 7.0/17.3/0 | 7.0 | []
+      target 7, threshold 4/5, start duty 40     | +0 10 | 7.5/7.3/44 10.0/7.3/22 10.0/7.3/12 10.0/7.3/5 10.0/7.3/5 | 10.0 | []
+      duty tables 0                              | +0 10 | 7.5/18.3/0 10.0/18.3/0 10.0/18.3/0 10.0/17.8/0 10.0/17.3/0 | 10.0 | []
+    J0 PASS every function ran
+    J1 PASS target 13.5 holds 14.0 psi; target 10 alone gives 18.0 psi
+    J2 PASS target 10 with the stock threshold 4 / 5 psi: [10.7, 10.8] at the end, [13.5, 14.1] at most
+    J3 PASS duty tables at 0: the spring alone, 7.0 psi with a 7 psi spring
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHY 12.5 FAILS: the correction starts only when the target is above 13 psi and stops under 12 (0x0C0BD4, item 126). A target of 12.5 is never above 13.
+   The start duty comes from torque and rpm, not from the target, and is 55 to 75 % in 20.19e.
+2. STOCK THRESHOLD ALONE (4 / 5) makes 10 psi work in the end, with a first peak of 13 to 14 psi because the start duty is set for 18.
+3. WITH START DUTY 45 AS WELL the peak is 10.6 to 11.7 psi. This is the clean form.
+4. WITHOUT THE THRESHOLD, duty tables alone also give low boost, but nothing corrects it: 10 to 14 psi depending on the turbo and the day.
+5. THE SIMPLEST SAFE FIRST DRIVE is not a boost map at all: both duty tables at 0. Boost is then what the spring holds, whatever the target says.
+   It also gives the spring pressure, which is missing today. No code came in this state in these runs.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Start duty 45 and 40 belong to the turbo model, which is made from logs at 55 to 75 % duty. Below 50 % it is a straight line drawn further.
+- The correction tables were left as they are. At 10 psi they were calm in the model.
+- Worth a log: one full-pedal pull with both duty tables at 0. It gives the spring pressure. Ordinary columns are enough.
+- Not a proposal.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Changed: emu_boost_loop_whole_program.py got an optional spring floor (off unless set) and no longer stops when a target is under 12 psi.

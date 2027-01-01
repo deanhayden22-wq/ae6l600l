@@ -13513,3 +13513,24 @@ Trace: `disassembly/analysis/dead_time_from_trims_trace.txt`. Check: `scripts/tr
 * **Only near 14 V.** The colder-battery cells need the data sheet, or a log with battery voltage f32 `0xFFFF4130`.
 * **Keep the airflow curve unchanged for the first drive,** or the comparison breaks.
 * **Not covered:** injectors that are not linear below about 1 ms.
+
+---
+
+## 530. A low-boost map needs three edits together; "Target Boost" alone at 12.5 psi or less gives 18 to 22 psi, more than today — **ANSWERS plan row 343; ADDS to items 126 and 515; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/lowest_boost_trace.txt`. Check: `scripts/trace/emu_lowest_boost.py` (4 checks, all PASS).
+
+| Copy of 20.19e, full pedal in 3rd | Most boost | At 5800 rpm | Duty |
+|---|---|---|---|
+| as it is (18 psi) | 19 to 20 psi | 18 | 53 to 58 % |
+| target 13.5 | 16 to 17 | 14.4 | 47 to 52 % |
+| **target 12.5 or 10, nothing else** | **19 to 22** | **19 to 22** | **60 %, no correction** |
+| target 10, threshold 4 / 5 psi | 13.5 to 14 | 11 | 41 to 46 % |
+| **target 10, threshold 4 / 5, start duty 45 %** | **10.6 to 11.7** | **10.4** | 40 to 45 % |
+| both duty tables 0 | the spring | the spring | 0 |
+
+* **The three edits:** "Target Boost", "TD Activation Thresholds (Target Boost)" (`0x0C0BD4`, 12 / 13 psi in the tune, 4 / 5 in stock) and "Initial Wastegate Duty".
+* **Down to 13.5 psi the target alone is enough.**
+* **Simplest safe first drive:** both duty tables at 0. Boost is then what the wastegate spring holds.
+* **Worth a log:** one full-pedal pull like that. No log shows the spring pressure, and no map can go below it.
+* **Limits:** under 50 % duty the turbo model is a straight line drawn further. Not a proposal.

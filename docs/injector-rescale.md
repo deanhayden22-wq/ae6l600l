@@ -373,6 +373,10 @@ search and has nothing to do with fuel.
 `python3 scripts/trace/injector_errors_from_logs.py "logs/<folder>" --cc <the cc/min you set>`. It compares the trims with the logs from before the
 swap and prints the flow number and the dead time error. Trust it with 12 or more airflow bands. Keep the airflow curve unchanged for that drive.
 
+**Low boost for the first drives (2026-12-31, corrections item 530):** do not lower "Target Boost" under 13.5 psi on its own. The correction switches off
+under 12 psi and boost goes to 18 to 22 psi. Either set both wastegate duty tables to 0 (boost is then what the spring holds), or lower the target, set
+"TD Activation Thresholds (Target Boost)" to 4 / 5 psi and lower "Initial Wastegate Duty", all three.
+
 The scaling is right when short-term fuel trim and AFL/AFC land back where they
 were before the swap, across the whole load range — not just at cruise. Check in
 this order, because each stage isolates a different constant:
