@@ -15151,3 +15151,24 @@ First pull after a quick press from 2000 rpm, degrees:
 * **`0x0D2C9C` does nearly all of it.** `0x0D2CA4` only reaches the third pull in 1st gear under 3000 rpm.
 * **In a log:** the one to three row timing drop just after the pedal goes down should be about half as deep as before (median 15.5, item 224). Knock there would be new: look at FBKC in the same second.
 * **Both edits of the rebuilt file act in the same second** (more plate, item 628, and less timing pulled). If tip-in knock appears, either can be the cause.
+
+---
+
+## 630. In cold air 20.19g is as short of injector as 20.19e: at 30 to 50 °F over 100 % open from 5600 rpm; on high ground there is room — **ANSWERS plan row 436; EXTENDS items 482, 546 and 620; 2027-01-01; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/cold_and_high_19g_trace.txt`. Check: `scripts/trace/emu_cold_and_high_19g.py` (2 checks, all PASS).
+
+Injectors open, %, without dead time, the same for 20.19e and the rebuilt 20.19g:
+
+| Air, outside pressure | 4800 rpm | 5200 | 5600 | 6000 |
+|---|---|---|---|---|
+| 80 °F, 14.4 psi | 79 | 85 | 95 | 98 |
+| 50 °F, 14.4 psi | 83 | 90 | **101** | **104** |
+| 30 °F, 14.4 psi | 84 | 91 | **102** | **106** |
+| 10 °F, 14.4 psi | 76 | 83 | 92 | 94 |
+| 80 °F, 12.8 psi | 66 | 64 | 76 | 79 |
+| 30 °F, 12.8 psi | 72 | 69 | 74 | 76 |
+
+* **From 4000 rpm up the two files give the same pull** in all six cases.
+* **In winter air be off the pedal by about 5200 rpm,** as item 545 says for the first pull anyway.
+* **Limits:** the turbo model keeps its gauge boost in cold and thin air. That is a guess; a log of a cold pull would replace it.
