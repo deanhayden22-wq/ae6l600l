@@ -13876,3 +13876,22 @@ It compares a file with 20.19e (or a second file you name), lists the tables cha
 * **Tested:** 19 bad edits, each seen and nothing else blamed; four harmless edits stay quiet; the repaired setups of items 517, 519 and 518 lose their trap.
 * **Not a safety check.** "No trap found" says nothing about knock, heat, or an edit this project has not looked at.
 * **Two rules are rough:** the feed limit is for 80 °F air (item 546), and lean means over 12.5 AFR from load 2.0 and 2400 rpm, a plain choice.
+
+---
+
+## 548. After the smoother airflow curve no other map has to follow: timing moves by 0.9° at most, the mixture command by 0.1 AFR nearly everywhere; only loads read from older logs need correcting — **ANSWERS plan row 361; FOLLOWS items 527, 534 and 540; 2026-12-31; SINGLE READER; EMULATION, WEIGHTED WITH THE LOGS**
+
+Trace: `disassembly/analysis/after_the_airflow_curve_trace.txt`. Check: `scripts/trace/emu_after_the_airflow_curve.py` (5 checks, all PASS; the log times need the raw logs).
+
+151 points, 1600 to 6400 rpm, same sensor voltage, 20.19e against the copy with the curve of item 527. **To find the cell an older log row will use after the edit:**
+
+| Sensor voltage in the log | 2.83 | 2.91 to 3.07 | 3.15 | 3.26 | 3.41 | 3.52 | 3.61 | 3.84 | 3.97 |
+|---|---|---|---|---|---|---|---|---|---|
+| Load after the edit | −7 % | ±1 % | −5 % | −4 % | −2 % | −5 to −6 % | −2 to −3 % | +1 to +2 % | +2 to +3 % |
+
+* **Timing:** +0.05° on average over the time in the logs. The most is +0.9° at 4800 rpm (load 0.92 and 2.04) and +0.6 to +0.7° at 3200 to 4400 rpm and load 2.0 to 2.5, the area where the logs knock (item 526). So look at FBKC there first.
+* **The other way at the top:** at 3.97 V the load goes up and timing down, 0.8° at 4800 rpm.
+* **Mixture command:** leaner by up to 0.1 AFR, with two steps: +0.44 at 4400 rpm, load 1.0, and +0.28 at 3600 rpm, load 2.7. That comes on top of the 4 to 7 % less fuel from the curve itself.
+* **Learned knock cell:** another one at 8 of 128 points. The grid need not be wiped by hand; a flash does that anyway (item 379).
+* **No cliff found** between the points the curve moves. Steepest: 1.5° per 0.1 load at 4800 rpm under load 1.0.
+* **Not a proposal.**
