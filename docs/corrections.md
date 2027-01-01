@@ -14281,3 +14281,21 @@ Trace: `disassembly/analysis/less_timing_cold_trace.txt`. Check: `scripts/trace/
 * **All 14 cold steps are in one log** (12-9, `log0001`, 10.5 minutes). That can be the air, the fuel of that tank or the road.
 * **No steady trend:** 41 to 60 °F is the quietest of the three.
 * **What would settle it:** two or three more drives under 41 °F with load over 0.8. If they knock like 12-9, this table is the place; if not, leave it.
+
+---
+
+## 568. The cam step of 20.19e can be taken back on its own: 28 cells in each cam map, up to 3.9° less, and nothing else in the program moves — **ANSWERS plan row 382; FOLLOWS item 557; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/cam_put_back_trace.txt`. Check: `scripts/trace/emu_cam_put_back.py` (4 checks, all PASS).
+
+* **The cells:** columns of load 0.95 to 1.35, rows of 1500 to 3600 rpm, in "Intake Cam Advance Angle Cruise (AVCS)" and "… Non-Cruise (AVCS)", with the values of 20.18a to 20.19c. Both maps have to be edited alike.
+
+| Cam target at 2800 rpm, load | 0.8 | 1.0 | 1.1 | 1.2 | 1.5 |
+|---|---|---|---|---|---|
+| 20.19e | 17.3° | 14.7 | 14.0 | 14.3 | 20.7 |
+| Put back | 17.3° | 11.8 | 10.3 | 11.1 | 20.7 |
+
+* **Timing, mixture, load, boost, throttle, injector time and codes** are the same at all 20 points tried. The program never asks for the cam when it works out fuel or timing (item 476).
+* **The engine does notice:** less cam takes less air, so the same torque needs 2 to 4 points more pedal (seen when 20.18a came, `docs/tune-state.md`). That is not in the emulation.
+* **When:** only if the first warm days bring knock at 2000 to 3000 rpm and load 1.0 to 1.2 (item 557). In cool air 20.19e is fine.
+* **The other way round** would be 2° less timing in the same cells; that costs torque at once, the cam edit first costs pedal.

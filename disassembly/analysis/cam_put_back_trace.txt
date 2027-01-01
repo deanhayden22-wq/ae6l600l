@@ -1,0 +1,73 @@
+====================================================================================================================
+THE CAM OF 20.18A PUT BACK AT LOAD 1.0 TO 1.3
+====================================================================================================================
+Date           : 2026-12-31 (Batch 54 row 382, corrections item 568)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_cam_put_back.py (all PASS); fn_dump listings.
+Builds on      : items 476, 557, 565
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 382): which cells, and does anything else in the program move with them?
+
+SHORT ANSWER: 28 cells in each cam map, load 0.95 to 1.35 and 1500 to 3600 rpm. The cam target falls by up to 3.9 degrees and nothing else in the program changes.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Two copies of 20.19e in memory: every cam cell that differs from 20.19c put back, and only those in the area above. 20 steady points in the whole program, ten outputs each,
+and the codes.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    cells put back in the two maps together: all 68, part 56
+    cam target | rpm load | 20.19e all back part back
+       1700 0.8 |  14.6  14.6  14.6
+       1700 1.0 |  13.3  12.8  12.8
+       1700 1.1 |  13.9  11.3  11.3
+       1700 1.2 |  13.9  11.8  11.8
+       1700 1.5 |  19.1  19.1  19.1
+       2200 0.8 |  17.4  17.4  17.4
+       2200 1.0 |  14.8  12.0  12.0
+       2200 1.1 |  14.0  10.1  10.1
+       2200 1.2 |  14.2  10.9  10.9
+       2200 1.5 |  20.7  20.7  20.7
+       2800 0.8 |  17.3  17.3  17.3
+       2800 1.0 |  14.7  11.8  11.8
+       2800 1.1 |  14.0  10.3  10.3
+       2800 1.2 |  14.3  11.1  11.1
+       2800 1.5 |  20.7  20.7  20.7
+       3400 0.8 |  15.6  16.0  15.6
+       3400 1.0 |  13.9  11.6  11.6
+       3400 1.1 |  13.5  10.1  10.1
+       3400 1.2 |  13.7  10.8  10.8
+       3400 1.5 |  18.9  18.7  18.7
+    largest difference to 20.19e over all points, all back: cam 3.89, timing 0, mixture 0, load 0, duty 0, boost target 0, plate 0, pulse 0, exhaust cam 0, torque 0
+    largest difference to 20.19e over all points, part back: cam 3.89, timing 0, mixture 0, load 0, duty 0, boost target 0, plate 0, pulse 0, exhaust cam 0, torque 0
+    check_tune on "all back": ['cut', 'duty', 'feed', 'gear4']
+    check_tune on "part back": ['cut', 'duty', 'feed', 'gear4']
+    M0 PASS every function ran
+    M1 PASS the cam target goes down by up to 3.9 degrees
+    M2 PASS nothing else moves: timing, mixture, load, boost, throttle, injectors
+    M3 PASS no code more or less
+    ALL PASS 4
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. ALL OR PART makes no difference at these points except at 3400 rpm, load 0.8, where "all" gives 0.4 degrees more.
+2. NOTHING ELSE MOVES because load is fed here. On the car less cam means less air for the same throttle.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Steady points only. Cam movement in load rises: item 565.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: 0x0DA96C, 0x0DAC34, [9244].
