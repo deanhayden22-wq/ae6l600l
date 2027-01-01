@@ -13438,3 +13438,21 @@ Trace: `disassembly/analysis/boost_target_for_injectors_trace.txt`. Check: `scri
 * **It matters only from 5400 to 6200 rpm,** about a second per pull in 3rd. Above that the pedal map shuts the plate (item 497).
 * **No code and no hump,** and the target stays over the 12 psi the correction needs (item 515).
 * **Not a proposal,** tried only in memory.
+
+---
+
+## 526. Knock in the 20.19c/e logs follows load, not a few cells; below load 1.5 the tune has 5 to 17° less timing than stock there, above 2.0 it has 2 to 5° more — **ANSWERS plan row 339; ADDS to items 128 and 522; 2026-12-31; SINGLE READER; LOGS AND EMULATION**
+
+Trace: `disassembly/analysis/timing_where_it_knocks_trace.txt`. Check: `scripts/trace/emu_timing_where_it_knocks.py` (3 checks, all PASS); logs: `scripts/trace/where_it_knocks_in_logs.py`.
+
+| Load | Events | Minutes there | Per minute | Tune against stock (program, under load) |
+|---|---|---|---|---|
+| 0.9 to 1.2 | 34 | 103 | 0.3 | 6 to 17° less |
+| 1.2 to 1.5 | 10 | 21 | 0.5 | 5 to 8° less |
+| 1.5 to 2.0 | 4 | 4.4 | 0.9 | 2° less |
+| over 2.0 | 9 | 1.9 | **4.8** | **2 to 5° more** |
+
+* **Compare with stock's Non-Cruise map.** Under load the program uses that one. Stock's Cruise map has up to 14° less at light load and makes the tune look close to stock.
+* **Light-load events** are single and spread over every cell, at 17 to 20° of timing. Too much timing in the map is not a likely cause (inferred).
+* **Look first at load 2.0 and more, 3000 to 4400 rpm.** But that is under two minutes of logs: the rate can be wrong by half.
+* **Not a proposal.** Stock timing belongs to the stock turbo, cams and fuel.

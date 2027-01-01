@@ -1,0 +1,102 @@
+====================================================================================================================
+TIMING AT THE SPOTS WHERE THE LOGS KNOCK
+====================================================================================================================
+Date           : 2026-12-31 (Batch 49 row 339, corrections item 526)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_timing_where_it_knocks.py (all PASS); fn_dump listings.
+Builds on      : items 128, 473, 522
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 339): which table cells set the timing where the logs knock, how far from stock are they, and do the events gather in a few cells?
+
+SHORT ANSWER: the events do not gather in a few cells. They follow load: 0.3 a minute at load 0.9 to 1.05, 0.9 at 1.5 to 2.0, 3.6 at 2.0 to 2.5 and 6.7
+above. Below load 1.5 the tune already has 5 to 17 degrees less timing than stock at those spots, above load 2.0 it has 2 to 5 more. So the
+places to look at first are load 2.0 and more from 3000 to 4400 rpm, although that is only 9 of 59 events.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+All 20.19c and 20.19e raw logs (not in the repo): every step of FBKC by -1.4 or FLKC by -1.0, by rpm and load, against the time spent there (without
+fuel cuts). Map timing = base + knock advance at the event's rpm and load. Then the whole program at twelve such spots, 20.19e and stock.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  Logs:
+
+    59 knock events in 11.0 h; {'after a fuel cut': 16, 'steady or slow': 35, 'plate opening': 8} {'19c': 26, '19e': 33}
+    events / minutes there (per minute), rpm down, load across: 0.30-0.70 0.70-0.90 0.90-1.05 1.05-1.20 1.20-1.50 1.50-2.00 2.00-2.50 2.50-4.50
+       1000-1600        0/107.0   1/3.4 (0.30)          0/1.5          0/0.8   1/0.2 (4.13)          0/0.1              -              -
+       1600-2200         0/59.0         0/15.1  5/10.1 (0.49)   4/4.4 (0.90)          0/1.6          0/0.1              -              -
+       2200-2600         0/84.3         0/21.0  3/10.3 (0.29)   1/6.3 (0.16)   2/2.7 (0.74)          0/0.1              -              -
+       2600-3000         0/70.6         0/22.9  2/13.9 (0.14)   5/6.4 (0.78)   2/2.2 (0.90)          0/0.8              -              -
+       3000-3400         0/56.7         0/46.4  5/30.1 (0.17)   1/7.2 (0.14)   5/8.6 (0.58)   3/1.7 (1.78)   2/0.2 (9.68)  1/0.1 (12.82)
+       3400-3800         0/15.3         0/21.9   6/9.3 (0.65)   1/3.1 (0.32)   1/5.2 (0.19)   1/0.7 (1.47)   1/0.3 (3.01)          0/0.1
+       3800-4400          0/1.7          0/1.4          0/0.4          0/0.9          0/0.9          0/0.8   1/0.3 (3.06)   2/0.2 (8.06)
+       4400-5200          0/0.1          0/0.1   1/0.3 (3.65)          0/0.2          0/0.2          0/0.3          0/0.2   1/0.3 (3.46)
+       5200-7000              -              -              -              -              -          0/0.1              -  1/0.1 (18.99)
+    the cells with two or more: rpm, load | events | map timing at the event (base + knock advance): tune, stock Non-Cruise, stock Cruise, tune minus stock Non-Cruise (middle) | logged timing before it | intake air F
+       1600-2200 0.90-1.05 | 5 | 17.2 23.9 19.6 -6.7 | 14.5 | 54 to 153
+       1600-2200 1.05-1.20 | 4 | 17.4 22.9 20.0 -5.5 | 14.8 | 50 to 102
+       2200-2600 0.90-1.05 | 3 | 19.2 34.1 21.2 -14.9 | 17.0 | 52 to 91
+       2200-2600 1.20-1.50 | 2 | 17.3 19.3 14.7 -2.0 | 16.2 | 45 to 86
+       2600-3000 0.90-1.05 | 2 | 19.7 33.3 21.6 -13.6 | 17.8 | 84 to 106
+       2600-3000 1.05-1.20 | 5 | 19.7 30.9 20.4 -11.3 | 18.5 | 41 to 93
+       2600-3000 1.20-1.50 | 2 | 19.1 24.2 16.5 -5.1 | 18.2 | 57 to 70
+       3000-3400 0.90-1.05 | 5 | 20.6 35.4 23.1 -14.8 | 20.5 | 39 to 82
+       3000-3400 1.20-1.50 | 5 | 19.8 25.4 18.4 -5.6 | 18.0 | 39 to 86
+       3000-3400 1.50-2.00 | 3 | 19.2 22.3 17.8 -3.0 | 18.0 | 46 to 97
+       3000-3400 2.00-2.50 | 2 | 14.6 11.6 12.3 +3.0 | 15.0 | 41 to 43
+       3400-3800 0.90-1.05 | 6 | 21.0 37.1 25.0 -16.1 | 20.5 | 39 to 79
+       3800-4400 2.50-4.50 | 2 | 12.7 11.6 11.6 +1.1 | 11.5 | 91 to 95
+    by load band, all speeds from 1600 rpm: 0.90-1.05: 22 in 74.4 min (0.30 per min), 1.05-1.20: 12 in 28.6 min (0.42 per min), 1.20-1.50: 10 in 21.4 min (0.47 per min), 1.50-2.00: 4 in 4.4 min (0.90 per min), 2.00-2.50: 4 in 1.1 min (3.55 per min), 2.50-4.50: 5 in 0.8 min (6.65 per min)
+    by intake air: 30-50 F: 13, 50-70 F: 18, 70-90 F: 16, 90-110 F: 10, 110-140 F: 1
+
+  Whole program:
+
+    rpm, load, intake C | timing 20.19e, stock | difference
+       1900 1.0 20 | 16.9 27.2 | -10.3
+       1900 1.12 20 | 16.3 22.8 | -6.5
+       2400 1.0 20 | 18.1 33.8 | -15.7
+       2400 1.35 20 | 16.8 21.4 | -4.6
+       2800 1.12 20 | 18.6 29.8 | -11.2
+       2800 1.35 20 | 17.9 23.5 | -5.6
+       3200 1.0 20 | 19.5 35.2 | -15.7
+       3200 1.35 20 | 18.7 25.4 | -6.7
+       3200 1.35 0 | 19.8 27.5 | -7.7
+       3200 1.35 40 | 17.3 23.3 | -6.0
+       3200 1.75 20 | 17.0 18.9 | -1.9
+       3200 2.2 20 | 14.2 9.6 | +4.6
+       3600 1.0 20 | 20.2 37.2 | -17.0
+       4100 2.7 20 | 13.6 11.6 | +2.0
+    W0 PASS every function ran
+    W1 PASS load 1.0 to 1.35: 5 to 17 degrees LESS than stock (stock on its Non-Cruise map, as under load)
+    W2 PASS load over 2.0, 3200 and 4100 rpm: 2.0 to 4.6 degrees MORE than stock
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. WHICH STOCK MAP. Stock has two base maps that differ by up to 14 degrees at light load. Under load the program uses Non-Cruise (weight [90A8] = 1).
+   Comparing with the Cruise map, as is easily done in the editor, makes the tune look close to stock where it is far below it.
+2. LIGHT LOAD KNOCK (load 0.9 to 1.5, 44 events) happens with 17 to 20 degrees, where stock runs 23 to 37. Too much timing in the map is then
+   not a likely cause. Single events spread over every cell fit noise or passing states better (inferred).
+3. LOAD OVER 2.0: 9 events in under two minutes, 3000 to 6000 rpm, 41 to 95 F. There the tune has more timing than stock and more air.
+4. INTAKE AIR does not sort them: events from 39 to 153 F, most in cool air, where most of the driving was.
+5. 16 of 59 come within 2.5 s after a fuel cut, 8 while the plate opens, 35 in steady or slow running.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Under two minutes at load over 2.0 in all these logs: the rates there can be wrong by half.
+- Stock timing belongs to the stock turbo, cams and fuel. More or less than stock is a pointer, not a verdict.
+- Not a proposal.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Timing sum: timing_sum_trace.txt.
