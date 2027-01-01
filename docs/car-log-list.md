@@ -1,8 +1,8 @@
 # What only the car can tell
 
-One list of every open question that needs a log or a parked read (items 106 to 609). Made by `scripts/trace/car_log_groups.py`; edit the list there.
+One list of every open question that needs a log or a parked read (items 106 to 610). Made by `scripts/trace/car_log_groups.py`; edit the list there.
 
-**Normal drives need nothing from this page.** `logs/logcfg.txt` asks for 75 of 84 bytes and covers a pull, the highway and knock at once (items 608, 609). The old group G (knock) is part of it now.
+**Normal drives need nothing from this page.** `logs/logcfg.txt` asks for 75 of 84 bytes and covers a pull, the highway and knock at once (items 608, 610). The old group G (knock) is part of it now.
 
 **For a special test:** take the SWAP block (18 bytes, marked) out of `logcfg.txt` and paste one group of `logs/logcfg_car_groups.txt` in its place. Every group is 18 bytes or less, so the log stays as fast. Put the block back afterwards. None of these channels has been tried on the car.
 

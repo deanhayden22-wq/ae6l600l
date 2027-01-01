@@ -1,7 +1,7 @@
 # The December plan (timing and cam), tried in a copy
 
 > **Name corrected 2027-01-01 (item 607).** What this page calls **"the December plan"** is the owner's edit list of 2026-12-11: base timing and cam.
-> It was called "20.19f" here until 2027-01-01. **It is not the 20.19f on the car, and it has not been built.**
+> It was called "20.19f" here until 2027-01-01. **It is not the 20.19f on the car, and as a whole it has not been built.** Its cam half went into **20.19g** (built 2027-01-01, in `rom/`, `docs/tune-state.md`); its timing half (3000 to 3700 rpm) is still open.
 > The real 20.19f (`rom/AE5L600L 20g rev 20.19f.bin` on `main`, commit aaf246e, md5 `45d10ecbe5f87e04f62bd8796f1bcc1a`) was flashed and first logged on 2026-12-31. It changes the MAF curve, load
 > compensation and open loop fuel. Base timing and cam are those of 20.19e. Scripts and traces named `staged_19f` are about the plan.
 
@@ -122,7 +122,7 @@ the normal answer at first.** It is stricter than the table above, because it al
 Pull-aways: 0 in 1 minute, 3 in 2, 5 in 3, 10 in 5.
 
 **More on this (item 596):** counted per firing, the steps at load 1.0 to 1.3 are no more frequent than the knock flag at load 0.3 to 0.9 and the same rpm, where real knock is unlikely. So all of the highway steps could be the detector
-going off by itself. Look at the knock cells first; every log has them since item 609 (`next-steps-with-the-car.md`).
+going off by itself. Look at the knock cells first; every log has them since item 610 (`next-steps-with-the-car.md`).
 
 ## Both halves in one flash? Yes (item 599)
 

@@ -1,5 +1,5 @@
 ; Channels for docs/car-log-list.md.  Paste ONE group into logcfg.txt IN PLACE OF its SWAP block.
-; Not yet tried on the car.  Made by scripts/trace/car_log_groups.py (items 443, 609).
+; Not yet tried on the car.  Made by scripts/trace/car_log_groups.py (items 443, 610).
 
 ;---------------- A. Full-throttle pull, 3rd and 4th gear (16 bytes) ----------------
 paramname = TimCyl4

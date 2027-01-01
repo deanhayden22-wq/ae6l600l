@@ -164,7 +164,7 @@ sampinterval = 20
 
 ;=============== ALWAYS, part 2: knock counters and switches (11 bytes) ===============
 ; Leave these in every log.  One byte each.  The whole file asks for 75 of 84 bytes.  The ECU answers in packets of
-; 7 bytes, so 69 to 75 bytes all take the same time, about 35 of the 40 ms between two rows (items 608, 609).
+; 7 bytes, so 69 to 75 bytes all take the same time, about 35 of the 40 ms between two rows (items 608, 610).
 
 ; Knocks counted on cylinder 1 since the ECU started (254, then 0 again).  Look at which one goes up when FBKC or FLKC steps
 paramname = KnkCnt1

@@ -68,7 +68,7 @@ def check(new,old):
     X,Y,tb=grid(new,'Target Boost_'); atm=ATM; full=[i for i,x in enumerate(X) if x>=340]; hi=max(max(v) for v in tb); lim=D.get('Manifold Pressure Sensor Limits (CEL)').read(new); m=D.get('Manifold Pressure Sensor Scaling_'); mm=lambda v:(v*f4(new,0xD8AD8)+f4(new,0xD8ADC))/PSI-atm
     p0108=mm(flat(lim)[0]); wait=(new[0xD8A39]+1)*.064; BX,BY,bv=grid(new,'Boost Limit (Fuel Cut)_'); ic=min(range(len(BX)),key=lambda i:abs(BX[i]-atm)); cut=min(v[ic] for y,v in zip(BY,bv) if y>=2400)-atm; cw=new[0xCBC0D]*.032
     if hi>p0108-2: T('p0108','highest boost target %.1f psi, P0108 comes at %.1f psi after %.2f s and takes the wastegate duty to 0 (358, 478); leave about 2 psi'%(hi,p0108,wait))
-    if cut>p0108 or (cw>wait and cut>p0108-3): T('cut','the boost fuel cut (%.1f psi, %.2f s) cannot act before P0108 (%.1f psi, %.2f s) (418, 517)'%(cut,cw,p0108,wait))
+    if cut>p0108 or (cw>wait and cut>p0108-3): T('cut','the boost fuel cut (%.1f psi, %.2f s) above about 2300 rpm cannot act before P0108 (%.1f psi, %.2f s) (418, 517)'%(cut,cw,p0108,wait))
     elif cw>.3: L('cutwait','the boost fuel cut waits %.2f s; a stuck wastegate makes 13 psi more in half a second (544)'%cw)
     gate=flat(D.get('TD Activation Thresholds (Target Boost)_').read(new)); g=max(gate) if max(gate)<60 else max(gate)/PSI; low=[(y,tb[j][i]) for j,y in enumerate(Y) for i in full if 2800<=y<=6000 and 5<tb[j][i]<g+.5]
     if low: T('lowtarget','boost target %.1f psi at %d rpm is under the %.1f psi from which the boost correction works; that gives MORE boost, 18 to 22 psi (515, 530)'%(low[0][1],low[0][0],g))

@@ -4,7 +4,7 @@ Row: address, type (f4 / u2 / u1), channel name, question it decides, what each 
 import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 SIZE = {'f4': 4, 'u2': 2, 'u1': 1}
-LIMIT, BASE, SWAP = 84, 57, 18                      # bytes one request may ask for (item 386); logcfg.txt without its SWAP block, and that block (items 608, 609)
+LIMIT, BASE, SWAP = 84, 57, 18                      # bytes one request may ask for (item 386); logcfg.txt without its SWAP block, and that block (items 608, 610)
 G = [
  ('A', 'Full-throttle pull, 3rd and 4th gear', 'Two pulls to 6000 rpm. The most useful drive.', [
   (0x7E9C, 'f4', 'TimCyl4', 'How much more timing has cylinder 4?', 'expect up to 1.05 above logged timing', 441),
@@ -111,8 +111,8 @@ def size(g):
 
 def doc():
     o = ['# What only the car can tell', '',
-         'One list of every open question that needs a log or a parked read (items 106 to 609). Made by `scripts/trace/car_log_groups.py`; edit the list there.', '',
-         f'**Normal drives need nothing from this page.** `logs/logcfg.txt` asks for {BASE + SWAP} of {LIMIT} bytes and covers a pull, the highway and knock at once (items 608, 609). '
+         'One list of every open question that needs a log or a parked read (items 106 to 610). Made by `scripts/trace/car_log_groups.py`; edit the list there.', '',
+         f'**Normal drives need nothing from this page.** `logs/logcfg.txt` asks for {BASE + SWAP} of {LIMIT} bytes and covers a pull, the highway and knock at once (items 608, 610). '
          'The old group G (knock) is part of it now.', '',
          f'**For a special test:** take the SWAP block ({SWAP} bytes, marked) out of `logcfg.txt` and paste one group of `logs/logcfg_car_groups.txt` in its place. Every group is {SWAP} bytes or less, so the log stays as fast. '
          'Put the block back afterwards. None of these channels has been tried on the car.', '',
@@ -129,7 +129,7 @@ def doc():
 
 def cfg():
     o = ['; Channels for docs/car-log-list.md.  Paste ONE group into logcfg.txt IN PLACE OF its SWAP block.',
-         '; Not yet tried on the car.  Made by scripts/trace/car_log_groups.py (items 443, 609).', '']
+         '; Not yet tried on the car.  Made by scripts/trace/car_log_groups.py (items 443, 610).', '']
     for k, name, how, rows in G:
         o += [f';---------------- {k}. {name} ({size((k, name, how, rows))} bytes) ----------------']
         for a, t, c, *_ in rows:

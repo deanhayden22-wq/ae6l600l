@@ -1,7 +1,10 @@
 # The next steps with the car, one page
 
+> **20.19g (2027-01-01) is not in this page.** It is 20.19f plus the airflow curve, the cam half of the plan and up to 1.05 degrees MORE base timing at 4000 to 5200 rpm, load 1.44 to 1.9.
+> Once it is flashed, score against 20.19f drives and read section 1 as "the tune on the car". Anything further from section 2 goes on top of 20.19g, not 20.19f.
+
 From items 545 and 580 to 595. **Corrected 2027-01-01 (item 607): the car runs the real 20.19f (MAF curve, load compensation, open loop fuel) since 2026-12-31.** The timing and cam edits below are
-the owner's list of 2026-12-11, here "the December plan"; this page used to call them 20.19f. They are not built or flashed. Details: `staged-20.19f.md`. Channels for a special test: `logs/logcfg_car_groups.txt`, letter in the table, in place of the SWAP block of `logs/logcfg.txt`.
+the owner's list of 2026-12-11, here "the December plan"; this page used to call them 20.19f. The cam half is now in 20.19g, built 2027-01-01 (`docs/tune-state.md`); the timing half is not built. Details: `staged-20.19f.md`. Channels for a special test: `logs/logcfg_car_groups.txt`, letter in the table, in place of the SWAP block of `logs/logcfg.txt`.
 
 ## 1. First: one highway drive with 20.19f as it is now
 
@@ -14,7 +17,7 @@ the owner's list of 2026-12-11, here "the December plan"; this page used to call
 7 of 10 or 9 of 15 knocks. The counters also run at light load: 10 to 15 minutes of calm 5th gear at 2400 to 3100 rpm give as many. If light load and highway point at the same cylinder, they have the same source.
 
 **First 20.19f highway log, 2026-12-31:** no FBKC step in 3.3 minutes of the zone (3100 to 3600 rpm, load 0.90 to 1.15, 5th gear); about one was to be expected at the old pace. 4.4 more minutes without an incident would read FEWER.
-The knock cells were not logged. `logs/logcfg.txt` has them all now (item 609). If FEWER comes, the fuel and load edits did it, not timing, and the timing half of the plan may not be needed.
+The knock cells were not logged. `logs/logcfg.txt` has them all now (item 610). If FEWER comes, the fuel and load edits did it, not timing, and the timing half of the plan may not be needed.
 
 ## 2. Build the December plan, if it is still wanted (needs a new rev name)
 
@@ -44,7 +47,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 | Pull-aways: FEWER | the cam was it; leave it there |
 | Pull-aways: not enough yet after 5 minutes in the zone | the gain is small; fuel and load rise are next (541) |
 | Highway: FEWER | real knock, and timing is the lever. A next small step down is justified |
-| Highway: not enough yet after 60 minutes in the zone | 0.7° does little. Do not take more out before the knock cells have been logged (every log has them since item 609) |
+| Highway: not enough yet after 60 minutes in the zone | 0.7° does little. Do not take more out before the knock cells have been logged (every log has them since item 610) |
 | Mixture follows the defrost | electrical. Do not touch fuel tables |
 
 ## 5. Not now

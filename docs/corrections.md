@@ -13829,6 +13829,7 @@ Trace: `disassembly/analysis/p0108_limit_moved_trace.txt`. Check: `scripts/trace
 * **A broken sensor wire (5 V) still sets P0108** after 0.54 s. With the short wait the injectors are also off for that third of a second. The same holds for the copy of item 517.
 * **Above 22.6 psi** the one-byte pressure for a scan tool stops rising. Log f32 `0xFFFF620C`.
 * **Not a proposal.** Today's injectors do not feed 22 psi above about 5300 rpm (item 519). Knock and exhaust heat are not in the model.
+* **"No boost cut" means above about 2300 rpm** at 13.7 psi outside or more; below either the cut still works (note in item 418, 2027-01-01).
 
 ---
 
@@ -13886,7 +13887,7 @@ It compares a file with 20.19e (or a second file you name), lists the tables cha
 | Pedal and rev limit | SI-DRIVE maps or Limits A and B not equal, zero torque request, 4th gear limit, rev limit stages not equal |
 | Fuel | lean cells in boost, airflow curve that goes down, CL to OL Delay, airflow curve together with timing, injector size without all its numbers, dead time forgotten |
 
-* **On 20.19e:** two traps, both known: the boost cut cannot act (item 418), and the 6000 rpm target is 1.5 psi over the injectors (item 519).
+* **On 20.19e:** two traps, both known: the boost cut cannot act (item 418), meaning above about 2300 rpm at 13.7 psi outside or more, see the note there, and the 6000 rpm target is 1.5 psi over the injectors (item 519).
 * **Tested:** 19 bad edits, each seen and nothing else blamed; four harmless edits stay quiet; the repaired setups of items 517, 519 and 518 lose their trap.
 * **Not a safety check.** "No trap found" says nothing about knock, heat, or an edit this project has not looked at.
 * **Two rules are rough:** the feed limit is for 80 °F air (item 546), and lean means over 12.5 AFR from load 2.0 and 2400 rpm, a plain choice.
@@ -14931,14 +14932,27 @@ Pages corrected: `docs/staged-20.19f.md`, `docs/next-steps-with-the-car.md`, `do
 * **First log, 2026-12-31** (`scripts/score_log.py`): highway zone 3.3 minutes, no incident; 20.19e had 9 in 27.1 minutes. About one was to be expected, so this is not enough yet. Mixture at 3100 to 3600 rpm, load 0.95 to 1.00: 14.2 against 12.8.
   Timing there is about the same in air under 50 °F (20.6 and 20.7°). Full review: `logs/REVIEW_LOG.md` on `main`.
 * **Not changed:** file names with `staged_19f`, and the text of the traces and check scripts. They mean the plan.
+* **Since 2027-01-01 the cam half of the plan is real:** it is in 20.19g, together with an airflow curve edit and more timing at 4000 to 5200 rpm. The timing half of the plan is not (`docs/tune-state.md`).
 
 ## 608. The logger file got a knock block of 18 bytes on 2027-01-01, so it asked for 64 of 84 bytes, not 46: most groups of the car log list no longer fitted beside it — **CORRECTS the room named in items 386 and 443; 2027-01-01; FILE COUNT**
 
-* The block: `0xFFFF8138`, `0xFFFF8154`, `0xFFFF81AC`, `0xFFFF81D0` to `81D3`, `0xFFFF81B6` to `81B9`, `0xFFFF8234`. Left: 20 bytes, where items 386 and 443 say 38. Item 609 settles it.
+* The block: `0xFFFF8138`, `0xFFFF8154`, `0xFFFF81AC`, `0xFFFF81D0` to `81D3`, `0xFFFF81B6` to `81B9`, `0xFFFF8234`. Left: 20 bytes, where items 386 and 443 say 38. Item 610 settles it.
 
 ---
 
-## 609. One log for every drive: 75 of 84 bytes, and one block to swap for a special test; 69 to 75 bytes all take the ECU the same time — **EXTENDS items 386, 387, 443 and 532; 2027-01-01; SINGLE READER; EMULATION AND LOGS, NOT YET TRIED ON THE CAR**
+## 609. A −1.0 in FLKC has one cause in the program: the knock flag came up for one firing. The same flag comes up with all injectors off, so a single −1.0 does not prove knock — **ADDS to items 148, 156 and 473; bears on the 12-31 entry of `logs/REVIEW_LOG.md`; 2027-01-01; SINGLE READER; BYTES, EMULATION AND 32 LOGS**
+
+Trace: `disassembly/analysis/flkc_minus_one_trace.txt`. Check: `scripts/trace/emu_flkc_one_step.py` (5 checks, all PASS). Logs: `scripts/trace/knock_trips_without_fuel_in_logs.py` (needs the raw logs).
+
+* **Only way down:** learn routine `0x0463BA` with `[81BA]` = 1 and every gate open. 1,500 random states with the flag at 0 never lowered a cell. The step is 1.01 also when the upper threshold is passed, so its size does not tell how hard it knocked.
+* **Not new, not 20.19f:** five fresh steps at 3183 to 3316 rpm, load 1.36 to 1.57, from 20.18 in June to 12-31. One was at 53 mph, so road speed and 5th gear are not needed. The knock code is the same in 20.19c, e and f.
+* **False trips exist:** 11 flagged rows in 118 minutes with injector 1 off for 1.5 s and the wideband at 19 or leaner. None in 22 minutes on 20.19e/f, where about 2 would be expected.
+* **Rate:** at the light-load rate about 3.5 trips would be expected in the 5.1 minutes 20.19e/f spent in that spot; 3 steps were seen. So background alone can explain them (inferred). Real light knock is not excluded.
+* **Settles it:** the knock channels in `logs/logcfg.txt` plus the per-cylinder counters `0xFFFF81AD`..`81B0` (both in it since item 610), on a normal highway drive. No timing change until then.
+
+---
+
+## 610. One log for every drive: 75 of 84 bytes, and one block to swap for a special test; 69 to 75 bytes all take the ECU the same time — **EXTENDS items 386, 387, 443 and 532; 2027-01-01; SINGLE READER; EMULATION AND LOGS, NOT YET TRIED ON THE CAR**
 
 Files: `logs/logcfg.txt`, `logs/logcfg_car_groups.txt`, `docs/car-log-list.md`. Checks: `scripts/trace/emu_car_log_list.py` (4 checks, all PASS; L2 reads the bytes from `logcfg.txt`, L4 finds cells asked for twice), `scripts/trace/log_request_time.py`.
 

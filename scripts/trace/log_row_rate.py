@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Does the ECU keep up with the log?  Share of rows over 1500 rpm where RPM repeats the row before (item 609).
+"""Does the ECU keep up with the log?  Share of rows over 1500 rpm where RPM repeats the row before (item 610).
 
     python scripts/trace/log_row_rate.py "logs/<day>/log0001.csv" ...
 
