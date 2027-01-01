@@ -32,7 +32,7 @@ The knock cells were not logged. `logs/logcfg.txt` has them all now (item 610). 
 
 | Drive | Group | Stop or look when |
 |---|---|---|
-| One pull in 3rd, full pedal from 2500 rpm, **off at 5200**, warm, 40 s or more after a start, on a road where that is allowed (it ends near 63 mph) | H | boost over 20 psi for half a second; FBKC under −2.8; wideband leaner than the command by 0.5. The December plan does not change the pull (587); the real 20.19f changes the airflow curve only up to 3.26 V, and a pull with it has not been emulated |
+| One pull in 3rd, full pedal from 2500 rpm, **off at 5200**, warm, 40 s or more after a start, on a road where that is allowed (it ends near 63 mph) | H | boost over 20 psi for half a second; FBKC under −2.8; wideband leaner than the command by 0.5. The December plan does not change the pull (587); the real 20.19f changes the airflow curve only up to 3.26 V, and in the program its pull is that of 20.19e from 4000 rpm up (item 620) |
 | Normal driving with pull-aways, a few weeks | none | FBKC, FLKC. About 3 minutes in the pull-away zone are needed |
 | Highway as it comes | none | one to two hours of cruise say something only if the gain is large |
 
@@ -49,6 +49,10 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 | Highway: FEWER | real knock, and timing is the lever. A next small step down is justified |
 | Highway: not enough yet after 60 minutes in the zone | 0.7° does little. Do not take more out before the knock cells have been logged (every log has them since item 610) |
 | Mixture follows the defrost | electrical. Do not touch fuel tables |
+
+## What the program says about 20.19g
+
+* **Full pedal (620):** the same pull as 20.19e and f. It tests the boost tables, not the added timing.
 
 ## 5. Not now
 

@@ -14970,3 +14970,22 @@ Files: `logs/logcfg.txt`, `logs/logcfg_car_groups.txt`, `docs/car-log-list.md`. 
 * **"Every Nth row" does not help the limit:** in four logs the channels read every 20th and every 60th row fall on the same rows, so the largest request holds all of them.
 * **Asked for twice until now:** `0xFFFF5CA4`, `0xFFFF5CAC`, `0xFFFF5CB0` (group H) and `0xFFFF8558` (group B) are the columns Trgt_Boost, Tdp, tdi and RQTQ.
 * **To see on the first log whether it is too much:** RPM repeats its last value on 0.8 to 1.0 % of rows over 1500 rpm today. Over 2 % (a limit chosen, not measured) means the ECU no longer keeps up; then take out the SWAP block. `scripts/trace/log_row_rate.py` counts it.
+
+---
+
+## 620. At full pedal the real 20.19f and 20.19g pull like 20.19e; the timing added in 20.19g is not reached there, because load is over 3 — **ANSWERS plan row 426; CLOSES "a pull with it has not been emulated" of item 607's pages; FOLLOWS items 545, 551 and 587; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/full_pedal_19f_19g_trace.txt`. Check: `scripts/trace/emu_full_pedal_19f_19g.py` (3 checks, all PASS). Both files named 20.19g are fetched by commit (`scripts/trace/files_19g.py`).
+
+3rd gear, 80 °F:
+
+| rpm | 2500 | 3200 | 3600 | 4400 | 5200 | 6000 |
+|---|---|---|---|---|---|---|
+| Boost, all files | 2.7 | 8.0 | 13.5 | 18.5 | 18.5 | 17.5 |
+| Load, 20.19e / f / g | 1.63 / 1.59 / 1.57 | 2.12 / 2.07 / 2.03 | 2.56 / 2.56 / 2.52 | 3.12 | 3.13 | 3.04 |
+| Timing, 20.19e / f / g | 15.6 / 15.9 / 16.0 | 14.6 / 14.9 / 15.1 | 13.4 / 13.4 / 13.6 | 11.4 | 12.5 | 15.3 |
+
+* **From 4000 rpm up nothing differs:** boost, duty, timing, mixture and injector time are the same in all four files.
+* **The two 20.19g files are the same at full pedal** in every number looked at. The rebuilt one differs at part pedal and tip-in only.
+* **So a full pedal pull tests the boost tables, not the 20.19g timing.** That needs part pedal (item 622).
+* **The injectors are the limit as before:** 95 % open at 5600 rpm and 98 % at 6000, without the dead time. Stop at 5200 rpm (item 545) still holds.
