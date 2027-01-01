@@ -15452,3 +15452,15 @@ Trace: `disassembly/analysis/score_added_zone_trace.txt`. Checks: `scripts/trace
 * **It says** how many minutes are in the log and how many without an incident are still missing to rule out one a minute (2.3 in all).
 * **One incident** is a warning. **Two or more:** take the added timing out again.
 * **Use it only on logs of 20.19g.**
+
+---
+
+## 649. In a full pull no undefined table or number moves boost; the levers on a pull all have a definition — **ANSWERS plan row 451; COMPLETES items 636 and 637; 2027-01-01; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/undefined_levers_pull_trace.txt`. Script: `scripts/trace/emu_undefined_levers_more.py pull` (3rd gear, 2600 to 6100 rpm).
+
+* **Boost target and wastegate duty:** nothing undefined moves them.
+* **Fuel for the rising load:** `0x0AD810` most (+0.1 in the mixture factor, but only after its warm value 1.0 was raised to 2.2), then `0x0ACCA8`, `0x0ACCE4`, `0x0ACBF4`. This is the extra fuel of item 556 that is gone 2 s later.
+* **Cam:** `0x0AF764`, 2.8°.
+* **Leave `0x0D2D10` and `0x0D2D30` at 0.0:** a step below 0 adds up and took 31° of timing out by the end of the pull.
+* **Limit:** compared by highest and lowest value over the pull, one gear, 80 °F.
