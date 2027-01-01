@@ -14160,3 +14160,24 @@ Trace: `disassembly/analysis/check_tune_swap_trace.txt`. Check: `scripts/trace/e
 * **Repaired:** the finished worksheet was told that "Throttle Tip-in Enrichment A" does nothing. True, but it belongs to the worksheet, so it is quiet now when the cranking tables changed too.
 * **Quiet as it should be:** 0.05 ms on the dead time, duty changed in both columns.
 * **The limits 0.3 and 1.6 ms are a plain choice,** not read from the ROM.
+
+---
+
+## 562. For pump gas and up to 20 psi, 850 cc injectors have room at every engine speed, 680 cc up to 5600 rpm; 1000 cc is only needed for E85 and has the shortest idle pulse — **ANSWERS plan row 375; BRINGS TOGETHER items 519, 535, 536, 543, 554 and 555; 2026-12-31; SINGLE READER; EMULATION PLUS ARITHMETIC ON LOGGED NUMBERS**
+
+Trace: `disassembly/analysis/which_injector_size_trace.txt`. Check: `scripts/trace/emu_which_injector_size.py` (3 checks, all PASS). New worksheet: `docs/injector-rescale-worksheet-850cc.txt`.
+
+| | Today (551) | 680 cc | 850 cc | 1000 cc |
+|---|---|---|---|---|
+| Fuel pulse at warm idle | 1.26 ms | 1.02 | 0.82 | 0.70 |
+| Fuel pulse at light load | 0.69 ms | 0.56 | 0.45 | 0.38 |
+| 0.1 ms of wrong dead time at idle | 8 % | 10 % | 12 % | 14 % |
+| Boost it feeds at 90 % open, 80 °F air: 5200 / 5600 / 6000 / 6400 rpm | 19 / 16 / 12 / 12 | 27 / 23 / 19 / 18 | 37 / 32 / 27 / 27 | 47 / 40 / 34 / 34 |
+| The same in 50 °F air | 17 / 14 / 11 / 11 | 25 / 21 / 17 / 17 | 35 / 29 / 25 / 24 | 43 / 37 / 32 / 31 |
+| E85, 80 °F: 5200 / 6400 rpm | 9 / 4 | 15 / 9 | 22 / 14 | 29 / 20 |
+
+* **The pressure side stops first:** code P0108 at 22.1 psi, so about 20 psi is the most to ask for (item 535). More injector than that needs is paid for at idle only.
+* **Worksheets:** with any of the three the whole program gives today's fuel within 0.03 %, cranking included.
+* **Item 535 said 680 cc is enough for 21.5 psi.** That leaves out dead time and uses the other of the two ways of item 519, which reads 1 to 2 psi higher. With dead time and the careful numbers it is 18.4 psi at 6400 rpm and 90 % open.
+* **What decides more than the size:** a data sheet with dead time against voltage at 43.5 psi and an even flow down to the idle pulse above. Without it any size is a guess.
+* **Not a proposal.** Dead time was taken as today's 0.81 ms for all; alcohol factors (1.13, 1.42) are common figures, not from the ROM. Pump and fuel lines are not looked at.

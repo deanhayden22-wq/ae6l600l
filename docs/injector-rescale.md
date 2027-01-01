@@ -10,6 +10,9 @@ Corrections this sweep produced: `docs/corrections.md` items 36–38.
 **Checked 2026-12-31 (item 518):** the whole worksheet in a copy of 20.19e gives today's fuel within 0.04 % from cranking to 6500 rpm. Group 4 (no
 definition) is needed for that. Dead time stays the one thing to get from the data sheet: 0.1 ms wrong is 14 % at idle.
 
+**Size (item 562):** pressure stops at about 20 psi with the stock sensor code. 680 cc feeds that up to 5600 rpm, 850 cc to 6400 with room left, 1000 cc is only needed
+for E85. Smaller is easier at idle: 1.02, 0.82, 0.70 ms of fuel pulse.
+
 ## Decisions taken for this swap (2026-07-28)
 
 | | |
@@ -23,6 +26,7 @@ Generated worksheets (group 2 axes included):
 
 - `docs/injector-rescale-worksheet-1000cc.txt` — k = **0.550669**
 - `docs/injector-rescale-worksheet-680cc.txt` — k = **0.809808** (item 543; same numbers for 20.19c and 20.19e)
+- `docs/injector-rescale-worksheet-850cc.txt` — k = **0.647846** (item 562; for 20.19e)
 - `docs/injector-rescale-worksheet-1050cc.txt` — k = **0.524447**
 
 Neither loses more than 2% on any cell to storage-type rounding. Pick whichever
