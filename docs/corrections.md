@@ -13288,3 +13288,23 @@ Trace: `disassembly/analysis/duty_test_pulls_trace.txt`. Check: `scripts/trace/e
 * **Use 20.19e:** 19.2 to 19.5 psi at most in the model, no code. 20.19c passes the P0108 limit with or without the change.
 * **The program is no safety net:** P0108 needs 22.1 psi for 0.58 s and then only sets duty to 0, no help with a stuck wastegate. The driver has to lift.
 * Not a proposal. The cap of 80 is the owner's choice, with the valve frequency change.
+
+---
+
+## 517. A boost cut that works needs two numbers in 20.19e: the limit at about 21 psi and the wait byte `0x0CBC0D` from 63 to 5 — **ANSWERS plan row 330; ADDS to items 418 and 516; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/boost_cut_that_works_trace.txt`. Check: `scripts/trace/emu_boost_cut_that_works.py` (5 checks, all PASS); logs: `scripts/trace/boost_peaks_in_logs.py`.
+
+| Wastegate stays shut, limit 21 psi | Highest boost in the model | P0108 |
+|---|---|---|
+| as flashed (25.6 psi, 2.0 s) | runs on up | at 0.58 s over 22.1 psi, no cut |
+| wait 63 (2.0 s) | runs on up | the same |
+| wait 16 (0.5 s) | runs on up | comes and ends the cut |
+| wait 10 (0.32 s) | 29 psi, or runs on if boost falls slowly | sometimes |
+| wait 5 (0.16 s) | 25 psi | never |
+
+* **The limit alone does nothing:** the wait has to be shorter than the 0.58 s of P0108, with room for boost to fall.
+* **Normal pulls:** none of 18 with six turbo models is cut (highest 20.0 psi). Highest boost in the 20.19e logs: 17.8 psi.
+* **Not for 20.19c:** its logs stood over 21 psi for up to 0.52 s in good pulls.
+* **When it acts** all injectors go off and on again each time boost has fallen 3.2 psi, and P0244 is stored.
+* **Not a proposal;** tried only in memory. `0x0CBC0D` has no definition. How boost really falls with the injectors off is not known.
