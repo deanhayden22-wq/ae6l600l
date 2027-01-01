@@ -27,6 +27,7 @@ seen in a log says so. Numbers in brackets are item numbers in `corrections.md`.
 | Rev limit | edit `0x0CC500` / `0x0CC504` and the second stage `0x0CC510` / `0x0CC514` together (108) |
 | Base timing | edit Primary and its "Reference (AVCS related)" twin together (127) |
 | Fuel at full pedal between drives | it takes the value learned at 40 to 50 g/s cruise, which is 2 to 5 % too lean for it once learned; so far the cell is nearly 0. Look at AFL during the pull. Limit 50 as in stock (`0x0CC07C`) keeps it out (538) |
+| Several small edits at once | tip-in, pedal line, boost cut, boost target, open loop edge, airflow curve and timing do not disturb each other. Do the airflow curve before timing: it moves the load at which a timing edit begins (540) |
 | Less timing in boost | lower "Base Timing Primary Non-Cruise" only. Keep "Knock Correction Advance Max" at 3.8 or more, or IAM stops working there (537) |
 | Timing under load | "Knock Correction Advance Max" x IAM is added on top of the base map; 5th gear timing is multiplied by 0 (128, 297) |
 | Cylinder 4 | gets up to 1.05° more timing than the log shows, at 1600 rpm / load 1.0 and 4000 rpm / load 1.8; factory setting (441) |

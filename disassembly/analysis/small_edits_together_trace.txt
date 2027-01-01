@@ -1,0 +1,85 @@
+====================================================================================================================
+THE SMALL EDITS TOGETHER, IN ONE COPY
+====================================================================================================================
+Date           : 2026-12-31 (Batch 50 row 353, corrections item 540)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_small_edits_together.py (all PASS); fn_dump listings.
+Builds on      : items 494, 517, 525, 527, 531, 537
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 353): each edit was tried alone: do they get in each other's way when all are in one file?
+
+SHORT ANSWER: no, they do not get in each other's way. One exception: the smoother airflow curve lowers the load the ECU sees between 2.8 and 3.5 V, so a
+timing edit that begins at load 2.13 begins a little later in a pull. At 3600 rpm that is 0.8 degrees. Airflow curve first, then timing.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The six edits as built by the scripts of items 531, 517, 525, 494, 527 and 537, laid over each other in one copy of 20.19e in memory, checksum repaired.
+Each alone and all together: a pull in 3rd with the turbo model of item 478, the same with the wastegate stuck shut, 100 s of logged highway, pedal
+swings at 2400 rpm, eight steady points.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    bytes changed: {'stutter': 124, 'cut': 25, 'target': 41, 'edge': 7, 'airflow': 47, 'timing': 54} | bytes two edits both change: none
+    pull in 3rd, 3000 to 6400 rpm | boost/target psi, timing, pulse ms at 3600, 4800, 5600, 6000, 6400 | highest boost, cuts, codes | wastegate stuck shut: highest boost, cuts, codes
+      as is   | 7.5/18.3 16.4 13.3; 18.6/18.3 11.5 21.6; 18.5/18.3 13.8 21.0; 17.5/17.4 15.3 20.6; 11.4/15.5 19.6 16.3; | 18.9 0 [] | 45.0 0 ['P0108']
+      stutter | 7.5/18.3 16.4 13.3; 18.6/18.3 11.5 21.6; 18.5/18.3 13.8 21.0; 17.5/17.4 15.3 20.6; 11.4/15.5 19.6 16.3; | 18.9 0 [] | -
+      cut     | 7.5/18.3 16.4 13.3; 18.6/18.3 11.5 21.6; 18.5/18.3 13.8 21.0; 17.5/17.4 15.3 20.6; 11.4/15.5 19.6 16.3; | 18.9 0 [] | 25.3 9 ['P0244']
+      target  | 7.5/18.3 16.4 13.3; 18.6/18.3 11.5 21.6; 17.8/17.3 13.8 20.6; 15.4/14.5 17.1 19.1; 9.9/13.8 20.2 15.3; | 18.9 0 [] | -
+      edge    | 7.5/18.3 16.4 13.3; 18.6/18.3 11.5 21.6; 18.5/18.3 13.8 21.0; 17.5/17.4 15.3 20.6; 11.4/15.5 19.6 16.3; | 18.9 0 [] | -
+      airflow | 7.5/18.3 17.1 12.7; 18.6/18.3 11.4 21.8; 18.5/18.3 13.8 21.0; 17.5/17.4 15.3 20.6; 11.4/15.5 19.6 16.3; | 18.9 0 [] | -
+      timing  | 7.5/18.3 15.5 13.3; 18.6/18.3 11.5 21.6; 18.5/18.3 13.8 21.0; 17.5/17.4 15.3 20.6; 11.4/15.5 19.6 16.3; | 18.9 0 [] | -
+      all     | 7.5/18.3 17.0 12.7; 18.6/18.3 11.4 21.8; 17.8/17.3 13.8 20.6; 15.4/14.5 17.1 19.1; 9.9/13.8 20.1 15.5; | 18.9 0 [] | 25.3 9 ['P0244']
+    the same pull, timing and ECU load, from 3200 rpm: as is, airflow, timing, all | all against the sum of the two alone
+       3200 | timing 17.9 18.0 17.9 18.0 | load 1.48 1.45 1.48 1.45 | +0.0
+       3400 | timing 17.5 17.7 17.5 17.7 | load 1.71 1.69 1.71 1.69 | +0.0
+       3600 | timing 16.4 17.1 15.5 17.0 | load 2.00 1.91 2.00 1.91 | +0.8
+       3800 | timing 14.8 15.2 12.7 13.1 | load 2.37 2.29 2.37 2.29 | +0.0
+       4000 | timing 13.1 13.0 11.0 10.9 | load 2.84 2.86 2.84 2.86 | +0.0
+       4200 | timing 11.3 11.1 9.1 9.0 | load 3.14 3.20 3.14 3.20 | +0.0
+       4400 | timing 11.4 11.2 9.3 9.1 | load 3.13 3.20 3.13 3.20 | +0.0
+       4600 | timing 11.5 11.3 10.4 10.2 | load 3.13 3.19 3.13 3.19 | +0.0
+    100 s of highway: % open loop, hops, fuel against as is %, timing in the middle | as is 36 31 +0.0 23.4; stutter 36 31 +0.0 23.4; cut 36 31 +0.0 23.4; target 36 31 +0.0 23.4; edge 12 11 -2.0 23.4; airflow 36 31 +0.0 23.4; timing 36 31 +0.0 23.4; all 12 11 -2.0 23.4;
+    tip-in pulses in 6 s of pedal swing +-1.3, 3.0 % at 5 Hz | as is 89 151; stutter 0 67; all 0 67;
+    steady: rpm, load | as is: timing, pulse ms, mixture command, cam, duty, torque request | all: the same | timing and pulse the single edits add up to
+       2000 0.4 | 27.9 2.03 1.01 17 75 234 | 27.9 2.03 1.01 17 75 234 | 27.9 2.03
+       2400 0.8 | 20.7 3.86 1.01 17.5 75 308 | 20.7 3.86 1.01 17.5 75 308 | 20.7 3.86
+       3000 0.95 | 18.9 5.47 1.08 15 79.1 327 | 18.9 5.17 1.02 15 79.1 327 | 18.9 5.17
+       3200 1.3 | 18.5 7.37 1.17 14.7 77.7 350 | 18.5 7.37 1.17 14.7 77.7 350 | 18.5 7.37
+       2800 2.0 | 13.7 11.7 1.19 29.5 80 350 | 12.8 11.7 1.19 29.5 80 350 | 12.8 11.72
+       3400 2.4 | 13.4 14.5 1.25 28 75.6 350 | 11.3 14.5 1.25 28 75.6 350 | 11.3 14.47
+       4400 2.6 | 14.4 15.6 1.28 13.5 52.1 350 | 12.3 15.6 1.28 13.5 52.1 350 | 12.3 15.61
+       5200 2.4 | 17.1 14.5 1.29 5 63.5 350 | 17.1 14.5 1.29 5 63.5 350 | 17.1 14.47
+    most the sum is off: timing 0.00 degrees, pulse 0.0 % | bad []
+    Y0 PASS every function ran; no byte is changed by two edits
+    Y1 PASS all together, normal pull: no cut, no code, highest boost 18.9 psi as before (18.9)
+    Y2 PASS all together, wastegate stuck shut: cut 9 times, highest boost 25.3 psi, no P0108
+    Y3 PASS boost target, highway open loop and tip-in pulses are the same as with that edit alone
+    Y4 PASS steady points at a given airflow: timing is the sum of the single edits
+    Y5 PASS in a pull it is not: at 3600 rpm the airflow edit takes the ECU load from 2.00 to 1.91, and timing is 0.8 more than the two alone add up to
+    ALL PASS 6
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. STEADY POINTS are held at a given true airflow per turn, so the airflow edit does not show there except as the open loop edge. The pull holds the sensor
+   voltage, and there it shows.
+2. BETWEEN LOAD 1.9 AND 2.13 the timing edit is blended in. A load that is 0.09 lower moves through this stretch later. That is the whole effect.
+3. 9.9 psi AT 6400 rpm: the pedal maps let go there (item 503), with and without the edits.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- One turbo model and one gear. How boost falls with the injectors off is assumed (30 psi/s), as in item 517.
+- No knock in the model.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: [5CA4], [5C98], [7E90], [7D94], [63F8], [798C], [7D80], [7C5C].

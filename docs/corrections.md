@@ -13712,3 +13712,25 @@ Trace: `disassembly/analysis/what_19e_logs_tested_trace.txt`. Check: `scripts/tr
 * **If it is to be settled:** the same hill and speed twice, steady load 1.1 to 1.4 at 2900 to 3300 rpm, FBKC and FLKC logged; once with each cam table.
 * **Open loop must be read from the `CL/OL` column** (10 = open). The command moves between 14.2 and 15 in closed loop too; "below 14.6" gave the opposite answer here.
 * **One pull to 6500 rpm tests four of these edits at once** (drive H in `docs/car-log-list.md`). Injector limits of items 519 and 525 first: 18 psi is more than they feed from about 5700 rpm.
+
+---
+
+## 540. Six small edits in one copy of 20.19e each still do their job; only the airflow curve and the timing edit touch each other, 0.8° at one point of a pull — **ANSWERS plan row 353; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/small_edits_together_trace.txt`. Check: `scripts/trace/emu_small_edits_together.py` (6 checks, all PASS).
+
+| Edit | Item | Alone | All six together |
+|---|---|---|---|
+| Stock tip-in start and amount, straight pedal line | 531 | 0 and 67 pulses for 89 and 151 | the same |
+| Boost cut 21 psi, wait 5 | 517 | 25.3 psi with a stuck wastegate, no P0108 | the same |
+| Target Boost 17 / 14 / 13.5 psi from 5600 rpm | 525 | 17.8 / 15.4 / 9.9 psi at 5600 / 6000 / 6400 | the same |
+| Open loop from load 1.06 | 494 | 12 % open, 11 hops, for 36 % and 31 | the same |
+| Smoother airflow curve | 527 | pulse 13.3 to 12.7 ms at 3600 rpm | the same |
+| 2° less timing above load 2.13 | 537 | −0.9° at 3600 rpm in a pull | **+0.6°** |
+
+* **Why the last one:** the smoother curve takes the ECU's load at 3600 rpm from 2.00 to 1.91, so the timing edit has not begun yet. From 3800 rpm on both add up.
+* **Order that follows:** airflow curve first, a log, then timing. Any cell chosen from older logs sits at a load 3 to 5 % too high where the curve was corrected.
+* **No byte is used by two edits,** so each can be put in or left out on its own.
+* **Normal pull with all six:** 18.9 psi at most, no cut, no code.
+* **Not in the copy:** the low-boost map of item 530, which wants the opposite of the boost edit here.
+* **Not a proposal.** On the car one edit at a time still tells more.
