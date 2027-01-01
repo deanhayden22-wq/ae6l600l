@@ -15496,3 +15496,13 @@ Trace: `disassembly/analysis/tables_worth_a_definition_trace.txt`. Checks: `scri
 * **Byte `0x0CBBD4`** (item 646) makes this fuel follow load in place of pressure / 100. The sudden step is the likely reason the fuel went away. Leave it at 0.
 * **Left out:** the 18 self-test tables (item 644), idle air, the cut patterns.
 * **Definition files not touched.**
+
+---
+
+## 652. No single undefined number is worth an edit for the start — **ANSWERS plan row 458; COMPLETES item 650; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/undefined_numbers_start_trace.txt`. Script: `scripts/trace/emu_undefined_levers_more.py startn` (5034 changes, 27 act).
+
+* **Fuel:** `0x0CBC2A` = 25 passes before transient fuel begins; `0x0CBE20` as in items 637 and 644.
+* **Leave alone:** `0x0C333C` and `0x0C340C`, the zero points of throttle and pedal until they are learned. A tenth off and the pedal looks pressed.
+* **Left at 0 by the factory:** `0x0D6181`, `0x0D6182`, `0x0D668C`, `0x0D67C4`, `0x0D2AD8`, `0x0D2D10`, `0x0D2D30`.

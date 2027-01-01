@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Batch 63: the tables and single numbers without a definition once more (rows 442, 443), in the situations those rows left out.  emu_undefined_levers_more.py press | pull | start | heat | faults
+"""Batch 63: the tables and single numbers without a definition once more (rows 442, 443), in the situations those rows left out.  emu_undefined_levers_more.py press | pull | start | heat | faults | startn | lift | slow
 press: pedal from closed to 60 % in 3rd gear.  pull: full pedal from 2600 rpm in 3rd gear with the turbo model of emu_hot_air_full_pedal.py.  start: the first 12 s of a start at 20 C (tables only).
+startn: the single numbers in the first 6 s of a start at 20 C.  lift: pedal released at 4000 rpm in 5th for 1.5 s, then pressed again.  slow: 5 s instead of 0.3 s in cruise and at idle.
 heat: coolant 108 C and intake air 65 C, high load and idle.  faults: one sensor lost (air flow, pressure, intake air, coolant, front oxygen), high load.  Tables are raised by a tenth of the largest value, numbers moved a tenth up and down."""
 import os,sys
 from multiprocessing import Pool
@@ -27,6 +28,22 @@ def pull():
     return [('pull',c,go,3200)]
 def start():
     c=I.Idle('20.19e',900.,start=20.); return [('start 20 C',c,lambda c,ms,each:c.run(ms,each),12000)]
+def startn():
+    c=I.Idle('20.19e',900.,start=20.); return [('start 20 C',c,lambda c,ms,each:c.run(ms,each),6000)]
+def lift():
+    st=lambda r,ped,l:dict(rpm=r,pedal=ped,map=100+l*640,maf=K.volts('20.19e',r/60*l),speed=r*.0385)
+    c=W.Car('20.19e',st(4000.,1.5,.6),gear=5,force={0x6354:90.,0x6350:88.,0x4144:88.}); c.drive(8000)
+    def go(c,ms,each):
+        t0=c.t; l=[.6]
+        def f(cc,t):
+            m=t-t0; on=m>=1500; r=4000-.25*min(m,1500); l[0]+=((.6 if on else .17)-l[0])/150
+            if m%10==0: cc.state(st(r,1.5 if on else .95,l[0]))
+            each(cc,t)
+        c.drive(ms,f)
+    return [('lift',c,go,2800)]
+def slow():
+    c=K.Knock('20.19e',3000,.6); c.hold(0x6354,4,D.bits(90.)); c.drive(20000); i=I.Idle('20.19e',900.); i.run(20000)
+    return [('cruise 5 s',c,None,5000),('idle 5 s',i,lambda c,ms,each:c.run(ms,each),5000)]
 def heat():
     o=[]; c=K.Knock('20.19e',4400,2.4,iat=65.); c.hold(0x6354,4,D.bits(108.)); c.drive(6000); o.append(('4400/2.4 hot',c,None,300))
     c=I.Idle('20.19e',900.); c.hold(0x6354,4,D.bits(108.)); c.hold(0x6364,4,D.bits(65.)); c.run(6000); o.append(('idle hot',c,lambda c,ms,each:c.run(ms,each),300)); return o
@@ -50,7 +67,7 @@ def work(m,what,group):
                 if ch: J[a,'up' if f>1 else 'down']=L.poke(ch)
     return J,R
 if __name__=='__main__':
-    m=sys.argv[1]; J,R=work(m,'t',16)
+    m=sys.argv[1]; J,R=work(m,'t',16) if m!='startn' else ({},{})
     if m!='start': j,R=work(m,'n',16); J.update(j)
     o={}
     for n,c,go,ms in globals()[m]():
