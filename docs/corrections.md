@@ -14574,4 +14574,23 @@ Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/highway_knock_or_noi
 * **Knock flag at light load:** 0.16 a minute at load 0.3 to 0.7, 0.09 at 0.8 to 1.1. At light load real knock is unlikely.
 * **The detector is stock in all 19 revs:** code, tables and numbers.
 * **Read with care:** the range is wide. A true effect of 20 % per degree, which one would expect of real knock, is not excluded. Earlier revs also differ in other things.
-* **Settles it:** `0xFFFF8138`, `0xFFFF8148`, `0xFFFF8154` and byte `0xFFFF81AC` in a highway drive: noise crosses the threshold by little and often in one cylinder.
+* **Settles it:** `0xFFFF8138`, `0xFFFF8148`, `0xFFFF8154` and byte `0xFFFF81AC` in a highway drive: one would expect noise to cross the threshold by little and mostly in one cylinder (inferred).
+
+---
+
+## 589. Pull-away knock follows the cam: at the same timing 7.5 incidents a minute with a cam map of 21, 2.1 with 10, and 20.19e (14) lies between — **ANSWERS plan row 403; FOLLOWS items 557, 568, 580 and 588; 2026-12-31; SINGLE READER; LOGS**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/pull_away_knock_and_cam_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/pull_away_knock_by_rev.py`.
+
+Zone 1600 to 2400 rpm, log load 1.0 to 1.3, warm. Base timing plus knock advance is 17.4 to 17.5° in every rev listed.
+
+| Cam map at 2000 rpm, load 1.15 | 1st to 3rd gear | a minute (95 %) | 4th, 5th gear | a minute |
+|---|---|---|---|---|
+| 21 (20.15 to 20.18) | 12 in 1.6 min | 7.5 (3.9 to 13.1) | 14 in 6.8 min | 2.1 |
+| 14 (20.19e) | 6 in 1.2 min | 4.9 (1.8 to 10.6) | 0 in 3.3 min | 0 |
+| 10 (20.18a to 20.19c) | 9 in 4.3 min | 2.1 (1.0 to 4.0) | 1 in 10.4 min | 0.1 |
+
+* **21 against 10 is not chance:** under 1 % in low gears, far less in 4th and 5th.
+* **20.19e against the revs before it alone:** 6 incidents, 11 % by chance. Its air was also 40 °F colder, which should have made knock rarer.
+* **For 20.19f:** the cam part goes back to 10. It has this history behind it; the highway timing part has none (item 588).
+* **Not separated:** the revs with cam 21 were also driven in May to July with the PCV and boost leak repairs in between (6-13, 6-21).

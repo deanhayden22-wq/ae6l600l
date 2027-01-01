@@ -82,3 +82,16 @@ shown; only the cam is up to 3.9° lower below 2500 rpm. The load is past the ch
 and anything from 0.65 to 1.39 fits. What does count is load: 0.38 a minute above load 1.0, 0.15 below. The knock flag also comes up at light load (0.3 to 0.7), where real knock is unlikely, at least as often as at 0.8 to 1.1, so
 part of it may be noise. 20.19f is then also the test of that: **if the count stays the same with 0.7 degrees less, more of the same will not help either.** To tell knock from noise log the four cells of item 148:
 `0xFFFF8138` signal, `0xFFFF8148` baseline, `0xFFFF8154` threshold, byte `0xFFFF81AC` cylinder.
+
+## The cam part has history on its side (item 589)
+
+Zone 1600 to 2400 rpm, log load 1.0 to 1.3, warm engine, same timing (17.4 to 17.5 degrees) in all these revs:
+
+| Cam map there | Revs | 1st to 3rd gear | 4th and 5th gear |
+|---|---|---|---|
+| 21 | 20.15 to 20.18 | 12 incidents in 1.6 min | 14 in 6.8 min |
+| 14 | 20.19e | 6 in 1.2 min | 0 in 3.3 min |
+| 10 (20.19f goes back to this) | 20.18a to 20.19c | 9 in 4.3 min | 1 in 10.4 min |
+
+Less cam went with much less knock, in both groups of gears. **If only one half of 20.19f is wanted, this is the half with evidence**; for the highway timing there is none yet (item 588). After 20.19f expect about 2 a minute here
+in low gears, not zero. Because this zone fills by a few seconds per pull-away, it takes about 3 minutes in it, some weeks of driving, to tell.
