@@ -14816,3 +14816,23 @@ Trace: `disassembly/analysis/roll_on_knock_by_load_rise_trace.txt`. Script (not 
 * **With cam 21 it also knocked at steady load,** so a fast load rise is not needed for it.
 * **20.19f makes the question smaller:** up to 2300 rpm it goes back to 10 to 13°.
 * **Counts are a little higher than in item 589** (16 and 2 against 14 and 1): the revs are grouped by hand here, and some whose cam map that item lists apart are in.
+
+---
+
+## 604. The cam edit of 20.19f can be carried on to 3000 rpm with 12 cells in each map; nothing else in the program moves, but it reaches into the highway zone — **ANSWERS plan row 418; FOLLOWS items 557, 580 and 601; 2026-12-31; SINGLE READER; EMULATION; A PROPOSAL, NOT BUILT**
+
+Page: `docs/staged-20.19f.md`. Trace: `disassembly/analysis/cam_edit_to_3000_trace.txt`. Check: `scripts/trace/emu_cam_edit_to_3000.py` (4 checks, all PASS).
+
+Rows 2500, 2800 and 3000 rpm, both intake cam maps, the same values:
+
+| Load | 20.19e, 20.19f | Carried on (= 20.19c) |
+|---|---|---|
+| 1.0 | 15.0 | 12.50 |
+| 1.1 | 14.0 | 10.00 |
+| 1.2 | 14.0 | 10.75 |
+| 1.3 | 15.0 | 11.75 |
+
+* **Cam at 2600 and 2900 rpm** is then that of 20.19c, which knocked 0.4 times a minute in hot air (item 557).
+* **Timing, load, fuel, torque request, plate and boost target stay the same** in the program. On the engine the airflow for the same throttle can change with the cam; the sensor sees that.
+* **It reaches on to 3100 to 3350 rpm,** up to 2.7° less cam, by the slope to the 3400 row. In one flash with the timing edit, the highway score could not tell the two apart (item 599).
+* **So:** only if knock shows at 2400 to 3000 rpm on warm days, and as a step of its own.

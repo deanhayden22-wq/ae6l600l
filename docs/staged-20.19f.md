@@ -127,3 +127,6 @@ The cam part does nothing in the highway zone, the timing part nothing in the pu
 
 Air temperature changes nothing in what 20.19f takes off. But the cam edit ends at 2400 rpm: at 2600 to 2900 rpm and load 1.1 the cam stays at 14°, where 20.19c had 10°. The knocks of August lay at 2000 to 3000 rpm. So watch 2400 to 3000 rpm on the
 first warm days; if knock comes there, carry the cam edit on to 3000 rpm.
+
+**If knock comes at 2400 to 3000 rpm on warm days (item 604): the next step, ready to type in.** Rows 2500, 2800 and 3000 rpm, in **both** intake cam maps, the values of 20.19c: load 1.0: 12.50, 1.1: 10.00, 1.2: 10.75, 1.3: 11.75.
+Nothing else in the program moves. Do not put it in together with the first 20.19f: it also takes up to 2.7° of cam out at 3100 to 3200 rpm, so the highway score would no longer be about timing alone.
