@@ -15405,3 +15405,24 @@ Trace: `disassembly/analysis/undefined_levers_heat_trace.txt`. Script: `scripts/
 * **All 28 changes that act are on the lists of items 636 and 637.**
 * **To back off in heat** use the two tables with a definition from item 559.
 * **Not covered:** slow ramps (0.3 s only), limits further than a tenth away.
+
+---
+
+## 646. Without the airflow sensor the ECU works out load from pressure, and on this car that is 10 to 16 % too low in boost: lean, so no boost with an airflow code — **ANSWERS plan row 454; ADDS to items 300, 429 and 467; 2027-01-01; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/undefined_levers_lost_sensor_trace.txt`. Scripts: `scripts/trace/emu_undefined_levers_more.py faults`; `scripts/trace/load_without_airflow_in_logs.py` (67 logs of 20.19 to 20.19f, not a check).
+
+| Lost | Used in its place | Numbers |
+|---|---|---|
+| Airflow | load = pressure (mmHg) × 0.001751 − 0.0834 | `0x0C312C`, `0x0C3130` |
+| Pressure | pressure = (load + 0.130) / 0.001653, wastegate duty 0 | `0x0C30D4`, `0x0C30D0` |
+
+| Worked out against logged load | under 4000 rpm | 4000 rpm and up |
+|---|---|---|
+| load 0.5 to 1.5 | +1 to +6 % | −5 to −13 % |
+| load 1.5 to 2.0 | −2 to −5 % | −14 to −16 % |
+| load 2.0 and more | −11 to −12 % | −7 to −16 % |
+
+* **With an airflow code or the sensor unplugged:** drive gently, stay out of boost. Fuel follows load, so the mixture is leaner by about the same share (inferred).
+* **The numbers are stock.** They could be fitted to this car, but that helps only with a broken sensor.
+* **Byte `0x0CBBD4`** (0) takes the fuel away when set at high load. Leave it.
