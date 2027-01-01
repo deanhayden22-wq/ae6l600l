@@ -13308,3 +13308,19 @@ Trace: `disassembly/analysis/boost_cut_that_works_trace.txt`. Check: `scripts/tr
 * **Not for 20.19c:** its logs stood over 21 psi for up to 0.52 s in good pulls.
 * **When it acts** all injectors go off and on again each time boost has fallen 3.2 psi, and P0244 is stored.
 * **Not a proposal;** tried only in memory. `0x0CBC0D` has no definition. How boost really falls with the injectors off is not known.
+
+---
+
+## 518. The injector worksheet is right and complete: with all its numbers in a copy, fuel is the same within 0.04 % from cranking to 6500 rpm — **ANSWERS plan row 331; CONFIRMS items 230, 324, 414 and 416 together; 2026-12-31; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/injector_swap_whole_program_trace.txt`. Check: `scripts/trace/emu_injector_swap_whole_program.py` (4 checks, all PASS).
+
+| 1000 cc/min, in the copy | Cranking | Light load, lift-off | Cruise, full pedal | Fuel pump estimate |
+|---|---|---|---|---|
+| whole worksheet | as today | as today | as today | as today |
+| only what ECUFlash can show | as today | 9 to 21 % more injector time | as today | 45 % low |
+| "Injector Flow Scaling" alone | 82 % too much | 9 to 21 % more | cylinders up to 5 % apart, tip-in 80 % too much | 45 % low |
+
+* **So the six numbers without a definition** (`0x0CC400`, `0x0CD058`, `0x0CBE08`, `0x0D6028`, `0x0C14D0`, `0x0C7360`) have to be changed too.
+* **Dead time becomes the big item:** 0.1 ms wrong is 14 % at idle after the swap (8 % today), 1.3 % at full pedal. Trims off at idle but right at full pedal mean dead time, not the flow number.
+* **Not known here:** dead time, real flow and smallest steady pulse of the new injectors.
