@@ -20,7 +20,7 @@ seen in a log says so. Numbers in brackets are item numbers in `corrections.md`.
 | Table or subject | What to know |
 |---|---|
 | Anything at full pedal | which table is in charge at each rpm and gear: `full-pedal-limits.md` (465) |
-| Max Wastegate Duty | cells above 80 act as 80 (`0x014004`) (126) |
+| Max Wastegate Duty | cells above 80 act as 80 (`0x014004`) (126). Testing 90 % takes 6 to 40 pulls a side, on 20.19e, logging f32 `0xFFFF620C` (516) |
 | Target Boost | Turbo Dynamics acts only from a 12 to 13 psi target (126). A lower target alone gives no less boost, it can give more: lower the duty tables with it (515) |
 | Boost near a rev cut | after any rev cut, launch included, fuel waits for boost under 9.67 psi (`0x0CC518`) (435) |
 | Rev limit | edit `0x0CC500` / `0x0CC504` and the second stage `0x0CC510` / `0x0CC514` together (108) |

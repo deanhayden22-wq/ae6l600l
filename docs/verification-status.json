@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-31 23:21",
+ "generated": "2026-12-31 23:25",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 490
+  "disassembly_corpus_files": 491
  },
  "taxonomy": [
   {
@@ -19871,7 +19871,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/region_010000_scout.txt, disassembly/analysis/requested_torque_trace.txt ..."
+     "detail": "6 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/duty_test_pulls_trace.txt, disassembly/analysis/region_010000_scout.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",

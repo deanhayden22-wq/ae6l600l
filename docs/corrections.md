@@ -13275,3 +13275,16 @@ Trace: `disassembly/analysis/gear_boost_compensation_trace.txt`. Check: `scripts
 * **The trap, for any low target:** under 12 psi (`0x0C0BD4`; 4 psi in stock) the correction stops, and the start duty does not follow the target. **A "Target Boost" cell under 12 to 13 psi lowers boost only if the duty tables are lowered too.**
 * **After the shift** the full target is back within 50 ms, boost about 0.1 to 0.2 s later than without a cut. No codes.
 * Not a proposal: 2nd gear would need a code patch.
+
+---
+
+## 516. An 80 against 90 % duty test needs 6 to 40 pulls a side, not two, and the program steps in only at 22 psi — **ANSWERS plan row 329; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/duty_test_pulls_trace.txt`. Check: `scripts/trace/emu_duty_test_pulls.py` (5 checks, all PASS); `scripts/trace/spool_spread_in_logs.py` for the logs.
+
+* **Spread in the logs:** at the same duty in 2nd gear boost rises 2.1 to 5.8 psi per second with a spread of 0.4 to 1.2. Seeing 15 % more takes 23 to 40 pulls at each setting, 30 % more 6 to 10. Back-to-back pulls may need fewer (not measured).
+* **The cap alone gives 85 %, not 90.** Cap and `Max Wastegate Duty` at 90 give 90 up to 2800 rpm, then 88, 86, 83 at 3000, 3200, 3400 rpm, because initial duty + P is less than the limit there. Adds to item 507: the initial table does nothing only while the limit is the lower of the two.
+* **Log:** RPM, speed, intake temperature, f32 `0xFFFF620C` (boost; the standard pressure stops at 18.4 psi), `0xFFFF5C98` (duty), `0xFFFF5CC4` (limit), `0xFFFF5CAC` (P), `0xFFFF5CB0` (I), `0xFFFF5CA4` (target).
+* **Use 20.19e:** 19.2 to 19.5 psi at most in the model, no code. 20.19c passes the P0108 limit with or without the change.
+* **The program is no safety net:** P0108 needs 22.1 psi for 0.58 s and then only sets duty to 0, no help with a stuck wastegate. The driver has to lift.
+* Not a proposal. The cap of 80 is the owner's choice, with the valve frequency change.
