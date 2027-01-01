@@ -12965,6 +12965,7 @@ Trace: `disassembly/analysis/injectors_open_trace.txt`. Check: `scripts/trace/em
 | 6000 rpm | about 3.05 |
 | 6500 rpm | about 2.8 |
 
+* **The table is for cylinder 1, the logged one.** Cylinders 2 to 4 get there 0.1 to 0.16 load earlier from 5600 rpm up (item 514).
 * **Up to 100 %** every pulse is delivered in full. **Over 100 %** the injector stays open and the part over one cycle is lost. It is not made up later.
 * **No warning:** no code, no fuel cut, no change of boost, torque or timing, tried up to 126 %.
 * **A little room:** an injector that never closes has no dead time, so fuel gets short only 3 to 4 % after the logged duty says 100 % (inferred).
@@ -13236,3 +13237,21 @@ Trace: `disassembly/analysis/p2096_in_the_tune_trace.txt`. Check: `scripts/trace
 * **Switches:** `0x09A7B6` and `0x09A7BD`, 1 in stock, 0 in 20.19c/e. `0x09ED90` returns at once when the byte is not 1.
 * **Error in item 502:** the emulator's list `said` notes every call of `0x09ED90`, switched off or not. It is a list of failed tests, not of codes. No other item from 450 on names a switched-off code.
 * **For the car:** nothing in the ECU warns of a front sensor that drifts up to 15 %. Comparing wideband and command (item 498) is the only check.
+
+---
+
+## 514. Near 100 % open the log shows the injector with the most room: cylinders 2 to 4 are 3 to 4 % wider than the logged cylinder 1 from 5600 rpm up — **ANSWERS plan row 327; ADDS to item 493; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/injector_time_per_cylinder_trace.txt`. Check: `scripts/trace/emu_injector_time_per_cylinder.py` (4 checks, all PASS); logs: `scripts/trace/injector_per_cylinder_in_logs.py`.
+
+| rpm | Load at 100 %, cylinder 1 (logged) | Cylinder 2 | 3 | 4 |
+|---|---|---|---|---|
+| 5400 | 3.44 | 3.38 | 3.35 | 3.37 |
+| 5600 | 3.32 | 3.19 | 3.16 | 3.19 |
+| 6000 | 3.07 | 2.97 | 2.97 | 2.97 |
+| 6600 | 2.79 | 2.71 | 2.71 | 2.71 |
+
+* **Why:** "Per Injector Pulse Width Compensation A" (cylinder 1) takes 4.7 to 5.5 % away there, B to D only 0.8 to 1.6 %. Factory values, the same in the tune. Above 6000 rpm the last row is held.
+* **Logged pulse** = `0xFFFF7D84`, cylinder 1 with dead time. **Rule: from 5600 rpm up add 3 to 4 % to the logged duty; 96 % in the log is the end.**
+* **On the car:** in 15 of 55 rows from 5000 rpm at full pedal cylinders 2 to 4 were at 100 % or more, mostly 102 to 103 % (20.19c). The log showed it once. That is within what an always-open injector gains, so no leaning is expected, and none was seen.
+* **Optional log:** f32 `0xFFFF7D8C` (cylinder 3 with dead time) instead of the normal pulse.
