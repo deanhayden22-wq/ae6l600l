@@ -10,7 +10,7 @@ def trial(c,fs,ms,step):
     """one forked copy: apply the changes, run, give back the lowest and highest value of every output"""
     r,q=os.pipe(); p=os.fork()
     if p==0:
-        os.close(r); signal.alarm(20)          # a change that makes the program spin counts as 'died'
+        os.close(r); signal.alarm(20+ms//150)   # a change that makes the program spin counts as 'died'
         try:
             for f in fs: f(c)
             lo=see(c); hi=list(lo)

@@ -1,0 +1,129 @@
+====================================================================================================================
+TABLES AND NUMBERS WITHOUT A DEFINITION DURING A PEDAL PRESS
+====================================================================================================================
+Date           : 2027-01-01 (Batch 63 row 450, corrections item 644)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : 5857 changes one at a time during a press in the whole program, scripts/trace/emu_undefined_levers_more.py press and scripts/trace/emu_self_test_tables.py (lists, no pass/fail checks; 80 and 100 seconds)
+Builds on      : items 121, 224, 301, 382, 636, 637
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 450): items 636 and 637 held the pedal still. Which of them act in the second after a press (tip-in fuel, timing pull)?
+
+SHORT ANSWER: the press adds 20 to the list: the pieces of the timing pull and of the transient fuel, which are described already, and a group of small tables that must not be touched.
+Those 18 are fixed questions of the torque self-test. Moved by a tenth up or down, the ECU stores P0606, switches the throttle motor off and cuts the fuel after half a second.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e, 3rd gear, pedal from closed to 60 % in 0.2 s at 2300 rpm, the speed swings of item 642, load following the plate with 0.35 s lag. Every table is raised by a tenth of its
+largest value, every number moved a tenth up and down, one at a time, and nine outputs are compared over one second. The stored ROM sums are corrected with each change, because the
+program sums some regions again while it runs (item 299). Items 636 and 637 were run again with that correction and gave the same answers.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    5857 changes tried, 59 move an output
+      0x0AB0B8 table press: pulse us +117.75, plate +2.99, torque request +4.24, cam target +0.52 | 
+      0x0AB134 table press: load +0.04, mixture factor +0.01, pulse us +299.5, plate +6.5, torque request +7.99, boost target mm +17.4, cam target +1.24 | 
+      0x0AB6C4 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0AB70C table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0AB718 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0AB730 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0AB73C table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0AB748 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0ABBC8 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0ABBE4 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0ABC00 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0ABC84 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0ABCA0 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0ABCBC table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0ABCD8 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0ABCF4 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0ABD10 table press: load -0.28, pulse us -3209.5, cam target -1.2 | 
+      0x0AC43C table press: mixture factor +0.02 | 
+      0x0ACB68 table press: mixture factor +0.25 | 
+      0x0ACBA4 table press: mixture factor +0.02 | 
+      0x0ACBF4 table press: pulse us +65.25 | 
+      0x0ACCA8 table press: mixture factor +0.06, pulse us +151 | 
+      0x0ACCBC table press: mixture factor +0.02 | 
+      0x0ACCE4 table press: pulse us +65.25 | 
+      0x0AD440 table press: pulse us -8382.25 | 
+      0x0AD810 table press: mixture factor +0.03, pulse us +804.75 | 
+      0x0AD82C table press: mixture factor +0.01 | 
+      0x0ADEA8 table press: timing +2.46 | 
+      0x0AE1DC table press: timing -1.53 | 
+      0x0AE7C4 table press: plate +0.52 | 
+      0x0AF194 table press: plate +0.67 | 
+      0x0AF1CC table press: mixture factor +0.01, pulse us +144.25, plate +2.34, cam target +0.56 | 
+      0x0AF764 table press: cam target +2.15 | 
+      0x0C3124 down  press: pulse us -51.75 | ('f32', ['0.09', '0.09', [('smooth([63E8], [63F8], 0.09 or **it**)', 130630)]])
+      0x0C3124 up    press: pulse us +41.25 | ('f32', ['0.09', '0.09', [('smooth([63E8], [63F8], 0.09 or **it**)', 130630)]])
+      0x0CBBD4 down  press: mixture factor -0.14, pulse us -555.75 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0CBBD4 up    press: mixture factor -0.14, pulse us -555.75 | ('u8', ['0', '0', [('**it** = 1', 201404), ('returns **it**', 201404)]])
+      0x0CBE20 down  press: pulse us -65.25 | ('f32', ['0.02', '0.02', [('[73F4] = ((([73D8] * **it**) * [742C]) * [73E8])', 200450)]])
+      0x0CBE20 up    press: pulse us +65.25 | ('f32', ['0.02', '0.02', [('[73F4] = ((([73D8] * **it**) * [742C]) * [73E8])', 200450)]])
+      0x0CBE28 down  press: mixture factor -0.04, pulse us -652.5 | ('f32', ['0', '0', [('[73F8] = ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 200450), ('returns ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 2004
+      0x0CBE28 up    press: mixture factor +0.36, pulse us +3209 | ('f32', ['0', '0', [('[73F8] = ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 200450), ('returns ((table 0ACD0C * ([73DC] * **it**)) * [73E8])', 2004
+      0x0CBE38 down  press: pulse us +51.75 | ('f32', ['0.014', '0.014', [('[73D0] = [740C] or smooth([73B0], [73D0], **it**)', 201438)]])
+      0x0CBE38 up    press: pulse us -47.25 | ('f32', ['0.014', '0.014', [('[73D0] = [740C] or smooth([73B0], [73D0], **it**)', 201438)]])
+      0x0CC258 down  press: mixture factor -0.01, pulse us -113.25 | ('f32', ['0.15', '0.15', [('[7A14] = min([7A18], **it**)', 224328), ('returns min([7A18], **it**)', 224328)]])
+      0x0CC258 up    press: mixture factor +0.02, pulse us +113.25 | ('f32', ['0.15', '0.15', [('[7A14] = min([7A18], **it**)', 224328), ('returns min([7A18], **it**)', 224328)]])
+      0x0D2AD8 down  press: timing +1.03 | ('f32', ['0', '0', [('[7F14] = min(([7F14] + **it**), [7F50])', 261282)]])
+      0x0D2C9C down  press: timing +1.53 | ('f32', ['1', '1', [('[8068] = 1 or **it**', 271500)]])
+      0x0D2C9C up    press: timing -1.53 | ('f32', ['1', '1', [('[8068] = 1 or **it**', 271500)]])
+      0x0D2D10 down  press: timing -1.5 | ('f32', ['0', '0', [('[80C4] = min(([80C4] + **it**), 0)', 274864), ('returns min(([80C4] + **it**), 0) or table 0AE530', 274864)]])
+      0x0D2D30 down  press: timing -1.5 | ('f32', ['0', '0', [('[80E8] = max(([80E8] - **it**), 0)', 275698), ('returns max(([80E8] - **it**), 0)', 275698)]])
+      0x0D617D down  press: pulse us +78, plate +1.45 | ('u8', ['1', '1', [('**it** = 0', 327168), ('**it** = 1', 327168)]])
+      0x0D617D up    press: pulse us +78, plate +1.45 | ('u8', ['1', '1', [('**it** = 0', 327168), ('**it** = 1', 327168)]])
+      0x0D63F4 down  press: timing -1.03 | ('f32', ['1.75', '1.75', [('[86F0] = 1.25 or 1.25 or **it** or 2', 325352)]])
+      0x0D668C down  press: pulse us +106.25, plate +3.55 | ('f32', ['0', '0', [('[8A64] = max(([8A64] - **it**), 0)', 340958)]])
+      0x0D67C4 down  press: pulse us +65.5, plate +3.26 | ('f32', ['0', '0', [('[8B14] = table 0AEF04 or max(([8B14] - **it**), 0)', 344204), ('returns table 0AEF04 or max(([8B14] - **it**), 0)', 344204)]])
+      0x0D8AE8 down  press: mixture factor +0.05, pulse us -130.25, plate -2.48, torque request -5.35, boost target mm -11.73, cam target -0.53 | ('f32', ['6.6', '6.6', [('[8DA0] = **it**', 362496)]])
+      0x0D8AE8 up    press: load +0.05, pulse us +334.25, plate +8.13, torque request +9.13, boost target mm +19.86, cam target +1.48 | ('f32', ['6.6', '6.6', [('[8DA0] = **it**', 362496)]])
+      0x0D9E5E down  press: cam target -21.2 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+      0x0D9E5E up    press: cam target -21.2 | ('u8', ['0', '0', [('**it** = 1', 403742), ('**it** = 2', 403742)]])
+    823 tables tried, 16 stop the fuel
+      0x0AB6C4 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [0.0, 50.0, 100.0]
+      0x0AB70C up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [100.0, 200.0]
+      0x0AB718 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [0.0, 20.0]
+      0x0AB730 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [300.0, 400.0]
+      0x0AB73C up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [200.0, 200.0]
+      0x0AB748 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [400.0, 400.0]
+      0x0ABBC8 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [[0.0, 0.6015625], [0.796875, 1.0]]
+      0x0ABBE4 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [[0.0, 0.0], [0.5, 1.0]]
+      0x0ABC00 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [[0.0, 0.796875], [0.6015625, 1.0]]
+      0x0ABC84 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [[0.0, 400.0], [0.0, 400.0]]
+      0x0ABCA0 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [[0.0, 200.0], [0.0, 200.0]]
+      0x0ABCBC up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [[0.0, 0.0], [0.99945068359375, 5.001068115234375]]
+      0x0ABCD8 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [[0.0, 100.0], [0.0, 300.0]]
+      0x0ABCF4 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [[0.0, 200.0], [0.0, 400.0]]
+      0x0ABD10 up: ['P0462', 'P0606'] pulse 5594 | down: ['P0462', 'P0606'] pulse 5594 | as stock [[200.0, 300.0], [300.0, 400.0]]
+      0x0AD440 up: ['P0462'] pulse 0 | down: ['P0462'] pulse 5677 | as stock [0, 1, 3, 19, 51, 55, 63, 127, 255]
+      0x0AB6D0 in a full pull: ['P0606'], fuel off from and to ms, samples: (560, 3200, 265), throttle motor off 1, as stock [1.0, 0.5]
+      0x0AB6DC in a full pull: ['P0606'], fuel off from and to ms, samples: (560, 3200, 265), throttle motor off 1, as stock [0.0, 1.0]
+      0x0AB724 in a full pull: ['P0606'], fuel off from and to ms, samples: (560, 3200, 265), throttle motor off 1, as stock [100.0, 600.0]
+    18 set P0606: 0x0AB6C4 0x0AB6D0 0x0AB6DC 0x0AB70C 0x0AB718 0x0AB724 0x0AB730 0x0AB73C 0x0AB748 0x0ABBC8 0x0ABBE4 0x0ABC00 0x0ABC84 0x0ABCA0 0x0ABCBC 0x0ABCD8 0x0ABCF4 0x0ABD10
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 0x0ADEA8 (size of the timing pull by throttle step), 0x0AE1DC (in 3rd gear: full size for the first pull of a press, half for the second, none after; its
+  data at 0x0D3E80 is read directly with the count [8074], 0x0425C6) and 0x0D2C9C (the step that 20.19g halves) set the timing pull.
+- OBSERVED: 0x0ACB68, 0x0AD810, 0x0AD82C, 0x0ACCA8, 0x0ACCBC, 0x0ACCE4, 0x0ACBA4, 0x0ACBF4, 0x0AC43C and 0x0CBE20, 0x0CBE38 are transient fuel.
+- OBSERVED: 15 of the 18 set P0606 in steady driving, and 0x0AB6D0, 0x0AB6DC, 0x0AB724 in a full pull. Pulse 0 after about 0.52 s. In steady driving fuel is back within 3 s with the
+  throttle motor off; in the full pull it stayed off to the end. They have two to four cells each, and are read by the routines of the torque request when the self-test calls them with made-up inputs (item 301).
+- OBSERVED: 0x0CC258, 0.15, is the limit of the extra fuel after a fuel cut (item 220).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- One press, one gear, warm. A press in another gear uses another table of the same kind.
+- Why they did not show in item 636: the failure needs 0.5 s to count.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

@@ -69,6 +69,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **Code P0068 (641)** sets wastegate duty to 0 at once. Clear its cause before judging boost.
 * **One press, two edits (642):** FBKC within 0.3 s of the press points to the halved timing pull, later knock to the extra throttle.
 * **How long to test the added timing (643):** about 2.5 minutes inside the zone, collected over several drives; two FLKC falls of 1.0 there are enough to take it out again.
+* **Never edit 18 small undefined tables (644)**, `0x0AB6C4` to `0x0ABD10` as listed there: they are the torque self-test's own questions, and a change gives P0606 and a fuel cut.
 
 ## 5. Not now
 

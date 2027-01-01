@@ -15383,3 +15383,15 @@ Trace: `disassembly/analysis/how_long_for_added_timing_trace.txt`. Script (not a
 * **Minutes without knock that rule out a rate** (one in ten chance of being wrong): 2.3 for one a minute, 1.2 for two a minute, 4.6 for one in two minutes.
 * **Watch FLKC,** not FBKC (item 632). One fall of 1.0 in the zone is a warning; two in 2.5 minutes are enough to take the added timing out again.
 * **It can be collected over several drives,** because stays add up. `score_log.py` has no line for this zone; the script above counts it.
+
+---
+
+## 644. During a pedal press the undefined tables that act are the known timing pull and transient fuel; 18 others belong to the torque self-test and cut the fuel when changed — **ANSWERS plan row 450; ADDS to items 301, 382 and 636; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/undefined_levers_press_trace.txt`. Scripts: `scripts/trace/emu_undefined_levers_more.py press`; `scripts/trace/emu_self_test_tables.py` (every one of 823 tables tried for P0606).
+
+* **Never edit these 18** (two to four cells, no definition): `0x0AB6C4`, `0x0AB6D0`, `0x0AB6DC`, `0x0AB70C`, `0x0AB718`, `0x0AB724`, `0x0AB730`, `0x0AB73C`, `0x0AB748`, `0x0ABBC8`, `0x0ABBE4`, `0x0ABC00`, `0x0ABC84`, `0x0ABCA0`, `0x0ABCBC`, `0x0ABCD8`, `0x0ABCF4`, `0x0ABD10`. They are the self-test's fixed questions. A tenth more or less gives P0606, throttle motor off and a fuel cut after 0.5 s. The tune has them as in stock. Item 382 had tried only tables with a definition.
+* **Timing pull after a press:** `0x0ADEA8` (size by throttle step), `0x0AE1DC` (3rd gear: first pull full, second half, then none), `0x0D2C9C` (the step 20.19g halves).
+* **Transient fuel:** `0x0ACB68` most of all, then `0x0AD810`, `0x0ACCA8`, `0x0CBE20`.
+* **After a fuel cut:** `0x0CC258` = 0.15 is the limit of the extra fuel (item 220).
+* **The script now corrects the stored ROM sums with each change**, as a flash tool would. Items 636 and 637 were run again that way: same answers.

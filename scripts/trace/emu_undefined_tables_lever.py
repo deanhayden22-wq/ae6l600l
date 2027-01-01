@@ -3,7 +3,7 @@
 Four states: 2800 rpm / load 1.0, 4400 rpm / load 2.4, idle at 90 C, idle at 20 C.  Flat tables of zeros are left out.  Changes are made in memory only; nothing in rom/ is changed."""
 import os,struct,sys
 H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,os.path.join(H,'..'),os.path.join(H,'..','mapping')]
-import change_and_compare as D,desc_types as T,emu_editor_limits as M,emu_knock_whole_program as K,emu_idle_whole_program as I
+import change_and_compare as D,desc_types as T,emu_editor_limits as M,emu_knock_whole_program as K,emu_idle_whole_program as I,rom_checksum as Z
 FMT={0:('>f',4),4:('>B',1),8:('>H',2),12:('>b',1),16:('>h',2)}; LIM={4:(0,255),8:(0,65535),12:(-128,127),16:(-32768,32767)}
 def undefined():
     """descriptor addresses whose data no definition names (table_triage.py, which also throws out false descriptors)"""
@@ -22,9 +22,15 @@ def raised(rom,a):
         o.append((dp+i*w,struct.pack(f,y)))
     return o
 def poke(ch):
+    """write the bytes and put the stored sums of their ROM regions right: the program sums some regions again while it runs and stops the fuel after 32 bad answers (item 299)"""
     def f(c):
+        rom=c.e.c.rom; word=lambda a:int.from_bytes(bytes(rom[a:a+4]),'big'); W={(a+i)&~3 for a,b in ch for i in range(len(b))}; old={w:word(w) for w in W}
         for a,b in ch:
-            for i,x in enumerate(b): c.e.c.rom[a+i]=x
+            for i,x in enumerate(b): rom[a+i]=x
+        for _,o,s,e,v in Z.records(bytes(rom)):
+            d=sum(word(w)-old[w] for w in W if s<=w<e)
+            if s!=e and d:
+                for i,x in enumerate(((v-d)&0xFFFFFFFF).to_bytes(4,'big')): rom[o+8+i]=x
     return f
 def points():
     """(name, warm machine, how to run it on)"""
