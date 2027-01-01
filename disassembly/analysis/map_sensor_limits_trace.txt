@@ -1,0 +1,132 @@
+====================================================================================================================
+THE BOOST-LIMIT FUEL CUT CANNOT ACT IN 20.19c AND 20.19e; THE P0108 LIMIT COMES FIRST AND SWITCHES IT OFF
+====================================================================================================================
+Date           : 2026-12-30 (Batch 35 row 228, corrections item 418)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_map_sensor_limits.py (all PASS); fn_dump listings.
+Builds on      : items 126, 300 and 358.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 228): what changes with another pressure sensor, and which limits sit near the top of this one?
+
+  A. ANOTHER SENSOR.  Four numbers: 0x0D8AD8 (mmHg per volt), 0x0D8ADC (offset), 0x0D8A88 and 0x0D8A8A (fault limits, counts).
+     Only 0x00A594, 0x00A59C and 0x00A5DE read the count [observed, index of all readers of [4040] and [4300]].
+     Everything else works in mmHg absolute.  Sensor now: 1.94 psi at 1 V, 41.7 psi absolute at 5 V [V1].
+
+  B. LIMITS FROM 18 PSI UP (outside air 745 mmHg = 14.4 psi):
+     1720 mmHg  18.9 psi   0x0C1564: tells the stability control that a torque cut is not available (back at 1700)
+     1886 mmHg  22.1 psi   P0108 after 0.58 s (stock 2.05 s) [V2]
+     1912 mmHg  22.6 psi   one-byte OBD and SSM pressure stop rising [V6]
+     2069 mmHg  25.6 psi   boost-limit fuel cut after 2.02 s (stock 1650 mmHg, 17.5 psi) [V3]
+     2157 mmHg  27.3 psi   sensor at 5 V
+
+  C. THE ORDER.  The fuel cut 0x03BD38 counts only while the MAP code flag [9707] is 0 [observed 03BD80..03BD84]; otherwise its count is
+     set to 0.  P0108 is at a lower pressure and needs less time, so it always comes first in the tune [V4].  In stock the cut wins.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x00A59C ====
+CONTRACT   Filters the pressure sensor count [4040] into [4300] and turns it into mmHg absolute: [42FC] = volts x 0x0D8AD8 + 0x0D8ADC.
+LISTING
+; function 0x00A59C..0x00A5DE  33 instructions  rom AE5L600L 20g rev 20.19c.bin
+; also entered by FALL-THROUGH from 0x00A59A (the function above has no terminator); register values below assume a call
+00A59C: 2FE6  mov.l r14,@-r15
+00A59E: 4F22  sts.l pr,@-r15
+00A5A0: D31A  mov.l @(0x00A60C),r3          ; = 0xFFFF4040 RAM
+00A5A2: 7FFC  add #-4,r15
+00A5A4: DE1A  mov.l @(0x00A610),r14         ; = 0xFFFF4300 RAM
+00A5A6: 6231  mov.w @r3,r2
+00A5A8: D11B  mov.l @(0x00A618),r1          ; = 0x000BEA6C ROM
+00A5AA: 2F21  mov.w r2,@r15
+00A5AC: D219  mov.l @(0x00A614),r2          ; = 0x000C00B8 CAL
+00A5AE: 6621  mov.w @r2,r6
+00A5B0: 65E1  mov.w @r14,r5
+00A5B2: 655D  extu.w r5,r5
+00A5B4: 64F1  mov.w @r15,r4
+00A5B6: 410B  jsr @r1                       ; -> 0x0BEA6C
+00A5B8: 644D  extu.w r4,r4
+00A5BA: F58D  fldi0 fr5
+00A5BC: D318  mov.l @(0x00A620),r3          ; = 0x000BE598 ROM
+00A5BE: 2E01  mov.w r0,@r14
+00A5C0: C716  mova @(0x00A61C),r0           ; -> 0x00A61C: long 0x38A00000 f32 7.629395e-05
+00A5C2: F408  fmov.s @r0,fr4
+00A5C4: 430B  jsr @r3                       ; -> 0x0BE598
+00A5C6: 64E1  mov.w @r14,r4
+00A5C8: D316  mov.l @(0x00A624),r3          ; = 0x000D8ADC CAL
+00A5CA: F338  fmov.s @r3,fr3
+00A5CC: D216  mov.l @(0x00A628),r2          ; = 0x000D8AD8 CAL
+00A5CE: F228  fmov.s @r2,fr2
+00A5D0: D116  mov.l @(0x00A62C),r1          ; = 0xFFFF42FC RAM
+00A5D2: F32E  fmac fr0,fr2,fr3
+00A5D4: F13A  fmov.s fr3,@r1
+00A5D6: 7F04  add #4,r15
+00A5D8: 4F26  lds.l @r15+,pr
+00A5DA: 000B  rts
+00A5DC: 6EF6  mov.l @r15+,r14
+;   pool 0x00A60C: .long 0xFFFF4040  RAM
+;   pool 0x00A610: .long 0xFFFF4300  RAM
+;   pool 0x00A614: .long 0x000C00B8  CAL
+;   pool 0x00A618: .long 0x000BEA6C  ROM
+;   pool 0x00A620: .long 0x000BE598  ROM
+;   pool 0x00A624: .long 0x000D8ADC  CAL
+;   pool 0x00A628: .long 0x000D8AD8  CAL
+;   pool 0x00A62C: .long 0xFFFF42FC  RAM
+
+==== 0x00A5DE ====
+CONTRACT   1 = count [4300] at or over 0x0D8A88 (4.47 V), 2 = under 0x0D8A8A (0.82 V), 0 = normal.
+LISTING
+; function 0x00A5DE..0x00A60A  22 instructions  rom AE5L600L 20g rev 20.19c.bin
+00A5DE: D30C  mov.l @(0x00A610),r3          ; = 0xFFFF4300 RAM
+00A5E0: D113  mov.l @(0x00A630),r1          ; = 0x000D8A88 CAL
+00A5E2: 6531  mov.w @r3,r5
+00A5E4: 6211  mov.w @r1,r2
+00A5E6: 645D  extu.w r5,r4
+00A5E8: 622D  extu.w r2,r2
+00A5EA: 3423  cmp/ge r2,r4
+00A5EC: 8F02  bf/s 0x00A5F4
+00A5EE: 0009  nop
+00A5F0: A009  bra 0x00A606
+00A5F2: E401  mov #1,r4
+00A5F4: D00F  mov.l @(0x00A634),r0          ; = 0x000D8A8A CAL
+00A5F6: 6201  mov.w @r0,r2
+00A5F8: 622D  extu.w r2,r2
+00A5FA: 3423  cmp/ge r2,r4
+00A5FC: 8D02  bt/s 0x00A604
+00A5FE: 0009  nop
+00A600: A001  bra 0x00A606
+00A602: E402  mov #2,r4
+00A604: E400  mov #0,r4
+00A606: 000B  rts
+00A608: 6043  mov r4,r0
+;   pool 0x00A610: .long 0xFFFF4300  RAM
+;   pool 0x00A630: .long 0x000D8A88  CAL
+;   pool 0x00A634: .long 0x000D8A8A  CAL
+
+==== 0x05D4BC ====
+CONTRACT   Pressure over outside air in one byte; stops rising at 18.4 psi over outside air.
+LISTING
+; function 0x05D4BC..0x05D4DA  15 instructions  rom AE5L600L 20g rev 20.19c.bin
+05D4BC: 4F22  sts.l pr,@-r15
+05D4BE: D24C  mov.l @(0x05D5F0),r2          ; = 0xFFFF689C RAM
+05D4C0: F828  fmov.s @r2,fr8
+05D4C2: D232  mov.l @(0x05D58C),r2          ; = 0xFFFF620C RAM
+05D4C4: F428  fmov.s @r2,fr4
+05D4C6: F481  fsub fr8,fr4
+05D4C8: D22D  mov.l @(0x05D580),r2          ; = 0x000BE5A8 ROM
+05D4CA: C74A  mova @(0x05D5F4),r0           ; -> 0x05D5F4: long 0xC4700533 f32 -960.0812
+05D4CC: F608  fmov.s @r0,fr6
+05D4CE: C730  mova @(0x05D590),r0           ; -> 0x05D590: long 0x40F00533 f32 7.500635
+05D4D0: 420B  jsr @r2                       ; -> 0x0BE5A8
+05D4D2: F508  fmov.s @r0,fr5
+05D4D4: 4F26  lds.l @r15+,pr
+05D4D6: 000B  rts
+05D4D8: 600C  extu.b r0,r0
+;   pool 0x05D580: .long 0x000BE5A8  ROM
+;   pool 0x05D58C: .long 0xFFFF620C  RAM
+;   pool 0x05D5F0: .long 0xFFFF689C  RAM

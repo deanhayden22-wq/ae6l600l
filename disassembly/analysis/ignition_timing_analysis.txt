@@ -1,3 +1,68 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x0278D2   dwell_calculator                         now test_bit7_6A29
+  0x03AB20   check_engine_status                      now get_any_cut_byte
+  0x03F00C   task49_base_advance                      now logged_timing_bounds
+  0x03F368   task50_timing_blend_int                  now ignition_timing_sum_and_clamp
+  0x03FCA2   task30_base_timing                       now closed_throttle_base_timing_7F18
+  0x03FFD6   task31_timing_blend_ratio                now timing_reference_weight_from_cam_state
+  0x04004A   task32_timing_blend_app                  now base_timing_map_blend
+  0x040314   task30_pre_calc                          now base_timing_warmup_term
+  0x040516   task34_timing_throttle                   now clr_7F82_then_idle_ign_offset_7F74
+  0x040520   task34_throttle_calc_sub                 now clr_byte_7F82
+  0x040918   task33_timing_ws_init                    now timing_integrator_chain
+  0x0415B8   task36_timing_percond                    now ramp_state_machine_8000
+  0x0418AC   task35_timing_corr                       now enrich_timing_factor_8008
+  0x0419BA   task37_timing_multiaxis                  now overrun_retard_sequence
+  0x042A78   task38_ign_output                        now idle_balance_timing_gate
+  0x042B90   task39_ign_maf_corr                      now idle_balance_timing_trims
+  0x042D20   task40_ign_calc_a                        now idle_balance_timing_start_8098
+  0x042D54   task41_ign_calc_b                        now write_8088_idle_trims
+  0x042F48   task42_timing_comp_b                     now write_80B8_learned_advance
+  0x04317A   task44_timing_lu_a                       now count_since_80C9_rise
+  0x0431B0   task45_timing_lu_b                       now write_80C4_one_call_term
+  0x04322A   task43_timing_out_load                   now timing_80C4_request_reset
+  0x043368   task46_inj_mps_timing                    now write_80DC_speed_change_term
+  0x043464   task47_mapswitch_lowpw                   now timing_term_80E8_driver
+  0x04359C   task48_final_timing                      now write_80F0_per_gear_term
+  0x044188   task00_timing_percyl                     now write_81DC_per_cylinder_terms
+  0x044296   task29_timing_percyl                     now write_81EC_knock_sum
+  0x045970   task01_knock_timing_fb                   now kc_adv_max_blend
+  0x046296   task27_knock_timing                      now flkc_correction_filtered
+  0x0BE8E4   table_desc_2d_typed                      now table_lookup_2D
+  0x0BEA40   float_lerp                               now float_lag_filter
+  [322C]     FLKC_slow_learning_value                 now kept_advance_322C
+  [6350]     ect_current                              now coolant_temp
+  [65BF]     accel_state                              now power_steering_switch_running
+  [6624]     rpm_current                              now rpm
+  [6790]     knock_active_flag                        now rpm_filter_mode_byte
+  [6812]     cylinder_index                           now gear_steady
+  [7BE4]     transient_fuel_comp                      now air_pump_fuel
+  [7F4C]     rpm_current_timing_copy                  now base_map_speed_input
+  [7F64]     base_timing_output                       now closed_throttle_timing_7F64
+  [8098]     ign_output_workspace                     now idle_balance_timing_8098
+  [80AE]     dwell_output                             now idle_balance_count_80AE
+  [80C8]     load_timing_output                       now calls_since_80C9_rise
+  [80E4]     mps_timing_output                        now history_index_byte
+  [80F8]     final_timing_advance                     now rpm_ge_1000_flag_80F8
+  [8258]     flkc_retard                              now kc_adv_max_blended_8258
+  [85D7]     fuel_system_state                        now accel_released_flag_85D7
+  [8A74]     knock_flkc_state                         now steering_air_wanted
+Main cells this note mentions, as settled now (the note may read them differently):
+  [620C] manifold_pressure
+  [6350] coolant_temp
+  [6354] coolant_temp_70_on_fault
+  [6364] intake_air_temp
+  [63F8] engine_load
+  [6254] throttle_closed_override
+  [65C0] neutral_switch
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+  [6898] atm_pressure_current
+  [90A8] cruise_blend_weight_90A8
+[END OF REPLACED NAMES]
+
 ================================================================================
 IGNITION TIMING PIPELINE -- COMPLETE ANALYSIS
 AE5L600L (2013 Subaru WRX MT) -- Renesas SH7058 (SH-2)

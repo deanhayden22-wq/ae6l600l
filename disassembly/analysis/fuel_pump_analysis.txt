@@ -1,3 +1,18 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x00DF14   rtos_task10_sensors                      now task10_startup_sequence
+  0x022F92   check_cl_active                          now get_65F6_is_1
+  0x0BE8E4   table_desc_2d_typed                      now table_lookup_2D
+  [8366]     fuel_pump_workspace                      now fuel_pump_step_select_work_8366
+Main cells this note mentions, as settled now (the note may read them differently):
+  [4130] battery_voltage
+  [67EC] passes_since_crank_67EC
+[END OF REPLACED NAMES]
+
+CORRECTED 2026-12-30: superseded by fuel_pump_control_trace.txt (corrections item 324).  Wrong below:
+[4130] is battery voltage (not the ignition switch), [6210] is manifold pressure over atmosphere, 0x0AE774 is a
+2-D float table, 66.7 % is the MIDDLE step, and the step is chosen from fuel flow and pressure in 0x04BDAA.
+
 ================================================================================
 FUEL PUMP CONTROL — ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

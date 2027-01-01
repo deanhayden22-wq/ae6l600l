@@ -1,0 +1,28 @@
+====================================================================================================================
+CALIBRATION NAMES GIVEN BY THIS PROJECT: MOST DID NOT SAY WHAT THE NUMBER DOES
+====================================================================================================================
+Date           : 2026-12-30 (Batch 36 row 240, corrections item 430)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_calibration_names.py (all PASS); fn_dump listings.
+Builds on      : items 41, 112, 128, 424 to 429.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 240): which of the calibration names given by this project say what their reader does?
+
+  440 calibration labels were older than the function programme.  264 quote a definition; all of them stand on an address the definition
+  gives that name to (checked by script, 450 such labels in the whole import file).
+  176 were this project's own words.  135 of them were compared with what the code does with the number:
+  26 say it correctly; 109 do not, or say too little to be useful.  All 135 now carry a name taken from the use.
+  Of the other 41, 39 repeat a definition name or stand on an axis or data block of a defined table and are left alone; two
+  (0x0CFA38, 0x0D121C, "duty correction") are known to be wrong since item 112 and wait for the owner (open-holes 14).
+  WORST EXAMPLES: "torque MAF upper, 1000 g/s" is an rpm limit of the speed signal check; "dwell angle 75 degrees" is a coolant
+  temperature of the idle balance; "WOT load 118 g/rev" is a coolant temperature; "AVCS enable rpm 500 / 550" is the front O2 sensor
+  resistance in ohms; "EVAP min rpm 70" is a coolant temperature of the front O2 stuck test; "IAM compensation" is a learned advance.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

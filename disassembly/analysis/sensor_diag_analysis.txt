@@ -1,3 +1,25 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x0717B2   eeprom_read_helper                       now step_counter_979D
+  0x0724C8   sensor_data_acq_b                        now vapour_pause_on_trim
+  0x072584   sensor_data_acq_a                        now lean_rich_limits_by_airflow
+  0x0BDCB6   desc_read_int_safe                       now rec8_validate_float
+  0x0BE990   uint16_unpack                            now check_u16_complement_pair
+  [6350]     ect_current                              now coolant_temp
+  [6624]     rpm_current                              now rpm
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [6364] intake_air_temp
+  [63F8] engine_load
+  [653C] front_o2_lambda_atm_comp
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+  [69F0] vapour_valve_share
+  [7448] closed_loop_active
+  [76D4] afc_factor_76D4
+  [77C8] cl_lambda_target_out
+[END OF REPLACED NAMES]
+
 ================================================================================
 SENSOR DIAGNOSTIC SUBSYSTEMS -- COMPLETE ANALYSIS
 AE5L600L (2013 Subaru WRX MT) -- Renesas SH7058 (SH-2)

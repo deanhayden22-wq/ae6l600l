@@ -75,8 +75,8 @@ These exist because confident-but-wrong answers have been produced here before.
    .\scripts\check.ps1
    ```
 
-   Current baseline: **99.97% of 105,894 lines match; 0 known errors**
-   (`scripts/check.sh`, 2026-11-29, after function-programme batch 6). The 29 remaining
+   Current baseline: **99.99% of 352,043 lines match; 0 known errors**
+   (`scripts/check.sh`, 2026-12-30). The 29 remaining
    mismatches are 28 deliberate symbolic labels plus one self-correcting
    reasoning passage — that count has not moved as the corpus grew.
    Keep it that way — re-run the verifier after editing any analysis file.
@@ -113,14 +113,11 @@ These exist because confident-but-wrong answers have been produced here before.
    | `[CITED]` | mentioned in `corrections.md`, no byte-level check | treat as a lead |
    | `[UNVERIFIED]` | **the name is the only artefact** | a hypothesis. Never a premise. |
 
-   **438 of 4,229 labels (10%) are `[UNVERIFIED]`; 875 (21%) are `[DECODED]`**
-   (2026-11-29, after batch 6; the 918 small-function names are `[TRACED]`).
+   **About 1,650 labels are still `[UNVERIFIED]` and about 4,300 are `[DECODED]`** (2026-12-30).
    In the listing they look exactly like the rest.
 
    **`[TRACED]` on a function label is weaker than it reads** (corrections item
-   105): of 489 function labels tagged `[TRACED]`, **336 have zero body
-   instructions in any verified file** — including the thirteen most-called
-   helpers in the ROM. Check `traced_pct` for the entry in
+   105): a mention is enough for it. Check `traced_pct` for the entry in
    `disassembly/maps/function_census.json` before leaning on one. Batch 1
    (item 107) decoded those helpers and retired **60 contradicted names** —
    e.g. `0x0BDBCC` "desc_read_float_safe" is a guarded-record WRITE,
@@ -148,25 +145,13 @@ These exist because confident-but-wrong answers have been produced here before.
 **[`docs/analysis-plan.md`](docs/analysis-plan.md)** is the game plan — measured
 hit rates, the triage-before-decode sequence, and the standing rules that each
 cost something to learn. Read it before starting a new line of analysis.
-**Part 1 (2026-11-27) is the function programme:** census-driven, one function
-card at a time, blind trace → adversarial review → settle. Batches 1–6 are done
-(items 106-133: runtime library, RTOS, diagnostic tables, both live patches' closure,
-hole #9 traced to the closed-loop lambda target, into logged AFC and on to the
-injector register, five fuel/timing functions, all 127 small-function shapes and
-their members, the FFB residual and the rest of its sum, the SPECIAL exit, the
-timing-integrator bound, the overrun ladder and its timing terms, the `0xFFFF8EDC`
-gate, AFL learning, the MAF/load cap, power-on RAM, the census fix of item 119,
-tip-in enrichment, requested torque, idle speed, base timing, OL enrichment,
-start-up order, the learned-state clear, boost control, the AVCS target, the timing sum, the
-tip-in gate, throttle plate and idle air, the misfire monitor, a torque-flooring hold controller,
-the map speed `[679C]`); batch 7 is listed there: the throttle servo and the AVCS monitors are done (items 139, 140).
+**Part 1 (2026-11-27) is the function programme.** Its table of rows and `docs/corrections.md` (items 106 on) say what is done:
+by 2026-12-30 95.7 % of the code is analysed. Left undescribed on purpose: the anti-theft and access-lock code.
+**[`docs/findings-for-the-tune.md`](docs/findings-for-the-tune.md) is the one-page result.** Read it before a tune question.
 
-**[`docs/open-holes.md`](docs/open-holes.md)** is the live worklist. Items 1-6
-all closed (2026-08-18/19). **Item 7 is the successor programme: 947 of 1,094
-ROM-decoded table descriptors have no definition anywhere.** Each is a proven
-table — geometry, type, scale, axes and data all known from bytes; only the
-meaning is missing. Slices 1 (41 on RPM × load) and 2 (157 on the coolant axis)
-are done; see corrections items 86 and **87**, which corrects 86's join.
+**[`docs/open-holes.md`](docs/open-holes.md)** holds the open points that need
+the owner or the car. Its item 7, the 947 tables without a definition: those the tuned code reads now have a measured
+input and target cell (`docs/undefined-tables.md`, items 369 and 370).
 
 > **Join on the DATA pointer only.** Definitions point at data, never at
 > descriptor records. Counting a table as named because its *axis* is claimed
@@ -190,15 +175,13 @@ name survives as a secondary symbol, still searchable and still in the Symbol
 Tree.
 
 **After any label retirement, run `disassembly/ghidra/RetireStaleLabels.java`
-first, then re-run the import.** The current copy removes 488 names: 150 retired
-by corrections items 91–93 (129) and 96–97 (21), and 338 by the function programme
-(items 107–125, managed block written by `sync_decoded_labels.py`). It is idempotent and touches only those exact
+first, then re-run the import.** The script prints how many names it removes; the
+block of the function programme is written by `sync_decoded_labels.py`. It is idempotent and touches only those exact
 (address, name) pairs.
 
 > **Ghidra runs the copies in `~/ghidra_scripts`, not the repo's.** Copy both scripts
 > there, then touch them: PowerShell `cp` keeps the old modified time and Ghidra will
-> silently run its stale compiled class. Trust the printed counts ("removed N of 150",
-> "Applied 3756"), not "Finished!" -- and labels are per program, four in the project.
+> silently run its stale compiled class. Trust the printed counts, not "Finished!" -- and labels are per program, four in the project.
 
 > **Editing the import script: match on the PARSED address, not the literal
 > text.** The same address appears as `0xAD090`, `0x0AD090L`, `0x000AD090` and
@@ -230,8 +213,8 @@ its status. Two worth carrying in your head:
   was `FFFF69F0` is **RETRACTED** — `FFFF69F0` reaches zero named axes.
   Several "sensors" are diagnostic plumbing read only as bytes: `FFFF67EC` is a
   uint16 count of task-9 passes since cranking ended (item 114: `0x023A94` zeroes it while
-  the crank/stall flag `[726C]` is 1; item 15's "DTC counter" was wrong), `FFFF65C0` a
-  precondition flag. Real throttle is
+  the crank/stall flag `[726C]` is 1; item 15's "DTC counter" was wrong), `FFFF65C0` the
+  neutral switch (item 216). Real throttle is
   `FFFF62DC` (plate) and `FFFF64D8` (**pedal**, not throttle_raw).
 - **The FFB transient term `0xFFFF7B8C` tops out at +0.047, not its +0.09998 clamp** (item
   109). The 2026-08-19 "FFB 10.2 = this term pinned at its clamp" answer is retracted; the
@@ -240,8 +223,8 @@ its status. Two worth carrying in your head:
 - **`0xFFFF77BC`/`0xFFFF77C8` are the closed-loop lambda target** (item 108), not "AFC
   output"; `0xFFFF653C` is the atmospheric-compensated front-O2 lambda, not a sensor
   voltage. Hole #9's zeroed trim adds to that target (positive = leaner), but only when
-  `0x033460` is not on its SPECIAL exit — which looks cold-start-only (secondary-air
-  DTCs, coolant-at-start window; a hypothesis, item 111).
+  `0x033460` is not on its SPECIAL exit — which is cold-start-only (secondary-air
+  DTCs, coolant-at-start window; settled in item 238: 20 s at most after a cold start, never warm).
 - **Logged AFC (`0xFFFF76D4`) is a live closed-loop integrator** (item 111). Its error
   is 1/target − 1/front-O2 lambda, and its gains are recomputed every call from a plant model.
   **"Intake Duty Correction A" (`0xCFA38`) and "Exhaust Duty Correction A" (`0xD121C`) are
@@ -253,9 +236,9 @@ its status. Two worth carrying in your head:
   1, which cuts one channel. The full cut is at cell + ext2.
 - **The injector pulse is decoded to the register** (item 115): u16 `0xFFFFF640 + 2j` =
   min((trunc(4·PW) + "Injector Latency_") >> 4, 0xFFFF), PW = clamp(per-cylinder FFB ·
-  (AFC + AFL + `[7AE4]`) · load · "Injector Flow Scaling" · "Per Injector Pulse Width
+  (AFC + AFL + `[7AE4]`, always 0, item 232) · load · "Injector Flow Scaling" · "Per Injector Pulse Width
   Compensation" · low-pulse factor, 300, 262136), then an after-start floor. The real
-  low-pulse multiplier is the undefined record `0x0AC760` — "Low Pulse Width Fuel Injector
+  low-pulse multiplier is the undefined record `0x0AC760` (up to +26.6 % below 4000 rpm and 0.6 ms, item 414) — "Low Pulse Width Fuel Injector
   Compensation" is not it (item 36). `[7D80]`'s four cut channels are the injectors.
 - **AFL learns from W0, the 1/64 lag of logged AFC** (item 116): four cells at `0xFFFF316C`..
   selected by "A/F Learning #1 Airflow Ranges" (6/23/40 g/s in 20.19c), ±0.001 per 16- or
@@ -269,9 +252,11 @@ its status. Two worth carrying in your head:
 - **Tip-in enrichment is extra injector time added in the driver, outside FFB and the pulse
   formula** (item 121): trigger = throttle PLATE change over two task-9 passes ≥ 0.85, amount =
   "Throttle Tip-in Enrichment **B**" × RPM × boost-error × "Compensation **C** (ECT)"; the A tables
-  are never read. **No pulse while byte `0xFFFF6254` != 0, and in one start-up state that byte is
-  forced to 1 — whether tip-in fires on the car at all is not established (open-holes #15). Log
-  `0xFFFF6254` before tuning tip-in.**
+  are never read. **No pulse while byte `0xFFFF6254` != 0, forced to 1 in
+  the first passes of a start.** The logs show it does clear in driving (item 226, inferred from 202 lifts), so it does
+  not block tip-in (open-holes #15).
+- **Clutch-lift timing pull** (item 226): clutch in, pedal closed, rpm rising: 7-20 degrees off for about 0.9 s, by manifold
+  pressure. Timing near 0-5 right after a quick lift is this, not knock.
 - **The 20° coasting plateau is "Base Timing Idle Minimum"** (item 122), applied while the
   accelerator-released flag `0xFFFF85D7` is set and speed ≥ `0xD2ADC` (8.05 km/h in the tune). FBKC
   takes no knock steps during that blend and for ~64 calls after the pedal goes back down.
@@ -288,7 +273,8 @@ its status. Two worth carrying in your head:
 - **Boost control is decoded** (item 126): duty `0xFFFF5C98` = clamp(initial × comps + P + I, 0, limit), limit
   capped by "Max Wastegate Duty Limit Post-Compensation" (**80 in 20.19c/e — Max Wastegate Duty cells above 80 act
   as 80**). Turbo Dynamics is off below a 12-psi target-minus-atmosphere, with a hold band to 13. **The boost-limit
-  fuel cut also zeroes duty, P and I** (through DTC record 57 and `[971A]`). "Boost disable during fuel cut" is dead
+  fuel cut also zeroes duty, P and I** (through DTC record 57 and `[971A]`), **but in 20.19c/e it can never come: P0108
+  (36.48 psi absolute for 0.58 s) is set first and holds its counter at 0; duty goes to 0 then too (items 358, 418).** "Boost disable during fuel cut" is dead
   (12,800 rpm). Both fault disables are live on a running car; the duty monitor (P0245 / P0246) acts on `[97F9]`, a
   fault code from an external driver chip read over a serial link every 128 ticks (item 141).
 - **Logged timing = base + coolant + IAT term + "Knock Correction Advance Max" × IAM (+ FBKC, FLKC)** (item 128):
@@ -318,13 +304,28 @@ its status. Two worth carrying in your head:
   moves 0.05 count per firing (32 counts = a doubling of raw signal), floored 8..13 by rpm, so threshold A sits 1.8x..3.5x
   above a cylinder's tracked level. The offset step has a FLOOR of 1 count (`knock_threshold_trace.txt` read min).
 - **No warm fuel term moves with intake air temperature in `0x02E000`–`0x03C000`** (item 149): flat tables and thresholds
-  (AFL learns only below 70 °C); the IAT / coolant soak term `0x037ABA` → `[7AB8]` has weights 0 and a zero table. The one
-  IAT-proportional value found is `[68F4]` (`0x02528A`, −0.19 %/°C, reader unknown).
+  (AFL learns only below 70 °C intake air); the IAT / coolant soak term `0x037ABA` → `[7AB8]` has weights 0 and a zero table. The one
+  IAT-proportional value found is `[68F4]`: the air pump model, not fuel (item 155).
 - **`[7278]` (0x02F2D8) is a constant 180 in the injector-channel angle `[7280]`, not fuel** (item 150): two equal tables
   `0x0AD508` / `0x0AD4EC` blended by `[90A8]`; cam maps and the cruise weight cannot move it.
 - **The Cruise maps are chosen by one condition, `0x060ECC`, held 2.0 s** (item 151): torque `[85E4]` below SET(rpm) (0 from
   3200 rpm) and above CLEAR(rpm) exits (0 from 3600), MAF 45/50 g/s, 3.0 s re-entry lockout, 1.0 s ramp of `[90A8]` (0 = Cruise).
-  The maps start on Cruise at every power-on. Log `[85E4]`/`[90BE]` before crediting a Cruise-map edit on the highway.
+  The maps start on Cruise at every power-on. `[85E4]` is logged RQTQ (item 219): at 3000 rpm cruise ends at 10.9 % pedal, and in
+  the logs the Cruise maps run 10-15 % of the time at 70-80 mph and never above 80. The big table pairs are identical in 20.19c/e.
+- **Idle cylinder balance** (item 225): under 850 rpm warm, each cylinder learns its own timing trim (up to 3.5 degrees, `[320C + 8j]`) and,
+  under 900, fuel trim (up to 3 %, `[31BC + 8j]`). Logging those eight cells at idle is a free cylinder health check.
+- **Tip-in timing pull** (item 224): for 0.7 s after the pedal leaves closed, each quick rpm rise takes 12 to 30 degrees out (`[805C]`, by gear).
+  Stock, no definition. In logs: a one-to-three-row timing drop with FBKC 0. It is not knock.
+- **A parked rev limit by time** (item 223): stopped, pedal down, warm, all injectors are cut after 30 s at 5600 rpm, 70 s at 4000 or 300 s
+  at 2600 (`[7CD5]`). It sees the real rpm, so it also ends a two-step hold of over 70 s.
+- **"Cruise" maps = tumble valves (TGV) closed, "Non-Cruise" = open** (item 222): the cruise flag `[90BE]` also drives the valve motor, and
+  a valve fault does not stop the map switch. The valves also pick the transient-fuel tables (items 247, 433). Whether the car still has the valves is not recorded; log `0xFFFF6458` / `0xFFFF645C`.
+- **Another control unit can cap the torque request** (item 221): received frame 0x501 bit 0 with a target in byte 3 × 1.6 caps logged
+  RQTQ below the pedal map (`[5FB5]`, `[8C58]`); a target of 0 also cuts six firings of eight (`[7D10]`). Log `0xFFFF5FB5` before
+  blaming a map for an RQTQ drop at steady pedal.
+- **After every fuel cut the ECU holds closed loop off and adds 15 % fuel** (item 220): counter `[7464]`, up to 144 firings (about 0.95 s
+  with the throttle open), term `[7BCC]` = 0.15 (`0x0CC410`..`0x0CC41C`) until the rear sensor goes rich. A logged FFB of 12.67 just
+  after a cut is this, not a lean-out or tip-in. The full closed-loop condition list is in that item.
 - **`[77D8]` HAS a writer** (item 152, correcting item 83): `0x033A22` sets −0.06 into the closed-loop target after a lean
   episode (lagged front lambda > 1.18) while `[43FC]` < 0.25, for up to 15 s, ECT ≥ 70. `[7868]` is "engine stopped", `[7830]` ECT.
   `[7912]` is written every pass by `0x034F94` through table `0x063A88` (item 158): the rear-O2 trim enable, 1 in warm closed loop
@@ -332,14 +333,19 @@ its status. Two worth carrying in your head:
   so the step is live for the rest of the drive after the first such pass — log `0xFFFF77D8` and `0xFFFF7912` around a fuel cut.
 - **`[5FC0]` is the gear** (item 153): 1..5 (6 = none) from km/h per 1000 rpm `[680C]` against "Gear Determination
   Thresholds", the same as `[6810]`. The hold controller's main / set / resume / cancel bytes are debounced bits of u16 `[4484]`,
-  u16 `[447C]` and byte `[4482]`; which physical switch drives each bit needs a log of those three.
+  u16 `[447C]` and byte `[4482]`: brake, main, clutch, neutral are port D pins, the stop light an external chip's register 25, and
+  the stalk buttons one resistor ladder on A/D channel 27 `[405A]` (item 217). None comes from CAN.
+- **`0xFFFF65A8`..`65E5` are the car's switches** (item 216, one writer `0x022760`): `[65C0]` = 1 in **neutral**, `[65D0]` = 1 with the
+  **clutch** pressed (clears after 7 passes), `[65BE]` stop light, `[5FC4]` brake, `[65C1]` test-mode connector, `[65C6]`..`[65C9]`
+  lights / blower / defogger / wiper from received frames `0x514` / `0x620`, `[65C5]` = 1 = manual. Neutral has a second source (the
+  Neutral idle-timing records); the other names come from a public scan-tool table — log `0xFFFF65C0` and `0xFFFF65D0` once to confirm.
 - **The idle-air SUM term `[8B60]` is an anti-stall bump** (item 154): 0 .. 3.0, only at ≤ 4 km/h with the pedal released and
   rpm 100 below the idle target; 0 within 8 passes once the car moves. `0x0549FA` / `0x0549D4` are not boost code.
 - **The "EGR" region `0x075xxx`–`0x078xxx` is the misfire monitor** and the DTC set/clear labels `0x09ED90`/`0x09EDEC`
-  were swapped (item 131). `0x018DC0`..`0x01BA34` is a torque-flooring hold controller, not ADC code (item 132).
+  were swapped (item 131). `0x018DC0`..`0x01BA34` is cruise control (items 132, 145, 272, 332), not ADC code.
   The hold controller's torque floor engages only on a set / resume edge (`[5FCB]` / `[5FCC]`) while the permit
   `[6165]` holds (main byte `[5FCA]`, 32 ≤ S < 255, `[5FC0]` 2..6, rpm < 6600, no cancel byte) and ramps up from 0;
-  cruise-control shaped (item 145). Log `0xFFFF6155` while pressing the cruise buttons.
+  item 145. Why cruise dropped out or refused: byte `0xFFFF20DA` (item 287).
   The misfire monitor's 400-pass count `[9FA8]` does nothing outside it: all five readers test only `< 65535` (item 143); the signals
   `0x0764EE` writes are differences of successive crank-window values (±3999 = off if those are rpm; log `[4330]`).
   The tip-in override ends by itself early in each run (item 129) — open-holes #15 is now only a log.
@@ -357,16 +363,16 @@ its status. Two worth carrying in your head:
   it had none. **A writer search that finds nothing is a lower bound; never conclude a cell is
   constant from it.**
 - **`0x04AA58` and `0x04A94C` are crank-synchronous tasks** (one step per 30° of crank), `0x04907C`
-  runs every 8 timer ticks, `0x049CF0` every 32, `0x04A03E` every 64 (item 120).
-- **The timing integrator `0xFFFF7FBC` has a one-way latch that pins it at 0** (item
-  111). Start-up order does not trip it (`[69E6]` is set before the first call, item 120). Whether it is ever non-zero on the car, and so whether 20.19c's window B
-  (`0xD29C4` = 438) does anything, is not established — log before crediting it.
+  runs every 8 timer ticks, `0x049CF0` every 32, `0x04A03E` every 64 (item 120). **One tick is 1.000 ms** (peripheral
+  clock 20 MHz, item 218), so pass counts are times.
+- **`0xFFFF7FBC` is the cold-start retard, and it is real on the car** (item 464): up to 20 degrees within 7 to 12 s of a start, held until
+  the grams of air since the start `[63D4]` pass table `0x0AAF5C` at the START coolant `[6354]` (23 to 61 s in the logs), then gone in 20 to 25 s. None above
+  70 C. Logged timing of 0 to 4 degrees there is not knock. Whether 20.19c's window B (`0xD29C4` = 438) ever acts is still open.
 - **The cruise/non-cruise blend ratio is `0xFFFF90A8`, not `0xFFFF7F60`**
   (item 38). The decision is the `0x60ECC`–`0x6114E` chain calibrated at
   `0xD9AC4`–`0xD9E26`, **not** tasks 50/32/31/33 and **not** the `0xD29AC` /
-  `0xD2A08` constants. All 48 `Map Switching *` definition names are
-  project-invented (zero hits in `32BITBASE.xml`) and none of them gates
-  cruise — treat that whole category as unverified naming.
+  `0xD2A08` constants. None of the 55 `Map Switching *` / `Timing Blend *`
+  numbers gates cruise; what each does is in `docs/definition-names-checked.md` (item 432).
 
 ## Definitions are primary ground truth — and check the flag before trusting an area
 
@@ -556,6 +562,12 @@ wrong answer. Import them; do not re-derive.
 | `scripts/mapping/sync_decoded_labels.py` | Apply `disassembly/maps/decoded_labels.json` (labels a byte-level trace settled) to `ImportAE5L600L.java` as one managed block placed last (so primary); removes every older statement at those addresses and adds contradicted names to `RetireStaleLabels.java`. Idempotent. Item 107. |
 | `scripts/mapping/table_triage.py` | Triage every ROM descriptor no definition names: geometry, cell type, scale, data range, flat?, axis names where an axis is shared with a defined table, consumers, RAM context, subsystem hint. `--live` drops flat and diagnostic. **947 unnamed → 73 worth looking at.** Built 2026-08-19; see `docs/analysis-plan.md`. |
 | `scripts/mapping/find_writers.py` | Find every WRITE to a RAM address. Handles direct, displacement, indexed `@(r0,Rn)` and GBR-relative forms, and tracks `r0` through `add`/`extu`. |
+| `scripts/trace/ram_writers.py` | Run every function and record which RAM cells it reads and writes. Finds writes through a pointer argument that `find_writers.py` misses. |
+| `scripts/trace/table_probe.py` | Which RAM cell arrives at a table's axis and where the result goes, measured in the emulator (items 369, 370, 451). |
+| `scripts/trace/definition_tables.py` | A defined table against the code that reads it: axes, shown numbers, input cells (items 433-435). |
+| `scripts/mapping/constant_uses.py` | Every use of a single calibration number (items 424-429). |
+| `scripts/trace/emu_tune_edits.py` | Does an edit reach the engine: each changed table put back to stock and compared (item 436). |
+| `scripts/trace/car_log_groups.py` | Source of `docs/car-log-list.md` and the logger groups for it (item 443). |
 | `scripts/mapping/reconcile_ram_labels.py` | Harvest and rank conflicting RAM-address label claims across the artifacts. Reports; does not adjudicate. |
 | `scripts/mapping/sync_import_java_labels.py` | Sync descriptor labels into `ImportAE5L600L.java`. Address-keyed, additive, idempotent. **Use this, not `update_import_java.py`** (insert-only, would duplicate every label). |
 | `scripts/mapping/dedupe_import_java_labels.py` | Resolve addresses carrying two `desc_*` labels. |
@@ -586,7 +598,7 @@ after label-based reasoning had failed on all of them:
 3. **Decode the consumer.** A claim that survives only because nobody decoded the
    consuming function is not verified, however many artifacts repeat it.
 
-## How much of this ROM is actually known (measured 2026-08-19; code figures re-measured 2026-11-27)
+## How much of this ROM is actually known (measured 2026-08-19; code figures re-measured 2026-12-30)
 
 Quote these rather than re-deriving them, and do not confuse the layers.
 
@@ -601,20 +613,17 @@ image        1,048,576 bytes
 | layer | figure |
 |---|---|
 | code **reached by control flow** (`function_census.py`) | **286,174 instructions = 572,348 bytes in 5,095 functions** (5,146 before item 119 removed 52 false entries) — the block above is a 256-byte classifier that files FPU-dense code and literal pools under `float_data` |
-| code **analysed** — in a verified file that states what it does | **74,503 instructions = 26.0% of code** after batch 6 (55,327 = 19.3% after batch 5, 42,104 = 14.7% after batch 4, 30,734 = 10.7% after batch 3, 22,698 = 7.9% after batch 2; census `analysed_*`; excludes the 13 `*_raw.txt` listing dumps, item 108) |
-| code **listed** in any verified file, dumps included | **79,278 instructions = 27.7% of code** after batch 6 (61,422 = 21.5% after batch 5, 49,418 = 17.3% after batch 4, 38,965 = 13.6% after batch 3, 15,798 = 5.5% before batch 1; the old "18,099 = 8.1%" counted 2,527 literal-pool words printed in instruction format) |
-| functions ≥90% listed / partly / **never touched** | 1,404 / 198 / **3,493** — of the 1,404, **1,270 are ≥90% analysed**; 134 are covered by raw dumps alone |
-| functions carrying any label | 1,951 of 5,095 (709 before the 918 small-function names) |
-| labelled addresses | 2,952 ROM + 1,277 RAM (875 `[DECODED]`) |
+| code **analysed** — in a verified file that states what it does | **273,811 instructions = 95.7 % of code** (26.0 % after batch 6; census `analysed_pct`; the `*_raw.txt` listing dumps do not count, item 108) |
+| functions ≥90 % analysed / never listed | 4,300 / 744 of 5,095. Together 4.3 % of the code; about two thirds of it is anti-theft code left alone on purpose |
+| names settled by a trace (`decoded_labels.json`) | 4,944 functions, 7,627 RAM cells, 312 ROM addresses. Most RAM names of items 444-449 only say who writes the cell |
 | table descriptors decoded from bytes | 1,094 |
 | …**named** by a definition | **147** |
 | …**unnamed** | **947** (open-holes #7) |
 | data bytes claimed by neither defs nor disassembly | **256,237 of 321,468 = 79.7%** |
 | entities `VERIFIED-BOTH` | 367 of 4,727 = 7.8% |
 
-**Fully disassembled, barely analysed.** The analysed 26% is concentrated in the
-subsystems that get tuned — knock, fuelling, CL/OL, the scheduler — which is the
-right concentration, but most of this ROM has never been read by anyone here.
+**Analysed is not the same as proven on the car.** Nearly all of it was read by one reader and checked in the emulator.
+What only a log can settle is in `docs/car-log-list.md`.
 
 > ⚠ **`disassembly/maps/disassembly.txt` is NOT a coverage listing.** It is the
 > old **FPU-blind** Ghidra export, it carries its own warning banner, and it
@@ -631,7 +640,7 @@ choice of rev is nearly irrelevant.
 
 **Two exceptions — both are live code patches in every ROM flashed to the car** (plus three
 off-table calibration edits, all listed in `docs/allocation.json`; one of them, `0x0357C8`,
-is unexplained -- open-holes item 9):
+completes the switching-off of the rear-O2 fuel trim -- open-holes item 9):
 
 1. **`0x09A3C2`–`0x09A473` (178 bytes)** — the SSM read-addresses patch that makes
    extended datalogging possible. See [`docs/ssm-read-patch.md`](docs/ssm-read-patch.md).
@@ -645,7 +654,7 @@ is unexplained -- open-holes item 9):
    Side effect: the second rev-limit pair (`0xCC508`/`0xCC50C`) is now
    **unreachable** — edit `0xCC500` (cut) / `0xCC504` (resume) **and** the second stage `0xCC510` / `0xCC514`
    (the patch offset reaches both; item 108). The whole latch freezes while byte `0xFFFF8EDC` != 0 —
-   a byte written at most once per reset, on a warm start, never mid-drive (item 111).
+   "woken by the timer", never 1 in a drive (items 266, 269, 281).
    See [`docs/rev-limit-patch.md`](docs/rev-limit-patch.md).
 
 > When diffing revs, do **not** filter to code-classified regions only. Injected

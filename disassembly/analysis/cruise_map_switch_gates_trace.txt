@@ -40,8 +40,8 @@ THE QUESTION (analysis-plan Batch 7 row 13): exactly when the Cruise maps are us
        0x06114E  CRUISE REQUEST byte [90BE] = [90C4] (mode byte 0x0D9AC4 = 0), forced 0 while byte [972E] or [9705]
                  is non-zero (0x029AA0 / 0x0297B0, fault flags, not followed).  RATIO [90A8] -= 0.008 per pass while
                  [90BE] = 1, += 0.008 otherwise, clamped to [0, 1]: 126 passes = 1.0 s end to end.  [emulated C5 M1]
-       0x0611EC  [90C3] = ([90A0] < 6.25 (0x0D9B1C)).  No writer of [90A0] was found, and RAM 0xFFFF4000.. is zeroed
-                 at reset (item 117), so [90C3] is 1 on every pass found here.  The rest counts threshold crossings of
+       0x0611EC  [90C3] = ([90A0] < 6.25 (0x0D9B1C)).  CORRECTED by item 317: 0x060608 writes [90A0]
+                 (valve cycles per km), so [90C3] is 1 only while that stays under 6.25 -- normal driving is far below.  The rest counts threshold crossings of
                  the counters [90AC] / [90AE] into the guarded record [36C8] (+1.0 each, 0x0BDBCC).  [emulated C6]
   2. SO, EXACTLY: the Cruise side is selected (w falls to 0 within 1.0 s; [90BE] = 1 at once) when, for 250
      consecutive passes (2.0 s), torque [85E4] stayed below CLEAR(rpm) after once being below SET(rpm), MAF stayed

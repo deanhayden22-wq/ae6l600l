@@ -1,0 +1,178 @@
+====================================================================================================================
+FIVE SMALL PIECES: A SELF-TEST FEED, A NETWORK RESTART AFTER KEY-OFF, AND CRUISE AND KEPT-MEMORY HELPERS
+====================================================================================================================
+Date           : 2026-12-30 (Batch 33 row 214, corrections item 404)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_start_pieces.py (all PASS); fn_dump listings.
+Builds on      : items 301 (gearbox request and its self-test), 396 (kept-memory checks).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 214): what do these five unread pieces do, above all the one that runs every 1 ms?
+
+  0x01672C, every 1 ms [P3]   After key-off only: if the network chip reports a fault, it is set up again, once per key-off.  While driving it does nothing.
+  0x014454, every 32 ms [P2]  Runs the "ignore the gearbox request" rule twice with fixed inputs.  Both answers are 1 at any overrun limit [7C78]; the self-test 0x07EC02
+      adds them and wants 2.  The live flag [5D86] is not touched.  So no edit of the overrun table can trip this test.
+  0x018672, every 16 ms [P6]  The cruise switch inputs, in a fixed order.
+  0x018630, at key-on [P5]    1 when a kept cruise block is damaged; part of the lost-memory decision.
+  0x016240, lost memory [P4]  Sets two kept start counts to 0.  They go out in network frame 0x412 only.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x014454 ====
+CONTRACT   Every 32 ms: runs 0x0BB400 with fixed test inputs 1 and 2, interrupts off; the results go to [5DF0]/[5DF1] for self-test 0x07EC02.
+LISTING
+; function 0x014454..0x014484  24 instructions  rom AE5L600L 20g rev 20.19c.bin
+014454: 2FE6  mov.l r14,@-r15
+014456: 4F22  sts.l pr,@-r15
+014458: D235  mov.l @(0x014530),r2          ; = 0x0000317C ROM
+01445A: 420B  jsr @r2                       ; -> 0x00317C
+01445C: E410  mov #16,r4
+01445E: 6E03  mov r0,r14
+014460: D32A  mov.l @(0x01450C),r3          ; = 0x000BB400 ROM
+014462: 430B  jsr @r3                       ; -> 0x0BB400
+014464: E401  mov #1,r4
+014466: D633  mov.l @(0x014534),r6          ; = 0x00003190 ROM
+014468: 460B  jsr @r6                       ; -> 0x003190
+01446A: 64E3  mov r14,r4
+01446C: D230  mov.l @(0x014530),r2          ; = 0x0000317C ROM
+01446E: 420B  jsr @r2                       ; -> 0x00317C
+014470: E410  mov #16,r4
+014472: 6E03  mov r0,r14
+014474: D325  mov.l @(0x01450C),r3          ; = 0x000BB400 ROM
+014476: 430B  jsr @r3                       ; -> 0x0BB400
+014478: E402  mov #2,r4
+01447A: D62E  mov.l @(0x014534),r6          ; = 0x00003190 ROM
+01447C: 64E3  mov r14,r4
+01447E: 4F26  lds.l @r15+,pr
+014480: 462B  jmp @r6                       ; -> 0x003190
+014482: 6EF6  mov.l @r15+,r14
+;   pool 0x01450C: .long 0x000BB400  ROM
+;   pool 0x014530: .long 0x0000317C  ROM
+;   pool 0x014534: .long 0x00003190  ROM
+
+==== 0x016240 ====
+CONTRACT   Lost memory: kept counts [20BC] and [20BE] := 0 with good check bytes.
+LISTING
+; function 0x016240..0x01625A  13 instructions  rom AE5L600L 20g rev 20.19c.bin
+016240: 4F22  sts.l pr,@-r15
+016242: D680  mov.l @(0x016444),r6          ; = 0x000BE9A0 ROM
+016244: 460B  jsr @r6                       ; -> 0x0BE9A0
+016246: E400  mov #0,r4
+016248: D57F  mov.l @(0x016448),r5          ; = 0xFFFF20BC RAM
+01624A: 2501  mov.w r0,@r5
+01624C: D67D  mov.l @(0x016444),r6          ; = 0x000BE9A0 ROM
+01624E: 460B  jsr @r6                       ; -> 0x0BE9A0
+016250: E400  mov #0,r4
+016252: D57D  mov.l @(0x016448),r5          ; = 0xFFFF20BC RAM
+016254: 4F26  lds.l @r15+,pr
+016256: 000B  rts
+016258: 8151  mov.w r0,@(2,r5)
+;   pool 0x016444: .long 0x000BE9A0  ROM
+;   pool 0x016448: .long 0xFFFF20BC  RAM
+
+==== 0x01672C ====
+CONTRACT   Every 1 ms after key-off: if the network chip reports a fault, sets it up again, once.
+LISTING
+; function 0x01672C..0x01675C  24 instructions  rom AE5L600L 20g rev 20.19c.bin
+01672C: 4F22  sts.l pr,@-r15
+01672E: D22B  mov.l @(0x0167DC),r2          ; = 0xFFFF8E98 RAM
+016730: 6620  mov.b @r2,r6
+016732: 2668  tst r6,r6
+016734: 890F  bt 0x016756
+016736: D52C  mov.l @(0x0167E8),r5          ; = 0xFFFF5E4D RAM
+016738: 6250  mov.b @r5,r2
+01673A: 2228  tst r2,r2
+01673C: 8B0B  bf 0x016756
+01673E: D219  mov.l @(0x0167A4),r2          ; = 0x0000615C ROM
+016740: 420B  jsr @r2                       ; -> 0x00615C
+016742: E400  mov #0,r4
+016744: 600C  extu.b r0,r0
+016746: 8801  cmp/eq #1,r0
+016748: 8B05  bf 0x016756
+01674A: D228  mov.l @(0x0167EC),r2          ; = 0x00016544 ROM
+01674C: 420B  jsr @r2                       ; -> 0x016544
+01674E: 0009  nop
+016750: E201  mov #1,r2
+016752: D525  mov.l @(0x0167E8),r5          ; = 0xFFFF5E4D RAM
+016754: 2520  mov.b r2,@r5
+016756: 4F26  lds.l @r15+,pr
+016758: 000B  rts
+01675A: 0009  nop
+;   pool 0x0167A4: .long 0x0000615C  ROM
+;   pool 0x0167DC: .long 0xFFFF8E98  RAM
+;   pool 0x0167E8: .long 0xFFFF5E4D  RAM
+;   pool 0x0167EC: .long 0x00016544  ROM
+
+==== 0x016544 ====
+CONTRACT   Sets up the network chip from the 19-record table 0x063690.
+LISTING
+; function 0x016544..0x01654E  5 instructions  rom AE5L600L 20g rev 20.19c.bin
+016544: D502  mov.l @(0x016550),r5          ; = 0x00063690 ROM
+016546: D203  mov.l @(0x016554),r2          ; = 0x00005C84 ROM
+016548: E613  mov #19,r6
+01654A: 422B  jmp @r2                       ; -> 0x005C84
+01654C: E400  mov #0,r4
+;   pool 0x016550: .long 0x00063690  ROM
+;   pool 0x016554: .long 0x00005C84  ROM
+
+==== 0x018630 ====
+CONTRACT   1 when either kept cruise block is damaged.
+LISTING
+; function 0x018630..0x018656  19 instructions  rom AE5L600L 20g rev 20.19c.bin
+018630: 2FE6  mov.l r14,@-r15
+018632: 4F22  sts.l pr,@-r15
+018634: D208  mov.l @(0x018658),r2          ; = 0x0001A18E ROM
+018636: 420B  jsr @r2                       ; -> 0x01A18E
+018638: EE00  mov #0,r14
+01863A: 620C  extu.b r0,r2
+01863C: 2228  tst r2,r2
+01863E: 8B05  bf 0x01864C
+018640: D206  mov.l @(0x01865C),r2          ; = 0x0001C090 ROM
+018642: 420B  jsr @r2                       ; -> 0x01C090
+018644: 0009  nop
+018646: 620C  extu.b r0,r2
+018648: 2228  tst r2,r2
+01864A: 8900  bt 0x01864E
+01864C: EE01  mov #1,r14
+01864E: 60E3  mov r14,r0
+018650: 4F26  lds.l @r15+,pr
+018652: 000B  rts
+018654: 6EF6  mov.l @r15+,r14
+;   pool 0x018658: .long 0x0001A18E  ROM
+;   pool 0x01865C: .long 0x0001C090  ROM
+
+==== 0x018672 ====
+CONTRACT   Every 16 ms: cruise switches, released check, debounce, [5FCF], distance button, gear byte.
+LISTING
+; function 0x018672..0x01868C  13 instructions  rom AE5L600L 20g rev 20.19c.bin
+018672: 4F22  sts.l pr,@-r15
+018674: B053  bsr 0x01871E
+018676: 0009  nop
+018678: B2AB  bsr 0x018BD2
+01867A: 0009  nop
+01867C: B16D  bsr 0x01895A
+01867E: 0009  nop
+018680: B2A1  bsr 0x018BC6
+018682: 0009  nop
+018684: B2EB  bsr 0x018C5E
+018686: 0009  nop
+018688: A315  bra 0x018CB6
+01868A: 4F26  lds.l @r15+,pr
+
+==== 0x018BC6 ====
+CONTRACT   [5FCF] = 1 when [5FD6] = 1.
+LISTING
+; function 0x018BC6..0x018BD2  6 instructions  rom AE5L600L 20g rev 20.19c.bin
+018BC6: D561  mov.l @(0x018D4C),r5          ; = 0xFFFF5FCF RAM
+018BC8: 8457  mov.b @(7,r5),r0
+018BCA: 8801  cmp/eq #1,r0
+018BCC: 0229  movt r2
+018BCE: 000B  rts
+018BD0: 2520  mov.b r2,@r5
+;   pool 0x018D4C: .long 0xFFFF5FCF  RAM

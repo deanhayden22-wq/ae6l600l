@@ -1,0 +1,41 @@
+====================================================================================================================
+BOOST RUNS FROM THE LOG THROUGH THE WHOLE PROGRAM
+====================================================================================================================
+Date           : 2026-12-30 (Batch 41 row 274, corrections item 461)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_log_replay_boost.py (all PASS); fn_dump listings.
+Builds on      : items 95, 111, 115, 126, 128, 457 to 459.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 274): does the whole program, fed with the car's own log, give the numbers the car logged?
+
+  Yes.  Fed in, straight line between log rows: rpm, airflow, manifold pressure (as converter count), atmosphere, speed, pedal, plate, coolant,
+  intake air; AFC and AFL from the log, because no oxygen sensor is simulated.  33 s of running first, so that the after-start enrichment
+  [7A14] (0.30 falling to 0) is gone; without it the program was 2 AFR too rich.
+  OBSERVED, seven stretches kept in scripts/trace/log_extracts: checks 20.19c_* and 20.19e_*.
+  OBSERVED, 44,550 rows (9 x 5000, first 50 of each left out) of the logs of 2026-11-20 (20.19c) and 2026-12-09 (20.19e), middle of the difference with the pedal down:
+     requested torque 0.3 to 1.2; boost target 0.06 to 0.14 psi; duty 0.09 to 0.2 %; mixture 0.01 to 0.05 AFR (20.19e); timing 0.13 to 0.24 deg;
+     injector time 0.07 to 0.11 ms (the log stores steps of 0.256).
+  Example, 1354.24 s, 5th gear, 3338 rpm, 17.2 psi:  log 297.9 / 17.96 psi / 65.9 % / 10.58 / 11.7 deg / 22.02 ms
+                                                 program 298.2 / 18.00 psi / 66.2 % / 10.58 / 11.9 deg / 22.10 ms
+
+WHERE IT DOES NOT FIT
+  Closed-loop mixture in the log of 2026-11-20: log 0.4 to 0.9 AFR leaner.  INFERRED: fuel taken out for tank vapour [7A44] (item 229); not logged.
+  Idle timing: 0.5 to 3 degrees apart.  Lift-off and gear changes: row 275.
+
+THE TOOL
+  scripts/trace/fast_emu.c is a second interpreter, in C, about 1000 times faster than scripts/sh2e_emu.py.  emu_fast_emu.py compares the two after
+  every function of every task list: 1.57 million instructions, same RAM, registers and step count; and 40,000 operand sets through nine float
+  instructions, no difference.  scripts/sh2e_emu.py and the gates are unchanged.  docs/replay-a-log.md says how to use the replay.
+
+LIMITS
+  Commands only: airflow, boost and knock stay as logged.  My first limit for injector time (0.15 ms) was finer than the log's step and failed on three
+  stretches (0.17 to 0.21); it is now one log step.  The two 20.19e builds give the same result on the stretch I compared.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

@@ -1,5 +1,13 @@
 # AVCS — findings and tools
 
+## No longer true (checked 2026-12-30 against items up to 441, corrections item 442)
+
+| This page says | What the ROM does | Item |
+|---|---|---|
+| The table target is what the cam gets | Target is 0 with the pedal released, and the cams stay parked until coolant 60 C, 10 s of running, a learned base angle, and target over 3 degrees or 3000 rpm. | 127 |
+| (missing) | The logged `avcs` is the measured angle of one cam, not the target. | 204 |
+| (missing) | A stored cam sensor or cam valve code parks both cams. | 300 |
+
 Captured 2026-05-04. AVCS = Active Valve Control System (Subaru's
 intake cam phaser). On AE5L600L there's a Cruise / Non-Cruise pair for
 the Intake Cam Advance Angle table. Both are addressed by RPM × Load.
@@ -193,3 +201,9 @@ Sessions queued, not yet built:
   (item 207). Byte `0xFFFFAE09`, which all three cam monitors need, is the general gate described above (item 208).
 - Beside the monitors the ECU keeps an in-use ratio for the P0011 / P0021 monitor (verdicts reached over qualifying
   runs, kept words `0xFFFF30DC` / `0xFFFF30E0` and `0xFFFF310C` / `0xFFFF3110`). Bookkeeping only (item 207).
+
+## Does the cam reach the map? (item 476)
+
+Yes, in the logs of 20.19c and 20.19e: steady, the median error is within 1 degree and 95 % of the samples are within 2 degrees. While the target moves the cam is about 0.24 s
+behind. Pulling away it is sometimes 1 to 3 s late. The program does not correct timing or fuel for a late cam. Check a new cam map with
+`python3 scripts/trace/cam_following_in_logs.py`.

@@ -1,0 +1,28 @@
+====================================================================================================================
+THE UNDEFINED TABLES OF THE SENSOR, CRUISE, THROTTLE, IDLE AND CAM CODE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 29 row 179, corrections item 370)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_undefined_tables_rest.py (all PASS); fn_dump listings.
+Builds on      : item 369 (method), items 126, 332, and the traces of the readers.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 179): the same as row 178 for 0x011000..0x02DFFF and 0x047000..0x06FFFF.
+
+RESULT  292 undefined tables with a reader: 105 flat, 187 with content [R1].  Four tables traced by hand before come out the same [R2].
+  Eight were never reached [R3].  Four are dead by a switch byte, the same in stock and tune [R5]:
+    0x0AAC04, 0x0AAC10, 0x0AAD94 (old cruise pedal output, byte 0x0C21AE = 2) and 0x0AEEE4 (throttle run-down, byte 0x0D6188 = 1).
+    The other four are live by reading: 0x0AA79C, 0x0AEE30, 0x0AEE58, 0x0AF5E0.
+  One differs from stock, by its axis only [R4]: 0x0AA89C.  It shares that axis with "Initial/Max Wastegate Duty Compensation (IAT)";
+    its value goes to [5CD4], which only an unused branch reads (item 126).
+  The list is docs/undefined-tables.md.
+
+LIMITS: as in item 369.  A cell that moves is not yet an effect: 0x0AA89C is the example.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

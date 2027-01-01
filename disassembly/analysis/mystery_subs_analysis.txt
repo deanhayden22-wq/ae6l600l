@@ -1,3 +1,35 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x022F92   check_cl_active                          now get_65F6_is_1
+  0x023E48   fuel_desc_reader                         now start_stumbled_is_1
+  0x0278D2   dwell_calculator                         now test_bit7_6A29
+  0x029858   flkc_state_flag_reader_table             now get2_dtcflag_knock_sensor_970E
+  0x02F8EA   check_transient_flag                     now cranking_or_stalled_is_1
+  0x02F8FE   check_transient_knock_inhibit            now get_test_connector_joined_726E
+  0x02F984   transient_correction_calc                now cranking_factor_lookups_body
+  0x058524   diag_read_state_E                        now engine_lamp_on_get
+  [3244]     flkc_fg_R0_init                          now knock_learning_mode
+  [65F1]     transient_enable_gate                    now crank_step_in_half_turn
+  [726C]     transient_state_flag                     now crank_stall_flag
+  [726E]     transient_knock_inhibit                  now test_connector_joined_flag
+  [72E8]     transient_correction_out                 now crank_factor_iat
+  [72F4]     transient_correction_fr9                 now long_crank_fuel_factor
+  [7300]     transient_correction_fr4                 now crank_test_addend
+  [7E4C]     transient_accum_ptr                      now sched_mode0_fire_count_s32
+  [81BA]     KNOCK_FLAG                               now knock_flag
+  [81BB]     KNOCK_BANK_FLAG                          now knock_strong_flag
+  [8286]     flkc_post_state                          now cam_dtc_flag_last_iam
+  [82AB]     knock_cyl_track_state                    now cam_dtc_flag_last_flkc
+  [970E]     learning_flag_table_base                 now dtcflag_knock_sensor_970E
+Main cells this note mentions, as settled now (the note may read them differently):
+  [620C] manifold_pressure
+  [6350] coolant_temp
+  [6364] intake_air_temp
+  [64D8] accel_pedal
+  [6898] atm_pressure_current
+  [726C] crank_stall_flag
+[END OF REPLACED NAMES]
+
 ================================================================================
 MYSTERY SUBROUTINES — ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

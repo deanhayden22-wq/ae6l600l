@@ -1,0 +1,261 @@
+; Channels for docs/car-log-list.md, one group per drive.  Paste ONE group into logcfg.txt, "type = ssmcan" part, above the TRIGGER section.
+; Not yet tried on the car.  Made by scripts/trace/car_log_groups.py (item 443).
+
+;---------------- A. Full-throttle pull, 3rd and 4th gear (29 bytes) ----------------
+paramname = MapCode
+paramid = 0xFF9707
+scalingrpn = x
+
+paramname = RevCut
+paramid = 0xFF7CB8
+scalingrpn = x
+
+paramname = BoostOff
+paramid = 0xFF5D07
+scalingrpn = x
+
+paramname = KnkSig
+paramid = 0xFF8138
+isfloat = 1
+scalingrpn = x
+
+paramname = KnkThr
+paramid = 0xFF8154
+isfloat = 1
+scalingrpn = x
+
+paramname = KnkSlot
+paramid = 0xFF81AC
+scalingrpn = x
+
+paramname = TimCyl4
+paramid = 0xFF7E9C
+isfloat = 1
+scalingrpn = x
+
+paramname = KnkMode
+paramid = 0xFF3244
+scalingrpn = x
+
+paramname = IamStep
+paramid = 0xFF323C
+isfloat = 1
+scalingrpn = x
+
+paramname = PumpDuty
+paramid = 0xFF8354
+isfloat = 1
+scalingrpn = x
+
+paramname = PumpFlow
+paramid = 0xFF8360
+isfloat = 1
+scalingrpn = x
+
+;---------------- B. Normal mixed drive with lifts and shifts (30 bytes) ----------------
+paramname = ECU_load
+paramid = 0xFF63F8
+isfloat = 1
+scalingrpn = x
+
+paramname = TransFuel
+paramid = 0xFF73B4
+isfloat = 1
+scalingrpn = x
+
+paramname = CL_tgt
+paramid = 0xFF77C8
+isfloat = 1
+scalingrpn = x
+
+paramname = TipPull
+paramid = 0xFF805C
+isfloat = 1
+scalingrpn = x
+
+paramname = ClutPull
+paramid = 0xFF7EC8
+isfloat = 1
+scalingrpn = x
+
+paramname = TipGate
+paramid = 0xFF6254
+scalingrpn = x
+
+paramname = RpmMode
+paramid = 0xFF6790
+scalingrpn = x
+
+paramname = MapRPM
+paramid = 0xFF679C
+isfloat = 1
+scalingrpn = x
+
+paramname = TqDown
+paramid = 0xFF8558
+isfloat = 1
+scalingrpn = x
+
+;---------------- C. Overrun: coast in gear from 4000 rpm to idle, five times (24 bytes) ----------------
+paramname = CutTier
+paramid = 0xFF7C9A
+scalingrpn = x
+
+paramname = CutEnd
+paramid = 0xFF5FB7
+scalingrpn = x
+
+paramname = PostCut
+paramid = 0xFF7464
+scalingrpn = x
+
+paramname = PostFuel
+paramid = 0xFF7BCC
+isfloat = 1
+scalingrpn = x
+
+paramname = RearO2
+paramid = 0xFF43FC
+isfloat = 1
+scalingrpn = x
+
+paramname = RearTrim
+paramid = 0xFF7912
+scalingrpn = x
+
+paramname = LeanStep
+paramid = 0xFF77D8
+isfloat = 1
+scalingrpn = x
+
+paramname = IdlePcor
+paramid = 0xFF89C8
+isfloat = 1
+scalingrpn = x
+
+paramname = IdlePwant
+paramid = 0xFF89B8
+isfloat = 1
+scalingrpn = x
+
+;---------------- D. Highway, 10 minutes (23 bytes) ----------------
+paramname = CruiseW
+paramid = 0xFF90A8
+isfloat = 1
+scalingrpn = x
+
+paramname = CruiseReq
+paramid = 0xFF90BE
+scalingrpn = x
+
+paramname = CCtorque
+paramid = 0xFF6155
+scalingrpn = x
+
+paramname = CCreq
+paramid = 0xFF60AC
+isfloat = 1
+scalingrpn = x
+
+paramname = CamErr
+paramid = 0xFF9184
+isfloat = 1
+scalingrpn = x
+
+paramname = CamHold
+paramid = 0xFF9288
+isfloat = 1
+scalingrpn = x
+
+paramname = Rough
+paramid = 0xFF9FC9
+scalingrpn = x
+
+paramname = Mis1
+paramid = 0xFF9FD1
+scalingrpn = x
+
+paramname = Mis2
+paramid = 0xFF9FD2
+scalingrpn = x
+
+paramname = Mis3
+paramid = 0xFF9FD3
+scalingrpn = x
+
+paramname = Mis4
+paramid = 0xFF9FD4
+scalingrpn = x
+
+;---------------- E. Warm idle, 3 minutes (34 bytes) ----------------
+paramname = IdlT1
+paramid = 0xFF320C
+isfloat = 1
+scalingrpn = x
+
+paramname = IdlT2
+paramid = 0xFF3214
+isfloat = 1
+scalingrpn = x
+
+paramname = IdlT3
+paramid = 0xFF321C
+isfloat = 1
+scalingrpn = x
+
+paramname = IdlT4
+paramid = 0xFF3224
+isfloat = 1
+scalingrpn = x
+
+paramname = IdlF1
+paramid = 0xFF31BC
+isfloat = 1
+scalingrpn = x
+
+paramname = IdlF2
+paramid = 0xFF31C4
+isfloat = 1
+scalingrpn = x
+
+paramname = IdlF3
+paramid = 0xFF31CC
+isfloat = 1
+scalingrpn = x
+
+paramname = IdlF4
+paramid = 0xFF31D4
+isfloat = 1
+scalingrpn = x
+
+paramname = IdlLimA
+paramid = 0xFF89EB
+scalingrpn = x
+
+paramname = IdlLimB
+paramid = 0xFF89ED
+scalingrpn = x
+
+;---------------- F. Cold start, first 60 seconds (14 bytes) ----------------
+paramname = AirValve
+paramid = 0xFF8E7E
+scalingrpn = x
+
+paramname = ColdTim
+paramid = 0xFF7FBC
+isfloat = 1
+scalingrpn = x
+
+paramname = Tumble1
+paramid = 0xFF6458
+isfloat = 1
+scalingrpn = x
+
+paramname = Tumble2
+paramid = 0xFF645C
+isfloat = 1
+scalingrpn = x
+
+paramname = CruiseReq2
+paramid = 0xFF90BE
+scalingrpn = x

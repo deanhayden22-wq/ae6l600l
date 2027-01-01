@@ -1,0 +1,182 @@
+====================================================================================================================
+289 SINGLE NUMBERS OF TIMING AND KNOCK THAT NO DEFINITION NAMES; THE LEFTOVER FINE CORRECTION STEPS DO NOTHING
+====================================================================================================================
+Date           : 2026-12-30 (Batch 36 row 236, corrections item 426)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_constants.py (all PASS); fn_dump listings.
+Builds on      : items 111, 114, 128, 411, 424 and docs/knock.md.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 236): which single numbers decide timing and knock, and which knock limits sit outside the definition file?
+
+  THE LIST is docs/constants/timing-and-knock.md: 289 numbers with value, use and function, made by scripts/mapping/constant_uses.py.
+  CHECK (emu_constants.py): 178 plain comparisons in this area, 121 reached and right, 0 wrong, 2 right at first and then the next one of a
+  list, 57 not reached.
+  THE TUNE changed one: 0x0D29C4, 0 -> 438 (item 111).
+  FINE CORRECTION: the tune changed the steps to +0.25 / -1.01.  Five numbers beside them (0x0D2F54..60, 0x0D2F68) still hold the stock
+  steps 0.35 / 1.4 / 2.8.  They go to [8290].  Its only reader, 0x045BFE, multiplies it by record 0x0AE2CC (35 cells, all 0) and adds
+  the result to IAM.  So leaving them alone was harmless.  [observed in bytes]
+  IAM: 0x045BFE halves the step at a change of direction; 0x045F68 goes over to fine learning at a step of 0.0625 or less, or after two steps that end at IAM 0 or 1 ([8276], 0x045F12).
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x0418AC ====
+CONTRACT   [8008] = record 0x0AE164 of the enrichment, let down 0.003 per pass; the record is 1 everywhere.
+LISTING
+; function 0x0418AC..0x0418FC  40 instructions  rom AE5L600L 20g rev 20.19c.bin
+0418AC: 2FE6  mov.l r14,@-r15
+0418AE: 4F22  sts.l pr,@-r15
+0418B0: D21F  mov.l @(0x041930),r2          ; = 0xFFFF7BE4 RAM
+0418B2: F428  fmov.s @r2,fr4
+0418B4: D21F  mov.l @(0x041934),r2          ; = 0xFFFF798C RAM
+0418B6: F928  fmov.s @r2,fr9
+0418B8: F490  fadd fr9,fr4
+0418BA: D21F  mov.l @(0x041938),r2          ; = 0x000BE960 ROM
+0418BC: 420B  jsr @r2                       ; -> 0x0BE960
+0418BE: F58D  fldi0 fr5
+0418C0: DE1E  mov.l @(0x04193C),r14         ; = 0xFFFF8010 RAM
+0418C2: FE0A  fmov.s fr0,@r14
+0418C4: F9E8  fmov.s @r14,fr9
+0418C6: E0FC  mov #-4,r0
+0418C8: F8E6  fmov.s @(r0,r14),fr8
+0418CA: F895  fcmp/gt fr9,fr8
+0418CC: 8903  bt 0x0418D6
+0418CE: F8E8  fmov.s @r14,fr8
+0418D0: E0FC  mov #-4,r0
+0418D2: A009  bra 0x0418E8
+0418D4: FE87  fmov.s fr8,@(r0,r14)
+0418D6: F4E6  fmov.s @(r0,r14),fr4
+0418D8: D219  mov.l @(0x041940),r2          ; = 0x000D2C04 CAL
+0418DA: F828  fmov.s @r2,fr8
+0418DC: F481  fsub fr8,fr4
+0418DE: D216  mov.l @(0x041938),r2          ; = 0x000BE960 ROM
+0418E0: 420B  jsr @r2                       ; -> 0x0BE960
+0418E2: F5E8  fmov.s @r14,fr5
+0418E4: E0FC  mov #-4,r0
+0418E6: FE07  fmov.s fr0,@(r0,r14)
+0418E8: D416  mov.l @(0x041944),r4          ; = 0x000AE164 DESC
+0418EA: D217  mov.l @(0x041948),r2          ; = 0x000BE830 ROM
+0418EC: E0FC  mov #-4,r0
+0418EE: 420B  jsr @r2                       ; -> 0x0BE830
+0418F0: F4E6  fmov.s @(r0,r14),fr4
+0418F2: E0F8  mov #-8,r0
+0418F4: FE07  fmov.s fr0,@(r0,r14)
+0418F6: 4F26  lds.l @r15+,pr
+0418F8: 000B  rts
+0418FA: 6EF6  mov.l @r15+,r14
+;   pool 0x041930: .long 0xFFFF7BE4  RAM
+;   pool 0x041934: .long 0xFFFF798C  RAM
+;   pool 0x041938: .long 0x000BE960  ROM
+;   pool 0x04193C: .long 0xFFFF8010  RAM
+;   pool 0x041940: .long 0x000D2C04  CAL
+;   pool 0x041944: .long 0x000AE164  DESC
+;   pool 0x041948: .long 0x000BE830  ROM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AE164 1D float32 x5 data 1..1
+
+==== 0x0434F2 ====
+CONTRACT   [80E8] = 0: loads and steps are 0, so this timing term is dead.
+LISTING
+; function 0x0434F2..0x043522  24 instructions  rom AE5L600L 20g rev 20.19c.bin
+0434F2: 4F22  sts.l pr,@-r15
+0434F4: D50D  mov.l @(0x04352C),r5          ; = 0xFFFF80EC RAM
+0434F6: 6250  mov.b @r5,r2
+0434F8: 2228  tst r2,r2
+0434FA: 8B0B  bf 0x043514
+0434FC: E0FC  mov #-4,r0
+0434FE: F456  fmov.s @(r0,r5),fr4
+043500: D217  mov.l @(0x043560),r2          ; = 0x000D2D30 CAL
+043502: F828  fmov.s @r2,fr8
+043504: F481  fsub fr8,fr4
+043506: D217  mov.l @(0x043564),r2          ; = 0x000BE960 ROM
+043508: 420B  jsr @r2                       ; -> 0x0BE960
+04350A: F58D  fldi0 fr5
+04350C: D507  mov.l @(0x04352C),r5          ; = 0xFFFF80EC RAM
+04350E: E0FC  mov #-4,r0
+043510: A004  bra 0x04351C
+043512: F507  fmov.s fr0,@(r0,r5)
+043514: D214  mov.l @(0x043568),r2          ; = 0x000D2D34 CAL
+043516: F828  fmov.s @r2,fr8
+043518: E0FC  mov #-4,r0
+04351A: F587  fmov.s fr8,@(r0,r5)
+04351C: 4F26  lds.l @r15+,pr
+04351E: 000B  rts
+043520: 0009  nop
+;   pool 0x04352C: .long 0xFFFF80EC  RAM
+;   pool 0x043560: .long 0x000D2D30  CAL
+;   pool 0x043564: .long 0x000BE960  ROM
+;   pool 0x043568: .long 0x000D2D34  CAL
+
+==== 0x045F68 ====
+CONTRACT   After an IAM step: stay in IAM learning while the step is over 0.0625 and [8276] is under 2, else fine learning.
+LISTING
+; function 0x045F68..0x045F9A  25 instructions  rom AE5L600L 20g rev 20.19c.bin
+045F68: D22C  mov.l @(0x04601C),r2          ; = 0xFFFF3244 RAM
+045F6A: E0F8  mov #-8,r0
+045F6C: F826  fmov.s @(r0,r2),fr8
+045F6E: D245  mov.l @(0x046084),r2          ; = 0x000D2EE8 CAL
+045F70: F928  fmov.s @r2,fr9
+045F72: F895  fcmp/gt fr9,fr8
+045F74: 8B0B  bf 0x045F8E
+045F76: D642  mov.l @(0x046080),r6          ; = 0xFFFF8276 RAM
+045F78: 6660  mov.b @r6,r6
+045F7A: D543  mov.l @(0x046088),r5          ; = 0x000D29A7 CAL
+045F7C: 6250  mov.b @r5,r2
+045F7E: 3622  cmp/hs r2,r6
+045F80: 8905  bt 0x045F8E
+045F82: D626  mov.l @(0x04601C),r6          ; = 0xFFFF3244 RAM
+045F84: 6060  mov.b @r6,r0
+045F86: C9FC  and #252,r0
+045F88: CB02  or #2,r0
+045F8A: 000B  rts
+045F8C: 2600  mov.b r0,@r6
+045F8E: D623  mov.l @(0x04601C),r6          ; = 0xFFFF3244 RAM
+045F90: 6060  mov.b @r6,r0
+045F92: C9FC  and #252,r0
+045F94: CB01  or #1,r0
+045F96: 000B  rts
+045F98: 2600  mov.b r0,@r6
+;   pool 0x04601C: .long 0xFFFF3244  RAM
+;   pool 0x046080: .long 0xFFFF8276  RAM
+;   pool 0x046084: .long 0x000D2EE8  CAL
+;   pool 0x046088: .long 0x000D29A7  CAL
+
+==== 0x042A32 ====
+CONTRACT   [8084] = 0 when [7EEB] is set, else let down by 10 to 0.
+LISTING
+; function 0x042A32..0x042A60  23 instructions  rom AE5L600L 20g rev 20.19c.bin
+042A32: 4F22  sts.l pr,@-r15
+042A34: D20C  mov.l @(0x042A68),r2          ; = 0xFFFF7EEB RAM
+042A36: 6020  mov.b @r2,r0
+042A38: 8801  cmp/eq #1,r0
+042A3A: 8B04  bf 0x042A46
+042A3C: D20B  mov.l @(0x042A6C),r2          ; = 0x000D2CA8 CAL
+042A3E: F828  fmov.s @r2,fr8
+042A40: D608  mov.l @(0x042A64),r6          ; = 0xFFFF8084 RAM
+042A42: A00A  bra 0x042A5A
+042A44: F68A  fmov.s fr8,@r6
+042A46: D607  mov.l @(0x042A64),r6          ; = 0xFFFF8084 RAM
+042A48: F468  fmov.s @r6,fr4
+042A4A: D209  mov.l @(0x042A70),r2          ; = 0x000D2CAC CAL
+042A4C: F828  fmov.s @r2,fr8
+042A4E: F481  fsub fr8,fr4
+042A50: D208  mov.l @(0x042A74),r2          ; = 0x000BE960 ROM
+042A52: 420B  jsr @r2                       ; -> 0x0BE960
+042A54: F58D  fldi0 fr5
+042A56: D603  mov.l @(0x042A64),r6          ; = 0xFFFF8084 RAM
+042A58: F60A  fmov.s fr0,@r6
+042A5A: 4F26  lds.l @r15+,pr
+042A5C: 000B  rts
+042A5E: 0009  nop
+;   pool 0x042A64: .long 0xFFFF8084  RAM
+;   pool 0x042A68: .long 0xFFFF7EEB  RAM
+;   pool 0x042A6C: .long 0x000D2CA8  CAL
+;   pool 0x042A70: .long 0x000D2CAC  CAL
+;   pool 0x042A74: .long 0x000BE960  ROM

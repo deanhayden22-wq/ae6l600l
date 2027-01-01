@@ -1,3 +1,17 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x004BCA   charge_validation_check                  now front_o2_zero_default
+  0x01076A   charge_workspace_init                    now trap_log_clear
+  0x04793C   ol_fuel_learning_update                  now kept_memory_check_all
+  0x048732   ol_fuel_correction_calc                  now kept_block_reinit
+  0x04AED4   ol_ignition_timing_A                     now event25_misfire_mon_ch0_body
+  0x04AF12   ol_ignition_timing_B                     now event26_misfire_mon_ch1_body
+  0x04AFC4   ol_sensor_processing                     now throttle_servo_task_body
+  0x04B0FC   ol_can_comm_dispatch                     now can_sent_interrupt_scan
+  0x0BE980   uint8_unpack                             now check_u8_complement_pair
+  [8EDC]     ol_dispatch_gate                         now gate_8EDC
+[END OF REPLACED NAMES]
+
 ================================================================================
 SECONDARY SUB-TASK TABLE B — COMPLETE ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

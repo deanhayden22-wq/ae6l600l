@@ -1,3 +1,33 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x033658   afc_sensor_prep                          now cl_target_step_on_enable_77CC
+  0x033CC0   cl_fuel_target_A                         now cl_target_load_table
+  0x033D1C   cl_fuel_target_B                         now cl_target_vapour_term_77E4
+  0x033FCE   afc_target_calc                          now cl_target_warmup_limit_7800
+  0x0342A8   afc_pi_controller                        now cl_handover_error_7814_7818
+  0x03439E   afc_enable_gate                          now cl_target_addend_781C_const
+  0x0343CE   afc_output_clamp                         now write_7820_from_ol_delay
+  0x0345A4   cl_active_check                          now afl_enable_conjunctions_78A3_7883
+  [61F4]     engine_mode_bits                         now option_byte_61F4
+  [6350]     ect_current                              now coolant_temp
+  [6624]     rpm_current                              now rpm
+Main cells this note mentions, as settled now (the note may read them differently):
+  [620C] manifold_pressure
+  [6350] coolant_temp
+  [6354] coolant_temp_70_on_fault
+  [63F8] engine_load
+  [62DC] throttle_plate_angle
+  [65F6] pos_irq_absent_copy_65F6
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+  [6898] atm_pressure_current
+  [726C] crank_stall_flag
+  [7448] closed_loop_active
+  [77C8] cl_lambda_target_out
+  [43FC] rear_o2_volts_raw
+[END OF REPLACED NAMES]
+
 ================================================================================
 CL/OL TRANSITION & AFL PERSISTENCE — CONSOLIDATED ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)

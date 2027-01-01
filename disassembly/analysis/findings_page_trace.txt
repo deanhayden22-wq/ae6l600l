@@ -1,0 +1,25 @@
+====================================================================================================================
+ONE PAGE WITH THE FINDINGS THAT MATTER FOR THE TUNE
+====================================================================================================================
+Date           : 2026-12-30 (Batch 39 row 264, corrections item 452)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_findings_page.py (all PASS); fn_dump listings.
+Builds on      : items 106 to 451.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 264): which of about 345 items matter to someone who edits the tune or reads its logs?
+
+  docs/findings-for-the-tune.md: four things to look at first, 15 subjects to know before an edit, the injector swap, odd log
+  values, signs on the car, flashing.  46 items are cited.
+  Checked: every cited item and address exists; seven numbers were read again from the ROMs [P1..P4].
+
+LIMITS
+  The page repeats the items; it proves nothing new.  The choice of what matters is mine.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

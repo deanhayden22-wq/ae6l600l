@@ -1,0 +1,81 @@
+====================================================================================================================
+WHAT THE PROGRAM DOES WITH HOT AND WITH COLD INTAKE AIR
+====================================================================================================================
+Date           : 2026-12-30 (Batch 43 row 294, corrections item 481)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_hot_intake_air.py (all PASS); fn_dump listings.
+Builds on      : items 126 (boost), 128 (timing sum), 478.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 294): what does the program take away when the air is hot, in degrees, psi and fuel, and do the logs show it?
+
+METHOD
+  scripts/trace/emu_hot_intake_air.py: the sensor is fed as volts, four driving states, 20.19e, 20.19c, stock.
+  scripts/trace/intake_air_in_logs.py: timing against intake air at the same rpm and load (cells of 200 rpm x 0.1 load, no knock correction, IAM 1).
+
+OBSERVED IN THE EMULATOR (timing deg, boost target psi abs, wastegate duty %)
+  intake air C            -20    -10      0      5     10     20     40     80
+  20.19e idle            target      4.5    5.0    5.3    5.3    5.3    5.3    5.3    5.3
+  20.19e cruise          timing     26.7   26.7   26.7   26.7   26.7   25.7   24.3   21.5
+  20.19e cruise          target     24.4   27.2   28.7   28.7   28.7   28.7   28.7   28.7
+  20.19e cruise          duty       43.1   59.7   71.3   76.8   80.0   80.0   80.0   80.0
+  20.19e full pedal 3000 timing     15.6   15.6   15.6   15.6   15.6   14.6   13.2   10.3
+  20.19e full pedal 3000 target     27.3   30.6   32.2   32.2   32.2   32.2   32.2   32.2
+  20.19e full pedal 3000 duty       46.0   58.1   69.4   74.7   80.0   80.0   80.0   80.0
+  20.19e full pedal 5000 timing     18.9   18.9   18.9   18.9   18.9   17.8   16.4   13.6
+  20.19e full pedal 5000 target     27.8   31.1   32.7   32.7   32.7   32.7   32.7   32.7
+  20.19e full pedal 5000 duty        4.9   47.2   56.3   60.7   65.0   65.0   65.0   65.0
+  20.19c idle            target      4.5    5.0    5.3    5.3    5.3    5.3    5.3    5.3
+  20.19c cruise          timing     26.7   26.7   26.7   26.7   26.7   25.7   24.3   21.5
+  20.19c cruise          target     24.4   27.2   28.7   28.7   28.7   28.7   28.7   28.7
+  20.19c cruise          duty       43.1   59.7   71.3   76.8   80.0   80.0   80.0   80.0
+  20.19c full pedal 3000 timing     15.6   15.6   15.6   15.6   15.6   14.6   13.2   10.3
+  20.19c full pedal 3000 target     28.2   31.5   33.2   33.2   33.2   33.2   33.2   33.2
+  20.19c full pedal 3000 duty       46.0   58.1   69.4   74.7   80.0   80.0   80.0   80.0
+  20.19c full pedal 5000 timing     18.9   18.9   18.9   18.9   18.9   17.8   16.4   13.6
+  20.19c full pedal 5000 target     29.5   32.9   34.7   34.7   34.7   34.7   34.7   34.7
+  20.19c full pedal 5000 duty       39.1   52.3   61.9   65.8   69.7   69.7   70.0   70.3
+  stock  idle            target      3.3    3.5    3.6    3.7    3.7    3.9    3.9    3.9
+  stock  cruise          timing     48.2   48.2   47.1   46.6   46.1   45.0   42.9   39.1
+  stock  cruise          target     19.2   19.9   20.7   21.1   21.5   22.2   22.2   22.2
+  stock  cruise          duty       22.6   34.4   53.4   60.9   68.3   73.6   78.4   84.9
+  stock  full pedal 3000 timing     17.1   17.1   16.0   15.5   15.0   13.9   11.8    7.9
+  stock  full pedal 3000 target     24.2   25.2   26.1   26.6   27.1   28.0   28.0   28.0
+  stock  full pedal 3000 duty        4.9    4.9   20.5   45.3   64.2   69.3   73.7   79.9
+  stock  full pedal 5000 timing     23.3   23.3   22.3   21.7   21.2   20.2   18.1   14.2
+  stock  full pedal 5000 target     24.0   24.9   25.9   26.3   26.8   27.7   27.7   27.7
+  stock  full pedal 5000 duty        5.0    4.4    4.4    5.0    4.7    4.8    4.7    4.8
+
+
+OBSERVED IN THE LOGS (F)
+  20.19c n 65627 slope deg per 10 F -0.4 IAT spread 16.7
+  20.19e n 74379 slope deg per 10 F -0.38 IAT spread 11.1
+     /logs/8-2 20.19c/log0005 1592 s stand [142, 135, 124, 100, 93, 91] mean mph first 2 min 30
+     logs/12-9 20.19e/log0004 562 s stand [142, 145, 120, 109, 108, None] mean mph first 2 min 21
+     /logs/8-2 20.19c/log0007 185 s stand [140, 136, 124, 140, None, None] mean mph first 2 min 23
+     logs/12-9 20.19e/log0002 226 s stand [131, None, None, None, None, None] mean mph first 2 min 0
+     4 weekend 20.19c/log0011 182 s stand [108, 81, 84, 86, None, None] mean mph first 2 min 23
+     4 weekend 20.19c/log0007 281 s stand [163, 154, 138, 126, 109, None] mean mph first 2 min 16
+     /logs/8-2 20.19c/log0006 312 s stand [149, 151, 145, 113, 106, 115] mean mph first 2 min 28
+     ogs/8-4 2 20.19c/log0001 203 s stand [113, 115, 111, 104, 102, 106] mean mph first 2 min 27
+  pulls 259 IAT at start F: min, 10%, median, 90%, max [36, 45, 82, 102, 153] change in the pull, median 0.0
+
+
+READING IT
+  1  HOT AIR costs timing only: 0.39 deg per 10 F above about 50 F.  The logs give 0.38 and 0.40.  Fuel, boost target, wastegate duty, throttle, cams and idle do not change.
+     It needs load: nothing up to 0.4, all of it from 0.6 (activation table).  So idle and light cruise keep their timing.
+  2  A pull at the median of the logs (82 F) runs 1.6 deg under the map, at 102 F 2.4 deg, at 153 F (the hottest) 4.3 deg.  That is "Timing Compensation A (IAT)", not knock.
+  3  COLD AIR takes boost: the first wastegate duty is reduced under 50 F, the target under 32 F.  At 41 F: duty 80 -> 75 at 3000 rpm.  The logs go down to 36 F, so only the duty part has been in use.
+  4  After a stand the intake air reads up to 163 F.  Two minutes after rolling off it is still 86 to 140 F.
+  5  STOCK takes more timing (9.2 instead of 5.3 deg from 10 to 80 C at 3000 rpm), and lowers its target from 68 F down.
+
+LIMITS
+  "Under the map" is against air under 50 F.  The sensor sits at the MAF, before the turbo: it does not see the charge temperature after the intercooler.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

@@ -1,0 +1,115 @@
+====================================================================================================================
+42 TABLES IN ECUFLASH DO NOTHING IN THE CURRENT TUNE: ONE LIST
+====================================================================================================================
+Date           : 2026-12-30 (Batch 35 row 227, corrections item 417)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_tables_without_effect.py (all PASS); fn_dump listings.
+Builds on      : items 36, 120, 121, 122, 123, 128, 222, 309, 345 and 356.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 227): which defined tables do nothing when edited?
+
+  42, listed with their switch in docs/tables-without-effect.md.
+
+  1. FIRST PASS: each of 291 tables with a known reader was changed and its reader run from random RAM states.  206 changed something.
+  2. The others, and those switched off further down, were read in the listing.  Each switch was then tested both ways [A1..A12 B1..B4].
+  3. "CL to OL Delay" = 0 [observed, 0x0CBC62] makes the seven delay limits and the five transition numbers idle [B1 B2].
+     They only set the delay to 0, or run a counter [79C2] that is compared with it.
+  4. Idle Speed Target B needs coolant [6354] of 119 C or more in the first passes after a start [A7].
+  5. 0x0D39A8 needs a speed below 0 (0x0D2D24 = 0.0) and an rpm window 10000..10000: off twice [A12].
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x04346E ====
+CONTRACT   Count [80EC] from table 0x0D39A8; never read: needs speed < 0x0D2D24 = 0 and rpm in an empty window.
+LISTING
+; function 0x04346E..0x0434F2  66 instructions  rom AE5L600L 20g rev 20.19c.bin
+04346E: 2FE6  mov.l r14,@-r15
+043470: 4F22  sts.l pr,@-r15
+043472: D22F  mov.l @(0x043530),r2          ; = 0xFFFF62F8 RAM
+043474: F828  fmov.s @r2,fr8
+043476: D22F  mov.l @(0x043534),r2          ; = 0xFFFF65FC RAM
+043478: F928  fmov.s @r2,fr9
+04347A: D22F  mov.l @(0x043538),r2          ; = 0xFFFF6624 RAM
+04347C: F428  fmov.s @r2,fr4
+04347E: D22F  mov.l @(0x04353C),r2          ; = 0xFFFF6350 RAM
+043480: F628  fmov.s @r2,fr6
+043482: D628  mov.l @(0x043524),r6          ; = 0xFFFF5BE3 RAM
+043484: 6E60  mov.b @r6,r14
+043486: D22E  mov.l @(0x043540),r2          ; = 0x000D2A0C CAL
+043488: F728  fmov.s @r2,fr7
+04348A: F785  fcmp/gt fr8,fr7
+04348C: 8929  bt 0x0434E2
+04348E: D22D  mov.l @(0x043544),r2          ; = 0x000D2D20 CAL
+043490: F728  fmov.s @r2,fr7
+043492: F785  fcmp/gt fr8,fr7
+043494: 8B25  bf 0x0434E2
+043496: 2EE8  tst r14,r14
+043498: 8B1A  bf 0x0434D0
+04349A: D524  mov.l @(0x04352C),r5          ; = 0xFFFF80EC RAM
+04349C: 8451  mov.b @(1,r5),r0
+04349E: 8801  cmp/eq #1,r0
+0434A0: 8B16  bf 0x0434D0
+0434A2: D229  mov.l @(0x043548),r2          ; = 0x000D2D24 CAL
+0434A4: F828  fmov.s @r2,fr8
+0434A6: F895  fcmp/gt fr9,fr8
+0434A8: 8B12  bf 0x0434D0
+0434AA: D228  mov.l @(0x04354C),r2          ; = 0x000D2D28 CAL
+0434AC: F828  fmov.s @r2,fr8
+0434AE: F845  fcmp/gt fr4,fr8
+0434B0: 890E  bt 0x0434D0
+0434B2: D227  mov.l @(0x043550),r2          ; = 0x000D2D2C CAL
+0434B4: F828  fmov.s @r2,fr8
+0434B6: F845  fcmp/gt fr4,fr8
+0434B8: 8B0A  bf 0x0434D0
+0434BA: D226  mov.l @(0x043554),r2          ; = 0x000D2A1C CAL
+0434BC: F828  fmov.s @r2,fr8
+0434BE: F865  fcmp/gt fr6,fr8
+0434C0: 8906  bt 0x0434D0
+0434C2: D425  mov.l @(0x043558),r4          ; = 0x000AE000 DESC
+0434C4: D225  mov.l @(0x04355C),r2          ; = 0x000BE874 ROM
+0434C6: 420B  jsr @r2                       ; -> 0x0BE874
+0434C8: 0009  nop
+0434CA: D518  mov.l @(0x04352C),r5          ; = 0xFFFF80EC RAM
+0434CC: A00C  bra 0x0434E8
+0434CE: 2500  mov.b r0,@r5
+0434D0: D516  mov.l @(0x04352C),r5          ; = 0xFFFF80EC RAM
+0434D2: 6250  mov.b @r5,r2
+0434D4: 662C  extu.b r2,r6
+0434D6: 4615  cmp/pl r6
+0434D8: 8B06  bf 0x0434E8
+0434DA: 6250  mov.b @r5,r2
+0434DC: 72FF  add #-1,r2
+0434DE: A003  bra 0x0434E8
+0434E0: 2520  mov.b r2,@r5
+0434E2: E200  mov #0,r2
+0434E4: D511  mov.l @(0x04352C),r5          ; = 0xFFFF80EC RAM
+0434E6: 2520  mov.b r2,@r5
+0434E8: 60E3  mov r14,r0
+0434EA: 8051  mov.b r0,@(1,r5)
+0434EC: 4F26  lds.l @r15+,pr
+0434EE: 000B  rts
+0434F0: 6EF6  mov.l @r15+,r14
+;   pool 0x043524: .long 0xFFFF5BE3  RAM
+;   pool 0x04352C: .long 0xFFFF80EC  RAM
+;   pool 0x043530: .long 0xFFFF62F8  RAM
+;   pool 0x043534: .long 0xFFFF65FC  RAM
+;   pool 0x043538: .long 0xFFFF6624  RAM
+;   pool 0x04353C: .long 0xFFFF6350  RAM
+;   pool 0x043540: .long 0x000D2A0C  CAL
+;   pool 0x043544: .long 0x000D2D20  CAL
+;   pool 0x043548: .long 0x000D2D24  CAL
+;   pool 0x04354C: .long 0x000D2D28  CAL
+;   pool 0x043550: .long 0x000D2D2C  CAL
+;   pool 0x043554: .long 0x000D2A1C  CAL
+;   pool 0x043558: .long 0x000AE000  DESC
+;   pool 0x04355C: .long 0x000BE874  ROM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AE000 1D uint8 x8 data 0..0 (cell type set by wrapper 0x0BE874, typecode byte 0x00 not read; axis float32)

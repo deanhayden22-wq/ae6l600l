@@ -63,6 +63,7 @@ Usage:
 """
 import argparse
 import os
+import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -102,6 +103,21 @@ SCALE_AXIS = [
     ("Per Injector Pulse Width Compensation B", "X"),
     ("Per Injector Pulse Width Compensation C", "X"),
     ("Per Injector Pulse Width Compensation D", "X"),
+]
+
+# ---------------------------------------------------------------------------
+# GROUP 4 -- in injector time or injector flow, but NO definition names them,
+# so ECUFlash cannot show them (corrections items 324, 339, 414, 416).
+# All big-endian float32.  (address, count, "k" multiply / "1/k" divide, note)
+# ---------------------------------------------------------------------------
+UNDEFINED = [
+    (0xCC400, 1, "k", "small-pulse multiplier works under this base pulse, us"),
+    (0xCD058, 8, "k", "small-pulse multiplier, pulse axis, us"),
+    (0xCBE08, 1, "k", "shortest injector pulse without dead time, us; "
+                      "or the shortest the new injector's data sheet allows"),
+    (0xD6028, 1, "1/k", "fuel pump step: injector size, cc/s"),
+    (0xC14D0, 1, "1/k", "fuel use sent to the dash: injector size, cc/s"),
+    (0xC7360, 8, "k", "rear oxygen sensor test only: fuel flow axis, ms x rpm / 60"),
 ]
 
 # ---------------------------------------------------------------------------
@@ -228,6 +244,9 @@ def main():
             axis = t.x_axis if ax == "X" else t.y_axis
             print("  0x%05X  %-52s  axis @0x%05X '%s'"
                   % (t.address, name, axis.address, axis.name))
+        print("\n-- GROUP 4: no definition, float32 --")
+        for addr, n, how, note in UNDEFINED:
+            print("  0x%05X  x%-3d times %-4s %s" % (addr, n, how, note))
         print("\n-- REPLACE FROM THE NEW INJECTOR'S DATA SHEET (not a flow ratio) --")
         lat = d.get("Injector Latency_")
         print("  0x%05X  %-52s  %s" % (lat.address, "Injector Latency_",
@@ -286,6 +305,18 @@ def main():
         print("  now : %s" % fmt(cur))
         print("  NEW : %s" % fmt(new))
         _ = raw
+
+    print()
+    print("=" * 78)
+    print("GROUP 4 -- NO definition: ECUFlash does not show these")
+    print("=" * 78)
+    for addr, n, how, note in UNDEFINED:
+        cur = list(struct.unpack(">%df" % n, buf[addr:addr + 4 * n]))
+        f = k if how == "k" else 1.0 / k
+        print("\n0x%05X  float32 x %d, times %s" % (addr, n, how))
+        print("  (%s)" % note)
+        print("  now : %s" % fmt(cur))
+        print("  NEW : %s" % fmt([v * f for v in cur]))
 
     print()
     print("=" * 78)

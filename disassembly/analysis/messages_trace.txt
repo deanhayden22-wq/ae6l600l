@@ -1,0 +1,217 @@
+====================================================================================================================
+ONE TABLE OF 26 MESSAGES: 14 WAIT IN A QUEUE; NO SENDER CHECKS A FULL QUEUE; A LOST "DONE" COSTS AT MOST TEN MINUTES OF BATTERY
+====================================================================================================================
+Date           : 2026-12-30 (Batch 33 row 211, corrections item 401)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_messages.py (all PASS); fn_dump listings.
+Builds on      : items 398 (queues and lost passes), 396 (finished key-off).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 211): which messages exist, who sends them, and what is lost when a queue is full?
+
+  ONE SENDER (0x00DCE4)   Group and number pick an 8-byte record: task, number of values, routine.  Task 0xFFFF = run at once by the sender [M2].
+     Group 0 (9):  code failed, "clear codes", clear after a fault, key-on restart, key-off save; stay awake, done; all / one injector at once.
+     Group 1 (15): events 15 to 29 of 0x00FDB4 (events 0 to 14 have their own table 0x011BD4).  Start-up, engine stopped, crank windows, cam edges,
+                   misfire windows, network interrupts.
+     Group 2 (2):  scan-tool request in, answer out.
+  FULL QUEUE [M3]   10, 10, 30 and 230 places.  The next message is refused and the sender gets 1.
+     None of the direct senders reads that answer (listed call by call), and nothing counts it.  So it would be lost silently.
+     Which would hurt: a refused "code failed" message = that code is not set this time; a refused misfire window = one window less.
+     That a queue ever fills on the car is not shown; 230 places for code messages against 90 codes makes it unlikely.
+  POWER HOLD [M4]   Fourteen key-off jobs each send "stay awake" (+1 in [8E9A]) and later "done" (+1 in [8E9B]).  The ECU switches itself off when both are equal,
+     the engine stands and at least 6 passes went by.  With one "done" missing it waits 18750 passes of 32 ms = 600 s, then switches off anyway.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+==== 0x007160 ====
+CONTRACT   Clears crank position, cam-seen marks, tooth speed and tooth ratio, then sends event 22.
+LISTING
+; function 0x007160..0x00717C  14 instructions  rom AE5L600L 20g rev 20.19c.bin
+007160: 4F22  sts.l pr,@-r15
+007162: B09E  bsr 0x0072A2
+007164: 0009  nop
+007166: B2AC  bsr 0x0076C2
+007168: 0009  nop
+00716A: B495  bsr 0x007A98
+00716C: 0009  nop
+00716E: B520  bsr 0x007BB2
+007170: 0009  nop
+007172: E500  mov #0,r5
+007174: D314  mov.l @(0x0071C8),r3          ; = 0x0000FDB4 ROM
+007176: E416  mov #22,r4
+007178: 432B  jmp @r3                       ; -> 0x00FDB4
+00717A: 4F26  lds.l @r15+,pr
+;   pool 0x0071C8: .long 0x0000FDB4  ROM
+
+==== 0x0071A8 ====
+CONTRACT   Clears the cam-seen marks and sends event 14 with its argument.
+LISTING
+; function 0x0071A8..0x0071BE  11 instructions  rom AE5L600L 20g rev 20.19c.bin
+0071A8: 4F22  sts.l pr,@-r15
+0071AA: 7FFC  add #-4,r15
+0071AC: B289  bsr 0x0076C2
+0071AE: 2F40  mov.b r4,@r15
+0071B0: 65F0  mov.b @r15,r5
+0071B2: E40E  mov #14,r4
+0071B4: D304  mov.l @(0x0071C8),r3          ; = 0x0000FDB4 ROM
+0071B6: 655C  extu.b r5,r5
+0071B8: 7F04  add #4,r15
+0071BA: 432B  jmp @r3                       ; -> 0x00FDB4
+0071BC: 4F26  lds.l @r15+,pr
+;   pool 0x0071C8: .long 0x0000FDB4  ROM
+
+==== 0x007F44 ====
+CONTRACT   Every second call sends event 27 (byte 0xFFFF41D9 counts the calls).
+LISTING
+; function 0x007F44..0x007F68  18 instructions  rom AE5L600L 20g rev 20.19c.bin
+007F44: 2FE6  mov.l r14,@-r15
+007F46: 4F22  sts.l pr,@-r15
+007F48: DE21  mov.l @(0x007FD0),r14         ; = 0xFFFF41D9 RAM
+007F4A: 60E0  mov.b @r14,r0
+007F4C: 600C  extu.b r0,r0
+007F4E: C801  tst #1,r0
+007F50: 8D04  bt/s 0x007F5C
+007F52: 0009  nop
+007F54: D21F  mov.l @(0x007FD4),r2          ; = 0x0000FDB4 ROM
+007F56: E500  mov #0,r5
+007F58: 420B  jsr @r2                       ; -> 0x00FDB4
+007F5A: E41B  mov #27,r4
+007F5C: 63E0  mov.b @r14,r3
+007F5E: 7301  add #1,r3
+007F60: 2E30  mov.b r3,@r14
+007F62: 4F26  lds.l @r15+,pr
+007F64: 000B  rts
+007F66: 6EF6  mov.l @r15+,r14
+;   pool 0x007FD0: .long 0xFFFF41D9  RAM
+;   pool 0x007FD4: .long 0x0000FDB4  ROM
+
+==== 0x006316 ====
+CONTRACT   Sends event 29 (network interrupt).
+LISTING
+; function 0x006316..0x00631E  4 instructions  rom AE5L600L 20g rev 20.19c.bin
+006316: E500  mov #0,r5
+006318: D314  mov.l @(0x00636C),r3          ; = 0x0000FDB4 ROM
+00631A: 432B  jmp @r3                       ; -> 0x00FDB4
+00631C: E41D  mov #29,r4
+;   pool 0x00636C: .long 0x0000FDB4  ROM
+
+==== 0x00632C ====
+CONTRACT   Sends event 28 (network interrupt).
+LISTING
+; function 0x00632C..0x006334  4 instructions  rom AE5L600L 20g rev 20.19c.bin
+00632C: D30F  mov.l @(0x00636C),r3          ; = 0x0000FDB4 ROM
+00632E: E500  mov #0,r5
+006330: 432B  jmp @r3                       ; -> 0x00FDB4
+006332: E41C  mov #28,r4
+;   pool 0x00636C: .long 0x0000FDB4  ROM
+
+==== 0x04AF50 ====
+CONTRACT   Body of event 24: works on cam 0 or 1 by the message value, unless [8EDC] is set.
+LISTING
+; function 0x04AF50..0x04AF7C  22 instructions  rom AE5L600L 20g rev 20.19c.bin
+04AF50: D245  mov.l @(0x04B068),r2          ; = 0xFFFF8EDC RAM
+04AF52: 6620  mov.b @r2,r6
+04AF54: 2668  tst r6,r6
+04AF56: 8B0F  bf 0x04AF78
+04AF58: 6242  mov.l @r4,r2
+04AF5A: 2228  tst r2,r2
+04AF5C: 8B02  bf 0x04AF64
+04AF5E: D253  mov.l @(0x04B0AC),r2          ; = 0x00061850 ROM
+04AF60: 422B  jmp @r2                       ; -> 0x061850
+04AF62: E400  mov #0,r4
+04AF64: 6042  mov.l @r4,r0
+04AF66: 8801  cmp/eq #1,r0
+04AF68: 8B02  bf 0x04AF70
+04AF6A: D250  mov.l @(0x04B0AC),r2          ; = 0x00061850 ROM
+04AF6C: 422B  jmp @r2                       ; -> 0x061850
+04AF6E: E401  mov #1,r4
+04AF70: 6042  mov.l @r4,r0
+04AF72: 8802  cmp/eq #2,r0
+04AF74: 8900  bt 0x04AF78
+04AF76: 6242  mov.l @r4,r2
+04AF78: 000B  rts
+04AF7A: 0009  nop
+;   pool 0x04B068: .long 0xFFFF8EDC  RAM
+;   pool 0x04B0AC: .long 0x00061850  ROM
+
+==== 0x04AF88 ====
+CONTRACT   Body of event 22: schedules all four injectors with the time in the message, unless [8EDC] is set.
+LISTING
+; function 0x04AF88..0x04AF9A  9 instructions  rom AE5L600L 20g rev 20.19c.bin
+04AF88: D237  mov.l @(0x04B068),r2          ; = 0xFFFF8EDC RAM
+04AF8A: 6620  mov.b @r2,r6
+04AF8C: 2668  tst r6,r6
+04AF8E: 8B02  bf 0x04AF96
+04AF90: D249  mov.l @(0x04B0B8),r2          ; = 0x0003DC46 ROM
+04AF92: 422B  jmp @r2                       ; -> 0x03DC46
+04AF94: F448  fmov.s @r4,fr4
+04AF96: 000B  rts
+04AF98: 0009  nop
+;   pool 0x04B068: .long 0xFFFF8EDC  RAM
+;   pool 0x04B0B8: .long 0x0003DC46  ROM
+
+==== 0x04AF9A ====
+CONTRACT   Body of event 23: schedules one injector (number and time in the message), unless [8EDC] is set.
+LISTING
+; function 0x04AF9A..0x04AFB2  12 instructions  rom AE5L600L 20g rev 20.19c.bin
+04AF9A: D233  mov.l @(0x04B068),r2          ; = 0xFFFF8EDC RAM
+04AF9C: 6620  mov.b @r2,r6
+04AF9E: 2668  tst r6,r6
+04AFA0: 8B05  bf 0x04AFAE
+04AFA2: 6242  mov.l @r4,r2
+04AFA4: 7404  add #4,r4
+04AFA6: F448  fmov.s @r4,fr4
+04AFA8: D644  mov.l @(0x04B0BC),r6          ; = 0x0003DCB6 ROM
+04AFAA: 462B  jmp @r6                       ; -> 0x03DCB6
+04AFAC: 6423  mov r2,r4
+04AFAE: 000B  rts
+04AFB0: 0009  nop
+;   pool 0x04B068: .long 0xFFFF8EDC  RAM
+;   pool 0x04B0BC: .long 0x0003DCB6  ROM
+
+==== 0x0A96B4 ====
+CONTRACT   Message body: value 4 runs clear_codes_all, then the tail routine 0x0990B6.
+LISTING
+; function 0x0A96B4..0x0A96C6  9 instructions  rom AE5L600L 20g rev 20.19c.bin
+0A96B4: 4F22  sts.l pr,@-r15
+0A96B6: 6042  mov.l @r4,r0
+0A96B8: 8804  cmp/eq #4,r0
+0A96BA: 8B01  bf 0x0A96C0
+0A96BC: B00A  bsr 0x0A96D4
+0A96BE: 0009  nop
+0A96C0: D215  mov.l @(0x0A9718),r2          ; = 0x000990B6 ROM
+0A96C2: 422B  jmp @r2                       ; -> 0x0990B6
+0A96C4: 4F26  lds.l @r15+,pr
+;   pool 0x0A9718: .long 0x000990B6  ROM
+
+==== 0x010198 ====
+CONTRACT   Sends event 17 at start-up, then goes on with the start list.
+LISTING
+; function 0x010198..0x0101BA  17 instructions  rom AE5L600L 20g rev 20.19c.bin
+010198: 4F22  sts.l pr,@-r15
+01019A: D323  mov.l @(0x010228),r3          ; = 0xFFFF5B8D RAM
+01019C: 6030  mov.b @r3,r0
+01019E: 600C  extu.b r0,r0
+0101A0: 8801  cmp/eq #1,r0
+0101A2: 8F07  bf/s 0x0101B4
+0101A4: 0009  nop
+0101A6: E500  mov #0,r5
+0101A8: D122  mov.l @(0x010234),r1          ; = 0x0000FDB4 ROM
+0101AA: 410B  jsr @r1                       ; -> 0x00FDB4
+0101AC: E411  mov #17,r4
+0101AE: D320  mov.l @(0x010230),r3          ; = 0x0000AA55 const
+0101B0: D21E  mov.l @(0x01022C),r2          ; = 0xFFFF2000 RAM
+0101B2: 2231  mov.w r3,@r2
+0101B4: 4F26  lds.l @r15+,pr
+0101B6: 000B  rts
+0101B8: 0009  nop
+;   pool 0x010228: .long 0xFFFF5B8D  RAM
+;   pool 0x01022C: .long 0xFFFF2000  RAM
+;   pool 0x010230: .long 0x0000AA55  const
+;   pool 0x010234: .long 0x0000FDB4  ROM

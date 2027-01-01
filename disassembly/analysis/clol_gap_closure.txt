@@ -1,4 +1,4 @@
-================================================================================
+================================================================================  (names replaced since: see the end of this file)
 CL/OL REMAINING GAP CLOSURE — ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)
 ================================================================================
@@ -563,3 +563,41 @@ Closes gaps identified in cl_ol_comprehensive_review.txt Section 12
    routine.  It is called from cl_monitor_state_machine when sensors
    have failed during CL operation with engine running — a safety-critical
    fault handler that forces ECU restart.
+
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x00DCE4   desc_table_walk                          now message_send_by_table
+  0x00FACA   cl_finalize_injection_sync               now shutdown_wait_for_power_off
+  0x00FBA4   watchdog_fault_reset                     now halt_forever
+  0x013D58   ssm_fuel_state_evaluator                 now wastegate_duty
+  0x022F92   check_cl_active                          now get_65F6_is_1
+  0x036E60   ol_post_correction_select                now hot_enrichment_start_value
+  0x036E86   ol_post_transition_main                  now hot_coolant_enrichment_7A20
+  0x036F76   ol_transition_completion_check           now hot_enrichment_load_gate_7A28
+  0x04AE6A   ol_gate_dispatcher                       now run_if_gate_8EDC_clear
+  0x04AE82   ol_fuel_table_init                       now crank_state_change_list
+  0x05AB44   cl_monitor_state_machine                 now device_bit_off_sequence
+  0x05CA32   cl_reentry_handler                       now setpair_3692_1
+  0x05CA42   cl_entry_init_B                          now wake_timer_recheck_at_keyoff
+  0x05CC9A   sensor_diag_helper                       now read_validated_byte_8ECC
+  0x09ED44   set_cl_entry_flag                        now key_off_messages_sent_set
+  0x09ED4C   cl_entry_full_init                       now dtc_key_off
+  0x09ED90   cl_variant_init_dispatch                 now dtc_record_report_set
+  [5D14]     ssm_output_workspace                     now wg_test_toggle_count
+  [6350]     ect_current                              now coolant_temp
+  [6624]     rpm_current                              now rpm
+  [7A24]     ol_transition_check_GBR                  now hot_enrich_load_gate_block
+  [85D7]     fuel_system_state                        now accel_released_flag_85D7
+  [8EDC]     ol_dispatch_gate                         now gate_8EDC
+  [8EDE]     sensor_filter_workspace                  now wake_chip_time_raw
+Main cells this note mentions, as settled now (the note may read them differently):
+  [6350] coolant_temp
+  [6364] intake_air_temp
+  [63F8] engine_load
+  [62DC] throttle_plate_angle
+  [65FC] vehicle_speed_kmh
+  [6624] rpm
+  [67EC] passes_since_crank_67EC
+  [6898] atm_pressure_current
+[END OF REPLACED NAMES]
+

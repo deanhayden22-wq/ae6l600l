@@ -1,0 +1,161 @@
+====================================================================================================================
+FUEL IN THE FIRST TWO MINUTES AFTER A START
+====================================================================================================================
+Date           : 2026-12-30 (Batch 43 row 290, corrections item 477)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_after_start_fuel.py (all PASS); fn_dump listings.
+Builds on      : items 111, 114, 409, 430 (the parts and their calibration), 464 (cold start replay), 476.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 290): which parts make the base fuel rich after a start, how does it run from cold to hot, from when can a log be used to judge fuel?
+
+METHOD
+  scripts/trace/emu_after_start_fuel.py: whole program from the first turn of the starter, idle, no pedal; coolant at the start from -10 to 90 C, warming 0.12 C/s; intake air like
+  the coolant up to 35 C; airflow and engine speed are assumed curves.  Item 464 had already replayed three real cold starts to 0.02 AFR.
+
+OBSERVED, THE PROGRAM (stock gives the same within 0.06 AFR)
+20.19e: base fuel (AFR) at s after the first turn of the starter
+   start C        2      5     10     15     25     40     60     90    120
+       -10     6.46   7.89   9.19   9.83  10.60  11.61  11.51  11.18  11.79
+         0     6.52   7.76   8.93   9.61  10.65  11.96  12.32  12.91  12.94
+        10     7.58   9.07  10.49  11.30  12.52  13.06  12.97  13.02  13.15
+        20     7.99   9.53  11.02  11.93  13.29  13.28  13.26  13.43  13.75
+        35     9.99  11.61  13.14  14.23  14.31  14.38  14.27  14.27  14.27
+        50    11.95  12.94  13.60  14.27  14.51  14.40  14.27  14.27  14.27
+        65    12.70  13.01  13.34  13.67  14.27  14.27  14.27  14.27  14.27
+        80     9.78  10.44  10.86  11.48  12.67  14.27  14.27  14.27  14.27
+        90     8.67  10.03  10.82  11.48  12.67  14.27  14.27  14.27  14.27
+
+20.19e, the parts (added to 1.0)
+   start -10 C,   2 s: factor 2.273  {'[7354]': 0.657, '[7374]': 0.494, 'coolant [73A4]+[7BE4]': 0.114, 'rest': 0.009}
+   start -10 C,   5 s: factor 1.862  {'[7354]': 0.279, '[7374]': 0.454, 'coolant [73A4]+[7BE4]': 0.121, 'rest': 0.009}
+   start -10 C,  15 s: factor 1.495  {'[7354]': 0.017, '[7374]': 0.325, 'coolant [73A4]+[7BE4]': 0.144, 'rest': 0.009}
+   start -10 C,  40 s: factor 1.267  {'[7374]': 0.045, 'coolant [73A4]+[7BE4]': 0.201, 'rest': 0.02}
+   start -10 C,  90 s: factor 1.316  {'coolant [73A4]+[7BE4]': 0.285, 'rest': 0.03}
+   start   0 C,   2 s: factor 2.252  {'[7354]': 0.542, '[7374]': 0.405, 'coolant [73A4]+[7BE4]': 0.296, 'rest': 0.009}
+   start   0 C,   5 s: factor 1.894  {'[7354]': 0.23, '[7374]': 0.366, 'coolant [73A4]+[7BE4]': 0.289, 'rest': 0.009}
+   start   0 C,  15 s: factor 1.529  {'[7354]': 0.014, '[7374]': 0.24, 'coolant [73A4]+[7BE4]': 0.266, 'rest': 0.009}
+   start   0 C,  40 s: factor 1.229  {'coolant [73A4]+[7BE4]': 0.209, 'rest': 0.02}
+   start   0 C,  90 s: factor 1.139  {'coolant [73A4]+[7BE4]': 0.109, 'rest': 0.03}
+   start  10 C,   2 s: factor 1.939  {'[7354]': 0.485, '[7374]': 0.336, 'coolant [73A4]+[7BE4]': 0.109, 'rest': 0.009}
+   start  10 C,   5 s: factor 1.620  {'[7354]': 0.206, '[7374]': 0.296, 'coolant [73A4]+[7BE4]': 0.109, 'rest': 0.009}
+   start  10 C,  15 s: factor 1.300  {'[7354]': 0.013, '[7374]': 0.17, 'coolant [73A4]+[7BE4]': 0.108, 'rest': 0.009}
+   start  10 C,  40 s: factor 1.126  {'coolant [73A4]+[7BE4]': 0.106, 'rest': 0.02}
+   start  10 C,  90 s: factor 1.129  {'coolant [73A4]+[7BE4]': 0.099, 'rest': 0.03}
+   start  20 C,   2 s: factor 1.839  {'[7354]': 0.443, '[7374]': 0.286, 'coolant [73A4]+[7BE4]': 0.101, 'rest': 0.009}
+   start  20 C,   5 s: factor 1.542  {'[7354]': 0.188, '[7374]': 0.245, 'coolant [73A4]+[7BE4]': 0.1, 'rest': 0.009}
+   start  20 C,  15 s: factor 1.231  {'[7354]': 0.012, '[7374]': 0.114, 'coolant [73A4]+[7BE4]': 0.096, 'rest': 0.009}
+   start  20 C,  40 s: factor 1.107  {'coolant [73A4]+[7BE4]': 0.087, 'rest': 0.02}
+   start  20 C,  90 s: factor 1.095  {'coolant [73A4]+[7BE4]': 0.065, 'rest': 0.03}
+   start  35 C,   2 s: factor 1.471  {'[7354]': 0.217, '[7374]': 0.211, 'coolant [73A4]+[7BE4]': 0.033, 'rest': 0.009}
+   start  35 C,   5 s: factor 1.265  {'[7354]': 0.067, '[7374]': 0.158, 'coolant [73A4]+[7BE4]': 0.031, 'rest': 0.009}
+   start  35 C,  15 s: factor 1.033  {'[7354]': 0.002, 'coolant [73A4]+[7BE4]': 0.023, 'rest': 0.009}
+   start  35 C,  40 s: factor 1.022  {'coolant [73A4]+[7BE4]': 0.001, 'rest': 0.02}
+   start  35 C,  90 s: factor 1.030  {'rest': 0.03}
+   start  50 C,   2 s: factor 1.230  {'[7354]': 0.063, '[7374]': 0.158, 'rest': 0.009}
+   start  50 C,   5 s: factor 1.136  {'[7354]': 0.002, '[7374]': 0.125, 'rest': 0.009}
+   start  50 C,  15 s: factor 1.029  {'[7374]': 0.02, 'rest': 0.009}
+   start  50 C,  40 s: factor 1.020  {'rest': 0.02}
+   start  50 C,  90 s: factor 1.030  {'rest': 0.03}
+   start  65 C,   2 s: factor 1.158  {'[7354]': 0.03, '[7374]': 0.119, 'rest': 0.009}
+   start  65 C,   5 s: factor 1.129  {'[7374]': 0.099, 'rest': 0.03}
+   start  65 C,  15 s: factor 1.075  {'[7374]': 0.045, 'rest': 0.03}
+   start  65 C,  40 s: factor 1.030  {'rest': 0.03}
+   start  65 C,  90 s: factor 1.030  {'rest': 0.03}
+   start  80 C,   2 s: factor 1.502  {'[7354]': 0.1, '[7374]': 0.093, '[7A14]': 0.3, 'rest': 0.009}
+   start  80 C,   5 s: factor 1.407  {'[7354]': 0.001, '[7374]': 0.077, '[7A14]': 0.3, 'rest': 0.03}
+   start  80 C,  15 s: factor 1.280  {'[7374]': 0.03, '[7A14]': 0.22, 'rest': 0.03}
+   start  80 C,  40 s: factor 1.030  {'rest': 0.03}
+   start  80 C,  90 s: factor 1.030  {'rest': 0.03}
+   start  90 C,   2 s: factor 1.695  {'[7354]': 0.293, '[7374]': 0.093, '[7A14]': 0.3, 'rest': 0.009}
+   start  90 C,   5 s: factor 1.465  {'[7354]': 0.059, '[7374]': 0.077, '[7A14]': 0.3, 'rest': 0.03}
+   start  90 C,  15 s: factor 1.281  {'[7374]': 0.03, '[7A14]': 0.22, 'rest': 0.03}
+   start  90 C,  40 s: factor 1.030  {'rest': 0.03}
+   start  90 C,  90 s: factor 1.030  {'rest': 0.03}
+
+  [7354] = after-start term A, [7374] = term B, [7A14] = the hot-restart term, [73A4]+[7BE4] = coolant warm-up fuel; "rest" is mostly a fixed 0.03 at idle in this run.
+
+THE HOT-RESTART TERM, READ FROM THE CODE
+  0x036BF4 (start value): coolant [6350] not below 79 C AND intake air [6364] not below 0 C -> [7A18] = 0.30 (0x0CC244).
+  0x036C48: [7A14] = [7A18]; with the pedal pressed and [67EC] >= 624 passes it is at most 0.15 (0x0CC258).
+  0x036D14: after 188 passes (0x0CBC6A) of [7A1C] less 0.01 per pass (0x0CC250) down to 0.  It falls by 0.30 at once if byte [7C18] is 1 (0x0CC254).
+  In the run: full for about 10 s, gone before 40 s.  All values are the same in stock, 20.19c and 20.19e.
+
+OBSERVED, THE CAR (base fuel in the log, column FFB, pedal up, s after 350 rpm; first number = coolant C at the start)
+start C (3, 5, 10, 15, 25, 40, 60, 90, 120) 49
+('12-9 20.19e', 161777) 2 [7.52, 8.54, 9.27, 10.3, 11.91, 12.66, 13.02, 13.38, 13.67]
+('12-9 20.19e', 248312) 3 [7.73, 8.57, 9.38, 10.37, 12.02, 12.8, 13.09, 13.42, 13.78]
+('11-28 20.19e', 233870) 5 [7.95, 8.89, 9.78, 10.77, 12.39, 12.99, 13.17, 13.47, 13.9]
+('11-24 20.19e', 3) 6 [8.21, 9.06, 9.96, 10.96, 12.66, 13.02, 13.18, 13.49, 13.94]
+('11-28 20.19e', 4) 6 [8.17, 8.98, 10.12, 10.97, 12.73, 13.03, 13.2, 13.5, 13.95]
+('12-9 20.19e', 198921) 6 [8.07, 9.1, 10.01, 11.08, 12.29, 13.03, None, 12.92, 12.51]
+('12-9 20.19e', 284831) 7 [8.29, 9.26, 10.22, 11.1, None, None, 13.06, 13.58, None]
+('12-9 20.19e', 88146) 15 [8.91, 9.93, 11.1, 12.13, 12.58, 13.34, 13.58, 14.15, 14.56]
+('8-22 20.19c', 109) 18 [9.01, 9.88, 11.45, 12.36, 12.73, 13.45, 13.72, 14.35, 14.56]
+('8-4 20.19c', 86031) 18 [9.05, 10.07, 11.2, 12.24, 12.74, 13.43, 13.7, 14.33, 14.56]
+('8-14 weekend 20.19c', 6) 19 [9.18, 10.1, 11.48, 12.46, 12.76, 13.48, 13.8, 14.42, 14.56]
+('8-2 20.19c', 3) 19 [9.1, 10.15, 11.35, 12.4, 12.84, 13.48, 13.77, 14.43, 14.56]
+('8-2 20.19c', 96190) 19 [9.1, 10.11, 11.3, 12.4, 12.81, 13.49, 13.81, 14.46, 14.56]
+('7-29 20.19c', 4) 20 [9.2, 9.96, 11.33, 12.45, 13.0, 13.51, 13.84, 14.48, 14.56]
+('8-4 20.19c', 3) 23 [9.5, 10.4, 11.75, 13.08, 13.1, 13.69, 14.18, 14.56, None]
+('12-9 20.19e', 111749) 28 [None, 11.4, 13.25, 13.73, 13.97, None, 21.17, None, None]
+('8-4 20.19c', 16639) 34 [10.86, 11.62, 14.13, None, None, None, 13.7, 13.32, None]
+('12-9 20.19e', 118502) 35 [11.41, 12.3, 13.93, 14.08, 14.04, 14.56, 14.56, None, None]
+('8-4 2 20.19c', 7) 35 [11.16, 11.95, 13.41, 13.87, 13.89, 14.53, 14.56, 14.56, 14.57]
+('8-4 20.19c', 100255) 36 [11.44, 12.4, 13.97, 13.81, None, 14.74, None, None, 14.52]
+('8-14 weekend 20.19c', 28053) 37 [11.66, 12.33, 13.76, 14.26, 14.1, 14.56, 14.59, 14.56, None]
+('8-4 20.19c', 31640) 38 [11.65, 12.29, 13.65, 14.17, 14.0, None, None, 14.41, 12.66]
+('11-20 20.19c', 13164) 40 [12.17, 12.97, 14.5, 14.73, 14.02, 14.06, 14.56, 14.54, None]
+('8-2 20.19c', 12245) 42 [12.2, 12.97, 14.39, 14.56, 14.29, None, 14.55, 14.55, None]
+('11-28 20.19e', 6000) 43 [12.31, 12.99, 14.45, 14.56, 14.41, 14.56, 14.56, 14.56, 14.56]
+('8-4 20.19c', 18729) 53 [12.56, 12.71, 13.61, 14.18, None, None, 12.55, None, None]
+('11-24 20.19e', 7600) 55 [12.89, 13.25, 14.11, 14.56, 14.45, 14.56, 14.54, 14.4, 14.55]
+('8-8 20.19c', 3) 56 [12.92, 13.4, 13.9, 14.36, 14.56, 14.55, 14.02, None, 13.36]
+('8-2 20.19c', 104642) 62 [13.08, 13.19, 13.85, 14.4, None, 14.58, None, 14.45, 14.57]
+('8-14 weekend 20.19c', 39153) 64 [12.92, 13.11, 13.74, 14.27, 14.26, 16.33, None, None, None]
+('8-14 weekend 20.19c', 7821) 68 [12.9, 13.04, 13.57, 14.01, 14.58, 14.58, 14.55, None, 14.56]
+('7-29 20.19c', 6412) 69 [13.08, 13.19, None, 16.24, None, None, None, None, None]
+('8-14 weekend 20.19c', 32906) 73 [13.12, 13.17, 13.47, 13.76, 14.3, None, None, None, None]
+('11-24 20.19e', 3832) 76 [13.3, 13.36, 13.61, None, None, 14.56, None, 14.21, 14.05]
+('11-24 20.19e', 1896) 83 [10.44, 10.7, 11.55, None, 12.59, 13.94, None, None, 14.34]
+('11-28 20.19e', 236427) 84 [10.52, 10.48, 11.02, 11.69, None, None, 14.86, 14.27, None]
+('12-9 20.19e', 14412) 84 [11.17, 12.06, 13.81, 13.99, 13.67, 14.62, None, 14.79, None]
+('11-24 20.19e', 1391) 86 [10.47, 10.54, 11.04, 11.67, 13.14, None, 14.02, 14.27, 14.24]
+('8-2 20.19c', 1155) 86 [10.36, 10.51, 11.65, 11.62, 13.03, 14.55, 14.55, 12.67, 14.46]
+('8-2 20.19c', 13208) 86 [10.38, 10.53, 10.83, None, 12.29, 14.62, 14.24, 13.88, 14.27]
+('8-2 20.19c', 192030) 86 [9.29, 10.29, 11.55, 12.77, 12.98, 13.59, 14.05, 14.56, 14.56]
+('8-2 20.19c', 110081) 88 [10.3, 10.49, None, 12.39, None, None, None, None, 15.17]
+('8-8 20.19c', 861) 88 [9.79, 10.69, None, 12.06, 12.1, 14.05, None, None, None]
+('8-14 weekend 20.19c', 1168) 90 [10.17, 10.5, 11.17, 11.86, 12.95, 14.47, 14.41, 14.43, None]
+('8-4 2 20.19c', 3343) 90 [10.04, 10.47, 10.99, 12.23, 13.03, 14.56, 14.54, 14.55, 14.27]
+('12-9 20.19e', 92415) 91 [10.13, 10.47, 11.02, None, 12.94, 13.61, None, None, None]
+('8-14 weekend 20.19c', 10288) 94 [9.9, 10.42, 11.34, 11.7, 13.32, None, 14.51, 14.27, None]
+('8-2 20.19c', 193109) 94 [10.09, 10.41, None, 11.98, 13.12, None, None, 13.79, 12.67]
+('8-22 20.19c', 1210) 95 [10.13, 10.41, None, 12.23, 12.11, 12.89, None, 13.21, None]
+
+
+READING IT
+  1  From cold the start fuel falls steadily with coolant: 5 s after the start 7.8 AFR at 0 C, 9.5 at 20 C, 11.6 at 35 C, 13.0 at 65 C.
+  2  From 79 C up it jumps back to about 10.4 at 5 s.  A hot restart is richer than a 50 C start.  The logs show the jump: 13.2 to 13.4 at 5 s from 55 to 76 C, 10.4 to 10.7 from 83 C.
+     Two logged starts of this group are leaner or like cold ones ('12-9' 14412 and '8-2' 192030): not explained.
+     Why the makers did it is not in the ROM; fuel vapour in hot injectors and rails is the usual reason (INFERRED).
+  3  From 35 C up all start fuel is gone 40 s after the start.  Below about 20 C the coolant fuel stays until the engine is warm.
+  4  Below 0 C the coolant fuel rises while the engine warms (0.11 at -9 C, 0.29 at +1 C in this run), so the mixture gets richer again after 60 s.  No log this cold: not proven on the car.
+
+CORRECTION TO ITEM 469 (and a check of 467, 470, 474)
+  Those runs had coolant at start [6354] = 0 and began their test 6 to 20 s after the start, when start fuel is still there.  Run again with 90 C and 65 s of driving first:
+    469  a MAP drop-out of 20 ms gives up to 1.9 times the fuel for 1.1 s, not 2.7 times for 1.5 s; 400 ms gives 1.4 times, not 1.9.  Text and script corrected.
+    467  codes, times and values the same; a coolant sensor fault costs no timing at cruise.
+    470  the same percentages.
+    474  learning with a moving load the same (2.8, 3.1, 2.5 %).
+
+LIMITS
+  FFB is what the program asks for, not what the engine burns.  Closed loop corrections and learned trims are not in it.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

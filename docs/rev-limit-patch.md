@@ -102,7 +102,7 @@ Embedded constants:
 | Address | Value |
 |---|---|
 | `0x0F1038` | `0xFFFF65FC` — **vehicle speed (km/h)**, not load; see corrections.md item 8 |
-| `0x0F103C` | `0xFFFF65D0` — state flag (byte) |
+| `0x0F103C` | `0xFFFF65D0` — clutch switch, 1 = pressed (byte, item 216) |
 | `0x0F1040` | `0x0003B6B2` — return address |
 | `0x0F1044` | `0x000CC500` — cut-RPM table |
 | `0x0F1048` | `0.0` |
@@ -190,19 +190,14 @@ Everything above holds. The audit added:
 - Results at exactly `4000 − 2⁻¹²` and `3980 − 2⁻¹²` round down (the SH7058 FPU
   rounds toward zero only — corrections item 110), as the emulator models.
 
-## Open question — `0xFFFF65D0`
+## `0xFFFF65D0` is the clutch switch (corrections item 216)
 
-Not in `disassembly/maps/ram_reference.txt`. Established facts only:
-
-- A **byte**, read at 10 sites spanning idle control, ETB/boost (`0x050A90`,
-  `0x0540B2`, `0x054B38`), CL/OL (`0x03AE88`), ignition (`0x03EEDC`), DTC
-  (`0x0A95D0`) and the math/util region (`0x0BC74A`, `0x0BC8C6`).
-- Compared against `1` at `0x014B92` and `0x03AE94`.
-- Read at `0x0248A2` as part of a batch of adjacent state-flag bytes.
-- No writer found among those sites.
-
-A gear/neutral/clutch-state input fits the usage and would fit a launch-control
-patch, **but this has not been verified** — do not treat it as identified.
+- Written by `0x022760` (`0x022B52`, `0x022B6A`) from bit 3 of the port word `[447C]`, active low: 1 on the first pass with the
+  clutch pressed, 0 after 7 passes released (`0x0C3040`), only on a manual (`0x0C303F` ≠ 0xAA).
+- The name comes from the ROM's scan-tool switch byte `0x121` bit 7 through a public name table, so it is inferred; which
+  way it reads on this car needs one log of `0xFFFF65D0` while pressing the clutch.
+- **The patch tests it, but below 5 mph both branches add 2700.** The two differ only at exactly 5 mph. So launch control
+  works today with the clutch in or out; the byte is there for a version that needs the clutch.
 
 ## Why this file matters beyond the limiter
 
@@ -212,3 +207,34 @@ technique: it redirects via a **literal-pool value** rather than patching an
 instruction, borrows the existing `jmp` delay slot to preserve the stock load,
 and returns mid-function with registers set up exactly as the host expects.
 Anyone writing new code for this ROM should read it first.
+
+## A second limit on a long two-step hold
+
+A stock function (`0x03B8E6`, corrections item 223) cuts all injectors after 70 s at 4000 rpm or more with the car stopped, the pedal down
+and coolant at 60 or more. It reads the real engine speed, not the patched one. Releasing the pedal resets it.
+
+## Fuel returns only when boost has dropped (item 435)
+
+After any rev cut, the launch limit included, being back under the resume speed is not enough. The cut also
+stays on until manifold pressure is under "Rev Limit Fuel Resume (Boost)" (`0x0CC518`), 1260 mmHg = 9.67 psi
+boost, the same in stock and in every ROM here (`0x03B72C`; byte `[7CB8]`). Seen in the code and in the emulator,
+not looked for in a log.
+
+## When launch control works, on one page (item 454)
+
+| situation | limit | why |
+|---|---|---|
+| standing or under 8.05 km/h (5 mph), clutch in or out | cut at 4000, fuel back under 3980 rpm | the patch; the clutch does not matter |
+| over 5 mph | 6700 / 6680 | normal limit |
+| boost over 9.67 psi when the cut comes | fuel stays off, whatever the rpm, until boost is under 9.67 psi | `0x0CC518` (item 435) |
+| speed signal lost, speed code or network fault | 6700, no launch control | speed is then fixed at 10 km/h (items 282, 300, 388) |
+| held about 70 s with the pedal down, coolant from 60 °C | all fuel off until the pedal is released or rpm is under 1250 | parked limit, starts counting at 4000 rpm (item 223) |
+
+* **Fuel only.** The cut stops all four injectors. Spark timing is not changed by the patch, so this is not an ignition-cut launch.
+* **Only fuel is cut** (whole program run, item 466): timing, throttle request, boost target and wastegate duty stay as at full pedal.
+* **Boost while waiting** is held down by the fuel rule: above 9.67 psi each cut lasts until boost has fallen.
+* **The 70 s** also run when the engine swings around the limit (3850 to 4010 rpm). A steady 3990 rpm does not start them; from 2600 rpm the longer 300 s limit counts.
+* **Misfires** are not counted during the cut or for about 1 s after it (item 323).
+* All 19 ROMs with the patch agree at a standstill. 20.9 and 20.10 also had flat-foot shifting: 4700 rpm with the clutch in while moving.
+
+Emulated, not looked for in a log.

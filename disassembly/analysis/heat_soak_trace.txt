@@ -1,0 +1,77 @@
+====================================================================================================================
+A HEAT-SOAKED RESTART IN SUMMER
+====================================================================================================================
+Date           : 2026-12-30 (Batch 46 row 319, corrections item 506)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_heat_soak.py (all PASS); fn_dump listings.
+Builds on      : items 481 (hot air 0.39 deg per 10 F), 487 (hot engine), 477 (hot restart fuel).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 319): which corrections follow a hot intake sensor after a stop, how much timing is lost, and for how long?
+
+METHOD
+  scripts/trace/hot_intake_in_logs.py: how hot the logged intake air gets and how it cools.
+  scripts/trace/emu_heat_soak.py: warm engine, intake air 25 to 90 C, steady cruise and full pedal, then the air back at 30 C.
+
+OBSERVED
+  rom, intake air C (F) | timing, AFR, request, target psi, duty, plate: cruise 2500 | full pedal 4000 | full pedal 5500 | cruise 1 s after the air is 30 C again | codes
+     20.19e 25 (77) | 28.3 14.53 56 -7.4 75 21 | 14.6 11.63 376 18.3 70 96 | 17.1 11.2 361 18.3 69 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19e 40 (104) | 28.3 14.53 56 -7.4 75 21 | 13.6 11.63 376 18.3 70 96 | 16.1 11.2 361 18.3 69 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19e 50 (122) | 28.3 14.53 56 -7.4 75 21 | 12.9 11.63 376 18.3 71 96 | 15.4 11.2 361 18.3 69 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19e 60 (140) | 28.3 14.53 56 -7.4 75 21 | 12.2 11.63 376 18.3 71 96 | 14.7 11.2 361 18.3 69 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19e 70 (158) | 28.3 14.53 56 -7.4 75 21 | 11.4 11.63 376 18.3 71 96 | 14.0 11.2 361 18.3 69 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19e 80 (176) | 28.3 14.53 56 -7.4 75 21 | 10.7 11.63 376 18.3 71 96 | 13.3 11.2 361 18.3 69 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19e 90 (194) | 28.3 14.53 56 -7.4 75 21 | 10.0 11.63 376 18.3 71 96 | 12.5 11.2 361 18.3 69 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19c 25 (77) | 28.3 14.53 56 -7.4 75 21 | 14.6 11.63 376 22.3 73 96 | 17.1 11.2 361 21.1 74 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19c 40 (104) | 28.3 14.53 56 -7.4 75 21 | 13.6 11.63 376 22.3 73 96 | 16.1 11.2 361 21.1 74 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19c 50 (122) | 28.3 14.53 56 -7.4 75 21 | 12.9 11.63 376 22.3 73 96 | 15.4 11.2 361 21.1 74 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19c 60 (140) | 28.3 14.53 56 -7.4 75 21 | 12.2 11.63 376 22.3 73 96 | 14.7 11.2 361 21.1 74 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19c 70 (158) | 28.3 14.53 56 -7.4 75 21 | 11.4 11.63 376 22.3 73 96 | 14.0 11.2 361 21.1 74 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19c 80 (176) | 28.3 14.53 56 -7.4 75 21 | 10.7 11.63 376 22.3 73 96 | 13.3 11.2 361 21.1 74 96 | 28.3 14.53 56 -7.4 75 21 | []
+     20.19c 90 (194) | 28.3 14.53 56 -7.4 75 21 | 10.0 11.63 376 22.3 73 96 | 12.5 11.2 361 21.1 74 96 | 28.3 14.53 56 -7.4 75 21 | []
+     stock 25 (77) | 32.5 14.53 31 -9.0 68 19 | 15.5 10.34 378 13.6 49 96 | 16.0 10.46 351 13.1 0 96 | 32.5 14.53 31 -9.0 70 19 | ['P0244']
+     stock 40 (104) | 32.5 14.53 31 -9.0 70 19 | 13.4 10.34 378 13.6 50 96 | 13.9 10.46 351 13.1 0 96 | 32.5 14.53 31 -9.0 70 19 | ['P0244']
+     stock 50 (122) | 32.5 14.53 31 -9.0 76 19 | 13.4 10.34 378 13.6 54 96 | 13.9 10.46 351 13.1 0 96 | 32.5 14.53 31 -9.0 70 19 | ['P0244']
+     stock 60 (140) | 32.5 14.53 31 -9.0 76 19 | 13.4 10.34 378 13.6 54 96 | 13.9 10.46 351 13.1 0 96 | 32.5 14.53 31 -9.0 70 19 | ['P0244']
+     stock 70 (158) | 32.5 14.53 31 -9.0 76 19 | 11.6 10.34 378 13.6 54 96 | 12.1 10.46 351 13.1 0 96 | 32.5 14.53 31 -9.0 70 19 | ['P0244']
+     stock 80 (176) | 32.5 14.53 31 -9.0 76 19 | 9.5 10.34 378 13.6 54 96 | 10.0 10.46 351 13.1 0 96 | 32.5 14.53 31 -9.0 70 19 | ['P0244']
+     stock 90 (194) | 32.5 14.53 31 -9.0 76 19 | 9.5 10.34 378 13.6 54 96 | 10.0 10.46 351 13.1 0 96 | 32.5 14.53 31 -9.0 70 19 | ['P0244']
+  A0 PASS every function ran
+  A1 PASS full pedal at 4000 rpm: timing {25.0: 14.6, 40.0: 13.6, 50.0: 12.9, 60.0: 12.2, 70.0: 11.4, 80.0: 10.7, 90.0: 10.0}
+  A2 PASS command fuel at full pedal is the same
+  A3 PASS target at 4000 rpm: {25.0: 18.3, 40.0: 18.3, 50.0: 18.3, 60.0: 18.3, 70.0: 18.3, 80.0: 18.3, 90.0: 18.3}
+  A4 PASS cooler air: the timing is back within 1 s
+  A5 PASS no code from the air temperature.  Stock stores P0244 at every temperature because this test gives it 17 psi against a target of 13
+
+OBSERVED IN THE LOGS
+  intake air F, share of rows: {20: '2.4 %', 40: '28.3 %', 60: '22.8 %', 80: '29.2 %', 100: '10.3 %', 120: '5.1 %', 140: '1.7 %', 160: '0.1 %'}
+  hottest logs: F | file | mph, rpm, coolant then | F after 1, 2, 5 min
+    165 | 8-14 weekend 20.19c/log0007.csv | 4 1584 185 | [138.2, 125.6, None]
+    153 | 8-2 20.19c/log0007.csv | 6 1198 185 | [125.6, 102.2, 98.6]
+    151 | 8-2 20.19c/log0006.csv | 8 1486 181 | [147.2, 107.6, 122.0]
+    149 | 12-9 20.19e/log0004.csv | 15 1482 203 | [125.6, 109.4, None]
+    147 | 8-4 2 20.19c/log0002.csv | 9 1600 185 | [134.6, 125.6, 113.0]
+    144 | 8-2 20.19c/log0005.csv | 5 1502 196 | [125.6, 98.6, 89.6]
+    142 | 8-4 2 20.19c/log0001.csv | 28 2822 185 | [116.6, 102.2, 96.8]
+    138 | 8-14 weekend 20.19c/log0005.csv | 7 1383 187 | [116.6, 100.4, 82.4]
+    138 | 8-2 20.19c/log0008.csv | 0 174 187 | [78.8, 80.6, 82.4]
+    131 | 12-9 20.19e/log0002.csv | 0 797 199 | [None, None, None]
+
+READING IT
+  1  In 20.19c / 20.19e a hot intake sensor takes off full-pedal timing only: 0.7 deg per 10 C (0.39 per 10 F).  At 74 C (165 F, the hottest logged) that is about 3.5 deg against 25 C.
+  2  Fuel, torque request, boost target and duty do not change with it, up to 90 C.  Cruise timing does not change either.
+  3  It follows the sensor at once: with cooler air the timing is back within a second.  So the loss lasts as long as the sensor is hot: in the logs 1 to 2 minutes of driving bring it from 140-165 F to about 100-125 F.
+  4  Stock takes off more: 6 deg between 25 and 80 C at 4000 rpm, in steps.
+  5  No code.
+
+LIMITS
+  Load and boost were fed in and do not depend on the air temperature here.  After a stop the sensor sits in hot metal and reads hotter than the air the engine breathes, so part of the lost timing may not be needed;
+  the ECU cannot tell.  Logs are 25 rows a second but the start after a stop is not always in them.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

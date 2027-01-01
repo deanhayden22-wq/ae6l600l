@@ -1,0 +1,73 @@
+====================================================================================================================
+WHAT ELSE MOVES WHEN ONE TABLE IS EDITED
+====================================================================================================================
+Date           : 2026-12-30 (Batch 43 row 296, corrections item 483)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_edit_side_effects.py (all PASS); fn_dump listings.
+Builds on      : items 465 (what sets what at full pedal), 299 (checksum), 460.
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 296): an edit can move more than its own output.  Which other outputs move with each table, and by how much?
+
+METHOD
+  scripts/trace/emu_edit_side_effects.py: the 130 defined tables whose values differ between 20.19e and stock (code switches left out).  One table at a time, all its values up 4 %
+  (at least one step; a table of zeros one step up), checksum repaired, then idle, light cruise, cruise, full pedal at 3000 and 5000 rpm, overrun, idle again.
+
+OBSERVED IN THE EMULATOR (change against the unedited 20.19e; fuel and load in %, timing, cam, throttle in degrees, boost target in psi, duty in points)
+  base idle {'timing': 11.99, 'boost target': 5.32, 'duty': 0.0, 'throttle': 12.19, 'fuel': 1792.5, 'cam': 0.0, 'idle speed': 800.0, 'torque': 0.0, 'load': 0.26, 'cut': 0, 'codes': ['P0032', 'P0038', 'P0340', 'P0345', 'P0462', 'U0122'], 'closed loop': 1}
+  base light cruise {'timing': 27.89, 'boost target': 17.44, 'duty': 75.0, 'throttle': 33.58, 'fuel': 2835.25, 'cam': 17.04, 'idle speed': 800.0, 'torque': 214.68, 'load': 0.4, 'cut': 0, 'codes': ['P0138', 'P2089', 'P2093'], 'closed loop': 1}
+  base cruise {'timing': 22.43, 'boost target': 28.88, 'duty': 80.0, 'throttle': 44.72, 'fuel': 5342.0, 'cam': 18.75, 'idle speed': 800.0, 'torque': 303.64, 'load': 0.75, 'cut': 0, 'codes': [], 'closed loop': 1}
+  base full pedal 3000 {'timing': 14.78, 'boost target': 32.7, 'duty': 80.0, 'throttle': 96.38, 'fuel': 12601.75, 'cam': 29.0, 'idle speed': 800.0, 'torque': 381.7, 'load': 1.9, 'cut': 0, 'codes': [], 'closed loop': 0}
+  base full pedal 5000 {'timing': 17.46, 'boost target': 32.7, 'duty': 70.21, 'throttle': 96.38, 'fuel': 13972.25, 'cam': 5.0, 'idle speed': 800.0, 'torque': 366.95, 'load': 2.2, 'cut': 0, 'codes': [], 'closed loop': 0}
+  base overrun {'timing': 20.08, 'boost target': 5.69, 'duty': 0.0, 'throttle': 17.34, 'fuel': 0.0, 'cam': 0.0, 'idle speed': 800.0, 'torque': 0.0, 'load': 0.2, 'cut': 0, 'codes': [], 'closed loop': 0}
+  base idle again {'timing': 11.99, 'boost target': 5.32, 'duty': 0.0, 'throttle': 12.96, 'fuel': 1300.5, 'cam': 0.0, 'idle speed': 800.0, 'torque': 0.0, 'load': 0.26, 'cut': 0, 'codes': [], 'closed loop': 0}
+  table | output: change by state
+    Target Boost_ | boost target: idle +0.37, light cruise +0.11, cruise +0.57, full pedal 3000 +0.72, full pedal 5000 +0.72, overrun +0.37, idle again +0.37; duty: full pedal 5000 +1.53
+    Target Boost Compensation (IAT)_ | boost target: idle +0.21, light cruise +0.7, cruise +1.16, full pedal 3000 +1.31, full pedal 5000 +1.31, overrun +0.23, idle again +0.21; duty: full pedal 5000 +1.88
+    Target Boost Compensation (Atm. Pressure)_ | boost target: light cruise +0.14, cruise +0.23, full pedal 3000 +0.26, full pedal 5000 +0.26; duty: full pedal 5000 +0.64
+    Initial Wastegate Duty_ | duty: light cruise +3, full pedal 5000 +1.88
+    Max Wastegate Duty Limit Post-Compensation | duty: cruise +2.33, full pedal 3000 +3.14
+    Initial/Max Wastegate Duty Compensation (IAT) | duty: light cruise +0.59, full pedal 5000 +0.47
+    Initial/Max Wastegate Duty Compensation (ECT) | duty: light cruise +0.59, full pedal 5000 +0.47
+    Initial/Max Wastegate Duty Compensation (Atm. Pressure) | duty: light cruise +0.59, full pedal 5000 +0.47
+    Primary Open Loop Fueling (KCA Alternate Mode) | fuel: full pedal 3000 +2.39, full pedal 5000 +2.3
+    CL Fueling Target Compensation A (Load) | fuel: idle -0.64, light cruise -0.78
+    MAF Sensor Scaling | fuel: idle +4.24, light cruise +3.63, cruise +3.83, full pedal 3000 +4.37, full pedal 5000 +4.18, idle again +3.73; load: idle +4, light cruise +4, cruise +4, full pedal 3000 +4, full pedal 5000 +4, overrun +4, idle again +4; timing: light cruise -0.16, cruise -0.6, full pedal 3000 -0.46, full pedal 5000 -0.4; cam: light cruise +0.26, cruise -0.75, full pedal 3000 +0.38
+    Engine Load Compensation Cruise (MP) | fuel: idle +0.4; load: idle +0.39
+    Engine Load Compensation Non-Cruise (MP) | fuel: light cruise +0.36, cruise +0.37, full pedal 3000 +0.42, full pedal 5000 +0.41; load: light cruise +0.39, cruise +0.39, full pedal 3000 +0.39, full pedal 5000 +0.39, overrun +0.39; timing: cruise -0.06
+    Base Timing Primary Non-Cruise | timing: light cruise +1.05, cruise +0.93, full pedal 3000 +0.35, full pedal 5000 +0.65
+    Base Timing Idle Minimum | timing: overrun +0.7
+    Knock Correction Advance Max Non-Cruise | timing: light cruise +0.35, cruise +0.35, full pedal 3000 +0.35, full pedal 5000 +0.35
+    Timing Compensation A (IAT) | timing: cruise +0.35, full pedal 3000 +0.35, full pedal 5000 +0.35
+    Timing Compensation Imm. Cruise A (ECT) | timing: idle +0.35, idle again +0.35
+    Timing Compensation Imm. Non-Cruise A (ECT) | timing: overrun +0.35
+    Timing Compensation Imm. Non-Cruise B (ECT) | timing: light cruise +0.35, cruise +0.35, full pedal 3000 +0.35, full pedal 5000 +0.35
+    Intake Cam Advance Angle Non-Cruise (AVCS) | cam: light cruise +0.68, cruise +0.75, full pedal 3000 +1.16, full pedal 5000 +0.2
+    Requested Torque (Accelerator Pedal) SI-DRIVE Sport | boost target: light cruise +0.43, cruise +0.61; throttle: light cruise +1.96, cruise +5.34, idle again -0.41; torque: light cruise +8.59, cruise +12.15, full pedal 3000 +15.27, full pedal 5000 +14.68
+    Requested Torque Base (RPM) | throttle: light cruise -1.32, cruise -4.62
+    Target Throttle Plate Position Non-Cruise (Requested Torque Ratio) | throttle: light cruise +0.74, cruise +1.12, idle again -0.41
+    Idle Speed Target A | throttle: idle +1.45
+    Idle Speed Target C | throttle: idle +0.6, idle again +0.5; idle speed: idle +32.03, light cruise +32.03, cruise +32.03, full pedal 3000 +32.03, full pedal 5000 +32.03, overrun +32.03, idle again +32.03; timing: idle again +5
+    Idle Airflow Min Target Decel Adder (RPM x ECT) | throttle: light cruise +0.17, cruise +0.2, overrun +0.22
+
+  No output moves in these states: LC disable speed(KMH)threshold, LC disable speed(MPH)threshold, LC RPM delta, FFS RPM delta, Rev Limit Off, Rev Limit Off (2), Rev Limit Off (3), AF 3 Correction Limits, Boost Limit (Fuel Cut)_, Boost Control Disable (IAM), Boost Control Disable (Fine Correction), Max Wastegate Duty_, Turbo Dynamics Proportional, Turbo Dynamics Integral Positive, Turbo Dynamics Integral Negative, TD Proportional Compensation (IAT), TD Integral Positive Compensation (IAT), TD Integral Negative Compensation (IAT), TD Activation Thresholds (Target Boost)_, TD Integral Cumulative Range (WGDC Correction), TD Integral Negative Activation (Boost Error), Manifold Pressure Sensor CEL Delays, Primary Open Loop Fueling (KCA Additive B Low), Primary Open Loop Fueling (KCA Additive B High), Primary Open Loop Fueling (Failsafe), Primary Open Loop Fueling (Failsafe)(KCA Alternate Mode), Primary Open Loop Fuel Map Switch (IAM), Minimum Active Primary Open Loop Enrichment, Primary Open Loop Fueling Compensation (ECT), Front Oxygen Sensor Compensation (Atm. Pressure), CL Fueling Target Compensation B (Load), CL to OL Delay_, CL to OL Transition with Delay Throttle Hysteresis, CL to OL Transition with Delay BPW Hysteresis, CL Delay Maximum (Throttle), CL Delay Maximum (Vehicle Speed), CL Delay Maximum (Engine Load), CL Delay Engine Load Counter Threshold, CL Delay Maximum Engine Speed (Per Gear), Throttle Tip-in Enrichment A, Throttle Tip-in Enrichment B, Minimum Tip-in Enrichment Activation, Minimum Tip-in Enrichment Activation (Throttle), Tip-in Enrichment Compensation (Boost Error), Tip-in Enrichment Compensation (RPM), Tip-in Enrichment Disable Applied Counter Threshold A (ECT), Tip-in Enrichment Disable Applied Counter Threshold B (ECT), A/F Learning #1 Airflow Ranges, MAF Limit (Maximum), Engine Load Limit A (Maximum), Engine Load Limit B Maximum (RPM), Base Timing Primary Cruise, Base Timing Reference Cruise (AVCS related), Base Timing Reference Non-Cruise (AVCS related), Base Timing Idle Minimum Vehicle Speed Enable, Knock Correction Advance Max Cruise, Timing Compensation B (IAT), Timing Compensation B (IAT) IAM Activation, Timing Compensation B (IAT) Max Additive, Timing Compensation Imm. Cruise B (ECT), Feedback Correction Range (RPM), Feedback Correction Minimum Load, Feedback Correction Negative Advance Delay, Fine Correction Range (Load), Fine Correction Rows (RPM), Fine Correction Columns (Load), Fine Correction Retard Value, Fine Correction Retard Limit, Fine Correction Advance Value, Fine Correction Advance Delay, Rough Correction Range (RPM), Rough Correction Range (Load), Rough Correction Learning Delay (Increasing)_, Advance Multiplier (Initial), Intake Cam Advance Angle Cruise (AVCS), Requested Torque (Accelerator Pedal) SI-DRIVE Sport Sharp, Requested Torque (Accelerator Pedal) SI-DRIVE Intelligent, Target Throttle Plate Position Cruise (Requested Torque Ratio), Target Throttle Plate Position Maximum (Requested Torque Ratio), Rev Limit (Fuel Cut), Speed Limiting (Throttle) SI-DRIVE Intelligent, Gear Determination Thresholds A, Gear Determination Thresholds B, Gear Determination Thresholds C, Idle Speed Target B, Idle Speed Target D, Calculated Engine Torque A, Calculated Engine Torque B, Calculated Engine Torque C, Calculated Engine Torque D, Requested Torque Limit A (Per Gear/Engine Speed), Requested Torque Limit B (Per Gear/Engine Speed), Engine Load Limit B Maximum (RPM) - Multiplier, Tau Input A Rising Load Activation, Overrun Fueling RPM Resume Threshold, Overrun Fueling Cut Counter RPM Threshold, Overrun Fuel Cut Delay (1st Gear), Overrun Fuel Cut Delay (2nd Gear), Overrun Fuel Cut Delay (3rd Gear), Overrun Fuel Cut Delay (4th and 5th Gear), Timing Compensation Per Gear (5th), Timing Compensation Per Gear Activation (RPM), Timing Compensation Per Gear Activation (Load).
+
+READING IT
+  1  "MAF Sensor Scaling" reaches the most: 4 % more airflow is 4 % more load and fuel, 0.2 to 0.6 deg less timing, and up to 0.75 deg of cam, because all maps are read at the higher load.
+  2  The Sport pedal map moves throttle, torque request and, at part pedal, the boost target.
+  3  The boost target moves duty only where duty is not already at its limit of 80 (3000 rpm: no effect).
+  4  Everything else stays with its own output.
+  5  A table in the quiet list is not dead: rev limits, knock, tip-in, turbo dynamics and transition tables act in moments that this drive does not have.  Tables without any effect are in docs/tables-without-effect.md.
+  6  Edited copies of a ROM with the old checksum gave P0605 and no fuel after any edit of a torque or throttle table, and nothing after the others.  So a missing checksum repair shows only
+     for some tables.
+
+LIMITS
+  Engine speed, airflow and pressure are given.  What the engine answers (more boost, more air) comes on top.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

@@ -1,0 +1,31 @@
+====================================================================================================================
+CAN A TABLE EDIT TRIP A SELF-TEST?  ALL DEFINED TABLES
+====================================================================================================================
+Date           : 2026-12-30 (Batch 30 row 191, corrections item 382)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_table_edit_self_tests.py (all PASS); fn_dump listings.
+Builds on      : items 301 (torque self-test), 302 (values kept twice), 244 (key-on checks), 299 (second chip).
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 191): change each tuned table and see whether a processor or torque self-test starts to fail.
+
+ANSWERED BY WHAT THE TESTS READ, which covers every table at once: a table that is never read cannot change a result.
+  Torque self-test (P0606)   of the 468 tables in the definition files it reads two: the Cruise and Non-Cruise throttle target maps [V1].
+                             Item 301 already gave the only limit there: the last cell (full request, 6800 rpm) must not be under 4.0 % plate.
+                             New here: axis edits, also silly ones (equal points, last point 2.0 or 9000 rpm), do not trip it [V4].
+  Values kept twice (P0604), processor test (P0606), call count (P0606), throttle following (P2119), answers to the second chip:
+                             no defined table, neither when run [V2] nor among the fixed addresses of the 35 functions they reach [V6].
+  Key-on checks of kept memory:  read no ROM table at all [V3].
+SO THE ONE WAY a normal table edit sets a processor code is a checksum that was not fixed: P0605.  At key-on that covers the whole ROM (item 299);
+  twelve tables are also summed again while driving [V5]: requested torque (three maps, base, limits A and B), speed limiting by throttle (three),
+  throttle target (three).
+
+LIMITS  V2 and V3 ran from memory filled with 0 or 1.  V6 follows direct calls only.  Tables that no definition names were not judged.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================

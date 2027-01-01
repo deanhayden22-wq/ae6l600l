@@ -1,3 +1,23 @@
+[NAMES REPLACED SINCE THIS NOTE WAS WRITTEN]
+The text below is older than these names.  Where they disagree, the settled name and its trace win.
+  0x009A58   intake_tick_counter                      now injector_refill_every_16
+  0x00A470   full_maf_recalc                          now injector_long_pulse_refill
+  0x00CA72   timer_reload                             now drv_chip_read_reg
+  0x00CBAC   maf_timer_prescaler                      now drv_chip_poll
+  0x0480B8   fuel_dispatch_table_A                    now literal_pool_0480B8
+  0x04A0B8   fuel_dispatch_table_B                    now literal_pool_04A0B8
+  [4168]     filtered_charge                          now crank_angle_last_step
+  [42FC]     baro_pressure                            now manifold_pressure_4ms
+  [96A4]     maf_diag_state                           now crank_count_test_on
+  [96A8]     maf_diag_extended                        now scan_test_engine_off
+  [96AC]     maf_hw_fault_A                           now air_valve_1_low_passes
+  [96AE]     maf_hw_fault_B                           now air_valve_2_low_passes
+Main cells this note mentions, as settled now (the note may read them differently):
+  [620C] manifold_pressure
+  [6350] coolant_temp
+  [6254] throttle_closed_override
+[END OF REPLACED NAMES]
+
 ================================================================================
 MAF SCALING — COMPLETE ANALYSIS
 AE5L600L (2013 Subaru WRX MT) — Renesas SH7058 (SH-2)
