@@ -12717,7 +12717,7 @@ Trace: `disassembly/analysis/after_start_fuel_trace.txt`. Check: `scripts/trace/
 * **When to judge fuel from a log:** 40 s after a start from 35 °C or more; from colder, only when the engine is warm.
 * **Correction of item 469:** a MAP drop-out of 20 ms at full pedal gives up to 1.9 times the fuel for 1.1 s, not 2.7 times. That run was made seconds after a start. Items 467, 470 and 474 were run again: same results, except that a coolant sensor fault costs no timing at cruise.
 
-Not explained: two hot restarts in the logs that are leaner or colder-looking. Not on the car: starts below 0 °C.
+~~Not explained: two hot restarts in the logs that are leaner or colder-looking.~~ **Explained (item 569):** both were cold starts at 22 and 34 °C; the first rows of those logs still show the coolant of the drive before. Not on the car: starts below 0 °C.
 
 ---
 
@@ -14299,3 +14299,20 @@ Trace: `disassembly/analysis/cam_put_back_trace.txt`. Check: `scripts/trace/emu_
 * **The engine does notice:** less cam takes less air, so the same torque needs 2 to 4 points more pedal (seen when 20.18a came, `docs/tune-state.md`). That is not in the emulation.
 * **When:** only if the first warm days bring knock at 2000 to 3000 rpm and load 1.0 to 1.2 (item 557). In cool air 20.19e is fine.
 * **The other way round** would be 2° less timing in the same cells; that costs torque at once, the cam edit first costs pedal.
+
+---
+
+## 569. The two "lean hot restarts" were cold starts: the first rows of a log can still show the coolant of the drive before — **ANSWERS plan row 383 and the open line of item 477; 2026-12-31; SINGLE READER; EMULATION AND LOGS**
+
+Trace: `disassembly/analysis/two_lean_restarts_trace.txt`. Checks: `scripts/trace/emu_two_lean_restarts.py` (3 checks, all PASS), `scripts/trace/stale_first_rows_in_logs.py` (1 check, PASS).
+
+| Log | Coolant in the first rows | 0.2 s later | Fuel asked for, distance to the program at the real coolant | At 86 °C |
+|---|---|---|---|---|
+| 8-2, `log0008` | 187 °F | 72 °F | 0.46 AFR | 0.58 |
+| 12-9, `log0002` | 183 °F | 93 °F | 0.65 AFR | 2.02 |
+
+* **Nothing is wrong with the hot restart fuel** and nothing with the car.
+* **13 of 105 logs begin this way**, for 0.04 to 0.32 s; in six of seven looked at, the value is the last one of the log before or within 2 °F of it.
+* **For any log:** read the coolant (and intake air) of a start 2 s after the first row.
+* **Old results:** `start_idle_in_logs.py` (item 485) took it from the start row; now 2 s later. Its groups shift by one to three starts and its conclusion stands. Scripts that need a warm engine lose nothing but a few rows.
+* **Not established:** whether the logger or the ECU supplies the old value. The ECU clears that RAM at a reset (item 117), so the logger is likelier (inferred).

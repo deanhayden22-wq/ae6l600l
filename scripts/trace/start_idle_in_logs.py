@@ -18,7 +18,7 @@ for f in sorted(glob.glob(L+'*20.19[ce]*/log0*.csv')):
                 for x in w:
                     if x[7]>1 or x[9]>1: break
                     s=int((x[0]-t0)//5); d.setdefault(s,[]).append(x)
-                P.append((R[i][2],d))
+                P.append((R[min(i+50,len(R)-1)][2],d))   # coolant 2 s later: the first rows can still show the drive before (item 569)
             i+=200
         i+=1
 print(len(P),'starts')

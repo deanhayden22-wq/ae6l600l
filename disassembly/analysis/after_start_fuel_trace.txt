@@ -141,7 +141,7 @@ start C (3, 5, 10, 15, 25, 40, 60, 90, 120) 49
 READING IT
   1  From cold the start fuel falls steadily with coolant: 5 s after the start 7.8 AFR at 0 C, 9.5 at 20 C, 11.6 at 35 C, 13.0 at 65 C.
   2  From 79 C up it jumps back to about 10.4 at 5 s.  A hot restart is richer than a 50 C start.  The logs show the jump: 13.2 to 13.4 at 5 s from 55 to 76 C, 10.4 to 10.7 from 83 C.
-     Two logged starts of this group are leaner or like cold ones ('12-9' 14412 and '8-2' 192030): not explained.
+     Two logged starts of this group are leaner or like cold ones ('12-9' 14412 and '8-2' 192030): cold starts, 34 and 22 C; the first log rows are stale (item 569).
      Why the makers did it is not in the ROM; fuel vapour in hot injectors and rails is the usual reason (INFERRED).
   3  From 35 C up all start fuel is gone 40 s after the start.  Below about 20 C the coolant fuel stays until the engine is warm.
   4  Below 0 C the coolant fuel rises while the engine warms (0.11 at -9 C, 0.29 at +1 C in this run), so the mixture gets richer again after 60 s.  No log this cold: not proven on the car.
