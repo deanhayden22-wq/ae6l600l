@@ -1,0 +1,68 @@
+====================================================================================================================
+ONE PULL THAT TESTS THE BOOST EDITS OF 20.19e
+====================================================================================================================
+Date           : 2026-12-31 (Batch 51 row 358, corrections item 545)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : the functions run with chosen inputs, scripts/trace/emu_pull_that_tests_19e.py (all PASS); fn_dump listings.
+Builds on      : items 478, 503, 519, 525, 539
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 358): which pull goes through most of the changed cells, and what should the log show if all is well?
+
+SHORT ANSWER: 3rd gear, full pedal from 2500 rpm. To 5200 rpm it goes through 16 of the 31 changed cells that full pedal can use, and the injectors still have
+room. To 6600 it goes through all 31, but on paper the injectors are full from 5500.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+Whole program of 20.19e with the turbo model of item 478, six pulls. Each 10 ms the four cells around (torque request [8558], rpm) get their share of the
+time in the three boost tables; a cell counts as used from 0.1 s. Changed cells: difference of both bins. Three turbo strengths for the best pull.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    cells changed in 20.19e: {'target': 42, 'max duty': 50, 'start duty': 50} (all rpm and torque columns; full pedal can only reach the last ones)
+    gear, from rpm | to 5200, 6000, 6600 rpm: seconds, changed cells used of target / max duty / start duty, knock grid cells
+       2 2500 | 2.3 s: 6 5 5, grid [10, 11, 16, 21, 22, 27, 28, 29, 34] | 3.0 s: 8 7 7, grid [10, 11, 16, 21, 22, 27, 28, 29, 34] | 3.6 s: 9 8 8, grid [10, 11, 16, 21, 22, 27, 28, 29, 33, 34] | []
+       2 3000 | 1.9 s: 6 5 5, grid [15, 16, 21, 22, 27, 28, 29, 34] | 2.6 s: 8 7 7, grid [15, 16, 21, 22, 27, 28, 29, 34] | 3.1 s: 9 8 8, grid [15, 16, 21, 22, 27, 28, 29, 33, 34] | []
+       3 2500 | 4.9 s: 6 5 5, grid [10, 11, 16, 17, 22, 23, 24, 29, 34] | 6.4 s: 8 7 7, grid [10, 11, 16, 17, 22, 23, 24, 29, 34] | 7.5 s: 11 10 10, grid [10, 11, 16, 17, 22, 23, 24, 29, 33, 34] | []
+       3 3000 | 4.0 s: 6 5 5, grid [15, 16, 17, 22, 23, 24, 29, 34] | 5.5 s: 8 7 7, grid [15, 16, 17, 22, 23, 24, 29, 34] | 6.5 s: 11 10 10, grid [15, 16, 17, 22, 23, 24, 29, 33, 34] | []
+       4 2500 | 9.0 s: 6 5 5, grid [10, 11, 16, 17, 18, 23, 24, 29, 34] | 11.7 s: 8 7 7, grid [10, 11, 16, 17, 18, 23, 24, 29, 34] | 13.7 s: 10 9 9, grid [10, 11, 16, 17, 18, 23, 24, 29, 33, 34] | []
+       4 3000 | 7.3 s: 6 5 5, grid [15, 16, 17, 22, 23, 24, 29, 34] | 10.0 s: 8 7 7, grid [15, 16, 17, 22, 23, 24, 29, 34] | 12.0 s: 10 9 9, grid [15, 16, 17, 22, 23, 24, 29, 33, 34] | []
+    3rd from 2500 rpm, what the log should show | rpm: target psi | boost with a weak, middle, strong turbo | duty % strong to weak | timing | mixture asked | injectors open % (widest), middle turbo | torque request
+       2800: 17.9 | 1.7 1.7 1.7 | 80 to 80 | 16.8 | 11.1 | 23 | 380
+       3200: 18.3 | 5.3 5.3 5.3 | 80 to 80 | 16.6 | 10.6 | 34 | 383
+       3600: 18.3 | 10.8 10.8 10.8 | 75 to 75 | 14.7 | 10.2 | 47 | 379
+       4000: 18.3 | 18.0 19.2 19.9 | 55 to 64 | 11.2 | 9.6 | 75 | 376
+       4400: 18.3 | 18.0 18.6 19.2 | 56 to 65 | 11.4 | 9.9 | 80 | 372
+       4800: 18.3 | 18.2 18.7 19.2 | 55 to 64 | 11.5 | 10.1 | 86 | 369
+       5200: 18.3 | 18.2 18.6 19.0 | 54 to 64 | 12.5 | 10.2 | 92 | 365
+       5600: 18.3 | 18.2 18.5 18.9 | 54 to 64 | 13.8 | 10.2 | 102 | 360
+       6000: 17.4 | 17.3 17.6 17.8 | 53 to 63 | 15.3 | 10.2 | 106 | 360
+       6400: 15.4 | 10.8 11.2 11.6 | 38 to 46 | 19.7 | 10.7 | 89 | 350
+    R0 PASS every function ran
+    R1 PASS 3rd from 2500 to 6600 rpm uses 31 changed cells; others {(2, 2500): 25, (2, 3000): 25, (3, 2500): 31, (3, 3000): 31, (4, 2500): 28, (4, 3000): 28}
+    R2 PASS stopping at 5200 rpm still uses 16 of them
+    ALL PASS 3
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+1. MIXTURE ASKED is the whole fuel command with the extra for rising load. The map says 11.0. Logged commands over load 2.8: 10.2 to 11.5.
+2. TORQUE REQUEST is 360 to 383 in 3rd, so the 360 column is used up to 6000 rpm. In 4th Limit A gives 350 (item 436) and the 350 column is used.
+3. AT 6400 rpm the duty limit is 45, and the pedal map closes the plate soon after (item 503).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- rpm per second in 2nd and 4th is worked out from the 3rd gear of the logs; only the seconds depend on it.
+- The model rises as the logs did. It knows no knock and no heat.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function. Used: [5CA4], [5C98], [8558], [8298], [7E90], [7D94]..[7DA0].

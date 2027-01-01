@@ -13815,3 +13815,22 @@ Trace: `disassembly/analysis/p0108_limit_moved_trace.txt`. Check: `scripts/trace
 * **A broken sensor wire (5 V) still sets P0108** after 0.54 s. With the short wait the injectors are also off for that third of a second. The same holds for the copy of item 517.
 * **Above 22.6 psi** the one-byte pressure for a scan tool stops rising. Log f32 `0xFFFF620C`.
 * **Not a proposal.** Today's injectors do not feed 22 psi above about 5300 rpm (item 519). Knock and exhaust heat are not in the model.
+
+---
+
+## 545. The pull that tests the boost edits of 20.19e is 3rd gear from 2500 rpm; stop the first one at 5200 rpm, where half the changed cells are used and the injectors still have room — **ANSWERS plan row 358; FOLLOWS items 519, 525 and 539; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/pull_that_tests_19e_trace.txt`. Check: `scripts/trace/emu_pull_that_tests_19e.py` (3 checks, all PASS).
+
+| Full pedal from 2500 rpm | to 5200 rpm | to 6000 | to 6600 |
+|---|---|---|---|
+| 2nd gear: seconds, changed cells used | 2.3 s, 16 | 3.0 s, 22 | 3.6 s, 25 |
+| **3rd gear** | **4.9 s, 16** | **6.4 s, 22** | **7.5 s, 31** |
+| 4th gear | 9.0 s, 16 | 11.7 s, 22 | 13.7 s, 28 |
+
+* **142 cells of Target Boost and the two duty tables were changed;** one full-pedal pull reaches 31. The others belong to part pedal, or can be reached only on the way.
+* **Injectors:** 92 % open at 5200 rpm, 102 % at 5600, 106 % at 6000 (model, widest cylinder, dead time not in it). So a pull to 6000 tests the injectors as well, and they fail the test on paper (item 525).
+* **All is well if** boost is 18 to 19 psi from about 4000 rpm with a target of 18.3, and duty settles between 54 and 64 %. Duty at 65 (the max table) with boost under target: the limit is too low for this turbo.
+* **The 6400 row:** start duty 30 and limit 45 let boost fall from 17 to about 11 psi between 6000 and 6400 rpm. The full torque put in there gives little.
+* **The upper knock grid columns** (load 2.2 and 2.8) are used from about 3700 rpm in any of these pulls.
+* **Table to hold beside the log:** `docs/car-log-list.md`, drive H.

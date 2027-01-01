@@ -76,7 +76,8 @@ READING IT
 ====================================================================================================================
 1. WHY P0108 MUST BE ABOVE THE CUT: the cut's counter is held at 0 while the MAP code flag [9707] is 1 (0x03BD80, item 418).
 2. WHY THE WAIT MUST BE SHORT: from 23.5 psi the model rises 4 psi in 0.16 s and 13 psi in 0.5 s.
-3. P0244 after a cut is the code for the cut itself (item 517). P0138 comes with the 5 V wire at idle only because the model has no exhaust for the rear sensor.
+3. P0244 after a cut is the code for the cut itself (item 517). P0138 beside it was not looked into; the model has no real exhaust for the rear sensor, so it
+   may be the model (inferred).
 
 ====================================================================================================================
 LIMITS

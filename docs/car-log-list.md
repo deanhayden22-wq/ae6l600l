@@ -141,6 +141,20 @@ For the 80 against 90 % duty test, 6 or more pulls a side. Also a pull in air un
 | `0xFFFF9718` | byte | FlapOff | Does a tumble valve read as shut switch the boost off? | 1 = boost off by this | 468 |
 | `0xFFFF647C` | byte | FlapShut | same | 1 = read as shut | 468 |
 
+**First pull, to test the edits of 20.19e** (item 545): 3rd gear, full pedal from 2500 rpm, off the pedal at 5200. Beside the channels above log
+FBKC, FLKC, wideband and injector time. In the program with a turbo model, 14.4 psi outside:
+
+| rpm | Target psi | Boost psi | Duty % | Timing | Injectors open % |
+|---|---|---|---|---|---|
+| 3200 | 18.3 | 5 | 80 | 16.6 | 34 |
+| 3600 | 18.3 | 11 | 75 | 14.7 | 47 |
+| 4000 | 18.3 | 18 to 20 | 55 to 64 | 11.2 | 75 |
+| 4400 | 18.3 | 18 to 19 | 56 to 65 | 11.4 | 80 |
+| 4800 | 18.3 | 18 to 19 | 55 to 64 | 11.5 | 86 |
+| 5200 | 18.3 | 18 to 19 | 54 to 64 | 12.5 | 92 |
+
+Boost clearly under target with duty at 65: the max duty table holds it. Over 20 psi for longer than half a second: stop.
+
 ## I. First drives with the new injectors
 
 Half an hour, warm, with idle and steady 30 to 60 mph. Then run `scripts/trace/injector_errors_from_logs.py` (item 529). 12 bytes.
