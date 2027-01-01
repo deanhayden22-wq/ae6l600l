@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-01 02:59",
+ "generated": "2027-01-01 03:01",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 533
+  "disassembly_corpus_files": 534
  },
  "taxonomy": [
   {
@@ -9939,7 +9939,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_in_freezing_air_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/boost_control_analysis.txt, disassembly/analysis/boost_control_raw.txt, disassembly/analysis/boost_in_freezing_air_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -16479,7 +16479,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/light_load_hot_trace.txt, disassembly/analysis/timing_sum_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/hot_pull_backs_off_trace.txt, disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/light_load_hot_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",
@@ -16779,7 +16779,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/timing_sum_trace.txt, disassembly/maps/cal_crossref.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/hot_pull_backs_off_trace.txt, disassembly/analysis/timing_sum_trace.txt, disassembly/maps/cal_crossref.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH",

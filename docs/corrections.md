@@ -14100,3 +14100,21 @@ The same drive of 20.19e with and without stored codes, 102 readings in six stat
 * **The boost scripts** hold `[971C]` and `[9704]` at 0 and give the boost, duty and throttle of a car without codes. The fuel scripts switch the sensor on by hand.
 * **Seven scripts of this batch series run again** without codes: same output, except codes that they look for on purpose, and the boost target in the three top rows of item 527. There old and new airflow curve still give the same target.
 * **For the car:** a real P0032 (front O2 heater circuit) or U0122 has the same effects. With P0032 stored AFC and AFL stand still, so such a log says nothing about the airflow curve.
+
+---
+
+## 559. A full pull can be made to back off in hot air with two existing tables, without touching cool air or light load: 3.5° less timing or 1.3 psi less boost at 140 °F — **ANSWERS plan row 372; FOLLOWS item 551; 2026-12-31; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/hot_pull_backs_off_trace.txt`. Check: `scripts/trace/emu_hot_pull_backs_off.py` (5 checks, all PASS).
+
+Copies of 20.19e in memory, full pedal in 3rd:
+
+| | Edit | 80 °F | 110 °F | 140 °F | Light load (to 1.1) |
+|---|---|---|---|---|---|
+| Timing | "Timing Compensation A (IAT)": 104 / 122 / 140 °F and up from −2.5 / −3.2 / −3.9 to −3.5 / −5.3 / −7.4; "… Activation": −39 % below load 1.3 | same | −1.4° | **−3.5°** | at most 0.6° |
+| Boost | "Target Boost Compensation (IAT)": last cell (104 °F) 0 → −5 % | −0.4 psi | −1.3 psi | **−1.3 psi** | same |
+
+* **The activation table is the key for timing:** it says by rpm and load how much of the air table counts (−100 = nothing, 0 = all). The steeper table can so work in boost only.
+* **The boost table is coarse:** six points, the last at 104 °F, and it fades in from 68 °F. Above 104 °F it stays at the last value. Its 5 % is of the pressure from zero, so 1.6 psi of target. Lower boost gives up to 0.5° of timing back through the map.
+* **How much is needed is not known.** No log has a pull above 95 °F over load 2.0 (item 551). If the first hot pull shows FBKC, this is where to act; if not, leave it.
+* **Not a proposal;** tried only in memory.
