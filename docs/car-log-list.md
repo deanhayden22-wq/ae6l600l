@@ -2,11 +2,11 @@
 
 One list of every open question that needs a log or a parked read (items 106 to 610). Made by `scripts/trace/car_log_groups.py`; edit the list there.
 
-**Normal drives need nothing from this page.** `logs/logcfg.txt` asks for 75 of 84 bytes and covers a pull, the highway and knock at once (items 608, 610). The old group G (knock) is part of it now.
+**Normal drives need nothing from this page.** `logs/logcfg.txt` asks for 71 of 84 bytes and covers a pull, the highway and knock at once (items 608, 610). The old group G (knock) is part of it now.
 
 **For a special test:** take the SWAP block (18 bytes, marked) out of `logcfg.txt` and paste one group of `logs/logcfg_car_groups.txt` in its place. Every group is 18 bytes or less, so the log stays as fast. Put the block back afterwards. None of these channels has been tried on the car.
 
-**Code P0108 in a pull** (items 358 and 418), the one finding that can cost power, is in every log now: MapCode 1 with duty 0.
+**Code P0108 in a pull** (items 358 and 418), the one finding that can cost power, shows in every log: wgdc at 0 while MAP stays high.
 
 ## A. Full-throttle pull, 3rd and 4th gear
 

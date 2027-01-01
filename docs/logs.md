@@ -50,7 +50,7 @@ sample, time, wbo2, AFR, FFB, EGT, AFC, AFL, RPM, MPH, Timing, IAT, MAF, MAF(V),
 ATM(psi), MAP, Trgt_Boost, IAM, CL/OL, FLKC, FBKC, avcs, wgdc, tdi, Tdp, IPW, KNOCK_FLAG, ECT
 ```
 
-Since 2027-01-01 (item 610) 23 more, first `KnkCnt1` to `KnkCnt4`, `KnkTrans`, `KnkMode`, `MapCode`, `BoostOff`, `RevCut`, `CutTier`, `TipCount`, then the SWAP block: `KnkSig`, `KnkThr`, `KnkCyl`, `KnkGain0` to `3`,
+Since 2027-01-01 (item 610) 20 more and no `KNOCK_FLAG`, first `KnkCnt1` to `KnkCnt4`, `KnkTrans`, `KnkMode`, `CutTier`, `TipCount`, then the SWAP block: `KnkSig`, `KnkThr`, `KnkCyl`, `KnkGain0` to `3`,
 `KnkOfs0` to `3`, `FBKC_en`. What each means stands beside it in `logs/logcfg.txt`. `combine_logs.py` needs the same columns in every file, so keep drives with a test group in the SWAP block in a folder of their own.
 
 Older logs have 29 or 33 columns; `correction`, `load`, `mrp` and `IDC` in them were worked out from the others, not read from the ECU.
@@ -65,7 +65,7 @@ Rewritten 2026-12-31 (corrections item 572). Cell, step and range were measured 
 | **wbo2** | wideband, the logger's own input, AFR | – | 0.14 s behind the injector time, 0.2 to 0.25 s behind FFB over 40 g/s (571). Reads 19 to 20 after a fuel cut |
 | **AFR** | front sensor of the car, lambda x 14.7 | 0.115 | never richer than 11.15 (239); exactly 14.70 after a start until the sensor is hot (248) |
 | **FFB** | mixture asked for before the trims, AFR | 0.007 | in closed loop the target is elsewhere, `[77C8]` |
-| **EGT** | resistance of the front AFR sensor, ohm | 1 | not exhaust temperature. Lower = hotter sensor |
+| **EGT** | resistance of the front AFR sensor, ohm | 1 | not exhaust temperature. Lower = hotter sensor, but the ECU holds it at 31, so it shows a change for some seconds only (item 610) |
 | **AFC** | fast closed loop correction, % | 0.78 | **plus = adds fuel, minus = takes fuel away.** 0 in open loop (111, 115) |
 | **AFL** | learned correction in use, % | 0.78 | same sign. Four airflow ranges; full pedal uses the one over 40 g/s (116, 542) |
 | **RPM** | engine speed | 0.25 | the maps use a smoothed copy, equal at full pedal (133) |
