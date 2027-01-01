@@ -15366,3 +15366,20 @@ Trace: `disassembly/analysis/one_press_19g_trace.txt`. Check: `scripts/trace/emu
 * **They can be told apart in a log.** FBKC within 0.3 s of the press points to the smaller pull, later FBKC or FLKC to the throttle. Item 629 said either could be the cause; time decides.
 * **At 89 % pedal** the throttle is the same in both files, so only the smaller pull is new.
 * **Load** during the first 0.3 s is about 0.7 or less. How fast it rises after that is a guess here; the log has to show it.
+
+---
+
+## 643. The part pedal test of 20.19g needs about 2.5 minutes inside the zone: some 50 held stays of 3 seconds — **ANSWERS plan row 449; COMPLETES items 622 and 632; 2027-01-01; SINGLE READER; LOGS AND CHANCE**
+
+Trace: `disassembly/analysis/how_long_for_added_timing_trace.txt`. Script (not a check, it needs the raw logs): `scripts/trace/how_long_for_added_timing.py`.
+
+| Where, in the logs so far | Minutes | Incidents | A minute |
+|---|---|---|---|
+| The zone of item 622, old timing | 1.6 | 0 | under 1.5 |
+| 3000 to 3900 rpm, load 1.4 to 2.1 | 14.2 | 17 | 1.2 |
+| 3900 to 5300 rpm, load 2.1 to 2.7 | 1.0 | 2 | 2 |
+| 3900 to 5300 rpm, load 2.7 to 3.6 | 1.1 | 7 | 6 to 7 |
+
+* **Minutes without knock that rule out a rate** (one in ten chance of being wrong): 2.3 for one a minute, 1.2 for two a minute, 4.6 for one in two minutes.
+* **Watch FLKC,** not FBKC (item 632). One fall of 1.0 in the zone is a warning; two in 2.5 minutes are enough to take the added timing out again.
+* **It can be collected over several drives,** because stays add up. `score_log.py` has no line for this zone; the script above counts it.
