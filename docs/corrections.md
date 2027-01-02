@@ -17020,3 +17020,12 @@ Trace: `disassembly/analysis/boost_per_duty_trace.txt`. Script: `scripts/trace/d
 * **Scatter:** 20 to 90 % at the same rpm between drives.
 * **Hint only:** all five drives since 20 November are low, −11 to −36 %. Cold air, duty maps and part throttle can do that too.
 * **The fair test** is one full pedal pull in 4th from 2500 rpm on the same road, or a smoke test. Worth joining with the search of item 752.
+
+---
+
+## 754. No offset of the pressure sensor over about 0.3 psi; a proper check needs ten seconds with the key on and the engine off — **ANSWERS plan row 559; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/pressure_sensor_check_trace.txt`. Script: `scripts/trace/drive_by_drive.py outside`.
+
+* **55 rows** wide open under 2200 rpm in 10 drives: −0.44 to +0.14 psi against the outside pressure; 0.00 on the best filled day.
+* **Better:** start one log ten seconds before the engine. `MAP` and `ATM(psi)` must then be equal. Any difference goes straight into boost.
