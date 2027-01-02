@@ -1,0 +1,43 @@
+====================================================================================================================
+IF THEY ARE NOISE, WHICH NUMBER WOULD STOP THEM, AND WHAT ELSE DOES IT MOVE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 1218, corrections item 1218)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The knock detector of 20.19e run in the emulator with a made-up signal: steady, 2 s of fuel cut at a quarter or an eighth, then back to steady or rising to four times steady over 130 firings. Four numbers changed one at a time in memory. No file was built.
+Builds on      : items 59, 148, 1204, 1205, 1212
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1218): a ready answer for after the first log of item 1209
+
+FLOAT 0x0D2D74, BUT THERE IS NO REASON TO TOUCH IT NOW.
+  1. AS SHIPPED the false flags end by firing 46, also when the signal goes on rising after the cut. In the logs 24 of 28 early steps come after 48 to 126 firings (item 1212). So a threshold that sank in the cut explains few of them. This removes the doubt item 1212 left about a rising signal.
+  2. IF a log still shows a sunk threshold, 0x0D2D74 is the best single number: how fast the level follows the signal in steady rpm. 0.02 -> 0.15 takes the false flags down to about a fifth (22 -> 4 and 9 -> 2 in 150 firings), and steady running flags at 2.5 times the normal signal instead of 2.7.
+  3. WORSE: thresholds up by a quarter leave two thirds or so of the flags and make the ECU deafer (3.5 times normal); the share per cylinder 0x0D2D6C x 4 halves them, 3.0 times normal.
+  4. WHAT 0x0D2D74 ALSO MOVES: knock that lasts would be taken for the new normal sooner. That was not measured.
+
+ADVICE: leave it. The steps cost 1.4 degrees for 2 s about once in two hours (item 1217), and they may be real.
+LIMIT: made-up signal, two runs of each case.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_stop_press_flags.py)
+====================================================================================================================
+         signal / 4 in the cut, level after: flags 9.0, later than firing 45: 0.0, last at firing 20
+         / 8, level: flags 22.0, later than firing 45: 0.0, last at firing 31
+         / 4, rising after: flags 14.5, later than firing 45: 0.0, last at firing 23
+         / 8, rising: flags 29.5, later than firing 45: 0.5, last at firing 46
+         no cut, rising: flags 0.0, later than firing 45: 0.0, last at firing 0
+    F1 PASS as shipped, above; the control is the last line
+         as shipped: flags after the cut 9.0, 22.0, 14.5, 29.5, 0.0; steady flags 0 in 800; threshold 46 counts over the level = knock 2.7 times normal
+         threshold x 1.25: flags after the cut 4.0, 16.0, 6.5, 22.5, 0.0; steady flags 0 in 800; threshold 58 counts over the level = knock 3.5 times normal
+         level follows 6 % (0x0D2D74): flags after the cut 4.5, 8.5, 5.5, 11.5, 0.0; steady flags 0 in 800; threshold 45 counts over the level = knock 2.6 times normal
+         level follows 15 % (0x0D2D74): flags after the cut 2.0, 4.0, 2.0, 4.5, 0.0; steady flags 0 in 800; threshold 42 counts over the level = knock 2.5 times normal
+         cylinder share x 4 (0x0D2D6C): flags after the cut 3.0, 11.5, 3.0, 12.5, 0.0; steady flags 0 in 800; threshold 50 counts over the level = knock 3.0 times normal
+    F2 PASS table above
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

@@ -1,0 +1,31 @@
+====================================================================================================================
+WHAT DO THE STEPS AFTER A PRESS COST?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 1217, corrections item 1217)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : All logs of 20.18a to 20.19f (29 hours). A press is the pedal leaving closed with load 1.0 reached within 2.5 s. From an FBKC step in the first second on, FBKC is added up until it is back at 0 or the load is gone.
+Builds on      : items 286, 1205, 1207, 1212
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1217): degrees and seconds per hour: worth an edit or not
+
+VERY LITTLE. NOT WORTH AN EDIT.
+  1. 16 of 2,349 presses had a step in the first second (0.7 %), about one in two hours of driving.
+  2. Most lose 1.4 degrees, the worst 4.2, for about 2 s, 2.9 s at most.
+  3. Together 1.3 degree seconds an hour, a quarter of all that FBKC takes (5.5).
+SO the question knock or noise matters for the engine, not for the power: if it is knock the engine is protected already, if it is noise nothing much is lost.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/cost_of_press_steps.py)
+====================================================================================================================
+    K1 PASS 2349 presses to load 1.0 and more; 16 with a step in the first second (0.7%); steps in each: {1: 14, 2: 1, 3: 1}
+    K2 PASS lowest FBKC -1.4 in the middle, -4.2 at worst; back at 0, or load gone, after 2.0 s in the middle, longest 2.9
+    K3 PASS 29.1 hours: 0.6 such presses an hour; they cost 1.3 degree seconds an hour, all FBKC 5.5, all FLKC 1.9
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

@@ -1,0 +1,37 @@
+====================================================================================================================
+DOES THE REPLAY FIT ORDINARY WARM DRIVES BETTER WITH THE THROTTLE-CLOSED BYTE HELD?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 101 row 1260, corrections item 1260)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Ten pieces of 120 s from five warm drives of 20.19c, 20.19e and 20.19f, those with the most pedal changes, through the program of their own tune: as before, and with byte 0xFFFF6254 held at 1 while the pedal is up. Then the items that used the replay (461 to 1244) were sorted by what they rest on.
+Builds on      : items 461, 1252
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1260): hold the byte in every replay, or only in starts
+
+ONLY STANDING STILL OR CRAWLING WITH THE PEDAL UP. DRIVING IS NOT TOUCHED.
+  1. PEDAL UP UNDER 14 km/h (96 s): timing error 1.70 to 1.26 degrees, nearly all of it from the August drive of 8-8 (1.79 to 1.39 over all its pedal-up time). The four drives from November on move by 0.04 at most.
+  2. PEDAL UP OVER 14 km/h (370 s): 0.94 to 0.93. PEDAL DOWN: 0.42 both. MIXTURE ASKED: 0.48 AFR both.
+  3. EARLIER FINDINGS (row 1261): those with the pedal down (465 to 469, 494, 495, 509, 511, 521, 522, 533, 534, 540, 542, 581, 583) stand, because nothing moves there. Lift-offs at speed (462) stand by point 2. The retard after a cold start (464, 1240, 1244) stands: no start fitted worse in item 1252. Start fuel (477) stands: the mixture does not move.
+  4. SO hold the byte only when timing at idle or in a pull-away is the question.
+INFERRED: point 3 is by reasoning from the measured differences; the old scripts were not all run again.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_warm_pedal_up.py)
+====================================================================================================================
+         8-8 20.19c log0002: pedal up, timing error 1.79 as before, 1.39 held
+         11-20 20.19c log0001: pedal up, timing error 0.69 as before, 0.70 held
+         12-9 20.19e log0008: pedal up, timing error 1.08 as before, 1.10 held
+         12-9 20.19e log0001: pedal up, timing error 0.78 as before, 0.79 held
+         12-31 20.19f log0002: pedal up, timing error 0.96 as before, 0.92 held
+    F1 PASS pedal up under 14 km/h (96 s): 1.70 to 1.26 degrees; over (370 s): 0.94 to 0.93
+    F2 PASS pedal down: 0.42 to 0.42 degrees
+    F3 PASS mixture asked, pedal up: 0.48 to 0.48 AFR
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

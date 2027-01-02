@@ -1,0 +1,95 @@
+====================================================================================================================
+WHAT MAKES A PEDAL PRESS KNOCK?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 796, corrections item 995)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 50 knocks in the first 0.5 to 2.5 s after a press (tunes 20.17 to 20.19f, load 1.0 and more, 2400 to 5000 rpm). The row before each knock is held against quiet presses of the same tune within 200 rpm and 0.15 load. Uncertainty from leaving the logs apart.
+Builds on      : items 964, 968, 974, 981, 987
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 796): is one thing different in the presses that knock, or is it only the load?
+
+MAINLY THE LOAD. APART FROM THAT NOTHING LOGGED SETS A KNOCKING PRESS APART FROM A QUIET ONE.
+  1. BY LOAD: 0.6 knocks a minute at 1.0 to 1.25, 1.1 to 1.5, 1.7 to 2.0 and 3.2 above (6 knocks there).
+  2. AT THE SAME RPM, LOAD AND TUNE the knocking presses had: cam +0.1 degrees (uncertainty 0.2), timing +0.05 (0.2), air -0.4 F (2.8), front mixture +0.15 AFR leaner than commanded (0.11), pressure against target -0.5 psi (0.3). None is beyond chance. Plate +2.6 points (1.3) is at the edge, and one of ten figures at the edge is expected.
+  3. THE CAM does matter between tunes: 16 degrees and more against less, same rpm and load, x 3.5 (1.5 to 6.5). Without 20.18 it is x 1.3 (0.9 to 2.6). So that was again the map of 20.18, already put right (item 968).
+  4. THE PRESS ITSELF: steady driving gave 8 knocks where the rate of the presses gives 14. A hint that the press adds something, not proof.
+
+WHAT FOLLOWS: no single table stands out as the cure. Less load at the press (less plate) or less timing in those cells are the two ways left, and the throttle edit of 20.19g goes the other way. It stays the first to put back if knock rises (item 987).
+LIMIT: 50 knocks. A difference of 0.5 degree of cam or timing could hide in them.
+OBSERVED: logs. INFERRED: what follows.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/press_knock.py)
+====================================================================================================================
+    P1 PASS 50 knocks in 57.6 minutes of press window, 45 with 40 and more control rows, 27 logs; by tune 20.17 1 in 73 s, 20.17a 1 in 25 s, 20.18 13 in 303 s, 20.18a 11 in 1042 s, 20.19 6 in 578 s, 20.19b 1 in 30 s, 20.19c 7 in 578 s, 20.19e 10 in 773 s, 20.19f 0 in 56 s
+           cam                      +0.11 (0.22)   +0.5 times, more in 20 of 45
+           cam less map             -0.29 (0.22)   -1.3 times, more in 22 of 45
+           timing                   +0.05 (0.18)   +0.3 times, more in 23 of 45
+           air F                    -0.39 (2.78)   -0.1 times, more in 20 of 45
+           front AFR less FFB       +0.15 (0.11)   +1.4 times, more in 23 of 45
+           pressure less target     -0.47 (0.32)   -1.5 times, more in 16 of 45
+           load rise per 0.2 s      +0.02 (0.01)   +1.5 times, more in 29 of 45
+           rpm rise per 0.2 s      +11.84 (13.17)   +0.9 times, more in 13 of 45
+           plate                    +2.64 (1.25)   +2.1 times, more in 25 of 45
+           duty                     +0.52 (0.26)   +2.0 times, more in 24 of 45
+    P5   steady: 8 knocks in 24 minutes
+           cam                      -1.20 (0.38)   -3.2 times, more in 1 of 8
+           cam less map             -1.30 (0.41)   -3.2 times, more in 2 of 8
+           timing                   -0.32 (0.18)   -1.8 times, more in 2 of 8
+           air F                    +1.93 (2.17)   +0.9 times, more in 6 of 8
+           front AFR less FFB       +0.29 (0.06)   +5.0 times, more in 8 of 8
+           pressure less target     -1.14 (0.60)   -1.9 times, more in 3 of 8
+           load rise per 0.2 s      +0.06 (0.03)   +2.1 times, more in 7 of 8
+           rpm rise per 0.2 s       +8.46 (10.30)   +0.8 times, more in 4 of 8
+           plate                    +1.52 (0.34)   +4.5 times, more in 7 of 8
+           duty                     -0.98 (0.68)   -1.4 times, more in 4 of 8
+    P4   after a gear change: 16 knocks in 13.1 min
+           cam                      +0.85 (0.83)   +1.0 times, more in 6 of 13
+           cam less map             +0.24 (0.90)   +0.3 times, more in 6 of 13
+           timing                   +0.10 (0.25)   +0.4 times, more in 8 of 13
+           air F                    +0.59 (6.14)   +0.1 times, more in 5 of 13
+           front AFR less FFB       +0.49 (0.25)   +1.9 times, more in 7 of 13
+           pressure less target     -1.19 (0.40)   -2.9 times, more in 5 of 13
+           load rise per 0.2 s      +0.04 (0.03)   +1.4 times, more in 8 of 13
+           rpm rise per 0.2 s       +7.69 (20.77)   +0.4 times, more in 7 of 13
+           plate                    +5.71 (3.73)   +1.5 times, more in 9 of 13
+           duty                     +0.71 (0.72)   +1.0 times, more in 6 of 13
+    P4   pedal only: 34 knocks in 44.6 min
+           cam                      -0.14 (0.17)   -0.8 times, more in 11 of 31
+           cam less map             -0.44 (0.09)   -4.7 times, more in 9 of 31
+           timing                   +0.02 (0.18)   +0.1 times, more in 13 of 31
+           air F                    -1.01 (2.26)   -0.4 times, more in 14 of 31
+           front AFR less FFB       +0.03 (0.08)   +0.4 times, more in 15 of 31
+           pressure less target     +0.05 (0.27)   +0.2 times, more in 15 of 31
+           load rise per 0.2 s      +0.01 (0.01)   +0.7 times, more in 20 of 31
+           rpm rise per 0.2 s       +9.37 (16.43)   +0.6 times, more in 8 of 31
+           plate                    +0.95 (0.32)   +3.0 times, more in 15 of 31
+           duty                     +0.33 (0.15)   +2.2 times, more in 18 of 31
+         press by cam: 0 to 10 0.4 a min (2), 10 to 15 0.5 a min (19), 15 to 20 1.7 a min (12), 20 to 25 2.1 a min (15), 25 to 40 0.9 a min (2)
+         press by air: 0 to 60 0.6 a min (7), 60 to 75 0.8 a min (5), 75 to 85 0.9 a min (11), 85 to 95 0.9 a min (16), 95 to 110 1.1 a min (8), 110 to 200 1.0 a min (3)
+         steady by cam: 0 to 10 0.0 a min (0), 10 to 15 0.6 a min (6), 15 to 20 0.1 a min (1), 20 to 25 0.0 a min (0), 25 to 40 0.4 a min (1)
+         steady by air: 0 to 60 0.0 a min (0), 60 to 75 0.0 a min (0), 75 to 85 0.8 a min (6), 85 to 95 0.2 a min (1), 95 to 110 0.5 a min (1), 110 to 200 0.0 a min (0)
+    P3   press: cam 14 and more against less, same rpm and load: x 2.3 (1.0 to 4.3), 21 and 15 knocks
+    P3   press: cam 16 and more against less, same rpm and load: x 3.5 (1.5 to 6.5), 26 and 19 knocks
+    P3   press: cam 18 and more against less, same rpm and load: x 2.6 (0.9 to 5.0), 21 and 23 knocks
+    P3   press: cam 20 and more against less, same rpm and load: x 1.6 (0.5 to 2.7), 14 and 29 knocks
+    P3   press without 20.18: cam 16 and more against less, same rpm and load: x 1.3 (0.9 to 2.6), 12 and 18 knocks
+    P3   press and steady: cam 16 and more against less, same rpm and load: x 2.1 (0.8 to 4.9), 27 and 25 knocks
+    P7 PASS steady driving, without 20.18: 8 knocks where the rate of the presses at the same rpm and load gives 13.9
+    P8   press by load: 1 to 1.25 0.6 a min (23), 1.25 to 1.5 1.1 a min (13), 1.5 to 2 1.7 a min (8), 2 to 3.3 3.2 a min (6)
+         2400 rpm: 16 in 824 s, cam 11; load 1.00 11/717 s, load 1.25 5/96 s, load 1.50 0/11 s
+         2800 rpm: 18 in 1252 s, cam 12; load 1.00 8/918 s, load 1.25 6/203 s, load 1.50 4/124 s, load 2.00 0/6 s
+         3200 rpm: 10 in 989 s, cam 13; load 1.00 3/557 s, load 1.25 1/308 s, load 1.50 4/99 s, load 2.00 2/22 s
+         3600 rpm: 2 in 291 s, cam 13; load 1.00 1/126 s, load 1.25 1/106 s, load 1.50 0/33 s, load 2.00 0/21 s, load 2.50 0/7 s
+         4000 rpm: 1 in 67 s, cam 17; load 1.00 0/9 s, load 1.25 0/11 s, load 1.50 0/16 s, load 2.00 0/14 s, load 2.50 1/16 s
+         4400 rpm: 1 in 29 s, cam 10; load 1.50 0/5 s, load 2.00 0/5 s, load 2.50 1/14 s
+    P2 PASS cam within 1 degree, timing within 1 and air within 8 F of the quiet presses
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

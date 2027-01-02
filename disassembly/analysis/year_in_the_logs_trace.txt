@@ -1,0 +1,34 @@
+====================================================================================================================
+ONE PAGE WITH THE RESULTS OF ROWS 700 TO 754
+====================================================================================================================
+Date           : 2027-01-01 (Batch 86 row 755, corrections item 955)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The results of items 900 to 954 that matter to somebody who drives or tunes the car were put in one section of docs/findings-for-the-tune.md. A script then looked for every number of that section in the text or trace of the item it names. The channels these items ask for were added to the log list as four ready groups.
+Builds on      : items 443, 900 to 954
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 755): what does all of it come to?
+
+THE CAR IS IN ORDER; THREE THINGS ARE WORTH A LOOK.
+  1. IN ORDER over nine months of logs: fuel supply, injector tables, clutch, thermostat, airflow, warm idle, starting. The turbo shows no large change; a small one cannot be ruled out.
+  2. WORTH A LOOK: stored codes once, for P013F; idle warm for 3.5 minutes after a flash; the steep boost target at a quarter pedal.
+  3. WHERE: docs/findings-for-the-tune.md, section "What the logs of April to December 2026 say about the car".
+  4. LOG GROUPS: docs/car-log-list.md, groups K (a long lift), L (warm idle with the compressor), M (cold drive-away) and N (sudden timing drops). Each fits one request. They are in logs/logcfg_car_groups.txt too.
+
+OBSERVED: the checks named in each item. Nothing new was measured here.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/year_in_the_logs.py)
+====================================================================================================================
+    Y1 PASS 23 rows name 25 items, all there
+    Y2 PASS 51 numbers, not found in their item: none
+    Y3 PASS control, item numbers moved on by one: 20 of 51 not found
+    Y4 PASS groups K to N: addresses not in their item none; groups too big for one request none
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

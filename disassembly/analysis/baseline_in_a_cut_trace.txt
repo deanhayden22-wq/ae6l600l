@@ -1,0 +1,102 @@
+====================================================================================================================
+DOES THE KNOCK BASELINE SINK WHILE NO FUEL BURNS?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 94 row 1204, corrections item 1204)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The ECU's own knock detector (0x043782), gain choice (0x043B7C), rate setter (0x043D68) and rpm change (0x043F78) in the emulator, one call per firing at 2600 rpm, fed with a made-up signal: noise round a level that is lower by a factor during the cut. The run takes about five minutes on four cores.
+Builds on      : items 148, 156, 1200
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1204): can a sunk baseline explain the flags right after a fuel cut?
+
+IT CAN, BUT ONLY IF THE SIGNAL COMES BACK ABOUT FOUR TIMES AS STRONG.
+  1. THE BASELINE SINKS QUICKLY: half a second of cut is enough. With a signal at half it is 32 counts lower, the full difference (32 counts = a factor 2).
+  2. THE FLAG NEEDS MORE: the threshold sits about 46 counts over the baseline. A signal that only doubles after the cut raises almost no flag. One that comes back four times as strong raises 1 to 16 flags in the first 30 firings, eight times as strong 5 to 25.
+  3. HOW LONG: the flags begin at the first firing and end after 20 on average, 45 at most. At 2600 rpm that is 0.23 s and 0.52 s.
+  4. CONTROLS: no cut, or the same signal in the cut: no flag.
+
+SO: the cause named in item 1200 is possible in the program, not shown. How much the signal really falls in a cut is in no log.
+OBSERVED: emulation with a made-up signal; the gain steps of the knock chip are taken as ideal (item 156).
+TO SETTLE: log 0xFFFF8138 (signal) and 0xFFFF8148 (baseline) through some lifts and presses. A rise of 64 counts and more at the end of a cut would confirm it.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_baseline_in_a_cut.py)
+====================================================================================================================
+    C1 PASS baseline lower at the end of the cut, counts (32 = half the signal): signal x 0.7: 0.5 s -16, 1.0 s -23, 2.0 s -20, 5.0 s -16; signal x 0.5: 0.5 s -32, 1.0 s -39, 2.0 s -35, 5.0 s -31; signal x 0.25: 0.5 s -56, 1.0 s -65, 2.0 s -65, 5.0 s -63; signal x 0.125: 0.5 s -61, 1.0 s -65, 2.0 s -65, 5.0 s -65; the threshold sits 46 over the baseline
+    C2   flags in the first 30 firings after the cut (steady driving: noise 8: 0.00, noise 14: 0.00)
+           signal x 1.0: noise 8: 0.5 s 0.0, 1.0 s 0.0, 2.0 s 0.0, 5.0 s 0.0; noise 14: 0.5 s 0.0, 1.0 s 0.0, 2.0 s 0.0, 5.0 s 0.0
+           signal x 0.7: noise 8: 0.5 s 0.0, 1.0 s 0.0, 2.0 s 0.0, 5.0 s 0.0; noise 14: 0.5 s 0.0, 1.0 s 0.0, 2.0 s 0.0, 5.0 s 0.0
+           signal x 0.5: noise 8: 0.5 s 0.0, 1.0 s 0.5, 2.0 s 0.0, 5.0 s 1.0; noise 14: 0.5 s 0.0, 1.0 s 0.5, 2.0 s 0.0, 5.0 s 0.0
+           signal x 0.25: noise 8: 0.5 s 8.0, 1.0 s 13.5, 2.0 s 15.5, 5.0 s 12.5; noise 14: 0.5 s 1.5, 1.0 s 7.0, 2.0 s 7.5, 5.0 s 10.0
+           signal x 0.125: noise 8: 0.5 s 10.0, 1.0 s 18.0, 2.0 s 24.5, 5.0 s 22.5; noise 14: 0.5 s 5.0, 1.0 s 10.5, 2.0 s 18.5, 5.0 s 20.0
+    C2 PASS mean after 2 s by drop: [0.0, 0.0, 0.0, 11.5, 21.5]
+    C3 PASS controls: no cut 0.0, cut with the same signal 0.0
+    C4 PASS 27 runs with flags (signal halved or less, cut 1 s and more): last flag at firing 20 on average, at most 45; first at 1
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x043F78  rpm change over one and five samples; picks the rate of the baseline
+; function 0x043F78..0x043FE0  52 instructions  rom AE5L600L 20g rev 20.19c.bin
+043F78: 2FE6  mov.l r14,@-r15
+043F7A: 4F22  sts.l pr,@-r15
+043F7C: FFEB  fmov.s fr14,@-r15
+043F7E: 7FFC  add #-4,r15
+043F80: D26E  mov.l @(0x04413C),r2          ; = 0xFFFF6624 RAM
+043F82: FE28  fmov.s @r2,fr14
+043F84: D26E  mov.l @(0x044140),r2          ; = 0x0000317C ROM
+043F86: 420B  jsr @r2                       ; -> 0x00317C
+043F88: E410  mov #16,r4
+043F8A: 2F02  mov.l r0,@r15
+043F8C: F4EC  fmov fr14,fr4
+043F8E: DE6D  mov.l @(0x044144),r14         ; = 0xFFFF8120 RAM
+043F90: E0F0  mov #-16,r0
+043F92: F8E6  fmov.s @(r0,r14),fr8
+043F94: F481  fsub fr8,fr4
+043F96: D26C  mov.l @(0x044148),r2          ; = 0x000BEAB0 ROM
+043F98: 420B  jsr @r2                       ; -> 0x0BEAB0
+043F9A: F58D  fldi0 fr5
+043F9C: E0E8  mov #-24,r0
+043F9E: FE07  fmov.s fr0,@(r0,r14)
+043FA0: F4EC  fmov fr14,fr4
+043FA2: F8E8  fmov.s @r14,fr8
+043FA4: F481  fsub fr8,fr4
+043FA6: D268  mov.l @(0x044148),r2          ; = 0x000BEAB0 ROM
+043FA8: 420B  jsr @r2                       ; -> 0x0BEAB0
+043FAA: F58D  fldi0 fr5
+043FAC: E0EC  mov #-20,r0
+043FAE: FE07  fmov.s fr0,@(r0,r14)
+043FB0: E0FC  mov #-4,r0
+043FB2: F8E6  fmov.s @(r0,r14),fr8
+043FB4: FE8A  fmov.s fr8,@r14
+043FB6: E0F8  mov #-8,r0
+043FB8: F8E6  fmov.s @(r0,r14),fr8
+043FBA: E0FC  mov #-4,r0
+043FBC: FE87  fmov.s fr8,@(r0,r14)
+043FBE: E0F4  mov #-12,r0
+043FC0: F8E6  fmov.s @(r0,r14),fr8
+043FC2: E0F8  mov #-8,r0
+043FC4: FE87  fmov.s fr8,@(r0,r14)
+043FC6: E0F0  mov #-16,r0
+043FC8: F8E6  fmov.s @(r0,r14),fr8
+043FCA: E0F4  mov #-12,r0
+043FCC: FE87  fmov.s fr8,@(r0,r14)
+043FCE: E0F0  mov #-16,r0
+043FD0: FEE7  fmov.s fr14,@(r0,r14)
+043FD2: D25E  mov.l @(0x04414C),r2          ; = 0x00003190 ROM
+043FD4: 64F2  mov.l @r15,r4
+043FD6: 7F04  add #4,r15
+043FD8: FEF9  fmov.s @r15+,fr14
+043FDA: 4F26  lds.l @r15+,pr
+043FDC: 422B  jmp @r2                       ; -> 0x003190
+043FDE: 6EF6  mov.l @r15+,r14
+;   pool 0x04413C: .long 0xFFFF6624  RAM
+;   pool 0x044140: .long 0x0000317C  ROM
+;   pool 0x044144: .long 0xFFFF8120  RAM
+;   pool 0x044148: .long 0x000BEAB0  ROM
+;   pool 0x04414C: .long 0x00003190  ROM

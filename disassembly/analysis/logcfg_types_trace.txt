@@ -1,0 +1,79 @@
+====================================================================================================================
+ARE THE 20 NEW LOGGER CHANNELS ASKED FOR RIGHTLY?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 96 row 1222, corrections item 1222)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Every store instruction of 20.19e that writes a RAM cell named in logs/logcfg.txt, by its width, against the width the file asks for; then the values of these cells in the emulator, in the knock detector alone and in the whole program with a lift, a press and knock.
+Builds on      : items 386, 439, 441, 532, 608, 610
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1222): the first 20.19g log is not spoiled by a wrong type
+
+YES, ALL 27 RAM CHANNELS ARE RIGHT. ONE COMMENT WAS WRONG.
+  1. WIDTH: every channel is asked for as the ECU writes it (19 bytes, one 16 bit, 7 floats; no store of another width).
+  2. VALUES: the knock counters go up by one, the slot runs 0 to 3, gains are 0, 2, 4, 5, 6 or 7, the cut tier is 0, 1, 2 or 4, as the comments say. The offset 55 did not come up in this run.
+  3. ROOM: 47 channels from the ECU, 71 bytes of the 84 one request may hold.
+  4. CORRECTED: TipCount does not go up for the whole drive. It counts the pulses of one press and is 0 again 0.18 s after the last one, or when the plate closes: four or five log rows. The comment in logs/logcfg.txt and the hint in docs/car-log-list.md now say so.
+NOT CHECKED: the answer of the real ECU to the request; no log with these channels exists yet.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/logcfg_types.py)
+====================================================================================================================
+         KnkMode    FFFF3244 asked 1, written {1: 10}
+         Trgt_Boost FFFF5CA4 asked 4, written {4: 1}
+         Tdp        FFFF5CAC asked 4, written {4: 3}
+         tdi        FFFF5CB0 asked 4, written {4: 4}
+         FFB        FFFF6852 asked 2, written {2: 1}
+         KnkTrans   FFFF7BE2 asked 1, written {1: 4}
+         TipCount   FFFF7C5C asked 1, written {1: 4}
+         CutTier    FFFF7C9A asked 1, written {1: 5}
+         KnkSig     FFFF8138 asked 4, written {4: 201}
+         KnkThr     FFFF8154 asked 4, written {4: 202}
+         KnkCyl     FFFF81AC asked 1, written {1: 203}
+         KnkCnt1    FFFF81AD asked 1, written {1: 50}
+         KnkCnt2    FFFF81AE asked 1, written {1: 50}
+         KnkCnt3    FFFF81AF asked 1, written {1: 50}
+         KnkCnt4    FFFF81B0 asked 1, written {1: 50}
+         KnkOfs0    FFFF81B6 asked 1, written {1: 50}
+         KnkOfs1    FFFF81B7 asked 1, written {1: 50}
+         KnkOfs2    FFFF81B8 asked 1, written {1: 50}
+         KnkOfs3    FFFF81B9 asked 1, written {1: 50}
+         KnkGain0   FFFF81D0 asked 1, written {1: 50}
+         KnkGain1   FFFF81D1 asked 1, written {1: 50}
+         KnkGain2   FFFF81D2 asked 1, written {1: 50}
+         KnkGain3   FFFF81D3 asked 1, written {1: 50}
+         FBKC       FFFF81F0 asked 4, written {4: 12}
+         FBKC_en    FFFF8234 asked 1, written {1: 1}
+         RQTQ       FFFF8558 asked 4, written {4: 1}
+         CL/OL      FFFFAF71 asked 1, written {1: 2}
+    L1 PASS 27 RAM channels; wrong width []; no store found []
+         CL/OL      1 changes, [1]
+         KnkCnt1    100 changes, [94, 95, 96, 97, 98, 99]
+         KnkCnt2    1 changes, [0]
+         KnkCnt3    1 changes, [0]
+         KnkCnt4    1 changes, [0]
+         KnkTrans   1 changes, [0]
+         KnkMode    4 changes, [0, 4, 6, 5]
+         CutTier    1 changes, [0]
+         TipCount   4 changes, [0, 1, 2, 0]
+         KnkCyl     1 changes, [0]
+         KnkGain0   2 changes, [0, 6]
+         KnkGain1   1 changes, [0]
+         KnkGain2   1 changes, [0]
+         KnkGain3   1 changes, [0]
+         KnkOfs0    1 changes, [0]
+         KnkOfs1    1 changes, [0]
+         KnkOfs2    1 changes, [0]
+         KnkOfs3    1 changes, [0]
+         FBKC_en    4 changes, [0, 1, 0, 1]
+    L2 PASS values as the comments in the file say; detector alone with a signal rising and falling: slot [0, 1, 2, 3], gain [0, 2, 4, 5, 6, 7], offset [0] (the whole program takes knock as given, so these stand still there)
+    L3 PASS 47 channels from the ECU, 71 bytes
+         TipCount (ms, count): [(1, 0), (2536, 1), (2544, 2), (2720, 0)]
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

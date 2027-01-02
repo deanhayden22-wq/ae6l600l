@@ -1,0 +1,67 @@
+====================================================================================================================
+ONE COMMAND THAT HOLDS THE FIRST 20.19G LOG AGAINST ITS FORECASTS
+====================================================================================================================
+Date           : 2027-01-02 (Batch 91 row 780, corrections item 980)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : `python3 scripts/check_19g.py "logs/<folder>"`. Ten lines, one for each edit of 20.19g and its effect, each set beside 27 logs of 20.19e and 20.19f. The edits are those of the fourth file with that name (`docs/tune-state.md` on main, 2027-01-02). Cam, airflow and timing are the same in all four files (compared byte for byte).
+Builds on      : items 622, 623, 628, 629, 643, 968, 975
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 780): after the first drive: did the edits arrive, and does the car answer as forecast?
+
+THE COMMAND SAYS IT LINE BY LINE: AS FORECAST, AS BEFORE, BETWEEN, OR TOO FEW ROWS.
+  1. WHICH FILE IS IN THE CAR: airflow at the same sensor voltage, 2.3 % lower in 20.19g. A few minutes of driving with some boost settle it (421 rows in the 12-31 logs).
+  2. MIXTURE at 2.8 to 3.55 V. This is a safety line: LEANER than forecast means the airflow curve went too far.
+  3. CAM at 1900 to 2200 rpm: 14 degrees before, 10 to 11 now.
+  4. TIMING at 4200 to 5000 rpm at part load: +1 degree, and the knock steps in that zone.
+  5. TIMING PULL after a held press: 11 degrees before, about half now. Needs 20 presses.
+  6. THROTTLE PLATE at 42 to 72 % pedal: +2 to +6 points.
+  7. FUEL AFTER A CUT: command 12.5 before, 13.6 now, and how many moments are leaner than 15.5.
+  8. FANS: share of warm standing time at 203 F or more (8 % before).
+  9. KNOCK after gear changes, beside the rates of item 968.
+  10. TORQUE REQUEST at 38 to 66 % pedal: up to 10 more in the fourth file only. Logged RQTQ stands on the map, so this tells the files of that name apart. Knock steps at 3000 to 3800 rpm, load 2.0 to 3.3 are counted beside it.
+
+TESTED: real logs of 20.19f give "as before" on every line that says something; the same rows with the edits written in give "as forecast". On the 12-9 logs alone line 5 was wrong with 8 presses, so it now asks for 20.
+TRAP FOUND ON THE WAY: a short blip of the pedal for a shift down is followed by the clutch pull (item 226), not by the pull that 20.19g halves. Only presses held for a second count.
+NOT TESTED: on a real log of 20.19g; there is none. Line 2 says "as forecast" for 20.19f too, as that tune is rich there as well.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/check_19g.py)
+====================================================================================================================
+    A. the real logs of 20.19f
+    1  airflow curve, is it 20.19g: airflow at the same sensor voltage +0.0 % against 20.19f (421 rows), forecast -2.3 %  ->  as before
+    2  mixture at 3.05 to 3.55 V: wideband -2.3 % against FFB (167 rows); forecast 0.8 to 3.9 % rich (items 623, 975)  ->  AS FORECAST
+    2.5  mixture at 2.8 to 3.05 V: wideband -3.9 % against FFB (763 rows); forecast 0.8 to 3.9 % rich (items 623, 975)  ->  AS FORECAST
+    3  cam at 1600 to 2200 rpm, load 1.1 to 1.2: logged 13.0 (was 14.0, now 10.0), 13.0 (was 14.7, now 10.8), 14.0 (was 14.0, now 10.0), 14.0 (was 14.7, now 10.8)  ->  as before
+    4  timing at 4200 to 5000 rpm, load 1.5 to 1.9: too few rows  ->  too few
+         knock steps in the whole added zone: 0 in 0.1 minutes; 2.5 minutes without two FLKC steps = good (item 643)
+    5  timing pull after a press that is held: too few rows  ->  too few
+    6  throttle plate at 42 to 72 % pedal, 2400 to 3300 rpm: too few rows  ->  too few
+    7  fuel after a fuel cut: richest FFB in the first 0.5 s 12.62, 12.50 before, forecast 13.6; wideband after 0.5 s 13.9 (forecast 14.2 to 14.7), over 15.5: 18 of 117  ->  as before
+    8  radiator fans, standing warm: too few rows  ->  too few
+    10  torque request at 38 to 66 % pedal, 2900 to 4700 rpm, is it the FOURTH file: too few rows  ->  too few
+         knock steps at 3000 to 3800 rpm, load 2.0 to 3.3: 0 in 2 s; 20.19c to f 4 in 43 s. If it knocks there, put the 31 pedal cells back first (docs/tune-state.md)
+    9  knock after gear changes in the cam cells of item 968: 0 in 629 rows; 20.18a to 20.19c 0.5, 20.19e and f 1.8, 20.18 15 per 1000 rows
+    B. the same rows with the edits written in
+    1  airflow curve, is it 20.19g: airflow at the same sensor voltage -2.3 % against 20.19f (421 rows), forecast -2.3 %  ->  AS FORECAST
+    2  mixture at 3.05 to 3.55 V: wideband -1.5 % against FFB (163 rows); forecast 0.8 to 3.9 % rich (items 623, 975)  ->  AS FORECAST
+    2.5  mixture at 2.8 to 3.05 V: wideband -3.9 % against FFB (749 rows); forecast 0.8 to 3.9 % rich (items 623, 975)  ->  AS FORECAST
+    3  cam at 1600 to 2200 rpm, load 1.1 to 1.2: logged 9.0 (was 14.0, now 10.0), 9.0 (was 14.7, now 10.8), 10.0 (was 14.0, now 10.0), 10.0 (was 14.7, now 10.8)  ->  AS FORECAST
+    4  timing at 4200 to 5000 rpm, load 1.5 to 1.9: too few rows  ->  too few
+         knock steps in the whole added zone: 0 in 0.1 minutes; 2.5 minutes without two FLKC steps = good (item 643)
+    5  timing pull after a press that is held: too few rows  ->  too few
+    6  throttle plate at 42 to 72 % pedal, 2400 to 3300 rpm: too few rows  ->  too few
+    7  fuel after a fuel cut: richest FFB in the first 0.5 s 13.56, 12.50 before, forecast 13.6; wideband after 0.5 s 14.4 (forecast 14.2 to 14.7), over 15.5: 28 of 116  ->  AS FORECAST
+    8  radiator fans, standing warm: too few rows  ->  too few
+    10  torque request at 38 to 66 % pedal, 2900 to 4700 rpm, is it the FOURTH file: too few rows  ->  too few
+         knock steps at 3000 to 3800 rpm, load 2.0 to 3.3: 0 in 2 s; 20.19c to f 4 in 43 s. If it knocks there, put the 31 pedal cells back first (docs/tune-state.md)
+    9  knock after gear changes in the cam cells of item 968: 0 in 629 rows; 20.18a to 20.19c 0.5, 20.19e and f 1.8, 20.18 15 per 1000 rows
+    C. all reference logs, lines 3 to 7 and 10: real ['as before', 'as before', 'as before', 'as before', 'as before', 'as before'] with the edits ['AS FORECAST', 'AS FORECAST', 'AS FORECAST', 'AS FORECAST', 'AS FORECAST', 'AS FORECAST']
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

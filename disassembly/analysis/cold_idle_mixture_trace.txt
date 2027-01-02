@@ -1,0 +1,488 @@
+====================================================================================================================
+COLD IDLE LEANER THAN ASKED
+====================================================================================================================
+Date           : 2027-01-01 (Batch 83 row 725, corrections item 925)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : All 20.19 to 20.19g logs, car standing, pedal closed, by seconds since the start. The closed-loop aim is rebuilt from the two ECUFlash tables that 0x033658 adds (14.7 + Compensation A (Load) + Compensation Imm. Cruise (ECT)) at the logged coolant and the ECU load. The pulse formula is that of item 902.
+Builds on      : cl_target_helpers_trace.txt, hole9_identity_trace.txt, second_read_injector_pulse_trace.txt, items 238, 902, 919
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 725): at 40 to 80 F coolant the mixture reads 0.8 leaner than the command at idle. From when, how long, and which lever would close it?
+
+NOTHING IS WRONG. FROM ABOUT 21 S AFTER THE START THE ECU RUNS CLOSED LOOP, AND CLOSED LOOP HAS ITS OWN, LEANER COLD AIM. LOGGED FFB IS NOT THAT AIM.
+  1. THE AIM IS MET: the front sensor is within 0.04 of 14.7 + "CL Fueling Target Compensation A (Load)" + "CL Fueling Target Compensation Imm. Cruise (ECT)" in every coolant band from 40 to 175 F.
+     FFB still carries the open-loop warm-up fuel and reads up to 0.76 richer (70 to 85 F). The closed-loop correction takes that fuel away again: AFC -4 to -8 % until about 100 F. From 100 F both are equal.
+  2. BEFORE THAT the engine is RICHER than asked, not leaner. 24 to 30 s after a cold start AFC is at -17 %, and with that taken out the mixture would be 11 % richer than FFB, in 21 of 21 starts.
+     The pulse is what the formula gives (left over 0.79 to 0.87 ms, the dead time), so the ECU does not add this fuel in its sum at that moment. It is fuel from the first seconds (FFB 7 to 9) still coming off
+     the walls [INFERRED], or injectors and airflow that read differently cold.
+  3. IN 3 OF THE COLDEST STARTS the front sensor woke only after 53 to 72 s and the engine stayed in open loop so long. Why it woke late is not known.
+  4. A TRAP: the outside wideband (wbo2) reads 24 for about the first 23 s of every start, warm ones too. That is its own warm-up. It says nothing about the air pump or a lean engine.
+
+FOR THE TUNE: to run cold idle richer or leaner after the first 20 s, change "CL Fueling Target Compensation Imm. Cruise (ECT)" and its Non-Cruise twin. The open-loop warm-up tables do not do it: closed loop
+takes them back. To save fuel in the first 20 s the after-start tables ("Table_Post_Start_Enrich_...") have about 10 % to give while the engine stands; not tried, and the cold start itself needs fuel.
+
+OBSERVED: logs, and the two tables added as the code does. INFERRED: fuel from the walls.
+NOT CHECKED: coolant under 27 F; driving off cold.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/cold_idle_mixture.py)
+====================================================================================================================
+       closed loop, 40 s or more after the start: coolant, rows, front sensor, its aim, FFB, outside wideband, AFC
+          40 to 55 F    700   13.44   13.47   12.97   13.67   -3.91
+          55 to 70 F   4285   13.90   13.91   13.17   14.09   -7.03
+          70 to 85 F   7440   14.24   14.21   13.48   14.34   -7.81
+          85 to 100 F  12807   14.36   14.39   13.96   14.51   -5.47
+         100 to 115 F  17854   14.59   14.57   14.56   14.72   -1.56
+         115 to 130 F  19769   14.59   14.57   14.56   14.72   -3.12
+         130 to 145 F  24761   14.59   14.57   14.56   14.76   -2.34
+         145 to 160 F  44881   14.36   14.34   14.34   14.55    0.78
+         160 to 175 F  20744   14.24   14.27   14.27   14.34    0.00
+    L1 PASS the front sensor is within 0.04 of the closed-loop aim in every band, and up to 0.76 leaner than FFB
+    L2 PASS 24 to 30 s after 21 cold starts AFC is -17 %; with it taken out the wideband would read 11% richer than FFB (middle; 21 of 21 richer)
+       front sensor still asleep after 25 s in 3 starts; outside wideband against FFB there: 26 s -1.0, 32 s -0.0, 38 s -0.1, 44 s -0.1
+    L3 PASS pulse less formula at 8-13, 13-20, 22-30, 40-60, 90-200 s: 0.87, 0.87, 0.83, 0.83, 0.79 ms: the dead time and nothing more, so the extra fuel is not in the sum the ECU does
+    C1 PASS the outside wideband reads over 20 until 24 s after 16 cold and 24 s after 5 warm starts: its own warm-up, not air from the pump
+       cols: s since start, rows; coolant; front sensor; wbo2; FFB; closed-loop aim; AFC; pulse; formula
+       coolant at the start 0 to 60 F, 10 starts
+           0-  4   1001  42.80  14.70  23.65   7.60  13.09   0.00   5.12   4.20   0.46   7.00
+           4-  8    999  42.80  14.70  23.69   9.18  13.10   0.00   4.61   3.79   0.49   7.00
+           8- 10    500  42.80  13.90  23.69   9.82  13.10   0.00   4.86   3.87   0.54   7.00
+          10- 13    750  42.80  11.14  23.69  10.18  13.10   0.00   4.86   3.99   0.57   7.00
+          13- 16    707  44.60  11.14  23.78  10.83  13.17   0.00   4.61   3.76   0.57   7.00
+          16- 19    675  44.60  11.14  23.99  11.31  13.17   0.00   4.35   3.53   0.56   7.00
+          19- 22    675  46.40  11.60  24.20  11.83  13.24   0.00   4.10   3.22   0.53   7.00
+          22- 26    901  46.40  14.01  14.00  12.34  13.24 -14.84   3.84   2.88   0.55   8.00
+          26- 30    900  48.20  13.90  13.33  12.72  13.32 -14.06   3.84   2.87   0.59   8.00
+          30- 40   2249  50.00  14.01  13.54  12.94  13.39  -6.25   3.84   2.95   0.57   8.00
+          40- 60   4129  57.20  13.67  13.71  13.06  13.69  -3.91   3.84   2.93   0.55   8.00
+          60- 90   6000  71.60  14.13  14.21  13.31  14.16  -7.81   2.82   2.04   0.42   8.00
+          90-130   8317  87.80  14.36  14.42  13.70  14.30  -6.25   2.56   1.82   0.38   8.00
+         130-200  12469 107.60  14.59  14.68  14.56  14.57  -2.34   2.56   1.75   0.37   8.00
+         200-400  30775 140.00  14.47  14.72  14.56  14.57  -3.91   2.30   1.58   0.33   8.00
+       coolant at the start 60 to 80 F, 9 starts
+           0-  4    901  68.00  14.70  23.65   8.71  14.12   0.00   4.35   3.40   0.43   7.00
+           4-  8    900  68.00  14.36  23.69  10.55  14.13   0.00   4.10   3.27   0.47   7.00
+           8- 10    449  68.00  11.37  23.74  11.22  14.13   0.00   4.10   3.23   0.49   7.00
+          10- 13    667  68.00  11.14  23.74  11.80  14.13   0.00   4.10   3.23   0.52   7.00
+          13- 16    600  68.00  11.14  23.78  12.37  14.13   0.00   3.84   3.04   0.52   7.00
+          16- 19    600  69.80  11.14  24.24  12.91  14.14   0.00   3.84   2.86   0.51   7.00
+          19- 22    600  69.80  11.60  24.28  13.27  14.14   0.00   3.58   2.60   0.50   7.00
+          22- 26    800  71.60  14.36  15.14  12.94  14.16 -19.53   3.58   2.70   0.59   8.00
+          26- 30    800  73.40  14.01  14.17  13.32  14.17 -18.75   3.58   2.62   0.59   8.00
+          30- 40   1916  77.00  14.36  14.72  13.43  14.20 -11.72   3.07   2.30   0.49   8.00
+          40- 60   3500  86.00  14.36  14.51  13.63  14.27  -7.03   2.56   1.85   0.38   8.00
+          60- 90   5250  96.80  14.47  14.64  14.21  14.45  -3.12   2.56   1.80   0.37   8.00
+          90-130   6694 109.40  14.59  14.72  14.56  14.57  -0.78   2.56   1.76   0.36   8.00
+         130-200   9359 127.40  14.59  14.72  14.56  14.57  -3.12   2.56   1.74   0.36   8.00
+         200-400  18072 152.60  14.36  14.64  14.39  14.39   2.34   2.30   1.61   0.31   8.00
+       coolant at the start 80 to 120 F, 12 starts
+           0-  4   1061 100.40  14.70  23.69  11.18  14.51   0.00   3.33   2.42   0.39   7.00
+           4-  8    983 100.40  14.24  23.74  12.75  14.51   0.00   3.33   2.60   0.47   7.00
+           8- 10    449 100.40  12.06  23.78  13.63  14.51   0.00   3.33   2.49   0.47   7.00
+          10- 13    716 100.40  12.17  23.78  14.07  14.51   0.00   3.33   2.37   0.47   7.00
+          13- 16    674 102.20  12.63  23.86  14.24  14.54   0.00   3.58   2.82   0.55   7.00
+          16- 19    629 102.20  12.52  24.24  14.28  14.54   0.00   3.58   2.80   0.55   7.00
+          19- 22    609 104.00  12.98  24.32  14.25  14.57   0.00   3.33   2.64   0.55   7.00
+          22- 26    698 105.80  14.59  15.90  14.17  14.57 -14.84   3.33   2.46   0.58   8.00
+          26- 30    601 105.80  14.59  15.06  14.35  14.57 -14.84   3.33   2.36   0.56   8.00
+          30- 40   1289 109.40  14.70  15.06  14.52  14.57  -5.47   3.07   2.13   0.45   8.00
+          40- 60   2000 116.60  14.59  14.85  14.56  14.57  -2.34   2.56   1.74   0.36   8.00
+          60- 90   2500 125.60  14.59  14.80  14.56  14.57  -2.34   2.56   1.84   0.36   8.00
+          90-130   2982 136.40  14.59  14.85  14.56  14.57   0.00   2.82   1.99   0.39   8.00
+         130-200   2583 147.20  14.59  14.85  14.57  14.57  -0.78   2.82   2.07   0.41   8.00
+         200-400   4627 179.60  14.59  14.76  14.52  14.53  -0.78   2.56   1.86   0.38   8.00
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x033658  closed-loop target: cold part [77D0] / [77D4]
+; function 0x033658..0x03388C  204 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7828
+033658: 2FA6  mov.l r10,@-r15
+03365A: 2FB6  mov.l r11,@-r15
+03365C: 2FC6  mov.l r12,@-r15
+03365E: 2FD6  mov.l r13,@-r15
+033660: 2FE6  mov.l r14,@-r15
+033662: 4F22  sts.l pr,@-r15
+033664: FFEB  fmov.s fr14,@-r15
+033666: FFFB  fmov.s fr15,@-r15
+033668: 4F13  stc.l gbr,@-r15
+03366A: D00E  mov.l @(0x0336A4),r0          ; = 0xFFFF7828 RAM
+03366C: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7828
+03366E: 7FEC  add #-20,r15
+033670: 6B53  mov r5,r11
+033672: 6A43  mov r4,r10
+033674: 6E63  mov r6,r14
+033676: D229  mov.l @(0x03371C),r2          ; = 0xFFFF6350 RAM
+033678: FF28  fmov.s @r2,fr15
+03367A: D629  mov.l @(0x033720),r6          ; = 0xFFFF6254 RAM
+03367C: 6D60  mov.b @r6,r13
+03367E: D629  mov.l @(0x033724),r6          ; = 0xFFFF65C0 RAM
+033680: D229  mov.l @(0x033728),r2          ; = 0x00022CF4 ROM
+033682: 420B  jsr @r2                       ; -> 0x022CF4
+033684: 6C60  mov.b @r6,r12
+033686: 6EEC  extu.b r14,r14
+033688: 2EE8  tst r14,r14
+03368A: 8F53  bf/s 0x033734
+03368C: 2F00  mov.b r0,@r15
+03368E: D227  mov.l @(0x03372C),r2          ; = 0xFFFF6540 RAM
+033690: FE28  fmov.s @r2,fr14
+033692: D627  mov.l @(0x033730),r6          ; = 0xFFFF7448 RAM
+033694: A050  bra 0x033738
+033696: 6E60  mov.b @r6,r14
+;   pool 0x033698: .long 0xFFFF77BC  RAM
+;   pool 0x03369C: .long 0xFFFF63C4  RAM
+;   pool 0x0336A0: .long 0xFFFF68D8  RAM
+;   pool 0x0336A4: .long 0xFFFF7828  RAM
+;   pool 0x0336A8: .long 0xFFFF8E7E  RAM
+;   pool 0x0336AC: .long 0xFFFF7BEC  RAM
+;   pool 0x0336B0: .long 0xFFFF6574  RAM
+;   pool 0x0336B4: .long 0xFFFF7BE4  RAM
+;   pool 0x0336B8: .long 0xFFFF8E46  RAM
+;   pool 0x0336BC: .long 0xFFFF68D0  RAM
+;   pool 0x0336C0: .long 0xFFFF85D7  RAM
+;   pool 0x0336C4: .long 0x000299F0  ROM
+;   pool 0x0336C8: .long 0x000BE970  ROM
+;   pool 0x0336CC: .long 0xFFFF7904  RAM
+;   pool 0x0336D0: .long 0x000CBF4C  CAL
+;   pool 0x0336D4: .long 0x000BE56C  ROM
+;   pool 0x0336D8: .long 0xFFFF7BDC  RAM
+;   pool 0x0336DC: .long 0x000CBF3C  CAL
+;   pool 0x0336E0: .long 0x3FA00000  const f32 1.25
+;   pool 0x0336E4: .long 0x3F400000  const f32 0.75
+;   pool 0x0336E8: .long 0x000CBF60  CAL
+;   pool 0x0336EC: .long 0x000CBF64  CAL
+;   pool 0x0336F0: .long 0x000CBC32  CAL
+;   pool 0x0336F4: .long 0x000CBF68  CAL
+;   pool 0x0336F8: .long 0x000CBC34  CAL
+;   pool 0x0336FC: .long 0x000CBF54  CAL
+;   pool 0x033700: .long 0x000CBF50  CAL
+;   pool 0x033704: .long 0x000BE628  ROM
+;   pool 0x033708: .long 0x000BEAB0  ROM
+;   pool 0x03370C: .long 0x000CBF44  CAL
+;   pool 0x033710: .long 0x000CBF48  CAL
+;   pool 0x033714: .long 0x000CBF5C  CAL
+;   pool 0x033718: .long 0x000CBF58  CAL
+;   pool 0x03371C: .long 0xFFFF6350  RAM
+;   pool 0x033720: .long 0xFFFF6254  RAM
+;   pool 0x033724: .long 0xFFFF65C0  RAM
+;   pool 0x033728: .long 0x00022CF4  ROM
+;   pool 0x03372C: .long 0xFFFF6540  RAM
+;   pool 0x033730: .long 0xFFFF7448  RAM
+033734: FE8D  fldi0 fr14
+033736: EE00  mov #0,r14
+033738: 66B2  mov.l @r11,r6
+03373A: F568  fmov.s @r6,fr5
+03373C: D68B  mov.l @(0x03396C),r6          ; = 0x000BEAB0 ROM
+03373E: 460B  jsr @r6                       ; -> 0x0BEAB0
+033740: F4EC  fmov fr14,fr4
+033742: 60EC  extu.b r14,r0
+033744: 8801  cmp/eq #1,r0
+033746: 8901  bt 0x03374C
+033748: A090  bra 0x03386C
+03374A: 0009  nop
+03374C: C400  mov.b @(0,gbr),r0             ; gbr+0 = 0xFFFF7828
+03374E: 2008  tst r0,r0
+033750: 8901  bt 0x033756
+033752: A08B  bra 0x03386C
+033754: 0009  nop
+033756: 56A1  mov.l @(4,r10),r6
+033758: 6560  mov.b @r6,r5
+03375A: 2558  tst r5,r5
+03375C: 8B1D  bf 0x03379A
+03375E: D284  mov.l @(0x033970),r2          ; = 0x000CBF6C CAL
+033760: F828  fmov.s @r2,fr8
+033762: F805  fcmp/gt fr0,fr8
+033764: 8912  bt 0x03378C
+033766: D283  mov.l @(0x033974),r2          ; = 0x000CBF70 CAL
+033768: F828  fmov.s @r2,fr8
+03376A: F8F5  fcmp/gt fr15,fr8
+03376C: 8908  bt 0x033780
+03376E: 62A2  mov.l @r10,r2
+033770: 6620  mov.b @r2,r6
+033772: 2668  tst r6,r6
+033774: 8B0A  bf 0x03378C
+033776: D680  mov.l @(0x033978),r6          ; = 0x000CBBE2 CAL
+033778: 6260  mov.b @r6,r2
+03377A: E6FF  mov #-1,r6
+03377C: 3260  cmp/eq r6,r2
+03377E: 8B05  bf 0x03378C
+033780: 62B2  mov.l @r11,r2
+033782: F828  fmov.s @r2,fr8
+033784: FE81  fsub fr8,fr14
+033786: 52B1  mov.l @(4,r11),r2
+033788: A003  bra 0x033792
+03378A: F2EA  fmov.s fr14,@r2
+03378C: 52B1  mov.l @(4,r11),r2
+03378E: F58D  fldi0 fr5
+033790: F25A  fmov.s fr5,@r2
+033792: 62A2  mov.l @r10,r2
+033794: E601  mov #1,r6
+033796: A06C  bra 0x033872
+033798: 2260  mov.b r6,@r2
+03379A: 60F0  mov.b @r15,r0
+03379C: 8801  cmp/eq #1,r0
+03379E: 8B08  bf 0x0337B2
+0337A0: D276  mov.l @(0x03397C),r2          ; = 0x000CBF80 CAL
+0337A2: F428  fmov.s @r2,fr4
+0337A4: D276  mov.l @(0x033980),r2          ; = 0x000CBF88 CAL
+0337A6: F728  fmov.s @r2,fr7
+0337A8: D276  mov.l @(0x033984),r2          ; = 0x000CBF90 CAL
+0337AA: F628  fmov.s @r2,fr6
+0337AC: D276  mov.l @(0x033988),r2          ; = 0x000CBF98 CAL
+0337AE: A008  bra 0x0337C2
+0337B0: F928  fmov.s @r2,fr9
+0337B2: D276  mov.l @(0x03398C),r2          ; = 0x000CBF7C CAL
+0337B4: F428  fmov.s @r2,fr4
+0337B6: D276  mov.l @(0x033990),r2          ; = 0x000CBF84 CAL
+0337B8: F728  fmov.s @r2,fr7
+0337BA: D276  mov.l @(0x033994),r2          ; = 0x000CBF8C CAL
+0337BC: F628  fmov.s @r2,fr6
+0337BE: D276  mov.l @(0x033998),r2          ; = 0x000CBF94 CAL
+0337C0: F928  fmov.s @r2,fr9
+0337C2: 52B1  mov.l @(4,r11),r2
+0337C4: F828  fmov.s @r2,fr8
+0337C6: D175  mov.l @(0x03399C),r1          ; = 0x000CBF78 CAL
+0337C8: F518  fmov.s @r1,fr5
+0337CA: F585  fcmp/gt fr8,fr5
+0337CC: 8B05  bf 0x0337DA
+0337CE: 52B1  mov.l @(4,r11),r2
+0337D0: F828  fmov.s @r2,fr8
+0337D2: D273  mov.l @(0x0339A0),r2          ; = 0x000CBF74 CAL
+0337D4: F528  fmov.s @r2,fr5
+0337D6: F585  fcmp/gt fr8,fr5
+0337D8: 8B48  bf 0x03386C
+0337DA: C441  mov.b @(65,gbr),r0            ; gbr+65 = 0xFFFF7869
+0337DC: 660C  extu.b r0,r6
+0337DE: 62DC  extu.b r13,r2
+0337E0: 3620  cmp/eq r2,r6
+0337E2: 8F2D  bf/s 0x033840
+0337E4: 1F01  mov.l r0,@(4,r15)
+0337E6: C518  mov.w @(48,gbr),r0            ; gbr+48 = 0xFFFF7858
+0337E8: 1F02  mov.l r0,@(8,r15)
+0337EA: 660D  extu.w r0,r6
+0337EC: D46D  mov.l @(0x0339A4),r4          ; = 0x000CBC36 CAL
+0337EE: 6241  mov.w @r4,r2
+0337F0: 652D  extu.w r2,r5
+0337F2: 3657  cmp/gt r5,r6
+0337F4: 8B24  bf 0x033840
+0337F6: C442  mov.b @(66,gbr),r0            ; gbr+66 = 0xFFFF786A
+0337F8: 660C  extu.b r0,r6
+0337FA: 62CC  extu.b r12,r2
+0337FC: 3620  cmp/eq r2,r6
+0337FE: 8F1F  bf/s 0x033840
+033800: 1F03  mov.l r0,@(12,r15)
+033802: C519  mov.w @(50,gbr),r0            ; gbr+50 = 0xFFFF785A
+033804: 1F04  mov.l r0,@(16,r15)
+033806: 660D  extu.w r0,r6
+033808: 6241  mov.w @r4,r2
+03380A: 652D  extu.w r2,r5
+03380C: 3657  cmp/gt r5,r6
+03380E: 8B17  bf 0x033840
+033810: 52B1  mov.l @(4,r11),r2
+033812: F828  fmov.s @r2,fr8
+033814: D161  mov.l @(0x03399C),r1          ; = 0x000CBF78 CAL
+033816: F918  fmov.s @r1,fr9
+033818: F985  fcmp/gt fr8,fr9
+03381A: 8D09  bt/s 0x033830
+03381C: 52B1  mov.l @(4,r11),r2
+03381E: F828  fmov.s @r2,fr8
+033820: F841  fsub fr4,fr8
+033822: D261  mov.l @(0x0339A8),r2          ; = 0x000BE960 ROM
+033824: F58D  fldi0 fr5
+033826: 420B  jsr @r2                       ; -> 0x0BE960
+033828: F48C  fmov fr8,fr4
+03382A: 52B1  mov.l @(4,r11),r2
+03382C: A021  bra 0x033872
+03382E: F20A  fmov.s fr0,@r2
+033830: F428  fmov.s @r2,fr4
+033832: F470  fadd fr7,fr4
+033834: D25D  mov.l @(0x0339AC),r2          ; = 0x000BE970 ROM
+033836: 420B  jsr @r2                       ; -> 0x0BE970
+033838: F58D  fldi0 fr5
+03383A: 52B1  mov.l @(4,r11),r2
+03383C: A019  bra 0x033872
+03383E: F20A  fmov.s fr0,@r2
+033840: 52B1  mov.l @(4,r11),r2
+033842: F828  fmov.s @r2,fr8
+033844: D155  mov.l @(0x03399C),r1          ; = 0x000CBF78 CAL
+033846: F718  fmov.s @r1,fr7
+033848: F785  fcmp/gt fr8,fr7
+03384A: 52B1  mov.l @(4,r11),r2
+03384C: 8D07  bt/s 0x03385E
+03384E: F428  fmov.s @r2,fr4
+033850: F461  fsub fr6,fr4
+033852: D255  mov.l @(0x0339A8),r2          ; = 0x000BE960 ROM
+033854: 420B  jsr @r2                       ; -> 0x0BE960
+033856: F58D  fldi0 fr5
+033858: 52B1  mov.l @(4,r11),r2
+03385A: A00A  bra 0x033872
+03385C: F20A  fmov.s fr0,@r2
+03385E: F490  fadd fr9,fr4
+033860: D252  mov.l @(0x0339AC),r2          ; = 0x000BE970 ROM
+033862: 420B  jsr @r2                       ; -> 0x0BE970
+033864: F58D  fldi0 fr5
+033866: 52B1  mov.l @(4,r11),r2
+033868: A003  bra 0x033872
+03386A: F20A  fmov.s fr0,@r2
+03386C: 52B1  mov.l @(4,r11),r2
+03386E: F58D  fldi0 fr5
+033870: F25A  fmov.s fr5,@r2
+033872: 52A1  mov.l @(4,r10),r2
+033874: 22E0  mov.b r14,@r2
+033876: 7F14  add #20,r15
+033878: 4F17  ldc.l @r15+,gbr
+03387A: FFF9  fmov.s @r15+,fr15
+03387C: FEF9  fmov.s @r15+,fr14
+03387E: 4F26  lds.l @r15+,pr
+033880: 6EF6  mov.l @r15+,r14
+033882: 6DF6  mov.l @r15+,r13
+033884: 6CF6  mov.l @r15+,r12
+033886: 6BF6  mov.l @r15+,r11
+033888: 000B  rts
+03388A: 6AF6  mov.l @r15+,r10
+;   pool 0x03396C: .long 0x000BEAB0  ROM
+;   pool 0x033970: .long 0x000CBF6C  CAL
+;   pool 0x033974: .long 0x000CBF70  CAL
+;   pool 0x033978: .long 0x000CBBE2  CAL
+;   pool 0x03397C: .long 0x000CBF80  CAL
+;   pool 0x033980: .long 0x000CBF88  CAL
+;   pool 0x033984: .long 0x000CBF90  CAL
+;   pool 0x033988: .long 0x000CBF98  CAL
+;   pool 0x03398C: .long 0x000CBF7C  CAL
+;   pool 0x033990: .long 0x000CBF84  CAL
+;   pool 0x033994: .long 0x000CBF8C  CAL
+;   pool 0x033998: .long 0x000CBF94  CAL
+;   pool 0x03399C: .long 0x000CBF78  CAL
+;   pool 0x0339A0: .long 0x000CBF74  CAL
+;   pool 0x0339A4: .long 0x000CBC36  CAL
+;   pool 0x0339A8: .long 0x000BE960  ROM
+;   pool 0x0339AC: .long 0x000BE970  ROM
+
+0x0D13B0  CL Fueling Target Compensation Imm. Cruise (ECT)
+; function 0x0D13B0..0x0D13B6  3 instructions  rom AE5L600L 20g rev 20.19c.bin
+0D13B0: 999A  mov.w @(0x0D14E8),r9          ; = 0x7DB2 (32178)
+0D13B2: 999A  mov.w @(0x0D14EA),r9          ; = 0x7DB2 (32178)
+0D13B4: 999A  mov.w @(0x0D14EC),r9          ; = 0x7DB2 (32178)
+;   pool 0x0D14E8: .long 0x7DB27DB2  const
+;   pool 0x0D14EC: .long 0x7DB27DB2  const
+
+0x0D14D0  CL Fueling Target Compensation A (Load)
+; function 0x0D14D0..0x0D15B0  112 instructions  rom AE5L600L 20g rev 20.19c.bin
+0D14D0: 7852  add #82,r8
+0D14D2: 7852  add #82,r8
+0D14D4: 7DF4  add #-12,r13
+0D14D6: 7DF4  add #-12,r13
+0D14D8: 7DF4  add #-12,r13
+0D14DA: 7DF4  add #-12,r13
+0D14DC: 7DB2  add #-78,r13
+0D14DE: 7DB2  add #-78,r13
+0D14E0: 7DB2  add #-78,r13
+0D14E2: 7DB2  add #-78,r13
+0D14E4: 7DB2  add #-78,r13
+0D14E6: 7DB2  add #-78,r13
+0D14E8: 7DB2  add #-78,r13
+0D14EA: 7DB2  add #-78,r13
+0D14EC: 7DB2  add #-78,r13
+0D14EE: 7DB2  add #-78,r13
+0D14F0: 7DB2  add #-78,r13
+0D14F2: 7DB2  add #-78,r13
+0D14F4: 7DB2  add #-78,r13
+0D14F6: 7DB2  add #-78,r13
+0D14F8: 7DB2  add #-78,r13
+0D14FA: 7DB2  add #-78,r13
+0D14FC: 7DB2  add #-78,r13
+0D14FE: 7DB2  add #-78,r13
+0D1500: 7DB2  add #-78,r13
+0D1502: 7DB2  add #-78,r13
+0D1504: 7DB2  add #-78,r13
+0D1506: 7DB2  add #-78,r13
+0D1508: 7DB2  add #-78,r13
+0D150A: 7DB2  add #-78,r13
+0D150C: 7DB2  add #-78,r13
+0D150E: 7DB2  add #-78,r13
+0D1510: 7DB2  add #-78,r13
+0D1512: 7D71  add #113,r13
+0D1514: 7D71  add #113,r13
+0D1516: 7D71  add #113,r13
+0D1518: 7D71  add #113,r13
+0D151A: 7D50  add #80,r13
+0D151C: 7D2F  add #47,r13
+0D151E: 7D0F  add #15,r13
+0D1520: 7CEE  add #-18,r12
+0D1522: 7CEE  add #-18,r12
+0D1524: 7CEE  add #-18,r12
+0D1526: 7CEE  add #-18,r12
+0D1528: 7D71  add #113,r13
+0D152A: 7D71  add #113,r13
+0D152C: 7D0E  add #14,r13
+0D152E: 7CAC  add #-84,r12
+0D1530: 7CAC  add #-84,r12
+0D1532: 7CAC  add #-84,r12
+0D1534: 7CAC  add #-84,r12
+0D1536: 7CAC  add #-84,r12
+0D1538: 7CAC  add #-84,r12
+0D153A: 7CAC  add #-84,r12
+0D153C: 7CAC  add #-84,r12
+0D153E: 7D71  add #113,r13
+0D1540: 7D71  add #113,r13
+0D1542: 7CEE  add #-18,r12
+0D1544: 7CAC  add #-84,r12
+0D1546: 7C8B  add #-117,r12
+0D1548: 7C8B  add #-117,r12
+0D154A: 7C8B  add #-117,r12
+0D154C: 7C6A  add #106,r12
+0D154E: 7C6A  add #106,r12
+0D1550: 7C6A  add #106,r12
+0D1552: 7C6A  add #106,r12
+0D1554: 7CCD  add #-51,r12
+0D1556: 7CCD  add #-51,r12
+0D1558: 7C8C  add #-116,r12
+0D155A: 7C6A  add #106,r12
+0D155C: 7C6A  add #106,r12
+0D155E: 7C6A  add #106,r12
+0D1560: 7C29  add #41,r12
+0D1562: 7BE7  add #-25,r11
+0D1564: 7BE7  add #-25,r11
+0D1566: 7BE7  add #-25,r11
+0D1568: 7BE7  add #-25,r11
+0D156A: 7C29  add #41,r12
+0D156C: 7C29  add #41,r12
+0D156E: 7C29  add #41,r12
+0D1570: 7C29  add #41,r12
+0D1572: 7C29  add #41,r12
+0D1574: 7C29  add #41,r12
+0D1576: 7BA6  add #-90,r11
+0D1578: 7AE1  add #-31,r10
+0D157A: 7AE1  add #-31,r10
+0D157C: 7AE1  add #-31,r10
+0D157E: 7AE1  add #-31,r10
+0D1580: 7C29  add #41,r12
+0D1582: 7C29  add #41,r12
+0D1584: 7C29  add #41,r12
+0D1586: 7C29  add #41,r12
+0D1588: 7C29  add #41,r12
+0D158A: 7C29  add #41,r12
+0D158C: 7BA6  add #-90,r11
+0D158E: 7AE1  add #-31,r10
+0D1590: 7AE1  add #-31,r10
+0D1592: 7AE1  add #-31,r10
+0D1594: 7AE1  add #-31,r10
+0D1596: 7333  add #51,r3
+0D1598: 7333  add #51,r3
+0D159A: 7333  add #51,r3
+0D159C: 7333  add #51,r3
+0D159E: 7333  add #51,r3
+0D15A0: 7333  add #51,r3
+0D15A2: 7333  add #51,r3
+0D15A4: 6CCD  extu.w r12,r12
+0D15A6: 6666  mov.l @r6+,r6
+0D15A8: 6000  mov.b @r0,r0
+0D15AA: 599A  mov.l @(40,r9),r9
+0D15AC: 3E4C  add r4,r14
+0D15AE: CCCC  tst.b #204,@(r0,gbr)

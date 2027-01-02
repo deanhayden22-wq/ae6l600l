@@ -1,0 +1,45 @@
+====================================================================================================================
+WHICH GEAR PASSES BEST FROM 50 TO 70 AND 60 TO 80 MPH?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 89 row 777, corrections item 977)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 234 passes from the logs: the pedal goes up by 8 points or more at 45 to 75 mph and the gear is kept until 10 mph are gained. Timed from the press. Hills are in it.
+Builds on      : items 952, 961, 974, 979
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 777): seconds for each gear, and does the lower gear cost knock?
+
+4TH, OR 3RD UP TO ABOUT 75 MPH. 5TH TAKES TWICE AS LONG.
+  1. TEN MPH MORE, from the press, at the same pedal:
+       pedal 10 to 25 %    4th 6.1 s, 5th 12.6 s
+       pedal 25 to 35 %    3rd 2.2 s, 4th 3.3 s, 5th 7.3 s
+       pedal 35 to 50 %    4th 2.6 s, 5th 5.6 s
+       over 50 %           5th 5.0 s (only 6)
+  2. WHY: in 5th the pressure takes 3.6 s to reach 20 psi absolute, in 4th 1.0 s, in 3rd 0.9 s. 60 mph is 2370 rpm in 5th, 3700 in 4th, 4970 in 3rd.
+  3. AT BEST: 3rd 1.5 s, 4th 1.8 s, 5th 3.5 s.
+  4. 3RD RUNS OUT at 6700 rpm, which is 81 mph. For 60 to 80 it ends at the limiter, so 4th is the gear there; 3rd is for 50 to 70.
+  5. KNOCK: a step in 1 of 13 passes in 3rd, 3 of 56 in 4th, 18 of 165 in 5th. The lower gear costs no knock; it spares the engine high load at low rpm.
+
+OBSERVED: logs. NOT IN IT: the time for the shift down, 0.5 to 1 s. Even so 4th is ahead from about 25 % pedal on.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/passing_gear.py)
+====================================================================================================================
+    J1 PASS 234 passes of 10 mph: 3. gear 13, 4. gear 56, 5. gear 165
+         pedal 10 to 25: 4. gear 6.1 s (3.0 at best, 29), 5. gear 12.6 s (5.8 at best, 92)
+         pedal 25 to 35: 3. gear 2.2 s (1.5 at best, 9), 4. gear 3.3 s (2.0 at best, 19), 5. gear 7.3 s (4.7 at best, 50)
+         pedal 35 to 50: 4. gear 2.6 s (2.2 at best, 6), 5. gear 5.6 s (4.1 at best, 17)
+         pedal 50 to 101: 5. gear 5.0 s (3.5 at best, 6)
+    J2 PASS 4th is faster than 5th at every pedal where both were driven
+    J3 PASS seconds to 20 psi: 3. gear 0.9 (12 of 12), 4. gear 1.0 (18 of 27), 5. gear 3.6 (45 of 73)
+    J4 PASS fastest: 3. gear 1.5 s from 55 mph with 31 % pedal, 28 psi, 1.6 s from 56 mph with 62 % pedal, 35 psi, 1.6 s from 49 mph with 66 % pedal, 34 psi; 4. gear 1.8 s from 61 mph with 59 % pedal, 33 psi, 2.0 s from 60 mph with 35 % pedal, 29 psi, 2.1 s from 65 mph with 33 % pedal, 31 psi; 5. gear 3.5 s from 72 mph with 53 % pedal, 31 psi, 4.1 s from 71 mph with 40 % pedal, 22 psi, 4.2 s from 73 m
+    J5 PASS passes with a knock step: 3. gear 1 of 13, 4. gear 3 of 56, 5. gear 18 of 165
+    J6 PASS strongest gain, middle of the best five, mph a second: 3. gear 9.0, 4. gear 7.4, 5. gear 5.1
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

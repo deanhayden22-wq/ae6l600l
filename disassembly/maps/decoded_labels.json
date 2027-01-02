@@ -25486,7 +25486,7 @@
    "address": "0xFFFFA4DD",
    "kind": "ram",
    "name": "lean_step_long_select_0",
-   "comment": "u8: no store anywhere (lower bound) -> 0; so the lean-step counter uses 234 passes, never 2188. (item 158)",
+   "comment": "u8: 1 after a fuel cut of over 5 s while the rear sensor test waits (0x083F48); the lean-step counter then loads 2188 passes (140 s), else 234. (items 158, 932)",
    "trace": "disassembly/analysis/lean_step_7912_trace.txt",
    "item": 158,
    "cluster": "lean_step_7912",
@@ -59936,7 +59936,7 @@
    "address": "0xFFFF78B0",
    "kind": "ram",
    "name": "air_mass_sum_since_start",
-   "comment": "f32 sum of airflow [63CC] per call since cranking, at most 76800. (item 408)",
+   "comment": "f32 sum of airflow [63CC] per call since cranking, at most 76800; at key-on 0x034EC8 sets it from table 0x0AD054 at the start coolant, 0 up to 30 C (item 938). (item 408)",
    "trace": "disassembly/analysis/names_closed_loop_trace.txt",
    "item": 408,
    "cluster": "names_closed_loop",
@@ -184265,22 +184265,22 @@
   {
    "address": "0xFFFF78A7",
    "kind": "ram",
-   "name": "closed_loop_call_counts_passes",
-   "comment": "u8: Passes counted in 0x034DD6 closed_loop_call_counts; back to 0 when its condition ends. Test: it >= 128 (0x0CBBE4 learned_fuel_steady_limit_1). Written by 0x034DD6. (item 882)",
-   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
-   "item": 882,
-   "cluster": "sensor_fuel_last_cells",
-   "decoded_name": "closed_loop_call_counts_passes"
+   "name": "afl_gate_7448_passes",
+   "comment": "u8: passes in a row with [7448] == 1, 255 at most; A/F learning needs 128. Counted by 0x034DD6. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "afl_gate_7448_passes"
   },
   {
    "address": "0xFFFF78A8",
    "kind": "ram",
-   "name": "closed_loop_call_counts_passes_2",
-   "comment": "u8: Passes counted in 0x034DD6 closed_loop_call_counts; back to 0 when its condition ends. Test: it >= 128 (0x0CBBE5 learned_fuel_steady_limit_2). Written by 0x034DD6. (item 882)",
-   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
-   "item": 882,
-   "cluster": "sensor_fuel_last_cells",
-   "decoded_name": "closed_loop_call_counts_passes_2"
+   "name": "afl_gate_7453_passes",
+   "comment": "u8: passes in a row with [7453] == 1, 255 at most; A/F learning needs 128. Counted by 0x034DD6. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "afl_gate_7453_passes"
   },
   {
    "address": "0xFFFF78BC",
@@ -185275,12 +185275,12 @@
   {
    "address": "0xFFFF94AD",
    "kind": "ram",
-   "name": "rear_o2_flag_conditions_value",
-   "comment": "u8: Worked out in 0x06847E rear_o2_flag_conditions. Test: it = 1. Written by 0x06847E. (item 883)",
-   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
-   "item": 883,
-   "cluster": "front_sensor_catalyst_last_cells",
-   "decoded_name": "rear_o2_flag_conditions_value"
+   "name": "front_o2_test_collect",
+   "comment": "u8: 1 = the front-sensor sharpness test adds this pass to its sums. Written by 0x06847E; read by 0x0685C0. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "front_o2_test_collect"
   },
   {
    "address": "0xFFFF94AE",
@@ -185525,12 +185525,12 @@
   {
    "address": "0xFFFF9680",
    "kind": "ram",
-   "name": "cam_rest_mon_vs_learned_flag",
-   "comment": "u8: 1 or 0, set in 0x06EBBE cam_rest_mon_vs_learned. Test: it = 1. Written by 0x06EBBE. (item 883)",
-   "trace": "disassembly/analysis/front_sensor_catalyst_last_cells_trace.txt",
-   "item": 883,
-   "cluster": "front_sensor_catalyst_last_cells",
-   "decoded_name": "cam_rest_mon_vs_learned_flag"
+   "name": "cam_corr_at_reference_0",
+   "comment": "u8: 1 = cam 0 stands at its reference angle; the cam correlation learner 0x06EDC6 needs both. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "cam_corr_at_reference_0"
   },
   {
    "address": "0xFFFF968C",
@@ -186631,6 +186631,46 @@
    "item": 884,
    "cluster": "rear_sensor_cam_last_cells",
    "decoded_name": "scan_timers_cleared"
+  },
+  {
+   "address": "0xFFFF9685",
+   "kind": "ram",
+   "name": "cam_corr_at_reference_1",
+   "comment": "u8: 1 = cam 1 stands at its reference angle; the cam correlation learner 0x06EDC6 needs both. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "cam_corr_at_reference_1"
+  },
+  {
+   "address": "0xFFFF1289",
+   "kind": "ram",
+   "name": "kernel_start_mode",
+   "comment": "u8: start mode given to 0x0036C4; index into the start table at 0x004080. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "kernel_start_mode"
+  },
+  {
+   "address": "0xFFFF1290",
+   "kind": "ram",
+   "name": "kernel_interrupt_depth",
+   "comment": "u32: how many interrupts are open, plus mode bits 8, 12 and 14. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "kernel_interrupt_depth"
+  },
+  {
+   "address": "0xFFFF1298",
+   "kind": "ram",
+   "name": "kernel_lock_sr",
+   "comment": "u32: status register value the kernel loads for its short locked pieces. (item 1256)",
+   "trace": "disassembly/analysis/last_eight_cells_trace.txt",
+   "item": 1256,
+   "cluster": "last_eight_cells",
+   "decoded_name": "kernel_lock_sr"
   }
  ]
 }

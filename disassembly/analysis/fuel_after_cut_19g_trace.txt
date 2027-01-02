@@ -1,0 +1,39 @@
+====================================================================================================================
+HOW LEAN WILL THE FUEL AFTER A CUT BE WITH 7 % IN PLACE OF 15?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 791, corrections item 989)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 3,250 cuts of 0.5 s and more since June, warm, with the extra fuel seen in the command. The wideband after each is multiplied by 1.15 / 1.07 for as long as the extra stays, which is what 20.19g takes away.
+Builds on      : items 220, 489, 917, 967, 980
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 791): what share of moments would be too lean, before the flash?
+
+THE MIXTURE STAYS IN ORDER. THE RISK IS IN THE FIRST SECOND, NOT UNDER BOOST.
+  1. THE EXTRA stays 0.76 s in the middle, so 20.19g changes less than a second after each cut.
+  2. IN THE MIDDLE: now 14.1 at 0.6 s and 13.5 at 0.8 s; forecast 15.1 and 14.4. From 1.0 s on no difference (13.8 and 13.9). The estimate in docs/tune-state.md, 14.2 to 14.7, fits.
+  3. OVER 15.5 FOR 0.2 s, from 0.6 s on: 6 % of the cuts now, 14 % then. From 1.0 s on 2 % both, and that is the limit docs/tune-state.md sets for going back.
+  4. UNDER LOAD (over 12 psi absolute, 434 cuts): 1 % now, 3 % then; 13.1 and 13.6 at 1 s.
+  5. AFTER LONG CUTS of over 5 s it is most: 9 % now, 26 % then. That is rolling back on the throttle after a long downhill.
+  6. 441 cuts had no extra in the command at all and read 13.9 at 0.6 s and 14.0 at 0.8 s. The engine already runs without it at times.
+
+SO: 7 % is a fair step. If it stumbles, it will be on coming back on the pedal after a long coast.
+OBSERVED: logs. FORECAST: everything about 7 %. It takes the wideband as it is; the delay of the exhaust is set at 0.16 s.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/fuel_after_cut_19g.py)
+====================================================================================================================
+    A1 PASS 3691 cuts of 0.5 s and more, 3250 with the extra in the command; it stays 0.76 s (longest 1.68 = end of window in 5%)
+    A2 PASS wideband now after 0.4 s 16.7, 0.6 s 14.1, 0.8 s 13.5, 1.0 s 13.8, 1.2 s 13.9, 1.5 s 13.8
+    A3 PASS forecast 0.4 s 17.9, 0.6 s 15.1, 0.8 s 14.4, 1.0 s 13.9, 1.2 s 14.0, 1.5 s 13.9; 0.2 s over 15.5 from 0.6 s on: now 6%, forecast 14%; from 1.0 s on: now 2%, forecast 2%
+    A4 PASS with more than 12 psi in that time (434): now 1%, forecast 3%; middle at 1 s 13.1 and 13.6; over 14.7 for 0.2 s 5% and 15%
+    A5 PASS by length of the cut: 0.5 to 1 s 5% now, 7% forecast (768), 1 to 2 s 4% now, 11% forecast (838), 2 to 5 s 6% now, 16% forecast (1097), 5 to 999 s 9% now, 26% forecast (547)
+         cuts with no extra in the command (441): 0.4 s 15.5, 0.6 s 13.9, 0.8 s 14.0, 1.0 s 13.9, 1.2 s 13.7, 1.5 s 13.8
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

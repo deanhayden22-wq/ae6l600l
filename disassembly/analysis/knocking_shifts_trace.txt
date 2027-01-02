@@ -1,0 +1,52 @@
+====================================================================================================================
+WHAT SETS THE GEAR CHANGES THAT KNOCK APART?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 88 row 764, corrections item 964)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The 0.3 to 1.5 s after the pedal was closed for a gear change, over 12 psi absolute. Each knock was compared with other shifts of the SAME tune at the same rpm (400) and pressure (2 psi). Cam and timing were read two rows before the knock. Uncertainty by drawing the logs anew; as a control a random row was put in place of the knock.
+Builds on      : items 557, 912, 927, 961
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 764): what is different when rpm and pressure are the same?
+
+THE INTAKE CAM IS FURTHER ADVANCED.
+  1. CAM: +2.6 degrees (uncertainty 0.4) at the moment of a knock. 61 of 72 knocks came with more cam than the average of their cell; knocks per 1000 rows go from 0.7 (3 to 6 degrees under) over 2.2 and 5.0 to 7.6 (3 to 6 degrees over).
+  2. TIMING: 1.2 degrees LESS (0.4), so it is not too much timing.
+  3. MIXTURE: the same, front sensor 0.00 (0.09) and wideband +0.06 (0.11) AFR.
+  4. PRESSURE rises slower (-1.1 psi in 0.4 s) and rpm less falling: the knocks come a little later in the shift, when the cam has arrived. Intake air and pedal: no difference beyond the uncertainty.
+  5. STEADY DRIVING: no difference in cam (0.0), timing or mixture. There the cam stands on its map, so all rows of a cell have the same.
+  6. This agrees with item 557, where less intake cam alone ended the light load knock of 20.18. Two different ways, the same answer.
+
+WHAT FOLLOWS: for knock after shifts the intake cam map is the table to look at, not base timing. Which cells: row 768. No edit is proposed here.
+OBSERVED: logs. INFERRED: that the cam causes it. It could also be something that comes with the cam, such as the moment in the shift; item 557 speaks for the cam itself.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knocking_shifts.py)
+====================================================================================================================
+       58 knocks after a gear change in 18 logs, 8266 rows without.  knock less no knock, same tune, rpm and pressure (uncertainty)
+         cam                                    +2.59 (0.39)   +6.7 times the uncertainty
+         timing                                 -1.25 (0.43)   -2.9 times the uncertainty
+         front AFR                              -0.00 (0.09)   -0.0 times the uncertainty
+         wideband                               +0.06 (0.11)   +0.5 times the uncertainty
+         FFB                                    +0.21 (0.09)   +2.4 times the uncertainty
+         load                                   -0.01 (0.01)   -1.0 times the uncertainty
+         intake air F                           +4.14 (4.98)   +0.8 times the uncertainty
+         pedal                                  -1.82 (1.14)   -1.6 times the uncertainty
+         pressure rise in 0.4 s, psi            -1.05 (0.37)   -2.9 times the uncertainty
+         rpm change in 0.4 s                   +86.56 (26.29)   +3.3 times the uncertainty
+         seconds since the pedal was closed     -0.06 (0.04)   -1.4 times the uncertainty
+    S1 PASS cam +2.6 (0.4) degrees
+    S2 PASS timing -1.2 (0.4) degrees: not more timing
+    S3 PASS mixture: front sensor -0.00 (0.09), wideband +0.06 (0.11) AFR
+    S4 PASS nothing else stands out as far as the cam
+    S5 PASS knocks per 1000 rows by cam against the average of its cell: under -6 0.0 (0), -6 to -3 0.7 (1), -3 to 0 2.2 (10), 0 to +3 5.0 (32), +3 to +6 7.6 (24), over +6 4.0 (5)
+    S6 PASS control, a random row: cam +0.9 (0.7)
+    S7 PASS steady driving, 54 knocks in 21 logs: cam +0.0 (0.1), timing -0.3 (0.2), wideband +0.02 (0.13)
+    ALL PASS 7
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

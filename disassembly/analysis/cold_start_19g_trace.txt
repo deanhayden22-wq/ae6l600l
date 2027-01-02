@@ -1,0 +1,41 @@
+====================================================================================================================
+WHAT DOES 20.19G CHANGE IN A COLD START AGAINST 20.19F?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 100 row 1255, corrections item 1255)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The seven logged starts of item 1244 with every logged pedal, rpm and airflow through 20.19f and the 20.19g of origin/main (sha256 2434179d4b43); then warm idle at 750, 900 and 1000 rpm with the air conditioning bytes off and on through 20.19c, 20.19f and 20.19g.
+Builds on      : items 994, 996, 1244, 1252
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1255): size in timing, mixture, injector time and plate; nothing unexpected
+
+NOTHING BUT TWO EDITS THAT WERE MEANT.
+  1. SIX OF SEVEN STARTS are the same to the second decimal in timing, mixture asked, injector time and torque asked.
+  2. THE SEVENTH, 7-29, pulls away hard at 34 to 37 s: timing up to 6.4 degrees higher (the tip-in pull was halved) and the mixture asked 0.9 AFR leaner just after a fuel cut (the extra fuel there was lowered). Both are edits of 20.19g.
+  3. WARM IDLE (row 1257): idle target, timing and the added air for the air conditioning are the same in 20.19c, 20.19f and 20.19g, with the air conditioning off and on.
+NOT SEEN HERE: airflow comes from the log, so the new airflow curve cannot show; the plate comes from the log too; the pedal never reached the changed part of the torque map.
+CARE: the file called 20.19g on this branch is an older one. A first run with it showed no difference at all.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_cold_start_f_g.py)
+====================================================================================================================
+         11-20 log0002.csv, coolant 104 F: largest difference Timing +0.00 at 1 s (mean +0.00); FFB +0.00 at 1 s (mean +0.00); IPW +0.00 at 1 s (mean +0.00); RQTQ +0.00 at 1 s (mean +0.00)
+         12-31 log0003.csv, coolant 140 F: largest difference Timing +0.00 at 1 s (mean +0.00); FFB +0.00 at 1 s (mean +0.00); IPW +0.00 at 1 s (mean +0.00); RQTQ +0.00 at 1 s (mean +0.00)
+         12-9 log0006.csv, coolant 79 F: largest difference Timing +0.00 at 1 s (mean +0.00); FFB +0.00 at 1 s (mean +0.00); IPW +0.00 at 1 s (mean +0.00); RQTQ +0.00 at 1 s (mean +0.00)
+         7-29 log0002.csv, coolant 145 F: largest difference Timing +6.38 at 37 s (mean +0.05); FFB +0.94 at 34 s (mean +0.11); IPW -0.11 at 34 s (mean -0.00); RQTQ +0.00 at 1 s (mean +0.00)
+         8-2 log0006.csv, coolant 144 F: largest difference Timing +0.00 at 1 s (mean +0.00); FFB +0.00 at 1 s (mean +0.00); IPW +0.00 at 1 s (mean +0.00); RQTQ +0.00 at 1 s (mean +0.00)
+         8-4 log0004.csv, coolant 100 F: largest difference Timing +0.00 at 1 s (mean +0.00); FFB +0.00 at 1 s (mean +0.00); IPW +0.00 at 1 s (mean +0.00); RQTQ +0.00 at 1 s (mean +0.00)
+         8-8 log0001.csv, coolant 135 F: largest difference Timing +0.00 at 1 s (mean +0.00); FFB +0.00 at 1 s (mean +0.00); IPW +0.00 at 1 s (mean +0.00); RQTQ +0.00 at 1 s (mean +0.00)
+    J1 PASS 7 starts
+         warm idle 20.19c: A/C off: target 800 rpm, timing 12.0 / 10.3 / 9.6 at 750 / 900 / 1000 rpm, air term 0.00; A/C on: target 800 rpm, timing 12.0 / 10.3 / 9.6 at 750 / 900 / 1000 rpm, air term 1.10
+         warm idle 20.19f: A/C off: target 800 rpm, timing 12.0 / 10.3 / 9.6 at 750 / 900 / 1000 rpm, air term 0.00; A/C on: target 800 rpm, timing 12.0 / 10.3 / 9.6 at 750 / 900 / 1000 rpm, air term 1.10
+         warm idle 20.19g: A/C off: target 800 rpm, timing 12.0 / 10.3 / 9.6 at 750 / 900 / 1000 rpm, air term 0.00; A/C on: target 800 rpm, timing 12.0 / 10.3 / 9.6 at 750 / 900 / 1000 rpm, air term 1.10
+    J2 PASS 20.19g and 20.19f are the same at warm idle, air conditioning off and on
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

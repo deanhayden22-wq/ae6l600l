@@ -1,0 +1,33 @@
+====================================================================================================================
+WHY DOES EVERY SECOND LOG DIFFER FROM THE REST IN THE LEAN MOMENT (THE CONTROL THAT FAILED IN ITEM 1250)?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 100 row 1253, corrections item 1253)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The split into every second log of item 1250 again: with one log left out at a time, and with no log counting more than 300 rows, against 400 random halves; then the tunes with that cap.
+Builds on      : item 1250
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1253): a named cause, or chance
+
+A FEW LONG LOGS. WITH NO LOG COUNTING MORE THAN 300 ROWS THE CONTROL HOLDS.
+  1. 82 logs, but the five longest hold 56 % of the rows. Leaving out one log moves the difference of 0.8 points by up to 0.23 (7-18 log0010).
+  2. WITH THE CAP the difference is 0.4, and random halves give as much in 18 %.
+  3. THE TUNES STILL DO NOT STAND OUT: 20.18 1.2 points less lean (5 %, four tunes looked at), 20.18a +0.1, 20.19c +0.1, 20.19e +0.5 (13 %).
+  4. SO item 1250 stands as "cannot be told", now with a control that holds.
+LIMIT: the cap of 300 was chosen after the first control had failed. It is a usual number, but only that one was tried.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/lean_control_by_log.py)
+====================================================================================================================
+         82 logs, 79033 rows; the five longest hold 56 %
+    Q1 PASS every second log: +0.78; one log left out moves it most: 7-18 20.18a/log0010 (4319 rows) by +0.23; 7-12 20.18/log0001 (6361 rows) by +0.16; 7-19 20.19/log0014 (14498 rows) by -0.07; 12-9 20.19e/log0004 (2681 rows) by +0.06
+    Q2 PASS at most 300 rows a log: +0.38, random halves as much in 18 %
+    Q3 PASS 20.18 -1.2 (5 %); 20.18a +0.1 (63 %); 20.19c +0.1 (82 %); 20.19e +0.5 (13 %)
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

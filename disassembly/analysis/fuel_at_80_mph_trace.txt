@@ -1,0 +1,43 @@
+====================================================================================================================
+WHY FUEL USE JUMPS AT 80 MPH
+====================================================================================================================
+Date           : 2027-01-01 (Batch 85 row 744, corrections item 944)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 5 s windows at steady speed in 5th gear, warm, 118 logs. Airflow over 14.7 is the fuel the work needs; what is burned above that is the part for rich running. For the last check the open loop map of 20.19g is put in place of the one that was driven (the line of item 940).
+Builds on      : where_fuel_goes_trace.txt, open_loop_light_load_trace.txt, items 936, 940
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 744): 22.3 mpg at 75 to 80 mph, 19.6 at 80 to 85: how much is air drag and how much is open loop mixture?
+
+FOUR FIFTHS IS WORK, ONE FIFTH IS RICH MIXTURE. Of 17.3 g more per mile, 14.0 are for the work and 3.2 for rich running.
+  1. NO REAL JUMP IN THE WORK. From 65 to 95 mph the fuel for the work follows one smooth line, 56 + 108 x (mph / 100) squared g per mile, within 3 %. That line gives 9 of the 14 g; the other 5 are the roads and winds of the days. Inside single logs the step is +8 % in the middle, with -23 to +26 % from log to log.
+  2. WHAT DRAG ASKS FOR: with rough car data about +6 to +10 % from 77 to 82 mph. It fits.
+  3. RICH RUNNING grows steadily: 7 % over the work's fuel at 65 to 75 mph, 9 % at 80 to 85, 13 % at 90 to 95, because open loop takes 21 %, 50 % and 80 % of the time. Cause: the line in the open loop map at load 0.8 to 0.85 (item 940).
+  4. WHAT 20.19g BRINGS at 75 mph and up: the maps driven ask for 8.1 % extra fuel, its map for 4.1 %. 19.2 mpg would be about 19.9.
+
+OBSERVED: logs. INFERRED: the drag part; the car data are assumed, not measured. Hills and wind are not taken out. NOT CHECKED: fuel with ethanol, which lowers all mpg by about 4 %.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/fuel_at_80_mph.py)
+====================================================================================================================
+       mph: g/mile for the work, for rich running, mpg, share of time in open loop, windows
+         60-65: 111.9  +5.3  24.1   14%  511
+         65-70: 108.4  +7.2  24.4   21%  391
+         70-75: 110.8  +7.7  23.8   21%  740
+         75-80: 117.3  +9.1  22.3   30%  1271
+         80-85: 131.4 +12.4  19.6   50%  1675
+         85-90: 139.6 +15.2  18.2   66%  1651
+         90-95: 147.5 +19.2  16.9   80%  832
+    L1 PASS from 75-80 to 80-85 mph: +17.3 g/mile, 14.0 for the work and 3.2 for rich running
+    L2 PASS one line 56 + 107.8 x (mph / 100) squared fits within 3.1%: +2.8% -2.0% -3.1% +1.8% +0.8% -0.2% from 65 mph on
+    L3 PASS same log, 21 logs: work per mile +10.6% (middle +8.0%), single logs -23% to +26%
+    L4 PASS drag area 0.8 m2, 1550 kg, rolling 0.011 (assumed): force +9.6%; with a third of the fuel for the engine itself +6.4%
+    L5 PASS 75 mph and up: the maps driven ask for 8.1% extra fuel, the map of 20.19g for 4.1%, measured 10.3%: 19.2 mpg would be about 19.9
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

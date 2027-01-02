@@ -115,6 +115,7 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
 | | FBKC | FLKC |
 |---|---|---|
 | Answer | -1.4° at the next half turn, floor -11.8° | -1.01° at the next half turn |
+| Never both | one knock moves FBKC or FLKC, not both; 467 and 25 steps in the logs, none together (item 903) | |
 | Way back | +0.35° every 560 ms (70 passes of 8 ms) | +0.25° every 720 ms (90 passes of 8 ms) |
 
 * The two "Advance Delay" numbers are **time**, 8 ms each, not crank turns. Stock 125 is 1.0 s. One false knock is gone after 4 steps: 4.0 s at 125, 2.3 s at 70, 1.2 s at 35. When the knock is real, 35 means nearly twice as many knocks and no more timing (item 523).
@@ -131,14 +132,18 @@ Knock was put into the whole 20.19e program one half turn at a time. The FBKC ti
 
 Bytes `0xFFFF81AD`, `81AE`, `81AF`, `81B0` count the knocks of cylinder 1, 2, 3, 4 since the ECU started. They miss nothing between two log rows and also count
 above 6100 rpm and at light load, where FBKC and FLKC stay 0. They are in `logs/logcfg.txt`, so in every log, since 2027-01-01 (item 610).
-Read which byte goes up when FBKC or FLKC steps down. The totals say nothing: see below.
+Read which byte goes up when FBKC or FLKC steps down; `scripts/which_cylinder.py` does it for whole folders (item 1221). The totals say nothing: see below.
 
 ## Knock in a log: count the steps, not the flag (item 533, 2026-12-31)
 
 * **Every knock that matters lowers FBKC or FLKC,** and that stays for half a second or more. Counting those steps misses nothing.
+* **KNOCK_FLAG just after a pedal press at light load is noise by all signs (item 1200):** rarer with more load, no less when timing is pulled, twice as frequent after a fuel cut. Under load 0.8 no flag ever came with an FBKC step.
+* **Knock goes with rising load (items 563, 1224, 1228):** at load 1.0 to 1.2 0.55 a minute with load not rising, 2.4 when it rises by over 0.1 in 0.28 s. Timing is the same as in steady driving, the mixture up to 4 % lean (item 1229), which is the best candidate but not proven. It is lean because part of the fuel stays in the port (item 1237), deeper with a cold engine (item 1238). An earlier switch to open loop would not help: 42 of 43 knocks at load 1.0 to 1.2 come with more fuel already asked for (item 1236). All knock since 20.18a together takes out 0.022 degrees on average at load 1.0 and more, and no engine speed stands out (item 1246), so no edit against it is worth making now. The knock after gear changes was mostly the cam map of 20.18 (item 1245). No timing term acts only on a rise (items 566, 1231). A lagging threshold explains it only if the signal grows much faster than load (item 1234). Knock after a gear change is a cause of its own (items 964, 1228).
+* **FBKC is blind for 0.52 s after the pedal leaves closed, then steps ten times as often as later (item 1205),** at load 1.0 and more, mostly after a fuel cut. Real knock or noise is open; `scripts/knock_or_noise.py` tells from a log made with `logs/logcfg.txt` (item 1209). Most of these steps come too late for a threshold that sank in the fuel cut (item 1212). They cost 1.4 degrees for 2 s about once in two hours (item 1217). On the highway too knock comes mostly while load is rising: six times as often when it rises fast (item 1224). So compare FBKC only at the same time after the press; from 1 s on it is nearly as in steady driving.
 * **KNOCK_FLAG shows one knock in four.** It is 1 for a single firing, about 10 ms at 3000 rpm; the log has a row every 40 ms.
 * **Most flagged rows mean nothing.** 1,188 rows in 17.5 hours have the flag, 1,169 of them without a step: at light load and idle the detector flags
-  about every 20 s. Nothing answers under load 0.95, rising 1.0 ("Feedback Correction Minimum Load").
+  about every 20 s. Nothing answers under load 0.95, rising 1.0 ("Feedback Correction Minimum Load"); stock answers from 0.8. The car is at load 0.8 to 1.0
+  longer than over 1.0, so "FBKC 0" on the highway often says nothing (item 1206).
 * A flag at a logged load over 1.0 without a step: the plate was just opening, and the load the ECU uses was still under 1.0.
 
 ## Where to take timing out (item 537, 2026-12-31)
@@ -286,8 +291,8 @@ Documented in `knock_flkc_report.txt`, kept here for context:
   read in these paths: `flkc_paths_FG` loads it at `0x0463D0` (pool
   `0x0465B0`), and four more literals for it sit in `0x43D00`–`0x46800`
   (`0x44F70`, `0x45AC4`, `0x45D94`, `0x46060`). `0xFFFF9270` has no literal
-  reference anywhere in the image. Where IAM is **written** was not
-  checked (rev 20.19c, 2026-10-11).
+  reference anywhere in the image. IAM is **written** by
+  `0x045BFE` (steps) and `0x045B44` (restart), items 243 and 903.
 
 ## A timing drop at tip-in that is not knock
 

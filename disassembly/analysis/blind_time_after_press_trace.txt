@@ -1,0 +1,184 @@
+====================================================================================================================
+HOW LONG IS FBKC BLIND AFTER A PRESS, AND WHAT SETS IT?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 94 row 1205, corrections item 1205)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The whole program of 20.19e coasting with the pedal closed, then a press, with the detector's flag at 1 on every firing; then all 20.1x logs by seconds after the press, load 1.0 to 3.
+Builds on      : items 122, 987, 994, 995, 1200, 1204
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1205): the blind time in seconds by rpm, and the numbers that set it
+
+0.52 SECONDS AT EVERY ENGINE SPEED. AND RIGHT AFTER IT THE ECU TAKES TEN TIMES AS MANY KNOCK STEPS AS LATER.
+  1. HOW LONG: 523 to 535 ms at 1600 to 4500 rpm and at load 1.15 and 1.8. The timing blend between the coasting plateau and the map, [7F10], climbs by 0.0156 every 8 ms from 0 to 1; FBKC takes no step until it is there (0x04438C).
+  2. WHAT SETS IT: float 0x0D2AD4 (pedal down). Doubled, the blind time is 273 ms. 0x0D2AD0 (pedal closed) does not change it. The same number sets how fast timing comes back from the coasting plateau, so it is no number to change for this.
+  3. NO BLIND TIME when the pedal was a little open before the press. After a lift of only 0.2 s it is about 0.2 s.
+  4. THE LOGS AGREE: 113 first steps after a press, the earliest at 0.52 s.
+  5. NEW: at load 1.0 and more FBKC steps come 15 times a minute from 0.5 to 0.7 s, 6.8 from 0.7 to 1 s, 2.4 in the next second and 1.6 after that. So the detector is already firing when the blind time ends. Before it ends, the logged flag comes up 10 times a minute, against 0.3 later.
+  6. MORE AFTER A CUT: 17 a minute after a cut of up to 1 s, 27 after a longer one, 3 (two steps) when the injectors had stayed on.
+  7. THIS EXPLAINS ITEM 987: at 37 to 66 % pedal 11 FBKC events were seen since 20.18a and 3.0 expected from other driving. Compared at the same seconds after the press and the same load, 9.6 are expected. That pedal range does not knock more; it is where the pedal is just after a press.
+
+CORRECTS item 1200: "no sign of knock in the blind half second" holds for light load only. At load 1.0 and more the detector fires often there.
+NOT SETTLED: real knock or noise. For noise: it goes with the fuel cut, and item 1204 shows a way for it in the program. Against: the flags of item 1204 end after 45 firings at most, 0.5 s at 2600 rpm, and the steps go on to 1 s.
+MISSING: float 0xFFFF8138 (signal), float 0xFFFF8148 (baseline), float 0xFFFF8154 (threshold) through some 20 lifts and presses. Signal as in steady driving with a low baseline = noise. Signal far over its steady level = knock.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_time_after_press.py)
+====================================================================================================================
+         ((1600, 1.15, 0.6, None, 0), 0.0, 1, {'released flag off': 8, 'load gate open': 347, 'weight 1': 520, 'first step': 535})
+         ((2400, 1.15, 0.6, None, 0), 0.0, 1, {'released flag off': 8, 'load gate open': 223, 'weight 1': 520, 'first step': 523})
+         ((3200, 1.15, 0.6, None, 0), 0.0, 1, {'released flag off': 8, 'load gate open': 180, 'weight 1': 520, 'first step': 527})
+         ((4500, 1.15, 0.6, None, 0), 0.0, 1, {'released flag off': 8, 'load gate open': 126, 'weight 1': 520, 'first step': 526})
+         ((2400, 1.8, 0.6, None, 0), 0.0, 1, {'released flag off': 8, 'load gate open': 98, 'weight 1': 520, 'first step': 523, 'learned step': 1286})
+         ((2400, 1.15, 1.3, None, 0), 1.0, 0, {'released flag off': 1, 'weight 1': 1, 'load gate open': 223, 'first step': 223})
+         ((2400, 1.15, 0.6, None, 200), 0.657, 1, {'released flag off': 8, 'weight 1': 192, 'load gate open': 198, 'first step': 198})
+         ((2400, 1.15, 0.6, (862932, 0.0312), 0), 0.0, 1, {'released flag off': 8, 'load gate open': 223, 'weight 1': 264, 'first step': 273})
+         ((2400, 1.15, 0.6, (862928, 0.0312), 0), 0.0, 1, {'released flag off': 8, 'load gate open': 223, 'weight 1': 520, 'first step': 523})
+    B1 PASS first step 523 to 535 ms after the press at 1600 to 4500 rpm
+    B2 PASS 0x0D2AD4 doubled: 273 ms; 0x0D2AD0 doubled: 523
+    B3 PASS pedal a little open before: 223 ms (that is the load gate); lift of 0.2 s: 198 ms
+    B4 PASS logs: 113 first steps within 5 s of a press; earliest 0.52 s; under 0.6 s 18, 0.6 to 1 s 22, 1 to 2 s 28, later 45
+           all: 0.2 to 0.5 s: 3 steps, 53 flags in 331 s (0.5 and 9.6 a minute); 0.5 to 0.7 s: 62 steps, 20 flags in 243 s (15.3 and 4.9 a minute); 0.7 to 1 s: 44 steps, 18 flags in 390 s (6.8 and 2.8 a minute); 1 to 2 s: 65 steps, 17 flags in 1630 s (2.4 and 0.6 a minute); 2 to 3 s: 43 steps, 9 flags in 1597 s (1.6 and 0.3 a minute)
+           injectors on before: 0.2 to 0.5 s: 1 steps, 9 flags in 48 s (1.2 and 11.2 a minute); 0.5 to 0.7 s: 2 steps, 6 flags in 42 s (2.8 and 8.5 a minute); 0.7 to 1 s: 3 steps, 5 flags in 85 s (2.1 and 3.5 a minute); 1 to 2 s: 34 steps, 7 flags in 452 s (4.5 and 0.9 a minute); 2 to 3 s: 25 steps, 7 flags in 488 s (3.1 and 0.9 a minute)
+           off up to 1 s: 0.2 to 0.5 s: 2 steps, 36 flags in 262 s (0.5 and 8.2 a minute); 0.5 to 0.7 s: 50 steps, 11 flags in 178 s (16.8 and 3.7 a minute); 0.7 to 1 s: 36 steps, 11 flags in 253 s (8.6 and 2.6 a minute); 1 to 2 s: 22 steps, 7 flags in 805 s (1.6 and 0.5 a minute); 2 to 3 s: 12 steps, 2 flags in 597 s (1.2 and 0.2 a minute)
+           off 1 s and more: 0.2 to 0.5 s: 0 steps, 8 flags in 21 s (0.0 and 23.0 a minute); 0.5 to 0.7 s: 10 steps, 3 flags in 22 s (27.2 and 8.2 a minute); 0.7 to 1 s: 5 steps, 2 flags in 53 s (5.7 and 2.3 a minute); 1 to 2 s: 9 steps, 3 flags in 374 s (1.4 and 0.5 a minute); 2 to 3 s: 6 steps, 0 flags in 511 s (0.7 and 0.0 a minute)
+    B5 PASS FBKC steps a minute right after the blind time 15.3, from 2 s on 1.6
+    B6 PASS 37 to 66 % pedal since 20.18a: 11 events in 361 s; expected from other pedal positions 3.0, at the same seconds after the press and load 9.6; only from 1 s after the press on: 5 events, 2.7 expected
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x03FBBC  the timing blend weight [7F10], 0.0156 per 8 ms; FBKC waits until it is 1
+; function 0x03FBBC..0x03FCA2  115 instructions  rom AE5L600L 20g rev 20.19c.bin
+03FBBC: 2FD6  mov.l r13,@-r15
+03FBBE: 2FE6  mov.l r14,@-r15
+03FBC0: 4F22  sts.l pr,@-r15
+03FBC2: FFEB  fmov.s fr14,@-r15
+03FBC4: FFFB  fmov.s fr15,@-r15
+03FBC6: D28B  mov.l @(0x03FDF4),r2          ; = 0xFFFF6624 RAM
+03FBC8: FE28  fmov.s @r2,fr14
+03FBCA: D28B  mov.l @(0x03FDF8),r2          ; = 0xFFFF65FC RAM
+03FBCC: FF28  fmov.s @r2,fr15
+03FBCE: D28B  mov.l @(0x03FDFC),r2          ; = 0xFFFF85D7 RAM
+03FBD0: 6620  mov.b @r2,r6
+03FBD2: 6E6C  extu.b r6,r14
+03FBD4: 60E3  mov r14,r0
+03FBD6: 8801  cmp/eq #1,r0
+03FBD8: D689  mov.l @(0x03FE00),r6          ; = 0x000BE608 ROM
+03FBDA: C78A  mova @(0x03FE04),r0           ; -> 0x03FE04: long 0x3B800000 f32 0.00390625
+03FBDC: F608  fmov.s @r0,fr6
+03FBDE: F58D  fldi0 fr5
+03FBE0: DD89  mov.l @(0x03FE08),r13         ; = 0xFFFF7F10 RAM
+03FBE2: 8F2A  bf/s 0x03FC3A
+03FBE4: F4D8  fmov.s @r13,fr4
+03FBE6: 460B  jsr @r6                       ; -> 0x0BE608
+03FBE8: 0009  nop
+03FBEA: 620C  extu.b r0,r2
+03FBEC: 2228  tst r2,r2
+03FBEE: 8908  bt 0x03FC02
+03FBF0: D683  mov.l @(0x03FE00),r6          ; = 0x000BE608 ROM
+03FBF2: C784  mova @(0x03FE04),r0           ; -> 0x03FE04: long 0x3B800000 f32 0.00390625
+03FBF4: F608  fmov.s @r0,fr6
+03FBF6: F4D8  fmov.s @r13,fr4
+03FBF8: 460B  jsr @r6                       ; -> 0x0BE608
+03FBFA: F59D  fldi1 fr5
+03FBFC: 620C  extu.b r0,r2
+03FBFE: 2228  tst r2,r2
+03FC00: 8B14  bf 0x03FC2C
+03FC02: D282  mov.l @(0x03FE0C),r2          ; = 0x000D2AC0 CAL
+03FC04: F828  fmov.s @r2,fr8
+03FC06: F8E5  fcmp/gt fr14,fr8
+03FC08: 8901  bt 0x03FC0E
+03FC0A: 2EE8  tst r14,r14
+03FC0C: 8913  bt 0x03FC36
+03FC0E: D280  mov.l @(0x03FE10),r2          ; = 0x000D2AC4 CAL
+03FC10: F828  fmov.s @r2,fr8
+03FC12: F8E5  fcmp/gt fr14,fr8
+03FC14: 8902  bt 0x03FC1C
+03FC16: 60E3  mov r14,r0
+03FC18: 8801  cmp/eq #1,r0
+03FC1A: 890C  bt 0x03FC36
+03FC1C: D27D  mov.l @(0x03FE14),r2          ; = 0x000D2AC8 CAL
+03FC1E: F828  fmov.s @r2,fr8
+03FC20: F8F5  fcmp/gt fr15,fr8
+03FC22: 8B08  bf 0x03FC36
+03FC24: D27C  mov.l @(0x03FE18),r2          ; = 0x000D2ACC CAL
+03FC26: F828  fmov.s @r2,fr8
+03FC28: F8F5  fcmp/gt fr15,fr8
+03FC2A: 8904  bt 0x03FC36
+03FC2C: F4D8  fmov.s @r13,fr4
+03FC2E: D27B  mov.l @(0x03FE1C),r2          ; = 0x000D2AD0 CAL
+03FC30: F828  fmov.s @r2,fr8
+03FC32: A02B  bra 0x03FC8C
+03FC34: F481  fsub fr8,fr4
+03FC36: A029  bra 0x03FC8C
+03FC38: F48D  fldi0 fr4
+03FC3A: 460B  jsr @r6                       ; -> 0x0BE608
+03FC3C: 0009  nop
+03FC3E: 620C  extu.b r0,r2
+03FC40: 2228  tst r2,r2
+03FC42: 8908  bt 0x03FC56
+03FC44: C76F  mova @(0x03FE04),r0           ; -> 0x03FE04: long 0x3B800000 f32 0.00390625
+03FC46: F608  fmov.s @r0,fr6
+03FC48: F4D8  fmov.s @r13,fr4
+03FC4A: D66D  mov.l @(0x03FE00),r6          ; = 0x000BE608 ROM
+03FC4C: 460B  jsr @r6                       ; -> 0x0BE608
+03FC4E: F59D  fldi1 fr5
+03FC50: 620C  extu.b r0,r2
+03FC52: 2228  tst r2,r2
+03FC54: 8B14  bf 0x03FC80
+03FC56: D26D  mov.l @(0x03FE0C),r2          ; = 0x000D2AC0 CAL
+03FC58: F828  fmov.s @r2,fr8
+03FC5A: F8E5  fcmp/gt fr14,fr8
+03FC5C: 8901  bt 0x03FC62
+03FC5E: 2EE8  tst r14,r14
+03FC60: 8913  bt 0x03FC8A
+03FC62: D26B  mov.l @(0x03FE10),r2          ; = 0x000D2AC4 CAL
+03FC64: F828  fmov.s @r2,fr8
+03FC66: F8E5  fcmp/gt fr14,fr8
+03FC68: 8902  bt 0x03FC70
+03FC6A: 60E3  mov r14,r0
+03FC6C: 8801  cmp/eq #1,r0
+03FC6E: 890C  bt 0x03FC8A
+03FC70: D268  mov.l @(0x03FE14),r2          ; = 0x000D2AC8 CAL
+03FC72: F828  fmov.s @r2,fr8
+03FC74: F8F5  fcmp/gt fr15,fr8
+03FC76: 8B08  bf 0x03FC8A
+03FC78: D267  mov.l @(0x03FE18),r2          ; = 0x000D2ACC CAL
+03FC7A: F828  fmov.s @r2,fr8
+03FC7C: F8F5  fcmp/gt fr15,fr8
+03FC7E: 8904  bt 0x03FC8A
+03FC80: F4D8  fmov.s @r13,fr4
+03FC82: D267  mov.l @(0x03FE20),r2          ; = 0x000D2AD4 CAL
+03FC84: F828  fmov.s @r2,fr8
+03FC86: A001  bra 0x03FC8C
+03FC88: F480  fadd fr8,fr4
+03FC8A: F49D  fldi1 fr4
+03FC8C: D265  mov.l @(0x03FE24),r2          ; = 0x000BE56C ROM
+03FC8E: F58D  fldi0 fr5
+03FC90: 420B  jsr @r2                       ; -> 0x0BE56C
+03FC92: F69D  fldi1 fr6
+03FC94: FD0A  fmov.s fr0,@r13
+03FC96: FFF9  fmov.s @r15+,fr15
+03FC98: FEF9  fmov.s @r15+,fr14
+03FC9A: 4F26  lds.l @r15+,pr
+03FC9C: 6EF6  mov.l @r15+,r14
+03FC9E: 000B  rts
+03FCA0: 6DF6  mov.l @r15+,r13
+;   pool 0x03FDF4: .long 0xFFFF6624  RAM
+;   pool 0x03FDF8: .long 0xFFFF65FC  RAM
+;   pool 0x03FDFC: .long 0xFFFF85D7  RAM
+;   pool 0x03FE00: .long 0x000BE608  ROM
+;   pool 0x03FE08: .long 0xFFFF7F10  RAM
+;   pool 0x03FE0C: .long 0x000D2AC0  CAL
+;   pool 0x03FE10: .long 0x000D2AC4  CAL
+;   pool 0x03FE14: .long 0x000D2AC8  CAL
+;   pool 0x03FE18: .long 0x000D2ACC  CAL
+;   pool 0x03FE1C: .long 0x000D2AD0  CAL
+;   pool 0x03FE20: .long 0x000D2AD4  CAL
+;   pool 0x03FE24: .long 0x000BE56C  ROM

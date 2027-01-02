@@ -57,8 +57,8 @@ def main():
     same = all(open(os.path.join(L.ROOT, p), encoding='utf-8').read() == f() for p, f in L.FILES)
     c = open(os.path.join(L.ROOT, 'docs', 'corrections.md'), encoding='utf-8').read(); no = []
     for a, _, i in rows:
-        m = re.search(rf'^## {i}\. .*?(?=^## \d+\.|\Z)', c, re.S | re.M)
-        text = m.group(0) if m else ''
+        M = [re.search(rf'^## {j}\. .*?(?=^## \d+\.|\Z)', c, re.S | re.M) for j in str(i).split(', ')]   # a cell may list several items: each must exist, one must name the cell
+        text = ''.join(m.group(0) for m in M) if all(M) else ''
         if f'{a:04X}' not in text and not (0x9FD1 <= a <= 0x9FD4 and '9FD1' in text and '9FD4' in text):
             no.append((f'{a:04X}', i))
     report('L3', same and not no, f'files match the script: {same}; cells not named in their item: {no}')

@@ -1,0 +1,46 @@
+====================================================================================================================
+WHAT WOULD MORE LOAD-RISE FUEL DO TO THE LEAN MOMENT OF ITEM 1229?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 98 row 1239, corrections item 1239)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Whole program of 20.19e at 2800 rpm: load from 1.0 up by 0.035, 0.075 and 0.15 in 0.28 s for 0.56 s, pressure and airflow together, warm and at 50 C coolant, with the gain 0x0CBE20 at 0.02 (as is), 0.05 and 0.08; and a ripple of 0.3 psi at light load.
+Builds on      : items 111, 927, 1229, 1238
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1239): size by cell, and what it does in gentle driving; not a proposal
+
+IT WOULD FILL THE GAP, BUT STAY ON LONGER THAN THE GAP. NOT A PROPOSAL.
+  1. AS IS the ECU already adds 1.1, 2.2 and 4.4 % in the three rises. The lean moments of 0.8, 2.3 and 3.9 % in the logs are what is left AFTER that.
+  2. GAIN 0.05: 2.7, 5.5 and 10.2 %. About 0.035 to 0.04 would fill the gap at its deepest.
+  3. HOW LONG: the added fuel stays over half of its peak for about 0.9 s. The lean moment turns rich by itself about 0.3 s after the rise (item 1229). So a larger gain trades a short lean moment for a longer rich one.
+  4. COLD ENGINE, 50 C: 2.7, 5.2 and 10.4 % as is; the gain multiplies that too (23 % at 0.05).
+  5. GENTLE DRIVING: hardly any change; a 0.3 psi ripple gives up to +3.0 % as is and +3.9 % at 0.05.
+  6. WHETHER IT WOULD CUT KNOCK is not known: rises that knocked were no leaner than others (item 1224).
+INFERRED: the gain that fills the gap, by straight proportion.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_more_load_rise_fuel.py)
+====================================================================================================================
+         coolant 85 C:
+            held: gain 0.02 +0.0 to +0.0 %; gain 0.05 +0.0 to +0.0 %; gain 0.08 +0.0 to +0.0 %
+            rise 0.035 (lean in the logs, warm: 0.8 %): gain 0.02 +1.1 %, over half of it 0.86 s; gain 0.05 +2.7 %, over half of it 0.86 s; gain 0.08 +4.3 %, over half of it 0.86 s
+            rise 0.075 (lean in the logs, warm: 2.3 %): gain 0.02 +2.2 %, over half of it 0.86 s; gain 0.05 +5.5 %, over half of it 0.86 s; gain 0.08 +8.7 %, over half of it 0.86 s
+            rise 0.15 (lean in the logs, warm: 3.9 %): gain 0.02 +4.4 %, over half of it 0.76 s; gain 0.05 +10.2 %, over half of it 0.84 s; gain 0.08 +16.0 %, over half of it 0.86 s
+            ripple: gain 0.02 -4.4 to +3.0 %; gain 0.05 -4.4 to +3.9 %; gain 0.08 -4.4 to +4.7 %
+         coolant 50 C:
+            held: gain 0.02 +0.0 to +0.0 %; gain 0.05 +0.0 to +0.0 %; gain 0.08 +0.0 to +0.0 %
+            rise 0.035: gain 0.02 +2.7 %, over half of it 0.86 s; gain 0.05 +6.8 %, over half of it 0.86 s; gain 0.08 +10.8 %, over half of it 0.86 s
+            rise 0.075: gain 0.02 +5.2 %, over half of it 0.88 s; gain 0.05 +13.0 %, over half of it 0.88 s; gain 0.08 +20.8 %, over half of it 0.88 s
+            rise 0.15: gain 0.02 +10.4 %, over half of it 0.66 s; gain 0.05 +22.6 %, over half of it 0.82 s; gain 0.08 +34.7 %, over half of it 0.84 s
+            ripple: gain 0.02 -10.4 to +11.4 %; gain 0.05 -10.4 to +13.7 %; gain 0.08 -10.4 to +15.9 %
+    G1 PASS a larger gain adds more
+    G2 PASS ripple in the table
+    G3 PASS held: nothing moves
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

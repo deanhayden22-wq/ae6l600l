@@ -1,0 +1,56 @@
+====================================================================================================================
+THE AIRFLOW CURVE WITHOUT THE LEAN STEP
+====================================================================================================================
+Date           : 2027-01-01 (Batch 84 row 734, corrections item 934)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : All logs of 20.19 to 20.19f, warm closed loop with pedal and airflow steady for a second (110,283 rows). On the step means the front sensor 0.55 to 1.15 AFR under the normal aim. The pairs compare rows of the same log, airflow (3 g/s), load (0.1) and rpm (500)
+on and off the step. The check limits were set before the run.
+Builds on      : lean_step_on_car_trace.txt, lean_step_without_cut_trace.txt, items 928, 932
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 734): item 928: the step is on in 18 % of warm closed-loop driving. How far does it bend the correction that is used to shape the curve?
+
+BY ABOUT HALF A PERCENT FROM 10 g/s UP, 1.2 % AT MOST (6 TO 8 g/s). ALWAYS THE SAME WAY: THE CURVE LOOKS TOO LOW WHEN IT IS NOT. ONE FILTER REMOVES IT: KEEP ONLY ROWS WITH THE FRONT SENSOR OVER 14.2.
+  1. ON THE STEP the correction AFC + AFL reads 3.7 % higher at the same airflow, load and rpm, all of it in AFC [L1]. That is fuel the ECU wants on purpose, not an error of the airflow curve.
+  2. IN THE AVERAGE this is diluted, as 14 to 20 % of steady rows over 6 g/s are on the step:
+        airflow g/s    all rows    without the step    bend
+         2 to 6        +2.8/-0.1      +2.6/-0.3        0.2
+         6 to 8          -3.0           -4.2           1.2
+         8 to 10         +2.7           +2.0           0.7
+        10 to 30       +2.4..-1.1     +1.9..-1.6       0.5 to 0.6
+        30 to 60       -0.6/-1.2      -1.3/-1.7        0.5 to 0.7
+  3. THE FILTER: rows with a front sensor middle over 14.2 (over about 0.8 s) give the same as leaving the step out, within 0.1 %, and keep 70 to 92 % of the rows. Waiting 42 s after every cut keeps only a quarter of them.
+  4. NO EARLIER CURVE EDIT HAS TO BE UNDONE for this: half a percent is less than the curve moves between seasons (item 913: 4 to 5 %).
+
+These numbers mix several tunes with different curves, so they show the size of the error and are NOT a correction to enter.
+
+OBSERVED: all numbers. Nothing here needs a log.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/airflow_curve_lean_step.py)
+====================================================================================================================
+       110283 steady rows, 10% on the step
+    L1 PASS same log and cell, 259 pairs: correction +3.7 % higher on the step (+0.6 to +6.3), of it AFC +3.6, AFL +0.0
+       airflow g/s: rows, then mean correction with all, off the step, AFR over 14.2, 42 s after a cut; share of rows on the step
+          2 to  4:  33597   +2.8 (100%)   +2.6 ( 95%)   +2.6 ( 92%)   +2.6 ( 77%)  3%
+          4 to  6:  22722   -0.1 (100%)   -0.3 ( 89%)   -0.3 ( 92%)   -0.3 ( 72%)  4%
+          6 to  8:   6721   -3.0 (100%)   -4.2 ( 64%)   -4.1 ( 70%)   -5.1 ( 43%)  20%
+          8 to 10:   3773   +2.7 (100%)   +2.0 ( 65%)   +1.8 ( 74%)   +2.5 ( 27%)  19%
+         10 to 13:   3726   +2.4 (100%)   +1.9 ( 76%)   +1.9 ( 79%)   +1.9 ( 22%)  17%
+         13 to 16:   2396   +1.2 (100%)   +0.7 ( 82%)   +0.7 ( 83%)   +0.6 ( 25%)  15%
+         16 to 20:   7020   -1.1 (100%)   -1.6 ( 85%)   -1.6 ( 85%)   -1.4 ( 24%)  14%
+         20 to 25:   9005   -0.7 (100%)   -1.3 ( 84%)   -1.3 ( 85%)   -0.9 ( 23%)  15%
+         25 to 30:   5398   -0.8 (100%)   -1.4 ( 81%)   -1.4 ( 82%)   -1.3 ( 27%)  17%
+         30 to 40:  10619   -0.6 (100%)   -1.3 ( 80%)   -1.3 ( 80%)   -0.7 ( 37%)  19%
+         40 to 60:   5301   -1.2 (100%)   -1.7 ( 81%)   -1.7 ( 81%)   -1.4 ( 62%)  17%
+    L2 PASS all rows read +0.2 to +1.2 % over the rows off the step
+    L3 PASS keeping only rows with the front sensor over 14.2 comes within 0.1 % of it
+       AFL moves in 2.9% of rows on the step and 1.9% off it; upward in 58% and 52%
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

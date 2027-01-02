@@ -1,0 +1,55 @@
+====================================================================================================================
+AT WHICH MOMENT DOES IT KNOCK?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 87 row 761, corrections item 961)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : All 426 FBKC steps of the logs from 20.11 to 20.19f were sorted by what the driver did in the 1.5 s before, and set against what the same rpm and pressure give on average. Uncertainty by drawing the logs anew. As a control the knock times were moved by 20 s.
+Builds on      : items 557, 577, 903, 912, 931
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 761): which moment, and so which table, comes first?
+
+THE SECOND AFTER A GEAR CHANGE.
+  1. AFTER A SHIFT: 26 % of all knocks in 3 % of the time, 4.0 times (2.9 to 4.7) what the same rpm and pressure give. They come 0.6 to 1.2 s after the pedal was closed.
+  2. AFTER A PRESS FROM A CLOSED PEDAL without a shift: 2.1 times (1.2 to 3.0).
+  3. STEADY PEDAL: 44 % of the knocks in 78 % of the time, 0.7 times. More pedal and rising boost: average.
+  4. NOT FROM TIMING: timing right after a shift is 1.1 degrees LOWER than in steady driving at the same rpm and pressure.
+  5. REAL OR NOISE? It follows the tune: 20.18, which knocks most, has 2.1 times as many after shifts as the others (33 knocks). A clunk of the gearbox would not care for the cam map. So at least a good part is INFERRED to be real. That there are none under 11 psi proves nothing: FBKC has a minimum load.
+  6. THE CONTROL still shows 2.2 for shifts when moved by 20 s: town driving with many shifts knocks more in all. So about half of the factor 4 belongs to the shift itself.
+
+WHAT FOLLOWS: a timing or cam edit judged on steady pulls misses the worst moment. Count knocks after shifts apart when two tunes are compared.
+OBSERVED: logs. NOT SETTLED: why. The cam, the mixture and the temperature of these shifts are the next thing to compare.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_moments.py)
+====================================================================================================================
+       426 knocks.  moment: knocks, share; share of time; knocks against the same rpm and pressure (range 5 to 95 %); timing against steady rows
+         pull-away       11    3%   1.1%   x 0.9 (0.5 to 1.5)   -1.7
+         shift          109   26%   2.8%   x 4.0 (2.9 to 4.7)   -1.1
+         press           36    8%   2.8%   x 2.1 (1.2 to 3.0)   -1.5
+         more pedal      64   15%  10.5%   x 1.0 (0.8 to 1.2)   -0.3
+         boost rising    20    5%   4.4%   x 0.8 (0.5 to 1.2)   -0.3
+         steady         186   44%  78.4%   x 0.7 (0.6 to 0.8)
+    K1 PASS 37% of knocks within 1.5 s of a closed pedal, in 7% of the time
+    K2 PASS against the average of the same rpm and pressure: pull-away x 0.9, shift x 4.0, press x 2.1, more pedal x 1.0, boost rising x 0.8, steady x 0.7
+    K3 PASS seconds from the closed pedal to the knock: middle 0.78, 10 to 90 %: 0.60 to 1.24
+    K4 PASS timing (steady = 0): pull-away -1.7, shift -1.1, press -1.5, more pedal -0.3, boost rising -0.3
+    K5 PASS control, knocks moved by 20 s: pull-away x 1.0, shift x 2.2, press x 1.1, more pedal x 1.4, boost rising x 1.1, steady x 0.9
+       knocks per 100,000 rows (knocks) by pressure, psi absolute: shift and press / steady
+          9-11     0.0 (  0)      0.0 (  0)
+         11-13     8.2 (  2)      4.1 ( 19)
+         13-15   409.2 ( 78)     39.6 (121)
+         15-17   322.4 ( 43)     30.4 ( 37)
+         17-20   222.6 ( 15)     17.0 (  7)
+         20-26    66.0 (  1)     12.5 (  1)
+         26-40   557.6 (  6)     35.3 (  1)
+    K6 PASS after a shift or press knocks go from 0 at 9 to 11 psi to 322 at 15 to 17, steady from 0.0 to 30.4
+    K7 PASS 20.18 against the other tunes: shift and press 328 / 158 (x 2.1, 33 knocks), steady 40.9 / 14.3 (x 2.9, 34 knocks)
+    ALL PASS 7
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

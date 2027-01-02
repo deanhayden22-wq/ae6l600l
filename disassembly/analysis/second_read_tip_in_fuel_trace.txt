@@ -1,0 +1,311 @@
+====================================================================================================================
+SECOND READING: TIP-IN FUEL ON THE CAR
+====================================================================================================================
+Date           : 2027-01-01 (Batch 80 row 718, corrections item 918)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Pedal presses in all warm 20.18 and 20.19 logs, injectors on, no fuel cut before. The number compared is wideband less fuel base (FFB), less the same before the press, so what FFB already commands is out of it. Presses are grouped by the fastest plate step in one log row and compared at the same pressure rise. Control: the May logs (20.11 to 20.14), whose start value is higher; they have no coolant channel and count as warm from ten minutes into the file.
+Builds on      : tipin_enrichment_trace.txt, tipin_gate_trace.txt, items 121, 129, 226, 495, 509
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 718): which pedal presses get tip-in fuel by the rule, and is the mixture lean right after the others?
+
+TIP-IN FUEL DOES FIRE ON THE CAR, AND IT STARTS WHERE THE RULE SAYS. open-holes 15 CAN BE CLOSED.
+  1. RULE: plate 0.85 degrees or more in 16 ms, which is 2.5 points of logged Throttle per 40 ms row at an even speed.
+  2. WIDEBAND, 0.20 to 0.28 s after the press, pressure rise 1 to 4 psi: +0.73 and +0.83 AFR over the command at 1.2 and 1.6 points a row, +0.59 at 2.0, +0.14 at 2.4, -0.03 at 2.7,
+     -0.04 at 3.1. The faster presses should be leaner; they are 0.71 AFR richer, and the change sits at 2.0 to 2.7.
+  3. CONTROL: 20.8 to 20.14 have the start value at 2.0 degrees and a higher minimum amount (0.33 ms against 0.25). In their 14 logs the fast presses are NOT richer (+1.19 against +0.88).
+  4. WITHOUT TIP-IN FUEL a slow press is about 1 AFR lean at its worst moment (one in ten over 2), for about 0.3 s, and right again after 0.5 s.
+  5. HOW OFTEN: 7 % of 6,092 presses reach 2.35 points a row.
+
+FOR THE TUNE: the lean moment of a slow press is fuel that FFB does not ask for; tip-in values cannot reach it unless the plate start value goes down. Item 509 says what that costs:
+more pulses while the car rocks. One AFR for 0.3 s at light load is no reason to change it.
+
+OBSERVED: logs, the values in the bins. INFERRED: that the richer reading is the tip-in pulse; nothing else in the rule book starts at that plate speed, and the control has none.
+NOT MEASURED: number and size of the pulses (f32 0xFFFF7C3C, byte 0xFFFF7C5C).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/second_read_tip_in_fuel.py)
+====================================================================================================================
+       Minimum Tip-in Enrichment Activation 0xcc4a4 {0.33: 8, 0.25: 14} stock 0.33
+       Minimum Tip-in Enrichment Activation (Throttle) 0xcc4a0 {2.0: 7, 0.85: 15} stock 0.85
+    T1 PASS start values are the same in all 20.18 and 20.19 bins
+       6092 presses.  Value 0.20 to 0.28 s after the first row of the press, pressure rise 1 to 4 psi, by fastest plate step:
+         1.2 points a row: +0.73 give or take 0.03  (2332 presses)
+         1.6 points a row: +0.83 give or take 0.05  (1028 presses)
+         2.0 points a row: +0.59 give or take 0.11  (348 presses)
+         2.4 points a row: +0.14 give or take 0.17  (121 presses)
+         2.7 points a row: -0.03 give or take 0.30  (41 presses)
+         3.1 points a row: -0.04 give or take 0.35  (20 presses)
+    L1 PASS slow presses (1.2 and 1.6) +0.76, fast (2.4 to 3.5) +0.06: the fast ones are 0.71 AFR richer
+       tunes with a plate start value of 2.0 in place of 0.85 (20.10 tiny wrex, 20.11, 20.12, 20.13, 20.14, 20.8 tiny wrex, 20.9 tiny wrex), 14 logs: slow +0.88 (2276), fast +1.19 give or take 0.26 (97)
+    C1 PASS control: with the higher start value the fast presses are only -0.31 richer
+       slow: leanest moment +1.06 in the middle, +2.12 in one of ten; mean value every 0.12 s: +0.10 +0.63 +0.79 +0.42 +0.14 +0.06 +0.03 +0.01 +0.02 +0.02
+       fast: leanest moment +1.14 in the middle, +2.38 in one of ten; mean value every 0.12 s: +0.04 +0.32 +0.04 +0.34 +0.25 +0.08 +0.08 +0.08 -0.03 -0.10
+    L2 PASS a slow press without tip-in fuel is about 1 AFR lean for 0.3 s, not more
+    L3 PASS 451 of 6092 presses (7%) reach 2.35 points a row
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
+
+0x03A684  tip-in amount and pulse
+; function 0x03A684..0x03A826  209 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF7C30
+03A684: 2FB6  mov.l r11,@-r15
+03A686: 2FC6  mov.l r12,@-r15
+03A688: 2FD6  mov.l r13,@-r15
+03A68A: 2FE6  mov.l r14,@-r15
+03A68C: 4F22  sts.l pr,@-r15
+03A68E: FFCB  fmov.s fr12,@-r15
+03A690: FFEB  fmov.s fr14,@-r15
+03A692: FFFB  fmov.s fr15,@-r15
+03A694: 4F13  stc.l gbr,@-r15
+03A696: D075  mov.l @(0x03A86C),r0          ; = 0xFFFF7C30 RAM
+03A698: 401E  ldc r0,gbr                    ; GBR = 0xFFFF7C30
+03A69A: 7FF0  add #-16,r15
+03A69C: D268  mov.l @(0x03A840),r2          ; = 0xFFFF734C RAM
+03A69E: FC28  fmov.s @r2,fr12
+03A6A0: D273  mov.l @(0x03A870),r2          ; = 0xFFFF6350 RAM
+03A6A2: FE28  fmov.s @r2,fr14
+03A6A4: D273  mov.l @(0x03A874),r2          ; = 0xFFFF62E4 RAM
+03A6A6: FF28  fmov.s @r2,fr15
+03A6A8: D666  mov.l @(0x03A844),r6          ; = 0xFFFF6254 RAM
+03A6AA: 6D60  mov.b @r6,r13
+03A6AC: D672  mov.l @(0x03A878),r6          ; = 0xFFFF844F RAM
+03A6AE: 6E60  mov.b @r6,r14
+03A6B0: D666  mov.l @(0x03A84C),r6          ; = 0xFFFF7D18 RAM
+03A6B2: 6C60  mov.b @r6,r12
+03A6B4: D171  mov.l @(0x03A87C),r1          ; = 0x000BE53C ROM
+03A6B6: C434  mov.b @(52,gbr),r0            ; gbr+52 = 0xFFFF7C64
+03A6B8: 640C  extu.b r0,r4
+03A6BA: 410B  jsr @r1                       ; -> 0x0BE53C
+03A6BC: E501  mov #1,r5
+03A6BE: F88D  fldi0 fr8
+03A6C0: F8F5  fcmp/gt fr15,fr8
+03A6C2: 8F03  bf/s 0x03A6CC
+03A6C4: C034  mov.b r0,@(52,gbr)            ; gbr+52 = 0xFFFF7C64
+03A6C6: E000  mov #0,r0
+03A6C8: A00C  bra 0x03A6E4
+03A6CA: C02C  mov.b r0,@(44,gbr)            ; gbr+44 = 0xFFFF7C5C
+03A6CC: C434  mov.b @(52,gbr),r0            ; gbr+52 = 0xFFFF7C64
+03A6CE: D56C  mov.l @(0x03A880),r5          ; = 0x000CBC08 CAL
+03A6D0: 6250  mov.b @r5,r2
+03A6D2: 3022  cmp/hs r2,r0
+03A6D4: 8B01  bf 0x03A6DA
+03A6D6: E000  mov #0,r0
+03A6D8: C02C  mov.b r0,@(44,gbr)            ; gbr+44 = 0xFFFF7C5C
+03A6DA: C434  mov.b @(52,gbr),r0            ; gbr+52 = 0xFFFF7C64
+03A6DC: D569  mov.l @(0x03A884),r5          ; = 0x000CBC09 CAL
+03A6DE: 6250  mov.b @r5,r2
+03A6E0: 3022  cmp/hs r2,r0
+03A6E2: 8B02  bf 0x03A6EA
+03A6E4: DB68  mov.l @(0x03A888),r11         ; = 0xFFFF7C64 RAM
+03A6E6: E0E4  mov #-28,r0
+03A6E8: FB87  fmov.s fr8,@(r0,r11)
+03A6EA: 60EC  extu.b r14,r0
+03A6EC: 8801  cmp/eq #1,r0
+03A6EE: 8B0B  bf 0x03A708
+03A6F0: D466  mov.l @(0x03A88C),r4          ; = 0x000AC7EC DESC
+03A6F2: D267  mov.l @(0x03A890),r2          ; = 0x000BE874 ROM
+03A6F4: 420B  jsr @r2                       ; -> 0x0BE874
+03A6F6: F4EC  fmov fr14,fr4
+03A6F8: C02D  mov.b r0,@(45,gbr)            ; gbr+45 = 0xFFFF7C5D
+03A6FA: D466  mov.l @(0x03A894),r4          ; = 0x000AD3D8 DESC
+03A6FC: D54F  mov.l @(0x03A83C),r5          ; = 0x000BE830 ROM
+03A6FE: 2F52  mov.l r5,@r15
+03A700: 450B  jsr @r5                       ; -> 0x0BE830
+03A702: F4EC  fmov fr14,fr4
+03A704: A00A  bra 0x03A71C
+03A706: 0009  nop
+03A708: D463  mov.l @(0x03A898),r4          ; = 0x000AC7F8 DESC
+03A70A: D261  mov.l @(0x03A890),r2          ; = 0x000BE874 ROM
+03A70C: 420B  jsr @r2                       ; -> 0x0BE874
+03A70E: F4EC  fmov fr14,fr4
+03A710: C02D  mov.b r0,@(45,gbr)            ; gbr+45 = 0xFFFF7C5D
+03A712: D462  mov.l @(0x03A89C),r4          ; = 0x000AD3EC DESC
+03A714: D249  mov.l @(0x03A83C),r2          ; = 0x000BE830 ROM
+03A716: 2F22  mov.l r2,@r15
+03A718: 420B  jsr @r2                       ; -> 0x0BE830
+03A71A: F4EC  fmov fr14,fr4
+03A71C: DB5A  mov.l @(0x03A888),r11         ; = 0xFFFF7C64 RAM
+03A71E: E0E8  mov #-24,r0
+03A720: B16E  bsr 0x03AA00
+03A722: FB07  fmov.s fr0,@(r0,r11)
+03A724: B148  bsr 0x03A9B8
+03A726: 0009  nop
+03A728: D25D  mov.l @(0x03A8A0),r2          ; = 0x000CC4A0 CAL
+03A72A: F828  fmov.s @r2,fr8
+03A72C: F8F5  fcmp/gt fr15,fr8
+03A72E: 896D  bt 0x03A80C
+03A730: C42C  mov.b @(44,gbr),r0            ; gbr+44 = 0xFFFF7C5C
+03A732: 6603  mov r0,r6
+03A734: C42D  mov.b @(45,gbr),r0            ; gbr+45 = 0xFFFF7C5D
+03A736: 3602  cmp/hs r0,r6
+03A738: 8968  bt 0x03A80C
+03A73A: 2DD8  tst r13,r13
+03A73C: 8B66  bf 0x03A80C
+03A73E: D659  mov.l @(0x03A8A4),r6          ; = 0xFFFF726C RAM
+03A740: 6260  mov.b @r6,r2
+03A742: 2228  tst r2,r2
+03A744: 8B62  bf 0x03A80C
+03A746: E0E4  mov #-28,r0
+03A748: F9B6  fmov.s @(r0,r11),fr9
+03A74A: E0E8  mov #-24,r0
+03A74C: F8B6  fmov.s @(r0,r11),fr8
+03A74E: F895  fcmp/gt fr9,fr8
+03A750: 8B5C  bf 0x03A80C
+03A752: 2CC8  tst r12,r12
+03A754: 8B5A  bf 0x03A80C
+03A756: D254  mov.l @(0x03A8A8),r2          ; = 0x00023E48 ROM
+03A758: 420B  jsr @r2                       ; -> 0x023E48
+03A75A: 0009  nop
+03A75C: 620C  extu.b r0,r2
+03A75E: 2228  tst r2,r2
+03A760: 8B03  bf 0x03A76A
+03A762: F89D  fldi1 fr8
+03A764: E0E0  mov #-32,r0
+03A766: A006  bra 0x03A776
+03A768: FB87  fmov.s fr8,@(r0,r11)
+03A76A: D450  mov.l @(0x03A8AC),r4          ; = 0x000AC7D8 DESC
+03A76C: 65F2  mov.l @r15,r5
+03A76E: 450B  jsr @r5                       ; -> target NOT statically resolved
+03A770: F4EC  fmov fr14,fr4
+03A772: E0E0  mov #-32,r0
+03A774: FB07  fmov.s fr0,@(r0,r11)
+03A776: D24E  mov.l @(0x03A8B0),r2          ; = 0xFFFF6624 RAM
+03A778: F428  fmov.s @r2,fr4
+03A77A: D44E  mov.l @(0x03A8B4),r4          ; = 0x000AC7B0 DESC
+03A77C: 65F2  mov.l @r15,r5
+03A77E: 450B  jsr @r5                       ; -> target NOT statically resolved
+03A780: 0009  nop
+03A782: E004  mov #4,r0
+03A784: FF07  fmov.s fr0,@(r0,r15)
+03A786: D44C  mov.l @(0x03A8B8),r4          ; = 0x000AC7C4 DESC
+03A788: 65F2  mov.l @r15,r5
+03A78A: E0EC  mov #-20,r0
+03A78C: 450B  jsr @r5                       ; -> target NOT statically resolved
+03A78E: F4B6  fmov.s @(r0,r11),fr4
+03A790: D24A  mov.l @(0x03A8BC),r2          ; = 0x000CC4A8 CAL
+03A792: F828  fmov.s @r2,fr8
+03A794: F8F5  fcmp/gt fr15,fr8
+03A796: E0F0  mov #-16,r0
+03A798: F8B6  fmov.s @(r0,r11),fr8
+03A79A: E004  mov #4,r0
+03A79C: F9F6  fmov.s @(r0,r15),fr9
+03A79E: F892  fmul fr9,fr8
+03A7A0: F802  fmul fr0,fr8
+03A7A2: E0F4  mov #-12,r0
+03A7A4: 8D03  bt/s 0x03A7AE
+03A7A6: F9B6  fmov.s @(r0,r11),fr9
+03A7A8: F892  fmul fr9,fr8
+03A7AA: E0D4  mov #-44,r0
+03A7AC: F9B6  fmov.s @(r0,r11),fr9
+03A7AE: F892  fmul fr9,fr8
+03A7B0: E0E0  mov #-32,r0
+03A7B2: F9B6  fmov.s @(r0,r11),fr9
+03A7B4: F892  fmul fr9,fr8
+03A7B6: E0CC  mov #-52,r0
+03A7B8: FB87  fmov.s fr8,@(r0,r11)
+03A7BA: F9B6  fmov.s @(r0,r11),fr9
+03A7BC: D240  mov.l @(0x03A8C0),r2          ; = 0x000CC4A4 CAL
+03A7BE: F828  fmov.s @r2,fr8
+03A7C0: F895  fcmp/gt fr9,fr8
+03A7C2: 8923  bt 0x03A80C
+03A7C4: D224  mov.l @(0x03A858),r2          ; = 0x0000317C ROM
+03A7C6: 420B  jsr @r2                       ; -> 0x00317C
+03A7C8: E410  mov #16,r4
+03A7CA: 1F02  mov.l r0,@(8,r15)
+03A7CC: E0CC  mov #-52,r0
+03A7CE: F8B6  fmov.s @(r0,r11),fr8
+03A7D0: E0D8  mov #-40,r0
+03A7D2: FB87  fmov.s fr8,@(r0,r11)
+03A7D4: F9B6  fmov.s @(r0,r11),fr9
+03A7D6: F9C0  fadd fr12,fr9
+03A7D8: E0DC  mov #-36,r0
+03A7DA: FB97  fmov.s fr9,@(r0,r11)
+03A7DC: D639  mov.l @(0x03A8C4),r6          ; = 0xFFFF7C3C RAM
+03A7DE: D721  mov.l @(0x03A864),r7          ; = 0x0000DCE4 ROM
+03A7E0: E507  mov #7,r5
+03A7E2: 470B  jsr @r7                       ; -> 0x00DCE4
+03A7E4: E400  mov #0,r4
+03A7E6: D620  mov.l @(0x03A868),r6          ; = 0x00003190 ROM
+03A7E8: 460B  jsr @r6                       ; -> 0x003190
+03A7EA: 54F2  mov.l @(8,r15),r4
+03A7EC: D123  mov.l @(0x03A87C),r1          ; = 0x000BE53C ROM
+03A7EE: E501  mov #1,r5
+03A7F0: C42C  mov.b @(44,gbr),r0            ; gbr+44 = 0xFFFF7C5C
+03A7F2: 1F03  mov.l r0,@(12,r15)
+03A7F4: 410B  jsr @r1                       ; -> 0x0BE53C
+03A7F6: 640C  extu.b r0,r4
+03A7F8: C02C  mov.b r0,@(44,gbr)            ; gbr+44 = 0xFFFF7C5C
+03A7FA: E0E4  mov #-28,r0
+03A7FC: F8B6  fmov.s @(r0,r11),fr8
+03A7FE: F8F0  fadd fr15,fr8
+03A800: FB87  fmov.s fr8,@(r0,r11)
+03A802: E02E  mov #46,r0
+03A804: CF80  or.b #128,@(r0,gbr)
+03A806: E000  mov #0,r0
+03A808: A002  bra 0x03A810
+03A80A: C034  mov.b r0,@(52,gbr)            ; gbr+52 = 0xFFFF7C64
+03A80C: E02E  mov #46,r0
+03A80E: CD7F  and.b #127,@(r0,gbr)
+03A810: 7F10  add #16,r15
+03A812: 4F17  ldc.l @r15+,gbr
+03A814: FFF9  fmov.s @r15+,fr15
+03A816: FEF9  fmov.s @r15+,fr14
+03A818: FCF9  fmov.s @r15+,fr12
+03A81A: 4F26  lds.l @r15+,pr
+03A81C: 6EF6  mov.l @r15+,r14
+03A81E: 6DF6  mov.l @r15+,r13
+03A820: 6CF6  mov.l @r15+,r12
+03A822: 000B  rts
+03A824: 6BF6  mov.l @r15+,r11
+;   pool 0x03A83C: .long 0x000BE830  ROM
+;   pool 0x03A840: .long 0xFFFF734C  RAM
+;   pool 0x03A844: .long 0xFFFF6254  RAM
+;   pool 0x03A84C: .long 0xFFFF7D18  RAM
+;   pool 0x03A858: .long 0x0000317C  ROM
+;   pool 0x03A864: .long 0x0000DCE4  ROM
+;   pool 0x03A868: .long 0x00003190  ROM
+;   pool 0x03A86C: .long 0xFFFF7C30  RAM
+;   pool 0x03A870: .long 0xFFFF6350  RAM
+;   pool 0x03A874: .long 0xFFFF62E4  RAM
+;   pool 0x03A878: .long 0xFFFF844F  RAM
+;   pool 0x03A87C: .long 0x000BE53C  ROM
+;   pool 0x03A880: .long 0x000CBC08  CAL
+;   pool 0x03A884: .long 0x000CBC09  CAL
+;   pool 0x03A888: .long 0xFFFF7C64  RAM
+;   pool 0x03A88C: .long 0x000AC7EC  DESC
+;   pool 0x03A890: .long 0x000BE874  ROM
+;   pool 0x03A894: .long 0x000AD3D8  DESC
+;   pool 0x03A898: .long 0x000AC7F8  DESC
+;   pool 0x03A89C: .long 0x000AD3EC  DESC
+;   pool 0x03A8A0: .long 0x000CC4A0  CAL
+;   pool 0x03A8A4: .long 0xFFFF726C  RAM
+;   pool 0x03A8A8: .long 0x00023E48  ROM
+;   pool 0x03A8AC: .long 0x000AC7D8  DESC
+;   pool 0x03A8B0: .long 0xFFFF6624  RAM
+;   pool 0x03A8B4: .long 0x000AC7B0  DESC
+;   pool 0x03A8B8: .long 0x000AC7C4  DESC
+;   pool 0x03A8BC: .long 0x000CC4A8  CAL
+;   pool 0x03A8C0: .long 0x000CC4A4  CAL
+;   pool 0x03A8C4: .long 0xFFFF7C3C  RAM
+;
+; descriptors referenced (geometry and data decoded from bytes):
+;   DESC 0x0AC7B0 1D uint8 x16 data 1..1.99219
+;   DESC 0x0AC7C4 1D uint8 x9 data 0.117188..1
+;   DESC 0x0AC7D8 1D uint8 x16 data 1..1
+;   DESC 0x0AC7EC 1D uint8 x16 data 5..5 (cell type set by wrapper 0x0BE874, typecode byte 0x04 not read; axis float32)
+;   DESC 0x0AC7F8 1D uint8 x16 data 5..5 (cell type set by wrapper 0x0BE874, typecode byte 0x04 not read; axis float32)
+;   DESC 0x0AD3D8 1D uint16 x16 data 23.0007..23.0007
+;   DESC 0x0AD3EC 1D uint16 x16 data 23.0007..23.0007
+
+0x0CC4A0  Minimum Tip-in Enrichment Activation (Throttle)
+  (table or constant, not code: no listing)
+
+0x0CC4A4  Minimum Tip-in Enrichment Activation
+  (table or constant, not code: no listing)

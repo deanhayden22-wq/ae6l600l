@@ -1,0 +1,37 @@
+====================================================================================================================
+HOW MUCH FUEL DO LIFTS BURN BEFORE THE CUT STARTS?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 88 row 769, corrections item 969)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Fuel from injector time and rpm, with the factor taken from steady driving of all logs (the same for short and long injector times within 2 %). Added up over 52 hours and 2347 miles, and over the part of each lift before the injectors stop.
+Builds on      : items 916, 936, 943
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 769): is an earlier overrun cut worth it?
+
+NO. AT MOST 1.1 % OF THE FUEL.
+  1. 8669 lifts with a cut: the injectors stop 0.36 s after the pedal closes in the middle (0.12 to 0.60 s). That costs 0.43 g each, 1.13 % of all fuel.
+  2. Half the wait would save 0.56 %, no wait at all 1.13 %: 19.90 to 20.13 miles per gallon in these logs.
+  3. Lifts without a cut (too short, or under 2000 rpm): 0.60 %. Pedal still closed after the cut has ended: 0.62 %. Under 12 mph and standing with the pedal closed: 4.14 %, seven times as much as half the wait.
+  4. THE PRICE of an earlier cut is a harder stop of the torque at each lift, and 15 % extra fuel for 0.8 s after every longer one (item 917).
+
+WHAT FOLLOWS: leave the delay as it is; choose it by feel, not for fuel.
+OBSERVED: logs. INFERRED: that an earlier cut would not change how often fuel comes back.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/lift_fuel.py)
+====================================================================================================================
+    U1 PASS k 222 g/s per million ms x rpm, 56215 rows; injector time 1.5 to 3 ms 1.01, 4 to 8 ms 0.99 of it
+    U2 PASS 52 hours, 2347 miles, 117.9 gallons, 19.9 miles per gallon
+    U3 PASS 8669 lifts with a cut: wait 0.36 s in the middle (0.12 to 0.60), 0.432 g each, 1.13% of all fuel
+    U4 PASS 4230 lifts without a cut: 0.60%
+    U5 PASS pedal closed after a cut 0.62%; under 12 mph with the pedal closed 4.14%
+    U6 PASS half the wait saves 0.56%, no wait at all 1.13%: 19.90 to 20.13 miles per gallon
+    ALL PASS 6
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

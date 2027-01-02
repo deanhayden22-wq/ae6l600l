@@ -19,6 +19,8 @@ Items 379, 480 and the items named below. A flash (and "clear codes" at the next
 * **Fuel trim above 40 g/s**, the cell that full pedal uses, came back late: after 20.19e it was still 0 after 107 minutes and 54 km (last log of
   11-28), after 20.19c it moved within 25 minutes and was back at 0 later. Full pedal is open loop and does not teach it.
 
+* **How long in all (item 985, 13 wiped starts):** about 10 minutes of driving up to 40 g/s. Judge the mixture of pulls after that; knock and AFC + AFL from the first minute.
+
 ## For the first drive
 
 1. Let it idle warm once, under 1100 rpm, before the first pull. Normally the warm-up does this by itself. Driving off cold without one stop leaves the cams parked.

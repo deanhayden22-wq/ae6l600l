@@ -1,0 +1,35 @@
+====================================================================================================================
+DO THE FOUR LINES OF WORK CONTRADICT EACH OTHER?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 1201, corrections item 1201)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Item 1115 (on the `lane4-` branches) had compared the four lines some hours earlier. This goes on from there: titles of all items the other three lines have and this one lacks were read, the eleven on the same subjects as items 972 to 1200 in full, and the numbers that can be compared were read out of the text by the script.
+Builds on      : items 971, 1115
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1201): a list of contradictions, each settled, before the merge
+
+NO NEW CONTRADICTION. TWO THINGS TO KNOW WHEN MERGING.
+  1. THE SAME SUBJECT WORKED OUT TWICE AGREES: knock in the new pedal range 2.0 and 2.5 a minute (items 1109 and 987, slightly different borders); added plate up to 6.5 points in both (1119, 994); fuel after a cut 7.4 % leaner in the command and 6.7 % in the wideband forecast (1110, 989); tip-in pull in 3rd gear 15 degrees in both (699, 629).
+  2. A LINE THAT WAS WRONG IN ALL FOUR: the 0.3 s rule of item 642 in docs/next-steps-with-the-car.md. It is corrected only here (item 994). No other line changed it, so git takes the corrected one.
+  3. LEARNED FUEL: item 1115 found that ordinary cruise does not reach the cell that boost uses; it takes about a minute over 40 g/s, 75 to 80 mph. Item 985's ten minutes are for the cells up to 40 g/s. The two fit together, and the new page docs/first-drives-20.19g.md now says both.
+
+OBSERVED: the text of the branches as of 2027-01-02, 01:40 New York. Items the other lines add later are not covered.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/lines_agree.py)
+====================================================================================================================
+         knock steps in the new pedal range, a minute: 2.0 (item 1109) and 2.5 (item 987) agree
+         plate added at half pedal, points: 6.5 (item 1119) and 6.5 (item 994) agree
+         fuel after a cut: command now / with 20.19g against wideband now / then: x 1.074 (item 1110) and x 1.067 (item 989) agree
+         pull at a press, 3rd gear, degrees: 15 (item 699) and 15.1 (item 629) agree
+    M1 PASS the numbers agree
+    M2 PASS docs/next-steps-with-the-car.md: 1 lines of the common start changed here; changed in another line too (to join by hand): {'first': [], 'tandem': ['* **One press, two edits (642):** FBKC within 0.3 s of the press points to the halved timi'], 'lane4': []}
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

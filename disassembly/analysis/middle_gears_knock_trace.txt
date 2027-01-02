@@ -1,0 +1,45 @@
+====================================================================================================================
+WHY DO GEARS 2 TO 4 KNOCK 3 TIMES AS OFTEN EVEN WHEN STEADY?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 91 row 782, corrections item 982)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Same steady rows as item 965. A knock now counts once per event, not once per step. Then the events are sorted by the seconds since the gear was engaged, the cam map, air temperature, pedal and rise of rpm.
+Builds on      : items 961, 965, 968, 981
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 782): the gear itself, the heat of a hard drive, or the moments just after a change?
+
+THE MOMENTS JUST AFTER THE CHANGE. ITEM 965 STOPPED LEAVING THEM OUT TOO EARLY.
+  1. COUNTED BY EVENT there are 15 in 2nd to 4th in 20 minutes, where 5th would have 6.2 (x 2.4).
+  2. NINE OF THE 15 come in the first 3 s in the gear: 16.4 events in 10 minutes there. Item 965 left out only 1.5 s after the closed pedal.
+  3. FROM 3 s ON: 6 events in 16 minutes, 4.7 expected from 5th at equal rpm and pressure. So many or more by chance 32 %.
+  4. MOST ARE OLD: 12 of the 15 are from tunes before 20.18a, with 18 degrees and more of cam in the cells of item 968; 5 from 20.18 alone.
+  5. No other single thing (cam map, air, pedal, rise of rpm) takes the difference away.
+
+SO: the open point of item 965 is closed. No gear is louder than another. What was left was the tail of the knock after gear changes, which 20.18a ended.
+OBSERVED: logs.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/middle_gears_knock.py)
+====================================================================================================================
+         equal rpm and pressure: x 2.4 (1.4 to 4.2); 15 knocks, 6.2 expected, 20 min
+    W1 PASS the riddle is there when a knock counts once
+    W2 PASS events in 10 minutes by time in gear: 5th under 3 s 7.1 (1), 3 to 10 s 0.0 (0), 10 to 30 s 1.1 (1), over 30 s 2.6 (45); 2nd to 4th under 3 s 16.4 (9), 3 to 10 s 3.2 (2), 10 to 30 s 2.0 (1), over 30 s 6.4 (3)
+         rpm, pressure and time in gear: x 2.9 (1.3 to 10.2); 9 knocks, 3.1 expected, 12 min
+         rpm, pressure and cam map 16 or more: x 2.3 (1.4 to 4.0); 15 knocks, 6.4 expected, 20 min
+         rpm, pressure and intake air: x 2.9 (0.8 to 5.2); 13 knocks, 4.4 expected, 16 min
+         rpm, pressure and pedal: x 2.5 (1.5 to 4.4); 15 knocks, 6.0 expected, 19 min
+         rpm, pressure and speed of rise of rpm: x 2.2 (1.0 to 5.2); 8 knocks, 3.6 expected, 10 min
+    W3 PASS no single one of them takes it away
+         rpm, pressure, time in gear, cam: x 2.3 (1.0 to 7.5); 9 knocks, 4.0 expected, 11 min
+         rpm, pressure, time in gear, cam, intake air: x 3.6 (0.4 to 13.7); 4 knocks, 1.1 expected, 5 min
+    W4 PASS from 3 s in gear on: 2nd to 4th 6 events in 16 min, 4.0 at the rate of 5th; at equal rpm and pressure 6 against 4.7, so many or more by chance 32%; adding time, cam and air leaves x 2.3 and 3.6, on 9 and 4 knocks only
+    W5 PASS middle of 15 events in 2nd to 4th and 47 in 5th: seconds in gear 2.2 / 280.1, cam 20.0 / 15.0, timing 14.0 / 16.0, load 1.0 / 1.1, air F 93.2 / 80.6, pedal 21.6 / 21.6, rpm from 2400.0 / 3200.0, psi from 12.0 / 12.0; by tune 20.18 5, 20.16 2, 20.17a 2, 20.19c 2, 20.19e 1, 20.14 1, 20.15 1, 20.17 1
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

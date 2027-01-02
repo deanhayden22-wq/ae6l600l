@@ -21,7 +21,7 @@ What each past revision changed there: `docs/what-each-revision-changed.md` (ite
 ## Look at these first
 
 1. **The boost-limit fuel cut cannot act in the tune near sea level above about 2300 rpm.** Its limit (`0x0D2560`) is 25.6 psi of boost for 2.02 s. The code for a high
-   pressure sensor, P0108, comes at 22.1 psi for 0.58 s and then blocks the cut. What is left is wastegate duty 0. In stock the cut
+   pressure sensor, P0108, comes at 22.1 psi for 0.58 s and then blocks the cut. What is left is wastegate duty 0, and only until pressure is under the limit again (900). In stock the cut
    comes first below 22.1 psi. It can act again only with a limit under 36.48 psi absolute (358, 418; whole program run: 459)
    and a shorter wait: 21 psi and byte `0x0CBC0D` at 5 worked in a copy of 20.19e (517). On high ground (13.3 psi outside or less)
    it does work as it is, from about 19 psi of boost, and 20.19e/f can ask for more than that up to 4000 rpm (418).
@@ -42,7 +42,7 @@ After the edit, before the flash: `python scripts/check_tune.py "rom/NEW.bin"` n
 | Max Wastegate Duty | cells above 80 act as 80 (`0x014004`) (126). Testing 90 % takes 6 to 40 pulls a side, on 20.19e, logging f32 `0xFFFF620C` (516) |
 | Target Boost | Turbo Dynamics acts only from a 12 to 13 psi target (126). A lower target alone gives no less boost, it can give more: lower the duty tables with it (515) |
 | Boost near a rev cut | after any rev cut, launch included, fuel waits for boost under 9.67 psi (`0x0CC518`) (435) |
-| Rev limit | edit `0x0CC500` / `0x0CC504` and the second stage `0x0CC510` / `0x0CC514` together (108) |
+| Rev limit | edit `0x0CC500` / `0x0CC504`; the second stage `0x0CC510` / `0x0CC514` is never used on a manual, keep it equal for tidiness (108, 901) |
 | Base timing | edit Primary and its "Reference (AVCS related)" twin together (127) |
 | Fuel at full pedal between drives | it takes the value learned at 40 to 50 g/s cruise, about 1.5 % too lean for it once learned (0.16 AFR); −0.8 % in the December logs. Look at AFL during the pull. Limit 50 as in stock (`0x0CC07C`) keeps it out (538, 542) |
 | Several small edits at once | tip-in, pedal line, boost cut, boost target, open loop edge, airflow curve and timing do not disturb each other. Do the airflow curve before timing: it moves the load at which a timing edit begins (540). No other map has to follow it; table to turn old loads into new ones in 548 |
@@ -108,6 +108,89 @@ Nothing here asks for an edit. It says where to look, and what not to look at.
 * **Free cylinder check in any log:** u16 `0xFFFF9FBE`, `0xFFFF9FC0`, `0xFFFF9FC2`, `0xFFFF9FC4` count misfires of cylinders 1 to 4. One well above the others points to its plug, coil or injector (813).
 * **34 trouble codes that stock has on are off in the tune.** They only hide the code; they change no fuel, timing or boost (850).
 * **New pages:** by symptom, `which-byte-says-why.md` (885); tables with one value, `flat-tables.md` (886); conditions that can never change, `checks-switched-off.md` (888).
+## What the logs of April to December 2026 say about the car (items 900 to 954)
+
+Checked against the logs, not only the program. The same checks on a new log: `python3 scripts/check_car.py "logs/<folder>"` (963). `python3 scripts/trace/year_in_the_logs.py` tests this page against its items.
+
+**In order, nothing to do**
+
+| Part | What the logs show |
+|---|---|
+| Fuel supply | same fuel per ms of injector time within 1 % from 20 to over 90 % duty (943) |
+| Injector tables | they fit the injectors in the car; new injectors need their own (948) |
+| Clutch | no slip: within 0.1 % in gears 2 to 5 (950) |
+| Thermostat | 178 to 185 °F on the highway (946) |
+| Engine breathing | airflow at equal rpm, pressure and cam within 1 % from May to December (951) |
+| Warm idle | spread 9 to 12 rpm on nearly every day (953) |
+| Starting | all 126 starts catch within 0.24 to 0.36 s (945) |
+| Front sensor | agrees with the wideband within 0.1 to 0.2 AFR (935). Whether it gets slow cannot be read from logged AFR (954) |
+| Turbo | no large change, +4 % rise time with an uncertainty of 9 (952); boost climbs as fast in December as in summer, and there is no boost leak (956) |
+
+**Worth a look**
+
+| Subject | What to do |
+|---|---|
+| Rear sensor test | the long richer spells after a lift of over 5 s are this test. Read stored and pending codes once, P013F above all (932) |
+| First drives after a flash | let it idle warm for about 3.5 minutes in total, then key off once: idle air is learned then (933). Until then engine speed can dip under 600 rpm on a clutch-in (930) |
+| Rpm between gears | with fuel off rpm falls alike in every tune; the longer "Overrun Fuel Cut Delay" of 20.19e holds it up 0.1 to 0.2 s longer at each shift (976) |
+| More air past the plate | since some day between 8-22 and 11-20 1.6 g/s more air passes at every plate opening (958). Throttle body cleaned or changed then: fine. If not, check the crankcase (PCV) valve and its hoses, where a leak was fixed in June |
+| Quarter pedal | boost target asks for 4 to 14 psi more than the plate opening can give (929). From 4000 rpm one step of the pedal sensor moves the target by up to 2.4 psi (949) |
+| Airflow curve, 7.58 g/s at 1.48 V | stands 10 % over its neighbours; optional edit (942) |
+| Trims used for an airflow edit | keep only rows with the front sensor over 14.2 AFR (934); leave out the first 60 s after every start, closed loop takes up to 17 % out there (960). One drive tells a trim to about 2 %, four drives to about 1 % (959) |
+| Highway fuel | 20.19g should give about 0.7 mpg back at 75 mph and more (944) |
+| Knock by tune | 20.18 knocked 2.1 to 2.5 times as often as the others, 20.19c less than half as often (931) |
+| Knock after a shift | a quarter of all knocks fall in the 1.5 s after a gear change, 4.0 times what rpm and pressure give (961). They come with 2.6 degrees more intake cam than other shifts, less timing and the same mixture: the cam map is the table for it (964). 20.18a lowered it at 1800 to 3200 rpm, load 0.85 to 1.35, and these knocks fell from 29 to 1 in the same driving; 20.19e gives 2 to 4 degrees back there (968) |
+
+**Traps in the log columns**
+
+| Column | Trap |
+|---|---|
+| CL/OL | up to 2.4 s late in logs up to 8-2; AFC = 0 is the better sign for open loop (940) |
+| ECT | the first row can show the drive before (945) |
+| EGT | is the front sensor's resistance, not exhaust temperature (937) |
+| Injector duty | is cylinder 1, which is cut by 5 %: the other three reach 100 % first (902) |
+| FLKC | glides to the stored value: steps of -0.25 are not new knock (939) |
+| Timing at a walk | moves by +4.6 to -8.2 degrees to hold idle speed (924) |
+| Folders 3-30 and 4-1 | carry the tables of 20.8, not stock (923) |
+
+## Knock and the rest, from items 956 to 1225
+
+`python3 scripts/trace/results_page_2.py` tests this page against its items.
+
+**Knock that is left**
+
+| Subject | What the logs show |
+|---|---|
+| Where | mostly single steps of 1.4 degrees on the highway: 69 of 124 events since 20.18a (974) |
+| When | while load is rising: at load 1.0 to 1.2 0.3 a minute when steady, 1.9 when it rises by over 0.1 in 0.3 s (1224) |
+| Best candidate for the cause | the mixture is up to 3.9 % lean while load rises fast; timing is as in steady driving (1229). Not proven, no edit follows. Part of the fuel stays in the port (1237), 12.5 % with a cold engine (1238): go easy on the pedal until coolant is over 140 F |
+| Earlier open loop | would not help: 42 of 43 knocks at load 1.0 to 1.2 come with more fuel already asked for (1236) |
+| After a cold start | the edit 0x0D29C4 of 20.18 holds the 20 degree retard off for 4.4 s after each pedal release (1240, seen in old logs 1244); no reason to change it |
+| What all knock costs | 0.022 degrees on average at load 1.0 and more since 20.18a (1246): no edit against knock is worth making now |
+| Air conditioning in old logs | at a warm idle airflow under 4.35 g/s is off, over 4.75 on (1258); compare idle figures within one group only: with it on the trim is about 5 to 7 % lower (1263) |
+| Cause of that lower trim | open; not tank vapour, heat or fans (1268, 1269) |
+| Warm idle in 20.19g | reads the same as now, 3.8 g/s with the air conditioning off: the new airflow curve starts above it (1270) |
+| Health of the car in the logs | the clutch does not slip (1284); boost after a press the same in August as in May (1285); warm-up normal (1286) |
+| What an edit could be | only less timing or less cam in the cells themselves: no term acts on a rise alone (1231) |
+| 20.19g at mid pedal | the faster rise should add 2 to 7 % knock there, which cannot be seen (1232). A clear increase has another cause |
+| After a pedal press | 7.3 times as frequent from 0.52 to 1 s after it as later (1212), 1.4 degrees for about 2 s, about 16 of 2,349 presses (1217). So no edit for it |
+| Knock or noise | a threshold that sank in the fuel cut is back after 46 firings (1218); 24 of 28 steps come later (1212). Treat it as knock. An hour of driving with the new `logcfg.txt` settles it (1209) |
+| Which table | none can be named: 14 logged figures are as in quiet presses (1220) |
+| Which cylinder | not known yet; `scripts/which_cylinder.py` names one bad cylinder after 5 steps (1221) |
+| No answer under load 1.0 | the car spent 238 minutes at load 0.8 to 1.0, where "FBKC 0" says nothing (1206) |
+| Fuel and heat | no day knocked more than chance allows since 20.18 (1203); 10 F more intake air changes nothing for certain (997) |
+| Cam edit of 20.18a | still the clearest gain: 20.18 knocks 3.2 times as often, at equal seconds after a press too (1213) |
+
+**The rest**
+
+| Subject | What the logs show |
+|---|---|
+| Power | the strongest pull is about 274 hp at the wheels, good to 10 % (979) |
+| Passing | 4th gear gains 10 mph in 3.3 s, 5th in 7.3 s at the same pedal (977) |
+| Injectors | over 90 % open at part pedal more often than at full pedal: 14 s against 6 s in 52 hours (992) |
+| Wideband | no drift: 19.86 to 19.94 in long fuel cuts in every month (983) |
+| Cold start | costs about 58 g of fuel (970) |
+| First logs of 20.19g | the OBD check number must be 739D (1225); then `docs/first-drives-20.19g.md` |
 
 ## If something goes wrong on the car
 
@@ -115,7 +198,8 @@ Nothing here asks for an edit. It says where to look, and what not to look at.
 |---|---|
 | Fuel or knock learning gone | "clear codes" wipes AFR learning, IAM and FLKC at the next start (124); so does one damaged kept value (244) |
 | Wastegate duty 0 | a MAP, wastegate, P2257 or tumble valve code does this (300) |
-| Timing 5° lower everywhere | knock sensor code (300) |
+| Timing 10° lower under load, unchanged at cruise, FBKC fixed at −5.0 | knock sensor code: 5° off and the knock advance lost (300, 907) |
+| Runs rich at cruise, coolant shows a steady 158 °F | coolant sensor code: 70 °C and 10 % more fuel (907) |
 | Airflow sensor code, or its plug off | drive gently, no boost: load is worked out from pressure, 10 to 16 % too low in boost on this car (646, 653) |
 | Launch limiter does not work | speed signal lost: the ECU then uses 10 km/h until restart or "clear codes" (300, 388) |
 | Cruise refuses | check-engine lamp on, whatever the code (393); reason in byte `0xFFFF20DA` (287) |

@@ -1,0 +1,36 @@
+====================================================================================================================
+WHICH NUMBER ADDS LOAD-RISE FUEL ON A COLD ENGINE ONLY, AND HOW MUCH DRIVING WOULD IT TOUCH?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 100 row 1254, corrections item 1254)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The undefined tables 0x0AD810 and 0x0AD82C raised by half up to 60 C (by a quarter at 70 C) in the whole program of 20.19e, one load rise of 0.075 at 20, 50 and 85 C coolant; minutes of driving by coolant in all logs of 20.17 to 20.19f.
+Builds on      : items 1238, 1239
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1254): is an edit worth it
+
+TABLE 0x0AD810. NOT WORTH AN EDIT.
+  1. WHAT IT DOES: it multiplies the load-rise fuel by coolant temperature. As is a rise of 0.075 gets 6.5 % at 20 C, 5.2 at 50 C and 2.2 at 85 C.
+  2. RAISED BY HALF UP TO 60 C: 9.7, 7.8 and 2.2 %. So it acts on a cold engine only. 0x0AD82C has no part in this.
+  3. HOW MUCH DRIVING: 32 of 1,867 minutes are under 60 C, 7 of them at load 0.7 and more, 2 at load 1.0.
+  4. THE GAP THERE is 12.5 % (item 1238). Filling it would take about three times the table, for 7 minutes in a year of logs. Going easy until the engine is warm does the same.
+NOT A PROPOSAL.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_cold_only_rise_fuel.py)
+====================================================================================================================
+         as is: 6.5 % at 20 C, 5.2 % at 50 C, 2.2 % at 85 C
+         both: 9.7 % at 20 C, 7.8 % at 50 C, 2.2 % at 85 C
+         0xad810: 9.7 % at 20 C, 7.8 % at 50 C, 2.2 % at 85 C
+         0xad82c: 6.5 % at 20 C, 5.2 % at 50 C, 2.2 % at 85 C
+    A1 PASS more fuel at 20 and 50 C
+    A2 PASS none at 85 C
+    A3 PASS under 60 C: 32 minutes moving, 7 at load 0.7 and more, 2 at 1.0; 60 to 75 C: 43 minutes moving, 12 at load 0.7 and more, 4 at 1.0; 75 C and over: 1792 minutes moving, 663 at load 0.7 and more, 212 at 1.0
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

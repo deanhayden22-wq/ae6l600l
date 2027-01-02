@@ -13,6 +13,7 @@ ANSWER
 ====================================================================================================================
 THE QUESTION (row 134): the test needs a rich-to-lean step.  Does the ECU change the fuel for it, or only wait for an overrun cut?
 
+  (CORRECTED by item 932: byte [A4DD], written here, makes the closed-loop target stay 6 % richer for up to 140 s after a cut of over 5 s.)
   IT ONLY WAITS.  Every byte these tests write lies in their own blocks (2E40..2EEF, A390..A53F and the "waits for a result" bits) [W1], and no fuel code reads those blocks
   except the rear sensor enable bits [A3AE] and [A4DD] (item 158).  The step is the driver lifting off.
 

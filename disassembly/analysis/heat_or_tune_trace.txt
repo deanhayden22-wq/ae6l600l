@@ -1,0 +1,40 @@
+====================================================================================================================
+IS HIGHWAY KNOCK ABOUT HEAT OR ABOUT THE TUNE?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 93 row 798, corrections item 997)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 62 knock events in 115 minutes over 50 mph, 2200 to 4000 rpm, load 1.0 to 2.5, tunes 20.18 to 20.19e. Events are held against the number expected from rpm and load. Heat is judged inside each tune, so that a tune driven only in winter does not count as cool air.
+Builds on      : item 974
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 798): what share is heat?
+
+NO HEAT EFFECT SHOWS INSIDE ANY TUNE. THE QUIET WINTER LOGS ARE ALL 20.19e, AND THAT CANNOT BE TAKEN APART WITHOUT A SUMMER LOG.
+  1. INSIDE A TUNE each 10 F more intake air makes x 0.95 the knock (0.65 to 1.34). Hot half against cool half, events / expected: 20.18a 9 / 11.5 and 12 / 9.5; 20.19 9 / 8.4 and 6 / 6.6; 20.19e 5 / 5.3 and 5 / 4.7.
+  2. BETWEEN TUNES at the same rpm and load: 20.19e 10 events, 18 expected. All others are at or over what is expected.
+  3. ITEM 974's "9 an hour under 60 F, 25 over 80 F" is therefore mostly 20.19e against the rest. Either 20.19e is better, or cold days are, by something the intake air does not show (drier or denser air, winter fuel).
+  4. THE ECU takes timing off in warm air by itself, which may be why heat does not show.
+
+OBSERVED: logs. NOT SETTLED: better tune or winter. ONE LOG SETTLES IT: 20 minutes of 20.19e, f or g on the highway over 80 F; at the rate of 20.18a to c it would show about 12 events, at the rate of 20.19e about 6. Several such drives are needed for a clear answer.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/heat_or_tune.py)
+====================================================================================================================
+    H1 PASS 62 events in 115 minutes
+         by tune, events / expected by rpm and load: 20.18 8 / 3.8 (7 min, 95 F), 20.18a 21 / 20.2 (37 min, 86 F), 20.19 15 / 13.4 (26 min, 82 F), 20.19c 8 / 6.5 (12 min, 82 F), 20.19e 10 / 18.0 (33 min, 52 F)
+         by air: 0 to 50 F 5 / 7.0, 50 to 60 F 4 / 7.9, 60 to 70 F 1 / 3.8, 70 to 80 F 9 / 10.3, 80 to 90 F 38 / 24.8, 90 to 100 F 2 / 6.9, 100 to 200 F 3 / 1.3
+         20.18: under 95 F 4 / 4.2, over 4 / 3.8
+         20.18a: under 86 F 12 / 9.5, over 9 / 11.5
+         20.19: under 82 F 6 / 6.6, over 9 / 8.4
+         20.19c: under 82 F 2 / 3.0, over 6 / 5.0
+         20.19e: under 52 F 5 / 4.7, over 5 / 5.3
+    H3 PASS inside a tune each 10 F more air temperature makes x 0.95 (0.65 to 1.34) the knock; 30 F: x 0.9
+    H4   at 75 to 95 F only, events / expected: 20.18 4 / 2.0, 20.18a 20 / 18.0, 20.19 15 / 11.4, 20.19c 8 / 3.6
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

@@ -1,0 +1,39 @@
+====================================================================================================================
+DOES LOAD MATTER FOR PRESS KNOCK ONCE THE SECONDS AFTER THE PRESS ARE EQUAL?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 1212, corrections item 1212)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : All logs of 20.17 to 20.19f at load 1.0 to 3.5, 1800 to 5000 rpm. Knock events (first FBKC step after 3 s without one) compared inside boxes of seconds after the press, tune, rpm and load. Answers rows 1212, 1214, 1215 and 1216 together.
+Builds on      : items 995, 1204, 1205
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1212): load, time after the press, or both; and do the early steps look like noise or like knock
+
+THE SECONDS AFTER THE PRESS COUNT MOST. LOAD IS NOT SHOWN. MOST EARLY STEPS COME TOO LATE FOR A THRESHOLD THAT SANK IN THE CUT.
+  1. SECONDS (row 1212): from 0.52 to 1 s after the press events are 7.3 times as frequent as from 2.5 s on, at equal load, rpm and tune (range 4.1 to 10.4; 28 against 79 events).
+  2. LOAD: 1.5 and more against 1.0 to 1.5 gives 1.5 times as many at equal seconds, range 0.7 to 3.8. That can be chance. Item 995 named load as the main cause; that is corrected.
+  3. FIRINGS (row 1214): in the emulator a threshold that sank in the cut was back after 45 firings at most (item 1204). 24 of the 28 early steps come later, after 48 to 126. Over 3200 rpm most come after 0.64 s, not sooner than at low rpm. So a sunk threshold alone does not explain most of them.
+  4. SHAKING (row 1215): rpm is no more uneven in presses with a step than in quiet ones (more in 12 of 23). A hard jerk of the driveline is not seen in the log.
+  5. TIMING (row 1216): only 3 of the 20 events fall in rows with 2 degrees less timing than usual. Too few to say anything.
+
+INFERRED: this leans towards a signal that really is louder in the first second, which can be knock or engine noise. AGAINST IT: steps are far more frequent after a fuel cut (item 1205), and the emulator used a made-up signal that stays level after the cut, where the real one may keep rising with load and hold the threshold behind for longer.
+MISSING: one log with KnkSig and KnkThr (item 1209).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/steps_after_press.py)
+====================================================================================================================
+    S1 PASS events a minute by seconds after the press: 0.52 to 0.64: 11 in 90 s = 7.3; 0.64 to 0.76: 6 in 85 s = 4.2; 0.76 to 1: 11 in 182 s = 3.6; 1 to 1.5: 7 in 452 s = 0.9; 1.5 to 2.5: 18 in 943 s = 1.1; 2.5 to 5: 16 in 1837 s = 0.5; 5 to 9999: 63 in 7240 s = 0.5
+    S2 PASS load 1.5 and more against 1.0 to 1.5: x 1.49 (0.68 to 3.81) at equal seconds, rpm and tune (16 and 82 events); without the seconds x 1.68
+    S2b PASS 0.52 to 1 s against 2.5 s and later, at equal load, rpm and tune: x 7.3 (4.1 to 10.4), 28 and 79 events
+    S3 PASS early steps by rpm: 1800 to 2500: 0.52 to 0.64 s 4 in 31 s = 7.7, 0.64 to 0.76 s 2 in 28 s = 4.2, 0.76 to 1 s 3 in 61 s = 2.9, 1 to 1.5 s 2 in 145 s = 0.8; 2500 to 3200: 0.52 to 0.64 s 7 in 38 s = 11.1, 0.64 to 0.76 s 1 in 36 s = 1.7, 0.76 to 1 s 3 in 78 s = 2.3, 1 to 1.5 s 4 in 193 s = 1.2; 3200 to 5000: 0.52 to 0.64 s 0 in 21 s = 0.0, 0.64 to 0.76 s 3 in 21 s = 8.5, 0.76 to 1 s 5 in 42 s
+    S4 PASS 28 presses with an early step of 1012; largest kink of rpm in the second after the press against quiet presses at the same rpm and load: +13 rpm per row in the middle, more in 12 of 23
+    S6 PASS 28 early steps, firings since the pedal opened: [39, 41, 42, 43, 48, 49, 50, 51, 52, 52, 55, 55, 55, 58, 59, 62, 64, 71, 71, 78, 92, 97, 97, 99, 100, 100, 108, 126]; over 45: 24; a minute: up to 45 firings 8.7, over 45 4.4
+    S5 PASS 2 degrees and more under the middle timing of the box: x 1.48 (0.00 to 4.63), 3 and 17 events
+    ALL PASS 7
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

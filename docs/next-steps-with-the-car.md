@@ -38,7 +38,7 @@ The knock cells were not logged. `logs/logcfg.txt` has them all now (item 610). 
 | Normal driving with pull-aways, a few weeks | none | FBKC, FLKC. About 3 minutes in the pull-away zone are needed |
 | Highway as it comes | none | one to two hours of cruise say something only if the gain is large |
 
-After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days of one rev together. Its "before" is 20.19 to 20.19e.
+After each drive: `python3 scripts/after_a_drive.py "logs/<day>"` gives the short answer first (item 1276). For several days of one rev together: `python scripts/score_log.py "logs/<day>" ...` with all days of one rev together. Its "before" is 20.19 to 20.19e.
 
 ## 4. What the results decide
 
@@ -54,25 +54,32 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 
 ## What the program says about 20.19g
 
+**Short version, with the old value of every cell: [first-drives-20.19g.md](first-drives-20.19g.md)** (item 996).
+
 * **Full pedal (620):** the same pull as 20.19e and f. It tests the boost tables, not the added timing.
 * **Everyday driving (621):** timing within 0.3° of 20.19f below 4000 rpm, up to 1.2° more from there; cam 1 to 3.5° lower at 1600 to 2400 rpm.
 * **The added timing (622)** acts at part pedal, 3900 to 5300 rpm and load 1.4 to 2.1: 93 seconds in 16 logged hours. It needs a drive of its own: 3rd gear, part pedal, load 1.5 to 1.9 (about 1 to 6 psi), FBKC and FLKC in view.
 * **Mixture (623):** learned fuel starts at 0 after the flash. At 3.1 to 3.5 V the wideband should read 0.1 to 0.4 AFR richer than FFB. Leaner than FFB there: the airflow curve went too far.
 * **The timing half of the December plan (624)** does the same on 20.19g as before and shares no cell with its added timing.
-* **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): `42AA B4AC` is the rebuilt file, `214E B4AC` the first one, `EEB9 B4AC` is 20.19f.
+* **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): `739D B4AC` is the one on `main` (1225), `42AA B4AC` and `214E B4AC` are older files of that name, `EEB9 B4AC` is 20.19f.
 * **Scoring (626):** in the highway zone compare with 17 incidents in 58.5 minutes, not in 52; the other zones stay as they are.
 * **Load compensation (627):** no new steps. One cold drive asked for 1 to 6 % less at 2850 to 3450 rpm; check it on a warm log before touching the map.
 * **More throttle in the rebuilt file (628):** up to 5.9 points more plate at 31 to 72 % pedal, 2100 to 3400 rpm; boost target and duty unchanged.
 * **Half the tip-in timing pull (629):** 4 to 8° more timing for a moment after a quick press, in every gear. Look at FBKC in the second after a press at 2400 to 3200 rpm; more throttle acts there too. From about 10 % pedal there is no pull at all (699).
+* **More throttle (628, corrected by 994):** 5 to 6.5 points more plate at 41 to 62 % pedal, 2800 to 3600 rpm; boost target up by 0.2 psi at most.
+* **Half the tip-in timing pull (629):** 4 to 8° more timing for a moment after a quick press, in every gear. Look at FBKC in the second after a press at 2400 to 3200 rpm; more throttle acts there too.
 * **Cold air (630):** at 30 to 50 °F the injectors are over 100 % open from 5600 rpm, as with 20.19e. Off the pedal by 5200 rpm in winter.
 * **Cold day, part pedal (631):** up to 23.1° in the added zone, about the most ever logged there. Warm air takes 1.5 to 3° off, so test it in cool air.
 * **Knock in the added zone (632)** shows as FLKC −1.0 for about 3 s; FBKC stays 0.
 * **Timing low by 2 to 5° with FBKC and FLKC at 0 (638):** look at byte `0xFFFF6254`; at 1 with the pedal down it switches the knock advance off.
 * **Code P0068 (641)** sets wastegate duty to 0 at once. Clear its cause before judging boost.
-* **One press, two edits (642):** FBKC within 0.3 s of the press points to the halved timing pull, later knock to the extra throttle.
+* **One press, two edits (642, corrected by 994):** the time of the knock cannot tell them apart: FBKC takes no step in the first half second after a press. Put the added throttle back first, then compare.
 * **How long to test the added timing (643):** about 2.5 minutes inside the zone, collected over several drives; two FLKC falls of 1.0 there are enough to take it out again.
 * **Never edit 18 small undefined tables (644)**, `0x0AB6C4` to `0x0ABD10` as listed there: they are the torque self-test's own questions, and a change gives P0606 and a fuel cut.
 * **Airflow sensor code or plug off (646):** drive gently, no boost. The load worked out from pressure is 10 to 16 % too low in boost on this car.
+* **How to drive the test (991):** 3rd gear from 50 mph, steady 20 to 24 % pedal to about 60, lift, again. 2 to 4 s in the added timing zone each time; usual driving gives only 4 s an hour. More pedal leaves the zone.
+* **Look here first (987):** 37 to 66 % pedal at 2600 to 5000 rpm, 0.5 to 2 s after a press. It already takes 148 knock steps an hour there against 32 elsewhere under load, and 20.19g adds plate and timing at that moment. Most of that is the time after the press, not the pedal: steps bunch from 0.5 to 1 s after every press (1205), and whether that is knock or noise is open; treat it as knock until a log says otherwise (1212). On the highway too it comes while load is rising (1224).
+* **First log of 20.19g (980):** `python3 scripts/check_19g.py "logs/<day>"` says which file is in the car, whether each edit shows and whether the car answers as forecast.
 * **Scoring 20.19g (648):** `python scripts/score_log.py "logs/<day>"` now has a line for the added timing: minutes in the zone, minutes missing, knock.
 
 ## 5. Not now

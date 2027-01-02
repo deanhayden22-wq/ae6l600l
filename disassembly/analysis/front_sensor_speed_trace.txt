@@ -1,0 +1,63 @@
+====================================================================================================================
+HOW QUICK IS THE FRONT OXYGEN SENSOR?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 86 row 754, corrections item 954)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : At the end of an overrun cut the exhaust changes from pure air to burnt mixture in one step. 2,311 such steps at 6 to 14 g/s show how long the logged front sensor (AFR) takes, with the outside wideband (wbo2) beside it. The same step was then run through the ROM's own sensor routine with a sensor of known lag in front (scripts/trace/front_sensor_speed_limit.py, 2 checks, all PASS).
+
+CORRECTED the same night: the first version of this item, in the commit before, said the sensor does not age. It had overlooked item 239: the ECU limits how fast the reading can move. The planted lag in check F5 sat behind that limit, so it proved nothing about the sensor.
+Builds on      : items 239, 273, 935
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 754): how long from fuel back to the sensor reading it, and does that grow over the year?
+
+THE LOGS CANNOT TELL, EXCEPT THAT THE SENSOR IS NOT VERY SLOW.
+  1. THE READING is the same in every month from May to December: it falls from 19 to 15 AFR in 0.157 s and passes 17.5 AFR 0.67 to 0.70 s after fuel is back.
+  2. THAT IS THE ECU, NOT THE SENSOR. The driver 0x005376 lets the sensor voltage move 0.00488 V per ms. A perfect sensor run through it gives a fall of 0.156 s. The long delay comes from the same limit: on pure air the signal stands far above the top of the table and has to come down first (0.45 s of the 0.68).
+  3. WHAT IS HIDDEN: a sensor lag of up to 0.2 s gives exactly the same reading. At 0.3 s the fall doubles to 0.33 s. None of the months shows that.
+  4. So: the sensor is quicker than about 0.3 s, all year. Whether it got slower below that is not visible in AFR.
+
+FOR LOG REVIEWS: after a cut ignore AFR for 0.8 s and wbo2 for 0.6 s. TO SEE MORE: the sensor voltage before the limit, f32 0xFFFF40D0, beside AFR through a few cuts. The ECU's own slow sensor test (item 273) has set no code that the logs know of.
+OBSERVED: logs, emulation. INFERRED: the current of this sensor on air (2 mA or more).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/front_sensor_speed.py)
+====================================================================================================================
+       3491 ends of cuts, 2311 used.  month: number, front delay, fall; wideband delay, fall (s)
+          5:  760  0.683 0.157   0.502 0.145
+          6:   64  0.672 0.157   0.455 0.116
+          7:  677  0.678 0.157   0.482 0.153
+          8:  403  0.678 0.157   0.473 0.129
+         11:  162  0.695 0.157   0.503 0.125
+         12:  245  0.687 0.157   0.496 0.135
+    F1 PASS front sensor: fall 0.16 to 0.16 s, first to last month +0.000; delay +0.004
+    F2 PASS wideband: fall 0.12 to 0.15 s, first to last month -0.011; delay -0.007
+       airflow g/s: number, front delay, wideband delay
+         6-8:  670  0.718  0.574
+         8-10:  516  0.688  0.519
+         10-12:  593  0.670  0.453
+         12-16:  946  0.653  0.387
+         16-30:  672  0.634  0.322
+    F3 PASS delay 0.72 s at 6 to 8 g/s, 0.63 at the highest airflow
+    F4 PASS front minus wideband delay by month: 5: +0.18, 6: +0.22, 7: +0.19, 8: +0.21, 11: +0.19, 12: +0.19
+    F5 PASS planted lag of 0.1 s in month 12: fall +0.04 s, delay +0.05 s
+    ALL PASS 5
+       current on air mA: (delay, fall) s, perfect sensor {1.0: (0.163, 0.156), 1.5: (0.304, 0.156), 2.0: (0.445, 0.156), 2.5: (0.453, 0.156)}
+    L1 PASS fall with a perfect sensor 0.156 to 0.156 s; the logs show 0.157: this is the speed limit of the ECU, not the sensor
+       sensor lag s: (delay, fall), current on air 2.0 mA
+            0: (0.445, 0.156)
+         0.03: (0.445, 0.156)
+         0.06: (0.445, 0.156)
+          0.1: (0.445, 0.156)
+         0.15: (0.445, 0.156)
+          0.2: (0.445, 0.156)
+          0.3: (0.445, 0.333)
+    L3 PASS the fall grows by 0.015 s or more only from a sensor lag of 0.3 s
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

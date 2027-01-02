@@ -1,0 +1,53 @@
+====================================================================================================================
+DO THE CHECKS OF BATCHES 95 AND 96 PASS TOGETHER?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 96 row 1227, corrections item 1227)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The check scripts of items 1212 to 1226 added to the default list of scripts/trace/run_checks.py and the whole list run on one tree.
+Builds on      : items 1211 to 1226
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1227): one line that says what was run and passed
+
+YES. Every script in the list passes on one tree (list under OBSERVED).
+  They only say that the scripts still give what the items state, not that the items are right about the car.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/run_checks.py)
+====================================================================================================================
+    PASS  press_knock.py: 17 s, ALL PASS 3
+    PASS  put_back_19g.py: 0 s, ALL PASS 2
+    PASS  heat_or_tune.py: 10 s, ALL PASS 2
+    PASS  plate_and_air.py: 23 s, ALL PASS 2
+    PASS  emu_baseline_in_a_cut.py: 82 s, ALL PASS 4
+    PASS  lines_agree.py: 1 s, ALL PASS 2
+    PASS  knock_flag.py: 35 s, ALL PASS 4
+    PASS  knock_by_day.py: 20 s, ALL PASS 6
+    PASS  december_timing_and_presses.py: 35 s, ALL PASS 2
+    PASS  where_no_knock_answer.py: 53 s, ALL PASS 4
+    PASS  blind_time_after_press.py: 69 s, ALL PASS 6
+    PASS  pages_found.py: 0 s, ALL PASS 3
+    PASS  year_in_the_logs.py: 0 s, ALL PASS 4
+    PASS  what_gets_into_flkc.py: 17 s, ALL PASS 6
+    PASS  steps_after_press.py: 15 s, ALL PASS 7
+    PASS  cost_of_press_steps.py: 12 s, ALL PASS 3
+    PASS  equal_seconds.py: 19 s, ALL PASS 1
+    PASS  emu_score_log.py: 3 s, ALL PASS 9
+    PASS  presses_that_knock.py: 14 s, ALL PASS 2
+    PASS  emu_count_and_step.py: 53 s, ALL PASS 2
+    PASS  logcfg_types.py: 12 s, ALL PASS 3
+    PASS  before_a_highway_step.py: 12 s, ALL PASS 2
+    PASS  first_drive_page.py: 0 s, ALL PASS 4
+    PASS  results_page_2.py: 0 s, ALL PASS 3
+    PASS  knock_or_noise.py --test: 35 s, ALL PASS 5
+    PASS  check_19g.py --test: 11 s, ALL PASS 2
+    PASS  emu_stop_press_flags.py: 161 s, ALL PASS 2
+    PASS  check_car.py --test: 40 s, ALL PASS 3
+    ALL PASS 28
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

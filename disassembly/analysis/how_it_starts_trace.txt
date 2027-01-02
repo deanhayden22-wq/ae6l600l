@@ -1,0 +1,47 @@
+====================================================================================================================
+HOW THE CAR STARTS
+====================================================================================================================
+Date           : 2027-01-01 (Batch 85 row 745, corrections item 945)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 126 raw logs from April to December begin while the starter is turning. Coolant is read one second in, because the first row of the ECT column is wrong in some logs (point 4). Time counts from the first row; how long the starter turned before the logger came up is not in the logs.
+Builds on      : items 120, 926, 930
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 745): how long it cranks to 500 rpm, how far it flares and when it settles, by coolant temperature and month?
+
+IT STARTS WELL AND ALWAYS THE SAME WAY. All 126 starts caught; none stalled.
+  1. TIME: 700 rpm is reached 0.24 to 0.36 s after the first row. The one start below freezing (12-31, 27 F) took 0.52 s. Hot starts take 0.32 s, cold ones 0.28.
+  2. STARTER SPEED (first rpm reading): 180 to 190 rpm when mild, 167 at 32 to 50 F, 137 at 27 F. At the same temperature it did not change from July to November (180, 180, 178). So battery and starter did not fade; the cold slows them, as it does in any car.
+  3. FLARE: 2,300 to 2,400 rpm after a cold start, about 2,000 hot, 0.7 s in. After 10 s the engine stands at 1,500 to 1,600 rpm up to 120 F coolant, 1,180 at 120 to 160 F and 830 hot.
+  4. THE FIRST ECT ROW CAN BE OLD: in 13 of 102 logs it is more than 15 F off and shows the temperature of the drive before (12-9 log0010: 181 F in the first row, 37 F a moment later, intake air 36 F). Skip the first second when you sort starts by temperature. Items 920, 926 and 938 took rows 25 to 60 and are right.
+  5. DIPS: under 600 rpm after the flare in 5 starts, 502 rpm the lowest. See item 930 for the cause.
+
+OBSERVED: logs. INFERRED: health of battery and starter. NOT IN THE LOGS: battery voltage and fuel pressure. TO WATCH: a starter speed under 160 rpm above freezing.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/how_it_starts.py)
+====================================================================================================================
+    L1 PASS 126 starts, 102 with coolant; the first ECT row is off by more than 15 F in 13, most in 12-9 20.19e/log0010.csv: 181 in the first row, 37 a second later, intake air 36
+       coolant F: starts, cranking rpm, s to 700 rpm (longest), flare rpm, rpm at 10 s (number)
+           0- 32:   1  137  0.52 (0.52)  2274  1596 (1)
+          32- 50:   8  167  0.28 (0.32)  2198  1558 (8)
+          50- 75:  18  178  0.28 (0.32)  2377  1503 (18)
+          75-120:  20  187  0.26 (0.28)  2324  1488 (18)
+         120-160:  15  191  0.28 (0.32)  1977  1179 (11)
+         160-220:  40  179  0.32 (0.36)  2024  829 (21)
+    L2 PASS every start caught; time to 700 rpm 0.24 to 0.52 s, cranking speed 137 to 205 rpm
+    L3 PASS flare 2377 rpm cold and 2024 hot; at 10 s 1503 and 829
+       hot starts (160 F and more), by month: number, cranking rpm, s to 700 rpm, flare
+          7:  19  180  0.28  2008
+          8:  11  180  0.32  1989
+         11:   7  178  0.32  2095
+    L4 PASS cranking speed between the months within 2 rpm
+    L5 PASS no stall (1 switched off again within 15 s, left out); lowest after the flare 502 rpm; under 600 in 5 of 126: Older/log0004.csv 502 (nan F), 8-2 20.19c/log0009.csv 560 (201 F), 5-17 20.12/log0007.csv 590 (nan F), April/4-27 20.10/log0003.csv 594 (nan F), 7-12 20.18/log0002.csv 596 (208 F)
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

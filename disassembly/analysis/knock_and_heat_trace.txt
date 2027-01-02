@@ -1,0 +1,73 @@
+====================================================================================================================
+DOES IT KNOCK MORE WHILE WARMING UP?
+====================================================================================================================
+Date           : 2027-01-01 (Batch 87 row 762, corrections item 962)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : All FBKC steps over 1200 rpm and 12 psi absolute, set against what the same rpm and pressure give on average, by coolant temperature, time since the start and intake air temperature. Ranges by drawing the logs anew 200 times.
+Builds on      : items 552, 557, 931, 961
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 762): should a cold or a heat soaked engine be driven gently because of knock?
+
+NO TEMPERATURE STANDS OUT FOR CERTAIN.
+  1. NORMAL RANGE: coolant 170 to 195 F gives the average (0.9 and 1.0).
+  2. WARMING UP: 150 to 170 F gives 2.5 times the average and the first minute 2.0 times, but on 16 and 18 knocks in 5 and 7 logs; the ranges (0.6 to 4.7 and 0.8 to 3.1) include "no effect". From one minute on: average.
+  3. HOT COOLANT, 195 F and more: 2.1 times (1.3 to 3.5). Nearly all from 20.18; without it 1.6 (0.2 to 2.8, 7 knocks), so not certain for today's tune.
+  4. INTAKE AIR: no effect from under 60 F to over 110 F; 95 to 110 F gives 1.5, without 20.18 1.2. The ECU takes timing out by itself in hot air.
+  5. WHAT COUNTS MORE is the moment: right after a gear change it is 4 times (item 961).
+
+OBSERVED: logs. NOT SEEN: boost with coolant under 120 F (one minute in all), so nothing is said about a cold engine under load. That it should be spared for other reasons than knock stays true.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_and_heat.py)
+====================================================================================================================
+       coolant F: times the average of the same rpm and pressure (range), knocks, in how many logs, minutes
+         under 120        x 0.5 (0.0 to 1.5)     1   1      1
+         120 to 150       x 1.2 (0.3 to 2.7)     6   4      3
+         150 to 170       x 2.5 (0.6 to 4.7)    16   5      4
+         170 to 185       x 0.9 (0.8 to 1.1)   179  35    195
+         185 to 195       x 1.0 (0.7 to 1.3)    75  24     61
+         195 and more     x 2.1 (1.3 to 3.5)    26   6      9
+       seconds since the start: times the average of the same rpm and pressure (range), knocks, in how many logs, minutes
+         under 60         x 2.0 (0.8 to 3.1)    18   7      5
+         60 to 300        x 1.0 (0.6 to 1.4)    51  20     32
+         300 to 900       x 1.1 (0.8 to 1.3)    78  29     67
+         900 and more     x 1.0 (0.8 to 1.1)   234  25    269
+       intake air F: times the average of the same rpm and pressure (range), knocks, in how many logs, minutes
+         under 60         x 1.0 (0.4 to 1.6)    54  10     56
+         60 to 80         x 0.9 (0.7 to 1.1)   112  17    155
+         80 to 95         x 0.9 (0.7 to 1.2)   137  35    166
+         95 to 110        x 1.5 (1.0 to 2.0)    80  21     37
+         110 and more     x 1.0 (0.6 to 1.4)    21  10     13
+       control: times the average of the same rpm and pressure (range), knocks, in how many logs, minutes
+         under 150        x 0.9 (0.7 to 1.1)    92  29    105
+         150 to 300       x 1.1 (0.8 to 1.3)   112  26    106
+         300 to 450       x 1.0 (0.7 to 1.3)    94  33    108
+         450 and more     x 1.0 (0.8 to 1.2)   106  29    110
+    W1 PASS coolant from 195 F x 2.1 (1.3 to 3.5, 26 knocks in 6 logs); 170 to 185 F x 0.9 (0.8 to 1.1, 179 knocks in 35 logs); 150 to 170 F x 2.5 (0.6 to 4.7, 16 knocks in 5 logs)
+    W2 PASS first minute x 2.0 (0.8 to 3.1, 18 knocks in 7 logs); 1 to 5 min x 1.0 (0.6 to 1.4, 51 knocks in 20 logs); after 15 min x 1.0 (0.8 to 1.1, 234 knocks in 25 logs)
+    W3 PASS intake air under 60 F x 1.0 (0.4 to 1.6, 54 knocks in 10 logs); 95 to 110 F x 1.5 (1.0 to 2.0, 80 knocks in 21 logs); from 110 F x 1.0 (0.6 to 1.4, 21 knocks in 10 logs)
+       the same without 20.18
+       coolant F: times the average of the same rpm and pressure (range), knocks, in how many logs, minutes
+         under 120        x 0.7 (0.0 to 1.8)     1   1      1
+         120 to 150       x 1.3 (0.2 to 2.7)     5   3      3
+         150 to 170       x 3.1 (0.7 to 5.9)    16   5      4
+         170 to 185       x 0.9 (0.8 to 1.1)   150  31    185
+         185 to 195       x 0.9 (0.7 to 1.3)    46  21     51
+         195 and more     x 1.6 (0.2 to 2.8)     7   3      4
+       intake air F: times the average of the same rpm and pressure (range), knocks, in how many logs, minutes
+         under 60         x 1.1 (0.6 to 1.8)    54  10     56
+         60 to 80         x 1.0 (0.8 to 1.2)   108  16    153
+         80 to 95         x 1.0 (0.8 to 1.3)   119  32    159
+         95 to 110        x 1.2 (0.7 to 1.7)    35  17     24
+         110 and more     x 0.7 (0.4 to 1.0)    10   8     10
+    W4 PASS without 20.18: coolant from 195 F x 1.6 (0.2 to 2.8), intake air 95 to 110 F x 1.2
+    W5 PASS control: x 0.9, x 1.1, x 1.0, x 1.0
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

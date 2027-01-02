@@ -1,0 +1,68 @@
+====================================================================================================================
+KNOCK BY TUNE, LIKE FOR LIKE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 83 row 731, corrections item 931)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 118 logs of 20.10 to 20.19f with the pedal down. Only FBKC steps, and FLKC steps of -1.0 while rpm and airflow stand nearly still, count; timing is not used, so timing pulls that are not knock cannot count. An event is the
+first step after a second without one. Expected = the events all other tunes together had in the same cells (load 0.2 x rpm 500 x intake air 20 F), times this tune's minutes there. The range is from drawing whole logs again
+120 times (nine in ten). Done a second time with pressure in place of load, because the airflow curve, and so load, changed between tunes. Groups under 20 minutes over load 0.8 are left out. The check limits were set after
+the numbers were seen.
+Builds on      : second_read_knock_answer_trace.txt, second_read_timing_drops_trace.txt, items 552, 557, 903, 915, 922, 923
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 731): with the timing drops that are not knock left out, which tune had how many knock steps per minute in the same load, rpm and air temperature?
+
+20.18 KNOCKED 2.1 TO 2.5 TIMES AS OFTEN AS THE OTHERS IN THE SAME CONDITIONS, 20.19c LESS THAN HALF AS OFTEN. THE REST CANNOT BE TOLD APART.
+     tune                hours over load 0.8   events an hour   against the others, by load (range)   by pressure
+     20.12 to 20.15            5.4                  18                0.69 (0.47 to 1.03)                 0.70
+     20.18                     0.9                  56                2.08 (1.46 to 3.06)                 2.45
+     20.18a                    1.9                  25                0.93 (0.56 to 1.35)                 0.89
+     20.19 to 20.19b           1.2                  22                1.08 (0.47 to 2.40)                 1.03
+     20.19c                    1.4                  16                0.44 (0.22 to 0.74)                 0.46
+     20.19e, 20.19f            2.3                  15                0.65 (0.21 to 2.83)                 0.75
+  1. 20.18 IS THE CAM MAPS OF ITEM 557: its timing maps equal those of 20.17a and 20.18a at load 1.0 to 1.4, so timing is not the cause. This agrees with item 552, found another way.
+  2. THE EXTRA TIMING OF 20.19 (+0.5 to +0.8 degrees at load 1.0 and 1.2) did not bring knock back: 20.19 to 20.19b 1.08, and later 0.44 and 0.65.
+  3. 20.19e AND f: the raw rate is the lowest of all, but one drive holds 11 of their events, so the range is wide. No sign of more knock than in 20.19c, and no proof of less.
+  4. WHERE: 250 of 308 events over load 0.8 sit at load 1.0 to 1.6, where 18 % of the driven time is spent. Most are single steps of -1.4.
+  5. TOO FEW HOURS for 20.8 to 20.11 and 20.16 to 20.17a (4 and 19 minutes over load 0.8). Folders without a tune number (5-2, 6-15, April) are not in.
+
+NOT SPLIT: fuel, 2nd gear against 5th, and mechanical repairs between the dates (leak fix in June, gearbox in December), which fall together with some tunes.
+
+OBSERVED: counts. INFERRED: that the cam maps are the cause in 20.18 (item 557 showed they are the only bytes that could be).
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/knock_by_tune.py)
+====================================================================================================================
+       20.8 to 20.9: 0 minutes over load 0.8 in 0 logs: too few
+       20.10 to 20.11: 4 minutes over load 0.8 in 4 logs: too few
+       20.12 to 20.15   13 logs,  5.4 h:  18.0 events an hour; by load 82 events, 118.2 expected = 0.69 (0.47 to 1.03); by pressure 81 events, 116.4 expected = 0.70 (0.48 to 1.03); 1.4 steps an event, most in one log 23
+       20.16 to 20.17a: 19 minutes over load 0.8 in 3 logs: too few
+       20.18 to 20.18    8 logs,  0.9 h:  55.9 events an hour; by load 37 events, 17.8 expected = 2.08 (1.46 to 3.06); by pressure 40 events, 16.3 expected = 2.45 (1.74 to 3.88); 1.6 steps an event, most in one log 26
+       20.18a to 20.18a  23 logs,  1.9 h:  24.6 events an hour; by load 40 events, 43.1 expected = 0.93 (0.56 to 1.35); by pressure 37 events, 41.8 expected = 0.89 (0.56 to 1.20); 1.1 steps an event, most in one log 15
+       20.19 to 20.19b   6 logs,  1.2 h:  21.8 events an hour; by load 24 events, 22.3 expected = 1.08 (0.47 to 2.40); by pressure 22 events, 21.4 expected = 1.03 (0.68 to 2.03); 1.0 steps an event, most in one log 22
+       20.19c to 20.19c  34 logs,  1.4 h:  16.2 events an hour; by load 17 events, 38.9 expected = 0.44 (0.22 to 0.74); by pressure 17 events, 36.9 expected = 0.46 (0.26 to 0.80); 1.1 steps an event, most in one log 5
+       20.19e to 20.19g  27 logs,  2.3 h:  14.5 events an hour; by load 18 events, 27.8 expected = 0.65 (0.21 to 2.83); by pressure 16 events, 21.3 expected = 0.75 (0.38 to 2.22); 1.2 steps an event, most in one log 11
+       by load: 0+ 0 in 0.2 h (0.0), 0.2+ 0 in 5.7 h (0.0), 0.4+ 0 in 7.6 h (0.0), 0.6+ 0 in 6.6 h (0.0), 0.8+ 29 in 7.0 h (4.1), 1+ 157 in 4.0 h (39.0), 1.2+ 72 in 1.5 h (46.5), 1.4+ 21 in 0.4 h (47.3), 1.6+ 3 in 0.2 h (19.5), 1.8+ 3 in 0.1 h (38.0), 2+ 2 in 0.1 h (35.4), 2.2+ 2 in 0.0 h (51.8), 2.4+ 2 in 0.0 h (64.9), 2.8+ 15 in 0.1 h (280.2)
+       by rpm: 1500+ 35 in 1.8 h (20.0), 2000+ 53 in 6.8 h (7.8), 2500+ 88 in 9.5 h (9.3), 3000+ 104 in 11.7 h (8.9), 3500+ 18 in 3.4 h (5.3), 4000+ 5 in 0.2 h (25.0), 4500+ 2 in 0.1 h (35.4)
+       by intake air F: 20+ 5 in 1.2 h (4.3), 40+ 31 in 4.2 h (7.4), 60+ 87 in 11.0 h (7.9), 80+ 147 in 13.4 h (11.0), 100+ 28 in 3.0 h (9.4), 120+ 7 in 0.6 h (11.3), 140+ 3 in 0.1 h (23.7)
+       timing of the maps with IAM 1, 20.14   load 1.0 / 1.2 / 1.4 at 2400 and 3200 rpm: 18.6 20.0 18.0 19.5 17.8 20.3
+       timing of the maps with IAM 1, 20.17a  load 1.0 / 1.2 / 1.4 at 2400 and 3200 rpm: 18.6 20.0 18.0 19.5 17.8 20.3
+       timing of the maps with IAM 1, 20.18   load 1.0 / 1.2 / 1.4 at 2400 and 3200 rpm: 18.6 20.0 18.0 19.5 17.8 20.3
+       timing of the maps with IAM 1, 20.18a  load 1.0 / 1.2 / 1.4 at 2400 and 3200 rpm: 18.6 20.0 18.0 19.5 17.8 20.3
+       timing of the maps with IAM 1, 20.19   load 1.0 / 1.2 / 1.4 at 2400 and 3200 rpm: 19.2 20.6 18.5 20.3 17.6 19.6
+       timing of the maps with IAM 1, 20.19c  load 1.0 / 1.2 / 1.4 at 2400 and 3200 rpm: 19.2 20.6 18.5 20.3 17.6 19.6
+       timing of the maps with IAM 1, 20.19e  load 1.0 / 1.2 / 1.4 at 2400 and 3200 rpm: 19.2 20.6 18.5 20.3 17.6 19.6
+       events over load 2.8 by log: {'12-9 20.19e/log0001.csv': 1, '5-11 20.11/log0001.csv': 1, '5-17 20.12/log0007.csv': 3, '5-23 20.14/log0003.csv': 2, '5-28 20.15/log0001.csv': 2, '7-17 2 20.18a/log0004.csv': 1, '7-18 20.18a/log0006.csv': 1, '7-19 20.19/log0014.csv': 2, '7-26 20.19b/log0003.csv': 1, '8-8 20.19c/log0001.csv': 1}
+    L1 PASS 20.18 knocks more than the rest, like for like: 2.1 times by load, 2.5 times by pressure
+    L2 PASS 20.19c knocks less: 0.44 times by load, 0.46 times by pressure
+    L3 PASS the other groups cannot be told from the average
+    L4 PASS matching by pressure gives the same order as by load
+    L5 PASS 250 of 308 events sit at load 1.0 to 1.6, where the engine spends 18% of its driven time
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

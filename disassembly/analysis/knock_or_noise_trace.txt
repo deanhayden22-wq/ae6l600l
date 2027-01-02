@@ -1,0 +1,52 @@
+====================================================================================================================
+ONE SET OF LOG CHANNELS FOR THE FIRST 20.19G DRIVES
+====================================================================================================================
+Date           : 2027-01-02 (Batch 94 row 1209, corrections item 1209)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The open knock question of item 1205 held against the channels logs/logcfg.txt already asks for (items 608, 610), then a script that answers it from such a log, tried on the logs of 12-9 with a knock signal made up in four ways. The reading scripts were also run on a log of 12-31 rewritten in the new column order.
+Builds on      : items 156, 608, 610, 1204, 1205
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1209): one ready channel list that answers the open knock questions in a single drive
+
+NO NEW LIST IS NEEDED. THE STANDARD logcfg.txt ALREADY HAS WHAT IS MISSING.
+  1. IT LOGS the knock signal (KnkSig, 0xFFFF8138), the threshold it is compared with (KnkThr, 0xFFFF8154) and a counter for each cylinder that misses no knock (KnkCnt1 to 4). No log with them exists yet; the last drive was 12-31, the file changed on 2027-01-01.
+  2. NEW SCRIPT: scripts/knock_or_noise.py reads such a log and compares signal and threshold in the first second after a press with steady driving at the same rpm and load. Threshold sunk and signal as usual = noise. Signal louder = treat as knock.
+  3. TRIED on made-up signals: sunk threshold, louder signal, both, none, and too short a drive are each told right. It has not seen a real log with these channels.
+  4. HOW MUCH DRIVING: about 100 rows after presses at load 1.0 and more, which is some 100 presses, about an hour of mixed driving.
+  5. THE NEW COLUMN ORDER (no KNOCK_FLAG, twenty new channels) is read by check_19g.py and check_car.py as before.
+
+LEAVE the SWAP block in the file for this drive; the special groups take it out.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/knock_or_noise.py)
+====================================================================================================================
+    PASS made up: sunk -> threshold sunk: noise
+           1177 presses; 1267 rows after a press at load 1.0 and more, 1127 with steady rows to compare; steady 46797 rows
+           knocks counted by the ECU, after: 294 in 51 s (348.1 a minute)
+           knocks counted by the ECU, steady: 0 in 1872 s (0.0 a minute)
+           after a press against steady driving: signal -0 counts, threshold -40 counts
+    PASS made up: loud -> signal louder: treat as knock
+           1177 presses; 1267 rows after a press at load 1.0 and more, 1127 with steady rows to compare; steady 46797 rows
+           knocks counted by the ECU, after: 35 in 51 s (41.4 a minute)
+           knocks counted by the ECU, steady: 0 in 1872 s (0.0 a minute)
+           after a press against steady driving: signal +30 counts, threshold -0 counts
+    PASS made up: both -> both: the threshold is low and the signal loud
+           1177 presses; 1267 rows after a press at load 1.0 and more, 1127 with steady rows to compare; steady 46797 rows
+           knocks counted by the ECU, after: 1082 in 51 s (1281.0 a minute)
+           knocks counted by the ECU, steady: 0 in 1872 s (0.0 a minute)
+           after a press against steady driving: signal +25 counts, threshold -30 counts
+    PASS made up: none -> no difference
+           1177 presses; 1267 rows after a press at load 1.0 and more, 1127 with steady rows to compare; steady 46797 rows
+           knocks counted by the ECU, after: 0 in 51 s (0.0 a minute)
+           knocks counted by the ECU, steady: 0 in 1872 s (0.0 a minute)
+           after a press against steady driving: signal -1 counts, threshold +0 counts
+    PASS two minutes only -> too few rows (100 needed): drive more, with lifts and presses in 3rd to 5th gear
+    ALL PASS 5
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

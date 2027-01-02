@@ -1,0 +1,38 @@
+====================================================================================================================
+THE 249 OLD OPEN POINTS NOBODY HAS READ AGAIN
+====================================================================================================================
+Date           : 2027-01-02 (Batch 98 row 1240, corrections item 1240)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : All 50 unread old points that name fuel, timing, boost, throttle, knock, cam, load or idle were read against the later items. One was still open and bears on the tune: does the tuned number 0x0D29C4 (0 in stock, 438 since 20.18) do anything? The logged start at 15 C was run through the whole program of 20.19e, as logged and with the pedal pressed twice, with 438 and with 0.
+Builds on      : items 103, 111, 464, 1223
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1240): any that bears on fuel, timing, boost or throttle, else none
+
+ONE: THE TUNED NUMBER 0x0D29C4 DOES WORK, IN THE FIRST HALF MINUTE AFTER A COLD START.
+  1. WHAT IT DOES: after a cold start the ECU takes up to 20 degrees of timing out to warm the catalyst (item 464). A pedal press sets that to 0. In stock it builds up again as soon as the pedal is let go; with 438 it waits about 4.4 s first.
+  2. SIZE: after a second press at 6 to 7 s the retard is up to 4.1 degrees smaller, over 1 degree for 13.8 s. Logged timing would be up to 5.6 degrees higher.
+  3. WITHOUT A PEDAL PRESS nothing changes. After a warm start there is no such retard, so nothing either.
+  4. GOOD OR BAD: it gives a little more pull in the first seconds of a cold drive away and warms the catalyst a little later. No reason to change it. The name "knock window" is wrong.
+  5. THE OTHER 49 are settled by later items, are limits of a search, or ask what a pin or a monitor is.
+NOT READ: about 180 old points that name none of those subjects.
+A LOG WOULD CONFIRM IT: f32 0xFFFF7FBC and byte 0xFFFF85D7 in a cold start with the pedal pressed once within the first 20 s.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_window_b.py)
+====================================================================================================================
+         no pedal, number 438: [7FBC] every second 0.0 5.0 7.5 9.5 11.6 13.7 15.7 17.6 19.0 20.0 20.0 20.0 20.0 20.0 20.0 20.0 20.0 20.0 20.0 20.0; released flag goes up 0 times
+         no pedal, number 0: [7FBC] every second 0.0 5.0 7.5 9.5 11.6 13.7 15.7 17.6 19.0 20.0 20.0 20.0 20.0 20.0 20.0 20.0 20.0 20.0 20.0 20.0; released flag goes up 0 times
+         pedal twice, number 438: [7FBC] every second 0.0 5.0 7.5 8.1 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.5 1.6 2.8 4.2 5.8 7.2 9.0 10.9 12.5; released flag goes up 2 times
+         pedal twice, number 0: [7FBC] every second 0.0 5.0 7.5 8.1 0.0 2.0 2.6 0.0 1.4 2.5 3.6 4.7 5.8 6.9 8.3 9.9 11.4 13.1 15.0 16.6; released flag goes up 2 times
+    B1 PASS no pedal: largest difference 0.00
+    B2 PASS with pedal: largest difference -4.1 degrees at 10.5 s, over 1 degree for 13.8 s; timing differs by up to +5.6
+    B3 PASS without pedal the ramp is there
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

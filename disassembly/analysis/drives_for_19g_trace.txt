@@ -1,0 +1,38 @@
+====================================================================================================================
+HOW MANY DRIVES DOES IT TAKE TO TEST 20.19G?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 92 row 793, corrections item 991)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : For each edit of 20.19g that needs watching: how many seconds (or gear changes) an hour of the year's driving gives in its zone, and how many the earlier items ask for.
+Builds on      : items 643, 968, 981, 986, 987
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 793): which driving gives the most in each zone, and what does a good test drive look like?
+
+USUAL DRIVING TESTS THE THROTTLE AND THE CAM IN A FEW WEEKS, BUT NEVER THE ADDED TIMING. THAT NEEDS A DRIVE OF ITS OWN.
+  1. ADDED TIMING: 4 s an hour. The 150 s of item 643 would take 36 hours. A stay lasts 0.2 s in the middle.
+  2. ON PURPOSE it is easy to find: the longest stays (2 to 4 s) came at a STEADY 20 to 24 % PEDAL, in 3rd gear at 52 to 60 mph and in 4th at 68 to 73 mph. Not more pedal: the load goes over the zone then. A climb makes the stay longer. About 50 such stays of 3 s make the 150 s, over several drives.
+  3. MID PEDAL: 14 s an hour over the year, 4 since November. What counts as "more knock than before" there: 6 events in 60 s, 10 in 120 s, 16 in 240 s (before: 148 an hour, item 987). At the summer's driving 120 s take 8 hours, at the winter's 27.
+  4. CAM CELLS: 19 gear changes an hour; the 98 of item 981 take about 5 hours.
+  5. AIRFLOW CURVE: 139 s an hour. The first drive settles it.
+
+A GOOD FIRST SET: one normal drive of an hour (airflow, fuel after a cut, fans), then on a quiet road 3rd gear from 50 mph at a steady 22 % pedal, let it pull to about 60, lift, again. 10 such pulls a drive.
+OBSERVED: logs. Keep to the speed limit of the road; 3rd gear does it at 52 to 60 mph.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/drives_for_19g.py)
+====================================================================================================================
+    D1 PASS an hour of driving gives, over the year (since 11-20): added timing 4 (4) s, mid pedal 14 (4) s, airflow curve 139 (85) s, cam cells 19 (12) gear changes
+         most: timing s 5-17 20.12/log0002.csv 12 in 158 min, 8-2 20.19c/log0006.csv 12 in 60 min, 5-17 20.12/log0007.csv 11 in 134 min, 12-9 20.19e/log0005.csv 10 in 87 min; mid pedal s 5-23 20.14/log0003.csv 61 in 190 min, 5-17 20.12/log0007.csv 61 in 134 min, 7-18 20.18a/log0011.csv 59 in 83 min, 7-19 20.19/log0014.csv 59 in 143 min; cam cells 5-23 20.14/log0003.csv 51 in 190 min, 7-12 20.18/log000
+    D3 PASS hours at the usual driving: added timing 150 s 36 (40), airflow curve 60 s 0 (1), cam cells 98 changes 5 (8)
+    D4 PASS 530 stays in the added timing zone, 0.20 s in the middle; by gear: 1. 39 stays, 17 s, longest 1.0, 2. 105 stays, 49 s, longest 2.0, 3. 145 stays, 66 s, longest 3.3, 4. 175 stays, 72 s, longest 4.3, 5. 14 stays, 9 s, longest 5.3
+         longest: 5.3 s 5. gear 22 % pedal 101 mph; 4.3 s 4. gear 21 % pedal 70 mph; 3.3 s 3. gear 22 % pedal 57 mph; 3.2 s 4. gear 22 % pedal 68 mph; 2.8 s 4. gear 23 % pedal 71 mph; 2.8 s 3. gear 21 % pedal 52 mph; 2.5 s 3. gear 20 % pedal 53 mph; 2.3 s 4. gear 21 % pedal 73 mph; 2.1 s 4. gear 22 % pedal 71 mph; 2.0 s 3. gear 24 % pedal 52 mph; 2.0 s 3. gear 21 % pedal 60 mph; 2.0 s 2. gear 21 % ped
+    D6 PASS events in the mid pedal zone that would mean more than before (1 in 20 by chance): 6 in 60 s, 10 in 120 s, 16 in 240 s, 23 in 365 s; at 14 s an hour 120 s take 8 hours (27 at the driving since 11-20)
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================

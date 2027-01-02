@@ -703,7 +703,9 @@ A5 to A7, the never-read notes and the stale descriptions are still open.
 
 ---
 
-## 15. Is tip-in enrichment firing at all? (NEW 2026-11-29, corrections item 121)
+## 15. ~~Is tip-in enrichment firing at all?~~ — **CLOSED 2027-01-01: yes (corrections item 918)**
+
+Fast presses read 0.7 AFR richer than slow ones from the plate speed the rule gives; the May tunes with a higher start value do not show it. What follows is the history.
 
 No tip-in pulse is issued while byte `0xFFFF6254` != 0. Normally that byte is an "at idle
 position" flag that clears when the pedal is pressed. But while bytes `[62A8]`, `[62A9]` and the
@@ -740,8 +742,8 @@ lifts. So `[6254]` is 0 with the throttle open and this gate does not block tip-
 * **The FLKC grid is bucketed 7×5 = 35**, not an interpolated 6×4. Write and
   read each touch exactly one cell, so a mid-load event cannot smear into boost
   cells.
-* **8-14 FLKC movement was in-drive LEARNING**, not map traversal — 59 of 64
-  changes were in-cell.
+* **8-14 FLKC movement:** three learned knocks (falls of 1.00); the steps of −0.25 are the logged value
+  gliding to an old cell value (item 939, which corrects item 50).
 * **`0xFFFF6354` is coolant temperature**, `0xFFFF4130` is battery voltage,
   `0xFFFF3248` is the FLKC grid, `0xFFFF8298` is its cell index.
 * **`0xCC51C`/`0xCC530`** are a speed-limiter cut and an RPM guard, not tip-in

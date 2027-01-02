@@ -140,7 +140,7 @@ equally reachable:
 |---|---|---|---|
 | 1 | `0xCC500` / `0xCC504` | **LIVE** | First limiter stage; sets flag `@(1,r5)` |
 | 2 | `0xCC508` / `0xCC50C` | **DEAD** | Bypassed by the patch — see below |
-| 3 | `0xCC510` / `0xCC514` | **LIVE** | Second limiter stage at `0x03B6D6`/`0x03B6E6`; sets flag `@(2,r5)` |
+| 3 | `0xCC510` / `0xCC514` | worked out, **never chosen on a manual** (item 901) | Second limiter stage at `0x03B6D6`/`0x03B6E6`; sets flag `@(2,r5)` |
 
 `r5` = `0xFFFF7CB8`, so the two stages set independent status bytes at
 `0xFFFF7CB9` and `0xFFFF7CBA`.
@@ -156,8 +156,8 @@ which loads `0xCC504` for the resume value. Path B's delay slot does set
 `r2 = 0xCC508`, but the patch overwrites `r2` at `0x0F1030` before it is used.
 
 **Editing `0xCC508`/`0xCC50C` will do nothing.** To change the limiter, edit
-pair 1 (`0xCC500`/`0xCC504`) and pair 3 (`0xCC510`/`0xCC514`) — and change both,
-or the two stages will disagree.
+pair 1 (`0xCC500`/`0xCC504`) and pair 3 (`0xCC510`/`0xCC514`) — the
+second is never chosen while `[65C5]` = 1 (manual, all bins; item 901), so changing it is only for tidiness.
 
 ## Verified listing and audit (2026-11-27, corrections item 108)
 
@@ -194,8 +194,8 @@ Everything above holds. The audit added:
 
 - Written by `0x022760` (`0x022B52`, `0x022B6A`) from bit 3 of the port word `[447C]`, active low: 1 on the first pass with the
   clutch pressed, 0 after 7 passes released (`0x0C3040`), only on a manual (`0x0C303F` ≠ 0xAA).
-- The name comes from the ROM's scan-tool switch byte `0x121` bit 7 through a public name table, so it is inferred; which
-  way it reads on this car needs one log of `0xFFFF65D0` while pressing the clutch.
+- The name comes from the ROM's scan-tool switch byte `0x121` bit 7 through a public name table, so it was inferred. Old logs settle
+  which way it reads (item 901): the 4700 rpm flat-foot cut of 20.8 to 20.11 needs the byte at 1 and comes only with the clutch in.
 - **The patch tests it, but below 5 mph both branches add 2700.** The two differ only at exactly 5 mph. So launch control
   works today with the clutch in or out; the byte is there for a version that needs the clutch.
 
@@ -219,6 +219,8 @@ After any rev cut, the launch limit included, being back under the resume speed 
 stays on until manifold pressure is under "Rev Limit Fuel Resume (Boost)" (`0x0CC518`), 1260 mmHg = 9.67 psi
 boost, the same in stock and in every ROM here (`0x03B72C`; byte `[7CB8]`). The cut itself comes 1 to 5 ms after the limit (item 716). Seen in the code and in the emulator,
 not looked for in a log.
+boost, the same in stock and in every ROM here (`0x03B72C`; byte `[7CB8]`). Seen in the code, in the emulator
+and once in a log (item 901: 4282 rpm, MAP 26.2 psi absolute, still no fuel).
 
 ## When launch control works, on one page (item 454)
 
@@ -235,6 +237,6 @@ not looked for in a log.
 * **Boost while waiting** is held down by the fuel rule: above 9.67 psi each cut lasts until boost has fallen.
 * **The 70 s** also run when the engine swings around the limit (3850 to 4010 rpm). A steady 3990 rpm does not start them; from 2600 rpm the longer 300 s limit counts.
 * **Misfires** are not counted during the cut or for about 1 s after it (item 323).
-* All 19 ROMs with the patch agree at a standstill. 20.9 and 20.10 also had flat-foot shifting: 4700 rpm with the clutch in while moving.
+* All 19 ROMs with the patch agree at a standstill. 20.8 to 20.11 also had flat-foot shifting: 4700 rpm with the clutch in while moving.
 
-Emulated, not looked for in a log.
+Seen in old logs (item 901): two standing cuts at 4006 and 3986 rpm, 50 flat-foot cuts, two at 6700.

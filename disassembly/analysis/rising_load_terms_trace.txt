@@ -1,0 +1,42 @@
+====================================================================================================================
+WHICH TIMING TERMS REACT TO RISING LOAD, AND ARE THEY ON?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 97 row 1231, corrections item 1231)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The whole program of 20.19e and stock at 3000 rpm with the pedal open: load from 1.0 to 1.3 in 1, 0.3 and 0.1 s and to 1.8 in 0.3 s, held against a slow rise of 6 s at the same load. All published terms of the timing sum recorded every pass. The script of item 566 was run again too (3, all PASS).
+Builds on      : items 128, 224, 563, 566, 1224
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1231): a number that could take timing off only while load rises, or the proof that none exists
+
+NONE EXISTS. ITEM 566 HAD THIS ANSWER ALREADY; A SECOND WAY OF ASKING GIVES THE SAME.
+  1. Timing stays within 0.02 degrees of what it is in a slow rise at the same load, in 20.19e and stock, at every speed of the rise. No term besides the maps moves.
+  2. CONTROL: three knocks put in during the rise show at once, so the comparison would have seen a term.
+  3. The only terms that act on a change are the tip-in pull (item 224) and the fading coasting level, and both need a pedal that comes from closed.
+  4. SO AN EDIT AGAINST KNOCK IN RISING LOAD can only be less timing or less cam in the cells themselves, in steady driving too.
+
+ALSO KNOWN BEFORE: item 563 had already found 4 times the knock with load rising, over load 1.2, where FBKC itself depends on moving load. Items 1224 and 1228 add the band under 1.2, where it does not.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_rising_load_terms.py)
+====================================================================================================================
+    Z1 PASS held: timing moves by 0.00 and 0.00; rows 1500
+         20.19e, load 1.0 to 1.3 in 1000 ms: load read by the maps 1.04 to 1.31, timing 18.9 to 18.2, off the slow rise by -0.00 to +0.00; other terms that move: none
+         20.19e, load 1.0 to 1.3 in 300 ms: load read by the maps 1.04 to 1.31, timing 18.9 to 18.2, off the slow rise by -0.00 to +0.00; other terms that move: none
+         20.19e, load 1.0 to 1.3 in 100 ms: load read by the maps 1.04 to 1.31, timing 18.9 to 18.2, off the slow rise by -0.00 to +0.00; other terms that move: none
+         20.19e, load 1.0 to 1.8 in 300 ms: load read by the maps 1.04 to 1.80, timing 18.9 to 15.5, off the slow rise by -0.00 to +0.00; other terms that move: none
+         stock, load 1.0 to 1.3 in 1000 ms: load read by the maps 0.99 to 1.30, timing 34.9 to 25.4, off the slow rise by -0.01 to +0.01; other terms that move: none
+         stock, load 1.0 to 1.3 in 300 ms: load read by the maps 0.99 to 1.30, timing 34.9 to 25.4, off the slow rise by -0.01 to +0.01; other terms that move: none
+         stock, load 1.0 to 1.3 in 100 ms: load read by the maps 0.99 to 1.30, timing 34.9 to 25.4, off the slow rise by -0.01 to +0.01; other terms that move: none
+         stock, load 1.0 to 1.8 in 300 ms: load read by the maps 0.99 to 1.80, timing 34.9 to 17.2, off the slow rise by -0.02 to +0.02; other terms that move: none
+    Z2 PASS table above
+    Z3 PASS moving terms besides maps: none
+    Z4 PASS with knocks put in, timing off the slow rise: 20.19e -4.20, stock -4.21
+    ALL PASS 4
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
