@@ -17404,3 +17404,14 @@ Trace: `disassembly/analysis/fans_and_trim_trace.txt`. Checks: `scripts/trace/fa
 * **Fan on less off (5 logs):** airflow +0.02 g/s, trim 0.0 % (−0.4 to +0.5).
 * **No airflow edit for idle:** closed loop holds it (wideband 14.47) and the cause is not known.
 * **Not tested:** the second fan step with the air conditioning on.
+
+---
+
+## 1270. A warm idle will read the same in 20.19g: its airflow curve is unchanged up to 2.0 V, so 3.8 g/s with the air conditioning off and about 5.5 with it on — **CAR LOGS THROUGH THE ROM TABLES; ANSWERS plan rows 1270 and 1271; FORECAST FOR 20.19g; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/idle_reading_19g_trace.txt`. Checks: `scripts/trace/idle_reading_19g.py` (3, all PASS).
+
+* **Off:** 3.8 to 3.9 g/s before and after. **On:** 5.4 to 5.5.
+* **Curves equal** at every point checked up to 2.0 V.
+* **The air conditioning rule** keeps its limits, 4.35 and 4.75 g/s.
+* **If idle reads otherwise after the flash,** look for a leak or a dirty sensor, not at the tune.

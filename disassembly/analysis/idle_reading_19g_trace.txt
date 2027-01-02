@@ -1,0 +1,39 @@
+====================================================================================================================
+WHAT WILL A WARM IDLE READ WITH THE AIRFLOW CURVE OF 20.19G?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 103 row 1270, corrections item 1270)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : Logged airflow sensor volts at a warm idle in 20.19c, 20.19e and 20.19f through the curve of their own tune (control) and through that of the 20.19g of origin/main.
+Builds on      : items 1258, 1263
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1270): airflow off and on, and what would be a surprise
+
+THE SAME AS NOW. THE NEW CURVE DOES NOT TOUCH IDLE.
+  1. AIR CONDITIONING OFF: 1.25 to 1.27 V, 3.8 to 3.9 g/s before and after. ON: 1.39 V, 5.4 to 5.5 g/s before and after.
+  2. THE CURVES ARE EQUAL at every point checked up to 2.0 V (20.2 g/s).
+  3. THE RULE FOR THE AIR CONDITIONING HOLDS (row 1271) with the same limits, 4.35 and 4.75 g/s. One 2 s mean with it off read 4.38.
+  4. A SURPRISE would be: idle airflow outside 3.6 to 4.2 g/s with it off, or trim far from +1.6 %. Then look for a leak or a dirty sensor, not at the tune.
+CONTROL: own curve less logged airflow is 0.01 g/s or less.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/idle_reading_19g.py)
+====================================================================================================================
+    X1 PASS 20.19c: own curve less logged airflow -0.005 g/s, 45 minutes
+         X2 20.19c, air conditioning off: 3.91 g/s (1.268 V) reads 3.90 in 20.19g (+0.0 %)
+         X2 20.19c, air conditioning on: 5.49 g/s (1.394 V) reads 5.43 in 20.19g (+0.0 %)
+         X3 20.19c: highest off 4.15, lowest on 4.77 in 20.19g
+    X1 PASS 20.19e: own curve less logged airflow +0.011 g/s, 42 minutes
+         X2 20.19e, air conditioning off: 3.77 g/s (1.254 V) reads 3.78 in 20.19g (+0.0 %)
+         X3 20.19e: highest off 4.38, lowest on 5.36 in 20.19g
+    X1 PASS 20.19f: own curve less logged airflow +0.002 g/s, 0 minutes
+         X2 20.19f, air conditioning off: 3.79 g/s (1.255 V) reads 3.80 in 20.19g (+0.0 %)
+         curve, 20.19f / 20.19g: 1.20 V 3.19 / 3.19, 1.30 V 4.30 / 4.30, 1.40 V 5.53 / 5.53, 1.50 V 7.74 / 7.74, 1.60 V 9.37 / 9.37, 1.80 V 13.89 / 13.89, 2.00 V 20.20 / 20.20
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
