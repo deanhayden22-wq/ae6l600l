@@ -16046,3 +16046,17 @@ Trace: `disassembly/analysis/old_code_labels_trace.txt`. Emulation: `scripts/tra
 - **Not found:** what reads the five numbers at `0x0CCDCC` (1.4 to 12). The definition calls them a load scale, but no record points there.
 - **Left alone on purpose:** `0x04E0B8` only got a neutral name.
 - **Lever:** none new. The fuel tables named here are the ones of items 432 to 435.
+
+---
+
+## 856. 328 RAM cells got a plain name in place of an address; the cells called "bound", "ramp" and "integ" are the cold start timing retard, and "gate" [7883] is not a fuel cell (row 656)
+
+Trace: `disassembly/analysis/old_address_names_trace.txt`. Emulation: `scripts/trace/emu_old_address_names.py` (11 checks, all PASS).
+
+- **Cold start timing retard:** the cells `[7FB0]` to `[7FF0]` were called bound, integ, count and prev. They are the parts of the retard that item 464 found in the logs: `0xFFFF7FBC` is the degrees, `0xFFFF69E6` says whether it may start.
+- **`[7883]` is not a fuel gate:** only the lean / rich code test reads it.
+- **`[7C19]`:** from 1000 misfire passes after the start on, rough firing can no longer hold the start fuel up.
+- **`[8BC4]` was said to have no use:** it is the last lagged engine speed, which the pull-away idle air needs to see the engine sag.
+- **`[ACF6]`:** blocks the wake-up count of the tank leak test for the rest of that wake-up.
+- **Not settled here:** `0xFFFFA224` has no reader or writer, and for 24 cells no store was found with a fixed address; they are written through a pointer, as the older items say.
+- **Lever:** none. These are results inside the ECU, not numbers to tune.
