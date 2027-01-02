@@ -16333,3 +16333,15 @@ Trace: `disassembly/analysis/throttle_plate_air_trace.txt`. Checks: `scripts/tra
 * **Not the tune:** 8-22 and 11-20 are both 20.19c.
 * **Ask Dean:** what was done to the intake in those weeks? If nothing, check the crankcase (PCV) valve and hoses.
 * **At the same light pedal nothing much changed:** +3 % air on 11-20, −5 % in 20.19e, because the ECU closes the plate by 0.8 and 1.6 points (`scripts/trace/light_pedal_air.py`, 2, all PASS). **"18 % more air, a keener light pedal since November" stood here; that was wrong:** it left out the learned idle air.
+
+---
+
+## 959. No tank of fuel can be seen in the trims: warm drives differ by 2.1 % and pieces of one drive by 2.5 %, so one drive tells a trim to about 2 % and four drives to about 1 % — **CAR LOGS; ANSWERS plan row 759; ADDS to items 942 and 943; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/trims_by_drive_trace.txt`. Checks: `scripts/trace/trims_by_drive.py` (5, all PASS).
+
+* **Spread:** 2.5 % between 5 minute pieces of one drive, 2.1 % between whole drives (1.6 % of that is chance).
+* **Steps:** 3 of 71 over 6.2 %, none that stays, so no fuel change shows.
+* **Weather:** explains 12 % of the spread.
+* **Over the year:** +0.3 % to August, −0.7 % since November.
+* **Rule:** one drive tells a trim to about 2 %, four drives to about 1 %. A difference of 1 or 2 % between two revisions with one drive each means nothing.
