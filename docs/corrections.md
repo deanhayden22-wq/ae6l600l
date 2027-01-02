@@ -16687,3 +16687,12 @@ Errors: airflow 3 %, intake air and coolant 5 °C, outside pressure 0.2 psi, pre
 
 * **Only airflow matters for the mixture.** Keep that sensor and its curve right; the others need no care beyond their codes.
 * **Margin to plan with:** 3 % in fuel and 1° in timing covers all of this.
+
+---
+
+## 733. New page `docs/when-something-fails.md`: from what is seen to the likely cause, and what to do after the repair — **ANSWERS plan row 538; COLLECTS items 300, 469, 694 to 732; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/when_something_fails_trace.txt`. Script: `scripts/trace/when_something_fails.py` (PASS).
+
+* **Three parts:** 13 signs with their likely cause, 6 things that look like a fault and are none, and when the engine is normal again after a repair.
+* **The two that cost the most time if not known:** P2257 never clears by itself (item 718), and a steady FBKC of −5.0 is a code, not knock (item 300).
