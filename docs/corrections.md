@@ -21648,3 +21648,16 @@ Trace: `disassembly/analysis/key_off_while_rolling_trace.txt`. Emulation: `scrip
 - **No code, and no learned value lost.**
 - **Not covered:** the time the reset itself takes, and whether codes set during that drive survive.
 - **Lever:** none. Do not try it on the road: the steering can lock.
+
+---
+
+## 1773. Items 1730, 1735 and 1755 hold for a second reader; but one loud cylinder shows far more clearly in a log than item 1735 says — **CORRECTS item 1735; CONFIRMS items 1730 and 1755; EMULATION; ANSWERS plan row 1906; 2027-01-02; SECOND READER**
+
+Trace: `disassembly/analysis/second_read_knock_cam_coil_trace.txt`. Checks: `scripts/trace/second_read_knock_cam_coil.py`.
+
+* **Wrong in item 1735:** "15 counts or more above its usual value". Its script took the mean of all four cylinders. The loud one itself has its KnkThr 66, 102 or 142 counts higher, at 4, 8 and 20 times the normal signal. The other three move by 6 at most.
+* **What to look for:** compare KnkThr for each KnkCyl at like rpm. **40 counts or more** over its own usual value means loud all the time. 15 is too close to ordinary movement (inferred).
+* **Holds:** lasting knock is flagged for half a second at most; the slow-cam watch; the coil that stays on for up to 100 ms.
+* The three items stand on other branches. Keep this correction when they are joined.
+
+Needs the next log: `KnkThr`, `KnkSig`, `KnkCyl` (`logs/logcfg.txt` has them).
