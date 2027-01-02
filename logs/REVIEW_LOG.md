@@ -30,6 +30,47 @@ Per-entry template:
 
 <!-- Entries below this line, newest first -->
 
+## 2027-01-02 (date assumed) — log: logs/1-2 20.19g/1-2 20.19g.csv — rom: 20.19g (first 19g log)
+
+49,266 rows / 41 min, 2 source logs (log0001 26.9 min, mostly parked; log0002 14.2 min), 21 min and 12.4 miles moving. IAT 27-72 F, ECT max 189.
+AVCS p95 20, no lockout. IAM 1.0. **Date assumed:** the logger's clock reads 2009; the file on the car was finished 2027-01-02 00:05 and the logs were read that morning.
+**This log runs at 20 rows a second, not 25.** Use 0.05 s a row. Cause not tested.
+
+**Rev confirmed from contents (observed):** requested torque matches the final file (sha256 `2434179d4b430fdb`) within 1.5 in 120 of 120 rows
+where the mid-range pedal edit changed the map; 20.19f and the file before that edit miss by 8.2. FFB after a cut reads 13.61 (12.67 on 19f), the 7 % setting.
+The learned-knock-table-wiped code (`KnkMode` 10) is set at the first start and AFL starts at 0.
+
+**Knock:** 2 FBKC steps of -1.4, FLKC 0 throughout.
+
+| s | rpm x ECU load | boost | cylinder | what |
+|---|---|---|---|---|
+| 3106.3 | 3989 x 3.13 | 15.4 psi | 4 | 1.0 s after the shift into 4th, load rising (`classify_knock_events`: shift). Boost then held 16.1-17.8 psi for 1.2 s with no further step |
+| 3132.1 | 2120 x 1.14 | -1.2 psi | 2 | pull-away at 22 % pedal, in the cells where 19g put the cam back to 19c. 0.1 min in the zone: too little to judge |
+
+3000-3800 rpm in boost: no step, in 2.5 s.
+
+**Boost:** 6.9 s over 8 psi, 1.25 s over 17. Peak 17.8 psi, target 18.3; over 16.8 psi at 44-49 % throttle (35-39 % pedal), 4040-4505 rpm. Duty was 56 % there (cap 80) and the throttle half open,
+so the turbo probably has room above the target (inferred, no full-pedal pull). IDC max 84.4 % at 4445 rpm / 16.1 psi / 39 F.
+**WOT:** none. Most throttle 57.6 %, most pedal 59.2 %.
+**Fuel in boost:** wideband against FFB, 6 rows of delay: -3.6 % at 3.3-3.5 V (37 rows), -2.3 % at 3.5-3.7 V, +0.9 % over 10 psi (87 rows). Thin.
+**Fuel after a cut, 15 -> 7 %:** 14 warm returns with the pedal down: median 14.5 on the wideband after 1 s, leanest 15.1; none over 15.5 (19f: median 13.55, 34 returns). Keep 7 %.
+**Tip-in timing pull, halved:** 5 hard presses, median fall 11.5 degrees (19f: 18, 22 presses), no knock within 1 s.
+**Fans:** not tested. ECT never reached the first stage-on point of 197.6 F.
+
+**Parked button check:** the log order is main, RESUME (24), SET (18), CANCEL (17), main, brake, clutch, 2.5 to 3 s each, from 85.9 to 119.8 s, then CANCEL held 5.25 s at 929 s.
+That is Dean's own list step for step, which is where the button names come from (Dean was not sure of the order; the match and the long CANCEL hold back it up). The codes were read from `0xFFFF4485` and the pins from `0xFFFF447D`. CANCEL is 17 = `[5FD6]`. Code 20 never appeared.
+**Free RAM, first look:** `0xFFFFB741` and `0xFFFF3D21` read 0 in every row, also after the 12-minute stop (the knock counters restarted, so the ECU did). Nothing wrote them. A cell that is always 0 does not show that memory survives key-off.
+
+**Prior-flagged areas re-checked:**
+- Pull-away knock, 1600-2400 x 1.0-1.3: 1 incident in 0.1 min, not enough yet.
+- Highway cruise knock and open-loop entry: no row above 76 mph and none in the 5th-gear zone, not driven.
+- Full-pedal pull (item 545): still to be driven.
+
+**Staged for next session:**
+- One pull held at 50-60 % throttle from 3500 to 4600 rpm, then the same wide open.
+- A warm idle long enough for the fans: on near 198 F, off near 190 F.
+- A start some hours later with the same logger file, then the normal file back on the card.
+
 ## 2026-12-31 — log: logs/12-31 20.19f/12-31 20.19f.csv — rom: 20.19f (first 19f log)
 
 139,223 rows / 92.8 min, 4 source logs (log0001 2.4 min cold idle, log0002 53.2 min, log0003 5.5 min, log0004 31.7 min).
