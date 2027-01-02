@@ -38355,24 +38355,22 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9088L, "rev_output_half_turn_quarter",
             "[TRACED] f32: Time of half a crank turn divided by 4; what the rev output is made from. Written "
             + "by 0x0602DC. (item 805) Trace: cam_cruise_cells_trace.txt (corrections item 805).");
-        count += labelComment(0xFFFF908CL, "rev_output_crank_step_out_copy_908C",
-            "[TRACED] 32 bit: copy of [9088] (follows it in 100% of the runs of 0x06048E). Written by "
-            + "0x0602DC, 0x06048E; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF908CL, "cruise_output_value_sent",
+            "[TRACED] f32: The value [9088] as handed to the output driver. Written by 0x0602DC, 0x06048E. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9090L, "rev_output_passes_since_shift",
             "[TRACED] u16: Passes since the neutral switch last changed. Written by 0x0602FA, 0x06032A. (item "
             + "805) Trace: cam_cruise_cells_trace.txt (corrections item 805).");
-        count += labelComment(0xFFFF9092L, "neutral_switch_copy_9092",
-            "[UNVERIFIED] u8: copy of [65C0] (follows it in 60% of the runs of 0x06032A). Written by 0x0602FA, "
-            + "0x06032A; used only there. Trace starter_key_on_leftovers_trace.txt: \"CONTRACT   [9090] := FFFF, "
-            + "[9092] := neutral switch.\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF9092L, "neutral_last_pass_cruise_output",
+            "[UNVERIFIED] u8: [65C0] of the last pass. Written by 0x0602FA, 0x06032A. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9094L, "tgv_motor_duty",
             "[TRACED] f32: tumble-valve motor duty in % before the battery factor. Also the GBR base of "
             + "0x0606A6..0x0613C0. (item 222) Trace: tumble_valve_control_trace.txt (corrections item 222).");
-        count += labelComment(0xFFFF9098L, "cruise_decision_pass_table_9098",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF6BC. Written by 0x060568, 0x06089C; used only there. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9098L, "tumble_motor_duty_factor",
+            "[UNVERIFIED] f32: Factor of the tumble valve motor duty by coolant and battery voltage. Written by "
+            + "0x060568, 0x06089C. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item "
+            + "839).");
         count += labelComment(0xFFFF909CL, "tgv_km_not_kept_yet",
             "[UNVERIFIED] f32: Km driven and not yet added to [36D0], 0 to 0.2. Written by 0x060608. (item 818) "
             + "Trace: timing_inner_cells_trace.txt (corrections item 818).");
@@ -38386,14 +38384,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF90A8L, "cruise_blend_weight_90A8",
             "[TRACED] f32 0 = Cruise, 1 = Non-Cruise; -/+0.008 per 8 ms pass by 0x06114E (sole writer), 0 at "
             + "reset. Trace: cruise_map_switch_gates_trace.txt (corrections item 151).");
-        count += labelComment(0xFFFF90ACL, "tgv_travel_timers_count_90AC",
-            "[TRACED] u16: steps up by 1. Written by 0x0608EE, 0x060AC4, 0x060C04 and 3 more; read by "
-            + "0x0611EC, 0x08DEE6. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item "
-            + "445).");
-        count += labelComment(0xFFFF90AEL, "tgv_travel_timers_count_90AE",
-            "[TRACED] u16: steps up by 1. Written by 0x0608EE, 0x060AC4, 0x060C04 and 3 more; read by "
-            + "0x0611EC, 0x08DE2E, 0x08DF40. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF90ACL, "tumble_opening_travel_passes",
+            "[TRACED] u16: Passes of the travel while [90BE] = 0. 0 while the other way is wanted. Written by "
+            + "0x0608EE, 0x060AC4, 0x060C04 and 3 more. (item 839) Trace: cruise_cam_self_test_cells_trace.txt "
+            + "(corrections item 839).");
+        count += labelComment(0xFFFF90AEL, "tumble_closing_travel_passes",
+            "[TRACED] u16: Passes of the travel while [90BE] = 1. 0 while the other way is wanted. Written by "
+            + "0x0608EE, 0x060AC4, 0x060C04 and 3 more. (item 839) Trace: cruise_cam_self_test_cells_trace.txt "
+            + "(corrections item 839).");
         count += labelComment(0xFFFF90B0L, "cruise_edge_timer_90B0",
             "[TRACED] u16 timer started by an edge of byte [65C0] while [65C5]==1 (375 / 250 passes). Trace: "
             + "cruise_map_switch_gates_trace.txt (corrections item 151).");
@@ -38459,12 +38457,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = torque and airflow fit the Cruise maps, but a sensor code or too many valve "
             + "moves keeps them off. Written by 0x060ECC. (item 805) Trace: cam_cruise_cells_trace.txt "
             + "(corrections item 805).");
-        count += labelComment(0xFFFF90CCL, "tgv_command_from_cruise_table_90CC",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF61C. Written by 0x060C04; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF90D0L, "tgv_command_from_cruise_table_90D0",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF608. Written by 0x060C04; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF90CCL, "tumble_hold_duty_from_lower_valve",
+            "[UNVERIFIED] f32: Holding duty by the position of the lower valve: 12.5 up to 80, 0 from 95. Written "
+            + "by 0x060C04. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF90D0L, "tumble_hold_duty_from_higher_valve",
+            "[UNVERIFIED] f32: Holding duty by the position of the higher valve: 0 up to 10, 12.5 from 20. "
+            + "Written by 0x060C04. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item "
+            + "839).");
         count += labelComment(0xFFFF90D4L, "tgv_less_open_percent",
             "[UNVERIFIED] f32: Position of the less open valve, %. Written by 0x060C04. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
@@ -38474,47 +38473,44 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF90E0L, "cruise_decision_coolant",
             "[TRACED] f32 coolant copy of the cruise decision. (item 413) Trace: names_cam_trace.txt "
             + "(corrections item 413).");
-        count += labelComment(0xFFFF90E4L, "intake_air_temp_copy_90E4",
-            "[TRACED] 32 bit: copy of [6364] (follows it in 100% of the runs of 0x060568). Written by "
-            + "0x060568; read by 0x060ECC. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF90E8L, "rpm_copy_90E8",
-            "[TRACED] 32 bit: copy of [6624] (follows it in 100% of the runs of 0x060568). Written by "
-            + "0x060568; read by 0x060C04, 0x060ECC. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF90ECL, "vehicle_speed_kmh_copy_90EC",
-            "[TRACED] 32 bit: copy of [65FC] (follows it in 100% of the runs of 0x060568). Written by "
-            + "0x060568; read by 0x060ECC, 0x0610E6. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF90F0L, "mass_airflow_gps_copy_90F0",
-            "[TRACED] 32 bit: copy of [63C4] (follows it in 100% of the runs of 0x060568). Written by "
-            + "0x060568; read by 0x060AC4, 0x060C04, 0x060ECC. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF90F4L, "cruise_condition_dwell_table_90F4",
-            "[TRACED] 32 bit: result of table 0x0AF680. Written by 0x060ECC; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF90F8L, "cruise_condition_dwell_table_90F8",
-            "[TRACED] 32 bit: result of table 0x0AF694. Written by 0x060ECC; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF90FCL, "cruise_condition_dwell_table_90FC",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF6A8. Written by 0x060ECC; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF90E4L, "intake_air_for_cruise_maps",
+            "[TRACED] f32: Intake air [6364] as the cruise map decision uses it. Written by 0x060568. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF90E8L, "rpm_for_cruise_maps",
+            "[TRACED] f32: Engine speed [6624] for the same decision. Written by 0x060568. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF90ECL, "speed_for_cruise_maps",
+            "[TRACED] f32: Car speed [65FC] for the same decision. Written by 0x060568. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF90F0L, "airflow_for_cruise_maps",
+            "[TRACED] f32: Airflow [63C4] for the same decision. Under 45 g/s allows the Cruise maps, 50 or "
+            + "more ends them. Written by 0x060568. (item 839) Trace: cruise_cam_self_test_cells_trace.txt "
+            + "(corrections item 839).");
+        count += labelComment(0xFFFF90F4L, "cruise_maps_torque_enter",
+            "[TRACED] f32: The Cruise maps may start while the torque request [85E4] is under this, by rpm. 0 "
+            + "from 3200 rpm. Written by 0x060ECC. (item 839) Trace: cruise_cam_self_test_cells_trace.txt "
+            + "(corrections item 839).");
+        count += labelComment(0xFFFF90F8L, "cruise_maps_torque_leave",
+            "[TRACED] f32: The Cruise maps end when the torque request reaches this, by rpm. 0 from 3600 rpm. "
+            + "Written by 0x060ECC. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item "
+            + "839).");
+        count += labelComment(0xFFFF90FCL, "cruise_maps_intake_air_limit",
+            "[UNVERIFIED] f32: Intake air needed for the Cruise maps, by speed. -40 C in every cell, so it never "
+            + "blocks. Written by 0x060ECC. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections "
+            + "item 839).");
         count += labelComment(0xFFFF9100L, "tgv_km_remainder",
             "[TRACED] Speed sum not yet added to [36D0]. (item 317) Trace: starter_key_on_leftovers_trace.txt "
             + "(corrections item 317).");
-        count += labelComment(0xFFFF9104L, "tgv_travel_timers_count_copy_9104",
-            "[TRACED] u16: copy of [90AC] (follows it in 100% of the runs of 0x0611EC). Written by 0x0611EC, "
-            + "0x061428; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF9106L, "tgv_travel_timers_count_copy_9106",
-            "[TRACED] u16: copy of [90AE] (follows it in 100% of the runs of 0x0611EC). Written by 0x0611EC, "
-            + "0x061428; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF9108L, "tgv_slow_timers_count_9108",
-            "[TRACED] u16: steps up by 1. Written by 0x0606A6, 0x06081C; used only there. Trace "
-            + "cruise_map_switch_gates_trace.txt: \"Sets dwell [90B2] = lockout [90B4] = 0xFFFF, arm [90C4] = "
-            + "[90C3] = [910F] = 1, [9108] = 0xFFFF.  ANSWER 5.\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9104L, "tumble_opening_travel_last_pass",
+            "[TRACED] u16: [90AC] of the last pass. Written by 0x0611EC, 0x061428. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9106L, "tumble_closing_travel_last_pass",
+            "[TRACED] u16: [90AE] of the last pass. Written by 0x0611EC, 0x061428. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9108L, "tumble_valve_slow_divider",
+            "[TRACED] u16: Counts to 24, then the slow timers of the tumble valves run once. 65535 at the "
+            + "start. Written by 0x0606A6, 0x06081C. (item 839) Trace: cruise_cam_self_test_cells_trace.txt "
+            + "(corrections item 839).");
         count += labelComment(0xFFFF910AL, "tgv_circuit_fault_copy",
             "[TRACED] u8: 2 = tumble valve circuit code set ([9715]). Written by 0x060568. (item 805) Trace: "
             + "cam_cruise_cells_trace.txt (corrections item 805).");
@@ -38539,21 +38535,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9111L, "tgv_rpm_over_3000",
             "[TRACED] u8: 1 = 3000 rpm or more, 0 under 2900. Written by 0x060C04. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
-        count += labelComment(0xFFFF9112L, "ignition_switch_copy_9112",
-            "[TRACED] u8: copy of [65BD] (follows it in 60% of the runs of 0x060568). Written by 0x060568; "
-            + "read by 0x060AC4, 0x060C04, 0x061294 and 1 more. Trace cruise_map_switch_gates_trace.txt: "
-            + "\"Workspace [9120 - 64..-48] = ECT, IAT, rpm, speed, MAF; bytes [910A]..[910E] = fault getters; "
-            + "[9112] = [65BD],\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9113L, "neutral_switch_copy_9113",
-            "[TRACED] u8: copy of [65C0] (follows it in 60% of the runs of 0x060568). Written by 0x060568; "
-            + "read by 0x060E50, 0x06114E. Trace timing_bound_040AF6_trace.txt: \"g == 3 -> (byte [0xFFFF9113] "
-            + "== 1); g == 4 -> ([9113] == 0).  Written on every call.\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9114L, "accel_released_flag_copy_9114",
-            "[TRACED] u8: copy of [85D7] (follows it in 60% of the runs of 0x060568). Written by 0x060568; "
-            + "read by 0x060ECC. Trace cruise_map_switch_gates_trace.txt: \"[9113] = [65C0], [9114] = [85D7], "
-            + "[9121] = ([726C] == 1); then the chain in order.  ANSWER 1.  [emulated H1 H2]\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9112L, "ignition_for_cruise_maps",
+            "[TRACED] u8: [65BD] as the same decision uses it. Written by 0x060568. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9113L, "neutral_for_cruise_maps",
+            "[TRACED] u8: [65C0] as the same decision uses it. Written by 0x060568. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9114L, "pedal_released_for_cruise_maps",
+            "[TRACED] u8: [85D7] as the same decision uses it. Written by 0x060568. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9115L, "pedal_pressed_since_start_9115",
             "[TRACED] u8: 1 = the pedal was pressed since the start. Written by 0x060ECC. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
@@ -38566,15 +38556,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9118L, "intake_air_under_minus_40",
             "[TRACED] u8: 1 = intake air under -40 C, 0 from -39. Written by 0x060ECC. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
-        count += labelComment(0xFFFF9119L, "neutral_switch_copy_9119",
-            "[TRACED] u8: copy of [9113] (follows it in 60% of the runs of 0x060E50). Written by 0x06081C, "
-            + "0x060E50; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF911AL, "cruise_arm_flag_copy_911A",
-            "[TRACED] u8: copy of [90C4] (follows it in 60% of the runs of 0x061120). Written by 0x061120; "
-            + "used only there. Trace cruise_map_switch_gates_trace.txt: \"0 on a falling edge of [90C4], else "
-            + "+1 saturating; [911A] := [90C4].  [emulated C3]\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9119L, "neutral_last_pass_cruise_maps",
+            "[TRACED] u8: [9113] of the last pass. Written by 0x06081C, 0x060E50. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF911AL, "cruise_flag_last_pass",
+            "[TRACED] u8: Cruise map flag [90C4] of the last pass. Written by 0x061120. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF911BL, "tgv_1_at_open_end",
             "[TRACED] u8: 1 = valve 1 is within 35 of its learned open end. Written by 0x060912. (item 818) "
             + "Trace: timing_inner_cells_trace.txt (corrections item 818).");
@@ -38596,11 +38583,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9121L, "cruise_cranking_copy",
             "[TRACED] u8: 1 = cranking. Written by 0x060568. (item 805) Trace: cam_cruise_cells_trace.txt "
             + "(corrections item 805).");
-        count += labelComment(0xFFFF9122L, "tgv_slow_timers_count_9122",
-            "[TRACED] u8: steps up by 1. Written by 0x0606A6; read by 0x060C04, 0x061294. Trace "
-            + "tumble_valve_control_trace.txt: \"CONTRACT   task 8: byte [9122] counts calls since ignition "
-            + "[65BD] fell; every 24th call: times the open hold ([90B6]) and the reverse pulse ([90B8]).\" "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9122L, "ignition_off_passes_tumble",
+            "[TRACED] u8: Passes with the ignition off. Back to 0 with it on. Written by 0x0606A6. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9124L, "cam_base_learn_request",
             "[TRACED] 1 = cam parked for the base angle learning. (item 413) Trace: names_cam_trace.txt "
             + "(corrections item 413).");
@@ -38617,14 +38602,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9128L, "cam_duty_window_latched",
             "[TRACED] u8: 1 = duty outside 18 .. 56 % for 438 passes; target 0 and valve pulses for 92 "
             + "passes, then cleared by 0x0616E4. No DTC. Trace: avcs_monitors_trace.txt (corrections item 140).");
-        count += labelComment(0xFFFF912CL, "coolant_temp_copy_912C",
-            "[TRACED] 32 bit: copy of [6350] (follows it in 100% of the runs of 0x061522). Written by "
-            + "0x061514, 0x061522; read by 0x0623EC, 0x0623FE, 0x06290C and 4 more. Trace "
-            + "names_for_traced_functions_trace.txt: \"CONTRACT   [912C] := coolant, then 0x0616F0.\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9130L, "cam_warm_pass_count_count_9130",
-            "[TRACED] u16: steps up by 1. Written by 0x061626; read by 0x061522. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF912CL, "coolant_for_cam_control",
+            "[TRACED] f32: Coolant [6350] as the cam control uses it. Written by 0x061514, 0x061522. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9130L, "passes_since_50_c_cam",
+            "[TRACED] u16: Passes since the coolant reached 50 C. Written by 0x061626. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9132L, "cam_duty_window_count",
             "[TRACED] u16: passes in a row with a duty outside 18 .. 56 %, trips at 438. Writer 0x061652. "
             + "Trace: avcs_monitors_trace.txt (corrections item 140).");
@@ -38726,22 +38709,18 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u16: Passes with both rest angles within 0.5 degrees of the learned ones. 64 are "
             + "needed. Written by 0x061C04, 0x061E70. (item 818) Trace: timing_inner_cells_trace.txt "
             + "(corrections item 818).");
-        count += labelComment(0xFFFF91BCL, "fan_level_out_out_copy_91BC",
-            "[TRACED] u8: copy of [8E09] (follows it in 60% of the runs of 0x061DA0). Written by 0x061BC8, "
-            + "0x061DA0; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF91BDL, "ac_compressor_output_copy_91BD",
-            "[UNVERIFIED] u8: copy of [5BE2] (follows it in 60% of the runs of 0x061DA0). Written by 0x061BC8, "
-            + "0x061DA0; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF91BEL, "power_steering_switch_running_copy_91BE",
-            "[UNVERIFIED] u8: copy of [65BF] (follows it in 60% of the runs of 0x061DA0). Written by 0x061BC8, "
-            + "0x061DA0; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF91BFL, "neutral_switch_copy_91BF",
-            "[UNVERIFIED] u8: copy of [65C0] (follows it in 60% of the runs of 0x061DA0). Written by 0x061BC8, "
-            + "0x061DA0; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF91BCL, "fan_level_last_pass_cam_rest",
+            "[TRACED] u8: [8E09] of the last pass. Written by 0x061BC8, 0x061DA0. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF91BDL, "ac_request_last_pass_cam_rest",
+            "[UNVERIFIED] u8: [5BE2] of the last pass. Written by 0x061BC8, 0x061DA0. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF91BEL, "power_steering_last_pass_cam_rest",
+            "[UNVERIFIED] u8: [65BF] of the last pass. Written by 0x061BC8, 0x061DA0. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF91BFL, "neutral_last_pass_cam_rest",
+            "[UNVERIFIED] u8: [65C0] of the last pass. Written by 0x061BC8, 0x061DA0. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF91C0L, "cam_zero_rpm_low",
             "[TRACED] u8 1 under 1100 rpm. (item 428) Trace: undefined_numbers_cams_fans_trace.txt "
             + "(corrections item 428).");
@@ -38751,18 +38730,16 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF91C8L, "cam_duty_ch1_f32",
             "[TRACED] f32 % = hold + error term + kick, before the current gain. Writer 0x061FEA. Latch "
             + "window 18 .. 56 (0x061652). Trace: avcs_monitors_trace.txt (corrections item 140).");
-        count += labelComment(0xFFFF91CCL, "cam_output_to_driver_clear_91CC",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x062116; read by 0x0633F8, 0x072674, "
-            + "0x07267E and 1 more. Trace avcs_target_trace.txt: \"OFF:  [91CC] = [91D0] = +0.0\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF91D0L, "cam_output_to_driver_clear_91D0",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x062116; read by 0x0633F8, 0x072674, "
-            + "0x07267E and 1 more. Trace avcs_target_trace.txt: \"OFF:  [91CC] = [91D0] = +0.0\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF91D4L, "cam_ready_passes_91D4_count_91D4",
-            "[TRACED] u16: steps up by 1. Written by 0x0621DA; read by 0x061FEA. Trace "
-            + "names_for_traced_functions_trace.txt: \"CONTRACT   [91D4]: passes with [9127] set.\" (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF91CCL, "cam_valve_1_duty_after_gain",
+            "[TRACED] f32: Duty sent to cam valve 1: [91C4] x gain [92E0], 0 to 100. 0 without ignition or in "
+            + "a start. Written by 0x062116. (item 839) Trace: cruise_cam_self_test_cells_trace.txt "
+            + "(corrections item 839).");
+        count += labelComment(0xFFFF91D0L, "cam_valve_2_duty_after_gain",
+            "[TRACED] f32: Duty sent to cam valve 2: [91C8] x gain [92E4], 0 to 100. Written by 0x062116. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF91D4L, "passes_cams_dropped",
+            "[TRACED] u16: Passes with [9127] set. Written by 0x0621DA. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF91D6L, "cam_latch_block",
             "[TRACED] u8: 1 from the end of the pulse sequence until the pedal is released; stops the count "
             + "of 0x061652. Trace: avcs_monitors_trace.txt (corrections item 140).");
@@ -38770,11 +38747,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Where the cam valve duty comes from: 1 parked, 4 cleaning pulses after duty "
             + "trouble, 5 normal control, 6 parked because feedback is off. Written by 0x061FEA. (item 805) "
             + "Trace: cam_cruise_cells_trace.txt (corrections item 805).");
-        count += labelComment(0xFFFF91D8L, "cam_duty_select_out_copy_91D8",
-            "[TRACED] u8: copy of [91D7] (follows it in 60% of the runs of 0x061FEA). Written by 0x061FEA; "
-            + "read by 0x0622A0. Trace avcs_target_trace.txt: \"CONTRACT   0x061FEA (caller 0x049BA4; GBR = "
-            + "0xFFFF91C4):  byte [91D8] = byte [91D7];  then\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF91D8L, "cam_duty_source_last_pass",
+            "[TRACED] u8: [91D7] of the last pass. Written by 0x061FEA. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF91D9L, "cam_clean_half_passes",
             "[TRACED] u8: Passes in this half of a cleaning stroke, 3 each. Written by 0x061FEA, 0x0622A0, "
             + "0x0622F0 and 1 more. (item 818) Trace: timing_inner_cells_trace.txt (corrections item 818).");
@@ -38784,50 +38759,46 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF91DBL, "cam_clean_strokes_done",
             "[TRACED] u8: Cleaning strokes done, 5 in all. Written by 0x061FEA, 0x0622A0, 0x0622F0 and 1 "
             + "more. (item 818) Trace: timing_inner_cells_trace.txt (corrections item 818).");
-        count += labelComment(0xFFFF91DCL, "cam_clean_pulse_sequence_flag_91DC",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x061FEA, 0x0622A0, 0x062310; used only "
-            + "there. Trace avcs_target_trace.txt: \"fifth cycle [91DC] = 0, both duties = [0DA010], byte [91D6] "
-            + "= 1 and byte [9128] = 0 (0x0616E4).\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF91DCL, "cam_cleaning_strokes_run",
+            "[TRACED] u8: 1 = the cleaning strokes of the cam valves run. 0 after the fifth. Written by "
+            + "0x061FEA, 0x0622A0, 0x062310. (item 839) Trace: cruise_cam_self_test_cells_trace.txt "
+            + "(corrections item 839).");
         count += labelComment(0xFFFF91E0L, "cam_error_part_0",
             "[TRACED] f32 error part of cam valve duty, channel 0, percent. (item 413) Trace: "
             + "names_cam_trace.txt (corrections item 413).");
-        count += labelComment(0xFFFF91E4L, "cam_feedback_terms_clear_91E4",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x0623FE; read by 0x061FEA, 0x062F08. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF91E8L, "cam_feedback_terms_clear_91E8",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x0623FE; used only there. Trace "
-            + "avcs_target_trace.txt: \"[91E8] = S;  [91F0] = R;  [91E0] = (S + R) * [0D9EC4]\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF91ECL, "cam_feedback_terms_clear_91EC",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x0623FE; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF91F0L, "cam_feedback_terms_clear_91F0",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x0623FE; used only there. Trace "
-            + "avcs_target_trace.txt: \"[91E8] = S;  [91F0] = R;  [91E0] = (S + R) * [0D9EC4]\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF91F4L, "cam_feedback_terms_clear_91F4",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x0623FE; used only there. Trace "
-            + "avcs_target_trace.txt: \"NOT ACTIVE:  byte [91F9] = 0;  [91E0] [91E4] [91E8] [91EC] [91F0] [91F4] "
-            + "= +0.0\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF91E4L, "cam_2_duty_correction",
+            "[TRACED] f32: [91EC] + [91F4]. Written by 0x0623FE. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF91E8L, "cam_1_duty_from_error",
+            "[TRACED] f32: Duty of cam 1 from its error and rpm. 0 within half a degree. Written by 0x0623FE. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF91ECL, "cam_2_duty_from_error",
+            "[UNVERIFIED] f32: Duty of cam 2 from its error and rpm. 0 within half a degree. Written by 0x0623FE. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF91F0L, "cam_1_duty_from_error_speed",
+            "[TRACED] f32: Duty of cam 1 from the speed of its error. Always 0. Written by 0x0623FE. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF91F4L, "cam_2_duty_from_error_speed",
+            "[UNVERIFIED] f32: Duty of cam 2 from the speed of its error. Always 0. Written by 0x0623FE. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF91F8L, "cam_feedback_passes",
             "[TRACED] u8: Passes with cam feedback working, up to 255. Not set back by this routine. Written "
             + "by 0x0623FE. (item 805) Trace: cam_cruise_cells_trace.txt (corrections item 805).");
         count += labelComment(0xFFFF91F9L, "cam_feedback_working",
             "[TRACED] u8: 1 = cam control works normally; 0 = valves parked at 9.36 %. Written by 0x0623FE. "
             + "(item 805) Trace: cam_cruise_cells_trace.txt (corrections item 805).");
-        count += labelComment(0xFFFF91FCL, "cam_error_part_ch0_table_91FC",
-            "[TRACED] 32 bit: result of table 0x0AF830. Written by 0x0627D8; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9200L, "cam_error_part_ch0_coast_table_9200",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF84C. Written by 0x0627F2; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9204L, "cam_error_part_ch1_table_9204",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF868. Written by 0x062840; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9208L, "cam_error_part_ch1_coast_table_9208",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF884. Written by 0x06285A; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF91FCL, "cam_1_error_table_value",
+            "[TRACED] f32: Cam 1: duty from the error table, before the coolant factor. Written by 0x0627D8. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9200L, "cam_1_error_table_value_coast",
+            "[UNVERIFIED] f32: The same with the pedal released and the car slow. Written by 0x0627F2. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9204L, "cam_2_error_table_value",
+            "[UNVERIFIED] f32: Cam 2: duty from the error table, before the coolant factor. Written by 0x062840. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9208L, "cam_2_error_table_value_coast",
+            "[UNVERIFIED] f32: The same with the pedal released and the car slow. Written by 0x06285A. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF920CL, "cam_coolant_factor_coast",
             "[TRACED] f32 coolant factor of the coasting tables; 1.0. (item 413) Trace: names_cam_trace.txt "
             + "(corrections item 413).");
@@ -38840,15 +38811,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9218L, "cam_warm_limit",
             "[TRACED] f32 temperature needed for cam control, 60. (item 413) Trace: names_cam_trace.txt "
             + "(corrections item 413).");
-        count += labelComment(0xFFFF921CL, "cam_second_part_ch0_clear_921C",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x06280C; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF921CL, "cam_1_error_speed_table_value",
+            "[TRACED] f32: Cam 1: table for the speed of the error. 0 in every cell. Written by 0x06280C. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9220L, "cam_second_factor_0",
             "[TRACED] f32 factor of the second part, channel 0; that part is 0. (item 413) Trace: "
             + "names_cam_trace.txt (corrections item 413).");
-        count += labelComment(0xFFFF9224L, "cam_second_part_ch1_clear_9224",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x062874; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9224L, "cam_2_error_speed_table_value",
+            "[UNVERIFIED] f32: Cam 2: the same. 0 in every cell. Written by 0x062874. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9228L, "cam_second_factor_1",
             "[TRACED] f32 factor of the second part, channel 1; that part is 0. (item 413) Trace: "
             + "names_cam_trace.txt (corrections item 413).");
@@ -38869,22 +38840,16 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 target after the first lag (identity as shipped). Written by 0x062BB8 (062BFC); "
             + "read by the error function 0x0619E0 through pointer table 0x0662B4, by 0x03FFD6, 0x0243B6 and "
             + "0x062F08. Trace: avcs_target_trace.txt (corrections item 125).");
-        count += labelComment(0xFFFF9234L, "cam_target_ch1_f32_copy_9234",
-            "[TRACED] 32 bit: copy of [9248] (follows it in 100% of the runs of 0x062BB8). Written by "
-            + "0x06290C, 0x06291E, 0x062B10 and 2 more; read by 0x0243B6, 0x03FFD6, 0x062F08. Trace "
-            + "avcs_target_trace.txt: \"[9230] = lag(A = [9250], B = [9230], k = [0D9EE0]);   [9234] = "
-            + "lag([9254], [9234], [0D9EE4])\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF9238L, "at_06297E_06291E_lag_9238",
-            "[TRACED] 32 bit: result of lag(). Written by 0x06290C, 0x06291E, 0x062B10 and 2 more; read by "
-            + "0x062F08. Trace avcs_target_trace.txt: \"[9238] = lag(A = [9230] new, B = [9238], k = [0D9EE8]);  "
-            + "[923C] = lag([9234] new, [923C], [0D9EE8])\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF923CL, "at_06297E_06291E_lag_923C",
-            "[TRACED] 32 bit: result of lag(). Written by 0x06290C, 0x06291E, 0x062B10 and 2 more; read by "
-            + "0x062F08. Trace avcs_target_trace.txt: \"[9238] = lag(A = [9230] new, B = [9238], k = [0D9EE8]);  "
-            + "[923C] = lag([9234] new, [923C], [0D9EE8])\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9234L, "cam_2_target_in_use",
+            "[TRACED] f32: Cam 2 target after a smoothing of 1.0, so the same number. Written by 0x06290C, "
+            + "0x06291E, 0x062B10 and 2 more. (item 839) Trace: cruise_cam_self_test_cells_trace.txt "
+            + "(corrections item 839).");
+        count += labelComment(0xFFFF9238L, "cam_1_target_smoothed",
+            "[TRACED] f32: Cam 1 target smoothed by 0.97. Written by 0x06290C, 0x06291E, 0x062B10 and 2 more. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF923CL, "cam_2_target_smoothed",
+            "[TRACED] f32: Cam 2 target smoothed by 0.97. Written by 0x06290C, 0x06291E, 0x062B10 and 2 more. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9240L, "cam_target_raw",
             "[TRACED] f32 cam target from the maps before its conditions, degrees. (item 413) Trace: "
             + "names_cam_trace.txt (corrections item 413).");
@@ -38895,20 +38860,16 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9248L, "cam_target_ch1_f32",
             "[TRACED] f32 intake cam advance target, deg, channel 1 (same value as [9244]). Trace: "
             + "avcs_monitors_trace.txt (corrections item 140).");
-        count += labelComment(0xFFFF924CL, "cam_target_from_maps_limit_924C",
-            "[TRACED] 32 bit: result of max(). Written by 0x06290C, 0x06291E, 0x062C42; read by 0x0623EC, "
-            + "0x0623FE. Trace avcs_target_trace.txt: \"[9248] = [9244] = [924C] = [9240] = [0D9F00];   exit (no "
-            + "final multiply)\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9250L, "cam_target_ch0_f32_copy_9250",
-            "[TRACED] 32 bit: copy of [9244] (follows it in 100% of the runs of 0x062BB8). Written by "
-            + "0x06290C, 0x06291E, 0x062BB8 and 1 more; used only there. Trace avcs_target_trace.txt: \"out  "
-            + "[9250] = [9244] * [0D9ED0] + [0D9ED4];   [9254] = [9248] * [0D9ED8] + [0D9EDC]      (fmac)\" "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9254L, "cam_target_ch1_f32_copy_9254",
-            "[TRACED] 32 bit: copy of [9248] (follows it in 100% of the runs of 0x062BB8). Written by "
-            + "0x06290C, 0x06291E, 0x062BB8 and 1 more; used only there. Trace avcs_target_trace.txt: \"out  "
-            + "[9250] = [9244] * [0D9ED0] + [0D9ED4];   [9254] = [9248] * [0D9ED8] + [0D9EDC]      (fmac)\" "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF924CL, "cam_target_from_maps_mixed",
+            "[TRACED] f32: Cruise and Non-Cruise map mixed by [90A8], never under 0. Written by 0x06290C, "
+            + "0x06291E, 0x062C42. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item "
+            + "839).");
+        count += labelComment(0xFFFF9250L, "cam_1_target_scaled",
+            "[TRACED] f32: Cam 1 target [9244] x 1.0. Written by 0x06290C, 0x06291E, 0x062BB8 and 1 more. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9254L, "cam_2_target_scaled",
+            "[TRACED] f32: Cam 2 target [9248] x 1.0. Written by 0x06290C, 0x06291E, 0x062BB8 and 1 more. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9258L, "cam_gate_9258",
             "[TRACED] u8 condition byte of the cam target 0x06297E. (item 413) Trace: names_cam_trace.txt "
             + "(corrections item 413).");
@@ -38919,47 +38880,35 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: One pass long at the start when the engine stopped 40 C or more hotter than it "
             + "starts. Written by 0x06291A, 0x062A8E. (item 805) Trace: cam_cruise_cells_trace.txt (corrections "
             + "item 805).");
-        count += labelComment(0xFFFF925CL, "sai_coolant_at_start_copy_925C",
-            "[TRACED] 32 bit: copy of [8E38] (follows it in 68% of the runs of 0x062C42). Written by "
-            + "0x06290C, 0x06291E, 0x062C42; used only there. Trace avcs_target_trace.txt: \"MECHANISM  [925C] = "
-            + "min([8E38], [6364])                                      (0x0BE970: fr4 if fr5 > fr4 else fr5)\" "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9260L, "cam_target_from_maps_table_9260",
-            "[TRACED] 32 bit: result of table 0x0AF764. Written by 0x06290C, 0x06291E, 0x062C42; used only "
-            + "there. Trace avcs_target_trace.txt: \"[9260] = table 0x0AF764 at [912C]\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9264L, "at_06297E_06291E_table_9264",
-            "[TRACED] 32 bit: result of table 0x0AF8D8. Written by 0x06290C, 0x06291E, 0x062C42; used only "
-            + "there. Trace avcs_target_trace.txt: \"MAP      else:  [9264] = record 0x0AF8D8 at (load, rpm);  "
-            + "[9268] = record 0x0AF8F4 at (load, rpm)\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF9268L, "at_06297E_06291E_table_9268",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF8F4. Written by 0x06290C, 0x06291E, 0x062C42; used only "
-            + "there. Trace avcs_target_trace.txt: \"MAP      else:  [9264] = record 0x0AF8D8 at (load, rpm);  "
-            + "[9268] = record 0x0AF8F4 at (load, rpm)\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF926CL, "at_06297E_06291E_clear_926C",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x06290C, 0x06291E, 0x062C42; used "
-            + "only there. Trace avcs_target_trace.txt: \"[926C] = record 0x0AF910 at (load, rpm);  [9270] = "
-            + "table 0x0AF750 at [6350]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF9270L, "at_06297E_06291E_clear_9270",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x06290C, 0x06291E, 0x062C42; used "
-            + "only there. Trace avcs_target_trace.txt: \"[926C] = record 0x0AF910 at (load, rpm);  [9270] = "
-            + "table 0x0AF750 at [6350]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF9274L, "at_062A8E_clear_9274",
-            "[TRACED] 32 bit: only 0 was stored in the runs. Written by 0x06291A, 0x062A8E; used only there. "
-            + "Trace avcs_target_trace.txt: \"0x062A8E  word [9278] = table 0x0AF7C0 at [8E38];  f32 [9274] = "
-            + "table 0x0AF7CC at [8E38];\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF925CL, "colder_of_start_and_intake_air",
+            "[TRACED] f32: The lower of [8E38] and intake air, for the cam gates. Written by 0x06290C, "
+            + "0x06291E, 0x062C42. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item "
+            + "839).");
+        count += labelComment(0xFFFF9260L, "cam_target_coolant_factor",
+            "[TRACED] f32: Factor of the cam target by coolant: 1.0. Written by 0x06290C, 0x06291E, 0x062C42. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9264L, "cam_map_cruise_value",
+            "[TRACED] f32: Cam target from the Cruise map, by load and rpm. Written by 0x06290C, 0x06291E, "
+            + "0x062C42. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9268L, "cam_map_non_cruise_value",
+            "[UNVERIFIED] f32: Cam target from the Non-Cruise map. Written by 0x06290C, 0x06291E, 0x062C42. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF926CL, "cam_map_extra_value",
+            "[UNVERIFIED] f32: Extra cam target by load and rpm. 0 in every cell. Written by 0x06290C, 0x06291E, "
+            + "0x062C42. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9270L, "cam_map_extra_factor",
+            "[TRACED] f32: Factor of the extra target. 0 in every cell. Written by 0x06290C, 0x06291E, "
+            + "0x062C42. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9274L, "cam_hot_stop_air_limit",
+            "[TRACED] f32: Engine air that ends the cam hold after a hot stop. 0 in every cell. Written by "
+            + "0x06291A, 0x062A8E. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item "
+            + "839).");
         count += labelComment(0xFFFF9278L, "cam_hot_stop_hold_passes",
             "[TRACED] u16: Passes the cams stay at 0 after a hot stop: 0 in every cell. Written by 0x06291A, "
             + "0x062A8E. (item 818) Trace: timing_inner_cells_trace.txt (corrections item 818).");
-        count += labelComment(0xFFFF927AL, "crank_request_not_running_copy_927A",
-            "[TRACED] u8: copy of [65C2] (follows it in 60% of the runs of 0x062A8E). Written by 0x06291A, "
-            + "0x062A8E; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF927AL, "start_request_last_pass_cam",
+            "[TRACED] u8: [65C2] of the last pass. Written by 0x06291A, 0x062A8E. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF927BL, "cam_gate_speed_passes",
             "[TRACED] u8: Passes with the speed under 0: stays 0. Written by 0x06297E. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
@@ -38985,16 +38934,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the hold duty is being corrected: steady target for 64 passes, cam still, duty "
             + "away from it. Written by 0x062F08. (item 805) Trace: cam_cruise_cells_trace.txt (corrections "
             + "item 805).");
-        count += labelComment(0xFFFF9298L, "at_06297E_06291E_lag_copy_9298",
-            "[UNVERIFIED] 32 bit: copy of [9238] (follows it in 100% of the runs of 0x062F08). Written by "
-            + "0x062F08; used only there. Trace avcs_target_trace.txt: \"always: [9298] = [9238]; [929C] = "
-            + "[923C]; [92A0] = [916C]; [92A4] = [9170]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF929CL, "at_06297E_06291E_lag_copy_929C",
-            "[UNVERIFIED] 32 bit: copy of [923C] (follows it in 100% of the runs of 0x062F08). Written by "
-            + "0x062F08; used only there. Trace avcs_target_trace.txt: \"always: [9298] = [9238]; [929C] = "
-            + "[923C]; [92A0] = [916C]; [92A4] = [9170]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF9298L, "cam_1_target_smoothed_last_pass",
+            "[UNVERIFIED] f32: [9238] of the last pass. Written by 0x062F08. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF929CL, "cam_2_target_smoothed_last_pass",
+            "[UNVERIFIED] f32: [923C] of the last pass. Written by 0x062F08. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF92A0L, "cam_1_angle_last_pass",
             "[TRACED] f32: Angle of cam 1 one pass ago. Written by 0x062F08. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
@@ -39026,80 +38971,67 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF92C4L, "cam_error_slow_ch0",
             "[TRACED] f32 slow part of the cam error. (item 428) Trace: undefined_numbers_cams_fans_trace.txt "
             + "(corrections item 428).");
-        count += labelComment(0xFFFF92C8L, "cam_error_split_ch1_limit_92C8",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x063312; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF92C8L, "cam_2_error_slow_part",
+            "[UNVERIFIED] f32: Slow part of the error of cam 2. 0 when the error changes sign. Written by "
+            + "0x063312. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF92CCL, "cam_1_quick_part_on",
             "[TRACED] u8: 1 = cam 1 and its fast part are both more than 5 degrees off target. Written by "
             + "0x063150. (item 818) Trace: timing_inner_cells_trace.txt (corrections item 818).");
         count += labelComment(0xFFFF92CDL, "cam_2_quick_part_on",
             "[UNVERIFIED] u8: 1 = cam 2 and its fast part are both more than 5 degrees off target. Written by "
             + "0x0631FC. (item 818) Trace: timing_inner_cells_trace.txt (corrections item 818).");
-        count += labelComment(0xFFFF92D0L, "cam_p_term_ch1_table_92D0",
-            "[TRACED] 32 bit: result of table 0x0AF7E0. Written by 0x063150, 0x0631FC; used only there. Trace "
-            + "avcs_target_trace.txt: \"[92D0] = table 0x0AF7E0 at rpm;  [92D4] = table 0x0AF778 at [912C];\" "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF92D4L, "cam_p_term_ch1_table_92D4",
-            "[TRACED] 32 bit: result of table 0x0AF7E0. Written by 0x063150, 0x0631FC; used only there. Trace "
-            + "avcs_target_trace.txt: \"[92D0] = table 0x0AF7E0 at rpm;  [92D4] = table 0x0AF778 at [912C];\" "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF92D0L, "cam_2_quick_duty_rpm_factor",
+            "[TRACED] f32: Rpm factor of the quick duty of cam 2: 1.0. Written by 0x063150, 0x0631FC. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF92D4L, "cam_2_quick_duty_coolant_factor",
+            "[TRACED] f32: Coolant factor of the same: 1.0. Written by 0x063150, 0x0631FC. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF92D8L, "cam_1_error_last_pass",
             "[TRACED] f32: Cam 1 error one pass ago. Written by 0x0632A8. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
         count += labelComment(0xFFFF92DCL, "cam_2_error_last_pass",
             "[TRACED] f32: Cam 2 error one pass ago. Written by 0x063312. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
-        count += labelComment(0xFFFF92E0L, "cam_valve_gain_correct_limit_92E0",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x0633EC, 0x0633F8; read by 0x062116. Trace "
-            + "avcs_target_trace.txt: \"0x0633EC (init): [92E0] = [92E4] = 1.0.\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF92E4L, "cam_valve_gain_correct_limit_92E4",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x0633EC, 0x0633F8; read by 0x062116. Trace "
-            + "names_for_traced_functions_trace.txt: \"CONTRACT   [92E0] and [92E4] := 1.0.\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF92E8L, "cam_valve_gain_correct_table_92E8",
-            "[TRACED] 32 bit: result of table 0x0AF808. Written by 0x0633F8; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF92ECL, "cam_valve_gain_correct_table_92EC",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF7F4. Written by 0x0633F8; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF92F0L, "cam_valve_current_error_lag_92F0",
-            "[TRACED] 32 bit: result of lag(). Written by 0x0634F2; read by 0x072674, 0x07267E, 0x0727F0. "
-            + "Trace avcs_target_trace.txt: \"0x0634F2:  [92F0] = lag(A = [643C], B = [92F0], k = [0D9F88]);  "
-            + "[92F8] = [9300] - [92F0];\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF92F4L, "cam_valve_current_error_lag_92F4",
-            "[TRACED] 32 bit: result of lag(). Written by 0x0634F2; read by 0x072674, 0x07267E, 0x0727F0. "
-            + "Trace avcs_target_trace.txt: \"[92F4] = lag(A = [6448], B = [92F4], k = [0D9F88]);  [92FC] = "
-            + "[9304] - [92F4]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF92E0L, "cam_valve_1_gain",
+            "[TRACED] f32: Gain of cam valve 1. Goes up with too little current, down with too much; 0 to 16. "
+            + "Written by 0x0633EC, 0x0633F8. (item 839) Trace: cruise_cam_self_test_cells_trace.txt "
+            + "(corrections item 839).");
+        count += labelComment(0xFFFF92E4L, "cam_valve_2_gain",
+            "[TRACED] f32: The same for valve 2. Written by 0x0633EC, 0x0633F8. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF92E8L, "cam_valve_1_gain_step",
+            "[TRACED] f32: Gain step of valve 1 by its current error [92F8]. Written by 0x0633F8. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF92ECL, "cam_valve_2_gain_step",
+            "[UNVERIFIED] f32: Gain step of valve 2 by [92FC]. Written by 0x0633F8. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF92F0L, "cam_valve_1_current_smoothed",
+            "[TRACED] f32: Measured current of cam valve 1, smoothed. Written by 0x0634F2. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF92F4L, "cam_valve_2_current_smoothed",
+            "[TRACED] f32: Measured current of cam valve 2, smoothed. Written by 0x0634F2. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF92F8L, "cam_1_valve_current_error",
             "[TRACED] f32: Expected valve current less the smoothed measured one, cam 1. Written by 0x0634F2. "
             + "(item 805) Trace: cam_cruise_cells_trace.txt (corrections item 805).");
         count += labelComment(0xFFFF92FCL, "cam_2_valve_current_error",
             "[TRACED] f32: Same for cam 2. Written by 0x0634F2. (item 805) Trace: cam_cruise_cells_trace.txt "
             + "(corrections item 805).");
-        count += labelComment(0xFFFF9300L, "cam_valve_expected_current_table_9300",
-            "[TRACED] 32 bit: result of table 0x0AF81C. Written by 0x063550; read by 0x0634F2, 0x072674, "
-            + "0x07267E and 1 more. Trace avcs_target_trace.txt: \"CONTRACT   0x063550:  [9308] = table 0x0AF81C "
-            + "at [91C4];  [9300] = [9308] + [0D9F8C];  the same for [91C8] ->\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9304L, "cam_valve_expected_current_table_9304",
-            "[TRACED] 32 bit: result of table 0x0AF81C. Written by 0x063550; read by 0x0634F2, 0x072674, "
-            + "0x07267E and 1 more. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item "
-            + "445).");
-        count += labelComment(0xFFFF9308L, "cam_valve_expected_current_table_9308",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF81C. Written by 0x063550; used only there. Trace "
-            + "avcs_target_trace.txt: \"CONTRACT   0x063550:  [9308] = table 0x0AF81C at [91C4];  [9300] = "
-            + "[9308] + [0D9F8C];  the same for [91C8] ->\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF930CL, "cam_valve_expected_current_table_930C",
-            "[UNVERIFIED] 32 bit: result of table 0x0AF81C. Written by 0x063550; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9310L, "cam_duty_ch1_f32_copy_9310",
-            "[TRACED] 32 bit: copy of [91C8] (follows it in 100% of the runs of 0x063550). Written by "
-            + "0x063550; used only there. Trace avcs_target_trace.txt: \"[930C], [9304].  ([9310] is scratch: it "
-            + "ends holding [91C8].)\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item "
-            + "445).");
+        count += labelComment(0xFFFF9300L, "cam_valve_1_current_expected",
+            "[TRACED] f32: Current cam valve 1 should draw at duty [91C4]. Written by 0x063550. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9304L, "cam_valve_2_current_expected",
+            "[TRACED] f32: Current cam valve 2 should draw at duty [91C8]. Written by 0x063550. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9308L, "cam_valve_1_current_table_value",
+            "[UNVERIFIED] f32: The same for valve 1 before an offset of 0. Written by 0x063550. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF930CL, "cam_valve_2_current_table_value",
+            "[UNVERIFIED] f32: The same for valve 2 before an offset of 0. Written by 0x063550. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9310L, "cam_valve_2_duty_looked_up",
+            "[TRACED] f32: Duty [91C8] used for the last lookup. Written by 0x063550. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9314L, "ctl7904_window_low",
             "[TRACED] f32 kept rear trim minus a band by airflow; no reader. No evap pressure. (item 413) "
             + "Trace: names_cam_trace.txt (corrections item 413).");
@@ -39149,34 +39081,27 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF933CL, "front_stuck_rear_volts",
             "[TRACED] f32 rear O2 volts used by the front sensor stuck check. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFF9340L, "cl_target_trim_copy_9340",
-            "[TRACED] 32 bit: copy of [7904] (follows it in 100% of the runs of 0x06665E). Written by "
-            + "0x06665E; used only there. Trace hole9_afl_trace.txt: \"[933C] = [43FC]     [9340] = [0xFFFF7904] "
-            + "[9344] = [40C8]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9344L, "front_o2_resistance_ohms_copy_9344",
-            "[TRACED] 32 bit: copy of [40C8] (follows it in 100% of the runs of 0x06665E). Written by "
-            + "0x06665E; used only there. Trace hole9_afl_trace.txt: \"[933C] = [43FC]     [9340] = [0xFFFF7904] "
-            + "[9344] = [40C8]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9348L, "at_03CD4A_out_copy_9348",
-            "[TRACED] 32 bit: copy of [7D68] (follows it in 100% of the runs of 0x06665E). Written by "
-            + "0x06665E; used only there. Trace hole9_afl_trace.txt: \"[9348] = [7D68]     [934C] = [78B8]       "
-            + "[9350] = [77DC]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF934CL, "rear_o2_target_smoothed_copy_934C",
-            "[TRACED] 32 bit: copy of [78B8] (follows it in 100% of the runs of 0x06665E). Written by "
-            + "0x06665E; used only there. Trace hole9_afl_trace.txt: \"[9348] = [7D68]     [934C] = [78B8]       "
-            + "[9350] = [77DC]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9350L, "cl_target_part_copy_9350",
-            "[TRACED] 32 bit: copy of [77DC] (follows it in 100% of the runs of 0x06665E). Written by "
-            + "0x06665E; used only there. Trace hole9_afl_trace.txt: \"[9348] = [7D68]     [934C] = [78B8]       "
-            + "[9350] = [77DC]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9354L, "closed_loop_front_state_2_copy_9354",
-            "[TRACED] u8: copy of [7449] (follows it in 60% of the runs of 0x06665E). Written by 0x06665E; "
-            + "used only there. Trace hole9_afl_trace.txt: \"byte [9354] = byte [7449]     byte [9355] = byte "
-            + "[7464]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9355L, "post_cut_hold_firings_copy_9355",
-            "[TRACED] u8: copy of [7464] (follows it in 60% of the runs of 0x06665E). Written by 0x06665E; "
-            + "used only there. Trace hole9_afl_trace.txt: \"byte [9354] = byte [7449]     byte [9355] = byte "
-            + "[7464]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9340L, "target_trim_for_stuck_test",
+            "[TRACED] f32: [7904], for the stuck front sensor test. Written by 0x06665E. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9344L, "front_resistance_for_stuck_test",
+            "[TRACED] f32: Front sensor resistance [40C8], for the stuck front sensor test. Written by "
+            + "0x06665E. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9348L, "purge_part_for_stuck_test",
+            "[TRACED] f32: Purge part [7D68], for the stuck front sensor test. Written by 0x06665E. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF934CL, "rear_target_for_stuck_test",
+            "[TRACED] f32: [78B8], for the stuck front sensor test. Written by 0x06665E. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9350L, "target_part_for_stuck_test",
+            "[TRACED] f32: [77DC], for the stuck front sensor test. Written by 0x06665E. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9354L, "closed_loop_for_stuck_test",
+            "[TRACED] u8: Closed loop state [7449], for the stuck front sensor test. Written by 0x06665E. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9355L, "after_cut_for_stuck_test",
+            "[TRACED] u8: [7464], firings after a fuel cut, for the stuck front sensor test. Written by "
+            + "0x06665E. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9356L, "front_stuck_may_judge",
             "[TRACED] u8: 1 = the front sensor stuck check may judge: 2 minutes running, warm, moving, air "
             + "flow, steady load, no code in the way. Written by 0x06665E. (item 824) Trace: "
@@ -39187,52 +39112,51 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF935CL, "front_test_load_change",
             "[TRACED] f32: Load change since the last look, every 5th call. Written by 0x069812. (item 810) "
             + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
-        count += labelComment(0xFFFF9360L, "front_o2_monitor_init_limit_9360",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x067034; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9364L, "front_o2_monitor_init_lag_9364",
-            "[UNVERIFIED] 32 bit: result of lag(). Written by 0x067034; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9368L, "front_o2_lambda_atm_comp_copy_9368",
-            "[UNVERIFIED] 32 bit: copy of [653C] (follows it in 100% of the runs of 0x067A00). Written by "
-            + "0x067034; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF936CL, "front_o2_monitor_init_limit_936C",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x067034; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9370L, "front_o2_monitor_init_limit_9370",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x067034; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9374L, "front_o2_monitor_init_limit_9374",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x067034; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9378L, "front_o2_monitor_init_limit_9378",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x067034; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9360L, "front_lambda_mean_15",
+            "[UNVERIFIED] f32: Mean of [938C] over 15 calls. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9364L, "front_lambda_smoothed_tenth",
+            "[UNVERIFIED] f32: Front lambda smoothed by 0.1, for the movement sum. Written by 0x067034. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9368L, "front_lambda_plain",
+            "[UNVERIFIED] f32: Front lambda without smoothing, for the sharpness sum. Written by 0x067034. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF936CL, "front_mean_lowest",
+            "[UNVERIFIED] f32: Lowest mean lambda [9360] while it falls. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9370L, "front_mean_where_rise_began",
+            "[UNVERIFIED] f32: Mean lambda when it last began to rise. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9374L, "front_mean_highest",
+            "[UNVERIFIED] f32: Highest mean lambda while it rises. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9378L, "front_mean_where_fall_began",
+            "[UNVERIFIED] f32: Mean lambda when it last began to fall. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9380L, "front_sharp_airflow_sum",
             "[UNVERIFIED] f32: Sum of the air flow over those calls. [9384] is the mean, g/s. Written by "
             + "0x067136. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF9388L, "front_sharp_airflow_change_sum",
             "[UNVERIFIED] f32: Sum of the air flow changes. At 10000 everything collected is thrown away. Written "
             + "by 0x067136. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF938CL, "front_o2_monitor_init_limit_938C",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x067034; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF938CL, "front_lambda_smoothed_half",
+            "[UNVERIFIED] f32: Front lambda smoothed by 0.5, 0.75 to 2.0. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9398L, "o2mon_sharpness",
             "[TRACED] f32: sum of bends of the front lambda signal; under [93A0] = slow sensor. (item 273) "
             + "Trace: front_sensor_sharpness_trace.txt (corrections item 273).");
         count += labelComment(0xFFFF93A0L, "o2mon_movement",
             "[TRACED] f32: sum of slow movement of the front lambda signal. (item 273) Trace: "
             + "front_sensor_sharpness_trace.txt (corrections item 273).");
-        count += labelComment(0xFFFF93A4L, "front_o2_monitor_init_limit_93A4",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x067034; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF93A8L, "front_o2_monitor_reset_clear_93A8",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x067136; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF93ACL, "front_o2_monitor_reset_clear_93AC",
-            "[UNVERIFIED] 32 bit: only 0 was stored in the runs. Written by 0x067136; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF93A4L, "front_lambda_for_levels",
+            "[UNVERIFIED] f32: Front lambda [654C] for the level test, not smoothed. Written by 0x067034. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF93A8L, "front_rich_turn_stand_sum",
+            "[UNVERIFIED] f32: Sum of the ms the sensor stood still at rich turns. Written by 0x067136. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF93ACL, "front_lean_turn_stand_sum",
+            "[UNVERIFIED] f32: The same for lean turns. Written by 0x067136. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF93B0L, "front_rich_turn_extra_ms",
             "[UNVERIFIED] f32: How much longer it stands still at the rich turn than at the lean turn, ms. "
             + "Written by 0x067136. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39252,19 +39176,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF93C4L, "front_swing_share",
             "[UNVERIFIED] f32: [93C0] as a share of both sides together. Written by 0x067136. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF93C8L, "front_o2_monitor_init_limit_93C8",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x067034; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF93CCL, "front_o2_monitor_init_limit_93CC",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x067034; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF93D0L, "front_o2_monitor_init_limit_93D0",
-            "[TRACED] 32 bit: result of clamp(). Written by 0x067034; read by 0x067A00. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF93D8L, "cl_lambda_target_out_copy_93D8",
-            "[UNVERIFIED] 32 bit: copy of [77C8] (follows it in 100% of the runs of 0x067A00). Written by "
-            + "0x067034; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF93C8L, "front_fast_lowest",
+            "[UNVERIFIED] f32: Lowest [93D0] while it falls. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF93CCL, "front_fast_highest",
+            "[UNVERIFIED] f32: Highest [93D0] while it rises. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF93D0L, "front_lambda_for_swings",
+            "[TRACED] f32: Front lambda [654C] for the side timers, not smoothed. Written by 0x067034. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF93D8L, "front_target_before_move",
+            "[UNVERIFIED] f32: Lambda target before its last move. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF93DCL, "front_swing_ms_other_side",
             "[TRACED] f32: Time of the counted swings on the other side, ms. Written by 0x067136. (item 824) "
             + "Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39284,30 +39207,25 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF93F0L, "front_target_slow_mean",
             "[UNVERIFIED] f32: Slow mean of the lambda target, kept up during the test too. Written by 0x067034, "
             + "0x067136. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF93F4L, "front_lambda_filters_out_copy_93F4",
-            "[UNVERIFIED] 32 bit: copy of [6544] (follows it in 72% of the runs of 0x067A00). Written by "
-            + "0x067034, 0x067136; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF93F8L, "front_lambda_filters_out_copy_93F8",
-            "[UNVERIFIED] 32 bit: copy of [6544] (follows it in 76% of the runs of 0x067A00). Written by "
-            + "0x067034, 0x067136; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF93FCL, "front_lambda_filters_out_copy_93FC",
-            "[TRACED] 32 bit: copy of [93F8] (follows it in 100% of the runs of 0x067A00). Written by "
-            + "0x067034, 0x067136; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF9400L, "front_lambda_filters_out_copy_9400",
-            "[UNVERIFIED] 32 bit: copy of [6544] (follows it in 76% of the runs of 0x067A00). Written by "
-            + "0x067034, 0x067136; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF9404L, "front_lambda_filters_out_copy_9404",
-            "[UNVERIFIED] 32 bit: copy of [9400] (follows it in 100% of the runs of 0x067A00). Written by "
-            + "0x067034, 0x067136; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF9408L, "front_lambda_filters_out_copy_9408",
-            "[UNVERIFIED] 32 bit: copy of [6544] (follows it in 92% of the runs of 0x067A00). Written by "
-            + "0x067034, 0x067136; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF93F4L, "swing_a_lowest_now",
+            "[UNVERIFIED] f32: Swing test: lowest lambda since the sensor last changed to side 1. Written by "
+            + "0x067034, 0x067136. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item "
+            + "839).");
+        count += labelComment(0xFFFF93F8L, "swing_a_highest_now",
+            "[UNVERIFIED] f32: Highest lambda since the same change. Written by 0x067034, 0x067136. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF93FCL, "swing_a_highest_before",
+            "[TRACED] f32: [93F8] of the swing before. Written by 0x067034, 0x067136. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9400L, "swing_b_lowest_now",
+            "[UNVERIFIED] f32: Lowest lambda since the last change to side 0. Written by 0x067034, 0x067136. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9404L, "swing_b_lowest_before",
+            "[UNVERIFIED] f32: [9400] of the swing before. Written by 0x067034, 0x067136. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9408L, "swing_b_highest_now",
+            "[UNVERIFIED] f32: Highest lambda since the last change to side 0. Written by 0x067034, 0x067136. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9414L, "front_half_swing_middle",
             "[UNVERIFIED] f32: Middle of the last half swing of the sensor. Written by 0x067034. (item 824) "
             + "Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39327,21 +39245,21 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Newest stored level; the two before it are [9466] and [9468]. 65535 = not "
             + "collecting. Written by 0x067034. (item 824) Trace: self_test_inner_cells_trace.txt (corrections "
             + "item 824).");
-        count += labelComment(0xFFFF9466L, "front_o2_monitor_init_work_copy_9466",
-            "[TRACED] u16: copy of [9464] (follows it in 100% of the runs of 0x067A00). Written by 0x067034; "
-            + "used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9468L, "front_o2_monitor_init_work_copy_9468",
-            "[TRACED] u16: copy of [9466] (follows it in 100% of the runs of 0x067A00). Written by 0x067034; "
-            + "used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9466L, "front_level_one_before",
+            "[TRACED] u16: The stored lambda level before [9464]. 65535 = none yet. Written by 0x067034. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9468L, "front_level_two_before",
+            "[TRACED] u16: The stored lambda level two before [9464]. 65535 = none yet. Written by 0x067034. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF946EL, "front_rich_turns",
             "[TRACED] u16: Rich turns of the front sensor found in this test. Written by 0x067136. (item 824) "
             + "Trace: self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF9470L, "front_lean_turns",
             "[TRACED] u16: Lean turns found. Written by 0x067136. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9486L, "front_o2_monitor_reset_timer_9486",
-            "[TRACED] u16: steps down by 1. Written by 0x067136; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9486L, "swing_wait_after_step",
+            "[TRACED] u16: Passes left to wait after a step of the closed loop. Both waits are 0. Written by "
+            + "0x067136. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9492L, "front_delay_a_table",
             "[TRACED] u16: Amount added to the measured delay, one direction, by air flow and rpm: table "
             + "0x0ABED0, 0 to 21 passes of 8 ms. Written by 0x067136. (item 824) Trace: "
@@ -39417,10 +39335,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF94BCL, "front_o2_test_sum",
             "[TRACED] f32 working sum of the front O2 test, 0 when its conditions fail. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFF94C0L, "vapour_flow_gps_copy_94C0",
-            "[UNVERIFIED] 32 bit: copy of [69F4] (follows it in 100% of the runs of 0x069158). Written by "
-            + "0x067034, 0x069158; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF94C0L, "vapour_flow_last_pass_front",
+            "[UNVERIFIED] f32: [69F4] of the last pass. Written by 0x067034, 0x069158. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF94C4L, "front_o2_last_load",
             "[TRACED] f32 load in the last pass; [935C] is its change. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
@@ -39430,45 +39347,45 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF94CCL, "o2test_rpm_copy",
             "[TRACED] f32: copy of rpm [6624]. (item 274) Trace: fuel_swing_control_trace.txt (corrections "
             + "item 274).");
-        count += labelComment(0xFFFF94D0L, "front_o2_conditions_pack_count_94D0",
-            "[TRACED] u16: steps up by 1. Written by 0x067B38; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF94D0L, "no_cut_passes_front_delay",
+            "[TRACED] u16: Passes without fuel cut. The front sensor delay test needs 375. Written by "
+            + "0x067B38. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF94D2L, "front_data_valve_closed_passes",
             "[TRACED] u16: Passes the vapour valve has been closed. Written by 0x068304. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF94D4L, "front_data_load_steady_passes",
             "[TRACED] u16: Passes the load has been steady. Written by 0x068304. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF94D6L, "o2mon_drive_data_conditions_count_94D6",
-            "[TRACED] u16: steps up by 1. Written by 0x068304; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF94D6L, "no_cut_passes_front_slow",
+            "[TRACED] u16: Passes without fuel cut. The slow sensor test needs 375. Written by 0x068304. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF94D8L, "front_test_sample_limit",
             "[TRACED] u16: Samples wanted for the response sums: 11250, or 750 when [94E9] is 2. Written by "
             + "0x06867A. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
-        count += labelComment(0xFFFF94DAL, "front_o2_test_conditions_count_94DA",
-            "[TRACED] u16: steps up by 1. Written by 0x069158; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF94DAL, "fast_enough_passes_front",
+            "[TRACED] u16: Passes at 40 km/h or more (30 once on), for the swing test. Written by 0x069158. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF94DCL, "front_test_rpm_airflow_passes",
             "[TRACED] u16: Passes rpm and air flow have been right for the front sensor test. Written by "
             + "0x069158. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF94DEL, "front_test_catalyst_passes",
             "[TRACED] u16: Passes the catalyst has been right for it. Written by 0x069158. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF94E0L, "front_o2_test_conditions_count_94E0",
-            "[TRACED] u16: steps up by 1. Written by 0x067136, 0x069158; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF94E0L, "steady_load_passes_front",
+            "[TRACED] u16: Passes with the load change under 100, which is always. Written by 0x067136, "
+            + "0x069158. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF94E2L, "front_test_valve_passes",
             "[TRACED] u16: Passes the vapour valve has been right for it. Written by 0x067136, 0x069158. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF94E4L, "o2mon_movement_every_64_count_94E4",
-            "[TRACED] u8: steps up by 1. Written by 0x067034, 0x0686A0; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF94E5L, "o2mon_sharpness_every_16_count_94E5",
-            "[TRACED] u8: steps up by 1. Written by 0x067034, 0x068722; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF94E6L, "front_o2_test_load_change_count_94E6",
-            "[TRACED] u8: steps up by 1. Written by 0x067034, 0x069812; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF94E4L, "movement_sample_divider",
+            "[TRACED] u8: Calls since the last movement sample, up to 64. Written by 0x067034, 0x0686A0. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF94E5L, "sharpness_sample_divider",
+            "[TRACED] u8: Calls since the last sharpness sample, up to 16. Written by 0x067034, 0x068722. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF94E6L, "load_change_divider",
+            "[TRACED] u8: Calls since the load was last compared, up to 4. Written by 0x067034, 0x069812. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF94E7L, "front_test_speed_ok",
             "[TRACED] u8: 1 = fast enough for the front sensor test. Written by 0x069158. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39479,52 +39396,42 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Copy of the kept mode [36F4]: 0 normal, 1 = value FF, 2 = value A5 (set by "
             + "scan-tool setting 0x0E8). Written by 0x067A00. (item 810) Trace: front_oxygen_cells_trace.txt "
             + "(corrections item 810).");
-        count += labelComment(0xFFFF94ECL, "front_o2_monitor_init_lag_copy_94EC",
-            "[UNVERIFIED] 32 bit: copy of [9364] (follows it in 100% of the runs of 0x0686A0). Written by "
-            + "0x067034; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF94F0L, "front_o2_lambda_atm_comp_copy_94F0",
-            "[UNVERIFIED] 32 bit: copy of [9368] (follows it in 100% of the runs of 0x068722). Written by "
-            + "0x067034; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF94F4L, "front_o2_lambda_atm_comp_copy_94F4",
-            "[UNVERIFIED] 32 bit: copy of [94F0] (follows it in 100% of the runs of 0x068722). Written by "
-            + "0x067034; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF94F8L, "cl_lambda_target_out_copy_94F8",
-            "[TRACED] 32 bit: copy of [77C8] (follows it in 100% of the runs of 0x067A00). Written by "
-            + "0x067A00; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF94FCL, "cl_lambda_target_out_copy_94FC",
-            "[TRACED] 32 bit: copy of [77C8] (follows it in 100% of the runs of 0x067A00). Written by "
-            + "0x067034, 0x067A00; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF9500L, "front_o2_monitor_run_list_limit_9500",
-            "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x067034, 0x067A00; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9504L, "front_lambda_filters_out_copy_9504",
-            "[UNVERIFIED] 32 bit: copy of [6544] (follows it in 100% of the runs of 0x067A00). Written by "
-            + "0x067A00; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF9508L, "front_lambda_filters_out_copy_9508",
-            "[UNVERIFIED] 32 bit: copy of [6544] (follows it in 100% of the runs of 0x067A00). Written by "
-            + "0x067034, 0x067A00; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF950CL, "afc_model_out_b_copy_950C",
-            "[UNVERIFIED] 32 bit: copy of [76DC] (follows it in 100% of the runs of 0x067A00). Written by "
-            + "0x067A00; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF9510L, "afc_model_out_a_copy_9510",
-            "[UNVERIFIED] 32 bit: copy of [76D8] (follows it in 100% of the runs of 0x067A00). Written by "
-            + "0x067A00; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF94ECL, "front_slow_at_last_sample",
+            "[UNVERIFIED] f32: [9364] at the last movement sample. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF94F0L, "front_plain_one_sample_ago",
+            "[UNVERIFIED] f32: [9368] one sharpness sample ago. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF94F4L, "front_plain_two_samples_ago",
+            "[UNVERIFIED] f32: [9368] two sharpness samples ago. Written by 0x067034. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF94F8L, "lambda_target_for_front_test",
+            "[TRACED] f32: Lambda target [77C8] for the front sensor tests. Written by 0x067A00. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF94FCL, "lambda_target_last_pass_front_test",
+            "[TRACED] f32: [94F8] of the last pass. Written by 0x067034, 0x067A00. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9500L, "front_fast_last_pass",
+            "[UNVERIFIED] f32: [93D0] of the last pass. Written by 0x067034, 0x067A00. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9504L, "front_lambda_for_swing_test",
+            "[UNVERIFIED] f32: Front lambda [6544] for the swing test. Written by 0x067A00. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9508L, "front_lambda_last_pass_swing",
+            "[UNVERIFIED] f32: [9504] of the last pass. Written by 0x067034, 0x067A00. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF950CL, "loop_model_value_a_front_test",
+            "[UNVERIFIED] f32: Closed loop model value [76DC] for the swing test. Written by 0x067A00. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9510L, "loop_model_value_b_front_test",
+            "[UNVERIFIED] f32: Closed loop model value [76D8] for the swing test. Written by 0x067A00. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9514L, "front_lean_end_last",
             "[UNVERIFIED] f32: End value [93F4] at the last call. Written by 0x067034, 0x067136. (item 824) "
             + "Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9518L, "front_lambda_filters_out_copy_9518",
-            "[UNVERIFIED] 32 bit: copy of [6544] (follows it in 88% of the runs of 0x067A00). Written by "
-            + "0x067034, 0x067136; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF9518L, "swing_b_highest_last_pass",
+            "[UNVERIFIED] f32: [9408] of the last pass. Written by 0x067034, 0x067136. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9528L, "front_level_last",
             "[TRACED] u16: Level at the last call. Written by 0x067034. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39534,9 +39441,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF953CL, "front_94AE_last",
             "[TRACED] u8: [94AE] at the last call. 1 then 0 = the end of a run. Written by 0x067136. (item "
             + "824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF953EL, "front_o2_monitor_run_list_flag_953E",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x067A00; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF953EL, "swing_side_last_pass",
+            "[TRACED] u8: Side [94B4] of the last pass. Written by 0x067A00. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF953FL, "front_94B3_last",
             "[TRACED] u8: [94B3] at the last call. Written by 0x067A00. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39568,16 +39475,18 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9554L, "maf_check_allowed",
             "[TRACED] byte: 1 = the P0101 check may run. (item 271) Trace: maf_voltage_check_trace.txt "
             + "(corrections item 271).");
-        count += labelComment(0xFFFF9555L, "maf_check_p0101_timer_9555",
-            "[TRACED] u8: steps down by 1. Written by 0x06BBEC, 0x06BC5C, 0x06BE98 and 1 more; used only "
-            + "there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9555L, "maf_too_low_seen",
+            "[TRACED] u8: 1 = the air flow meter read too little at high rpm and open plate for 78 passes "
+            + "(P0101). Written by 0x06BBEC, 0x06BC5C, 0x06BE98 and 1 more. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9556L, "maf_low_side_good",
             "[UNVERIFIED] u8: 1 = the air flow meter was seen good on the low side (P0101). Written by 0x06BBEC, "
             + "0x06BC5C, 0x06BE98 and 1 more. (item 824) Trace: self_test_inner_cells_trace.txt (corrections "
             + "item 824).");
-        count += labelComment(0xFFFF9557L, "maf_check_p0101_timer_9557",
-            "[UNVERIFIED] u8: steps down by 1. Written by 0x06BBEC, 0x06BC5C, 0x06BE98 and 1 more; used only "
-            + "there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9557L, "maf_too_high_seen",
+            "[UNVERIFIED] u8: 1 = it read too much at low rpm for 78 passes. Written by 0x06BBEC, 0x06BC5C, "
+            + "0x06BE98 and 1 more. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item "
+            + "839).");
         count += labelComment(0xFFFF9558L, "maf_high_side_good",
             "[UNVERIFIED] u8: 1 = the air flow meter was seen good on the high side. Written by 0x06BBEC, "
             + "0x06BC5C, 0x06BE98 and 1 more. (item 824) Trace: self_test_inner_cells_trace.txt (corrections "
@@ -39597,10 +39506,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9562L, "maf_high_passes_service",
             "[UNVERIFIED] u16: Passes too high, in service test mode. Written by 0x06BE98. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9564L, "front_heater_duty_smoothed_copy_9564",
-            "[TRACED] 32 bit: copy of [5C14] (follows it in 100% of the runs of 0x06C2A8). Written by "
-            + "0x06C000, 0x06C2A8; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF9564L, "front_heater_duty_p0134",
+            "[TRACED] f32: Front heater duty [5C14], for P0134. Written by 0x06C000, 0x06C2A8. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9568L, "front_pin_40D0_copy",
             "[UNVERIFIED] f32: Copy of [40D0], taken in the front sensor pin check. Written by 0x06C00A. (item "
             + "824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39610,15 +39518,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF957AL, "front_pin_2_raw",
             "[UNVERIFIED] u16: Second front sensor pin, raw. Written by 0x06C00A. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF957CL, "pedal_opening_957C_limit_957C",
-            "[TRACED] 32 bit: result of max(). Written by 0x06C488; read by 0x06C414, 0x06C4A2. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF957CL, "pedal_2_opening_over_rest",
+            "[TRACED] f32: Pedal sensor 2 over its learned rest [21F4], never under 0. Written by 0x06C488. "
+            + "(item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9580L, "pedal_sensors_agree_passes",
             "[TRACED] u16: Passes in a row the two pedal sensors agreed. Written by 0x06C414, 0x06C4A2. (item "
             + "824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9582L, "pedal_compare_counters_count_9582",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x06C414, 0x06C4A2; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9582L, "pedal_sensors_differ_passes",
+            "[UNVERIFIED] u16: Passes the two pedal sensors disagree. 15 store P2138. Written by 0x06C414, "
+            + "0x06C4A2. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9584L, "pedal_compare_allowed_9584",
             "[TRACED] u8: 1 = the two pedal sensors may be compared (P2138): power good and none of them out "
             + "of range. Written by 0x06C3CE, 0x06C448. (item 811) Trace: small_check_cells_trace.txt "
@@ -39629,22 +39537,21 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9588L, "pedal_sensors_may_differ",
             "[UNVERIFIED] f32: Most the two pedal sensors may differ at this opening (P2138). Written by "
             + "0x06C414, 0x06C4A2. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF958CL, "kept_pedal_compare_fault_copy_958C",
-            "[TRACED] u8: copy of [2498] (follows it in 60% of the runs of 0x06C414). Written by 0x06C414, "
-            + "0x06C4A2; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF958CL, "pedal_differ_flag_copy",
+            "[TRACED] u8: Spare copy of the kept flag [2498]. Written by 0x06C414, 0x06C4A2. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9590L, "pedal1_not_high_passes",
             "[TRACED] u16: Passes in a row pedal sensor 1 was not too high. Written by 0x06C790. (item 824) "
             + "Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9592L, "pedal1_high_judge_count_9592",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x06C790; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9592L, "pedal_1_too_high_passes",
+            "[UNVERIFIED] u16: Passes pedal sensor 1 is too high. Limit at 0x0C480C. Written by 0x06C790. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9594L, "pedal1_not_low_passes",
             "[TRACED] u16: Passes in a row pedal sensor 1 was not too low. Written by 0x06C736, 0x06C80A. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9596L, "pedal1_range_task_count_9596",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x06C736, 0x06C80A; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9596L, "pedal_1_too_low_passes",
+            "[UNVERIFIED] u16: Passes pedal sensor 1 is too low. Limit at 0x0C4810. Written by 0x06C736, "
+            + "0x06C80A. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9598L, "pedal1_not_high_seen",
             "[TRACED] u8: 1 = first pedal signal was not too high for 4 passes since the start. Written by "
             + "0x06C790. (item 811) Trace: small_check_cells_trace.txt (corrections item 811).");
@@ -39660,25 +39567,24 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF959CL, "pedal2_not_high_passes",
             "[TRACED] u16: Passes in a row pedal sensor 2 was not too high. Written by 0x06C9B8. (item 824) "
             + "Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF959EL, "pedal2_high_judge_count_959E",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x06C9B8; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF959EL, "pedal_2_too_high_passes",
+            "[UNVERIFIED] u16: Passes pedal sensor 2 is too high. Limit at 0x0C4814. Written by 0x06C9B8. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF95A0L, "pedal2_not_low_passes",
             "[TRACED] u16: Passes in a row pedal sensor 2 was not too low. Written by 0x06C95E, 0x06CA32. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF95A2L, "pedal2_range_task_count_95A2",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x06C95E, 0x06CA32; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF95A2L, "pedal_2_too_low_passes",
+            "[UNVERIFIED] u16: Passes pedal sensor 2 is too low. Limit at 0x0C4818. Written by 0x06C95E, "
+            + "0x06CA32. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF95A4L, "pedal2_not_high_seen",
             "[TRACED] u8: 1 = second pedal signal was not too high for 13 passes since the start. Written by "
             + "0x06C9B8. (item 811) Trace: small_check_cells_trace.txt (corrections item 811).");
         count += labelComment(0xFFFF95A5L, "pedal2_not_low_seen",
             "[TRACED] u8: 1 = second pedal signal was not too low for 13 passes since the start. Written by "
             + "0x06C95E, 0x06CA32. (item 811) Trace: small_check_cells_trace.txt (corrections item 811).");
-        count += labelComment(0xFFFF95A6L, "pedal2_high_kept_copy_95A6",
-            "[TRACED] u8: copy of [24A0] (follows it in 60% of the runs of 0x06C95E). Written by 0x06C95E, "
-            + "0x06C9B8; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF95A6L, "pedal_2_high_flag_copy",
+            "[TRACED] u8: Spare copy of the kept flag [24A0]. Written by 0x06C95E, 0x06C9B8. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF95A7L, "pedal2_low_spare",
             "[UNVERIFIED] u8: Spare copy of kept flag [24A2]. Repairs it. Written by 0x06C95E, 0x06CA32. (item "
             + "824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39747,42 +39653,39 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Brake contact that changed last: 1 [5FC4] on, 2 [5FC4] off, 3 [5FC5] on, 4 [5FC5] "
             + "off, 0 none since the start. Written by 0x06CDDC, 0x06CE2E, 0x06CE8A. (item 811) Trace: "
             + "small_check_cells_trace.txt (corrections item 811).");
-        count += labelComment(0xFFFF95CAL, "kept_brake_contact_fault_copy_95CA",
-            "[TRACED] u8: copy of [24A4] (follows it in 60% of the runs of 0x06CE2E). Written by 0x06CE2E, "
-            + "0x06CE8A; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
-        count += labelComment(0xFFFF95CBL, "brake_switch_raw_copy_95CB",
-            "[TRACED] u8: copy of [5FC4] (follows it in 60% of the runs of 0x06CE8A). Written by 0x06CDDC, "
-            + "0x06CE2E, 0x06CE8A; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF95CCL, "cruise_switch_bits_447C_out_copy_95CC",
-            "[TRACED] u8: copy of [5FC5] (follows it in 60% of the runs of 0x06CE8A). Written by 0x06CDDC, "
-            + "0x06CE2E, 0x06CE8A; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF95CAL, "brake_contact_flag_copy",
+            "[TRACED] u8: Spare copy of the kept flag [24A4]. Written by 0x06CE2E, 0x06CE8A. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF95CBL, "brake_contact_1_last_pass",
+            "[TRACED] u8: [5FC4] of the last pass. Written by 0x06CDDC, 0x06CE2E, 0x06CE8A. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF95CCL, "brake_contact_2_last_pass",
+            "[TRACED] u8: [5FC5] of the last pass. Written by 0x06CDDC, 0x06CE2E, 0x06CE8A. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF95CDL, "brake_5FC4_steady_on",
             "[TRACED] u8: 1 = contact [5FC4] on for two passes or more. Written by 0x06CDDC, 0x06CE2E, "
             + "0x06CE8A. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF95CEL, "brake_5FC5_steady_on",
             "[TRACED] u8: 1 = contact [5FC5] on for two passes or more. Written by 0x06CDDC, 0x06CE2E, "
             + "0x06CE8A. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF95CFL, "brake_contact_check_timer_95CF",
-            "[TRACED] u8: steps down by 1. Written by 0x06CE2E, 0x06CE8A; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF95D0L, "brake_contact_check_timer_95D0",
-            "[TRACED] u8: steps down by 1. Written by 0x06CE2E, 0x06CE8A; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF95CFL, "brake_contact_1_just_on",
+            "[TRACED] u8: 1 = brake contact [5FC4] came on since it was last off. Written by 0x06CE2E, "
+            + "0x06CE8A. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF95D0L, "brake_contact_2_just_on",
+            "[TRACED] u8: The same for [5FC5]. Written by 0x06CE2E, 0x06CE8A. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF95D1L, "brake_5FC4_steady_off",
             "[TRACED] u8: 1 = contact [5FC4] off for two passes or more. Written by 0x06CDDC, 0x06CE2E, "
             + "0x06CE8A. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
         count += labelComment(0xFFFF95D2L, "brake_5FC5_steady_off",
             "[TRACED] u8: 1 = contact [5FC5] off for two passes or more. Written by 0x06CDDC, 0x06CE2E, "
             + "0x06CE8A. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF95D3L, "brake_contact_check_timer_95D3",
-            "[TRACED] u8: steps down by 1. Written by 0x06CE2E, 0x06CE8A; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF95D4L, "brake_contact_check_timer_95D4",
-            "[TRACED] u8: steps down by 1. Written by 0x06CE2E, 0x06CE8A; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF95D3L, "brake_contact_1_just_off",
+            "[TRACED] u8: 1 = brake contact [5FC4] went off since it was last on. Written by 0x06CE2E, "
+            + "0x06CE8A. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF95D4L, "brake_contact_2_just_off",
+            "[TRACED] u8: The same for [5FC5]. Written by 0x06CE2E, 0x06CE8A. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF95D8L, "network_codes_set_allowed",
             "[TRACED] 1 = U codes may be set. (item 305) Trace: remaining_sensor_checks_trace.txt "
             + "(corrections item 305).");
@@ -39813,10 +39716,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u16: Passes without the fault [5EBE], body unit counter stuck. Enough of them pass "
             + "U0422. Written by 0x06D20C, 0x06D4C0. (item 824) Trace: self_test_inner_cells_trace.txt "
             + "(corrections item 824).");
-        count += labelComment(0xFFFF95E8L, "can_bus_fault_copy_95E8",
-            "[TRACED] u8: copy of [5E40] (follows it in 60% of the runs of 0x06D27A). Written by 0x06D27A; "
-            + "read by 0x06D20C, 0x06D2DE, 0x06D3A8 and 1 more. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF95E8L, "u0073_fault_state_now",
+            "[TRACED] u8: Network fault state [5E40] of this pass, for U0073. Written by 0x06D27A. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF95ECL, "air_pump_sensor_movement",
             "[TRACED] f32: Volts the pressure sensor moved since the last sample. Written by 0x06DA9E. (item "
             + "811) Trace: small_check_cells_trace.txt (corrections item 811).");
@@ -39851,9 +39753,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF960CL, "outside_pressure_moved_200",
             "[TRACED] u8: 1 = outside pressure moved 200 mmHg in one look. Written by 0x06DBC6, 0x06DC40. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF960DL, "air_valve_p1410_result_timer_960D",
-            "[TRACED] u8: steps down by 1. Written by 0x06DC40, 0x06DD20; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF960DL, "air_valve_pass_waits",
+            "[TRACED] u8: 1 = a good result of the air valve test waits; the result routine takes it. Written "
+            + "by 0x06DC40, 0x06DD20. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item "
+            + "839).");
         count += labelComment(0xFFFF960EL, "air_pump_test_allowed_960E",
             "[TRACED] u8: 1 = the pump-stuck-on test (P2444) may run: 7 V or more and the engine not stopped. "
             + "Written by 0x06DE44. (item 811) Trace: small_check_cells_trace.txt (corrections item 811).");
@@ -39863,26 +39766,24 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9610L, "air_pump_sensor_volts",
             "[TRACED] f32: Pressure sensor voltage, from A/D value [402E]. Written by 0x06DA84. (item 811) "
             + "Trace: small_check_cells_trace.txt (corrections item 811).");
-        count += labelComment(0xFFFF9614L, "air_pressure_volts_out_copy_9614",
-            "[UNVERIFIED] 32 bit: copy of [9610] (follows it in 100% of the runs of 0x06DA9E). Written by "
-            + "0x06DA9E; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF9614L, "air_pressure_volts_last",
+            "[UNVERIFIED] f32: Pump line pressure volts of the last sample. Written by 0x06DA9E. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9618L, "air_pressure_reference",
             "[TRACED] f32 pressure from which a move of 200 is counted. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFF961CL, "atm_pressure_current_copy_961C",
-            "[TRACED] 32 bit: copy of [6898] (follows it in 100% of the runs of 0x06D7CE). Written by "
-            + "0x06D5B0, 0x06DBC6; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
+        count += labelComment(0xFFFF961CL, "air_pressure_window_lowest",
+            "[TRACED] f32: Lowest pump line pressure of this window. Written by 0x06D5B0, 0x06DBC6. (item "
+            + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9620L, "air_pump_and_valves_off_passes",
             "[TRACED] u16: Passes in a row with the air pump and its valves off, up to 65535. Written by "
             + "0x06D92C. (item 811) Trace: small_check_cells_trace.txt (corrections item 811).");
-        count += labelComment(0xFFFF9622L, "air_valve_test_allowed_count_9622",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x06D95C; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9624L, "air_valve_test_allowed_count_9624",
-            "[UNVERIFIED] u16: steps up by 1. Written by 0x06D95C; used only there. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF9622L, "airflow_ok_passes_air_valve",
+            "[UNVERIFIED] u16: Passes with airflow from 2 to 400 g/s, for the air valve test. Written by "
+            + "0x06D95C. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9624L, "no_cut_passes_air_valve",
+            "[UNVERIFIED] u16: Passes without fuel cut, for the same test. Written by 0x06D95C. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9626L, "outside_pressure_look_passes",
             "[UNVERIFIED] u16: Passes in that look. Written by 0x06DBC6. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39903,17 +39804,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF962FL, "pump_stop_judge_state_last",
             "[TRACED] u8: Last value of [962E]. Written by 0x06D5B0, 0x06D5D8, 0x06D7CE and 1 more. (item "
             + "824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9630L, "air_pressure_change_flag_9630",
-            "[TRACED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x06DA9E; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF9631L, "sai_pump_on_copy_9631",
-            "[TRACED] u8: copy of [8E46] (follows it in 60% of the runs of 0x06DEB2). Written by 0x06D5B0, "
-            + "0x06D7CE, 0x06DEB2; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt "
-            + "(corrections item 445).");
-        count += labelComment(0xFFFF9632L, "sai_pump_on_copy_9632",
-            "[TRACED] u8: copy of [8E46] (follows it in 60% of the runs of 0x06DE82). Written by 0x06D5B0, "
-            + "0x06DE82; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF9630L, "air_pressure_sample_taken",
+            "[TRACED] u8: 1 = a first sample was taken. Written by 0x06DA9E. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9631L, "air_pump_last_pass_stop_test",
+            "[TRACED] u8: [8E46] of the last pass. Written by 0x06D5B0, 0x06D7CE, 0x06DEB2. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF9632L, "air_pump_last_pass_start_pressure",
+            "[TRACED] u8: [8E46] of the last pass. Written by 0x06D5B0, 0x06DE82. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9633L, "pump_ran_and_stopped",
             "[TRACED] u8: 1 = the pump ran and has stopped. Written by 0x06D7CE, 0x06DEB2. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39941,10 +39840,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9640L, "stalk_buttons_free_passes",
             "[UNVERIFIED] u16: Passes with no cruise button held. Written by 0x06E26A, 0x06E2C6. (item 824) "
             + "Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF9642L, "cruise_button_stuck_check_out_copy_9642",
-            "[TRACED] u8: copy of [24E4] (follows it in 60% of the runs of 0x06E26A). Written by 0x06E26A, "
-            + "0x06E2C6; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF9642L, "cruise_button_flag_copy",
+            "[TRACED] u8: Spare copy of the kept flag [24E4]: a cruise button is stuck. Written by 0x06E26A, "
+            + "0x06E2C6. (item 839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9644L, "p04ac_bad_passes",
             "[TRACED] u16: Bad passes for P04AC. Written by 0x06E486. (item 824) Trace: "
             + "self_test_inner_cells_trace.txt (corrections item 824).");
@@ -39961,15 +39859,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the vapour valve line may be checked (P0458, P0459): 125 passes after cranking, "
             + "10.9 V or more. Written by 0x06E5F2. (item 811) Trace: small_check_cells_trace.txt (corrections "
             + "item 811).");
-        count += labelComment(0xFFFF964DL, "purge_line_status_copy_964D",
-            "[TRACED] u8: copy of [97F8] (follows it in 60% of the runs of 0x06E5CC). Written by 0x06E5CC; "
-            + "read by 0x06E632, 0x06E67E, 0x06E6AC and 1 more. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF964EL, "purge_line_status_copy_964E",
-            "[TRACED] u8: copy of [97F8] (follows it in 60% of the runs of 0x06E5CC). Written by 0x06E5BC, "
-            + "0x06E5C4, 0x06E5CC; read by 0x06E632, 0x06E67E, 0x06E6AC and 1 more. Trace "
-            + "air_pump_kept_results_trace.txt: \"CONTRACT   [964E] := 255 after clear codes.\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF964DL, "purge_line_chip_state_now",
+            "[TRACED] u8: Driver chip state [97F8] of the vapour valve line. Written by 0x06E5CC. (item 839) "
+            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF964EL, "purge_line_chip_state_last",
+            "[TRACED] u8: [964D] of the last pass. Written by 0x06E5BC, 0x06E5C4, 0x06E5CC. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF9654L, "cam_rest_rpm_min",
             "[UNVERIFIED] f32: Lowest rpm while the cam rest position is learned. Starts at 10000. Written by "
             + "0x06E79C. (item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -40019,25 +39914,21 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF968AL, "neutral_same_passes_968A",
             "[TRACED] u16: Passes since the neutral switch last changed. Written by 0x06E8E0. (item 824) "
             + "Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF969CL, "power_steering_switch_running_copy_969C",
-            "[TRACED] u8: copy of [65BF] (follows it in 60% of the runs of 0x06E8E0). Written by 0x06E79C, "
-            + "0x06E8E0; used only there. Trace cam_correlation_monitor_trace.txt: \"CONTRACT   word [9688] = "
-            + "[9688] + 1 (saturating) if byte [969C] == byte [65BF] else 0;   the same for [968A] with\" (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF969DL, "neutral_switch_copy_969D",
-            "[TRACED] u8: copy of [65C0] (follows it in 60% of the runs of 0x06E8E0). Written by 0x06E79C, "
-            + "0x06E8E0; used only there. Trace cam_correlation_monitor_trace.txt: \"byte [969C] = byte [65BF];  "
-            + "byte [969D] = byte [65C0]\" (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
-            + "item 445).");
+        count += labelComment(0xFFFF969CL, "power_steering_last_pass_cam_test",
+            "[TRACED] u8: [65BF] of the last pass. Written by 0x06E79C, 0x06E8E0. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF969DL, "neutral_last_pass_cam_test",
+            "[TRACED] u8: [65C0] of the last pass. Written by 0x06E79C, 0x06E8E0. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF96A0L, "crank_pulse_since_last_look",
             "[TRACED] u8: 1 = a crank pulse came since the last look, 0 = none. Used for P0335. Written by "
             + "0x06EFE4. (item 811) Trace: small_check_cells_trace.txt (corrections item 811).");
         count += labelComment(0xFFFF96A1L, "p0335_no_pulse_passes",
             "[CITED] u8: Passes the starter was asked for with no crank pulse (P0335). Written by 0x06EFE4. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
-        count += labelComment(0xFFFF96A2L, "crank_no_signal_p0335_flag_96A2",
-            "[UNVERIFIED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x06EFE4; used only there. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF96A2L, "crank_first_look_done",
+            "[UNVERIFIED] u8: 1 = the first look for crank pulses is over. Written by 0x06EFE4. (item 839) Trace: "
+            + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
         count += labelComment(0xFFFF96A4L, "crank_count_test_on",
             "[TRACED] P0336 may be judged. (item 315) Trace: crank_and_valve_line_tests_trace.txt "
             + "(corrections item 315).");

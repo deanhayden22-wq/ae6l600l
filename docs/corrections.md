@@ -15836,3 +15836,17 @@ Trace: `disassembly/analysis/fan_key_off_helper_cells_trace.txt`. Emulation: `sc
 * The extra motor duty for a new throttle target (`[8D30]`) lasts one step.
 
 Lever: none. Optional log: bytes `0xFFFF8E9A`, `0xFFFF8E9B` and `0xFFFF6C4E` after key-off, if the ECU stays on for minutes.
+
+---
+
+## 839. The ECU goes to the Cruise maps when the torque request is under a limit that falls with rpm and airflow is under 45 g/s, and leaves them over a higher limit; 159 cells of 0x060200 to 0x06EFFF have a meaning now — **ANSWERS plan row 639; ADDS to items 151, 222, 219, 273, 805, 810, 811; REPLACES names of items 445 and 446; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/cruise_cam_self_test_cells_trace.txt`. Emulation: `scripts/trace/emu_cruise_cam_self_test_cells.py` (92 checks, all PASS).
+
+* **What switches to the Cruise maps:** the torque request (RQTQ, `0xFFFF85E4`) must be under `[90F4]` (130 up to 1600 rpm, 90 at 2400, 55 at 2800, 0 from 3200) and airflow under 45 g/s, warm, for the 2.0 s of item 151.
+* **What switches back:** RQTQ at `[90F8]` or more (180 up to 1600 rpm, 140 at 2400, 105 at 2800, 0 from 3600) or airflow at 50 g/s or more. Above 3600 rpm the car always runs on the Non-Cruise maps.
+* **The intake air limit never blocks** (−40 °C in every cell).
+* **Cam control:** the parts from the speed of the error and the extra map are 0 in every cell, and the target is not delayed.
+* **Optional log:** floats `0xFFFF90F4` and `0xFFFF90F8` beside RQTQ, and byte `0xFFFF90BE`.
+
+Lever: the two limit tables (`0x0AF630` enter, `0x0AF644` leave; three equal copies each). Nothing needs changing.
