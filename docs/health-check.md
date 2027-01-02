@@ -4,7 +4,7 @@
 python3 scripts/trace/health_check.py "logs/<day>"
 ```
 
-It prints `ok` or `LOOK` for eleven values. Twenty minutes with the usual channels are enough: warm engine, some idling in neutral, some steady cruise. Made with item 749.
+It prints `ok` or `LOOK` for thirteen values. Twenty minutes with the usual channels are enough: warm engine, some idling in neutral, some steady cruise. Made with items 749 and 757.
 
 | Value | Middle | Lowest and highest day | If it is outside |
 |---|---|---|---|
@@ -15,6 +15,8 @@ It prints `ok` or `LOOK` for eleven values. Twenty minutes with the usual channe
 | Warm idle, rpm | 803 | 803 to 808 | |
 | Warm idle, airflow | 3.8 g/s | 3.6 to 5.2 | high with A/C on |
 | **Warm idle, throttle** | 4.1 % | 2.0 to 5.5 | **near 0: the engine gets air past the throttle, as in June before the PCV repair (item 744)** |
+| **Air past the throttle** | 0.0 g/s | −0.1 to +0.4 (20 drives of May and of 21 June to August) | PCV, catch can hoses, any hose to the manifold; **1.2 to 1.8 in all drives since 20 November (item 752)** |
+| Wideband minus front sensor | +0.06 AFR | 0.0 to +0.1 | one of the two sensors drifts (item 755) |
 | Warm idle, timing | 12.2° | 12.0 to 13.0 | |
 | Wideband in closed loop, 24 to 33 g/s | 14.5 | 14.3 to 14.6 | one of the two lambda sensors has drifted |
 | Load at the same pressure, under 10 psi absolute | 0 % | −0.9 to +1.3 | cam, airflow sensor or a leak |

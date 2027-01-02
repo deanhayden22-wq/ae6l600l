@@ -941,7 +941,7 @@ the journal on another model. About 3 hours.
 | 559 | ✓ **The pressure sensor against the outside pressure** — done 2027-01-02 (batch 76) | items 696, 732; logged pressure with the engine stopped or at wide throttle and low rpm, against logged outside pressure | item 754: none over about 0.3 psi: 55 rows wide open at low rpm within -0.44 to +0.14; no row with the engine stopped |
 | 560 | ✓ **Wideband against the front sensor, drive by drive** — done 2027-01-02 (batch 76) | items 498, 701; closed loop, steady, 24 to 33 g/s | item 755: no: the wideband is 0.00 to 0.19 AFR leaner in all 27 drives, mostly 0.02 to 0.1, without a trend |
 | 561 | ✓ **Warm-up time of all drives** — done 2027-01-02 (batch 76) | items 634, 722; coolant from start to 160 F against intake air | item 756: it closes: 160 F after 5 to 6 minutes from 65 F and 7 to 9 minutes from 40 F in easy driving, 3 to 5 when driven harder |
-| 562 | **The health check with the new values** (batch 76) | items 749 and the rows above | one tool instead of six scripts |
+| 562 | ✓ **The health check with the new values** — done 2027-01-02 (batch 76) | items 749 and the rows above | item 757: yes: 13 values now; all 5 drives since 20 November and both June leak drives get a LOOK for air past the throttle, no summer drive does |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

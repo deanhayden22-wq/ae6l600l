@@ -16952,6 +16952,8 @@ Trace: `disassembly/analysis/learned_fuel_in_pulls_trace.txt`. Script: `scripts/
 
 ## 749. New: `health_check.py` says from one log whether the engine is as it was — **ANSWERS plan row 554; APPLIES items 739, 744 and 745; 2027-01-02; SINGLE READER; CAR LOGS**
 
+> **Corrected:** 31 December is not all ok. It has 1.8 g/s of air past the throttle, a value this first version did not have (item 757).
+
 Trace: `disassembly/analysis/health_check_trace.txt`. Page: [`docs/health-check.md`](health-check.md).
 
 ```
@@ -17052,3 +17054,13 @@ Trace: `disassembly/analysis/warm_up_by_drive_trace.txt`. Script: `scripts/trace
 
 * **The thermostat closes.** Nothing drifted from May to December.
 * **Before boost in winter:** allow nine minutes, by the gauge rather than the clock.
+
+---
+
+## 757. `health_check.py` now finds the air past the throttle: 31 December is not all ok — **ANSWERS plan row 562; CORRECTS the verdict on 31 December in item 749; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/health_check_more_trace.txt`. Page: [`docs/health-check.md`](health-check.md).
+
+* **New values:** air past the throttle, and wideband minus front sensor.
+* **LOOK for the air** in all five drives since 20 November and both June leak drives; in no drive from May or from 21 June to August.
+* **After the repair, or if the throttle body was cleaned:** one warm drive of twenty minutes and this command tell whether it is back to 0.
