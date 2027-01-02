@@ -297,6 +297,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00004302L, "empty_fn_004302");
         n += drop(0x0000437CL, "Knock_ADC_ReadGroup0");
         n += drop(0x00004410L, "Knock_ADC_ReadGroup1");
+        n += drop(0x00004826L, "serial_speed_setup_unused");
         n += drop(0x00004A2CL, "frontO2_scaling_init");
         n += drop(0x00004BCAL, "charge_validation_check");
         n += drop(0x00004CCAL, "empty_fn_004CCA");
@@ -313,6 +314,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x0000658CL, "coolant_temp_from_adc_4144");
         n += drop(0x0000658CL, "stubpool_target_38");
         n += drop(0x00006624L, "empty_fn_006624");
+        n += drop(0x00006642L, "edge_timer_read_unused");
         n += drop(0x00006738L, "hw_register_conditioning_B");
         n += drop(0x000067A6L, "io_sched_event_atomic");
         n += drop(0x000067DCL, "io_sched_event_atomic_2");
@@ -10827,7 +10829,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFFFFF69E6L, "cold_start_retard_allowed");
         n += drop(0xFFFFFFFF7FBCL, "cold_start_retard");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 10763 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 10765 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

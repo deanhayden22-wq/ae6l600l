@@ -21526,3 +21526,16 @@ Trace: `disassembly/analysis/constants_sides_by_caller_trace.txt`. Checks: `scri
 * **No tune number moves.**
 
 ---
+
+## 1705. The system layer read blind: 109 of 118 functions agree, four sentences were wrong (2027-01-02)
+
+Row 970. Four readers had only the listing and the ROM numbers; then compared with the labels. `disassembly/analysis/blind_system_layer_trace.txt`, `scripts/trace/blind_system_layer.py` (10 checks, all pass).
+
+* **No number in the tune moves.**
+* **`0x00D658`, throttle plate sensors:** a reading outside the limits is held back only twice in a row. From the third pass on the bad reading is used (observed in the emulator). The label said bad ones are never stored.
+* **`0x00157A`** (flash loader, following frame): 0 = complete, -2 = more to come. The label had them the wrong way round.
+* **`0x004826`** prepares A/D converters, it is no serial set-up. **`0x006642`** reads an event counter, no timer pin. Nothing calls either.
+* **Completed:** `0x00E2FC`, `0x00C3DA`, `0x009F72`, `0x007368`, `0x000344`.
+* **Not covered:** the access-lock functions, left out on purpose. Chip register roles are partly from memory.
+
+---
