@@ -27922,10 +27922,10 @@
    "address": "0xFFFF67FC",
    "kind": "ram",
    "name": "start_stumbled",
-   "comment": "byte: 1 after a stumble in the first 10 s; holds until the engine stops. (item 234)",
-   "trace": "disassembly/analysis/purge_permission_trace.txt",
-   "item": 234,
-   "cluster": "purge_permission",
+   "comment": "byte: 1 after a stumble in the first 10 s; holds until the engine stops or a listed fault code comes. (item 234) (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
    "decoded_name": "start_stumbled"
   },
   {
@@ -28252,20 +28252,20 @@
    "address": "0x02423E",
    "kind": "function",
    "name": "coldest_temp_keep",
-   "comment": "Keeps [682C] in [2234] at engine stop after 60 s over 50 km/h. (item 237)",
-   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
-   "item": 237,
-   "cluster": "outside_air_estimate",
+   "comment": "60 s over 50 km/h set [6838]; then [682C] goes to kept [2234] as the engine stops or the key goes off. (item 237) (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
    "decoded_name": "coldest_temp_keep"
   },
   {
    "address": "0x0258DE",
    "kind": "function",
    "name": "outside_air_driving_gate",
-   "comment": "[691C] counts standing time, down while driving; [691E] := 1 when it is 0 and 60 s have passed. (item 237)",
-   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
-   "item": 237,
-   "cluster": "outside_air_estimate",
+   "comment": "[691C] counts standing time (under 10 km/h), holds from 10 to 40, down from 40 km/h; [691E] := 1 when it is 0 and 60 s have passed. (item 237) (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
    "decoded_name": "outside_air_driving_gate"
   },
   {
@@ -28292,10 +28292,10 @@
    "address": "0x025B28",
    "kind": "function",
    "name": "outside_air_estimate",
-   "comment": "Kept [2270] := min([2270] + rise, intake air - [2260], coolant), not under [682C]; 50 with a sensor code. (item 237)",
-   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
-   "item": 237,
-   "cluster": "outside_air_estimate",
+   "comment": "Kept [2270] := min([2270] + rise, intake air - [2260], coolant), not under [682C]; rise by air flow: 0 at 15 g/s, at most 0.0073 C per 1.024 s; 50 with a sensor code. (item 237) (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
    "decoded_name": "outside_air_estimate"
   },
   {
@@ -28322,10 +28322,10 @@
    "address": "0xFFFF2270",
    "kind": "ram",
    "name": "outside_air_estimate_cell",
-   "comment": "guarded float C (kept): outside-air estimate; radiator fan limit 35. (item 237)",
-   "trace": "disassembly/analysis/outside_air_estimate_trace.txt",
-   "item": 237,
-   "cluster": "outside_air_estimate",
+   "comment": "guarded float C (kept): outside-air estimate; falls at once, climbs very slowly; radiator fan limit 35. (item 237) (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
    "decoded_name": "outside_air_estimate_cell"
   },
   {
@@ -28352,10 +28352,10 @@
    "address": "0x0596F8",
    "kind": "function",
    "name": "sai_pump_time_limits",
-   "comment": "Cold-start air pump time limits by the higher of coolant and air temperature [8E34]. (item 415)",
-   "trace": "disassembly/analysis/names_sched_trace.txt",
-   "item": 415,
-   "cluster": "names_sched",
+   "comment": "Cold-start air pump time limits by the higher of coolant and air temperature [8E34]; [3660] counts only while [68D0] is 5.0 or less. (item 415) (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
    "decoded_name": "sai_pump_time_limits"
   },
   {
@@ -30392,10 +30392,10 @@
    "address": "0x05BB38",
    "kind": "function",
    "name": "wake_timer_next_wait",
-   "comment": "Next wait in kept [3674]: 3600 s for wake-ups 0..7, 5400 s from the eighth. (item 266)",
-   "trace": "disassembly/analysis/wake_timer_trace.txt",
-   "item": 266,
-   "cluster": "wake_timer",
+   "comment": "Next wait in kept [3674]: 3600 s for wake-ups 0..7, 5400 s from the eighth; 0 = stop when [AD3C] or [AD3E] is 1. (item 266) (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
    "decoded_name": "wake_timer_next_wait"
   },
   {
@@ -38052,10 +38052,10 @@
    "address": "0x05CA42",
    "kind": "function",
    "name": "wake_timer_recheck_at_keyoff",
-   "comment": "Resets the wake timer if its count disagrees with its setting by more than 2 counts. (item 318)",
-   "trace": "disassembly/analysis/engine_off_time_trace.txt",
-   "item": 318,
-   "cluster": "engine_off_time",
+   "comment": "Resets the wake timer when 2 counts or fewer are left, or it has run past its setting. (item 318) (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
    "decoded_name": "wake_timer_recheck_at_keyoff"
   },
   {
@@ -38142,10 +38142,10 @@
    "address": "0x05CE9C",
    "kind": "function",
    "name": "ignition_off_flag_32ms",
-   "comment": "[36B4] := 0 after 6 passes of ignition off; edge events 5 and 6. (item 318)",
-   "trace": "disassembly/analysis/engine_off_time_trace.txt",
-   "item": 318,
-   "cluster": "engine_off_time",
+   "comment": "[36B4] := 0 after 6 passes of ignition off; event 5 at once, event 6 at pass 6, or at 60 s while bit 0 of [83AC] is 1. (item 318) (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
    "decoded_name": "ignition_off_flag_32ms"
   },
   {
@@ -38421,12 +38421,12 @@
   {
    "address": "0x059348",
    "kind": "function",
-   "name": "timer_registers_start",
-   "comment": "Start values of the timer registers from 0xF720. (item 319)",
-   "trace": "disassembly/analysis/last_leftovers_047000_trace.txt",
-   "item": 319,
-   "cluster": "last_leftovers_047000",
-   "decoded_name": "timer_registers_start"
+   "name": "port_registers_start",
+   "comment": "Start values of 43 port registers 0xFFFFF720..0xFFFFF778 (direction, pin function, data). (item 319) (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
+   "decoded_name": "port_registers_start"
   },
   {
    "address": "0x05A928",
@@ -66982,10 +66982,10 @@
    "address": "0x023B18",
    "kind": "function",
    "name": "start_stumble_allowed",
-   "comment": "[67FC]: 1 when a start stumbled and none of six fault groups is stored. (item 429)",
-   "trace": "disassembly/analysis/undefined_numbers_sensors_trace.txt",
-   "item": 429,
-   "cluster": "undefined_numbers_sensors",
+   "comment": "[67FC]: 1 when a start stumbled and none of six fault groups is stored; worked out on every call, so such a code clears it. (item 429) (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
    "decoded_name": "start_stumble_allowed"
   },
   {
@@ -86421,12 +86421,12 @@
   {
    "address": "0xFFFF6838",
    "kind": "ram",
-   "name": "coldest_temp_keep_timer_6838",
-   "comment": "u8: steps down by 1. Written by 0x02423E; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "coldest_temp_keep_timer_6838"
+   "name": "coldest_temp_store_armed",
+   "comment": "u8 1 = 60 s over 50 km/h done, store at the stop. (item 1161)",
+   "trace": "disassembly/analysis/blind_small_sensors_trace.txt",
+   "item": 1161,
+   "cluster": "blind_small_sensors",
+   "decoded_name": "coldest_temp_store_armed"
   },
   {
    "address": "0xFFFF683E",

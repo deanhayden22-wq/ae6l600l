@@ -281,7 +281,7 @@ LISTING
 ;   pool 0x05CB8C: .long 0xFFFF3692  RAM
 
 ==== 0x05CA42 ====
-CONTRACT   Resets the wake timer if its count disagrees with its setting by more than 2 counts.
+CONTRACT   Resets the wake timer when 2 counts or fewer are left, or it has run past its setting (item 1161).
 LISTING
 ; function 0x05CA42..0x05CAD8  75 instructions  rom AE5L600L 20g rev 20.19c.bin
 05CA42: 2FC6  mov.l r12,@-r15

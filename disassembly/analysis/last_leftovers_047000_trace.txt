@@ -889,7 +889,7 @@ LISTING
 ;   pool 0x058A70: .long 0x000BE82C  ROM
 
 ==== 0x059348 ====
-CONTRACT   Start values of the timer registers from 0xF720.
+CONTRACT   Start values of the port registers from 0xF720 (item 1161).
 LISTING
 ; function 0x059348..0x0593EA  81 instructions  rom AE5L600L 20g rev 20.19c.bin
 059348: 974F  mov.w @(0x0593EA),r7          ; = 0xF726 (-2266) -> 0xFFFFF726 PERIPH

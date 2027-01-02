@@ -972,7 +972,7 @@ the journal on another model. About 3 hours.
 | 960 | ✓ **The same area, functions of 60 to 100 instructions** — done 2027-01-02 (batch 102) | 44 functions in `0x010000` to `0x01FFFF` | item 1158, together with row 959 |
 | 961 | ✓ **The "over / under" statements that were not reached** — done 2027-01-02 (batch 102) | `docs/constants/`: 275 of 1,249 statements of item 1146 | item 1160: 263 of 276 hold, none wrong, 13 not reached; with item 1146 the directions of 1,236 of 1,249 statements are run |
 | 962 | ✓ **The fault test points that are still only read** — done 2027-01-02 (batch 102) | item 1145: `0x068F62`, `0x07BF3C`, `0x0693EC`, `0x06CE8A`, `0x07B2D2` and cell `[A188]` | item 1159: five of six points ran and hold; cruise stays off after eight bad stops in one run only if the silent brake contact never moves once |
-| 963 | **The small sensor and output functions read blind** (batch 102) | 20 functions of 60 to 100 instructions in `0x020000` to `0x02DFFF` and 32 over 60 in `0x058000` to `0x060FFF` | as row 956 |
+| 963 | ✓ **The small sensor and output functions read blind** — done 2027-01-02 (batch 102) | 20 functions of 60 to 100 instructions in `0x020000` to `0x02DFFF` and 32 over 60 in `0x058000` to `0x060FFF` | item 1161: 42 of 52 agree, 2 wrong, 8 thin; `0xFFFF2270` (outside air) climbs only 0.5 C in 100 s at 30 g/s and not at all in town |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

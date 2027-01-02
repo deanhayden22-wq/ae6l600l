@@ -9451,7 +9451,7 @@ the coil requests. `[82B4]` is the anti-theft spark stop (item 241).
   not a gate of fuel learning (item 116), so whether vapour is kept away from learning is not proven.
 * **For logs:** in light-load closed loop, AFC can move because the valve opened. Byte `0xFFFF6A29` of 128 or more shows it.
 * **`[67FC]`** = 1 when rpm rose 100 over the idle target and then fell over 400 under it, 0.5 to 10 s after cranking, at 0 C or warmer, standing in
-  neutral. It holds until the engine stops and switches idle timing and after-start fuel to other tables. A guard against poor fuel (inferred).
+  neutral. It holds until the engine stops (or a fault code comes, item 1161) and switches idle timing and after-start fuel to other tables. A guard against poor fuel (inferred).
 
 Named 14 functions and 5 cells (cluster `purge_permission`). `[682C]` is not a fuel level (item 237).
 
@@ -9494,7 +9494,7 @@ Named 12 functions and 4 cells (cluster `ac_and_fans`). Not established: that th
 
 * **`[682C]`** (C) = the lowest of coolant and intake air since the start; it only falls. A warm restart begins at the kept value + 2 at most.
   It blocks some monitors in the cold (under -7 C, item 211), and under 40 C, so nearly always, the vapour valve takes its fast steps.
-* **`[2270]`** (C, kept) = outside air: intake air less the heat `[2260]` it picks up at a standstill. Limit 35 for the calm-cruise fan rule (item 236).
+* **`[2270]`** (C, kept) = outside air: intake air less the heat `[2260]` it picks up at a standstill. It climbs very slowly, 0.5 °C in 100 s at 30 g/s (item 1161). Limit 35 for the calm-cruise fan rule (item 236).
 * Old label "adc_processed_misc" of `[682C]` was wrong.
 
 Named 7 functions and 3 cells (cluster `outside_air_estimate`). Not established: `[637C]`, an average of `[6374]` with the key on. **Answered later:** `[637C]` is the fuel level in litres, 12 s average (item 257).
@@ -17064,3 +17064,13 @@ Trace: `disassembly/analysis/constants_sides_steered_trace.txt`. Checks: `script
 * **222** hold with the cell read from memory, **41** only with the value put into a register by hand (the direction is proven, the cell rests on earlier traces), **0** wrong.
 * **13 not reached:** `0x0D9FB4`, `0x0CBC36`, `0x0CBF00`, `0x0CBF04`, `0x0CBF08`, `0x0CBF74`, `0x0CBF78`, `0x0CBFA0`, `0x0CBFA4`, `0x0CBBFD`, `0x0C0356`, `0x0C30A0`, `0x0D6236`.
 * With item 1146 the directions of all but these are run. No tune number moves.
+
+---
+
+## 1161. The outside air estimate falls at once but climbs very slowly, so it can read far below the weather; 42 of 52 functions read blind agree — **CORRECTS items 237, 318 and 319; EMULATION; ANSWERS plan row 963; 2027-01-02; TWO BLIND READERS, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_small_sensors_trace.txt`. Checks: `scripts/trace/blind_small_sensors.py`.
+
+* **Outside air estimate `0xFFFF2270`:** falls at once, climbs 0.5 °C in 100 s at 30 g/s and not at all at 15 g/s or less. Do not read it as the weather.
+* **`0x05CA42`** resets the wake-up timer when it is about to run out; **`0x059348`** sets port registers, not timers.
+* **42 of 52** functions agree, 8 were thin. Nothing in the tune moves.

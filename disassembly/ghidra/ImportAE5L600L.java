@@ -8827,8 +8827,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Every 1.024 s: [67EA] += 1 and [67EE] += 1; while cranking [67EE] := 0. (item 256) "
             + "Trace: rear_sensor_heater_trace.txt (corrections item 256).");
         count += labelComment(0x00023B18L, "start_stumble_allowed",
-            "[DECODED] [67FC]: 1 when a start stumbled and none of six fault groups is stored. (item 429) "
-            + "Trace: undefined_numbers_sensors_trace.txt (corrections item 429).");
+            "[DECODED] [67FC]: 1 when a start stumbled and none of six fault groups is stored; worked out on "
+            + "every call, so such a code clears it. (item 429) (item 1161) Trace: "
+            + "blind_small_sensors_trace.txt (corrections item 1161).");
         count += labelComment(0x00023BA4L, "start_stumble_detect",
             "[DECODED] [67FD] := 1 when rpm falls over 400 under the idle target 0.5 to 10 s after cranking, "
             + "after a flare of 100 over it. (item 234) Trace: purge_permission_trace.txt (corrections item "
@@ -8863,8 +8864,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "at most the kept value + 2. (item 237) Trace: outside_air_estimate_trace.txt (corrections item "
             + "237).");
         count += labelComment(0x0002423EL, "coldest_temp_keep",
-            "[DECODED] Keeps [682C] in [2234] at engine stop after 60 s over 50 km/h. (item 237) Trace: "
-            + "outside_air_estimate_trace.txt (corrections item 237).");
+            "[DECODED] 60 s over 50 km/h set [6838]; then [682C] goes to kept [2234] as the engine stops or "
+            + "the key goes off. (item 237) (item 1161) Trace: blind_small_sensors_trace.txt (corrections item "
+            + "1161).");
         count += labelComment(0x000242C2L, "value_682C_start_120",
             "[DECODED] [682C] := 120.0. (item 440) Trace: names_for_traced_functions_trace.txt (corrections "
             + "item 440).");
@@ -9001,8 +9003,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x0259E0 B=0x025B28. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x000258DEL, "outside_air_driving_gate",
-            "[DECODED] [691C] counts standing time, down while driving; [691E] := 1 when it is 0 and 60 s "
-            + "have passed. (item 237) Trace: outside_air_estimate_trace.txt (corrections item 237).");
+            "[DECODED] [691C] counts standing time (under 10 km/h), holds from 10 to 40, down from 40 km/h; "
+            + "[691E] := 1 when it is 0 and 60 s have passed. (item 237) (item 1161) Trace: "
+            + "blind_small_sensors_trace.txt (corrections item 1161).");
         count += labelComment(0x00025978L, "intake_heat_at_start",
             "[DECODED] [2260] := kept heat plus the intake air rise since key-off, or 0 if the engine cooled. "
             + "(item 237) Trace: outside_air_estimate_trace.txt (corrections item 237).");
@@ -9010,8 +9013,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Kept [2260] := intake-air heat picked up from the engine bay, 0..20 C. (item 237) "
             + "Trace: outside_air_estimate_trace.txt (corrections item 237).");
         count += labelComment(0x00025B28L, "outside_air_estimate",
-            "[DECODED] Kept [2270] := min([2270] + rise, intake air - [2260], coolant), not under [682C]; 50 "
-            + "with a sensor code. (item 237) Trace: outside_air_estimate_trace.txt (corrections item 237).");
+            "[DECODED] Kept [2270] := min([2270] + rise, intake air - [2260], coolant), not under [682C]; "
+            + "rise by air flow: 0 at 15 g/s, at most 0.0073 C per 1.024 s; 50 with a sensor code. (item 237) "
+            + "(item 1161) Trace: blind_small_sensors_trace.txt (corrections item 1161).");
         count += labelComment(0x00025BA8L, "intake_air_keep",
             "[DECODED] Keeps intake air in [2268] at key-off. (item 237) Trace: "
             + "outside_air_estimate_trace.txt (corrections item 237).");
@@ -13364,9 +13368,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00059080L, "fan_calm_cruise",
             "[DECODED] [8E0E] := 1 when all of 45-90 km/h, A/C off, under 3000 rpm, low load, cool air: fans "
             + "start 5 C later. (item 236) Trace: ac_and_fans_trace.txt (corrections item 236).");
-        count += labelComment(0x00059348L, "timer_registers_start",
-            "[DECODED] Start values of the timer registers from 0xF720. (item 319) Trace: "
-            + "last_leftovers_047000_trace.txt (corrections item 319).");
+        count += labelComment(0x00059348L, "port_registers_start",
+            "[DECODED] Start values of 43 port registers 0xFFFFF720..0xFFFFF778 (direction, pin function, "
+            + "data). (item 319) (item 1161) Trace: blind_small_sensors_trace.txt (corrections item 1161).");
         count += labelComment(0x000593F0L, "air_pump_kept_bad",
             "[DECODED] the same as 0 or 1 for the start-up check. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
@@ -13391,8 +13395,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "Both clear when the engine has cooled down. (item 1151) Trace: blind_medium_fan_cam_trace.txt "
             + "(corrections item 1151).");
         count += labelComment(0x000596F8L, "sai_pump_time_limits",
-            "[DECODED] Cold-start air pump time limits by the higher of coolant and air temperature [8E34]. "
-            + "(item 415) Trace: names_sched_trace.txt (corrections item 415).");
+            "[DECODED] Cold-start air pump time limits by the higher of coolant and air temperature [8E34]; "
+            + "[3660] counts only while [68D0] is 5.0 or less. (item 415) (item 1161) Trace: "
+            + "blind_small_sensors_trace.txt (corrections item 1161).");
         count += labelComment(0x0005979CL, "relatch_8E38_on_65C2_edge",
             "[DECODED] If [8E5B]==1 && [8E5C]==0: [8E38] := [9705]==0 ? [4144] : 70.0. Trace: "
             + "special_exit_gate_trace.txt (corrections item 111).");
@@ -13558,8 +13563,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Sets or stops the wake-up timer on request bytes [AD35], [AD36]; three failed tries "
             + "store a fault count. (item 266) Trace: wake_timer_trace.txt (corrections item 266).");
         count += labelComment(0x0005BB38L, "wake_timer_next_wait",
-            "[DECODED] Next wait in kept [3674]: 3600 s for wake-ups 0..7, 5400 s from the eighth. (item 266) "
-            + "Trace: wake_timer_trace.txt (corrections item 266).");
+            "[DECODED] Next wait in kept [3674]: 3600 s for wake-ups 0..7, 5400 s from the eighth; 0 = stop "
+            + "when [AD3C] or [AD3E] is 1. (item 266) (item 1161) Trace: blind_small_sensors_trace.txt "
+            + "(corrections item 1161).");
         count += labelComment(0x0005BE18L, "wake_timer_ask_next",
             "[DECODED] Asks for the next wake-up: 3600 or 5400 s. Writes only the timer block. (item 281) "
             + "Trace: wake_timer_running_trace.txt (corrections item 281).");
@@ -13593,8 +13599,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [3692] := 1 (pair), at the end of the key-off sequence. (item 318) Trace: "
             + "engine_off_time_trace.txt (corrections item 318).");
         count += labelComment(0x0005CA42L, "wake_timer_recheck_at_keyoff",
-            "[DECODED] Resets the wake timer if its count disagrees with its setting by more than 2 counts. "
-            + "(item 318) Trace: engine_off_time_trace.txt (corrections item 318).");
+            "[DECODED] Resets the wake timer when 2 counts or fewer are left, or it has run past its setting. "
+            + "(item 318) (item 1161) Trace: blind_small_sensors_trace.txt (corrections item 1161).");
         count += labelComment(0x0005CAD8L, "wake_timer_resend_event",
             "[DECODED] While [8ECC] = 1 sends event 1 twice. (item 318) Trace: engine_off_time_trace.txt "
             + "(corrections item 318).");
@@ -13644,8 +13650,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [8EFC] := 1; [36B4] := 1 if it was 0. (item 318) Trace: engine_off_time_trace.txt "
             + "(corrections item 318).");
         count += labelComment(0x0005CE9CL, "ignition_off_flag_32ms",
-            "[DECODED] [36B4] := 0 after 6 passes of ignition off; edge events 5 and 6. (item 318) Trace: "
-            + "engine_off_time_trace.txt (corrections item 318).");
+            "[DECODED] [36B4] := 0 after 6 passes of ignition off; event 5 at once, event 6 at pass 6, or at "
+            + "60 s while bit 0 of [83AC] is 1. (item 318) (item 1161) Trace: blind_small_sensors_trace.txt "
+            + "(corrections item 1161).");
         count += labelComment(0x0005CF5CL, "idle_offset_kept_check",
             "[DECODED] r0 = 1 if 0x05CFF4 reports damage. (item 318) Trace: engine_off_time_trace.txt "
             + "(corrections item 318).");
@@ -21851,8 +21858,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "0x025BA8; used by 0x0258C6, 0x025978. (item 448) Trace: cells_without_store_trace.txt "
             + "(corrections item 448).");
         count += labelComment(0xFFFF2270L, "outside_air_estimate_cell",
-            "[TRACED] guarded float C (kept): outside-air estimate; radiator fan limit 35. (item 237) Trace: "
-            + "outside_air_estimate_trace.txt (corrections item 237).");
+            "[TRACED] guarded float C (kept): outside-air estimate; falls at once, climbs very slowly; "
+            + "radiator fan limit 35. (item 237) (item 1161) Trace: blind_small_sensors_trace.txt (corrections "
+            + "item 1161).");
         count += labelComment(0xFFFF2278L, "hard_stop_distance",
             "[TRACED] u16 pair: Kept: distance count [3140] (2 km each) at the last hard stop. Written by "
             + "0x025C2C, 0x025D4A. (item 823) Trace: snapshot_saves_cells_trace.txt (corrections item 823).");
@@ -30060,8 +30068,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] 32 bit: copy of [895C] (follows it in 100% of the runs). Written by 0x023BA4; used only "
             + "there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF67FCL, "start_stumbled",
-            "[TRACED] byte: 1 after a stumble in the first 10 s; holds until the engine stops. (item 234) "
-            + "Trace: purge_permission_trace.txt (corrections item 234).");
+            "[TRACED] byte: 1 after a stumble in the first 10 s; holds until the engine stops or a listed "
+            + "fault code comes. (item 234) (item 1161) Trace: blind_small_sensors_trace.txt (corrections item "
+            + "1161).");
         count += labelComment(0xFFFF67FDL, "start_stumble_latch",
             "[TRACED] byte: result of 0x023BA4. (item 234) Trace: purge_permission_trace.txt (corrections "
             + "item 234).");
@@ -30135,9 +30144,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6837L, "pos_irq_absent_copy_6837",
             "[UNVERIFIED] u8: copy of [65F6] (follows it in 60% of the runs). Written by 0x02423E, 0x0242C2; used "
             + "only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6838L, "coldest_temp_keep_timer_6838",
-            "[UNVERIFIED] u8: steps down by 1. Written by 0x02423E; used only there. (item 444) Trace: "
-            + "cells_sensor_messages_trace.txt (corrections item 444).");
+        count += labelComment(0xFFFF6838L, "coldest_temp_store_armed",
+            "[UNVERIFIED] u8 1 = 60 s over 50 km/h done, store at the stop. (item 1161) Trace: "
+            + "blind_small_sensors_trace.txt (corrections item 1161).");
         count += labelComment(0xFFFF683CL, "packed_snapshot_block",
             "[TRACED] 90 bytes: 58 running values and 41 flags, refreshed every 64 ms; no reader found in the "
             + "ROM. (item 263) Trace: value_snapshot_trace.txt (corrections item 263).");
