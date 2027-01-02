@@ -16394,3 +16394,16 @@ Trace: `disassembly/analysis/front_page_revs_trace.txt`. Checks: `scripts/trace/
 * **Still true in 20.19g:** SI-DRIVE maps the same, Torque Limit A = B, Cruise maps = Non-Cruise maps, base timing = reference twin, top airflow 440.6 g/s, boost target 18.0 psi, duty cap 80. Of 127 places with a ROM address on the front pages, 3 point at changed values.
 * **Also corrected in CLAUDE.md:** the richer step `[77D8]` can last 140 s after a long fuel cut (item 932), not 15.
 * **Not done:** whole-program results were not run again for the newest file. The fourth file also asks more torque from mid pedal; that was not checked here.
+
+---
+
+## 1109. The newest 20.19g opens the throttle 2 to 7 points further between about 40 and 65 % pedal from 2800 to 4800 rpm, and changes nothing at full pedal; that zone is rarely driven and has knocked about twice a minute — **EXTENDS items 620 and 628 to the fourth file; EMULATION AND LOGS; ANSWERS plan row 908; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/newest_19g_part_pedal_trace.txt`. Checks: `scripts/trace/emu_mid_pedal_newest_19g.py`.
+
+* **More throttle at half pedal:** 4 to 7 points from 2800 to 4400 rpm, about 2 at 4800, between 41 and 62 % pedal. Torque asked for up to 10 higher. Against 20.19f.
+* **Full pedal is the same** in torque, throttle, boost target and duty.
+* **Why it can be felt:** the boost target is at its full 18.3 psi from 41 % pedal at 3200 rpm and up, in 20.19f too. The throttle plate was holding the air back (inferred).
+* **Logs:** in this zone 504 s since 20.18a with 17 knock steps, and 191 s with 20.19c to f with 6. About 2 a minute, before the edit. No stay of 3 s with 20.19c to f.
+* **Needs the car:** four or five steady stays of 3 s at 50 % pedal, 4th gear, 2800 to 4400 rpm, with FBKC and FLKC.
+* **Not done:** the rise in load itself (air flow was held fixed).
