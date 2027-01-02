@@ -21493,3 +21493,21 @@ Trace: `disassembly/analysis/blind_small_air_network_cruise_trace.txt`. Checks: 
 * **Cruise:** after a resume request the buttons do nothing for 38 passes from its start, not its end.
 * **Air conditioning:** the 120 °C cut `0x01278C` can never come; the one at 112 °C is always first. A coolant sensor code keeps the compressor off.
 * **90 of 106** functions agree, 13 were thin. Nothing in the tune moves.
+
+---
+
+## 1602. The air path past the throttle in a pull: at most about 4 g/s goes backwards, which makes the mixture richer, never leaner — **ANSWERS plan row 573; ADDS to items 739 and 752; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL, AND CAR LOGS**
+
+Trace: `disassembly/analysis/air_path_under_boost_trace.txt`. Script: `scripts/trace/air_path_under_boost.py`.
+
+| 1.6 g/s at idle, a 3.8 mm hole | Goes back | Extra fuel if that air is lost to the outside |
+|---|---|---|
+| 10 psi boost | 2.7 g/s | +4.5 % at 3000 rpm, +1.8 % at 4500 |
+| 18 psi boost | 3.6 g/s | +5.7 % at 3000 rpm, +2.2 % at 4500, +1.7 % at 6000 |
+
+* **Most likely nothing is lost (inferred).** At idle the path draws air the sensor has already counted, so its far end is behind the sensor. In boost the air goes back there and is not counted twice: the mixture stays, the turbo moves about 2 % more.
+* **Timing:** 0.1 to 0.5° less, if the air is lost.
+* **Not settled by logs:** airflow in boost at the same rpm and pressure scatters by −1.3 to +4.4 g/s between summer days. The days since November lie between −2.0 and +3.4.
+* **What would settle it:** pulls on one day with the path clamped and open. The difference to look for is 2 % on the wideband.
+
+---
