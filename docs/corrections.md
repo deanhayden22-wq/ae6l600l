@@ -15547,3 +15547,16 @@ Trace: `disassembly/analysis/throttle_inner_cells_trace.txt`. Emulation: `script
 * **Cannot act on this car:** the automatic cells, the hot limit `[87D0]`, `[8578]`.
 
 Lever: the rise tables `0x0AE79C`, `0x0AE7B0`, `0x0AEF60`, `0x0AEF84` and the gear numbers `0x0D63C4`..`0x0D6430`. The whole effect is about a tenth of a second, so there is little to win. Optional log: byte `0xFFFF85D8` and float `0xFFFF8564` beside `0xFFFF8570` (request after and before the limit).
+
+---
+
+## 820. 77 more cells of the fan, key-off and starter code have a meaning now; one byte says which rule drives the fans, and two cells say what keeps the ECU on after the key — **ANSWERS plan row 620; ADDS to items 236, 238, 264, 266, 269, 318, 334, 415, 423, 803, 805; REPLACES names of items 444 to 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/fan_key_off_cells_trace.txt`. Emulation: `scripts/trace/emu_fan_key_off_cells.py` (30 checks, all PASS).
+
+* **Fans:** byte `0xFFFF8E0F` says which rule drives them: 4 normal, 3 a coolant or speed sensor fault (both full), 1 or 2 a scan-tool test, 0 shutting down.
+* **Normal fan level:** A/C off: level 1 from 95 °C, level 2 from 97 °C. A/C on: level 1 under 20 km/h, level 2 from 20 km/h. The temperatures are 5 °C higher in a calm cruise.
+* **What keeps the ECU awake after the key:** the key job itself for 0.2 s, or up to 60 s while bit 0 of `[83AC]` is set (`[8EFC]`), and the cold-start air pump if it still runs (`[8E60]`).
+* **Cam signals:** `[8DCC]`..`[8DCF]` hold the pulses expected in every six crank steps, 3, 3, 2, 2.
+
+Lever: fan temperatures `0x0D932C`..`0x0D9348` (on at 95 and 97 °C, off at 91 and 94 °C). If the fans run full with a cool engine and the A/C off, read `0xFFFF8E0F` first.
