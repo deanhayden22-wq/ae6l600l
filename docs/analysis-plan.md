@@ -957,6 +957,14 @@ the journal on another model. About 3 hours.
 | 945 | **Above or below: the limits in `docs/constants/`** (batch 99) | every "over", "under", "at least", "until" with a number in the six pages of `docs/constants/`, run just under and just over | item 1135 did the front pages. These pages are what a table edit is checked against |
 | 946 | ✓ **How long a stretch of cruise the front sensor test needs** — done 2027-01-02 (batch 99) | `0x069158`, `0x0693EC`, `0x06A568`, the logs | item 1142: seen in 55 of 58 drives of 10 minutes or more and in none under 5; the sensor turns about 60 ms after the fuel step, the same from July to December; the code needs about 300 ms |
 | 947 | ✓ **The large fault-test functions read blind** — done 2027-01-02 (batch 99) | functions of over 200 instructions in 0x066000 to 0x07FFFF that were not drawn yet: front and rear sensor, catalyst, misfire, cam and throttle tests | item 1145: 19 of 44 agree, 5 had a wrong sentence, 20 were thin; the front sensor delay is counted PLUS a table, and crank learning adds up short stays at one speed |
+| 948 | **The medium fuel and closed loop functions read blind** (batch 101) | functions of 70 to 200 instructions in `0x02E000` to `0x035FFF` not drawn yet (21) | the large ones had a wrong sentence in one of five. Every pull rests on these |
+| 949 | **The medium open loop, transient fuel and fuel cut functions read blind** (batch 101) | the same for `0x036000` to `0x03BFFF` (23) | as row 948 |
+| 950 | **The medium injector time and ignition functions read blind** (batch 101) | the same for `0x03C000` to `0x0437FF` (20) | as row 948 |
+| 951 | **The medium knock learning, throttle, idle and torque functions read blind** (batch 101) | the same for `0x043800` to `0x046FFF` and `0x050000` to `0x057FFF` (23) | as row 948 |
+| 952 | **The medium fan, key-off timer and cam functions read blind** (batch 101) | the same for `0x058000` to `0x065FFF` (23) | as row 948 |
+| 953 | **The points of tonight's blind readings that were only read** (batch 101) | items 1139, 1140, 1141 and 1145: every point marked "read" or "not run" | a reader's claim is not proof. Do they hold when the code runs? |
+| 954 | **The same wrong sentence in other places** (batch 101) | every sentence corrected by items 1139 to 1145 and by rows 948 to 952, searched in all pages and labels | a correction in one trace leaves copies elsewhere |
+| 955 | **The medium sensor functions read blind** (batch 101) | functions of 100 to 200 instructions in `0x020000` to `0x02DFFF` not drawn yet | as row 948 |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
