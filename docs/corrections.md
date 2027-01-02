@@ -16353,3 +16353,13 @@ Trace: `disassembly/analysis/clears_after_repair_trace.txt`. Script: `scripts/tr
 * **Why it matters:** P0068, P0245, P0246 and P2257 hold wastegate duty at 0 (item 300). After that repair boost stays at spring pressure until this has happened.
 * **A stored cam code** keeps P0101 from being tested at all.
 * **Erasing codes** wipes learned fuel and knock values too (item 124).
+
+---
+
+## 713. A repaired sensor is trusted again within 0.1 s of the first turn of the starter — **ANSWERS plan row 518; COMPLETES item 702; 2027-01-02; SINGLE READER; EMULATION WITH REAL CRANKING**
+
+Trace: `disassembly/analysis/trusted_after_key_on_trace.txt`. Script: `scripts/trace/trusted_after_key_on.py`.
+
+* **36 to 64 ms:** P0327, P0328, P0117, P0118, P0112, P0113, P0107, P0108, P0102, P0103, P0244, P2017, P2022.
+* **So** the first start after such a repair is a normal one. No drive and no erasing of codes is needed for the engine.
+* **If timing or boost stays low after the repair,** the fault is still there, or the code is one of the eight in item 712.
