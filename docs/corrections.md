@@ -16345,3 +16345,16 @@ Trace: `disassembly/analysis/trims_by_drive_trace.txt`. Checks: `scripts/trace/t
 * **Weather:** explains 12 % of the spread.
 * **Over the year:** +0.3 % to August, −0.7 % since November.
 * **Rule:** one drive tells a trim to about 2 %, four drives to about 1 %. A difference of 1 or 2 % between two revisions with one drive each means nothing.
+
+---
+
+## 963. `scripts/check_car.py` checks nine parts of the car from a new log in seconds: 4 false alarms in 158 figures of past days, nine of nine planted faults found — **TOOL; CAR LOGS; ANSWERS plan row 763; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/check_the_car_trace.txt`. Checks: `scripts/check_car.py` (3, all PASS, with `--test`).
+
+* **Use:** `python3 scripts/check_car.py "logs/<folder>"`. It only reads.
+* **Parts:** fuel per injector time, airflow in and out of boost, air past the plate, warm idle, coolant, clutch, pressure sensor, fuel need in closed loop.
+* **Trust:** 4 false alarms in 158; all nine planted faults found. One LOOK means little, the same on two drives is worth a check.
+* **Now:** 12-9 and 12-31 are in order.
+* **After a repair or new injectors** the normal changes: `--build` makes the reference again from all logs.
+* **Test:** `--test` (half a minute).

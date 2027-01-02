@@ -84,7 +84,7 @@ What to log next, with ready channel groups: `car-log-list.md` (443).
 
 ## What the logs of April to December 2026 say about the car (items 900 to 954)
 
-Checked against the logs, not only the program. `python3 scripts/trace/year_in_the_logs.py` tests this page against its items.
+Checked against the logs, not only the program. The same checks on a new log: `python3 scripts/check_car.py "logs/<folder>"` (963). `python3 scripts/trace/year_in_the_logs.py` tests this page against its items.
 
 **In order, nothing to do**
 

@@ -1,0 +1,48 @@
+====================================================================================================================
+ONE COMMAND THAT CHECKS THE CAR FROM A NEW LOG
+====================================================================================================================
+Date           : 2027-01-01 (Batch 87 row 763, corrections item 963)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The health checks of items 943 to 959 were put into one script that reads each log once. Every part gives one figure for a drive, compared cell by cell with the days of 2026 in scripts/trace/car_reference_2026.json. Tested by taking each past day out of the reference and checking it against the others, and by planting one fault for each part on 12-9.
+Builds on      : items 943, 946, 950, 951, 953, 956 to 959
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 763): can one command tell from a new log whether the car is as it was?
+
+YES:  python3 scripts/check_car.py "logs/<folder>"   (a few seconds, only reads).
+  1. NINE PARTS: fuel per injector time, airflow in and out of boost, air past the throttle plate, warm idle, coolant on the highway, clutch, pressure sensor, fuel need in closed loop. Each says ok, LOOK with what it may be, or too few rows.
+  2. FALSE ALARMS: 4 of 158 figures of past days. So one LOOK on one drive means little; the same one on two drives is worth a check.
+  3. PLANTED FAULTS: all nine found: 6 % less fuel, 6 % less airflow per pressure, 7 % less boost pressure for the air, plate 2 points off, a miss at idle, coolant 20 F colder, clutch slip of 2 %, pressure sensor 0.7 psi off, 8 % more correction.
+  4. NOW: 12-9 and 12-31 are in order.
+  5. NEW INJECTORS, a new airflow sensor or a cleaned plate move the figures for good: then run it with --build, or read the change as the new normal.
+
+OBSERVED: logs. It cannot see: knock (see knock_moments.py), oil, compression of one cylinder, anything the logger has no column for. The plate figure rests on five days since November.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/check_car.py)
+====================================================================================================================
+      each day against the other days:
+        5-22: LOOK at sensor -0.4
+        5-23: LOOK at boost +3.0
+        7-16: LOOK at fuel +3.0
+        8-2: LOOK at coolant +7.2
+        planted on 12-9, fuel: -4.9 % LOOK
+        planted on 12-9, breath: -5.8 % LOOK, also boost, sensor
+        planted on 12-9, boost: +5.0 % LOOK
+        planted on 12-9, plate: -1.8 g/s LOOK
+        planted on 12-9, idle: +10.8 rpm LOOK
+        planted on 12-9, coolant: -22.7 F LOOK, also boost
+        planted on 12-9, clutch: +1.9 % LOOK
+        planted on 12-9, sensor: +0.8 psi LOOK, also breath, boost
+        planted on 12-9, trim: +7.2 % LOOK
+    C1 PASS false alarms: 4 of 158 figures of past days
+    C2 PASS 9 of 9 planted faults found
+    C3 PASS 12-9 as it is: no LOOK
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
