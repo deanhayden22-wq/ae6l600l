@@ -963,7 +963,7 @@ the journal on another model. About 3 hours.
 | 951 | ✓ **The medium knock learning, throttle, idle and torque functions read blind** — done 2027-01-02 (batch 101) | the same for `0x043800` to `0x046FFF` and `0x050000` to `0x057FFF` (23) | item 1150: 14 of 22 agree; the idle regulator acts every 64 ms, and a fine-learning cell 3.8 degrees UP starts the knock learning over at any IAM |
 | 952 | ✓ **The medium fan, key-off timer and cam functions read blind** — done 2027-01-02 (batch 101) | the same for `0x058000` to `0x065FFF` (23) | item 1151: 20 of 23 agree, 3 incomplete; the cells [366E] and [8DF0] had names that said the opposite |
 | 953 | ✓ **The points of tonight's blind readings that were only read** — done 2027-01-02 (batch 101) | items 1139, 1140, 1141 and 1145: every point marked "read" or "not run" | item 1152: 4 of 4 read points of items 1140 and 1141 hold; those of item 1145 stay "read" |
-| 954 | **The same wrong sentence in other places** (batch 101) | every sentence corrected by items 1139 to 1145 and by rows 948 to 952, searched in all pages and labels | a correction in one trace leaves copies elsewhere |
+| 954 | ✓ **The same wrong sentence in other places** — done 2027-01-02 (batch 101) | every sentence corrected by items 1139 to 1145 and by rows 948 to 952, searched in all pages and labels | item 1153: 5 copies found and marked; none of the 16 old statements stands unmarked now |
 | 955 | **The medium sensor functions read blind** (batch 101) | functions of 100 to 200 instructions in `0x020000` to `0x02DFFF` not drawn yet | as row 948 |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the

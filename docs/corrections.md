@@ -7448,7 +7448,7 @@ names retired (393 in `RetireStaleLabels.java`). **Run `RetireStaleLabels.java` 
 * The five records `0x0AD674`..`0x0AD6E4` are OL fuel maps, not "intake cam advance" descriptors. `[7990]` caps
   `[798C]` from above (`0x0BE970` is min) — two more unswept leftovers of the BE960/BE970 swap.
 * `0x039B1E` writes an engine-speed-step flag `[7BE1]` (threshold flat 19.92); it touches no fuel directly but can
-  pull the closed-loop target clamp `[7BDC]` from 1.05 to 0.95.
+  pull the closed-loop target clamp `[7BDC]` from 1.05 to 0.95, with cold intake air to 0.85 (item 1148).
 
 ---
 
@@ -9339,7 +9339,7 @@ and 20.19e.
 * **Row 32's question:** besides AFL and FLKC only the idle fuel balance `[31BC]` (item 225) is learned into fuelling. `0x03E8DC` is not fuel.
 * **`0x03E8DC` sets the spark mode `[7E88]`:** 2 running, 1 cranking, 0 cranking with every coil masked. Mode 0 needs a restart (`[3158]` = 1) and
   coolant from -25 to -3; it lasts 4 counts below -15 and 3 above. Purpose (inferred): clear wet plugs.
-* **`[3158]`** = this crank follows a run, or a long crank, with the key off for less than 2 to 60 s since. `[3202]` = the last start worked.
+* **`[3158]`** = this crank follows a run, or a long crank, with the key off for less than 2 to 60 s since (2 s with the battery under 11.0 V, item 1147). `[3202]` = the last start worked.
   `[3200]` = counts since then, kept over a reset.
 * **`0x03EB8C`** masks all coils 0.5 s after the key goes off.
 * Two old names were wrong: "afl_diagnostic_flag" (`[3158]`) and "fuel_overrun_cutoff" (`0x03EB8C`).
@@ -12560,7 +12560,7 @@ Trace: `disassembly/analysis/log_replay_boost_trace.txt`. Checks: `scripts/trace
 * **It fits.** 44,550 rows from the logs of 2026-11-20 (20.19c) and 2026-12-09 (20.19e). Middle difference with the pedal down: boost target 0.06 to 0.14 psi, wastegate duty 0.1 to 0.2 %, timing 0.13 to 0.24 degrees, injector time 0.07 to 0.11 ms (the log stores steps of 0.256), commanded mixture 0.01 to 0.05 AFR in 20.19e.
 * **Use:** give it an edited `.bin` and it shows what that ROM would have commanded in the same drive. It does not show how the engine would answer: airflow, boost and knock stay as logged.
 * **Does not fit:** closed-loop mixture on 2026-11-20 (log 0.4 to 0.9 AFR leaner; probably fuel taken out for tank vapour, `[7A44]`, item 229, inferred), idle timing (0.5 to 3 degrees), lift-off (row 275).
-* **After a start** the program adds fuel by `[7A14]`: 0.30 at first, 0 after about 33 s with a warm engine. A replay must run that long first.
+* **After a start** the program adds fuel by `[7A14]`: 0.30 at first, 0 after about 33 s with a warm engine and a ready front sensor (without one 0.20 stays up to 90 s, item 1148). A replay must run that long first.
 * New tool: `scripts/trace/fast_emu.py` runs the whole program about 1000 times faster than before; it was compared with `scripts/sh2e_emu.py` over 1.57 million instructions without a difference.
 
 Limits: AFC and AFL come from the log; IAM is 1.0; knock correction is taken off the logged timing.
@@ -16969,3 +16969,13 @@ Trace: `disassembly/analysis/blind_read_points_trace.txt`. Checks: `scripts/trac
 * **Stored codes on the network:** message 0x411 carries at most four, the first four in the order of the ROM table. A scan tool on the plug should see all (inferred).
 * **"Cannot give the torque asked for"** is two bytes, `0xFFFF5DDF` and `0xFFFF5DB4`; only the first looks at coolant.
 * **Five functions and one cell of item 1145** keep points that were only read. They are about fault tests.
+
+---
+
+## 1153. 16 sentences corrected tonight searched in every page and label: five copies were still standing and are marked now — **CLEAN-UP; ANSWERS plan row 954; 2027-01-02; CHECKED BY SEARCH**
+
+Trace: `disassembly/analysis/copies_of_corrections_trace.txt`. Checks: `scripts/trace/copies_of_corrections.py`.
+
+* **Five copies** of sentences corrected tonight still stood in older items and in `docs/definition-names-checked.md`. They point to the correction now.
+* `scripts/trace/copies_of_corrections.py` repeats the search; it fails when one of the 16 old statements comes back unmarked.
+* **For Dean:** one line in CLAUDE.md still says `0xFFFF20DA` tells why cruise dropped out. That is in `0xFFFF61CC`..`61CE`; `[20DA]` only says why the main switch was refused (item 1141).

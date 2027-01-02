@@ -334,8 +334,8 @@ Same method as above.
 | `0x0D9024` | Fuel Temp Sensor Scaling | worked out | yes |  |
 | `0x0D8F34` | Intake Temp Sensor Scaling | worked out | yes |  |
 | `0x0D8E4C` | Coolant Temp Sensor Scaling | worked out | yes |  |
-| `0x0D932C` | Radiator Fan Modes A (ECT) | sets `[8DF0]` | yes |  |
-| `0x0D933C` | Radiator Fan Modes B (ECT) | sets `[8DF0]` | yes | steady cruising: fans start later |
+| `0x0D932C` | Radiator Fan Modes A (ECT) | off `[8DF0]`, on `[8DF8]` (item 1151) | yes |  |
+| `0x0D933C` | Radiator Fan Modes B (ECT) | off `[8DF0]`, on `[8DF8]` (item 1151) | yes | steady cruising: fans start later |
 | `0x0D934C` | Radiator Fan Modes (Veh. Speed) | `[65FC]` speed | yes |  |
 | `0x0C3474` | Gear Determination Thresholds A | sets `[6814]` | yes | A, B and C must stay equal |
 | `0x0C3488` | Gear Determination Thresholds B | sets `[6814]` | yes | same |
