@@ -71285,22 +71285,22 @@
   {
    "address": "0xFFFF76D8",
    "kind": "ram",
-   "name": "afc_model_out_a",
-   "comment": "f32 closed loop model output, read by 0x067A00. (item 439)",
-   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
-   "item": 439,
-   "cluster": "cells_fuel_timing_names",
-   "decoded_name": "afc_model_out_a"
+   "name": "front_test_fuel_swing_middle",
+   "comment": "f32: middle of the +-3 % fuel swing of the front sensor test: [93E4] (1.0) + shift [9418]. Written by 0x032204. (item 1610)",
+   "trace": "disassembly/analysis/fuel_swing_cells_trace.txt",
+   "item": 1610,
+   "cluster": "fuel_swing_cells",
+   "decoded_name": "front_test_fuel_swing_middle"
   },
   {
    "address": "0xFFFF76DC",
    "kind": "ram",
-   "name": "afc_model_out_b",
-   "comment": "f32 closed loop model output, read by 0x067A00. (item 439)",
-   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
-   "item": 439,
-   "cluster": "cells_fuel_timing_names",
-   "decoded_name": "afc_model_out_b"
+   "name": "front_test_fuel_swing_step",
+   "comment": "f32: fuel step the front sensor test asks for: middle [76D8] +0.03 (phase 0) or -0.03 (phase 1), 1.0 without a test. AFC [76D4] follows it inside its limits. Written by 0x032204. (item 1610)",
+   "trace": "disassembly/analysis/fuel_swing_cells_trace.txt",
+   "item": 1610,
+   "cluster": "fuel_swing_cells",
+   "decoded_name": "front_test_fuel_swing_step"
   },
   {
    "address": "0xFFFF7718",
@@ -101375,22 +101375,22 @@
   {
    "address": "0xFFFF950C",
    "kind": "ram",
-   "name": "loop_model_value_a_front_test",
-   "comment": "f32: Closed loop model value [76DC] for the swing test. Written by 0x067A00. (item 839)",
-   "trace": "disassembly/analysis/cruise_cam_self_test_cells_trace.txt",
-   "item": 839,
-   "cluster": "cruise_cam_self_test_cells",
-   "decoded_name": "loop_model_value_a_front_test"
+   "name": "front_test_fuel_swing_step_copy",
+   "comment": "f32: copy of [76DC], the fuel step of the front sensor test. Written by 0x067A00. (item 1610)",
+   "trace": "disassembly/analysis/fuel_swing_cells_trace.txt",
+   "item": 1610,
+   "cluster": "fuel_swing_cells",
+   "decoded_name": "front_test_fuel_swing_step_copy"
   },
   {
    "address": "0xFFFF9510",
    "kind": "ram",
-   "name": "loop_model_value_b_front_test",
-   "comment": "f32: Closed loop model value [76D8] for the swing test. Written by 0x067A00. (item 839)",
-   "trace": "disassembly/analysis/cruise_cam_self_test_cells_trace.txt",
-   "item": 839,
-   "cluster": "cruise_cam_self_test_cells",
-   "decoded_name": "loop_model_value_b_front_test"
+   "name": "front_test_fuel_swing_middle_copy",
+   "comment": "f32: copy of [76D8], the middle of the fuel swing. Written by 0x067A00. (item 1610)",
+   "trace": "disassembly/analysis/fuel_swing_cells_trace.txt",
+   "item": 1610,
+   "cluster": "fuel_swing_cells",
+   "decoded_name": "front_test_fuel_swing_middle_copy"
   },
   {
    "address": "0xFFFF9514",
@@ -128676,10 +128676,10 @@
    "address": "0xFFFF94B4",
    "kind": "ram",
    "name": "front_o2_test_fuel_side_94B4",
-   "comment": "u8: 1 = the fuel step is on its low side. Written by 0x069B10. (item 1145)",
-   "trace": "disassembly/analysis/blind_faults_trace.txt",
-   "item": 1145,
-   "cluster": "blind_faults",
+   "comment": "u8: 0 = the front sensor test gives extra fuel now ([950C] above [9510]), else 1. Means nothing while [94B1] = 0. Written by 0x069B10. (item 1610)",
+   "trace": "disassembly/analysis/fuel_swing_cells_trace.txt",
+   "item": 1610,
+   "cluster": "fuel_swing_cells",
    "decoded_name": "front_o2_test_fuel_side_94B4"
   },
   {
@@ -137505,12 +137505,12 @@
   {
    "address": "0x0C5298",
    "kind": "rom",
-   "name": "ptr_table_state_block_update_afc_model_out_a_step_up",
-   "comment": "f32: 0 (stock the same). Use: [76D8] = ((? + ?) + this) in 0x032204 ptr_table_state_block_update_0x032204. [76D8] = afc_model_out_a. Changing it changes the result in the emulator. (item 865)",
-   "trace": "disassembly/analysis/fuel_number_names_trace.txt",
-   "item": 865,
-   "cluster": "fuel_number_names",
-   "decoded_name": "ptr_table_state_block_update_afc_model_out_a_step_up"
+   "name": "front_test_fuel_swing_middle_addend",
+   "comment": "f32 0.0, stock the same: added to the middle [76D8] of the front sensor test fuel swing in 0x032204. (item 1610)",
+   "trace": "disassembly/analysis/fuel_swing_cells_trace.txt",
+   "item": 1610,
+   "cluster": "fuel_swing_cells",
+   "decoded_name": "front_test_fuel_swing_middle_addend"
   },
   {
    "address": "0x0CBBD0",

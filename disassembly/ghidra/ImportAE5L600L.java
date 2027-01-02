@@ -31584,10 +31584,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 0.99 (stock the same). Use: [93C4] > 0.63 or this in 0x06A61C front_o2_verdict. "
             + "[93C4] = front_swing_share. Read from the bytes only. (item 871) Trace: "
             + "self_test_number_names_trace.txt (corrections item 871).");
-        count += labelComment(0x000C5298L, "ptr_table_state_block_update_afc_model_out_a_step_up",
-            "[TRACED] f32: 0 (stock the same). Use: [76D8] = ((? + ?) + this) in 0x032204 "
-            + "ptr_table_state_block_update_0x032204. [76D8] = afc_model_out_a. Changing it changes the result "
-            + "in the emulator. (item 865) Trace: fuel_number_names_trace.txt (corrections item 865).");
+        count += labelComment(0x000C5298L, "front_test_fuel_swing_middle_addend",
+            "[TRACED] f32 0.0, stock the same: added to the middle [76D8] of the front sensor test fuel swing "
+            + "in 0x032204. (item 1610) Trace: fuel_swing_cells_trace.txt (corrections item 1610).");
         count += labelComment(0x000C529CL, "dtc_P0134_front_o2_cold_front_heater_duty_p0134_limit",
             "[TRACED] f32: 70 (stock the same). Use: this > [9564] in 0x06C2A8 dtc_P0134_front_o2_cold. "
             + "[9564] = front_heater_duty_p0134. Seen in a comparison in the emulator. (item 871) Trace: "
@@ -52906,12 +52905,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF76D4L, "afc_correction",
             "[TRACED] f32: Closed loop correction factor, 1.0 = none; served as scan tool item 0x009. This is "
             + "logged AFC. From item 111. (item 856) Trace: old_address_names_trace.txt (corrections item 856).");
-        count += labelComment(0xFFFF76D8L, "afc_model_out_a",
-            "[TRACED] f32 closed loop model output, read by 0x067A00. (item 439) Trace: "
-            + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        count += labelComment(0xFFFF76DCL, "afc_model_out_b",
-            "[TRACED] f32 closed loop model output, read by 0x067A00. (item 439) Trace: "
-            + "cells_fuel_timing_names_trace.txt (corrections item 439).");
+        count += labelComment(0xFFFF76D8L, "front_test_fuel_swing_middle",
+            "[TRACED] f32: middle of the +-3 % fuel swing of the front sensor test: [93E4] (1.0) + shift "
+            + "[9418]. Written by 0x032204. (item 1610) Trace: fuel_swing_cells_trace.txt (corrections item "
+            + "1610).");
+        count += labelComment(0xFFFF76DCL, "front_test_fuel_swing_step",
+            "[TRACED] f32: fuel step the front sensor test asks for: middle [76D8] +0.03 (phase 0) or -0.03 "
+            + "(phase 1), 1.0 without a test. AFC [76D4] follows it inside its limits. Written by 0x032204. "
+            + "(item 1610) Trace: fuel_swing_cells_trace.txt (corrections item 1610).");
         count += labelComment(0xFFFF76E0L, "r13_flag_032204",
             "[TRACED] u8: R13 byte: 1 when EN==1, FLAG==1 and R8 outside R10 +- 2^-13; 0 when FLAG==0; 0 from "
             + "0x031C9C. Trace: fn_032204_trace.txt (corrections item 108).");
@@ -60636,8 +60637,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] byte: 0 = +3 %, 1 = -3 %. (item 254) Trace: front_sensor_test_trace.txt (corrections "
             + "item 254).");
         count += labelComment(0xFFFF94B4L, "front_o2_test_fuel_side_94B4",
-            "[TRACED] u8: 1 = the fuel step is on its low side. Written by 0x069B10. (item 1145) Trace: "
-            + "blind_faults_trace.txt (corrections item 1145).");
+            "[TRACED] u8: 0 = the front sensor test gives extra fuel now ([950C] above [9510]), else 1. Means "
+            + "nothing while [94B1] = 0. Written by 0x069B10. (item 1610) Trace: fuel_swing_cells_trace.txt "
+            + "(corrections item 1610).");
         count += labelComment(0xFFFF94B5L, "front_lean_turn_found",
             "[TRACED] u8: 1 = the turn of this lean-going half swing has been found. Written by 0x067136. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -60748,12 +60750,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9508L, "front_lambda_last_pass_swing",
             "[TRACED] f32: [9504] of the last pass. Written by 0x067034, 0x067A00. (item 839) Trace: "
             + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
-        count += labelComment(0xFFFF950CL, "loop_model_value_a_front_test",
-            "[TRACED] f32: Closed loop model value [76DC] for the swing test. Written by 0x067A00. (item 839) "
-            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
-        count += labelComment(0xFFFF9510L, "loop_model_value_b_front_test",
-            "[TRACED] f32: Closed loop model value [76D8] for the swing test. Written by 0x067A00. (item 839) "
-            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF950CL, "front_test_fuel_swing_step_copy",
+            "[TRACED] f32: copy of [76DC], the fuel step of the front sensor test. Written by 0x067A00. (item "
+            + "1610) Trace: fuel_swing_cells_trace.txt (corrections item 1610).");
+        count += labelComment(0xFFFF9510L, "front_test_fuel_swing_middle_copy",
+            "[TRACED] f32: copy of [76D8], the middle of the fuel swing. Written by 0x067A00. (item 1610) "
+            + "Trace: fuel_swing_cells_trace.txt (corrections item 1610).");
         count += labelComment(0xFFFF9514L, "front_lean_end_last",
             "[TRACED] f32: End value [93F4] at the last call. Written by 0x067034, 0x067136. (item 824) "
             + "Trace: self_test_inner_cells_trace.txt (corrections item 824).");

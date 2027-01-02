@@ -21525,3 +21525,14 @@ Trace: `disassembly/analysis/flags_never_set_trace.txt`. Script: `scripts/trace/
 * Nothing in the tune moves.
 
 Not settled: the search misses flags that need many conditions at once (it missed the one of item 761), so "no further" is a lower bound.
+
+---
+
+## 1610. Both values behind `0xFFFF94B4` are fuel, none is the sensor: the middle of the ±3 % swing and the step asked for now — **ANSWERS plan row 1604; NAMES cells of items 439 and 839; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/fuel_swing_cells_trace.txt`. Check: `scripts/trace/emu_fuel_swing_cells.py` (ALL PASS; same in 20.19c, 20.19g and stock).
+
+* **`0xFFFF76D8`** = the middle of the swing, 1.0 plus a small shift. **`0xFFFF76DC`** = the step asked for now, 0.03 over or under it.
+* **Logged AFC** follows the step, but only inside its own limits.
+* **`0xFFFF94B4`:** 0 = extra fuel now, 1 = less. It means nothing while `0xFFFF94B1` is 0.
+* In a log, AFC jumping between +3 and −3 % every 0.5 s shows the test (item 254). Nothing in the tune moves.

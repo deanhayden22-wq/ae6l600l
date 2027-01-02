@@ -1,0 +1,51 @@
+====================================================================================================================
+THE TWO VALUES BEHIND 0xFFFF94B4 IN THE FRONT SENSOR TEST
+====================================================================================================================
+Date           : 2027-01-02 (batch 82, row 1604, corrections item 1610)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19g (md5 ac54adbcb94a9838965a1d47be353668) and stock (md5 a8ea39d447f977e270e27ee670243c88): same results
+Method         : scripts/trace/emu_fuel_swing_cells.py (ALL PASS), listing of 0x032204 in fn_032204_trace.txt
+Builds on      : items 254, 260, 274, 839, 1145
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1604): which of [76D8] and [76DC] is the fuel step and which the sensor?
+
+SHORT ANSWER: neither is the sensor.  Both are fuel.  [76D8] is the middle round which the ECU swings the fuel, [76DC] the step it asks for now.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  0x032204 while [94B1] = 1 and [94B9] is not 1:
+    [76D8] = [93E4] (always 1.0) + [9418] (shift of the middle), taken over when the phase [94B3] changes
+    [76DC] = [76D8] + 0.03 in phase 0, [76D8] - 0.03 in phase 1     (table 0x0ABEE4, 0.03 in every cell)
+    logged AFC [76D4] = [76DC], kept inside the AFC limits
+  Otherwise [76DC] = 1.0.
+  0x067A00 copies them: [950C] = [76DC], [9510] = [76D8].   0x069B10: [94B4] = 0 if the step is above the middle, else 1.
+
+032536: 52EA  mov.l @(40,r14),r2              ; r2 = R[10] = 0xFFFF76DC
+069B28: F985  fcmp/gt fr8,fr9
+
+    A 20.19c PASS (AFC factor, middle [76D8], step [76DC], side [94B4]) by phase [94B3]: {0: (1.03, 1.0, 1.03, 0), 1: (0.97, 1.0, 0.97, 1)}
+    A 20.19g PASS (AFC factor, middle [76D8], step [76DC], side [94B4]) by phase [94B3]: {0: (1.03, 1.0, 1.03, 0), 1: (0.97, 1.0, 0.97, 1)}
+    A stock PASS (AFC factor, middle [76D8], step [76DC], side [94B4]) by phase [94B3]: {0: (1.03, 1.0, 1.03, 0), 1: (0.97, 1.0, 0.97, 1)}
+    B PASS front lambda 0.9 / 1.0 / 1.1 changes neither cell nor the side: {0.9: (1.0, 1.03, 0), 1.0: (1.0, 1.03, 0), 1.1: (1.0, 1.03, 0)}
+    C PASS the shift [9418] moves the middle, and the step with it: {-0.01: (1.02, 0.99, 1.02, 0), 0.0: (1.03, 1.0, 1.03, 0), 0.01: (1.04, 1.01, 1.04, 0)}
+    D PASS no test: step cell back to 1.0; open loop: AFC factor 1.0 {'test off': (1.0, 1.0, 1.0, 0), 'test finished': (1.0, 1.0, 1.0, 1), 'open loop': (1.0, 1.0, 1.03, 0)}
+    E PASS AFC limit 1.02: the fuel gets 1.02, the cell still says 1.03: it is the step asked for, not the one given
+    ALL PASS 7
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * [94B4] = 0: the ECU is giving extra fuel now.  1: less fuel.  The sensor answers later; that delay is what the test measures.
+  * [94B4] is 1, not 0, when there is no step at all: it only means something while [94B1] = 1.
+  * To see the test in a log no extra channel is needed: logged AFC jumps between about +3 and -3 % every 0.5 s (item 254).
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  Read by one reader, run in three bins.  Nothing here needs a log.
+
+  0x0C5298 = 0.0 is a third addend of the middle; its label is renamed with the cells.
