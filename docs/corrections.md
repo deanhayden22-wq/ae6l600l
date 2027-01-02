@@ -15081,7 +15081,7 @@ Trace: `disassembly/analysis/which_19g_file_trace.txt`. Tool: `scripts/trace/whi
 | 20.19e | `A24E B4AC` |
 | 20.19f | `EEB9 B4AC` |
 | 20.19g, first file (commit a78722c) | `214E B4AC` |
-| 20.19g, rebuilt (commit a21d01e, the one on main) | `42AA B4AC` |
+| 20.19g, rebuilt (commit a21d01e, on main until fb8cf11; the file there now gives `739D B4AC`, item 1225) | `42AA B4AC` |
 
 * **No two different files in `rom/` share a number.**
 * **The two files differ in 58 bytes:** 12 cells in each throttle target map (at most 7.6 points more plate, at torque ratio 0.96 to 0.99), the two tip-in pull steps `0x0D2C9C` and `0x0D2CA4` (1.0 to 0.5), and the checksum.
@@ -16991,3 +16991,14 @@ Trace: `disassembly/analysis/open_points_trace.txt`. Checks: `scripts/trace/open
 * **Read by eye:** 61 of the 310 (all 37 from items 215 on, 24 older ones by chance): nothing an edit of the tune depends on.
 * **Not read:** the other 249. The sorting goes by words and addresses and is rough.
 * **List them:** `python3 scripts/trace/open_points.py --list left` (or log, wiring, named, settled).
+
+---
+
+## 1225. The page for the first 20.19g drives holds; the next-steps page told to expect an old check number (42AA): the file on `main` shows `739D B4AC` — **CHECK OF THE NOTES AND THE BIN; ANSWERS plan row 1225; CORRECTS the lines of items 625 and 628 in `docs/next-steps-with-the-car.md`; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/first_drive_page_trace.txt`. Checks: `scripts/trace/first_drive_page.py` (4, all PASS).
+
+* **Check number** of the 20.19g on `main`: `739D B4AC`. `42AA` and `214E` are older files of that name.
+* **Added throttle:** 5 to 6.5 points at 41 to 62 % pedal, boost target up by 0.2 psi at most.
+* **Knock after a press:** treat it as knock until `knock_or_noise.py` says otherwise.
+* **Unchanged:** drives, limits, order and old values.

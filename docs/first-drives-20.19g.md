@@ -5,7 +5,7 @@ Item 996. Everything here is a forecast or comes from older logs: no log of 20.1
 ## Before the flash
 
 * **Four files have had the name 20.19g. Flash only the one on `main`** (sha256 starts `2434179d4b43`, commit fb8cf11). In ECUFlash, "Requested Torque (Accelerator Pedal) SI-DRIVE Sport" at 3600 rpm and 44 % must read **316.5**.
-* After it an OBD app should show the check number `739D B4AC` (item 1108, on the `lane4-` branches).
+* After it an OBD app should show the check number `739D B4AC` (items 1108 and 1225).
 * Learned fuel starts at 0. Drive 10 minutes of mixed roads before judging the mixture (`after-a-flash.md`, item 985), and about a minute at 75 to 80 mph (over 40 g/s) before judging it in boost (item 1115).
 
 ## Drive
@@ -44,7 +44,7 @@ Put back **one** edit at a time, as a new rev with a new name. They share no byt
 | Fans that never stop at a warm idle with the A/C off | not the limits: the coolant gets well under them (item 988). Look for another cause |
 | More knock after gear changes than 1 in 50 | not expected from less cam (items 968, 981). Look at the other edits first |
 
-Knock steps bunch from 0.5 to 1 s after every press, in every tune, and may be noise (item 1205). The limits above count the same driving as before, so they stay right. Steps later than 1 s after the press weigh more. A time in the log cannot tell the throttle from the tip-in edit (item 994). The timing half of the December plan is no answer to knock after a press: it reaches a third of those (item 1202).
+Knock steps bunch from 0.5 to 1 s after every press, in every tune (item 1205), and on the highway they come while load is rising, six times as often when it rises fast (item 1224). Most come too late for noise left over from the fuel cut (items 1212, 1218), so treat them as knock until `knock_or_noise.py` says otherwise. More throttle probably makes load rise faster (inferred), one more reason to put it back first. The limits above count the same driving as before, so they stay right. Steps later than 1 s after the press weigh more. A time in the log cannot tell the throttle from the tip-in edit (item 994). The timing half of the December plan is no answer to knock after a press: it reaches a third of those (item 1202).
 
 ## The values
 

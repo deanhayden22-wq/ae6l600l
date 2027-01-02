@@ -59,10 +59,10 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **The added timing (622)** acts at part pedal, 3900 to 5300 rpm and load 1.4 to 2.1: 93 seconds in 16 logged hours. It needs a drive of its own: 3rd gear, part pedal, load 1.5 to 1.9 (about 1 to 6 psi), FBKC and FLKC in view.
 * **Mixture (623):** learned fuel starts at 0 after the flash. At 3.1 to 3.5 V the wideband should read 0.1 to 0.4 AFR richer than FFB. Leaner than FFB there: the airflow curve went too far.
 * **The timing half of the December plan (624)** does the same on 20.19g as before and shares no cell with its added timing.
-* **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): `42AA B4AC` is the rebuilt file, `214E B4AC` the first one, `EEB9 B4AC` is 20.19f.
+* **Which 20.19g is in the car (625):** an OBD app shows the calibration number (CVN): `739D B4AC` is the one on `main` (1225), `42AA B4AC` and `214E B4AC` are older files of that name, `EEB9 B4AC` is 20.19f.
 * **Scoring (626):** in the highway zone compare with 17 incidents in 58.5 minutes, not in 52; the other zones stay as they are.
 * **Load compensation (627):** no new steps. One cold drive asked for 1 to 6 % less at 2850 to 3450 rpm; check it on a warm log before touching the map.
-* **More throttle in the rebuilt file (628):** up to 5.9 points more plate at 31 to 72 % pedal, 2100 to 3400 rpm; boost target and duty unchanged.
+* **More throttle (628, corrected by 994):** 5 to 6.5 points more plate at 41 to 62 % pedal, 2800 to 3600 rpm; boost target up by 0.2 psi at most.
 * **Half the tip-in timing pull (629):** 4 to 8° more timing for a moment after a quick press, in every gear. Look at FBKC in the second after a press at 2400 to 3200 rpm; more throttle acts there too.
 * **Cold air (630):** at 30 to 50 °F the injectors are over 100 % open from 5600 rpm, as with 20.19e. Off the pedal by 5200 rpm in winter.
 * **Cold day, part pedal (631):** up to 23.1° in the added zone, about the most ever logged there. Warm air takes 1.5 to 3° off, so test it in cool air.
@@ -74,7 +74,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **Never edit 18 small undefined tables (644)**, `0x0AB6C4` to `0x0ABD10` as listed there: they are the torque self-test's own questions, and a change gives P0606 and a fuel cut.
 * **Airflow sensor code or plug off (646):** drive gently, no boost. The load worked out from pressure is 10 to 16 % too low in boost on this car.
 * **How to drive the test (991):** 3rd gear from 50 mph, steady 20 to 24 % pedal to about 60, lift, again. 2 to 4 s in the added timing zone each time; usual driving gives only 4 s an hour. More pedal leaves the zone.
-* **Look here first (987):** 37 to 66 % pedal at 2600 to 5000 rpm, 0.5 to 2 s after a press. It already takes 148 knock steps an hour there against 32 elsewhere under load, and 20.19g adds plate and timing at that moment. Most of that is the time after the press, not the pedal: steps bunch from 0.5 to 1 s after every press (1205), and whether that is knock or noise is open; treat it as knock until a log says otherwise (1212).
+* **Look here first (987):** 37 to 66 % pedal at 2600 to 5000 rpm, 0.5 to 2 s after a press. It already takes 148 knock steps an hour there against 32 elsewhere under load, and 20.19g adds plate and timing at that moment. Most of that is the time after the press, not the pedal: steps bunch from 0.5 to 1 s after every press (1205), and whether that is knock or noise is open; treat it as knock until a log says otherwise (1212). On the highway too it comes while load is rising (1224).
 * **First log of 20.19g (980):** `python3 scripts/check_19g.py "logs/<day>"` says which file is in the car, whether each edit shows and whether the car answers as forecast.
 * **Scoring 20.19g (648):** `python scripts/score_log.py "logs/<day>"` now has a line for the added timing: minutes in the zone, minutes missing, knock.
 
