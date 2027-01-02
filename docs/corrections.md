@@ -16737,3 +16737,14 @@ Trace: `disassembly/analysis/heat_or_tune_trace.txt`. Checks: `scripts/trace/hea
 * **20.19e:** 10 events where rpm and load give 18; all its logs are from November and December.
 * **So** the 9 against 25 an hour of item 974 is 20.19e against the older tunes, not proven heat.
 * **Settles it:** highway logs of 20.19e, f or g in warm weather, several drives.
+
+---
+
+## 998. Five points more plate at 40 to 50 % go with 4.4 % more load after a press (3.6 to 5.4), against 23 % at 18 to 30 %; the mid pedal edit of 20.19g should add about 5 % load and 0.8 psi while boost builds — **CAR LOGS; ANSWERS plan row 799; ADDS to items 628 and 987; FORECAST FOR 20.19g; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/plate_and_air_trace.txt`. Checks: `scripts/trace/plate_and_air.py` (2, all PASS).
+
+* **Load for 5 points of plate:** +23 % at 18 to 30 %, +14 % at 30 to 40, +4.4 % at 40 to 50.
+* **20.19g:** about 5 % more load and 0.8 psi, 1 to 3 s after a press. Held longer, about half of that (item 628).
+* **Knock:** worth about one eighth more at a press. A large rise would have another cause.
+* **Limit:** more plate comes with more pedal; the plate alone may do less.
